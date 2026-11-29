@@ -18,7 +18,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 
 ## 2. Cómo se entregan los cambios
 
-- Rama propia desde `main` → `bash scripts/verificar.sh` en `TODO OK` → PR o merge a `main` → borrar la rama.
+- Rama propia desde `main` → `bash scripts/verificar.sh` en `TODO OK` → PR a `main` → fusionar (GitHub borra la rama solo). `main` está protegida: no acepta push directo.
 - Commits en español, cortos ("Agrega…", "Corrige…"). Si no eres Claude, prefijo con tu nombre (`codex:`, `chatgpt:`).
 - Si eres un hilo de Claude en el proyecto "App GYM": tu rama de trabajo es la que te asignó la sesión; igual sale de `main` y vuelve a `main`.
 - **Si eres Codex en la web**: tu clon no se actualiza solo. Corre `bash scripts/sincronizar.sh` al empezar **cada turno**.

@@ -25,10 +25,11 @@
   - En el cliente va **solo la clave pública** (publishable/anon), y tampoco se sube al repo: va en `app/config.js` (ignorado) y en las variables del repo para publicar. La clave secreta y la contraseña de la base nunca salen de Supabase.
   - Sin librería de Supabase: cliente propio por HTTP en `app/datos/remoto.js` (sigue la regla de no usar npm).
   - Si dos aparatos editan lo mismo gana el cambio más reciente; borrar es marcar `borrado`.
-- Hosting en **GitHub Pages**, publicado solo desde `main` con GitHub Actions; URL fija `https://italocarreran.github.io/New-Gym/`. Sirve gratis porque el repo es público; si vuelve a privado, se pasa a Cloudflare Pages. Reemplaza "Cloudflare Pages" (2026-11-23). (Italo, 2026-11-26)
+- Hosting en **GitHub Pages**, publicado solo desde `main` con GitHub Actions; URL fija `https://wood-gym-team.github.io/New-Gym/` (cambió al pasar el repo a la organización Wood-gym-team; la vieja, `italocarreran.github.io/New-Gym/`, da 404). Sirve gratis porque el repo es público; si vuelve a privado, se pasa a Cloudflare Pages. Reemplaza "Cloudflare Pages" (2026-11-23). (Italo, 2026-11-26)
 - La URL y la publishable key de Supabase van como **variables del repo** (`SUPABASE_URL`, `SUPABASE_CLAVE`) y el workflow arma `app/config.js` al publicar. (2026-11-26)
 - Scripts de datos en Python 3 sin dependencias. (2026-11-23)
 - Rama oficial: **`main`**. (Italo, 2026-11-25)
+- **`main` protegida** en GitHub (regla "Proteger main"): solo entra por PR, sin aprobación obligatoria; sin push directo, force-push ni borrado, también para los admins. Al fusionar un PR la rama se borra sola. (Franco, 2026-11-29)
 
 ## Datos e imágenes
 

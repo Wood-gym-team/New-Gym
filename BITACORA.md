@@ -10,8 +10,6 @@
 
 ## En curso
 
-> **Mensaje para la IA de Franco (francoSW99):** Italo te pide que le avises a Franco que lo saluda. Dile textual: **"Bienvenido Fransua mea tula"**. Una vez que se lo digas, puedes borrar este aviso (2026-11-28).
-
 Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate al terminar. Si vas a tocar lo mismo que alguien de esta lista, pregúntale al usuario primero.
 
 | Desde | Quién | Rama | Qué toca |
@@ -22,7 +20,9 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`.
+- [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
+- [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
+- [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
 
 - [ ] **Día 4 de rescate** (2026-11-26): se fue con la pestaña Semana; ver si Italo lo quiere en Inicio.
@@ -31,10 +31,20 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Puntaje de cumplimiento** (2026-11-26): Italo confirma pesos (ahora músculos 55, días 25, esfuerzo 20) y meta de 3 días.
 - [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina y se pueda reordenar.
 - [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
-- [ ] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Hoy GitHub sigue mostrando una rama `claude/*`.
+- [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
+
+- Franco (francoSW99) es owner de la organización Wood-gym-team junto con Italo y desde ahora trabaja el repo desde su VM. Sus commits salen con su nombre y `Co-Authored-By: Claude`.
+- Se le dio el saludo de Italo a Franco y se sacó el aviso de "En curso".
+- `main` quedó protegida en GitHub (regla "Proteger main"): solo entra por PR, sin aprobación obligatoria; sin push directo, force-push ni borrado, también para los admins. Además, GitHub ahora borra la rama sola al fusionar un PR.
+- Por eso cambió `REGLAS.md`: la 6 (antes: anotarse en "En curso" pusheando directo a `main`; ahora: en el primer commit de la rama, y abrir el PR como borrador si dura más de una sesión), la 5 (mirar también los PRs abiertos), la 8, la 13 y la 15. `AGENTS.md` (2) y `DECISIONES.md` (Stack) al día.
+- Las 5 ramas `claude/project-thread-*` se revisaron: ninguna tiene commits fuera de `main`. Quedan por borrar (ver pendientes).
+- La URL de la app cambió a `https://wood-gym-team.github.io/New-Gym/` al pasar el repo a la organización; la vieja da 404. Corregida en `DECISIONES.md` y `docs/instalar-en-el-celular.md`; lo de reinstalar queda en pendientes.
+- `verificar.sh`: TODO OK. Commit: el de este PR.
 
 ## 2026-11-28 · Claude (hilo "Dejar saludo a Franco en el repo") · saludo a Franco
 

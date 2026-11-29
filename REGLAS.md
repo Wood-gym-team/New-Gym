@@ -8,20 +8,20 @@
 
 ## Al empezar cualquier sesión, en este orden
 
-1. **`git log -n 15`** en `main`. Los commits de Claude salen firmados `Claude <noreply@anthropic.com>`. Los de Codex/ChatGPT pueden salir con el nombre del usuario, por eso llevan el prefijo `codex:` (u otro que diga qué IA fue). Si hay un commit reciente que no es tuyo, **lee su mensaje completo**.
+1. **`git log -n 15`** en `main`. Los commits de Claude salen firmados `Claude <noreply@anthropic.com>`; los de Claude desde la VM de Franco salen con el nombre de Franco y la línea `Co-Authored-By: Claude`. Los de Codex/ChatGPT pueden salir con el nombre del usuario, por eso llevan el prefijo `codex:` (u otro que diga qué IA fue). Si hay un commit reciente que no es tuyo, **lee su mensaje completo**.
 2. **Lee `DECISIONES.md` entero.** Es lo vigente. Lo que está ahí no se cambia por iniciativa propia.
 3. **Lee `BITACORA.md`** desde "En curso" y "Pendientes abiertos" hasta las últimas entradas.
 4. **Trae tu rama al día** con `bash scripts/sincronizar.sh` antes del primer cambio. Trabajar sobre una copia vieja es la forma más común de pisar el trabajo de otro.
 
 ## Antes de cambiar algo
 
-5. **Revisa "En curso" en `BITACORA.md`.** Si otro hilo está trabajando en lo mismo (mismo archivo o misma función, de hoy o ayer), **pregúntale al usuario** antes de seguir. No asumas que el camino está libre.
-6. **Anótate en "En curso"**: una línea con fecha, quién (nombre del hilo o de la IA), rama y qué vas a tocar. Commitea y pushea esa línea a `main` antes de empezar si el trabajo va a durar más de una sesión.
+5. **Revisa "En curso" en `BITACORA.md` y los PRs abiertos** (`gh pr list` o la pestaña Pull requests en GitHub). Si otro hilo está trabajando en lo mismo (mismo archivo o misma función, de hoy o ayer), **pregúntale al usuario** antes de seguir. No asumas que el camino está libre.
+6. **Anótate en "En curso"**: una línea con fecha, quién (nombre del hilo o de la IA), rama y qué vas a tocar, en el primer commit de tu rama. `main` está protegida y no acepta push directo, así que si el trabajo va a durar más de una sesión, **pushea la rama y abre el PR como borrador al tiro**: así los demás lo ven en la lista de PRs aunque todavía no esté en `main`.
 7. **Si el usuario pide algo que contradice `DECISIONES.md`**, no lo hagas en silencio: dile qué decisión choca y pregúntale si la cambia. Si dice que sí, actualiza `DECISIONES.md` (con fecha) y agrega la entrada en la bitácora. Así el próximo chat no "corrige" de vuelta lo que el usuario pidió.
 
 ## Mientras trabajas
 
-8. **Una rama por tarea**, que sale de `main` y vuelve a `main`. No se acumulan ramas vivas: se fusiona y se borra.
+8. **Una rama por tarea**, que sale de `main` y vuelve a `main` **por un PR** (`main` está protegida: no acepta push directo, force-push ni borrado, ni siquiera de los admins). No se acumulan ramas vivas: al fusionar el PR, GitHub borra la rama solo.
 9. **No dejes un cambio a medias.** Si no se puede terminar, escribe en la bitácora qué falta, por qué se cortó y cuál es el paso siguiente. La próxima sesión puede ser otra IA sin tu contexto.
 10. **Nunca reescribas historia compartida**: nada de `push --force`, `commit --amend` sobre algo subido ni `reset --hard` contra el remoto.
 11. **Antes de dar algo por terminado**: `bash scripts/verificar.sh` tiene que terminar en `TODO OK`.
@@ -29,9 +29,9 @@
 ## Antes de cerrar cualquier sesión que cambió algo
 
 12. **Agrega una entrada a `BITACORA.md`** (arriba de todo): fecha · quién · qué se hizo · qué queda pendiente · commit.
-13. **Sácate de "En curso"** y actualiza "Pendientes abiertos".
+13. **Sácate de "En curso"** (en el último commit de tu rama, antes de fusionar) y actualiza "Pendientes abiertos".
 14. **Actualiza `DECISIONES.md`** si se decidió algo nuevo, y **`MAPA.md`** si cambió la estructura o una función importante.
-15. **Commitea y pushea.** Un cambio que queda solo en tu sesión no existe para los demás.
+15. **Commitea, pushea tu rama y abre (o actualiza) el PR.** Un cambio que queda solo en tu sesión no existe para los demás.
 
 ## La bitácora es de solo agregar
 
