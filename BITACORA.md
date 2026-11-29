@@ -20,7 +20,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
+- [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada; arreglado en `app/sw.js` el 2026-11-29, pero la instalación vieja no recibe el arreglo porque su `sw.js` ya no existe). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
@@ -35,6 +35,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+## 2026-11-29 · Claude (Franco, desde la VM franai) · la app usa la copia guardada si el servidor da error
+
+- `app/sw.js` (`redPrimero`): antes, si el servidor respondía con error (404, 500…) en menos de 3 s, la app mostraba esa página de error aunque tuviera la copia guardada. Ahora usa la copia (o `index.html` si es una navegación) y solo muestra el error si no hay copia.
+- Es lo que le pasó a la app de Italo con la URL vieja. El arreglo sirve para adelante (instalaciones desde la URL nueva); la instalación vieja no lo recibe.
+- Probado con Node cargando el `sw.js` real con red y caché simuladas: 200, 404 y 500 con y sin copia, navegación sin copia exacta, sin red y red lenta. `verificar.sh`: TODO OK. Sin navegador en la VM, no se probó en un celular.
+- Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
 

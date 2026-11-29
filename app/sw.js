@@ -1,6 +1,6 @@
 // Service worker: deja la app usable sin señal en el gimnasio.
-// - Archivos de la app: primero la red (para recibir arreglos al tiro) y, si no hay señal
-//   o tarda más de 3 s, la copia guardada.
+// - Archivos de la app: primero la red (para recibir arreglos al tiro) y, si no hay señal,
+//   tarda más de 3 s o el servidor responde con error (404, 500…), la copia guardada.
 // - Fotos de ejercicios y fuentes: la copia guardada primero (no cambian).
 // - Supabase no pasa por acá: la capa de datos ya guarda todo en el celular.
 const VERSION = '__VERSION__';
@@ -32,10 +32,14 @@ const conTiempo = (p, ms) => new Promise((ok, mal) => { const t = setTimeout(() 
 
 async function redPrimero(req) {
   const c = await caches.open(APP);
+  const guardada = async () => await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await c.match('index.html') : null);
   const red = fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
-  try { return await conTiempo(red, 3000); }
-  catch {
-    const g = await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await c.match('index.html') : null);
+  try {
+    const r = await conTiempo(red, 3000);
+    if (r.ok) return r;
+    return await guardada() || r; // el servidor respondió con error: mejor la copia, si hay
+  } catch {
+    const g = await guardada();
     if (g) return g;
     return red; // no hay copia: que espere a la red
   }
