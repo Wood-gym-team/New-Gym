@@ -2,7 +2,7 @@
 
 La app se publica sola en **GitHub Pages** cada vez que cambia `main` (`.github/workflows/publicar.yml`). Dirección:
 
-**https://italocarreran.github.io/New-Gym/**
+**https://wood-gym-team.github.io/New-Gym/**
 
 ## Una sola vez, en GitHub (Italo)
 
