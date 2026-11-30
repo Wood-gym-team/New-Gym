@@ -238,7 +238,7 @@ p { margin: 0; }
 .opt.sug .opt-pic img { opacity: .6; }
 .opt.sug .opt-s { color: var(--muted); }
 .sug-act { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.sug-act button { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 4px 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sug-act button { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 4px 0; font-size: 12px; font-weight: 700; color: var(--muted); }
 .sug-act button.ok { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .alt.pk { grid-template-columns: 72px minmax(0,1fr) auto; }
 .alt.pk .letter { width: 72px; height: 48px; }
@@ -1046,9 +1046,9 @@ function act(a, v) {
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
     case 'sugOk': case 'sugNo': {
       const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) break;
-      if (a === 'sugOk') { if (d.alts.length < MAXALT && !d.alts.includes(id)) d.alts.push(id); }
-      else d.noSug = [...(d.noSug || []), id];
-      resetSession(); break;
+      if (a === 'sugOk') { if (d.alts.length < MAXALT && !d.alts.includes(id)) d.alts.push(id); resetSession(); break; }
+      // "Otro": abre la lista para que elijas tú; la sugerida se descarta solo si eliges otro
+      S.sugPrevEd = S.ed; S.ed = +i; S.sugRep = id; S.pick = 'alt'; S.q = ''; break;
     }
     case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; break;
     case 'goSesion': S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0); break;
@@ -1178,7 +1178,7 @@ function act(a, v) {
     case 'dropDel': { const [i, k] = v.split(',').map(Number), l = logsFor(si)[i]; if (l && l.drops && l.drops[k]) { const dp = l.drops.splice(k, 1)[0]; if (dp.id) enCola(() => DB.series.borrar(dp.id)); } break; }
     case 'exInfoClose': S.exInfo = null; break;
     case 'pickOpen': S.pick = v; S.q = ''; break;
-    case 'pickClose': S.pick = null; break;
+    case 'pickClose': S.pick = null; if (S.sugRep) { S.sugRep = null; S.ed = S.sugPrevEd; } break;
     case 'pickEx': {
       const e = EX[v];
       if (S.pick === 'today') {
@@ -1193,7 +1193,11 @@ function act(a, v) {
         DAY.push({ id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts: [v] });
         S.ed = null;
         S.pick = null; resetSession(); break;
-      } else if (DAY[S.ed].alts.length < MAXALT && !DAY[S.ed].alts.includes(v)) DAY[S.ed].alts.push(v);
+      } else if (DAY[S.ed].alts.length < MAXALT && !DAY[S.ed].alts.includes(v)) {
+        DAY[S.ed].alts.push(v);
+        if (S.sugRep) DAY[S.ed].noSug = [...(DAY[S.ed].noSug || []), S.sugRep];
+      }
+      if (S.sugRep) { S.sugRep = null; S.pick = null; afterAltEdit(); S.ed = S.sugPrevEd; break; }
       S.pick = null; afterAltEdit(); break;
     }
   }
@@ -1736,7 +1740,7 @@ function edTiles(d, i) {
   const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt="">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
   const mine = d.alts.map((id, k) => `<div class="opt">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span></div>`);
   const sug = sugAlts(d).map(id => `<div class="opt sug">${pic(id, '')}<span class="opt-s">${EX[id].n}</span>
-      <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Descartar ${EX[id].n}">✕</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
+      <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Elegir otro en vez de ${EX[id].n}">Otro</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
   const all = mine.concat(sug);
   return `<div class="opts ed-opts">${all.join('')}</div>`;
 }

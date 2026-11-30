@@ -46,6 +46,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Tercer comentario: Sesiones anteriores en Inicio muestra **3** (antes 8); "Ver todas" sigue mostrando el resto.
 - Cuarto comentario: la lista para elegir ejercicio (agregar slot, alternativa o ejercicio a hoy) muestra la foto de cada ejercicio en vez del "+".
 - Quinto comentario: en el editor cada slot se ve como en Sesión (fotos A/B/C). Al crear una rutina se abre al tiro la lista para elegir el primer ejercicio. Las alternativas que faltan para llegar a 3 se **sugieren** (mismo patrón y músculo principal, primero otro equipo) en tarjetas punteadas con ✓ para agregar y ✕ para descartar; lo descartado queda en `noSug` del slot. Código: `sugAlts`, `edTiles`, acciones `sugOk`/`sugNo`.
+- Sexto comentario: la ✕ de la sugerida no la cambia sola por otra. Ahora el botón dice **Otro** y abre la lista para que Italo elija; la sugerida se descarta solo si elige otro ejercicio (`S.sugRep`).
 - Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
