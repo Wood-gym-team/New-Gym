@@ -40,6 +40,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo comentó en el artifact: "No me deja eliminar ejercicios". Borrar solo estaba dentro de los detalles del slot y el último slot no se podía borrar.
 - Ahora cada slot del editor tiene un tachito al lado de ↑↓ (primer toque pregunta "¿Borrar?", el segundo borra) y cada opción A/B/C tiene "Quitar" cuando hay más de una. También se puede borrar el último slot. Acciones `edDel` (con `S.edDelConf`) y `altQuitar`.
 - Después Italo pidió también **Cambiar**: cada opción A/B/C tiene "✕" (quitar) y "Cambiar" (igual que las sugeridas). Cambiar abre la lista con fotos y reemplaza esa opción en su mismo lugar (`altCambiar`, `S.cambiarK`).
+- Italo pidió sacar las flechas ↑↓ de los slots del editor: ahora se mantiene apretado un slot y se arrastra a otro lugar, igual que las rutinas (el mismo `rp`, con tipo `'ed'`), y al soltar se desliza suave. Si hay sesión en curso con esa rutina, no deja mover.
 - Commit: el de este PR.
 
 ## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · artifact con la app de main

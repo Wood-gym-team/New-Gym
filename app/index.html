@@ -462,6 +462,8 @@ details.det { margin-top: -4px; }
 .ed-move { display: inline-flex; gap: 4px; }
 .ed-move button { width: 34px; height: 34px; border: none; border-radius: 8px; background: var(--surface-2); font-weight: 700; }
 .ed-move button:disabled { opacity: .3; cursor: default; }
+.card.ed { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.card.ed input { -webkit-user-select: text; user-select: text; }
 .ed-move .ed-del { color: var(--bad); width: auto; min-width: 34px; padding: 0 8px; font-size: 12px; }
 .ed-move .ed-del svg { width: 16px; height: 16px; display: block; margin: 0 auto; }
 .ed-move .ed-del.conf { background: var(--bad); color: #fff; }
@@ -1772,14 +1774,14 @@ function viewRutina() {
     const open = S.ed === i;
     const head = `<div class="ed-head">
         <button class="ed-title" data-a="edOpen" data-v="${i}"><span class="num ed-n">${i+1}</span><span style="min-width:0"><b>${d.name}</b><br><span class="small muted">${d.sets} series × ${d.reps[0]}-${d.reps[1]} reps</span></span></button>
-        <span class="ed-move"><button data-a="edMove" data-v="${i},-1" aria-label="Subir" ${i===0?'disabled':''}>↑</button><button data-a="edMove" data-v="${i},1" aria-label="Bajar" ${i===DAY.length-1?'disabled':''}>↓</button><button class="ed-del ${S.edDelConf === i ? 'conf' : ''}" data-a="edDel" data-v="${i}" aria-label="Eliminar ${d.name}">${S.edDelConf === i ? '¿Borrar?' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'}</button></span>
+        <span class="ed-move"><button class="ed-del ${S.edDelConf === i ? 'conf' : ''}" data-a="edDel" data-v="${i}" aria-label="Eliminar ${d.name}">${S.edDelConf === i ? '¿Borrar?' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'}</button></span>
       </div>`;
     const tiles = edTiles(d, i);
-    if (!open) return `<section class="card ed">${head}${tiles}</section>`;
+    if (!open) return `<section class="card ed" data-ed="${i}" data-id="${d.id}">${head}${tiles}</section>`;
     const alts = altRows(d);
     const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v,l]) => `<button class="${cur===v?'on':''}" data-a="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
     const step = (lab, act, val) => `<div class="stepper"><span class="lab">${lab}</span><div class="ctl"><button data-a="${act}" data-v="-1">−</button><span class="v">${val}</span><button data-a="${act}" data-v="1">+</button></div></div>`;
-    return `<section class="card ed open">${head}${tiles}
+    return `<section class="card ed open" data-ed="${i}" data-id="${d.id}">${head}${tiles}
       <label class="small muted" for="edName">Nombre del slot</label>
       <input id="edName" class="txt" data-in="edName" value="${d.name.replace(/"/g,'&quot;')}">
       <div class="steppers ed3">${step('Series','edSets',d.sets)}${step('Reps mín.','edLo',d.reps[0])}${step('Reps máx.','edHi',d.reps[1])}</div>
@@ -1942,43 +1944,58 @@ document.addEventListener('pointerup', lpDrop);
 document.addEventListener('pointercancel', lpDrop);
 
 // mantener apretada una rutina de la lista para cambiarla de lugar en la rotación (Italo 2026-11-30)
-const rp = { timer: null, active: false, el: null, k: null, y0: 0, x0: 0, target: null };
-function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySelectorAll('.rut-item.drop-before,.rut-item.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
+// mantener apretado para mover: rutinas en la lista (tipo 'rut') y slots en el editor (tipo 'ed') (Italo 2026-11-30)
+const rp = { timer: null, active: false, el: null, k: null, y0: 0, x0: 0, target: null, tipo: null, caja: null, s0: 0 };
+const RP_SEL = { rut: '.rut-item[data-rut]', ed: '.ed-sheet .card.ed[data-ed]' };
+const rpKey = x => +(rp.tipo === 'rut' ? x.dataset.rut : x.dataset.ed);
+function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
 document.addEventListener('pointerdown', ev => {
-  const c = ev.target.closest('.rut-item[data-rut]'); if (!c || ev.target.closest('.rut-acts')) return;
-  Object.assign(rp, { el: c, k: +c.dataset.rut, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
+  let c = ev.target.closest(RP_SEL.rut), tipo = 'rut';
+  if (c && ev.target.closest('.rut-acts')) return;
+  if (!c) { c = ev.target.closest(RP_SEL.ed); tipo = 'ed'; if (!c || ev.target.closest('input, .ed-move, .opt-info, .sug-act, .ed.open .ed-field, .ed.open .btn, .ed.open .steppers')) return; }
+  if (!c) return;
+  const caja = tipo === 'ed' ? c.closest('.ed-sheet') : null;
+  Object.assign(rp, { el: c, tipo, caja, s0: caja ? caja.scrollTop : 0, k: tipo === 'rut' ? +c.dataset.rut : +c.dataset.ed, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
   rp.timer = setTimeout(() => { rp.active = true; c.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
 });
 document.addEventListener('pointermove', ev => {
   if (!rp.el) return;
   if (!rp.active) { if (Math.hypot(ev.clientX - rp.x0, ev.clientY - rp.y0) > 8) { rpLimpiar(); rp.el = null; } return; }
   ev.preventDefault();
-  rp.el.style.transform = `translateY(${ev.clientY - rp.y0}px)`;
-  const items = [...document.querySelectorAll('.rut-item[data-rut]')].filter(x => x !== rp.el);
-  document.querySelectorAll('.rut-item.drop-before,.rut-item.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
+  if (rp.caja) { const r = rp.caja.getBoundingClientRect(); if (ev.clientY < r.top + 90) rp.caja.scrollTop -= 12; else if (ev.clientY > r.bottom - 70) rp.caja.scrollTop += 12; }
+  rp.el.style.transform = `translateY(${ev.clientY - rp.y0 + (rp.caja ? rp.caja.scrollTop - rp.s0 : 0)}px)`;
+  const items = [...document.querySelectorAll(RP_SEL[rp.tipo])].filter(x => x !== rp.el);
+  document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
   const t = items.find(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
-  if (t) { t.classList.add('drop-before'); rp.target = { k: +t.dataset.rut, after: false }; }
-  else if (items.length) { const l = items[items.length - 1]; l.classList.add('drop-after'); rp.target = { k: +l.dataset.rut, after: true }; }
+  if (t) { t.classList.add('drop-before'); rp.target = { k: rpKey(t), after: false }; }
+  else if (items.length) { const l = items[items.length - 1]; l.classList.add('drop-after'); rp.target = { k: rpKey(l), after: true }; }
 }, { passive: false });
 document.addEventListener('touchmove', ev => { if (rp.active) ev.preventDefault(); }, { passive: false });
-document.addEventListener('contextmenu', ev => { if (ev.target.closest('.rut-item')) ev.preventDefault(); });
+document.addEventListener('contextmenu', ev => { if (ev.target.closest('.rut-item, .card.ed')) ev.preventDefault(); });
 function rpSoltar() {
-  const was = rp.active, el = rp.el, tg = rp.target, k = rp.k; rpLimpiar(); rp.el = null; rp.active = false;
+  const was = rp.active, el = rp.el, tg = rp.target, k = rp.k, tipo = rp.tipo; rpLimpiar(); rp.el = null; rp.active = false;
   if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
-  // posición de cada rutina antes de soltar, para que el cambio de orden se vea deslizándose
-  const antes = {}; document.querySelectorAll('.rut-item[data-id]').forEach(x => { antes[x.dataset.id] = x.getBoundingClientRect().top; });
+  // posición de cada una antes de soltar, para que el cambio de orden se vea deslizándose
+  const sel = RP_SEL[tipo], antes = {}; document.querySelectorAll(sel).forEach(x => { antes[x.dataset.id] = x.getBoundingClientRect().top; });
   if (el) { el.classList.remove('dragging'); el.style.transform = ''; }
-  if (!tg) { render(); deslizar(antes); return; }
+  if (!tg) { render(); deslizar(antes, sel); return; }
+  const at = (tg.k > k ? tg.k - 1 : tg.k) + (tg.after ? 1 : 0);
+  if (tipo === 'ed') {
+    if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; render(); deslizar(antes, sel); return; }
+    const idEd = S.ed != null && DAY[S.ed] ? DAY[S.ed].id : null;
+    const d = DAY.splice(k, 1)[0]; DAY.splice(at, 0, d);
+    S.ed = idEd ? DAY.findIndex(x => x.id === idEd) : null; resetSession();
+    guardarTodo(); render(); deslizar(antes, sel); return;
+  }
   const idRut = RUT[S.rut] && RUT[S.rut].id, idEd = RUT[S.edRut] && RUT[S.edRut].id, idUlt = RUT[S.lastDone] && RUT[S.lastDone].id;
-  const r = RUT.splice(k, 1)[0]; const at = tg.k > k ? tg.k - 1 : tg.k;
-  RUT.splice(at + (tg.after ? 1 : 0), 0, r);
+  const r = RUT.splice(k, 1)[0]; RUT.splice(at, 0, r);
   const en = id => Math.max(0, RUT.findIndex(x => x.id === id));
   S.rut = en(idRut); S.edRut = en(idEd); S.lastDone = en(idUlt);
-  useDay(S.rut); guardarTodo(); render(); deslizar(antes);
+  useDay(S.rut); guardarTodo(); render(); deslizar(antes, sel);
   enCola(async () => { await recargarRegistro(); setTimeout(render, 350); });
 }
-function deslizar(antes) {
-  document.querySelectorAll('.rut-item[data-id]').forEach(x => {
+function deslizar(antes, sel) {
+  document.querySelectorAll(sel).forEach(x => {
     const dy = (antes[x.dataset.id] ?? 0) - x.getBoundingClientRect().top; if (!dy) return;
     x.style.transition = 'none'; x.style.transform = `translateY(${dy}px)`; void x.offsetWidth;
     x.style.transition = 'transform .3s ease'; x.style.transform = '';
