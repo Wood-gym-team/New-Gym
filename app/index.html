@@ -480,12 +480,14 @@ button.day { cursor: pointer; }
 .rut-list { display: flex; flex-direction: column; gap: 8px; }
 .nw { white-space: nowrap; }
 .rut-item.dragging { position: relative; z-index: 14; box-shadow: 0 14px 34px rgba(10, 20, 40, .28); transition: none; }
-.rut-num { display: inline-block; min-width: 1.1em; position: relative; transform-origin: 50% 50%; }
+.rut-list.moviendo .rut-item:not(.dragging) { transition: transform .22s ease; }
+.rut-num { display: inline-block; min-width: 1.1em; position: relative; transform-origin: 50% 50%; border-radius: 4px; }
+.rut-list.moviendo .rut-num { background: var(--surface-2); padding: 0 3px; }
 .rut-num::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 1px; background: var(--bg); opacity: 0; }
 .rut-item.dragging .rut-num::after, .rut-num.flap::after { opacity: .9; }
 @media (prefers-reduced-motion: no-preference) {
-  .rut-num.flap { animation: flap .32s cubic-bezier(.3, 1.4, .5, 1); }
-  @keyframes flap { 0% { transform: perspective(80px) rotateX(-90deg); } 60% { transform: perspective(80px) rotateX(12deg); } 100% { transform: perspective(80px) rotateX(0); } }
+  .rut-num.flap { animation: flap .24s ease-in; }
+  @keyframes flap { 0% { transform: perspective(80px) rotateX(-95deg); filter: brightness(.7); } 70% { transform: perspective(80px) rotateX(8deg); } 100% { transform: perspective(80px) rotateX(0); filter: none; } }
 }
 .rut-acts { display: flex; align-items: center; gap: 6px; }
 .rut-play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); display: grid; place-items: center; padding: 0; }
@@ -1930,7 +1932,7 @@ function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySe
 document.addEventListener('pointerdown', ev => {
   const c = ev.target.closest('.rut-item[data-rut]'); if (!c || ev.target.closest('.rut-acts')) return;
   Object.assign(rp, { el: c, k: +c.dataset.rut, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
-  rp.timer = setTimeout(() => { rp.active = true; c.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
+  rp.timer = setTimeout(() => { rp.active = true; c.classList.add('dragging'); c.parentElement.classList.add('moviendo'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
 });
 document.addEventListener('pointermove', ev => {
   if (!rp.el) return;
@@ -1939,9 +1941,9 @@ document.addEventListener('pointermove', ev => {
   rp.el.style.transform = `translateY(${ev.clientY - rp.y0}px)`;
   const items = [...document.querySelectorAll('.rut-item[data-rut]')].filter(x => x !== rp.el);
   document.querySelectorAll('.rut-item.drop-before,.rut-item.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
-  const t = items.find(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
-  if (t) { t.classList.add('drop-before'); rp.target = { k: +t.dataset.rut, after: false }; }
-  else if (items.length) { const l = items[items.length - 1]; l.classList.add('drop-after'); rp.target = { k: +l.dataset.rut, after: true }; }
+  const t = items.find(x => { const r = x.getBoundingClientRect(), dy = new DOMMatrix(getComputedStyle(x).transform).m42; return ev.clientY < r.top - dy + r.height / 2; });
+  if (t) rp.target = { k: +t.dataset.rut, after: false };
+  else if (items.length) rp.target = { k: +items[items.length - 1].dataset.rut, after: true };
   rpNumeros();
 }, { passive: false });
 // mientras arrastras, los números de día cambian como un letrero de estación de tren (paletas que caen)
@@ -1949,18 +1951,32 @@ function rpNumeros() {
   if (!rp.target) return;
   const orden = RUT.map((x, j) => j).filter(j => j !== rp.k), tg = rp.target;
   orden.splice(orden.indexOf(tg.k) + (tg.after ? 1 : 0), 0, rp.k);
+  const paso = rp.el.getBoundingClientRect().height + 8;
   document.querySelectorAll('.rut-item[data-rut]').forEach(it => {
-    const n = it.querySelector('.rut-num'), nuevo = String(orden.indexOf(+it.dataset.rut) + 1);
-    if (!n || n.textContent === nuevo) return;
-    n.textContent = nuevo; n.classList.remove('flap'); void n.offsetWidth; n.classList.add('flap');
+    const j = +it.dataset.rut, nuevo = orden.indexOf(j) + 1;
+    // las demás se corren para dejarle espacio a la que arrastras
+    if (it !== rp.el) { it.classList.remove('drop-before', 'drop-after'); it.style.transform = nuevo - 1 === j ? '' : `translateY(${(nuevo - 1 - j) * paso}px)`; }
+    flapA(it.querySelector('.rut-num'), nuevo);
   });
 }
-document.addEventListener('touchmove', ev => { if (rp.active) ev.preventDefault(); }, { passive: false });
-document.addEventListener('contextmenu', ev => { if (ev.target.closest('.rut-item')) ev.preventDefault(); });
+// paleta de letrero de tren: si salta de 3 a 1 pasa por el 2, una paleta a la vez
+function flapA(n, meta) {
+  if (!n) return; n.dataset.meta = meta;
+  if (n._t) return;
+  const paso = () => {
+    const ahora = +n.textContent, m = +n.dataset.meta;
+    if (ahora === m) { n._t = null; return; }
+    n.textContent = ahora + (m > ahora ? 1 : -1);
+    n.classList.remove('flap'); void n.offsetWidth; n.classList.add('flap');
+    n._t = setTimeout(paso, 260);
+  };
+  paso();
+}
 function rpSoltar() {
   const was = rp.active, el = rp.el, tg = rp.target, k = rp.k; rpLimpiar(); rp.el = null; rp.active = false;
   if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
   if (el) { el.classList.remove('dragging'); el.style.transform = ''; }
+  document.querySelectorAll('.rut-num').forEach(n => { clearTimeout(n._t); n._t = null; });
   if (!tg) { render(); return; }
   const idRut = RUT[S.rut] && RUT[S.rut].id, idEd = RUT[S.edRut] && RUT[S.edRut].id, idUlt = RUT[S.lastDone] && RUT[S.lastDone].id;
   const r = RUT.splice(k, 1)[0]; const at = tg.k > k ? tg.k - 1 : tg.k;
