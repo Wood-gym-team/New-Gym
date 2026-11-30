@@ -45,6 +45,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Al abrir o cerrar un slot en el editor la ventana saltaba (se rehacía entera y volvía arriba, o se corría al cerrarse otro slot). Ahora `render()` guarda el scroll de la ventana y deja el slot tocado en la misma altura de la pantalla (`S.edAncla`).
 - En las tarjetas A/B/C del editor, los botones quedan siempre abajo a la misma altura aunque el nombre del ejercicio sea de una línea.
 - En Inicio, la tarjeta Cumplimiento ya no muestra los textos "Esta semana, en curso" (o el rango de semanas) ni "Promedio de las últimas 4 semanas completas". Lo explica la ventana "Cómo leerlo" (botón i).
+- En "Tus entrenamientos" se quitó el texto "Una columna por semana; cada fila es un día de tu plan…" de la leyenda.
 - Commit: el de este PR.
 
 ## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · artifact con la app de main
