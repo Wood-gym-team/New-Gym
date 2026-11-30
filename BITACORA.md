@@ -36,6 +36,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · nombre Woodgym y logo nuevo
+- Italo mandó el logo (mascota de madera) y pidió llamar la app **Woodgym**. Íconos nuevos en `app/iconos/` (180, 192, 512 y maskable sacados del ícono oscuro de 1024; `favicon.ico` tal cual). Nombre en el manifest, el título y la pantalla de entrar. El artifact también se llama Woodgym. Nueva línea en `DECISIONES.md`.
+- En el celular, el ícono instalado puede tardar en cambiar: Android lo actualiza solo después de un rato; si no, desinstalar y volver a instalar desde la URL.
+- Commit: el de este PR.
+
 ## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · parpadeo al deslizar atrás
 - Italo vio un parpadeo con el gesto atrás: el celular mostraba como vista previa la misma pantalla y recién después cambiaba a la anterior. Pasaba porque había una sola entrada extra en el historial y se volvía a poner después de cada atrás, así que la "foto" que guarda el celular era la de la pantalla actual.
 - Ahora cada paso hacia adentro (otra pestaña, entrar a una rutina, abrir una ventana) deja su propia entrada (`nivelAtras`, `ATRAS.idx`), y la foto que muestra el celular al deslizar es la pantalla a la que de verdad se vuelve. Si se vuelve hacia afuera tocando la app (Listo, cerrar, otra pestaña), el historial retrocede en silencio. Desde Inicio, atrás sale de la app.
