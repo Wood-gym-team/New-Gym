@@ -52,6 +52,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - "Cuenta" en Inicio también se contrae y parte cerrado (`S.cuFold`). Se abre sola si la sesión venció o hubo un error al guardar, para no esconder un aviso.
 - Después Italo pidió que Cuenta sea una hoja aparte: ya no es tarjeta en Inicio. Arriba a la derecha del Inicio hay un botón de perfil que abre la ventana "Cuenta" (correo, estado de la nube, sincronizar, salir, versión). Si la sesión venció o hubo error al guardar, el botón muestra un punto rojo (`cuentaSheet`, `S.cuenta`).
 - A Italo no le gustó el botón en el encabezado: Cuenta pasó a ser una **cuarta pestaña** al lado de Esfuerzo (`viewCuenta`). Si la sesión venció o hubo error al guardar, la pestaña muestra un punto rojo. Se actualizó la línea de Pestañas en `DECISIONES.md`.
+- Italo pidió que el gesto atrás no lo saque de la app. Ahora, mientras haya algo a qué volver, la app deja una entrada extra en el historial (`armarAtras`, `atras`, evento `popstate`): atrás cierra la ventana abierta, luego sale de la rutina a la lista, luego va a Inicio, y desde Inicio sí sale. La sesión en curso ya quedaba guardada en el celular; además se guarda al tiro al salir (`visibilitychange` / `pagehide`) y al volver retoma con el cronómetro corriendo. Nueva línea en `DECISIONES.md`.
 - En "Tus entrenamientos", al lado de "pts" hay un botón i que abre una ventana que explica la cuadrícula y el puntaje semanal (`S.ptsInfo`).
 - Commit: el de este PR.
 

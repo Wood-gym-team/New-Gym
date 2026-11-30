@@ -1884,7 +1884,38 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   setHp();
   { const wk = r.querySelector('.wk.sel'), c = wk && wk.parentElement; if (c) c.scrollLeft = wk.offsetLeft - c.offsetLeft - (c.clientWidth - wk.offsetWidth) / 2; }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  armarAtras();
 }
+
+// ---------- Gesto atrás (Italo 2026-11-30) ----------
+// El atrás del celular navega dentro de la app: primero cierra la ventana abierta, después vuelve de la
+// rutina a la lista de rutinas, después va a Inicio, y recién desde Inicio sale de la app.
+// Para eso, mientras haya algo a qué volver, se deja una entrada extra en el historial que "atrapa" el atrás.
+// La sesión en curso no se toca: sigue corriendo y queda guardada en el celular.
+const ATRAS = { armado: false, ignorar: 0 };
+function enRaiz() { return !document.querySelector('#root .sheet-bg[data-a]') && S.tab === 'inicio'; }
+function armarAtras() {
+  if (S.pantalla) return;
+  const quiere = !enRaiz();
+  if (quiere && !ATRAS.armado) { try { history.pushState({ gymAtras: 1 }, ''); ATRAS.armado = true; } catch (e) {} }
+  else if (!quiere && ATRAS.armado) { ATRAS.armado = false; ATRAS.ignorar++; try { history.back(); } catch (e) { ATRAS.ignorar--; } }
+}
+function atras() {
+  const bg = [...document.querySelectorAll('#root .sheet-bg[data-a]')].pop();
+  if (bg) { act(bg.dataset.a, bg.dataset.v); return; }
+  if (S.tab === 'hoy' && !S.home) { S.home = true; window.scrollTo(0, 0); guardarTodo(); render(); return; }
+  if (S.tab !== 'inicio') { act('tab', 'inicio'); return; }
+  render();
+}
+window.addEventListener('popstate', () => {
+  if (ATRAS.ignorar > 0) { ATRAS.ignorar--; return; }
+  if (!ATRAS.armado) return;
+  ATRAS.armado = false;
+  atras();
+});
+// al salir de la app (cambiar de app o cerrarla) se guarda al tiro la sesión en curso
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardarTodo(); });
+window.addEventListener('pagehide', () => guardarTodo());
 
 // deslizar una serie a la izquierda muestra "Eliminar": la fila sigue al dedo y al soltar se abre o se cierra
 const SW_W = 84;
