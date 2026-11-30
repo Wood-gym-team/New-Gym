@@ -450,6 +450,7 @@ details.det { margin-top: -4px; }
 .wk.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; color: var(--ink); }
 .wk i { font-style: normal; color: var(--accent); }
 .info-i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--muted); background: none; color: var(--muted); font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 11px; line-height: 1; padding: 0; vertical-align: 4px; margin-left: 4px; }
+.info-i.sm { width: 15px; height: 15px; font-size: 9.5px; border-width: 1.2px; vertical-align: 0; margin-left: 3px; }
 .cump-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .cump-top .seg { flex: none; width: 150px; padding: 3px; }
 .cump-top .seg button { padding: 5px 2px; font-size: 12px; }
@@ -1073,6 +1074,7 @@ function act(a, v) {
     case 'cumpMode': S.cumpMode = v; break;
     case 'cumpRange': S.cumpRange = +v; break;
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
+    case 'ptsInfo': S.ptsInfo = !S.ptsInfo; break;
     case 'sugOk': case 'sugNo': {
       const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) break;
       if (a === 'sugOk') { if (d.alts.length < MAXALT && !d.alts.includes(id)) d.alts.push(id); resetSession(); break; }
@@ -1359,13 +1361,14 @@ function viewInicioApp() {
     </section>
     <section class="card">
       <div class="slot-head"><h2>Tus entrenamientos</h2><span class="small muted">últimas ${SEM} semanas</span></div>
-      <div class="cal-wrap" style="--nr:${NR}"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>D${k + 1}</b>${x.name.split(' · ')[0]}</span>`).join('')}<span class="sc">pts</span></div><div class="cal">${celdas}</div></div>
+      <div class="cal-wrap" style="--nr:${NR}"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>D${k + 1}</b>${x.name.split(' · ')[0]}</span>`).join('')}<span class="sc">pts<button class="info-i sm" data-a="ptsInfo" aria-label="Qué es pts">i</button></span></div><div class="cal">${celdas}</div></div>
       <div class="cal-leg"><span><i style="background:color-mix(in srgb, var(--accent) 35%, var(--surface-2))"></i><i style="background:color-mix(in srgb, var(--accent) 65%, var(--surface-2))"></i><i style="background:var(--accent)"></i>sesión incompleta → completa</span></div>
       ${det}
       <details class="cump-how"><summary>¿Cómo se calcula?</summary>
         <p><b>Músculos (55):</b> por cada músculo, series duras de la semana sobre su mínimo semanal (con tope en el mínimo), y se promedian; es lo mismo que ves en "Por músculo". <b>Días (25):</b> entrenamientos de la semana sobre los ${CUMP.dias} que te propones. <b>Esfuerzo (20):</b> parte de esas series que quedó en el RIR pedido (1-2; el fallo solo en la última de un aislado). Los pesos se pueden cambiar.</p>
       </details>
     </section>
+    ${S.ptsInfo ? `<div class="sheet-bg" data-a="ptsInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Tus entrenamientos</span><h2>Qué es pts</h2><p class="small">Cada columna es una semana y cada fila un día de tu plan. El cuadrado se pinta más fuerte mientras más completa quedó esa sesión.</p><p class="small"><b>pts</b> es el puntaje de cumplimiento de esa semana, de 0 a 100: es el mismo número de "Cumplimiento" arriba. La barra crece con el puntaje. Verde desde 80, naranja de 60 a 79, rojo bajo 60. La semana en curso se ve con borde, porque todavía no termina.</p><button class="btn primary block" data-a="ptsInfo">Entendido</button></div></div>` : ''}
     ${S.cumpInfo ? `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>General:</b> Músculos (55) es cuánto llegó cada músculo a su mínimo de series, en promedio (lo mismo de "Por músculo"); Días (25), tus entrenamientos sobre los ${CUMP.dias} de la semana; Esfuerzo (20), la parte que quedó en el RIR pedido. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>` : ''}`;
 }
 function viewInicio() {
