@@ -1321,7 +1321,6 @@ function viewInicio() {
       <p class="rut-exs">${r.slots.map(d => EX[d.alts[0]].n).join(' · ')}</p>
       <div class="btn-row">${r.slots.length ? `<button class="btn ghost" data-a="rutEdit" data-v="${nx}">Editar</button><button class="btn primary" data-a="rutGo" data-v="${nx}">${enCurso(nx) ? 'Seguir' : 'Empezar'}</button>` : `<button class="btn primary" data-a="rutEdit" data-v="${nx}">Armar la rutina</button>`}</div>
     </section>
-    <p class="small muted">Te sugiere la que sigue en tu rotación (${RUT.map((x, k) => `Día ${k + 1}`).join(' → ')}). Si prefieres otra, elígela abajo.</p>
     ${otras ? `<span class="eyebrow">Otra rutina</span><div class="rut-list">${otras}</div>` : ''}
     <button class="btn ghost block" data-a="rutNew">+ Crear rutina</button>`;
 }
