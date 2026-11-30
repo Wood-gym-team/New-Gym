@@ -50,6 +50,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Séptimo comentario: la pantalla de rutinas deja la tarjeta grande "Te toca hoy"; ahora todas las rutinas van en una lista, en orden, y la que toca va con borde azul y la etiqueta "Te toca". Tocar la fila empieza la rutina.
 - Octavo comentario: cada rutina tiene un botón de play (▶) junto a Editar para empezarla; en la que toca va relleno en azul.
 - Noveno comentario: mantener apretada una rutina de la lista permite arrastrarla a otro lugar de la rotación (como los slots). Se guarda el orden y "Te toca" se recalcula. Código: `rp`, `rpSoltar`. Esto cierra el pendiente de reordenar rutinas en la rotación.
+- Décimo comentario: mientras arrastras una rutina, los números de día de todas se actualizan al tiro con una animación de paleta que cae, como los letreros de estación de tren (`rpNumeros`, clase `flap`; sin animación si el teléfono pide menos movimiento).
 - Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día

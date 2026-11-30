@@ -479,6 +479,14 @@ button.day { cursor: pointer; }
 .rut-tag.ok { background: var(--ok-soft); color: var(--ok); }
 .rut-list { display: flex; flex-direction: column; gap: 8px; }
 .nw { white-space: nowrap; }
+.rut-item.dragging { position: relative; z-index: 14; box-shadow: 0 14px 34px rgba(10, 20, 40, .28); transition: none; }
+.rut-num { display: inline-block; min-width: 1.1em; position: relative; transform-origin: 50% 50%; }
+.rut-num::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 1px; background: var(--bg); opacity: 0; }
+.rut-item.dragging .rut-num::after, .rut-num.flap::after { opacity: .9; }
+@media (prefers-reduced-motion: no-preference) {
+  .rut-num.flap { animation: flap .32s cubic-bezier(.3, 1.4, .5, 1); }
+  @keyframes flap { 0% { transform: perspective(80px) rotateX(-90deg); } 60% { transform: perspective(80px) rotateX(12deg); } 100% { transform: perspective(80px) rotateX(0); } }
+}
 .rut-acts { display: flex; align-items: center; gap: 6px; }
 .rut-play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); display: grid; place-items: center; padding: 0; }
 .rut-play svg { width: 13px; height: 13px; fill: currentColor; margin-left: 2px; }
@@ -1342,7 +1350,7 @@ function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   const nx = nextRut();
   const item = (x, k) => `<div class="rut-item ${k === nx ? 'next' : ''}" data-rut="${k}">
-      <button class="rut-go" data-a="${x.slots.length ? 'rutGo' : 'rutEdit'}" data-v="${k}"><span class="rut-n"><small>Día</small>${k + 1}</span><span style="min-width:0"><b>${x.name}${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : k === nx ? '<span class="rut-tag">Te toca</span>' : ''}</b><span class="small muted">${x.slots.length ? `${x.slots.length} ejercicios · ~${rutMins(x.slots)} min${x.last ? ` · <span class="nw">${x.last}</span>` : ''}` : 'Sin ejercicios'}</span></span></button>
+      <button class="rut-go" data-a="${x.slots.length ? 'rutGo' : 'rutEdit'}" data-v="${k}"><span class="rut-n"><small>Día</small><span class="rut-num">${k + 1}</span></span><span style="min-width:0"><b>${x.name}${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : k === nx ? '<span class="rut-tag">Te toca</span>' : ''}</b><span class="small muted">${x.slots.length ? `${x.slots.length} ejercicios · ~${rutMins(x.slots)} min${x.last ? ` · <span class="nw">${x.last}</span>` : ''}` : 'Sin ejercicios'}</span></span></button>
       <span class="rut-acts"><button class="rut-ed" data-a="rutEdit" data-v="${k}">Editar</button>${x.slots.length ? `<button class="rut-play" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
     </div>`;
   return `
@@ -1934,7 +1942,19 @@ document.addEventListener('pointermove', ev => {
   const t = items.find(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
   if (t) { t.classList.add('drop-before'); rp.target = { k: +t.dataset.rut, after: false }; }
   else if (items.length) { const l = items[items.length - 1]; l.classList.add('drop-after'); rp.target = { k: +l.dataset.rut, after: true }; }
+  rpNumeros();
 }, { passive: false });
+// mientras arrastras, los números de día cambian como un letrero de estación de tren (paletas que caen)
+function rpNumeros() {
+  if (!rp.target) return;
+  const orden = RUT.map((x, j) => j).filter(j => j !== rp.k), tg = rp.target;
+  orden.splice(orden.indexOf(tg.k) + (tg.after ? 1 : 0), 0, rp.k);
+  document.querySelectorAll('.rut-item[data-rut]').forEach(it => {
+    const n = it.querySelector('.rut-num'), nuevo = String(orden.indexOf(+it.dataset.rut) + 1);
+    if (!n || n.textContent === nuevo) return;
+    n.textContent = nuevo; n.classList.remove('flap'); void n.offsetWidth; n.classList.add('flap');
+  });
+}
 document.addEventListener('touchmove', ev => { if (rp.active) ev.preventDefault(); }, { passive: false });
 document.addEventListener('contextmenu', ev => { if (ev.target.closest('.rut-item')) ev.preventDefault(); });
 function rpSoltar() {
