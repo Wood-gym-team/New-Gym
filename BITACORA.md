@@ -54,6 +54,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Undécimo comentario: el efecto tiene que verse de a poco. Ahora las otras rutinas se corren para dejar espacio mientras arrastras, y los números cambian paleta por paleta (de 3 a 1 pasa por el 2), con los números como fichas grises mientras dura el arrastre (`flapA`).
 - Duodécimo comentario: Italo pidió volver a como estaba en el noveno (sin letrero de paletas ni rutinas que se corren: "no se mueve, está mal"), pero que el cambio de orden al soltar se vea suave. Se sacó todo lo de `flapA`/`rpNumeros` y al soltar cada rutina se desliza a su lugar nuevo (`deslizar`, animación de 0,3 s) en vez de saltar.
 - Comentario 13: al mantener apretada una rutina se pintaba de azul (selección de texto / resaltado del toque). Se apaga en `.rut-item` (`user-select`, `-webkit-touch-callout`, `-webkit-tap-highlight-color`).
+- Comentario 14: el carrusel de semanas de Cumplimiento se desvanece en los bordes (máscara con degradado) en vez de cortarse de golpe.
 - Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
