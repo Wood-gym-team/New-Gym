@@ -36,6 +36,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · artifact con la app de main
+- Italo pidió que el artifact "Slot · App de gimnasio" muestre la app actual (antes era el prototipo del 2026-11-26) para comentarla ahí y después pasar los cambios a `app/`.
+- Nuevo `scripts/artefacto/armar.py`: toma `app/index.html` y `app/catalogo.js`, mete las fotos achicadas dentro del HTML (el artifact bloquea imágenes de otros sitios), entra directo sin pantalla de cuenta y usa `scripts/artefacto/datos-demo.js` en vez de `app/datos/` (misma interfaz, en memoria, sin Supabase). Siembra 3 rutinas y 11 sesiones de ejemplo de las últimas 4 semanas. Sale en `salida-artefacto/` (ignorado).
+- `app/` no cambió. `AGENTS.md` (trampas) al día.
+- Pendiente: los comentarios de Italo en el artifact se aplican en `app/`, no en el HTML armado.
+- Commit: el de este PR.
+
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
 
 - Franco (francoSW99) es owner de la organización Wood-gym-team junto con Italo y desde ahora trabaja el repo desde su VM. Sus commits salen con su nombre y `Co-Authored-By: Claude`.

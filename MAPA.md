@@ -46,6 +46,7 @@ scripts/
   validar_datos.py     coherencia de data/
   armar_catalogo.py    data/ → app/catalogo.js (verificar.sh avisa si quedó viejo)
   importar_opengym.py  regenera data/fuentes/opengym/biblioteca.json
+  artefacto/           armar.py + datos-demo.js: app/ → un HTML con datos de ejemplo para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
 ```
 

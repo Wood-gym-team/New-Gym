@@ -1,0 +1,40 @@
+# Arma la versión de revisión de la app (un solo HTML, con fotos dentro y datos de ejemplo,
+# sin Supabase) para publicarla como artifact de Claude. Uso: python3 scripts/artefacto/armar.py
+# Deja salida-artefacto/app-gym.html (ignorado por git).
+import json, re, base64, io, os, sys, urllib.request
+from PIL import Image
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+APP = os.path.join(ROOT, 'app')
+AQUI = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, 'salida-artefacto')
+cache = os.path.join(OUT, 'fotos'); os.makedirs(cache, exist_ok=True)
+src = open(f'{APP}/catalogo.js', encoding='utf8').read()
+cat = json.loads(src[src.index('{'):src.rindex('}') + 1])
+def dataurl(url):
+    fn = os.path.join(cache, re.sub(r'[^A-Za-z0-9_.-]', '_', url.split('/exercises/')[-1]))
+    if not os.path.exists(fn):
+        raw = urllib.request.urlopen(url, timeout=30).read()
+        im = Image.open(io.BytesIO(raw)).convert('RGB'); im.thumbnail((300, 300))
+        b = io.BytesIO(); im.save(b, 'JPEG', quality=62, optimize=True); open(fn, 'wb').write(b.getvalue())
+    return 'data:image/jpeg;base64,' + base64.b64encode(open(fn, 'rb').read()).decode()
+for k, e in cat['EX'].items():
+    e['img'] = [dataurl(u) for u in e.get('img', [])]
+catjs = 'window.CATALOGO = ' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')) + ';'
+h = open(f'{APP}/index.html', encoding='utf8').read()
+def rep(old, new, count=1):
+    global h
+    assert h.count(old) == count, (old, h.count(old)); h = h.replace(old, new)
+rep('<link rel="manifest" href="manifest.webmanifest">\n', '')
+rep('<link rel="icon" href="iconos/icono-192.png">\n', '')
+rep('<link rel="apple-touch-icon" href="iconos/icono-180.png">\n', '')
+rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<script>window.GYM_CONFIG = null;</script>')
+rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
+rep('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Slot · App de gimnasio</title>\n', '<title>Slot · App de gimnasio</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n')
+rep('</head>\n<body>\n', '')
+rep('</body>\n</html>', '')
+# versión de revisión: entra directo, sin pantalla de cuenta
+rep("if (!e.usuario && !invitado) {", "if (false) {")
+i = h.index('<script type="module">'); j = h.index('</script>', i) + len('</script>')
+h = h[:i] + '<script>\n' + open(os.path.join(AQUI, 'datos-demo.js'), encoding='utf8').read() + '\nwindow.arrancarApp(window.crearDatosDemo);\n</script>' + h[j:]
+open(os.path.join(OUT, 'app-gym.html'), 'w', encoding='utf8').write(h)
+print(len(h))
