@@ -43,6 +43,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió sacar las flechas ↑↓ de los slots del editor: ahora se mantiene apretado un slot y se arrastra a otro lugar, igual que las rutinas (el mismo `rp`, con tipo `'ed'`), y al soltar se desliza suave. Si hay sesión en curso con esa rutina, no deja mover.
 - El tachito del slot pasó a ser un botón de tres puntos (⋯) que abre un menú; por ahora trae solo "Eliminar slot" (con segundo toque para confirmar). Italo quiere sumar más opciones ahí después (`S.slotMenu`, acción `edMenu`).
 - Al abrir o cerrar un slot en el editor la ventana saltaba (se rehacía entera y volvía arriba, o se corría al cerrarse otro slot). Ahora `render()` guarda el scroll de la ventana y deja el slot tocado en la misma altura de la pantalla (`S.edAncla`).
+- En las tarjetas A/B/C del editor, los botones quedan siempre abajo a la misma altura aunque el nombre del ejercicio sea de una línea.
 - Commit: el de este PR.
 
 ## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · artifact con la app de main
