@@ -607,7 +607,7 @@ const move = (arr, i, d) => { const j = i + d; if (j < 0 || j >= arr.length) ret
 const D4LIB = { cuad:'Prensa o extensión de cuádriceps', pant:'Pantorrillas de pie', pecho:'Press plano con mancuernas', lat:'Elevaciones laterales', post:'Face pull', tri:'Tríceps en polea', bi:'Curl en polea', espalda:'Remo en polea', isq:'Curl femoral' };
 
 // ---------- Estado ----------
-const S = { hsFold: true, fold: {}, orderOk: {}, conflictOk: {},
+const S = { hsFold: true, cuFold: true, fold: {}, orderOk: {}, conflictOk: {},
   tab:'inicio', tags:true, pre:{}, chosen:{}, units:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null,
   minutes:null, draft:null, msg:null, swap:null, restEnd:null, restLen:0, sheet:null, showWhy:false, bi:{},
   rut:0, edRut:0, home:true, lastDone:-1, sesionId:null, pantalla:'cargando'
@@ -991,11 +991,13 @@ function cuentaCard() {
     : e.sincronizando ? 'Sincronizando…'
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
+  // contraída salvo que haya algo que hacer (sesión vencida o error al guardar)
+  const cerrada = S.cuFold && !(u && e.debeEntrar) && !S.errorGuardar;
   return `<section class="card">
-    <div class="slot-head"><h2>Cuenta</h2><span class="small muted">${u ? esc(u.email || '') : 'sin cuenta'}</span></div>
-    <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
+    <div class="slot-head"><button class="fold-btn" data-a="cuFold" aria-expanded="${!cerrada}"><span class="fold-chev ${cerrada ? '' : 'open'}" aria-hidden="true">›</span><h2>Cuenta</h2></button><span class="small muted">${u ? esc(u.email || '') : 'sin cuenta'}</span></div>
+    ${cerrada ? '' : `<p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
     <div class="btn-row">${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button><button class="btn ghost" data-a="lgSalir">Salir</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
-    <p class="small muted">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>
+    <p class="small muted">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>`}
   </section>`;
 }
 const CUENTA_ACC = {
@@ -1005,6 +1007,7 @@ const CUENTA_ACC = {
   },
   hsTodas() { S.histTodas = true; render(); },
   hsFold() { S.hsFold = !S.hsFold; render(); },
+  cuFold() { S.cuFold = !S.cuFold; render(); },
   async hsDel(id) {
     const V = S.hsVer; if (!V) return;
     const ids = [id, ...V.series.filter(x => x.drop_de === id).map(x => x.id)];

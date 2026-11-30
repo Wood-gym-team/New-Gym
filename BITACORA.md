@@ -49,6 +49,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo no quería el café del color "cerca" (ámbar, `--warn` #9A6410): ahora es naranja (#D2690C) en el tema claro. Se ve en las barras de puntaje de Tus entrenamientos, en Por músculo y en los avisos.
 - "Sesiones anteriores" (en Inicio y Sesión) ahora se contrae y se abre tocando el título, con la flecha › como los slots. Queda recordado en el celular (`S.hsFold`, localStorage `gym-hs-fold`).
 - Italo pidió que "Sesiones anteriores" parta contraído: ahora siempre abre cerrado y ya no se recuerda en el celular.
+- "Cuenta" en Inicio también se contrae y parte cerrado (`S.cuFold`). Se abre sola si la sesión venció o hubo un error al guardar, para no esconder un aviso.
 - En "Tus entrenamientos", al lado de "pts" hay un botón i que abre una ventana que explica la cuadrícula y el puntaje semanal (`S.ptsInfo`).
 - Commit: el de este PR.
 
