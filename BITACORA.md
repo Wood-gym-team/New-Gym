@@ -29,12 +29,33 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
 - [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
 - [ ] **Puntaje de cumplimiento** (2026-11-26): Italo confirma pesos (ahora músculos 55, días 25, esfuerzo 20) y meta de 3 días.
-- [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina y se pueda reordenar.
+- [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
 - [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · artifact con la app de main
+- Italo pidió que el artifact "Slot · App de gimnasio" muestre la app actual (antes era el prototipo del 2026-11-26) para comentarla ahí y después pasar los cambios a `app/`.
+- Nuevo `scripts/artefacto/armar.py`: toma `app/index.html` y `app/catalogo.js`, mete las fotos achicadas dentro del HTML (el artifact bloquea imágenes de otros sitios), entra directo sin pantalla de cuenta y usa `scripts/artefacto/datos-demo.js` en vez de `app/datos/` (misma interfaz, en memoria, sin Supabase). Siembra 3 rutinas y 11 sesiones de ejemplo de las últimas 4 semanas. Sale en `salida-artefacto/` (ignorado).
+- `app/` no cambió. `AGENTS.md` (trampas) al día.
+- Pendiente: los comentarios de Italo en el artifact se aplican en `app/`, no en el HTML armado.
+- Primer comentario de Italo aplicado en `app/index.html`: se quita el texto "Te sugiere la que sigue en tu rotación…" de la pantalla de rutinas (quiere que la app sea intuitiva, sin instrucciones).
+- Segundo comentario: **Editar deja de ser pestaña** y pasa a ser una ventana (hoja) que se abre encima de Sesión, desde el botón Editar de cada rutina o desde la sesión en curso (botón nuevo junto a "‹ Rutinas"); se cierra con "Listo". Quedan 3 pestañas. Cambió `DECISIONES.md` (Interfaz › Pestañas). Código: `S.edSheet` reemplaza a `S.tab === 'rutina'`, `edSheet()` envuelve a `viewRutina()`, acción `edClose`.
+- Tercer comentario: Sesiones anteriores en Inicio muestra **3** (antes 8); "Ver todas" sigue mostrando el resto.
+- Cuarto comentario: la lista para elegir ejercicio (agregar slot, alternativa o ejercicio a hoy) muestra la foto de cada ejercicio en vez del "+".
+- Quinto comentario: en el editor cada slot se ve como en Sesión (fotos A/B/C). Al crear una rutina se abre al tiro la lista para elegir el primer ejercicio. Las alternativas que faltan para llegar a 3 se **sugieren** (mismo patrón y músculo principal, primero otro equipo) en tarjetas punteadas con ✓ para agregar y ✕ para descartar; lo descartado queda en `noSug` del slot. Código: `sugAlts`, `edTiles`, acciones `sugOk`/`sugNo`.
+- Sexto comentario: la ✕ de la sugerida no la cambia sola por otra. Ahora el botón dice **Otro** y abre la lista para que Italo elija; la sugerida se descarta solo si elige otro ejercicio (`S.sugRep`).
+- Séptimo comentario: la pantalla de rutinas deja la tarjeta grande "Te toca hoy"; ahora todas las rutinas van en una lista, en orden, y la que toca va con borde azul y la etiqueta "Te toca". Tocar la fila empieza la rutina.
+- Octavo comentario: cada rutina tiene un botón de play (▶) junto a Editar para empezarla; en la que toca va relleno en azul.
+- Noveno comentario: mantener apretada una rutina de la lista permite arrastrarla a otro lugar de la rotación (como los slots). Se guarda el orden y "Te toca" se recalcula. Código: `rp`, `rpSoltar`. Esto cierra el pendiente de reordenar rutinas en la rotación.
+- Décimo comentario: mientras arrastras una rutina, los números de día de todas se actualizan al tiro con una animación de paleta que cae, como los letreros de estación de tren (`rpNumeros`, clase `flap`; sin animación si el teléfono pide menos movimiento).
+- Undécimo comentario: el efecto tiene que verse de a poco. Ahora las otras rutinas se corren para dejar espacio mientras arrastras, y los números cambian paleta por paleta (de 3 a 1 pasa por el 2), con los números como fichas grises mientras dura el arrastre (`flapA`).
+- Duodécimo comentario: Italo pidió volver a como estaba en el noveno (sin letrero de paletas ni rutinas que se corren: "no se mueve, está mal"), pero que el cambio de orden al soltar se vea suave. Se sacó todo lo de `flapA`/`rpNumeros` y al soltar cada rutina se desliza a su lugar nuevo (`deslizar`, animación de 0,3 s) en vez de saltar.
+- Comentario 13: al mantener apretada una rutina se pintaba de azul (selección de texto / resaltado del toque). Se apaga en `.rut-item` (`user-select`, `-webkit-touch-callout`, `-webkit-tap-highlight-color`).
+- Comentario 14: el carrusel de semanas de Cumplimiento se desvanece en los bordes (máscara con degradado) en vez de cortarse de golpe.
+- Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
 
