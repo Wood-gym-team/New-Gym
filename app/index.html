@@ -375,7 +375,7 @@ details.det { margin-top: -4px; }
 
 /* pestañas */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
-.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 /* inicio: calendario de días entrenados */
 .cal-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
 .cal-dl { display: grid; grid-template-rows: 12px repeat(var(--nr), 18px) 30px; gap: 4px; font-size: 11px; color: var(--muted); line-height: 18px; white-space: nowrap; }
@@ -476,6 +476,9 @@ button.day { cursor: pointer; }
 .day { text-align: center; padding: 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 13px; color: var(--muted); }
 .day.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sheet.pick { max-height: 85vh; overflow-y: auto; }
+.sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
+.ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.ed-sheet-top .btn { padding: 8px 16px; }
 .btn:disabled { opacity: .4; cursor: default; }
 .tabs button { border: none; background: transparent; border-radius: 10px; padding: 8px 4px; font-weight: 600; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .tabs button svg { width: 22px; height: 22px; }
@@ -553,8 +556,8 @@ function reorderCheck(oldV, newV, j) {
   }
   return null;
 }
-const afterAltEdit = () => { if (S.tab === 'rutina') { resetSession(); return; } S.alt[S.ed] = 0; DAY[S.ed].alts.forEach(x => delete S.busy[x]); S.draft = makeDraft(S.si); S.swap = null; };
-const resetSession = force => { if (!force && S.tab === 'rutina' && S.edRut !== S.rut) return; if (!force && S.logs.length) return; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{} }); S.draft = makeDraft(0); };
+const afterAltEdit = () => { if (S.edSheet) { resetSession(); return; } S.alt[S.ed] = 0; DAY[S.ed].alts.forEach(x => delete S.busy[x]); S.draft = makeDraft(S.si); S.swap = null; };
+const resetSession = force => { if (!force && S.edSheet && S.edRut !== S.rut) return; if (!force && S.logs.length) return; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{} }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -872,12 +875,12 @@ async function alCambiarDatos(e) {
   if (!e.sincronizando && e.ultimaSync && e.ultimaSync !== syncVista) {
     const primera = syncVista === null; syncVista = e.ultimaSync;
     // llegó algo de la nube: se vuelve a leer (sin tocar una sesión en curso ni el editor abierto)
-    const libre = !S.logs.length && !S.startAt && S.tab !== 'rutina';
+    const libre = !S.logs.length && !S.startAt && !S.edSheet;
     if (libre || primera && !S.logs.length) { const id = RUT[S.rut] && RUT[S.rut].id; await cargarRutinas(); S.rut = Math.max(0, RUT.findIndex(r => r.id === id)); }
     await recargarRegistro();
   }
   const a = document.activeElement;
-  if (!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) { useDay(S.tab === 'rutina' ? S.edRut : S.rut); render(); }
+  if (!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) { useDay(S.edSheet ? S.edRut : S.rut); render(); }
 }
 async function arrancar(crearDatos) {
   try { DB = await crearDatos(CONFIG || {}); }
@@ -1019,15 +1022,16 @@ function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
-  useDay(S.tab === 'rutina' ? S.edRut : S.rut);
+  useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
-    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; if (v === 'rutina' && S.tab !== 'rutina') { S.edRut = S.rut; S.ed = null; } S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; S.edSheet = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
     case 'cumpMode': S.cumpMode = v; break;
     case 'cumpRange': S.cumpRange = +v; break;
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
+    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; break;
     case 'goSesion': S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0); break;
     case 'home': S.home = true; window.scrollTo(0, 0); break;
     case 'rutGo': {
@@ -1035,8 +1039,8 @@ function act(a, v) {
       if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
       S.home = false; window.scrollTo(0, 0); break;
     }
-    case 'rutEdit': S.edRut = +v; S.ed = null; S.pick = null; S.tab = 'rutina'; window.scrollTo(0, 0); break;
-    case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.tab = 'rutina'; S.focusName = true; window.scrollTo(0, 0); break;
+    case 'rutEdit': S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; break;
+    case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.focusName = true; break;
     case 'rutDel': {
       const k = S.edRut; if (!rutCanDel(k)) break;
       if (k === S.rut && S.logs.length) { S.edMsg = 'Esta rutina tiene una sesión en curso. Termínala antes de eliminarla.'; break; }
@@ -1327,7 +1331,7 @@ function viewInicio() {
 function viewHoy() {
   if (S.home) return viewInicio();
   return `
-    <div class="rut-back"><button data-a="home">‹ Rutinas</button><span class="small muted">Día ${S.rut + 1} de ${RUT.length}</span></div>
+    <div class="rut-back"><button data-a="home">‹ Rutinas</button><span class="small muted">Día ${S.rut + 1} de ${RUT.length}</span><button data-a="rutEdit" data-v="${S.rut}">Editar</button></div>
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j))).join('')}${(unitSlot = null, '')}
     <button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio a hoy</button>
@@ -1690,6 +1694,13 @@ const prioIcon = lvl => `<button class="pico ${lvl}" data-a="prioSheet" aria-lab
 const LET = 'ABCD', MAXALT = 4;
 const altRows = d => d.alts.map((a, k) => `<div class="alt"><span class="letter">${LET[k]}</span><span style="min-width:0"><span class="name">${EX[a].n}</span><br><span class="sub">${EX[a].eq} · ${EX[a].p.map(m=>MUS[m]).join(', ')}</span></span>
         <span class="ed-move"><button data-a="altMove" data-v="${k},-1" aria-label="Subir" ${k===0?'disabled':''}>↑</button><button data-a="altMove" data-v="${k},1" aria-label="Bajar" ${k===d.alts.length-1?'disabled':''}>↓</button><button data-a="altDel" data-v="${k}" aria-label="Quitar" ${d.alts.length===1?'disabled':''}>✕</button></span></div>`).join('');
+// Editar rutina: ventana que se abre encima de Sesión (Italo 2026-11-30), no una pestaña aparte.
+function edSheet() {
+  return `<div class="sheet-bg" data-a="edClose"><div class="sheet pick ed-sheet" data-a="noop">
+    <div class="ed-sheet-top"><h2>Editar rutina</h2><button class="btn primary" data-a="edClose">Listo</button></div>
+    ${viewRutina()}
+  </div></div>`;
+}
 function viewRutina() {
   const slots = DAY.map((d, i) => {
     const open = S.ed === i;
@@ -1741,7 +1752,7 @@ function render() {
   const home = S.tab === 'hoy' && S.home;
   useDay(S.rut);
   const fab = home || S.tab === 'inicio' ? bodyFab('semana') : bodyFab(), clk = S.tab === 'inicio' ? `${HIST.filter(h => h.f.getMonth() === HOY.getMonth() && h.f.getFullYear() === HOY.getFullYear()).length} entrenamientos en ${MESES_L[HOY.getMonth()]}` : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'} en rotación` : clockTxt();
-  useDay(S.tab === 'rutina' ? S.edRut : S.rut);
+  useDay(S.edSheet ? S.edRut : S.rut);
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     <header class="top">
       <div class="top-l"><span class="eyebrow">${fechaHoy()}${home || S.tab === 'inicio' ? '' : ` · Día ${S.rut + 1}`}</span><h1>${S.tab==='inicio'?'Inicio':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1><span class="clock" id="clock">${clk}</span></div>
@@ -1750,9 +1761,10 @@ function render() {
     ${views[S.tab]()}
   </main>
   <nav class="tabs"><div class="tabs-in">
-    ${[['inicio','Inicio'],['hoy','Sesión'],['rutina','Editar'],['guia','Esfuerzo']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}</button>`).join('')}
+    ${[['inicio','Inicio'],['hoy','Sesión'],['guia','Esfuerzo']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}</button>`).join('')}
   </div></nav>
-  ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.tab === 'rutina' ? S.edRut : S.rut); return h; })() : ''}
+  ${S.edSheet ? edSheet() : ''}
+  ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
   ${S.hsVer ? hsSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">

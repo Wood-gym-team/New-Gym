@@ -42,6 +42,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `app/` no cambió. `AGENTS.md` (trampas) al día.
 - Pendiente: los comentarios de Italo en el artifact se aplican en `app/`, no en el HTML armado.
 - Primer comentario de Italo aplicado en `app/index.html`: se quita el texto "Te sugiere la que sigue en tu rotación…" de la pantalla de rutinas (quiere que la app sea intuitiva, sin instrucciones).
+- Segundo comentario: **Editar deja de ser pestaña** y pasa a ser una ventana (hoja) que se abre encima de Sesión, desde el botón Editar de cada rutina o desde la sesión en curso (botón nuevo junto a "‹ Rutinas"); se cierra con "Listo". Quedan 3 pestañas. Cambió `DECISIONES.md` (Interfaz › Pestañas). Código: `S.edSheet` reemplaza a `S.tab === 'rutina'`, `edSheet()` envuelve a `viewRutina()`, acción `edClose`.
 - Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
