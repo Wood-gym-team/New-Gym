@@ -45,6 +45,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Segundo comentario: **Editar deja de ser pestaña** y pasa a ser una ventana (hoja) que se abre encima de Sesión, desde el botón Editar de cada rutina o desde la sesión en curso (botón nuevo junto a "‹ Rutinas"); se cierra con "Listo". Quedan 3 pestañas. Cambió `DECISIONES.md` (Interfaz › Pestañas). Código: `S.edSheet` reemplaza a `S.tab === 'rutina'`, `edSheet()` envuelve a `viewRutina()`, acción `edClose`.
 - Tercer comentario: Sesiones anteriores en Inicio muestra **3** (antes 8); "Ver todas" sigue mostrando el resto.
 - Cuarto comentario: la lista para elegir ejercicio (agregar slot, alternativa o ejercicio a hoy) muestra la foto de cada ejercicio en vez del "+".
+- Quinto comentario: en el editor cada slot se ve como en Sesión (fotos A/B/C). Al crear una rutina se abre al tiro la lista para elegir el primer ejercicio. Las alternativas que faltan para llegar a 3 se **sugieren** (mismo patrón y músculo principal, primero otro equipo) en tarjetas punteadas con ✓ para agregar y ✕ para descartar; lo descartado queda en `noSug` del slot. Código: `sugAlts`, `edTiles`, acciones `sugOk`/`sugNo`.
 - Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
