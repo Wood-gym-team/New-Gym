@@ -607,7 +607,7 @@ const move = (arr, i, d) => { const j = i + d; if (j < 0 || j >= arr.length) ret
 const D4LIB = { cuad:'Prensa o extensión de cuádriceps', pant:'Pantorrillas de pie', pecho:'Press plano con mancuernas', lat:'Elevaciones laterales', post:'Face pull', tri:'Tríceps en polea', bi:'Curl en polea', espalda:'Remo en polea', isq:'Curl femoral' };
 
 // ---------- Estado ----------
-const S = { hsFold: (() => { try { return !!localStorage.getItem('gym-hs-fold'); } catch (e) { return false; } })(), fold: {}, orderOk: {}, conflictOk: {},
+const S = { hsFold: true, fold: {}, orderOk: {}, conflictOk: {},
   tab:'inicio', tags:true, pre:{}, chosen:{}, units:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null,
   minutes:null, draft:null, msg:null, swap:null, restEnd:null, restLen:0, sheet:null, showWhy:false, bi:{},
   rut:0, edRut:0, home:true, lastDone:-1, sesionId:null, pantalla:'cargando'
@@ -1004,7 +1004,7 @@ const CUENTA_ACC = {
     S.hsVer = { id, nombre: h.nombre, f: h.f, series: await DB.series.deSesion(id) }; render();
   },
   hsTodas() { S.histTodas = true; render(); },
-  hsFold() { S.hsFold = !S.hsFold; try { localStorage.setItem('gym-hs-fold', S.hsFold ? '1' : ''); } catch (e) {} render(); },
+  hsFold() { S.hsFold = !S.hsFold; render(); },
   async hsDel(id) {
     const V = S.hsVer; if (!V) return;
     const ids = [id, ...V.series.filter(x => x.drop_de === id).map(x => x.id)];
