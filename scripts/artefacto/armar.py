@@ -25,11 +25,12 @@ def rep(old, new, count=1):
     global h
     assert h.count(old) == count, (old, h.count(old)); h = h.replace(old, new)
 rep('<link rel="manifest" href="manifest.webmanifest">\n', '')
-rep('<link rel="icon" href="iconos/icono-192.png">\n', '')
+rep('<link rel="icon" href="iconos/favicon.ico" sizes="any">\n', '')
+rep('<link rel="icon" href="iconos/icono-192.png" type="image/png">\n', '')
 rep('<link rel="apple-touch-icon" href="iconos/icono-180.png">\n', '')
 rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<script>window.GYM_CONFIG = null;</script>')
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
-rep('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Slot · App de gimnasio</title>\n', '<title>Slot · App de gimnasio</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n')
+rep('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Woodgym</title>\n', '<title>Woodgym</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n')
 rep('</head>\n<body>\n', '')
 rep('</body>\n</html>', '')
 # versión de revisión: entra directo, sin pantalla de cuenta

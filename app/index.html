@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Slot · App de gimnasio</title>
+<title>Woodgym</title>
 <meta name="theme-color" content="#EEF1F5">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="iconos/icono-192.png">
+<link rel="icon" href="iconos/favicon.ico" sizes="any">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
 <link rel="apple-touch-icon" href="iconos/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -939,7 +940,7 @@ function viewLogin() {
   const L = S.loginF || {};
   const crear = L.modo === 'crear';
   return `<main class="app">
-    <header class="top"><div class="top-l"><span class="eyebrow">App de gimnasio</span><h1>${crear ? 'Crear cuenta' : 'Entrar'}</h1></div></header>
+    <header class="top"><div class="top-l"><span class="eyebrow">Woodgym</span><h1>${crear ? 'Crear cuenta' : 'Entrar'}</h1></div></header>
     ${!CONFIG ? `<section class="card"><h2>Conectar con la nube</h2>
       <p class="small muted">Esta copia no trae los datos de Supabase. Pega la Project URL y la publishable key (la pública, empieza con sb_publishable_). Quedan solo en este celular.</p>
       <input class="txt" id="cfgUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">

@@ -9,7 +9,7 @@ const FOTOS = 'gym-fotos-1';
 const BASE = [
   './', 'index.html', 'catalogo.js', 'config.js', 'manifest.webmanifest',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js',
-  'iconos/icono-192.png', 'iconos/icono-512.png',
+  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico',
 ];
 
 self.addEventListener('install', (e) => {
