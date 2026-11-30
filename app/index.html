@@ -1890,28 +1890,34 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
 // ---------- Gesto atrás (Italo 2026-11-30) ----------
 // El atrás del celular navega dentro de la app: primero cierra la ventana abierta, después vuelve de la
 // rutina a la lista de rutinas, después va a Inicio, y recién desde Inicio sale de la app.
-// Para eso, mientras haya algo a qué volver, se deja una entrada extra en el historial que "atrapa" el atrás.
-// La sesión en curso no se toca: sigue corriendo y queda guardada en el celular.
-const ATRAS = { armado: false, ignorar: 0 };
-function enRaiz() { return !document.querySelector('#root .sheet-bg[data-a]') && S.tab === 'inicio'; }
+// Cada paso hacia adentro deja su propia entrada en el historial (y el celular le saca una foto a la pantalla
+// que queda atrás). Así, al deslizar para volver, la vista previa que muestra el celular es la pantalla a la que
+// de verdad se vuelve, sin parpadeo. La sesión en curso no se toca: sigue corriendo y queda guardada.
+const ATRAS = { idx: 0, ignorar: 0, listo: false };
+function nivelAtras() {
+  return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home ? 1 : 0) + document.querySelectorAll('#root .sheet-bg[data-a]').length;
+}
 function armarAtras() {
   if (S.pantalla) return;
-  const quiere = !enRaiz();
-  if (quiere && !ATRAS.armado) { try { history.pushState({ gymAtras: 1 }, ''); ATRAS.armado = true; } catch (e) {} }
-  else if (!quiere && ATRAS.armado) { ATRAS.armado = false; ATRAS.ignorar++; try { history.back(); } catch (e) { ATRAS.ignorar--; } }
+  try {
+    if (!ATRAS.listo) { ATRAS.listo = true; history.replaceState({ gymIdx: 0 }, ''); ATRAS.idx = 0; }
+    const n = nivelAtras();
+    while (ATRAS.idx < n) { ATRAS.idx++; history.pushState({ gymIdx: ATRAS.idx }, ''); }
+    // se volvió hacia afuera tocando la app (cerrar, Listo, otra pestaña): el historial retrocede igual, en silencio
+    if (ATRAS.idx > n) { const d = ATRAS.idx - n; ATRAS.idx = n; ATRAS.ignorar++; history.go(-d); }
+  } catch (e) {}
 }
 function atras() {
   const bg = [...document.querySelectorAll('#root .sheet-bg[data-a]')].pop();
   if (bg) { act(bg.dataset.a, bg.dataset.v); return; }
   if (S.tab === 'hoy' && !S.home) { S.home = true; window.scrollTo(0, 0); guardarTodo(); render(); return; }
   if (S.tab !== 'inicio') { act('tab', 'inicio'); return; }
-  render();
 }
-window.addEventListener('popstate', () => {
-  if (ATRAS.ignorar > 0) { ATRAS.ignorar--; return; }
-  if (!ATRAS.armado) return;
-  ATRAS.armado = false;
-  atras();
+window.addEventListener('popstate', ev => {
+  const meta = ev.state && ev.state.gymIdx != null ? ev.state.gymIdx : 0;
+  if (ATRAS.ignorar > 0) { ATRAS.ignorar--; ATRAS.idx = meta; return; }
+  ATRAS.idx = meta;
+  for (let k = 0; k < 6 && nivelAtras() > meta; k++) atras();
 });
 // al salir de la app (cambiar de app o cerrarla) se guarda al tiro la sesión en curso
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardarTodo(); });
