@@ -48,6 +48,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Quinto comentario: en el editor cada slot se ve como en Sesión (fotos A/B/C). Al crear una rutina se abre al tiro la lista para elegir el primer ejercicio. Las alternativas que faltan para llegar a 3 se **sugieren** (mismo patrón y músculo principal, primero otro equipo) en tarjetas punteadas con ✓ para agregar y ✕ para descartar; lo descartado queda en `noSug` del slot. Código: `sugAlts`, `edTiles`, acciones `sugOk`/`sugNo`.
 - Sexto comentario: la ✕ de la sugerida no la cambia sola por otra. Ahora el botón dice **Otro** y abre la lista para que Italo elija; la sugerida se descarta solo si elige otro ejercicio (`S.sugRep`).
 - Séptimo comentario: la pantalla de rutinas deja la tarjeta grande "Te toca hoy"; ahora todas las rutinas van en una lista, en orden, y la que toca va con borde azul y la etiqueta "Te toca". Tocar la fila empieza la rutina.
+- Octavo comentario: cada rutina tiene un botón de play (▶) junto a Editar para empezarla; en la que toca va relleno en azul.
 - Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
