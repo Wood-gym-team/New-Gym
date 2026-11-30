@@ -917,7 +917,7 @@ function viewLogin() {
   </main>`;
 }
 function sesionesCard() {
-  const lista = [...HIST].reverse().filter(h => h.id !== S.sesionId).slice(0, S.histTodas ? 200 : 8);
+  const lista = [...HIST].reverse().filter(h => h.id !== S.sesionId).slice(0, S.histTodas ? 200 : 3);
   const total = HIST.filter(h => h.id !== S.sesionId).length;
   return `<section class="card">
     <div class="slot-head"><h2>Sesiones anteriores</h2><span class="small muted">${total ? `${total} en 12 semanas` : ''}</span></div>
