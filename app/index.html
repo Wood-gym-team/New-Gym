@@ -1330,8 +1330,6 @@ function viewInicioApp() {
   const avg = f => ws.reduce((a, x) => a + f(x), 0) / ws.length;
   const W = { pts: Math.round(avg(x => x.pts)), dias: avg(x => x.dias), series: avg(x => x.series), mus: avg(x => x.mus), esf: avg(x => x.esf), n: ws.reduce((a, x) => a + x.n, 0), hechas: ws.reduce((a, x) => a + x.hechas, 0), plan: ws.reduce((a, x) => a + x.plan, 0), cur: ws[ws.length - 1].cur, f0: ws[0].f0, f6: ws[ws.length - 1].f6 };
   const musR = musSemana(ws[0].f0).map((x, i) => { const all = ws.map(w => musSemana(w.f0)[i]); const a = all.reduce((s2, y) => s2 + y.a, 0); return { m: x.m, a, b: x.b * ws.length, p: Math.min(100, Math.round(a / (x.b * ws.length) * 100)) }; });
-  const llenas = sems.filter(x => !x.cur).slice(-4);
-  const prom = Math.round(llenas.reduce((a, x) => a + x.pts, 0) / Math.max(1, llenas.length));
   const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)' }[nivel(W.pts)];
   const part = (lab, v, txt) => `<div class="cump-p"><span>${lab}</span><div class="bar"><div class="fill" style="width:${Math.round(v * 100)}%"></div></div><span class="v">${txt}</span></div>`;
   const sel = S.calDay ? porDia[S.calDay] || { f: (() => { const [y, m, d] = S.calDay.split('-').map(Number); return new Date(y, m - 1, d); })() } : null;
@@ -1342,7 +1340,6 @@ function viewInicioApp() {
     <section class="card">
       <div class="cump-top"><h2>Cumplimiento <button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button></h2><div class="seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div></div>
       <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
-      <p class="small muted">${R === 1 ? (W.cur ? 'Esta semana, en curso' : `Semana del ${fechaTxt(W.f0)}`) : `${ws.length} semanas: ${W.f0.getDate()}/${W.f0.getMonth() + 1} al ${W.f6.getDate()}/${W.f6.getMonth() + 1}`}</p>
       <div class="seg"><button class="${S.cumpMode === 'mus' ? '' : 'on'}" data-a="cumpMode" data-v="gen">General</button><button class="${S.cumpMode === 'mus' ? 'on' : ''}" data-a="cumpMode" data-v="mus">Por músculo</button></div>
       ${S.cumpMode === 'mus' ? `<div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
       <div class="bars" style="gap:8px">${(() => { const n = ws.length, maxV = Math.max(...Object.values(META).map(x => x[1])) * n * 1.15, peor = [...musR].sort((x, y) => x.p - y.p)[0].m;
@@ -1357,8 +1354,7 @@ function viewInicioApp() {
           ${part('Días', W.dias, `${W.n}/${CUMP.dias * ws.length}`)}
           ${part('Esfuerzo', W.esf, `${Math.round(W.esf * 100)}%`)}
         </div>
-      </div>
-      ${R === 1 ? `<p class="small muted">Promedio de las últimas 4 semanas completas: <b style="color:var(--ink)">${prom}</b>.</p>` : ''}`}
+      </div>`}
     </section>
     <section class="card">
       <div class="slot-head"><h2>Tus entrenamientos</h2><span class="small muted">últimas ${SEM} semanas</span></div>
