@@ -51,6 +51,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió que "Sesiones anteriores" parta contraído: ahora siempre abre cerrado y ya no se recuerda en el celular.
 - "Cuenta" en Inicio también se contrae y parte cerrado (`S.cuFold`). Se abre sola si la sesión venció o hubo un error al guardar, para no esconder un aviso.
 - Después Italo pidió que Cuenta sea una hoja aparte: ya no es tarjeta en Inicio. Arriba a la derecha del Inicio hay un botón de perfil que abre la ventana "Cuenta" (correo, estado de la nube, sincronizar, salir, versión). Si la sesión venció o hubo error al guardar, el botón muestra un punto rojo (`cuentaSheet`, `S.cuenta`).
+- A Italo no le gustó el botón en el encabezado: Cuenta pasó a ser una **cuarta pestaña** al lado de Esfuerzo (`viewCuenta`). Si la sesión venció o hubo error al guardar, la pestaña muestra un punto rojo. Se actualizó la línea de Pestañas en `DECISIONES.md`.
 - En "Tus entrenamientos", al lado de "pts" hay un botón i que abre una ventana que explica la cuadrícula y el puntaje semanal (`S.ptsInfo`).
 - Commit: el de este PR.
 

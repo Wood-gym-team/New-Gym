@@ -61,9 +61,8 @@ p { margin: 0; }
 .top { position: sticky; top: 0; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -12px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; padding: 10px max(16px, env(safe-area-inset-left, 0px)) 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .cur-card { scroll-margin-top: 96px; }
 .top-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.perfil-btn { margin-left: auto; align-self: flex-start; position: relative; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); display: grid; place-items: center; padding: 0; }
-.perfil-btn svg { width: 19px; height: 19px; }
-.perfil-btn.aviso::after { content: ''; position: absolute; top: 1px; right: 1px; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); border: 2px solid var(--surface); }
+.tabs button { position: relative; }
+.tab-aviso { position: absolute; top: 6px; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
 .top { --hp: 0; }
 .top .eyebrow { display: block; overflow: hidden; max-height: calc(16px * (1 - var(--hp))); opacity: calc(1 - var(--hp) * 1.4); }
 .top h1 { font-size: calc(22px - 5px * var(--hp)); }
@@ -397,7 +396,7 @@ details.det { margin-top: -4px; }
 
 /* pestañas */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
-.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 /* inicio: calendario de días entrenados */
 .cal-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
 .cal-dl { display: grid; grid-template-rows: 12px repeat(var(--nr), 18px) 30px; gap: 4px; font-size: 11px; color: var(--muted); line-height: 18px; white-space: nowrap; }
@@ -986,9 +985,9 @@ function hsSheet() {
     <button class="btn primary block" data-a="hsCerrar">Listo</button>
   </div></div>`;
 }
-// La cuenta es una ventana que se abre con el botón de perfil del Inicio (Italo 2026-11-30)
+// La cuenta es su propia pestaña, al lado de Esfuerzo (Italo 2026-11-30)
 function cuentaAviso() { const e = DB ? DB.estado() : {}; return !!((e.usuario && e.debeEntrar) || S.errorGuardar); }
-function cuentaSheet() {
+function viewCuenta() {
   const e = DB ? DB.estado() : {}, u = e.usuario;
   const est = !e.nube ? 'Sin nube: todo queda solo en este celular.'
     : !u ? 'Sin cuenta: lo que anotes queda en este celular. Al entrar, se pasa a tu cuenta.'
@@ -996,12 +995,12 @@ function cuentaSheet() {
     : e.sincronizando ? 'Sincronizando…'
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
-  return `<div class="sheet-bg" data-a="cuenta"><div class="sheet" data-a="noop"><span class="eyebrow">Perfil</span><h2>Cuenta</h2>
-    <p class="small"><b>${u ? esc(u.email || '') : 'Sin cuenta'}</b></p>
+  return `<section class="card">
+    <div class="slot-head"><h2>${u ? esc(u.email || '') : 'Sin cuenta'}</h2></div>
     <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
     <div class="btn-row">${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button><button class="btn ghost" data-a="lgSalir">Salir</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
-    <p class="small muted">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>
-    <button class="btn primary block" data-a="cuenta">Listo</button></div></div>`;
+  </section>
+  <p class="small muted" style="text-align:center">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>`;
 }
 const CUENTA_ACC = {
   async hsAbrir(id) {
@@ -1010,7 +1009,6 @@ const CUENTA_ACC = {
   },
   hsTodas() { S.histTodas = true; render(); },
   hsFold() { S.hsFold = !S.hsFold; render(); },
-  cuenta() { S.cuenta = !S.cuenta; render(); },
   async hsDel(id) {
     const V = S.hsVer; if (!V) return;
     const ids = [id, ...V.series.filter(x => x.drop_de === id).map(x => x.id)];
@@ -1818,7 +1816,7 @@ function viewRutina() {
 }
 
 const ICONS = {
-  perfil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+  cuenta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
   inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>',
   rutina:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
   hoy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>',
@@ -1829,30 +1827,29 @@ const ICONS = {
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
-  const views = { inicio: () => viewInicioApp() + sesionesCard(), hoy: viewHoy, semana: viewSemana, guia: viewGuia, rutina: viewRutina };
+  const views = { inicio: () => viewInicioApp() + sesionesCard(), hoy: viewHoy, semana: viewSemana, guia: viewGuia, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
   const home = S.tab === 'hoy' && S.home;
   useDay(S.rut);
-  const fab = home || S.tab === 'inicio' ? bodyFab('semana') : bodyFab(), clk = S.tab === 'inicio' ? `${HIST.filter(h => h.f.getMonth() === HOY.getMonth() && h.f.getFullYear() === HOY.getFullYear()).length} entrenamientos en ${MESES_L[HOY.getMonth()]}` : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'} en rotación` : clockTxt();
+  const fab = home || S.tab === 'inicio' ? bodyFab('semana') : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'inicio' ? `${HIST.filter(h => h.f.getMonth() === HOY.getMonth() && h.f.getFullYear() === HOY.getFullYear()).length} entrenamientos en ${MESES_L[HOY.getMonth()]}` : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'} en rotación` : clockTxt();
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     <header class="top">
-      <div class="top-l"><span class="eyebrow">${fechaHoy()}${home || S.tab === 'inicio' ? '' : ` · Día ${S.rut + 1}`}</span><h1>${S.tab==='inicio'?'Inicio':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1><span class="clock" id="clock">${clk}</span></div>
-      ${S.tab === 'inicio' ? `<button class="perfil-btn ${cuentaAviso() ? 'aviso' : ''}" data-a="cuenta" aria-label="Cuenta">${ICONS.perfil}</button>` : ''}${fab}
+      <div class="top-l"><span class="eyebrow">${fechaHoy()}${home || S.tab === 'inicio' || S.tab === 'cuenta' ? '' : ` · Día ${S.rut + 1}`}</span><h1>${S.tab==='inicio'?'Inicio':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1><span class="clock" id="clock">${clk}</span></div>
+      ${S.tab === 'cuenta' ? '' : fab}
     </header>
     ${views[S.tab]()}
   </main>
   <nav class="tabs"><div class="tabs-in">
-    ${[['inicio','Inicio'],['hoy','Sesión'],['guia','Esfuerzo']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}</button>`).join('')}
+    ${[['inicio','Inicio'],['hoy','Sesión'],['guia','Esfuerzo'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
   </div></nav>
   ${S.edSheet ? edSheet() : ''}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
   ${S.hsVer ? hsSheet() : ''}
-  ${S.cuenta ? cuentaSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">${DAY[S.si].name}</span><h2>Prioridad ${DAY[S.si].prio}</h2>
     <div class="plegend">${['alta','media','baja'].map(k => `<div class="${k === DAY[S.si].prio ? 'cur' : ''}"><span class="pico ${k}">${prioSvg(k)}</span><span><b>${k[0].toUpperCase() + k.slice(1)}.</b> ${PRIO_TXT[k]}</span></div>`).join('')}</div>
