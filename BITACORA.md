@@ -47,6 +47,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - En Inicio, la tarjeta Cumplimiento ya no muestra los textos "Esta semana, en curso" (o el rango de semanas) ni "Promedio de las últimas 4 semanas completas". Lo explica la ventana "Cómo leerlo" (botón i).
 - En "Tus entrenamientos" se quitó el texto "Una columna por semana; cada fila es un día de tu plan…" de la leyenda.
 - Italo no quería el café del color "cerca" (ámbar, `--warn` #9A6410): ahora es naranja (#D2690C) en el tema claro. Se ve en las barras de puntaje de Tus entrenamientos, en Por músculo y en los avisos.
+- "Sesiones anteriores" (en Inicio y Sesión) ahora se contrae y se abre tocando el título, con la flecha › como los slots. Queda recordado en el celular (`S.hsFold`, localStorage `gym-hs-fold`).
 - Commit: el de este PR.
 
 ## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · artifact con la app de main

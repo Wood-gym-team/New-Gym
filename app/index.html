@@ -606,7 +606,7 @@ const move = (arr, i, d) => { const j = i + d; if (j < 0 || j >= arr.length) ret
 const D4LIB = { cuad:'Prensa o extensión de cuádriceps', pant:'Pantorrillas de pie', pecho:'Press plano con mancuernas', lat:'Elevaciones laterales', post:'Face pull', tri:'Tríceps en polea', bi:'Curl en polea', espalda:'Remo en polea', isq:'Curl femoral' };
 
 // ---------- Estado ----------
-const S = { fold: {}, orderOk: {}, conflictOk: {},
+const S = { hsFold: (() => { try { return !!localStorage.getItem('gym-hs-fold'); } catch (e) { return false; } })(), fold: {}, orderOk: {}, conflictOk: {},
   tab:'inicio', tags:true, pre:{}, chosen:{}, units:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null,
   minutes:null, draft:null, msg:null, swap:null, restEnd:null, restLen:0, sheet:null, showWhy:false, bi:{},
   rut:0, edRut:0, home:true, lastDone:-1, sesionId:null, pantalla:'cargando'
@@ -959,8 +959,8 @@ function sesionesCard() {
   const lista = [...HIST].reverse().filter(h => h.id !== S.sesionId).slice(0, S.histTodas ? 200 : 3);
   const total = HIST.filter(h => h.id !== S.sesionId).length;
   return `<section class="card">
-    <div class="slot-head"><h2>Sesiones anteriores</h2><span class="small muted">${total ? `${total} en 12 semanas` : ''}</span></div>
-    ${lista.length ? `<div class="hs-list">${lista.map(h => `<button class="hs-row" data-a="hsAbrir" data-v="${h.id}"><span><b>${fechaTxt(h.f)}</b> · ${esc(h.nombre)}</span><span class="small muted">${h.n} serie${h.n === 1 ? '' : 's'} ›</span></button>`).join('')}</div>
+    <div class="slot-head"><button class="fold-btn" data-a="hsFold" aria-expanded="${!S.hsFold}"><span class="fold-chev ${S.hsFold ? '' : 'open'}" aria-hidden="true">›</span><h2>Sesiones anteriores</h2></button><span class="small muted">${total ? `${total} en 12 semanas` : ''}</span></div>
+    ${S.hsFold ? '' : lista.length ? `<div class="hs-list">${lista.map(h => `<button class="hs-row" data-a="hsAbrir" data-v="${h.id}"><span><b>${fechaTxt(h.f)}</b> · ${esc(h.nombre)}</span><span class="small muted">${h.n} serie${h.n === 1 ? '' : 's'} ›</span></button>`).join('')}</div>
     ${total > lista.length ? `<button class="btn ghost block" data-a="hsTodas">Ver todas</button>` : ''}`
     : '<p class="small muted">Todavía no hay sesiones. Las que termines aparecen acá y las puedes revisar, corregir o borrar.</p>'}
   </section>`;
@@ -1003,6 +1003,7 @@ const CUENTA_ACC = {
     S.hsVer = { id, nombre: h.nombre, f: h.f, series: await DB.series.deSesion(id) }; render();
   },
   hsTodas() { S.histTodas = true; render(); },
+  hsFold() { S.hsFold = !S.hsFold; try { localStorage.setItem('gym-hs-fold', S.hsFold ? '1' : ''); } catch (e) {} render(); },
   async hsDel(id) {
     const V = S.hsVer; if (!V) return;
     const ids = [id, ...V.series.filter(x => x.drop_de === id).map(x => x.id)];
