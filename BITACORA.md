@@ -36,6 +36,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · parpadeo al deslizar atrás
+- Italo vio un parpadeo con el gesto atrás: el celular mostraba como vista previa la misma pantalla y recién después cambiaba a la anterior. Pasaba porque había una sola entrada extra en el historial y se volvía a poner después de cada atrás, así que la "foto" que guarda el celular era la de la pantalla actual.
+- Ahora cada paso hacia adentro (otra pestaña, entrar a una rutina, abrir una ventana) deja su propia entrada (`nivelAtras`, `ATRAS.idx`), y la foto que muestra el celular al deslizar es la pantalla a la que de verdad se vuelve. Si se vuelve hacia afuera tocando la app (Listo, cerrar, otra pestaña), el historial retrocede en silencio. Desde Inicio, atrás sale de la app.
+- Commit: el de este PR.
+
 ## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · borrar en el editor
 - Italo comentó en el artifact: "No me deja eliminar ejercicios". Borrar solo estaba dentro de los detalles del slot y el último slot no se podía borrar.
 - Ahora cada slot del editor tiene un tachito al lado de ↑↓ (primer toque pregunta "¿Borrar?", el segundo borra) y cada opción A/B/C tiene "Quitar" cuando hay más de una. También se puede borrar el último slot. Acciones `edDel` (con `S.edDelConf`) y `altQuitar`.
