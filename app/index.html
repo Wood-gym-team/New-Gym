@@ -457,6 +457,10 @@ details.det { margin-top: -4px; }
 .ed-move { display: inline-flex; gap: 4px; }
 .ed-move button { width: 34px; height: 34px; border: none; border-radius: 8px; background: var(--surface-2); font-weight: 700; }
 .ed-move button:disabled { opacity: .3; cursor: default; }
+.ed-move .ed-del { color: var(--bad); width: auto; min-width: 34px; padding: 0 8px; font-size: 12px; }
+.ed-move .ed-del svg { width: 16px; height: 16px; display: block; margin: 0 auto; }
+.ed-move .ed-del.conf { background: var(--bad); color: #fff; }
+.opt-x { border: 0; background: none; color: var(--bad); font-size: 11px; font-weight: 600; padding: 2px 0 0; text-align: left; }
 .ed.open { border-color: var(--accent); }
 .ed-field { display: flex; flex-direction: column; gap: 6px; }
 .ed3 { grid-template-columns: repeat(3, 1fr); }
@@ -1046,6 +1050,7 @@ const confirmarSalida = () => confirm('Tienes una sesión en curso. Si sales, se
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
+  if (a !== 'edDel') S.edDelConf = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
@@ -1149,7 +1154,12 @@ function act(a, v) {
     // --- editor de rutina ---
     case 'edOpen': S.edMsg = null; S.ed = S.ed === +v ? null : +v; S.pick = null; break;
     case 'edMove': { if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; break; } const [i, d] = v.split(',').map(Number); move(DAY, i, d); if (S.ed === i) S.ed = i + d >= 0 && i + d < DAY.length ? i + d : i; resetSession(); break; }
-    case 'edDel': { if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; break; } if (DAY.length > 1) { DAY.splice(+v, 1); S.ed = null; resetSession(); } break; }
+    case 'edDel': {
+      if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; break; }
+      if (S.edDelConf !== +v) { S.edDelConf = +v; break; }
+      DAY.splice(+v, 1); S.ed = null; S.edDelConf = null; resetSession(); break;
+    }
+    case 'altQuitar': { const [i, k] = v.split(',').map(Number), d = DAY[i]; if (d && d.alts.length > 1) { const [x] = d.alts.splice(k, 1); d.noSug = [...(d.noSug || []), x]; resetSession(); } break; }
     case 'edSets': { const d = DAY[S.ed]; d.sets = Math.min(8, Math.max(1, d.sets + (+v))); resetSession(); break; }
     case 'edLo': { const d = DAY[S.ed]; d.reps[0] = Math.max(1, Math.min(d.reps[1], d.reps[0] + (+v))); break; }
     case 'edHi': { const d = DAY[S.ed]; d.reps[1] = Math.max(d.reps[0], Math.min(30, d.reps[1] + (+v))); break; }
@@ -1742,7 +1752,7 @@ function sugAlts(d) {
 // Las opciones del slot como se ven en Sesión (fotos A/B/C), más las sugeridas por confirmar.
 function edTiles(d, i) {
   const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt="">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
-  const mine = d.alts.map((id, k) => `<div class="opt">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span></div>`);
+  const mine = d.alts.map((id, k) => `<div class="opt">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span>${d.alts.length > 1 ? `<button class="opt-x" data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">Quitar</button>` : ''}</div>`);
   const sug = sugAlts(d).map(id => `<div class="opt sug">${pic(id, '')}<span class="opt-s">${EX[id].n}</span>
       <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Elegir otro en vez de ${EX[id].n}">Otro</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
   const all = mine.concat(sug);
@@ -1753,7 +1763,7 @@ function viewRutina() {
     const open = S.ed === i;
     const head = `<div class="ed-head">
         <button class="ed-title" data-a="edOpen" data-v="${i}"><span class="num ed-n">${i+1}</span><span style="min-width:0"><b>${d.name}</b><br><span class="small muted">${d.sets} series × ${d.reps[0]}-${d.reps[1]} reps</span></span></button>
-        <span class="ed-move"><button data-a="edMove" data-v="${i},-1" aria-label="Subir" ${i===0?'disabled':''}>↑</button><button data-a="edMove" data-v="${i},1" aria-label="Bajar" ${i===DAY.length-1?'disabled':''}>↓</button></span>
+        <span class="ed-move"><button data-a="edMove" data-v="${i},-1" aria-label="Subir" ${i===0?'disabled':''}>↑</button><button data-a="edMove" data-v="${i},1" aria-label="Bajar" ${i===DAY.length-1?'disabled':''}>↓</button><button class="ed-del ${S.edDelConf === i ? 'conf' : ''}" data-a="edDel" data-v="${i}" aria-label="Eliminar ${d.name}">${S.edDelConf === i ? '¿Borrar?' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'}</button></span>
       </div>`;
     const tiles = edTiles(d, i);
     if (!open) return `<section class="card ed">${head}${tiles}</section>`;
@@ -1769,7 +1779,7 @@ function viewRutina() {
       <div class="ed-field"><span class="small muted">Alternativas, en orden de preferencia</span><div class="alts">${alts}</div>
       ${d.alts.length < MAXALT ? `<button class="btn ghost block" data-a="pickOpen" data-v="alt">+ Agregar alternativa ${LET[d.alts.length]}</button>` : ''}</div>
       ${tag('armar tu rutina a tu manera, con plan B y C listos antes de llegar al gimnasio')}
-      <button class="btn danger block" data-a="edDel" data-v="${i}" ${DAY.length===1?'disabled':''}>Eliminar slot</button>
+      <button class="btn danger block" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Toca de nuevo para eliminar el slot' : 'Eliminar slot'}</button>
     </section>`;
   }).join('');
   return `
