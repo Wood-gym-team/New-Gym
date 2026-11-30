@@ -230,6 +230,10 @@ p { margin: 0; }
 .opt-cap { margin: -6px 0 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .opt-cap b { color: var(--accent); }
 .alt.busy .name { text-decoration: line-through; }
+/* elegir ejercicio: con foto (Italo 2026-11-30) */
+.alt.pk { grid-template-columns: 72px minmax(0,1fr) auto; }
+.alt.pk .letter { width: 72px; height: 48px; }
+.pk-pic { width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: #fff; display: block; }
 .alt .name { font-weight: 600; font-size: 14.5px; }
 .alt .sub { font-size: 12px; color: var(--muted); }
 .state { font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
@@ -1547,7 +1551,7 @@ function pickerHtml() {
   const q = (S.q || '').toLowerCase();
   let list = Object.entries(EX).filter(([id, e]) => !used.includes(id) && (!q || e.n.toLowerCase().includes(q) || e.eq.toLowerCase().includes(q) || e.p.some(m => MUS[m].toLowerCase().includes(q))));
   if (ref) list.sort((a, b) => (b[1].p[0] === ref.p[0]) - (a[1].p[0] === ref.p[0]));
-  return list.slice(0, 12).map(([id, e]) => `<button class="alt" data-a="pickEx" data-v="${id}"><span class="letter">+</span><span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`).join('') || '<p class="small muted">No hay coincidencias.</p>';
+  return list.slice(0, 12).map(([id, e]) => `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`).join('') || '<p class="small muted">No hay coincidencias.</p>';
 }
 
 // Muñeco de músculos: se pinta según lo que llevas hoy (o en la semana)
