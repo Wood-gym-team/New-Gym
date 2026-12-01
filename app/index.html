@@ -32,6 +32,7 @@
   --tag: #6B4FC4;
   --tag-soft: #ECE6FA;
   --mus: #C0392B; --mus-0: #F2D3CF; --mus-off: #DCE1E8; --mus-dim: #BFC7D2; --heat-0: #F3A188; --heat-1: #B3241A;
+  --fig-wood: #E99A30; --fig-veta: #B87320; --fig-line: #3B2A1A;
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -378,20 +379,23 @@ details.det { margin-top: -4px; }
 .bodyfab.pulse { animation: bfpulse .7s ease-out; }
 @keyframes bfpulse { 0% { transform: scale(1); } 35% { transform: scale(1.08); } 100% { transform: scale(1); } }
 /* muñeco: piel durazno con contorno café (modelo de Italo); el calor va de --heat-0 a --heat-1 */
-.bodyfig { --fig-skin: #F6CBA8; --fig-line: #B5714A; }
-.bodyfig .sk { fill: var(--fig-skin); stroke: var(--fig-line); stroke-width: .75; stroke-linejoin: round; }
-.bodyfig .m { transition: fill .5s ease; stroke: var(--fig-line); stroke-width: .55; stroke-linejoin: round; }
-.bodyfig .ln { fill: none; stroke: var(--fig-line); stroke-width: .55; stroke-linecap: round; }
-.bf-fig .bodyfig .sk, .bf-fig .bodyfig .m, .bf-fig .bodyfig .ln { stroke-width: 1; }
-.bodyfig .m.on { stroke: #D2604E; stroke-width: .8; }
-.bf-fig .bodyfig .m.on { stroke-width: 1.5; }
+/* muñeco de madera (dibujo de Italo 2026-12-01): lo que no toca queda en madera; lo que toca, borde rojo y se llena de rojo */
+.bodyfig path { vector-effect: non-scaling-stroke; }
+.bodyfig .veta { fill: none; stroke: var(--fig-veta); stroke-width: .7; opacity: .32; }
+.bodyfig .m { fill: transparent; stroke: var(--fig-line); stroke-width: 1; stroke-linejoin: round; transition: fill .5s ease; }
+.bodyfig .m.on { stroke: var(--heat-1); stroke-width: 2; }
+.bodyfig .ln { fill: none; stroke: var(--fig-line); stroke-width: 1; stroke-linecap: round; }
+.bodyfig .sil-ln { fill: none; stroke: var(--fig-line); stroke-width: 1.3; stroke-linejoin: round; }
+.bf-fig .bodyfig .m, .bf-fig .bodyfig .ln { stroke-width: .5; }
+.bf-fig .bodyfig .sil-ln { stroke-width: .8; }
+.bf-fig .bodyfig .m.on { stroke-width: 1.1; }
 .body-big svg { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
 .mus-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 12.5px; }
 .mus-list > div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); padding: 3px 0; }
 .mus-list .muted { font-variant-numeric: tabular-nums; }
 .mus-scale { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); justify-content: center; }
-.mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #F6CBA8, var(--heat-1)); border: 1px solid #D2604E; }
-.mus-scale b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #F6CBA8; border: 1px solid #B5714A; margin-left: 8px; }
+.mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--fig-wood), var(--heat-1)); border: 1px solid var(--heat-1); }
+.mus-scale b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--fig-wood); border: 1px solid var(--fig-line); margin-left: 8px; }
 .sheet-bg { position: fixed; inset: 0; background: rgba(5, 8, 12, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 30; }
 .sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 12px; }
 
@@ -1626,98 +1630,76 @@ function bodyLevels(mode) {
   Object.keys(plan).forEach(m => lv[m] = { v: Math.min(1, (done[m] || 0) / plan[m]), a: done[m] || 0, b: plan[m] });
   return lv;
 }
-// Muñeco de músculos (frente y espalda). Se define la mitad derecha (x ≥ 50) y se espeja.
-// Cada región tiene un músculo; REGION_GRUPO dice qué grupo de la app la pinta.
-const closedPath = pts => {
-  const n = pts.length, P = i => pts[(i + n) % n];
-  let d = `M${P(0)[0]},${P(0)[1]}`;
-  for (let i = 0; i < n; i++) {
-    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += `C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0]},${p2[1]}`;
-  }
-  return d + 'Z';
-};
-const openPath = pts => closedPath(pts).replace(/C[^C]*$/, '').replace(/Z$/, '');
-const mirror = pts => pts.map(([x, y]) => [+(100 - x).toFixed(1), y]);
-// silueta completa a partir de la mitad (de la coronilla a la entrepierna)
-const SIL_HALF = [[50,26],[54.6,26],[56.4,30.6],[61,32.6],[68,34.4],[75,35.8],[81.5,39],[85.6,44.5],[87.4,52],[87.6,62],[88.2,72],[89.4,82],[91.2,88],[93.8,96],[96,103.5],[97.6,107],[99.4,112],[99,118.5],[96.6,122.4],[93.6,121],[92.4,116.5],[90.6,113],[89,108],[87.8,104],[84.4,95],[81.2,87],[79.2,79],[76.6,68],[73.4,59],[70.4,57],[69.4,67],[67.6,78],[66.8,88],[69.6,98],[74.6,106],[76.6,118],[76.2,132],[73.8,145],[73.6,152],[75.2,163],[74,177],[70.6,189],[69.6,196],[72.6,202],[75.2,208.5],[71,211.2],[63.6,211.4],[61,207],[61.6,198],[61,190],[59,178],[57.8,165],[59.4,155],[58,147],[55.4,132],[53.2,118],[51.2,111.4],[50,111]];
-const SIL = closedPath([...SIL_HALF, ...mirror(SIL_HALF.slice(1, -1)).reverse()]);
-const HEAD_HALF = [[50.0,0.5],[55.0,1.6],[58.3,6.4],[58.9,12.6],[58.1,19.4],[56.4,24.6],[53.4,28.2],[50.0,29.6]];
-const HEAD = closedPath([...HEAD_HALF, ...mirror(HEAD_HALF.slice(1, -1)).reverse()]);
-const EAR = [[58.3,9.6],[60.0,9.2],[60.5,12.6],[59.6,17],[58.1,17.6]];
-
-// [región, puntos]
-const FRONT = [
-  ['cuello', [[56.2,23.5],[57.4,29.5],[53,35.4],[51.2,35.6],[54,29.5]]],
-  ['trap',   [[57.8,29.8],[61.4,32.8],[67.6,34.6],[61,35.2],[58.2,33.4]]],
-  ['pecho',  [[50.6,37.2],[55.5,35.8],[62.5,36],[68.4,38.6],[72.2,44],[71.6,50.4],[67.8,55.8],[61,58.8],[54.5,58.4],[50.6,56.8]]],
-  ['delt_front', [[64.4,35.4],[70.5,34.8],[76.4,37.4],[79.4,43],[78.6,50.4],[75.6,57.2],[73.2,51],[71.4,43.6],[68.2,38.6]]],
-  ['delt_lat',   [[77.4,37.2],[82,39.6],[85.4,45],[86.9,52],[85.6,58.4],[81.4,61],[78,58.6],[80,50.6],[80.2,43.4]]],
-  ['bi',     [[76.6,60.6],[80.4,60.6],[84,64.6],[85.8,72],[85,79.6],[82.4,85],[79.4,82],[77.2,74],[75.8,66.4]]],
-  ['tri',    [[85.8,59.8],[87.2,64.6],[87.8,73.4],[87.2,81.6],[86,79.6],[86.4,71.6],[85.4,64]]],
-  ['ante',   [[80.4,85.6],[84,83.6],[88.6,85.6],[92.4,92.4],[95.4,100.8],[96,105.6],[92.6,106.8],[88.6,103.4],[84.8,96.6],[81.6,90.2]]],
-  ['abs',    [[51,59.8],[57.4,59.4],[59.6,61.2],[59.6,66.2],[51,66.8]]],
-  ['abs',    [[51,68.2],[59.6,67.6],[59.8,74.6],[51,75.2]]],
-  ['abs',    [[51,76.6],[59.8,76],[59.6,83.2],[51,83.8]]],
-  ['abs',    [[51,85.2],[59.4,84.6],[58.6,91.8],[54.6,97.6],[51,100.6]]],
-  ['obl',    [[61.2,60.6],[68.4,57.6],[69,68],[67.2,80],[66.6,89.6],[65.6,95],[60.6,93],[61,84.6],[61.2,72]]],
-  ['adu',    [[51.6,111.4],[55.4,105.4],[60.6,103.4],[59.6,112.4],[58,124.4],[56.6,130.4],[54.8,125.4],[52.8,117]]],
-  ['cuad',   [[61.2,104.4],[66.2,101.4],[68.6,112],[68.2,130],[66.2,143],[62.4,141],[59.8,128],[59.8,114]]],
-  ['cuad',   [[70.2,100.6],[74.8,106.4],[76.2,118],[75.4,132],[72.6,144],[68.2,146.2],[67.6,134],[69.2,118]]],
-  ['cuad',   [[57,128.4],[59.6,130],[62.2,138.4],[63.2,145.4],[59.8,148.4],[57.2,142.4],[55.8,134.4]]],
-  ['tibial', [[63.2,156.4],[67.2,154.4],[72,157.4],[73.8,166.4],[72,178],[69,189.4],[66,190.4],[64.2,180],[64.6,166.4]]],
-  ['pant',   [[59.2,155.4],[62,156.4],[63.4,166.4],[62.6,178],[61,184.4],[59.2,174],[58.4,164]]],
+// Muñeco de madera (frente y espalda): dibujo de Italo, 2026-12-01 (hecho con ChatGPT, viewBox 800x900).
+// El frente está centrado en x=200 y la espalda en x=600. Cada músculo es una región con nombre;
+// se dibuja el lado izquierdo y, si corresponde, su espejo. REGION_GRUPO dice qué grupo de la app la pinta.
+// Lo que no se pinta deja ver la madera de la silueta; los músculos se recortan a la silueta.
+const FIG_SIL = 'M200 35 Q233 35 234 72 L233 88 Q246 78 242 99 Q240 111 230 113 L225 150 L245 166 L296 184 L312 191 L327 220 L323 270 Q338 298 336 321 L348 360 L358 430 L362 451 L369 473 L366 496 Q363 509 357 505 L349 488 L348 472 L344 477 L348 500 Q355 519 349 521 Q339 517 331 501 L327 479 L330 460 L340 440 L312 385 L319 340 Q298 332 292 297 L284 291 Q274 331 264 356 L264 368 L282 430 Q302 510 282 575 L265 613 L265 653 Q283 690 261 755 L252 810 L255 831 L269 845 Q276 857 261 860 L231 860 Q217 859 223 846 L229 830 L234 810 Q231 763 225 724 Q224 682 247 654 L247 624 L233 598 L216 548 L209 470 L200 454 L191 470 L184 548 L167 598 L153 624 L153 654 Q176 682 175 724 Q169 763 166 810 L171 830 L177 846 Q183 859 169 860 L139 860 Q124 857 131 845 L145 831 L148 810 L139 755 Q117 690 135 653 L135 613 L118 575 Q98 510 118 430 L136 368 L136 356 Q126 331 116 291 L108 297 Q102 332 81 340 L88 385 L60 440 L70 460 L73 479 L69 501 Q61 517 51 521 Q45 519 52 500 L56 477 L52 472 L51 488 L43 505 Q37 509 34 496 L31 473 L38 451 L42 430 L52 360 L64 321 Q62 298 77 270 L73 220 L88 191 L104 184 L155 166 L175 150 L170 113 Q160 111 158 99 Q154 78 167 88 L166 72 Q167 35 200 35 Z'
+  + ' M600 35 Q633 35 634 72 L633 88 Q646 78 642 99 Q640 111 630 113 L625 150 L645 166 L696 184 L712 191 L727 220 L723 270 Q738 298 736 321 L748 360 L758 430 L762 451 L769 473 L766 496 Q763 509 757 505 L749 488 L748 472 L744 477 L748 500 Q755 519 749 521 Q739 517 731 501 L727 479 L730 460 L740 440 L712 385 L719 340 Q698 332 692 297 L684 291 Q674 331 664 356 L664 368 L682 430 Q702 510 682 575 L665 613 L665 653 Q683 690 661 755 L652 810 L655 831 L669 845 Q676 857 661 860 L631 860 Q617 859 623 846 L629 830 L634 810 Q631 763 625 724 Q624 682 647 654 L647 624 L633 598 L616 548 L609 470 L600 454 L591 470 L584 548 L567 598 L553 624 L553 654 Q576 682 575 724 Q569 763 566 810 L571 830 L577 846 Q583 859 569 860 L539 860 Q524 857 531 845 L545 831 L548 810 L539 755 Q517 690 535 653 L535 613 L518 575 Q498 510 518 430 L536 368 L536 356 Q526 331 516 291 L508 297 Q502 332 481 340 L488 385 L460 440 L470 460 L473 479 L469 501 Q461 517 451 521 Q445 519 452 500 L456 477 L452 472 L451 488 L443 505 Q437 509 434 496 L431 473 L438 451 L442 430 L452 360 L464 321 Q462 298 477 270 L473 220 L488 191 L504 184 L555 166 L575 150 L570 113 Q560 111 558 99 Q554 78 567 88 L566 72 Q567 35 600 35 Z';
+// [región, path del lado izquierdo, ¿se espeja?]
+const FIG_FRENTE = [
+  ['trap',      'M0 195 L25 150 L45 166 L96 184 L46 190 Z', 1],
+  ['pecho',     'M0 214 Q0 198 46 190 Q70 211 84 244 Q70 273 15 271 Q0 269 0 252 Z', 1],
+  ['delt_ant',  'M46 190 L96 184 Q111 217 106 254 L84 244 Q70 211 46 190 Z', 1],
+  ['delt_lat',  'M96 184 L112 191 L127 220 L123 270 L106 254 Q111 217 96 184 Z', 1],
+  ['bi',        'M106 254 L123 270 Q138 298 136 321 L119 340 Q98 332 92 297 L84 244 Z', 1],
+  ['ante',      'M136 321 L148 360 L158 430 L140 440 L112 385 L119 340 Z', 1],
+  ['serrato',   'M84 244 L92 297 L68 325 L50 295 L52 269 Q73 263 84 244 Z', 1],
+  ['obl',       'M50 295 L68 325 Q60 350 64 368 L35 416 L30 400 Q40 350 50 295 Z', 1],
+  ['cuad',      'M64 368 L82 430 Q102 510 82 575 L65 613 L47 624 L33 598 Q18 540 27 478 L35 416 Z', 1],
+  ['adu',       'M35 416 L27 478 Q18 540 33 598 L16 548 L9 470 L0 454 Z', 1],
+  ['tibial',    'M65 653 Q83 690 61 755 L52 810 L34 810 Q31 763 25 724 Q24 682 47 654 Z', 1],
+  ['abs',       'M0 272 L52 269 L50 295 Q40 350 30 400 L0 424 L-30 400 Q-40 350 -50 295 L-52 269 Z', 0],
 ];
-const BACK = [
-  ['trap',   [[50.6,21],[54.2,24.4],[57.2,29.6],[63,33],[70.4,35.2],[66,38.2],[60.4,44],[56,54],[51.6,65.6],[50.6,65.6]]],
-  ['delt_post', [[63.4,36.6],[71,35],[78.6,37.4],[81.6,42],[81.4,50],[80.4,59.4],[77.2,54.4],[72.4,45.4],[66.4,40.2]]],
-  ['delt_lat',  [[80.4,38.2],[84.6,43.4],[86.9,52],[85.4,58.4],[81.8,61],[82.6,52],[82.2,44]]],
-  ['espalda_alta', [[61.4,41.4],[66.2,40.6],[72,45.4],[75.6,52.6],[73,56.6],[66,57],[60.2,52.4],[59.4,46]]],
-  ['dorsal', [[57.2,56.4],[66,58.4],[73,57.4],[73.4,64],[69.6,72],[66,82],[61,86.4],[56,84],[52.6,78],[52.2,70],[54.2,62.4]]],
-  ['lumbar', [[51.2,71.6],[53.4,80],[57,85.6],[61,88.2],[64,92],[57,93],[51.2,92]]],
-  ['obl',    [[66,82.4],[69.2,71.6],[67.6,82],[67.2,91],[64.6,91.4],[62.4,87.4]]],
-  ['tri',    [[74,57.6],[79,58.4],[84,60.6],[86.6,66],[87.4,75],[85.4,83],[82.4,86],[79.4,82],[76.6,74],[75.2,65]]],
-  ['ante',   [[80.6,86.6],[85,84.4],[89.4,86.4],[93,93],[96,102],[96,107],[92.6,107],[88,102],[84.2,95]]],
-  ['gluteo', [[51,92.4],[58,90],[65,90.6],[71,95.4],[74.2,103],[72.4,110],[66.2,113.6],[58,113],[52.2,110],[51,101]]],
-  ['adu',    [[51.6,112.4],[53.6,114.6],[55.6,124],[56.8,132.6],[54.8,131.4],[52.6,121.6]]],
-  ['isq',    [[64.6,115.4],[71,112.6],[75,118],[75.2,130],[72.6,142],[69,148],[66.2,140],[64.6,128]]],
-  ['isq',    [[54.6,113.6],[63,114.4],[63.8,126],[64.6,140],[63.6,148.4],[60.2,146.4],[57.2,134],[55,122]]],
-  ['pant',   [[66.2,152.4],[71,150.6],[74,157],[74.6,166],[72.2,176],[68.6,180.4],[66.6,170],[65.6,160]]],
-  ['pant',   [[59.2,153.4],[64.6,151.4],[65.4,160],[66,172],[64.4,182.4],[61,180.4],[59,170],[58.4,161]]],
-  ['pant',   [[61.6,182],[64.6,184],[68.4,181.6],[69.6,187],[67.6,192.4],[63.4,192]]],
+const FIG_ESPALDA = [
+  ['trap',      'M0 150 L25 150 L45 166 L96 184 L46 218 L0 246 Z', 1],
+  ['delt_post', 'M96 184 L112 191 L127 220 L123 270 L87 250 L70 231 L46 218 Z', 1],
+  ['romb',      'M0 246 L46 218 L70 231 L58 276 L0 310 Z', 1],
+  ['dorsal',    'M70 231 L87 250 L84 291 Q74 331 64 356 L0 365 L0 310 L58 276 Z', 1],
+  ['tri',       'M123 270 L136 321 L119 340 Q98 332 92 297 L87 250 Z', 1],
+  ['ante',      'M136 321 L148 360 L158 430 L140 440 L112 385 L119 340 Z', 1],
+  ['gluteo',    'M0 428 Q0 404 36 404 L64 416 Q70 448 49 473 Q20 486 0 460 Z', 1],
+  ['abduct',    'M64 356 L82 430 L88 481 L66 511 L49 473 Q70 448 64 416 L36 404 Z', 1],
+  ['isq',       'M0 460 Q20 486 49 473 L66 511 L88 481 Q97 548 65 613 L47 654 L33 598 L16 548 L9 470 Z', 1],
+  ['pant',      'M65 653 Q83 690 61 755 L52 810 L34 810 Q31 763 25 724 Q24 682 47 654 Z', 1],
+  ['lumbar',    'M0 365 L64 356 L36 404 Q0 404 0 428 Q0 404 -36 404 L-64 356 Z', 0],
 ];
-// líneas de detalle (no se pintan): línea media de la espalda, rodillas
-const FRONT_LINES = [[[59.4,147],[62.6,151],[67.6,151.8],[72,148.6]]];
-const BACK_LINES = [[[50,66],[50,92]], [[60,148.6],[64,150],[69,149.2]]];
+// líneas de detalle (no se pintan): mentón y marcas de los abdominales
+const FIG_DET_FRENTE = 'M-30 113 L-18 130 L18 130 L30 113 M0 282 L0 404 M-47 304 Q-25 312 0 306 Q25 312 47 304 M-41 337 Q-21 346 0 339 Q21 346 41 337 M-34 369 Q-17 378 0 371 Q17 378 34 369';
 
 // región del dibujo → grupos de la app que la pintan (el primero que tenga datos)
 const REGION_GRUPO = {
-  pecho: ['pecho'], delt_front: ['front', 'hombro_anterior'], delt_lat: ['lat', 'hombro_lateral'], delt_post: ['post', 'hombro_posterior'],
-  bi: ['bi', 'biceps'], tri: ['tri', 'triceps'], ante: ['ante', 'antebrazo'], abs: ['abs', 'abdomen'], obl: ['abs', 'abdomen'],
-  trap: ['espalda'], espalda_alta: ['espalda'], dorsal: ['espalda'], lumbar: ['lumbar'],
-  gluteo: ['isq', 'isquios_gluteos'], isq: ['isq', 'isquios_gluteos'], adu: ['adu'],
-  cuad: ['cuad', 'cuadriceps'], pant: ['pant', 'pantorrillas'], tibial: [], cuello: [],
+  pecho: ['pecho'], delt_ant: ['front'], delt_lat: ['lat'], delt_post: ['post'],
+  bi: ['bi'], tri: ['tri'], ante: ['ante'], abs: ['abs'], obl: ['abs'], serrato: [],
+  trap: ['trap', 'espalda'], romb: ['espalda'], dorsal: ['espalda'], lumbar: ['lumbar'],
+  gluteo: ['isq'], abduct: ['isq'], isq: ['isq'], adu: ['adu'],
+  cuad: ['cuad'], pant: ['pant'], tibial: [],
 };
 
-// fill(grupo) → color o null (piel). part: 'front' | 'back' | undefined (ambas).
+// fill(grupo) → color o null (madera). part: 'front' | 'back' | undefined (ambas).
+let figN = 0;
 function bodyFigure(fill, part, cls = 'bodyfig') {
+  const id = `fig${++figN}`;
   const color = r => { for (const g of REGION_GRUPO[r] || []) { const c = fill(g); if (c) return c; } return null; };
-  const one = (list, lines, back) => {
+  const lado = (list, dx, det) => {
     // los músculos que tocan van al final, para que su borde marcado quede encima de los vecinos
-    const regs = [...list].sort((a, b) => !!color(a[0]) - !!color(b[0])).map(([r, pts]) => { const c = color(r); return [pts, mirror(pts)].map(q => `<path class="m${c ? ' on' : ''}" data-r="${r}" d="${closedPath(q)}" fill="${c || 'var(--fig-skin)'}"/>`).join(''); }).join('');
-    const ln = lines.map(pts => [pts, mirror(pts)].map(q => `<path class="ln" d="${openPath(q)}"/>`).join('')).join('');
-    const ears = [EAR, mirror(EAR)].map(q => `<path class="sk" d="${closedPath(q)}"/>`).join('');
-    const neck = back ? '' : `<path class="ln" d="M50,36 L50,57.6"/>`;
-    return `<path class="sk" d="${SIL}"/>${regs}${ln}${neck}${ears}<path class="sk" d="${HEAD}"/>`;
+    const regs = list.map(x => [...x, color(x[0])]).sort((a, b) => !!a[3] - !!b[3]).map(([r, d, esp, c]) => {
+      const p = t => `<path class="m${c ? ' on' : ''}" data-r="${r}" d="${d}"${t ? ' transform="scale(-1 1)"' : ''}${c ? ` style="fill:${c}"` : ''}/>`;
+      return p(false) + (esp ? p(true) : '');
+    }).join('');
+    return `<g transform="translate(${dx} 0)">${regs}${det ? `<path class="ln" d="${det}"/>` : ''}</g>`;
   };
-  const f = one(FRONT, FRONT_LINES, false), b = one(BACK, BACK_LINES, true);
-  if (part) return `<svg class="${cls}" viewBox="-1 -1 102 214" aria-hidden="true">${part === 'front' ? f : b}</svg>`;
-  return `<svg class="${cls}" viewBox="-1 -1 216 214" aria-hidden="true"><g>${f}</g><g transform="translate(114,0)">${b}</g></svg>`;
+  const vb = part === 'front' ? '26 30 348 835' : part === 'back' ? '426 30 348 835' : '26 30 748 835';
+  return `<svg class="${cls}" viewBox="${vb}" aria-hidden="true"><defs>
+    <pattern id="${id}w" width="40" height="140" patternUnits="userSpaceOnUse"><rect width="40" height="140" fill="var(--fig-wood)"/><path class="veta" d="M8 -10 Q-3 25 8 60 T8 140 M27 -10 Q39 35 27 70 T27 150"/></pattern>
+    <clipPath id="${id}c"><path d="${FIG_SIL}"/></clipPath></defs>
+    <path class="sil" d="${FIG_SIL}" fill="url(#${id}w)"/>
+    <g clip-path="url(#${id}c)">${part !== 'back' ? lado(FIG_FRENTE, 200, FIG_DET_FRENTE) : ''}${part !== 'front' ? lado(FIG_ESPALDA, 600, '') : ''}</g>
+    <path class="sil-ln" d="${FIG_SIL}"/></svg>`;
 }
 function bodySvg(lv, part) {
-  // músculo que toca: borde rojo desde el inicio; el relleno pasa de piel a rojo según el avance
-  return bodyFigure(m => { const x = lv[m]; return x ? `color-mix(in srgb, var(--heat-1) ${Math.round(x.v * 100)}%, var(--fig-skin))` : null; }, part);
+  // músculo que toca: borde rojo desde el inicio; el relleno pasa de madera a rojo según el avance
+  return bodyFigure(m => { const x = lv[m]; return x ? `color-mix(in srgb, var(--heat-1) ${Math.round(x.v * 88)}%, transparent)` : null; }, part);
 }
 function clockTxt() {
   const fm = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
