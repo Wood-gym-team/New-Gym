@@ -36,6 +36,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin conteo de entrenamientos en Inicio
+- Italo pidió quitar "N entrenamientos en <mes>" del encabezado de Inicio. Ahora Inicio muestra solo fecha, logo y "Woodgym" (se quitó `MESES_L`, que ya no se usaba).
+- Commit: el de este PR.
+
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · logo en Inicio, muñeco grande abajo
 - Italo pidió (comentario en el artifact) que el muñeco del encabezado salga solo en Sesión, que Inicio muestre arriba el logo con el nombre y el muñeco en grande abajo. Ahora: encabezado de Inicio = logo (`app/iconos/logo.png`, recortado del logo nuevo) + "Woodgym"; Esfuerzo y Cuenta sin muñeco; Inicio termina con la tarjeta "Músculos de la semana" (`musculosCard()`, figura grande que abre el detalle por músculo).
 - `scripts/artefacto/armar.py` mete el logo dentro del HTML; `sw.js` lo guarda para usar sin conexión.
