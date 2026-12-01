@@ -1065,6 +1065,7 @@ function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
   if (a !== 'edDel') S.edDelConf = null;
+  if (a !== 'rutDel') S.rutDelConf = false;
   if (a !== 'edDel' && a !== 'edMenu') S.slotMenu = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
   useDay(S.edSheet ? S.edRut : S.rut);
@@ -1096,14 +1097,19 @@ function act(a, v) {
     case 'rutDel': {
       const k = S.edRut; if (!rutCanDel(k)) break;
       if (k === S.rut && S.logs.length) { S.edMsg = 'Esta rutina tiene una sesión en curso. Termínala antes de eliminarla.'; break; }
+      // primer toque pide confirmar; al borrar se cierra la ventana y vuelves a la lista de rutinas (Italo 2026-12-01)
+      if (!S.rutDelConf) { S.rutDelConf = true; break; }
+      S.rutDelConf = false;
       const rid = RUT[k].id; delete guardados[rid]; enCola(() => DB.rutinas.borrar(rid));
       RUT.splice(k, 1);
       if (S.lastDone >= k) S.lastDone = (S.lastDone - 1 + RUT.length) % RUT.length;
       S.edRut = Math.min(k, RUT.length - 1); S.ed = null;
       if (k === S.rut) { S.rut = Math.max(0, RUT.findIndex(r => r.slots.length)); useDay(S.rut); resetSession(true); S.home = true; }
       else if (k < S.rut) S.rut--;
+      S.edSheet = false; S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
       break;
     }
+    case 'rutDelNo': break; // la confirmación ya se limpió arriba
     case 'tags': S.tags = !S.tags; break;
     case 'pick': {
       const k = +v, id = DAY[si].alts[k];
@@ -1750,11 +1756,13 @@ function viewRutina() {
     <div class="days">${RUT.map((x, k) => `<button class="day ${k === S.edRut ? 'on' : ''}" data-a="rutEdit" data-v="${k}">Día ${k + 1}</button>`).join('')}<button class="day add" data-a="rutNew" aria-label="Crear rutina">+ Nueva</button></div>
     <label class="small muted" for="rutName">Nombre de la rutina (Día ${S.edRut + 1} de la rotación)</label>
     <input id="rutName" class="txt" data-in="rutName" value="${RUT[S.edRut].name.replace(/"/g,'&quot;')}">
-    <p class="small muted">${DAY.length ? 'Los cambios se guardan solos.' : 'Rutina vacía. Agrega el primer ejercicio y después ordénalos con las flechas.'}</p>
+    <p class="small muted">${DAY.length ? 'Los cambios se guardan solos.' : 'Rutina vacía. Agrega el primer ejercicio; después puedes cambiar el orden manteniendo apretado un ejercicio.'}</p>
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
     <button class="btn primary block" data-a="pickOpen" data-v="new">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>
-    ${RUT.length > 1 ? `<button class="btn danger block" data-a="rutDel" ${rutCanDel(S.edRut) ? '' : 'disabled'}>Eliminar rutina</button>` : ''}
+    ${RUT.length > 1 ? (S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
+    <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
+      : `<button class="btn danger block" data-a="rutDel" ${rutCanDel(S.edRut) ? '' : 'disabled'}>Eliminar rutina</button>`) : ''}
 `;
 }
 
