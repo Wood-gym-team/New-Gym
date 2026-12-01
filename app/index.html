@@ -32,7 +32,7 @@
   --tag: #6B4FC4;
   --tag-soft: #ECE6FA;
   --mus: #C0392B; --mus-0: #F2D3CF; --mus-off: #DCE1E8; --mus-dim: #BFC7D2; --heat-0: #F3A188; --heat-1: #B3241A;
-  --fig-wood: #E99A30; --fig-veta: #B87320; --fig-line: #3B2A1A;
+  --fig-base: #FF9813; --fig-line: #492407;
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -379,23 +379,15 @@ details.det { margin-top: -4px; }
 .bodyfab.pulse { animation: bfpulse .7s ease-out; }
 @keyframes bfpulse { 0% { transform: scale(1); } 35% { transform: scale(1.08); } 100% { transform: scale(1); } }
 /* muñeco: piel durazno con contorno café (modelo de Italo); el calor va de --heat-0 a --heat-1 */
-/* muñeco de madera (dibujo de Italo 2026-12-01): lo que no toca queda en madera; lo que toca, borde rojo y se llena de rojo */
-.bodyfig path { vector-effect: non-scaling-stroke; }
-.bodyfig .veta { fill: none; stroke: var(--fig-veta); stroke-width: .7; opacity: .32; }
-.bodyfig .m { fill: transparent; stroke: var(--fig-line); stroke-width: 1; stroke-linejoin: round; transition: fill .5s ease; }
-.bodyfig .m.on { stroke: var(--heat-1); stroke-width: 2; }
-.bodyfig .ln { fill: none; stroke: var(--fig-line); stroke-width: 1; stroke-linecap: round; }
-.bodyfig .sil-ln { fill: none; stroke: var(--fig-line); stroke-width: 1.3; stroke-linejoin: round; }
-.bf-fig .bodyfig .m, .bf-fig .bodyfig .ln { stroke-width: .5; }
-.bf-fig .bodyfig .sil-ln { stroke-width: .8; }
-.bf-fig .bodyfig .m.on { stroke-width: 1.1; }
+/* muñeco (dibujo calcado de Italo 2026-12-01): lo que no toca queda como el dibujo; lo que toca parte con un tinte rojo suave y se llena de rojo */
+.bodyfig .m { stroke: none; transition: fill .5s ease; }
 .body-big svg { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
 .mus-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 12.5px; }
 .mus-list > div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); padding: 3px 0; }
 .mus-list .muted { font-variant-numeric: tabular-nums; }
 .mus-scale { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); justify-content: center; }
-.mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--fig-wood), var(--heat-1)); border: 1px solid var(--heat-1); }
-.mus-scale b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--fig-wood); border: 1px solid var(--fig-line); margin-left: 8px; }
+.mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--heat-1) 18%, var(--fig-base)), var(--heat-1)); border: 1px solid var(--fig-line); }
+.mus-scale b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--fig-base); border: 1px solid var(--fig-line); margin-left: 8px; }
 .sheet-bg { position: fixed; inset: 0; background: rgba(5, 8, 12, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 30; }
 .sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 12px; }
 
@@ -550,6 +542,7 @@ button.day { cursor: pointer; }
 
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
 <script src="catalogo.js"></script>
+<script src="muneco.js"></script>
 <script>
 // ---------- Datos ----------
 // Catálogo real: app/catalogo.js (generado desde data/ por scripts/armar_catalogo.py)
@@ -1630,76 +1623,43 @@ function bodyLevels(mode) {
   Object.keys(plan).forEach(m => lv[m] = { v: Math.min(1, (done[m] || 0) / plan[m]), a: done[m] || 0, b: plan[m] });
   return lv;
 }
-// Muñeco de madera (frente y espalda): dibujo de Italo, 2026-12-01 (hecho con ChatGPT, viewBox 800x900).
-// El frente está centrado en x=200 y la espalda en x=600. Cada músculo es una región con nombre;
-// se dibuja el lado izquierdo y, si corresponde, su espejo. REGION_GRUPO dice qué grupo de la app la pinta.
-// Lo que no se pinta deja ver la madera de la silueta; los músculos se recortan a la silueta.
-const FIG_SIL = 'M200 35 Q233 35 234 72 L233 88 Q246 78 242 99 Q240 111 230 113 L225 150 L245 166 L296 184 L312 191 L327 220 L323 270 Q338 298 336 321 L348 360 L358 430 L362 451 L369 473 L366 496 Q363 509 357 505 L349 488 L348 472 L344 477 L348 500 Q355 519 349 521 Q339 517 331 501 L327 479 L330 460 L340 440 L312 385 L319 340 Q298 332 292 297 L284 291 Q274 331 264 356 L264 368 L282 430 Q302 510 282 575 L265 613 L265 653 Q283 690 261 755 L252 810 L255 831 L269 845 Q276 857 261 860 L231 860 Q217 859 223 846 L229 830 L234 810 Q231 763 225 724 Q224 682 247 654 L247 624 L233 598 L216 548 L209 470 L200 454 L191 470 L184 548 L167 598 L153 624 L153 654 Q176 682 175 724 Q169 763 166 810 L171 830 L177 846 Q183 859 169 860 L139 860 Q124 857 131 845 L145 831 L148 810 L139 755 Q117 690 135 653 L135 613 L118 575 Q98 510 118 430 L136 368 L136 356 Q126 331 116 291 L108 297 Q102 332 81 340 L88 385 L60 440 L70 460 L73 479 L69 501 Q61 517 51 521 Q45 519 52 500 L56 477 L52 472 L51 488 L43 505 Q37 509 34 496 L31 473 L38 451 L42 430 L52 360 L64 321 Q62 298 77 270 L73 220 L88 191 L104 184 L155 166 L175 150 L170 113 Q160 111 158 99 Q154 78 167 88 L166 72 Q167 35 200 35 Z'
-  + ' M600 35 Q633 35 634 72 L633 88 Q646 78 642 99 Q640 111 630 113 L625 150 L645 166 L696 184 L712 191 L727 220 L723 270 Q738 298 736 321 L748 360 L758 430 L762 451 L769 473 L766 496 Q763 509 757 505 L749 488 L748 472 L744 477 L748 500 Q755 519 749 521 Q739 517 731 501 L727 479 L730 460 L740 440 L712 385 L719 340 Q698 332 692 297 L684 291 Q674 331 664 356 L664 368 L682 430 Q702 510 682 575 L665 613 L665 653 Q683 690 661 755 L652 810 L655 831 L669 845 Q676 857 661 860 L631 860 Q617 859 623 846 L629 830 L634 810 Q631 763 625 724 Q624 682 647 654 L647 624 L633 598 L616 548 L609 470 L600 454 L591 470 L584 548 L567 598 L553 624 L553 654 Q576 682 575 724 Q569 763 566 810 L571 830 L577 846 Q583 859 569 860 L539 860 Q524 857 531 845 L545 831 L548 810 L539 755 Q517 690 535 653 L535 613 L518 575 Q498 510 518 430 L536 368 L536 356 Q526 331 516 291 L508 297 Q502 332 481 340 L488 385 L460 440 L470 460 L473 479 L469 501 Q461 517 451 521 Q445 519 452 500 L456 477 L452 472 L451 488 L443 505 Q437 509 434 496 L431 473 L438 451 L442 430 L452 360 L464 321 Q462 298 477 270 L473 220 L488 191 L504 184 L555 166 L575 150 L570 113 Q560 111 558 99 Q554 78 567 88 L566 72 Q567 35 600 35 Z';
-// [región, path del lado izquierdo, ¿se espeja?]
-const FIG_FRENTE = [
-  ['trap',      'M0 195 L25 150 L45 166 L96 184 L46 190 Z', 1],
-  ['pecho',     'M0 214 Q0 198 46 190 Q70 211 84 244 Q70 273 15 271 Q0 269 0 252 Z', 1],
-  ['delt_ant',  'M46 190 L96 184 Q111 217 106 254 L84 244 Q70 211 46 190 Z', 1],
-  ['delt_lat',  'M96 184 L112 191 L127 220 L123 270 L106 254 Q111 217 96 184 Z', 1],
-  ['bi',        'M106 254 L123 270 Q138 298 136 321 L119 340 Q98 332 92 297 L84 244 Z', 1],
-  ['ante',      'M136 321 L148 360 L158 430 L140 440 L112 385 L119 340 Z', 1],
-  ['serrato',   'M84 244 L92 297 L68 325 L50 295 L52 269 Q73 263 84 244 Z', 1],
-  ['obl',       'M50 295 L68 325 Q60 350 64 368 L35 416 L30 400 Q40 350 50 295 Z', 1],
-  ['cuad',      'M64 368 L82 430 Q102 510 82 575 L65 613 L47 624 L33 598 Q18 540 27 478 L35 416 Z', 1],
-  ['adu',       'M35 416 L27 478 Q18 540 33 598 L16 548 L9 470 L0 454 Z', 1],
-  ['tibial',    'M65 653 Q83 690 61 755 L52 810 L34 810 Q31 763 25 724 Q24 682 47 654 Z', 1],
-  ['abs',       'M0 272 L52 269 L50 295 Q40 350 30 400 L0 424 L-30 400 Q-40 350 -50 295 L-52 269 Z', 0],
-];
-const FIG_ESPALDA = [
-  ['trap',      'M0 150 L25 150 L45 166 L96 184 L46 218 L0 246 Z', 1],
-  ['delt_post', 'M96 184 L112 191 L127 220 L123 270 L87 250 L70 231 L46 218 Z', 1],
-  ['romb',      'M0 246 L46 218 L70 231 L58 276 L0 310 Z', 1],
-  ['dorsal',    'M70 231 L87 250 L84 291 Q74 331 64 356 L0 365 L0 310 L58 276 Z', 1],
-  ['tri',       'M123 270 L136 321 L119 340 Q98 332 92 297 L87 250 Z', 1],
-  ['ante',      'M136 321 L148 360 L158 430 L140 440 L112 385 L119 340 Z', 1],
-  ['gluteo',    'M0 428 Q0 404 36 404 L64 416 Q70 448 49 473 Q20 486 0 460 Z', 1],
-  ['abduct',    'M64 356 L82 430 L88 481 L66 511 L49 473 Q70 448 64 416 L36 404 Z', 1],
-  ['isq',       'M0 460 Q20 486 49 473 L66 511 L88 481 Q97 548 65 613 L47 654 L33 598 L16 548 L9 470 Z', 1],
-  ['pant',      'M65 653 Q83 690 61 755 L52 810 L34 810 Q31 763 25 724 Q24 682 47 654 Z', 1],
-  ['lumbar',    'M0 365 L64 356 L36 404 Q0 404 0 428 Q0 404 -36 404 L-64 356 Z', 0],
-];
-// líneas de detalle (no se pintan): mentón y marcas de los abdominales
-const FIG_DET_FRENTE = 'M-30 113 L-18 130 L18 130 L30 113 M0 282 L0 404 M-47 304 Q-25 312 0 306 Q25 312 47 304 M-41 337 Q-21 346 0 339 Q21 346 41 337 M-34 369 Q-17 378 0 371 Q17 378 34 369';
-
-// región del dibujo → grupos de la app que la pintan (el primero que tenga datos)
+// Muñeco de músculos: dibujo calcado de Italo (2026-12-01), en app/muneco.js (lo arma scripts/armar_muneco.py).
+// El dibujo se pone una sola vez en la página (<defs>) y cada muñeco lo reutiliza con <use>, así no pesa repetido.
+// Encima del dibujo van las regiones (una por músculo) que se pintan; las líneas del dibujo quedan arriba de todo.
+// REGION_GRUPO dice qué grupo de la app pinta cada región (por el nombre de la región, sin _izq/_der).
 const REGION_GRUPO = {
-  pecho: ['pecho'], delt_ant: ['front'], delt_lat: ['lat'], delt_post: ['post'],
-  bi: ['bi'], tri: ['tri'], ante: ['ante'], abs: ['abs'], obl: ['abs'], serrato: [],
-  trap: ['trap', 'espalda'], romb: ['espalda'], dorsal: ['espalda'], lumbar: ['lumbar'],
-  gluteo: ['isq'], abduct: ['isq'], isq: ['isq'], adu: ['adu'],
-  cuad: ['cuad'], pant: ['pant'], tibial: [],
+  pecho: ['pecho'], deltoide_anterior: ['front'], deltoide_lateral: ['lat'], deltoide_posterior: ['post'],
+  biceps: ['bi'], triceps: ['tri'], antebrazo: ['ante'], antebrazo_post: ['ante'], abdominales: ['abs'], oblicuos: ['abs'],
+  trapecio: ['trap', 'espalda'], trapecio_frente: ['trap', 'espalda'], romboides: ['espalda'], dorsal: ['espalda'], lumbares: ['lumbar'],
+  gluteo: ['isq'], abductores: ['isq'], isquiotibiales: ['isq'], aductores: ['adu'],
+  cuadriceps: ['cuad'], gemelos: ['pant'], serrato: [], tibial: [],
 };
-
-// fill(grupo) → color o null (madera). part: 'front' | 'back' | undefined (ambas).
-let figN = 0;
+const FIG = window.MUNECO;
+function figDefs() {
+  if (!FIG || document.getElementById('figArte')) return;
+  const capa = c => `<path fill="${c[0]}" fill-rule="evenodd" d="${c[1]}"/>`;
+  const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  sv.setAttribute('width', '0'); sv.setAttribute('height', '0'); sv.setAttribute('aria-hidden', 'true');
+  sv.style.position = 'absolute';
+  sv.innerHTML = `<defs><g id="figArte" transform="${FIG.t}">${capa(FIG.sil)}${FIG.abajo.map(capa).join('')}</g>
+    <g id="figLineas" transform="${FIG.t}">${FIG.arriba.map(capa).join('')}</g>
+    <clipPath id="figClip"><path transform="${FIG.t}" d="${FIG.sil[1]}"/></clipPath></defs>`;
+  document.body.appendChild(sv);
+}
+// fill(grupo) → color o null (no se pinta). part: 'front' | 'back' | undefined (ambas).
 function bodyFigure(fill, part, cls = 'bodyfig') {
-  const id = `fig${++figN}`;
-  const color = r => { for (const g of REGION_GRUPO[r] || []) { const c = fill(g); if (c) return c; } return null; };
-  const lado = (list, dx, det) => {
-    // los músculos que tocan van al final, para que su borde marcado quede encima de los vecinos
-    const regs = list.map(x => [...x, color(x[0])]).sort((a, b) => !!a[3] - !!b[3]).map(([r, d, esp, c]) => {
-      const p = t => `<path class="m${c ? ' on' : ''}" data-r="${r}" d="${d}"${t ? ' transform="scale(-1 1)"' : ''}${c ? ` style="fill:${c}"` : ''}/>`;
-      return p(false) + (esp ? p(true) : '');
-    }).join('');
-    return `<g transform="translate(${dx} 0)">${regs}${det ? `<path class="ln" d="${det}"/>` : ''}</g>`;
-  };
-  const vb = part === 'front' ? '26 30 348 835' : part === 'back' ? '426 30 348 835' : '26 30 748 835';
-  return `<svg class="${cls}" viewBox="${vb}" aria-hidden="true"><defs>
-    <pattern id="${id}w" width="40" height="140" patternUnits="userSpaceOnUse"><rect width="40" height="140" fill="var(--fig-wood)"/><path class="veta" d="M8 -10 Q-3 25 8 60 T8 140 M27 -10 Q39 35 27 70 T27 150"/></pattern>
-    <clipPath id="${id}c"><path d="${FIG_SIL}"/></clipPath></defs>
-    <path class="sil" d="${FIG_SIL}" fill="url(#${id}w)"/>
-    <g clip-path="url(#${id}c)">${part !== 'back' ? lado(FIG_FRENTE, 200, FIG_DET_FRENTE) : ''}${part !== 'front' ? lado(FIG_ESPALDA, 600, '') : ''}</g>
-    <path class="sil-ln" d="${FIG_SIL}"/></svg>`;
+  if (!FIG) return '';
+  figDefs();
+  const color = id => { for (const g of REGION_GRUPO[id.replace(/_(izq|der)$/, '')] || []) { const c = fill(g); if (c) return c; } return null; };
+  const regs = Object.entries(FIG.reg).map(([id, d]) => [id, d, color(id)]).filter(x => x[2]).map(([id, d, c]) =>
+    `<path class="m on" data-r="${id}" d="${d}" style="fill:${c}"/>`).join('');
+  const vb = part === 'front' ? '60 104 328 676' : part === 'back' ? '406 104 328 676' : '60 104 674 676';
+  return `<svg class="${cls}" viewBox="${vb}" aria-hidden="true"><use href="#figArte"/>
+    <g clip-path="url(#figClip)"><g transform="${FIG.t} scale(2)">${regs}</g></g><use href="#figLineas"/></svg>`;
 }
 function bodySvg(lv, part) {
-  // músculo que toca: borde rojo desde el inicio; el relleno pasa de madera a rojo según el avance
-  return bodyFigure(m => { const x = lv[m]; return x ? `color-mix(in srgb, var(--heat-1) ${Math.round(x.v * 88)}%, transparent)` : null; }, part);
+  // músculo que toca: tinte rojo suave desde el inicio (las líneas del dibujo ya marcan el borde) y se va llenando de rojo
+  return bodyFigure(m => { const x = lv[m]; return x ? `color-mix(in srgb, var(--heat-1) ${Math.round(18 + x.v * 70)}%, transparent)` : null; }, part);
 }
 function clockTxt() {
   const fm = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
