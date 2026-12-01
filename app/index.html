@@ -543,7 +543,7 @@ button.day { cursor: pointer; }
 .rut-go { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; align-items: center; border: 0; background: none; padding: 6px 0 6px 8px; text-align: left; min-width: 0; }
 .rut-go b { display: block; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rut-ed { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
-.rut-back { display: flex; justify-content: space-between; align-items: center; margin-bottom: -4px; }
+.rut-back { display: flex; justify-content: flex-end; align-items: center; margin-bottom: -4px; }
 .rut-back button { border: 0; background: none; padding: 4px 0; color: var(--accent); font-weight: 600; font-size: 13px; }
 .day { text-align: center; padding: 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 13px; color: var(--muted); }
 .day.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -1521,7 +1521,7 @@ function viewInicio() {
 function viewHoy() {
   if (S.home) return viewInicio();
   return `
-    <div class="rut-back"><button data-a="home">‹ Rutinas</button><button data-a="rutEdit" data-v="${S.rut}">Editar</button></div>
+    <div class="rut-back"><!-- sin "‹ Rutinas": se vuelve con el gesto atrás o tocando Sesión (Italo 2026-12-01) --><button data-a="rutEdit" data-v="${S.rut}">Editar</button></div>
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j))).join('')}${(unitSlot = null, '')}
     <button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio a hoy</button>
