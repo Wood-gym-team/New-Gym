@@ -100,8 +100,8 @@ window.MUNECO = (() => {
       }
     });
     ctx.putImageData(salida, 0, 0);
-    // Guarda la base y hasta tres combinaciones recientes para el encabezado y el detalle.
-    if (pinturas.size >= 4) pinturas.delete([...pinturas.keys()][1]);
+    // Guarda la base y hasta once combinaciones recientes (encabezado, detalle y el muñeco de cada ejercicio).
+    if (pinturas.size >= 12) pinturas.delete([...pinturas.keys()][1]);
     pinturas.set(clave, lienzo);
     return lienzo;
   }

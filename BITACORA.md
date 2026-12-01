@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin encabezado en la lista de rutinas, muñeco por ejercicio
+- Italo pidió (comentario en el artifact) sacar el encabezado de la página principal de Sesión y que el muñeco se vea en cada ejercicio según su enfoque, dentro de la rutina. Ahora la lista de rutinas no tiene encabezado; dentro de la rutina el encabezado sigue igual, y cada tarjeta de ejercicio muestra un muñeco chico (frente y espalda) con los músculos principales pintados enteros y los secundarios a la mitad (`exFoco`). Tocarlo abre la ficha del ejercicio.
+- `app/muneco.js` guarda hasta 12 pinturas en memoria (antes 4), para no repintar al cambiar de ejercicio.
+- Commit: el de este PR.
+
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · encabezado cortado con Roble claro
 - Italo comentó en el artifact que la pantalla de Sesión "se corta y se ve feo". Con el fondo de veta de Roble claro se notaba que `body` tenía el margen de 8 px del navegador (el encabezado quedaba como una caja recortada con veta a los lados y arriba) y que en pantallas anchas el encabezado solo cubría la columna de 480 px. Ahora `body` va sin margen y el encabezado se extiende a todo el ancho.
 - Italo aclaró que lo cortado era el dibujo del fondo. La veta estaba en `body` con `background-size: 100% 100%` sin repetir: se ajustaba al alto del contenido, así que en páginas cortas (Sesión) terminaba en un borde recto antes del final de la pantalla (según el navegador) y en las largas se estiraba. Ahora va en `body::before` fijo, del tamaño de la pantalla, detrás de todo.
