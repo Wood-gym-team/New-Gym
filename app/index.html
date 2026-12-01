@@ -1098,7 +1098,7 @@ function act(a, v) {
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
-    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; S.edSheet = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -1119,7 +1119,7 @@ function act(a, v) {
     case 'rutGo': {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
       if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
-      S.home = false; S.rutVer = null; window.scrollTo(0, 0); break;
+      S.home = false; S.rutVer = null; S.atrasLista = true; window.scrollTo(0, 0); break;
     }
     case 'rutEdit': S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; break;
     case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.pick = 'new'; S.q = ''; break;
@@ -1805,10 +1805,11 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
 // rutina a la lista de rutinas, después va a Inicio, y recién desde Inicio sale de la app.
 // Cada paso hacia adentro deja su propia entrada en el historial (y el celular le saca una foto a la pantalla
 // que queda atrás). Así, al deslizar para volver, la vista previa que muestra el celular es la pantalla a la que
-// de verdad se vuelve, sin parpadeo. La sesión en curso no se toca: sigue corriendo y queda guardada.
+// de verdad se vuelve, sin parpadeo. Si llegas a una rutina abierta desde otra pestaña (S.atrasLista falso),
+// atrás te devuelve directo a Inicio: la lista de rutinas no estaba en pantalla y su foto saldría vieja (Italo 2026-12-01). La sesión en curso no se toca: sigue corriendo y queda guardada.
 const ATRAS = { idx: 0, ignorar: 0, listo: false };
 function nivelAtras() {
-  return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home ? 1 : 0) + document.querySelectorAll('#root .sheet-bg[data-a]').length;
+  return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + document.querySelectorAll('#root .sheet-bg[data-a]').length;
 }
 function armarAtras() {
   if (S.pantalla) return;
@@ -1823,7 +1824,7 @@ function armarAtras() {
 function atras() {
   const bg = [...document.querySelectorAll('#root .sheet-bg[data-a]')].pop();
   if (bg) { act(bg.dataset.a, bg.dataset.v); return; }
-  if (S.tab === 'hoy' && !S.home) { S.home = true; window.scrollTo(0, 0); guardarTodo(); render(); return; }
+  if (S.tab === 'hoy' && !S.home && S.atrasLista) { S.home = true; window.scrollTo(0, 0); guardarTodo(); render(); return; }
   if (S.tab !== 'inicio') { act('tab', 'inicio'); return; }
 }
 window.addEventListener('popstate', ev => {
