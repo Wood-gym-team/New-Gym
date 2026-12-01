@@ -41,6 +41,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `scripts/armar_muneco.py` lo simplifica (los trazos iban píxel a píxel) y lo deja en `app/muneco.js` (~115 KB, se ve igual). El dibujo se pone una vez en la página y cada muñeco lo reutiliza con `<use>`; encima van las regiones pintadas y arriba de todo las líneas del dibujo.
 - Como las líneas del dibujo tapan los bordes, los músculos que tocan parten con un tinte rojo suave en vez de borde rojo. `DECISIONES.md` al día.
 - El SVG original no se sube al repo (pesa mucho); para regenerar hay que pedírselo a Italo.
+- Los datos de ejemplo del artifact (`scripts/artefacto/datos-demo.js`, clave `gym-demo-v2`) ahora traen sesiones en la semana actual, para ver el muñeco pintado. El rojo quedó más fuerte (22% al empezar, 100% al llegar a la meta).
 - Commit: el de este PR.
 
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · muñeco de madera nuevo

@@ -386,7 +386,7 @@ details.det { margin-top: -4px; }
 .mus-list > div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); padding: 3px 0; }
 .mus-list .muted { font-variant-numeric: tabular-nums; }
 .mus-scale { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); justify-content: center; }
-.mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--heat-1) 18%, var(--fig-base)), var(--heat-1)); border: 1px solid var(--fig-line); }
+.mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--heat-1) 22%, var(--fig-base)), var(--heat-1)); border: 1px solid var(--fig-line); }
 .mus-scale b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--fig-base); border: 1px solid var(--fig-line); margin-left: 8px; }
 .sheet-bg { position: fixed; inset: 0; background: rgba(5, 8, 12, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 30; }
 .sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 12px; }
@@ -1659,7 +1659,7 @@ function bodyFigure(fill, part, cls = 'bodyfig') {
 }
 function bodySvg(lv, part) {
   // músculo que toca: tinte rojo suave desde el inicio (las líneas del dibujo ya marcan el borde) y se va llenando de rojo
-  return bodyFigure(m => { const x = lv[m]; return x ? `color-mix(in srgb, var(--heat-1) ${Math.round(18 + x.v * 70)}%, transparent)` : null; }, part);
+  return bodyFigure(m => { const x = lv[m]; return x ? `color-mix(in srgb, var(--heat-1) ${Math.round(22 + x.v * 78)}%, transparent)` : null; }, part);
 }
 function clockTxt() {
   const fm = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
