@@ -36,6 +36,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · resumen al tocar una rutina
+- Italo pidió (comentario en el artifact) que tocar una rutina en Sesión no la abra de inmediato, sino que despliegue un resumen de los ejercicios con un botón para iniciar. Ahora tocar la rutina (o la flecha) muestra la lista (ejercicio A de cada slot, series × reps) y un botón "▶ Iniciar" ("Seguir sesión" si ya está en curso). Se quitó el botón redondo de play de la fila (`S.rutVer`, acción `rutVer`).
+- Commit: el de este PR.
+
 ## 2026-12-01 · Codex · mapa muscular de madera dorada
 - Se incorporó la figura que aprobó Italo, con vetas y separaciones transparentes, a Inicio, Sesión y el detalle muscular. La carga por series pasa de madera ámbar a naranja al 50 % y a coral al 100 %.
 - El WebP se guarda para usar sin señal y se incluye en la versión de revisión. El mismo contorno frontal del hombro toma la mayor carga de sus dos grupos.
