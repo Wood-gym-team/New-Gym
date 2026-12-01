@@ -36,6 +36,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · se quita la pestaña Esfuerzo
+- Italo pidió quitar la hoja de Esfuerzo. Se borró la pestaña y su guía (`viewGuia`); quedan Inicio, Sesión y Cuenta. El RIR se sigue pidiendo en cada serie.
+- Commit: el de este PR.
+
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · resumen al tocar una rutina
 - Italo pidió (comentario en el artifact) que tocar una rutina en Sesión no la abra de inmediato, sino que despliegue un resumen de los ejercicios con un botón para iniciar. Ahora tocar la rutina (o la flecha) muestra la lista (ejercicio A de cada slot, series × reps) y un botón "▶ Iniciar" ("Seguir sesión" si ya está en curso). Se quitó el botón redondo de play de la fila (`S.rutVer`, acción `rutVer`).
 - Commit: el de este PR.

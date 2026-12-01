@@ -76,9 +76,9 @@ Un solo `<script>`. Usa **datos de ejemplo propios**, no lee `data/`.
 | `bodyFab` | muñeco + conteo en el encabezado |
 | `HOY`, `HIST`, `viewInicioApp` | pestaña Inicio: puntaje de cumplimiento (`CUMP`: músculos 55 + días 25 + esfuerzo 20; `cumpSemana`, `musSemana`, `ptsSesion`) y calendario de días entrenados (historial de ejemplo) |
 | `viewInicio` | inicio de Rutina: la que toca, las demás y "+ Crear rutina" (`S.home`, `S.rut`, `S.edRut`, `S.lastDone`) |
-| `viewHoy`, `slotCard`, `viewSemana`, `viewGuia`, `pickerHtml` | vistas |
+| `viewHoy`, `slotCard`, `viewSemana`, `pickerHtml` | vistas |
 
-Pestañas (clave interna → nombre en pantalla): `inicio` → Inicio, `hoy` → Sesión, (`semana` ya no está en la barra; `viewSemana` queda sin uso), `rutina` → Editar, `guia` → Esfuerzo.
+Pestañas (clave interna → nombre en pantalla): `inicio` → Inicio, `hoy` → Sesión, (`semana` ya no está en la barra; `viewSemana` queda sin uso), `cuenta` → Cuenta (`rutina`/Editar es ventana; `guia`/Esfuerzo se quitó el 2026-12-01).
 
 ## `data/ejercicios.json`
 
