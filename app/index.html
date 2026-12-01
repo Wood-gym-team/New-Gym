@@ -585,7 +585,13 @@ button.day { cursor: pointer; }
   --roble-foco: #945320;
 }
 
-:root:not([data-theme="dark"]) body {
+/* la veta va fija detrás de todo y del alto de la pantalla: así no se corta en páginas cortas ni se estira en las largas */
+:root:not([data-theme="dark"]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(ellipse at 45% 0%, var(--roble-luz), transparent 82%),
     repeating-radial-gradient(ellipse 68% 26% at 6% 82%, transparent 0 21px, var(--roble-veta) 22px, transparent 24px 35px),
