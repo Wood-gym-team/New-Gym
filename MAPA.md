@@ -19,6 +19,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
+  fuentes/             Open Sans para el nombre gráfico de Woodgym y su licencia
   sw.js                service worker (sin señal); manifest.webmanifest e iconos/ para instalar
   config.ejemplo.js    molde de config.js (URL + clave pública de Supabase); config.js no va al repo
   datos/               capa de datos: lo único que lee y guarda (ver datos/LEEME.md)
@@ -26,6 +27,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
     local.js           copia local en IndexedDB, una base por usuario
     remoto.js          cliente mínimo de Supabase por HTTP
     prueba.html        página para probar cuenta, series y sincronización
+disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
 supabase/
   esquema.sql          tablas rutinas/sesiones/series/ajustes, triggers y permisos (RLS)
   LEEME.md             cómo crear el proyecto Supabase y publicar

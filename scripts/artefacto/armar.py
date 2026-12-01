@@ -32,6 +32,10 @@ rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<sc
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
 logo = 'data:image/png;base64,' + base64.b64encode(open(f'{APP}/iconos/logo.png', 'rb').read()).decode()
 rep('src="iconos/logo.png"', 'src="' + logo + '"')
+for peso in ('regular', 'semibold'):
+    ruta = f'fuentes/woodgym-{peso}.woff'
+    fuente = 'data:font/woff;base64,' + base64.b64encode(open(f'{APP}/{ruta}', 'rb').read()).decode()
+    rep(f'url("{ruta}")', f'url("{fuente}")')
 muneco = 'data:image/webp;base64,' + base64.b64encode(open(f'{APP}/mapa-muscular-madera-dorada.webp', 'rb').read()).decode()
 rep('<script src="muneco.js"></script>', '<script>\nwindow.MUNECO_IMAGEN = ' + json.dumps(muneco) + ';\n'
     + open(f'{APP}/muneco.js', encoding='utf8').read() + '\n</script>')
