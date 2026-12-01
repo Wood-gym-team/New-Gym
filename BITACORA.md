@@ -36,6 +36,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+
+## 2026-12-01 · Codex · tema Roble claro
+
+- El fondo crema con vetas, el vidrio esmerilado de Músculos de la semana y los controles en azul marino están en `app/index.html`. El catálogo de diseños registra el tema aprobado.
+- `bash scripts/verificar.sh` dio `TODO OK`. En Chromium con vista móvil se comprobó el contraste, la escala ámbar, naranja y coral, el detalle Hoy/Semana, el registro de una serie en modo invitado y su recuperación sin conexión.
+- Pendiente al abrir el PR: fusionar en `main` y verificar la versión de GitHub Pages. Commits del diseño: `c4b4ac7` y `4bc0a61`.
+
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · parpadeo al volver atrás desde otra pestaña
 - Italo reportó: con una rutina iniciada, ir a Inicio, volver a Sesión y deslizar atrás mostraba Inicio un segundo y después saltaba a la lista de rutinas. Pasaba porque al volver a Sesión se agregaban dos pasos al historial de una vez, y el del medio (la lista) nunca se vio, así que el celular guardaba la foto de Inicio. Ahora, si llegas a la rutina abierta desde otra pestaña, atrás vuelve directo a Inicio (lo que muestra la vista previa); si entraste desde la lista de rutinas, atrás vuelve a la lista como antes (`S.atrasLista`).
 - Commit: el de este PR.
