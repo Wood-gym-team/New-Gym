@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · encabezado cortado con Roble claro
+- Italo comentó en el artifact que la pantalla de Sesión "se corta y se ve feo". Con el fondo de veta de Roble claro se notaba que `body` tenía el margen de 8 px del navegador (el encabezado quedaba como una caja recortada con veta a los lados y arriba) y que en pantallas anchas el encabezado solo cubría la columna de 480 px. Ahora `body` va sin margen y el encabezado se extiende a todo el ancho.
+- Commit: el de este PR.
+
 ## 2026-12-01 · Codex · tema Roble claro
 
 - El fondo crema con vetas, el vidrio esmerilado de Músculos de la semana y los controles en azul marino están en `app/index.html`. El catálogo de diseños registra el tema aprobado.
