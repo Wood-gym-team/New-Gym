@@ -43,6 +43,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió achicar el selector "General / Por músculo" de Cumplimiento: ahora es más angosto y bajo (`.seg-sm`).
 - Italo pidió achicar la barra de pestañas de abajo: menos alto (íconos de 19 px, letra 11,5 px, menos relleno), de ~64 a ~50 px.
 - Italo pidió quitar el botón "Siguiente ejercicio" que aparece al terminar las series de un ejercicio. Se quitó; el siguiente ejercicio se abre tocándolo. El botón "Volver a …" (cuando haces otro ejercicio mientras esperas una máquina) se mantiene.
+- Italo pidió sacar el muñeco chico de la tarjeta del ejercicio y ponerlo más grande dentro de la ficha (los 3 puntitos de la foto). Ahora `exFoco` va solo en `exInfoSheet`, a 190 px de alto.
 - `app/muneco.js` guarda hasta 12 pinturas en memoria (antes 4), para no repintar al cambiar de ejercicio.
 - Commit: el de este PR.
 
