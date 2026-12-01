@@ -36,6 +36,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · logo en Inicio, muñeco grande abajo
+- Italo pidió (comentario en el artifact) que el muñeco del encabezado salga solo en Sesión, que Inicio muestre arriba el logo con el nombre y el muñeco en grande abajo. Ahora: encabezado de Inicio = logo (`app/iconos/logo.png`, recortado del logo nuevo) + "Woodgym"; Esfuerzo y Cuenta sin muñeco; Inicio termina con la tarjeta "Músculos de la semana" (`musculosCard()`, figura grande que abre el detalle por músculo).
+- `scripts/artefacto/armar.py` mete el logo dentro del HTML; `sw.js` lo guarda para usar sin conexión.
+- Commit: el de este PR.
+
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · confirmar al eliminar rutina
 - Italo comentó en el artifact que "Eliminar rutina" borraba sin preguntar y después dejaba la ventana abierta en la rutina siguiente (riesgo de borrar otra por error). Ahora el primer toque pide confirmar ("¿Eliminar …?" con Cancelar / Sí, eliminar, `S.rutDelConf`) y al borrar se cierra la ventana y vuelves a la lista de rutinas.
 - Se corrigió el texto de rutina vacía, que todavía hablaba de las flechas para ordenar.

@@ -62,7 +62,10 @@ p { margin: 0; }
 /* encabezado */
 .top { position: sticky; top: 0; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -12px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; padding: 10px max(16px, env(safe-area-inset-left, 0px)) 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .cur-card { scroll-margin-top: 96px; }
-.top-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.top-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.top-logo { flex: none; height: calc(56px - 20px * var(--hp)); width: auto; display: block; }
+.body-card { display: block; width: 100%; padding: 4px 0 0; background: none; border: 0; cursor: pointer; }
+.body-card svg { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
 .tabs button { position: relative; }
 .tab-aviso { position: absolute; top: 6px; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
 .top { --hp: 0; }
@@ -1681,6 +1684,14 @@ function bodyFab(mode) {
   const total = DAY.reduce((a, d, si) => a + (cutSet().has(si) && !logsFor(si).length ? 0 : Math.max(nS(si), logsFor(si).length)), 0);
   return `<button class="bodyfab ${S.pulse ? 'pulse' : ''}" data-a="bodyOpen" aria-label="Ver músculos trabajados">${(() => { const lv = bodyLevels('hoy'); return `<span class="bf-figs"><span class="bf-fig">${bodySvg(lv, 'front')}</span><span class="bf-fig">${bodySvg(lv, 'back')}</span></span>`; })()}<span class="bf-t">${S.logs.length}/${total}</span></button>`;
 }
+// Inicio: el muñeco grande con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
+function musculosCard() {
+  return `<section class="card">
+    <div class="slot-head"><h2>Músculos de la semana</h2></div>
+    <button class="body-card" data-a="bodyOpen" data-v="semana" aria-label="Ver el detalle por músculo">${bodySvg(bodyLevels('semana'))}</button>
+    <div class="mus-scale"><span>0%</span><i></i><span>100%</span><b></b><span>no toca</span></div>
+  </section>`;
+}
 function bodySheet() {
   const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
   const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front')).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
@@ -1778,19 +1789,20 @@ const ICONS = {
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
-  const views = { inicio: () => viewInicioApp() + sesionesCard(), hoy: viewHoy, semana: viewSemana, guia: viewGuia, cuenta: viewCuenta, rutina: viewRutina };
+  const views = { inicio: () => viewInicioApp() + sesionesCard() + musculosCard(), hoy: viewHoy, semana: viewSemana, guia: viewGuia, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
   const home = S.tab === 'hoy' && S.home;
   useDay(S.rut);
-  const fab = home || S.tab === 'inicio' ? bodyFab('semana') : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'inicio' ? `${HIST.filter(h => h.f.getMonth() === HOY.getMonth() && h.f.getFullYear() === HOY.getFullYear()).length} entrenamientos en ${MESES_L[HOY.getMonth()]}` : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'} en rotación` : clockTxt();
+  // el muñeco va arriba solo en Sesión; en Inicio va el logo y el muñeco grande abajo (Italo 2026-12-01)
+  const fab = S.tab !== 'hoy' ? '' : home ? bodyFab('semana') : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'inicio' ? `${HIST.filter(h => h.f.getMonth() === HOY.getMonth() && h.f.getFullYear() === HOY.getFullYear()).length} entrenamientos en ${MESES_L[HOY.getMonth()]}` : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'} en rotación` : clockTxt();
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     <header class="top">
-      <div class="top-l"><span class="eyebrow">${fechaHoy()}${home || S.tab === 'inicio' || S.tab === 'cuenta' ? '' : ` · Día ${S.rut + 1}`}</span><h1>${S.tab==='inicio'?'Inicio':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1><span class="clock" id="clock">${clk}</span></div>
-      ${S.tab === 'cuenta' ? '' : fab}
+      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l"><span class="eyebrow">${fechaHoy()}${home || S.tab === 'inicio' || S.tab === 'cuenta' ? '' : ` · Día ${S.rut + 1}`}</span><h1>${S.tab==='inicio'?'Woodgym':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1><span class="clock" id="clock">${clk}</span></div>
+      ${fab}
     </header>
     ${views[S.tab]()}
   </main>
