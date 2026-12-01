@@ -46,6 +46,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió sacar el muñeco chico de la tarjeta del ejercicio y ponerlo más grande dentro de la ficha (los 3 puntitos de la foto). Ahora `exFoco` va solo en `exInfoSheet`, a 190 px de alto.
 - Italo pidió sacar el "Día N de M" de la barra de arriba dentro de la rutina (entre "‹ Rutinas" y "Editar").
 - Italo pidió quitar el botón "‹ Rutinas" dentro de la rutina: se vuelve a la lista con el gesto atrás o tocando la pestaña Sesión. Queda solo "Editar" a la derecha.
+- También se quitó "Editar" de esa barra (y la barra entera): mientras avanzas en la rutina se edita con las opciones de cada ejercicio; la rutina completa se edita desde la lista de rutinas.
 - `app/muneco.js` guarda hasta 12 pinturas en memoria (antes 4), para no repintar al cambiar de ejercicio.
 - Commit: el de este PR.
 
