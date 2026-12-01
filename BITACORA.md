@@ -36,6 +36,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · parpadeo al volver atrás desde otra pestaña
+- Italo reportó: con una rutina iniciada, ir a Inicio, volver a Sesión y deslizar atrás mostraba Inicio un segundo y después saltaba a la lista de rutinas. Pasaba porque al volver a Sesión se agregaban dos pasos al historial de una vez, y el del medio (la lista) nunca se vio, así que el celular guardaba la foto de Inicio. Ahora, si llegas a la rutina abierta desde otra pestaña, atrás vuelve directo a Inicio (lo que muestra la vista previa); si entraste desde la lista de rutinas, atrás vuelve a la lista como antes (`S.atrasLista`).
+- Commit: el de este PR.
+
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · se quita la pestaña Esfuerzo
 - Italo pidió quitar la hoja de Esfuerzo. Se borró la pestaña y su guía (`viewGuia`); quedan Inicio, Sesión y Cuenta. El RIR se sigue pidiendo en cada serie.
 - Commit: el de este PR.
