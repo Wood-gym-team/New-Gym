@@ -2,7 +2,7 @@
 // Capa de datos de REVISIÓN: misma interfaz que app/datos/index.js, pero todo en memoria
 // (con copia en localStorage si el navegador lo deja). No habla con Supabase.
 window.crearDatosDemo = async function () {
-  const CLAVE = 'gym-demo-v1';
+  const CLAVE = 'gym-demo-v2'; // v2: ejemplos con series en la semana actual (para ver el muñeco pintado)
   const nuevoId = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36));
   const ahora = () => new Date().toISOString();
   let T = null;
@@ -101,18 +101,22 @@ window.crearDatosDemo = async function () {
     const ids = R.map(([nombre, slots], k) => { const id = nuevoId(); const n = ahora(); t.rutinas[id] = { id, nombre, orden: k, slots, creado_en: n, actualizado_en: n, borrado: false }; return id; });
     const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
     // días hacia atrás en que se entrenó (más o menos 3 por semana, con una semana floja)
-    const dias = [27, 25, 23, 20, 18, 13, 11, 9, 6, 4, 2];
+    // y en la semana actual: el lunes (o hoy, si es lunes) completa y hoy a la mañana una a medias,
+    // para que el muñeco "Semana" salga pintado con distintos niveles
+    const lun = (hoy.getDay() + 6) % 7; // días desde el lunes
+    const viejas = [27, 25, 23, 20, 18, 13, 11, 9, 6, 4, 2].filter(d => d > lun).map((d, i) => [d, i % 3, 99, 19]);
+    const actuales = lun >= 1 ? [[lun, 0, 99, 19], [0, 1, 3, 8]] : [[0, 0, 99, 8]];
     const vez = {};
-    dias.forEach((dAtras, i) => {
-      const k = i % 3, [nombre, slots] = R[k];
-      const ini = new Date(hoy); ini.setDate(ini.getDate() - dAtras); ini.setHours(19, 10, 0, 0);
+    [...viejas, ...actuales].forEach(([dAtras, k, hasta, hora]) => {
+      const [nombre, slots] = R[k];
+      const ini = new Date(hoy); ini.setDate(ini.getDate() - dAtras); ini.setHours(hora, 10, 0, 0);
       const sid = nuevoId(), iso = ini.toISOString();
       let reloj = ini.getTime() + 4 * 60e3, n = 0;
       slots.forEach((d, si) => {
         const ex = d.alts[0], v = vez[ex] = (vez[ex] || 0) + 1;
         const base = KG[ex] ?? 10, paso = base >= 40 ? 2.5 : base > 0 ? 1 : 0;
         const peso = base + paso * Math.floor((v - 1) / 2);
-        const corta = dAtras === 13 && si >= 3; // una sesión recortada por tiempo
+        const corta = (dAtras === 13 && si >= 3) || si >= hasta; // sesiones recortadas por tiempo
         if (corta) return;
         for (let s = 1; s <= d.sets; s++) {
           reloj += (d.type === 'comp' ? 150 : 80) * 1e3;

@@ -19,7 +19,7 @@ CORTO = {
     "espalda": "espalda", "pecho": "pecho", "cuadriceps": "cuad", "isquios_gluteos": "isq",
     "hombro_lateral": "lat", "hombro_posterior": "post", "triceps": "tri", "biceps": "bi",
     "pantorrillas": "pant", "hombro_anterior": "front", "abdomen": "abs", "lumbar": "lumbar",
-    "antebrazo": "ante",
+    "antebrazo": "ante", "aductores": "adu", "trapecio": "trap",
 }
 EQUIPO = {
     "barra": "Barra", "mancuernas": "Mancuernas", "maquina": "Máquina", "polea": "Polea",

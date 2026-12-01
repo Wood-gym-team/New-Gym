@@ -66,8 +66,8 @@
 
 ## Mapa de calor muscular (Italo, 2026-11-25)
 
-- Figura musculosa de frente y espalda, piel durazno `#F6CBA8`, contorno café `#B5714A`.
-- Músculos que tocan hoy: **solo borde rojo al inicio**, sin relleno; se pintan de piel a rojo según las series hechas. Los que no tocan: piel con borde café.
+- Figura de frente y espalda. ~~Piel durazno `#F6CBA8`, contorno café `#B5714A`.~~ Desde el 2026-12-01 es el **muñeco que calcó Italo** (naranja `#FF9813`, sombras y líneas café oscuro), en `app/muneco.js`. Cada músculo es una región con nombre, recortada a la silueta. Músculos nuevos en la app: **aductores** y **trapecio** (grupos sin meta semanal); oblicuos cuentan como abdomen, glúteo y abductores como isquios y glúteos, romboides y dorsal como espalda; serrato y tibial no se pintan.
+- Músculos que tocan: ~~solo borde rojo al inicio~~ desde el 2026-12-01 parten con un **tinte rojo suave** (las líneas del dibujo ya marcan el borde) y se llenan de rojo según las series hechas. Los que no tocan quedan como el dibujo.
 - En el encabezado va sin recuadro, con el conteo de series al costado.
 
 ## Íconos de ejercicios

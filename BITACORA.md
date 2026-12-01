@@ -36,6 +36,20 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · muñeco calcado
+- Italo mandó una segunda versión del muñeco: un SVG calcado (1,3 MB, mismos ids de músculos, naranja `#FF9813` con sombras y líneas). Reemplaza al de madera de la entrada de abajo, en el mismo PR.
+- `scripts/armar_muneco.py` lo simplifica (los trazos iban píxel a píxel) y lo deja en `app/muneco.js` (~115 KB, se ve igual). El dibujo se pone una vez en la página y cada muñeco lo reutiliza con `<use>`; encima van las regiones pintadas y arriba de todo las líneas del dibujo.
+- Como las líneas del dibujo tapan los bordes, los músculos que tocan parten con un tinte rojo suave en vez de borde rojo. `DECISIONES.md` al día.
+- El SVG original no se sube al repo (pesa mucho); para regenerar hay que pedírselo a Italo.
+- Los datos de ejemplo del artifact (`scripts/artefacto/datos-demo.js`, clave `gym-demo-v2`) ahora traen sesiones en la semana actual, para ver el muñeco pintado. El rojo quedó más fuerte (22% al empezar, 100% al llegar a la meta).
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · muñeco de madera nuevo
+- A Italo no le gustaba el muñeco del encabezado y de "Lo que llevas". Mandó un SVG nuevo hecho con ChatGPT (madera, frente y espalda, un path con nombre por músculo). Se reemplazó el dibujo de `bodyFigure` por el suyo: silueta con textura de madera, músculos recortados a la silueta (así no se salen las líneas que en el original quedaban fuera), bordes que no engordan al achicarse (`vector-effect`).
+- Grupos nuevos en `data/musculos.json`: **aductores** (secundario en sentadilla, prensa, hack, búlgara y zancadas) y **trapecio** (secundario en remo con barra, remo en T, remo con pecho apoyado y face pull). Sin meta semanal, así que no cambian el puntaje de cumplimiento. `REGION_GRUPO` dice qué grupo pinta cada región.
+- Pendiente: si Italo quiere glúteo, abductores, serrato u oblicuos como grupos propios, hay que agregarlos y asignarlos a ejercicios.
+- Commit: el de este PR.
+
 ## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · nombre Woodgym y logo nuevo
 - Italo mandó el logo (mascota de madera) y pidió llamar la app **Woodgym**. Íconos nuevos en `app/iconos/` (180, 192, 512 y maskable sacados del ícono oscuro de 1024; `favicon.ico` tal cual). Nombre en el manifest, el título y la pantalla de entrar. El artifact también se llama Woodgym. Nueva línea en `DECISIONES.md`.
 - En el celular, el ícono instalado puede tardar en cambiar: Android lo actualiza solo después de un rato; si no, desinstalar y volver a instalar desde la URL.

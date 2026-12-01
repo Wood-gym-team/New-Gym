@@ -17,6 +17,8 @@
     "hombro_anterior":  { "nombre": "Hombro anterior",   "meta_semanal": null },
     "abdomen":          { "nombre": "Abdomen",           "meta_semanal": null },
     "lumbar":           { "nombre": "Lumbar",            "meta_semanal": null },
-    "antebrazo":        { "nombre": "Antebrazo",         "meta_semanal": null }
+    "antebrazo":        { "nombre": "Antebrazo",         "meta_semanal": null },
+    "aductores":        { "nombre": "Aductores",         "meta_semanal": null },
+    "trapecio":         { "nombre": "Trapecio",          "meta_semanal": null }
   }
 }
