@@ -17,7 +17,8 @@ prototipo/
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
   index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
-  muneco.js            GENERADO por scripts/armar_muneco.py: el muñeco de músculos (dibujo de Italo); no editar a mano
+  muneco.js            separa y colorea las zonas del mapa según la carga por músculo
+  mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
   sw.js                service worker (sin señal); manifest.webmanifest e iconos/ para instalar
   config.ejemplo.js    molde de config.js (URL + clave pública de Supabase); config.js no va al repo
   datos/               capa de datos: lo único que lee y guarda (ver datos/LEEME.md)
@@ -46,7 +47,6 @@ scripts/
   verificar.sh         datos + sintaxis del prototipo y de app/ + secretos → "TODO OK"
   validar_datos.py     coherencia de data/
   armar_catalogo.py    data/ → app/catalogo.js (verificar.sh avisa si quedó viejo)
-  armar_muneco.py      SVG calcado del muñeco → app/muneco.js (simplificado, ~110 KB)
   importar_opengym.py  regenera data/fuentes/opengym/biblioteca.json
   artefacto/           armar.py + datos-demo.js: app/ → un HTML con datos de ejemplo para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
