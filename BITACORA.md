@@ -42,6 +42,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo aclaró que en la lista de rutinas el muñeco debe mostrar lo que entrena cada rutina. Ahora cada rutina de la lista lleva un muñeco chico en vez del número grande (`rutFoco`: cada músculo según las series que le da la rutina, el más trabajado entero); "Día N" pasó a la línea de abajo.
 - Italo pidió achicar el selector "General / Por músculo" de Cumplimiento: ahora es más angosto y bajo (`.seg-sm`).
 - Italo pidió achicar la barra de pestañas de abajo: menos alto (íconos de 19 px, letra 11,5 px, menos relleno), de ~64 a ~50 px.
+- Italo pidió quitar el botón "Siguiente ejercicio" que aparece al terminar las series de un ejercicio. Se quitó; el siguiente ejercicio se abre tocándolo. El botón "Volver a …" (cuando haces otro ejercicio mientras esperas una máquina) se mantiene.
 - `app/muneco.js` guarda hasta 12 pinturas en memoria (antes 4), para no repintar al cambiar de ejercicio.
 - Commit: el de este PR.
 
