@@ -36,6 +36,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-01 · Codex · mapa muscular de madera dorada
+- Se incorporó la figura que aprobó Italo, con vetas y separaciones transparentes, a Inicio, Sesión y el detalle muscular. La carga por series pasa de madera ámbar a naranja al 50 % y a coral al 100 %.
+- El WebP se guarda para usar sin señal y se incluye en la versión de revisión. El mismo contorno frontal del hombro toma la mayor carga de sus dos grupos.
+- Pendientes de esta integración: ninguno. Commit: el de este PR.
+
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin conteo de entrenamientos en Inicio
 - Italo pidió quitar "N entrenamientos en <mes>" del encabezado de Inicio. Ahora Inicio muestra solo fecha, logo y "Woodgym" (se quitó `MESES_L`, que ya no se usaba).
 - Commit: el de este PR.

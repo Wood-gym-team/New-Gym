@@ -66,8 +66,9 @@
 
 ## Mapa de calor muscular (Italo, 2026-11-25)
 
-- Figura de frente y espalda. ~~Piel durazno `#F6CBA8`, contorno café `#B5714A`.~~ Desde el 2026-12-01 es el **muñeco que calcó Italo** (naranja `#FF9813`, sombras y líneas café oscuro), en `app/muneco.js`. Cada músculo es una región con nombre, recortada a la silueta. Músculos nuevos en la app: **aductores** y **trapecio** (grupos sin meta semanal); oblicuos cuentan como abdomen, glúteo y abductores como isquios y glúteos, romboides y dorsal como espalda; serrato y tibial no se pintan.
-- Músculos que tocan: ~~solo borde rojo al inicio~~ desde el 2026-12-01 parten con un **tinte rojo suave** (las líneas del dibujo ya marcan el borde) y se llenan de rojo según las series hechas. Los que no tocan quedan como el dibujo.
+- Figura de frente y espalda. Desde el 2026-12-01, se usa la **madera dorada aprobada por Italo** con vetas y separaciones transparentes. Cada zona toma la carga del grupo correspondiente. El hombro frontal comparte contorno y usa el mayor valor entre deltoides anterior y lateral.
+- El color parte en madera ámbar al 0 %, pasa por el naranja de los hombros de la referencia al 50 % y llega al coral del pecho al 100 %. Las vetas se mantienen visibles. (Italo, 2026-12-01)
+- Aductores y trapecio son grupos sin meta semanal. Oblicuos cuentan como abdomen, glúteo y abductores como isquios y glúteos, romboides y dorsal como espalda. Serrato y tibial se mantienen en madera base.
 - En el encabezado va sin recuadro, con el conteo de series al costado.
 
 ## Íconos de ejercicios
