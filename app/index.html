@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
-<meta name="theme-color" content="#EEF1F5">
+<meta name="theme-color" content="#F3E4D0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconos/favicon.ico" sizes="any">
 <link rel="icon" href="iconos/icono-192.png" type="image/png">
@@ -564,6 +564,74 @@ button.day { cursor: pointer; }
 .hs-set.drop { opacity: .85; }
 .hs-n { font-weight: 600; color: var(--muted); text-align: center; }
 .hs-del { border: 0; background: var(--surface-2); color: var(--muted); border-radius: 8px; height: 32px; font: inherit; cursor: pointer; }
+
+/* Roble claro. La veta queda al fondo y el vidrio se reserva para el mapa muscular. */
+:root:not([data-theme="dark"]) {
+  --bg: #F3E4D0;
+  --surface: #FFFAF3;
+  --surface-2: #F1E8DC;
+  --ink: #16243A;
+  --muted: #4E5867;
+  --line: #B8AA98;
+  --accent: #192E49;
+  --accent-soft: #E4EAF0;
+  --roble-luz: #F9F1E5;
+  --roble-tono: #D9A978;
+  --roble-veta: rgba(125, 75, 38, .10);
+  --roble-borde: rgba(255, 255, 255, .82);
+  --roble-vidrio: rgba(255, 251, 244, .77);
+  --roble-cromo: #FBF3E8;
+  --roble-sombra: rgba(82, 53, 27, .10);
+  --roble-foco: #945320;
+}
+
+:root:not([data-theme="dark"]) body {
+  background:
+    radial-gradient(ellipse at 45% 0%, var(--roble-luz), transparent 82%),
+    repeating-radial-gradient(ellipse 68% 26% at 6% 82%, transparent 0 21px, var(--roble-veta) 22px, transparent 24px 35px),
+    radial-gradient(ellipse at 5% 72%, var(--roble-tono), transparent 77%),
+    var(--bg);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+:root:not([data-theme="dark"]) :is(.top, .tabs) {
+  background: var(--roble-cromo);
+}
+
+:root:not([data-theme="dark"]) .app > .card:not(.dragging) {
+  box-shadow: inset 0 1px 0 var(--roble-borde), 0 4px 14px var(--roble-sombra);
+}
+
+:root:not([data-theme="dark"]) .card:has(> .body-card) {
+  border-color: var(--roble-borde);
+  box-shadow: inset 0 1px 0 var(--roble-borde), 0 12px 26px var(--roble-sombra);
+}
+
+:root:not([data-theme="dark"]) .card:has(> .body-card) .slot-head h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+:root:not([data-theme="dark"]) :is(.tabs, .seg) button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:root:not([data-theme="dark"]) .body-card:focus-visible {
+  outline-color: var(--roble-foco);
+  border-radius: 10px;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-theme="dark"]) .card:has(> .body-card) {
+    background: var(--roble-vidrio);
+    -webkit-backdrop-filter: blur(16px) saturate(112%);
+    backdrop-filter: blur(16px) saturate(112%);
+  }
+}
 </style>
 </head>
 <body>
