@@ -36,6 +36,20 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin conteo de entrenamientos en Inicio
+- Italo pidió quitar "N entrenamientos en <mes>" del encabezado de Inicio. Ahora Inicio muestra solo fecha, logo y "Woodgym" (se quitó `MESES_L`, que ya no se usaba).
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · logo en Inicio, muñeco grande abajo
+- Italo pidió (comentario en el artifact) que el muñeco del encabezado salga solo en Sesión, que Inicio muestre arriba el logo con el nombre y el muñeco en grande abajo. Ahora: encabezado de Inicio = logo (`app/iconos/logo.png`, recortado del logo nuevo) + "Woodgym"; Esfuerzo y Cuenta sin muñeco; Inicio termina con la tarjeta "Músculos de la semana" (`musculosCard()`, figura grande que abre el detalle por músculo).
+- `scripts/artefacto/armar.py` mete el logo dentro del HTML; `sw.js` lo guarda para usar sin conexión.
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · confirmar al eliminar rutina
+- Italo comentó en el artifact que "Eliminar rutina" borraba sin preguntar y después dejaba la ventana abierta en la rutina siguiente (riesgo de borrar otra por error). Ahora el primer toque pide confirmar ("¿Eliminar …?" con Cancelar / Sí, eliminar, `S.rutDelConf`) y al borrar se cierra la ventana y vuelves a la lista de rutinas.
+- Se corrigió el texto de rutina vacía, que todavía hablaba de las flechas para ordenar.
+- Commit: el de este PR.
+
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · muñeco calcado
 - Italo mandó una segunda versión del muñeco: un SVG calcado (1,3 MB, mismos ids de músculos, naranja `#FF9813` con sombras y líneas). Reemplaza al de madera de la entrada de abajo, en el mismo PR.
 - `scripts/armar_muneco.py` lo simplifica (los trazos iban píxel a píxel) y lo deja en `app/muneco.js` (~115 KB, se ve igual). El dibujo se pone una vez en la página y cada muñeco lo reutiliza con `<use>`; encima van las regiones pintadas y arriba de todo las líneas del dibujo.
