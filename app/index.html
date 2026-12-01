@@ -12,12 +12,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
+@font-face {
+  font-family: "Woodgym Open Sans";
+  src: url("fuentes/woodgym-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Woodgym Open Sans";
+  src: url("fuentes/woodgym-semibold.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
 /* Layout: una columna tipo app de celular (máx. 480px), barra de pestañas fija abajo, todo operable con el pulgar */
 :root {
   --bg: #EEF1F5;
   --surface: #FFFFFF;
   --surface-2: #E4E9F0;
-  --ink: #131820;
+  --ink: #131820; --marca-ambar: #A65B20;
   --muted: #5A6472;
   --line: #D5DCE5;
   --accent: #1E4FD8;
@@ -39,6 +51,7 @@
 /* tema claro fijo (Italo 2026-11-25); el oscuro queda solo con data-theme="dark" */
 :root[data-theme="dark"] {
   --bg: #0D1015; --surface: #161A21; --surface-2: #20262F; --ink: #E8ECF2; --muted: #96A0AD; --line: #2A313B;
+  --marca-ambar: #E9A256;
   --accent: #7096FF; --accent-soft: #1C2A4D; --accent-ink: #0B1020;
   --ok: #4CC683; --ok-soft: #143222; --warn: #E8AE4C; --warn-soft: #3A2C12; --bad: #F2766B; --bad-soft: #3D1A18;
   --tag: #B39DFF; --tag-soft: #2A2245; color-scheme: dark;
@@ -71,6 +84,15 @@ p { margin: 0; }
 .top { --hp: 0; }
 .top .eyebrow { display: block; overflow: hidden; max-height: calc(16px * (1 - var(--hp))); opacity: calc(1 - var(--hp) * 1.4); }
 .top h1 { font-size: calc(22px - 5px * var(--hp)); }
+.top h1.marca-nombre {
+  font-family: "Woodgym Open Sans", var(--body);
+  font-size: calc(26px - 7px * var(--hp));
+  font-weight: 600;
+  letter-spacing: -.041em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.marca-nombre span { color: var(--marca-ambar); font-weight: 400; }
 .clock { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .clock { display: flex; align-items: center; gap: 6px; }
 .clock b { color: var(--ink); font-weight: 600; font-size: 15px; font-family: var(--display); letter-spacing: .02em; min-width: 34px; }
@@ -1758,7 +1780,7 @@ function render() {
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     <header class="top">
-      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l"><span class="eyebrow">${fechaHoy()}${home || S.tab === 'inicio' || S.tab === 'cuenta' ? '' : ` · Día ${S.rut + 1}`}</span><h1>${S.tab==='inicio'?'Woodgym':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l"><span class="eyebrow">${fechaHoy()}${home || S.tab === 'inicio' || S.tab === 'cuenta' ? '' : ` · Día ${S.rut + 1}`}</span><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>
     ${views[S.tab]()}
