@@ -1,5 +1,9 @@
 # Diseños aplicados de Woodgym
 
+## Tema claro
+
+**Roble claro**, aprobado el 1 de diciembre de 2026. Fondo crema con vetas suaves, mapa muscular sobre vidrio esmerilado y controles en azul marino. Los tonos ámbar, naranja y coral conservan su significado en el mapa. Los estilos están al final del bloque CSS de [la app](../app/index.html).
+
 ## Nombre gráfico
 
 La opción aprobada el 1 de diciembre de 2026 se usa en el encabezado de Inicio. Lleva **wood** en Open Sans Semibold y **gym** en Open Sans Regular, todo en minúsculas.
