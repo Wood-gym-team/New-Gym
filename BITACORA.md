@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-01 · Codex · se separa el cuello del trapecio
+
+- El mapa muscular conserva el tono de madera del cuello, de frente y de espalda, cuando se pinta el trapecio o la espalda. Se conservan las zonas y la escala de los demás músculos.
+- Verificado al 50 % y al 100 % con el mapa de la app. Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
 ## 2026-12-01 · Codex · se restablece el tema claro anterior
 
 - Italo pidió revertir el tema Roble claro y revisar los próximos cambios visuales de a uno. Se recuperó la paleta clara anterior y se mantuvieron el logo, el mapa muscular y los cambios de navegación y de disposición del PR #19.
