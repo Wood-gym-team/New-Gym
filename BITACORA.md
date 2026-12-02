@@ -42,6 +42,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió volver a poner un encabezado en la lista de rutinas, pero más sutil: ahora va la fecha chica y "¿Qué entrenas hoy?" en el flujo de la página, sin franja fija ni fondo (`.rut-head`).
 - Italo pidió volver a poner el botón de play redondo en cada rutina para entrar directo. Reemplaza a la flecha; tocar la tarjeta sigue desplegando el resumen con "Iniciar".
 - Italo pidió sacar la fecha de la lista de rutinas y de Inicio, y cambiar "¿Qué entrenas hoy?" por "Tus rutinas" con el logo al lado (por ahora).
+- Italo pidió que el play de la rutina en curso se pinte verde (como la etiqueta "En curso") con una animación que gire por el borde, una vuelta por segundo (`.rut-play.curso`).
 - Commit: el de este PR.
 
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin encabezado en la lista de rutinas, muñeco por ejercicio

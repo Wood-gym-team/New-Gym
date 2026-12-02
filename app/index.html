@@ -539,6 +539,11 @@ button.day { cursor: pointer; }
 .rut-start svg { width: 13px; height: 13px; fill: currentColor; }
 .rut-play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); display: grid; place-items: center; padding: 0; }
 .rut-play svg { width: 13px; height: 13px; fill: currentColor; margin-left: 2px; }
+/* rutina en curso: play con los colores de "En curso" y un arco que da una vuelta por segundo (Italo 2026-12-02) */
+.rut-play.curso, .rut-item.next .rut-play.curso { position: relative; background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+.rut-play.curso::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(var(--ok) 0 90deg, transparent 90deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); animation: giro 1s linear infinite; pointer-events: none; }
+@keyframes giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rut-play.curso::before { animation-duration: 4s; } }
 .rut-item.next .rut-play { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .rut-item.next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .rut-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px 8px 6px 4px; }
@@ -1508,7 +1513,7 @@ function viewInicio() {
   const nx = nextRut();
   const item = (x, k) => `<div class="rut-item ${k === nx ? 'next' : ''}" data-rut="${k}" data-id="${x.id}">
       <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : k === nx ? '<span class="rut-tag">Te toca</span>' : ''}</b><span class="small muted">Día ${k + 1} · ${x.slots.length ? `${x.slots.length} ejercicios · ~${rutMins(x.slots)} min${x.last ? ` · <span class="nw">${x.last}</span>` : ''}` : 'Sin ejercicios'}</span></span></button>
-      <span class="rut-acts"><button class="rut-ed" data-a="rutEdit" data-v="${k}">Editar</button>${x.slots.length ? `<button class="rut-play" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
+      <span class="rut-acts"><button class="rut-ed" data-a="rutEdit" data-v="${k}">Editar</button>${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
         <button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>
