@@ -525,9 +525,9 @@ button.day { cursor: pointer; }
 .rut-item button:focus:not(:focus-visible) { outline: none; }
 .rut-item.dragging { position: relative; z-index: 14; box-shadow: 0 14px 34px rgba(10, 20, 40, .28); transition: none; }
 .rut-acts { display: flex; align-items: center; gap: 6px; }
-.rut-head { padding: 6px 2px 0; margin-bottom: -4px; }
-.rut-head .eyebrow { display: block; }
-.rut-head h2 { margin: 2px 0 0; font-size: 19px; }
+.rut-head { display: flex; align-items: center; gap: 8px; padding: 4px 2px 0; margin-bottom: -4px; }
+.rut-logo { height: 30px; width: auto; display: block; }
+.rut-head h2 { margin: 0; font-size: 19px; }
 .rut-fig { display: flex; gap: 2px; padding: 4px 2px; }
 .rut-fig .bodyfig { height: 84px; width: auto; display: block; }
 .rut-det { grid-column: 1 / -1; padding: 2px 4px 6px 12px; }
@@ -1515,7 +1515,7 @@ function viewInicio() {
       </div>` : ''}
     </div>`;
   return `
-    <div class="rut-head"><span class="eyebrow">${fechaHoy()}</span><h2>¿Qué entrenas hoy?</h2></div>
+    <div class="rut-head"><img class="rut-logo" src="iconos/logo.png" alt=""><h2>Tus rutinas</h2></div>
     <div class="rut-list">${RUT.map(item).join('')}</div>
     <button class="btn ghost block" data-a="rutNew">+ Crear rutina</button>`;
 }
@@ -1849,7 +1849,7 @@ function render() {
   const sinTop = S.tab === 'hoy' && home;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top">
-      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l"><span class="eyebrow">${fechaHoy()}${home || S.tab === 'inicio' || S.tab === 'cuenta' ? '' : ` · Día ${S.rut + 1}`}</span><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}${home || S.tab === 'cuenta' ? '' : ` · Día ${S.rut + 1}`}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}
