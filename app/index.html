@@ -267,6 +267,12 @@ p { margin: 0; }
 .ed-opts .sug-act { margin-top: auto; }
 .ed-opts .opt-s { min-height: 2.4em; font-size: 11px; line-height: 1.2; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .opt.sug { border-style: dashed; background: var(--surface-2); }
+.opt.vacio { border-style: dashed; background: var(--surface-2); }
+.opt.vacio .opt-pic { background: transparent; border: 1px dashed var(--line); }
+.opt.vacio:not(.a) { opacity: .6; }
+.opt.vacio.a { cursor: pointer; border-color: var(--accent); }
+.opt.vacio.a .opt-s { color: var(--accent); font-weight: 700; }
+.vacio-mas { font-size: 28px; font-weight: 300; line-height: 1; color: var(--accent); }
 .opt.sug .opt-pic img { opacity: .6; }
 .opt.sug .opt-s { color: var(--muted); }
 .sug-act { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
@@ -1235,7 +1241,10 @@ function act(a, v) {
       // "Otro": abre la lista para que elijas tú; la sugerida se descarta solo si eliges otro
       S.sugPrevEd = S.ed; S.ed = +i; S.sugRep = id; S.pick = 'alt'; S.q = ''; break;
     }
-    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; break;
+    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false; break;
+    // slot nuevo: primero aparece vacío con A/B/C; al elegir la A se sugieren B y C (Italo 2026-12-02)
+    case 'slotVacio': S.slotVacio = true; S.ed = null; S.edAncla = null; S.scrollVacio = true; break;
+    case 'slotVacioNo': S.slotVacio = false; break;
     case 'goSesion': S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0); break;
     case 'home': S.home = true; window.scrollTo(0, 0); break;
     case 'rutVer': S.rutVer = S.rutVer === +v ? null : +v; break;
@@ -1245,7 +1254,7 @@ function act(a, v) {
       S.home = false; S.rutVer = null; S.atrasLista = true; window.scrollTo(0, 0); break;
     }
     case 'rutEdit': S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; break;
-    case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.pick = 'new'; S.q = ''; break;
+    case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; break;
     case 'rutDel': {
       const k = S.edRut; if (!rutCanDel(k)) break;
       if (k === S.rut && S.logs.length) { S.edMsg = 'Esta rutina tiene una sesión en curso. Termínala antes de eliminarla.'; break; }
@@ -1389,7 +1398,7 @@ function act(a, v) {
       }
       if (S.pick === 'new') {
         DAY.push({ id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts: [v] });
-        S.ed = null;
+        S.ed = null; S.slotVacio = false;
         S.pick = null; resetSession(); break;
       } else if (S.cambiarK != null) {
         const d = DAY[S.ed], k = S.cambiarK; S.cambiarK = null;
@@ -1823,6 +1832,14 @@ function edTiles(d, i) {
   const all = mine.concat(sug);
   return `<div class="opts ed-opts">${all.join('')}</div>`;
 }
+// Slot recién agregado, todavía sin ejercicios: A lleva "Agregar ejercicio"; B y C esperan a que elijas A
+function slotVacioCard() {
+  const hueco = (l, a) => `<div class="opt vacio${a ? ' a' : ''}"${a ? ' role="button" tabindex="0" data-a="pickOpen" data-v="new"' : ''}><span class="opt-pic"><span class="opt-l">${l}</span>${a ? '<span class="vacio-mas" aria-hidden="true">+</span>' : ''}</span><span class="opt-s">${a ? 'Agregar ejercicio' : 'Se sugiere al elegir A'}</span></div>`;
+  return `<section class="card ed vacio-card" id="slotVacio">
+    <div class="ed-head"><span class="ed-title"><span class="num ed-n">${DAY.length + 1}</span><span style="min-width:0"><b>Slot nuevo</b><br><span class="small muted">Elige la opción A</span></span></span>${DAY.length ? '<span class="ed-move"><button class="ed-more" data-a="slotVacioNo" aria-label="Quitar slot nuevo">✕</button></span>' : ''}</div>
+    <div class="opts ed-opts">${hueco('A', true)}${hueco('B')}${hueco('C')}</div>
+  </section>`;
+}
 function viewRutina() {
   const slots = DAY.map((d, i) => {
     const open = S.ed === i;
@@ -1854,7 +1871,7 @@ function viewRutina() {
     <p class="small muted">${DAY.length ? 'Los cambios se guardan solos.' : 'Rutina vacía. Agrega el primer ejercicio; después puedes cambiar el orden manteniendo apretado un ejercicio.'}</p>
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
-    <button class="btn primary block" data-a="pickOpen" data-v="new">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>
+    ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>`}
     ${RUT.length > 1 ? (S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
       : `<button class="btn danger block" data-a="rutDel" ${rutCanDel(S.edRut) ? '' : 'disabled'}>Eliminar rutina</button>`) : ''}
@@ -1878,7 +1895,7 @@ function render() {
   const home = S.tab === 'hoy' && S.home;
   useDay(S.rut);
   // el muñeco va arriba solo en Sesión; en Inicio va el logo y el muñeco grande abajo (Italo 2026-12-01)
-  const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'inicio' ? '' : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'} en rotación` : clockTxt();
+  const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'inicio' ? '' : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'}` : clockTxt();
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
@@ -1933,6 +1950,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.focusName) { S.focusName = false; const n = document.getElementById('rutName'); if (n) { n.focus(); n.select(); } }
   setHp();
   { const wk = r.querySelector('.wk.sel'), c = wk && wk.parentElement; if (c) c.scrollLeft = wk.offsetLeft - c.offsetLeft - (c.clientWidth - wk.offsetWidth) / 2; }
+  if (S.scrollVacio) { S.scrollVacio = false; const c = r.querySelector('#slotVacio'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   armarAtras();
 }
