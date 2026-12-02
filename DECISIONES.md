@@ -21,6 +21,7 @@
 - Datos (registro de sesiones y series, rutinas y ajustes) en **Supabase, plan gratis**. Reemplaza a Google Sheets + Apps Script, que no se llegó a construir. (Italo, 2026-11-26)
   - **Primero en el celular** (IndexedDB) y se sincroniza solo cuando hay señal; la app funciona entera sin internet.
   - **Cuentas por usuario y Row Level Security desde el inicio**: cada fila tiene dueño y nadie ve las de otro. Hoy lo usa solo Italo, pero queda lista para más usuarios.
+  - Se entra con **Google** (botón principal) o con correo y contraseña, ambos por Supabase Auth. Google usa el flujo PKCE por HTTP, sin librería. Mismo correo = misma cuenta. (Italo, 2026-12-02)
   - Toda la lectura y escritura pasa por `app/datos/`; el resto de la app no habla con Supabase.
   - En el cliente va **solo la clave pública** (publishable/anon), y tampoco se sube al repo: va en `app/config.js` (ignorado) y en las variables del repo para publicar. La clave secreta y la contraseña de la base nunca salen de Supabase.
   - Sin librería de Supabase: cliente propio por HTTP en `app/datos/remoto.js` (sigue la regla de no usar npm).

@@ -18,6 +18,7 @@ import { crearDatos } from './datos/index.js';
 const datos = await crearDatos(window.GYM_CONFIG); // {url, clave}; sin config funciona solo local
 
 await datos.cuenta.entrar(email, contrasena);      // también crear(), salir(), usuario()
+await datos.cuenta.google();                       // va a Google; al volver, volverDeGoogle() termina de entrar
 
 const ses = await datos.sesiones.iniciar({ rutina_id, rutina_nombre });
 await datos.series.agregar({ sesion_id: ses.id, ejercicio_id: 'press_banca_barra',

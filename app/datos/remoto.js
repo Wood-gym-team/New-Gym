@@ -1,6 +1,6 @@
 // Cliente mínimo de Supabase, sin dependencias.
 // Habla directo con dos servicios de Supabase por HTTP:
-//   - /auth/v1  → cuentas (crear, entrar, renovar la sesión, salir)
+//   - /auth/v1  → cuentas (crear, entrar con correo o Google, renovar la sesión, salir)
 //   - /rest/v1  → tablas (leer y guardar filas)
 // Solo usa la clave pública (anon o publishable). Nunca pongas acá la clave secreta.
 
@@ -70,6 +70,26 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     return pase;
   }
 
+  // Entrar con Google (flujo PKCE de Supabase Auth): la app manda al usuario a
+  // Google y Google lo devuelve a `volverA` con ?code=…; ese código se canjea
+  // por el pase usando el `verificador` que solo conoce este celular.
+  function urlGoogle(volverA, desafio) {
+    const q = new URLSearchParams({
+      provider: 'google', redirect_to: volverA,
+      code_challenge: desafio, code_challenge_method: 's256',
+    });
+    return `${base}/auth/v1/authorize?${q}`;
+  }
+
+  async function canjearCodigo(codigo, verificador) {
+    const d = await pedir('/auth/v1/token?grant_type=pkce', {
+      metodo: 'POST', cuerpo: { auth_code: codigo, code_verifier: verificador },
+    });
+    const pase = aPase(d);
+    await guardarPase(pase);
+    return pase;
+  }
+
   async function salir() {
     const pase = await leerPase();
     await guardarPase(null);
@@ -124,5 +144,5 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     return pedir(`/rest/v1/${tabla}?${q}`, { pase });
   }
 
-  return { crearCuenta, entrar, salir, paseVigente, subir, bajar };
+  return { crearCuenta, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar };
 }

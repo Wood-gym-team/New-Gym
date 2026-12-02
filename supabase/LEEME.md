@@ -12,13 +12,45 @@ La app guarda el registro (sesiones, series, rutinas y ajustes) en Supabase, pla
    - Región: **South America (São Paulo)**, la más cerca de Chile.
    - Create new project. Espera 1-2 minutos a que quede listo.
 3. **Crear las tablas**: menú izquierdo → **SQL Editor** → **New query** → pega entero `supabase/esquema.sql` → **Run**. Debe decir "Success. No rows returned". Se puede correr de nuevo sin problema.
-4. **Cuentas**: menú → **Authentication** → **Sign In / Providers** → **Email** queda activo (viene así).
+4. **Cuentas**: menú → **Authentication** → **Sign In / Providers** → **Email** queda activo (viene así). Para entrar con Google, ver la sección **Entrar con Google** más abajo.
    - Para que sea más simple, apaga **Confirm email** (si no, Supabase te manda un correo para confirmar la cuenta antes de poder entrar). Cuando la app tenga más usuarios, se vuelve a prender.
 5. **Copiar los dos datos que necesito**: botón **Connect** arriba (o **Project Settings → API Keys** y **Data API**):
    - **Project URL**: algo como `https://abcdefghij.supabase.co`.
    - **Publishable key** (empieza con `sb_publishable_`). Si solo ves claves "legacy", sirve la **anon public**.
    - **Nunca** copies la **Secret key** (`sb_secret_…`) ni la **service_role**: esas abren todo, saltándose los permisos.
 6. Pásame la URL y la publishable key en el hilo. No van al repo: van en `app/config.js` (que está en `.gitignore`) y, cuando publiquemos, como variables en Cloudflare Pages.
+
+## Entrar con Google
+
+La app trae el botón **Entrar con Google** (usa el inicio de sesión de Supabase, sin otro servicio). Para que funcione hay que hacer esto una vez; toma unos 10 minutos. Necesitas tu `Project URL` de Supabase (algo como `https://abcdefghij.supabase.co`).
+
+**A. En Google Cloud** (gratis)
+
+1. Entra a **console.cloud.google.com** con tu cuenta de Google. Arriba, en el selector de proyectos → **New project** → nombre `woodgym` → Create, y déjalo seleccionado.
+2. Menú → **Google Auth Platform** (o busca "OAuth consent screen") → **Get started**:
+   - App name: `Woodgym`. User support email: tu correo.
+   - Audience: **External**.
+   - Contact information: tu correo → acepta y **Create**.
+3. **Clients** → **Create client**:
+   - Application type: **Web application**. Name: `Woodgym`.
+   - **Authorized JavaScript origins**: `https://wood-gym-team.github.io`
+   - **Authorized redirect URIs**: tu Project URL + `/auth/v1/callback`, por ejemplo `https://abcdefghij.supabase.co/auth/v1/callback` (Supabase te la muestra en el paso B, para copiarla tal cual).
+   - Create. Aparecen el **Client ID** y el **Client secret**: déjalos a mano para el paso B. **El secret no se lo pases a nadie** (tampoco a la IA): va solo en Supabase.
+4. **Audience** → en **Test users** agrega tu correo de Gmail. Basta para que entres tú. Si más adelante entra más gente, toca **Publish app** (con correo y perfil no pide revisión de Google).
+
+**B. En Supabase**
+
+1. **Authentication → Sign In / Providers → Google** → actívalo, pega el **Client ID** y el **Client secret** → Save. Ahí mismo aparece la **Callback URL** que va en el paso A.3.
+2. **Authentication → URL Configuration**:
+   - **Site URL**: `https://wood-gym-team.github.io/New-Gym/`
+   - **Redirect URLs** → Add URL: `https://wood-gym-team.github.io/New-Gym/**` y, para probar en el computador, `http://localhost:8000/**`.
+   - Si una dirección no está en esta lista, Supabase te devuelve a la Site URL en vez de a la app.
+
+**C. Tus datos de antes**
+
+Entra con Google usando **el mismo Gmail** de tu cuenta con contraseña. Supabase junta las dos formas de entrar en un solo usuario porque el correo es el mismo, así que ves lo mismo que antes. Para confirmarlo: **Authentication → Users** debe mostrar **una sola fila** con tu correo (con los proveedores Email y Google). Si aparecen dos filas, corre `supabase/juntar-cuentas.sql` (explica cómo dentro). Lo que habías anotado sin cuenta en el celular se pasa a tu cuenta al entrar, igual que con contraseña.
+
+**Ojo en iPhone**: si la app está instalada en la pantalla de inicio, iOS abre Google en una ventana aparte que no comparte datos con la app y el inicio puede no completarse. En ese caso entra con Google desde Safari o usa correo y contraseña. En Android funciona dentro de la app instalada.
 
 ## Probar que funciona
 
