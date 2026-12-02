@@ -37,6 +37,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-02 · Claude (hilo "Actualizar artefacto con la app actual") · muñeco más grande en la lista de rutinas
+- Italo pidió que el muñeco de cada rutina se vea más grande. Pasó de 54 a 84 px de alto y la tarjeta crece con él; el nombre de la rutina ahora puede ocupar dos líneas en vez de cortarse.
+- Italo pidió volver a poner un encabezado en la lista de rutinas, pero más sutil: ahora va la fecha chica y "¿Qué entrenas hoy?" en el flujo de la página, sin franja fija ni fondo (`.rut-head`).
+- Italo pidió volver a poner el botón de play redondo en cada rutina para entrar directo. Reemplaza a la flecha; tocar la tarjeta sigue desplegando el resumen con "Iniciar".
+- Italo pidió sacar la fecha de la lista de rutinas y de Inicio, y cambiar "¿Qué entrenas hoy?" por "Tus rutinas" con el logo al lado (por ahora).
+- Italo pidió que el play de la rutina en curso se pinte verde (como la etiqueta "En curso") con una animación que gire por el borde, una vuelta por segundo (`.rut-play.curso`). Después dijo que parecía "cargando": se cambió por el play verde (colores de "En curso") con dos anillos que laten hacia afuera, lento (2,4 s), tipo "en vivo". A Italo le gustó; pidió los anillos más chicos (crecen hasta 1,3 veces, borde de 1,5 px).
+- Italo pidió que no haya recuadros más grandes que otros en la lista de rutinas. Ahora todos miden lo mismo (manda el alto del muñeco): el nombre ocupa máx. 2 líneas, los datos van en 3 líneas fijas (día y ejercicios / minutos con la etiqueta "Te toca" o "En curso" / última vez) y "Editar" pasó a ser un botón redondo con un lápiz, del mismo tamaño que el play, para dejar más ancho al texto.
+- Italo pidió que el recuadro "Músculos de la semana" de Inicio vaya segundo: ahora el orden es Cumplimiento, Músculos de la semana, Tus entrenamientos y Sesiones anteriores.
+- Commit: el de este PR.
+
 ## 2026-12-02 · Codex · vuelve Roble claro
 
 - A petición de Italo, se vuelve a publicar Roble claro con la veta fija y el encabezado de ancho completo del PR #19. Se conserva la separación entre el cuello y el trapecio del PR #22.
