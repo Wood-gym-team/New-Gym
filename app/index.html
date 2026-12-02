@@ -541,9 +541,9 @@ button.day { cursor: pointer; }
 .rut-play svg { width: 13px; height: 13px; fill: currentColor; margin-left: 2px; }
 /* rutina en curso: play con los colores de "En curso" y un anillo que late hacia afuera, lento, como "en vivo" (Italo 2026-12-02) */
 .rut-play.curso, .rut-item.next .rut-play.curso { position: relative; background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
-.rut-play.curso::before, .rut-play.curso::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--ok); animation: latido 2.4s ease-out infinite; pointer-events: none; }
+.rut-play.curso::before, .rut-play.curso::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--ok); animation: latido 2.4s ease-out infinite; pointer-events: none; }
 .rut-play.curso::after { animation-delay: 1.2s; }
-@keyframes latido { from { transform: scale(1); opacity: .55; } to { transform: scale(1.55); opacity: 0; } }
+@keyframes latido { from { transform: scale(1); opacity: .55; } to { transform: scale(1.3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rut-play.curso::before, .rut-play.curso::after { animation: none; opacity: 0; } }
 .rut-item.next .rut-play { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .rut-item.next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
