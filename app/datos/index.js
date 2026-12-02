@@ -17,6 +17,12 @@ const LOTE = 200;
 const PAGINA = 1000;
 const FECHAS = ['inicio', 'fin', 'hecha_en', 'creado_en', 'actualizado_en', 'servidor_en'];
 const CLAVE_PASE = 'gym-pase';
+const CLAVE_PKCE = 'gym-pkce';            // verificador mientras el usuario está en Google
+
+// Texto al azar y su huella SHA-256, en base64 apto para URL (lo que pide PKCE).
+const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const nuevoVerificador = () => b64url(crypto.getRandomValues(new Uint8Array(48)));
+const desafioDe = async (v) => b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))));
 
 const ahora = () => new Date().toISOString();
 const nuevoId = () => crypto.randomUUID();
@@ -166,6 +172,30 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     async entrar(email, contrasena) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
       return alEntrar(await remoto.entrar(email, contrasena));
+    },
+    // Manda a Google. La página se va; al volver, la app llama a volverDeGoogle().
+    async google() {
+      if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
+      const v = nuevoVerificador();
+      almacen.setItem(CLAVE_PKCE, v);
+      location.assign(remoto.urlGoogle(location.origin + location.pathname, await desafioDe(v)));
+    },
+    // Si la página se abrió de vuelta desde Google, termina de entrar.
+    // Devuelve el usuario, null si no venía de Google, o lanza el error.
+    async volverDeGoogle() {
+      if (!remoto || !globalThis.location) return null;
+      const q = new URLSearchParams(location.search);
+      const h = new URLSearchParams(location.hash.replace(/^#/, ''));
+      const codigo = q.get('code');
+      const error = q.get('error_description') || q.get('error') || h.get('error_description') || h.get('error');
+      if (!codigo && !error) return null;
+      // Se limpia la dirección para que recargar no repita el canje.
+      history.replaceState(null, '', location.pathname);
+      const v = almacen.getItem(CLAVE_PKCE);
+      almacen.removeItem(CLAVE_PKCE);
+      if (error) throw new Error(error);
+      if (!v) throw new Error('Se perdió el inicio de sesión con Google. Prueba de nuevo.');
+      return alEntrar(await remoto.canjearCodigo(codigo, v));
     },
     // Lo que no alcanzó a subir queda guardado en el celular y sube al volver a entrar.
     async salir() {

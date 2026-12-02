@@ -30,7 +30,8 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
 disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
 supabase/
   esquema.sql          tablas rutinas/sesiones/series/ajustes, triggers y permisos (RLS)
-  LEEME.md             cómo crear el proyecto Supabase y publicar
+  LEEME.md             cómo crear el proyecto Supabase, activar Google y publicar
+  juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
 data/
   ejercicios.json      catálogo curado: 57 ejercicios, músculos, fedb_id, og_id, equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
