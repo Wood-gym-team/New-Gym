@@ -47,6 +47,21 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió que el recuadro "Músculos de la semana" de Inicio vaya segundo: ahora el orden es Cumplimiento, Músculos de la semana, Tus entrenamientos y Sesiones anteriores.
 - Commit: el de este PR.
 
+## 2026-12-02 · Codex · vuelve Roble claro
+
+- A petición de Italo, se vuelve a publicar Roble claro con la veta fija y el encabezado de ancho completo del PR #19. Se conserva la separación entre el cuello y el trapecio del PR #22.
+- Pendiente al abrir el PR: comprobar el despliegue. Commit: el de este PR.
+
+## 2026-12-01 · Codex · se separa el cuello del trapecio
+
+- El mapa muscular conserva el tono de madera del cuello, de frente y de espalda, cuando se pinta el trapecio o la espalda. Se conservan las zonas y la escala de los demás músculos.
+- Verificado al 50 % y al 100 % con el mapa de la app. Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-01 · Codex · se restablece el tema claro anterior
+
+- Italo pidió revertir el tema Roble claro y revisar los próximos cambios visuales de a uno. Se recuperó la paleta clara anterior y se mantuvieron el logo, el mapa muscular y los cambios de navegación y de disposición del PR #19.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin encabezado en la lista de rutinas, muñeco por ejercicio
 - Italo pidió (comentario en el artifact) sacar el encabezado de la página principal de Sesión y que el muñeco se vea en cada ejercicio según su enfoque, dentro de la rutina. Ahora la lista de rutinas no tiene encabezado; dentro de la rutina el encabezado sigue igual, y cada tarjeta de ejercicio muestra un muñeco chico (frente y espalda) con los músculos principales pintados enteros y los secundarios a la mitad (`exFoco`). Tocarlo abre la ficha del ejercicio.
 - Italo aclaró que en la lista de rutinas el muñeco debe mostrar lo que entrena cada rutina. Ahora cada rutina de la lista lleva un muñeco chico en vez del número grande (`rutFoco`: cada músculo según las series que le da la rutina, el más trabajado entero); "Día N" pasó a la línea de abajo.

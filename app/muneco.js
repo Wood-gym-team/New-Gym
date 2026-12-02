@@ -15,7 +15,7 @@ window.MUNECO = (() => {
     { grupos: ['ante'], puntos: [[226, 455], [591, 456], [857, 425], [1176, 426], [818, 471], [1216, 471]] },
     { grupos: ['ante'], puntos: [[190, 468], [628, 468], [803, 468], [1232, 468]], hasta: 525 },
     { grupos: ['abs'], puntos: [[408, 335], [437, 375], [381, 375], [385, 415], [434, 415], [407, 464], [332, 354], [485, 354]] },
-    { grupos: ['trap', 'espalda'], puntos: [[409, 191], [1053, 198], [982, 198], [1003, 274], [1033, 274]], desde: 160 },
+    { grupos: ['trap', 'espalda'], puntos: [[350, 190], [468, 190], [1053, 198], [982, 198], [1003, 274], [1033, 274]], desde: 160, admite: fueraDelCuello },
     { grupos: ['espalda'], puntos: [[959, 274], [1076, 274], [1067, 352], [967, 352]] },
     { grupos: ['lumbar'], puntos: [[948, 443], [1087, 442], [1018, 463]] },
     { grupos: ['cuad'], puntos: [[345, 577], [475, 577], [306, 660], [513, 662], [449, 675], [370, 675], [495, 505], [324, 506]] },
@@ -36,13 +36,24 @@ window.MUNECO = (() => {
     return lienzo;
   }
 
+  function fueraDelCuello(x, y) {
+    if (x < vistas.espalda[0]) {
+      // De frente, las líneas a los lados del cuello se abren hacia las clavículas.
+      const apertura = Math.max(0, y - 180) * .5;
+      return x < 367 - apertura || x > 451 + apertura;
+    }
+    // En la espalda, el límite baja hacia el centro de la nuca.
+    return y >= 160 + Math.max(0, 24 - Math.abs(x - 1018) * .5);
+  }
+
   function separarZonas(pixeles) {
     const ocupados = new Uint8Array(ancho * alto);
     const cola = new Int32Array(ocupados.length);
-    return regiones.map(({ grupos, puntos, desde = 0, hasta = alto }) => {
+    return regiones.map(({ grupos, puntos, desde = 0, hasta = alto, admite }) => {
       let frente = 0, fin = 0, brillo = 0;
       function agregar(pixel) {
         if (ocupados[pixel] || pixeles[pixel * 4 + 3] < 128) return;
+        if (admite && !admite(pixel % ancho, Math.floor(pixel / ancho))) return;
         ocupados[pixel] = 1;
         cola[fin++] = pixel;
       }
