@@ -539,13 +539,11 @@ details.det { margin-top: -4px; }
 .rut-play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); display: grid; place-items: center; padding: 0; }
 .rut-play svg { width: 13px; height: 13px; fill: currentColor; margin-left: 2px; }
 /* rutina en curso: play con los colores de "En curso" y un anillo que late hacia afuera, lento, como "en vivo" (Italo 2026-12-02) */
-.rut-play.curso, .rut-item.next .rut-play.curso { position: relative; background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.rut-play.curso { position: relative; background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
 .rut-play.curso::before, .rut-play.curso::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--ok); animation: latido 2.4s ease-out infinite; pointer-events: none; }
 .rut-play.curso::after { animation-delay: 1.2s; }
 @keyframes latido { from { transform: scale(1); opacity: .55; } to { transform: scale(1.3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rut-play.curso::before, .rut-play.curso::after { animation: none; opacity: 0; } }
-.rut-item.next .rut-play { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.rut-item.next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .rut-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px 8px 6px 4px; }
 .rut-go { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; align-items: center; border: 0; background: none; padding: 6px 0 6px 8px; text-align: left; min-width: 0; }
 .rut-go b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14.5px; line-height: 1.25; }
@@ -703,7 +701,6 @@ function exInfoSheet(id) {
 }
 
 const useDay = k => { DAY = (RUT[k] || RUT[0] || { slots: [] }).slots; };
-const nextRut = () => { for (let i = 1; i <= RUT.length; i++) { const k = (S.lastDone + i) % RUT.length; if (RUT[k].slots.length) return k; } return 0; };
 const rutMins = sl => Math.round(sl.reduce((a, d) => a + d.sets * (45 + (d.type === 'comp' ? 150 : 75)) / 60 + 2, 0));
 const PRANK = { alta:3, media:2, baja:1 };
 // orden de hoy (se puede cambiar arrastrando); no toca la rutina guardada
@@ -1005,7 +1002,7 @@ async function cargarRutinas() {
     const r = { id: f.id, name: f.nombre, last: null, slots };
     RUT.push(r); guardados[r.id] = JSON.stringify(filaRut(r, RUT.length - 1));
   });
-  if (!RUT.length) RUT.push({ id: nuevoId(), name: 'Día 1', last: null, slots: [] });
+  if (!RUT.length) RUT.push({ id: nuevoId(), name: 'Rutina 1', last: null, slots: [] });
   const a = await DB.ajustes.leer();
   META = { ...META_BASE, ...(a.metas || {}) };
 }
@@ -1476,7 +1473,7 @@ const nivel = p => p >= 80 ? '' : p >= 60 ? 'mid' : 'low';
 function viewInicioApp() {
   const SEM = 12, lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7 - 7 * (SEM - 1));
   const porDia = {}; HIST.forEach(h => porDia[diaKey(h.f)] = h);
-  const semW = S.calWeek ?? SEM - 1, NR = Math.min(RUT.length, CUMP.dias);
+  const semW = S.calWeek ?? SEM - 1, NR = Math.min(RUT.length, 6);
   let celdas = '', sems = [];
   for (let w = 0; w < SEM; w++) {
     const f0 = new Date(lunes); f0.setDate(lunes.getDate() + w * 7);
@@ -1488,7 +1485,7 @@ function viewInicioApp() {
       const key = h ? diaKey(h.f) : '';
       const q = h ? (ptsSesion(h) >= 85 ? 100 : ptsSesion(h) >= 70 ? 65 : 35) : 0;
       const cls = ['cal-d', h ? 'on' : '', h && S.calDay === key ? 'sel' : '', f0 > HOY ? 'fut' : ''].join(' ');
-      celdas += `<button class="${cls}" ${h ? `style="--q:${q}%" data-a="calDay" data-v="${key}"` : 'disabled'} aria-label="Semana del ${fechaTxt(f0)} · D${k + 1}${h ? `: ${fechaTxt(h.f)}, ${ptsSesion(h)} puntos` : ': no se hizo'}"></button>`;
+      celdas += `<button class="${cls}" ${h ? `style="--q:${q}%" data-a="calDay" data-v="${key}"` : 'disabled'} aria-label="Semana del ${fechaTxt(f0)} · ${RUT[k].name}${h ? `: ${fechaTxt(h.f)}, ${ptsSesion(h)} puntos` : ': no se hizo'}"></button>`;
     }
     celdas += `<button class="cal-sc ${nivel(c.pts)} ${c.cur ? 'cur' : ''} ${w === semW ? 'sel' : ''}" style="height:${Math.max(2, c.pts * .3)}px" data-a="calWeek" data-v="${w}" aria-label="Semana del ${fechaTxt(f0)}: ${c.pts} puntos"></button>`;
   }
@@ -1500,7 +1497,7 @@ function viewInicioApp() {
   const part = (lab, v, txt) => `<div class="cump-p"><span>${lab}</span><div class="bar"><div class="fill" style="width:${Math.round(v * 100)}%"></div></div><span class="v">${txt}</span></div>`;
   const sel = S.calDay ? porDia[S.calDay] || { f: (() => { const [y, m, d] = S.calDay.split('-').map(Number); return new Date(y, m - 1, d); })() } : null;
   const det = !sel ? '' : sel.k != null
-    ? `<div class="cal-det"><b>${fechaTxt(sel.f)}</b> · Día ${sel.k + 1}: ${RUT[sel.k] ? RUT[sel.k].name : ''}<br><span class="muted">${Math.round(sel.sd * setsRut(sel.k))} de ${setsRut(sel.k)} series · ${Math.round(sel.ri * 100)}% en el RIR pedido · <b>${ptsSesion(sel)} puntos</b></span><br><button class="btn ghost" style="margin-top:8px" data-a="hsAbrir" data-v="${sel.id}">Ver y editar</button></div>`
+    ? `<div class="cal-det"><b>${fechaTxt(sel.f)}</b> · ${RUT[sel.k] ? RUT[sel.k].name : ''}<br><span class="muted">${Math.round(sel.sd * setsRut(sel.k))} de ${setsRut(sel.k)} series · ${Math.round(sel.ri * 100)}% en el RIR pedido · <b>${ptsSesion(sel)} puntos</b></span><br><button class="btn ghost" style="margin-top:8px" data-a="hsAbrir" data-v="${sel.id}">Ver y editar</button></div>`
     : `<div class="cal-det"><b>${fechaTxt(sel.f)}</b> · Descanso</div>`;
   return `
     <section class="card">
@@ -1525,7 +1522,7 @@ function viewInicioApp() {
     ${musculosCard() /* segundo, después de Cumplimiento (Italo 2026-12-02) */}
     <section class="card">
       <div class="slot-head"><h2>Tus entrenamientos</h2><span class="small muted">últimas ${SEM} semanas</span></div>
-      <div class="cal-wrap" style="--nr:${NR}"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>D${k + 1}</b>${x.name.split(' · ')[0]}</span>`).join('')}<span class="sc">pts<button class="info-i sm" data-a="ptsInfo" aria-label="Qué es pts">i</button></span></div><div class="cal">${celdas}</div></div>
+      <div class="cal-wrap" style="--nr:${NR}"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="sc">pts<button class="info-i sm" data-a="ptsInfo" aria-label="Qué es pts">i</button></span></div><div class="cal">${celdas}</div></div>
       <div class="cal-leg"><span><i style="background:color-mix(in srgb, var(--accent) 35%, var(--surface-2))"></i><i style="background:color-mix(in srgb, var(--accent) 65%, var(--surface-2))"></i><i style="background:var(--accent)"></i>sesión incompleta → completa</span></div>
       ${det}
       <details class="cump-how"><summary>¿Cómo se calcula?</summary>
@@ -1545,9 +1542,9 @@ function rutFoco(x) {
 }
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
-  const nx = nextRut();
-  const item = (x, k) => `<div class="rut-item ${k === nx ? 'next' : ''}" data-rut="${k}" data-id="${x.id}">
-      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>Día ${k + 1} · ${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : k === nx ? '<span class="rut-tag">Te toca</span>' : ''}</span>${x.last ? `<span>${x.last}</span>` : ''}` : ''}</span></span></button>
+  // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
+  const item = (x, k) => `<div class="rut-item" data-rut="${k}" data-id="${x.id}">
+      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>${x.last ? `<span>${x.last}</span>` : ''}` : ''}</span></span></button>
       <span class="rut-acts"><button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
@@ -1852,7 +1849,7 @@ function viewRutina() {
   }).join('');
   return `
     <!-- sin la fila de días "Día 1 · Día 2 · + Nueva" (Italo 2026-12-02): se cambia de rutina y se crea una desde la lista de Sesión -->
-    <label class="small muted" for="rutName">Nombre de la rutina (Día ${S.edRut + 1} de la rotación)</label>
+    <label class="small muted" for="rutName">Nombre de la rutina</label>
     <input id="rutName" class="txt" data-in="rutName" value="${RUT[S.edRut].name.replace(/"/g,'&quot;')}">
     <p class="small muted">${DAY.length ? 'Los cambios se guardan solos.' : 'Rutina vacía. Agrega el primer ejercicio; después puedes cambiar el orden manteniendo apretado un ejercicio.'}</p>
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
@@ -1890,7 +1887,7 @@ function render() {
   const sinTop = S.tab === 'hoy' && home;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top">
-      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}${home || S.tab === 'cuenta' ? '' : ` · Día ${S.rut + 1}`}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}

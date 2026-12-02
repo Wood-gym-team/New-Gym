@@ -37,8 +37,9 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
-## 2026-12-02 · Claude (hilo "Actualizar artefacto con la app actual") · sin fila de días al editar una rutina
+## 2026-12-02 · Claude (hilo "Actualizar artefacto con la app actual") · sin fila de días al editar una rutina, sin días numerados
 - Italo pidió (comentario en el artifact) sacar la fila "Día 1 · Día 2 · … · + Nueva" de arriba de Editar rutina. Se quitó junto con su CSS (`.days`, `.day`); para editar otra rutina o crear una nueva se usa la lista de Sesión (lápiz y "+ Crear rutina").
+- Italo pidió (comentario en el artifact) no estructurar por días: "Día 1, Día 2" complica a quien le cuesta ser constante; la persona decide qué entrena cada día. Se quitó "Día N" de la lista de rutinas, del nombre al editar, del encabezado de la rutina y del detalle de una sesión; "Tus entrenamientos" muestra cada fila con el nombre de la rutina (hasta 6 rutinas, antes se cortaba en la meta de días). Se quitó "Te toca" y la tarjeta resaltada de la rutina siguiente (pendiente de confirmación de Italo en el hilo). Nueva línea en DECISIONES.
 - Commit: el de este PR.
 
 ## 2026-12-02 · Claude (hilo "Agregar inicio de sesión con Google") · subida trabada y recargar
