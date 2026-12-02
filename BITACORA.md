@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-02 · Claude (hilo "Actualizar artefacto con la app actual") · sin fila de días al editar una rutina
+- Italo pidió (comentario en el artifact) sacar la fila "Día 1 · Día 2 · … · + Nueva" de arriba de Editar rutina. Se quitó junto con su CSS (`.days`, `.day`); para editar otra rutina o crear una nueva se usa la lista de Sesión (lápiz y "+ Crear rutina").
+- Commit: el de este PR.
+
 ## 2026-12-02 · Claude (hilo "Agregar inicio de sesión con Google") · subida trabada y recargar
 - Italo entró con Google sin problemas (una sola cuenta). Pero Cuenta mostraba "20 cambios esperando señal (All object keys must match)": Supabase rechaza un envío si las filas no traen todos los mismos campos, y filas de versiones distintas de la app los traen distintos. `remoto.subir` ahora manda las filas agrupadas por campos. Reproducido y comprobado con un Supabase simulado.
 - Cuenta ya no dice "esperando señal" cuando el problema es un error: dice "No se pudieron subir N cambios".

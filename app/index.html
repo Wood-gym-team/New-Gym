@@ -509,9 +509,6 @@ details.det { margin-top: -4px; }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 10px; }
 .seg button { border: none; background: transparent; border-radius: 7px; padding: 8px 4px; font-weight: 600; font-size: 13px; color: var(--muted); }
 .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-button.day { cursor: pointer; }
-.day.add { color: var(--accent); border-style: dashed; }
 /* inicio de Rutina: elegir qué rutina hacer */
 .rut-next { gap: 10px; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .rut-main { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; }
@@ -557,8 +554,6 @@ button.day { cursor: pointer; }
 .rut-meta > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rut-ed { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); display: grid; place-items: center; padding: 0; }
 .rut-ed svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.day { text-align: center; padding: 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 13px; color: var(--muted); }
-.day.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sheet.pick { max-height: 85vh; overflow-y: auto; }
 .sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
 .ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -1856,7 +1851,7 @@ function viewRutina() {
     </section>`;
   }).join('');
   return `
-    <div class="days">${RUT.map((x, k) => `<button class="day ${k === S.edRut ? 'on' : ''}" data-a="rutEdit" data-v="${k}">Día ${k + 1}</button>`).join('')}<button class="day add" data-a="rutNew" aria-label="Crear rutina">+ Nueva</button></div>
+    <!-- sin la fila de días "Día 1 · Día 2 · + Nueva" (Italo 2026-12-02): se cambia de rutina y se crea una desde la lista de Sesión -->
     <label class="small muted" for="rutName">Nombre de la rutina (Día ${S.edRut + 1} de la rotación)</label>
     <input id="rutName" class="txt" data-in="rutName" value="${RUT[S.edRut].name.replace(/"/g,'&quot;')}">
     <p class="small muted">${DAY.length ? 'Los cambios se guardan solos.' : 'Rutina vacía. Agrega el primer ejercicio; después puedes cambiar el orden manteniendo apretado un ejercicio.'}</p>
