@@ -1959,7 +1959,12 @@ function nivelAtras() {
 function armarAtras() {
   if (S.pantalla) return;
   try {
-    if (!ATRAS.listo) { ATRAS.listo = true; history.replaceState({ gymIdx: 0 }, ''); ATRAS.idx = 0; }
+    if (!ATRAS.listo) {
+      ATRAS.listo = true;
+      // al recargar, el historial de antes sigue ahí: se retoma su nivel en vez de partir de 0 y duplicar entradas
+      const previo = history.state && history.state.gymIdx;
+      if (previo > 0) ATRAS.idx = previo; else { history.replaceState({ gymIdx: 0 }, ''); ATRAS.idx = 0; }
+    }
     const n = nivelAtras();
     while (ATRAS.idx < n) { ATRAS.idx++; history.pushState({ gymIdx: ATRAS.idx }, ''); }
     // se volvió hacia afuera tocando la app (cerrar, Listo, otra pestaña): el historial retrocede igual, en silencio
