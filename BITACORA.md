@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-02 · Codex · vuelve Roble claro
+
+- A petición de Italo, se vuelve a publicar Roble claro con la veta fija y el encabezado de ancho completo del PR #19. Se conserva la separación entre el cuello y el trapecio del PR #22.
+- Pendiente al abrir el PR: comprobar el despliegue. Commit: el de este PR.
+
 ## 2026-12-01 · Codex · se separa el cuello del trapecio
 
 - El mapa muscular conserva el tono de madera del cuello, de frente y de espalda, cuando se pinta el trapecio o la espalda. Se conservan las zonas y la escala de los demás músculos.
