@@ -21,7 +21,6 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
-- [ ] **Activar Google en Supabase** (2026-12-02): Italo crea el cliente OAuth en Google Cloud, lo pega en Supabase y agrega las Redirect URLs. Pasos en `supabase/LEEME.md` › Entrar con Google. Después revisar que quede un solo usuario con su correo.
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
@@ -37,6 +36,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+
+## 2026-12-02 · Claude (hilo "Agregar inicio de sesión con Google") · subida trabada y recargar
+- Italo entró con Google sin problemas (una sola cuenta). Pero Cuenta mostraba "20 cambios esperando señal (All object keys must match)": Supabase rechaza un envío si las filas no traen todos los mismos campos, y filas de versiones distintas de la app los traen distintos. `remoto.subir` ahora manda las filas agrupadas por campos. Reproducido y comprobado con un Supabase simulado.
+- Cuenta ya no dice "esperando señal" cuando el problema es un error: dice "No se pudieron subir N cambios".
+- Italo pidió que al recargar (deslizar hacia abajo) la app no vuelva a Inicio. Ahora guarda la pantalla en `sessionStorage` (`guardarVista`/`restaurarVista`) y al recargar vuelve a la misma; al abrir la app de cero sigue partiendo en Inicio.
+- Commit: el de este PR.
 
 ## 2026-12-02 · Claude (hilo "Agregar inicio de sesión con Google") · entrar con Google
 - Italo pidió poder entrar con Google. La pantalla de entrada tiene ahora **Entrar con Google** arriba y el correo con contraseña abajo. Usa Supabase Auth con PKCE (`remoto.urlGoogle`, `remoto.canjearCodigo`, `cuenta.google`, `cuenta.volverDeGoogle`); al volver de Google la app canjea el código y limpia la dirección. RLS no cambia: ya era una fila por dueño.
