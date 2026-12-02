@@ -37,6 +37,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-02 · Claude (hilo "Actualizar artefacto con la app actual") · sin fila de días al editar una rutina, sin días numerados, slot nuevo vacío
+- Italo pidió (comentario en el artifact) sacar la fila "Día 1 · Día 2 · … · + Nueva" de arriba de Editar rutina. Se quitó junto con su CSS (`.days`, `.day`); para editar otra rutina o crear una nueva se usa la lista de Sesión (lápiz y "+ Crear rutina").
+- Italo pidió (comentario en el artifact) no estructurar por días: "Día 1, Día 2" complica a quien le cuesta ser constante; la persona decide qué entrena cada día. Se quitó "Día N" de la lista de rutinas, del nombre al editar, del encabezado de la rutina y del detalle de una sesión; "Tus entrenamientos" muestra cada fila con el nombre de la rutina (hasta 6 rutinas, antes se cortaba en la meta de días). Se quitó "Te toca" y la tarjeta resaltada de la rutina siguiente (pendiente de confirmación de Italo en el hilo). Nueva línea en DECISIONES.
+- Italo pidió cambiar el flujo de agregar: al crear una rutina (o tocar "+ Agregar slot") ya no se abre primero el buscador, sino un slot vacío con A, B y C; la A dice "Agregar ejercicio" y al elegirla se sugieren B y C como antes (`slotVacioCard`, `S.slotVacio`). El slot vacío se puede quitar con ✕ si ya hay otros. Nueva línea en DECISIONES.
+- Italo confirmó (2026-12-02) sacar también "Te toca": queda como está.
+- Commit: el de este PR.
+
 ## 2026-12-02 · Claude (hilo "Agregar inicio de sesión con Google") · subida trabada y recargar
 - Italo entró con Google sin problemas (una sola cuenta). Pero Cuenta mostraba "20 cambios esperando señal (All object keys must match)": Supabase rechaza un envío si las filas no traen todos los mismos campos, y filas de versiones distintas de la app los traen distintos. `remoto.subir` ahora manda las filas agrupadas por campos. Reproducido y comprobado con un Supabase simulado.
 - Cuenta ya no dice "esperando señal" cuando el problema es un error: dice "No se pudieron subir N cambios".
