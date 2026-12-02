@@ -1026,12 +1026,24 @@ function restaurarSesion() {
   }
   SNAP.forEach(x => { if (x in o && o[x] !== undefined) S[x] = o[x]; });
   S.rut = k; S.tab = 'hoy';
+  return true;
+}
+// Al recargar (deslizar hacia abajo) la app vuelve a la misma pantalla, no a Inicio (Italo 2026-12-02).
+// Se guarda en sessionStorage: dura mientras la pestaña o la app sigue abierta; al abrirla de cero parte en Inicio.
+function guardarVista() {
+  try { sessionStorage.setItem('gym-vista', JSON.stringify({ tab: S.tab, home: S.home, atras: S.atrasLista, rutId: RUT[S.rut] && RUT[S.rut].id })); } catch {}
+}
+function restaurarVista(conSesion) {
+  let v = null; try { v = JSON.parse(sessionStorage.getItem('gym-vista')); } catch { v = null; }
+  if (!v || !['inicio', 'hoy', 'cuenta'].includes(v.tab)) return;
+  S.tab = v.tab; S.home = v.home; S.atrasLista = v.atras;
+  if (!conSesion) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) S.rut = k; }
 }
 
 async function entrarApp() {
   S.pantalla = 'cargando'; render();
   await cargarRutinas();
-  restaurarSesion();
+  restaurarVista(!!restaurarSesion());
   await recargarRegistro();
   S.pantalla = null; useDay(S.rut); S.si = Math.min(S.si || 0, Math.max(0, DAY.length - 1)); S.draft = makeDraft(S.si);
   guardarTodo(); render();
@@ -1132,6 +1144,7 @@ function viewCuenta() {
     : !u ? 'Sin cuenta: lo que anotes queda en este celular. Al entrar, se pasa a tu cuenta.'
     : e.debeEntrar ? 'Tu sesión venció. Vuelve a entrar para subir lo pendiente; no se pierde nada.'
     : e.sincronizando ? 'Sincronizando…'
+    : e.pendientes && e.error && e.error !== 'Sin conexión' ? `No se ${e.pendientes > 1 ? 'pudieron' : 'pudo'} subir ${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''}. Quedan guardados en el celular.`
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
   return `<section class="card">
@@ -1869,6 +1882,7 @@ function render() {
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   const views = { inicio: () => viewInicioApp() + sesionesCard(), hoy: viewHoy, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
+  guardarVista();
   const home = S.tab === 'hoy' && S.home;
   useDay(S.rut);
   // el muñeco va arriba solo en Sesión; en Inicio va el logo y el muñeco grande abajo (Italo 2026-12-01)

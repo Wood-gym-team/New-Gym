@@ -126,13 +126,24 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
   // ---- Tablas -----------------------------------------------------------
 
   // Sube filas; si el id ya existe, la actualiza (la base decide cuál versión gana).
+  // Supabase exige que todas las filas de un envío tengan los mismos campos
+  // ("All object keys must match"), y filas de versiones distintas de la app
+  // pueden traer campos distintos. Por eso se mandan agrupadas por campos.
   async function subir(tabla, filas) {
     const pase = await paseVigente();
     if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
-    await pedir(`/rest/v1/${tabla}?on_conflict=id`, {
-      metodo: 'POST', cuerpo: filas, pase,
-      cabeceras: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-    });
+    const grupos = new Map();
+    for (const f of filas) {
+      const firma = Object.keys(f).sort().join(',');
+      if (!grupos.has(firma)) grupos.set(firma, []);
+      grupos.get(firma).push(f);
+    }
+    for (const grupo of grupos.values()) {
+      await pedir(`/rest/v1/${tabla}?on_conflict=id`, {
+        metodo: 'POST', cuerpo: grupo, pase,
+        cabeceras: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      });
+    }
   }
 
   // Baja las filas que llegaron a la base después de `desde` (texto ISO).
