@@ -1054,7 +1054,7 @@ async function arrancar(crearDatos) {
   catch (e) { document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el registro del celular: ${esc(e.message || e)}</p>`; return; }
   DB.alCambiar(alCambiarDatos);
   // volviendo de Google con el código: termina de entrar (o muestra por qué no se pudo)
-  try { if (await DB.cuenta.volverDeGoogle()) { await entrarApp(); return; } }
+  try { if (await DB.cuenta.volverDeGoogle?.()) { await entrarApp(); return; } }
   catch (err) { S.pantalla = 'login'; S.loginF = { error: errorGoogle(err) }; render(); return; }
   const e = DB.estado();
   let invitado = false; try { invitado = localStorage.getItem('gym-invitado-ok') === '1'; } catch {}
