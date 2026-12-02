@@ -39,6 +39,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## 2026-12-02 · Claude (hilo "Actualizar artefacto con la app actual") · muñeco más grande en la lista de rutinas
 - Italo pidió que el muñeco de cada rutina se vea más grande. Pasó de 54 a 84 px de alto y la tarjeta crece con él; el nombre de la rutina ahora puede ocupar dos líneas en vez de cortarse.
+- Italo pidió volver a poner un encabezado en la lista de rutinas, pero más sutil: ahora va la fecha chica y "¿Qué entrenas hoy?" en el flujo de la página, sin franja fija ni fondo (`.rut-head`).
 - Commit: el de este PR.
 
 ## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin encabezado en la lista de rutinas, muñeco por ejercicio

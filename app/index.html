@@ -525,6 +525,9 @@ button.day { cursor: pointer; }
 .rut-item button:focus:not(:focus-visible) { outline: none; }
 .rut-item.dragging { position: relative; z-index: 14; box-shadow: 0 14px 34px rgba(10, 20, 40, .28); transition: none; }
 .rut-acts { display: flex; align-items: center; gap: 6px; }
+.rut-head { padding: 6px 2px 0; margin-bottom: -4px; }
+.rut-head .eyebrow { display: block; }
+.rut-head h2 { margin: 2px 0 0; font-size: 19px; }
 .rut-fig { display: flex; gap: 2px; padding: 4px 2px; }
 .rut-fig .bodyfig { height: 84px; width: auto; display: block; }
 .rut-chev { width: 34px; height: 38px; border: 0; background: none; display: grid; place-items: center; padding: 0; }
@@ -1513,6 +1516,7 @@ function viewInicio() {
       </div>` : ''}
     </div>`;
   return `
+    <div class="rut-head"><span class="eyebrow">${fechaHoy()}</span><h2>¿Qué entrenas hoy?</h2></div>
     <div class="rut-list">${RUT.map(item).join('')}</div>
     <button class="btn ghost block" data-a="rutNew">+ Crear rutina</button>`;
 }
