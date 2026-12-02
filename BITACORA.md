@@ -37,6 +37,24 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin encabezado en la lista de rutinas, muñeco por ejercicio
+- Italo pidió (comentario en el artifact) sacar el encabezado de la página principal de Sesión y que el muñeco se vea en cada ejercicio según su enfoque, dentro de la rutina. Ahora la lista de rutinas no tiene encabezado; dentro de la rutina el encabezado sigue igual, y cada tarjeta de ejercicio muestra un muñeco chico (frente y espalda) con los músculos principales pintados enteros y los secundarios a la mitad (`exFoco`). Tocarlo abre la ficha del ejercicio.
+- Italo aclaró que en la lista de rutinas el muñeco debe mostrar lo que entrena cada rutina. Ahora cada rutina de la lista lleva un muñeco chico en vez del número grande (`rutFoco`: cada músculo según las series que le da la rutina, el más trabajado entero); "Día N" pasó a la línea de abajo.
+- Italo pidió achicar el selector "General / Por músculo" de Cumplimiento: ahora es más angosto y bajo (`.seg-sm`).
+- Italo pidió achicar la barra de pestañas de abajo: menos alto (íconos de 19 px, letra 11,5 px, menos relleno), de ~64 a ~50 px.
+- Italo pidió quitar el botón "Siguiente ejercicio" que aparece al terminar las series de un ejercicio. Se quitó; el siguiente ejercicio se abre tocándolo. El botón "Volver a …" (cuando haces otro ejercicio mientras esperas una máquina) se mantiene.
+- Italo pidió sacar el muñeco chico de la tarjeta del ejercicio y ponerlo más grande dentro de la ficha (los 3 puntitos de la foto). Ahora `exFoco` va solo en `exInfoSheet`, a 190 px de alto.
+- Italo pidió sacar el "Día N de M" de la barra de arriba dentro de la rutina (entre "‹ Rutinas" y "Editar").
+- Italo pidió quitar el botón "‹ Rutinas" dentro de la rutina: se vuelve a la lista con el gesto atrás o tocando la pestaña Sesión. Queda solo "Editar" a la derecha.
+- También se quitó "Editar" de esa barra (y la barra entera): mientras avanzas en la rutina se edita con las opciones de cada ejercicio; la rutina completa se edita desde la lista de rutinas.
+- `app/muneco.js` guarda hasta 12 pinturas en memoria (antes 4), para no repintar al cambiar de ejercicio.
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · encabezado cortado con Roble claro
+- Italo comentó en el artifact que la pantalla de Sesión "se corta y se ve feo". Con el fondo de veta de Roble claro se notaba que `body` tenía el margen de 8 px del navegador (el encabezado quedaba como una caja recortada con veta a los lados y arriba) y que en pantallas anchas el encabezado solo cubría la columna de 480 px. Ahora `body` va sin margen y el encabezado se extiende a todo el ancho.
+- Italo aclaró que lo cortado era el dibujo del fondo. La veta estaba en `body` con `background-size: 100% 100%` sin repetir: se ajustaba al alto del contenido, así que en páginas cortas (Sesión) terminaba en un borde recto antes del final de la pantalla (según el navegador) y en las largas se estiraba. Ahora va en `body::before` fijo, del tamaño de la pantalla, detrás de todo.
+- Commit: el de este PR.
+
 ## 2026-12-01 · Codex · tema Roble claro
 
 - El fondo crema con vetas, el vidrio esmerilado de Músculos de la semana y los controles en azul marino están en `app/index.html`. El catálogo de diseños registra el tema aprobado.

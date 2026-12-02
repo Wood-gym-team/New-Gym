@@ -58,10 +58,10 @@
   --mus: #F0675B; --mus-0: #3C2523; --mus-off: #262C35; --mus-dim: #3A434F;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.app { max-width: 480px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px calc(96px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px; }
+.app { max-width: 480px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px calc(76px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px; }
 .num { font-family: var(--display); font-variant-numeric: tabular-nums; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; letter-spacing: .01em; text-wrap: balance; }
 h1 { font-size: 30px; line-height: 1; }
@@ -256,6 +256,8 @@ p { margin: 0; }
 .exi-h { font-family: var(--display); font-size: 15px; margin: 4px 0 -4px; }
 .exi-l { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.4; }
 .exi-l.ojo li::marker { color: var(--bad); }
+.exi-fig { display: flex; justify-content: center; gap: 12px; margin: 4px 0 6px; }
+.exi-fig .bf-fig .bodyfig { height: 190px; width: auto; display: block; }
 .opt-cap { margin: -6px 0 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .opt-cap b { color: var(--accent); }
 .alt.busy .name { text-decoration: line-through; }
@@ -413,7 +415,7 @@ details.det { margin-top: -4px; }
 .sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 12px; }
 
 /* pestañas */
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; padding: 4px max(16px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
 .tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 /* inicio: calendario de días entrenados */
 .cal-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
@@ -474,6 +476,8 @@ details.det { margin-top: -4px; }
 .cump-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .cump-top .seg { flex: none; width: 150px; padding: 3px; }
 .cump-top .seg button { padding: 5px 2px; font-size: 12px; }
+.seg-sm { width: 210px; padding: 3px; border-radius: 9px; }
+.seg-sm button { padding: 4px 6px; font-size: 12px; }
 .cump-how { font-size: 12px; color: var(--muted); }
 .cump-how summary { color: var(--accent); font-size: 12px; }
 .cal-det { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
@@ -521,6 +525,8 @@ button.day { cursor: pointer; }
 .rut-item button:focus:not(:focus-visible) { outline: none; }
 .rut-item.dragging { position: relative; z-index: 14; box-shadow: 0 14px 34px rgba(10, 20, 40, .28); transition: none; }
 .rut-acts { display: flex; align-items: center; gap: 6px; }
+.rut-fig { display: flex; gap: 1px; }
+.rut-fig .bodyfig { height: 54px; width: auto; display: block; }
 .rut-chev { width: 34px; height: 38px; border: 0; background: none; display: grid; place-items: center; padding: 0; }
 .rut-det { grid-column: 1 / -1; padding: 2px 4px 6px 12px; }
 .rut-exs { margin: 0 0 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
@@ -534,13 +540,9 @@ button.day { cursor: pointer; }
 .rut-item.next .rut-play { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .rut-item.next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .rut-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px 8px 6px 4px; }
-.rut-go { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 8px; align-items: center; border: 0; background: none; padding: 6px 0 6px 8px; text-align: left; min-width: 0; }
+.rut-go { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; align-items: center; border: 0; background: none; padding: 6px 0 6px 8px; text-align: left; min-width: 0; }
 .rut-go b { display: block; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rut-n { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--accent); text-align: center; line-height: 1; }
-.rut-n small { display: block; font-family: var(--body); font-size: 9.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .rut-ed { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
-.rut-back { display: flex; justify-content: space-between; align-items: center; margin-bottom: -4px; }
-.rut-back button { border: 0; background: none; padding: 4px 0; color: var(--accent); font-weight: 600; font-size: 13px; }
 .day { text-align: center; padding: 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 13px; color: var(--muted); }
 .day.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sheet.pick { max-height: 85vh; overflow-y: auto; }
@@ -548,8 +550,8 @@ button.day { cursor: pointer; }
 .ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .ed-sheet-top .btn { padding: 8px 16px; }
 .btn:disabled { opacity: .4; cursor: default; }
-.tabs button { border: none; background: transparent; border-radius: 10px; padding: 8px 4px; font-weight: 600; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.tabs button svg { width: 22px; height: 22px; }
+.tabs button { border: none; background: transparent; border-radius: 10px; padding: 4px 4px; font-weight: 600; font-size: 11.5px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.tabs button svg { width: 19px; height: 19px; }
 .tabs button.on { color: var(--accent); background: var(--accent-soft); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -585,7 +587,13 @@ button.day { cursor: pointer; }
   --roble-foco: #945320;
 }
 
-:root:not([data-theme="dark"]) body {
+/* la veta va fija detrás de todo y del alto de la pantalla: así no se corta en páginas cortas ni se estira en las largas */
+:root:not([data-theme="dark"]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(ellipse at 45% 0%, var(--roble-luz), transparent 82%),
     repeating-radial-gradient(ellipse 68% 26% at 6% 82%, transparent 0 21px, var(--roble-veta) 22px, transparent 24px 35px),
@@ -598,6 +606,9 @@ button.day { cursor: pointer; }
 :root:not([data-theme="dark"]) :is(.top, .tabs) {
   background: var(--roble-cromo);
 }
+
+/* el encabezado ocupa todo el ancho aunque la columna mida 480 px (si no, se ve cortado sobre la veta) */
+.top { border-bottom: 0; box-shadow: 0 0 0 100vmax var(--roble-cromo, var(--bg)), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
 
 :root:not([data-theme="dark"]) .app > .card:not(.dragging) {
   box-shadow: inset 0 1px 0 var(--roble-borde), 0 4px 14px var(--roble-sombra);
@@ -663,6 +674,11 @@ const SHORT = {};
 let DAY = [];
 // Rutinas del usuario, en el orden de la rotación ({ id, name, last, slots }). Se leen y guardan con app/datos/.
 const RUT = [];
+// muñeco con el enfoque del ejercicio, en su ficha (los 3 puntitos): principal entero, secundario a la mitad (Italo 2026-12-01)
+function exFoco(e) {
+  const lv = {}; e.s.forEach(m => lv[m] = { v: .5 }); e.p.forEach(m => lv[m] = { v: 1 });
+  return `<span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span>`;
+}
 function exInfoSheet(id) {
   const x = EX[id], t = TEC[id] || { como: [x.tec], ojo: [] };
   const mus = [...x.p.map(m => `<b>${MUS[m]}</b>`), ...x.s.map(m => MUS[m])].join(' · ');
@@ -670,6 +686,7 @@ function exInfoSheet(id) {
     <span class="eyebrow">${x.eq}</span><h2>${x.n}</h2>
     ${IMG[id] ? `<div class="exi-pics"><img src="${IMG[id][0]}" alt=""><img src="${IMG[id][1]}" alt=""></div>` : ''}
     <p class="small muted">${mus}</p>
+    <div class="exi-fig">${exFoco(x)}</div>
     <h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
     ${t.ojo.length ? `<h3 class="exi-h">Cosas que cuidar</h3><ul class="exi-l ojo">${t.ojo.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
     <button class="btn primary block" data-a="exInfoClose">Entendido</button>
@@ -1448,7 +1465,7 @@ function viewInicioApp() {
     <section class="card">
       <div class="cump-top"><h2>Cumplimiento <button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button></h2><div class="seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div></div>
       <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
-      <div class="seg"><button class="${S.cumpMode === 'mus' ? '' : 'on'}" data-a="cumpMode" data-v="gen">General</button><button class="${S.cumpMode === 'mus' ? 'on' : ''}" data-a="cumpMode" data-v="mus">Por músculo</button></div>
+      <div class="seg seg-sm"><button class="${S.cumpMode === 'mus' ? '' : 'on'}" data-a="cumpMode" data-v="gen">General</button><button class="${S.cumpMode === 'mus' ? 'on' : ''}" data-a="cumpMode" data-v="mus">Por músculo</button></div>
       ${S.cumpMode === 'mus' ? `<div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
       <div class="bars" style="gap:8px">${(() => { const n = ws.length, maxV = Math.max(...Object.values(META).map(x => x[1])) * n * 1.15, peor = [...musR].sort((x, y) => x.p - y.p)[0].m;
         return musR.map(x => { const [lo, hi] = META[x.m].map(v => v * n), a2 = Math.round(x.a * 2) / 2;
@@ -1476,11 +1493,19 @@ function viewInicioApp() {
     ${S.ptsInfo ? `<div class="sheet-bg" data-a="ptsInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Tus entrenamientos</span><h2>Qué es pts</h2><p class="small">Cada columna es una semana y cada fila un día de tu plan. El cuadrado se pinta más fuerte mientras más completa quedó esa sesión.</p><p class="small"><b>pts</b> es el puntaje de cumplimiento de esa semana, de 0 a 100: es el mismo número de "Cumplimiento" arriba. La barra crece con el puntaje. Verde desde 80, naranja de 60 a 79, rojo bajo 60. La semana en curso se ve con borde, porque todavía no termina.</p><button class="btn primary block" data-a="ptsInfo">Entendido</button></div></div>` : ''}
     ${S.cumpInfo ? `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>General:</b> Músculos (55) es cuánto llegó cada músculo a su mínimo de series, en promedio (lo mismo de "Por músculo"); Días (25), tus entrenamientos sobre los ${CUMP.dias} de la semana; Esfuerzo (20), la parte que quedó en el RIR pedido. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>` : ''}`;
 }
+// muñeco de la rutina: cada músculo se pinta según cuántas series le da la rutina, el más trabajado entero (Italo 2026-12-01)
+function rutFoco(x) {
+  const t = {};
+  x.slots.forEach(d => { const e = EX[d.alts[0]]; if (!e) return; e.p.forEach(m => t[m] = (t[m] || 0) + d.sets); e.s.forEach(m => t[m] = (t[m] || 0) + d.sets * .5); });
+  const max = Math.max(0, ...Object.values(t)), lv = {};
+  if (max) Object.keys(t).forEach(m => lv[m] = { v: Math.max(.3, t[m] / max) });
+  return `<span class="rut-fig" aria-hidden="true"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span>`;
+}
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   const nx = nextRut();
   const item = (x, k) => `<div class="rut-item ${k === nx ? 'next' : ''}" data-rut="${k}" data-id="${x.id}">
-      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}"><span class="rut-n"><small>Día</small>${k + 1}</span><span style="min-width:0"><b>${x.name}${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : k === nx ? '<span class="rut-tag">Te toca</span>' : ''}</b><span class="small muted">${x.slots.length ? `${x.slots.length} ejercicios · ~${rutMins(x.slots)} min${x.last ? ` · <span class="nw">${x.last}</span>` : ''}` : 'Sin ejercicios'}</span></span></button>
+      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : k === nx ? '<span class="rut-tag">Te toca</span>' : ''}</b><span class="small muted">Día ${k + 1} · ${x.slots.length ? `${x.slots.length} ejercicios · ~${rutMins(x.slots)} min${x.last ? ` · <span class="nw">${x.last}</span>` : ''}` : 'Sin ejercicios'}</span></span></button>
       <span class="rut-acts"><button class="rut-ed" data-a="rutEdit" data-v="${k}">Editar</button>${x.slots.length ? `<button class="rut-chev" data-a="rutVer" data-v="${k}" aria-label="Ver ejercicios"><span class="fold-chev ${S.rutVer === k ? 'open' : ''}" aria-hidden="true">›</span></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
@@ -1494,7 +1519,7 @@ function viewInicio() {
 function viewHoy() {
   if (S.home) return viewInicio();
   return `
-    <div class="rut-back"><button data-a="home">‹ Rutinas</button><span class="small muted">Día ${S.rut + 1} de ${RUT.length}</span><button data-a="rutEdit" data-v="${S.rut}">Editar</button></div>
+    <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j))).join('')}${(unitSlot = null, '')}
     <button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio a hoy</button>
@@ -1534,7 +1559,8 @@ function slotCard(si) {
   const restL = S.restEnd ? Math.max(0, Math.round((S.restEnd - Date.now())/1000)) : null;
   const msgH = S.msg ? `<div class="note ${S.msg.cls} flash"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : '';
   const actions = isDone(si)
-    ? `${msgH}<div><button class="btn primary block" data-a="next">${S.returnTo != null ? `Volver a ${DAY[S.returnTo].name.toLowerCase()}` : 'Siguiente ejercicio'}</button></div>`
+    // sin botón "Siguiente ejercicio" (Italo 2026-12-01): se pasa tocando el siguiente; "Volver a…" sí queda
+    ? `${msgH}${S.returnTo != null ? `<div><button class="btn primary block" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button></div>` : ''}`
     : `${restL != null ? restHtml(restL) : ''}${msgH}
 `;
   const cf = !done && !ls.length && !S.conflictOk[si] ? conflictFor(si) : null;
@@ -1555,7 +1581,7 @@ function slotCard(si) {
 
   const logPanel = done ? `<div class="note ok"><b>${d.name}: listo.</b><span>${ls.map(l=>`${fmt(l.w)}×${l.r}`).join(' · ')}</span></div>
       ${S.msg ? `<div class="note ${S.msg.cls}"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : ''}
-      <div class="btn-row"><button class="btn ghost" data-a="undo">Deshacer serie</button><button class="btn primary" data-a="next">${S.returnTo != null ? `Volver a ${DAY[S.returnTo].name.toLowerCase()}` : 'Siguiente ejercicio'}</button></div>`
+      <div class="btn-row"><button class="btn ghost" data-a="undo">Deshacer serie</button>${S.returnTo != null ? `<button class="btn primary" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button>` : ''}</div>`
     : `${ls.length ? `<div class="sets-done">${ls.map((l,i)=>`<span class="set-pill ${l.rir===0?'f':''}">${i+1}: ${fmt(l.w)}×${l.r} · ${l.rir===3?'3+':l.rir} RIR</span>`).join('')}</div>` : ''}
       ${restLeft != null ? restHtml(restLeft) : ''}
       ${S.msg ? `<div class="note ${S.msg.cls} flash"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : ''}
@@ -1811,16 +1837,18 @@ function render() {
   const home = S.tab === 'hoy' && S.home;
   useDay(S.rut);
   // el muñeco va arriba solo en Sesión; en Inicio va el logo y el muñeco grande abajo (Italo 2026-12-01)
-  const fab = S.tab !== 'hoy' ? '' : home ? bodyFab('semana') : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'inicio' ? '' : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'} en rotación` : clockTxt();
+  const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'inicio' ? '' : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'} en rotación` : clockTxt();
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
+  // la lista de rutinas va sin encabezado; dentro de la rutina sí lo lleva (Italo 2026-12-01)
+  const sinTop = S.tab === 'hoy' && home;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
-    <header class="top">
+    ${sinTop ? '' : `<header class="top">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l"><span class="eyebrow">${fechaHoy()}${home || S.tab === 'inicio' || S.tab === 'cuenta' ? '' : ` · Día ${S.rut + 1}`}</span><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
-    </header>
+    </header>`}
     ${(views[S.tab] || views.inicio)()}
   </main>
   <nav class="tabs"><div class="tabs-in">
