@@ -539,11 +539,12 @@ button.day { cursor: pointer; }
 .rut-start svg { width: 13px; height: 13px; fill: currentColor; }
 .rut-play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); display: grid; place-items: center; padding: 0; }
 .rut-play svg { width: 13px; height: 13px; fill: currentColor; margin-left: 2px; }
-/* rutina en curso: play con los colores de "En curso" y un arco que da una vuelta por segundo (Italo 2026-12-02) */
-.rut-play.curso, .rut-item.next .rut-play.curso { position: relative; background: var(--ok-soft); border-color: transparent; color: var(--ok); }
-.rut-play.curso::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(var(--ok) 0 90deg, transparent 90deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); animation: giro 1s linear infinite; pointer-events: none; }
-@keyframes giro { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .rut-play.curso::before { animation-duration: 4s; } }
+/* rutina en curso: play con los colores de "En curso" y un anillo que late hacia afuera, lento, como "en vivo" (Italo 2026-12-02) */
+.rut-play.curso, .rut-item.next .rut-play.curso { position: relative; background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.rut-play.curso::before, .rut-play.curso::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--ok); animation: latido 2.4s ease-out infinite; pointer-events: none; }
+.rut-play.curso::after { animation-delay: 1.2s; }
+@keyframes latido { from { transform: scale(1); opacity: .55; } to { transform: scale(1.55); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .rut-play.curso::before, .rut-play.curso::after { animation: none; opacity: 0; } }
 .rut-item.next .rut-play { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .rut-item.next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .rut-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 6px 8px 6px 4px; }
