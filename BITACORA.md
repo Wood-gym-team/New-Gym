@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · ejemplos de buen cumplimiento en el artefacto
+
+- Italo quería ver cómo se ve un buen cumplimiento. Los datos de ejemplo del artefacto (`scripts/artefacto/datos-demo.js`) ahora llenan 12 semanas: de la 5 a la 11 hacia atrás hay semanas con cada rutina dos veces (100%), otras con 4-5 días (79-88%) y una floja. No toca la app real.
+- Corrige: en la ventana de Cumplimiento el carrusel de semanas se aplastaba desde que la ventana tiene alto máximo (los hijos del flex se encogían); ahora no se encogen (`.cump-sheet > * { flex-shrink: 0 }`). Las barras de cada semana dicen "N% de series" para lectores de pantalla.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · línea punteada entre meses
 
 - Italo pidió separar más claro los meses en las barras semanales. Una línea vertical punteada (`.cal-mes.corte`) marca la semana donde empieza cada mes, desde la etiqueta del mes hasta la base de las barras.
