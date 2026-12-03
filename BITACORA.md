@@ -20,7 +20,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Prender "Confirm email" en Supabase** (2026-12-03): la app ya pide confirmar el correo. Pasos en `supabase/LEEME.md` › Confirmar el correo. Para que el correo llegue a amigos falta un SMTP propio (Resend/Brevo).
+- [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
@@ -44,7 +44,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `remoto.js`: el signup manda `data: { nombre }` y `redirect_to` (la dirección de la app); si el correo ya existe (Supabase devuelve un usuario sin identidades) avisa "ya tiene cuenta". Nuevo `reenviarConfirmacion` (`/auth/v1/resend`) y `paseDeEnlace`: al volver del enlace del correo (`#access_token=…`) la app entra sola. El usuario trae `nombre` (o el de Google).
 - Pantalla: tras crear, "Revisa tu correo" con Reenviar y "Ya la confirmé: entrar". Si entras sin confirmar, avisa y ofrece reenviar. Enlace vencido tiene su mensaje. Cuenta muestra el nombre arriba y el correo debajo.
 - Artefacto: `GYM_CONFIG = { revision: true }` y `nube: true` en la demo para que se vea el formulario; crear simula "Revisa tu correo".
-- Pendiente de Italo: prender **Confirm email** en Supabase (pasos en `supabase/LEEME.md` › Confirmar el correo). Para que les llegue el correo a amigos hace falta un SMTP propio.
+- Italo dejó la confirmación de correo **pendiente**: "Confirm email" sigue apagado y la cuenta entra al tiro. El código de confirmación queda listo para cuando se prenda (pasos en `supabase/LEEME.md` › Confirmar el correo). Artefacto: crear cuenta entra directo (sin cuenta real).
 
 
 ## 2026-12-03 · Claude (hilo "Agregar burbuja de comentarios en la app") · burbuja de comentarios

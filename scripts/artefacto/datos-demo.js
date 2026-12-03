@@ -60,8 +60,8 @@ window.crearDatosDemo = async function () {
   const creados = new Set();
   const cuenta = {
     usuario: () => null,
-    // Simula "Confirm email": crear pide revisar el correo y entrar con ese correo dice que falta confirmarlo.
-    crear: async (email) => { creados.add(email.toLowerCase()); return { confirmarCorreo: true }; },
+    // Crear cuenta entra directo (Confirm email sigue apagado); acá se sigue sin cuenta real.
+    crear: async (email) => { creados.add(email.toLowerCase()); try { localStorage.setItem('gym-invitado-ok', '1'); } catch {} return { confirmarCorreo: false }; },
     reenviarConfirmacion: async () => {},
     entrar: async (email) => { throw new Error(creados.has(email.toLowerCase()) ? 'Email not confirmed' : 'En esta versión de revisión no se entra de verdad.'); },
     salir: async () => {},

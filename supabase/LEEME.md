@@ -13,7 +13,7 @@ La app guarda el registro (sesiones, series, rutinas y ajustes) en Supabase, pla
    - Create new project. Espera 1-2 minutos a que quede listo.
 3. **Crear las tablas**: menú izquierdo → **SQL Editor** → **New query** → pega entero `supabase/esquema.sql` → **Run**. Debe decir "Success. No rows returned". Se puede correr de nuevo sin problema.
 4. **Cuentas**: menú → **Authentication** → **Sign In / Providers** → **Email** queda activo (viene así). Para entrar con Google, ver la sección **Entrar con Google** más abajo.
-   - Deja **prendido** **Confirm email**: al crear cuenta con correo, Supabase manda un enlace y la cuenta no entra hasta tocarlo (ver **Confirmar el correo** más abajo). Antes estaba apagado para hacerlo simple; desde el 2026-12-03 va prendido.
+   - Por ahora deja **apagado** **Confirm email** (la cuenta entra al tiro). Cuando se quiera pedir confirmar el correo, ver **Confirmar el correo** más abajo: la app ya está lista.
 5. **Copiar los dos datos que necesito**: botón **Connect** arriba (o **Project Settings → API Keys** y **Data API**):
    - **Project URL**: algo como `https://abcdefghij.supabase.co`.
    - **Publishable key** (empieza con `sb_publishable_`). Si solo ves claves "legacy", sirve la **anon public**.
@@ -54,7 +54,7 @@ Entra con Google usando **el mismo Gmail** de tu cuenta con contraseña. Supabas
 
 ## Confirmar el correo
 
-Desde el 2026-12-03 crear cuenta con correo pide correo, nombre, contraseña y repetirla, y después confirmar el correo.
+Desde el 2026-12-03 crear cuenta con correo pide correo, nombre, contraseña y repetirla. Confirmar el correo quedó **pendiente** (Italo, 2026-12-03); la app ya lo maneja, solo falta hacer esto:
 
 1. **Authentication → Sign In / Providers → Email** → prende **Confirm email** → **Save**.
 2. **Authentication → URL Configuration**: **Site URL** `https://wood-gym-team.github.io/New-Gym/` y en **Redirect URLs** `https://wood-gym-team.github.io/New-Gym/**` (la misma que usa Google). El enlace del correo vuelve a la app y entra solo.
