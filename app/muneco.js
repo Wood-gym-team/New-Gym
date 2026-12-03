@@ -105,7 +105,8 @@ window.MUNECO = (() => {
       const tono = naranja.map((canal, c) => canal + (coral[c] - canal) * mezclaCoral);
       for (const pixel of pixeles) {
         const i = pixel * 4;
-        const veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - brillo) * .55;
+        // La veta se marca más a medida que sube el rojo, para que se vea madera roja y no un maniquí pintado (Italo 2026-12-03).
+        const veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - brillo) * (.55 + 1.4 * mezclaCoral);
         for (let c = 0; c < 3; c++) {
           salida.data[i + c] = base.data[i + c] * (1 - mezclaMadera) + (tono[c] + veta) * mezclaMadera;
         }

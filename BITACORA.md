@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · más veta en el rojo del muñeco
+
+- Italo pidió que al subir el rojo se marquen más las vetas, para que se vea madera roja. En `app/muneco.js` la fuerza de la veta pasa de 0,55 fija a 0,55 + 1,4 × (parte roja): igual en media carga, casi el cuádruple a carga máxima. Probé 0,6, 1,0 y 1,4; 1,4 es el que se nota sin ensuciar.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · puntaje como corte de tronco
 
 - Italo pidió que el círculo del puntaje de Cumplimiento sea de madera. El centro de `.cump-n` ahora es un corte de tronco (anillos concéntricos sobre madera clara; versión oscura para `data-theme="dark"`), con variables `--tronco-*` en `:root`. El aro de color del puntaje no cambia.
