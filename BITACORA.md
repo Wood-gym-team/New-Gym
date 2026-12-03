@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · los ejemplos se ven en el artefacto
+
+- Italo no veía los porcentajes altos: el artefacto guarda los datos de ejemplo en el navegador (`gym-demo-v2`) y no los volvía a sembrar. La clave pasa a `gym-demo-v3`, así se cargan los nuevos (se pierde lo anotado a mano en el artefacto). Además hay una semana alta a mitad de noviembre, entre las flojas.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · ejemplos de buen cumplimiento en el artefacto
 
 - Italo quería ver cómo se ve un buen cumplimiento. Los datos de ejemplo del artefacto (`scripts/artefacto/datos-demo.js`) ahora llenan 12 semanas: de la 5 a la 11 hacia atrás hay semanas con cada rutina dos veces (100%), otras con 4-5 días (79-88%) y una floja. No toca la app real.
