@@ -455,6 +455,7 @@ details.det { margin-top: -4px; }
 .cal-sc.mid { background: var(--warn); } .cal-sc.low { background: var(--bad); } .cal-sc.cur { opacity: .5; }
 .cal-sc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cal-dl .sc { align-self: end; line-height: 12px; }
+.cal-wrap.solo .cal, .cal-wrap.solo .cal-dl { grid-template-rows: 12px 48px; }
 .cal-d.hoy { box-shadow: 0 0 0 1.5px var(--ink); }
 .cal-d.fut { visibility: hidden; }
 .cal-d.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -1633,7 +1634,7 @@ const nivel = p => p >= 80 ? '' : p >= 60 ? 'mid' : 'low';
 function viewInicioApp() {
   const SEM = 12, lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7 - 7 * (SEM - 1));
   const porDia = {}; HIST.forEach(h => porDia[diaKey(h.f)] = h);
-  const semW = S.calWeek ?? SEM - 1, NR = Math.min(RUT.length, 6);
+  const semW = S.calWeek ?? SEM - 1, NR = 0; // sin los cuadraditos por rutina: solo la barra de cada semana (Italo 2026-12-03)
   let celdas = '', sems = [];
   for (let w = 0; w < SEM; w++) {
     const f0 = new Date(lunes); f0.setDate(lunes.getDate() + w * 7);
@@ -1647,7 +1648,7 @@ function viewInicioApp() {
       const cls = ['cal-d', h ? 'on' : '', h && S.calDay === key ? 'sel' : '', f0 > HOY ? 'fut' : ''].join(' ');
       celdas += `<button class="${cls}" ${h ? `style="--q:${q}%" data-a="calDay" data-v="${key}"` : 'disabled'} aria-label="Semana del ${fechaTxt(f0)} · ${RUT[k].name}${h ? `: ${fechaTxt(h.f)}, ${ptsSesion(h)} puntos` : ': no se hizo'}"></button>`;
     }
-    celdas += `<button class="cal-sc ${nivel(c.pts)} ${c.cur ? 'cur' : ''} ${w === semW ? 'sel' : ''}" style="height:${Math.max(2, c.pts * .3)}px" data-a="calWeek" data-v="${w}" aria-label="Semana del ${fechaTxt(f0)}: ${c.pts} puntos"></button>`;
+    celdas += `<button class="cal-sc ${nivel(c.pts)} ${c.cur ? 'cur' : ''} ${w === semW ? 'sel' : ''}" style="height:${Math.max(2, c.pts * .48)}px" data-a="calWeek" data-v="${w}" aria-label="Semana del ${fechaTxt(f0)}: ${c.pts} puntos"></button>`;
   }
   const R = S.cumpRange || 1, ws = sems.slice(Math.max(0, semW - R + 1), semW + 1);
   const avg = f => ws.reduce((a, x) => a + f(x), 0) / ws.length;
@@ -1682,17 +1683,15 @@ function viewInicioApp() {
     </section>
     ${S.cumpVer ? `<div class="sheet-bg" data-a="cumpVer"><div class="sheet cump-sheet" data-a="noop">${detalle}
       <button class="btn primary block" data-a="cumpVer">Listo</button></div></div>` : ''}
-    ${''/* Músculos de la semana sale de Inicio por ahora; el calendario queda bajo Cumplimiento (Italo 2026-12-03). musculosInicio() se deja para volver a ponerlo. */}
     <section class="inicio-seccion">
       <div class="slot-head"><h2>Tus entrenamientos</h2><span class="small muted">últimas ${SEM} semanas</span></div>
-      <div class="cal-wrap" style="--nr:${NR}"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="sc">pts<button class="info-i sm" data-a="ptsInfo" aria-label="Qué es pts">i</button></span></div><div class="cal">${celdas}</div></div>
-      <div class="cal-leg"><span><i style="background:color-mix(in srgb, var(--accent) 35%, var(--surface-2))"></i><i style="background:color-mix(in srgb, var(--accent) 65%, var(--surface-2))"></i><i style="background:var(--accent)"></i>sesión incompleta → completa</span></div>
-      ${det}
+      <div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="sc">pts<button class="info-i sm" data-a="ptsInfo" aria-label="Qué es pts">i</button></span></div><div class="cal">${celdas}</div></div>
       <details class="cump-how"><summary>¿Cómo se calcula?</summary>
         <p>Por cada músculo, series duras de la semana sobre su mínimo semanal (con tope en el mínimo), y se promedian.</p>
       </details>
     </section>
-    ${S.ptsInfo ? `<div class="sheet-bg" data-a="ptsInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Tus entrenamientos</span><h2>Qué es pts</h2><p class="small">Cada columna es una semana y cada fila una rutina. El cuadrado se pinta más fuerte mientras más completa quedó esa sesión.</p><p class="small"><b>pts</b> es el cumplimiento de series de esa semana, en porcentaje. La barra crece con el puntaje. Verde desde 80, naranja de 60 a 79, rojo bajo 60. La semana en curso se ve con borde, porque todavía no termina.</p><button class="btn primary block" data-a="ptsInfo">Entendido</button></div></div>` : ''}
+    ${musculosInicio()}
+    ${S.ptsInfo ? `<div class="sheet-bg" data-a="ptsInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Tus entrenamientos</span><h2>Qué es pts</h2><p class="small">Cada barra es una semana.</p><p class="small"><b>pts</b> es el cumplimiento de series de esa semana, en porcentaje. La barra crece con el puntaje. Verde desde 80, naranja de 60 a 79, rojo bajo 60. La semana en curso se ve con borde, porque todavía no termina.</p><button class="btn primary block" data-a="ptsInfo">Entendido</button></div></div>` : ''}
     ${S.cumpInfo ? `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>` : ''}`;
 }
 // muñeco de la rutina: cada músculo se pinta según cuántas series le da la rutina, el más trabajado entero (Italo 2026-12-01)

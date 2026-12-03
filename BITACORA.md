@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · corrige: vuelve el muñeco, salen los cuadraditos
+
+- Entendí mal el comentario anterior. Italo: el muñeco se queda; lo que sale son los cuadraditos por rutina del calendario. "Tus entrenamientos" queda solo con la barra de puntaje de cada semana (más alta, 48 px), justo bajo Cumplimiento, y después vuelve Músculos de la semana. Se quitan la leyenda "sesión incompleta → completa" y el detalle al tocar un día (las sesiones siguen en Sesiones anteriores). Inicio: Cumplimiento, Tus entrenamientos, Músculos de la semana, Sesiones anteriores.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · calendario bajo Cumplimiento, sin muñeco en Inicio
 
 - Italo: "Tus entrenamientos" (el calendario) va arriba, justo bajo Cumplimiento, y lo que estaba encima (Músculos de la semana, el muñeco grande) sale por ahora. Inicio queda: Cumplimiento, Tus entrenamientos, Sesiones anteriores. `musculosInicio()` sigue en el código para volver a ponerlo; el detalle por músculo está en la ventana de Cumplimiento.
