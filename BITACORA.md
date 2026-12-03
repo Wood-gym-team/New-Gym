@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · eje Y en las barras semanales
+
+- Italo pidió un eje Y y sacar el "pts". Las barras de Cumplimiento tienen a la izquierda 100%, 50% y 0, con líneas guía suaves detrás. Se quitaron "pts", su botón "i" y la ventana "Qué es pts" (lo explica "¿Cómo se calcula?").
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · los ejemplos se ven en el artefacto
 
 - Italo no veía los porcentajes altos: el artefacto guarda los datos de ejemplo en el navegador (`gym-demo-v2`) y no los volvía a sembrar. La clave pasa a `gym-demo-v3`, así se cargan los nuevos (se pierde lo anotado a mano en el artefacto). Además hay una semana alta a mitad de noviembre, entre las flojas.

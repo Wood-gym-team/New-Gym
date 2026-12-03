@@ -456,6 +456,15 @@ details.det { margin-top: -4px; }
 .cal-sc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cal-dl .sc { align-self: end; line-height: 12px; }
 .cal-wrap.solo .cal, .cal-wrap.solo .cal-dl { grid-template-rows: 12px 48px; }
+/* eje Y con 100%, 50% y 0, y líneas guía suaves detrás de las barras (Italo 2026-12-03) */
+.cal-dl .eje { position: relative; width: 28px; }
+.cal-wrap.solo { padding: 4px 0 6px; }
+.cal-dl .eje i { position: absolute; right: 0; font-style: normal; font-size: 9.5px; line-height: 10px; transform: translateY(-50%); }
+.cal-dl .eje i:nth-child(1) { top: 0; } .cal-dl .eje i:nth-child(2) { top: 50%; } .cal-dl .eje i:nth-child(3) { top: 100%; }
+.cal-wrap.solo .cal { background:
+  linear-gradient(var(--line), var(--line)) 0 16px / 100% 1px no-repeat,
+  linear-gradient(var(--line), var(--line)) 0 40px / 100% 1px no-repeat,
+  linear-gradient(var(--line), var(--line)) 0 63px / 100% 1px no-repeat; }
 /* línea punteada donde empieza cada mes (Italo 2026-12-03) */
 .cal-mes { position: relative; }
 .cal-mes.corte::before { content: ""; position: absolute; left: -3px; top: 0; height: 64px; border-left: 1.5px dashed var(--line); }
@@ -1359,7 +1368,6 @@ function act(a, v) {
     case 'cumpRange': S.cumpRange = +v; break;
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
     case 'cumpVer': S.cumpVer = !S.cumpVer; break;
-    case 'ptsInfo': S.ptsInfo = !S.ptsInfo; break;
     case 'sugOk': case 'sugNo': {
       const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) break;
       if (a === 'sugOk') { if (d.alts.length < MAXALT && !d.alts.includes(id)) d.alts.push(id); resetSession(); break; }
@@ -1687,7 +1695,7 @@ function viewInicioApp() {
         <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
       </button>
       ${''/* el gráfico de las semanas va dentro de Cumplimiento, sin título propio (Italo 2026-12-03) */}
-      <div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="sc">pts<button class="info-i sm" data-a="ptsInfo" aria-label="Qué es pts">i</button></span></div><div class="cal">${celdas}</div></div>
+      <div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>
       <details class="cump-how"><summary>¿Cómo se calcula?</summary>
         <p>Por cada músculo, series duras de la semana sobre su mínimo semanal (con tope en el mínimo), y se promedian.</p>
       </details>
@@ -1695,7 +1703,6 @@ function viewInicioApp() {
     ${S.cumpVer ? `<div class="sheet-bg" data-a="cumpVer"><div class="sheet cump-sheet" data-a="noop">${detalle}
       <button class="btn primary block" data-a="cumpVer">Listo</button></div></div>` : ''}
     ${musculosInicio()}
-    ${S.ptsInfo ? `<div class="sheet-bg" data-a="ptsInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Tus entrenamientos</span><h2>Qué es pts</h2><p class="small">Cada barra es una semana.</p><p class="small"><b>pts</b> es el cumplimiento de series de esa semana, en porcentaje. La barra crece con el puntaje. Verde desde 80, naranja de 60 a 79, rojo bajo 60. La semana en curso se ve con borde, porque todavía no termina.</p><button class="btn primary block" data-a="ptsInfo">Entendido</button></div></div>` : ''}
     ${S.cumpInfo ? `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>` : ''}`;
 }
 // muñeco de la rutina: cada músculo se pinta según cuántas series le da la rutina, el más trabajado entero (Italo 2026-12-01)
