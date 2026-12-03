@@ -1027,6 +1027,7 @@ function restaurarSesion() {
   }
   SNAP.forEach(x => { if (x in o && o[x] !== undefined) S[x] = o[x]; });
   S.rut = k; S.tab = 'hoy';
+  if (!S.home) { S.home = true; S.irRutina = true; }
   return true;
 }
 // Al recargar (deslizar hacia abajo) la app vuelve a la misma pantalla, no a Inicio (Italo 2026-12-02).
@@ -1037,7 +1038,7 @@ function guardarVista() {
 function restaurarVista(conSesion) {
   let v = null; try { v = JSON.parse(sessionStorage.getItem('gym-vista')); } catch { v = null; }
   if (!v || !['inicio', 'hoy', 'cuenta'].includes(v.tab)) return;
-  S.tab = v.tab; S.home = v.home; S.atrasLista = v.atras;
+  S.tab = v.tab; S.home = v.home; S.atrasLista = v.atras; S.irRutina = false;
   if (!conSesion) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) S.rut = k; }
 }
 
@@ -1230,7 +1231,8 @@ function act(a, v) {
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
-    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.tab = v; window.scrollTo(0, 0); break;
+    // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
+    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -1964,6 +1966,8 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.scrollVacio) { S.scrollVacio = false; const c = r.querySelector('#slotVacio'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   armarAtras();
+  // primero queda la lista en el historial (con su foto) y en el cuadro siguiente se entra a la rutina
+  if (S.irRutina && !S.pantalla && S.tab === 'hoy') { S.irRutina = false; requestAnimationFrame(() => requestAnimationFrame(() => { if (S.tab !== 'hoy' || !S.home) return; S.home = false; S.atrasLista = true; render(); })); }
 }
 
 // ---------- Gesto atrás (Italo 2026-11-30) ----------
