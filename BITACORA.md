@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · carrusel de semanas dentro del margen
+- Italo pidió (comentario en el artifact) que el carrusel de semanas de Cumplimiento no llegue tan al borde. Desde que Inicio va sin tarjetas (PR #30) el margen negativo de `.wks` lo pegaba al borde de la pantalla; ahora queda dentro del margen de la página y el difuminado de los lados es más corto (18 px).
+- Commit: el de este PR.
+
 ## 2026-12-03 · Codex · se recupera el puntaje en Inicio
 
 - Italo aclaró que quiere mantener el puntaje y ajustar sus componentes más adelante. Se recupera Cumplimiento con sus controles de rango, desglose por músculo y ayuda, en una sección continua.
