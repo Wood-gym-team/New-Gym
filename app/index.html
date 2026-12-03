@@ -514,7 +514,20 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 /* una flecha chica a la derecha avisa que se puede tocar, sin decir "detalle" (Italo 2026-12-03) */
 .cump-mini-v { display: grid; place-items: center; color: var(--muted); }
 .cump-mini-v svg { width: 9px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.cump-sheet { display: flex; flex-direction: column; gap: 12px; }
+.cump-sheet { display: flex; flex-direction: column; gap: 12px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
+/* con una ventana abierta, lo de atrás no se mueve al deslizar (Italo 2026-12-03) */
+html:has(.sheet-bg) { overflow: hidden; }
+.sheet-bg { overscroll-behavior: contain; }
+.mus-grupos { display: flex; flex-direction: column; gap: 10px; }
+.mus-grupo { display: flex; flex-direction: column; gap: 5px; }
+.mus-grupo + .mus-grupo { border-top: 1px solid var(--line); padding-top: 9px; }
+.mus-row.mus-g { grid-template-columns: 116px minmax(0, 1fr) 76px; }
+.mus-row.mus-g .m { font-weight: 700; }
+.mus-row.mus-h { font-size: 12px; }
+.mus-row.mus-h { grid-template-columns: 116px minmax(0, 1fr) 76px; }
+.mus-row.mus-h .m { padding-left: 12px; color: var(--muted); }
+.mus-row.mus-h .bar { height: 7px; }
+.mus-row.sin-meta .fill { background: var(--line); }
 .cump-sub { margin: 6px 0 -4px; font-size: 15px; }
 .cump-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .cump-top .seg { flex: none; width: 150px; padding: 3px; }
@@ -1582,13 +1595,38 @@ function cumpSemana(l) {
   return { n: ss.length, hechas, plan, dias, series, mus, esf: Math.min(1, esf), pts: Math.round(mus * 100), cur: fin > HOY };
 }
 // series duras por músculo en la semana (principal 1, secundario 0,5) sobre el mínimo semanal (META)
-function musSemana(l) {
-  const fin = new Date(l); fin.setDate(l.getDate() + 7); const t = {};
+// Series de todos los músculos (también los que no tienen meta) entre l y l + dias.
+function seriesMusculos(l, dias = 7) {
+  const fin = new Date(l); fin.setDate(l.getDate() + dias); const t = {};
   // series reales de cada sesión (sin las bajadas de un drop set)
   HIST.filter(h => h.f >= l && h.f < fin).forEach(h => h.ser.forEach(x => {
     const e = EX[x.ex]; if (!e) return;
     e.p.forEach(m => t[m] = (t[m] || 0) + 1); e.s.forEach(m => t[m] = (t[m] || 0) + .5);
   }));
+  return t;
+}
+// Por músculo, ordenado por zona y con sus músculos dentro (Italo 2026-12-03)
+const GRUPOS_MUS = [['Pierna', ['cuad', 'isq', 'adu', 'pant']], ['Espalda', ['espalda', 'trap', 'lumbar']], ['Pecho', ['pecho']], ['Hombros', ['front', 'lat', 'post']], ['Brazos', ['bi', 'tri', 'ante']], ['Abdomen', ['abs']]];
+function porMusculoHtml(t, n) {
+  const fila = (nombre, a, meta, cls) => {
+    a = Math.round(a * 2) / 2;
+    if (!meta) return `<div class="mus-row sin-meta ${cls}"><span class="m">${nombre}</span><div class="bar"><span class="fill" style="width:${Math.min(a, 10 * n) / (10 * n) * 100}%"></span></div><span class="v">${fmt(a)}<span class="muted"> · sin meta</span></span></div>`;
+    const [lo, hi] = meta, maxV = hi * 1.25;
+    return `<div class="mus-row ${a >= lo ? 'okm' : a >= lo * .6 ? 'midm' : 'behind'} ${cls}"><span class="m">${nombre}</span>
+      <div class="bar"><span class="zone" style="left:${lo / maxV * 100}%;width:${(hi - lo) / maxV * 100}%"></span><span class="fill" style="width:${Math.min(a, maxV) / maxV * 100}%"></span></div><span class="v">${fmt(a)}<span class="muted"> / ${lo}-${hi}</span></span></div>`;
+  };
+  const metaDe = m => META[m] ? META[m].map(v => v * n) : null;
+  return GRUPOS_MUS.map(([g, ms]) => {
+    if (ms.length === 1) return `<div class="mus-grupo">${fila(MUS[ms[0]] || g, t[ms[0]] || 0, metaDe(ms[0]), 'mus-g')}</div>`;
+    // el grupo suma solo los músculos con meta contra la suma de sus metas
+    const con = ms.filter(m => META[m]);
+    const meta = con.length ? [0, 1].map(i => con.reduce((a, m) => a + metaDe(m)[i], 0)) : null;
+    const a = (meta ? con : ms).reduce((x, m) => x + (t[m] || 0), 0);
+    return `<div class="mus-grupo">${fila(g, a, meta, 'mus-g')}${ms.map(m => fila(MUS[m].replace(/^Hombro /, '').replace(/^./, c => c.toUpperCase()), t[m] || 0, metaDe(m), 'mus-h')).join('')}</div>`;
+  }).join('');
+}
+function musSemana(l) {
+  const t = seriesMusculos(l);
   return Object.keys(META).map(m => ({ m, a: Math.round((t[m] || 0) * 10) / 10, b: META[m][0], p: Math.min(100, Math.round((t[m] || 0) / META[m][0] * 100)) }));
 }
 const nivel = p => p >= 80 ? '' : p >= 60 ? 'mid' : 'low';
@@ -1631,10 +1669,7 @@ function viewInicioApp() {
       <!-- General y Por músculo juntos, sin selector, así la ventana no cambia de alto (Italo 2026-12-03) -->
       <h3 class="cump-sub">Por músculo</h3>
       <div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
-      <div class="bars" style="gap:8px">${(() => { const n = ws.length, maxV = Math.max(...Object.values(META).map(x => x[1])) * n * 1.15;
-        return musR.map(x => { const [lo, hi] = META[x.m].map(v => v * n), a2 = Math.round(x.a * 2) / 2;
-          return `<div class="mus-row ${a2 >= lo ? 'okm' : a2 >= lo * .6 ? 'midm' : 'behind'}"><span class="m">${MUS[x.m]}</span>
-          <div class="bar"><span class="zone" style="left:${lo / maxV * 100}%;width:${(hi - lo) / maxV * 100}%"></span><span class="fill" style="width:${Math.min(a2, maxV) / maxV * 100}%"></span></div><span class="v">${fmt(a2)}<span class="muted"> / ${lo}-${hi}</span></span></div>`; }).join(''); })()}</div>`;
+      <div class="mus-grupos">${porMusculoHtml(seriesMusculos(ws[0].f0, 7 * ws.length), ws.length)}</div>`;
   return `
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="cumpVer" aria-label="Ver el detalle de cumplimiento">

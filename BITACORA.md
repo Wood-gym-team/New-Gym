@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · Por músculo por zonas y ventana que no mueve el fondo
+
+- Italo: al deslizar en la ventana de Cumplimiento se movía lo de atrás. Ahora la ventana tiene alto máximo y se desplaza por dentro (`overscroll-behavior: contain`), y con cualquier ventana abierta la página de atrás queda quieta (`html:has(.sheet-bg) { overflow: hidden }`).
+- Italo pidió más detalle con orden jerárquico. "Por músculo" se agrupa por zona (`GRUPOS_MUS`): Pierna (cuádriceps, isquios y glúteos, aductores, pantorrillas), Espalda (espalda, trapecio, lumbar), Pecho, Hombros (anterior, lateral, posterior), Brazos (bíceps, tríceps, antebrazo) y Abdomen. La fila de la zona suma sus músculos con meta contra la suma de sus metas; los músculos sin meta muestran sus series con "sin meta" y barra gris. Cada barra se mide contra su propia meta. El puntaje no cambia (sigue usando los músculos con meta).
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · puntaje solo de series semanales
 
 - Italo pidió simplificar el puntaje al porcentaje de cumplimiento de series semanales. `cumpSemana().pts` ahora es solo la parte Músculos ×100: promedio, por músculo, de series duras sobre su mínimo semanal (con tope). Se quitan Días (25) y Esfuerzo (20) del puntaje y sus barras en el detalle; en su lugar va una frase con cuántos músculos llegaron a la meta. El círculo dice "N% · series"; el resumen de Inicio ya no muestra los días. Textos de "i", "Qué es pts" y "¿Cómo se calcula?" al día. Las columnas pts del calendario y el carrusel usan el mismo número.
