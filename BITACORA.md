@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
-- [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
+- [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada; arreglado en `app/sw.js` el 2026-11-29, pero la instalación vieja no recibe el arreglo porque su `sw.js` ya no existe). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
@@ -36,6 +36,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+## 2026-12-03 · Claude (hilo "Revisar cambios de Franco") · se trae el arreglo de Franco
+
+- Italo aprobó el PR #6 de Franco (la app usa la copia guardada si el servidor responde con error, en `app/sw.js`). Se actualizó con `main`: el único choque era esta bitácora y se dejaron las dos partes (la entrada de Franco va en su fecha, 2026-11-29).
 
 
 ## 2026-12-03 · Claude (hilo "Completar la creación de cuenta") · nombre, repetir contraseña y confirmar correo
@@ -321,6 +325,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Duodécimo comentario: Italo pidió volver a como estaba en el noveno (sin letrero de paletas ni rutinas que se corren: "no se mueve, está mal"), pero que el cambio de orden al soltar se vea suave. Se sacó todo lo de `flapA`/`rpNumeros` y al soltar cada rutina se desliza a su lugar nuevo (`deslizar`, animación de 0,3 s) en vez de saltar.
 - Comentario 13: al mantener apretada una rutina se pintaba de azul (selección de texto / resaltado del toque). Se apaga en `.rut-item` (`user-select`, `-webkit-touch-callout`, `-webkit-tap-highlight-color`).
 - Comentario 14: el carrusel de semanas de Cumplimiento se desvanece en los bordes (máscara con degradado) en vez de cortarse de golpe.
+- Commit: el de este PR.
+
+## 2026-11-29 · Claude (Franco, desde la VM franai) · la app usa la copia guardada si el servidor da error
+
+- `app/sw.js` (`redPrimero`): antes, si el servidor respondía con error (404, 500…) en menos de 3 s, la app mostraba esa página de error aunque tuviera la copia guardada. Ahora usa la copia (o `index.html` si es una navegación) y solo muestra el error si no hay copia.
+- Es lo que le pasó a la app de Italo con la URL vieja. El arreglo sirve para adelante (instalaciones desde la URL nueva); la instalación vieja no lo recibe.
+- Probado con Node cargando el `sw.js` real con red y caché simuladas: 200, 404 y 500 con y sin copia, navegación sin copia exacta, sin red y red lenta. `verificar.sh`: TODO OK. Sin navegador en la VM, no se probó en un celular.
 - Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · `main` protegida y reglas al día
