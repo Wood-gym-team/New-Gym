@@ -1159,14 +1159,15 @@ function viewLogin() {
     <button class="btn ghost block" data-a="lgInvitado">Usar sin cuenta (queda solo en este celular)</button>
   </main>`;
 }
-function sesionesInicio() {
+// Sesiones anteriores: van en Cuenta desde el 2026-12-03 (Italo las sacó de Inicio)
+function sesionesInicio(clase = 'inicio-seccion') {
   const lista = [...HIST].reverse().filter(h => h.id !== S.sesionId).slice(0, S.histTodas ? 200 : 3);
   const total = HIST.filter(h => h.id !== S.sesionId).length;
-  return `<section class="inicio-seccion">
+  return `<section class="${clase}">
     <div class="slot-head"><button class="fold-btn" data-a="hsFold" aria-expanded="${!S.hsFold}"><span class="fold-chev ${S.hsFold ? '' : 'open'}" aria-hidden="true">›</span><h2>Sesiones anteriores</h2></button><span class="small muted">${total ? `${total} en 12 semanas` : ''}</span></div>
     ${S.hsFold ? '' : lista.length ? `<div class="hs-list">${lista.map(h => `<button class="hs-row" data-a="hsAbrir" data-v="${h.id}"><span><b>${fechaTxt(h.f)}</b> · ${esc(h.nombre)}</span><span class="small muted">${h.n} serie${h.n === 1 ? '' : 's'} ›</span></button>`).join('')}</div>
     ${total > lista.length ? `<button class="btn ghost block" data-a="hsTodas">Ver todas</button>` : ''}`
-    : '<p class="small muted">Todavía no hay sesiones. Las que termines aparecen acá y las puedes revisar, corregir o borrar.</p>'}
+    : '<p class="small muted">Todavía no hay sesiones. Las que termines aparecen aquí y las puedes revisar, corregir o borrar.</p>'}
   </section>`;
 }
 function hsSheet() {
@@ -1273,6 +1274,7 @@ function viewCuenta() {
     <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
     <div class="btn-row">${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button><button class="btn ghost" data-a="lgSalir">Salir</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
   </section>
+  ${sesionesInicio('card')}
   ${adminCard()}
   <p class="small muted" style="text-align:center">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>`;
 }
@@ -2053,7 +2055,7 @@ function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   if (S.adminColor && S.tab !== 'cuenta') { S.adminColor = null; S.adminError = null; usarCoral(S.configApp && S.configApp.coral); }
-  const views = { inicio: () => viewInicioApp() + sesionesInicio(), hoy: viewHoy, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
+  const views = { inicio: viewInicioApp, hoy: viewHoy, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
   guardarVista();
   const home = S.tab === 'hoy' && S.home;

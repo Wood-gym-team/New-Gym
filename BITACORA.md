@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · Sesiones anteriores pasa a Cuenta
+
+- Italo: quitar "Sesiones anteriores" de Inicio. Como era el único lugar para revisar, corregir o borrar una sesión pasada (los cuadraditos del calendario ya no están), se movió a Cuenta, como tarjeta entre la cuenta y los ajustes de administrador. Inicio queda: Cumplimiento (con las barras semanales) y Músculos de la semana.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · sin "¿Cómo se calcula?" en Inicio
 
 - Italo: el desplegable "¿Cómo se calcula?" sale de Inicio; la explicación queda dentro del detalle de Cumplimiento (botón "i" de la ventana, "Cómo leerlo").
