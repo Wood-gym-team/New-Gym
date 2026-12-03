@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · color a carga máxima del muñeco
+- Italo pidió ajustar el color del muñeco. Se le dio en el artefacto un panel temporal para elegir el color a carga máxima en vivo (solo en el artefacto, no en el repo) y eligió #de2b2b. Quedó fijo en `app/muneco.js` (coral) y en `--fig-coral` (la barra 0-100 % de la leyenda). El color a media carga sigue igual.
+- Italo pidió además tener ajustes como administrador; se le preguntó si van en Cuenta (solo para su cuenta, marcada en Supabase) o solo en el artefacto. Pendiente su respuesta.
+- Commit: el de este PR.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · carrusel de semanas dentro del margen, Cumplimiento resumido
 - Italo pidió (comentario en el artifact) que el carrusel de semanas de Cumplimiento no llegue tan al borde. Desde que Inicio va sin tarjetas (PR #30) el margen negativo de `.wks` lo pegaba al borde de la pantalla; ahora queda dentro del margen de la página y el difuminado de los lados es más corto (18 px).
 - Italo pidió que Cumplimiento muestre menos en Inicio: ahora va solo el anillo con el puntaje, "Esta semana · días · músculos en meta" y "Ver detalle ›" (`.cump-mini`). Al tocarlo se abre una ventana con todo lo que había antes (`S.cumpVer`); se cierra con Listo o con el gesto atrás. Nueva línea en DECISIONES.

@@ -23,8 +23,8 @@ window.MUNECO = (() => {
     { grupos: ['isq'], puntos: [[974, 542], [1062, 542], [912, 570], [1123, 570], [1002, 614], [1032, 614], [919, 672], [1117, 671], [965, 664], [1070, 664], [1094, 761], [942, 761], [1058, 755], [976, 755]] },
     { grupos: ['pant'], puntos: [[469, 869], [349, 868], [914, 844], [1120, 843], [1075, 854], [960, 854]] },
   ];
-  // Naranja de los hombros y coral del pecho, muestreados de la referencia de Italo.
-  const naranja = [223, 109, 47], coral = [247, 84, 55];
+  // Naranja a media carga y rojo a carga máxima (rojo elegido por Italo en el artefacto, #de2b2b, 2026-12-03).
+  const naranja = [223, 109, 47], coral = [222, 43, 43];
   const imagen = new Image();
   const pinturas = new Map();
   let base, zonas;
