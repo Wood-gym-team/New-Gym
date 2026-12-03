@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · línea punteada entre meses
+
+- Italo pidió separar más claro los meses en las barras semanales. Una línea vertical punteada (`.cal-mes.corte`) marca la semana donde empieza cada mes, desde la etiqueta del mes hasta la base de las barras.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · barras semanales dentro de Cumplimiento
 
 - Italo: sacar el título "Tus entrenamientos" y que el gráfico quede en la sección de Cumplimiento. Las barras de las 12 semanas y "¿Cómo se calcula?" van ahora bajo el resumen de Cumplimiento, en la misma sección. Inicio: Cumplimiento (con el gráfico), Músculos de la semana, Sesiones anteriores.

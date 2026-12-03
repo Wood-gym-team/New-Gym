@@ -456,6 +456,10 @@ details.det { margin-top: -4px; }
 .cal-sc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cal-dl .sc { align-self: end; line-height: 12px; }
 .cal-wrap.solo .cal, .cal-wrap.solo .cal-dl { grid-template-rows: 12px 48px; }
+/* línea punteada donde empieza cada mes (Italo 2026-12-03) */
+.cal-mes { position: relative; }
+.cal-mes.corte::before { content: ""; position: absolute; left: -3px; top: 0; height: 64px; border-left: 1.5px dashed var(--line); }
+.cal-mes.corte { padding-left: 2px; }
 .cal-d.hoy { box-shadow: 0 0 0 1.5px var(--ink); }
 .cal-d.fut { visibility: hidden; }
 .cal-d.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -1640,7 +1644,8 @@ function viewInicioApp() {
     const f0 = new Date(lunes); f0.setDate(lunes.getDate() + w * 7);
     const f6 = new Date(f0); f6.setDate(f0.getDate() + 6);
     const c = cumpSemana(f0); sems.push({ ...c, f0, f6 });
-    celdas += `<span class="cal-mes">${w === 0 || f0.getMonth() !== f6.getMonth() || f0.getDate() === 1 ? MESES_C[f6.getMonth()] : ''}</span>`;
+    const mesNuevo = w > 0 && (f0.getMonth() !== f6.getMonth() || f0.getDate() === 1);
+    celdas += `<span class="cal-mes ${mesNuevo ? 'corte' : ''}">${w === 0 || mesNuevo ? MESES_C[f6.getMonth()] : ''}</span>`;
     for (let k = 0; k < NR; k++) {
       const ss = HIST.filter(h => h.k === k && h.f >= f0 && h.f <= f6), h = ss[ss.length - 1];
       const key = h ? diaKey(h.f) : '';
