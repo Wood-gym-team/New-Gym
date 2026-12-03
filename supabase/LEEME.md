@@ -13,7 +13,7 @@ La app guarda el registro (sesiones, series, rutinas y ajustes) en Supabase, pla
    - Create new project. Espera 1-2 minutos a que quede listo.
 3. **Crear las tablas**: menú izquierdo → **SQL Editor** → **New query** → pega entero `supabase/esquema.sql` → **Run**. Debe decir "Success. No rows returned". Se puede correr de nuevo sin problema.
 4. **Cuentas**: menú → **Authentication** → **Sign In / Providers** → **Email** queda activo (viene así). Para entrar con Google, ver la sección **Entrar con Google** más abajo.
-   - Para que sea más simple, apaga **Confirm email** (si no, Supabase te manda un correo para confirmar la cuenta antes de poder entrar). Cuando la app tenga más usuarios, se vuelve a prender.
+   - Deja **prendido** **Confirm email**: al crear cuenta con correo, Supabase manda un enlace y la cuenta no entra hasta tocarlo (ver **Confirmar el correo** más abajo). Antes estaba apagado para hacerlo simple; desde el 2026-12-03 va prendido.
 5. **Copiar los dos datos que necesito**: botón **Connect** arriba (o **Project Settings → API Keys** y **Data API**):
    - **Project URL**: algo como `https://abcdefghij.supabase.co`.
    - **Publishable key** (empieza con `sb_publishable_`). Si solo ves claves "legacy", sirve la **anon public**.
@@ -51,6 +51,15 @@ La app trae el botón **Entrar con Google** (usa el inicio de sesión de Supabas
 Entra con Google usando **el mismo Gmail** de tu cuenta con contraseña. Supabase junta las dos formas de entrar en un solo usuario porque el correo es el mismo, así que ves lo mismo que antes. Para confirmarlo: **Authentication → Users** debe mostrar **una sola fila** con tu correo (con los proveedores Email y Google). Si aparecen dos filas, corre `supabase/juntar-cuentas.sql` (explica cómo dentro). Lo que habías anotado sin cuenta en el celular se pasa a tu cuenta al entrar, igual que con contraseña.
 
 **Ojo en iPhone**: si la app está instalada en la pantalla de inicio, iOS abre Google en una ventana aparte que no comparte datos con la app y el inicio puede no completarse. En ese caso entra con Google desde Safari o usa correo y contraseña. En Android funciona dentro de la app instalada.
+
+## Confirmar el correo
+
+Desde el 2026-12-03 crear cuenta con correo pide correo, nombre, contraseña y repetirla, y después confirmar el correo.
+
+1. **Authentication → Sign In / Providers → Email** → prende **Confirm email** → **Save**.
+2. **Authentication → URL Configuration**: **Site URL** `https://wood-gym-team.github.io/New-Gym/` y en **Redirect URLs** `https://wood-gym-team.github.io/New-Gym/**` (la misma que usa Google). El enlace del correo vuelve a la app y entra solo.
+3. **Ojo con el correo de Supabase gratis**: sin un servidor de correo propio, Supabase solo manda correos a los **miembros de tu organización de Supabase** y pocos por hora. Para que les llegue a amigos hay que poner un SMTP propio en **Authentication → Emails → SMTP Settings** (por ejemplo Resend o Brevo, que tienen plan gratis). Con Google no hace falta nada de esto.
+4. El nombre queda en los datos del usuario (`user_metadata.nombre`); se ve en **Authentication → Users** y arriba en Cuenta. Las cuentas de Google traen su nombre de Google.
 
 ## Ajustes de administrador
 

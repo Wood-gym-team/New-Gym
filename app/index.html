@@ -1160,6 +1160,7 @@ function errorGoogle(err) {
   const m = String(err && err.message || err);
   return err && err.estado === 0 ? 'Sin conexión. Para entrar la primera vez necesitas señal.'
     : /provider is not enabled|unsupported provider/i.test(m) ? 'El inicio con Google todavía no está activado en Supabase.'
+    : /otp_expired|expired|invalid.*link/i.test(m) ? 'El enlace del correo venció o ya se usó. Entra con tu correo y contraseña.'
     : /access_denied|cancel/i.test(m) ? 'Se canceló el inicio con Google.'
     : `No se pudo entrar con Google: ${m}`;
 }
@@ -1177,14 +1178,24 @@ function viewLogin() {
       <p class="small muted">Lo que anotes se guarda primero en este celular y se sube a tu cuenta cuando hay señal. Cada cuenta ve solo sus datos.</p>
       <button class="btn ghost block btn-google" data-a="lgGoogle" ${L.ocupado ? 'disabled' : ''}>${G_LOGO}Entrar con Google</button>
       <p class="lg-o small muted">o con correo y contraseña</p>
+      ${L.revisar ? `<div class="note ok"><b>Revisa tu correo</b><span>Te mandamos un enlace a ${esc(L.revisar)}. Tócalo para activar la cuenta y entrar.</span></div>
+      ${L.error ? `<div class="note bad"><b>${esc(L.error)}</b></div>` : ''}
+      <button class="btn ghost block" data-a="lgReenviar" ${L.ocupado ? 'disabled' : ''}>${L.reenviado ? 'Correo reenviado ✓' : 'Reenviar correo'}</button>
+      <button class="btn primary block" data-a="lgYaConfirme">Ya la confirmé: entrar</button>
+    </section>` : `
       <label class="small muted" for="lgMail">Correo</label>
       <input class="txt" id="lgMail" type="email" autocomplete="email" inputmode="email" value="${esc(L.email || '')}">
+      ${crear ? `<label class="small muted" for="lgNombre">Nombre</label>
+      <input class="txt" id="lgNombre" type="text" autocomplete="name" autocapitalize="words" value="${esc(L.nombre || '')}">` : ''}
       <label class="small muted" for="lgPass">Contraseña${crear ? ' (mínimo 6 caracteres)' : ''}</label>
       <input class="txt" id="lgPass" type="password" autocomplete="${crear ? 'new-password' : 'current-password'}">
+      ${crear ? `<label class="small muted" for="lgPass2">Repetir contraseña</label>
+      <input class="txt" id="lgPass2" type="password" autocomplete="new-password">` : ''}
       ${L.error ? `<div class="note bad"><b>${esc(L.error)}</b></div>` : ''}
+      ${L.sinConfirmar ? `<button class="btn ghost block" data-a="lgReenviar" ${L.ocupado ? 'disabled' : ''}>${L.reenviado ? 'Correo reenviado ✓' : 'Reenviar correo de confirmación'}</button>` : ''}
       <button class="btn primary block" data-a="lgEntrar" ${L.ocupado ? 'disabled' : ''}>${L.ocupado ? 'Un momento…' : crear ? 'Crear cuenta' : 'Entrar'}</button>
       <button class="btn ghost block" data-a="lgModo">${crear ? 'Ya tengo cuenta: entrar' : 'Soy nuevo: crear cuenta'}</button>
-    </section>`}
+    </section>`}`}
     <button class="btn ghost block" data-a="lgInvitado">Usar sin cuenta (queda solo en este celular)</button>
   </main>`;
 }
@@ -1299,7 +1310,8 @@ function viewCuenta() {
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
   return `<section class="card">
-    <div class="slot-head"><h2>${u ? esc(u.email || '') : 'Sin cuenta'}</h2></div>
+    <div class="slot-head"><h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2></div>
+    ${u && u.nombre ? `<p class="small muted">${esc(u.email || '')}</p>` : ''}
     <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
     <div class="btn-row">${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button><button class="btn ghost" data-a="lgSalir">Salir</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
   </section>
@@ -1329,28 +1341,51 @@ const CUENTA_ACC = {
     S.hsVer = null; S.calDay = null; await enCola(recargarRegistro); render();
   },
   async hsCerrar() { const V = S.hsVer; S.hsVer = null; if (V && V.cambio) await enCola(recargarRegistro); render(); },
-  lgModo() { const L = S.loginF; L.modo = L.modo === 'crear' ? 'entrar' : 'crear'; L.error = null; L.email = document.getElementById('lgMail')?.value || L.email; render(); },
+  lgModo() { const L = S.loginF; L.modo = L.modo === 'crear' ? 'entrar' : 'crear'; L.error = null; L.sinConfirmar = false; L.email = document.getElementById('lgMail')?.value || L.email; render(); },
   async lgEntrar() {
-    const L = S.loginF, email = (document.getElementById('lgMail')?.value || '').trim(), pass = document.getElementById('lgPass')?.value || '';
-    L.email = email;
-    if (!email || !pass) { L.error = 'Falta el correo o la contraseña.'; render(); return; }
+    const L = S.loginF, val = (id) => document.getElementById(id)?.value || '';
+    const email = val('lgMail').trim(), pass = val('lgPass'), crear = L.modo === 'crear';
+    const nombre = val('lgNombre').trim(), pass2 = val('lgPass2');
+    L.email = email; L.nombre = nombre; L.sinConfirmar = false; L.reenviado = false;
+    const falta = !email ? 'Falta el correo.'
+      : crear && !nombre ? 'Falta tu nombre.'
+      : !pass ? 'Falta la contraseña.'
+      : crear && pass.length < 6 ? 'La contraseña debe tener al menos 6 caracteres.'
+      : crear && pass !== pass2 ? 'Las contraseñas no coinciden.' : null;
+    if (falta) { L.error = falta; render(); return; }
     L.ocupado = true; L.error = null; render();
     try {
-      if (L.modo === 'crear') {
-        const r = await DB.cuenta.crear(email, pass);
-        if (r.confirmarCorreo) { L.ocupado = false; L.modo = 'entrar'; L.error = 'Te llegó un correo para confirmar la cuenta. Confírmala y después entra.'; render(); return; }
+      if (crear) {
+        const r = await DB.cuenta.crear(email, pass, nombre);
+        if (r.confirmarCorreo) { L.ocupado = false; L.modo = 'entrar'; L.revisar = email; render(); return; }
       } else await DB.cuenta.entrar(email, pass);
       L.ocupado = false; await entrarApp();
     } catch (err) {
       L.ocupado = false;
       const m = String(err.message || err);
+      L.sinConfirmar = /not confirmed/i.test(m);
       L.error = err.estado === 0 ? 'Sin conexión. Para entrar la primera vez necesitas señal.'
+        : L.sinConfirmar ? 'Falta confirmar tu correo. Toca el enlace que te llegó.'
         : /invalid login/i.test(m) ? 'Correo o contraseña incorrectos.'
         : /already registered/i.test(m) ? 'Ese correo ya tiene cuenta. Entra con él.'
+        : /rate limit|too many/i.test(m) ? 'Se mandaron muchos correos seguidos. Espera un rato y prueba de nuevo.'
+        : /email.*invalid|invalid.*email/i.test(m) ? 'Ese correo no es válido.'
         : /password/i.test(m) ? 'La contraseña debe tener al menos 6 caracteres.' : m;
       render();
     }
   },
+  async lgReenviar() {
+    const L = S.loginF, email = L.revisar || (document.getElementById('lgMail')?.value || '').trim() || L.email;
+    if (!email) { L.error = 'Falta el correo.'; render(); return; }
+    L.ocupado = true; L.error = null; render();
+    try { await DB.cuenta.reenviarConfirmacion(email); L.reenviado = true; }
+    catch (err) {
+      const m = String(err.message || err);
+      L.error = err.estado === 0 ? 'Sin conexión.' : /rate limit|too many|seconds/i.test(m) ? 'Espera un poco antes de pedir otro correo.' : m;
+    }
+    L.ocupado = false; render();
+  },
+  lgYaConfirme() { const L = S.loginF; L.email = L.revisar || L.email; L.revisar = null; L.error = null; L.reenviado = false; L.modo = 'entrar'; render(); },
   async lgGoogle() {
     const L = S.loginF; L.ocupado = true; L.error = null; render();
     try { await DB.cuenta.google(); }
