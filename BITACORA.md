@@ -40,6 +40,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · carrusel de semanas dentro del margen, Cumplimiento resumido
 - Italo pidió (comentario en el artifact) que el carrusel de semanas de Cumplimiento no llegue tan al borde. Desde que Inicio va sin tarjetas (PR #30) el margen negativo de `.wks` lo pegaba al borde de la pantalla; ahora queda dentro del margen de la página y el difuminado de los lados es más corto (18 px).
 - Italo pidió que Cumplimiento muestre menos en Inicio: ahora va solo el anillo con el puntaje, "Esta semana · días · músculos en meta" y "Ver detalle ›" (`.cump-mini`). Al tocarlo se abre una ventana con todo lo que había antes (`S.cumpVer`); se cierra con Listo o con el gesto atrás. Nueva línea en DECISIONES.
+- Italo pidió que al tocar el resumen no se destaque en celeste: se quitó el destello del celular al tocar (`-webkit-tap-highlight-color: transparent`) en todos los botones, y el resumen no se selecciona ni muestra el contorno de foco al tocarlo.
 - Commit: el de este PR.
 
 ## 2026-12-03 · Codex · se recupera el puntaje en Inicio

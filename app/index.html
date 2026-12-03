@@ -484,6 +484,11 @@ details.det { margin-top: -4px; }
 .wk.rng { background: var(--accent-soft); border-color: transparent; }
 .wk.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; color: var(--ink); }
 .wk i { font-style: normal; color: var(--accent); }
+/* sin el destello celeste del celular al tocar (Italo 2026-12-03) */
+button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
+.cump-mini { -webkit-user-select: none; user-select: none; }
+.cump-mini:focus:not(:focus-visible) { outline: none; }
+.cump-mini:active .cump-mini-v { opacity: .6; }
 .cump-mini { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
 .cump-mini-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .cump-mini-t h2 { margin: 0; }
