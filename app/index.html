@@ -481,12 +481,9 @@ details.det { margin-top: -4px; }
   box-shadow: inset 0 0 0 1px var(--tronco-anillo); }
 .cump-n b, .cump-n span { position: relative; }
 .cump-n b { font-family: var(--display); font-size: 28px; line-height: 1; }
+.cump-n b small { font-size: 15px; margin-left: 1px; }
+.cump-txt { margin: 0; }
 .cump-n span { font-size: 9.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
-.cump-parts { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-.cump-p { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 12.5px; }
-.cump-p .bar { height: 8px; }
-.cump-p .fill { top: 0; bottom: 0; border-radius: 4px; }
-.cump-p .v { font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .mus-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 76px; gap: 8px; align-items: center; font-size: 12.5px; }
 .mus-row .m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mus-row .bar { height: 10px; }
@@ -1570,7 +1567,8 @@ const HIST_EJEMPLO = [[8,4],[8,6],[8,8],[8,11],[8,13],[8,15],[8,18],[8,20],[8,25
   });
 // Puntaje de cumplimiento (propuesta, pesos ajustables): músculos 55 + días 25 + esfuerzo 20
 // músculos = promedio de cada músculo de (series duras / mínimo semanal), con tope 1
-const CUMP = { dias: 3, pDias: 25, pMus: 55, pEsf: 20 };
+// El puntaje es solo el cumplimiento de series semanales: promedio, por músculo, de series duras sobre su mínimo (con tope). Antes sumaba días y esfuerzo (Italo 2026-12-03).
+const CUMP = { dias: 3 };
 const setsRut = k => RUT[k] ? RUT[k].slots.reduce((a, d) => a + d.sets, 0) : 0;
 const ptsSesion = h => Math.round(70 * h.sd + 30 * h.ri);
 function cumpSemana(l) {
@@ -1581,7 +1579,7 @@ function cumpSemana(l) {
   const dias = Math.min(1, ss.length / CUMP.dias), series = Math.min(1, hechas / plan);
   const esf = ss.length ? ss.reduce((a, h) => a + h.ri * h.sd * setsRut(h.k), 0) / Math.max(1, hechas) : 0;
   const mm = musSemana(l), mus = mm.reduce((a, x) => a + Math.min(1, x.a / x.b), 0) / mm.length;
-  return { n: ss.length, hechas, plan, dias, series, mus, esf: Math.min(1, esf), pts: Math.round(mus * CUMP.pMus + dias * CUMP.pDias + Math.min(1, esf) * CUMP.pEsf), cur: fin > HOY };
+  return { n: ss.length, hechas, plan, dias, series, mus, esf: Math.min(1, esf), pts: Math.round(mus * 100), cur: fin > HOY };
 }
 // series duras por músculo en la semana (principal 1, secundario 0,5) sobre el mínimo semanal (META)
 function musSemana(l) {
@@ -1618,7 +1616,6 @@ function viewInicioApp() {
   const W = { pts: Math.round(avg(x => x.pts)), dias: avg(x => x.dias), series: avg(x => x.series), mus: avg(x => x.mus), esf: avg(x => x.esf), n: ws.reduce((a, x) => a + x.n, 0), hechas: ws.reduce((a, x) => a + x.hechas, 0), plan: ws.reduce((a, x) => a + x.plan, 0), cur: ws[ws.length - 1].cur, f0: ws[0].f0, f6: ws[ws.length - 1].f6 };
   const musR = musSemana(ws[0].f0).map((x, i) => { const all = ws.map(w => musSemana(w.f0)[i]); const a = all.reduce((s2, y) => s2 + y.a, 0); return { m: x.m, a, b: x.b * ws.length, p: Math.min(100, Math.round(a / (x.b * ws.length) * 100)) }; });
   const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)' }[nivel(W.pts)];
-  const part = (lab, v, txt) => `<div class="cump-p"><span>${lab}</span><div class="bar"><div class="fill" style="width:${Math.round(v * 100)}%"></div></div><span class="v">${txt}</span></div>`;
   const sel = S.calDay ? porDia[S.calDay] || { f: (() => { const [y, m, d] = S.calDay.split('-').map(Number); return new Date(y, m - 1, d); })() } : null;
   const det = !sel ? '' : sel.k != null
     ? `<div class="cal-det"><b>${fechaTxt(sel.f)}</b> · ${RUT[sel.k] ? RUT[sel.k].name : ''}<br><span class="muted">${Math.round(sel.sd * setsRut(sel.k))} de ${setsRut(sel.k)} series · ${Math.round(sel.ri * 100)}% en el RIR pedido · <b>${ptsSesion(sel)} puntos</b></span><br><button class="btn ghost" style="margin-top:8px" data-a="hsAbrir" data-v="${sel.id}">Ver y editar</button></div>`
@@ -1628,12 +1625,8 @@ function viewInicioApp() {
       <div class="cump-top"><h2>Cumplimiento <button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button></h2><div class="seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div></div>
       <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
       <div class="cump">
-        <div class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}</b><span>de 100</span></div>
-        <div class="cump-parts">
-          ${part('Músculos', W.mus, `${musR.filter(x => x.a >= x.b).length}/${musR.length} en meta`)}
-          ${part('Días', W.dias, `${W.n}/${CUMP.dias * ws.length}`)}
-          ${part('Esfuerzo', W.esf, `${Math.round(W.esf * 100)}%`)}
-        </div>
+        <div class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></div>
+        <p class="small muted cump-txt">Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre el mínimo de cada músculo, en promedio. <b>${musR.filter(x => x.a >= x.b).length} de ${musR.length}</b> músculos llegaron a su meta.</p>
       </div>
       <!-- General y Por músculo juntos, sin selector, así la ventana no cambia de alto (Italo 2026-12-03) -->
       <h3 class="cump-sub">Por músculo</h3>
@@ -1645,9 +1638,9 @@ function viewInicioApp() {
   return `
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="cumpVer" aria-label="Ver el detalle de cumplimiento">
-        <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}</b><span>de 100</span></span>
+        <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
         <span class="cump-mini-t"><h2>Cumplimiento</h2>
-          <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${W.n}/${CUMP.dias * ws.length} días · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
+          <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
 </span>
         <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
       </button>
@@ -1661,11 +1654,11 @@ function viewInicioApp() {
       <div class="cal-leg"><span><i style="background:color-mix(in srgb, var(--accent) 35%, var(--surface-2))"></i><i style="background:color-mix(in srgb, var(--accent) 65%, var(--surface-2))"></i><i style="background:var(--accent)"></i>sesión incompleta → completa</span></div>
       ${det}
       <details class="cump-how"><summary>¿Cómo se calcula?</summary>
-        <p><b>Músculos (55):</b> por cada músculo, series duras de la semana sobre su mínimo semanal (con tope en el mínimo), y se promedian. <b>Días (25):</b> entrenamientos de la semana sobre los ${CUMP.dias} que te propones. <b>Esfuerzo (20):</b> parte de esas series que quedó en el RIR pedido (1-2; el fallo solo en la última de un aislado). Los pesos se pueden cambiar.</p>
+        <p>Por cada músculo, series duras de la semana sobre su mínimo semanal (con tope en el mínimo), y se promedian.</p>
       </details>
     </section>
-    ${S.ptsInfo ? `<div class="sheet-bg" data-a="ptsInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Tus entrenamientos</span><h2>Qué es pts</h2><p class="small">Cada columna es una semana y cada fila una rutina. El cuadrado se pinta más fuerte mientras más completa quedó esa sesión.</p><p class="small"><b>pts</b> es el puntaje de cumplimiento de esa semana, de 0 a 100. La barra crece con el puntaje. Verde desde 80, naranja de 60 a 79, rojo bajo 60. La semana en curso se ve con borde, porque todavía no termina.</p><button class="btn primary block" data-a="ptsInfo">Entendido</button></div></div>` : ''}
-    ${S.cumpInfo ? `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>General:</b> Músculos (55) es cuánto llegó cada músculo a su mínimo de series, en promedio (lo mismo de "Por músculo"); Días (25), tus entrenamientos sobre los ${CUMP.dias} de la semana; Esfuerzo (20), la parte que quedó en el RIR pedido. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>` : ''}`;
+    ${S.ptsInfo ? `<div class="sheet-bg" data-a="ptsInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Tus entrenamientos</span><h2>Qué es pts</h2><p class="small">Cada columna es una semana y cada fila una rutina. El cuadrado se pinta más fuerte mientras más completa quedó esa sesión.</p><p class="small"><b>pts</b> es el cumplimiento de series de esa semana, en porcentaje. La barra crece con el puntaje. Verde desde 80, naranja de 60 a 79, rojo bajo 60. La semana en curso se ve con borde, porque todavía no termina.</p><button class="btn primary block" data-a="ptsInfo">Entendido</button></div></div>` : ''}
+    ${S.cumpInfo ? `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>` : ''}`;
 }
 // muñeco de la rutina: cada músculo se pinta según cuántas series le da la rutina, el más trabajado entero (Italo 2026-12-01)
 function rutFoco(x) {

@@ -28,7 +28,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Día 4 de rescate** (2026-11-26): se fue con la pestaña Semana; ver si Italo lo quiere en Inicio.
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
 - [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
-- [ ] **Puntaje de cumplimiento** (2026-11-26): Italo confirma pesos (ahora músculos 55, días 25, esfuerzo 20) y meta de 3 días.
+- [x] **Puntaje de cumplimiento** (2026-11-26): Italo decidió el 2026-12-03 que sea solo el porcentaje de series semanales (sin días ni esfuerzo).
 - [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
 - [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
@@ -36,6 +36,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · puntaje solo de series semanales
+
+- Italo pidió simplificar el puntaje al porcentaje de cumplimiento de series semanales. `cumpSemana().pts` ahora es solo la parte Músculos ×100: promedio, por músculo, de series duras sobre su mínimo semanal (con tope). Se quitan Días (25) y Esfuerzo (20) del puntaje y sus barras en el detalle; en su lugar va una frase con cuántos músculos llegaron a la meta. El círculo dice "N% · series"; el resumen de Inicio ya no muestra los días. Textos de "i", "Qué es pts" y "¿Cómo se calcula?" al día. Las columnas pts del calendario y el carrusel usan el mismo número.
 
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · aro del puntaje de madera
 
