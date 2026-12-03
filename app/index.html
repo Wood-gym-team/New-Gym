@@ -1027,6 +1027,7 @@ function restaurarSesion() {
   }
   SNAP.forEach(x => { if (x in o && o[x] !== undefined) S[x] = o[x]; });
   S.rut = k; S.tab = 'hoy';
+  if (!S.home) { S.home = true; S.irRutina = true; }
   return true;
 }
 // Al recargar (deslizar hacia abajo) la app vuelve a la misma pantalla, no a Inicio (Italo 2026-12-02).
@@ -1037,7 +1038,7 @@ function guardarVista() {
 function restaurarVista(conSesion) {
   let v = null; try { v = JSON.parse(sessionStorage.getItem('gym-vista')); } catch { v = null; }
   if (!v || !['inicio', 'hoy', 'cuenta'].includes(v.tab)) return;
-  S.tab = v.tab; S.home = v.home; S.atrasLista = v.atras;
+  S.tab = v.tab; S.home = v.home; S.atrasLista = v.atras; S.irRutina = false;
   if (!conSesion) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) S.rut = k; }
 }
 
@@ -1230,7 +1231,8 @@ function act(a, v) {
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
-    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.tab = v; window.scrollTo(0, 0); break;
+    // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
+    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -1251,7 +1253,7 @@ function act(a, v) {
     case 'goSesion': S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0); break;
     case 'home': S.home = true; window.scrollTo(0, 0); break;
     case 'rutVer': S.rutVer = S.rutVer === +v ? null : +v; break;
-    case 'rutGo': {
+    case 'rutGo': S.hoyVacio = false; {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
       if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
       S.home = false; S.rutVer = null; S.atrasLista = true; window.scrollTo(0, 0); break;
@@ -1383,7 +1385,10 @@ function act(a, v) {
     case 'exInfo': S.exInfo = v; break;
     case 'biOn': { const [a, b] = v.split(',').map(Number); Object.keys(S.bi).forEach(k => { const [x, y] = k.split('-').map(Number); if ([x, y].some(z => z === a || z === b)) delete S.bi[k]; }); S.bi[biKey(a, b)] = true; S.fold[a] = false; S.fold[b] = false; break; }
     case 'biOff': delete S.bi[v]; break;
-    case 'addToday': S.insAfter = v === '' || v == null ? null : +v; S.insBi = false; S.pick = 'today'; S.q = ''; break;
+    // agregar en la sesión: primero aparece el slot vacío A/B/C, igual que al editar (Italo 2026-12-03)
+    case 'addToday': S.insAfter = v === '' || v == null ? null : +v; S.insBi = false; S.hoyVacio = true; S.scrollVacio = true; break;
+    case 'hoyVacioA': S.pick = 'today'; S.q = ''; break;
+    case 'hoyVacioNo': S.hoyVacio = false; S.insAfter = null; break;
     case 'insBi': S.insBi = v === '1'; break;
     case 'dropAdd': { const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) break; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd) S.restEnd = Date.now() + S.restLen * 1000; break; }
     case 'dropNow': { if (isDone(si)) break; const n = logsFor(si).length; act('log'); if (logsFor(si).length === n) return; if (S.si !== si) { S.si = si; S.draft = makeDraft(si); S.msg = null; S.scrollCur = false; } act('dropAdd'); return; }
@@ -1399,7 +1404,7 @@ function act(a, v) {
         const j = DAY.length - 1, a = S.insAfter;
         order.splice(a != null ? order.indexOf(a) + 1 : order.length, 0, j); S.view = order; S.fold[j] = false;
         if (a != null && S.insBi) act('biOn', `${a},${j}`);
-        S.pick = null; S.insBi = false; break;
+        S.pick = null; S.insBi = false; S.hoyVacio = false; break;
       }
       if (S.pick === 'new') {
         DAY.push({ id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts: [v] });
@@ -1576,8 +1581,8 @@ function viewHoy() {
   return `
     <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
-    ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j))).join('')}${(unitSlot = null, '')}
-    <button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio a hoy</button>
+    ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
+    ${S.hoyVacio && S.insAfter == null ? slotVacioCard(true) : `<button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio a hoy</button>`}
     ${S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finish">Terminar sesión</button>` : ''}`;
 }
 
@@ -1839,10 +1844,12 @@ function edTiles(d, i) {
   return `<div class="opts ed-opts">${all.join('')}</div>`;
 }
 // Slot recién agregado, todavía sin ejercicios: A lleva "Agregar ejercicio"; B y C esperan a que elijas A
-function slotVacioCard() {
-  const hueco = (l, a) => `<div class="opt vacio${a ? ' a' : ''}"${a ? ' role="button" tabindex="0" data-a="pickOpen" data-v="new"' : ''}><span class="opt-pic"><span class="opt-l">${l}</span>${a ? '<span class="vacio-mas" aria-hidden="true">+</span>' : ''}</span><span class="opt-s">${a ? 'Agregar ejercicio' : 'Se sugiere al elegir A'}</span></div>`;
+function slotVacioCard(hoy) {
+  const accA = hoy ? 'data-a="hoyVacioA"' : 'data-a="pickOpen" data-v="new"', n = hoy ? (S.insAfter != null ? viewOrder().indexOf(S.insAfter) + 2 : DAY.length + 1) : DAY.length + 1;
+  const quitar = hoy ? 'hoyVacioNo' : DAY.length ? 'slotVacioNo' : '';
+  const hueco = (l, a) => `<div class="opt vacio${a ? ' a' : ''}"${a ? ` role="button" tabindex="0" ${accA}` : ''}><span class="opt-pic"><span class="opt-l">${l}</span>${a ? '<span class="vacio-mas" aria-hidden="true">+</span>' : ''}</span><span class="opt-s">${a ? 'Agregar ejercicio' : hoy ? 'Opcional, con + después' : 'Se sugiere al elegir A'}</span></div>`;
   return `<section class="card ed vacio-card" id="slotVacio">
-    <div class="ed-head"><span class="ed-title"><span class="num ed-n">${DAY.length + 1}</span><span style="min-width:0"><b>Slot nuevo</b><br><span class="small muted">Elige la opción A</span></span></span>${DAY.length ? '<span class="ed-move"><button class="ed-more" data-a="slotVacioNo" aria-label="Quitar slot nuevo">✕</button></span>' : ''}</div>
+    <div class="ed-head"><span class="ed-title"><span class="num ed-n">${n}</span><span style="min-width:0"><b>${hoy ? 'Ejercicio nuevo' : 'Slot nuevo'}</b><br><span class="small muted">Elige la opción A</span></span></span>${quitar ? `<span class="ed-move"><button class="ed-more" data-a="${quitar}" aria-label="Quitar slot nuevo">✕</button></span>` : ''}</div>
     <div class="opts ed-opts">${hueco('A', true)}${hueco('B')}${hueco('C')}</div>
   </section>`;
 }
@@ -1959,6 +1966,8 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.scrollVacio) { S.scrollVacio = false; const c = r.querySelector('#slotVacio'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   armarAtras();
+  // primero queda la lista en el historial (con su foto) y en el cuadro siguiente se entra a la rutina
+  if (S.irRutina && !S.pantalla && S.tab === 'hoy') { S.irRutina = false; requestAnimationFrame(() => requestAnimationFrame(() => { if (S.tab !== 'hoy' || !S.home) return; S.home = false; S.atrasLista = true; render(); })); }
 }
 
 // ---------- Gesto atrás (Italo 2026-11-30) ----------
