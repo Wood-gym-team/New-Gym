@@ -37,6 +37,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-03 · Claude (hilo "Leer comentarios de la app") · la burbuja guarda solo texto visible
+
+- Al leer los comentarios se vio que, al marcar un punto en una zona vacía, la burbuja guardaba como "elemento" el código de estilos de la fuente (usaba `textContent` de un contenedor grande). Italo pidió corregirlo.
+- `fbElemento` ahora usa solo texto visible (`innerText`) y, en una zona vacía, sube hasta el primer bloque chico con texto; si llega a uno que cubre un cuarto de pantalla o más, no guarda elemento (quedan la pantalla y el punto). Probado en la lista de rutinas a 390×844.
+- Commit: el de este PR.
+
 ## 2026-12-03 · Claude (hilo "Leer comentarios de la app directo") · responder y resolver comentarios
 
 - Italo pidió que la cuenta de Claude también pueda responder y marcar como resueltos. `comentarios` suma `respuesta` y `respondido_en` (la fecha la pone un trigger). Los usuarios autenticados pueden actualizar `resuelto` y `respuesta`, pero solo los admins y la cuenta de Claude tienen política para hacerlo (`admin_resuelve`, `lector_responde`).
