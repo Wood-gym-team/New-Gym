@@ -496,6 +496,7 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .cump-mini-v { display: grid; place-items: center; color: var(--muted); }
 .cump-mini-v svg { width: 9px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cump-sheet { display: flex; flex-direction: column; gap: 12px; }
+.cump-sub { margin: 6px 0 -4px; font-size: 15px; }
 .cump-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .cump-top .seg { flex: none; width: 150px; padding: 3px; }
 .cump-top .seg button { padding: 5px 2px; font-size: 12px; }
@@ -1523,13 +1524,6 @@ function viewInicioApp() {
   const detalle = `
       <div class="cump-top"><h2>Cumplimiento <button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button></h2><div class="seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div></div>
       <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
-      <div class="seg seg-sm"><button class="${S.cumpMode === 'mus' ? '' : 'on'}" data-a="cumpMode" data-v="gen">General</button><button class="${S.cumpMode === 'mus' ? 'on' : ''}" data-a="cumpMode" data-v="mus">Por músculo</button></div>
-      ${S.cumpMode === 'mus' ? `<div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
-      <div class="bars" style="gap:8px">${(() => { const n = ws.length, maxV = Math.max(...Object.values(META).map(x => x[1])) * n * 1.15;
-        return musR.map(x => { const [lo, hi] = META[x.m].map(v => v * n), a2 = Math.round(x.a * 2) / 2;
-          return `<div class="mus-row ${a2 >= lo ? 'okm' : a2 >= lo * .6 ? 'midm' : 'behind'}"><span class="m">${MUS[x.m]}</span>
-          <div class="bar"><span class="zone" style="left:${lo / maxV * 100}%;width:${(hi - lo) / maxV * 100}%"></span><span class="fill" style="width:${Math.min(a2, maxV) / maxV * 100}%"></span></div><span class="v">${fmt(a2)}<span class="muted"> / ${lo}-${hi}</span></span></div>`; }).join(''); })()}</div>
-      ` : `
       <div class="cump">
         <div class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}</b><span>de 100</span></div>
         <div class="cump-parts">
@@ -1537,7 +1531,14 @@ function viewInicioApp() {
           ${part('Días', W.dias, `${W.n}/${CUMP.dias * ws.length}`)}
           ${part('Esfuerzo', W.esf, `${Math.round(W.esf * 100)}%`)}
         </div>
-      </div>`}`;
+      </div>
+      <!-- General y Por músculo juntos, sin selector, así la ventana no cambia de alto (Italo 2026-12-03) -->
+      <h3 class="cump-sub">Por músculo</h3>
+      <div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
+      <div class="bars" style="gap:8px">${(() => { const n = ws.length, maxV = Math.max(...Object.values(META).map(x => x[1])) * n * 1.15;
+        return musR.map(x => { const [lo, hi] = META[x.m].map(v => v * n), a2 = Math.round(x.a * 2) / 2;
+          return `<div class="mus-row ${a2 >= lo ? 'okm' : a2 >= lo * .6 ? 'midm' : 'behind'}"><span class="m">${MUS[x.m]}</span>
+          <div class="bar"><span class="zone" style="left:${lo / maxV * 100}%;width:${(hi - lo) / maxV * 100}%"></span><span class="fill" style="width:${Math.min(a2, maxV) / maxV * 100}%"></span></div><span class="v">${fmt(a2)}<span class="muted"> / ${lo}-${hi}</span></span></div>`; }).join(''); })()}</div>`;
   return `
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="cumpVer" aria-label="Ver el detalle de cumplimiento">
