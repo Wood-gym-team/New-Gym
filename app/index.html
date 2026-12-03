@@ -1696,9 +1696,6 @@ function viewInicioApp() {
       </button>
       ${''/* el gráfico de las semanas va dentro de Cumplimiento, sin título propio (Italo 2026-12-03) */}
       <div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>
-      <details class="cump-how"><summary>¿Cómo se calcula?</summary>
-        <p>Por cada músculo, series duras de la semana sobre su mínimo semanal (con tope en el mínimo), y se promedian.</p>
-      </details>
     </section>
     ${S.cumpVer ? `<div class="sheet-bg" data-a="cumpVer"><div class="sheet cump-sheet" data-a="noop">${detalle}
       <button class="btn primary block" data-a="cumpVer">Listo</button></div></div>` : ''}

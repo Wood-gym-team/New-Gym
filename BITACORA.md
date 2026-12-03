@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · sin "¿Cómo se calcula?" en Inicio
+
+- Italo: el desplegable "¿Cómo se calcula?" sale de Inicio; la explicación queda dentro del detalle de Cumplimiento (botón "i" de la ventana, "Cómo leerlo").
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · eje Y en las barras semanales
 
 - Italo pidió un eje Y y sacar el "pts". Las barras de Cumplimiento tienen a la izquierda 100%, 50% y 0, con líneas guía suaves detrás. Se quitaron "pts", su botón "i" y la ventana "Qué es pts" (lo explica "¿Cómo se calcula?").
