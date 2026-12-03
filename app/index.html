@@ -2405,7 +2405,10 @@ function fbVista() {
   const tab = { inicio: 'Inicio', hoy: 'Sesión', cuenta: 'Cuenta' }[S.tab] || S.tab;
   const rut = S.tab === 'hoy' && !S.home && RUT[S.rut] ? RUT[S.rut].name : null;
   const pantalla = [tab, S.tab === 'hoy' && S.home ? 'lista de rutinas' : rut, ventana ? `ventana "${ventana}"` : null].filter(Boolean).join(' · ');
-  return { pantalla, vista: { tab: S.tab, home: !!S.home, rutina: rut, rutId: rut ? RUT[S.rut].id : null, ventana, scroll: Math.round(scrollY), ancho: innerWidth, alto: innerHeight } };
+  // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno
+  const abierta = S.cumpVer ? 'cumplimiento' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
+  const ventanaScroll = sh && sh.querySelector('.sheet') ? Math.round(sh.querySelector('.sheet').scrollTop) : 0;
+  return { pantalla, vista: { tab: S.tab, home: !!S.home, rutina: rut, rutId: rut ? RUT[S.rut].id : null, ventana, abierta, ventanaScroll, scroll: Math.round(scrollY), ancho: innerWidth, alto: innerHeight } };
 }
 // Qué hay bajo el punto marcado, en palabras (botón, título o texto corto)
 function fbElemento(x, y) {
@@ -2475,8 +2478,9 @@ async function fbEnviar() {
   if (!texto) { document.getElementById('fbTexto')?.focus(); return; }
   C.texto = texto; C.ocupado = true; fbRender();
   const fila = { texto, pantalla: C.pantalla, vista: C.vista, x: C.x ?? null, y: C.y ?? null, elemento: C.elemento || null, version: VERSION.startsWith('__') ? 'local' : VERSION };
-  let r = { enviado: false };
-  try { r = await DB.comentarios.enviar(fila); } catch (e) { console.warn('comentario', e); }
+  let r;
+  try { r = await DB.comentarios.enviar(fila); }
+  catch (e) { console.warn('comentario', e); C.ocupado = false; fbRender(); fbAviso('No se pudo guardar el comentario. Inténtalo de nuevo.'); return; }
   FB.card = null;
   const u = DB.estado().usuario;
   fbAviso(r.enviado ? '¡Gracias! Comentario enviado.' : !u && DB.estado().nube ? 'Guardado. Se envía cuando entres a tu cuenta.' : 'Guardado. Se envía cuando haya señal.');
@@ -2581,8 +2585,11 @@ const COM_ACC = {
       S.tab = v.tab; S.home = v.tab === 'hoy' ? (v.home || !v.rutId) : S.home;
       if (v.tab === 'hoy' && v.rutId) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) { S.rut = k; S.home = false; } else S.home = true; }
     }
+    if (v.abierta === 'cumplimiento') S.cumpVer = true;
+    else if (v.abierta && v.abierta.startsWith('musculos:')) { S.bodySheet = true; const m = v.abierta.slice(9); if (m) S.bodyMode = m; }
     render();
     window.scrollTo(0, v.scroll || 0);
+    if (v.abierta && v.ventanaScroll) { const sh = [...document.querySelectorAll('#root .sheet-bg .sheet')].pop(); if (sh) sh.scrollTop = v.ventanaScroll; }
     const px = v.centroX != null ? innerWidth / 2 + v.centroX : c.x * innerWidth;
     const py = v.paginaY != null ? v.paginaY - scrollY : c.y * innerHeight;
     FB.ver = { c, px: Math.min(Math.max(14, px), innerWidth - 14), py: Math.min(Math.max(30, py), innerHeight - 10) };

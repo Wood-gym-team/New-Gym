@@ -318,24 +318,35 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   const CLAVE_COM = 'gym-comentarios-cola';
   const leerCola = () => { try { return JSON.parse(almacen.getItem(CLAVE_COM)) || []; } catch { return []; } };
-  const guardarCola = (c) => { try { almacen.setItem(CLAVE_COM, JSON.stringify(c)); } catch { /* sin espacio */ } };
+  // Si no se puede guardar (celular sin espacio) se avisa: el comentario no se da por enviado.
+  const guardarCola = (c) => almacen.setItem(CLAVE_COM, JSON.stringify(c));
+  // Cada comentario recuerda quién lo dejó: solo sale con la cuenta de su dueño (los de invitado, con la primera que entre).
+  const mios = (c) => !c.dueno || (usuario && c.dueno === usuario.id);
   let enviandoCom = null;
   const comentarios = {
-    pendientes: () => leerCola().length,
-    // { texto, pantalla, vista, x?, y?, elemento?, version? } → { enviado: bool }
+    pendientes: () => leerCola().filter(mios).length,
+    // { texto, pantalla, vista, x?, y?, elemento?, version? } → { enviado: bool }. Lanza error si no se pudo ni enviar ni guardar.
     async enviar(c) {
-      const id = nuevoId();
-      guardarCola([...leerCola(), { ...c, id, hecho_en: ahora() }]);
+      const fila = { ...c, id: nuevoId(), hecho_en: ahora(), dueno: usuario ? usuario.id : null };
+      try { guardarCola([...leerCola(), fila]); }
+      catch (e) {
+        // sin espacio en el celular: se intenta mandar directo
+        if (!remoto || !usuario) throw e;
+        const { dueno, ...sinDueno } = fila;
+        await remoto.enviarComentario(sinDueno);
+        return { enviado: true };
+      }
       await comentarios.subir();
-      return { enviado: !leerCola().some((x) => x.id === id) };
+      return { enviado: !leerCola().some((x) => x.id === fila.id) };
     },
     subir() {
       if (!remoto || !usuario) return Promise.resolve(false);
       if (!enviandoCom) {
         enviandoCom = (async () => {
           try {
-            for (const c of leerCola()) {
-              try { await remoto.enviarComentario(c); }
+            for (const c of leerCola().filter(mios)) {
+              const { dueno, ...sinDueno } = c;
+              try { await remoto.enviarComentario(sinDueno); }
               catch (e) { if (e.estado !== 409) throw e; } // 409: ya había llegado
               guardarCola(leerCola().filter((x) => x.id !== c.id));
             }
