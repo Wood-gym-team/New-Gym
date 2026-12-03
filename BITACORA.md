@@ -37,6 +37,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Codex · Inicio sin tarjetas
+
+- Por solicitud de Italo, Inicio muestra el mapa muscular, el calendario y el historial en secciones continuas con separadores finos, sobre Roble claro.
+- Se retira por ahora el bloque Cumplimiento. El calendario conserva los puntos semanales y el historial conserva su detalle.
+- Pendiente al abrir el PR: comprobar la publicación. Commit: el de este PR.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · agregar ejercicio en la sesión con slot vacío, atrás vuelve a la lista
 - Italo pidió que al agregar un ejercicio dentro de la sesión ("+ Agregar ejercicio a hoy" o "+ Agregar ejercicio" entre slots) pase lo mismo que al editar: aparece primero un slot vacío A/B/C en su lugar, la A dice "Agregar ejercicio" y abre el buscador (con la opción de biserie como antes). B y C quedan como cuadros con + en la tarjeta. Se quita con ✕ (`S.hoyVacio`, `slotVacioCard(true)`).
 - Italo avisó que al volver atrás desde dentro de una rutina lo mandaba a Inicio y no a la lista de Sesión. Pasaba al llegar a la rutina abierta desde otra pestaña o al abrir la app con una sesión en curso (`atrasLista` quedaba falso). Ahora en esos casos la app muestra la lista un instante, deja esa entrada en el historial y recién entra a la rutina (`S.irRutina`), así atrás vuelve a la lista y la vista previa del gesto es la correcta. Probado con Playwright: pestaña Inicio → Sesión → atrás = lista; reabrir con sesión en curso → atrás = lista.
