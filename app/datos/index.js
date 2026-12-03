@@ -121,6 +121,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
             }
             if (maximo !== cursor) await local.guardarMeta(`cursor-${t}`, maximo);
           }
+          comentarios.subir();
           estado.ultimaSync = ahora();
           await local.guardarMeta('ultimaSync', estado.ultimaSync);
           return true;
@@ -311,11 +312,49 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     },
   };
 
+  // ---- Comentarios sobre la app (burbuja) ------------------------------
+  // Se anotan primero en el celular y se envían cuando hay señal y cuenta.
+  // La cola es del aparato: si nadie ha entrado, espera a que alguien entre.
+
+  const CLAVE_COM = 'gym-comentarios-cola';
+  const leerCola = () => { try { return JSON.parse(almacen.getItem(CLAVE_COM)) || []; } catch { return []; } };
+  const guardarCola = (c) => { try { almacen.setItem(CLAVE_COM, JSON.stringify(c)); } catch { /* sin espacio */ } };
+  let enviandoCom = null;
+  const comentarios = {
+    pendientes: () => leerCola().length,
+    // { texto, pantalla, vista, x?, y?, elemento?, version? } → { enviado: bool }
+    async enviar(c) {
+      const id = nuevoId();
+      guardarCola([...leerCola(), { ...c, id, hecho_en: ahora() }]);
+      await comentarios.subir();
+      return { enviado: !leerCola().some((x) => x.id === id) };
+    },
+    subir() {
+      if (!remoto || !usuario) return Promise.resolve(false);
+      if (!enviandoCom) {
+        enviandoCom = (async () => {
+          try {
+            for (const c of leerCola()) {
+              try { await remoto.enviarComentario(c); }
+              catch (e) { if (e.estado !== 409) throw e; } // 409: ya había llegado
+              guardarCola(leerCola().filter((x) => x.id !== c.id));
+            }
+            return true;
+          } catch { return false; } finally { enviandoCom = null; }
+        })();
+      }
+      return enviandoCom;
+    },
+    // Solo para administradores (la base no le muestra los ajenos a nadie más).
+    listar: () => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.listarComentarios(); },
+    marcar: (id, resuelto) => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.marcarComentario(id, resuelto); },
+  };
+
   await avisar();
   if (usuario) sincronizar();
 
   return {
-    cuenta, rutinas, sesiones, series, ajustes, app, sincronizar,
+    cuenta, rutinas, sesiones, series, ajustes, app, comentarios, sincronizar,
     estado: () => ({ ...estado, usuario }),
     // f(estado) se llama cada vez que cambia algo (pendientes, sincronizando, error, usuario).
     alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); },

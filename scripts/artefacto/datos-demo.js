@@ -72,7 +72,18 @@ window.crearDatosDemo = async function () {
     esAdmin: async () => true,
     async guardar(c) { const d = { ...app.copia(), ...c }; try { localStorage.setItem(CLAVE_APP, JSON.stringify(d)); } catch {} return d; },
   };
-  return { cuenta, rutinas, sesiones, series, ajustes, app, sincronizar: async () => false, estado: () => ({ ...estado, usuario: null }), alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); } };
+  // Comentarios de la burbuja: en la versión de revisión quedan solo en este navegador.
+  const CLAVE_COM = 'gym-demo-comentarios';
+  const leerCom = () => { try { return JSON.parse(localStorage.getItem(CLAVE_COM)) || []; } catch { return []; } };
+  const guardarCom = (c) => { try { localStorage.setItem(CLAVE_COM, JSON.stringify(c)); } catch {} };
+  const comentarios = {
+    pendientes: () => 0,
+    async enviar(c) { guardarCom([{ ...c, id: nuevoId(), email: 'tú (versión de revisión)', hecho_en: ahora(), creado_en: ahora(), resuelto: false }, ...leerCom()]); return { enviado: true }; },
+    subir: async () => true,
+    listar: async () => leerCom(),
+    async marcar(id, resuelto) { guardarCom(leerCom().map((c) => (c.id === id ? { ...c, resuelto } : c))); },
+  };
+  return { cuenta, rutinas, sesiones, series, ajustes, app, comentarios, sincronizar: async () => false, estado: () => ({ ...estado, usuario: null }), alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); } };
 
   // ---- Datos de ejemplo: 3 rutinas y unas 12 semanas de sesiones ----
   function sembrar() {

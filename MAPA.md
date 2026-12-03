@@ -29,7 +29,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
     prueba.html        página para probar cuenta, series y sincronización
 disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
 supabase/
-  esquema.sql          tablas rutinas/sesiones/series/ajustes, triggers y permisos (RLS)
+  esquema.sql          tablas rutinas/sesiones/series/ajustes, admins/config_app y comentarios; triggers y permisos (RLS)
   LEEME.md             cómo crear el proyecto Supabase, activar Google y publicar
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
 data/

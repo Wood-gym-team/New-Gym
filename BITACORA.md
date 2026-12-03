@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-03 | Hilo Claude "Agregar burbuja de comentarios en la app" | `claude/project-thread-6m4x84` | burbuja de comentarios en `app/index.html`, `app/datos/`, `supabase/esquema.sql` (espera revisión de Italo) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -35,6 +36,17 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+
+## 2026-12-03 · Claude (hilo "Agregar burbuja de comentarios en la app") · burbuja de comentarios
+
+- Italo quiere que amigos (y él mientras entrena) dejen comentarios para mejorar la app. En Cuenta hay una tarjeta **Comentarios** con "Dejar comentario", que prende una burbuja flotante (vive fuera de `#root`, en `#fb`, así `render()` no la borra). Se arrastra con el dedo y recuerda dónde quedó (`gym-burbuja` en localStorage). Al tocarla: "Escribir comentario", "Marcar un punto" (capa encima, tocas un lugar y aparece un alfiler con la caja de texto) y "Quitar burbuja".
+- Cada comentario guarda texto, pantalla en palabras (pestaña · rutina · ventana), `vista` (pestaña, rutina, ventana, desplazamiento, tamaño de pantalla y el punto en coordenadas de página), `x`/`y` (fracción de la pantalla), el elemento bajo el punto y la versión.
+- Supabase: tabla `comentarios` en `supabase/esquema.sql`. Un trigger pone el dueño, el correo y la fecha (no se falsean desde la app). RLS: cada uno inserta y ve los suyos; los admins (`es_admin()`) ven todos y solo cambian `resuelto`.
+- Capa de datos: `DB.comentarios` (enviar, subir, listar, marcar, pendientes). Se anotan primero en el celular (`gym-comentarios-cola`) y se envían con señal y cuenta; también al sincronizar.
+- Administrador: Cuenta → "Ver comentarios" abre la lista (Pendientes / Resueltos / Todos), con "Resuelto ✓"/"Reabrir" y "Ver punto", que lleva a la pantalla y muestra el alfiler (aproximado si el celular es de otro tamaño).
+- Artefacto: `datos-demo.js` guarda los comentarios solo en el navegador.
+- **Pendiente de Italo**: correr de nuevo `supabase/esquema.sql` en Supabase. Para que amigos entren con Google, la app de Google Cloud tiene que estar publicada (o agregarlos como usuarios de prueba).
 
 
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · Sesiones anteriores pasa a Cuenta
