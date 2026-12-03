@@ -121,6 +121,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
             }
             if (maximo !== cursor) await local.guardarMeta(`cursor-${t}`, maximo);
           }
+          comentarios.subir();
           estado.ultimaSync = ahora();
           await local.guardarMeta('ultimaSync', estado.ultimaSync);
           return true;
@@ -311,11 +312,60 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     },
   };
 
+  // ---- Comentarios sobre la app (burbuja) ------------------------------
+  // Se anotan primero en el celular y se envían cuando hay señal y cuenta.
+  // La cola es del aparato: si nadie ha entrado, espera a que alguien entre.
+
+  const CLAVE_COM = 'gym-comentarios-cola';
+  const leerCola = () => { try { return JSON.parse(almacen.getItem(CLAVE_COM)) || []; } catch { return []; } };
+  // Si no se puede guardar (celular sin espacio) se avisa: el comentario no se da por enviado.
+  const guardarCola = (c) => almacen.setItem(CLAVE_COM, JSON.stringify(c));
+  // Cada comentario recuerda quién lo dejó: solo sale con la cuenta de su dueño (los de invitado, con la primera que entre).
+  const mios = (c) => !c.dueno || (usuario && c.dueno === usuario.id);
+  let enviandoCom = null;
+  const comentarios = {
+    pendientes: () => leerCola().filter(mios).length,
+    // { texto, pantalla, vista, x?, y?, elemento?, version? } → { enviado: bool }. Lanza error si no se pudo ni enviar ni guardar.
+    async enviar(c) {
+      const fila = { ...c, id: nuevoId(), hecho_en: ahora(), dueno: usuario ? usuario.id : null };
+      try { guardarCola([...leerCola(), fila]); }
+      catch (e) {
+        // sin espacio en el celular: se intenta mandar directo
+        if (!remoto || !usuario) throw e;
+        const { dueno, ...sinDueno } = fila;
+        await remoto.enviarComentario(sinDueno);
+        return { enviado: true };
+      }
+      await comentarios.subir();
+      return { enviado: !leerCola().some((x) => x.id === fila.id) };
+    },
+    subir() {
+      if (!remoto || !usuario) return Promise.resolve(false);
+      if (!enviandoCom) {
+        enviandoCom = (async () => {
+          try {
+            for (const c of leerCola().filter(mios)) {
+              const { dueno, ...sinDueno } = c;
+              try { await remoto.enviarComentario(sinDueno); }
+              catch (e) { if (e.estado !== 409) throw e; } // 409: ya había llegado
+              guardarCola(leerCola().filter((x) => x.id !== c.id));
+            }
+            return true;
+          } catch { return false; } finally { enviandoCom = null; }
+        })();
+      }
+      return enviandoCom;
+    },
+    // Solo para administradores (la base no le muestra los ajenos a nadie más).
+    listar: () => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.listarComentarios(); },
+    marcar: (id, resuelto) => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.marcarComentario(id, resuelto); },
+  };
+
   await avisar();
   if (usuario) sincronizar();
 
   return {
-    cuenta, rutinas, sesiones, series, ajustes, app, sincronizar,
+    cuenta, rutinas, sesiones, series, ajustes, app, comentarios, sincronizar,
     estado: () => ({ ...estado, usuario }),
     // f(estado) se llama cada vez que cambia algo (pendientes, sincronizando, error, usuario).
     alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); },

@@ -37,6 +37,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Agregar burbuja de comentarios en la app") · burbuja de comentarios
+
+- Italo quiere que amigos (y él mientras entrena) dejen comentarios para mejorar la app. En Cuenta hay una tarjeta **Comentarios** con "Dejar comentario", que prende una burbuja flotante (vive fuera de `#root`, en `#fb`, así `render()` no la borra). Se arrastra con el dedo y recuerda dónde quedó (`gym-burbuja` en localStorage). Al tocarla: "Escribir comentario", "Marcar un punto" (capa encima, tocas un lugar y aparece un alfiler con la caja de texto) y "Quitar burbuja".
+- Cada comentario guarda texto, pantalla en palabras (pestaña · rutina · ventana), `vista` (pestaña, rutina, ventana, desplazamiento, tamaño de pantalla y el punto en coordenadas de página), `x`/`y` (fracción de la pantalla), el elemento bajo el punto y la versión.
+- Supabase: tabla `comentarios` en `supabase/esquema.sql`. Un trigger pone el dueño, el correo y la fecha (no se falsean desde la app). RLS: cada uno inserta y ve los suyos; los admins (`es_admin()`) ven todos y solo cambian `resuelto`.
+- Capa de datos: `DB.comentarios` (enviar, subir, listar, marcar, pendientes). Se anotan primero en el celular (`gym-comentarios-cola`) y se envían con señal y cuenta; también al sincronizar.
+- Administrador: Cuenta → "Ver comentarios" abre la lista (Pendientes / Resueltos / Todos), con "Resuelto ✓"/"Reabrir" y "Ver punto", que lleva a la pantalla y muestra el alfiler (aproximado si el celular es de otro tamaño).
+- Artefacto: `datos-demo.js` guarda los comentarios solo en el navegador.
+- Después de la revisión automática: la cola de comentarios recuerda el dueño (solo sale con su cuenta), si no se puede guardar en el celular la app avisa y deja el texto, y "Ver punto" reabre Cumplimiento o Músculos si el punto estaba ahí.
+- Italo corrió el esquema en Supabase y pidió verlo en la app: se fusiona. Para que amigos entren con Google, la app de Google Cloud tiene que estar publicada (o agregarlos como usuarios de prueba).
+
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · Sesiones anteriores pasa a Cuenta
 
 - Italo: quitar "Sesiones anteriores" de Inicio. Como era el único lugar para revisar, corregir o borrar una sesión pasada (los cuadraditos del calendario ya no están), se movió a Cuenta, como tarjeta entre la cuenta y los ajustes de administrador. Inicio queda: Cumplimiento (con las barras semanales) y Músculos de la semana.

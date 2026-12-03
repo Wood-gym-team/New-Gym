@@ -205,3 +205,61 @@ create policy admin_cambia on public.config_app for update to authenticated
 revoke all on public.config_app from anon, authenticated;
 grant select on public.config_app to anon, authenticated;
 grant insert, update on public.config_app to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Comentarios sobre la app (burbuja flotante, Italo 2026-12-03).
+-- Cualquier usuario con cuenta deja comentarios; solo ve los suyos. Los
+-- administradores (tabla admins) ven todos y los marcan como resueltos.
+-- Si el comentario va sobre un punto marcado, guarda dónde: x e y son la
+-- fracción del ancho y del alto de la pantalla (0 a 1); vista guarda la
+-- pestaña, la ventana abierta y el desplazamiento para volver a ese punto.
+-- El dueño y el correo los pone la base (no se pueden falsear desde la app).
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.comentarios (
+  id        uuid primary key default gen_random_uuid(),
+  user_id   uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  email     text,
+  texto     text not null check (char_length(texto) between 1 and 2000),
+  pantalla  text,
+  vista     jsonb not null default '{}'::jsonb,
+  x         real,
+  y         real,
+  elemento  text,
+  version   text,
+  hecho_en  timestamptz,
+  creado_en timestamptz not null default now(),
+  resuelto  boolean not null default false
+);
+create index if not exists comentarios_creado on public.comentarios (creado_en desc);
+
+create or replace function public.comentario_dueno()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  new.user_id := auth.uid();
+  new.email := auth.jwt() ->> 'email';
+  new.creado_en := now();
+  new.resuelto := false;
+  return new;
+end;
+$$;
+drop trigger if exists comentario_dueno on public.comentarios;
+create trigger comentario_dueno before insert on public.comentarios
+  for each row execute function public.comentario_dueno();
+
+alter table public.comentarios enable row level security;
+drop policy if exists deja_el_suyo on public.comentarios;
+drop policy if exists ve_el_suyo_o_admin on public.comentarios;
+drop policy if exists admin_resuelve on public.comentarios;
+create policy deja_el_suyo on public.comentarios for insert to authenticated
+  with check (user_id = (select auth.uid()));
+create policy ve_el_suyo_o_admin on public.comentarios for select to authenticated
+  using (user_id = (select auth.uid()) or (select public.es_admin()));
+create policy admin_resuelve on public.comentarios for update to authenticated
+  using ((select public.es_admin())) with check ((select public.es_admin()));
+revoke all on public.comentarios from anon, authenticated;
+grant select, insert on public.comentarios to authenticated;
+grant update (resuelto) on public.comentarios to authenticated;

@@ -179,5 +179,28 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     });
   }
 
-  return { crearCuenta, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp };
+  // ---- Comentarios sobre la app (cada uno deja los suyos; un administrador los ve todos) ----
+
+  async function enviarComentario(fila) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    await pedir('/rest/v1/comentarios', { metodo: 'POST', cuerpo: fila, pase, cabeceras: { Prefer: 'return=minimal' } });
+  }
+
+  async function listarComentarios(limite = 300) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    return pedir(`/rest/v1/comentarios?select=*&order=creado_en.desc&limit=${limite}`, { pase });
+  }
+
+  async function marcarComentario(id, resuelto) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    await pedir(`/rest/v1/comentarios?id=eq.${encodeURIComponent(id)}`, {
+      metodo: 'PATCH', cuerpo: { resuelto }, pase, cabeceras: { Prefer: 'return=minimal' },
+    });
+  }
+
+  return { crearCuenta, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp,
+    enviarComentario, listarComentarios, marcarComentario };
 }

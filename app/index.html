@@ -706,6 +706,35 @@ html:has(.sheet-bg) { overflow: hidden; }
   border-radius: 10px;
 }
 
+/* Burbuja de comentarios (Italo 2026-12-03): flota sobre toda la app, se arrastra y se puede marcar un punto */
+.fb-burbuja { position: fixed; z-index: 45; width: 52px; height: 52px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); touch-action: none; cursor: grab; }
+.fb-burbuja svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.fb-burbuja.arrastrando { cursor: grabbing; transform: scale(1.08); }
+.fb-burbuja i { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--warn); color: #fff; font: 700 11px/18px var(--body); font-style: normal; text-align: center; padding: 0 4px; }
+.fb-menu { position: fixed; z-index: 46; width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .22); padding: 6px; display: flex; flex-direction: column; }
+.fb-menu button { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); text-align: left; padding: 11px 10px; border-radius: 9px; display: flex; gap: 10px; align-items: center; }
+.fb-menu button:active { background: var(--surface-2); }
+.fb-menu button.fb-ocultar { color: var(--muted); font-weight: 500; font-size: 13px; }
+.fb-card { position: fixed; z-index: 46; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .25); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.fb-card textarea { width: 100%; min-height: 84px; resize: vertical; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px; }
+.fb-card textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.fb-card .btn { padding: 10px 12px; }
+.fb-donde { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-capa { position: fixed; inset: 0; z-index: 60; cursor: crosshair; background: rgba(5, 8, 12, .12); touch-action: none; }
+.fb-aviso { position: fixed; z-index: 61; top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--surface); border-radius: 999px; padding: 8px 8px 8px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.fb-aviso button { border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; padding: 6px 10px; }
+.fb-pin { position: fixed; z-index: 47; width: 26px; height: 26px; margin: -26px 0 0 -13px; pointer-events: none; }
+.fb-pin::before { content: ""; position: absolute; inset: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 2px solid var(--accent-ink); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
+.fb-pin b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-ink); font-size: 12px; transform: translateY(-1px); }
+.fb-toast { position: fixed; z-index: 70; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--ink); color: var(--surface); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.com-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; max-height: 58vh; }
+.com-it { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.com-it.hecho { opacity: .6; }
+.com-it p { margin: 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.com-meta { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.com-acc { display: flex; gap: 8px; flex-wrap: wrap; }
+.com-acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; }
+.com-sheet { max-height: 90vh; }
 </style>
 </head>
 <body>
@@ -1275,6 +1304,7 @@ function viewCuenta() {
     <div class="btn-row">${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button><button class="btn ghost" data-a="lgSalir">Salir</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
   </section>
   ${sesionesInicio('card')}
+  ${comentariosCard()}
   ${adminCard()}
   <p class="small muted" style="text-align:center">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>`;
 }
@@ -1359,6 +1389,7 @@ function act(a, v) {
   if (a !== 'rutDel') S.rutDelConf = false;
   if (a !== 'edDel' && a !== 'edMenu') S.slotMenu = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
+  if (COM_ACC[a]) { COM_ACC[a](v); return; }
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
@@ -2052,7 +2083,7 @@ const ICONS = {
 };
 
 function render() {
-  if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; return; }
+  if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   if (S.adminColor && S.tab !== 'cuenta') { S.adminColor = null; S.adminError = null; usarCoral(S.configApp && S.configApp.coral); }
   const views = { inicio: viewInicioApp, hoy: viewHoy, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
@@ -2082,6 +2113,7 @@ function render() {
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
   ${S.hsVer ? hsSheet() : ''}
+  ${S.comVer ? comSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">${DAY[S.si].name}</span><h2>Prioridad ${DAY[S.si].prio}</h2>
     <div class="plegend">${['alta','media','baja'].map(k => `<div class="${k === DAY[S.si].prio ? 'cur' : ''}"><span class="pico ${k}">${prioSvg(k)}</span><span><b>${k[0].toUpperCase() + k.slice(1)}.</b> ${PRIO_TXT[k]}</span></div>`).join('')}</div>
@@ -2119,6 +2151,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.scrollVacio) { S.scrollVacio = false; const c = r.querySelector('#slotVacio'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   armarAtras();
+  fbRender();
   // primero queda la lista en el historial (con su foto) y en el cuadro siguiente se entra a la rutina
   if (S.irRutina && !S.pantalla && S.tab === 'hoy') { S.irRutina = false; requestAnimationFrame(() => requestAnimationFrame(() => { if (S.tab !== 'hoy' || !S.home) return; S.home = false; S.atrasLista = true; render(); })); }
 }
@@ -2349,6 +2382,220 @@ setInterval(() => {
   el.textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
   const bx = document.getElementById('restBox'); if (bx && S.restLen) { bx.style.setProperty('--p', Math.min(1, left / S.restLen).toFixed(3)); bx.classList.toggle('done', left === 0); }
 }, 1000);
+// ---------- Burbuja de comentarios (Italo 2026-12-03) ----------
+// Se activa en Cuenta. Flota sobre toda la app (vive fuera de #root, así render() no la borra), se arrastra
+// con el dedo y al tocarla deja comentar en general o marcar un punto de la pantalla y comentar ahí.
+// Los comentarios van a Supabase (tabla comentarios) por DB.comentarios; si no hay señal, esperan en el celular.
+const FB_ICONO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4h0.5"/><path d="M8 9h8M8 12h5"/></svg>';
+const FB = { on: false, x: null, y: null, menu: false, card: null, marcando: false, ver: null, toast: null };
+try { Object.assign(FB, JSON.parse(localStorage.getItem('gym-burbuja')) || {}); } catch {}
+FB.menu = false; FB.card = null; FB.marcando = false; FB.ver = null;
+const fbGuardar = () => { try { localStorage.setItem('gym-burbuja', JSON.stringify({ on: FB.on, x: FB.x, y: FB.y })); } catch {} };
+const FB_TAM = 52;
+function fbPos() {
+  const w = innerWidth, h = innerHeight;
+  if (FB.x == null) { FB.x = w - FB_TAM - 14; FB.y = h - FB_TAM - 96; }
+  FB.x = Math.min(Math.max(6, FB.x), w - FB_TAM - 6); FB.y = Math.min(Math.max(6, FB.y), h - FB_TAM - 6);
+  return { x: FB.x, y: FB.y };
+}
+// Dónde está el usuario: pestaña, rutina y ventana abierta (para saber de qué habla el comentario)
+function fbVista() {
+  const bgs = [...document.querySelectorAll('#root .sheet-bg')], sh = bgs.pop();
+  const ventana = sh ? ((sh.querySelector('h2') || sh.querySelector('.eyebrow') || {}).textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) : null;
+  const tab = { inicio: 'Inicio', hoy: 'Sesión', cuenta: 'Cuenta' }[S.tab] || S.tab;
+  const rut = S.tab === 'hoy' && !S.home && RUT[S.rut] ? RUT[S.rut].name : null;
+  const pantalla = [tab, S.tab === 'hoy' && S.home ? 'lista de rutinas' : rut, ventana ? `ventana "${ventana}"` : null].filter(Boolean).join(' · ');
+  // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno
+  const abierta = S.cumpVer ? 'cumplimiento' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
+  const ventanaScroll = sh && sh.querySelector('.sheet') ? Math.round(sh.querySelector('.sheet').scrollTop) : 0;
+  return { pantalla, vista: { tab: S.tab, home: !!S.home, rutina: rut, rutId: rut ? RUT[S.rut].id : null, ventana, abierta, ventanaScroll, scroll: Math.round(scrollY), ancho: innerWidth, alto: innerHeight } };
+}
+// Qué hay bajo el punto marcado, en palabras (botón, título o texto corto)
+function fbElemento(x, y) {
+  const el = document.elementFromPoint(x, y); if (!el || el.closest('#fb')) return null;
+  const c = el.closest('[aria-label]') || el.closest('button, a, input, h1, h2, h3, label, [data-a]') || el;
+  const t = (c.getAttribute && c.getAttribute('aria-label')) || c.value || c.textContent || '';
+  const txt = t.trim().replace(/\s+/g, ' ').slice(0, 80);
+  return txt || c.tagName.toLowerCase();
+}
+function fbHTML() {
+  if (!FB.on && !FB.ver || S.pantalla) return '';
+  const p = fbPos(), pend = DB && DB.comentarios ? DB.comentarios.pendientes() : 0;
+  let h = '';
+  if (FB.on && !FB.marcando) h += `<button class="fb-burbuja" data-fb="burbuja" style="left:${p.x}px;top:${p.y}px" aria-label="Dejar un comentario" aria-expanded="${FB.menu}">${FB_ICONO}${pend ? `<i>${pend}</i>` : ''}</button>`;
+  if (FB.menu) {
+    const der = p.x + FB_TAM / 2 > innerWidth / 2, abajo = p.y + FB_TAM / 2 > innerHeight / 2;
+    const st = `${der ? `right:${Math.max(8, innerWidth - p.x - FB_TAM)}px` : `left:${Math.max(8, p.x)}px`};${abajo ? `bottom:${innerHeight - p.y + 8}px` : `top:${p.y + FB_TAM + 8}px`}`;
+    h += `<div class="fb-menu" style="${st}" role="menu">
+      <button data-fb="escribir" role="menuitem">✎ Escribir comentario</button>
+      <button data-fb="marcar" role="menuitem">⌖ Marcar un punto</button>
+      <button class="fb-ocultar" data-fb="ocultar" role="menuitem">Quitar burbuja</button>
+    </div>`;
+  }
+  if (FB.marcando) h += `<div class="fb-capa" data-fb="capa"></div><div class="fb-aviso">Toca donde quieres comentar <button data-fb="cancelar">Cancelar</button></div>`;
+  const C = FB.card;
+  if (C) {
+    if (C.px != null) h += `<span class="fb-pin" style="left:${C.px}px;top:${C.py}px"><b>!</b></span>`;
+    const arriba = C.px == null || C.py > innerHeight * .5;
+    const st = arriba ? 'top:calc(12px + env(safe-area-inset-top, 0px))' : `top:${Math.min(C.py + 14, innerHeight - 260)}px`;
+    h += `<div class="fb-card" style="${st}" role="dialog" aria-label="Comentario">
+      <span class="eyebrow">${C.px != null ? 'Comentario en el punto marcado' : 'Comentario'}</span>
+      <span class="fb-donde">${esc(C.pantalla)}${C.elemento ? ` · ${esc(C.elemento)}` : ''}</span>
+      <textarea id="fbTexto" maxlength="2000" placeholder="¿Qué mejorarías o qué no funcionó?">${esc(C.texto || '')}</textarea>
+      <div class="btn-row"><button class="btn ghost" data-fb="cerrar">Cancelar</button><button class="btn primary" data-fb="enviar" ${C.ocupado ? 'disabled' : ''}>${C.ocupado ? 'Enviando…' : 'Enviar'}</button></div>
+    </div>`;
+  }
+  // un administrador revisando el punto de un comentario
+  const V = FB.ver;
+  if (V) {
+    if (V.px != null) h += `<span class="fb-pin" style="left:${V.px}px;top:${V.py}px"><b>!</b></span>`;
+    const arriba = V.px == null || V.py > innerHeight * .5;
+    h += `<div class="fb-card" style="${arriba ? 'top:calc(12px + env(safe-area-inset-top, 0px))' : `top:${Math.min(V.py + 14, innerHeight - 220)}px`}" role="dialog" aria-label="Comentario">
+      <span class="fb-donde">${esc(V.c.email || '')} · ${esc(V.c.pantalla || '')}${V.c.elemento ? ` · ${esc(V.c.elemento)}` : ''}</span>
+      <p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(V.c.texto)}</p>
+      <div class="btn-row"><button class="btn ghost" data-fb="verVolver">Volver a la lista</button><button class="btn primary" data-fb="verListo">Listo</button></div>
+    </div>`;
+  }
+  if (FB.toast) h += `<div class="fb-toast" role="status">${esc(FB.toast)}</div>`;
+  return h;
+}
+function fbRender() {
+  let r = document.getElementById('fb');
+  if (!r) { r = document.createElement('div'); r.id = 'fb'; document.body.appendChild(r); }
+  // render() de la app llama acá seguido: si nada cambió no se toca (así no se pierde lo que se está escribiendo)
+  if (fbHTML() === fbRender.ult) return;
+  const t = document.getElementById('fbTexto');
+  if (FB.card && t) FB.card.texto = t.value;
+  r.innerHTML = fbRender.ult = fbHTML();
+  const t2 = document.getElementById('fbTexto');
+  if (t2 && FB.card && FB.card.foco) { FB.card.foco = false; t2.focus(); }
+}
+function fbAviso(txt) { FB.toast = txt; fbRender(); clearTimeout(fbAviso.t); fbAviso.t = setTimeout(() => { FB.toast = null; fbRender(); }, 2800); }
+function fbAbrir(extra = {}) { FB.menu = false; FB.marcando = false; FB.card = { ...fbVista(), ...extra, foco: true }; fbRender(); }
+async function fbEnviar() {
+  const C = FB.card; if (!C || C.ocupado) return;
+  const texto = (document.getElementById('fbTexto')?.value || '').trim();
+  if (!texto) { document.getElementById('fbTexto')?.focus(); return; }
+  C.texto = texto; C.ocupado = true; fbRender();
+  const fila = { texto, pantalla: C.pantalla, vista: C.vista, x: C.x ?? null, y: C.y ?? null, elemento: C.elemento || null, version: VERSION.startsWith('__') ? 'local' : VERSION };
+  let r;
+  try { r = await DB.comentarios.enviar(fila); }
+  catch (e) { console.warn('comentario', e); C.ocupado = false; fbRender(); fbAviso('No se pudo guardar el comentario. Inténtalo de nuevo.'); return; }
+  FB.card = null;
+  const u = DB.estado().usuario;
+  fbAviso(r.enviado ? '¡Gracias! Comentario enviado.' : !u && DB.estado().nube ? 'Guardado. Se envía cuando entres a tu cuenta.' : 'Guardado. Se envía cuando haya señal.');
+  if (S.tab === 'cuenta') render();
+}
+function fbAccion(a, ev) {
+  if (a === 'escribir') fbAbrir();
+  else if (a === 'marcar') { FB.menu = false; FB.marcando = true; fbRender(); }
+  else if (a === 'cancelar') { FB.marcando = false; fbRender(); }
+  else if (a === 'capa') {
+    const x = ev.clientX, y = ev.clientY;
+    FB.marcando = false; fbRender(); // se quita la capa para ver qué hay debajo
+    const v = fbVista();
+    v.vista.centroX = Math.round(x - innerWidth / 2); v.vista.paginaY = Math.round(y + scrollY);
+    fbAbrir({ ...v, px: x, py: y, x: +(x / innerWidth).toFixed(4), y: +(y / innerHeight).toFixed(4), elemento: fbElemento(x, y) });
+  }
+  else if (a === 'ocultar') { FB.on = false; FB.menu = false; fbGuardar(); fbRender(); if (S.tab === 'cuenta') render(); }
+  else if (a === 'cerrar') { FB.card = null; fbRender(); }
+  else if (a === 'enviar') fbEnviar();
+  else if (a === 'verListo') { FB.ver = null; fbRender(); }
+  else if (a === 'verVolver') { FB.ver = null; fbRender(); S.tab = 'cuenta'; render(); COM_ACC.comAbrir(); }
+}
+// arrastrar la burbuja: si el dedo se mueve más de 6 px es arrastre; si no, es un toque y abre el menú
+const fbDrag = { id: null, x0: 0, y0: 0, bx: 0, by: 0, mov: false };
+document.addEventListener('pointerdown', ev => {
+  const b = ev.target.closest('.fb-burbuja'); if (!b) return;
+  const p = fbPos(); Object.assign(fbDrag, { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, bx: p.x, by: p.y, mov: false });
+  try { b.setPointerCapture(ev.pointerId); } catch {}
+});
+document.addEventListener('pointermove', ev => {
+  if (fbDrag.id !== ev.pointerId) return;
+  const dx = ev.clientX - fbDrag.x0, dy = ev.clientY - fbDrag.y0;
+  if (!fbDrag.mov && Math.hypot(dx, dy) < 6) return;
+  if (!fbDrag.mov) { fbDrag.mov = true; FB.menu = false; fbRender(); }
+  FB.x = fbDrag.bx + dx; FB.y = fbDrag.by + dy; const p = fbPos();
+  const b = document.querySelector('.fb-burbuja'); if (b) { b.style.left = p.x + 'px'; b.style.top = p.y + 'px'; b.classList.add('arrastrando'); }
+});
+document.addEventListener('pointerup', ev => {
+  if (fbDrag.id !== ev.pointerId) return;
+  fbDrag.id = null;
+  if (fbDrag.mov) { fbGuardar(); fbRender(); return; }
+  FB.menu = !FB.menu; FB.card = null; fbRender();
+});
+document.addEventListener('pointercancel', ev => { if (fbDrag.id === ev.pointerId) { fbDrag.id = null; fbGuardar(); fbRender(); } });
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-fb]');
+  if (!t) { if (FB.menu && !ev.target.closest('.fb-menu')) { FB.menu = false; fbRender(); } return; }
+  if (t.dataset.fb === 'burbuja') return; // lo maneja pointerup
+  ev.stopPropagation(); fbAccion(t.dataset.fb, ev);
+}, true);
+addEventListener('resize', () => { if (FB.on) fbRender(); });
+
+// Cuenta: activar la burbuja y, para un administrador, ver los comentarios
+function comentariosCard() {
+  const pend = DB && DB.comentarios ? DB.comentarios.pendientes() : 0;
+  return `<section class="card">
+    <div class="slot-head"><h2>Comentarios</h2>${pend ? `<span class="small muted">${pend} esperando envío</span>` : ''}</div>
+    <div class="btn-row" style="${S.esAdmin ? '' : 'grid-template-columns:1fr'}">
+      <button class="btn ${FB.on ? 'ghost' : 'primary'}" data-a="fbBoton">${FB.on ? 'Quitar burbuja' : 'Dejar comentario'}</button>
+      ${S.esAdmin ? `<button class="btn ghost" data-a="comAbrir">Ver comentarios</button>` : ''}
+    </div>
+  </section>`;
+}
+function comSheet() {
+  const V = S.comVer; if (!V) return '';
+  const lista = (V.filas || []).filter(c => V.filtro === 'todos' || (V.filtro === 'hechos' ? c.resuelto : !c.resuelto));
+  const n = k => (V.filas || []).filter(c => k === 'todos' || (k === 'hechos' ? c.resuelto : !c.resuelto)).length;
+  const fecha = iso => { const f = new Date(iso); return `${fechaTxt(f)} · ${horaTxt(iso)}`; };
+  return `<div class="sheet-bg" data-a="comCerrar"><div class="sheet com-sheet" data-a="noop">
+    <span class="eyebrow">Administrador</span><h2>Comentarios</h2>
+    <div class="seg">${[['pend', 'Pendientes'], ['hechos', 'Resueltos'], ['todos', 'Todos']].map(([k, l]) => `<button class="${V.filtro === k ? 'on' : ''}" data-a="comFiltro" data-v="${k}">${l}${V.filas ? ` ${n(k)}` : ''}</button>`).join('')}</div>
+    ${V.cargando ? '<p class="small muted">Cargando…</p>' : V.error ? `<div class="note bad"><b>${esc(V.error)}</b></div>` : lista.length ? `<div class="com-list">${lista.map(c => `<div class="com-it ${c.resuelto ? 'hecho' : ''}">
+      <p>${esc(c.texto)}</p>
+      <span class="com-meta">${esc(c.email || 'sin correo')} · ${fecha(c.hecho_en || c.creado_en)}<br>${esc(c.pantalla || '')}${c.elemento ? ` · «${esc(c.elemento)}»` : ''}</span>
+      <span class="com-acc">${c.x != null ? `<button data-a="comPunto" data-v="${c.id}">Ver punto</button>` : ''}<button data-a="comMarcar" data-v="${c.id}">${c.resuelto ? 'Reabrir' : 'Resuelto ✓'}</button></span>
+    </div>`).join('')}</div>` : '<p class="small muted">No hay comentarios aquí.</p>'}
+    <button class="btn primary block" data-a="comCerrar">Listo</button>
+  </div></div>`;
+}
+const COM_ACC = {
+  fbBoton() { FB.on = !FB.on; FB.menu = FB.on; FB.card = null; fbGuardar(); fbRender(); render(); },
+  async comAbrir() {
+    S.comVer = { filtro: 'pend', cargando: true }; render();
+    try { S.comVer.filas = await DB.comentarios.listar(); }
+    catch (e) { S.comVer.error = e.estado === 0 ? 'Sin conexión.' : e.estado === 404 ? 'Falta crear la tabla de comentarios en Supabase.' : `No se pudieron leer: ${e.message || e}`; }
+    if (S.comVer) { S.comVer.cargando = false; render(); }
+  },
+  comCerrar() { S.comVer = null; render(); },
+  comFiltro(v) { if (S.comVer) { S.comVer.filtro = v; render(); } },
+  async comMarcar(id) {
+    const c = S.comVer && (S.comVer.filas || []).find(x => x.id === id); if (!c) return;
+    c.resuelto = !c.resuelto; render();
+    try { await DB.comentarios.marcar(id, c.resuelto); }
+    catch (e) { c.resuelto = !c.resuelto; S.comVer.error = `No se pudo guardar: ${e.message || e}`; render(); }
+  },
+  // lleva a la pantalla donde se dejó el comentario y muestra el punto (aproximado si la pantalla es de otro tamaño)
+  comPunto(id) {
+    const c = S.comVer && (S.comVer.filas || []).find(x => x.id === id); if (!c) return;
+    const v = c.vista || {};
+    S.comVer = null;
+    if (['inicio', 'hoy', 'cuenta'].includes(v.tab)) {
+      S.tab = v.tab; S.home = v.tab === 'hoy' ? (v.home || !v.rutId) : S.home;
+      if (v.tab === 'hoy' && v.rutId) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) { S.rut = k; S.home = false; } else S.home = true; }
+    }
+    if (v.abierta === 'cumplimiento') S.cumpVer = true;
+    else if (v.abierta && v.abierta.startsWith('musculos:')) { S.bodySheet = true; const m = v.abierta.slice(9); if (m) S.bodyMode = m; }
+    render();
+    window.scrollTo(0, v.scroll || 0);
+    if (v.abierta && v.ventanaScroll) { const sh = [...document.querySelectorAll('#root .sheet-bg .sheet')].pop(); if (sh) sh.scrollTop = v.ventanaScroll; }
+    const px = v.centroX != null ? innerWidth / 2 + v.centroX : c.x * innerWidth;
+    const py = v.paginaY != null ? v.paginaY - scrollY : c.y * innerHeight;
+    FB.ver = { c, px: Math.min(Math.max(14, px), innerWidth - 14), py: Math.min(Math.max(30, py), innerHeight - 10) };
+    fbRender();
+  },
+};
 window.arrancarApp = arrancar;
 </script>
 <script type="module">
