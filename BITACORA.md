@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · calendario bajo Cumplimiento, sin muñeco en Inicio
+
+- Italo: "Tus entrenamientos" (el calendario) va arriba, justo bajo Cumplimiento, y lo que estaba encima (Músculos de la semana, el muñeco grande) sale por ahora. Inicio queda: Cumplimiento, Tus entrenamientos, Sesiones anteriores. `musculosInicio()` sigue en el código para volver a ponerlo; el detalle por músculo está en la ventana de Cumplimiento.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · Por músculo por zonas y ventana que no mueve el fondo
 
 - Italo: al deslizar en la ventana de Cumplimiento se movía lo de atrás. Ahora la ventana tiene alto máximo y se desplaza por dentro (`overscroll-behavior: contain`), y con cualquier ventana abierta la página de atrás queda quieta (`html:has(.sheet-bg) { overflow: hidden }`).

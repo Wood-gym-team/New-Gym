@@ -1682,7 +1682,7 @@ function viewInicioApp() {
     </section>
     ${S.cumpVer ? `<div class="sheet-bg" data-a="cumpVer"><div class="sheet cump-sheet" data-a="noop">${detalle}
       <button class="btn primary block" data-a="cumpVer">Listo</button></div></div>` : ''}
-    ${musculosInicio()}
+    ${''/* Músculos de la semana sale de Inicio por ahora; el calendario queda bajo Cumplimiento (Italo 2026-12-03). musculosInicio() se deja para volver a ponerlo. */}
     <section class="inicio-seccion">
       <div class="slot-head"><h2>Tus entrenamientos</h2><span class="small muted">últimas ${SEM} semanas</span></div>
       <div class="cal-wrap" style="--nr:${NR}"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="sc">pts<button class="info-i sm" data-a="ptsInfo" aria-label="Qué es pts">i</button></span></div><div class="cal">${celdas}</div></div>
