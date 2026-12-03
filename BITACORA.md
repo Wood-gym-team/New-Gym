@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · cuadros con + para agregar opciones en la sesión
+- Italo pidió (comentario en el artifact) que en la tarjeta del slot, dentro de la sesión, aparezcan los cuadros vacíos con un + aunque no se haya elegido B o C al crear la rutina. Ahora los huecos hasta C se ven como cuadros punteados con su letra y un +; al tocarlos se abre el buscador y el ejercicio elegido queda como esa opción (`altAddHoy`, `.opt-add`).
+- Commit: el de este PR.
+
 ## 2026-12-02 · Claude (hilo "Actualizar artefacto con la app actual") · sin fila de días al editar una rutina, sin días numerados, slot nuevo vacío
 - Italo pidió (comentario en el artifact) sacar la fila "Día 1 · Día 2 · … · + Nueva" de arriba de Editar rutina. Se quitó junto con su CSS (`.days`, `.day`); para editar otra rutina o crear una nueva se usa la lista de Sesión (lápiz y "+ Crear rutina").
 - Italo pidió (comentario en el artifact) no estructurar por días: "Día 1, Día 2" complica a quien le cuesta ser constante; la persona decide qué entrena cada día. Se quitó "Día N" de la lista de rutinas, del nombre al editar, del encabezado de la rutina y del detalle de una sesión; "Tus entrenamientos" muestra cada fila con el nombre de la rutina (hasta 6 rutinas, antes se cortaba en la meta de días). Se quitó "Te toca" y la tarjeta resaltada de la rutina siguiente (pendiente de confirmación de Italo en el hilo). Nueva línea en DECISIONES.
