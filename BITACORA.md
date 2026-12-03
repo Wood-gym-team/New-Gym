@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · agregar ejercicio en la sesión con slot vacío
+- Italo pidió que al agregar un ejercicio dentro de la sesión ("+ Agregar ejercicio a hoy" o "+ Agregar ejercicio" entre slots) pase lo mismo que al editar: aparece primero un slot vacío A/B/C en su lugar, la A dice "Agregar ejercicio" y abre el buscador (con la opción de biserie como antes). B y C quedan como cuadros con + en la tarjeta. Se quita con ✕ (`S.hoyVacio`, `slotVacioCard(true)`).
+- Commit: el de este PR.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · cuadros con + para agregar opciones en la sesión
 - Italo pidió (comentario en el artifact) que en la tarjeta del slot, dentro de la sesión, aparezcan los cuadros vacíos con un + aunque no se haya elegido B o C al crear la rutina. Ahora los huecos hasta C se ven como cuadros punteados con su letra y un +; al tocarlos se abre el buscador y el ejercicio elegido queda como esa opción (`altAddHoy`, `.opt-add`).
 - Commit: el de este PR.
