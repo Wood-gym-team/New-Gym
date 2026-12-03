@@ -37,6 +37,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · ajustes de administrador en Cuenta
+
+- Italo eligió dejar los ajustes de administrador en Cuenta, solo para él. Nueva tarjeta "Ajustes de administrador" en Cuenta con el color a carga máxima: muñeco de muestra, tres barras (tono, intensidad, luz) que cambian el color en vivo, "Guardar para todos" y "Original" (#de2b2b). Si sale de Cuenta sin guardar, vuelve el color guardado.
+- Supabase: tablas `admins` (quién es administrador; cada uno solo ve su propia fila) y `config_app` (una fila `app` con los ajustes; la leen todos, también sin cuenta, y solo la cambia un administrador). Van al final de `supabase/esquema.sql`.
+- `app/datos/`: `datos.app.leer()`, `copia()`, `esAdmin()` y `guardar()`. La copia queda en el celular (`gym-config-app`) para pintar el muñeco al abrir sin esperar la red. `app/muneco.js` ahora tiene `MUNECO.colores({ coral })`.
+- El artefacto muestra la tarjeta como si fueras administrador (guarda solo en ese navegador) y ya no lleva el panel flotante de prueba.
+- Pendiente: Italo corre de nuevo `supabase/esquema.sql` y se agrega a `admins` (pasos en `supabase/LEEME.md`). Mientras no lo haga, la app usa #de2b2b y la tarjeta no aparece.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · color a carga máxima del muñeco
 - Italo pidió ajustar el color del muñeco. Se le dio en el artefacto un panel temporal para elegir el color a carga máxima en vivo (solo en el artefacto, no en el repo) y eligió #de2b2b. Quedó fijo en `app/muneco.js` (coral) y en `--fig-coral` (la barra 0-100 % de la leyenda). El color a media carga sigue igual.
 - Italo pidió además tener ajustes como administrador; se le preguntó si van en Cuenta (solo para su cuenta, marcada en Supabase) o solo en el artefacto. Pendiente su respuesta.

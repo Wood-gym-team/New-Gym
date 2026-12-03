@@ -52,6 +52,18 @@ Entra con Google usando **el mismo Gmail** de tu cuenta con contraseña. Supabas
 
 **Ojo en iPhone**: si la app está instalada en la pantalla de inicio, iOS abre Google en una ventana aparte que no comparte datos con la app y el inicio puede no completarse. En ese caso entra con Google desde Safari o usa correo y contraseña. En Android funciona dentro de la app instalada.
 
+## Ajustes de administrador
+
+Los ajustes que valen para todos (hoy, el color del muñeco a carga máxima) se cambian en la app, en **Cuenta → Ajustes de administrador**. Esa tarjeta solo aparece para un administrador. Para serlo, una vez:
+
+1. **SQL Editor → New query** → pega entero `supabase/esquema.sql` de nuevo → **Run** (crea las tablas `admins` y `config_app`; no toca tus datos).
+2. **New query** → pega esto, con tu correo de la app → **Run**:
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'TU_CORREO' on conflict do nothing;
+   ```
+3. Abre la app y entra a **Cuenta**: aparece la tarjeta. Para quitar a alguien: `delete from public.admins where user_id = '…';`
+
 ## Probar que funciona
 
 1. Copia `app/config.ejemplo.js` como `app/config.js` y pon tus dos datos.

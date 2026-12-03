@@ -64,7 +64,15 @@ window.crearDatosDemo = async function () {
     salir: async () => {},
   };
   window.reiniciarDemo = () => { try { localStorage.removeItem(CLAVE); Object.keys(localStorage).filter((k) => k.startsWith('gym-sesion')).forEach((k) => localStorage.removeItem(k)); } catch {} location.reload(); };
-  return { cuenta, rutinas, sesiones, series, ajustes, sincronizar: async () => false, estado: () => ({ ...estado, usuario: null }), alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); } };
+  // En la versión de revisión, Cuenta muestra los ajustes de administrador y quedan solo en este navegador.
+  const CLAVE_APP = 'gym-config-app';
+  const app = {
+    copia() { try { return JSON.parse(localStorage.getItem(CLAVE_APP)) || {}; } catch { return {}; } },
+    leer: async () => app.copia(),
+    esAdmin: async () => true,
+    async guardar(c) { const d = { ...app.copia(), ...c }; try { localStorage.setItem(CLAVE_APP, JSON.stringify(d)); } catch {} return d; },
+  };
+  return { cuenta, rutinas, sesiones, series, ajustes, app, sincronizar: async () => false, estado: () => ({ ...estado, usuario: null }), alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); } };
 
   // ---- Datos de ejemplo: 3 rutinas y unas 4 semanas de sesiones ----
   function sembrar() {

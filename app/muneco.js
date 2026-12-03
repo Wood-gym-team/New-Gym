@@ -24,7 +24,8 @@ window.MUNECO = (() => {
     { grupos: ['pant'], puntos: [[469, 869], [349, 868], [914, 844], [1120, 843], [1075, 854], [960, 854]] },
   ];
   // Naranja a media carga y rojo a carga máxima (rojo elegido por Italo en el artefacto, #de2b2b, 2026-12-03).
-  const naranja = [223, 109, 47], coral = [222, 43, 43];
+  // El administrador puede cambiar el rojo desde Cuenta (ver colores()).
+  let naranja = [223, 109, 47], coral = [222, 43, 43];
   const imagen = new Image();
   const pinturas = new Map();
   let base, zonas;
@@ -137,5 +138,15 @@ window.MUNECO = (() => {
 
   imagen.addEventListener('load', preparar, { once: true });
   imagen.src = window.MUNECO_IMAGEN || 'mapa-muscular-madera-dorada.webp';
-  return { html, actualizar };
+  // Cambia los colores ({ coral: [r, g, b] } o { naranja }) y vuelve a pintar los muñecos visibles.
+  function colores({ naranja: n, coral: c } = {}) {
+    if (n) naranja = n;
+    if (c) coral = c;
+    const madera = pinturas.get('');
+    pinturas.clear();
+    if (madera) pinturas.set('', madera);
+    actualizar(document);
+  }
+
+  return { html, actualizar, colores };
 })();
