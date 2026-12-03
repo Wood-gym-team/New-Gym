@@ -2,7 +2,7 @@
 
 ## Tema claro
 
-**Roble claro**, aprobado el 1 de diciembre de 2026. Fondo crema con vetas suaves, mapa muscular sobre vidrio esmerilado y controles en azul marino. Los tonos ámbar, naranja y coral conservan su significado en el mapa. Los estilos están al final del bloque CSS de [la app](../app/index.html).
+**Roble claro**, aprobado el 1 de diciembre de 2026. Fondo crema con vetas suaves y controles en azul marino. En Inicio, unas líneas finas separan el mapa muscular, el calendario y el historial. Los tonos ámbar, naranja y coral conservan su significado en el mapa. Los estilos están al final del bloque CSS de [la app](../app/index.html).
 
 ## Nombre gráfico
 
