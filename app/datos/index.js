@@ -17,9 +17,16 @@ const LOTE = 200;
 const PAGINA = 1000;
 const FECHAS = ['inicio', 'fin', 'hecha_en', 'creado_en', 'actualizado_en', 'servidor_en'];
 const CLAVE_PASE = 'gym-pase';
+const CLAVE_PKCE = 'gym-pkce';            // verificador mientras el usuario está en Google
+
+// Texto al azar y su huella SHA-256, en base64 apto para URL (lo que pide PKCE).
+const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const nuevoVerificador = () => b64url(crypto.getRandomValues(new Uint8Array(48)));
+const desafioDe = async (v) => b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))));
 
 const ahora = () => new Date().toISOString();
 const nuevoId = () => crypto.randomUUID();
+const aqui = () => (globalThis.location ? location.origin + location.pathname : undefined);
 const vivas = (filas) => filas.filter((f) => !f.borrado);
 // Supabase devuelve fechas como "2026-11-26T10:00:00+00:00"; acá todas van como "…Z"
 // para poder ordenarlas y compararlas como texto.
@@ -115,6 +122,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
             }
             if (maximo !== cursor) await local.guardarMeta(`cursor-${t}`, maximo);
           }
+          comentarios.subir();
           estado.ultimaSync = ahora();
           await local.guardarMeta('ultimaSync', estado.ultimaSync);
           return true;
@@ -157,15 +165,46 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   const cuenta = {
     usuario: () => usuario,
-    async crear(email, contrasena) {
+    async crear(email, contrasena, nombre) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
-      const r = await remoto.crearCuenta(email, contrasena);
+      const r = await remoto.crearCuenta(email, contrasena, nombre, aqui());
       if (r.pase) await alEntrar(r.pase);
       return { confirmarCorreo: r.confirmarCorreo };
+    },
+    async reenviarConfirmacion(email) {
+      if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
+      await remoto.reenviarConfirmacion(email, aqui());
     },
     async entrar(email, contrasena) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
       return alEntrar(await remoto.entrar(email, contrasena));
+    },
+    // Manda a Google. La página se va; al volver, la app llama a volverDeGoogle().
+    async google() {
+      if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
+      const v = nuevoVerificador();
+      almacen.setItem(CLAVE_PKCE, v);
+      location.assign(remoto.urlGoogle(location.origin + location.pathname, await desafioDe(v)));
+    },
+    // Si la página se abrió de vuelta desde Google o desde el enlace del correo
+    // de confirmación, termina de entrar.
+    // Devuelve el usuario, null si no venía de afuera, o lanza el error.
+    async volverDeGoogle() {
+      if (!remoto || !globalThis.location) return null;
+      const q = new URLSearchParams(location.search);
+      const h = new URLSearchParams(location.hash.replace(/^#/, ''));
+      const codigo = q.get('code');
+      const error = q.get('error_description') || q.get('error') || h.get('error_description') || h.get('error');
+      const enlace = h.get('access_token');
+      if (!codigo && !error && !enlace) return null;
+      // Se limpia la dirección para que recargar no repita el canje.
+      history.replaceState(null, '', location.pathname);
+      if (enlace && !error) return alEntrar(await remoto.paseDeEnlace(h));
+      const v = almacen.getItem(CLAVE_PKCE);
+      almacen.removeItem(CLAVE_PKCE);
+      if (error) throw new Error(error);
+      if (!v) throw new Error('Se perdió el inicio de sesión con Google. Prueba de nuevo.');
+      return alEntrar(await remoto.canjearCodigo(codigo, v));
     },
     // Lo que no alcanzó a subir queda guardado en el celular y sube al volver a entrar.
     async salir() {
@@ -253,11 +292,88 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     },
   };
 
+  // ---- Ajustes de la app (para todos) ------------------------------------
+  // Se guarda una copia en el celular para aplicarla al abrir, sin esperar la red.
+
+  const CLAVE_APP = 'gym-config-app';
+  const app = {
+    copia() { try { return JSON.parse(almacen.getItem(CLAVE_APP)) || {}; } catch { return {}; } },
+    // Trae los ajustes de la nube (o la copia si no hay señal o falta la tabla).
+    async leer() {
+      if (!remoto) return app.copia();
+      try {
+        const d = await remoto.leerConfigApp();
+        if (d) almacen.setItem(CLAVE_APP, JSON.stringify(d));
+        return d || app.copia();
+      } catch { return app.copia(); }
+    },
+    async esAdmin() {
+      if (!remoto || !usuario) return false;
+      try { return await remoto.esAdmin(); } catch { return false; }
+    },
+    async guardar(cambios) {
+      if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
+      const datos = { ...app.copia(), ...cambios };
+      await remoto.guardarConfigApp(datos);
+      almacen.setItem(CLAVE_APP, JSON.stringify(datos));
+      return datos;
+    },
+  };
+
+  // ---- Comentarios sobre la app (burbuja) ------------------------------
+  // Se anotan primero en el celular y se envían cuando hay señal y cuenta.
+  // La cola es del aparato: si nadie ha entrado, espera a que alguien entre.
+
+  const CLAVE_COM = 'gym-comentarios-cola';
+  const leerCola = () => { try { return JSON.parse(almacen.getItem(CLAVE_COM)) || []; } catch { return []; } };
+  // Si no se puede guardar (celular sin espacio) se avisa: el comentario no se da por enviado.
+  const guardarCola = (c) => almacen.setItem(CLAVE_COM, JSON.stringify(c));
+  // Cada comentario recuerda quién lo dejó: solo sale con la cuenta de su dueño (los de invitado, con la primera que entre).
+  const mios = (c) => !c.dueno || (usuario && c.dueno === usuario.id);
+  let enviandoCom = null;
+  const comentarios = {
+    pendientes: () => leerCola().filter(mios).length,
+    // { texto, pantalla, vista, x?, y?, elemento?, version? } → { enviado: bool }. Lanza error si no se pudo ni enviar ni guardar.
+    async enviar(c) {
+      const fila = { ...c, id: nuevoId(), hecho_en: ahora(), dueno: usuario ? usuario.id : null };
+      try { guardarCola([...leerCola(), fila]); }
+      catch (e) {
+        // sin espacio en el celular: se intenta mandar directo
+        if (!remoto || !usuario) throw e;
+        const { dueno, ...sinDueno } = fila;
+        await remoto.enviarComentario(sinDueno);
+        return { enviado: true };
+      }
+      await comentarios.subir();
+      return { enviado: !leerCola().some((x) => x.id === fila.id) };
+    },
+    subir() {
+      if (!remoto || !usuario) return Promise.resolve(false);
+      if (!enviandoCom) {
+        enviandoCom = (async () => {
+          try {
+            for (const c of leerCola().filter(mios)) {
+              const { dueno, ...sinDueno } = c;
+              try { await remoto.enviarComentario(sinDueno); }
+              catch (e) { if (e.estado !== 409) throw e; } // 409: ya había llegado
+              guardarCola(leerCola().filter((x) => x.id !== c.id));
+            }
+            return true;
+          } catch { return false; } finally { enviandoCom = null; }
+        })();
+      }
+      return enviandoCom;
+    },
+    // Solo para administradores (la base no le muestra los ajenos a nadie más).
+    listar: () => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.listarComentarios(); },
+    marcar: (id, resuelto) => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.marcarComentario(id, resuelto); },
+  };
+
   await avisar();
   if (usuario) sincronizar();
 
   return {
-    cuenta, rutinas, sesiones, series, ajustes, sincronizar,
+    cuenta, rutinas, sesiones, series, ajustes, app, comentarios, sincronizar,
     estado: () => ({ ...estado, usuario }),
     // f(estado) se llama cada vez que cambia algo (pendientes, sincronizando, error, usuario).
     alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); },

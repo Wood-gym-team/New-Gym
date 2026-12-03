@@ -17,7 +17,8 @@ Las tablas, permisos y triggers están en `supabase/esquema.sql`.
 import { crearDatos } from './datos/index.js';
 const datos = await crearDatos(window.GYM_CONFIG); // {url, clave}; sin config funciona solo local
 
-await datos.cuenta.entrar(email, contrasena);      // también crear(), salir(), usuario()
+await datos.cuenta.entrar(email, contrasena);      // también crear(email, contrasena, nombre), reenviarConfirmacion(email), salir(), usuario()
+await datos.cuenta.google();                       // va a Google; al volver, volverDeGoogle() termina de entrar (también al volver del enlace del correo)
 
 const ses = await datos.sesiones.iniciar({ rutina_id, rutina_nombre });
 await datos.series.agregar({ sesion_id: ses.id, ejercicio_id: 'press_banca_barra',
@@ -33,6 +34,10 @@ await datos.sesiones.listar({ desde, hasta });     // calendario de Inicio
 
 await datos.rutinas.listar() / guardar({ id?, nombre, orden, slots }) / borrar(id);
 await datos.ajustes.leer() / guardar({ metas: {...}, unidad: 'kg' });
+
+// Ajustes de la app, iguales para todos (tabla config_app). Solo un administrador guarda.
+datos.app.copia();                                 // lo último que se bajó, sin esperar la red
+await datos.app.leer() / esAdmin() / guardar({ coral: '#de2b2b' });
 
 datos.alCambiar((e) => { /* e.pendientes, e.sincronizando, e.ultimaSync, e.error, e.debeEntrar, e.usuario */ });
 ```

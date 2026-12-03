@@ -13,7 +13,9 @@ window.CATALOGO = {
 "front": "Hombro anterior",
 "abs": "Abdomen",
 "lumbar": "Lumbar",
-"ante": "Antebrazo"
+"ante": "Antebrazo",
+"adu": "Aductores",
+"trap": "Trapecio"
 },
 "EX": {
 "press_banca_barra": {
@@ -596,7 +598,8 @@ window.CATALOGO = {
 "s": [
 "bi",
 "post",
-"lumbar"
+"lumbar",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -655,7 +658,8 @@ window.CATALOGO = {
 "s": [
 "bi",
 "post",
-"lumbar"
+"lumbar",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -713,7 +717,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -849,7 +854,9 @@ window.CATALOGO = {
 "p": [
 "post"
 ],
-"s": [],
+"s": [
+"trap"
+],
 "comp": false,
 "fat": "baja",
 "pat": "abduccion_horizontal",
@@ -1013,7 +1020,8 @@ window.CATALOGO = {
 ],
 "s": [
 "isq",
-"lumbar"
+"lumbar",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -1043,7 +1051,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -1072,7 +1081,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -1184,7 +1194,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "media",
@@ -1212,7 +1223,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "media",

@@ -17,6 +17,9 @@ prototipo/
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
   index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
+  muneco.js            separa y colorea las zonas del mapa según la carga por músculo
+  mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
+  fuentes/             Open Sans para el nombre gráfico de Woodgym y su licencia
   sw.js                service worker (sin señal); manifest.webmanifest e iconos/ para instalar
   config.ejemplo.js    molde de config.js (URL + clave pública de Supabase); config.js no va al repo
   datos/               capa de datos: lo único que lee y guarda (ver datos/LEEME.md)
@@ -24,9 +27,11 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
     local.js           copia local en IndexedDB, una base por usuario
     remoto.js          cliente mínimo de Supabase por HTTP
     prueba.html        página para probar cuenta, series y sincronización
+disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
 supabase/
-  esquema.sql          tablas rutinas/sesiones/series/ajustes, triggers y permisos (RLS)
-  LEEME.md             cómo crear el proyecto Supabase y publicar
+  esquema.sql          tablas rutinas/sesiones/series/ajustes, admins/config_app y comentarios; triggers y permisos (RLS)
+  LEEME.md             cómo crear el proyecto Supabase, activar Google y publicar
+  juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
 data/
   ejercicios.json      catálogo curado: 57 ejercicios, músculos, fedb_id, og_id, equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
@@ -46,6 +51,7 @@ scripts/
   validar_datos.py     coherencia de data/
   armar_catalogo.py    data/ → app/catalogo.js (verificar.sh avisa si quedó viejo)
   importar_opengym.py  regenera data/fuentes/opengym/biblioteca.json
+  artefacto/           armar.py + datos-demo.js: app/ → un HTML con datos de ejemplo para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
 ```
 
@@ -71,9 +77,9 @@ Un solo `<script>`. Usa **datos de ejemplo propios**, no lee `data/`.
 | `bodyFab` | muñeco + conteo en el encabezado |
 | `HOY`, `HIST`, `viewInicioApp` | pestaña Inicio: puntaje de cumplimiento (`CUMP`: músculos 55 + días 25 + esfuerzo 20; `cumpSemana`, `musSemana`, `ptsSesion`) y calendario de días entrenados (historial de ejemplo) |
 | `viewInicio` | inicio de Rutina: la que toca, las demás y "+ Crear rutina" (`S.home`, `S.rut`, `S.edRut`, `S.lastDone`) |
-| `viewHoy`, `slotCard`, `viewSemana`, `viewGuia`, `pickerHtml` | vistas |
+| `viewHoy`, `slotCard`, `viewSemana`, `pickerHtml` | vistas |
 
-Pestañas (clave interna → nombre en pantalla): `inicio` → Inicio, `hoy` → Sesión, (`semana` ya no está en la barra; `viewSemana` queda sin uso), `rutina` → Editar, `guia` → Esfuerzo.
+Pestañas (clave interna → nombre en pantalla): `inicio` → Inicio, `hoy` → Sesión, (`semana` ya no está en la barra; `viewSemana` queda sin uso), `cuenta` → Cuenta (`rutina`/Editar es ventana; `guia`/Esfuerzo se quitó el 2026-12-01).
 
 ## `data/ejercicios.json`
 

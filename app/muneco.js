@@ -1,0 +1,153 @@
+// Las coordenadas caen dentro de los músculos separados del WebP aprobado (1426 × 1103).
+window.MUNECO = (() => {
+  const ancho = 1426, alto = 1103;
+  const vistas = {
+    frente: [137, 15, 542, 1058],
+    espalda: [747, 15, 541, 1058],
+    ambas: [137, 15, 1151, 1058],
+  };
+  const regiones = [
+    { grupos: ['pecho'], puntos: [[350, 265], [470, 265]] },
+    { grupos: ['front', 'lat'], puntos: [[268, 253], [549, 253]] },
+    { grupos: ['post'], puntos: [[890, 253], [1145, 253]] },
+    { grupos: ['bi'], puntos: [[261, 345], [555, 345]] },
+    { grupos: ['tri'], puntos: [[873, 343], [1161, 343], [223, 342], [593, 342], [834, 343], [1200, 343]] },
+    { grupos: ['ante'], puntos: [[226, 455], [591, 456], [857, 425], [1176, 426], [818, 471], [1216, 471]] },
+    { grupos: ['ante'], puntos: [[190, 468], [628, 468], [803, 468], [1232, 468]], hasta: 525 },
+    { grupos: ['abs'], puntos: [[408, 335], [437, 375], [381, 375], [385, 415], [434, 415], [407, 464], [332, 354], [485, 354]] },
+    { grupos: ['trap', 'espalda'], puntos: [[350, 190], [468, 190], [1053, 198], [982, 198], [1003, 274], [1033, 274]], desde: 160, admite: fueraDelCuello },
+    { grupos: ['espalda'], puntos: [[959, 274], [1076, 274], [1067, 352], [967, 352]] },
+    { grupos: ['lumbar'], puntos: [[948, 443], [1087, 442], [1018, 463]] },
+    { grupos: ['cuad'], puntos: [[345, 577], [475, 577], [306, 660], [513, 662], [449, 675], [370, 675], [495, 505], [324, 506]] },
+    { grupos: ['adu'], puntos: [[396, 582], [423, 582]] },
+    { grupos: ['isq'], puntos: [[974, 542], [1062, 542], [912, 570], [1123, 570], [1002, 614], [1032, 614], [919, 672], [1117, 671], [965, 664], [1070, 664], [1094, 761], [942, 761], [1058, 755], [976, 755]] },
+    { grupos: ['pant'], puntos: [[469, 869], [349, 868], [914, 844], [1120, 843], [1075, 854], [960, 854]] },
+  ];
+  // Naranja a media carga y rojo a carga máxima (rojo elegido por Italo en el artefacto, #de2b2b, 2026-12-03).
+  // El administrador puede cambiar el rojo desde Cuenta (ver colores()).
+  let naranja = [223, 109, 47], coral = [222, 43, 43];
+  const imagen = new Image();
+  const pinturas = new Map();
+  let base, zonas;
+
+  function plano() {
+    const lienzo = document.createElement('canvas');
+    lienzo.width = ancho;
+    lienzo.height = alto;
+    return lienzo;
+  }
+
+  function fueraDelCuello(x, y) {
+    if (x < vistas.espalda[0]) {
+      // De frente, las líneas a los lados del cuello se abren hacia las clavículas.
+      const apertura = Math.max(0, y - 180) * .5;
+      return x < 367 - apertura || x > 451 + apertura;
+    }
+    // En la espalda, el límite baja hacia el centro de la nuca.
+    return y >= 160 + Math.max(0, 24 - Math.abs(x - 1018) * .5);
+  }
+
+  function separarZonas(pixeles) {
+    const ocupados = new Uint8Array(ancho * alto);
+    const cola = new Int32Array(ocupados.length);
+    return regiones.map(({ grupos, puntos, desde = 0, hasta = alto, admite }) => {
+      let frente = 0, fin = 0, brillo = 0;
+      function agregar(pixel) {
+        if (ocupados[pixel] || pixeles[pixel * 4 + 3] < 128) return;
+        if (admite && !admite(pixel % ancho, Math.floor(pixel / ancho))) return;
+        ocupados[pixel] = 1;
+        cola[fin++] = pixel;
+      }
+      for (const [x, y] of puntos) {
+        if (y >= desde && y < hasta) agregar(y * ancho + x);
+      }
+      while (frente < fin) {
+        const pixel = cola[frente++];
+        const x = pixel % ancho, y = Math.floor(pixel / ancho);
+        const i = pixel * 4;
+        brillo += Math.max(pixeles[i], pixeles[i + 1], pixeles[i + 2]);
+        if (x > 0) agregar(pixel - 1);
+        if (x < ancho - 1) agregar(pixel + 1);
+        if (y > desde) agregar(pixel - ancho);
+        if (y + 1 < hasta) agregar(pixel + ancho);
+      }
+      return { grupos, pixeles: cola.slice(0, fin), brillo: brillo / Math.max(1, fin) };
+    });
+  }
+
+  function preparar() {
+    const lienzo = plano();
+    const ctx = lienzo.getContext('2d');
+    ctx.drawImage(imagen, 0, 0);
+    base = ctx.getImageData(0, 0, ancho, alto);
+    // Limpia el ruido casi invisible de la transparencia, igual que el visor aprobado.
+    for (let i = 0; i < base.data.length; i += 4) {
+      if (base.data[i + 3] <= 8) base.data.fill(0, i, i + 4);
+    }
+    ctx.putImageData(base, 0, 0);
+    pinturas.set('', lienzo);
+    zonas = separarZonas(base.data);
+    actualizar(document);
+  }
+
+  function pintar(clave) {
+    if (pinturas.has(clave)) return pinturas.get(clave);
+    const niveles = clave.split(',').map(Number);
+    const lienzo = plano();
+    const ctx = lienzo.getContext('2d');
+    const salida = ctx.createImageData(ancho, alto);
+    salida.data.set(base.data);
+    zonas.forEach(({ pixeles, brillo }, zona) => {
+      const carga = niveles[zona] / 100;
+      if (!carga) return;
+      const mezclaMadera = Math.min(1, carga * 2);
+      const mezclaCoral = Math.max(0, carga * 2 - 1);
+      const tono = naranja.map((canal, c) => canal + (coral[c] - canal) * mezclaCoral);
+      for (const pixel of pixeles) {
+        const i = pixel * 4;
+        // La veta se marca más a medida que sube el rojo, para que se vea madera roja y no un maniquí pintado (Italo 2026-12-03).
+        const veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - brillo) * (.55 + 1.4 * mezclaCoral);
+        for (let c = 0; c < 3; c++) {
+          salida.data[i + c] = base.data[i + c] * (1 - mezclaMadera) + (tono[c] + veta) * mezclaMadera;
+        }
+      }
+    });
+    ctx.putImageData(salida, 0, 0);
+    // Guarda la base y hasta once combinaciones recientes (encabezado, detalle y el muñeco de cada ejercicio).
+    if (pinturas.size >= 12) pinturas.delete([...pinturas.keys()][1]);
+    pinturas.set(clave, lienzo);
+    return lienzo;
+  }
+
+  function html(niveles, vista = 'ambas') {
+    const cargas = regiones.map(({ grupos }) => Math.round(100 * Math.max(0,
+      ...grupos.map(grupo => Math.min(1, Number(niveles[grupo]?.v) || 0)))));
+    const clave = cargas.some(Boolean) ? cargas.join(',') : '';
+    const [, , anchoVista, altoVista] = vistas[vista];
+    return `<canvas class="bodyfig" aria-hidden="true" data-muneco="${clave}" data-vista="${vista}" width="${Math.round(anchoVista * .6)}" height="${Math.round(altoVista * .6)}"></canvas>`;
+  }
+
+  function actualizar(raiz) {
+    if (!zonas) return;
+    for (const lienzo of raiz.querySelectorAll('[data-muneco]')) {
+      const vista = vistas[lienzo.dataset.vista];
+      const ctx = lienzo.getContext('2d');
+      ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+      ctx.drawImage(pintar(lienzo.dataset.muneco), ...vista, 0, 0, lienzo.width, lienzo.height);
+    }
+  }
+
+  imagen.addEventListener('load', preparar, { once: true });
+  imagen.src = window.MUNECO_IMAGEN || 'mapa-muscular-madera-dorada.webp';
+  // Cambia los colores ({ coral: [r, g, b] } o { naranja }) y vuelve a pintar los muñecos visibles.
+  function colores({ naranja: n, coral: c } = {}) {
+    if (n) naranja = n;
+    if (c) coral = c;
+    const madera = pinturas.get('');
+    pinturas.clear();
+    if (madera) pinturas.set('', madera);
+    actualizar(document);
+  }
+
+  return { html, actualizar, colores };
+})();

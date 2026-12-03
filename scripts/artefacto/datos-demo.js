@@ -1,0 +1,162 @@
+// Versión de revisión (artifact de Claude): reemplaza a app/datos/ solo en ese HTML.
+// Capa de datos de REVISIÓN: misma interfaz que app/datos/index.js, pero todo en memoria
+// (con copia en localStorage si el navegador lo deja). No habla con Supabase.
+window.crearDatosDemo = async function () {
+  const CLAVE = 'gym-demo-v3'; // v3: 12 semanas con ejemplos de buen cumplimiento (v2: series en la semana actual)
+  const nuevoId = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36));
+  const ahora = () => new Date().toISOString();
+  let T = null;
+  try { T = JSON.parse(localStorage.getItem(CLAVE)); } catch { T = null; }
+  if (!T || !T.rutinas) T = sembrar();
+  const persistir = () => { try { localStorage.setItem(CLAVE, JSON.stringify(T)); } catch {} };
+  persistir();
+  const oyentes = new Set();
+  const estado = { nube: true, sincronizando: false, ultimaSync: null, error: null, pendientes: 0, debeEntrar: false };
+  const avisar = () => { for (const f of oyentes) { try { f({ ...estado, usuario: null }); } catch (e) { console.error(e); } } };
+  const copia = (f) => JSON.parse(JSON.stringify(f));
+  const vivas = (xs) => xs.filter((f) => !f.borrado);
+  function guardar(tabla, fila) {
+    const f = { ...fila, actualizado_en: ahora() };
+    if (!f.creado_en) f.creado_en = f.actualizado_en;
+    if (f.borrado === undefined) f.borrado = false;
+    T[tabla][f.id] = f; persistir(); setTimeout(avisar, 0);
+    return copia(f);
+  }
+  function cambiar(tabla, id, c) { const a = T[tabla][id]; if (!a) throw new Error(`No existe ${tabla} ${id}`); return guardar(tabla, { ...a, ...c, id }); }
+  const borrar = (tabla, id) => cambiar(tabla, id, { borrado: true });
+  const todas = (t) => vivas(Object.values(T[t])).map(copia);
+
+  const rutinas = {
+    listar: async () => todas('rutinas').sort((a, b) => a.orden - b.orden),
+    obtener: async (id) => { const r = T.rutinas[id]; return r && !r.borrado ? copia(r) : null; },
+    guardar: async (r) => guardar('rutinas', { orden: 0, slots: [], ...r, id: r.id || nuevoId() }),
+    borrar: async (id) => borrar('rutinas', id),
+  };
+  const sesiones = {
+    iniciar: async ({ rutina_id = null, rutina_nombre = null, inicio = ahora() } = {}) => guardar('sesiones', { id: nuevoId(), rutina_id, rutina_nombre, inicio, fin: null, notas: null }),
+    terminar: async (id, { notas } = {}) => cambiar('sesiones', id, { fin: ahora(), ...(notas !== undefined ? { notas } : {}) }),
+    cambiar: async (id, c) => cambiar('sesiones', id, c),
+    borrar: async (id) => borrar('sesiones', id),
+    obtener: async (id) => { const s = T.sesiones[id]; return s && !s.borrado ? copia(s) : null; },
+    listar: async ({ desde = '', hasta = '￿' } = {}) => todas('sesiones').filter((s) => s.inicio >= desde && s.inicio <= hasta).sort((a, b) => b.inicio.localeCompare(a.inicio)),
+  };
+  const series = {
+    agregar: async (s) => guardar('series', { unidad: 'kg', peso: null, reps: null, rir: null, slot_id: null, opcion: null, posicion: null, drop_de: null, biserie_con: null, aviso_orden: null, hecha_en: ahora(), ...s, id: s.id || nuevoId() }),
+    cambiar: async (id, c) => cambiar('series', id, c),
+    borrar: async (id) => borrar('series', id),
+    deSesion: async (sid) => todas('series').filter((f) => f.sesion_id === sid).sort((a, b) => (a.posicion ?? 0) - (b.posicion ?? 0) || a.numero - b.numero),
+    async ultimaVez(ej, { sinSesion = null } = {}) {
+      const fs = todas('series').filter((f) => f.ejercicio_id === ej && f.sesion_id !== sinSesion).sort((a, b) => b.hecha_en.localeCompare(a.hecha_en));
+      if (!fs.length) return null;
+      const sid = fs[0].sesion_id;
+      return { sesion: await sesiones.obtener(sid), series: fs.filter((f) => f.sesion_id === sid).sort((a, b) => a.numero - b.numero) };
+    },
+    entre: async (d, h) => todas('series').filter((f) => f.hecha_en >= d && f.hecha_en < h),
+  };
+  const ajustes = {
+    leer: async () => { const a = T.ajustes.invitado; return a ? a.datos : {}; },
+    guardar: async (c) => { const a = T.ajustes.invitado; return guardar('ajustes', { ...(a || {}), id: 'invitado', datos: { ...(a ? a.datos : {}), ...c } }); },
+  };
+  const creados = new Set();
+  const cuenta = {
+    usuario: () => null,
+    // Crear cuenta entra directo (Confirm email sigue apagado); acá se sigue sin cuenta real.
+    crear: async (email) => { creados.add(email.toLowerCase()); try { localStorage.setItem('gym-invitado-ok', '1'); } catch {} return { confirmarCorreo: false }; },
+    reenviarConfirmacion: async () => {},
+    entrar: async (email) => { throw new Error(creados.has(email.toLowerCase()) ? 'Email not confirmed' : 'En esta versión de revisión no se entra de verdad.'); },
+    salir: async () => {},
+  };
+  window.reiniciarDemo = () => { try { localStorage.removeItem(CLAVE); Object.keys(localStorage).filter((k) => k.startsWith('gym-sesion')).forEach((k) => localStorage.removeItem(k)); } catch {} location.reload(); };
+  // En la versión de revisión, Cuenta muestra los ajustes de administrador y quedan solo en este navegador.
+  const CLAVE_APP = 'gym-config-app';
+  const app = {
+    copia() { try { return JSON.parse(localStorage.getItem(CLAVE_APP)) || {}; } catch { return {}; } },
+    leer: async () => app.copia(),
+    esAdmin: async () => true,
+    async guardar(c) { const d = { ...app.copia(), ...c }; try { localStorage.setItem(CLAVE_APP, JSON.stringify(d)); } catch {} return d; },
+  };
+  // Comentarios de la burbuja: en la versión de revisión quedan solo en este navegador.
+  const CLAVE_COM = 'gym-demo-comentarios';
+  const leerCom = () => { try { return JSON.parse(localStorage.getItem(CLAVE_COM)) || []; } catch { return []; } };
+  const guardarCom = (c) => { try { localStorage.setItem(CLAVE_COM, JSON.stringify(c)); } catch {} };
+  const comentarios = {
+    pendientes: () => 0,
+    async enviar(c) { guardarCom([{ ...c, id: nuevoId(), email: 'tú (versión de revisión)', hecho_en: ahora(), creado_en: ahora(), resuelto: false }, ...leerCom()]); return { enviado: true }; },
+    subir: async () => true,
+    listar: async () => leerCom(),
+    async marcar(id, resuelto) { guardarCom(leerCom().map((c) => (c.id === id ? { ...c, resuelto } : c))); },
+  };
+  return { cuenta, rutinas, sesiones, series, ajustes, app, comentarios, sincronizar: async () => false, estado: () => ({ ...estado, usuario: null }), alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); } };
+
+  // ---- Datos de ejemplo: 3 rutinas y unas 12 semanas de sesiones ----
+  function sembrar() {
+    const t = { rutinas: {}, sesiones: {}, series: {}, ajustes: {} };
+    const sl = (name, sets, reps, prio, type, alts) => ({ id: nuevoId(), name, sets, reps, prio, type, alts });
+    const R = [
+      ['Pecho · Hombro · Tríceps', [
+        sl('Press plano', 3, [6, 10], 'alta', 'comp', ['press_banca_barra', 'press_banca_mancuernas', 'press_banca_maquina']),
+        sl('Press inclinado', 3, [8, 10], 'media', 'comp', ['press_inclinado_mancuernas', 'press_inclinado_smith', 'flexiones_con_peso']),
+        sl('Aperturas', 2, [12, 15], 'baja', 'iso', ['cruce_polea', 'pec_deck', 'aperturas_mancuernas']),
+        sl('Hombro lateral', 3, [12, 15], 'baja', 'iso', ['lateral_mancuernas', 'lateral_polea', 'lateral_maquina']),
+        sl('Press de hombro', 2, [8, 12], 'media', 'comp', ['press_hombro_mancuernas', 'press_hombro_maquina', 'press_arnold']),
+        sl('Tríceps', 3, [10, 12], 'baja', 'iso', ['triceps_polea', 'press_frances', 'fondos_asistidos']),
+      ]],
+      ['Espalda · Bíceps', [
+        sl('Tirón vertical', 3, [6, 10], 'alta', 'comp', ['dominadas', 'jalon_pecho', 'jalon_neutro']),
+        sl('Remo pesado', 3, [6, 8], 'alta', 'comp', ['remo_barra', 'remo_mancuerna', 'remo_t']),
+        sl('Remo sentado', 2, [10, 12], 'media', 'comp', ['remo_polea_baja', 'remo_pecho_apoyado', 'remo_maquina']),
+        sl('Hombro posterior', 3, [12, 15], 'baja', 'iso', ['face_pull', 'pec_deck_inverso', 'vuelos_posteriores']),
+        sl('Bíceps', 3, [10, 12], 'baja', 'iso', ['curl_barra_z', 'curl_polea', 'curl_martillo']),
+      ]],
+      ['Pierna', [
+        sl('Sentadilla', 3, [6, 8], 'alta', 'comp', ['sentadilla', 'prensa', 'hack_smith']),
+        sl('Bisagra de cadera', 3, [8, 10], 'alta', 'comp', ['peso_muerto_rumano', 'hip_thrust', 'rumano_mancuernas']),
+        sl('Unilateral', 2, [8, 12], 'media', 'comp', ['bulgara', 'zancadas', 'step_ups']),
+        sl('Cuádriceps', 2, [12, 15], 'baja', 'iso', ['extension_cuadriceps', 'sissy', 'prensa_pies_bajos']),
+        sl('Femoral', 2, [10, 12], 'baja', 'iso', ['curl_femoral_sentado', 'curl_femoral_tumbado', 'rumano_mancuernas']),
+        sl('Pantorrillas', 3, [10, 15], 'baja', 'iso', ['gemelos_de_pie', 'gemelos_sentado', 'gemelos_prensa']),
+      ]],
+    ];
+    const KG = { press_banca_barra: 65, press_inclinado_mancuernas: 22, cruce_polea: 12.5, lateral_mancuernas: 8, press_hombro_mancuernas: 20, triceps_polea: 25,
+      dominadas: 0, remo_barra: 55, remo_polea_baja: 50, face_pull: 20, curl_barra_z: 25, sentadilla: 80, peso_muerto_rumano: 70, bulgara: 14,
+      extension_cuadriceps: 45, curl_femoral_sentado: 40, gemelos_de_pie: 60 };
+    const ids = R.map(([nombre, slots], k) => { const id = nuevoId(); const n = ahora(); t.rutinas[id] = { id, nombre, orden: k, slots, creado_en: n, actualizado_en: n, borrado: false }; return id; });
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    // días hacia atrás en que se entrenó (más o menos 3 por semana, con una semana floja)
+    // y en la semana actual: el lunes (o hoy, si es lunes) completa y hoy a la mañana una a medias,
+    // para que el muñeco "Semana" salga pintado con distintos niveles
+    const lun = (hoy.getDay() + 6) % 7; // días desde el lunes
+    const viejas = [27, 25, 23, 20, 18, 13, 11, 9, 6, 4, 2].filter(d => d > lun).map((d, i) => [d, i % 3, 99, 19]);
+    const actuales = lun >= 1 ? [[lun, 0, 99, 19], [0, 1, 3, 8]] : [[0, 0, 99, 8]];
+    // semanas más antiguas con buen cumplimiento, para ver cómo se ve (Italo 2026-12-03):
+    // cada rutina dos veces (lun a sáb), algunas con menos días para que haya de todo
+    const dias = { 2: 6, 5: 6, 6: 6, 7: 4, 8: 6, 9: 5, 10: 6, 11: 3 };
+    const enBuena = d => Object.keys(dias).some(w => d <= lun + 7 * w && d > lun + 7 * w - 7);
+    const buenas = Object.entries(dias).sort((a, b) => b[0] - a[0]).flatMap(([w, n]) =>
+      [0, 1, 2, 3, 4, 5].slice(0, n).map(j => [lun + 7 * w - j, j % 3, 99, 19]));
+    const vez = {};
+    [...buenas, ...viejas.filter(([d]) => !enBuena(d)), ...actuales].forEach(([dAtras, k, hasta, hora]) => {
+      const [nombre, slots] = R[k];
+      const ini = new Date(hoy); ini.setDate(ini.getDate() - dAtras); ini.setHours(hora, 10, 0, 0);
+      const sid = nuevoId(), iso = ini.toISOString();
+      let reloj = ini.getTime() + 4 * 60e3, n = 0;
+      slots.forEach((d, si) => {
+        const ex = d.alts[0], v = vez[ex] = (vez[ex] || 0) + 1;
+        const base = KG[ex] ?? 10, paso = base >= 40 ? 2.5 : base > 0 ? 1 : 0;
+        const peso = base + paso * Math.floor((v - 1) / 2);
+        const corta = (dAtras === 13 && si >= 3) || si >= hasta; // sesiones recortadas por tiempo
+        if (corta) return;
+        for (let s = 1; s <= d.sets; s++) {
+          reloj += (d.type === 'comp' ? 150 : 80) * 1e3;
+          const reps = Math.max(d.reps[0], d.reps[1] - (s - 1) - (v % 2));
+          const rir = s === d.sets ? 1 : 2;
+          const id = nuevoId(), h = new Date(reloj).toISOString();
+          t.series[id] = { id, sesion_id: sid, ejercicio_id: ex, numero: s, peso, unidad: 'kg', reps, rir, slot_id: d.id, opcion: 'A', posicion: si + 1, drop_de: null, biserie_con: null, aviso_orden: null, hecha_en: h, creado_en: h, actualizado_en: h, borrado: false };
+          n++;
+        }
+      });
+      t.sesiones[sid] = { id: sid, rutina_id: ids[k], rutina_nombre: nombre, inicio: iso, fin: new Date(reloj + 120e3).toISOString(), notas: null, creado_en: iso, actualizado_en: iso, borrado: false };
+    });
+    return t;
+  }
+};

@@ -20,6 +20,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada; arreglado en `app/sw.js` el 2026-11-29, pero la instalación vieja no recibe el arreglo porque su `sw.js` ya no existe). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
@@ -28,13 +29,303 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Día 4 de rescate** (2026-11-26): se fue con la pestaña Semana; ver si Italo lo quiere en Inicio.
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
 - [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
-- [ ] **Puntaje de cumplimiento** (2026-11-26): Italo confirma pesos (ahora músculos 55, días 25, esfuerzo 20) y meta de 3 días.
-- [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina y se pueda reordenar.
+- [x] **Puntaje de cumplimiento** (2026-11-26): Italo decidió el 2026-12-03 que sea solo el porcentaje de series semanales (sin días ni esfuerzo).
+- [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
 - [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+## 2026-12-03 · Claude (hilo "Revisar cambios de Franco") · se trae el arreglo de Franco
+
+- Italo aprobó el PR #6 de Franco (la app usa la copia guardada si el servidor responde con error, en `app/sw.js`). Se actualizó con `main`: el único choque era esta bitácora y se dejaron las dos partes (la entrada de Franco va en su fecha, 2026-11-29).
+
+
+## 2026-12-03 · Claude (hilo "Completar la creación de cuenta") · nombre, repetir contraseña y confirmar correo
+
+- Italo pidió que crear cuenta con correo sea más completo. El formulario pide correo, nombre, contraseña y repetir contraseña (la app revisa que coincidan y que tengan 6+ caracteres antes de mandar).
+- `remoto.js`: el signup manda `data: { nombre }` y `redirect_to` (la dirección de la app); si el correo ya existe (Supabase devuelve un usuario sin identidades) avisa "ya tiene cuenta". Nuevo `reenviarConfirmacion` (`/auth/v1/resend`) y `paseDeEnlace`: al volver del enlace del correo (`#access_token=…`) la app entra sola. El usuario trae `nombre` (o el de Google).
+- Pantalla: tras crear, "Revisa tu correo" con Reenviar y "Ya la confirmé: entrar". Si entras sin confirmar, avisa y ofrece reenviar. Enlace vencido tiene su mensaje. Cuenta muestra el nombre arriba y el correo debajo.
+- Artefacto: `GYM_CONFIG = { revision: true }` y `nube: true` en la demo para que se vea el formulario; crear simula "Revisa tu correo".
+- Italo dejó la confirmación de correo **pendiente**: "Confirm email" sigue apagado y la cuenta entra al tiro. El código de confirmación queda listo para cuando se prenda (pasos en `supabase/LEEME.md` › Confirmar el correo). Artefacto: crear cuenta entra directo (sin cuenta real).
+
+
+## 2026-12-03 · Claude (hilo "Agregar burbuja de comentarios en la app") · burbuja de comentarios
+
+- Italo quiere que amigos (y él mientras entrena) dejen comentarios para mejorar la app. En Cuenta hay una tarjeta **Comentarios** con "Dejar comentario", que prende una burbuja flotante (vive fuera de `#root`, en `#fb`, así `render()` no la borra). Se arrastra con el dedo y recuerda dónde quedó (`gym-burbuja` en localStorage). Al tocarla: "Escribir comentario", "Marcar un punto" (capa encima, tocas un lugar y aparece un alfiler con la caja de texto) y "Quitar burbuja".
+- Cada comentario guarda texto, pantalla en palabras (pestaña · rutina · ventana), `vista` (pestaña, rutina, ventana, desplazamiento, tamaño de pantalla y el punto en coordenadas de página), `x`/`y` (fracción de la pantalla), el elemento bajo el punto y la versión.
+- Supabase: tabla `comentarios` en `supabase/esquema.sql`. Un trigger pone el dueño, el correo y la fecha (no se falsean desde la app). RLS: cada uno inserta y ve los suyos; los admins (`es_admin()`) ven todos y solo cambian `resuelto`.
+- Capa de datos: `DB.comentarios` (enviar, subir, listar, marcar, pendientes). Se anotan primero en el celular (`gym-comentarios-cola`) y se envían con señal y cuenta; también al sincronizar.
+- Administrador: Cuenta → "Ver comentarios" abre la lista (Pendientes / Resueltos / Todos), con "Resuelto ✓"/"Reabrir" y "Ver punto", que lleva a la pantalla y muestra el alfiler (aproximado si el celular es de otro tamaño).
+- Artefacto: `datos-demo.js` guarda los comentarios solo en el navegador.
+- Después de la revisión automática: la cola de comentarios recuerda el dueño (solo sale con su cuenta), si no se puede guardar en el celular la app avisa y deja el texto, y "Ver punto" reabre Cumplimiento o Músculos si el punto estaba ahí.
+- Italo corrió el esquema en Supabase y pidió verlo en la app: se fusiona. Para que amigos entren con Google, la app de Google Cloud tiene que estar publicada (o agregarlos como usuarios de prueba).
+
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · Sesiones anteriores pasa a Cuenta
+
+- Italo: quitar "Sesiones anteriores" de Inicio. Como era el único lugar para revisar, corregir o borrar una sesión pasada (los cuadraditos del calendario ya no están), se movió a Cuenta, como tarjeta entre la cuenta y los ajustes de administrador. Inicio queda: Cumplimiento (con las barras semanales) y Músculos de la semana.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · sin "¿Cómo se calcula?" en Inicio
+
+- Italo: el desplegable "¿Cómo se calcula?" sale de Inicio; la explicación queda dentro del detalle de Cumplimiento (botón "i" de la ventana, "Cómo leerlo").
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · eje Y en las barras semanales
+
+- Italo pidió un eje Y y sacar el "pts". Las barras de Cumplimiento tienen a la izquierda 100%, 50% y 0, con líneas guía suaves detrás. Se quitaron "pts", su botón "i" y la ventana "Qué es pts" (lo explica "¿Cómo se calcula?").
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · los ejemplos se ven en el artefacto
+
+- Italo no veía los porcentajes altos: el artefacto guarda los datos de ejemplo en el navegador (`gym-demo-v2`) y no los volvía a sembrar. La clave pasa a `gym-demo-v3`, así se cargan los nuevos (se pierde lo anotado a mano en el artefacto). Además hay una semana alta a mitad de noviembre, entre las flojas.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · ejemplos de buen cumplimiento en el artefacto
+
+- Italo quería ver cómo se ve un buen cumplimiento. Los datos de ejemplo del artefacto (`scripts/artefacto/datos-demo.js`) ahora llenan 12 semanas: de la 5 a la 11 hacia atrás hay semanas con cada rutina dos veces (100%), otras con 4-5 días (79-88%) y una floja. No toca la app real.
+- Corrige: en la ventana de Cumplimiento el carrusel de semanas se aplastaba desde que la ventana tiene alto máximo (los hijos del flex se encogían); ahora no se encogen (`.cump-sheet > * { flex-shrink: 0 }`). Las barras de cada semana dicen "N% de series" para lectores de pantalla.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · línea punteada entre meses
+
+- Italo pidió separar más claro los meses en las barras semanales. Una línea vertical punteada (`.cal-mes.corte`) marca la semana donde empieza cada mes, desde la etiqueta del mes hasta la base de las barras.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · barras semanales dentro de Cumplimiento
+
+- Italo: sacar el título "Tus entrenamientos" y que el gráfico quede en la sección de Cumplimiento. Las barras de las 12 semanas y "¿Cómo se calcula?" van ahora bajo el resumen de Cumplimiento, en la misma sección. Inicio: Cumplimiento (con el gráfico), Músculos de la semana, Sesiones anteriores.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · corrige: vuelve el muñeco, salen los cuadraditos
+
+- Entendí mal el comentario anterior. Italo: el muñeco se queda; lo que sale son los cuadraditos por rutina del calendario. "Tus entrenamientos" queda solo con la barra de puntaje de cada semana (más alta, 48 px), justo bajo Cumplimiento, y después vuelve Músculos de la semana. Se quitan la leyenda "sesión incompleta → completa" y el detalle al tocar un día (las sesiones siguen en Sesiones anteriores). Inicio: Cumplimiento, Tus entrenamientos, Músculos de la semana, Sesiones anteriores.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · calendario bajo Cumplimiento, sin muñeco en Inicio
+
+- Italo: "Tus entrenamientos" (el calendario) va arriba, justo bajo Cumplimiento, y lo que estaba encima (Músculos de la semana, el muñeco grande) sale por ahora. Inicio queda: Cumplimiento, Tus entrenamientos, Sesiones anteriores. `musculosInicio()` sigue en el código para volver a ponerlo; el detalle por músculo está en la ventana de Cumplimiento.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · Por músculo por zonas y ventana que no mueve el fondo
+
+- Italo: al deslizar en la ventana de Cumplimiento se movía lo de atrás. Ahora la ventana tiene alto máximo y se desplaza por dentro (`overscroll-behavior: contain`), y con cualquier ventana abierta la página de atrás queda quieta (`html:has(.sheet-bg) { overflow: hidden }`).
+- Italo pidió más detalle con orden jerárquico. "Por músculo" se agrupa por zona (`GRUPOS_MUS`): Pierna (cuádriceps, isquios y glúteos, aductores, pantorrillas), Espalda (espalda, trapecio, lumbar), Pecho, Hombros (anterior, lateral, posterior), Brazos (bíceps, tríceps, antebrazo) y Abdomen. La fila de la zona suma sus músculos con meta contra la suma de sus metas; los músculos sin meta muestran sus series con "sin meta" y barra gris. Cada barra se mide contra su propia meta. El puntaje no cambia (sigue usando los músculos con meta).
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · puntaje solo de series semanales
+
+- Italo pidió simplificar el puntaje al porcentaje de cumplimiento de series semanales. `cumpSemana().pts` ahora es solo la parte Músculos ×100: promedio, por músculo, de series duras sobre su mínimo semanal (con tope). Se quitan Días (25) y Esfuerzo (20) del puntaje y sus barras en el detalle; en su lugar va una frase con cuántos músculos llegaron a la meta. El círculo dice "N% · series"; el resumen de Inicio ya no muestra los días. Textos de "i", "Qué es pts" y "¿Cómo se calcula?" al día. Las columnas pts del calendario y el carrusel usan el mismo número.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · aro del puntaje de madera
+
+- Italo pidió que el borde del círculo, donde avanza el puntaje, también sea de madera. El fondo del aro es madera (`--tronco-aro`), el avance se tiñe con el color del puntaje mezclado con madera (`color-mix`) y encima van anillos que dan la vuelta. Probé además fibras radiales, pero se veían como una regla y las saqué.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · más veta en el rojo del muñeco
+
+- Italo pidió que al subir el rojo se marquen más las vetas, para que se vea madera roja. En `app/muneco.js` la fuerza de la veta pasa de 0,55 fija a 0,55 + 1,4 × (parte roja): igual en media carga, casi el cuádruple a carga máxima. Probé 0,6, 1,0 y 1,4; 1,4 es el que se nota sin ensuciar.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · puntaje como corte de tronco
+
+- Italo pidió que el círculo del puntaje de Cumplimiento sea de madera. El centro de `.cump-n` ahora es un corte de tronco (anillos concéntricos sobre madera clara; versión oscura para `data-theme="dark"`), con variables `--tronco-*` en `:root`. El aro de color del puntaje no cambia.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · ajustes de administrador en Cuenta
+
+- Italo eligió dejar los ajustes de administrador en Cuenta, solo para él. Nueva tarjeta "Ajustes de administrador" en Cuenta con el color a carga máxima: muñeco de muestra, tres barras (tono, intensidad, luz) que cambian el color en vivo, "Guardar para todos" y "Original" (#de2b2b). Si sale de Cuenta sin guardar, vuelve el color guardado.
+- Supabase: tablas `admins` (quién es administrador; cada uno solo ve su propia fila) y `config_app` (una fila `app` con los ajustes; la leen todos, también sin cuenta, y solo la cambia un administrador). Van al final de `supabase/esquema.sql`.
+- `app/datos/`: `datos.app.leer()`, `copia()`, `esAdmin()` y `guardar()`. La copia queda en el celular (`gym-config-app`) para pintar el muñeco al abrir sin esperar la red. `app/muneco.js` ahora tiene `MUNECO.colores({ coral })`.
+- El artefacto muestra la tarjeta como si fueras administrador (guarda solo en ese navegador) y ya no lleva el panel flotante de prueba.
+- Pendiente: Italo corre de nuevo `supabase/esquema.sql` y se agrega a `admins` (pasos en `supabase/LEEME.md`). Mientras no lo haga, la app usa #de2b2b y la tarjeta no aparece.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · color a carga máxima del muñeco
+- Italo pidió ajustar el color del muñeco. Se le dio en el artefacto un panel temporal para elegir el color a carga máxima en vivo (solo en el artefacto, no en el repo) y eligió #de2b2b. Quedó fijo en `app/muneco.js` (coral) y en `--fig-coral` (la barra 0-100 % de la leyenda). El color a media carga sigue igual.
+- Italo pidió además tener ajustes como administrador; se le preguntó si van en Cuenta (solo para su cuenta, marcada en Supabase) o solo en el artefacto. Pendiente su respuesta.
+- Commit: el de este PR.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · carrusel de semanas dentro del margen, Cumplimiento resumido
+- Italo pidió (comentario en el artifact) que el carrusel de semanas de Cumplimiento no llegue tan al borde. Desde que Inicio va sin tarjetas (PR #30) el margen negativo de `.wks` lo pegaba al borde de la pantalla; ahora queda dentro del margen de la página y el difuminado de los lados es más corto (18 px).
+- Italo pidió que Cumplimiento muestre menos en Inicio: ahora va solo el anillo con el puntaje, "Esta semana · días · músculos en meta" y "Ver detalle ›" (`.cump-mini`). Al tocarlo se abre una ventana con todo lo que había antes (`S.cumpVer`); se cierra con Listo o con el gesto atrás. Nueva línea en DECISIONES.
+- Italo pidió que al tocar el resumen no se destaque en celeste: se quitó el destello del celular al tocar (`-webkit-tap-highlight-color: transparent`) en todos los botones, y el resumen no se selecciona ni muestra el contorno de foco al tocarlo.
+- Italo pidió que no diga "Ver detalle": se cambió por una flecha chica (›) a la derecha del resumen, en gris, que avisa que se puede tocar.
+- Italo pidió que la ventana no cambie de tamaño al tocar General / Por músculo y propuso juntar todo: se quitó el selector y la ventana muestra el puntaje con sus partes y debajo "Por músculo" con sus barras. En un celular de 360×800 entra completa.
+- Commit: el de este PR.
+
+## 2026-12-03 · Codex · se recupera el puntaje en Inicio
+
+- Italo aclaró que quiere mantener el puntaje y ajustar sus componentes más adelante. Se recupera Cumplimiento con sus controles de rango, desglose por músculo y ayuda, en una sección continua.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
+## 2026-12-03 · Codex · Inicio sin tarjetas
+
+- Por solicitud de Italo, Inicio muestra el mapa muscular, el calendario y el historial en secciones continuas con separadores finos, sobre Roble claro.
+- Se retira por ahora el bloque Cumplimiento. El calendario conserva los puntos semanales y el historial conserva su detalle.
+- Pendiente al abrir el PR: comprobar la publicación. Commit: el de este PR.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · agregar ejercicio en la sesión con slot vacío, atrás vuelve a la lista
+- Italo pidió que al agregar un ejercicio dentro de la sesión ("+ Agregar ejercicio a hoy" o "+ Agregar ejercicio" entre slots) pase lo mismo que al editar: aparece primero un slot vacío A/B/C en su lugar, la A dice "Agregar ejercicio" y abre el buscador (con la opción de biserie como antes). B y C quedan como cuadros con + en la tarjeta. Se quita con ✕ (`S.hoyVacio`, `slotVacioCard(true)`).
+- Italo avisó que al volver atrás desde dentro de una rutina lo mandaba a Inicio y no a la lista de Sesión. Pasaba al llegar a la rutina abierta desde otra pestaña o al abrir la app con una sesión en curso (`atrasLista` quedaba falso). Ahora en esos casos la app muestra la lista un instante, deja esa entrada en el historial y recién entra a la rutina (`S.irRutina`), así atrás vuelve a la lista y la vista previa del gesto es la correcta. Probado con Playwright: pestaña Inicio → Sesión → atrás = lista; reabrir con sesión en curso → atrás = lista.
+- Commit: el de este PR.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · cuadros con + para agregar opciones en la sesión
+- Italo pidió (comentario en el artifact) que en la tarjeta del slot, dentro de la sesión, aparezcan los cuadros vacíos con un + aunque no se haya elegido B o C al crear la rutina. Ahora los huecos hasta C se ven como cuadros punteados con su letra y un +; al tocarlos se abre el buscador y el ejercicio elegido queda como esa opción (`altAddHoy`, `.opt-add`).
+- Commit: el de este PR.
+
+## 2026-12-02 · Claude (hilo "Actualizar artefacto con la app actual") · sin fila de días al editar una rutina, sin días numerados, slot nuevo vacío
+- Italo pidió (comentario en el artifact) sacar la fila "Día 1 · Día 2 · … · + Nueva" de arriba de Editar rutina. Se quitó junto con su CSS (`.days`, `.day`); para editar otra rutina o crear una nueva se usa la lista de Sesión (lápiz y "+ Crear rutina").
+- Italo pidió (comentario en el artifact) no estructurar por días: "Día 1, Día 2" complica a quien le cuesta ser constante; la persona decide qué entrena cada día. Se quitó "Día N" de la lista de rutinas, del nombre al editar, del encabezado de la rutina y del detalle de una sesión; "Tus entrenamientos" muestra cada fila con el nombre de la rutina (hasta 6 rutinas, antes se cortaba en la meta de días). Se quitó "Te toca" y la tarjeta resaltada de la rutina siguiente (pendiente de confirmación de Italo en el hilo). Nueva línea en DECISIONES.
+- Italo pidió cambiar el flujo de agregar: al crear una rutina (o tocar "+ Agregar slot") ya no se abre primero el buscador, sino un slot vacío con A, B y C; la A dice "Agregar ejercicio" y al elegirla se sugieren B y C como antes (`slotVacioCard`, `S.slotVacio`). El slot vacío se puede quitar con ✕ si ya hay otros. Nueva línea en DECISIONES.
+- Italo confirmó (2026-12-02) sacar también "Te toca": queda como está.
+- Commit: el de este PR.
+
+## 2026-12-02 · Claude (hilo "Agregar inicio de sesión con Google") · subida trabada y recargar
+- Italo entró con Google sin problemas (una sola cuenta). Pero Cuenta mostraba "20 cambios esperando señal (All object keys must match)": Supabase rechaza un envío si las filas no traen todos los mismos campos, y filas de versiones distintas de la app los traen distintos. `remoto.subir` ahora manda las filas agrupadas por campos. Reproducido y comprobado con un Supabase simulado.
+- Cuenta ya no dice "esperando señal" cuando el problema es un error: dice "No se pudieron subir N cambios".
+- Italo pidió que al recargar (deslizar hacia abajo) la app no vuelva a Inicio. Ahora guarda la pantalla en `sessionStorage` (`guardarVista`/`restaurarVista`) y al recargar vuelve a la misma; al abrir la app de cero sigue partiendo en Inicio.
+- Commit: el de este PR.
+
+## 2026-12-02 · Claude (hilo "Agregar inicio de sesión con Google") · entrar con Google
+- Italo pidió poder entrar con Google. La pantalla de entrada tiene ahora **Entrar con Google** arriba y el correo con contraseña abajo. Usa Supabase Auth con PKCE (`remoto.urlGoogle`, `remoto.canjearCodigo`, `cuenta.google`, `cuenta.volverDeGoogle`); al volver de Google la app canjea el código y limpia la dirección. RLS no cambia: ya era una fila por dueño.
+- Probado con un Supabase simulado en Playwright: el desafío PKCE calza, entra a la cuenta y, si Supabase devuelve error, se muestra en la pantalla de entrada.
+- También se corrigió que "Sin conexión" nunca aparecía al entrar con contraseña (se leía `err.status` en vez de `err.estado`).
+- Pendiente de Italo: crear el cliente OAuth en Google Cloud y activar Google en Supabase (pasos en `supabase/LEEME.md`, sección "Entrar con Google"), y revisar en Authentication → Users que quede un solo usuario con su correo. Si quedan dos, `supabase/juntar-cuentas.sql`.
+- Commit: el de este PR.
+
+## 2026-12-02 · Claude (hilo "Actualizar artefacto con la app actual") · muñeco más grande en la lista de rutinas
+- Italo pidió que el muñeco de cada rutina se vea más grande. Pasó de 54 a 84 px de alto y la tarjeta crece con él; el nombre de la rutina ahora puede ocupar dos líneas en vez de cortarse.
+- Italo pidió volver a poner un encabezado en la lista de rutinas, pero más sutil: ahora va la fecha chica y "¿Qué entrenas hoy?" en el flujo de la página, sin franja fija ni fondo (`.rut-head`).
+- Italo pidió volver a poner el botón de play redondo en cada rutina para entrar directo. Reemplaza a la flecha; tocar la tarjeta sigue desplegando el resumen con "Iniciar".
+- Italo pidió sacar la fecha de la lista de rutinas y de Inicio, y cambiar "¿Qué entrenas hoy?" por "Tus rutinas" con el logo al lado (por ahora).
+- Italo pidió que el play de la rutina en curso se pinte verde (como la etiqueta "En curso") con una animación que gire por el borde, una vuelta por segundo (`.rut-play.curso`). Después dijo que parecía "cargando": se cambió por el play verde (colores de "En curso") con dos anillos que laten hacia afuera, lento (2,4 s), tipo "en vivo". A Italo le gustó; pidió los anillos más chicos (crecen hasta 1,3 veces, borde de 1,5 px).
+- Italo pidió que no haya recuadros más grandes que otros en la lista de rutinas. Ahora todos miden lo mismo (manda el alto del muñeco): el nombre ocupa máx. 2 líneas, los datos van en 3 líneas fijas (día y ejercicios / minutos con la etiqueta "Te toca" o "En curso" / última vez) y "Editar" pasó a ser un botón redondo con un lápiz, del mismo tamaño que el play, para dejar más ancho al texto.
+- Italo pidió que el recuadro "Músculos de la semana" de Inicio vaya segundo: ahora el orden es Cumplimiento, Músculos de la semana, Tus entrenamientos y Sesiones anteriores.
+- Commit: el de este PR.
+
+## 2026-12-02 · Codex · vuelve Roble claro
+
+- A petición de Italo, se vuelve a publicar Roble claro con la veta fija y el encabezado de ancho completo del PR #19. Se conserva la separación entre el cuello y el trapecio del PR #22.
+- Pendiente al abrir el PR: comprobar el despliegue. Commit: el de este PR.
+
+## 2026-12-01 · Codex · se separa el cuello del trapecio
+
+- El mapa muscular conserva el tono de madera del cuello, de frente y de espalda, cuando se pinta el trapecio o la espalda. Se conservan las zonas y la escala de los demás músculos.
+- Verificado al 50 % y al 100 % con el mapa de la app. Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-01 · Codex · se restablece el tema claro anterior
+
+- Italo pidió revertir el tema Roble claro y revisar los próximos cambios visuales de a uno. Se recuperó la paleta clara anterior y se mantuvieron el logo, el mapa muscular y los cambios de navegación y de disposición del PR #19.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin encabezado en la lista de rutinas, muñeco por ejercicio
+- Italo pidió (comentario en el artifact) sacar el encabezado de la página principal de Sesión y que el muñeco se vea en cada ejercicio según su enfoque, dentro de la rutina. Ahora la lista de rutinas no tiene encabezado; dentro de la rutina el encabezado sigue igual, y cada tarjeta de ejercicio muestra un muñeco chico (frente y espalda) con los músculos principales pintados enteros y los secundarios a la mitad (`exFoco`). Tocarlo abre la ficha del ejercicio.
+- Italo aclaró que en la lista de rutinas el muñeco debe mostrar lo que entrena cada rutina. Ahora cada rutina de la lista lleva un muñeco chico en vez del número grande (`rutFoco`: cada músculo según las series que le da la rutina, el más trabajado entero); "Día N" pasó a la línea de abajo.
+- Italo pidió achicar el selector "General / Por músculo" de Cumplimiento: ahora es más angosto y bajo (`.seg-sm`).
+- Italo pidió achicar la barra de pestañas de abajo: menos alto (íconos de 19 px, letra 11,5 px, menos relleno), de ~64 a ~50 px.
+- Italo pidió quitar el botón "Siguiente ejercicio" que aparece al terminar las series de un ejercicio. Se quitó; el siguiente ejercicio se abre tocándolo. El botón "Volver a …" (cuando haces otro ejercicio mientras esperas una máquina) se mantiene.
+- Italo pidió sacar el muñeco chico de la tarjeta del ejercicio y ponerlo más grande dentro de la ficha (los 3 puntitos de la foto). Ahora `exFoco` va solo en `exInfoSheet`, a 190 px de alto.
+- Italo pidió sacar el "Día N de M" de la barra de arriba dentro de la rutina (entre "‹ Rutinas" y "Editar").
+- Italo pidió quitar el botón "‹ Rutinas" dentro de la rutina: se vuelve a la lista con el gesto atrás o tocando la pestaña Sesión. Queda solo "Editar" a la derecha.
+- También se quitó "Editar" de esa barra (y la barra entera): mientras avanzas en la rutina se edita con las opciones de cada ejercicio; la rutina completa se edita desde la lista de rutinas.
+- `app/muneco.js` guarda hasta 12 pinturas en memoria (antes 4), para no repintar al cambiar de ejercicio.
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · encabezado cortado con Roble claro
+- Italo comentó en el artifact que la pantalla de Sesión "se corta y se ve feo". Con el fondo de veta de Roble claro se notaba que `body` tenía el margen de 8 px del navegador (el encabezado quedaba como una caja recortada con veta a los lados y arriba) y que en pantallas anchas el encabezado solo cubría la columna de 480 px. Ahora `body` va sin margen y el encabezado se extiende a todo el ancho.
+- Italo aclaró que lo cortado era el dibujo del fondo. La veta estaba en `body` con `background-size: 100% 100%` sin repetir: se ajustaba al alto del contenido, así que en páginas cortas (Sesión) terminaba en un borde recto antes del final de la pantalla (según el navegador) y en las largas se estiraba. Ahora va en `body::before` fijo, del tamaño de la pantalla, detrás de todo.
+- Commit: el de este PR.
+
+## 2026-12-01 · Codex · tema Roble claro
+
+- El fondo crema con vetas, el vidrio esmerilado de Músculos de la semana y los controles en azul marino están en `app/index.html`. El catálogo de diseños registra el tema aprobado.
+- `bash scripts/verificar.sh` dio `TODO OK`. En Chromium con vista móvil se comprobó el contraste, la escala ámbar, naranja y coral, el detalle Hoy/Semana, el registro de una serie en modo invitado y su recuperación sin conexión.
+- Pendiente al abrir el PR: fusionar en `main` y verificar la versión de GitHub Pages. Commits del diseño: `c4b4ac7` y `4bc0a61`.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · parpadeo al volver atrás desde otra pestaña
+- Italo reportó: con una rutina iniciada, ir a Inicio, volver a Sesión y deslizar atrás mostraba Inicio un segundo y después saltaba a la lista de rutinas. Pasaba porque al volver a Sesión se agregaban dos pasos al historial de una vez, y el del medio (la lista) nunca se vio, así que el celular guardaba la foto de Inicio. Ahora, si llegas a la rutina abierta desde otra pestaña, atrás vuelve directo a Inicio (lo que muestra la vista previa); si entraste desde la lista de rutinas, atrás vuelve a la lista como antes (`S.atrasLista`).
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · se quita la pestaña Esfuerzo
+- Italo pidió quitar la hoja de Esfuerzo. Se borró la pestaña y su guía (`viewGuia`); quedan Inicio, Sesión y Cuenta. El RIR se sigue pidiendo en cada serie.
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · resumen al tocar una rutina
+- Italo pidió (comentario en el artifact) que tocar una rutina en Sesión no la abra de inmediato, sino que despliegue un resumen de los ejercicios con un botón para iniciar. Ahora tocar la rutina (o la flecha) muestra la lista (ejercicio A de cada slot, series × reps) y un botón "▶ Iniciar" ("Seguir sesión" si ya está en curso). Se quitó el botón redondo de play de la fila (`S.rutVer`, acción `rutVer`).
+- Commit: el de este PR.
+
+## 2026-12-01 · Codex · mapa muscular de madera dorada
+- Se incorporó la figura que aprobó Italo, con vetas y separaciones transparentes, a Inicio, Sesión y el detalle muscular. La carga por series pasa de madera ámbar a naranja al 50 % y a coral al 100 %.
+- El WebP se guarda para usar sin señal y se incluye en la versión de revisión. El mismo contorno frontal del hombro toma la mayor carga de sus dos grupos.
+- Pendientes de esta integración: ninguno. Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · sin conteo de entrenamientos en Inicio
+- Italo pidió quitar "N entrenamientos en <mes>" del encabezado de Inicio. Ahora Inicio muestra solo fecha, logo y "Woodgym" (se quitó `MESES_L`, que ya no se usaba).
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · logo en Inicio, muñeco grande abajo
+- Italo pidió (comentario en el artifact) que el muñeco del encabezado salga solo en Sesión, que Inicio muestre arriba el logo con el nombre y el muñeco en grande abajo. Ahora: encabezado de Inicio = logo (`app/iconos/logo.png`, recortado del logo nuevo) + "Woodgym"; Esfuerzo y Cuenta sin muñeco; Inicio termina con la tarjeta "Músculos de la semana" (`musculosCard()`, figura grande que abre el detalle por músculo).
+- `scripts/artefacto/armar.py` mete el logo dentro del HTML; `sw.js` lo guarda para usar sin conexión.
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · confirmar al eliminar rutina
+- Italo comentó en el artifact que "Eliminar rutina" borraba sin preguntar y después dejaba la ventana abierta en la rutina siguiente (riesgo de borrar otra por error). Ahora el primer toque pide confirmar ("¿Eliminar …?" con Cancelar / Sí, eliminar, `S.rutDelConf`) y al borrar se cierra la ventana y vuelves a la lista de rutinas.
+- Se corrigió el texto de rutina vacía, que todavía hablaba de las flechas para ordenar.
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · muñeco calcado
+- Italo mandó una segunda versión del muñeco: un SVG calcado (1,3 MB, mismos ids de músculos, naranja `#FF9813` con sombras y líneas). Reemplaza al de madera de la entrada de abajo, en el mismo PR.
+- `scripts/armar_muneco.py` lo simplifica (los trazos iban píxel a píxel) y lo deja en `app/muneco.js` (~115 KB, se ve igual). El dibujo se pone una vez en la página y cada muñeco lo reutiliza con `<use>`; encima van las regiones pintadas y arriba de todo las líneas del dibujo.
+- Como las líneas del dibujo tapan los bordes, los músculos que tocan parten con un tinte rojo suave en vez de borde rojo. `DECISIONES.md` al día.
+- El SVG original no se sube al repo (pesa mucho); para regenerar hay que pedírselo a Italo.
+- Los datos de ejemplo del artifact (`scripts/artefacto/datos-demo.js`, clave `gym-demo-v2`) ahora traen sesiones en la semana actual, para ver el muñeco pintado. El rojo quedó más fuerte (22% al empezar, 100% al llegar a la meta).
+- Commit: el de este PR.
+
+## 2026-12-01 · Claude (hilo "Actualizar artefacto con la app actual") · muñeco de madera nuevo
+- A Italo no le gustaba el muñeco del encabezado y de "Lo que llevas". Mandó un SVG nuevo hecho con ChatGPT (madera, frente y espalda, un path con nombre por músculo). Se reemplazó el dibujo de `bodyFigure` por el suyo: silueta con textura de madera, músculos recortados a la silueta (así no se salen las líneas que en el original quedaban fuera), bordes que no engordan al achicarse (`vector-effect`).
+- Grupos nuevos en `data/musculos.json`: **aductores** (secundario en sentadilla, prensa, hack, búlgara y zancadas) y **trapecio** (secundario en remo con barra, remo en T, remo con pecho apoyado y face pull). Sin meta semanal, así que no cambian el puntaje de cumplimiento. `REGION_GRUPO` dice qué grupo pinta cada región.
+- Pendiente: si Italo quiere glúteo, abductores, serrato u oblicuos como grupos propios, hay que agregarlos y asignarlos a ejercicios.
+- Commit: el de este PR.
+
+## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · nombre Woodgym y logo nuevo
+- Italo mandó el logo (mascota de madera) y pidió llamar la app **Woodgym**. Íconos nuevos en `app/iconos/` (180, 192, 512 y maskable sacados del ícono oscuro de 1024; `favicon.ico` tal cual). Nombre en el manifest, el título y la pantalla de entrar. El artifact también se llama Woodgym. Nueva línea en `DECISIONES.md`.
+- En el celular, el ícono instalado puede tardar en cambiar: Android lo actualiza solo después de un rato; si no, desinstalar y volver a instalar desde la URL.
+- Commit: el de este PR.
+
+## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · parpadeo al deslizar atrás
+- Italo vio un parpadeo con el gesto atrás: el celular mostraba como vista previa la misma pantalla y recién después cambiaba a la anterior. Pasaba porque había una sola entrada extra en el historial y se volvía a poner después de cada atrás, así que la "foto" que guarda el celular era la de la pantalla actual.
+- Ahora cada paso hacia adentro (otra pestaña, entrar a una rutina, abrir una ventana) deja su propia entrada (`nivelAtras`, `ATRAS.idx`), y la foto que muestra el celular al deslizar es la pantalla a la que de verdad se vuelve. Si se vuelve hacia afuera tocando la app (Listo, cerrar, otra pestaña), el historial retrocede en silencio. Desde Inicio, atrás sale de la app.
+- Commit: el de este PR.
+
+## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · borrar en el editor
+- Italo comentó en el artifact: "No me deja eliminar ejercicios". Borrar solo estaba dentro de los detalles del slot y el último slot no se podía borrar.
+- Ahora cada slot del editor tiene un tachito al lado de ↑↓ (primer toque pregunta "¿Borrar?", el segundo borra) y cada opción A/B/C tiene "Quitar" cuando hay más de una. También se puede borrar el último slot. Acciones `edDel` (con `S.edDelConf`) y `altQuitar`.
+- Después Italo pidió también **Cambiar**: cada opción A/B/C tiene "✕" (quitar) y "Cambiar" (igual que las sugeridas). Cambiar abre la lista con fotos y reemplaza esa opción en su mismo lugar (`altCambiar`, `S.cambiarK`).
+- Italo pidió sacar las flechas ↑↓ de los slots del editor: ahora se mantiene apretado un slot y se arrastra a otro lugar, igual que las rutinas (el mismo `rp`, con tipo `'ed'`), y al soltar se desliza suave. Si hay sesión en curso con esa rutina, no deja mover.
+- El tachito del slot pasó a ser un botón de tres puntos (⋯) que abre un menú; por ahora trae solo "Eliminar slot" (con segundo toque para confirmar). Italo quiere sumar más opciones ahí después (`S.slotMenu`, acción `edMenu`).
+- Al abrir o cerrar un slot en el editor la ventana saltaba (se rehacía entera y volvía arriba, o se corría al cerrarse otro slot). Ahora `render()` guarda el scroll de la ventana y deja el slot tocado en la misma altura de la pantalla (`S.edAncla`).
+- En las tarjetas A/B/C del editor, los botones quedan siempre abajo a la misma altura aunque el nombre del ejercicio sea de una línea.
+- En Inicio, la tarjeta Cumplimiento ya no muestra los textos "Esta semana, en curso" (o el rango de semanas) ni "Promedio de las últimas 4 semanas completas". Lo explica la ventana "Cómo leerlo" (botón i).
+- En "Tus entrenamientos" se quitó el texto "Una columna por semana; cada fila es un día de tu plan…" de la leyenda.
+- Italo no quería el café del color "cerca" (ámbar, `--warn` #9A6410): ahora es naranja (#D2690C) en el tema claro. Se ve en las barras de puntaje de Tus entrenamientos, en Por músculo y en los avisos.
+- "Sesiones anteriores" (en Inicio y Sesión) ahora se contrae y se abre tocando el título, con la flecha › como los slots. Queda recordado en el celular (`S.hsFold`, localStorage `gym-hs-fold`).
+- Italo pidió que "Sesiones anteriores" parta contraído: ahora siempre abre cerrado y ya no se recuerda en el celular.
+- "Cuenta" en Inicio también se contrae y parte cerrado (`S.cuFold`). Se abre sola si la sesión venció o hubo un error al guardar, para no esconder un aviso.
+- Después Italo pidió que Cuenta sea una hoja aparte: ya no es tarjeta en Inicio. Arriba a la derecha del Inicio hay un botón de perfil que abre la ventana "Cuenta" (correo, estado de la nube, sincronizar, salir, versión). Si la sesión venció o hubo error al guardar, el botón muestra un punto rojo (`cuentaSheet`, `S.cuenta`).
+- A Italo no le gustó el botón en el encabezado: Cuenta pasó a ser una **cuarta pestaña** al lado de Esfuerzo (`viewCuenta`). Si la sesión venció o hubo error al guardar, la pestaña muestra un punto rojo. Se actualizó la línea de Pestañas en `DECISIONES.md`.
+- Italo pidió que el gesto atrás no lo saque de la app. Ahora, mientras haya algo a qué volver, la app deja una entrada extra en el historial (`armarAtras`, `atras`, evento `popstate`): atrás cierra la ventana abierta, luego sale de la rutina a la lista, luego va a Inicio, y desde Inicio sí sale. La sesión en curso ya quedaba guardada en el celular; además se guarda al tiro al salir (`visibilitychange` / `pagehide`) y al volver retoma con el cronómetro corriendo. Nueva línea en `DECISIONES.md`.
+- En "Tus entrenamientos", al lado de "pts" hay un botón i que abre una ventana que explica la cuadrícula y el puntaje semanal (`S.ptsInfo`).
+- Commit: el de este PR.
+
+## 2026-11-30 · Claude (hilo "Actualizar artefacto con la app actual") · artifact con la app de main
+- Italo pidió que el artifact "Slot · App de gimnasio" muestre la app actual (antes era el prototipo del 2026-11-26) para comentarla ahí y después pasar los cambios a `app/`.
+- Nuevo `scripts/artefacto/armar.py`: toma `app/index.html` y `app/catalogo.js`, mete las fotos achicadas dentro del HTML (el artifact bloquea imágenes de otros sitios), entra directo sin pantalla de cuenta y usa `scripts/artefacto/datos-demo.js` en vez de `app/datos/` (misma interfaz, en memoria, sin Supabase). Siembra 3 rutinas y 11 sesiones de ejemplo de las últimas 4 semanas. Sale en `salida-artefacto/` (ignorado).
+- `app/` no cambió. `AGENTS.md` (trampas) al día.
+- Pendiente: los comentarios de Italo en el artifact se aplican en `app/`, no en el HTML armado.
+- Primer comentario de Italo aplicado en `app/index.html`: se quita el texto "Te sugiere la que sigue en tu rotación…" de la pantalla de rutinas (quiere que la app sea intuitiva, sin instrucciones).
+- Segundo comentario: **Editar deja de ser pestaña** y pasa a ser una ventana (hoja) que se abre encima de Sesión, desde el botón Editar de cada rutina o desde la sesión en curso (botón nuevo junto a "‹ Rutinas"); se cierra con "Listo". Quedan 3 pestañas. Cambió `DECISIONES.md` (Interfaz › Pestañas). Código: `S.edSheet` reemplaza a `S.tab === 'rutina'`, `edSheet()` envuelve a `viewRutina()`, acción `edClose`.
+- Tercer comentario: Sesiones anteriores en Inicio muestra **3** (antes 8); "Ver todas" sigue mostrando el resto.
+- Cuarto comentario: la lista para elegir ejercicio (agregar slot, alternativa o ejercicio a hoy) muestra la foto de cada ejercicio en vez del "+".
+- Quinto comentario: en el editor cada slot se ve como en Sesión (fotos A/B/C). Al crear una rutina se abre al tiro la lista para elegir el primer ejercicio. Las alternativas que faltan para llegar a 3 se **sugieren** (mismo patrón y músculo principal, primero otro equipo) en tarjetas punteadas con ✓ para agregar y ✕ para descartar; lo descartado queda en `noSug` del slot. Código: `sugAlts`, `edTiles`, acciones `sugOk`/`sugNo`.
+- Sexto comentario: la ✕ de la sugerida no la cambia sola por otra. Ahora el botón dice **Otro** y abre la lista para que Italo elija; la sugerida se descarta solo si elige otro ejercicio (`S.sugRep`).
+- Séptimo comentario: la pantalla de rutinas deja la tarjeta grande "Te toca hoy"; ahora todas las rutinas van en una lista, en orden, y la que toca va con borde azul y la etiqueta "Te toca". Tocar la fila empieza la rutina.
+- Octavo comentario: cada rutina tiene un botón de play (▶) junto a Editar para empezarla; en la que toca va relleno en azul.
+- Noveno comentario: mantener apretada una rutina de la lista permite arrastrarla a otro lugar de la rotación (como los slots). Se guarda el orden y "Te toca" se recalcula. Código: `rp`, `rpSoltar`. Esto cierra el pendiente de reordenar rutinas en la rotación.
+- Décimo comentario: mientras arrastras una rutina, los números de día de todas se actualizan al tiro con una animación de paleta que cae, como los letreros de estación de tren (`rpNumeros`, clase `flap`; sin animación si el teléfono pide menos movimiento).
+- Undécimo comentario: el efecto tiene que verse de a poco. Ahora las otras rutinas se corren para dejar espacio mientras arrastras, y los números cambian paleta por paleta (de 3 a 1 pasa por el 2), con los números como fichas grises mientras dura el arrastre (`flapA`).
+- Duodécimo comentario: Italo pidió volver a como estaba en el noveno (sin letrero de paletas ni rutinas que se corren: "no se mueve, está mal"), pero que el cambio de orden al soltar se vea suave. Se sacó todo lo de `flapA`/`rpNumeros` y al soltar cada rutina se desliza a su lugar nuevo (`deslizar`, animación de 0,3 s) en vez de saltar.
+- Comentario 13: al mantener apretada una rutina se pintaba de azul (selección de texto / resaltado del toque). Se apaga en `.rut-item` (`user-select`, `-webkit-touch-callout`, `-webkit-tap-highlight-color`).
+- Comentario 14: el carrusel de semanas de Cumplimiento se desvanece en los bordes (máscara con degradado) en vez de cortarse de golpe.
+- Commit: el de este PR.
 
 ## 2026-11-29 · Claude (Franco, desde la VM franai) · la app usa la copia guardada si el servidor da error
 

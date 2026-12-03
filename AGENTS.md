@@ -40,9 +40,10 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 | La línea `const IMG = {...}` del prototipo pesa ~270 KB | No la leas ni la pegues entera. Búscala por nombre o edita con un script. |
 | El prototipo no usa `data/` | Sus `EX` y `DAY` son ejemplos. La PWA real tiene que leer `data/ejercicios.json` y `data/musculos.json`. |
 | `docs/contexto-app-entrenamiento.md` tiene la regla de progresión vieja | Manda `DECISIONES.md` (regla del 2026-11-24). |
+| `app/muneco.js` depende de la silueta del WebP | Las coordenadas identifican las regiones separadas por transparencia en `app/mapa-muscular-madera-dorada.webp`. Si cambia la imagen, revisa cada región sobre fondos claro y oscuro y con carga. |
 | `app/catalogo.js` es generado | Si cambias `data/`, corre `python3 scripts/armar_catalogo.py`. No lo edites a mano. |
 | `app/index.html` nació del prototipo | Los cambios de UI se hacen en `app/`; el prototipo ya no es la app. |
-| Hay una versión publicada del prototipo (artifact de Claude) | Si la editas, que `prototipo/index.html` quede idéntico. Lee la versión publicada antes de republicar, porque Italo puede haberla cambiado. |
+| Hay una versión publicada de la app (artifact de Claude "Woodgym", antes "Slot · App de gimnasio") | Desde el 2026-11-30 muestra la app de `app/`, no el prototipo. Se arma con `python3 scripts/artefacto/armar.py` (fotos dentro, datos de ejemplo, sin Supabase). Lee la versión publicada antes de republicar: Italo puede haberla comentado o cambiado. |
 | Fotos de openGym aparecen en su repo junto al texto | Nunca las copies ni las enlaces. |
 | `lista-150-ejercicios.csv` lleva BOM | Consérvalo, si no Excel muestra mal los acentos. |
 | El repo es público | Nada personal ni secreto. |
