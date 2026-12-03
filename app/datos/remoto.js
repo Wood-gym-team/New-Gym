@@ -155,5 +155,29 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     return pedir(`/rest/v1/${tabla}?${q}`, { pase });
   }
 
-  return { crearCuenta, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar };
+  // ---- Ajustes de la app (iguales para todos; solo un administrador los cambia) ----
+
+  async function leerConfigApp() {
+    let pase = null; try { pase = await paseVigente(); } catch { /* se lee igual sin sesión */ }
+    const filas = await pedir('/rest/v1/config_app?id=eq.app&select=datos', { pase });
+    return filas && filas[0] ? filas[0].datos : null;
+  }
+
+  async function esAdmin() {
+    const pase = await paseVigente();
+    if (!pase) return false;
+    const filas = await pedir(`/rest/v1/admins?select=user_id&user_id=eq.${pase.usuario.id}`, { pase });
+    return Array.isArray(filas) && filas.length > 0;
+  }
+
+  async function guardarConfigApp(datos) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    await pedir('/rest/v1/config_app?on_conflict=id', {
+      metodo: 'POST', cuerpo: { id: 'app', datos, actualizado_en: new Date().toISOString() }, pase,
+      cabeceras: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    });
+  }
+
+  return { crearCuenta, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp };
 }

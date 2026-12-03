@@ -283,11 +283,39 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     },
   };
 
+  // ---- Ajustes de la app (para todos) ------------------------------------
+  // Se guarda una copia en el celular para aplicarla al abrir, sin esperar la red.
+
+  const CLAVE_APP = 'gym-config-app';
+  const app = {
+    copia() { try { return JSON.parse(almacen.getItem(CLAVE_APP)) || {}; } catch { return {}; } },
+    // Trae los ajustes de la nube (o la copia si no hay señal o falta la tabla).
+    async leer() {
+      if (!remoto) return app.copia();
+      try {
+        const d = await remoto.leerConfigApp();
+        if (d) almacen.setItem(CLAVE_APP, JSON.stringify(d));
+        return d || app.copia();
+      } catch { return app.copia(); }
+    },
+    async esAdmin() {
+      if (!remoto || !usuario) return false;
+      try { return await remoto.esAdmin(); } catch { return false; }
+    },
+    async guardar(cambios) {
+      if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
+      const datos = { ...app.copia(), ...cambios };
+      await remoto.guardarConfigApp(datos);
+      almacen.setItem(CLAVE_APP, JSON.stringify(datos));
+      return datos;
+    },
+  };
+
   await avisar();
   if (usuario) sincronizar();
 
   return {
-    cuenta, rutinas, sesiones, series, ajustes, sincronizar,
+    cuenta, rutinas, sesiones, series, ajustes, app, sincronizar,
     estado: () => ({ ...estado, usuario }),
     // f(estado) se llama cada vez que cambia algo (pendientes, sincronizando, error, usuario).
     alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); },

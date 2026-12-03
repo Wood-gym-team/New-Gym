@@ -35,6 +35,10 @@ await datos.sesiones.listar({ desde, hasta });     // calendario de Inicio
 await datos.rutinas.listar() / guardar({ id?, nombre, orden, slots }) / borrar(id);
 await datos.ajustes.leer() / guardar({ metas: {...}, unidad: 'kg' });
 
+// Ajustes de la app, iguales para todos (tabla config_app). Solo un administrador guarda.
+datos.app.copia();                                 // lo último que se bajó, sin esperar la red
+await datos.app.leer() / esAdmin() / guardar({ coral: '#de2b2b' });
+
 datos.alCambiar((e) => { /* e.pendientes, e.sincronizando, e.ultimaSync, e.error, e.debeEntrar, e.usuario */ });
 ```
 

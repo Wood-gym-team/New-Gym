@@ -28,7 +28,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Día 4 de rescate** (2026-11-26): se fue con la pestaña Semana; ver si Italo lo quiere en Inicio.
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
 - [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
-- [ ] **Puntaje de cumplimiento** (2026-11-26): Italo confirma pesos (ahora músculos 55, días 25, esfuerzo 20) y meta de 3 días.
+- [x] **Puntaje de cumplimiento** (2026-11-26): Italo decidió el 2026-12-03 que sea solo el porcentaje de series semanales (sin días ni esfuerzo).
 - [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
 - [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
@@ -36,6 +36,77 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · Sesiones anteriores pasa a Cuenta
+
+- Italo: quitar "Sesiones anteriores" de Inicio. Como era el único lugar para revisar, corregir o borrar una sesión pasada (los cuadraditos del calendario ya no están), se movió a Cuenta, como tarjeta entre la cuenta y los ajustes de administrador. Inicio queda: Cumplimiento (con las barras semanales) y Músculos de la semana.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · sin "¿Cómo se calcula?" en Inicio
+
+- Italo: el desplegable "¿Cómo se calcula?" sale de Inicio; la explicación queda dentro del detalle de Cumplimiento (botón "i" de la ventana, "Cómo leerlo").
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · eje Y en las barras semanales
+
+- Italo pidió un eje Y y sacar el "pts". Las barras de Cumplimiento tienen a la izquierda 100%, 50% y 0, con líneas guía suaves detrás. Se quitaron "pts", su botón "i" y la ventana "Qué es pts" (lo explica "¿Cómo se calcula?").
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · los ejemplos se ven en el artefacto
+
+- Italo no veía los porcentajes altos: el artefacto guarda los datos de ejemplo en el navegador (`gym-demo-v2`) y no los volvía a sembrar. La clave pasa a `gym-demo-v3`, así se cargan los nuevos (se pierde lo anotado a mano en el artefacto). Además hay una semana alta a mitad de noviembre, entre las flojas.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · ejemplos de buen cumplimiento en el artefacto
+
+- Italo quería ver cómo se ve un buen cumplimiento. Los datos de ejemplo del artefacto (`scripts/artefacto/datos-demo.js`) ahora llenan 12 semanas: de la 5 a la 11 hacia atrás hay semanas con cada rutina dos veces (100%), otras con 4-5 días (79-88%) y una floja. No toca la app real.
+- Corrige: en la ventana de Cumplimiento el carrusel de semanas se aplastaba desde que la ventana tiene alto máximo (los hijos del flex se encogían); ahora no se encogen (`.cump-sheet > * { flex-shrink: 0 }`). Las barras de cada semana dicen "N% de series" para lectores de pantalla.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · línea punteada entre meses
+
+- Italo pidió separar más claro los meses en las barras semanales. Una línea vertical punteada (`.cal-mes.corte`) marca la semana donde empieza cada mes, desde la etiqueta del mes hasta la base de las barras.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · barras semanales dentro de Cumplimiento
+
+- Italo: sacar el título "Tus entrenamientos" y que el gráfico quede en la sección de Cumplimiento. Las barras de las 12 semanas y "¿Cómo se calcula?" van ahora bajo el resumen de Cumplimiento, en la misma sección. Inicio: Cumplimiento (con el gráfico), Músculos de la semana, Sesiones anteriores.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · corrige: vuelve el muñeco, salen los cuadraditos
+
+- Entendí mal el comentario anterior. Italo: el muñeco se queda; lo que sale son los cuadraditos por rutina del calendario. "Tus entrenamientos" queda solo con la barra de puntaje de cada semana (más alta, 48 px), justo bajo Cumplimiento, y después vuelve Músculos de la semana. Se quitan la leyenda "sesión incompleta → completa" y el detalle al tocar un día (las sesiones siguen en Sesiones anteriores). Inicio: Cumplimiento, Tus entrenamientos, Músculos de la semana, Sesiones anteriores.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · calendario bajo Cumplimiento, sin muñeco en Inicio
+
+- Italo: "Tus entrenamientos" (el calendario) va arriba, justo bajo Cumplimiento, y lo que estaba encima (Músculos de la semana, el muñeco grande) sale por ahora. Inicio queda: Cumplimiento, Tus entrenamientos, Sesiones anteriores. `musculosInicio()` sigue en el código para volver a ponerlo; el detalle por músculo está en la ventana de Cumplimiento.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · Por músculo por zonas y ventana que no mueve el fondo
+
+- Italo: al deslizar en la ventana de Cumplimiento se movía lo de atrás. Ahora la ventana tiene alto máximo y se desplaza por dentro (`overscroll-behavior: contain`), y con cualquier ventana abierta la página de atrás queda quieta (`html:has(.sheet-bg) { overflow: hidden }`).
+- Italo pidió más detalle con orden jerárquico. "Por músculo" se agrupa por zona (`GRUPOS_MUS`): Pierna (cuádriceps, isquios y glúteos, aductores, pantorrillas), Espalda (espalda, trapecio, lumbar), Pecho, Hombros (anterior, lateral, posterior), Brazos (bíceps, tríceps, antebrazo) y Abdomen. La fila de la zona suma sus músculos con meta contra la suma de sus metas; los músculos sin meta muestran sus series con "sin meta" y barra gris. Cada barra se mide contra su propia meta. El puntaje no cambia (sigue usando los músculos con meta).
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · puntaje solo de series semanales
+
+- Italo pidió simplificar el puntaje al porcentaje de cumplimiento de series semanales. `cumpSemana().pts` ahora es solo la parte Músculos ×100: promedio, por músculo, de series duras sobre su mínimo semanal (con tope). Se quitan Días (25) y Esfuerzo (20) del puntaje y sus barras en el detalle; en su lugar va una frase con cuántos músculos llegaron a la meta. El círculo dice "N% · series"; el resumen de Inicio ya no muestra los días. Textos de "i", "Qué es pts" y "¿Cómo se calcula?" al día. Las columnas pts del calendario y el carrusel usan el mismo número.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · aro del puntaje de madera
+
+- Italo pidió que el borde del círculo, donde avanza el puntaje, también sea de madera. El fondo del aro es madera (`--tronco-aro`), el avance se tiñe con el color del puntaje mezclado con madera (`color-mix`) y encima van anillos que dan la vuelta. Probé además fibras radiales, pero se veían como una regla y las saqué.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · más veta en el rojo del muñeco
+
+- Italo pidió que al subir el rojo se marquen más las vetas, para que se vea madera roja. En `app/muneco.js` la fuerza de la veta pasa de 0,55 fija a 0,55 + 1,4 × (parte roja): igual en media carga, casi el cuádruple a carga máxima. Probé 0,6, 1,0 y 1,4; 1,4 es el que se nota sin ensuciar.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · puntaje como corte de tronco
+
+- Italo pidió que el círculo del puntaje de Cumplimiento sea de madera. El centro de `.cump-n` ahora es un corte de tronco (anillos concéntricos sobre madera clara; versión oscura para `data-theme="dark"`), con variables `--tronco-*` en `:root`. El aro de color del puntaje no cambia.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · ajustes de administrador en Cuenta
+
+- Italo eligió dejar los ajustes de administrador en Cuenta, solo para él. Nueva tarjeta "Ajustes de administrador" en Cuenta con el color a carga máxima: muñeco de muestra, tres barras (tono, intensidad, luz) que cambian el color en vivo, "Guardar para todos" y "Original" (#de2b2b). Si sale de Cuenta sin guardar, vuelve el color guardado.
+- Supabase: tablas `admins` (quién es administrador; cada uno solo ve su propia fila) y `config_app` (una fila `app` con los ajustes; la leen todos, también sin cuenta, y solo la cambia un administrador). Van al final de `supabase/esquema.sql`.
+- `app/datos/`: `datos.app.leer()`, `copia()`, `esAdmin()` y `guardar()`. La copia queda en el celular (`gym-config-app`) para pintar el muñeco al abrir sin esperar la red. `app/muneco.js` ahora tiene `MUNECO.colores({ coral })`.
+- El artefacto muestra la tarjeta como si fueras administrador (guarda solo en ese navegador) y ya no lleva el panel flotante de prueba.
+- Pendiente: Italo corre de nuevo `supabase/esquema.sql` y se agrega a `admins` (pasos en `supabase/LEEME.md`). Mientras no lo haga, la app usa #de2b2b y la tarjeta no aparece.
+
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · color a carga máxima del muñeco
+- Italo pidió ajustar el color del muñeco. Se le dio en el artefacto un panel temporal para elegir el color a carga máxima en vivo (solo en el artefacto, no en el repo) y eligió #de2b2b. Quedó fijo en `app/muneco.js` (coral) y en `--fig-coral` (la barra 0-100 % de la leyenda). El color a media carga sigue igual.
+- Italo pidió además tener ajustes como administrador; se le preguntó si van en Cuenta (solo para su cuenta, marcada en Supabase) o solo en el artefacto. Pendiente su respuesta.
+- Commit: el de este PR.
 
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · carrusel de semanas dentro del margen, Cumplimiento resumido
 - Italo pidió (comentario en el artifact) que el carrusel de semanas de Cumplimiento no llegue tan al borde. Desde que Inicio va sin tarjetas (PR #30) el margen negativo de `.wks` lo pegaba al borde de la pantalla; ahora queda dentro del margen de la página y el difuminado de los lados es más corto (18 px).

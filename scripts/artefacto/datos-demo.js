@@ -2,7 +2,7 @@
 // Capa de datos de REVISIÓN: misma interfaz que app/datos/index.js, pero todo en memoria
 // (con copia en localStorage si el navegador lo deja). No habla con Supabase.
 window.crearDatosDemo = async function () {
-  const CLAVE = 'gym-demo-v2'; // v2: ejemplos con series en la semana actual (para ver el muñeco pintado)
+  const CLAVE = 'gym-demo-v3'; // v3: 12 semanas con ejemplos de buen cumplimiento (v2: series en la semana actual)
   const nuevoId = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36));
   const ahora = () => new Date().toISOString();
   let T = null;
@@ -64,9 +64,17 @@ window.crearDatosDemo = async function () {
     salir: async () => {},
   };
   window.reiniciarDemo = () => { try { localStorage.removeItem(CLAVE); Object.keys(localStorage).filter((k) => k.startsWith('gym-sesion')).forEach((k) => localStorage.removeItem(k)); } catch {} location.reload(); };
-  return { cuenta, rutinas, sesiones, series, ajustes, sincronizar: async () => false, estado: () => ({ ...estado, usuario: null }), alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); } };
+  // En la versión de revisión, Cuenta muestra los ajustes de administrador y quedan solo en este navegador.
+  const CLAVE_APP = 'gym-config-app';
+  const app = {
+    copia() { try { return JSON.parse(localStorage.getItem(CLAVE_APP)) || {}; } catch { return {}; } },
+    leer: async () => app.copia(),
+    esAdmin: async () => true,
+    async guardar(c) { const d = { ...app.copia(), ...c }; try { localStorage.setItem(CLAVE_APP, JSON.stringify(d)); } catch {} return d; },
+  };
+  return { cuenta, rutinas, sesiones, series, ajustes, app, sincronizar: async () => false, estado: () => ({ ...estado, usuario: null }), alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); } };
 
-  // ---- Datos de ejemplo: 3 rutinas y unas 4 semanas de sesiones ----
+  // ---- Datos de ejemplo: 3 rutinas y unas 12 semanas de sesiones ----
   function sembrar() {
     const t = { rutinas: {}, sesiones: {}, series: {}, ajustes: {} };
     const sl = (name, sets, reps, prio, type, alts) => ({ id: nuevoId(), name, sets, reps, prio, type, alts });
@@ -106,8 +114,14 @@ window.crearDatosDemo = async function () {
     const lun = (hoy.getDay() + 6) % 7; // días desde el lunes
     const viejas = [27, 25, 23, 20, 18, 13, 11, 9, 6, 4, 2].filter(d => d > lun).map((d, i) => [d, i % 3, 99, 19]);
     const actuales = lun >= 1 ? [[lun, 0, 99, 19], [0, 1, 3, 8]] : [[0, 0, 99, 8]];
+    // semanas más antiguas con buen cumplimiento, para ver cómo se ve (Italo 2026-12-03):
+    // cada rutina dos veces (lun a sáb), algunas con menos días para que haya de todo
+    const dias = { 2: 6, 5: 6, 6: 6, 7: 4, 8: 6, 9: 5, 10: 6, 11: 3 };
+    const enBuena = d => Object.keys(dias).some(w => d <= lun + 7 * w && d > lun + 7 * w - 7);
+    const buenas = Object.entries(dias).sort((a, b) => b[0] - a[0]).flatMap(([w, n]) =>
+      [0, 1, 2, 3, 4, 5].slice(0, n).map(j => [lun + 7 * w - j, j % 3, 99, 19]));
     const vez = {};
-    [...viejas, ...actuales].forEach(([dAtras, k, hasta, hora]) => {
+    [...buenas, ...viejas.filter(([d]) => !enBuena(d)), ...actuales].forEach(([dAtras, k, hasta, hora]) => {
       const [nombre, slots] = R[k];
       const ini = new Date(hoy); ini.setDate(ini.getDate() - dAtras); ini.setHours(hora, 10, 0, 0);
       const sid = nuevoId(), iso = ini.toISOString();

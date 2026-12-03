@@ -23,8 +23,9 @@ window.MUNECO = (() => {
     { grupos: ['isq'], puntos: [[974, 542], [1062, 542], [912, 570], [1123, 570], [1002, 614], [1032, 614], [919, 672], [1117, 671], [965, 664], [1070, 664], [1094, 761], [942, 761], [1058, 755], [976, 755]] },
     { grupos: ['pant'], puntos: [[469, 869], [349, 868], [914, 844], [1120, 843], [1075, 854], [960, 854]] },
   ];
-  // Naranja de los hombros y coral del pecho, muestreados de la referencia de Italo.
-  const naranja = [223, 109, 47], coral = [247, 84, 55];
+  // Naranja a media carga y rojo a carga máxima (rojo elegido por Italo en el artefacto, #de2b2b, 2026-12-03).
+  // El administrador puede cambiar el rojo desde Cuenta (ver colores()).
+  let naranja = [223, 109, 47], coral = [222, 43, 43];
   const imagen = new Image();
   const pinturas = new Map();
   let base, zonas;
@@ -104,7 +105,8 @@ window.MUNECO = (() => {
       const tono = naranja.map((canal, c) => canal + (coral[c] - canal) * mezclaCoral);
       for (const pixel of pixeles) {
         const i = pixel * 4;
-        const veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - brillo) * .55;
+        // La veta se marca más a medida que sube el rojo, para que se vea madera roja y no un maniquí pintado (Italo 2026-12-03).
+        const veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - brillo) * (.55 + 1.4 * mezclaCoral);
         for (let c = 0; c < 3; c++) {
           salida.data[i + c] = base.data[i + c] * (1 - mezclaMadera) + (tono[c] + veta) * mezclaMadera;
         }
@@ -137,5 +139,15 @@ window.MUNECO = (() => {
 
   imagen.addEventListener('load', preparar, { once: true });
   imagen.src = window.MUNECO_IMAGEN || 'mapa-muscular-madera-dorada.webp';
-  return { html, actualizar };
+  // Cambia los colores ({ coral: [r, g, b] } o { naranja }) y vuelve a pintar los muñecos visibles.
+  function colores({ naranja: n, coral: c } = {}) {
+    if (n) naranja = n;
+    if (c) coral = c;
+    const madera = pinturas.get('');
+    pinturas.clear();
+    if (madera) pinturas.set('', madera);
+    actualizar(document);
+  }
+
+  return { html, actualizar, colores };
 })();
