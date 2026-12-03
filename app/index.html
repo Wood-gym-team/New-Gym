@@ -272,6 +272,9 @@ p { margin: 0; }
 .opt.vacio:not(.a) { opacity: .6; }
 .opt.vacio.a { cursor: pointer; border-color: var(--accent); }
 .opt.vacio.a .opt-s { color: var(--accent); font-weight: 700; }
+.opt-add { border-style: dashed; background: var(--surface-2); cursor: pointer; }
+.opt-add .opt-pic { background: transparent; border: 1px dashed var(--line); }
+.opts.mini .opt-add .vacio-mas { font-size: 18px; }
 .vacio-mas { font-size: 28px; font-weight: 300; line-height: 1; color: var(--accent); }
 .opt.sug .opt-pic img { opacity: .6; }
 .opt.sug .opt-s { color: var(--muted); }
@@ -1374,6 +1377,8 @@ function act(a, v) {
     case 'bodyClose': S.bodySheet = false; break;
     case 'bodyMode': S.bodyMode = v; break;
     case 'altSheet': S.ed = si; S.altSheet = true; break;
+    // cuadros vacíos con + en la tarjeta del slot: agregan la opción B o C ahí mismo (Italo 2026-12-03)
+    case 'altAddHoy': S.altHoyPrev = S.ed; S.ed = +v; S.altHoy = true; S.pick = 'alt'; S.q = ''; break;
     case 'altSheetClose': S.altSheet = false; break;
     case 'exInfo': S.exInfo = v; break;
     case 'biOn': { const [a, b] = v.split(',').map(Number); Object.keys(S.bi).forEach(k => { const [x, y] = k.split('-').map(Number); if ([x, y].some(z => z === a || z === b)) delete S.bi[k]; }); S.bi[biKey(a, b)] = true; S.fold[a] = false; S.fold[b] = false; break; }
@@ -1385,7 +1390,7 @@ function act(a, v) {
     case 'dropDel': { const [i, k] = v.split(',').map(Number), l = logsFor(si)[i]; if (l && l.drops && l.drops[k]) { const dp = l.drops.splice(k, 1)[0]; if (dp.id) enCola(() => DB.series.borrar(dp.id)); } break; }
     case 'exInfoClose': S.exInfo = null; break;
     case 'pickOpen': S.pick = v; S.q = ''; break;
-    case 'pickClose': S.pick = null; if (S.sugRep || S.cambiarK != null) { S.sugRep = null; S.cambiarK = null; S.ed = S.sugPrevEd; } break;
+    case 'pickClose': S.pick = null; if (S.altHoy) { S.altHoy = false; S.ed = S.altHoyPrev; } if (S.sugRep || S.cambiarK != null) { S.sugRep = null; S.cambiarK = null; S.ed = S.sugPrevEd; } break;
     case 'pickEx': {
       const e = EX[v];
       if (S.pick === 'today') {
@@ -1409,6 +1414,7 @@ function act(a, v) {
         if (S.sugRep) DAY[S.ed].noSug = [...(DAY[S.ed].noSug || []), S.sugRep];
       }
       if (S.sugRep) { S.sugRep = null; S.pick = null; afterAltEdit(); S.ed = S.sugPrevEd; break; }
+      if (S.altHoy) { S.altHoy = false; S.pick = null; afterAltEdit(); S.ed = S.altHoyPrev; break; }
       S.pick = null; afterAltEdit(); break;
     }
   }
@@ -1666,7 +1672,7 @@ function slotCard(si) {
         ${prioIcon(d.prio)}
       </div>
       ${S.fold[si] ? `<button class="fold-sub" data-a="fold"><span>${e.n}</span><span class="muted"> · ${ls.length}/${nS(si)} series${ls.length ? ' · ' + ls.map(l=>`${fmt(toU(l.w))}×${l.r}`).join(', ') : ''}</span></button>` : `
-      <div class="opts ${chosen ? 'mini' : ''}" style="grid-template-columns: repeat(${d.alts.length}, minmax(0,1fr)) ${d.alts.length < 3 ? `minmax(0,${3 - d.alts.length}fr)` : ''} 30px">${alts}<button class="opt opt-more" data-a="altSheet" aria-label="Editar opciones">⋯</button></div>
+      <div class="opts ${chosen ? 'mini' : ''}" style="grid-template-columns: repeat(${Math.max(3, d.alts.length)}, minmax(0,1fr)) 30px">${alts}${[...LET.slice(d.alts.length, 3)].map(l => `<button class="opt opt-add" data-a="altAddHoy" data-v="${si}" aria-label="Agregar opción ${l}"><span class="opt-pic"><span class="opt-l">${l}</span><span class="vacio-mas" aria-hidden="true">+</span></span></button>`).join('')}<button class="opt opt-more" data-a="altSheet" aria-label="Editar opciones">⋯</button></div>
       <p class="opt-cap"><b>${LET[altIdx(si)]}</b> · ${e.n}</p>
       ${act0 ? swapHtml : ''}
       ${chosen ? `<div class="setlist">
