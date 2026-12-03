@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · puntaje como corte de tronco
+
+- Italo pidió que el círculo del puntaje de Cumplimiento sea de madera. El centro de `.cump-n` ahora es un corte de tronco (anillos concéntricos sobre madera clara; versión oscura para `data-theme="dark"`), con variables `--tronco-*` en `:root`. El aro de color del puntaje no cambia.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · ajustes de administrador en Cuenta
 
 - Italo eligió dejar los ajustes de administrador en Cuenta, solo para él. Nueva tarjeta "Ajustes de administrador" en Cuenta con el color a carga máxima: muñeco de muestra, tres barras (tono, intensidad, luz) que cambian el color en vivo, "Guardar para todos" y "Original" (#de2b2b). Si sale de Cuenta sin guardar, vuelve el color guardado.
