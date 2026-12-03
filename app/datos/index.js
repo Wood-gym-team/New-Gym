@@ -26,6 +26,7 @@ const desafioDe = async (v) => b64url(new Uint8Array(await crypto.subtle.digest(
 
 const ahora = () => new Date().toISOString();
 const nuevoId = () => crypto.randomUUID();
+const aqui = () => (globalThis.location ? location.origin + location.pathname : undefined);
 const vivas = (filas) => filas.filter((f) => !f.borrado);
 // Supabase devuelve fechas como "2026-11-26T10:00:00+00:00"; acá todas van como "…Z"
 // para poder ordenarlas y compararlas como texto.
@@ -164,11 +165,15 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   const cuenta = {
     usuario: () => usuario,
-    async crear(email, contrasena) {
+    async crear(email, contrasena, nombre) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
-      const r = await remoto.crearCuenta(email, contrasena);
+      const r = await remoto.crearCuenta(email, contrasena, nombre, aqui());
       if (r.pase) await alEntrar(r.pase);
       return { confirmarCorreo: r.confirmarCorreo };
+    },
+    async reenviarConfirmacion(email) {
+      if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
+      await remoto.reenviarConfirmacion(email, aqui());
     },
     async entrar(email, contrasena) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
@@ -181,17 +186,20 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
       almacen.setItem(CLAVE_PKCE, v);
       location.assign(remoto.urlGoogle(location.origin + location.pathname, await desafioDe(v)));
     },
-    // Si la página se abrió de vuelta desde Google, termina de entrar.
-    // Devuelve el usuario, null si no venía de Google, o lanza el error.
+    // Si la página se abrió de vuelta desde Google o desde el enlace del correo
+    // de confirmación, termina de entrar.
+    // Devuelve el usuario, null si no venía de afuera, o lanza el error.
     async volverDeGoogle() {
       if (!remoto || !globalThis.location) return null;
       const q = new URLSearchParams(location.search);
       const h = new URLSearchParams(location.hash.replace(/^#/, ''));
       const codigo = q.get('code');
       const error = q.get('error_description') || q.get('error') || h.get('error_description') || h.get('error');
-      if (!codigo && !error) return null;
+      const enlace = h.get('access_token');
+      if (!codigo && !error && !enlace) return null;
       // Se limpia la dirección para que recargar no repita el canje.
       history.replaceState(null, '', location.pathname);
+      if (enlace && !error) return alEntrar(await remoto.paseDeEnlace(h));
       const v = almacen.getItem(CLAVE_PKCE);
       almacen.removeItem(CLAVE_PKCE);
       if (error) throw new Error(error);

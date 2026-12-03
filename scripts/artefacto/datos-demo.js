@@ -11,7 +11,7 @@ window.crearDatosDemo = async function () {
   const persistir = () => { try { localStorage.setItem(CLAVE, JSON.stringify(T)); } catch {} };
   persistir();
   const oyentes = new Set();
-  const estado = { nube: false, sincronizando: false, ultimaSync: null, error: null, pendientes: 0, debeEntrar: false };
+  const estado = { nube: true, sincronizando: false, ultimaSync: null, error: null, pendientes: 0, debeEntrar: false };
   const avisar = () => { for (const f of oyentes) { try { f({ ...estado, usuario: null }); } catch (e) { console.error(e); } } };
   const copia = (f) => JSON.parse(JSON.stringify(f));
   const vivas = (xs) => xs.filter((f) => !f.borrado);
@@ -57,10 +57,13 @@ window.crearDatosDemo = async function () {
     leer: async () => { const a = T.ajustes.invitado; return a ? a.datos : {}; },
     guardar: async (c) => { const a = T.ajustes.invitado; return guardar('ajustes', { ...(a || {}), id: 'invitado', datos: { ...(a ? a.datos : {}), ...c } }); },
   };
+  const creados = new Set();
   const cuenta = {
     usuario: () => null,
-    crear: async () => { throw new Error('En esta versión de revisión no hay cuentas.'); },
-    entrar: async () => { throw new Error('En esta versión de revisión no hay cuentas.'); },
+    // Crear cuenta entra directo (Confirm email sigue apagado); acá se sigue sin cuenta real.
+    crear: async (email) => { creados.add(email.toLowerCase()); try { localStorage.setItem('gym-invitado-ok', '1'); } catch {} return { confirmarCorreo: false }; },
+    reenviarConfirmacion: async () => {},
+    entrar: async (email) => { throw new Error(creados.has(email.toLowerCase()) ? 'Email not confirmed' : 'En esta versión de revisión no se entra de verdad.'); },
     salir: async () => {},
   };
   window.reiniciarDemo = () => { try { localStorage.removeItem(CLAVE); Object.keys(localStorage).filter((k) => k.startsWith('gym-sesion')).forEach((k) => localStorage.removeItem(k)); } catch {} location.reload(); };

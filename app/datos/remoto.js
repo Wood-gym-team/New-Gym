@@ -47,18 +47,53 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
       access_token: d.access_token,
       refresh_token: d.refresh_token,
       expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
-      usuario: { id: d.user.id, email: d.user.email },
+      usuario: aUsuario(d.user),
     };
   }
 
+  // El nombre lo guarda la app al crear la cuenta (`nombre`); Google trae `full_name` o `name`.
+  function aUsuario(u) {
+    const m = u.user_metadata || {};
+    return { id: u.id, email: u.email, nombre: m.nombre || m.full_name || m.name || '' };
+  }
+  const conVuelta = (ruta, volverA) => (volverA ? `${ruta}?redirect_to=${encodeURIComponent(volverA)}` : ruta);
+
   // ---- Cuentas ----------------------------------------------------------
 
-  async function crearCuenta(email, clave_) {
-    const d = await pedir('/auth/v1/signup', { metodo: 'POST', cuerpo: { email, password: clave_ } });
+  // `volverA`: a dónde lleva el enlace del correo de confirmación (tiene que
+  // estar en las Redirect URLs de Supabase; si no, usa la Site URL).
+  async function crearCuenta(email, clave_, nombre, volverA) {
+    const d = await pedir(conVuelta('/auth/v1/signup', volverA), {
+      metodo: 'POST', cuerpo: { email, password: clave_, data: { nombre } },
+    });
+    // Con "Confirm email" prendido, si el correo ya tiene cuenta Supabase no
+    // da error (para no revelar quién está registrado): devuelve un usuario sin identidades.
+    const u = d && (d.user || d);
+    if (u && Array.isArray(u.identities) && u.identities.length === 0) {
+      throw new ErrorRemoto('User already registered', 422, d);
+    }
     const pase = aPase(d);
     if (pase) await guardarPase(pase);
     // Si Supabase pide confirmar el correo, no llega pase todavía.
     return { pase, confirmarCorreo: !pase };
+  }
+
+  async function reenviarConfirmacion(email, volverA) {
+    await pedir(conVuelta('/auth/v1/resend', volverA), { metodo: 'POST', cuerpo: { type: 'signup', email } });
+  }
+
+  // Al tocar el enlace del correo, Supabase vuelve a la app con el pase en la
+  // dirección (#access_token=…). Se pide el usuario para armar el pase completo.
+  async function paseDeEnlace(h) {
+    const access_token = h.get('access_token');
+    const u = await pedir('/auth/v1/user', { pase: { access_token } });
+    const pase = aPase({
+      access_token, refresh_token: h.get('refresh_token'),
+      expires_at: Number(h.get('expires_at')) || undefined, expires_in: Number(h.get('expires_in')) || undefined,
+      user: u,
+    });
+    await guardarPase(pase);
+    return pase;
   }
 
   async function entrar(email, clave_) {
@@ -201,6 +236,6 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     });
   }
 
-  return { crearCuenta, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp,
+  return { crearCuenta, reenviarConfirmacion, paseDeEnlace, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp,
     enviarComentario, listarComentarios, marcarComentario };
 }
