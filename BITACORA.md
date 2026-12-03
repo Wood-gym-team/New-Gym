@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · barras semanales dentro de Cumplimiento
+
+- Italo: sacar el título "Tus entrenamientos" y que el gráfico quede en la sección de Cumplimiento. Las barras de las 12 semanas y "¿Cómo se calcula?" van ahora bajo el resumen de Cumplimiento, en la misma sección. Inicio: Cumplimiento (con el gráfico), Músculos de la semana, Sesiones anteriores.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · corrige: vuelve el muñeco, salen los cuadraditos
 
 - Entendí mal el comentario anterior. Italo: el muñeco se queda; lo que sale son los cuadraditos por rutina del calendario. "Tus entrenamientos" queda solo con la barra de puntaje de cada semana (más alta, 48 px), justo bajo Cumplimiento, y después vuelve Músculos de la semana. Se quitan la leyenda "sesión incompleta → completa" y el detalle al tocar un día (las sesiones siguen en Sesiones anteriores). Inicio: Cumplimiento, Tus entrenamientos, Músculos de la semana, Sesiones anteriores.
