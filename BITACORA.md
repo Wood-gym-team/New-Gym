@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Codex · se recupera el puntaje en Inicio
+
+- Italo aclaró que quiere mantener el puntaje y ajustar sus componentes más adelante. Se recupera Cumplimiento con sus controles de rango, desglose por músculo y ayuda, en una sección continua.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
 ## 2026-12-03 · Codex · Inicio sin tarjetas
 
 - Por solicitud de Italo, Inicio muestra el mapa muscular, el calendario y el historial en secciones continuas con separadores finos, sobre Roble claro.
