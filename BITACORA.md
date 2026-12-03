@@ -37,6 +37,23 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-03 · Claude (hilo "Leer comentarios de la app directo") · responder y resolver comentarios
+
+- Italo pidió que la cuenta de Claude también pueda responder y marcar como resueltos. `comentarios` suma `respuesta` y `respondido_en` (la fecha la pone un trigger). Los usuarios autenticados pueden actualizar `resuelto` y `respuesta`, pero solo los admins y la cuenta de Claude tienen política para hacerlo (`admin_resuelve`, `lector_responde`).
+- `scripts/leer_comentarios.py`: `--responder ID "texto"`, `--resolver ID`, `--reabrir ID`; el listado muestra la respuesta y el id.
+- App: en Cuenta, quien no es administrador tiene **Mis comentarios** (sus comentarios, si están resueltos y la respuesta). Ver comentarios del administrador muestra la respuesta. Responder desde la app no está (se responde con la cuenta de Claude).
+- Pendiente: Italo crea la cuenta, corre el esquema y pone las variables (pasos en `supabase/LEEME.md` › Cuenta de Claude para los comentarios).
+
+
+## 2026-12-03 · Claude (hilo "Leer comentarios de la app directo") · cuenta lectora de comentarios
+
+- Italo quiere que Claude lea los comentarios de la burbuja directo (eligió esto sobre un botón de copiar). Supabase no tiene clave de solo lectura y la service_role abre todo, así que se usa una **cuenta lectora**: un usuario normal que está en la tabla nueva `lectores_comentarios` y que, por la política `lector_lee`, puede leer todos los comentarios y nada más (no los marca ni ve otras tablas ajenas).
+- `supabase/esquema.sql`: tabla `lectores_comentarios` (sin políticas, solo se llena en el SQL Editor), función `es_lector_comentarios()` y política `lector_lee`. Pasos en `supabase/LEEME.md` › Cuenta lectora de comentarios.
+- `scripts/leer_comentarios.py` (sin dependencias): entra con `LECTOR_CORREO`/`LECTOR_CLAVE` y lista los pendientes (`--todos`, `--json`). Las cuatro variables van en el entorno de Claude, no en el repo.
+- Se permitió el dominio del proyecto de Supabase en el entorno Default de Claude (antes estaba bloqueado ahí).
+- Pendiente: Italo corre el esquema, crea la cuenta y pone las variables; después se prueba leyendo los comentarios.
+
+
 ## 2026-12-03 · Claude (hilo "Revisar cambios de Franco") · se trae el arreglo de Franco
 
 - Italo aprobó el PR #6 de Franco (la app usa la copia guardada si el servidor responde con error, en `app/sw.js`). Se actualizó con `main`: el único choque era esta bitácora y se dejaron las dos partes (la entrada de Franco va en su fecha, 2026-11-29).

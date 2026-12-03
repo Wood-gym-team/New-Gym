@@ -50,6 +50,7 @@ scripts/
   verificar.sh         datos + sintaxis del prototipo y de app/ + secretos → "TODO OK"
   validar_datos.py     coherencia de data/
   armar_catalogo.py    data/ → app/catalogo.js (verificar.sh avisa si quedó viejo)
+  leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
   importar_opengym.py  regenera data/fuentes/opengym/biblioteca.json
   artefacto/           armar.py + datos-demo.js: app/ → un HTML con datos de ejemplo para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
