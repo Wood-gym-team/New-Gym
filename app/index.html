@@ -489,10 +489,12 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .cump-mini { -webkit-user-select: none; user-select: none; }
 .cump-mini:focus:not(:focus-visible) { outline: none; }
 .cump-mini:active .cump-mini-v { opacity: .6; }
-.cump-mini { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.cump-mini { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
 .cump-mini-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .cump-mini-t h2 { margin: 0; }
-.cump-mini-v { font-size: 13px; font-weight: 700; color: var(--accent); }
+/* una flecha chica a la derecha avisa que se puede tocar, sin decir "detalle" (Italo 2026-12-03) */
+.cump-mini-v { display: grid; place-items: center; color: var(--muted); }
+.cump-mini-v svg { width: 9px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cump-sheet { display: flex; flex-direction: column; gap: 12px; }
 .cump-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .cump-top .seg { flex: none; width: 150px; padding: 3px; }
@@ -1542,7 +1544,8 @@ function viewInicioApp() {
         <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}</b><span>de 100</span></span>
         <span class="cump-mini-t"><h2>Cumplimiento</h2>
           <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${W.n}/${CUMP.dias * ws.length} días · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
-          <span class="cump-mini-v">Ver detalle ›</span></span>
+</span>
+        <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
       </button>
     </section>
     ${S.cumpVer ? `<div class="sheet-bg" data-a="cumpVer"><div class="sheet cump-sheet" data-a="noop">${detalle}
