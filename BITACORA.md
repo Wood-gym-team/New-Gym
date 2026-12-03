@@ -37,6 +37,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ---
 
 
+## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · aro del puntaje de madera
+
+- Italo pidió que el borde del círculo, donde avanza el puntaje, también sea de madera. El fondo del aro es madera (`--tronco-aro`), el avance se tiñe con el color del puntaje mezclado con madera (`color-mix`) y encima van anillos que dan la vuelta. Probé además fibras radiales, pero se veían como una regla y las saqué.
+
 ## 2026-12-03 · Claude (hilo "Actualizar artefacto con la app actual") · más veta en el rojo del muñeco
 
 - Italo pidió que al subir el rojo se marquen más las vetas, para que se vea madera roja. En `app/muneco.js` la fuerza de la veta pasa de 0,55 fija a 0,55 + 1,4 × (parte roja): igual en media carga, casi el cuádruple a carga máxima. Probé 0,6, 1,0 y 1,4; 1,4 es el que se nota sin ensuciar.

@@ -46,7 +46,7 @@
   --mus: #C0392B; --mus-0: #F2D3CF; --mus-off: #DCE1E8; --mus-dim: #BFC7D2;
   --fig-base: #ED8E10; --fig-naranja: #DF6D2F; --fig-coral: #DE2B2B;
   /* corte de tronco del puntaje (Italo 2026-12-03) */
-  --tronco-centro: #F7E6CA; --tronco-borde: #DDB07D; --tronco-anillo: rgba(132, 78, 36, .20);
+  --tronco-centro: #F7E6CA; --tronco-borde: #DDB07D; --tronco-anillo: rgba(132, 78, 36, .20); --tronco-aro: #C9965F;
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -58,7 +58,7 @@
   --ok: #4CC683; --ok-soft: #143222; --warn: #E8AE4C; --warn-soft: #3A2C12; --bad: #F2766B; --bad-soft: #3D1A18;
   --tag: #B39DFF; --tag-soft: #2A2245; color-scheme: dark;
   --mus: #F0675B; --mus-0: #3C2523; --mus-off: #262C35; --mus-dim: #3A434F;
-  --tronco-centro: #5A4330; --tronco-borde: #3A2A1D; --tronco-anillo: rgba(0, 0, 0, .28);
+  --tronco-centro: #5A4330; --tronco-borde: #3A2A1D; --tronco-anillo: rgba(0, 0, 0, .28); --tronco-aro: #2E2218;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
@@ -468,7 +468,11 @@ details.det { margin-top: -4px; }
 .info-i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--muted); background: none; color: var(--muted); font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 11px; line-height: 1; padding: 0; vertical-align: 4px; margin-left: 4px; }
 .info-i.sm { width: 15px; height: 15px; font-size: 9.5px; border-width: 1.2px; vertical-align: 0; margin-left: 3px; }
 .cump { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
-.cump-n { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; align-content: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--surface-2) 0); position: relative; }
+.cump-n { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; align-content: center; position: relative;
+  /* aro de madera (Italo 2026-12-03): vetas que dan la vuelta, sobre el avance teñido del color del puntaje */
+  background:
+    repeating-radial-gradient(circle at 47% 53%, transparent 0 1.8px, var(--tronco-anillo) 2.3px, transparent 3px 4.1px),
+    conic-gradient(color-mix(in srgb, var(--c) 80%, var(--tronco-borde)) calc(var(--p) * 1%), var(--tronco-aro) 0); }
 .cump-n::before { content: ""; position: absolute; inset: 7px; border-radius: 50%;
   /* corte de tronco: anillos concéntricos un poco descentrados sobre madera clara */
   background:
