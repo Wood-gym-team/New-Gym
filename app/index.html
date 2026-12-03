@@ -473,9 +473,10 @@ details.det { margin-top: -4px; }
 .mus-row .v .muted { font-size: 12px; }
 .mus-row.behind .fill { background: var(--bad); }
 .mus-row.midm .fill { background: var(--warn); } .mus-row.okm .fill { background: var(--ok); }
-.wks { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+/* el carrusel de semanas queda dentro del margen de la página, sin llegar al borde (Italo 2026-12-03) */
+.wks { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0; padding: 2px 6px 4px; scrollbar-width: none; }
 /* las semanas se desvanecen en los bordes en vez de cortarse (Italo 2026-11-30) */
-.wks { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); }
+.wks { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }
 .wks::-webkit-scrollbar { display: none; }
 .wk { flex: none; scroll-snap-align: center; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 7px; display: inline-flex; align-items: baseline; gap: 4px; font-size: 10.5px; line-height: 16px; color: var(--muted); white-space: nowrap; }
 .wk b { font-family: var(--display); font-size: 12.5px; color: var(--ok); }
@@ -483,6 +484,19 @@ details.det { margin-top: -4px; }
 .wk.rng { background: var(--accent-soft); border-color: transparent; }
 .wk.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; color: var(--ink); }
 .wk i { font-style: normal; color: var(--accent); }
+/* sin el destello celeste del celular al tocar (Italo 2026-12-03) */
+button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
+.cump-mini { -webkit-user-select: none; user-select: none; }
+.cump-mini:focus:not(:focus-visible) { outline: none; }
+.cump-mini:active .cump-mini-v { opacity: .6; }
+.cump-mini { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.cump-mini-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cump-mini-t h2 { margin: 0; }
+/* una flecha chica a la derecha avisa que se puede tocar, sin decir "detalle" (Italo 2026-12-03) */
+.cump-mini-v { display: grid; place-items: center; color: var(--muted); }
+.cump-mini-v svg { width: 9px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cump-sheet { display: flex; flex-direction: column; gap: 12px; }
+.cump-sub { margin: 6px 0 -4px; font-size: 15px; }
 .cump-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .cump-top .seg { flex: none; width: 150px; padding: 3px; }
 .cump-top .seg button { padding: 5px 2px; font-size: 12px; }
@@ -1218,13 +1232,14 @@ function act(a, v) {
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
     case 'cumpMode': S.cumpMode = v; break;
     case 'cumpRange': S.cumpRange = +v; break;
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
+    case 'cumpVer': S.cumpVer = !S.cumpVer; break;
     case 'ptsInfo': S.ptsInfo = !S.ptsInfo; break;
     case 'sugOk': case 'sugNo': {
       const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) break;
@@ -1505,17 +1520,10 @@ function viewInicioApp() {
   const det = !sel ? '' : sel.k != null
     ? `<div class="cal-det"><b>${fechaTxt(sel.f)}</b> · ${RUT[sel.k] ? RUT[sel.k].name : ''}<br><span class="muted">${Math.round(sel.sd * setsRut(sel.k))} de ${setsRut(sel.k)} series · ${Math.round(sel.ri * 100)}% en el RIR pedido · <b>${ptsSesion(sel)} puntos</b></span><br><button class="btn ghost" style="margin-top:8px" data-a="hsAbrir" data-v="${sel.id}">Ver y editar</button></div>`
     : `<div class="cal-det"><b>${fechaTxt(sel.f)}</b> · Descanso</div>`;
-  return `
-    <section class="inicio-seccion">
+  // Inicio muestra solo el puntaje; al tocarlo se abre el detalle completo (Italo 2026-12-03)
+  const detalle = `
       <div class="cump-top"><h2>Cumplimiento <button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button></h2><div class="seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div></div>
       <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
-      <div class="seg seg-sm"><button class="${S.cumpMode === 'mus' ? '' : 'on'}" data-a="cumpMode" data-v="gen">General</button><button class="${S.cumpMode === 'mus' ? 'on' : ''}" data-a="cumpMode" data-v="mus">Por músculo</button></div>
-      ${S.cumpMode === 'mus' ? `<div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
-      <div class="bars" style="gap:8px">${(() => { const n = ws.length, maxV = Math.max(...Object.values(META).map(x => x[1])) * n * 1.15;
-        return musR.map(x => { const [lo, hi] = META[x.m].map(v => v * n), a2 = Math.round(x.a * 2) / 2;
-          return `<div class="mus-row ${a2 >= lo ? 'okm' : a2 >= lo * .6 ? 'midm' : 'behind'}"><span class="m">${MUS[x.m]}</span>
-          <div class="bar"><span class="zone" style="left:${lo / maxV * 100}%;width:${(hi - lo) / maxV * 100}%"></span><span class="fill" style="width:${Math.min(a2, maxV) / maxV * 100}%"></span></div><span class="v">${fmt(a2)}<span class="muted"> / ${lo}-${hi}</span></span></div>`; }).join(''); })()}</div>
-      ` : `
       <div class="cump">
         <div class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}</b><span>de 100</span></div>
         <div class="cump-parts">
@@ -1523,8 +1531,26 @@ function viewInicioApp() {
           ${part('Días', W.dias, `${W.n}/${CUMP.dias * ws.length}`)}
           ${part('Esfuerzo', W.esf, `${Math.round(W.esf * 100)}%`)}
         </div>
-      </div>`}
+      </div>
+      <!-- General y Por músculo juntos, sin selector, así la ventana no cambia de alto (Italo 2026-12-03) -->
+      <h3 class="cump-sub">Por músculo</h3>
+      <div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
+      <div class="bars" style="gap:8px">${(() => { const n = ws.length, maxV = Math.max(...Object.values(META).map(x => x[1])) * n * 1.15;
+        return musR.map(x => { const [lo, hi] = META[x.m].map(v => v * n), a2 = Math.round(x.a * 2) / 2;
+          return `<div class="mus-row ${a2 >= lo ? 'okm' : a2 >= lo * .6 ? 'midm' : 'behind'}"><span class="m">${MUS[x.m]}</span>
+          <div class="bar"><span class="zone" style="left:${lo / maxV * 100}%;width:${(hi - lo) / maxV * 100}%"></span><span class="fill" style="width:${Math.min(a2, maxV) / maxV * 100}%"></span></div><span class="v">${fmt(a2)}<span class="muted"> / ${lo}-${hi}</span></span></div>`; }).join(''); })()}</div>`;
+  return `
+    <section class="inicio-seccion">
+      <button class="cump-mini" data-a="cumpVer" aria-label="Ver el detalle de cumplimiento">
+        <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}</b><span>de 100</span></span>
+        <span class="cump-mini-t"><h2>Cumplimiento</h2>
+          <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${W.n}/${CUMP.dias * ws.length} días · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
+</span>
+        <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
+      </button>
     </section>
+    ${S.cumpVer ? `<div class="sheet-bg" data-a="cumpVer"><div class="sheet cump-sheet" data-a="noop">${detalle}
+      <button class="btn primary block" data-a="cumpVer">Listo</button></div></div>` : ''}
     ${musculosInicio()}
     <section class="inicio-seccion">
       <div class="slot-head"><h2>Tus entrenamientos</h2><span class="small muted">últimas ${SEM} semanas</span></div>
