@@ -73,13 +73,13 @@ Los ajustes que valen para todos (hoy, el color del muñeco a carga máxima) se 
    ```
 3. Abre la app y entra a **Cuenta**: aparece la tarjeta. Para quitar a alguien: `delete from public.admins where user_id = '…';`
 
-## Cuenta lectora de comentarios
+## Cuenta de Claude para los comentarios
 
-Para que Claude (u otra herramienta) lea los comentarios de la burbuja sin entrar a la app. Es una cuenta aparte que **solo puede leer comentarios**: no los marca como resueltos ni ve series, rutinas o ajustes de nadie. **No uses la clave secreta (service_role)**: esa abre toda la base.
+Para que Claude (u otra herramienta) lea los comentarios de la burbuja, los **responda** y los marque como **resueltos** sin entrar a la app. Es una cuenta aparte que solo puede hacer eso: no cambia el texto de un comentario ni ve series, rutinas o ajustes de nadie. **No uses la clave secreta (service_role)**: esa abre toda la base. La respuesta la ve quien comentó en **Cuenta → Mis comentarios**.
 
-1. **SQL Editor → New query** → pega entero `supabase/esquema.sql` de nuevo → **Run** (crea la tabla `lectores_comentarios`; no toca tus datos).
-2. **Authentication → Users → Add user → Create new user**: un correo inventado (por ejemplo `lector.woodgym@example.com`), una contraseña larga generada por tu gestor de contraseñas y marca **Auto Confirm User** → **Create user**.
-3. **SQL Editor → New query** → pega esto con ese correo → **Run**:
+1. **Authentication → Users → Add user → Create new user**: un correo inventado (por ejemplo `lector.woodgym@example.com`), una contraseña larga generada por tu gestor de contraseñas y marca **Auto Confirm User** → **Create user**.
+2. **SQL Editor → New query** → pega entero `supabase/esquema.sql` de nuevo → **Run** (agrega la respuesta a los comentarios y la tabla `lectores_comentarios`; no toca tus datos).
+3. **New query** → pega esto con ese correo → **Run**:
    ```sql
    insert into public.lectores_comentarios (user_id)
    select id from auth.users where email = 'lector.woodgym@example.com' on conflict do nothing;
@@ -89,11 +89,11 @@ Para que Claude (u otra herramienta) lea los comentarios de la burbuja sin entra
    SUPABASE_URL=https://<tu-ref>.supabase.co
    SUPABASE_CLAVE=<la clave pública, la misma de la variable del repo>
    LECTOR_CORREO=lector.woodgym@example.com
-   LECTOR_CLAVE=<la contraseña del paso 2>
+   LECTOR_CLAVE=<la contraseña del paso 1>
    ```
-5. Leer: `python3 scripts/leer_comentarios.py` (pendientes), `--todos` o `--json`.
+5. Usar: `python3 scripts/leer_comentarios.py` (pendientes; `--todos`, `--json`), `--responder ID "texto"`, `--resolver ID`, `--reabrir ID`.
 
-Para quitarle el acceso: `delete from public.lectores_comentarios;` o borra el usuario en **Authentication → Users**. Si la contraseña se filtra, cámbiala ahí mismo (lo peor que alguien puede hacer con ella es leer los comentarios).
+Para quitarle el acceso: `delete from public.lectores_comentarios;` o borra el usuario en **Authentication → Users**. Si la contraseña se filtra, cámbiala ahí mismo (lo peor que alguien puede hacer con ella es leer, responder o marcar comentarios).
 
 ## Probar que funciona
 

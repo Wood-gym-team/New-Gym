@@ -732,6 +732,8 @@ html:has(.sheet-bg) { overflow: hidden; }
 .com-it.hecho { opacity: .6; }
 .com-it p { margin: 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .com-meta { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.com-resp { border-left: 3px solid var(--accent); padding: 4px 0 4px 10px; font-size: 13px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.com-resp b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; white-space: normal; }
 .com-acc { display: flex; gap: 8px; flex-wrap: wrap; }
 .com-acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; }
 .com-sheet { max-height: 90vh; }
@@ -2568,14 +2570,14 @@ document.addEventListener('click', ev => {
 }, true);
 addEventListener('resize', () => { if (FB.on) fbRender(); });
 
-// Cuenta: activar la burbuja y, para un administrador, ver los comentarios
+// Cuenta: activar la burbuja, ver los propios (con su respuesta) y, para un administrador, ver todos
 function comentariosCard() {
   const pend = DB && DB.comentarios ? DB.comentarios.pendientes() : 0;
   return `<section class="card">
     <div class="slot-head"><h2>Comentarios</h2>${pend ? `<span class="small muted">${pend} esperando envío</span>` : ''}</div>
-    <div class="btn-row" style="${S.esAdmin ? '' : 'grid-template-columns:1fr'}">
+    <div class="btn-row">
       <button class="btn ${FB.on ? 'ghost' : 'primary'}" data-a="fbBoton">${FB.on ? 'Quitar burbuja' : 'Dejar comentario'}</button>
-      ${S.esAdmin ? `<button class="btn ghost" data-a="comAbrir">Ver comentarios</button>` : ''}
+      <button class="btn ghost" data-a="comAbrir">${S.esAdmin ? 'Ver comentarios' : 'Mis comentarios'}</button>
     </div>
   </section>`;
 }
@@ -2585,12 +2587,13 @@ function comSheet() {
   const n = k => (V.filas || []).filter(c => k === 'todos' || (k === 'hechos' ? c.resuelto : !c.resuelto)).length;
   const fecha = iso => { const f = new Date(iso); return `${fechaTxt(f)} · ${horaTxt(iso)}`; };
   return `<div class="sheet-bg" data-a="comCerrar"><div class="sheet com-sheet" data-a="noop">
-    <span class="eyebrow">Administrador</span><h2>Comentarios</h2>
+    ${V.mios ? '<h2>Mis comentarios</h2><p class="small muted">Aquí ves si ya se resolvió y la respuesta, si hay.</p>' : '<span class="eyebrow">Administrador</span><h2>Comentarios</h2>'}
     <div class="seg">${[['pend', 'Pendientes'], ['hechos', 'Resueltos'], ['todos', 'Todos']].map(([k, l]) => `<button class="${V.filtro === k ? 'on' : ''}" data-a="comFiltro" data-v="${k}">${l}${V.filas ? ` ${n(k)}` : ''}</button>`).join('')}</div>
-    ${V.cargando ? '<p class="small muted">Cargando…</p>' : V.error ? `<div class="note bad"><b>${esc(V.error)}</b></div>` : lista.length ? `<div class="com-list">${lista.map(c => `<div class="com-it ${c.resuelto ? 'hecho' : ''}">
+    ${V.cargando ? '<p class="small muted">Cargando…</p>' : V.error ? `<div class="note bad"><b>${esc(V.error)}</b></div>` : lista.length ? `<div class="com-list">${lista.map(c => `<div class="com-it ${c.resuelto && !V.mios ? 'hecho' : ''}">
       <p>${esc(c.texto)}</p>
-      <span class="com-meta">${esc(c.email || 'sin correo')} · ${fecha(c.hecho_en || c.creado_en)}<br>${esc(c.pantalla || '')}${c.elemento ? ` · «${esc(c.elemento)}»` : ''}</span>
-      <span class="com-acc">${c.x != null ? `<button data-a="comPunto" data-v="${c.id}">Ver punto</button>` : ''}<button data-a="comMarcar" data-v="${c.id}">${c.resuelto ? 'Reabrir' : 'Resuelto ✓'}</button></span>
+      <span class="com-meta">${V.mios ? `${fecha(c.hecho_en || c.creado_en)} · ${c.resuelto ? 'Resuelto ✓' : 'Pendiente'}` : `${esc(c.email || 'sin correo')} · ${fecha(c.hecho_en || c.creado_en)}`}<br>${esc(c.pantalla || '')}${c.elemento ? ` · «${esc(c.elemento)}»` : ''}</span>
+      ${c.respuesta ? `<div class="com-resp"><b>Respuesta${c.respondido_en ? ` · ${fecha(c.respondido_en)}` : ''}</b>${esc(c.respuesta)}</div>` : ''}
+      ${V.mios ? '' : `<span class="com-acc">${c.x != null ? `<button data-a="comPunto" data-v="${c.id}">Ver punto</button>` : ''}<button data-a="comMarcar" data-v="${c.id}">${c.resuelto ? 'Reabrir' : 'Resuelto ✓'}</button></span>`}
     </div>`).join('')}</div>` : '<p class="small muted">No hay comentarios aquí.</p>'}
     <button class="btn primary block" data-a="comCerrar">Listo</button>
   </div></div>`;
@@ -2598,9 +2601,9 @@ function comSheet() {
 const COM_ACC = {
   fbBoton() { FB.on = !FB.on; FB.menu = FB.on; FB.card = null; fbGuardar(); fbRender(); render(); },
   async comAbrir() {
-    S.comVer = { filtro: 'pend', cargando: true }; render();
+    S.comVer = { filtro: S.esAdmin ? 'pend' : 'todos', mios: !S.esAdmin, cargando: true }; render();
     try { S.comVer.filas = await DB.comentarios.listar(); }
-    catch (e) { S.comVer.error = e.estado === 0 ? 'Sin conexión.' : e.estado === 404 ? 'Falta crear la tabla de comentarios en Supabase.' : `No se pudieron leer: ${e.message || e}`; }
+    catch (e) { S.comVer.error = e.estado === 0 ? 'Sin conexión.' : e.estado === 401 ? 'Entra a tu cuenta para ver tus comentarios.' : e.estado === 404 ? 'Falta crear la tabla de comentarios en Supabase.' : `No se pudieron leer: ${e.message || e}`; }
     if (S.comVer) { S.comVer.cargando = false; render(); }
   },
   comCerrar() { S.comVer = null; render(); },

@@ -364,7 +364,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
       }
       return enviandoCom;
     },
-    // Solo para administradores (la base no le muestra los ajenos a nadie más).
+    // Un administrador recibe todos; los demás, solo los suyos (lo filtra la base).
     listar: () => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.listarComentarios(); },
     marcar: (id, resuelto) => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.marcarComentario(id, resuelto); },
   };

@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Lee los comentarios de la burbuja desde Supabase con la cuenta lectora.
+"""Lee, responde y resuelve los comentarios de la burbuja con la cuenta de Claude.
 
-    python3 scripts/leer_comentarios.py              # pendientes
-    python3 scripts/leer_comentarios.py --todos      # también los resueltos
-    python3 scripts/leer_comentarios.py --json       # crudo, para procesar
+    python3 scripts/leer_comentarios.py                       # pendientes
+    python3 scripts/leer_comentarios.py --todos               # también los resueltos
+    python3 scripts/leer_comentarios.py --json                # crudo, para procesar
+    python3 scripts/leer_comentarios.py --responder ID "texto"  # la ve quien comentó
+    python3 scripts/leer_comentarios.py --resolver ID         # (o --reabrir ID)
+
+Responder y resolver se pueden juntar: --responder ID "texto" --resolver ID.
 
 Necesita cuatro variables de entorno (nunca en el repo, que es público):
     SUPABASE_URL     https://<ref>.supabase.co
@@ -11,7 +15,7 @@ Necesita cuatro variables de entorno (nunca en el repo, que es público):
     LECTOR_CORREO    correo de la cuenta lectora
     LECTOR_CLAVE     contraseña de la cuenta lectora
 
-La cuenta lectora solo puede leer comentarios (ver supabase/LEEME.md).
+La cuenta solo puede leer comentarios, responderlos y marcarlos (ver supabase/LEEME.md).
 Sin dependencias: solo la biblioteca estándar de Python.
 """
 import json
@@ -24,12 +28,14 @@ import urllib.request
 FALTAN = [v for v in ("SUPABASE_URL", "SUPABASE_CLAVE", "LECTOR_CORREO", "LECTOR_CLAVE") if not os.environ.get(v)]
 
 
-def pedir(url, clave, token=None, cuerpo=None):
+def pedir(url, clave, token=None, cuerpo=None, metodo=None):
     cab = {"apikey": clave, "Content-Type": "application/json"}
     if token:
         cab["Authorization"] = "Bearer " + token
+    if metodo == "PATCH":
+        cab["Prefer"] = "return=representation"
     datos = json.dumps(cuerpo).encode() if cuerpo is not None else None
-    req = urllib.request.Request(url, data=datos, headers=cab, method="POST" if datos else "GET")
+    req = urllib.request.Request(url, data=datos, headers=cab, method=metodo or ("POST" if datos else "GET"))
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r)
@@ -51,7 +57,24 @@ def main():
     if not token:
         sys.exit("No se pudo entrar con la cuenta lectora.")
 
-    filtro = {"select": "id,email,texto,pantalla,elemento,version,creado_en,resuelto,x,y,vista",
+    cambios = {}
+    args = sys.argv[1:]
+    for opcion, campo, valor in (("--responder", "respuesta", None), ("--resolver", "resuelto", True), ("--reabrir", "resuelto", False)):
+        if opcion in args:
+            i = args.index(opcion)
+            if i + 1 >= len(args) or (valor is None and i + 2 >= len(args)):
+                sys.exit(f"Uso: {opcion} ID" + (' "texto"' if valor is None else ""))
+            cambios.setdefault(args[i + 1], {})[campo] = args[i + 2] if valor is None else valor
+    if cambios:
+        for cid, cuerpo in cambios.items():
+            filas = pedir(f"{base}/rest/v1/comentarios?id=eq.{urllib.parse.quote(cid)}", clave,
+                          token=token, cuerpo=cuerpo, metodo="PATCH")
+            if not filas:
+                sys.exit(f"No se encontró el comentario {cid} (o la cuenta no tiene permiso).")
+            print(f"Listo {cid}: " + ", ".join(f"{k}={v!r}" for k, v in cuerpo.items()))
+        return
+
+    filtro = {"select": "*",
               "order": "creado_en.desc", "limit": "500"}
     if "--todos" not in sys.argv:
         filtro["resuelto"] = "eq.false"
@@ -69,6 +92,9 @@ def main():
         print(f"[{(c.get('creado_en') or '')[:16].replace('T', ' ')}] {c.get('email') or 'sin correo'} · {estado}")
         print(f"  Pantalla: {c.get('pantalla') or '-'}{punto}" + (f" · elemento: {c['elemento']}" if c.get("elemento") else ""))
         print("  " + (c.get("texto") or "").replace("\n", "\n  "))
+        if c.get("respuesta"):
+            print("  ↳ Respuesta: " + c["respuesta"].replace("\n", "\n    "))
+        print(f"  id: {c.get('id')}")
         print()
     print(f"{len(filas)} comentario(s).")
 

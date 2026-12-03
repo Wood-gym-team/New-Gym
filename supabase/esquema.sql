@@ -232,6 +232,10 @@ create table if not exists public.comentarios (
   resuelto  boolean not null default false
 );
 create index if not exists comentarios_creado on public.comentarios (creado_en desc);
+-- Respuesta a quien comentó (la escribe un administrador o la cuenta de Claude; la ve el dueño).
+alter table public.comentarios add column if not exists respuesta text
+  check (respuesta is null or char_length(respuesta) <= 2000);
+alter table public.comentarios add column if not exists respondido_en timestamptz;
 
 create or replace function public.comentario_dueno()
 returns trigger
@@ -250,6 +254,24 @@ drop trigger if exists comentario_dueno on public.comentarios;
 create trigger comentario_dueno before insert on public.comentarios
   for each row execute function public.comentario_dueno();
 
+-- La fecha de la respuesta la pone la base, no la app.
+create or replace function public.comentario_respuesta()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  if new.respuesta is distinct from old.respuesta then
+    new.respuesta := nullif(btrim(new.respuesta), '');
+    new.respondido_en := case when new.respuesta is null then null else now() end;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists comentario_respuesta on public.comentarios;
+create trigger comentario_respuesta before update on public.comentarios
+  for each row execute function public.comentario_respuesta();
+
 alter table public.comentarios enable row level security;
 drop policy if exists deja_el_suyo on public.comentarios;
 drop policy if exists ve_el_suyo_o_admin on public.comentarios;
@@ -262,16 +284,17 @@ create policy admin_resuelve on public.comentarios for update to authenticated
   using ((select public.es_admin())) with check ((select public.es_admin()));
 revoke all on public.comentarios from anon, authenticated;
 grant select, insert on public.comentarios to authenticated;
-grant update (resuelto) on public.comentarios to authenticated;
+grant update (resuelto, respuesta) on public.comentarios to authenticated;
 
 -- ---------------------------------------------------------------------------
--- Cuenta lectora de comentarios (para que Claude u otra herramienta los lea).
+-- Cuenta de Claude para los comentarios (u otra herramienta que los revise).
 -- Es un usuario normal de Supabase Auth que además está en esta tabla: puede
--- LEER todos los comentarios y nada más (no los marca, no ve series ni rutinas
--- de nadie). Se agrega una vez en el SQL Editor, con el correo de esa cuenta:
+-- LEER todos los comentarios, RESPONDERLOS y marcarlos como resueltos, y nada
+-- más (no ve series, rutinas ni ajustes de nadie, ni cambia el texto de un
+-- comentario). Se agrega una vez en el SQL Editor, con el correo de esa cuenta:
 --   insert into public.lectores_comentarios (user_id)
 --   select id from auth.users where email = 'CORREO_LECTOR' on conflict do nothing;
--- Pasos completos en supabase/LEEME.md › Cuenta lectora de comentarios.
+-- Pasos completos en supabase/LEEME.md › Cuenta de Claude para los comentarios.
 -- ---------------------------------------------------------------------------
 
 create table if not exists public.lectores_comentarios (
@@ -293,5 +316,9 @@ as $$
 $$;
 
 drop policy if exists lector_lee on public.comentarios;
+drop policy if exists lector_responde on public.comentarios;
 create policy lector_lee on public.comentarios for select to authenticated
   using ((select public.es_lector_comentarios()));
+-- Solo puede tocar resuelto y respuesta (ver los grant de arriba).
+create policy lector_responde on public.comentarios for update to authenticated
+  using ((select public.es_lector_comentarios())) with check ((select public.es_lector_comentarios()));
