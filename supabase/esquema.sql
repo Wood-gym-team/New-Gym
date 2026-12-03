@@ -263,3 +263,35 @@ create policy admin_resuelve on public.comentarios for update to authenticated
 revoke all on public.comentarios from anon, authenticated;
 grant select, insert on public.comentarios to authenticated;
 grant update (resuelto) on public.comentarios to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Cuenta lectora de comentarios (para que Claude u otra herramienta los lea).
+-- Es un usuario normal de Supabase Auth que además está en esta tabla: puede
+-- LEER todos los comentarios y nada más (no los marca, no ve series ni rutinas
+-- de nadie). Se agrega una vez en el SQL Editor, con el correo de esa cuenta:
+--   insert into public.lectores_comentarios (user_id)
+--   select id from auth.users where email = 'CORREO_LECTOR' on conflict do nothing;
+-- Pasos completos en supabase/LEEME.md › Cuenta lectora de comentarios.
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.lectores_comentarios (
+  user_id   uuid primary key references auth.users (id) on delete cascade,
+  creado_en timestamptz not null default now()
+);
+alter table public.lectores_comentarios enable row level security;
+-- Sin políticas: nadie la lee ni la cambia desde la app; solo el SQL Editor.
+revoke all on public.lectores_comentarios from anon, authenticated;
+
+create or replace function public.es_lector_comentarios()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (select 1 from public.lectores_comentarios where user_id = auth.uid());
+$$;
+
+drop policy if exists lector_lee on public.comentarios;
+create policy lector_lee on public.comentarios for select to authenticated
+  using ((select public.es_lector_comentarios()));
