@@ -42,6 +42,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo: un botón para iniciar el entrenamiento, con opciones de elegir o crear una rutina.
 - `app/index.html`: `empBoton()` arriba de Inicio y la ventana `empSheet()` (acciones `empAbrir`, `empGo`, `empNueva`, `empCerrar`). Elegir una rutina hace lo mismo que su ▶ en Sesión (pasa un instante por la lista, así el gesto atrás vuelve a ella). Crear abre Editar con un slot vacío y, al cerrar con ejercicios, entra a la sesión (`S.empNueva`). Con sesión en curso el botón dice "Seguir entrenamiento" y la retoma.
 - Probado con Playwright sobre el artefacto armado (elegir, crear, seguir y atrás), sin errores. `verificar.sh` → TODO OK.
+- Italo (después): una opción de entrenamiento libre, sin rutina. En la ventana va "Entrenamiento libre" (acción `empLibre`): crea una rutina interna `libre: true` que no se guarda en Supabase (`guardarTodo` la salta), viaja con la sesión en curso (`libreRut` en el guardado local, se repone en `restaurarSesion` y `cargarRutinas`) y no aparece en la lista salvo en curso. Parte con el slot vacío para elegir el primer ejercicio. Arreglo de paso: al agregar el primer ejercicio a una sesión vacía, la serie 1 partía en 0 kg y 0 reps; ahora toma la meta.
 - Pendiente: que Italo lo pruebe y diga si lo quiere también en otro lado o con otro texto.
 
 ---
