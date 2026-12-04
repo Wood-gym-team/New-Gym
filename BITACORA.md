@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · solo los 2 PR más recientes
+
+- Italo pidió que Versiones de prueba muestre solo los 2 PR más recientes y un campo para escribir otro. Ahora hay un campo "Otro PR: número o nombre": vacío muestra los 2 actualizados más recientemente (y cuántos más hay); con texto busca entre todos los abiertos por número, título o rama, sin importar tildes (`prItems`).
+- Commit: el de este PR.
+
 ## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · versiones de prueba cada 10 minutos
 
 - Con el PR 44 la app ya se publica bien (con PR #40 y #37 en `pr/`), pero `vista-previa.yml` (`pull_request_target`) también da `startup_failure`: en este repo esos eventos no alcanzan a partir (probablemente una regla de Actions de la organización; desde acá no se puede ver).

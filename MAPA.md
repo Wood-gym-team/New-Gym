@@ -17,7 +17,7 @@ prototipo/
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
   index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaInicio (sección y ventana de Inicio)
-                       versiones de prueba de los PR: prCargar, prLimpiar, prCard (en la tarjeta de administrador), EN_PRUEBA
+                       versiones de prueba de los PR: prCargar, prLimpiar, prCard, prItems (2 recientes + búsqueda) (en la tarjeta de administrador), EN_PRUEBA
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia

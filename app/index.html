@@ -1361,19 +1361,33 @@ async function prLimpiar(abiertos) {
     }
   } catch {}
 }
-function prCard() {
-  const P = S.prs || { cargando: true };
+// Sin búsqueda muestra los 2 PR más recientes; con texto busca entre todos por número, título o rama (Italo 2026-12-04).
+const prSinTilde = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function prItems() {
+  const P = S.prs || {}, todos = (P.lista || []).slice().sort((a, b) => (b.actualizado || '').localeCompare(a.actualizado || ''));
+  const q = prSinTilde(S.prQ).replace(/^#/, '').trim();
+  const lista = !q ? todos.slice(0, 2)
+    : /^\d+$/.test(q) ? todos.filter(p => String(p.numero).startsWith(q))
+    : todos.filter(p => prSinTilde(p.titulo + ' ' + p.rama).includes(q));
   const fecha = x => new Date(x).toLocaleString('es-CL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const items = (P.lista || []).map(p => `<div class="pr-item">
+  const items = lista.map(p => `<div class="pr-item">
       <span><b>#${p.numero} ${esc(p.titulo)}</b><span class="small muted">${p.borrador ? 'Borrador · ' : ''}actualizado ${fecha(p.actualizado)}${p.cambia_datos ? ' · <span style="color:var(--bad)">cambia los datos del celular</span>' : ''}</span></span>
       <button class="btn ghost" data-a="prAbrir" data-v="${p.numero}">Abrir</button>
     </div>`).join('');
+  if (!todos.length) return '<p class="small muted">No hay PR abiertos.</p>';
+  if (!items) return '<p class="small muted">Ningún PR abierto calza con eso.</p>';
+  const mas = !q && todos.length > 2 ? `<p class="small muted">Hay ${todos.length - 2} más: escribe su número o nombre arriba.</p>` : '';
+  return `<div class="pr-lista">${items}</div>${mas}`;
+}
+function prCard() {
+  const P = S.prs || { cargando: true };
   return `<div class="slot-head" style="margin-top:14px"><h2>Versiones de prueba</h2></div>
     <p class="small muted">Abre la app como queda con un PR abierto, con tu misma cuenta y datos, para probarla antes de aprobarlo. Arriba sale un aviso para volver a la oficial.</p>
     ${EN_PRUEBA ? `<button class="btn primary block" data-a="prOficial">Volver a la versión oficial</button>` : ''}
     ${P.cargando ? '<p class="small muted">Buscando…</p>'
       : P.error ? `<p class="small muted">${esc(P.error)}</p>`
-      : items ? `<div class="pr-lista">${items}</div>` : '<p class="small muted">No hay PR abiertos.</p>'}
+      : `<input class="txt" data-in="prQ" inputmode="search" placeholder="Otro PR: número o nombre" value="${esc(S.prQ || '')}" aria-label="Buscar otro PR">
+        <div id="prLista">${prItems()}</div>`}
     <div class="btn-row"><button class="btn ghost" data-a="prActualizar" ${P.cargando ? 'disabled' : ''}>Actualizar lista</button></div>`;
 }
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
@@ -2686,6 +2700,7 @@ document.addEventListener('input', ev => {
   if (k === 'rutName') { RUT[S.edRut].name = ev.target.value; }
   if (k === 'edName' || k === 'rutName') guardarLuego();
   if (k === 'admH' || k === 'admS' || k === 'admL') { admMover(); return; }
+  if (k === 'prQ') { S.prQ = ev.target.value; const l = document.getElementById('prLista'); if (l) l.innerHTML = prItems(); return; }
   if (k === 'q') { S.q = ev.target.value; const l = document.getElementById('pickList'); if (l) l.innerHTML = pickerHtml(); }
 });
 document.addEventListener('click', ev => {
