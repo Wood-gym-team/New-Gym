@@ -17,6 +17,7 @@ prototipo/
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
   index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso)
+                       botón Empezar entrenamiento (Inicio): empBoton, empSheet, acciones empAbrir/empGo/empNueva
                        pestaña Progreso: viewProgreso = cumpDetalle + constanciaHtml + fuerzaDetalle; cumpDatos calcula las 12 semanas
                        versiones de prueba de los PR: prCargar, prLimpiar, prCard (en la tarjeta de administrador), EN_PRUEBA
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano

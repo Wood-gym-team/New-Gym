@@ -37,6 +37,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Agregar botón para empezar entrenamiento") · Botón Empezar entrenamiento en Inicio
+
+- Italo: un botón para iniciar el entrenamiento, con opciones de elegir o crear una rutina.
+- `app/index.html`: `empBoton()` arriba de Inicio y la ventana `empSheet()` (acciones `empAbrir`, `empGo`, `empNueva`, `empCerrar`). Elegir una rutina hace lo mismo que su ▶ en Sesión (pasa un instante por la lista, así el gesto atrás vuelve a ella). Crear abre Editar con un slot vacío y, al cerrar con ejercicios, entra a la sesión (`S.empNueva`). Con sesión en curso el botón dice "Seguir entrenamiento" y la retoma.
+- Probado con Playwright sobre el artefacto armado (elegir, crear, seguir y atrás), sin errores. `verificar.sh` → TODO OK.
+- Pendiente: que Italo lo pruebe y diga si lo quiere también en otro lado o con otro texto.
+
+---
+
 ## 2026-12-04 · Claude (hilo "Actualizar artefacto con la app actual") · Color del muñeco a 0% y 100%
 
 - Italo: que se pueda elegir todo el color del muñeco, a 0% y a 100%. En Opciones de diseño hay dos controles: "sin carga (0%)" y "a carga máxima (100%)", cada uno con "Volver al original", más un muñeco de muestra y la escala.
