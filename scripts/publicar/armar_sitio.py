@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import urllib.error
 import urllib.request
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -62,12 +63,16 @@ def version_datos(texto):
 
 
 def prs_abiertos(repo, token):
-    pedido = urllib.request.Request(
-        f"https://api.github.com/repos/{repo}/pulls?state=open&per_page=100",
-        headers={"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {token}"} if token else {})},
-    )
-    with urllib.request.urlopen(pedido, timeout=30) as r:
-        return json.load(r)
+    url = f"https://api.github.com/repos/{repo}/pulls?state=open&per_page=100"
+    # El repo es público: si el token no alcanza, se pide sin token.
+    for t in ([token] if token else []) + [None]:
+        cab = {"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {t}"} if t else {})}
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=cab), timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            print(f"No se pudo listar los PR ({e.code}){', se intenta sin token' if t else ''}")
+    return []
 
 
 def main():
