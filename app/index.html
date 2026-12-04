@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
 <meta name="theme-color" content="#281C14">
+<script>
+const CLAVE_TEMA = 'gym-tema';
+function aplicarTema(tema) {
+  const claro = tema === 'light';
+  document.documentElement.dataset.theme = claro ? 'light' : 'dark';
+  document.querySelector('meta[name="theme-color"]').content = claro ? '#F3E4D0' : '#281C14';
+}
+let temaInicial;
+try { temaInicial = localStorage.getItem(CLAVE_TEMA); } catch {}
+aplicarTema(temaInicial);
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconos/favicon.ico" sizes="any">
 <link rel="icon" href="iconos/icono-192.png" type="image/png">
@@ -50,7 +61,7 @@
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-/* Roble oscuro fijo. Roble claro queda disponible con data-theme="light". */
+/* Roble oscuro por defecto. El selector de Cuenta aplica data-theme. */
 :root:not([data-theme="light"]) {
   color-scheme: dark;
   --bg: #211711;
@@ -1370,6 +1381,13 @@ function viewCuenta() {
     <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
     <div class="btn-row">${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button><button class="btn ghost" data-a="lgSalir">Salir</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
   </section>
+  <section class="card">
+    <div class="slot-head"><h2><label for="temaCuenta">Tema de color</label></h2></div>
+    <select id="temaCuenta" class="txt">
+      <option value="dark">Roble oscuro</option>
+      <option value="light" ${document.documentElement.dataset.theme === 'light' ? 'selected' : ''}>Roble claro</option>
+    </select>
+  </section>
   ${sesionesInicio('card')}
   ${comentariosCard()}
   ${adminCard()}
@@ -2580,6 +2598,11 @@ function selSlot(ev) {
 }
 document.addEventListener('change', ev => {
   const t = ev.target;
+  if (t.id === 'temaCuenta') {
+    aplicarTema(t.value);
+    try { localStorage.setItem(CLAVE_TEMA, t.value); } catch {}
+    return;
+  }
   if (t.dataset && t.dataset.hs && S.hsVer) {
     const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = String(t.value).trim().replace(',', '.'), v = raw === '' ? null : parseFloat(raw);
     if (!x || (v != null && (isNaN(v) || v < 0))) { render(); return; }
