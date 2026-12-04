@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-04 | Hilo Claude "Mostrar avance de fuerza estimada" | `claude/project-thread-42hbhf` | `app/index.html` (Inicio: sección Avance de fuerza), `scripts/artefacto/datos-demo.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -37,6 +36,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+## 2026-12-04 · Claude (hilo "Mostrar avance de fuerza estimada") · avance de fuerza en Inicio
+
+- Italo notó que el puntaje mide volumen (series efectivas) pero no la sobrecarga progresiva, y que no sirve comparar kilos entre ejercicios (laterales vs. sentadilla). Aprobó medirla con la fuerza estimada (1RM estimado).
+- Nueva sección **Avance de fuerza** en Inicio, debajo del muñeco: el % promedio de avance y cuántos ejercicios suben. Al tocarla se abre una ventana con **Por músculo** (mismas zonas que Cumplimiento, barra que parte del centro: verde si subió, roja si bajó) y **Por ejercicio** (lista ordenada por avance; al tocar uno se abre su gráfico semana a semana y se puede tocar cada punto para ver la mejor serie).
+- Cálculo (`calcFuerza`, `avanceDe`): 1RM estimado con Epley usando reps + RIR (`peso × (1 + (reps + RIR) / 30)`; RIR vacío cuenta como 2), la mejor serie de cada semana, sin las bajadas de drop set ni los ejercicios sin peso. Avance = última semana con datos contra la primera, dentro de las últimas 12 semanas. Por músculo = promedio de los ejercicios donde es principal. El puntaje de cumplimiento no cambia.
+- Datos de ejemplo del artifact (`gym-demo-v4`): sesiones en orden de fecha y peso que sube ~1,5% cada 2 sesiones (curl estancado, tríceps bajando) para que se vea de todo.
+- Pendiente: que Italo lo pruebe en el artifact. Ideas si las pide: elegir 4/8/12 semanas, contar también los músculos secundarios, pintar el muñeco según el avance.
+- Commit: el de este PR.
 
 ## 2026-12-04 · Claude (hilo "Quitar animación de página al volver atrás") · cerrar ventanas con el gesto atrás
 
