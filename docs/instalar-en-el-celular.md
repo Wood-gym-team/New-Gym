@@ -31,7 +31,7 @@ En iPhone: Safari → Compartir → **Agregar a inicio**.
 
 ## Probar un PR antes de aprobarlo
 
-- Cada PR abierto también se publica, en `.../New-Gym/pr/<número>/`, a los 1-2 minutos de abrirlo o actualizarlo. Al cerrarlo se borra.
+- Cada PR abierto también se publica, en `.../New-Gym/pr/<número>/`, unos 10-20 minutos después de abrirlo o actualizarlo (GitHub revisa cada 10 minutos). Al cerrarlo se borra igual. Para no esperar: **Actions → Publicar app → Run workflow**.
 - En la app: **Cuenta → Ajustes de administrador → Versiones de prueba → Abrir**. Se abre dentro de la app instalada, con tu misma cuenta y datos (lo que anotes ahí queda anotado de verdad).
 - Arriba sale el aviso "Prueba · PR #N" con **Volver a la oficial** (la ✕ lo achica a un punto).
 - Solo se publican los PR de ramas de este repo, no los de copias (forks).

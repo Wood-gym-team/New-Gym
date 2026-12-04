@@ -37,6 +37,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · versiones de prueba cada 10 minutos
+
+- Con el PR 44 la app ya se publica bien (con PR #40 y #37 en `pr/`), pero `vista-previa.yml` (`pull_request_target`) también da `startup_failure`: en este repo esos eventos no alcanzan a partir (probablemente una regla de Actions de la organización; desde acá no se puede ver).
+- Se borra `vista-previa.yml`. `publicar.yml` corre además cada 10 minutos: el trabajo `revisar-prs` (`scripts/publicar/hay_cambios.py`) compara los PR abiertos con `pr/lista.json` publicado y solo si cambió algo corre `publicar`. Una versión de prueba aparece o se borra ~10-20 minutos después; se puede apurar con Run workflow.
+- Commit: el de este PR.
+
 ## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · arreglo de la publicación
 
 - Al fusionar el PR 42 la publicación falló en `deploy-pages` ("No artifacts named github-pages", aunque el artifact estaba subido) y la corrida por el PR cerrado dio `startup_failure`. Lo único distinto a la última publicación buena era el permiso `pull-requests: read` y el disparo por `pull_request_target`.

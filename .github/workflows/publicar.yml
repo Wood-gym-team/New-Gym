@@ -1,7 +1,8 @@
 # Publica la app en GitHub Pages: la carpeta app/ de main en la raíz y, en pr/N/,
 # una versión de prueba de cada PR abierto (se elige en Cuenta → Ajustes de administrador).
-# Corre cuando cambia main y cuando lo pide vista-previa.yml (al abrir, actualizar o cerrar un PR;
-# al cerrarlo, su carpeta se va).
+# Corre cuando cambia main y cada 10 minutos revisa si algún PR se abrió, cambió o se cerró
+# (scripts/publicar/hay_cambios.py); solo entonces publica de nuevo. Al cerrar un PR su carpeta se va.
+# (Los eventos de PR no sirven: pull_request_target no alcanza a partir en este repo.)
 # Una sola vez en GitHub (ver docs/instalar-en-el-celular.md):
 #   Settings → Pages → Source: GitHub Actions
 #   Settings → Secrets and variables → Actions → Variables: SUPABASE_URL y SUPABASE_CLAVE (la publishable)
@@ -12,15 +13,32 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
 permissions:
   contents: read
   pages: write
   id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
 jobs:
+  revisar-prs:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      cambio: ${{ steps.prs.outputs.cambio }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: prs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/publicar/hay_cambios.py
   publicar:
+    needs: revisar-prs
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.revisar-prs.outputs.cambio == 'true') }}
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     environment:
       name: github-pages
