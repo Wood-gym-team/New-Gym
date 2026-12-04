@@ -1,8 +1,18 @@
 <!-- Aviso de versión de prueba: lo agrega scripts/publicar/armar_sitio.py solo en pr/N/ -->
-<div id="avisoPrueba" style="position:fixed;z-index:2147483000;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top, 0px) + 6px);display:flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:999px;background:rgba(20,14,8,.88);color:#f5e6c8;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.4);border:1px solid #c98a2b;white-space:nowrap">
+<style>
+  /* Usa los colores de la app; los de respaldo sirven si un PR viejo no tiene esas variables. */
+  :root { --aviso-fondo: var(--surface, #2a1e14); --aviso-texto: var(--ink, #f5e6c8); --aviso-acento: var(--accent, #c98a2b); --aviso-acento-texto: var(--accent-ink, #1a120a); }
+  #avisoPrueba { position: fixed; z-index: 2147483000; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top, 0px) + 6px); display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; border-radius: 999px; background: var(--aviso-fondo); color: var(--aviso-texto); border: 1px solid var(--aviso-acento); box-shadow: 0 2px 10px rgba(0, 0, 0, .4); font: 600 12px/1.2 system-ui, sans-serif; white-space: nowrap; }
+  #avisoPrueba button { border: 0; font: inherit; cursor: pointer; border-radius: 999px; }
+  #avisoPruebaVolver { padding: 5px 10px; background: var(--aviso-acento); color: var(--aviso-acento-texto); }
+  #avisoPruebaOcultar { background: none; color: inherit; padding: 4px 6px; }
+  #avisoPrueba.chico { left: auto; right: 8px; transform: none; width: 14px; height: 14px; padding: 0; background: var(--aviso-acento); }
+  #avisoPrueba.chico > * { display: none; }
+</style>
+<div id="avisoPrueba">
   <span>Prueba · PR #__PR__</span>
-  <button type="button" id="avisoPruebaVolver" style="border:0;border-radius:999px;padding:5px 10px;background:#c98a2b;color:#1a120a;font:inherit;cursor:pointer">Volver a la oficial</button>
-  <button type="button" id="avisoPruebaOcultar" aria-label="Ocultar aviso" style="border:0;background:none;color:#f5e6c8;font:inherit;padding:4px 6px;cursor:pointer">✕</button>
+  <button type="button" id="avisoPruebaVolver">Volver a la oficial</button>
+  <button type="button" id="avisoPruebaOcultar" aria-label="Ocultar aviso">✕</button>
 </div>
 <script>
 (() => {
@@ -10,16 +20,7 @@
   // Volver reemplaza la página: el gesto atrás no regresa a la versión de prueba.
   document.getElementById('avisoPruebaVolver').onclick = () => location.replace(new URL('../../', location.href).href);
   // Ocultar lo achica a un punto; tocar el punto lo muestra de nuevo.
-  let chico = false;
-  document.getElementById('avisoPruebaOcultar').onclick = (e) => {
-    e.stopPropagation(); chico = true;
-    for (const h of a.children) h.style.display = 'none';
-    Object.assign(a.style, { left: 'auto', right: '8px', transform: 'none', width: '14px', height: '14px', padding: '0', background: '#c98a2b' });
-  };
-  a.addEventListener('click', () => {
-    if (!chico) return; chico = false;
-    for (const h of a.children) h.style.display = '';
-    Object.assign(a.style, { left: '50%', right: 'auto', transform: 'translateX(-50%)', width: '', height: '', padding: '4px 4px 4px 10px', background: 'rgba(20,14,8,.88)' });
-  });
+  document.getElementById('avisoPruebaOcultar').onclick = (e) => { e.stopPropagation(); a.classList.add('chico'); };
+  a.addEventListener('click', () => a.classList.remove('chico'));
 })();
 </script>
