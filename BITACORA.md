@@ -37,6 +37,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Codex · paleta Roble oscuro
+
+- Italo pidió aplicar Roble oscuro a la app conservando su diseño actual. Se cambiaron los colores de fondo, superficies, texto, acentos y barra del navegador.
+- El mapa muscular usa el mismo archivo, el mismo render y los mismos colores de carga configurados.
+- Pendiente al abrir el PR: confirmar el despliegue. Commit: el de este PR.
+
 ## 2026-12-04 · Claude (hilo "Mostrar avance de fuerza estimada") · avance de fuerza en Inicio
 
 - Italo notó que el puntaje mide volumen (series efectivas) pero no la sobrecarga progresiva, y que no sirve comparar kilos entre ejercicios (laterales vs. sentadilla). Aprobó medirla con la fuerza estimada (1RM estimado).
