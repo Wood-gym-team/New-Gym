@@ -43,6 +43,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Roble oscuro sigue por defecto. El ajuste de administrador para la carga muscular se conserva por separado.
 - Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
 
+## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · versiones de prueba de los PR
+
+- Italo quiere probar en el celular (gesto atrás, app instalada) cómo queda un PR antes de aprobarlo; el artifact no sirve para eso.
+- `publicar.yml` corre también al abrir, actualizar o cerrar un PR (`pull_request_target`, así usa el workflow de main y puede publicar). `scripts/publicar/armar_sitio.py` arma el sitio: la app de main en la raíz y la `app/` de cada PR abierto de este repo en `pr/N/`, más `pr/lista.json`. Nunca ejecuta código del PR, solo copia archivos. Al cerrar el PR su carpeta desaparece en la publicación siguiente.
+- En cada versión de prueba: versión `prN-sha`, copias del service worker con otro nombre (`gym-prN-app-…`, para no borrar las de la oficial) y un aviso arriba (`scripts/publicar/aviso-prueba.html`) con "Volver a la oficial" y ✕ para achicarlo.
+- `app/sw.js` de la oficial deja pasar `pr/` sin tocarlo. Cuenta → Ajustes de administrador → **Versiones de prueba** lista los PR y los abre (`prCargar`, `prCard`, `prAbrir`); al cargar la lista borra service workers y copias de PR ya cerrados. Si un PR cambia la versión de la base del celular (`app/datos/local.js`), avisa antes de abrirlo.
+- Comparte cuenta, sesión y datos del celular con la oficial (mismo sitio). La Redirect URL `https://wood-gym-team.github.io/New-Gym/**` ya cubre `pr/N/` para entrar con Google.
+- Probado con Playwright en local: la oficial abre PR #40 en `pr/40/`, su service worker queda aparte, las copias conviven y Volver regresa a la oficial.
+- Pendiente: que funcione la primera publicación desde un PR (solo corre después de fusionar este, porque `pull_request_target` usa el workflow de main). Commit: el de este PR.
+
 ## 2026-12-04 · Codex · paleta Roble oscuro
 
 - Italo pidió aplicar Roble oscuro a la app conservando su diseño actual. Se cambiaron los colores de fondo, superficies, texto, acentos y barra del navegador.

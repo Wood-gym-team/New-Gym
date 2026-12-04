@@ -464,6 +464,10 @@ details.det { margin-top: -4px; }
 .admin-ctl input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; border-radius: 9px; border: 1px solid var(--line); margin: 0; }
 .admin-ctl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); }
 .admin-ctl input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); }
+.pr-lista { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.pr-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.pr-item > span { flex: 1; min-width: 0; }
+.pr-item b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-ctl .adm-h { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
 .mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--fig-base), var(--fig-naranja), var(--fig-coral)); }
 .sheet-bg { position: fixed; inset: 0; background: rgba(5, 8, 12, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 30; }
@@ -1325,7 +1329,52 @@ async function cargarConfigApp() {
   const [d, admin] = await Promise.all([DB.app.leer(), DB.app.esAdmin()]);
   S.configApp = d || {}; S.esAdmin = admin;
   if (!S.adminColor) usarCoral(S.configApp.coral);
+  if (S.esAdmin && !S.prs) prCargar();
   if (S.tab === 'cuenta') render();
+}
+// ---------- Versiones de prueba de los PR (Italo 2026-12-04) ----------
+// Al publicar, cada PR abierto queda en pr/N/ y la lista en pr/lista.json
+// (scripts/publicar/armar_sitio.py). Comparte cuenta y datos con la oficial.
+const EN_PRUEBA = /\/pr\/\d+\/$/.test(location.pathname);
+async function prCargar() {
+  S.prs = { cargando: true };
+  try {
+    const r = await fetch(new URL(EN_PRUEBA ? '../lista.json' : 'pr/lista.json', location.href), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status === 404 ? 'Solo está en la app publicada.' : `Error ${r.status}`);
+    S.prs = { lista: await r.json() };
+    prLimpiar(S.prs.lista.map(p => p.numero));
+  } catch (e) {
+    S.prs = { error: e.message === 'Failed to fetch' ? 'Sin conexión.' : e.message };
+  }
+  if (S.tab === 'cuenta') render();
+}
+// Borra el service worker y las copias de las versiones de PR que ya se cerraron.
+async function prLimpiar(abiertos) {
+  try {
+    for (const r of await navigator.serviceWorker.getRegistrations()) {
+      const m = r.scope.match(/\/pr\/(\d+)\/$/);
+      if (m && !abiertos.includes(+m[1])) r.unregister();
+    }
+    for (const k of await caches.keys()) {
+      const m = k.match(/^gym-pr(\d+)-/);
+      if (m && !abiertos.includes(+m[1])) caches.delete(k);
+    }
+  } catch {}
+}
+function prCard() {
+  const P = S.prs || { cargando: true };
+  const fecha = x => new Date(x).toLocaleString('es-CL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const items = (P.lista || []).map(p => `<div class="pr-item">
+      <span><b>#${p.numero} ${esc(p.titulo)}</b><span class="small muted">${p.borrador ? 'Borrador · ' : ''}actualizado ${fecha(p.actualizado)}${p.cambia_datos ? ' · <span style="color:var(--bad)">cambia los datos del celular</span>' : ''}</span></span>
+      <button class="btn ghost" data-a="prAbrir" data-v="${p.numero}">Abrir</button>
+    </div>`).join('');
+  return `<div class="slot-head" style="margin-top:14px"><h2>Versiones de prueba</h2></div>
+    <p class="small muted">Abre la app como queda con un PR abierto, con tu misma cuenta y datos, para probarla antes de aprobarlo. Arriba sale un aviso para volver a la oficial.</p>
+    ${EN_PRUEBA ? `<button class="btn primary block" data-a="prOficial">Volver a la versión oficial</button>` : ''}
+    ${P.cargando ? '<p class="small muted">Buscando…</p>'
+      : P.error ? `<p class="small muted">${esc(P.error)}</p>`
+      : items ? `<div class="pr-lista">${items}</div>` : '<p class="small muted">No hay PR abiertos.</p>'}
+    <div class="btn-row"><button class="btn ghost" data-a="prActualizar" ${P.cargando ? 'disabled' : ''}>Actualizar lista</button></div>`;
 }
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
 function adminCard() {
@@ -1350,6 +1399,7 @@ function adminCard() {
       <button class="btn primary" data-a="admGuardar" ${cambio && !S.adminOcupado ? '' : 'disabled'}>${S.adminOcupado ? 'Guardando…' : 'Guardar para todos'}</button>
       <button class="btn ghost" data-a="admOriginal" ${x === CORAL_ORIGINAL ? 'disabled' : ''}>Original</button>
     </div>
+    ${prCard()}
   </section>`;
 }
 function admMover() {
@@ -1479,6 +1529,14 @@ const CUENTA_ACC = {
     catch (e) { S.adminError = `No se pudo guardar: ${e.message || e}`; }
     S.adminOcupado = false; render();
   },
+  prActualizar() { prCargar(); render(); },
+  prAbrir(n) {
+    const p = (S.prs && S.prs.lista || []).find(x => x.numero === +n);
+    if (p && p.cambia_datos && !confirm('Este PR cambia cómo se guardan los datos en el celular. Después la versión oficial podría no abrirlos hasta que se publique el cambio. ¿Abrir igual?')) return;
+    // replace: el gesto atrás desde Inicio sale de la app, como en la oficial
+    location.replace(new URL((EN_PRUEBA ? '../' : 'pr/') + (+n) + '/', location.href).href);
+  },
+  prOficial() { location.replace(new URL('../../', location.href).href); },
   admOriginal() { S.adminColor = CORAL_ORIGINAL; usarCoral(CORAL_ORIGINAL); render(); },
   cfgGuardar() {
     const url = (document.getElementById('cfgUrl')?.value || '').trim().replace(/\/+$/, ''), clave = (document.getElementById('cfgKey')?.value || '').trim();
