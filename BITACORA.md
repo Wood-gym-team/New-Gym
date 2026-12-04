@@ -42,6 +42,32 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió que Versiones de prueba muestre solo los 2 PR más recientes y un campo para escribir otro. Ahora hay un campo "Otro PR: número o nombre": vacío muestra los 2 actualizados más recientemente (y cuántos más hay); con texto busca entre todos los abiertos por número, título o rama, sin importar tildes (`prItems`).
 - Commit: el de este PR.
 
+## 2026-12-04 · Codex · ícono del encabezado de Progreso
+
+- Italo eligió el brazo flexionado de madera dorada para el encabezado de Progreso. Se guardó en WebP y se incluyó en la caché sin conexión y en el artefacto de revisión.
+- Pendiente al abrir el PR: comprobar la publicación. Commit: el de este PR.
+
+## 2026-12-04 · Codex · tres paletas nuevas en Cuenta
+
+- Se agregaron Fresno claro, Verde bosque y Carbón al selector de fondo de Opciones de diseño. Se conservan Roble oscuro y Roble claro y las preferencias ya guardadas.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-04 · Claude (hilo "Actualizar artefacto con la app actual") · Color del muñeco a 0% y 100%
+
+- Italo: que se pueda elegir todo el color del muñeco, a 0% y a 100%. En Opciones de diseño hay dos controles: "sin carga (0%)" y "a carga máxima (100%)", cada uno con "Volver al original", más un muñeco de muestra y la escala.
+- `app/muneco.js`: `colores({ coral, cero })`. Sin color a 0% todo queda como antes (músculos sin carga en madera natural, naranja a media carga). Con color a 0%, todos los músculos se tiñen y la media carga es el promedio de los dos colores; la cabeza, manos y pies siguen en madera.
+- Se guarda en `DB.ajustes` (`diseno.cero`, `diseno.coral`). La escala 0%-100% (`--fig-base`, `--fig-naranja`) sigue los colores elegidos.
+- Italo: Opciones de diseño queda plegada, se abre con un botón (como Sesiones anteriores).
+- Italo (después): mejor como ventana aparte. En Cuenta hay un botón "Opciones de diseño" que abre una ventana con el color del fondo y un botón al color del muñeco; ese se prueba en vivo y solo se guarda con "Confirmar" ("Cancelar" o tocar afuera lo deja como estaba), para que no cambie por un toque sin querer.
+
+---
+
+## 2026-12-04 · Claude (hilo "Actualizar artefacto con la app actual") · Opciones de diseño en Cuenta
+
+- Italo: el color del muñeco deja de ser de administrador; cada uno lo elige para su cuenta, con "Volver al original". En Cuenta hay una tarjeta "Opciones de diseño" con el color del fondo y el del muñeco.
+- El color del fondo es el selector de tema que ya existía (Roble oscuro / Roble claro, de Codex): se movió dentro de Opciones de diseño en vez de agregar un color libre, que en el tema oscuro dejaba el texto ilegible.
+- El color del muñeco se guarda en `DB.ajustes` (`diseno.coral`), se sincroniza con la cuenta y se aplica al cargar. La tarjeta "Ajustes de administrador" queda solo con Versiones de prueba. Las tablas `admins` y `config_app` siguen (las usan otras funciones de admin).
+
 ## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · versiones de prueba cada 10 minutos
 
 - Con el PR 44 la app ya se publica bien (con PR #40 y #37 en `pr/`), pero `vista-previa.yml` (`pull_request_target`) también da `startup_failure`: en este repo esos eventos no alcanzan a partir (probablemente una regla de Actions de la organización; desde acá no se puede ver).
@@ -75,6 +101,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió aplicar Roble oscuro a la app conservando su diseño actual. Se cambiaron los colores de fondo, superficies, texto, acentos y barra del navegador.
 - El mapa muscular usa el mismo archivo, el mismo render y los mismos colores de carga configurados.
 - Pendiente al abrir el PR: confirmar el despliegue. Commit: el de este PR.
+
+## 2026-12-04 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Progreso con partes plegables
+
+- Italo comentó en el artifact que no le gustaba la fila de botones de arriba (Cumplimiento / Constancia / Fuerza) y pidió que las secciones se puedan comprimir. Se quitó la fila y cada parte se pliega tocando su título (`pgFold`, `pgTitulo`, `S.pgFold`); plegada muestra su número (%, días por semana, avance de fuerza). Desde Inicio, ir a una parte la despliega.
+- Commit: el de este PR.
+
+## 2026-12-04 · Claude (hilo "Agregar pestaña de gráficos y progreso") · pestaña Progreso
+
+- Italo pidió una "hoja" con gráficos e info de cumplimiento y progreso. Se agregó la pestaña **Progreso** (Inicio · Sesión · Progreso · Cuenta) con tres partes y un índice arriba para saltar entre ellas: **Cumplimiento** (lo que antes era la ventana: semanas, 1/2/4 sem, puntaje, Por músculo), **Constancia** (nueva: barras de series por semana con un punto por día entrenado, promedio de días y series de las semanas cerradas y cambio de series de las últimas 4 contra las 4 anteriores) y **Fuerza estimada** (lo que antes era la ventana de fuerza).
+- Inicio se ve igual; tocar Cumplimiento o Avance de fuerza lleva a esa parte de Progreso en vez de abrir una ventana. Los comentarios viejos marcados en esas ventanas llevan a Progreso.
+- Código: `cumpDatos`, `cumpDetalle`, `cumpBarras`, `cumpInfoSheet`, `constanciaHtml`, `viewProgreso`, `fuerzaMini`, `fuerzaDetalle`, `fzaInfoSheet`; acción `irProgreso` (con `S.irA` para desplazarse).
+- Pendiente: que Italo lo revise en el artifact y diga si Inicio se queda así o se aliviana.
+- Commit: el de este PR.
 
 ## 2026-12-04 · Claude (hilo "Mostrar avance de fuerza estimada") · avance de fuerza en Inicio
 

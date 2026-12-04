@@ -24,8 +24,10 @@ window.MUNECO = (() => {
     { grupos: ['pant'], puntos: [[469, 869], [349, 868], [914, 844], [1120, 843], [1075, 854], [960, 854]] },
   ];
   // Naranja a media carga y rojo a carga máxima (rojo elegido por Italo en el artefacto, #de2b2b, 2026-12-03).
-  // El administrador puede cambiar el rojo desde Cuenta (ver colores()).
-  let naranja = [223, 109, 47], coral = [222, 43, 43];
+  // Cada persona puede cambiar el color a 0% y a 100% desde Cuenta (ver colores()). Sin color a 0%
+  // (cero = null) los músculos sin carga quedan en la madera natural, como siempre.
+  const NARANJA = [223, 109, 47];
+  let naranja = NARANJA, coral = [222, 43, 43], cero = null;
   const imagen = new Image();
   const pinturas = new Map();
   let base, zonas;
@@ -98,11 +100,13 @@ window.MUNECO = (() => {
     const salida = ctx.createImageData(ancho, alto);
     salida.data.set(base.data);
     zonas.forEach(({ pixeles, brillo }, zona) => {
-      const carga = niveles[zona] / 100;
-      if (!carga) return;
-      const mezclaMadera = Math.min(1, carga * 2);
+      const carga = (niveles[zona] || 0) / 100;
+      if (!carga && !cero) return;
+      const mezclaMadera = cero ? 1 : Math.min(1, carga * 2);
       const mezclaCoral = Math.max(0, carga * 2 - 1);
-      const tono = naranja.map((canal, c) => canal + (coral[c] - canal) * mezclaCoral);
+      const tono = cero && carga < .5
+        ? cero.map((canal, c) => canal + (naranja[c] - canal) * carga * 2)
+        : naranja.map((canal, c) => canal + (coral[c] - canal) * mezclaCoral);
       for (const pixel of pixeles) {
         const i = pixel * 4;
         // La veta se marca más a medida que sube el rojo, para que se vea madera roja y no un maniquí pintado (Italo 2026-12-03).
@@ -139,13 +143,15 @@ window.MUNECO = (() => {
 
   imagen.addEventListener('load', preparar, { once: true });
   imagen.src = window.MUNECO_IMAGEN || 'mapa-muscular-madera-dorada.webp';
-  // Cambia los colores ({ coral: [r, g, b] } o { naranja }) y vuelve a pintar los muñecos visibles.
-  function colores({ naranja: n, coral: c } = {}) {
-    if (n) naranja = n;
+  // Cambia los colores ({ coral: [r, g, b], cero: [r, g, b] o null }) y vuelve a pintar los muñecos visibles.
+  // Con color a 0%, el color de media carga queda entre los dos; sin él, el naranja de siempre.
+  function colores({ coral: c, cero: z } = {}) {
     if (c) coral = c;
+    if (z !== undefined) cero = z;
+    naranja = cero ? cero.map((canal, i) => Math.round((canal + coral[i]) / 2)) : NARANJA;
     const madera = pinturas.get('');
     pinturas.clear();
-    if (madera) pinturas.set('', madera);
+    if (madera && !cero) pinturas.set('', madera);
     actualizar(document);
   }
 
