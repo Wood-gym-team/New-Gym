@@ -1,45 +1,69 @@
-# Publica la carpeta app/ en GitHub Pages cada vez que cambia main.
+# Publica la app en GitHub Pages: la carpeta app/ de main en la raíz y, en pr/N/,
+# una versión de prueba de cada PR abierto (se elige en Cuenta → Ajustes de administrador).
+# Corre cuando cambia main y cada 10 minutos revisa si algún PR se abrió, cambió o se cerró
+# (scripts/publicar/hay_cambios.py); solo entonces publica de nuevo. Al cerrar un PR su carpeta se va.
+# (Los eventos de PR no sirven: pull_request_target no alcanza a partir en este repo.)
 # Una sola vez en GitHub (ver docs/instalar-en-el-celular.md):
 #   Settings → Pages → Source: GitHub Actions
 #   Settings → Secrets and variables → Actions → Variables: SUPABASE_URL y SUPABASE_CLAVE (la publishable)
+# Siempre corre sobre main (la publicación solo se permite desde main). Nunca ejecuta código
+# de un PR: armar_sitio.py solo copia su carpeta app/.
 name: Publicar app
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
 permissions:
   contents: read
   pages: write
   id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
 jobs:
+  revisar-prs:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      cambio: ${{ steps.prs.outputs.cambio }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: prs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/publicar/hay_cambios.py
   publicar:
+    needs: revisar-prs
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.revisar-prs.outputs.cambio == 'true') }}
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - name: Revisar
         run: bash scripts/verificar.sh
-      - name: Armar config.js y versión
+      - name: Armar la app y las versiones de prueba
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_CLAVE: ${{ vars.SUPABASE_CLAVE }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_CLAVE" ]; then
-            printf 'window.GYM_CONFIG={url:"%s",clave:"%s"};\n' "$SUPABASE_URL" "$SUPABASE_CLAVE" > app/config.js
-          else
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_CLAVE" ]; then
             echo "::warning::Faltan las variables SUPABASE_URL / SUPABASE_CLAVE: la app pedirá pegarlas en el celular."
           fi
-          v="$(date -u +%Y-%m-%d)-${GITHUB_SHA::7}"
-          sed -i "s/__VERSION__/$v/" app/index.html app/sw.js
-          rm -f app/config.ejemplo.js
+          # la versión de main es el commit de main, no el del PR que disparó esto
+          GITHUB_SHA="$(git rev-parse HEAD)" python3 scripts/publicar/armar_sitio.py _sitio
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: app
+          path: _sitio
       - id: deploy
         uses: actions/deploy-pages@v4

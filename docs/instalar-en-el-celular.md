@@ -29,6 +29,13 @@ En iPhone: Safari → Compartir → **Agregar a inicio**.
 - Cada cambio en `main` se publica en 1-2 minutos. El celular lo toma al abrir la app con señal (si no aparece, ciérrala del todo y ábrela de nuevo).
 - La versión instalada sale al final de **Inicio → Cuenta**. Anótala al reportar un bug.
 
+## Probar un PR antes de aprobarlo
+
+- Cada PR abierto también se publica, en `.../New-Gym/pr/<número>/`, unos 10-20 minutos después de abrirlo o actualizarlo (GitHub revisa cada 10 minutos). Al cerrarlo se borra igual. Para no esperar: **Actions → Publicar app → Run workflow**.
+- En la app: **Cuenta → Ajustes de administrador → Versiones de prueba → Abrir**. Se abre dentro de la app instalada, con tu misma cuenta y datos (lo que anotes ahí queda anotado de verdad).
+- Arriba sale el aviso "Prueba · PR #N" con **Volver a la oficial** (la ✕ lo achica a un punto).
+- Solo se publican los PR de ramas de este repo, no los de copias (forks).
+
 ## Si el repo vuelve a ser privado
 
 GitHub Pages deja de ser gratis con repo privado. Se pasa a Cloudflare Pages (ver `supabase/LEEME.md`): mismo `app/`, mismas dos variables.
