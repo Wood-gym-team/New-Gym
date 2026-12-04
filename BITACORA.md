@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Progreso: Fuerza primero
+
+- Italo comentó en el artifact: Fuerza estimada primero y Cumplimiento al último. Orden nuevo en `viewProgreso`: Fuerza, Constancia, Cumplimiento.
+- Commit: el de este PR.
+
 ## 2026-12-04 · Claude (hilo "Actualizar artefacto con la app actual") · Color del muñeco a 0% y 100%
 
 - Italo: que se pueda elegir todo el color del muñeco, a 0% y a 100%. En Opciones de diseño hay dos controles: "sin carga (0%)" y "a carga máxima (100%)", cada uno con "Volver al original", más un muñeco de muestra y la escala.

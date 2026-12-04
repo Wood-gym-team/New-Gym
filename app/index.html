@@ -2122,9 +2122,10 @@ const pgTitulo = (k, titulo, resumen, extra = '') => `<div class="cump-top"><but
 function viewProgreso() {
   const d = cumpDatos();
   return `
-    <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
-    <section class="inicio-seccion" id="pg-const">${constanciaHtml(d)}</section>
+    <!-- orden: Fuerza primero, Cumplimiento al último (Italo 2026-12-04) -->
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
+    <section class="inicio-seccion" id="pg-const">${constanciaHtml(d)}</section>
+    <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
     ${S.cumpInfo ? cumpInfoSheet(d) : ''}
     ${S.fzaInfo ? fzaInfoSheet() : ''}`;
 }
