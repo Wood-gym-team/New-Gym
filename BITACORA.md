@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Codex · medidas del ícono y nuevo despliegue
+
+- Se declaran las dimensiones del ícono de Progreso para reservar su espacio mientras carga.
+- El primer despliegue del PR #52 falló al buscar el paquete y el reintento encontró dos paquetes con el mismo nombre. Este PR inicia una ejecución nueva.
+
 ## 2026-12-04 · Codex · ícono de Progreso sin fondo
 
 - A petición de Italo, el brazo de madera del encabezado tiene fondo transparente. El archivo nuevo se incluye en la caché sin conexión y en el artefacto de revisión.
