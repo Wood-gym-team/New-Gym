@@ -472,6 +472,7 @@ details.det { margin-top: -4px; }
 .dis-bloque + .dis-bloque { border-top: 1px solid var(--line); padding-top: 12px; }
 .dis-bloque .btn { align-self: flex-start; }
 .dis-bloque { display: flex; flex-direction: column; gap: 8px; }
+.dis-fig { align-self: center; }
 .mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--fig-base), var(--fig-naranja), var(--fig-coral)); }
 .sheet-bg { position: fixed; inset: 0; background: rgba(5, 8, 12, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 30; }
 .sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 12px; }
@@ -1324,7 +1325,7 @@ function hsSheet() {
 // Cada persona elige el fondo (tema Roble oscuro o claro, queda en este celular) y el color del muñeco
 // a carga máxima (en sus propios ajustes, DB.ajustes, se sincroniza con su cuenta). No cambia nada para los demás.
 // Antes el color del muñeco era un ajuste de administrador para todos (2026-12-03).
-const CORAL_ORIGINAL = '#de2b2b';
+const CORAL_ORIGINAL = '#de2b2b', CERO_ORIGINAL = '#ed8e10'; // 0%: la madera natural (--fig-base)
 const hexARgb = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
 const rgbAHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 function hslARgb(h, s, l) {
@@ -1341,13 +1342,18 @@ function rgbAHsl([r, g, b]) {
   return { h: Math.round((h * 60 + 360) % 360), s: Math.round(s * 100), l: Math.round(l * 100) };
 }
 const colorValido = x => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x);
-// Pinta el muñeco y la escala de colores con el rojo dado (sin guardarlo).
-function usarCoral(x) {
-  if (!colorValido(x)) x = CORAL_ORIGINAL;
-  document.documentElement.style.setProperty('--fig-coral', x);
-  if (window.MUNECO && window.MUNECO.colores) window.MUNECO.colores({ coral: hexARgb(x) });
+// Pinta el muñeco y la escala de colores con los colores a 0% y 100% dados (sin guardarlos).
+// Sin color a 0%, los músculos sin carga quedan en la madera natural.
+function usarDiseno() {
+  const d = S.diseno || {}, raiz = document.documentElement.style;
+  const coral = colorValido(d.coral) ? d.coral : CORAL_ORIGINAL, cero = colorValido(d.cero) ? d.cero : null;
+  raiz.setProperty('--fig-coral', coral);
+  if (cero) {
+    raiz.setProperty('--fig-base', cero);
+    raiz.setProperty('--fig-naranja', rgbAHex(hexARgb(cero).map((v, i) => Math.round((v + hexARgb(coral)[i]) / 2))));
+  } else { raiz.removeProperty('--fig-base'); raiz.removeProperty('--fig-naranja'); }
+  if (window.MUNECO && window.MUNECO.colores) window.MUNECO.colores({ coral: hexARgb(coral), cero: cero && hexARgb(cero) });
 }
-function usarDiseno() { usarCoral((S.diseno || {}).coral); }
 async function cargarConfigApp() {
   if (!DB || !DB.app) return;
   const [d, admin] = await Promise.all([DB.app.leer(), DB.app.esAdmin()]);
@@ -1409,7 +1415,8 @@ function adminCard() {
 }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
 const DIS = {
-  coral: { titulo: 'Color del muñeco a carga máxima', orig: CORAL_ORIGINAL, lMin: 15, lMax: 85 },
+  cero: { titulo: 'Color del muñeco sin carga (0%)', orig: CERO_ORIGINAL, lMin: 15, lMax: 85 },
+  coral: { titulo: 'Color del muñeco a carga máxima (100%)', orig: CORAL_ORIGINAL, lMin: 15, lMax: 85 },
 };
 const disColor = k => { const x = S.diseno && S.diseno[k]; return colorValido(x) ? x.toLowerCase() : DIS[k].orig; };
 function disControl(k, fig = '') {
@@ -1437,13 +1444,19 @@ function disenoCard() {
         <option value="light" ${document.documentElement.dataset.theme === 'light' ? 'selected' : ''}>Roble claro</option>
       </select>
     </div>
-    ${disControl('coral', `<span class="admin-fig">${window.MUNECO.html(ADMIN_FIG, 'frente')}</span>`)}
+    <div class="dis-bloque">
+      <span class="admin-fig dis-fig">${window.MUNECO.html(ADMIN_FIG, 'frente')}</span>
+      <span class="mus-scale small muted">0% <i></i> 100%</span>
+    </div>
+    ${disControl('cero')}
+    ${disControl('coral')}
   </section>`;
 }
 // mover una barra: cambia el color en vivo; al soltarla se guarda en tus ajustes
 function disMover(k) {
   const D = DIS[k], v = c => +document.querySelector(`.dis-${k}-${c}`).value, h = v('h'), s = v('s'), l = v('l'), x = rgbAHex(hslARgb(h, s, l));
   S.diseno = { ...(S.diseno || {}), [k]: x };
+  if (x === D.orig) delete S.diseno[k];
   document.querySelector(`.dis-${k}-s`).style.background = `linear-gradient(90deg, hsl(${h},0%,${l}%), hsl(${h},100%,${l}%))`;
   document.querySelector(`.dis-${k}-l`).style.background = `linear-gradient(90deg, hsl(${h},${s}%,${D.lMin}%), hsl(${h},${s}%,${D.lMax}%))`;
   document.querySelector(`.dis-sw-${k}`).style.background = x;

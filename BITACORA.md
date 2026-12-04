@@ -37,6 +37,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Actualizar artefacto con la app actual") · Color del muñeco a 0% y 100%
+
+- Italo: que se pueda elegir todo el color del muñeco, a 0% y a 100%. En Opciones de diseño hay dos controles: "sin carga (0%)" y "a carga máxima (100%)", cada uno con "Volver al original", más un muñeco de muestra y la escala.
+- `app/muneco.js`: `colores({ coral, cero })`. Sin color a 0% todo queda como antes (músculos sin carga en madera natural, naranja a media carga). Con color a 0%, todos los músculos se tiñen y la media carga es el promedio de los dos colores; la cabeza, manos y pies siguen en madera.
+- Se guarda en `DB.ajustes` (`diseno.cero`, `diseno.coral`). La escala 0%-100% (`--fig-base`, `--fig-naranja`) sigue los colores elegidos.
+
+---
+
 ## 2026-12-04 · Claude (hilo "Actualizar artefacto con la app actual") · Opciones de diseño en Cuenta
 
 - Italo: el color del muñeco deja de ser de administrador; cada uno lo elige para su cuenta, con "Volver al original". En Cuenta hay una tarjeta "Opciones de diseño" con el color del fondo y el del muñeco.
