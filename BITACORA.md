@@ -71,6 +71,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - El mapa muscular usa el mismo archivo, el mismo render y los mismos colores de carga configurados.
 - Pendiente al abrir el PR: confirmar el despliegue. Commit: el de este PR.
 
+## 2026-12-04 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Progreso con partes plegables
+
+- Italo comentó en el artifact que no le gustaba la fila de botones de arriba (Cumplimiento / Constancia / Fuerza) y pidió que las secciones se puedan comprimir. Se quitó la fila y cada parte se pliega tocando su título (`pgFold`, `pgTitulo`, `S.pgFold`); plegada muestra su número (%, días por semana, avance de fuerza). Desde Inicio, ir a una parte la despliega.
+- Commit: el de este PR.
+
+## 2026-12-04 · Claude (hilo "Agregar pestaña de gráficos y progreso") · pestaña Progreso
+
+- Italo pidió una "hoja" con gráficos e info de cumplimiento y progreso. Se agregó la pestaña **Progreso** (Inicio · Sesión · Progreso · Cuenta) con tres partes y un índice arriba para saltar entre ellas: **Cumplimiento** (lo que antes era la ventana: semanas, 1/2/4 sem, puntaje, Por músculo), **Constancia** (nueva: barras de series por semana con un punto por día entrenado, promedio de días y series de las semanas cerradas y cambio de series de las últimas 4 contra las 4 anteriores) y **Fuerza estimada** (lo que antes era la ventana de fuerza).
+- Inicio se ve igual; tocar Cumplimiento o Avance de fuerza lleva a esa parte de Progreso en vez de abrir una ventana. Los comentarios viejos marcados en esas ventanas llevan a Progreso.
+- Código: `cumpDatos`, `cumpDetalle`, `cumpBarras`, `cumpInfoSheet`, `constanciaHtml`, `viewProgreso`, `fuerzaMini`, `fuerzaDetalle`, `fzaInfoSheet`; acción `irProgreso` (con `S.irA` para desplazarse).
+- Pendiente: que Italo lo revise en el artifact y diga si Inicio se queda así o se aliviana.
+- Commit: el de este PR.
+
 ## 2026-12-04 · Claude (hilo "Mostrar avance de fuerza estimada") · avance de fuerza en Inicio
 
 - Italo notó que el puntaje mide volumen (series efectivas) pero no la sobrecarga progresiva, y que no sirve comparar kilos entre ejercicios (laterales vs. sentadilla). Aprobó medirla con la fuerza estimada (1RM estimado).
