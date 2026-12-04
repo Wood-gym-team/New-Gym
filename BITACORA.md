@@ -40,6 +40,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-04 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Progreso: Fuerza primero
 
 - Italo comentó en el artifact: Fuerza estimada primero y Cumplimiento al último. Orden nuevo en `viewProgreso`: Fuerza, Constancia, Cumplimiento.
+- Italo pidió además que las partes estén normalmente cerradas: ahora parten plegadas (`pgPlegada`) y se abren al tocar el título o al llegar desde Inicio.
 - Commit: el de este PR.
 
 ## 2026-12-04 · Claude (hilo "Actualizar artefacto con la app actual") · Color del muñeco a 0% y 100%

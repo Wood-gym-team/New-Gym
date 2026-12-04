@@ -1631,7 +1631,7 @@ function act(a, v) {
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
     case 'cumpVer': S.cumpVer = !S.cumpVer; break;
     // ir a una parte de Progreso (desde los resúmenes de Inicio o el índice de arriba)
-    case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; if (S.pgFold) S.pgFold[{ 'pg-cump': 'cump', 'pg-const': 'const', 'pg-fza': 'fza' }[v]] = false; break;
+    case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; S.pgFold = S.pgFold || {}; S.pgFold[{ 'pg-cump': 'cump', 'pg-const': 'const', 'pg-fza': 'fza' }[v]] = false; break;
     case 'pgFold': S.pgFold = { ...(S.pgFold || {}), [v]: !pgPlegada(v) }; break;
     case 'fzaVer': S.fzaVer = !S.fzaVer; if (!S.fzaVer) { S.fzaEx = null; S.fzaPt = null; } break;
     case 'fzaInfo': S.fzaInfo = !S.fzaInfo; break;
@@ -2117,7 +2117,8 @@ function constanciaHtml({ sems, semW }) {
 }
 // Pestaña Progreso: gráficos de cumplimiento, constancia y fuerza (Italo 2026-12-04)
 // Cada parte se pliega tocando su título; plegada muestra solo su número principal (Italo 2026-12-04)
-const pgPlegada = k => !!(S.pgFold && S.pgFold[k]);
+// parten cerradas; se abren al tocar el título o al llegar desde Inicio (Italo 2026-12-04)
+const pgPlegada = k => !(S.pgFold && S.pgFold[k] === false);
 const pgTitulo = (k, titulo, resumen, extra = '') => `<div class="cump-top"><button class="fold-btn" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}"><span class="fold-chev ${pgPlegada(k) ? '' : 'open'}" aria-hidden="true">›</span><h2>${titulo}</h2></button>${pgPlegada(k) ? `<span class="pg-res">${resumen}</span>` : extra}</div>`;
 function viewProgreso() {
   const d = cumpDatos();
