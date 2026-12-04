@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Codex · ícono de Progreso sin fondo
+
+- A petición de Italo, el brazo de madera del encabezado tiene fondo transparente. El archivo nuevo se incluye en la caché sin conexión y en el artefacto de revisión.
+- Pendiente al abrir el PR: comprobar la publicación. Commit: el de este PR.
+
 ## 2026-12-04 · Claude (hilo "Agregar botón para empezar entrenamiento") · Botón Empezar entrenamiento en Inicio
 
 - Italo: un botón para iniciar el entrenamiento, con opciones de elegir o crear una rutina.

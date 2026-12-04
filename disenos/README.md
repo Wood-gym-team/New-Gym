@@ -33,7 +33,7 @@ El nombre se dibuja con texto en [el encabezado de la app](../app/index.html). L
 
 ## Ícono de Progreso
 
-El brazo flexionado de madera dorada se usa junto al título de Progreso. [WebP de la app](../app/iconos/progreso.webp).
+El brazo flexionado de madera dorada tiene fondo transparente y se usa junto al título de Progreso. [WebP de la app](../app/iconos/progreso-transparente.webp).
 
 ## Muñeco del mapa muscular
 
