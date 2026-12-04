@@ -37,6 +37,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · arreglo de la publicación
+
+- Al fusionar el PR 42 la publicación falló en `deploy-pages` ("No artifacts named github-pages", aunque el artifact estaba subido) y la corrida por el PR cerrado dio `startup_failure`. Lo único distinto a la última publicación buena era el permiso `pull-requests: read` y el disparo por `pull_request_target`.
+- `publicar.yml` vuelve a los permisos de antes y corre solo con push a main o a pedido. El nuevo `vista-previa.yml` (con `pull_request_target`) solo pide esa publicación cuando se abre, actualiza o cierra un PR; no baja código del PR. `armar_sitio.py` lista los PR sin token si el token no alcanza (el repo es público).
+- Commit: el de este PR.
+
 ## 2026-12-04 · Codex · selector de tema en Cuenta
 
 - Italo pidió poder elegir el color desde Cuenta. Se puede cambiar entre Roble oscuro y Roble claro, incluso en modo invitado. Se aplica al instante y se guarda en el dispositivo.

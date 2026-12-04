@@ -1,22 +1,19 @@
 # Publica la app en GitHub Pages: la carpeta app/ de main en la raíz y, en pr/N/,
 # una versión de prueba de cada PR abierto (se elige en Cuenta → Ajustes de administrador).
-# Corre cuando cambia main y cuando se abre, actualiza o cierra un PR (al cerrarlo, su carpeta se va).
+# Corre cuando cambia main y cuando lo pide vista-previa.yml (al abrir, actualizar o cerrar un PR;
+# al cerrarlo, su carpeta se va).
 # Una sola vez en GitHub (ver docs/instalar-en-el-celular.md):
 #   Settings → Pages → Source: GitHub Actions
 #   Settings → Secrets and variables → Actions → Variables: SUPABASE_URL y SUPABASE_CLAVE (la publishable)
-#
-# Ojo: usa pull_request_target, que corre el workflow de main (no el del PR) y así puede
-# publicar. Por eso nunca se ejecuta código del PR: armar_sitio.py solo copia su carpeta app/.
+# Siempre corre sobre main (la publicación solo se permite desde main). Nunca ejecuta código
+# de un PR: armar_sitio.py solo copia su carpeta app/.
 name: Publicar app
 on:
   push:
     branches: [main]
-  pull_request_target:
-    types: [opened, reopened, synchronize, closed, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
-  pull-requests: read
   pages: write
   id-token: write
 concurrency:
