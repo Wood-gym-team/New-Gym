@@ -1,10 +1,12 @@
 # Diseños aplicados de Woodgym
 
-## Temas de roble
+## Temas de color
 
 **Roble oscuro** es el tema por defecto desde el 4 de diciembre de 2026. Fondo de roble oscuro con veta suave, texto crema y acentos ámbar. Usa el mapa muscular y la escala configurada de la app.
 
-**Roble claro**, disponible en Cuenta → Tema de color, se aprobó el 1 de diciembre de 2026. Fondo crema con vetas suaves y controles en azul marino. En Inicio, unas líneas finas separan el puntaje, el mapa muscular, el calendario y el historial. Los tonos ámbar, naranja y coral conservan su significado en el mapa. Los estilos están al final del bloque CSS de [la app](../app/index.html).
+**Roble claro**, disponible en Cuenta → Opciones de diseño → Color del fondo, se aprobó el 1 de diciembre de 2026. Fondo crema con vetas suaves y controles en azul marino. En Inicio, unas líneas finas separan el puntaje, el mapa muscular, el calendario y el historial. Los tonos ámbar, naranja y coral conservan su significado en el mapa. Los estilos están al final del bloque CSS de [la app](../app/index.html).
+
+También están **Fresno claro** (gris cálido y verde oliva), **Verde bosque** (verde oscuro y salvia) y **Carbón** (grafito y azul grisáceo).
 
 ## Nombre gráfico
 
