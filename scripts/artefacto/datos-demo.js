@@ -2,7 +2,7 @@
 // Capa de datos de REVISIÓN: misma interfaz que app/datos/index.js, pero todo en memoria
 // (con copia en localStorage si el navegador lo deja). No habla con Supabase.
 window.crearDatosDemo = async function () {
-  const CLAVE = 'gym-demo-v3'; // v3: 12 semanas con ejemplos de buen cumplimiento (v2: series en la semana actual)
+  const CLAVE = 'gym-demo-v4'; // v4: sesiones en orden de fecha (avance de fuerza); v3: 12 semanas con ejemplos de buen cumplimiento (v2: series en la semana actual)
   const nuevoId = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36));
   const ahora = () => new Date().toISOString();
   let T = null;
@@ -135,7 +135,8 @@ window.crearDatosDemo = async function () {
     const buenas = Object.entries(dias).sort((a, b) => b[0] - a[0]).flatMap(([w, n]) =>
       [0, 1, 2, 3, 4, 5].slice(0, n).map(j => [lun + 7 * w - j, j % 3, 99, 19]));
     const vez = {};
-    [...buenas, ...viejas.filter(([d]) => !enBuena(d)), ...actuales].forEach(([dAtras, k, hasta, hora]) => {
+    // en orden de fecha, para que el peso suba con el tiempo y se vea el avance de fuerza
+    [...buenas, ...viejas.filter(([d]) => !enBuena(d)), ...actuales].sort((a, b) => b[0] - a[0]).forEach(([dAtras, k, hasta, hora]) => {
       const [nombre, slots] = R[k];
       const ini = new Date(hoy); ini.setDate(ini.getDate() - dAtras); ini.setHours(hora, 10, 0, 0);
       const sid = nuevoId(), iso = ini.toISOString();
@@ -143,7 +144,9 @@ window.crearDatosDemo = async function () {
       slots.forEach((d, si) => {
         const ex = d.alts[0], v = vez[ex] = (vez[ex] || 0) + 1;
         const base = KG[ex] ?? 10, paso = base >= 40 ? 2.5 : base > 0 ? 1 : 0;
-        const peso = base + paso * Math.floor((v - 1) / 2);
+        // sube ~1,5% cada 2 sesiones (redondeado al equipo); el curl se estanca y el tríceps baja, para que haya de todo
+        const ritmo = { curl_barra_z: 0, triceps_polea: -0.008 }[ex] ?? 0.015, st = base >= 40 ? 2.5 : 1;
+        const peso = paso ? Math.round(base * (1 + ritmo * Math.floor((v - 1) / 2)) / st) * st : 0;
         const corta = (dAtras === 13 && si >= 3) || si >= hasta; // sesiones recortadas por tiempo
         if (corta) return;
         for (let s = 1; s <= d.sets; s++) {
