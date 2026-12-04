@@ -54,7 +54,7 @@ scripts/
   armar_catalogo.py    data/ → app/catalogo.js (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
   importar_opengym.py  regenera data/fuentes/opengym/biblioteca.json
-  publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; vista-previa.yml lo dispara por cada PR) y aviso-prueba.html
+  publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html
   artefacto/           armar.py + datos-demo.js: app/ → un HTML con datos de ejemplo para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
 ```
