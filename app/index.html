@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
-<meta name="theme-color" content="#F3E4D0">
+<meta name="theme-color" content="#281C14">
+<script>
+const CLAVE_TEMA = 'gym-tema';
+function aplicarTema(tema) {
+  const claro = tema === 'light';
+  document.documentElement.dataset.theme = claro ? 'light' : 'dark';
+  document.querySelector('meta[name="theme-color"]').content = claro ? '#F3E4D0' : '#281C14';
+}
+let temaInicial;
+try { temaInicial = localStorage.getItem(CLAVE_TEMA); } catch {}
+aplicarTema(temaInicial);
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconos/favicon.ico" sizes="any">
 <link rel="icon" href="iconos/icono-192.png" type="image/png">
@@ -50,15 +61,33 @@
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-/* tema claro fijo (Italo 2026-11-25); el oscuro queda solo con data-theme="dark" */
-:root[data-theme="dark"] {
-  --bg: #0D1015; --surface: #161A21; --surface-2: #20262F; --ink: #E8ECF2; --muted: #96A0AD; --line: #2A313B;
-  --marca-ambar: #E9A256;
-  --accent: #7096FF; --accent-soft: #1C2A4D; --accent-ink: #0B1020;
-  --ok: #4CC683; --ok-soft: #143222; --warn: #E8AE4C; --warn-soft: #3A2C12; --bad: #F2766B; --bad-soft: #3D1A18;
-  --tag: #B39DFF; --tag-soft: #2A2245; color-scheme: dark;
-  --mus: #F0675B; --mus-0: #3C2523; --mus-off: #262C35; --mus-dim: #3A434F;
-  --tronco-centro: #5A4330; --tronco-borde: #3A2A1D; --tronco-anillo: rgba(0, 0, 0, .28); --tronco-aro: #2E2218;
+/* Roble oscuro por defecto. El selector de Cuenta aplica data-theme. */
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #211711;
+  --surface: #2D2119;
+  --surface-2: #3B2D22;
+  --ink: #F4E8D6;
+  --muted: #CBB7A0;
+  --line: #735641;
+  --marca-ambar: #E5A94B;
+  --accent: #E5A94B;
+  --accent-soft: #4C3520;
+  --accent-ink: #211711;
+  --ok: #8DD7A2; --ok-soft: #23372A;
+  --warn: #F2BE6D; --warn-soft: #47331B;
+  --bad: #FF8B7E; --bad-soft: #492822;
+  --tag: #C1ADF0; --tag-soft: #372B45;
+  --mus: #FF8B7E; --mus-0: #492822; --mus-off: #3B2D22; --mus-dim: #786452;
+  --tronco-centro: #5A3B25; --tronco-borde: #3C281B; --tronco-anillo: rgba(0, 0, 0, .28); --tronco-aro: #89623A;
+  --roble-luz: #38291D;
+  --roble-tono: #462D1D;
+  --roble-veta: rgba(223, 165, 99, .07);
+  --roble-borde: rgba(229, 169, 75, .10);
+  --roble-cromo: #281C14;
+  --roble-sombra: rgba(0, 0, 0, .26);
+  --roble-foco: #F2BE6D;
+  --tono-alerta-texto: #211711;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
@@ -200,7 +229,7 @@ p { margin: 0; }
 .sl-swipe .sl-row.cur { background: var(--accent-soft); }
 .sl-swipe.open .sl-row { transform: translateX(-84px); }
 .sl-swipe .u, .sl-swipe .antes { user-select: none; -webkit-user-select: none; }
-.sl-del { position: absolute; top: 0; bottom: 0; right: 0; width: 84px; border: none; background: var(--bad); color: #fff; font-weight: 600; font-size: 13px; }
+.sl-del { position: absolute; top: 0; bottom: 0; right: 0; width: 84px; border: none; background: var(--bad); color: var(--tono-alerta-texto, #fff); font-weight: 600; font-size: 13px; }
 .sl-drop { padding-block: 4px 6px; border-top: 1px dashed var(--line); background: var(--surface-2); }
 .sl-drop .cell { font-size: 14px; padding: 4px 2px; }
 .drop-ar { text-align: center; color: var(--muted); font-size: 15px; }
@@ -697,7 +726,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .hs-del { border: 0; background: var(--surface-2); color: var(--muted); border-radius: 8px; height: 32px; font: inherit; cursor: pointer; }
 
 /* Roble claro. La veta queda al fondo. */
-:root:not([data-theme="dark"]) {
+:root[data-theme="light"] {
   --bg: #F3E4D0;
   --surface: #FFFAF3;
   --surface-2: #F1E8DC;
@@ -716,7 +745,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 }
 
 /* la veta va fija detrás de todo y del alto de la pantalla: así no se corta en páginas cortas ni se estira en las largas */
-:root:not([data-theme="dark"]) body::before {
+body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -731,30 +760,30 @@ html:has(.sheet-bg) { overflow: hidden; }
   background-size: 100% 100%;
 }
 
-:root:not([data-theme="dark"]) :is(.top, .tabs) {
+:is(.top, .tabs) {
   background: var(--roble-cromo);
 }
 
 /* el encabezado ocupa todo el ancho aunque la columna mida 480 px (si no, se ve cortado sobre la veta) */
 .top { border-bottom: 0; box-shadow: 0 0 0 100vmax var(--roble-cromo, var(--bg)), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
 
-:root:not([data-theme="dark"]) .app > .card:not(.dragging) {
+.app > .card:not(.dragging) {
   box-shadow: inset 0 1px 0 var(--roble-borde), 0 4px 14px var(--roble-sombra);
 }
 
-:root:not([data-theme="dark"]) .inicio-musculos h2 {
+.inicio-musculos h2 {
   font-family: Georgia, serif;
   font-size: 23px;
   font-weight: 500;
   letter-spacing: -.035em;
 }
 
-:root:not([data-theme="dark"]) :is(.tabs, .seg) button.on {
+:is(.tabs, .seg) button.on {
   background: var(--accent);
   color: var(--accent-ink);
 }
 
-:root:not([data-theme="dark"]) .body-card:focus-visible {
+.body-card:focus-visible {
   outline-color: var(--roble-foco);
   border-radius: 10px;
 }
@@ -763,7 +792,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .fb-burbuja { position: fixed; z-index: 45; width: 52px; height: 52px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); touch-action: none; cursor: grab; }
 .fb-burbuja svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
 .fb-burbuja.arrastrando { cursor: grabbing; transform: scale(1.08); }
-.fb-burbuja i { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--warn); color: #fff; font: 700 11px/18px var(--body); font-style: normal; text-align: center; padding: 0 4px; }
+.fb-burbuja i { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--warn); color: var(--tono-alerta-texto, #fff); font: 700 11px/18px var(--body); font-style: normal; text-align: center; padding: 0 4px; }
 .fb-menu { position: fixed; z-index: 46; width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .22); padding: 6px; display: flex; flex-direction: column; }
 .fb-menu button { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); text-align: left; padding: 11px 10px; border-radius: 9px; display: flex; gap: 10px; align-items: center; }
 .fb-menu button:active { background: var(--surface-2); }
@@ -1370,6 +1399,13 @@ function viewCuenta() {
     ${u && u.nombre ? `<p class="small muted">${esc(u.email || '')}</p>` : ''}
     <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
     <div class="btn-row">${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button><button class="btn ghost" data-a="lgSalir">Salir</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
+  </section>
+  <section class="card">
+    <div class="slot-head"><h2><label for="temaCuenta">Tema de color</label></h2></div>
+    <select id="temaCuenta" class="txt">
+      <option value="dark">Roble oscuro</option>
+      <option value="light" ${document.documentElement.dataset.theme === 'light' ? 'selected' : ''}>Roble claro</option>
+    </select>
   </section>
   ${sesionesInicio('card')}
   ${comentariosCard()}
@@ -2632,6 +2668,11 @@ function selSlot(ev) {
 }
 document.addEventListener('change', ev => {
   const t = ev.target;
+  if (t.id === 'temaCuenta') {
+    aplicarTema(t.value);
+    try { localStorage.setItem(CLAVE_TEMA, t.value); } catch {}
+    return;
+  }
   if (t.dataset && t.dataset.hs && S.hsVer) {
     const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = String(t.value).trim().replace(',', '.'), v = raw === '' ? null : parseFloat(raw);
     if (!x || (v != null && (isNaN(v) || v < 0))) { render(); return; }

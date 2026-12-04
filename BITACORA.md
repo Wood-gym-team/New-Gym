@@ -37,6 +37,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Codex · selector de tema en Cuenta
+
+- Italo pidió poder elegir el color desde Cuenta. Se puede cambiar entre Roble oscuro y Roble claro, incluso en modo invitado. Se aplica al instante y se guarda en el dispositivo.
+- Roble oscuro sigue por defecto. El ajuste de administrador para la carga muscular se conserva por separado.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-04 · Codex · paleta Roble oscuro
+
+- Italo pidió aplicar Roble oscuro a la app conservando su diseño actual. Se cambiaron los colores de fondo, superficies, texto, acentos y barra del navegador.
+- El mapa muscular usa el mismo archivo, el mismo render y los mismos colores de carga configurados.
+- Pendiente al abrir el PR: confirmar el despliegue. Commit: el de este PR.
+
 ## 2026-12-04 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Progreso con partes plegables
 
 - Italo comentó en el artifact que no le gustaba la fila de botones de arriba (Cumplimiento / Constancia / Fuerza) y pidió que las secciones se puedan comprimir. Se quitó la fila y cada parte se pliega tocando su título (`pgFold`, `pgTitulo`, `S.pgFold`); plegada muestra su número (%, días por semana, avance de fuerza). Desde Inicio, ir a una parte la despliega.

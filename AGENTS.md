@@ -27,7 +27,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 
 - **Todo en español**: UI, comentarios, commits, docs. Lenguaje simple, sin jerga, pensando también en principiantes.
 - **Celular primero**: una columna de máx. 480 px, operable con el pulgar.
-- **Tema claro fijo** (`:root`); el oscuro solo con `data-theme="dark"`.
+- **Roble oscuro por defecto**. En Cuenta se elige Roble oscuro o Roble claro. La preferencia queda en el dispositivo.
 - **El prototipo es un archivo único a propósito** (se publica tal cual como página). Todo inline, sin dependencias externas salvo Google Fonts.
 - Colores como variables CSS en `:root` (`--accent`, `--ok`, `--bad`, `--heat-0/1`…). No metas colores sueltos.
 - Después de tocar `data/`, `python3 scripts/validar_datos.py`.
