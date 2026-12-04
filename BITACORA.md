@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Progreso con partes plegables
+
+- Italo comentó en el artifact que no le gustaba la fila de botones de arriba (Cumplimiento / Constancia / Fuerza) y pidió que las secciones se puedan comprimir. Se quitó la fila y cada parte se pliega tocando su título (`pgFold`, `pgTitulo`, `S.pgFold`); plegada muestra su número (%, días por semana, avance de fuerza). Desde Inicio, ir a una parte la despliega.
+- Commit: el de este PR.
+
 ## 2026-12-04 · Claude (hilo "Agregar pestaña de gráficos y progreso") · pestaña Progreso
 
 - Italo pidió una "hoja" con gráficos e info de cumplimiento y progreso. Se agregó la pestaña **Progreso** (Inicio · Sesión · Progreso · Cuenta) con tres partes y un índice arriba para saltar entre ellas: **Cumplimiento** (lo que antes era la ventana: semanas, 1/2/4 sem, puntaje, Por músculo), **Constancia** (nueva: barras de series por semana con un punto por día entrenado, promedio de días y series de las semanas cerradas y cambio de series de las últimas 4 contra las 4 anteriores) y **Fuerza estimada** (lo que antes era la ventana de fuerza).

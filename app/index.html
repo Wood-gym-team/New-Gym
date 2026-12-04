@@ -530,9 +530,9 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .cump-mini-v svg { width: 9px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cump-sheet > * { flex-shrink: 0; }
 /* Pestaña Progreso (Italo 2026-12-04) */
-.pg-ir { display: flex; gap: 6px; padding: 10px 0 2px; }
-.pg-ir button { flex: 1; padding: 7px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; }
 #pg-cump, #pg-const, #pg-fza { scroll-margin-top: 80px; }
+#pg-cump .cump-top, #pg-const .cump-top, #pg-fza .cump-top { align-items: center; gap: 8px; }
+.pg-res { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 .pg-cabeza { cursor: default; grid-template-columns: auto minmax(0, 1fr); }
 .pg-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pg-kpis > div { display: flex; flex-direction: column; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
@@ -1493,7 +1493,8 @@ function act(a, v) {
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
     case 'cumpVer': S.cumpVer = !S.cumpVer; break;
     // ir a una parte de Progreso (desde los resúmenes de Inicio o el índice de arriba)
-    case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; break;
+    case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; if (S.pgFold) S.pgFold[{ 'pg-cump': 'cump', 'pg-const': 'const', 'pg-fza': 'fza' }[v]] = false; break;
+    case 'pgFold': S.pgFold = { ...(S.pgFold || {}), [v]: !pgPlegada(v) }; break;
     case 'fzaVer': S.fzaVer = !S.fzaVer; if (!S.fzaVer) { S.fzaEx = null; S.fzaPt = null; } break;
     case 'fzaInfo': S.fzaInfo = !S.fzaInfo; break;
     case 'fzaEx': S.fzaEx = S.fzaEx === v ? null : v; S.fzaPt = null; break;
@@ -1874,7 +1875,9 @@ const fuerzaCabeza = (r, n) => `<span class="fza-n ${r.pct == null ? '' : fzaNiv
         <span class="small muted">${r.n ? `Últimas ${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
 function fuerzaDetalle() {
   const r = fuerzaResumen(), n = FZA.sem.length;
-  return `<div class="cump-top"><h2>Fuerza estimada <button class="info-i" data-a="fzaInfo" aria-label="Qué significa">i</button></h2></div>
+  const tit = pgTitulo('fza', 'Fuerza estimada', r.pct == null ? '–' : pctTxt(r.pct), '<button class="info-i" data-a="fzaInfo" aria-label="Qué significa">i</button>');
+  if (pgPlegada('fza')) return tit;
+  return `${tit}
     <div class="cump-mini pg-cabeza">${fuerzaCabeza(r, n).replace('<h2>Avance de fuerza</h2>', '<b>Avance promedio</b>')}</div>
     <h3 class="cump-sub">Por músculo</h3>
     <div class="legend"><span><i style="background:var(--ok)"></i>Subió</span><span><i style="background:var(--bad)"></i>Bajó</span></div>
@@ -1920,8 +1923,9 @@ function cumpDatos() {
 }
 const cumpBarras = ({ celdas, NR }) => `<div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>`;
 function cumpDetalle({ sems, semW, R, ws, W, musR, col }) {
-  return `
-      <div class="cump-top"><h2>Cumplimiento <button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button></h2><div class="seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div></div>
+  const tit = pgTitulo('cump', 'Cumplimiento', `${W.pts}%`, `<button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button><div class="seg pg-seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div>`);
+  if (pgPlegada('cump')) return tit;
+  return `${tit}
       <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
       <div class="cump">
         <div class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></div>
@@ -1961,7 +1965,9 @@ function constanciaHtml({ sems, semW }) {
   const ult4 = cerradas.slice(-4), ant4 = cerradas.slice(-8, -4), suma = xs => xs.reduce((a, c) => a + c.series, 0);
   const cambio = ant4.length === 4 && suma(ant4) ? (suma(ult4) / suma(ant4) - 1) * 100 : null;
   const sel = col[semW] || col[col.length - 1];
-  return `<div class="cump-top"><h2>Constancia</h2></div>
+  const tit = pgTitulo('const', 'Constancia', `${fmt(Math.round(prom(c => c.dias) * 10) / 10)} días/sem`);
+  if (pgPlegada('const')) return tit;
+  return `${tit}
     <div class="pg-kpis">
       <div><b>${fmt(Math.round(prom(c => c.dias) * 10) / 10)}</b><span>días por semana</span></div>
       <div><b>${Math.round(prom(c => c.series))}</b><span>series por semana</span></div>
@@ -1972,10 +1978,12 @@ function constanciaHtml({ sems, semW }) {
     <p class="small muted">Semana del ${fechaTxt(sel.f0)}${sel.cur ? ' (en curso)' : ''}: <b>${sel.dias} día${sel.dias === 1 ? '' : 's'}</b> y <b>${sel.series} series</b>. Cada punto es un día entrenado.</p>`;
 }
 // Pestaña Progreso: gráficos de cumplimiento, constancia y fuerza (Italo 2026-12-04)
+// Cada parte se pliega tocando su título; plegada muestra solo su número principal (Italo 2026-12-04)
+const pgPlegada = k => !!(S.pgFold && S.pgFold[k]);
+const pgTitulo = (k, titulo, resumen, extra = '') => `<div class="cump-top"><button class="fold-btn" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}"><span class="fold-chev ${pgPlegada(k) ? '' : 'open'}" aria-hidden="true">›</span><h2>${titulo}</h2></button>${pgPlegada(k) ? `<span class="pg-res">${resumen}</span>` : extra}</div>`;
 function viewProgreso() {
   const d = cumpDatos();
   return `
-    <nav class="pg-ir"><button data-a="irProgreso" data-v="pg-cump">Cumplimiento</button><button data-a="irProgreso" data-v="pg-const">Constancia</button><button data-a="irProgreso" data-v="pg-fza">Fuerza</button></nav>
     <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
     <section class="inicio-seccion" id="pg-const">${constanciaHtml(d)}</section>
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
