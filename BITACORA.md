@@ -42,6 +42,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo: que se pueda elegir todo el color del muñeco, a 0% y a 100%. En Opciones de diseño hay dos controles: "sin carga (0%)" y "a carga máxima (100%)", cada uno con "Volver al original", más un muñeco de muestra y la escala.
 - `app/muneco.js`: `colores({ coral, cero })`. Sin color a 0% todo queda como antes (músculos sin carga en madera natural, naranja a media carga). Con color a 0%, todos los músculos se tiñen y la media carga es el promedio de los dos colores; la cabeza, manos y pies siguen en madera.
 - Se guarda en `DB.ajustes` (`diseno.cero`, `diseno.coral`). La escala 0%-100% (`--fig-base`, `--fig-naranja`) sigue los colores elegidos.
+- Italo: Opciones de diseño queda plegada, se abre con un botón (como Sesiones anteriores).
 
 ---
 

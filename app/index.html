@@ -1435,8 +1435,8 @@ function disControl(k, fig = '') {
 }
 function disenoCard() {
   return `<section class="card">
-    <div class="slot-head"><h2>Opciones de diseño</h2></div>
-    <p class="small muted">Solo cambian cómo ves tú la app.</p>
+    <div class="slot-head"><button class="fold-btn" data-a="disFold" aria-expanded="${!!S.disAbierto}"><span class="fold-chev ${S.disAbierto ? 'open' : ''}" aria-hidden="true">›</span><h2>Opciones de diseño</h2></button></div>
+    ${S.disAbierto ? `<p class="small muted">Solo cambian cómo ves tú la app.</p>
     <div class="dis-bloque">
       <label class="admin-cab" for="temaCuenta">Color del fondo</label>
       <select id="temaCuenta" class="txt">
@@ -1449,7 +1449,7 @@ function disenoCard() {
       <span class="mus-scale small muted">0% <i></i> 100%</span>
     </div>
     ${disControl('cero')}
-    ${disControl('coral')}
+    ${disControl('coral')}` : ''}
   </section>`;
 }
 // mover una barra: cambia el color en vivo; al soltarla se guarda en tus ajustes
@@ -1575,6 +1575,7 @@ const CUENTA_ACC = {
     location.replace(new URL((EN_PRUEBA ? '../' : 'pr/') + (+n) + '/', location.href).href);
   },
   prOficial() { location.replace(new URL('../../', location.href).href); },
+  disFold() { S.disAbierto = !S.disAbierto; render(); },
   disOriginal(k) { const d = { ...(S.diseno || {}) }; delete d[k]; S.diseno = d; usarDiseno(); disGuardar(); render(); },
   cfgGuardar() {
     const url = (document.getElementById('cfgUrl')?.value || '').trim().replace(/\/+$/, ''), clave = (document.getElementById('cfgKey')?.value || '').trim();
