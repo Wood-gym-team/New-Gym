@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-04 | Hilo Claude "Probar versiones de PR desde la app" | `claude/project-thread-96wa8b` | `.github/workflows/publicar.yml`, `scripts/publicar/`, `app/sw.js`, tarjeta de administrador en `app/index.html` |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -37,6 +36,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+## 2026-12-04 · Codex · selector de tema en Cuenta
+
+- Italo pidió poder elegir el color desde Cuenta. Se puede cambiar entre Roble oscuro y Roble claro, incluso en modo invitado. Se aplica al instante y se guarda en el dispositivo.
+- Roble oscuro sigue por defecto. El ajuste de administrador para la carga muscular se conserva por separado.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
 
 ## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · versiones de prueba de los PR
 
