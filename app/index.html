@@ -2646,7 +2646,7 @@ function render() {
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
-      ${S.tab === 'progreso' ? '<img class="top-logo progreso-logo" src="iconos/progreso-transparente.webp" alt="">' : ''}
+      ${S.tab === 'progreso' ? '<img class="top-logo progreso-logo" src="iconos/progreso-transparente.webp" width="192" height="192" alt="">' : ''}
       <div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':S.tab==='progreso'?'Progreso':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>`}
