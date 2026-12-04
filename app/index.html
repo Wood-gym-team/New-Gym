@@ -473,6 +473,11 @@ details.det { margin-top: -4px; }
 .dis-bloque .btn { align-self: flex-start; }
 .dis-bloque { display: flex; flex-direction: column; gap: 8px; }
 .dis-fig { align-self: center; }
+.dis-muneco { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.dis-muneco .bodyfig { height: 90px; }
+.dis-fin { justify-content: flex-end; }
+.dis-card .hs-row { width: 100%; border: 0; padding: 2px 0; }
+.dis-card .hs-row > span:first-child { display: flex; flex-direction: column; gap: 2px; }
 .mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--fig-base), var(--fig-naranja), var(--fig-coral)); }
 .sheet-bg { position: fixed; inset: 0; background: rgba(5, 8, 12, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 30; }
 .sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 12px; }
@@ -1415,8 +1420,8 @@ function adminCard() {
 }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
 const DIS = {
-  cero: { titulo: 'Color del muñeco sin carga (0%)', orig: CERO_ORIGINAL, lMin: 15, lMax: 85 },
-  coral: { titulo: 'Color del muñeco a carga máxima (100%)', orig: CORAL_ORIGINAL, lMin: 15, lMax: 85 },
+  cero: { titulo: 'Sin carga (0%)', orig: CERO_ORIGINAL, lMin: 15, lMax: 85 },
+  coral: { titulo: 'A carga máxima (100%)', orig: CORAL_ORIGINAL, lMin: 15, lMax: 85 },
 };
 const disColor = k => { const x = S.diseno && S.diseno[k]; return colorValido(x) ? x.toLowerCase() : DIS[k].orig; };
 function disControl(k, fig = '') {
@@ -1433,10 +1438,27 @@ function disControl(k, fig = '') {
     <button class="btn ghost dis-orig-${k}" data-a="disOriginal" data-v="${k}" ${x === D.orig ? 'disabled' : ''}>Volver al original</button>
   </div>`;
 }
+// En Cuenta, un botón abre la ventana "Opciones de diseño"; dentro, otro botón abre el color del muñeco,
+// que se prueba en vivo y solo se guarda con "Confirmar" (Italo 2026-12-04: que no cambie por un toque sin querer).
 function disenoCard() {
-  return `<section class="card">
-    <div class="slot-head"><button class="fold-btn" data-a="disFold" aria-expanded="${!!S.disAbierto}"><span class="fold-chev ${S.disAbierto ? 'open' : ''}" aria-hidden="true">›</span><h2>Opciones de diseño</h2></button></div>
-    ${S.disAbierto ? `<p class="small muted">Solo cambian cómo ves tú la app.</p>
+  return `<section class="card dis-card">
+    <button class="hs-row" data-a="disAbrir" data-v="menu"><span><b>Opciones de diseño</b><span class="small muted">Color del fondo y del muñeco</span></span><span class="muted">›</span></button>
+  </section>`;
+}
+function disSheet() {
+  if (S.disVer === 'muneco') return `<div class="sheet-bg" data-a="disCancelar"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Opciones de diseño</span><h2>Color del muñeco</h2>
+    <div class="dis-bloque">
+      <span class="admin-fig dis-fig">${window.MUNECO.html(ADMIN_FIG, 'frente')}</span>
+      <span class="mus-scale small muted">0% <i></i> 100%</span>
+    </div>
+    ${disControl('cero')}
+    ${disControl('coral')}
+    <div class="btn-row dis-fin"><button class="btn ghost" data-a="disCancelar">Cancelar</button><button class="btn primary" data-a="disConfirmar">Confirmar</button></div>
+  </div></div>`;
+  return `<div class="sheet-bg" data-a="disCerrar"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Cuenta</span><h2>Opciones de diseño</h2>
+    <p class="small muted">Solo cambian cómo ves tú la app.</p>
     <div class="dis-bloque">
       <label class="admin-cab" for="temaCuenta">Color del fondo</label>
       <select id="temaCuenta" class="txt">
@@ -1445,14 +1467,13 @@ function disenoCard() {
       </select>
     </div>
     <div class="dis-bloque">
-      <span class="admin-fig dis-fig">${window.MUNECO.html(ADMIN_FIG, 'frente')}</span>
-      <span class="mus-scale small muted">0% <i></i> 100%</span>
+      <span class="admin-cab">Color del muñeco</span>
+      <button class="hs-row dis-muneco" data-a="disAbrir" data-v="muneco"><span class="admin-fig">${window.MUNECO.html(ADMIN_FIG, 'frente')}</span><span class="mus-scale small muted">0% <i></i> 100%</span><span class="muted">Cambiar ›</span></button>
     </div>
-    ${disControl('cero')}
-    ${disControl('coral')}` : ''}
-  </section>`;
+    <button class="btn primary block" data-a="disCerrar">Listo</button>
+  </div></div>`;
 }
-// mover una barra: cambia el color en vivo; al soltarla se guarda en tus ajustes
+// mover una barra: cambia el color en vivo; se guarda solo con "Confirmar"
 function disMover(k) {
   const D = DIS[k], v = c => +document.querySelector(`.dis-${k}-${c}`).value, h = v('h'), s = v('s'), l = v('l'), x = rgbAHex(hslARgb(h, s, l));
   S.diseno = { ...(S.diseno || {}), [k]: x };
@@ -1575,8 +1596,11 @@ const CUENTA_ACC = {
     location.replace(new URL((EN_PRUEBA ? '../' : 'pr/') + (+n) + '/', location.href).href);
   },
   prOficial() { location.replace(new URL('../../', location.href).href); },
-  disFold() { S.disAbierto = !S.disAbierto; render(); },
-  disOriginal(k) { const d = { ...(S.diseno || {}) }; delete d[k]; S.diseno = d; usarDiseno(); disGuardar(); render(); },
+  disAbrir(v) { if (v === 'muneco') S.disAntes = { ...(S.diseno || {}) }; S.disVer = v; render(); },
+  disCerrar() { S.disVer = null; render(); },
+  disCancelar() { S.diseno = S.disAntes || S.diseno; usarDiseno(); S.disVer = 'menu'; render(); },
+  disConfirmar() { disGuardar(); S.disVer = 'menu'; render(); },
+  disOriginal(k) { const d = { ...(S.diseno || {}) }; delete d[k]; S.diseno = d; usarDiseno(); render(); },
   cfgGuardar() {
     const url = (document.getElementById('cfgUrl')?.value || '').trim().replace(/\/+$/, ''), clave = (document.getElementById('cfgKey')?.value || '').trim();
     if (!/^https:\/\/.+\.supabase\.co$/.test(url) || !clave || /^sb_secret_/.test(clave)) { alert('Revisa la URL (https://….supabase.co) y usa la publishable key, nunca la secret.'); return; }
@@ -2484,6 +2508,7 @@ function render() {
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
   ${S.hsVer ? hsSheet() : ''}
+  ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.comVer ? comSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">${DAY[S.si].name}</span><h2>Prioridad ${DAY[S.si].prio}</h2>
@@ -2744,7 +2769,6 @@ function selSlot(ev) {
   S.si = j; S.draft = makeDraft(j); S.swap = null; S.msg = null; S.showWhy = false;
 }
 document.addEventListener('change', ev => {
-  if (ev.target.dataset && ev.target.dataset.in === 'dis') { disGuardar(); return; }
   const t = ev.target;
   if (t.id === 'temaCuenta') {
     aplicarTema(t.value);

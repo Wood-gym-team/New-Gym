@@ -43,6 +43,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `app/muneco.js`: `colores({ coral, cero })`. Sin color a 0% todo queda como antes (músculos sin carga en madera natural, naranja a media carga). Con color a 0%, todos los músculos se tiñen y la media carga es el promedio de los dos colores; la cabeza, manos y pies siguen en madera.
 - Se guarda en `DB.ajustes` (`diseno.cero`, `diseno.coral`). La escala 0%-100% (`--fig-base`, `--fig-naranja`) sigue los colores elegidos.
 - Italo: Opciones de diseño queda plegada, se abre con un botón (como Sesiones anteriores).
+- Italo (después): mejor como ventana aparte. En Cuenta hay un botón "Opciones de diseño" que abre una ventana con el color del fondo y un botón al color del muñeco; ese se prueba en vivo y solo se guarda con "Confirmar" ("Cancelar" o tocar afuera lo deja como estaba), para que no cambie por un toque sin querer.
 
 ---
 
