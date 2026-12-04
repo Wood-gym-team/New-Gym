@@ -17,11 +17,12 @@ prototipo/
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
   index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaInicio (sección y ventana de Inicio)
+                       versiones de prueba de los PR: prCargar, prLimpiar, prCard (en la tarjeta de administrador), EN_PRUEBA
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
   fuentes/             Open Sans para el nombre gráfico de Woodgym y su licencia
-  sw.js                service worker (sin señal); manifest.webmanifest e iconos/ para instalar
+  sw.js                service worker (sin señal; deja pasar pr/); manifest.webmanifest e iconos/ para instalar
   config.ejemplo.js    molde de config.js (URL + clave pública de Supabase); config.js no va al repo
   datos/               capa de datos: lo único que lee y guarda (ver datos/LEEME.md)
     index.js           API crearDatos() y sincronización
@@ -53,6 +54,7 @@ scripts/
   armar_catalogo.py    data/ → app/catalogo.js (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
   importar_opengym.py  regenera data/fuentes/opengym/biblioteca.json
+  publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml) y aviso-prueba.html
   artefacto/           armar.py + datos-demo.js: app/ → un HTML con datos de ejemplo para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
 ```

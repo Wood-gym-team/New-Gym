@@ -3,9 +3,11 @@
 //   tarda más de 3 s o el servidor responde con error (404, 500…), la copia guardada.
 // - Fotos de ejercicios y fuentes: la copia guardada primero (no cambian).
 // - Supabase no pasa por acá: la capa de datos ya guarda todo en el celular.
+// - Las versiones de prueba de los PR (pr/N/) tampoco: tienen su propio service worker.
 const VERSION = '__VERSION__';
 const APP = `gym-app-${VERSION}`;
 const FOTOS = 'gym-fotos-1';
+const PRUEBAS = new URL('pr/', self.registration.scope).pathname;
 const BASE = [
   './', 'index.html', 'catalogo.js', 'muneco.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'manifest.webmanifest',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js',
@@ -60,6 +62,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
+  if (u.origin === self.location.origin && u.pathname.startsWith(PRUEBAS)) return;
   if (u.origin === self.location.origin) { e.respondWith(redPrimero(req)); return; }
   if (u.hostname === 'raw.githubusercontent.com' || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
     e.respondWith(guardadoPrimero(req));
