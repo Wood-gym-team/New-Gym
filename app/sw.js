@@ -12,7 +12,7 @@ const BASE = [
   './', 'index.html', 'catalogo.js', 'muneco.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'manifest.webmanifest',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js',
   'fuentes/woodgym-regular.woff', 'fuentes/woodgym-semibold.woff',
-  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/progreso.webp',
+  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/progreso-transparente.webp',
 ];
 
 self.addEventListener('install', (e) => {
