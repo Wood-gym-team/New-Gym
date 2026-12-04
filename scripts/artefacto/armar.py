@@ -32,6 +32,8 @@ rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<sc
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
 logo = 'data:image/png;base64,' + base64.b64encode(open(f'{APP}/iconos/logo.png', 'rb').read()).decode()
 rep('src="iconos/logo.png"', 'src="' + logo + '"', 2)
+progreso = 'data:image/webp;base64,' + base64.b64encode(open(f'{APP}/iconos/progreso.webp', 'rb').read()).decode()
+rep('src="iconos/progreso.webp"', 'src="' + progreso + '"')
 for peso in ('regular', 'semibold'):
     ruta = f'fuentes/woodgym-{peso}.woff'
     fuente = 'data:font/woff;base64,' + base64.b64encode(open(f'{APP}/{ruta}', 'rb').read()).decode()

@@ -1,10 +1,12 @@
 # Diseños aplicados de Woodgym
 
-## Temas de roble
+## Temas de color
 
 **Roble oscuro** es el tema por defecto desde el 4 de diciembre de 2026. Fondo de roble oscuro con veta suave, texto crema y acentos ámbar. Usa el mapa muscular y la escala configurada de la app.
 
-**Roble claro**, disponible en Cuenta → Tema de color, se aprobó el 1 de diciembre de 2026. Fondo crema con vetas suaves y controles en azul marino. En Inicio, unas líneas finas separan el puntaje, el mapa muscular, el calendario y el historial. Los tonos ámbar, naranja y coral conservan su significado en el mapa. Los estilos están al final del bloque CSS de [la app](../app/index.html).
+**Roble claro**, disponible en Cuenta → Opciones de diseño → Color del fondo, se aprobó el 1 de diciembre de 2026. Fondo crema con vetas suaves y controles en azul marino. En Inicio, unas líneas finas separan el puntaje, el mapa muscular, el calendario y el historial. Los tonos ámbar, naranja y coral conservan su significado en el mapa. Los estilos están al final del bloque CSS de [la app](../app/index.html).
+
+También están **Fresno claro** (gris cálido y verde oliva), **Verde bosque** (verde oscuro y salvia) y **Carbón** (grafito y azul grisáceo).
 
 ## Nombre gráfico
 
@@ -28,6 +30,10 @@ El nombre se dibuja con texto en [el encabezado de la app](../app/index.html). L
 - PNG transparente de [1024 px](logo/logo-transparente-1024.png), [512 px](logo/logo-transparente-512.png) y [192 px](logo/logo-transparente-192.png). También en [WebP sin pérdida](logo/logo-transparente.webp).
 - PNG con fondo oscuro de [1024 px](logo/icono-oscuro-1024.png), [512 px](logo/icono-oscuro-512.png) y [192 px](logo/icono-oscuro-192.png). También en [JPG](logo/logo-fondo-oscuro.jpg).
 - Archivos que usa la app para el [encabezado](../app/iconos/logo.png), [Apple Touch (180 px)](../app/iconos/icono-180.png), [instalación (192 px)](../app/iconos/icono-192.png), [instalación (512 px)](../app/iconos/icono-512.png), [máscara adaptable](../app/iconos/icono-maskable-512.png) y [favicon](../app/iconos/favicon.ico).
+
+## Ícono de Progreso
+
+El brazo flexionado de madera dorada se usa junto al título de Progreso. [WebP de la app](../app/iconos/progreso.webp).
 
 ## Muñeco del mapa muscular
 

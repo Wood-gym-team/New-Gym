@@ -7,10 +7,17 @@
 <meta name="theme-color" content="#281C14">
 <script>
 const CLAVE_TEMA = 'gym-tema';
+const TEMAS = {
+  dark: { nombre: 'Roble oscuro', barra: '#281C14' },
+  light: { nombre: 'Roble claro', barra: '#F3E4D0' },
+  ash: { nombre: 'Fresno claro', barra: '#F0EFE8' },
+  forest: { nombre: 'Verde bosque', barra: '#1B2D25' },
+  charcoal: { nombre: 'Carbón', barra: '#22262D' },
+};
 function aplicarTema(tema) {
-  const claro = tema === 'light';
-  document.documentElement.dataset.theme = claro ? 'light' : 'dark';
-  document.querySelector('meta[name="theme-color"]').content = claro ? '#F3E4D0' : '#281C14';
+  const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'dark';
+  document.documentElement.dataset.theme = elegido;
+  document.querySelector('meta[name="theme-color"]').content = TEMAS[elegido].barra;
 }
 let temaInicial;
 try { temaInicial = localStorage.getItem(CLAVE_TEMA); } catch {}
@@ -62,7 +69,7 @@ aplicarTema(temaInicial);
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 /* Roble oscuro por defecto. El selector de Cuenta aplica data-theme. */
-:root:not([data-theme="light"]) {
+:root:not([data-theme="light"], [data-theme="ash"]) {
   color-scheme: dark;
   --bg: #211711;
   --surface: #2D2119;
@@ -107,6 +114,7 @@ p { margin: 0; }
 /* encabezado */
 .top { position: sticky; top: 0; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -12px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; padding: 10px max(16px, env(safe-area-inset-left, 0px)) 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .cur-card { scroll-margin-top: 96px; }
+.top-logo.progreso-logo { border-radius: 10px; }
 .top-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .top-logo { flex: none; height: calc(56px - 20px * var(--hp)); width: auto; display: block; }
 .body-card { display: block; width: 100%; padding: 4px 0 0; background: none; border: 0; cursor: pointer; }
@@ -755,6 +763,69 @@ html:has(.sheet-bg) { overflow: hidden; }
   --roble-cromo: #FBF3E8;
   --roble-sombra: rgba(82, 53, 27, .10);
   --roble-foco: #945320;
+}
+
+/* Fresno claro */
+:root[data-theme="ash"] {
+  --bg: #E9E6DB;
+  --surface: #FAF8F0;
+  --surface-2: #E7E5DA;
+  --ink: #292D25;
+  --muted: #52594D;
+  --line: #A9AA98;
+  --accent: #435842;
+  --accent-soft: #DCE6D5;
+  --marca-ambar: #8B5428;
+  --tronco-centro: #E9DFCB; --tronco-borde: #CFC2A8; --tronco-anillo: rgba(103, 95, 77, .17); --tronco-aro: #AE9774;
+  --roble-luz: #F5F3EB;
+  --roble-tono: #D3CBBB;
+  --roble-veta: rgba(114, 99, 77, .08);
+  --roble-borde: rgba(255, 255, 255, .82);
+  --roble-cromo: #F0EFE8;
+  --roble-sombra: rgba(74, 69, 54, .10);
+  --roble-foco: #435842;
+}
+
+/* Verde bosque */
+:root[data-theme="forest"] {
+  --bg: #15251D;
+  --surface: #203229;
+  --surface-2: #2C4337;
+  --ink: #EEF1E7;
+  --muted: #B6C5B8;
+  --line: #597263;
+  --accent: #BFD197;
+  --accent-soft: #354A36;
+  --accent-ink: #15251D;
+  --mus-off: #2C4337; --mus-dim: #627B6A;
+  --tronco-centro: #415143; --tronco-borde: #283A30; --tronco-aro: #718360;
+  --roble-luz: #26392F;
+  --roble-tono: #2A4336;
+  --roble-veta: rgba(181, 208, 172, .07);
+  --roble-borde: rgba(191, 209, 151, .10);
+  --roble-cromo: #1B2D25;
+  --roble-foco: #BFD197;
+}
+
+/* Carbón */
+:root[data-theme="charcoal"] {
+  --bg: #191C22;
+  --surface: #232831;
+  --surface-2: #2D3541;
+  --ink: #EDF0F4;
+  --muted: #BAC2CD;
+  --line: #606B7A;
+  --accent: #B5CAEA;
+  --accent-soft: #344459;
+  --accent-ink: #191C22;
+  --mus-off: #2D3541; --mus-dim: #677487;
+  --tronco-centro: #424C5B; --tronco-borde: #2B333F; --tronco-aro: #748398;
+  --roble-luz: #252C37;
+  --roble-tono: #323946;
+  --roble-veta: rgba(191, 208, 233, .055);
+  --roble-borde: rgba(191, 208, 233, .10);
+  --roble-cromo: #22262D;
+  --roble-foco: #B5CAEA;
 }
 
 /* la veta va fija detrás de todo y del alto de la pantalla: así no se corta en páginas cortas ni se estira en las largas */
@@ -1462,8 +1533,7 @@ function disSheet() {
     <div class="dis-bloque">
       <label class="admin-cab" for="temaCuenta">Color del fondo</label>
       <select id="temaCuenta" class="txt">
-        <option value="dark">Roble oscuro</option>
-        <option value="light" ${document.documentElement.dataset.theme === 'light' ? 'selected' : ''}>Roble claro</option>
+        ${Object.entries(TEMAS).map(([id, { nombre }]) => `<option value="${id}" ${document.documentElement.dataset.theme === id ? 'selected' : ''}>${nombre}</option>`).join('')}
       </select>
     </div>
     <div class="dis-bloque">
@@ -2498,7 +2568,9 @@ function render() {
   const sinTop = S.tab === 'hoy' && home;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top">
-      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':S.tab==='progreso'?'Progreso':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
+      ${S.tab === 'progreso' ? '<img class="top-logo progreso-logo" src="iconos/progreso.webp" alt="">' : ''}
+      <div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':S.tab==='progreso'?'Progreso':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}
