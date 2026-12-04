@@ -16,7 +16,8 @@ prototipo/
   index.html           prototipo interactivo, un solo archivo (HTML+CSS+JS)
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
   index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
-                       fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaInicio (sección y ventana de Inicio)
+                       fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso)
+                       pestaña Progreso: viewProgreso = cumpDetalle + constanciaHtml + fuerzaDetalle; cumpDatos calcula las 12 semanas
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
@@ -81,7 +82,7 @@ Un solo `<script>`. Usa **datos de ejemplo propios**, no lee `data/`.
 | `viewInicio` | inicio de Rutina: la que toca, las demás y "+ Crear rutina" (`S.home`, `S.rut`, `S.edRut`, `S.lastDone`) |
 | `viewHoy`, `slotCard`, `viewSemana`, `pickerHtml` | vistas |
 
-Pestañas (clave interna → nombre en pantalla): `inicio` → Inicio, `hoy` → Sesión, (`semana` ya no está en la barra; `viewSemana` queda sin uso), `cuenta` → Cuenta (`rutina`/Editar es ventana; `guia`/Esfuerzo se quitó el 2026-12-01).
+Pestañas (clave interna → nombre en pantalla): `inicio` → Inicio, `hoy` → Sesión, (`semana` ya no está en la barra; `viewSemana` queda sin uso), `progreso` → Progreso, `cuenta` → Cuenta (`rutina`/Editar es ventana; `guia`/Esfuerzo se quitó el 2026-12-01).
 
 ## `data/ejercicios.json`
 

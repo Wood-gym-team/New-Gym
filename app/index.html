@@ -442,7 +442,7 @@ details.det { margin-top: -4px; }
 
 /* pestañas */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; padding: 4px max(16px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
-.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 /* inicio: calendario de días entrenados */
 .cal-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
 .cal-dl { display: grid; grid-template-rows: 12px repeat(var(--nr), 18px) 30px; gap: 4px; font-size: 11px; color: var(--muted); line-height: 18px; white-space: nowrap; }
@@ -529,6 +529,25 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .cump-mini-v { display: grid; place-items: center; color: var(--muted); }
 .cump-mini-v svg { width: 9px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cump-sheet > * { flex-shrink: 0; }
+/* Pestaña Progreso (Italo 2026-12-04) */
+.pg-ir { display: flex; gap: 6px; padding: 10px 0 2px; }
+.pg-ir button { flex: 1; padding: 7px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; }
+#pg-cump, #pg-const, #pg-fza { scroll-margin-top: 80px; }
+.pg-cabeza { cursor: default; grid-template-columns: auto minmax(0, 1fr); }
+.pg-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pg-kpis > div { display: flex; flex-direction: column; gap: 2px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.pg-kpis b { font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pg-kpis b.sube { color: var(--ok); } .pg-kpis b.baja { color: var(--bad); }
+.pg-kpis span { font-size: 12px; color: var(--muted); line-height: 1.25; }
+.pg-barras { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; }
+.pg-col { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; }
+.pg-col.sel { background: var(--surface-2); }
+.pg-n { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 12px; }
+.pg-b { width: 60%; max-width: 18px; border-radius: 3px 3px 1px 1px; background: var(--accent); }
+.pg-col.cur .pg-b { opacity: .5; }
+.pg-d { display: flex; flex-direction: column-reverse; gap: 2px; min-height: 22px; justify-content: flex-start; }
+.pg-d i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); }
+.pg-f { font-size: 9px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cump-sheet { display: flex; flex-direction: column; gap: 12px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
 /* con una ventana abierta, lo de atrás no se mueve al deslizar (Italo 2026-12-03) */
 html:has(.sheet-bg) { overflow: hidden; }
@@ -1150,7 +1169,7 @@ function guardarVista() {
 }
 function restaurarVista(conSesion) {
   let v = null; try { v = JSON.parse(sessionStorage.getItem('gym-vista')); } catch { v = null; }
-  if (!v || !['inicio', 'hoy', 'cuenta'].includes(v.tab)) return;
+  if (!v || !['inicio', 'hoy', 'progreso', 'cuenta'].includes(v.tab)) return;
   S.tab = v.tab; S.home = v.home; S.atrasLista = v.atras; S.irRutina = false;
   if (!conSesion) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) S.rut = k; }
 }
@@ -1473,6 +1492,8 @@ function act(a, v) {
     case 'cumpRange': S.cumpRange = +v; break;
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
     case 'cumpVer': S.cumpVer = !S.cumpVer; break;
+    // ir a una parte de Progreso (desde los resúmenes de Inicio o el índice de arriba)
+    case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; break;
     case 'fzaVer': S.fzaVer = !S.fzaVer; if (!S.fzaVer) { S.fzaEx = null; S.fzaPt = null; } break;
     case 'fzaInfo': S.fzaInfo = !S.fzaInfo; break;
     case 'fzaEx': S.fzaEx = S.fzaEx === v ? null : v; S.fzaPt = null; break;
@@ -1838,35 +1859,41 @@ function porEjercicioFuerza() {
     </div>`;
   }).join('');
 }
-function fuerzaInicio() {
+// Avance de fuerza: en Inicio va el resumen; el detalle está en la pestaña Progreso (Italo 2026-12-04)
+function fuerzaMini() {
   const r = fuerzaResumen(), n = FZA.sem.length;
-  const detalle = `<div class="cump-top"><h2>Fuerza estimada <button class="info-i" data-a="fzaInfo" aria-label="Qué significa">i</button></h2></div>
-    <p class="small muted">Avance de las últimas ${n} semanas: tu primera semana con datos contra la última, en cada ejercicio.</p>
+  return `<section class="inicio-seccion">
+    <button class="cump-mini" data-a="irProgreso" data-v="pg-fza" aria-label="Ver el avance de fuerza">
+      ${fuerzaCabeza(r, n)}
+      <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
+    </button>
+  </section>`;
+}
+const fuerzaCabeza = (r, n) => `<span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctTxt(r.pct)}</b><span>fuerza</span></span>
+      <span class="cump-mini-t"><h2>Avance de fuerza</h2>
+        <span class="small muted">${r.n ? `Últimas ${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
+function fuerzaDetalle() {
+  const r = fuerzaResumen(), n = FZA.sem.length;
+  return `<div class="cump-top"><h2>Fuerza estimada <button class="info-i" data-a="fzaInfo" aria-label="Qué significa">i</button></h2></div>
+    <div class="cump-mini pg-cabeza">${fuerzaCabeza(r, n).replace('<h2>Avance de fuerza</h2>', '<b>Avance promedio</b>')}</div>
     <h3 class="cump-sub">Por músculo</h3>
     <div class="legend"><span><i style="background:var(--ok)"></i>Subió</span><span><i style="background:var(--bad)"></i>Bajó</span></div>
     <div class="mus-grupos">${porMusculoFuerza()}</div>
     <h3 class="cump-sub">Por ejercicio</h3>
-    <p class="small muted">Toca uno para ver su gráfico semana a semana.</p>
     <div class="fza-lista">${porEjercicioFuerza()}</div>`;
-  return `<section class="inicio-seccion">
-    <button class="cump-mini" data-a="fzaVer" aria-label="Ver el avance de fuerza">
-      <span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctTxt(r.pct)}</b><span>fuerza</span></span>
-      <span class="cump-mini-t"><h2>Avance de fuerza</h2>
-        <span class="small muted">${r.n ? `Últimas ${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>
-      <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
-    </button>
-    ${S.fzaVer ? `<div class="sheet-bg" data-a="fzaVer"><div class="sheet cump-sheet fza-sheet" data-a="noop">${detalle}<button class="btn primary block" data-a="fzaVer">Listo</button></div></div>` : ''}
-    ${S.fzaInfo ? `<div class="sheet-bg" data-a="fzaInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Avance de fuerza</span><h2>Cómo leerlo</h2>
-      <p class="small"><b>Fuerza estimada:</b> el peso que podrías levantar una sola vez, calculado con el peso, las reps y el RIR de tu mejor serie de la semana (peso × (1 + (reps + RIR) / 30)). Sube si haces más reps con el mismo peso, o el mismo peso con más reps en reserva, o si subes el peso aunque bajen las reps.</p>
-      <p class="small"><b>El porcentaje:</b> cuánto subió esa fuerza desde tu primera semana con datos hasta la última. Por eso sirve para comparar ejercicios livianos (laterales) con pesados (sentadilla).</p>
-      <p class="small"><b>Por músculo:</b> el promedio de los ejercicios donde ese músculo es el principal. Los ejercicios sin peso (dominadas, flexiones) no cuentan.</p>
-      <p class="small muted">Es distinto del cumplimiento: ese mide cuántas series haces; esto mide si estás levantando más.</p>
-      <button class="btn primary block" data-a="fzaInfo">Entendido</button></div></div>` : ''}
-  </section>`;
 }
-function viewInicioApp() {
+function fzaInfoSheet() {
+  return `<div class="sheet-bg" data-a="fzaInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Avance de fuerza</span><h2>Cómo leerlo</h2>
+      <p class="small"><b>Fuerza estimada:</b> el peso que podrías levantar una sola vez, calculado con el peso, las reps y el RIR de tu mejor serie de la semana (peso × (1 + (reps + RIR) / 30)). Sube si haces más reps con el mismo peso, o el mismo peso con más reps en reserva, o si subes el peso aunque bajen las reps.</p>
+      <p class="small"><b>El porcentaje:</b> cuánto subió esa fuerza desde tu primera semana con datos hasta la última, en las últimas ${FZA.sem.length} semanas. Por eso sirve para comparar ejercicios livianos (laterales) con pesados (sentadilla).</p>
+      <p class="small"><b>Por músculo:</b> el promedio de los ejercicios donde ese músculo es el principal. Los ejercicios sin peso (dominadas, flexiones) no cuentan.</p>
+      <p class="small"><b>Por ejercicio:</b> toca uno para ver su gráfico semana a semana, y toca un punto para ver la mejor serie de esa semana.</p>
+      <p class="small muted">Es distinto del cumplimiento: ese mide cuántas series haces; esto mide si estás levantando más.</p>
+      <button class="btn primary block" data-a="fzaInfo">Entendido</button></div></div>`;
+}
+// Datos de cumplimiento de las últimas 12 semanas (los usan Inicio y Progreso)
+function cumpDatos() {
   const SEM = 12, lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7 - 7 * (SEM - 1));
-  const porDia = {}; HIST.forEach(h => porDia[diaKey(h.f)] = h);
   const semW = S.calWeek ?? SEM - 1, NR = 0; // sin los cuadraditos por rutina: solo la barra de cada semana (Italo 2026-12-03)
   let celdas = '', sems = [];
   for (let w = 0; w < SEM; w++) {
@@ -1889,12 +1916,11 @@ function viewInicioApp() {
   const W = { pts: Math.round(avg(x => x.pts)), dias: avg(x => x.dias), series: avg(x => x.series), mus: avg(x => x.mus), esf: avg(x => x.esf), n: ws.reduce((a, x) => a + x.n, 0), hechas: ws.reduce((a, x) => a + x.hechas, 0), plan: ws.reduce((a, x) => a + x.plan, 0), cur: ws[ws.length - 1].cur, f0: ws[0].f0, f6: ws[ws.length - 1].f6 };
   const musR = musSemana(ws[0].f0).map((x, i) => { const all = ws.map(w => musSemana(w.f0)[i]); const a = all.reduce((s2, y) => s2 + y.a, 0); return { m: x.m, a, b: x.b * ws.length, p: Math.min(100, Math.round(a / (x.b * ws.length) * 100)) }; });
   const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)' }[nivel(W.pts)];
-  const sel = S.calDay ? porDia[S.calDay] || { f: (() => { const [y, m, d] = S.calDay.split('-').map(Number); return new Date(y, m - 1, d); })() } : null;
-  const det = !sel ? '' : sel.k != null
-    ? `<div class="cal-det"><b>${fechaTxt(sel.f)}</b> · ${RUT[sel.k] ? RUT[sel.k].name : ''}<br><span class="muted">${Math.round(sel.sd * setsRut(sel.k))} de ${setsRut(sel.k)} series · ${Math.round(sel.ri * 100)}% en el RIR pedido · <b>${ptsSesion(sel)} puntos</b></span><br><button class="btn ghost" style="margin-top:8px" data-a="hsAbrir" data-v="${sel.id}">Ver y editar</button></div>`
-    : `<div class="cal-det"><b>${fechaTxt(sel.f)}</b> · Descanso</div>`;
-  // Inicio muestra solo el puntaje; al tocarlo se abre el detalle completo (Italo 2026-12-03)
-  const detalle = `
+  return { sems, celdas, semW, R, ws, W, musR, col, SEM, NR };
+}
+const cumpBarras = ({ celdas, NR }) => `<div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>`;
+function cumpDetalle({ sems, semW, R, ws, W, musR, col }) {
+  return `
       <div class="cump-top"><h2>Cumplimiento <button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button></h2><div class="seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div></div>
       <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
       <div class="cump">
@@ -1905,23 +1931,56 @@ function viewInicioApp() {
       <h3 class="cump-sub">Por músculo</h3>
       <div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
       <div class="mus-grupos">${porMusculoHtml(seriesMusculos(ws[0].f0, 7 * ws.length), ws.length)}</div>`;
+}
+function cumpInfoSheet({ R, ws, W }) {
+  return `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>`;
+}
+function viewInicioApp() {
+  const d = cumpDatos(), { R, W, musR, col } = d;
+  // Inicio muestra solo los resúmenes; al tocarlos se va al detalle en la pestaña Progreso (Italo 2026-12-04)
   return `
     <section class="inicio-seccion">
-      <button class="cump-mini" data-a="cumpVer" aria-label="Ver el detalle de cumplimiento">
+      <button class="cump-mini" data-a="irProgreso" data-v="pg-cump" aria-label="Ver el detalle de cumplimiento">
         <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
         <span class="cump-mini-t"><h2>Cumplimiento</h2>
           <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
 </span>
         <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
       </button>
-      ${''/* el gráfico de las semanas va dentro de Cumplimiento, sin título propio (Italo 2026-12-03) */}
-      <div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>
+      ${cumpBarras(d)}
     </section>
-    ${S.cumpVer ? `<div class="sheet-bg" data-a="cumpVer"><div class="sheet cump-sheet" data-a="noop">${detalle}
-      <button class="btn primary block" data-a="cumpVer">Listo</button></div></div>` : ''}
     ${musculosInicio()}
-    ${fuerzaInicio()}
-    ${S.cumpInfo ? `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>` : ''}`;
+    ${fuerzaMini()}`;
+}
+// Constancia: entrenamientos y series de cada semana
+function constanciaHtml({ sems, semW }) {
+  const fin = l => { const f = new Date(l); f.setDate(l.getDate() + 7); return f; };
+  const col = sems.map(x => { const ss = HIST.filter(h => h.f >= x.f0 && h.f < fin(x.f0)); return { f0: x.f0, cur: x.cur, dias: new Set(ss.map(h => diaKey(h.f))).size, series: ss.reduce((a, h) => a + (h.n || 0), 0) }; });
+  const max = Math.max(10, ...col.map(c => c.series));
+  const cerradas = col.filter(c => !c.cur), prom = f => cerradas.length ? cerradas.reduce((a, c) => a + f(c), 0) / cerradas.length : 0;
+  const ult4 = cerradas.slice(-4), ant4 = cerradas.slice(-8, -4), suma = xs => xs.reduce((a, c) => a + c.series, 0);
+  const cambio = ant4.length === 4 && suma(ant4) ? (suma(ult4) / suma(ant4) - 1) * 100 : null;
+  const sel = col[semW] || col[col.length - 1];
+  return `<div class="cump-top"><h2>Constancia</h2></div>
+    <div class="pg-kpis">
+      <div><b>${fmt(Math.round(prom(c => c.dias) * 10) / 10)}</b><span>días por semana</span></div>
+      <div><b>${Math.round(prom(c => c.series))}</b><span>series por semana</span></div>
+      <div><b class="${cambio == null ? '' : cambio > 0.5 ? 'sube' : cambio < -0.5 ? 'baja' : ''}">${cambio == null ? '–' : pctTxt(Math.round(cambio))}</b><span>series, últimas 4 sem.</span></div>
+    </div>
+    <div class="pg-barras" role="img" aria-label="Series y días entrenados por semana">${col.map((c, w) => `<button class="pg-col ${w === semW ? 'sel' : ''} ${c.cur ? 'cur' : ''}" data-a="calWeek" data-v="${w}" aria-label="Semana del ${fechaTxt(c.f0)}: ${c.dias} días, ${c.series} series">
+      <span class="pg-n">${c.series || ''}</span><span class="pg-b" style="height:${Math.max(2, c.series / max * 72)}px"></span><span class="pg-d">${'<i></i>'.repeat(Math.min(c.dias, 6))}</span><span class="pg-f">${c.f0.getDate()}/${c.f0.getMonth() + 1}</span></button>`).join('')}</div>
+    <p class="small muted">Semana del ${fechaTxt(sel.f0)}${sel.cur ? ' (en curso)' : ''}: <b>${sel.dias} día${sel.dias === 1 ? '' : 's'}</b> y <b>${sel.series} series</b>. Cada punto es un día entrenado.</p>`;
+}
+// Pestaña Progreso: gráficos de cumplimiento, constancia y fuerza (Italo 2026-12-04)
+function viewProgreso() {
+  const d = cumpDatos();
+  return `
+    <nav class="pg-ir"><button data-a="irProgreso" data-v="pg-cump">Cumplimiento</button><button data-a="irProgreso" data-v="pg-const">Constancia</button><button data-a="irProgreso" data-v="pg-fza">Fuerza</button></nav>
+    <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
+    <section class="inicio-seccion" id="pg-const">${constanciaHtml(d)}</section>
+    <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
+    ${S.cumpInfo ? cumpInfoSheet(d) : ''}
+    ${S.fzaInfo ? fzaInfoSheet() : ''}`;
 }
 // muñeco de la rutina: cada músculo se pinta según cuántas series le da la rutina, el más trabajado entero (Italo 2026-12-01)
 function rutFoco(x) {
@@ -2263,6 +2322,7 @@ function viewRutina() {
 }
 
 const ICONS = {
+  progreso:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
   cuenta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
   inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>',
   rutina:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
@@ -2274,13 +2334,13 @@ function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   if (S.adminColor && S.tab !== 'cuenta') { S.adminColor = null; S.adminError = null; usarCoral(S.configApp && S.configApp.coral); }
-  const views = { inicio: viewInicioApp, hoy: viewHoy, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
+  const views = { inicio: viewInicioApp, hoy: viewHoy, progreso: viewProgreso, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
   guardarVista();
   const home = S.tab === 'hoy' && S.home;
   useDay(S.rut);
   // el muñeco va arriba solo en Sesión; en Inicio va el logo y el muñeco grande abajo (Italo 2026-12-01)
-  const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'inicio' ? '' : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'}` : clockTxt();
+  const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'progreso' ? 'Cumplimiento y fuerza' : S.tab === 'inicio' ? '' : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'}` : clockTxt();
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
@@ -2291,13 +2351,13 @@ function render() {
   const sinTop = S.tab === 'hoy' && home;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top">
-      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':S.tab==='progreso'?'Progreso':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}
   </main>
   <nav class="tabs"><div class="tabs-in">
-    ${[['inicio','Inicio'],['hoy','Sesión'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
+    ${[['inicio','Inicio'],['hoy','Sesión'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
   </div></nav>
   ${S.edSheet ? edSheet() : ''}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
@@ -2339,6 +2399,8 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.focusName) { S.focusName = false; const n = document.getElementById('rutName'); if (n) { n.focus(); n.select(); } }
   setHp();
   { const wk = r.querySelector('.wk.sel'), c = wk && wk.parentElement; if (c) c.scrollLeft = wk.offsetLeft - c.offsetLeft - (c.clientWidth - wk.offsetWidth) / 2; }
+  if (S.irA) { const el = r.querySelector('#' + S.irA), top = r.querySelector('.top'); S.irA = null;
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0) - 4); }
   if (S.scrollVacio) { S.scrollVacio = false; const c = r.querySelector('#slotVacio'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   armarAtras();
@@ -2623,7 +2685,7 @@ function fbPos() {
 function fbVista() {
   const bgs = [...document.querySelectorAll('#root .sheet-bg')], sh = bgs.pop();
   const ventana = sh ? ((sh.querySelector('h2') || sh.querySelector('.eyebrow') || {}).textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) : null;
-  const tab = { inicio: 'Inicio', hoy: 'Sesión', cuenta: 'Cuenta' }[S.tab] || S.tab;
+  const tab = { inicio: 'Inicio', hoy: 'Sesión', progreso: 'Progreso', cuenta: 'Cuenta' }[S.tab] || S.tab;
   const rut = S.tab === 'hoy' && !S.home && RUT[S.rut] ? RUT[S.rut].name : null;
   const pantalla = [tab, S.tab === 'hoy' && S.home ? 'lista de rutinas' : rut, ventana ? `ventana "${ventana}"` : null].filter(Boolean).join(' · ');
   // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno
@@ -2803,12 +2865,11 @@ const COM_ACC = {
     const c = S.comVer && (S.comVer.filas || []).find(x => x.id === id); if (!c) return;
     const v = c.vista || {};
     S.comVer = null;
-    if (['inicio', 'hoy', 'cuenta'].includes(v.tab)) {
+    if (['inicio', 'hoy', 'progreso', 'cuenta'].includes(v.tab)) {
       S.tab = v.tab; S.home = v.tab === 'hoy' ? (v.home || !v.rutId) : S.home;
       if (v.tab === 'hoy' && v.rutId) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) { S.rut = k; S.home = false; } else S.home = true; }
     }
-    if (v.abierta === 'cumplimiento') S.cumpVer = true;
-    else if (v.abierta === 'fuerza') S.fzaVer = true;
+    if (v.abierta === 'cumplimiento' || v.abierta === 'fuerza') { S.tab = 'progreso'; S.irA = v.abierta === 'fuerza' ? 'pg-fza' : 'pg-cump'; }
     else if (v.abierta && v.abierta.startsWith('musculos:')) { S.bodySheet = true; const m = v.abierta.slice(9); if (m) S.bodyMode = m; }
     render();
     window.scrollTo(0, v.scroll || 0);
