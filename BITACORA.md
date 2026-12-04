@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Codex · ícono del encabezado de Progreso
+
+- Italo eligió el brazo flexionado de madera dorada para el encabezado de Progreso. Se guardó en WebP y se incluyó en la caché sin conexión y en el artefacto de revisión.
+- Pendiente al abrir el PR: comprobar la publicación. Commit: el de este PR.
+
 ## 2026-12-04 · Codex · tres paletas nuevas en Cuenta
 
 - Se agregaron Fresno claro, Verde bosque y Carbón al selector de fondo de Opciones de diseño. Se conservan Roble oscuro y Roble claro y las preferencias ya guardadas.
