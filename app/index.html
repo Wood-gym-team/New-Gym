@@ -533,6 +533,11 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 /* con una ventana abierta, lo de atrás no se mueve al deslizar (Italo 2026-12-03) */
 html:has(.sheet-bg) { overflow: hidden; }
 .sheet-bg { overscroll-behavior: contain; }
+/* cerrar una ventana con el gesto atrás: baja y se va, sin la animación de cambio de página */
+.sheet-bg.saliendo { animation: fondoFuera .2s ease-in forwards; pointer-events: none; }
+.sheet-bg.saliendo .sheet { animation: hojaFuera .2s ease-in forwards; }
+@keyframes fondoFuera { to { background: rgba(5, 8, 12, 0); } }
+@keyframes hojaFuera { to { transform: translateY(100%); } }
 .mus-grupos { display: flex; flex-direction: column; gap: 10px; }
 .mus-grupo { display: flex; flex-direction: column; gap: 5px; }
 .mus-grupo + .mus-grupo { border-top: 1px solid var(--line); padding-top: 9px; }
@@ -2201,10 +2206,40 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
 // de verdad se vuelve, sin parpadeo. Si llegas a una rutina abierta desde otra pestaña (S.atrasLista falso),
 // atrás te devuelve directo a Inicio: la lista de rutinas no estaba en pantalla y su foto saldría vieja (Italo 2026-12-01). La sesión en curso no se toca: sigue corriendo y queda guardada.
 const ATRAS = { idx: 0, ignorar: 0, listo: false };
+// Ventanas (Italo 2026-12-04): en Android el gesto atrás sobre una entrada del historial hace la animación de
+// cambio de página, que no calza con una ventana. Donde el navegador tiene CloseWatcher (Chrome/Android), las ventanas
+// no dejan entrada en el historial: cada ventana abierta tiene su "vigía" y el gesto atrás la cierra con su propia
+// animación (baja y se va). Donde no existe (Safari/iPhone), siguen usando el historial como antes.
+// En el computador el vigía solo responde a Esc (no al botón Atrás del navegador), así que ahí las ventanas
+// siguen dejando su entrada en el historial y el vigía solo suma cerrar con Esc.
+const VIGIAS = typeof CloseWatcher === 'function' ? [] : null;
+const VENTANAS_SIN_HISTORIAL = !!VIGIAS && /Android/i.test(navigator.userAgent);
+function nVentanas() { return document.querySelectorAll('#root .sheet-bg[data-a]').length; }
 function nivelAtras() {
-  return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + document.querySelectorAll('#root .sheet-bg[data-a]').length;
+  return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
+}
+function armarVigias() {
+  if (!VIGIAS) return;
+  const n = S.pantalla ? 0 : nVentanas();
+  try {
+    while (VIGIAS.length > n) VIGIAS.pop().destroy();
+    while (VIGIAS.length < n) {
+      const w = new CloseWatcher();
+      w.onclose = () => { const i = VIGIAS.indexOf(w); if (i < 0) return; VIGIAS.splice(i, 1); cerrarVentanaAnimada(); };
+      VIGIAS.push(w);
+    }
+  } catch (e) {}
+}
+function cerrarVentanaAnimada() {
+  const bg = [...document.querySelectorAll('#root .sheet-bg[data-a]')].pop();
+  if (!bg) return;
+  if (bg.classList.contains('saliendo')) return;
+  bg.classList.add('saliendo');
+  // si la ventana ya no está en pantalla (se redibujó) se cierra igual
+  setTimeout(() => { act(bg.dataset.a, bg.dataset.v); }, 200);
 }
 function armarAtras() {
+  armarVigias();
   if (S.pantalla) return;
   try {
     if (!ATRAS.listo) {
