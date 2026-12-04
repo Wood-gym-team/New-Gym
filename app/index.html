@@ -114,6 +114,7 @@ p { margin: 0; }
 /* encabezado */
 .top { position: sticky; top: 0; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -12px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; padding: 10px max(16px, env(safe-area-inset-left, 0px)) 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .cur-card { scroll-margin-top: 96px; }
+.top-logo.progreso-logo { border-radius: 10px; }
 .top-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .top-logo { flex: none; height: calc(56px - 20px * var(--hp)); width: auto; display: block; }
 .body-card { display: block; width: 100%; padding: 4px 0 0; background: none; border: 0; cursor: pointer; }
@@ -2629,7 +2630,9 @@ function render() {
   const sinTop = S.tab === 'hoy' && home;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top">
-      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}<div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':S.tab==='progreso'?'Progreso':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
+      ${S.tab === 'progreso' ? '<img class="top-logo progreso-logo" src="iconos/progreso.webp" alt="">' : ''}
+      <div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':S.tab==='progreso'?'Progreso':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}
