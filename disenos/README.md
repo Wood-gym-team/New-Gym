@@ -31,6 +31,10 @@ El nombre se dibuja con texto en [el encabezado de la app](../app/index.html). L
 - PNG con fondo oscuro de [1024 px](logo/icono-oscuro-1024.png), [512 px](logo/icono-oscuro-512.png) y [192 px](logo/icono-oscuro-192.png). También en [JPG](logo/logo-fondo-oscuro.jpg).
 - Archivos que usa la app para el [encabezado](../app/iconos/logo.png), [Apple Touch (180 px)](../app/iconos/icono-180.png), [instalación (192 px)](../app/iconos/icono-192.png), [instalación (512 px)](../app/iconos/icono-512.png), [máscara adaptable](../app/iconos/icono-maskable-512.png) y [favicon](../app/iconos/favicon.ico).
 
+## Ícono de Progreso
+
+El brazo flexionado de madera dorada se usa junto al título de Progreso. [WebP de la app](../app/iconos/progreso.webp).
+
 ## Muñeco del mapa muscular
 
 - [PNG transparente](mapa-muscular/madera-dorada.png) exportado a partir del [WebP que usa la app](../app/mapa-muscular-madera-dorada.webp).
