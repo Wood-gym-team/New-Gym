@@ -7,10 +7,17 @@
 <meta name="theme-color" content="#281C14">
 <script>
 const CLAVE_TEMA = 'gym-tema';
+const TEMAS = {
+  dark: { nombre: 'Roble oscuro', barra: '#281C14' },
+  light: { nombre: 'Roble claro', barra: '#F3E4D0' },
+  ash: { nombre: 'Fresno claro', barra: '#F0EFE8' },
+  forest: { nombre: 'Verde bosque', barra: '#1B2D25' },
+  charcoal: { nombre: 'Carbón', barra: '#22262D' },
+};
 function aplicarTema(tema) {
-  const claro = tema === 'light';
-  document.documentElement.dataset.theme = claro ? 'light' : 'dark';
-  document.querySelector('meta[name="theme-color"]').content = claro ? '#F3E4D0' : '#281C14';
+  const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'dark';
+  document.documentElement.dataset.theme = elegido;
+  document.querySelector('meta[name="theme-color"]').content = TEMAS[elegido].barra;
 }
 let temaInicial;
 try { temaInicial = localStorage.getItem(CLAVE_TEMA); } catch {}
@@ -62,7 +69,7 @@ aplicarTema(temaInicial);
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 /* Roble oscuro por defecto. El selector de Cuenta aplica data-theme. */
-:root:not([data-theme="light"]) {
+:root:not([data-theme="light"], [data-theme="ash"]) {
   color-scheme: dark;
   --bg: #211711;
   --surface: #2D2119;
@@ -764,6 +771,69 @@ html:has(.sheet-bg) { overflow: hidden; }
   --roble-cromo: #FBF3E8;
   --roble-sombra: rgba(82, 53, 27, .10);
   --roble-foco: #945320;
+}
+
+/* Fresno claro */
+:root[data-theme="ash"] {
+  --bg: #E9E6DB;
+  --surface: #FAF8F0;
+  --surface-2: #E7E5DA;
+  --ink: #292D25;
+  --muted: #52594D;
+  --line: #A9AA98;
+  --accent: #435842;
+  --accent-soft: #DCE6D5;
+  --marca-ambar: #8B5428;
+  --tronco-centro: #E9DFCB; --tronco-borde: #CFC2A8; --tronco-anillo: rgba(103, 95, 77, .17); --tronco-aro: #AE9774;
+  --roble-luz: #F5F3EB;
+  --roble-tono: #D3CBBB;
+  --roble-veta: rgba(114, 99, 77, .08);
+  --roble-borde: rgba(255, 255, 255, .82);
+  --roble-cromo: #F0EFE8;
+  --roble-sombra: rgba(74, 69, 54, .10);
+  --roble-foco: #435842;
+}
+
+/* Verde bosque */
+:root[data-theme="forest"] {
+  --bg: #15251D;
+  --surface: #203229;
+  --surface-2: #2C4337;
+  --ink: #EEF1E7;
+  --muted: #B6C5B8;
+  --line: #597263;
+  --accent: #BFD197;
+  --accent-soft: #354A36;
+  --accent-ink: #15251D;
+  --mus-off: #2C4337; --mus-dim: #627B6A;
+  --tronco-centro: #415143; --tronco-borde: #283A30; --tronco-aro: #718360;
+  --roble-luz: #26392F;
+  --roble-tono: #2A4336;
+  --roble-veta: rgba(181, 208, 172, .07);
+  --roble-borde: rgba(191, 209, 151, .10);
+  --roble-cromo: #1B2D25;
+  --roble-foco: #BFD197;
+}
+
+/* Carbón */
+:root[data-theme="charcoal"] {
+  --bg: #191C22;
+  --surface: #232831;
+  --surface-2: #2D3541;
+  --ink: #EDF0F4;
+  --muted: #BAC2CD;
+  --line: #606B7A;
+  --accent: #B5CAEA;
+  --accent-soft: #344459;
+  --accent-ink: #191C22;
+  --mus-off: #2D3541; --mus-dim: #677487;
+  --tronco-centro: #424C5B; --tronco-borde: #2B333F; --tronco-aro: #748398;
+  --roble-luz: #252C37;
+  --roble-tono: #323946;
+  --roble-veta: rgba(191, 208, 233, .055);
+  --roble-borde: rgba(191, 208, 233, .10);
+  --roble-cromo: #22262D;
+  --roble-foco: #B5CAEA;
 }
 
 /* la veta va fija detrás de todo y del alto de la pantalla: así no se corta en páginas cortas ni se estira en las largas */
@@ -1476,8 +1546,7 @@ function disSheet() {
     <div class="dis-bloque">
       <label class="admin-cab" for="temaCuenta">Color del fondo</label>
       <select id="temaCuenta" class="txt">
-        <option value="dark">Roble oscuro</option>
-        <option value="light" ${document.documentElement.dataset.theme === 'light' ? 'selected' : ''}>Roble claro</option>
+        ${Object.entries(TEMAS).map(([id, { nombre }]) => `<option value="${id}" ${document.documentElement.dataset.theme === id ? 'selected' : ''}>${nombre}</option>`).join('')}
       </select>
     </div>
     <div class="dis-bloque">
