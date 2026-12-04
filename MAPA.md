@@ -16,6 +16,7 @@ prototipo/
   index.html           prototipo interactivo, un solo archivo (HTML+CSS+JS)
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
   index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
+                       fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaInicio (sección y ventana de Inicio)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia

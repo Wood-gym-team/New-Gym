@@ -538,6 +538,35 @@ html:has(.sheet-bg) { overflow: hidden; }
 .sheet-bg.saliendo .sheet { animation: hojaFuera .2s ease-in forwards; }
 @keyframes fondoFuera { to { background: rgba(5, 8, 12, 0); } }
 @keyframes hojaFuera { to { transform: translateY(100%); } }
+.fza-n { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--surface-2); flex-shrink: 0; }
+.fza-n b { font-family: var(--display); font-size: 19px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.fza-n span { font-size: 10.5px; color: var(--muted); }
+.fza-n.sube { background: var(--ok-soft); } .fza-n.sube b { color: var(--ok); }
+.fza-n.baja { background: var(--bad-soft); } .fza-n.baja b { color: var(--bad); }
+.fza-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) 62px; gap: 8px; align-items: center; font-size: 12.5px; }
+.fza-row.mus-g .m { font-weight: 700; } .fza-row.mus-h { font-size: 12px; }
+.fza-row .m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fza-row .v { font-family: var(--display); font-size: 14px; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fza-row.sin .v { font-family: var(--body); font-size: 11.5px; font-weight: 400; }
+.fza-bar { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); }
+.fza-bar .cero { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1.5px; margin-left: -.75px; background: var(--muted); opacity: .5; }
+.fza-bar .fill { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; background: var(--muted); }
+.fza-row.sube .fill { background: var(--ok); } .fza-row.baja .fill { background: var(--bad); }
+.fza-lista { display: flex; flex-direction: column; }
+.fza-ex + .fza-ex { border-top: 1px solid var(--line); }
+.fza-ex-t { display: grid; grid-template-columns: minmax(0, 1fr) auto 62px; gap: 8px; align-items: center; width: 100%; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+.fza-ex-t .m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fza-ex.abierto .fza-ex-t .m { font-weight: 700; }
+.fza-ex-t .v { font-family: var(--display); font-size: 15px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.fza-ex-t .v.sube { color: var(--ok); } .fza-ex-t .v.baja { color: var(--bad); }
+.fza-graf { padding: 0 0 12px; }
+.fza-graf svg { width: 100%; height: auto; display: block; }
+.fza-graf .eje text { font-size: 10px; fill: var(--muted); font-family: var(--body); }
+.fza-graf .eje line { stroke: var(--line); stroke-width: 1; }
+.fza-graf .lin { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fza-graf .pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.fza-graf .hit { fill: transparent; cursor: pointer; }
+.fza-pt { margin: 4px 0 0; }
 .mus-grupos { display: flex; flex-direction: column; gap: 10px; }
 .mus-grupo { display: flex; flex-direction: column; gap: 5px; }
 .mus-grupo + .mus-grupo { border-top: 1px solid var(--line); padding-top: 9px; }
@@ -1065,6 +1094,7 @@ async function recargarRegistro() {
   const lunes = lunesDe(new Date()), desde = new Date(lunes); desde.setDate(desde.getDate() - 7 * 12);
   const ses = await DB.sesiones.listar({ desde: desde.toISOString() });
   const ser = await DB.series.entre(desde.toISOString(), new Date(Date.now() + 864e5).toISOString());
+  calcFuerza(ser, desde);
   const porSes = {};
   ser.forEach(x => { if (!x.drop_de) (porSes[x.sesion_id] = porSes[x.sesion_id] || []).push(x); });
   BASE = {};
@@ -1435,7 +1465,7 @@ function act(a, v) {
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -1443,6 +1473,10 @@ function act(a, v) {
     case 'cumpRange': S.cumpRange = +v; break;
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
     case 'cumpVer': S.cumpVer = !S.cumpVer; break;
+    case 'fzaVer': S.fzaVer = !S.fzaVer; if (!S.fzaVer) { S.fzaEx = null; S.fzaPt = null; } break;
+    case 'fzaInfo': S.fzaInfo = !S.fzaInfo; break;
+    case 'fzaEx': S.fzaEx = S.fzaEx === v ? null : v; S.fzaPt = null; break;
+    case 'fzaPt': S.fzaPt = +v; break;
     case 'sugOk': case 'sugNo': {
       const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) break;
       if (a === 'sugOk') { if (d.alts.length < MAXALT && !d.alts.includes(id)) d.alts.push(id); resetSession(); break; }
@@ -1719,6 +1753,117 @@ function musSemana(l) {
   return Object.keys(META).map(m => ({ m, a: Math.round((t[m] || 0) * 10) / 10, b: META[m][0], p: Math.min(100, Math.round((t[m] || 0) / META[m][0] * 100)) }));
 }
 const nivel = p => p >= 80 ? '' : p >= 60 ? 'mid' : 'low';
+// ---------- Fuerza estimada (Italo 2026-12-04) ----------
+// Sobrecarga progresiva: de cada serie sale un 1RM estimado (Epley con reps + RIR:
+// peso × (1 + (reps + RIR) / 30)). Por ejercicio se toma la mejor serie de cada semana.
+// El avance de un ejercicio compara su primera semana con la última dentro de las 12 semanas;
+// el de un músculo promedia el avance de los ejercicios donde es principal.
+// Así se pueden comparar elevaciones laterales con sentadilla (todo en %).
+let FZA = { sem: [], ex: {} };
+const e1rm = (kg, reps, rir) => kg * (1 + (reps + (rir ?? 2)) / 30);
+function calcFuerza(ser, desde) {
+  desde = new Date(desde); desde.setDate(desde.getDate() + 7); // 12 semanas: las 11 anteriores y la actual
+  const nSem = Math.round((lunesDe(new Date()) - desde) / 6048e5) + 1;
+  const sem = Array.from({ length: nSem }, (_, i) => { const f = new Date(desde); f.setDate(f.getDate() + 7 * i); return f; });
+  const ex = {};
+  ser.forEach(x => {
+    if (x.drop_de || !EX[x.ejercicio_id]) return;
+    const kg = kgDe(x.peso, x.unidad);
+    if (!kg || !x.reps) return; // sin peso (dominadas, flexiones) no hay fuerza estimada
+    const w = Math.round((lunesDe(new Date(x.hecha_en)) - desde) / 6048e5);
+    if (w < 0 || w >= nSem) return;
+    const v = e1rm(kg, x.reps, x.rir), e = ex[x.ejercicio_id] = ex[x.ejercicio_id] || {};
+    if (!e[w] || v > e[w].v) e[w] = { w, v, kg, reps: x.reps, rir: x.rir };
+  });
+  const out = {};
+  Object.entries(ex).forEach(([id, e]) => {
+    const pts = Object.values(e).sort((a, b) => a.w - b.w);
+    out[id] = { pts, pct: pts.length >= 2 ? (pts[pts.length - 1].v / pts[0].v - 1) * 100 : null };
+  });
+  FZA = { sem, ex: out };
+}
+// avance de un grupo de músculos: promedio de los ejercicios (sin repetir) donde alguno es principal
+function avanceDe(ms) {
+  const ids = Object.keys(FZA.ex).filter(id => FZA.ex[id].pct != null && EX[id].p.some(m => ms.includes(m)));
+  return ids.length ? { pct: ids.reduce((a, id) => a + FZA.ex[id].pct, 0) / ids.length, n: ids.length } : null;
+}
+const pctTxt = p => `${p > 0.05 ? '+' : p < -0.05 ? '−' : ''}${fmt(Math.abs(p))}%`;
+const fzaNivel = p => p > 0.5 ? 'sube' : p < -0.5 ? 'baja' : 'igual';
+function fuerzaResumen() {
+  const con = Object.values(FZA.ex).filter(x => x.pct != null);
+  return { pct: con.length ? con.reduce((a, x) => a + x.pct, 0) / con.length : null, n: con.length, suben: con.filter(x => x.pct > 0.5).length };
+}
+// barra que parte del centro: a la derecha si subió, a la izquierda si bajó
+function filaAvance(nombre, a, cls, tope) {
+  if (!a) return `<div class="fza-row sin ${cls}"><span class="m">${nombre}</span><div class="fza-bar"><i class="cero"></i></div><span class="v muted">sin datos</span></div>`;
+  const w = Math.min(Math.abs(a.pct), tope) / tope * 50;
+  return `<div class="fza-row ${fzaNivel(a.pct)} ${cls}"><span class="m">${nombre}</span><div class="fza-bar"><i class="cero"></i><span class="fill" style="${a.pct >= 0 ? 'left:50%' : `left:${50 - w}%`};width:${w}%"></span></div><span class="v">${pctTxt(a.pct)}</span></div>`;
+}
+function porMusculoFuerza() {
+  const vals = Object.values(FZA.ex).filter(x => x.pct != null).map(x => Math.abs(x.pct));
+  const tope = Math.max(10, Math.ceil(Math.max(0, ...vals) / 5) * 5);
+  return GRUPOS_MUS.map(([g, ms]) => {
+    if (ms.length === 1) return `<div class="mus-grupo">${filaAvance(MUS[ms[0]] || g, avanceDe(ms), 'mus-g', tope)}</div>`;
+    return `<div class="mus-grupo">${filaAvance(g, avanceDe(ms), 'mus-g', tope)}${ms.map(m => filaAvance(MUS[m].replace(/^Hombro /, '').replace(/^./, c => c.toUpperCase()), avanceDe([m]), 'mus-h', tope)).join('')}</div>`;
+  }).join('');
+}
+// gráfico de la fuerza estimada semana a semana de un ejercicio
+function graficoFuerza(id) {
+  const x = FZA.ex[id], N = FZA.sem.length, W = 320, H = 130, L = 34, R = 10, T = 12, B = 22;
+  const vs = x.pts.map(p => p.v), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = Math.max(1, (hi0 - lo0) * .15);
+  const lo = Math.max(0, lo0 - pad), hi = hi0 + pad;
+  const X = w => L + (N > 1 ? w / (N - 1) : .5) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const linea = x.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.w).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
+  const sel = S.fzaPt != null && x.pts.find(p => p.w === S.fzaPt) || x.pts[x.pts.length - 1];
+  const eje = [lo0, hi0].filter((v, i, a) => i === 0 || Math.abs(v - a[0]) > .5).map(v => `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text><line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`).join('');
+  const meses = FZA.sem.map((f, w) => w === 0 || w === N - 1 || w === Math.floor((N - 1) / 2) ? `<text x="${X(w)}" y="${H - 6}" text-anchor="${w === 0 ? 'start' : w === N - 1 ? 'end' : 'middle'}">${f.getDate()}/${f.getMonth() + 1}</text>` : '').join('');
+  const f0 = FZA.sem[sel.w];
+  return `<div class="fza-graf">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fuerza estimada de ${esc(EX[id].n)} por semana">
+      <g class="eje">${eje}${meses}</g>
+      <path class="lin" d="${linea}"/>
+      ${x.pts.map(p => `<circle class="pt ${p === sel ? 'sel' : ''}" cx="${X(p.w)}" cy="${Y(p.v)}" r="${p === sel ? 5 : 3.5}"/><rect class="hit" x="${X(p.w) - 12}" y="0" width="24" height="${H}" data-a="fzaPt" data-v="${p.w}"><title>${fmt(Math.round(p.v * 2) / 2)} kg</title></rect>`).join('')}
+    </svg>
+    <p class="small fza-pt"><b>${fmt(Math.round(sel.v * 2) / 2)} kg</b> estimados · semana del ${f0.getDate()}/${f0.getMonth() + 1} · mejor serie ${fmt(sel.kg)} kg × ${sel.reps}${sel.rir != null ? ` a RIR ${sel.rir}` : ''}</p>
+  </div>`;
+}
+function porEjercicioFuerza() {
+  const ids = Object.keys(FZA.ex).sort((a, b) => (FZA.ex[b].pct ?? -1e9) - (FZA.ex[a].pct ?? -1e9));
+  if (!ids.length) return '<p class="small muted">Todavía no hay series con peso en estas semanas.</p>';
+  return ids.map(id => {
+    const x = FZA.ex[id], ab = S.fzaEx === id, ult = x.pts[x.pts.length - 1];
+    return `<div class="fza-ex ${ab ? 'abierto' : ''}">
+      <button class="fza-ex-t" data-a="fzaEx" data-v="${id}" aria-expanded="${ab}"><span class="m">${esc(EX[id].n)}</span><span class="muted small">${fmt(Math.round(ult.v * 2) / 2)} kg</span><span class="v ${x.pct == null ? 'muted' : fzaNivel(x.pct)}">${x.pct == null ? '1 semana' : pctTxt(x.pct)}</span></button>
+      ${ab ? graficoFuerza(id) : ''}
+    </div>`;
+  }).join('');
+}
+function fuerzaInicio() {
+  const r = fuerzaResumen(), n = FZA.sem.length;
+  const detalle = `<div class="cump-top"><h2>Fuerza estimada <button class="info-i" data-a="fzaInfo" aria-label="Qué significa">i</button></h2></div>
+    <p class="small muted">Avance de las últimas ${n} semanas: tu primera semana con datos contra la última, en cada ejercicio.</p>
+    <h3 class="cump-sub">Por músculo</h3>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Subió</span><span><i style="background:var(--bad)"></i>Bajó</span></div>
+    <div class="mus-grupos">${porMusculoFuerza()}</div>
+    <h3 class="cump-sub">Por ejercicio</h3>
+    <p class="small muted">Toca uno para ver su gráfico semana a semana.</p>
+    <div class="fza-lista">${porEjercicioFuerza()}</div>`;
+  return `<section class="inicio-seccion">
+    <button class="cump-mini" data-a="fzaVer" aria-label="Ver el avance de fuerza">
+      <span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctTxt(r.pct)}</b><span>fuerza</span></span>
+      <span class="cump-mini-t"><h2>Avance de fuerza</h2>
+        <span class="small muted">${r.n ? `Últimas ${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>
+      <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
+    </button>
+    ${S.fzaVer ? `<div class="sheet-bg" data-a="fzaVer"><div class="sheet cump-sheet fza-sheet" data-a="noop">${detalle}<button class="btn primary block" data-a="fzaVer">Listo</button></div></div>` : ''}
+    ${S.fzaInfo ? `<div class="sheet-bg" data-a="fzaInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Avance de fuerza</span><h2>Cómo leerlo</h2>
+      <p class="small"><b>Fuerza estimada:</b> el peso que podrías levantar una sola vez, calculado con el peso, las reps y el RIR de tu mejor serie de la semana (peso × (1 + (reps + RIR) / 30)). Sube si haces más reps con el mismo peso, o el mismo peso con más reps en reserva, o si subes el peso aunque bajen las reps.</p>
+      <p class="small"><b>El porcentaje:</b> cuánto subió esa fuerza desde tu primera semana con datos hasta la última. Por eso sirve para comparar ejercicios livianos (laterales) con pesados (sentadilla).</p>
+      <p class="small"><b>Por músculo:</b> el promedio de los ejercicios donde ese músculo es el principal. Los ejercicios sin peso (dominadas, flexiones) no cuentan.</p>
+      <p class="small muted">Es distinto del cumplimiento: ese mide cuántas series haces; esto mide si estás levantando más.</p>
+      <button class="btn primary block" data-a="fzaInfo">Entendido</button></div></div>` : ''}
+  </section>`;
+}
 function viewInicioApp() {
   const SEM = 12, lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7 - 7 * (SEM - 1));
   const porDia = {}; HIST.forEach(h => porDia[diaKey(h.f)] = h);
@@ -1775,6 +1920,7 @@ function viewInicioApp() {
     ${S.cumpVer ? `<div class="sheet-bg" data-a="cumpVer"><div class="sheet cump-sheet" data-a="noop">${detalle}
       <button class="btn primary block" data-a="cumpVer">Listo</button></div></div>` : ''}
     ${musculosInicio()}
+    ${fuerzaInicio()}
     ${S.cumpInfo ? `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>` : ''}`;
 }
 // muñeco de la rutina: cada músculo se pinta según cuántas series le da la rutina, el más trabajado entero (Italo 2026-12-01)
@@ -2138,6 +2284,8 @@ function render() {
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
+  // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
+  const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
   // la lista de rutinas va sin encabezado; dentro de la rutina sí lo lleva (Italo 2026-12-01)
   const sinTop = S.tab === 'hoy' && home;
@@ -2187,6 +2335,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   { const sh = r.querySelector('.ed-sheet'); if (sh && shTop != null) { sh.scrollTop = shTop;
       const a2 = ancY != null ? sh.querySelector(`[data-id="${S.edAncla}"]`) : null; if (a2) sh.scrollTop += a2.getBoundingClientRect().top - ancY; }
     S.edAncla = null; }
+  { const sh = r.querySelector('.fza-sheet'); if (sh && fzTop != null) sh.scrollTop = fzTop; }
   if (S.focusName) { S.focusName = false; const n = document.getElementById('rutName'); if (n) { n.focus(); n.select(); } }
   setHp();
   { const wk = r.querySelector('.wk.sel'), c = wk && wk.parentElement; if (c) c.scrollLeft = wk.offsetLeft - c.offsetLeft - (c.clientWidth - wk.offsetWidth) / 2; }
@@ -2478,7 +2627,7 @@ function fbVista() {
   const rut = S.tab === 'hoy' && !S.home && RUT[S.rut] ? RUT[S.rut].name : null;
   const pantalla = [tab, S.tab === 'hoy' && S.home ? 'lista de rutinas' : rut, ventana ? `ventana "${ventana}"` : null].filter(Boolean).join(' · ');
   // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno
-  const abierta = S.cumpVer ? 'cumplimiento' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
+  const abierta = S.cumpVer ? 'cumplimiento' : S.fzaVer ? 'fuerza' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
   const ventanaScroll = sh && sh.querySelector('.sheet') ? Math.round(sh.querySelector('.sheet').scrollTop) : 0;
   return { pantalla, vista: { tab: S.tab, home: !!S.home, rutina: rut, rutId: rut ? RUT[S.rut].id : null, ventana, abierta, ventanaScroll, scroll: Math.round(scrollY), ancho: innerWidth, alto: innerHeight } };
 }
@@ -2659,6 +2808,7 @@ const COM_ACC = {
       if (v.tab === 'hoy' && v.rutId) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) { S.rut = k; S.home = false; } else S.home = true; }
     }
     if (v.abierta === 'cumplimiento') S.cumpVer = true;
+    else if (v.abierta === 'fuerza') S.fzaVer = true;
     else if (v.abierta && v.abierta.startsWith('musculos:')) { S.bodySheet = true; const m = v.abierta.slice(9); if (m) S.bodyMode = m; }
     render();
     window.scrollTo(0, v.scroll || 0);
