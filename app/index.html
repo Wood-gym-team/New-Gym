@@ -2210,10 +2210,13 @@ const ATRAS = { idx: 0, ignorar: 0, listo: false };
 // cambio de página, que no calza con una ventana. Donde el navegador tiene CloseWatcher (Chrome/Android), las ventanas
 // no dejan entrada en el historial: cada ventana abierta tiene su "vigía" y el gesto atrás la cierra con su propia
 // animación (baja y se va). Donde no existe (Safari/iPhone), siguen usando el historial como antes.
+// En el computador el vigía solo responde a Esc (no al botón Atrás del navegador), así que ahí las ventanas
+// siguen dejando su entrada en el historial y el vigía solo suma cerrar con Esc.
 const VIGIAS = typeof CloseWatcher === 'function' ? [] : null;
+const VENTANAS_SIN_HISTORIAL = !!VIGIAS && /Android/i.test(navigator.userAgent);
 function nVentanas() { return document.querySelectorAll('#root .sheet-bg[data-a]').length; }
 function nivelAtras() {
-  return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VIGIAS ? 0 : nVentanas());
+  return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
 }
 function armarVigias() {
   if (!VIGIAS) return;
