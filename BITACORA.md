@@ -37,6 +37,17 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Agregar botón para empezar entrenamiento") · Botón Empezar entrenamiento en Inicio
+
+- Italo: un botón para iniciar el entrenamiento, con opciones de elegir o crear una rutina.
+- `app/index.html`: `empBoton()` arriba de Inicio y la ventana `empSheet()` (acciones `empAbrir`, `empGo`, `empNueva`, `empCerrar`). Elegir una rutina hace lo mismo que su ▶ en Sesión (pasa un instante por la lista, así el gesto atrás vuelve a ella). Crear abre Editar con un slot vacío y, al cerrar con ejercicios, entra a la sesión (`S.empNueva`). Con sesión en curso el botón dice "Seguir entrenamiento" y la retoma.
+- Probado con Playwright sobre el artefacto armado (elegir, crear, seguir y atrás), sin errores. `verificar.sh` → TODO OK.
+- Italo (después): una opción de entrenamiento libre, sin rutina. En la ventana va "Entrenamiento libre" (acción `empLibre`): crea una rutina interna `libre: true` que no se guarda en Supabase (`guardarTodo` la salta), viaja con la sesión en curso (`libreRut` en el guardado local, se repone en `restaurarSesion` y `cargarRutinas`) y no aparece en la lista salvo en curso. Parte con el slot vacío para elegir el primer ejercicio. Arreglo de paso: al agregar el primer ejercicio a una sesión vacía, la serie 1 partía en 0 kg y 0 reps; ahora toma la meta.
+- Italo (comentarios en el artefacto): que la ventana muestre unas 3 rutinas y se baje para ver otras (`.emp-sheet .rut-list` con alto máximo y su propio desplazamiento), y que "Entrenamiento libre" se llame "entrenar sin rutina": el botón dice "Entrenar sin rutina" y la sesión se llama "Sin rutina".
+- Pendiente: que Italo lo pruebe y diga si lo quiere también en otro lado o con otro texto.
+
+---
+
 ## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · solo los 2 PR más recientes
 
 - Italo pidió que Versiones de prueba muestre solo los 2 PR más recientes y un campo para escribir otro. Ahora hay un campo "Otro PR: número o nombre": vacío muestra los 2 actualizados más recientemente (y cuántos más hay); con texto busca entre todos los abiertos por número, título o rama, sin importar tildes (`prItems`).

@@ -725,6 +725,17 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-ed { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); display: grid; place-items: center; padding: 0; }
 .rut-ed svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .sheet.pick { max-height: 85vh; overflow-y: auto; }
+/* botón para empezar entrenamiento en Inicio y su ventana para elegir o crear rutina (Italo 2026-12-04) */
+.emp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 8px; padding: 16px 14px; font-size: 16.5px; border-radius: 14px; }
+.emp-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+.emp-btn.curso { background: var(--ok); color: var(--surface); }
+.emp-btn small { font-weight: 500; opacity: .85; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sheet.emp-sheet { max-height: 85vh; overflow-y: auto; }
+.emp-sheet .rut-item { grid-template-columns: minmax(0,1fr) auto; cursor: pointer; }
+.emp-sheet .rut-go { width: 100%; }
+/* se ven unas 3 rutinas y se baja dentro de la lista para ver las demás; libre y crear quedan siempre a la vista (Italo 2026-12-04) */
+.emp-sheet .rut-list { max-height: 400px; overflow-y: auto; overscroll-behavior: contain; flex: none; margin: 0 -4px; padding: 0 4px; }
+.emp-libre svg { width: 12px; height: 12px; fill: currentColor; }
 .sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
 .ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .ed-sheet-top .btn { padding: 8px 16px; }
@@ -1158,12 +1169,14 @@ const claveSes = () => `gym-sesion-${DB && DB.cuenta.usuario() ? DB.cuenta.usuar
 function guardarTodo() {
   if (!DB || S.pantalla) return;
   RUT.forEach((r, k) => {
+    if (r.libre) return; // entrenamiento libre: no es una rutina guardada, viaja con la sesión en curso
     const f = filaRut(r, k), j = JSON.stringify(f);
     if (guardados[r.id] !== j) { guardados[r.id] = j; enCola(() => DB.rutinas.guardar(f)); }
   });
   try {
     if (S.sesionId || S.logs.length || S.startAt) {
       const o = { rutId: RUT[S.rut] && RUT[S.rut].id }; SNAP.forEach(k => o[k] = S[k]);
+      if (RUT[S.rut] && RUT[S.rut].libre) o.libreRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots };
       localStorage.setItem(claveSes(), JSON.stringify(o));
     } else localStorage.removeItem(claveSes());
   } catch (e) { console.warn(e); }
@@ -1250,6 +1263,7 @@ async function recargarRegistro() {
 
 async function cargarRutinas() {
   const filas = await DB.rutinas.listar();
+  const lib = RUT.find(r => r.libre);
   RUT.length = 0; Object.keys(guardados).forEach(k => delete guardados[k]);
   filas.forEach(f => {
     const slots = (f.slots || []).map(d => ({ ...d, alts: (d.alts || []).filter(a => EX[a]) })).filter(d => d.alts.length);
@@ -1257,6 +1271,7 @@ async function cargarRutinas() {
     RUT.push(r); guardados[r.id] = JSON.stringify(filaRut(r, RUT.length - 1));
   });
   if (!RUT.length) RUT.push({ id: nuevoId(), name: 'Rutina 1', last: null, slots: [] });
+  if (lib) RUT.push(lib);
   const a = await DB.ajustes.leer();
   META = { ...META_BASE, ...(a.metas || {}) };
   S.diseno = a.diseno || {}; usarDiseno();
@@ -1264,6 +1279,7 @@ async function cargarRutinas() {
 function restaurarSesion() {
   let o = null; try { o = JSON.parse(localStorage.getItem(claveSes())); } catch { o = null; }
   if (!o) return;
+  if (o.libreRut && !RUT.some(r => r.id === o.libreRut.id)) RUT.push({ ...o.libreRut, libre: true, last: null });
   const k = RUT.findIndex(r => r.id === o.rutId), ult = o.lastAct || o.startAt || 0;
   // una sesión sin movimiento hace más de 12 horas se da por terminada
   if (k < 0 || Date.now() - ult > 12 * 3600e3) {
@@ -1706,7 +1722,7 @@ function act(a, v) {
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.empVer = false; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -1727,7 +1743,11 @@ function act(a, v) {
       // "Otro": abre la lista para que elijas tú; la sugerida se descarta solo si eliges otro
       S.sugPrevEd = S.ed; S.ed = +i; S.sugRep = id; S.pick = 'alt'; S.q = ''; break;
     }
-    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false; break;
+    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false;
+      // rutina creada desde "Empezar entrenamiento": al cerrar Editar se entra a la sesión si ya tiene ejercicios
+      if (S.empNueva) { const k = RUT.findIndex(r => r.id === S.empNueva); S.empNueva = null;
+        if (k >= 0 && RUT[k].slots.length) { guardarTodo(); act('empGo', k); return; } }
+      break;
     // slot nuevo: primero aparece vacío con A/B/C; al elegir la A se sugieren B y C (Italo 2026-12-02)
     case 'slotVacio': S.slotVacio = true; S.ed = null; S.edAncla = null; S.scrollVacio = true; break;
     case 'slotVacioNo': S.slotVacio = false; break;
@@ -1740,6 +1760,25 @@ function act(a, v) {
       S.home = false; S.rutVer = null; S.atrasLista = true; window.scrollTo(0, 0); break;
     }
     case 'rutEdit': S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; break;
+    // botón de Inicio: elegir una rutina o crear una y entrar a la sesión (Italo 2026-12-04)
+    case 'empAbrir': if (enCurso(S.rut) && RUT[S.rut]) { S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0); break; } S.empVer = true; break;
+    case 'empCerrar': S.empVer = false; break;
+    case 'empGo': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; window.scrollTo(0, 0); {
+      const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
+      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
+      S.rutVer = null; S.irRutina = true; break;
+    }
+    // entrenamiento libre, sin rutina: parte vacío y se agregan ejercicios sobre la marcha (Italo 2026-12-04)
+    case 'empLibre': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; window.scrollTo(0, 0); {
+      if (S.logs.length || S.sesionId) terminarSesion();
+      for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].libre) RUT.splice(i, 1);
+      RUT.push({ id: nuevoId(), name: 'Sin rutina', libre: true, last: null, slots: [] });
+      S.rut = RUT.length - 1; useDay(S.rut); resetSession(true);
+      S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = true; S.irRutina = true; break;
+    }
+    case 'empNueva': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
+      RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
+      S.empNueva = RUT[S.edRut].id; break;
     case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; break;
     case 'rutDel': {
       const k = S.edRut; if (!rutCanDel(k)) break;
@@ -1885,6 +1924,7 @@ function act(a, v) {
         const j = DAY.length - 1, a = S.insAfter;
         order.splice(a != null ? order.indexOf(a) + 1 : order.length, 0, j); S.view = order; S.fold[j] = false;
         if (a != null && S.insBi) act('biOn', `${a},${j}`);
+        if (j === S.si) S.draft = makeDraft(j); // primer ejercicio de un entrenamiento libre: parte con su meta
         S.pick = null; S.insBi = false; S.hoyVacio = false; break;
       }
       if (S.pick === 'new') {
@@ -1930,7 +1970,7 @@ function biLink(a, b) {
   return `<div class="bi-link"><button data-a="biOn" data-v="${a},${b}" aria-label="Hacer ${DAY[a].name} y ${DAY[b].name} en biserie">⇅ Unir en biserie</button><span class="bi-sep" aria-hidden="true">·</span><button data-a="addToday" data-v="${a}" aria-label="Agregar un ejercicio después de ${DAY[a].name}">+ Agregar ejercicio</button></div>`;
 }
 const rutLv = sl => { const lv = {}; sl.forEach(d => { const e = EX[d.alts[0]]; e.s.forEach(m => lv[m] = lv[m] || { v: .25 }); e.p.forEach(m => lv[m] = { v: .75 }); }); return lv; };
-const rutCanDel = k => RUT.length > 1 && RUT.some((r, i) => i !== k && r.slots.length);
+const rutCanDel = k => !RUT[k].libre && RUT.filter(r => !r.libre).length > 1 && RUT.some((r, i) => i !== k && !r.libre && r.slots.length);
 const enCurso = k => k === S.rut && (S.logs.length > 0 || !!S.startAt);
 // ---------- Inicio: calendario de días entrenados (historial de ejemplo) ----------
 // El prototipo vive en "jueves 23 nov" (fechas de 2023 para que los días de la semana calcen).
@@ -2165,6 +2205,7 @@ function viewInicioApp() {
   const d = cumpDatos(), { R, W, musR, col } = d;
   // Inicio muestra solo los resúmenes; al tocarlos se va al detalle en la pestaña Progreso (Italo 2026-12-04)
   return `
+    ${empBoton()}
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="irProgreso" data-v="pg-cump" aria-label="Ver el detalle de cumplimiento">
         <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
@@ -2176,7 +2217,30 @@ function viewInicioApp() {
       ${cumpBarras(d)}
     </section>
     ${musculosInicio()}
-    ${fuerzaMini()}`;
+    ${fuerzaMini()}
+    ${S.empVer ? empSheet() : ''}`;
+}
+// Botón "Empezar entrenamiento" (Italo 2026-12-04): abre una ventana para elegir una rutina o crear una.
+// Si hay una sesión en curso, el botón la retoma directo.
+function empBoton() {
+  const curso = enCurso(S.rut) && RUT[S.rut];
+  const play = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>';
+  return curso
+    ? `<button class="btn primary emp-btn curso" data-a="empAbrir">${play}<span>Seguir entrenamiento</span><small>${esc(RUT[S.rut].name)}</small></button>`
+    : `<button class="btn primary emp-btn" data-a="empAbrir">${play}<span>Empezar entrenamiento</span></button>`;
+}
+function empSheet() {
+  const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre);
+  const item = ([x, k]) => `<div class="rut-item" data-a="empGo" data-v="${k}">
+      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span>${x.last ? `<span>${x.last}</span>` : ''}</span></span></button>
+      <span class="rut-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
+    </div>`;
+  return `<div class="sheet-bg" data-a="empCerrar"><div class="sheet emp-sheet" data-a="noop">
+    <span class="eyebrow">Empezar entrenamiento</span><h2>¿Qué entrenas hoy?</h2>
+    ${conEx.length ? `<div class="rut-list">${conEx.map(item).join('')}</div>` : ''}
+    <button class="btn ghost block emp-libre" data-a="empLibre"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Entrenar sin rutina</button>
+    <button class="btn ${conEx.length ? 'ghost' : 'primary'} block" data-a="empNueva">+ Crear rutina</button>
+  </div></div>`;
 }
 // Constancia: entrenamientos y series de cada semana
 function constanciaHtml({ sems, semW }) {
@@ -2225,7 +2289,7 @@ function rutFoco(x) {
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
-  const item = (x, k) => `<div class="rut-item" data-rut="${k}" data-id="${x.id}">
+  const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item" data-rut="${k}" data-id="${x.id}">
       <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>${x.last ? `<span>${x.last}</span>` : ''}` : ''}</span></span></button>
       <span class="rut-acts"><button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
@@ -2547,7 +2611,7 @@ function viewRutina() {
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
     ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>`}
-    ${RUT.length > 1 ? (S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
+    ${RUT.filter(r => !r.libre).length > 1 && !RUT[S.edRut].libre ? (S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
       : `<button class="btn danger block" data-a="rutDel" ${rutCanDel(S.edRut) ? '' : 'disabled'}>Eliminar rutina</button>`) : ''}
 `;
@@ -2571,7 +2635,7 @@ function render() {
   const home = S.tab === 'hoy' && S.home;
   useDay(S.rut);
   // el muñeco va arriba solo en Sesión; en Inicio va el logo y el muñeco grande abajo (Italo 2026-12-01)
-  const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'progreso' ? 'Constancia, fuerza y cumplimiento' : S.tab === 'inicio' ? '' : home ? `${RUT.length} rutina${RUT.length === 1 ? '' : 's'}` : clockTxt();
+  const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'progreso' ? 'Constancia, fuerza y cumplimiento' : S.tab === 'inicio' ? '' : home ? (n => `${n} rutina${n === 1 ? '' : 's'}`)(RUT.filter(r => !r.libre).length) : clockTxt();
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
