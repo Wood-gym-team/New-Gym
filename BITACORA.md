@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · solo los 2 PR más recientes
+
+- Italo pidió que Versiones de prueba muestre solo los 2 PR más recientes y un campo para escribir otro. Ahora hay un campo "Otro PR: número o nombre": vacío muestra los 2 actualizados más recientemente (y cuántos más hay); con texto busca entre todos los abiertos por número, título o rama, sin importar tildes (`prItems`).
+- Commit: el de este PR.
+
 ## 2026-12-04 · Codex · ícono del encabezado de Progreso
 
 - Italo eligió el brazo flexionado de madera dorada para el encabezado de Progreso. Se guardó en WebP y se incluyó en la caché sin conexión y en el artefacto de revisión.
