@@ -468,7 +468,10 @@ details.det { margin-top: -4px; }
 .pr-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
 .pr-item > span { flex: 1; min-width: 0; }
 .pr-item b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.admin-ctl .adm-h { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.admin-ctl .tono { background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.dis-bloque + .dis-bloque { border-top: 1px solid var(--line); padding-top: 12px; }
+.dis-bloque .btn { align-self: flex-start; }
+.dis-bloque { display: flex; flex-direction: column; gap: 8px; }
 .mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--fig-base), var(--fig-naranja), var(--fig-coral)); }
 .sheet-bg { position: fixed; inset: 0; background: rgba(5, 8, 12, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 30; }
 .sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 12px; }
@@ -1179,6 +1182,7 @@ async function cargarRutinas() {
   if (!RUT.length) RUT.push({ id: nuevoId(), name: 'Rutina 1', last: null, slots: [] });
   const a = await DB.ajustes.leer();
   META = { ...META_BASE, ...(a.metas || {}) };
+  S.diseno = a.diseno || {}; usarDiseno();
 }
 function restaurarSesion() {
   let o = null; try { o = JSON.parse(localStorage.getItem(claveSes())); } catch { o = null; }
@@ -1316,9 +1320,10 @@ function hsSheet() {
     <button class="btn primary block" data-a="hsCerrar">Listo</button>
   </div></div>`;
 }
-// ---------- Ajustes de administrador (Italo 2026-12-03) ----------
-// Valen para toda la app y se guardan en Supabase (tabla config_app). Solo los ve
-// y los cambia quien está en la tabla admins. Hoy: el color del muñeco a carga máxima.
+// ---------- Opciones de diseño (Italo 2026-12-04) ----------
+// Cada persona elige el fondo (tema Roble oscuro o claro, queda en este celular) y el color del muñeco
+// a carga máxima (en sus propios ajustes, DB.ajustes, se sincroniza con su cuenta). No cambia nada para los demás.
+// Antes el color del muñeco era un ajuste de administrador para todos (2026-12-03).
 const CORAL_ORIGINAL = '#de2b2b';
 const hexARgb = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
 const rgbAHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
@@ -1342,12 +1347,11 @@ function usarCoral(x) {
   document.documentElement.style.setProperty('--fig-coral', x);
   if (window.MUNECO && window.MUNECO.colores) window.MUNECO.colores({ coral: hexARgb(x) });
 }
+function usarDiseno() { usarCoral((S.diseno || {}).coral); }
 async function cargarConfigApp() {
   if (!DB || !DB.app) return;
-  usarCoral((S.configApp = DB.app.copia()).coral);
   const [d, admin] = await Promise.all([DB.app.leer(), DB.app.esAdmin()]);
   S.configApp = d || {}; S.esAdmin = admin;
-  if (!S.adminColor) usarCoral(S.configApp.coral);
   if (S.esAdmin && !S.prs) prCargar();
   if (S.tab === 'cuenta') render();
 }
@@ -1398,40 +1402,55 @@ function prCard() {
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
 function adminCard() {
   if (!S.esAdmin) return '';
-  const guardado = colorValido(S.configApp && S.configApp.coral) ? S.configApp.coral.toLowerCase() : CORAL_ORIGINAL;
-  const x = S.adminColor || guardado, { h, s, l } = rgbAHsl(hexARgb(x)), cambio = x !== guardado;
   return `<section class="card admin-card">
     <div class="slot-head"><h2>Ajustes de administrador</h2></div>
-    <p class="small muted">Valen para todos los que usan la app. Solo tú los ves.</p>
-    <div class="admin-color">
-      <span class="admin-fig">${window.MUNECO.html(ADMIN_FIG, 'frente')}</span>
-      <span class="admin-ctl">
-        <span class="admin-cab">Color a carga máxima <i id="admSw" style="background:${x}"></i></span>
-        <input type="range" class="adm-h" data-in="admH" min="0" max="360" step="1" value="${h}" aria-label="Tono">
-        <input type="range" class="adm-s" data-in="admS" min="0" max="100" step="1" value="${s}" aria-label="Intensidad" style="background:linear-gradient(90deg, hsl(${h},0%,${l}%), hsl(${h},100%,${l}%))">
-        <input type="range" class="adm-l" data-in="admL" min="15" max="85" step="1" value="${l}" aria-label="Luz" style="background:linear-gradient(90deg, hsl(${h},${s}%,15%), hsl(${h},${s}%,50%), hsl(${h},${s}%,85%))">
-        <code class="small muted" id="admHex">${x}</code>
-      </span>
-    </div>
-    ${S.adminError ? `<p class="small" style="color:var(--bad)">${esc(S.adminError)}</p>` : ''}
-    <div class="btn-row">
-      <button class="btn primary" data-a="admGuardar" ${cambio && !S.adminOcupado ? '' : 'disabled'}>${S.adminOcupado ? 'Guardando…' : 'Guardar para todos'}</button>
-      <button class="btn ghost" data-a="admOriginal" ${x === CORAL_ORIGINAL ? 'disabled' : ''}>Original</button>
-    </div>
     ${prCard()}
   </section>`;
 }
-function admMover() {
-  const v = k => +document.querySelector('.adm-' + k).value, h = v('h'), s = v('s'), l = v('l'), x = rgbAHex(hslARgb(h, s, l));
-  S.adminColor = x;
-  document.querySelector('.adm-s').style.background = `linear-gradient(90deg, hsl(${h},0%,${l}%), hsl(${h},100%,${l}%))`;
-  document.querySelector('.adm-l').style.background = `linear-gradient(90deg, hsl(${h},${s}%,15%), hsl(${h},${s}%,50%), hsl(${h},${s}%,85%))`;
-  document.getElementById('admSw').style.background = x; document.getElementById('admHex').textContent = x;
-  const g = document.querySelector('[data-a="admGuardar"]'), guardado = colorValido(S.configApp && S.configApp.coral) ? S.configApp.coral.toLowerCase() : CORAL_ORIGINAL;
-  if (g) g.disabled = x === guardado;
-  const o = document.querySelector('[data-a="admOriginal"]'); if (o) o.disabled = x === CORAL_ORIGINAL;
-  if (!admMover.pend) { admMover.pend = true; requestAnimationFrame(() => { admMover.pend = false; usarCoral(S.adminColor); }); }
+// Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
+const DIS = {
+  coral: { titulo: 'Color del muñeco a carga máxima', orig: CORAL_ORIGINAL, lMin: 15, lMax: 85 },
+};
+const disColor = k => { const x = S.diseno && S.diseno[k]; return colorValido(x) ? x.toLowerCase() : DIS[k].orig; };
+function disControl(k, fig = '') {
+  const D = DIS[k], x = disColor(k), { h, s, l } = rgbAHsl(hexARgb(x));
+  return `<div class="dis-bloque">
+    <div class="admin-color">${fig}
+      <span class="admin-ctl">
+        <span class="admin-cab">${D.titulo} <i class="dis-sw-${k}" style="background:${x}"></i></span>
+        <input type="range" class="tono dis-${k}-h" data-in="dis" data-k="${k}" min="0" max="360" step="1" value="${h}" aria-label="Tono">
+        <input type="range" class="dis-${k}-s" data-in="dis" data-k="${k}" min="0" max="100" step="1" value="${s}" aria-label="Intensidad" style="background:linear-gradient(90deg, hsl(${h},0%,${l}%), hsl(${h},100%,${l}%))">
+        <input type="range" class="dis-${k}-l" data-in="dis" data-k="${k}" min="${D.lMin}" max="${D.lMax}" step="1" value="${Math.max(D.lMin, Math.min(D.lMax, l))}" aria-label="Luz" style="background:linear-gradient(90deg, hsl(${h},${s}%,${D.lMin}%), hsl(${h},${s}%,${D.lMax}%))">
+      </span>
+    </div>
+    <button class="btn ghost dis-orig-${k}" data-a="disOriginal" data-v="${k}" ${x === D.orig ? 'disabled' : ''}>Volver al original</button>
+  </div>`;
 }
+function disenoCard() {
+  return `<section class="card">
+    <div class="slot-head"><h2>Opciones de diseño</h2></div>
+    <p class="small muted">Solo cambian cómo ves tú la app.</p>
+    <div class="dis-bloque">
+      <label class="admin-cab" for="temaCuenta">Color del fondo</label>
+      <select id="temaCuenta" class="txt">
+        <option value="dark">Roble oscuro</option>
+        <option value="light" ${document.documentElement.dataset.theme === 'light' ? 'selected' : ''}>Roble claro</option>
+      </select>
+    </div>
+    ${disControl('coral', `<span class="admin-fig">${window.MUNECO.html(ADMIN_FIG, 'frente')}</span>`)}
+  </section>`;
+}
+// mover una barra: cambia el color en vivo; al soltarla se guarda en tus ajustes
+function disMover(k) {
+  const D = DIS[k], v = c => +document.querySelector(`.dis-${k}-${c}`).value, h = v('h'), s = v('s'), l = v('l'), x = rgbAHex(hslARgb(h, s, l));
+  S.diseno = { ...(S.diseno || {}), [k]: x };
+  document.querySelector(`.dis-${k}-s`).style.background = `linear-gradient(90deg, hsl(${h},0%,${l}%), hsl(${h},100%,${l}%))`;
+  document.querySelector(`.dis-${k}-l`).style.background = `linear-gradient(90deg, hsl(${h},${s}%,${D.lMin}%), hsl(${h},${s}%,${D.lMax}%))`;
+  document.querySelector(`.dis-sw-${k}`).style.background = x;
+  const o = document.querySelector(`.dis-orig-${k}`); if (o) o.disabled = x === D.orig;
+  if (!disMover.pend) { disMover.pend = true; requestAnimationFrame(() => { disMover.pend = false; usarDiseno(); }); }
+}
+function disGuardar() { const d = { ...(S.diseno || {}) }; enCola(() => DB.ajustes.guardar({ diseno: d })); }
 
 // La cuenta es su propia pestaña (Italo 2026-11-30); la de Esfuerzo se quitó (Italo 2026-12-01)
 function cuentaAviso() { const e = DB ? DB.estado() : {}; return !!((e.usuario && e.debeEntrar) || S.errorGuardar); }
@@ -1450,15 +1469,9 @@ function viewCuenta() {
     <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
     <div class="btn-row">${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button><button class="btn ghost" data-a="lgSalir">Salir</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
   </section>
-  <section class="card">
-    <div class="slot-head"><h2><label for="temaCuenta">Tema de color</label></h2></div>
-    <select id="temaCuenta" class="txt">
-      <option value="dark">Roble oscuro</option>
-      <option value="light" ${document.documentElement.dataset.theme === 'light' ? 'selected' : ''}>Roble claro</option>
-    </select>
-  </section>
   ${sesionesInicio('card')}
   ${comentariosCard()}
+  ${disenoCard()}
   ${adminCard()}
   <p class="small muted" style="text-align:center">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>`;
 }
@@ -1541,13 +1554,6 @@ const CUENTA_ACC = {
     await cola; await DB.cuenta.salir(); location.reload();
   },
   syncAhora() { DB.sincronizar(); render(); },
-  async admGuardar() {
-    if (!S.adminColor) return;
-    S.adminOcupado = true; S.adminError = null; render();
-    try { S.configApp = await DB.app.guardar({ coral: S.adminColor }); S.adminColor = null; }
-    catch (e) { S.adminError = `No se pudo guardar: ${e.message || e}`; }
-    S.adminOcupado = false; render();
-  },
   prActualizar() { prCargar(); render(); },
   prAbrir(n) {
     const p = (S.prs && S.prs.lista || []).find(x => x.numero === +n);
@@ -1556,7 +1562,7 @@ const CUENTA_ACC = {
     location.replace(new URL((EN_PRUEBA ? '../' : 'pr/') + (+n) + '/', location.href).href);
   },
   prOficial() { location.replace(new URL('../../', location.href).href); },
-  admOriginal() { S.adminColor = CORAL_ORIGINAL; usarCoral(CORAL_ORIGINAL); render(); },
+  disOriginal(k) { const d = { ...(S.diseno || {}) }; delete d[k]; S.diseno = d; usarDiseno(); disGuardar(); render(); },
   cfgGuardar() {
     const url = (document.getElementById('cfgUrl')?.value || '').trim().replace(/\/+$/, ''), clave = (document.getElementById('cfgKey')?.value || '').trim();
     if (!/^https:\/\/.+\.supabase\.co$/.test(url) || !clave || /^sb_secret_/.test(clave)) { alert('Revisa la URL (https://….supabase.co) y usa la publishable key, nunca la secret.'); return; }
@@ -2435,7 +2441,6 @@ const ICONS = {
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
-  if (S.adminColor && S.tab !== 'cuenta') { S.adminColor = null; S.adminError = null; usarCoral(S.configApp && S.configApp.coral); }
   const views = { inicio: viewInicioApp, hoy: viewHoy, progreso: viewProgreso, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
   guardarVista();
@@ -2725,6 +2730,7 @@ function selSlot(ev) {
   S.si = j; S.draft = makeDraft(j); S.swap = null; S.msg = null; S.showWhy = false;
 }
 document.addEventListener('change', ev => {
+  if (ev.target.dataset && ev.target.dataset.in === 'dis') { disGuardar(); return; }
   const t = ev.target;
   if (t.id === 'temaCuenta') {
     aplicarTema(t.value);
@@ -2755,7 +2761,7 @@ document.addEventListener('input', ev => {
   if (k === 'edName') { DAY[S.ed].name = ev.target.value; }
   if (k === 'rutName') { RUT[S.edRut].name = ev.target.value; }
   if (k === 'edName' || k === 'rutName') guardarLuego();
-  if (k === 'admH' || k === 'admS' || k === 'admL') { admMover(); return; }
+  if (k === 'dis') { disMover(ev.target.dataset.k); return; }
   if (k === 'q') { S.q = ev.target.value; const l = document.getElementById('pickList'); if (l) l.innerHTML = pickerHtml(); }
 });
 document.addEventListener('click', ev => {

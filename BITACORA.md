@@ -37,6 +37,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Actualizar artefacto con la app actual") · Opciones de diseño en Cuenta
+
+- Italo: el color del muñeco deja de ser de administrador; cada uno lo elige para su cuenta, con "Volver al original". En Cuenta hay una tarjeta "Opciones de diseño" con el color del fondo y el del muñeco.
+- El color del fondo es el selector de tema que ya existía (Roble oscuro / Roble claro, de Codex): se movió dentro de Opciones de diseño en vez de agregar un color libre, que en el tema oscuro dejaba el texto ilegible.
+- El color del muñeco se guarda en `DB.ajustes` (`diseno.coral`), se sincroniza con la cuenta y se aplica al cargar. La tarjeta "Ajustes de administrador" queda solo con Versiones de prueba. Las tablas `admins` y `config_app` siguen (las usan otras funciones de admin).
+
 ## 2026-12-04 · Claude (hilo "Probar versiones de PR desde la app") · versiones de prueba cada 10 minutos
 
 - Con el PR 44 la app ya se publica bien (con PR #40 y #37 en `pr/`), pero `vista-previa.yml` (`pull_request_target`) también da `startup_failure`: en este repo esos eventos no alcanzan a partir (probablemente una regla de Actions de la organización; desde acá no se puede ver).
