@@ -37,6 +37,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-04 · Claude (hilo "Quitar animación de página al volver atrás") · cerrar ventanas con el gesto atrás
+
+- Italo avisó que al hacer el gesto atrás en las ventanas de Inicio el celular hacía la animación de cambio de página, que no calza con una ventana. Pasaba porque cada ventana dejaba una entrada en el historial.
+- Ahora, donde el navegador tiene `CloseWatcher` (Chrome en Android), las ventanas ya no dejan entrada en el historial: cada ventana abierta tiene su vigía (`VIGIAS`, `armarVigias`) y el gesto atrás la cierra con su propia animación (baja y se va, `.sheet-bg.saliendo`). Las pantallas (rutina → lista → Inicio) siguen con el historial y su animación de página. En Safari/iPhone, que no tiene `CloseWatcher`, todo sigue como antes. En el computador, Esc también cierra la ventana.
+- Probado con Playwright (Chromium): abrir Cumplimiento no suma entrada al historial, Esc la cierra con la animación; sin `CloseWatcher` vuelve al historial de antes.
+- Pendiente: que Italo lo pruebe en su celular. Commit: el de este PR.
+
 ## 2026-12-03 · Claude (hilo "Leer comentarios de la app directo") · responder y resolver comentarios
 
 - Italo pidió que la cuenta de Claude también pueda responder y marcar como resueltos. `comentarios` suma `respuesta` y `respondido_en` (la fecha la pone un trigger). Los usuarios autenticados pueden actualizar `resuelto` y `respuesta`, pero solo los admins y la cuenta de Claude tienen política para hacerlo (`admin_resuelve`, `lector_responde`).
