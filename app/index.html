@@ -1721,7 +1721,7 @@ function act(a, v) {
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': S.empVer = false; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.empVer = false; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -1857,7 +1857,24 @@ function act(a, v) {
     case 'unit': S.unit = S.unit === 'kg' ? 'lb' : 'kg'; break;
     case 'min': S.minutes = S.minutes === +v ? null : +v; break;
     case 'reset': resetSession(); break;
-    case 'finish': terminarSesion(); resetSession(true); S.home = true; window.scrollTo(0, 0); break;
+    case 'finish': {
+      // al terminar una sesión sin rutina se ofrece guardarla como rutina; la sesión queda guardada igual (Italo 2026-12-05)
+      const r = RUT[S.rut], ofrecer = r && r.libre && S.logs.length && r.slots.length;
+      terminarSesion(); resetSession(true); S.home = true; window.scrollTo(0, 0);
+      if (ofrecer) S.libGuardar = { id: r.id, nombre: nombreSugerido(r.slots) };
+      break;
+    }
+    case 'libGuardarNo': S.libGuardar = null; break;
+    case 'libGuardarSi': {
+      const g = S.libGuardar, k = g ? RUT.findIndex(r => r.id === g.id) : -1; S.libGuardar = null;
+      if (k < 0) break;
+      const el = document.getElementById('libNombre'), nom = ((el && el.value) || '').trim() || g.nombre;
+      // la misma rutina deja de ser interna: conserva su id y el de sus ejercicios, así la sesión ya hecha queda unida a ella
+      const r = RUT[k]; delete r.libre; r.name = nom;
+      RUT.splice(k, 1); const at = RUT.findIndex(x => x.libre); RUT.splice(at < 0 ? RUT.length : at, 0, r);
+      S.rut = RUT.indexOf(r); useDay(S.rut); S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
+      break;
+    }
     // --- editor de rutina ---
     case 'edOpen': S.edMsg = null; S.edAncla = DAY[+v] && DAY[+v].id; S.ed = S.ed === +v ? null : +v; S.pick = null; break;
     case 'edMove': { if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; break; } const [i, d] = v.split(',').map(Number); move(DAY, i, d); if (S.ed === i) S.ed = i + d >= 0 && i + d < DAY.length ? i + d : i; resetSession(); break; }
@@ -2218,6 +2235,21 @@ function viewInicioApp() {
     ${musculosInicio()}
     ${fuerzaMini()}
     ${S.empVer ? empSheet() : ''}`;
+}
+// nombre sugerido para guardar una sesión sin rutina: las zonas que trabaja como principal, en orden (Italo 2026-12-05)
+function nombreSugerido(slots) {
+  const z = [];
+  slots.forEach(d => { const e = EX[d.alts[0]]; if (!e) return; e.p.forEach(m => { const g = GRUPOS_MUS.find(([, ms]) => ms.includes(m)); if (g && !z.includes(g[0])) z.push(g[0]); }); });
+  return z.slice(0, 3).join(' · ') || 'Rutina nueva';
+}
+function libGuardarSheet() {
+  const g = S.libGuardar;
+  return `<div class="sheet-bg" data-a="libGuardarNo"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Sesión terminada</span><h2>¿Guardar como rutina?</h2>
+    <p class="small muted">Tu sesión ya quedó guardada, la guardes como rutina o no.</p>
+    <input id="libNombre" class="txt" value="${esc(g.nombre)}" aria-label="Nombre de la rutina" placeholder="Nombre de la rutina">
+    <div class="btn-row"><button class="btn ghost" data-a="libGuardarNo">No, gracias</button><button class="btn primary" data-a="libGuardarSi">Guardar rutina</button></div>
+  </div></div>`;
 }
 // Botón "Empezar entrenamiento" (Italo 2026-12-04): abre una ventana para elegir una rutina o crear una.
 // Si hay una sesión en curso, el botón la retoma directo.
@@ -2660,6 +2692,7 @@ function render() {
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
   ${S.hsVer ? hsSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
+  ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.comVer ? comSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">${DAY[S.si].name}</span><h2>Prioridad ${DAY[S.si].prio}</h2>
