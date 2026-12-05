@@ -1584,5 +1584,499 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/1.jpg"
 ]
 }
+},
+"BASE": [
+{
+"id": "cuerpo_completo",
+"n": "Cuerpo completo",
+"veces": "2-3 veces por semana",
+"rutinas": [
+{
+"n": "Cuerpo completo",
+"slots": [
+{
+"alts": [
+"prensa",
+"hack_smith",
+"sentadilla"
+],
+"sets": 3,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"press_banca_maquina",
+"press_banca_mancuernas",
+"press_banca_barra"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"jalon_pecho",
+"jalon_neutro",
+"dominadas"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"curl_femoral_sentado",
+"curl_femoral_tumbado"
+],
+"sets": 2,
+"reps": [
+10,
+15
+]
+},
+{
+"alts": [
+"remo_maquina",
+"remo_polea_baja",
+"remo_pecho_apoyado"
+],
+"sets": 2,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"press_hombro_maquina",
+"press_hombro_mancuernas"
+],
+"sets": 2,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"crunch_polea",
+"elevacion_piernas"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
 }
+]
+}
+]
+},
+{
+"id": "torso_pierna",
+"n": "Torso y pierna",
+"veces": "2-4 veces por semana",
+"rutinas": [
+{
+"n": "Torso",
+"slots": [
+{
+"alts": [
+"press_banca_maquina",
+"press_banca_mancuernas",
+"press_banca_barra"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"remo_maquina",
+"remo_polea_baja",
+"remo_pecho_apoyado"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"press_inclinado_mancuernas",
+"press_inclinado_smith"
+],
+"sets": 2,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"jalon_pecho",
+"jalon_neutro",
+"dominadas"
+],
+"sets": 3,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"lateral_mancuernas",
+"lateral_polea",
+"lateral_maquina"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+},
+{
+"alts": [
+"triceps_polea",
+"press_frances"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+},
+{
+"alts": [
+"curl_polea",
+"curl_barra_z",
+"curl_martillo"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+}
+]
+},
+{
+"n": "Pierna",
+"slots": [
+{
+"alts": [
+"prensa",
+"hack_smith",
+"sentadilla"
+],
+"sets": 3,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"rumano_mancuernas",
+"peso_muerto_rumano",
+"hip_thrust"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"extension_cuadriceps",
+"sissy"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+},
+{
+"alts": [
+"curl_femoral_tumbado",
+"curl_femoral_sentado"
+],
+"sets": 2,
+"reps": [
+10,
+15
+]
+},
+{
+"alts": [
+"gemelos_de_pie",
+"gemelos_sentado",
+"gemelos_prensa"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+},
+{
+"alts": [
+"crunch_polea",
+"elevacion_piernas"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+}
+]
+}
+]
+},
+{
+"id": "empuje_tiron_pierna",
+"n": "Empuje, tirón y pierna",
+"veces": "3 veces por semana",
+"rutinas": [
+{
+"n": "Empuje",
+"slots": [
+{
+"alts": [
+"press_banca_maquina",
+"press_banca_mancuernas",
+"press_banca_barra"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"press_hombro_maquina",
+"press_hombro_mancuernas",
+"press_arnold"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"press_inclinado_mancuernas",
+"press_inclinado_smith"
+],
+"sets": 2,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"lateral_mancuernas",
+"lateral_polea",
+"lateral_maquina"
+],
+"sets": 3,
+"reps": [
+12,
+15
+]
+},
+{
+"alts": [
+"pec_deck",
+"cruce_polea",
+"aperturas_mancuernas"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+},
+{
+"alts": [
+"triceps_polea",
+"press_frances"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+}
+]
+},
+{
+"n": "Tirón",
+"slots": [
+{
+"alts": [
+"jalon_pecho",
+"jalon_neutro",
+"dominadas"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"remo_polea_baja",
+"remo_maquina",
+"remo_barra"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"remo_pecho_apoyado",
+"remo_mancuerna",
+"remo_t"
+],
+"sets": 2,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"face_pull",
+"pec_deck_inverso",
+"vuelos_posteriores"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+},
+{
+"alts": [
+"curl_barra_z",
+"curl_polea"
+],
+"sets": 2,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"curl_martillo",
+"curl_polea"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+}
+]
+},
+{
+"n": "Pierna",
+"slots": [
+{
+"alts": [
+"prensa",
+"hack_smith",
+"sentadilla"
+],
+"sets": 3,
+"reps": [
+10,
+12
+]
+},
+{
+"alts": [
+"rumano_mancuernas",
+"peso_muerto_rumano",
+"hip_thrust"
+],
+"sets": 3,
+"reps": [
+8,
+12
+]
+},
+{
+"alts": [
+"extension_cuadriceps",
+"sissy"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+},
+{
+"alts": [
+"curl_femoral_tumbado",
+"curl_femoral_sentado"
+],
+"sets": 2,
+"reps": [
+10,
+15
+]
+},
+{
+"alts": [
+"gemelos_de_pie",
+"gemelos_sentado",
+"gemelos_prensa"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+},
+{
+"alts": [
+"crunch_polea",
+"elevacion_piernas"
+],
+"sets": 2,
+"reps": [
+12,
+15
+]
+}
+]
+}
+]
+}
+]
 };

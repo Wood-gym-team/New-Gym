@@ -17,6 +17,7 @@ prototipo/
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
   index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso), fuerzaHoy + progresoGlobal (al lado del muñeco en la sesión abierta)
+                       rutinas base: BASE_RUT, baseSheet, acciones baseAbrir/baseVer/baseInfo/baseUsar
                        botón Empezar entrenamiento (Inicio): empBoton, empSheet, acciones empAbrir/empGo/empNueva/empLibre (rutina interna libre: true, no se guarda)
                        pestaña Progreso: viewProgreso = fuerzaDetalle + cumpDetalle + constanciaHtml; cumpDatos calcula las 12 semanas
                        versiones de prueba de los PR: prCargar, prLimpiar, prCard, prItems (2 recientes + búsqueda) (en la tarjeta de administrador), EN_PRUEBA
@@ -39,6 +40,7 @@ supabase/
 data/
   ejercicios.json      catálogo curado: 57 ejercicios, músculos, fedb_id, og_id, equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
+  rutinas-base.json    planes listos para principiantes (se copian a las rutinas propias; van a catalogo.js como BASE)
   fuentes/             datos de terceros, no se editan a mano
     free-exercise-db.json        copia completa (dominio público)
     opengym/biblioteca.json      solo texto de openGym (AGPL/MIT) + licencias

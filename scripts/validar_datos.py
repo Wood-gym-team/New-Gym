@@ -5,6 +5,8 @@ Uso:  python scripts/validar_datos.py
 Revisa que:
 - cada músculo exista en data/musculos.json,
 - cada fedb_id exista en free-exercise-db y cada og_id en openGym,
+- las rutinas base usen ejercicios del catálogo, y las alternativas de cada slot
+  tengan el mismo patrón y músculo principal que la A,
 """
 
 import json
@@ -37,6 +39,24 @@ def main():
             errores.append(f"{e['id']}: fedb_id '{e['fedb_id']}' no existe")
         if og and e.get("og_id") and e["og_id"] not in og:
             errores.append(f"{e['id']}: og_id '{e['og_id']}' no existe en openGym")
+
+    ruta_base = DATA / "rutinas-base.json"
+    if ruta_base.exists():
+        for plan in cargar("rutinas-base.json")["planes"]:
+            for r in plan["rutinas"]:
+                for i, d in enumerate(r["slots"], 1):
+                    donde = f"rutinas-base {plan['id']} › {r['nombre']} › slot {i}"
+                    faltan = [a for a in d["alts"] if a not in catalogo]
+                    if faltan:
+                        errores.append(f"{donde}: ejercicio desconocido {faltan}")
+                        continue
+                    a = catalogo[d["alts"][0]]
+                    for b in d["alts"][1:]:
+                        if (catalogo[b]["patron"], catalogo[b]["principal"]) != (a["patron"], a["principal"]):
+                            errores.append(f"{donde}: {b} no es equivalente a {a['id']}")
+                    lo, hi = d["reps"]
+                    if not (1 <= d["series"] <= 6 and 1 <= lo < hi):
+                        errores.append(f"{donde}: series o reps fuera de rango")
 
     if errores:
         print("ERRORES:")
