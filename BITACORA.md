@@ -26,7 +26,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
 
-- [ ] **Día 4 de rescate** (2026-11-26): se fue con la pestaña Semana; ver si Italo lo quiere en Inicio.
+- [x] **Día 4 de rescate** (2026-11-26): Italo lo pidió el 2026-12-05 como rutina automática **Comodín** en Entrenamiento (PR del hilo "Recuperar series pendientes automáticamente").
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
 - [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
 - [x] **Puntaje de cumplimiento** (2026-11-26): Italo decidió el 2026-12-03 que sea solo el porcentaje de series semanales (sin días ni esfuerzo).
@@ -46,6 +46,41 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `supabase/esquema.sql`: función `borrar_mi_cuenta()` y `set search_path` en `gym_al_guardar` (lo marca el Security Advisor). Revisión del esquema: las 8 tablas con RLS, solo la clave pública en la app; sin otros hallazgos graves.
 - `supabase/LEEME.md`: pasos para correo propio con Resend, publicar la app de Google y borrar cuenta.
 - Pendiente: ver Pendientes abiertos (Italo corre `esquema.sql`, correo de contacto en la política). Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · "Todos" con muñeco completo
+
+- Italo encontró la lupa demasiado sutil (no la vio al buscar dónde agregar). Se saca la lupa y vuelve una séptima tarjeta "Todos" con el muñeco de cuerpo completo (todo en rojo) que abre todos los ejercicios. Mismo PR 78.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · títulos Ejercicios y Rutinas
+
+- Comentario de Italo sobre la fila de grupos: títulos "Ejercicios" (arriba de la fila) y "Rutinas" (arriba de la lista), y en vez de la tarjeta "Todos" con flecha, una lupa sutil junto al título que abre todos los ejercicios. Ahora la fila son 6 grupos. Mismo PR 78.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · grupos musculares compactos
+
+- Italo comentó que el carrusel de grupos musculares en Entrenamiento podía ser más compacto. Ahora es una sola fila fija de 6 grupos + "Todos" (muñeco de 40 px, nombre chico), sin deslizar, sin bordes. Probado a 320, 360 y 390 px de ancho. Solo CSS de `.exc*` en `app/index.html`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Recuperar series pendientes automáticamente") · Pendiente de la semana en otras rutinas
+
+- Italo amplió el Comodín: en cualquier rutina, ofrecer completar lo que quedó pendiente. `pendientesSemana` (en `recargarRegistro`, guarda `PEND`) cuenta por músculo las series que faltaron en los slots de tus rutinas esta semana, menos las de más que ya recuperaste. `recupSug`/`recupHtml` muestran en la sesión "Pendiente de la semana": +series a un ejercicio de hoy que trabaje ese músculo o, si no hay, un ejercicio nuevo (`planComodin` con topes chicos). Tope: el mínimo semanal. Acciones `recupSet`, `recupEj`, `recupNo`. Los slots `recup: true` no se guardan en la rutina (`filaRut` los filtra), viajan en el respaldo de la sesión (`recupSlots`) y se sacan al terminar.
+- `planComodin` ahora recibe lo que falta y los topes.
+- Pendiente: que Italo lo pruebe en la versión de prueba del PR 75.
+- Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Recuperar series pendientes automáticamente") · Comodín con las series que faltan
+
+- Italo pidió generar sola la "serie de merma" del día comodín con lo que quedó pendiente, sin tener que repetir el mismo ejercicio. Nueva rutina interna `auto: true` llamada **Comodín** (como "Sin rutina", no se guarda en Supabase; viaja con la sesión en curso como `autoRut`). `planComodin` toma lo que falta por músculo para el mínimo semanal (`META`, lo mismo que Cumplimiento) y elige ejercicios de forma golosa por cobertura (principal 1, secundario 0,5, pesada por lo atrasado de cada músculo), con preferencia por ejercicios ya hechos y de tus rutinas, castigo a repetir músculo principal y tope de 6 ejercicios × 2-3 series (~18). `armarComodin` lo rearma en cada `recargarRegistro` (al terminar una sesión y al abrir la app), salvo que esté en curso; id fijo por usuario en `localStorage` para que su historial quede unido.
+- Lista de Entrenamiento: el Comodín no tiene lápiz ni se arrastra; `interna()` reúne Sin rutina y Comodín para borrar, agregar a rutina e insertar rutinas nuevas antes de ellas.
+- Probado con los datos de ejemplo (artifact): aparece, se entrena, queda en el historial como "Comodín" y al terminar se rearma sin lo ya hecho.
+- Pendiente: que Italo lo pruebe en `pr/N/` y diga si el tope (6 ejercicios, ~18 series) y que aparezca desde la primera sesión de la semana le acomodan. Al fusionar, sacar la línea de "En curso".
+- Commit: el de este PR.
+
+---
 
 ## 2026-12-05 · Claude (hilo "Actualizar artefacto con la app actual") · Sin fecha arriba y nombre de rutina en una línea
 
