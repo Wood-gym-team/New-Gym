@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · progreso total en la cabecera
+
+- Por otro comentario de Italo en el artefacto, la cabecera de Progreso muestra a la derecha el avance total de fuerza (promedio de todos los ejercicios) y el cambio de la última semana con series. Funciones `progresoGlobal()` y `fuerzaSemana()`; `cabeceraPestana` acepta un cuarto parámetro `extra`.
+- Pendiente: nada.
+
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Progreso sin bajada
 
 - Por comentario de Italo en el artefacto, la cabecera de Progreso ya no muestra la frase de abajo; queda solo el título.
