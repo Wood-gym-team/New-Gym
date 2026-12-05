@@ -682,6 +682,15 @@ html:has(.sheet-bg) { overflow: hidden; }
 .fza-ex + .fza-ex, .fza-zona + .fza-zona { border-top: 1px solid var(--line); }
 .fza-zona-t .m { font-weight: 700; } .fza-zona-t .fold-chev { width: 10px; margin-right: 4px; font-size: 14px; line-height: 14px; text-align: center; }
 .fza-zona-l { padding: 0 0 6px 14px; } .fza-zona-l .fza-ex-t { padding: 8px 0; font-size: 13px; }
+.fza-ex-t.fza-ex-b { grid-template-columns: minmax(0, 1fr) 62px; gap: 3px 8px; }
+.fza-ex-b .m { margin-bottom: 2px; }
+.fza-ab { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 8px; align-items: center; line-height: 1.2; }
+.fza-ab i { display: block; height: 7px; border-radius: 4px; background: var(--muted); opacity: .45; min-width: 3px; }
+.fza-ab.ahora i { background: var(--accent); opacity: 1; height: 9px; }
+.fza-ab.ahora.sube i { background: var(--ok); } .fza-ab.ahora.baja i { background: var(--bad); }
+.fza-ab em { font-style: normal; font-size: 11.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fza-ab.ahora em { color: var(--ink); font-weight: 600; }
+.fza-leg { padding-top: 2px; } .fza-leg i { background: var(--ok); } .fza-leg i.ini { background: var(--muted); opacity: .45; }
 .fza-ex-t { display: grid; grid-template-columns: minmax(0, 1fr) auto 62px; gap: 8px; align-items: center; width: 100%; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
 .fza-ex-t .m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fza-ex.abierto .fza-ex-t .m { font-weight: 700; }
@@ -2284,10 +2293,16 @@ function graficoFuerza(id) {
 function porEjercicioFuerza() {
   const ids = Object.keys(FZA.ex).sort((a, b) => (FZA.ex[b].pct ?? -1e9) - (FZA.ex[a].pct ?? -1e9));
   if (!ids.length) return '<p class="small muted">Todavía no hay series con peso en estas semanas.</p>';
-  const fila = id => {
-    const x = FZA.ex[id], ab = S.fzaEx === id, ult = x.pts[x.pts.length - 1];
+  // cada ejercicio con dos barras: su fuerza estimada al empezar (gris) y ahora (color), en kg (Italo 2026-12-05)
+  const kg = v => fmt(Math.round(v * 2) / 2);
+  const fila = (id, max) => {
+    const x = FZA.ex[id], ab = S.fzaEx === id, pri = x.pts[0], ult = x.pts[x.pts.length - 1], w = v => (v / max * 100).toFixed(1);
     return `<div class="fza-ex ${ab ? 'abierto' : ''}">
-      <button class="fza-ex-t" data-a="fzaEx" data-v="${id}" aria-expanded="${ab}"><span class="m">${esc(EX[id].n)}</span><span class="muted small">${fmt(Math.round(ult.v * 2) / 2)} kg</span><span class="v ${x.pct == null ? 'muted' : fzaNivel(x.pct)}">${x.pct == null ? '1 semana' : pctTxt(x.pct)}</span></button>
+      <button class="fza-ex-t fza-ex-b" data-a="fzaEx" data-v="${id}" aria-expanded="${ab}" aria-label="${esc(EX[id].n)}: de ${kg(pri.v)} a ${kg(ult.v)} kg estimados">
+        <span class="m">${esc(EX[id].n)}</span><span class="v ${x.pct == null ? 'muted' : fzaNivel(x.pct)}">${x.pct == null ? '1 semana' : pctTxt(x.pct)}</span>
+        ${x.pct == null ? '' : `<span class="fza-ab ini"><i style="width:${w(pri.v)}%"></i><em>${kg(pri.v)} kg</em></span>`}
+        <span class="fza-ab ahora ${x.pct == null ? '' : fzaNivel(x.pct)}"><i style="width:${w(ult.v)}%"></i><em>${kg(ult.v)} kg</em></span>
+      </button>
       ${ab ? graficoFuerza(id) : ''}
     </div>`;
   };
@@ -2299,7 +2314,7 @@ function porEjercicioFuerza() {
     const prom = con.length ? con.reduce((a, id) => a + FZA.ex[id].pct, 0) / con.length : null;
     return `<div class="fza-zona ${ab ? 'abierta' : ''}">
       <button class="fza-ex-t fza-zona-t" data-a="fzaZona" data-v="${g}" aria-expanded="${ab}"><span class="m"><span class="fold-chev ${ab ? 'open' : ''}" aria-hidden="true">›</span>${g}</span><span class="muted small">${xs.length} ejercicio${xs.length === 1 ? '' : 's'}</span><span class="v ${prom == null ? 'muted' : fzaNivel(prom)}">${prom == null ? '–' : pctTxt(prom)}</span></button>
-      ${ab ? `<div class="fza-zona-l">${xs.map(fila).join('')}</div>` : ''}
+      ${ab ? `<div class="fza-zona-l"><div class="legend fza-leg"><span><i class="ini"></i>Al empezar</span><span><i></i>Ahora</span></div>${(m => xs.map(id => fila(id, m)).join(''))(Math.max(...xs.map(id => Math.max(...FZA.ex[id].pts.map(p => p.v)))))}</div>` : ''}
     </div>`;
   }).join('');
 }
