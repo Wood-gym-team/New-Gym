@@ -826,6 +826,13 @@ html:has(.sheet-bg) { overflow: hidden; }
 .exa-top h2 { margin: 2px 0; font-size: 20px; }
 .exa-pic { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: #fff; display: block; }
 .exa-info { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-size: 18px; padding: 0; }
+/* pendiente de la semana dentro de la sesión (Italo 2026-12-05) */
+.recup { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0 4px; margin: 4px 0 12px; }
+.recup-top { display: flex; align-items: center; justify-content: space-between; }
+.recup-x { border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; padding: 4px 8px; }
+.recup-it { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.recup-it b { display: block; font-weight: 600; }
+.recup-add { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 20px; line-height: 1; padding: 0; }
 .exa-ruts { display: flex; flex-wrap: wrap; gap: 8px; }
 .exa-ruts button { border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: 9px 14px; font-weight: 600; font-size: 14px; }
 .sheet.emp-sheet { max-height: 85vh; overflow-y: auto; }
@@ -1118,7 +1125,7 @@ const afterAltEdit = () => { if (S.edSheet) { resetSession(); return; } S.alt[S.
 const resetSession = force => { if (!force && S.edSheet && S.edRut !== S.rut) return; if (!force && S.logs.length) return;
   const reloj = !force && S.startAt ? { startAt: S.startAt, pausedAt: S.pausedAt, pausedTotal: S.pausedTotal, lastAct: S.lastAct } : null;
   resetBase(); if (reloj) Object.assign(S, reloj); };
-const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{} }); S.draft = makeDraft(0); };
+const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{}, recupNo:false }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -1323,14 +1330,14 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 
 // Rutinas: se guarda la que cambió (se compara con la última versión guardada).
 const guardados = {};
-const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots }; };
+const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','lastAct','home'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','lastAct','home','recupNo'];
 const claveSes = () => `gym-sesion-${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
 function guardarTodo() {
   if (!DB || S.pantalla) return;
   RUT.forEach((r, k) => {
-    if (r.libre) return; // entrenamiento libre: no es una rutina guardada, viaja con la sesión en curso
+    if (r.libre || r.auto) return; // entrenamiento libre y comodín: no son rutinas guardadas, viajan con la sesión en curso
     const f = filaRut(r, k), j = JSON.stringify(f);
     if (guardados[r.id] !== j) { guardados[r.id] = j; enCola(() => DB.rutinas.guardar(f)); }
   });
@@ -1338,6 +1345,8 @@ function guardarTodo() {
     if (S.sesionId || S.logs.length || S.startAt) {
       const o = { rutId: RUT[S.rut] && RUT[S.rut].id }; SNAP.forEach(k => o[k] = S[k]);
       if (RUT[S.rut] && RUT[S.rut].libre) o.libreRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots };
+      if (RUT[S.rut] && RUT[S.rut].slots.some(d => d.recup)) o.recupSlots = RUT[S.rut].slots.filter(d => d.recup);
+      if (RUT[S.rut] && RUT[S.rut].auto) o.autoRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots };
       localStorage.setItem(claveSes(), JSON.stringify(o));
     } else localStorage.removeItem(claveSes());
   } catch (e) { console.warn(e); }
@@ -1385,6 +1394,7 @@ function terminarSesion() {
   const sid = S.sesionId, hubo = S.logs.length > 0;
   if (sid) enCola(() => DB.sesiones.terminar(sid));
   if (hubo) { S.lastDone = S.rut; if (RUT[S.rut]) RUT[S.rut].last = fechaTxt(new Date()); }
+  const sl = RUT[S.rut] && RUT[S.rut].slots; if (sl) for (let i = sl.length - 1; i >= 0; i--) if (sl[i].recup) sl.splice(i, 1);
   try { localStorage.removeItem(claveSes()); } catch {}
   enCola(async () => { await recargarRegistro(); render(); });
 }
@@ -1409,6 +1419,8 @@ async function recargarRegistro() {
     const e = EX[x.ejercicio_id]; if (!e) return;
     e.p.forEach(m => BASE[m] = (BASE[m] || 0) + 1); e.s.forEach(m => BASE[m] = (BASE[m] || 0) + .5);
   });
+  PEND = pendientesSemana(ses, ser, lunes, sid);
+  armarComodin();
   RUT.forEach(r => { r.last = null; });
   HIST = ses.filter(s => porSes[s.id]).map(s => {
     const k = RUT.findIndex(r => r.id === s.rutina_id), xs = porSes[s.id], f = new Date(s.inicio);
@@ -1424,7 +1436,7 @@ async function recargarRegistro() {
 
 async function cargarRutinas() {
   const filas = await DB.rutinas.listar();
-  const lib = RUT.find(r => r.libre);
+  const lib = RUT.find(r => r.libre), aut = RUT.find(r => r.auto);
   RUT.length = 0; Object.keys(guardados).forEach(k => delete guardados[k]);
   filas.forEach(f => {
     const slots = (f.slots || []).map(d => ({ ...d, alts: (d.alts || []).filter(a => EX[a]) })).filter(d => d.alts.length);
@@ -1433,6 +1445,7 @@ async function cargarRutinas() {
   });
   if (!RUT.length) RUT.push({ id: nuevoId(), name: 'Rutina 1', last: null, slots: [] });
   if (lib) RUT.push(lib);
+  if (aut) RUT.push(aut);
   const a = await DB.ajustes.leer();
   META = { ...META_BASE, ...(a.metas || {}) };
   S.diseno = a.diseno || {}; usarDiseno();
@@ -1441,6 +1454,7 @@ function restaurarSesion() {
   let o = null; try { o = JSON.parse(localStorage.getItem(claveSes())); } catch { o = null; }
   if (!o) return;
   if (o.libreRut && !RUT.some(r => r.id === o.libreRut.id)) RUT.push({ ...o.libreRut, libre: true, last: null });
+  if (o.autoRut && !RUT.some(r => r.id === o.autoRut.id)) { for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].auto) RUT.splice(i, 1); RUT.push({ ...o.autoRut, auto: true, last: null }); }
   const k = RUT.findIndex(r => r.id === o.rutId), ult = o.lastAct || o.startAt || 0;
   // una sesión sin movimiento hace más de 12 horas se da por terminada
   if (k < 0 || Date.now() - ult > 12 * 3600e3) {
@@ -1448,6 +1462,7 @@ function restaurarSesion() {
     try { localStorage.removeItem(claveSes()); } catch {}
     return;
   }
+  (o.recupSlots || []).forEach(d => { if (!RUT[k].slots.some(x => x.id === d.id)) RUT[k].slots.push(d); });
   SNAP.forEach(x => { if (x in o && o[x] !== undefined) S[x] = o[x]; });
   S.rut = k; S.tab = 'hoy';
   if (!S.home) { S.home = true; S.irRutina = true; }
@@ -1983,7 +1998,7 @@ function act(a, v) {
     }
     case 'exAccNueva': {
       const id = S.exAcc; S.exAcc = null; S.exTodos = false; if (!EX[id]) break;
-      const sl = nuevoSlot(id), at = RUT.findIndex(x => x.libre);
+      const sl = nuevoSlot(id), at = RUT.findIndex(interna);
       RUT.splice(at < 0 ? RUT.length : at, 0, { id: nuevoId(), name: nombreSugerido([sl]), last: null, slots: [sl] });
       S.edRut = at < 0 ? RUT.length - 1 : at; if (at >= 0 && S.rut >= at) S.rut++;
       S.ed = null; S.edSheet = true; break;
@@ -1998,14 +2013,14 @@ function act(a, v) {
     case 'baseInfo': if (S.base) S.base.info = !S.base.info; break;
     case 'baseUsar': {
       const p = BASE_RUT[+v]; if (!p) break;
-      const at = RUT.findIndex(x => x.libre), ins = at < 0 ? RUT.length : at, usados = RUT.map(r => r.name);
+      const at = RUT.findIndex(interna), ins = at < 0 ? RUT.length : at, usados = RUT.map(r => r.name);
       const libre = n => { let m = n, i = 2; while (usados.includes(m)) m = `${n} ${i++}`; usados.push(m); return m; };
       const nuevas = p.rutinas.map(r => ({ id: nuevoId(), name: libre(r.n), last: null,
         slots: r.slots.map(d => ({ ...nuevoSlot(d.alts[0]), sets: d.sets, reps: [...d.reps], alts: d.alts.filter(x => EX[x]) })) }));
       // la "Rutina 1" vacía con que parte una cuenta nueva se reemplaza
-      const vacia = RUT.findIndex(r => !r.libre && !r.slots.length && r.name === 'Rutina 1');
+      const vacia = RUT.findIndex(r => !interna(r) && !r.slots.length && r.name === 'Rutina 1');
       RUT.splice(ins, 0, ...nuevas); if (at >= 0 && S.rut >= at) S.rut += nuevas.length;
-      if (vacia >= 0 && RUT.filter(r => !r.libre).length > nuevas.length && rutCanDel(vacia) && !enCurso(vacia)) {
+      if (vacia >= 0 && RUT.filter(r => !interna(r)).length > nuevas.length && rutCanDel(vacia) && !enCurso(vacia)) {
         enCola(() => DB.rutinas.borrar(RUT[vacia].id)); delete guardados[RUT[vacia].id]; RUT.splice(vacia, 1); if (S.rut > vacia) S.rut--;
       }
       S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === nuevas[0].id); window.scrollTo(0, 0);
@@ -2097,6 +2112,14 @@ function act(a, v) {
       if (ofrecer) S.libGuardar = { id: r.id, nombre: nombreSugerido(r.slots) };
       break;
     }
+    case 'recupNo': S.recupNo = true; break;
+    case 'recupSet': { const [j, n] = v.split(',').map(Number); if (!DAY[j]) break; S.extra = S.extra || {}; S.extra[j] = (S.extra[j] || 0) + n; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j); break; }
+    case 'recupEj': {
+      // va solo en la sesión de hoy: no queda guardado en la rutina (se saca al terminar)
+      const [id, n] = v.split(','); if (!EX[id]) break;
+      const order = viewOrder(), d = nuevoSlot(id); d.sets = +n || 1; d.recup = true; d.alts = [id, ...sugAlts(d)].slice(0, 3);
+      DAY.push(d); const j = DAY.length - 1; order.push(j); S.view = order; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j); break;
+    }
     case 'libGuardarNo': S.libGuardar = null; break;
     case 'libGuardarSi': {
       const g = S.libGuardar, k = g ? RUT.findIndex(r => r.id === g.id) : -1; S.libGuardar = null;
@@ -2104,7 +2127,7 @@ function act(a, v) {
       const el = document.getElementById('libNombre'), nom = ((el && el.value) || '').trim() || g.nombre;
       // la misma rutina deja de ser interna: conserva su id y el de sus ejercicios, así la sesión ya hecha queda unida a ella
       const r = RUT[k]; delete r.libre; r.name = nom;
-      RUT.splice(k, 1); const at = RUT.findIndex(x => x.libre); RUT.splice(at < 0 ? RUT.length : at, 0, r);
+      RUT.splice(k, 1); const at = RUT.findIndex(interna); RUT.splice(at < 0 ? RUT.length : at, 0, r);
       S.rut = RUT.indexOf(r); useDay(S.rut); S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
       break;
     }
@@ -2219,7 +2242,8 @@ function biLink(a, b) {
   return `<div class="bi-link"><button data-a="biOn" data-v="${a},${b}" aria-label="Hacer ${DAY[a].name} y ${DAY[b].name} en biserie">⇅ Unir en biserie</button><span class="bi-sep" aria-hidden="true">·</span><button data-a="addToday" data-v="${a}" aria-label="Agregar un ejercicio después de ${DAY[a].name}">+ Agregar ejercicio</button></div>`;
 }
 const rutLv = sl => { const lv = {}; sl.forEach(d => { const e = EX[d.alts[0]]; e.s.forEach(m => lv[m] = lv[m] || { v: .25 }); e.p.forEach(m => lv[m] = { v: .75 }); }); return lv; };
-const rutCanDel = k => !RUT[k].libre && RUT.filter(r => !r.libre).length > 1 && RUT.some((r, i) => i !== k && !r.libre && r.slots.length);
+const interna = r => !!(r && (r.libre || r.auto)); // Sin rutina y Comodín: viven solo en el celular
+const rutCanDel = k => !interna(RUT[k]) && RUT.filter(r => !interna(r)).length > 1 && RUT.some((r, i) => i !== k && !interna(r) && r.slots.length);
 const enCurso = k => k === S.rut && (S.logs.length > 0 || !!S.startAt);
 // ---------- Inicio: calendario de días entrenados (historial de ejemplo) ----------
 // El prototipo vive en "jueves 23 nov" (fechas de 2023 para que los días de la semana calcen).
@@ -2517,6 +2541,108 @@ function nombreSugerido(slots) {
   slots.forEach(d => { const e = EX[d.alts[0]]; if (!e) return; e.p.forEach(m => { const g = GRUPOS_MUS.find(([, ms]) => ms.includes(m)); if (g && !z.includes(g[0])) z.push(g[0]); }); });
   return z.slice(0, 3).join(' · ') || 'Rutina nueva';
 }
+// ---------- Comodín (Italo 2026-12-05) ----------
+// Rutina automática con lo que falta esta semana para llegar al mínimo de series de cada músculo (META).
+// No repite el ejercicio que quedó pendiente: elige los que más cubren lo que falta (principal 1, secundario 0,5),
+// así una serie de laterales y una de press militar pendientes pueden volverse 2 de press. Prefiere ejercicios
+// que ya hiciste (tienen vez anterior y meta para progresar) y los de tus rutinas. Se rearma sola con cada sesión
+// terminada; aparece desde la primera sesión de la semana y se va cuando no falta nada.
+const COMODIN = { maxSeries: 18, maxEj: 6, minSets: 2, maxSets: 3 };
+// falta: series que faltan por músculo; o: topes (los del Comodín o más chicos para sumar a otra rutina)
+function planComodin(falta, o = COMODIN) {
+  falta = { ...falta }; const peso = {};
+  Object.keys(falta).forEach(m => { peso[m] = META[m] ? falta[m] / META[m][0] : Math.min(1, falta[m] / 6); });
+  const enRut = new Set(); RUT.forEach(r => { if (!interna(r)) r.slots.forEach(d => d.alts.forEach(a => enRut.add(a))); });
+  // lo que cubren n series de e sin pasarse de lo que falta, pesado por lo atrasado que va cada músculo; con resta = true lo descuenta
+  const cubre = (e, n, f, resta) => {
+    const r = resta ? f : { ...f }; let g = 0;
+    for (let i = 0; i < n; i++) [[e.p, 1], [e.s, .5]].forEach(([ms, k]) => ms.forEach(m => { const x = Math.min(k, r[m] || 0); g += x * (peso[m] || 0); r[m] = (r[m] || 0) - x; }));
+    return g;
+  };
+  const slots = [], usados = {}; let total = 0;
+  while (slots.length < o.maxEj && o.maxSeries - total >= o.minSets) {
+    let mejor = null;
+    Object.entries(EX).forEach(([id, e]) => {
+      if (slots.some(d => d.alts.includes(id)) || !e.p.some(m => falta[m] >= 1)) return;
+      const n = Math.min(o.maxSets, o.maxSeries - total, Math.max(o.minSets, Math.ceil(Math.max(...e.p.map(m => falta[m] || 0)))));
+      let p = cubre(e, n, falta) / n;
+      if (e.last) p *= 1.3; else if (enRut.has(id)) p *= 1.15;
+      if (e.fat === 'alta') p *= .9;
+      if (e.p.some(m => usados[m])) p *= .4; // mejor repartir entre músculos que cargar uno solo
+      if (!mejor || p > mejor.p) mejor = { id, n, p };
+    });
+    if (!mejor) break;
+    const e = EX[mejor.id]; cubre(e, mejor.n, falta, true); e.p.forEach(m => usados[m] = true);
+    const d = nuevoSlot(mejor.id); d.sets = mejor.n; d.alts = [mejor.id, ...sugAlts(d)].slice(0, 3);
+    slots.push(d); total += mejor.n;
+  }
+  // compuestos primero, igual que en una rutina armada a mano
+  return slots.sort((a, b) => PRANK[b.prio] - PRANK[a.prio]);
+}
+// ---------- Pendiente de la semana dentro de otra rutina (Italo 2026-12-05) ----------
+// PEND: por músculo, las series que quedaron sin hacer esta semana en los slots de tus rutinas, menos las que ya
+// recuperaste con series de más (de más en un slot, ejercicios fuera de la rutina, Comodín o Sin rutina).
+let PEND = {};
+function pendientesSemana(ses, ser, lunes, sid) {
+  const t = {}, add = (id, k) => { const e = EX[id]; if (!e) return; e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * .5); };
+  ses.forEach(s => {
+    if (s.id === sid || new Date(s.inicio) < lunes) return;
+    const xs = ser.filter(x => x.sesion_id === s.id && !x.drop_de); if (!xs.length) return;
+    const r = RUT.find(x => x.id === s.rutina_id && !interna(x)), porSlot = {};
+    xs.forEach(x => (porSlot[x.slot_id] = porSlot[x.slot_id] || []).push(x));
+    if (r) r.slots.forEach(d => { const h = porSlot[d.id] || [], f = d.sets - h.length; if (f > 0) add(h.length ? h[0].ejercicio_id : d.alts[0], f); });
+    Object.entries(porSlot).forEach(([sl, h]) => { const d = r && r.slots.find(x => x.id === sl); h.slice(d ? d.sets : 0).forEach(x => add(x.ejercicio_id, -1)); });
+  });
+  Object.keys(t).forEach(m => { if (t[m] < 1) delete t[m]; });
+  return t;
+}
+// Qué proponer hoy: primero sumar series a un ejercicio de la rutina que trabaje ese músculo; si ninguno lo trabaja,
+// agregar un ejercicio que cubra lo que falta (falta tríceps y pecho → un press). Nunca pasa del mínimo de la semana.
+function recupSug() {
+  const r = RUT[S.rut]; if (!r || interna(r) || S.recupNo) return null;
+  const proj = weekly(true), hoy = {}, rem = {};
+  const add = (e, k) => { e.p.forEach(m => hoy[m] = (hoy[m] || 0) + k); e.s.forEach(m => hoy[m] = (hoy[m] || 0) + k * .5); };
+  DAY.forEach((d, si) => { const x = d.recup ? Math.max(nS(si), logsFor(si).length) : ((S.extra || {})[si] || 0); if (x > 0) add(exOf(si), x); });
+  Object.entries(PEND).forEach(([m, p]) => { let f = p - (hoy[m] || 0); if (META[m]) f = Math.min(f, META[m][0] - (proj[m] || 0)); if (f >= 1) rem[m] = f; });
+  if (!Object.keys(rem).length) return null;
+  const sets = [], cut = cutSet();
+  viewOrder().forEach(si => {
+    if (DAY[si].recup || cut.has(si)) return;
+    const e = exOf(si), ms = e.p.filter(m => rem[m] >= 1); if (!ms.length) return;
+    const n = Math.min(2, Math.round(Math.max(...ms.map(m => rem[m]))));
+    for (let i = 0; i < n; i++) [[e.p, 1], [e.s, .5]].forEach(([xs, k]) => xs.forEach(m => { if (rem[m]) rem[m] -= k; }));
+    sets.push({ si, n });
+  });
+  const queda = {}; Object.entries(rem).forEach(([m, f]) => { if (f >= 1) queda[m] = f; });
+  const ex = Object.keys(queda).length ? planComodin(queda, { maxEj: 2, maxSeries: 6, minSets: 1, maxSets: 3 }) : [];
+  return sets.length || ex.length ? { sets, ex } : null;
+}
+function recupHtml() {
+  const g = recupSug(); if (!g) return '';
+  const ser = n => `${n} serie${n > 1 ? 's' : ''}`;
+  const fila = (nombre, sub, a, v) => `<div class="recup-it"><span style="min-width:0"><b>${esc(nombre)}</b><span class="small muted">${sub}</span></span><button class="recup-add" data-a="${a}" data-v="${v}" aria-label="Agregar ${esc(nombre)}">+</button></div>`;
+  return `<section class="recup"><div class="recup-top"><span class="eyebrow">Pendiente de la semana</span><button class="recup-x" data-a="recupNo" aria-label="Ocultar">×</button></div>
+    ${g.sets.map(x => fila(exOf(x.si).n, `+${ser(x.n)}`, 'recupSet', `${x.si},${x.n}`)).join('')}
+    ${g.ex.map(d => { const e = EX[d.alts[0]]; return fila(e.n, `${ser(d.sets)} · ${e.p.map(m => MUS[m]).join(', ')}`, 'recupEj', `${d.alts[0]},${d.sets}`); }).join('')}
+  </section>`;
+}
+function comodinId() {
+  const k = `gym-comodin-${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
+  try { let id = localStorage.getItem(k); if (!id) { id = nuevoId(); localStorage.setItem(k, id); } return id; } catch { return nuevoId(); }
+}
+function armarComodin() {
+  const k = RUT.findIndex(r => r.auto);
+  if (k >= 0 && enCurso(k)) return; // el que estás haciendo no cambia hasta terminarlo
+  const ids = ['rut', 'edRut', 'lastDone'].map(x => [x, RUT[S[x]] && RUT[S[x]].id]);
+  const antes = k >= 0 ? RUT.splice(k, 1)[0] : null;
+  const hecho = weekly(false), semana = Object.values(BASE).some(v => v > 0) || S.logs.length, falta = {};
+  Object.keys(META).forEach(m => { const f = META[m][0] - (hecho[m] || 0); if (f >= 1) falta[m] = f; });
+  const slots = semana ? planComodin(falta) : [];
+  if (slots.length) RUT.push({ id: antes ? antes.id : comodinId(), name: 'Comodín', auto: true, last: antes ? antes.last : null, slots });
+  ids.forEach(([x, id]) => { const i = RUT.findIndex(r => r.id === id); S[x] = i >= 0 ? i : Math.min(S[x], RUT.length - 1); });
+  if (S.edSheet && antes && RUT[S.edRut] && RUT[S.edRut].id === antes.id) S.edSheet = false;
+  if (!S.logs.length && !S.startAt) useDay(S.rut);
+}
 function libGuardarSheet() {
   const g = S.libGuardar;
   return `<div class="sheet-bg" data-a="libGuardarNo"><div class="sheet" data-a="noop">
@@ -2673,7 +2799,7 @@ function exTodosSheet() {
 }
 function exAccSheet() {
   const id = S.exAcc, x = EX[id], curso = enCurso(S.rut) && RUT[S.rut];
-  const ruts = RUT.map((r, k) => [r, k]).filter(([r]) => !r.libre);
+  const ruts = RUT.map((r, k) => [r, k]).filter(([r]) => !interna(r));
   return `<div class="sheet-bg" data-a="exAccCerrar"><div class="sheet exa" data-a="noop">
     <div class="exa-top">${exFoto(id, 'exa-pic')}<span style="min-width:0"><span class="eyebrow">${x.eq}</span><h2>${esc(x.n)}</h2><span class="small muted">${x.p.map(m => MUS[m]).join(', ')}</span></span>
       <button class="exa-info" data-a="exInfo" data-v="${id}" aria-label="Cómo se hace">⋯</button></div>
@@ -2687,9 +2813,9 @@ function exAccSheet() {
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
-  const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item" data-rut="${k}" data-id="${x.id}">
+  const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}" data-rut="${k}" data-id="${x.id}">
       <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>${x.last ? `<span>${x.last}</span>` : ''}` : ''}</span></span></button>
-      <span class="rut-acts"><button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
+      <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
         <button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>
@@ -2707,6 +2833,7 @@ function viewHoy() {
     <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
+    ${recupHtml()}
     ${S.hoyVacio && S.insAfter == null ? slotVacioCard(true) : `<button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio a hoy</button>`}
     ${S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finish">Terminar sesión</button>` : ''}`;
 }
@@ -3022,7 +3149,7 @@ function viewRutina() {
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
     ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>`}
-    ${RUT.filter(r => !r.libre).length > 1 && !RUT[S.edRut].libre ? (S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
+    ${RUT.filter(r => !interna(r)).length > 1 && !interna(RUT[S.edRut]) ? (S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
       : `<button class="btn danger block" data-a="rutDel" ${rutCanDel(S.edRut) ? '' : 'disabled'}>Eliminar rutina</button>`) : ''}
 `;
@@ -3287,7 +3414,7 @@ document.addEventListener('pointercancel', lpDrop);
 // mantener apretada una rutina de la lista para cambiarla de lugar en la rotación (Italo 2026-11-30)
 // mantener apretado para mover: rutinas en la lista (tipo 'rut') y slots en el editor (tipo 'ed') (Italo 2026-11-30)
 const rp = { timer: null, active: false, el: null, k: null, y0: 0, x0: 0, target: null, tipo: null, caja: null, s0: 0 };
-const RP_SEL = { rut: '.rut-item[data-rut]', ed: '.ed-sheet .card.ed[data-ed]' };
+const RP_SEL = { rut: '.rut-item[data-rut]:not(.auto)', ed: '.ed-sheet .card.ed[data-ed]' };
 const rpKey = x => +(rp.tipo === 'rut' ? x.dataset.rut : x.dataset.ed);
 function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
 document.addEventListener('pointerdown', ev => {

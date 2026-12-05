@@ -26,7 +26,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
 
-- [ ] **Día 4 de rescate** (2026-11-26): se fue con la pestaña Semana; ver si Italo lo quiere en Inicio.
+- [x] **Día 4 de rescate** (2026-11-26): Italo lo pidió el 2026-12-05 como rutina automática **Comodín** en Entrenamiento (PR del hilo "Recuperar series pendientes automáticamente").
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
 - [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
 - [x] **Puntaje de cumplimiento** (2026-11-26): Italo decidió el 2026-12-03 que sea solo el porcentaje de series semanales (sin días ni esfuerzo).
@@ -35,6 +35,23 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
 - [ ] **Lanzamiento** (2026-12-05): Italo tiene que decidir precio y qué va gratis o pagado, persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
+
+---
+
+## 2026-12-05 · Claude (hilo "Recuperar series pendientes automáticamente") · Pendiente de la semana en otras rutinas
+
+- Italo amplió el Comodín: en cualquier rutina, ofrecer completar lo que quedó pendiente. `pendientesSemana` (en `recargarRegistro`, guarda `PEND`) cuenta por músculo las series que faltaron en los slots de tus rutinas esta semana, menos las de más que ya recuperaste. `recupSug`/`recupHtml` muestran en la sesión "Pendiente de la semana": +series a un ejercicio de hoy que trabaje ese músculo o, si no hay, un ejercicio nuevo (`planComodin` con topes chicos). Tope: el mínimo semanal. Acciones `recupSet`, `recupEj`, `recupNo`. Los slots `recup: true` no se guardan en la rutina (`filaRut` los filtra), viajan en el respaldo de la sesión (`recupSlots`) y se sacan al terminar.
+- `planComodin` ahora recibe lo que falta y los topes.
+- Pendiente: que Italo lo pruebe en la versión de prueba del PR 75.
+- Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Recuperar series pendientes automáticamente") · Comodín con las series que faltan
+
+- Italo pidió generar sola la "serie de merma" del día comodín con lo que quedó pendiente, sin tener que repetir el mismo ejercicio. Nueva rutina interna `auto: true` llamada **Comodín** (como "Sin rutina", no se guarda en Supabase; viaja con la sesión en curso como `autoRut`). `planComodin` toma lo que falta por músculo para el mínimo semanal (`META`, lo mismo que Cumplimiento) y elige ejercicios de forma golosa por cobertura (principal 1, secundario 0,5, pesada por lo atrasado de cada músculo), con preferencia por ejercicios ya hechos y de tus rutinas, castigo a repetir músculo principal y tope de 6 ejercicios × 2-3 series (~18). `armarComodin` lo rearma en cada `recargarRegistro` (al terminar una sesión y al abrir la app), salvo que esté en curso; id fijo por usuario en `localStorage` para que su historial quede unido.
+- Lista de Entrenamiento: el Comodín no tiene lápiz ni se arrastra; `interna()` reúne Sin rutina y Comodín para borrar, agregar a rutina e insertar rutinas nuevas antes de ellas.
+- Probado con los datos de ejemplo (artifact): aparece, se entrena, queda en el historial como "Comodín" y al terminar se rearma sin lo ya hecho.
+- Pendiente: que Italo lo pruebe en `pr/N/` y diga si el tope (6 ejercicios, ~18 series) y que aparezca desde la primera sesión de la semana le acomodan. Al fusionar, sacar la línea de "En curso".
+- Commit: el de este PR.
 
 ---
 
