@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-05 | Hilo Claude "Agregar récords personales" | `claude/project-thread-w83aqh` | `app/index.html`: récords por ejercicio (cálculo, placa al marcar, sección en Progreso) |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -35,6 +36,17 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
 - [ ] **Lanzamiento** (2026-12-05): Italo tiene que decidir precio y qué va gratis o pagado, persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
+
+---
+
+## 2026-12-05 · Claude (hilo "Agregar récords personales") · Récords por ejercicio
+
+- Pedido del plan de lanzamiento (la competencia muestra que la gente pide ver sus récords). Por ejercicio, en toda la historia: **mayor peso**, **mejor fuerza estimada** (la misma cuenta de Fuerza estimada) y **más reps con un peso** ya usado. La primera sesión de un ejercicio no cuenta como récord.
+- Al marcar una serie que rompe un récord sale una placa dorada ("Récord de peso · 82,5 kg", "Récord de fuerza" o "Récord · 9 reps con 60 kg") que sube sobre la fila, después del % del PR 71, con vibración corta. La fila queda con una ★ en "Última vez".
+- En Progreso, sección nueva **Récords** (plegada como las otras): cuántos en 4 semanas, el último y barras por semana. Abierta: cada ejercicio con su mejor marca; al tocarlo, mayor peso, mejor fuerza y más reps con cada peso. Explicación detrás de la "i".
+- Código en `app/index.html`: `calcRecords`, `recDeLog`, `fiestaRecord`, `recordsDetalle`, `recInfoSheet`.
+- Pendiente: que Italo lo pruebe y dé el ok antes de fusionar. El artefacto Woodgym no se tocó (lo publica otro hilo).
+- Commit: el de este PR.
 
 ---
 

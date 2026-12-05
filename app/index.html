@@ -623,7 +623,15 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .cump-mini-v svg { width: 9px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cump-sheet > * { flex-shrink: 0; }
 /* Pestaña Progreso (Italo 2026-12-04) */
-#pg-cump, #pg-const, #pg-fza { scroll-margin-top: 80px; }
+#pg-cump, #pg-const, #pg-fza, #pg-rec { scroll-margin-top: 80px; }
+.rec-ex-t { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; align-items: baseline; text-align: left; border: 0; background: transparent; color: inherit; padding: 9px 2px; font: inherit; }
+.rec-ex-t .m { font-weight: 600; }
+.rec-ex-t .v { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rec-ex-t .rec-sub { grid-column: 1 / -1; }
+.rec-det { padding: 0 2px 10px; }
+.rec-det p { margin: 4px 0; }
+.rec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rec-chips span { padding: 3px 9px; border-radius: 99px; background: var(--surface-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .pg-resumen { display: grid; grid-template-columns: minmax(0, 1fr) clamp(72px, 27vw, 112px) 12px; gap: 10px; align-items: center; width: 100%; padding: 4px 2px; border: 0; border-radius: 0; background: none; color: inherit; text-align: left; }
 .pg-resumen:active { background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
 .pg-resumen-texto { display: flex; flex-direction: column; gap: 3px; }
@@ -877,6 +885,17 @@ html:has(.sheet-bg) { overflow: hidden; }
   @keyframes kcSube { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 12% { opacity: 1; transform: translate(-50%, -60%) scale(1.3); } 25% { transform: translate(-50%, -60%) scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -260%) scale(1); } }
   @keyframes kcCae { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); } 18% { transform: translate(-56%, -50%) scale(1); } 24% { transform: translate(-44%, -50%); } 30% { transform: translate(-53%, -50%); } 36% { transform: translate(-50%, -50%); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 160%) rotate(6deg); } }
   @keyframes kcChispa { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.8); } }
+}
+/* Récord personal (2026-12-05): placa dorada al marcar y estrella en la fila. */
+.record-pop { position: fixed; z-index: 81; transform: translate(-50%, -100%); pointer-events: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: 99px; font-family: var(--display); font-size: 15px; font-weight: 800; white-space: nowrap; color: var(--accent); background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--surface); box-shadow: 0 0 0 1.5px var(--accent), 0 8px 22px rgba(0,0,0,.4); opacity: 0; animation: recFade 2.8s ease-out forwards; }
+.record-pop svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes recFade { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.rec-m { display: inline-block; margin-left: 3px; color: var(--accent); font-size: 12px; line-height: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .record-pop { animation: recSube 2.8s cubic-bezier(.2,.8,.3,1) backwards; }
+  .record-pop::before, .record-pop::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: -60px -16px 0 var(--accent), 58px -20px 0 var(--accent), -44px 18px 0 var(--accent), 64px 12px 0 var(--accent), 0 -28px 0 var(--accent), 0 26px 0 var(--accent), -76px 2px 0 var(--accent), 80px -2px 0 var(--accent); opacity: 0; animation: kcChispa .8s ease-out forwards; animation-delay: inherit; }
+  .record-pop::after { transform: rotate(20deg); }
+  @keyframes recSube { 0% { opacity: 0; transform: translate(-50%, -60%) scale(.4); } 10% { opacity: 1; transform: translate(-50%, -130%) scale(1.25); } 20% { transform: translate(-50%, -130%) scale(1); } 75% { opacity: 1; transform: translate(-50%, -150%); } 100% { opacity: 0; transform: translate(-50%, -260%); } }
 }
 @media (prefers-reduced-motion: no-preference) {
   .flash { animation: pop .35s ease-out; }
@@ -1180,6 +1199,22 @@ function kaching(k) {
   paso(t0);
   setTimeout(() => el.remove(), 1800);
 }
+// Récord personal al marcar la serie: una placa dorada que sube sobre la fila, después del % (2026-12-05).
+function recTexto(k) {
+  const u = unidadDe(k.si), peso = k.w > 0 ? `${fmt(enUnidad(k.w, u))} ${u}` : 'sin peso';
+  return k.t.includes('peso') ? `Récord de peso · ${peso}` : k.t.includes('fuerza') ? 'Récord de fuerza' : `Récord · ${k.r} reps con ${peso}`;
+}
+function fiestaRecord(k) {
+  const fila = document.querySelector(`[data-slot="${k.si}"] [data-row="${k.i}"]`); if (!fila) return;
+  const rc = fila.getBoundingClientRect(), el = document.createElement('div');
+  el.className = 'record-pop'; el.setAttribute('role', 'status');
+  el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0zM7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3M12 12v4M8.5 20h7M9.5 16h5v4h-5z"/></svg>${esc(recTexto(k))}`;
+  el.style.left = `${rc.left + rc.width / 2}px`; el.style.top = `${rc.top}px`;
+  if (k.tras) el.style.animationDelay = '.45s';
+  document.body.appendChild(el);
+  try { navigator.vibrate && navigator.vibrate([30, 50, 70]); } catch {}
+  setTimeout(() => el.remove(), 3200);
+}
 const share = (a, b) => muscles(a).filter(m => muscles(b).includes(m));
 const restSecs = si => (S.restPref && S.restPref[si]) || (DAY[si].type === 'comp' ? 150 : 75);
 // descanso: barra discreta con el tiempo, ajustable de a 15 s (se recuerda por slot)
@@ -1411,6 +1446,7 @@ async function recargarRegistro() {
   const ses = await DB.sesiones.listar({ desde: desde.toISOString() });
   const ser = await DB.series.entre(desde.toISOString(), new Date(Date.now() + 864e5).toISOString());
   calcFuerza(ser, desde);
+  calcRecords(await DB.series.entre('', '9999'), sid); // récords: toda la historia
   const porSes = {};
   ser.forEach(x => { if (!x.drop_de) (porSes[x.sesion_id] = porSes[x.sesion_id] || []).push(x); });
   BASE = {};
@@ -1925,10 +1961,12 @@ function act(a, v) {
     case 'cumpInfo': S.cumpInfo = !S.cumpInfo; break;
     case 'cumpVer': S.cumpVer = !S.cumpVer; break;
     // ir a una parte de Progreso (desde los resúmenes de Inicio o el índice de arriba)
-    case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; S.pgFold = S.pgFold || {}; S.pgFold[{ 'pg-cump': 'cump', 'pg-const': 'const', 'pg-fza': 'fza' }[v]] = false; break;
+    case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; S.pgFold = S.pgFold || {}; S.pgFold[{ 'pg-cump': 'cump', 'pg-const': 'const', 'pg-fza': 'fza', 'pg-rec': 'rec' }[v]] = false; break;
     case 'pgFold': S.pgFold = { ...(S.pgFold || {}), [v]: !pgPlegada(v) }; break;
     case 'fzaVer': S.fzaVer = !S.fzaVer; if (!S.fzaVer) { S.fzaEx = null; S.fzaPt = null; } break;
     case 'fzaInfo': S.fzaInfo = !S.fzaInfo; break;
+    case 'recInfo': S.recInfo = !S.recInfo; break;
+    case 'recEx': S.recEx = S.recEx === v ? null : v; break;
     case 'fzaEx': S.fzaEx = S.fzaEx === v ? null : v; S.fzaPt = null; break;
     case 'fzaPt': S.fzaPt = +v; break;
     case 'cumpGrupo': S.cumpGrupo = { ...(S.cumpGrupo || {}), [v]: !(S.cumpGrupo && S.cumpGrupo[v]) }; break;
@@ -2078,7 +2116,7 @@ function act(a, v) {
     case 'log': {
       if (S.draft.rir == null) { S.msg = { cls:'info', t:'Falta el RIR.', s:'Anota en la casilla RIR cuántas repeticiones más podías hacer.' }; break; }
       if (!S.order.includes(si)) S.order.push(si);
-      const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir }; S.logs.push(nl); registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
+      const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir }; S.logs.push(nl); registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
       S.msg = feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
       const pn = progressionNote(si); if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
       S.restLen = restSecs(si); S.restEnd = Date.now() + S.restLen * 1000; S.restIn = true; S.restSlot = si;
@@ -2344,6 +2382,55 @@ function calcFuerza(ser, desde) {
   });
   FZA = { sem, ex: out };
 }
+// ---------- Récords personales (2026-12-05) ----------
+// Por ejercicio, en toda la historia: mayor peso, mejor fuerza estimada y más reps con cada peso.
+// Un récord cuenta solo si el ejercicio ya tenía series de una sesión anterior (la primera vez no es récord).
+// REC_BASE: lo de antes de la sesión en curso (para celebrar al marcar). REC: todo, con la lista de récords (Progreso).
+let REC_BASE = {}, REC = { st: {}, ev: [] };
+const recClave = kg => String(Math.round((kg || 0) * 4) / 4);
+const recNuevo = () => ({ kg: 0, kgR: 0, kgF: null, fz: 0, fzS: null, reps: {} });
+const recCopia = s => ({ ...s, reps: { ...s.reps } });
+function recTipos(s, kg, r, rir) {
+  const t = [];
+  if (!r) return t;
+  if (kg > 0 && s.kg > 0 && kg > s.kg + 1e-6) t.push('peso');
+  if (kg > 0 && s.fz > 0 && e1rm(kg, r, rir) > s.fz + 0.05) t.push('fuerza');
+  const k = s.reps[recClave(kg)]; if (k && r > k.r) t.push('reps');
+  return t;
+}
+function recAplicar(s, kg, r, rir, f) {
+  if (!r) return;
+  if (kg > s.kg + 1e-6) { s.kg = kg; s.kgR = r; s.kgF = f; } else if (Math.abs(kg - s.kg) < 1e-6 && r > s.kgR) { s.kgR = r; s.kgF = f; }
+  if (kg > 0) { const v = e1rm(kg, r, rir); if (v > s.fz) { s.fz = v; s.fzS = { kg, r, rir, f }; } }
+  const c = recClave(kg); if (!s.reps[c] || r > s.reps[c].r) s.reps[c] = { kg, r, f };
+}
+function calcRecords(ser, sid) {
+  const filas = ser.filter(x => !x.drop_de && EX[x.ejercicio_id] && x.reps)
+    .sort((a, b) => a.hecha_en < b.hecha_en ? -1 : a.hecha_en > b.hecha_en ? 1 : (a.numero || 0) - (b.numero || 0));
+  const st = {}, base = {}, ses1 = {}, ev = {};
+  filas.forEach(x => {
+    const id = x.ejercicio_id, kg = kgDe(x.peso, x.unidad) || 0, f = new Date(x.hecha_en);
+    const s = st[id] = st[id] || recNuevo(); ses1[id] = ses1[id] || x.sesion_id;
+    if (ses1[id] !== x.sesion_id) {
+      const t = recTipos(s, kg, x.reps, x.rir);
+      if (t.length) { // un récord por ejercicio y sesión, con todos sus tipos
+        const k = x.sesion_id + '|' + id, e = ev[k] = ev[k] || { id, f, t: [] };
+        t.forEach(y => { if (!e.t.includes(y)) e.t.push(y); }); e.f = f;
+      }
+    }
+    recAplicar(s, kg, x.reps, x.rir, f);
+    if (x.sesion_id !== sid) recAplicar(base[id] = base[id] || recNuevo(), kg, x.reps, x.rir, f);
+  });
+  REC_BASE = base;
+  REC = { st, ev: Object.values(ev).sort((a, b) => b.f - a.f) };
+}
+// Récords que rompe una serie de la sesión en curso, contra lo de antes y las series previas de hoy.
+function recDeLog(l) {
+  if (!l || !l.r || !REC_BASE[l.ex]) return [];
+  const s = recCopia(REC_BASE[l.ex]);
+  for (const x of S.logs) { if (x === l) break; if (x.ex === l.ex) recAplicar(s, x.w || 0, x.r, x.rir); }
+  return recTipos(s, l.w || 0, l.r, l.rir);
+}
 // avance de un grupo de músculos: promedio de los ejercicios (sin repetir) donde alguno es principal
 function avanceDe(ms) {
   const ids = Object.keys(FZA.ex).filter(id => FZA.ex[id].pct != null && EX[id].p.some(m => ms.includes(m)));
@@ -2474,6 +2561,46 @@ function fzaInfoSheet() {
       <p class="small"><b>Por ejercicio:</b> toca uno para ver su gráfico semana a semana, y toca un punto para ver la mejor serie de esa semana.</p>
       <p class="small muted">Es distinto del cumplimiento: ese mide cuántas series haces; esto mide si estás levantando más.</p>
       <button class="btn primary block" data-a="fzaInfo">Entendido</button></div></div>`;
+}
+// Récords en Progreso (2026-12-05): cuántos rompiste en 4 semanas y, por ejercicio, tus mejores marcas.
+function recordsDetalle() {
+  const kg = v => `${fmt(Math.round(v * 4) / 4)} kg`, fch = f => f ? `${f.getDate()}/${f.getMonth() + 1}` : '';
+  const hace = d => { const f = new Date(); f.setDate(f.getDate() - d); return f; };
+  const n4 = REC.ev.filter(e => e.f >= hace(28)).length, ult = REC.ev[0];
+  const porSem = FZA.sem.map(f0 => { const f1 = new Date(f0); f1.setDate(f1.getDate() + 7); return REC.ev.filter(e => e.f >= f0 && e.f < f1).length; });
+  const tit = pgTitulo('rec', 'Récords', { valor: String(n4), unidad: ' en 4 sem.', sub: ult ? `Último: ${esc(EX[ult.id].n)} · ${fch(ult.f)}` : 'Todavía sin récords', graf: miniBarras(porSem) }, '<span class="small muted">Toda tu historia</span><button class="info-i" data-a="recInfo" aria-label="Qué cuenta como récord">i</button>');
+  if (pgPlegada('rec')) return tit;
+  // ejercicios con su último récord primero; después el resto por nombre
+  const ultRec = {}; REC.ev.forEach(e => { if (!ultRec[e.id]) ultRec[e.id] = e; });
+  const ids = Object.keys(REC.st).sort((a, b) => ((ultRec[b] && ultRec[b].f) || 0) - ((ultRec[a] && ultRec[a].f) || 0) || EX[a].n.localeCompare(EX[b].n));
+  if (!ids.length) return `${tit}<p class="small muted">Registra series para ver tus mejores marcas.</p>`;
+  const fila = id => {
+    const x = REC.st[id], e = ultRec[id], ab = S.recEx === id, nuevo = e && e.f >= hace(7);
+    const top = x.kg > 0 ? `${kg(x.kg)} × ${x.kgR}` : `${(x.reps['0'] || { r: 0 }).r} reps`;
+    const reps = Object.values(x.reps).sort((a, b) => b.kg - a.kg).slice(0, 8);
+    return `<div class="fza-ex rec-ex ${ab ? 'abierto' : ''}">
+      <button class="rec-ex-t" data-a="recEx" data-v="${id}" aria-expanded="${ab}">
+        <span class="m">${nuevo ? '<span class="rec-m" aria-label="Récord esta semana">★</span> ' : ''}${esc(EX[id].n)}</span>
+        <span class="v">${top}</span>
+        <span class="small muted rec-sub">${x.fz ? `Fuerza est. ${kg(x.fz)}` : 'Sin peso'}${e ? ` · último récord ${fch(e.f)}` : ''}</span>
+      </button>
+      ${ab ? `<div class="rec-det">
+        ${x.kg > 0 ? `<p class="small"><b>Mayor peso:</b> ${kg(x.kg)} × ${x.kgR} · ${fch(x.kgF)}</p>` : ''}
+        ${x.fzS ? `<p class="small"><b>Mejor fuerza estimada:</b> ${kg(x.fz)} (${kg(x.fzS.kg)} × ${x.fzS.r}${x.fzS.rir != null ? ` a RIR ${x.fzS.rir}` : ''}) · ${fch(x.fzS.f)}</p>` : ''}
+        <p class="small"><b>Más reps con cada peso</b></p>
+        <div class="rec-chips">${reps.map(c => `<span>${c.kg > 0 ? kg(c.kg) : 'Sin peso'} <b>× ${c.r}</b></span>`).join('')}</div>
+      </div>` : ''}
+    </div>`;
+  };
+  return `${tit}<div class="fza-lista rec-lista">${ids.map(fila).join('')}</div>`;
+}
+function recInfoSheet() {
+  return `<div class="sheet-bg" data-a="recInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Récords</span><h2>Qué cuenta como récord</h2>
+      <p class="small"><b>Mayor peso:</b> levantaste más kilos que nunca en ese ejercicio.</p>
+      <p class="small"><b>Mejor fuerza estimada:</b> tu serie vale más que cualquiera anterior, sumando peso, reps y RIR (la misma cuenta de Fuerza estimada).</p>
+      <p class="small"><b>Más reps con un peso:</b> hiciste más repeticiones que nunca con un peso que ya habías usado.</p>
+      <p class="small muted">La primera vez que haces un ejercicio no cuenta: es tu punto de partida.</p>
+      <button class="btn primary block" data-a="recInfo">Entendido</button></div></div>`;
 }
 // Datos de cumplimiento de las últimas 12 semanas (los usan Inicio y Progreso)
 function cumpDatos() {
@@ -2748,10 +2875,12 @@ function viewProgreso() {
   return `
     ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/progreso-transparente.webp')}
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
+    <section class="inicio-seccion" id="pg-rec">${recordsDetalle()}</section>
     <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
     <section class="inicio-seccion" id="pg-const">${constanciaHtml(d)}</section>
     ${S.cumpInfo ? cumpInfoSheet(d) : ''}
-    ${S.fzaInfo ? fzaInfoSheet() : ''}`;
+    ${S.fzaInfo ? fzaInfoSheet() : ''}
+    ${S.recInfo ? recInfoSheet() : ''}`;
 }
 // muñeco de la rutina: cada músculo se pinta según cuántas series le da la rutina, el más trabajado entero (Italo 2026-12-01)
 function rutFoco(x) {
@@ -2945,7 +3074,7 @@ function slotCard(si) {
             const w = l ? l.w : cur ? DR.w : pre.w ?? target(si, i).w, r = l ? l.r : cur ? DR.r : pre.r ?? target(si, i).r;
             const tg = target(si, i), ph = [toU(tg.w), tg.r];
             return `<label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso serie ${i+1}" data-set="${i}" data-f="w" value="${toU(w) ?? ''}" placeholder="${ph[0]}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones serie ${i+1}" data-set="${i}" data-f="r" value="${r ?? ''}" placeholder="${ph[1]}"><span class="u">reps</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones en reserva serie ${i+1}" data-set="${i}" data-f="rir" value="${(l ? l.rir : cur ? DR.rir : pre.rir ?? defRir(si, i)) ?? ''}" placeholder="${d.type === 'iso' && i === nS(si) - 1 ? '0' : '1-2'}"><span class="u">RIR</span></label>`;
-          })()}</span><span class="antes">${prev}${cur ? `<span class="pct-box">${pctHtml(pctSerie(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" value="${toU(dp.w)}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" value="${dp.r ?? ''}" placeholder="–"><span class="u">reps</span></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>`).join('') + (i === ls.length - 1 && act0 ? `<div class="sl-dropadd"><button data-a="dropAdd">↓ Bajar peso y seguir (drop set)</button></div>` : '') : ''}`;
+          })()}</span><span class="antes">${prev}${l && recDeLog(l).length ? `<span class="rec-m" title="${esc(recTexto({ si, t: recDeLog(l), w: l.w, r: l.r }))}" aria-label="Récord personal">★</span>` : ''}${cur ? `<span class="pct-box">${pctHtml(pctSerie(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" value="${toU(dp.w)}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" value="${dp.r ?? ''}" placeholder="–"><span class="u">reps</span></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>`).join('') + (i === ls.length - 1 && act0 ? `<div class="sl-dropadd"><button data-a="dropAdd">↓ Bajar peso y seguir (drop set)</button></div>` : '') : ''}`;
         }).join('')}
         <div class="sl-add"><button data-a="addSet">+ Agregar serie</button>${act0 && !isDone(si) ? `<button class="drop-now" data-a="dropNow">↓ Drop set en la serie ${ls.length + 1}</button>` : ''}</div>
       </div>
@@ -3260,6 +3389,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0) - 4); }
   if (S.scrollVacio) { S.scrollVacio = false; const c = r.querySelector('#slotVacio'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   if (S.kaching) { const k = S.kaching; S.kaching = null; kaching(k); }
+  if (S.recFiesta) { const k = S.recFiesta; S.recFiesta = null; fiestaRecord(k); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   armarAtras();
   fbRender();
