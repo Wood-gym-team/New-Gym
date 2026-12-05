@@ -42,6 +42,17 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió tomar el formato de Entrenamiento para Progreso y Cuenta y hacerlo más grande. Las tres pestañas usan una fila compartida, con ícono y título ampliados. Se retiró la fecha de Progreso y Cuenta y se conservaron sus bajadas.
 - Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
 
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Cronómetro parte al entrar
+
+- Italo (comentario en el artefacto): que el tiempo empiece cuando se entra al entrenamiento. `rutGo`, `empGo` y `empLibre` fijan `S.startAt` si no había uno; antes partía con la primera serie o al tocar el cronómetro.
+- Codex encontró que editar la rutina antes de la primera serie reiniciaba el cronómetro: `resetSession()` sin forzar ahora conserva el reloj si la sesión ya partió.
+- Italo (comentario en el artefacto): botón para finalizar con el símbolo de stop. La rutina en curso de la lista lleva un ■ rojo (`.rut-stop`, acción `finish`) junto al ▶.
+- Italo (comentario): si hay un entrenamiento en curso y se empieza otro, que pregunte. Al inicio de `act`, `rutGo`/`empGo`/`empLibre` hacia otro entrenamiento guardan `S.cambio` y muestran la ventana; `cambioSi` repite la acción con `S.cambioOk`.
+- Italo (comentario): que el stop también pregunte. `.rut-stop` usa `finPedir` → ventana "¿Terminar …?" → `finSi` llama a `finish`.
+- Italo (comentario): stop también junto al cronómetro. `clockTxt()` agrega `.sw-stop` (acción `finPedir`) cuando la sesión partió. Después: stop relleno en rojo y, en pausa, el play verde que late como el ▶ de la rutina en curso (`.sw.pausa`).
+- Italo (comentario): el ✓ de serie completa se sentía "muy animado". Ahora es un check fino en SVG sobre fondo verde suave, en vez de la caja verde llena con el carácter ✓.
+- Probado con Playwright (desde Empezar entrenamiento y desde el ▶ de una rutina, editar antes de la primera serie, el stop y la pregunta al cambiar), sin errores. `verificar.sh` → TODO OK.
+
 ## 2026-12-05 · Claude (hilo "Actualizar artefacto con la app actual") · Muñeco de la sesión según fuerza estimada
 
 - Italo: el rojo del muñeco de la sesión tiene que ir según la fuerza estimada; 100 series sin peso no deberían pintar casi nada.
