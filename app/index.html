@@ -508,8 +508,6 @@ details.det { margin-top: -4px; }
 .dis-muneco { border-block: 1px solid var(--line); padding: 8px 0; }
 .dis-muneco .bodyfig { height: 90px; }
 .dis-fin { justify-content: flex-end; }
-.dis-card .hs-row { width: 100%; border: 0; padding: 2px 0; }
-.dis-card .hs-row > span:first-child { display: flex; flex-direction: column; gap: 2px; }
 .mus-scale i { display: inline-block; width: 80px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--fig-base), var(--fig-naranja), var(--fig-coral)); }
 .sheet-bg { position: fixed; inset: 0; background: rgba(5, 8, 12, .5); display: flex; align-items: flex-end; justify-content: center; z-index: 30; }
 .sheet { background: var(--bg); width: 100%; max-width: 480px; border-top: 1px solid var(--line); padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 12px; }
@@ -809,6 +807,18 @@ html:has(.sheet-bg) { overflow: hidden; }
 .hs-list { display: flex; flex-direction: column; }
 .hs-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 2px; border: 0; border-bottom: 1px solid var(--surface-2); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
 .hs-row:last-child { border-bottom: 0; }
+/* Cuenta: un perfil arriba, accesos en filas y acciones de cuenta al pie. */
+.cuenta { display: flex; flex-direction: column; }
+.cuenta .card { padding: 8px 0; gap: 6px; }
+.cuenta .cuenta-perfil { border-top: 0; padding: 0 0 16px; overflow-wrap: anywhere; }
+.cuenta-perfil .btn { align-self: flex-start; margin-top: 4px; }
+.cuenta .cuenta-fila { width: 100%; min-height: 44px; align-items: center; }
+.cuenta-fila > span:first-child { display: flex; flex-direction: column; gap: 2px; }
+.cuenta-fila .fold-chev { margin-left: 0; }
+.cuenta-titulo, .cuenta .cuenta-comentarios h2 { font: 700 20px/1.1 var(--display); }
+.cuenta-fila .small { font: 400 13px/1.35 var(--body); }
+.cuenta .cuenta-comentarios .slot-head { min-height: 30px; }
+.cuenta-pie { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
 .hs-ex { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--surface-2); }
 .hs-set { display: grid; grid-template-columns: 22px 1fr 1fr 1fr 32px; gap: 6px; align-items: center; }
 .hs-set.drop { opacity: .85; }
@@ -1436,11 +1446,11 @@ function viewLogin() {
   </main>`;
 }
 // Sesiones anteriores: van en Cuenta desde el 2026-12-03 (Italo las sacó de Inicio)
-function sesionesInicio(clase = 'inicio-seccion') {
+function sesionesCuenta() {
   const lista = [...HIST].reverse().filter(h => h.id !== S.sesionId).slice(0, S.histTodas ? 200 : 3);
   const total = HIST.filter(h => h.id !== S.sesionId).length;
-  return `<section class="${clase}">
-    <div class="slot-head"><button class="fold-btn" data-a="hsFold" aria-expanded="${!S.hsFold}"><span class="fold-chev ${S.hsFold ? '' : 'open'}" aria-hidden="true">›</span><h2>Sesiones anteriores</h2></button><span class="small muted">${total ? `${total} en 12 semanas` : ''}</span></div>
+  return `<section class="card">
+    <h2><button class="hs-row cuenta-fila" data-a="hsFold" aria-expanded="${!S.hsFold}"><span><span class="cuenta-titulo">Sesiones anteriores</span>${total ? `<span class="small muted">${total} en 12 semanas</span>` : ''}</span><span class="fold-chev ${S.hsFold ? '' : 'open'}" aria-hidden="true">›</span></button></h2>
     ${S.hsFold ? '' : lista.length ? `<div class="hs-list">${lista.map(h => `<button class="hs-row" data-a="hsAbrir" data-v="${h.id}"><span><b>${fechaTxt(h.f)}</b> · ${esc(h.nombre)}</span><span class="small muted">${h.n} serie${h.n === 1 ? '' : 's'} ›</span></button>`).join('')}</div>
     ${total > lista.length ? `<button class="btn ghost block" data-a="hsTodas">Ver todas</button>` : ''}`
     : '<p class="small muted">Todavía no hay sesiones. Las que termines aparecen aquí y las puedes revisar, corregir o borrar.</p>'}
@@ -1552,7 +1562,7 @@ function prItems() {
 }
 function prCard() {
   const P = S.prs || { cargando: true };
-  return `<div class="slot-head" style="margin-top:14px"><h2>Versiones de prueba</h2></div>
+  return `<h3>Versiones de prueba</h3>
     <p class="small muted">Abre la app como queda con un PR abierto, con tu misma cuenta y datos, para probarla antes de aprobarlo. Arriba sale un aviso para volver a la oficial.</p>
     ${EN_PRUEBA ? `<button class="btn primary block" data-a="prOficial">Volver a la versión oficial</button>` : ''}
     ${P.cargando ? '<p class="small muted">Buscando…</p>'
@@ -1564,9 +1574,9 @@ function prCard() {
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
 function adminCard() {
   if (!S.esAdmin) return '';
-  return `<section class="card admin-card">
-    <div class="slot-head"><h2>Ajustes de administrador</h2></div>
-    ${prCard()}
+  return `<section class="card">
+    <h2><button class="hs-row cuenta-fila" data-a="cuentaAdmin" aria-expanded="${Boolean(S.cuentaAdmin)}"><span class="cuenta-titulo">Ajustes de administrador</span><span class="fold-chev ${S.cuentaAdmin ? 'open' : ''}" aria-hidden="true">›</span></button></h2>
+    ${S.cuentaAdmin ? prCard() : ''}
   </section>`;
 }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
@@ -1592,8 +1602,8 @@ function disControl(k, fig = '') {
 // En Cuenta, un botón abre la ventana "Opciones de diseño"; dentro, otro botón abre el color del muñeco,
 // que se prueba en vivo y solo se guarda con "Confirmar" (Italo 2026-12-04: que no cambie por un toque sin querer).
 function disenoCard() {
-  return `<section class="card dis-card">
-    <button class="hs-row" data-a="disAbrir" data-v="menu"><span><b>Opciones de diseño</b><span class="small muted">Color del fondo y del muñeco</span></span><span class="muted">›</span></button>
+  return `<section class="card">
+    <h2><button class="hs-row cuenta-fila" data-a="disAbrir" data-v="menu"><span><span class="cuenta-titulo">Opciones de diseño</span><span class="small muted">Color del fondo y del muñeco</span></span><span class="fold-chev" aria-hidden="true">›</span></button></h2>
   </section>`;
 }
 function disSheet() {
@@ -1641,23 +1651,28 @@ function cuentaAviso() { const e = DB ? DB.estado() : {}; return !!((e.usuario &
 function viewCuenta() {
   const e = DB ? DB.estado() : {}, u = e.usuario;
   const est = !e.nube ? 'Sin nube: todo queda solo en este celular.'
-    : !u ? 'Sin cuenta: lo que anotes queda en este celular. Al entrar, se pasa a tu cuenta.'
+    : !u ? 'Lo que anotes queda en este celular. Al entrar, se pasa a tu cuenta.'
     : e.debeEntrar ? 'Tu sesión venció. Vuelve a entrar para subir lo pendiente; no se pierde nada.'
     : e.sincronizando ? 'Sincronizando…'
     : e.pendientes && e.error && e.error !== 'Sin conexión' ? `No se ${e.pendientes > 1 ? 'pudieron' : 'pudo'} subir ${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''}. Quedan guardados en el celular.`
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
-  return `<section class="card">
-    <div class="slot-head"><h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2></div>
-    ${u && u.nombre ? `<p class="small muted">${esc(u.email || '')}</p>` : ''}
-    <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
-    <div class="btn-row">${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button><button class="btn ghost" data-a="lgSalir">Salir</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
-  </section>
-  ${sesionesInicio('card')}
-  ${comentariosCard()}
-  ${disenoCard()}
-  ${adminCard()}
-  <p class="small muted" style="text-align:center">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>`;
+  return `<div class="cuenta">
+    <section class="card cuenta-perfil">
+      <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
+      ${u && u.nombre ? `<p class="small muted">${esc(u.email || '')}</p>` : ''}
+      <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
+      ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
+    </section>
+    ${sesionesCuenta()}
+    ${disenoCard()}
+    ${comentariosCard()}
+    ${adminCard()}
+    <footer class="cuenta-pie">
+      ${u ? '<button class="btn ghost" data-a="lgSalir">Cerrar sesión</button>' : ''}
+      <p class="small muted">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>
+    </footer>
+  </div>`;
 }
 const CUENTA_ACC = {
   async hsAbrir(id) {
@@ -1738,6 +1753,7 @@ const CUENTA_ACC = {
     await cola; await DB.cuenta.salir(); location.reload();
   },
   syncAhora() { DB.sincronizar(); render(); },
+  cuentaAdmin() { S.cuentaAdmin = !S.cuentaAdmin; render(); },
   prActualizar() { prCargar(); render(); },
   prAbrir(n) {
     const p = (S.prs && S.prs.lista || []).find(x => x.numero === +n);
@@ -3311,12 +3327,10 @@ addEventListener('resize', () => { if (FB.on) fbRender(); });
 // Cuenta: activar la burbuja, ver los propios (con su respuesta) y, para un administrador, ver todos
 function comentariosCard() {
   const pend = DB && DB.comentarios ? DB.comentarios.pendientes() : 0;
-  return `<section class="card">
+  return `<section class="card cuenta-comentarios">
     <div class="slot-head"><h2>Comentarios</h2>${pend ? `<span class="small muted">${pend} esperando envío</span>` : ''}</div>
-    <div class="btn-row">
-      <button class="btn ${FB.on ? 'ghost' : 'primary'}" data-a="fbBoton">${FB.on ? 'Quitar burbuja' : 'Dejar comentario'}</button>
-      <button class="btn ghost" data-a="comAbrir">${S.esAdmin ? 'Ver comentarios' : 'Mis comentarios'}</button>
-    </div>
+    <button class="hs-row cuenta-fila" data-a="fbBoton"><span>${FB.on ? 'Quitar burbuja' : 'Dejar comentario'}</span><span class="fold-chev" aria-hidden="true">›</span></button>
+    <button class="hs-row cuenta-fila" data-a="comAbrir"><span>${S.esAdmin ? 'Ver comentarios' : 'Mis comentarios'}</span><span class="fold-chev" aria-hidden="true">›</span></button>
   </section>`;
 }
 function comSheet() {
