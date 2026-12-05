@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Codex · diseño continuo en toda la app
+
+- Italo pidió extender el estilo de Inicio a las páginas y ventanas. Las tarjetas de contenido pasan a secciones, las rutinas y otros listados usan separadores y las ventanas tienen borde recto.
+- Se conserva el aspecto interactivo de los controles, las paletas y los flujos existentes. Pendiente al abrir el PR: verificar la publicación.
+
 ## 2026-12-05 · Codex · el muñeco toma el ámbar del logo
 
 - Italo pidió acercar la madera base del muñeco al tono del logo. Se usa un ámbar más cálido, con las mismas vetas y separaciones.
