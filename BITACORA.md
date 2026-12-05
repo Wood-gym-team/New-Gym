@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Codex · orden de las métricas
+
+- Italo pidió el orden Fuerza, Cumplimiento y Constancia. Se aplica a los desplegables de Progreso y al orden relativo de los resúmenes de Inicio. Progreso y Entrenamiento muestran la misma bajada y también se ve al abrir una sesión.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · resúmenes en Progreso
 
 - Italo encontró Progreso muy pelado. Cada bloque es ahora una tarjeta (`pgTitulo`, `.pg-card`) con valor grande, una línea corta y un mini gráfico de 12 semanas (`miniBarras`, `miniLinea`): Constancia = días/semana y barras de series; Fuerza = avance promedio y línea del avance acumulado; Cumplimiento = % y barras por color. Al tocar se abre el detalle; dentro de Cumplimiento se quitó el anillo (repetía el número).

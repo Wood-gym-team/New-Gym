@@ -119,6 +119,8 @@ p { margin: 0; }
 .tabs button { position: relative; }
 .tab-aviso { position: absolute; top: 6px; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
 .top { --hp: 0; }
+.top-sesion { flex-wrap: wrap; row-gap: 4px; }
+.top-sesion .lema { flex: 0 0 100%; }
 .top .eyebrow { display: block; overflow: hidden; max-height: calc(16px * (1 - var(--hp))); opacity: calc(1 - var(--hp) * 1.4); }
 .top h1 { font-size: calc(22px - 5px * var(--hp)); }
 .top h1.marca-nombre {
@@ -635,7 +637,7 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-ctl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: -2px; }
 .pg-ctl .seg { flex: none; width: 150px; padding: 3px; } .pg-ctl .seg button { padding: 5px 2px; font-size: 12px; }
 #pg-cump, #pg-const, #pg-fza { gap: 14px; }
-.inicio-seccion#pg-fza, .inicio-seccion#pg-cump { border-top: 0; padding-top: 4px; }
+.inicio-seccion#pg-fza, .inicio-seccion#pg-cump, .inicio-seccion#pg-const { border-top: 0; padding-top: 4px; }
 .pg-cabeza { cursor: default; grid-template-columns: auto minmax(0, 1fr); }
 .pg-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pg-kpis > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 4px 0 4px 8px; border-left: 1px solid var(--line); }
@@ -2386,6 +2388,7 @@ function viewInicioApp() {
   // Inicio muestra solo los resúmenes; al tocarlos se va al detalle en la pestaña Progreso (Italo 2026-12-04)
   return `
     ${empBoton()}
+    ${fuerzaMini()}
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="irProgreso" data-v="pg-cump" aria-label="Ver el detalle de cumplimiento">
         <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
@@ -2397,7 +2400,6 @@ function viewInicioApp() {
       ${cumpBarras(d)}
     </section>
     ${musculosInicio()}
-    ${fuerzaMini()}
     ${S.empVer ? empSheet() : ''}`;
 }
 // nombre sugerido para guardar una sesión sin rutina: las zonas que trabaja como principal, en orden (Italo 2026-12-05)
@@ -2458,7 +2460,7 @@ function constanciaHtml({ sems, semW }) {
       <span class="pg-n">${c.series || ''}</span><span class="pg-b" style="height:${Math.max(2, c.series / max * 72)}px"></span><span class="pg-d">${'<i></i>'.repeat(Math.min(c.dias, 6))}</span><span class="pg-f">${c.f0.getDate()}/${c.f0.getMonth() + 1}</span></button>`).join('')}</div>
     <p class="small muted">Semana del ${fechaTxt(sel.f0)}${sel.cur ? ' (en curso)' : ''}: <b>${sel.dias} día${sel.dias === 1 ? '' : 's'}</b> y <b>${sel.series} series</b>. Cada punto es un día entrenado.</p>`;
 }
-// Pestaña Progreso: gráficos de cumplimiento, constancia y fuerza (Italo 2026-12-04)
+// Pestaña Progreso: gráficos de fuerza, cumplimiento y constancia (Italo 2026-12-05)
 // Cada parte se pliega tocando su título; plegada muestra solo su número principal (Italo 2026-12-04)
 // parten cerradas; se abren al tocar el título o al llegar desde Inicio (Italo 2026-12-04)
 const pgPlegada = k => !(S.pgFold && S.pgFold[k] === false);
@@ -2485,11 +2487,10 @@ function miniLinea(vals) {
 function viewProgreso() {
   const d = cumpDatos();
   return `
-    ${cabeceraPestana('Progreso', 'Constancia, fuerza y cumplimiento', 'iconos/progreso-transparente.webp')}
-    <!-- orden: Constancia, Fuerza y Cumplimiento al último (Italo 2026-12-04) -->
-    <section class="inicio-seccion" id="pg-const">${constanciaHtml(d)}</section>
+    ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/progreso-transparente.webp')}
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
     <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
+    <section class="inicio-seccion" id="pg-const">${constanciaHtml(d)}</section>
     ${S.cumpInfo ? cumpInfoSheet(d) : ''}
     ${S.fzaInfo ? fzaInfoSheet() : ''}`;
 }
@@ -2562,7 +2563,7 @@ function viewInicio() {
       </div>` : ''}
     </div>`;
   return `
-    ${cabeceraPestana('Entrenamiento')}
+    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO)}
     ${exCarrusel()}
     <div class="rut-list">${RUT.map(item).join('')}</div>
     <button class="btn ghost block" data-a="rutNew">+ Crear rutina</button>`;
@@ -2903,6 +2904,7 @@ const ICONS = {
   semana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
 };
 
+const LEMA_ENTRENAMIENTO = 'Fuerza, cumplimiento y constancia';
 function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
   return `<header class="cab-pestana">
     <img src="${icono}" width="44" height="44" alt="">
@@ -2928,10 +2930,11 @@ function render() {
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
-    ${sinTop ? '' : `<header class="top">
+    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
       <div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
+      ${S.tab === 'hoy' ? `<p class="lema small muted">${LEMA_ENTRENAMIENTO}</p>` : ''}
     </header>`}
     ${(views[S.tab] || views.inicio)()}
   </main>
