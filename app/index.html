@@ -402,6 +402,10 @@ p { margin: 0; }
 .lg-acepto { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 4px; line-height: 1.4; }
 .lg-acepto input { margin-top: 2px; flex: none; }
 a.hs-row { text-decoration: none; }
+.uso-tabla { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.uso-tabla th, .uso-tabla td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--surface-2); }
+.uso-tabla th:first-child, .uso-tabla td:first-child { text-align: left; }
+.uso-tabla th { color: var(--muted); font-weight: 600; }
 .lg-acepto a, .lg-aviso a { color: var(--accent); }
 .note.info { background: var(--accent-soft); color: var(--accent); }
 .note.bad { background: var(--bad-soft); color: var(--bad); }
@@ -1693,12 +1697,29 @@ function prCard() {
         <div id="prLista">${prItems()}</div>`}
     <div class="btn-row"><button class="btn ghost" data-a="prActualizar" ${P.cargando ? 'disabled' : ''}>Actualizar lista</button></div>`;
 }
+// Uso de la app (2026-12-05): cuántos vuelven cada semana, solo números agregados (función metricas_uso)
+async function usoCargar() {
+  S.uso = { cargando: true };
+  try { S.uso = { filas: await DB.app.metricas(12) }; }
+  catch (e) { S.uso = { error: e.estado === 0 ? 'Sin conexión.' : e.estado === 404 ? 'Falta volver a correr supabase/esquema.sql.' : String(e.message || e) }; }
+  if (S.tab === 'cuenta') render();
+}
+function usoCard() {
+  const U = S.uso || { cargando: true };
+  const sem = d => { const f = new Date(d + 'T12:00:00'); return `${f.getDate()}/${f.getMonth() + 1}`; };
+  const fila = r => `<tr><td>${sem(r.semana)}</td><td>${r.cuentas_nuevas}</td><td>${r.activos}</td><td>${r.sesiones}</td><td>${r.siguen_4_semanas == null ? '–' : r.cuentas_nuevas ? `${r.siguen_4_semanas} (${Math.round(100 * r.siguen_4_semanas / r.cuentas_nuevas)}%)` : '–'}</td></tr>`;
+  return `<h3>Uso de la app</h3>
+    <p class="small muted">Por semana, desde el lunes. «Siguen» son las cuentas nuevas de esa semana que entrenaron 4 semanas después: la meta de la beta es 25-30%.</p>
+    ${U.cargando ? '<p class="small muted">Cargando…</p>' : U.error ? `<p class="small muted">${esc(U.error)}</p>`
+      : `<table class="uso-tabla"><thead><tr><th>Semana</th><th>Nuevas</th><th>Activos</th><th>Sesiones</th><th>Siguen</th></tr></thead><tbody>${U.filas.map(fila).join('')}</tbody></table>`}
+    <div class="btn-row"><button class="btn ghost" data-a="usoActualizar" ${U.cargando ? 'disabled' : ''}>Actualizar</button></div>`;
+}
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
 function adminCard() {
   if (!S.esAdmin) return '';
   return `<section class="card">
     <h2><button class="hs-row cuenta-fila" data-a="cuentaAdmin" aria-expanded="${Boolean(S.cuentaAdmin)}"><span class="cuenta-titulo">Ajustes de administrador</span><span class="fold-chev ${S.cuentaAdmin ? 'open' : ''}" aria-hidden="true">›</span></button></h2>
-    ${S.cuentaAdmin ? prCard() : ''}
+    ${S.cuentaAdmin ? usoCard() + prCard() : ''}
   </section>`;
 }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
@@ -1920,7 +1941,8 @@ const CUENTA_ACC = {
     await cola; await DB.cuenta.salir(); location.reload();
   },
   syncAhora() { DB.sincronizar(); render(); },
-  cuentaAdmin() { S.cuentaAdmin = !S.cuentaAdmin; render(); },
+  cuentaAdmin() { S.cuentaAdmin = !S.cuentaAdmin; if (S.cuentaAdmin && !S.uso) usoCargar(); render(); },
+  usoActualizar() { usoCargar(); render(); },
   prActualizar() { prCargar(); render(); },
   prAbrir(n) {
     const p = (S.prs && S.prs.lista || []).find(x => x.numero === +n);

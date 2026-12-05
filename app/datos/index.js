@@ -329,6 +329,8 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
       if (!remoto || !usuario) return false;
       try { return await remoto.esAdmin(); } catch { return false; }
     },
+    // Uso de la app por semana, solo números (administradores). Lanza error 404 si falta la función en Supabase.
+    metricas(semanas = 12) { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.metricasUso(semanas); },
     async guardar(cambios) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
       const datos = { ...app.copia(), ...cambios };

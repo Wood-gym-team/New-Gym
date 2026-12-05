@@ -238,6 +238,13 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     });
   }
 
+  // Números de uso por semana (solo para administradores; función metricas_uso de esquema.sql).
+  async function metricasUso(semanas = 12) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    return pedir('/rest/v1/rpc/metricas_uso', { metodo: 'POST', cuerpo: { semanas }, pase });
+  }
+
   // Borra la cuenta de quien está conectado y todo lo suyo (función borrar_mi_cuenta de esquema.sql).
   async function borrarCuenta() {
     const pase = await paseVigente();
@@ -247,5 +254,5 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
   }
 
   return { crearCuenta, reenviarConfirmacion, paseDeEnlace, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp,
-    enviarComentario, listarComentarios, marcarComentario, borrarCuenta };
+    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso };
 }

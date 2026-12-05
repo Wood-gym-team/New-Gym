@@ -347,3 +347,51 @@ end;
 $$;
 revoke all on function public.borrar_mi_cuenta() from public, anon;
 grant execute on function public.borrar_mi_cuenta() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Métricas de uso para administradores (2026-12-05, fase 1 del lanzamiento).
+-- Solo números agregados por semana, nunca datos de una persona:
+--   cuentas_nuevas    cuentas creadas esa semana
+--   activos           personas con al menos una sesión esa semana
+--   sesiones          sesiones registradas esa semana
+--   siguen_4_semanas  de las cuentas creadas esa semana, cuántas entrenaron
+--                     4 semanas después (null si esa semana todavía no llega)
+-- Semanas de lunes a domingo, hora de Chile. Solo la puede usar un administrador.
+-- ---------------------------------------------------------------------------
+
+create or replace function public.metricas_uso(semanas integer default 12)
+returns table (semana date, cuentas_nuevas bigint, activos bigint, sesiones bigint, siguen_4_semanas bigint)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  hoy date := date_trunc('week', now() at time zone 'America/Santiago')::date;
+begin
+  if not public.es_admin() then
+    raise exception 'Solo administradores';
+  end if;
+  return query
+  with s as (
+    select date_trunc('week', x.inicio at time zone 'America/Santiago')::date as sem, x.user_id as uid
+    from public.sesiones x where not x.borrado
+  ), u as (
+    select a.id as uid, date_trunc('week', a.created_at at time zone 'America/Santiago')::date as sem
+    from auth.users a
+  ), w as (
+    select (hoy - 7 * g)::date as sem from generate_series(0, least(greatest(semanas, 1), 104) - 1) g
+  )
+  select w.sem,
+    (select count(*) from u where u.sem = w.sem),
+    (select count(distinct s.uid) from s where s.sem = w.sem),
+    (select count(*) from s where s.sem = w.sem),
+    case when w.sem + 28 > hoy then null else
+      (select count(*) from u where u.sem = w.sem
+         and exists (select 1 from s where s.uid = u.uid and s.sem = w.sem + 28)) end
+  from w
+  order by w.sem desc;
+end;
+$$;
+revoke all on function public.metricas_uso(integer) from public, anon;
+grant execute on function public.metricas_uso(integer) to authenticated;
