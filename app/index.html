@@ -617,7 +617,25 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 /* Pestaña Progreso (Italo 2026-12-04) */
 #pg-cump, #pg-const, #pg-fza { scroll-margin-top: 80px; }
 #pg-cump .cump-top, #pg-const .cump-top, #pg-fza .cump-top { align-items: center; gap: 8px; }
-.pg-res { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.pg-card { display: grid; grid-template-columns: minmax(0, 1fr) 112px; grid-template-areas: "t g" "v g" "s g"; column-gap: 14px; row-gap: 2px; align-items: center; width: 100%; padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pg-card-t { grid-area: t; display: flex; align-items: center; gap: 4px; min-width: 0; }
+.pg-card-t h2 { margin: 0; font-size: 17px; }
+.pg-card-t .fold-chev { width: 10px; font-size: 15px; text-align: center; }
+.pg-card-v { grid-area: v; padding-left: 14px; font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.pg-card-v small { font-size: 14px; font-weight: 600; color: var(--muted); }
+.pg-card-v.sube { color: var(--ok); } .pg-card-v.baja { color: var(--bad); } .pg-card-v.mid { color: var(--warn); }
+.pg-card-s { grid-area: s; padding-left: 14px; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-card-g { grid-area: g; position: relative; height: 44px; align-self: end; }
+.pg-card-g svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.pg-card-g rect { fill: var(--accent); } .pg-card-g rect.cur { opacity: .45; }
+.pg-card-g rect.ok { fill: var(--ok); } .pg-card-g rect.mid { fill: var(--warn); } .pg-card-g rect.low { fill: var(--bad); }
+.pg-card-g path { fill: none; stroke: var(--ok); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pg-card-g line.base { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.pg-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--ok); }
+.pg-ctl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: -2px; }
+.pg-ctl .seg { flex: none; width: 150px; padding: 3px; } .pg-ctl .seg button { padding: 5px 2px; font-size: 12px; }
+#pg-cump, #pg-const, #pg-fza { gap: 14px; }
+.inicio-seccion#pg-fza, .inicio-seccion#pg-cump { border-top: 0; padding-top: 4px; }
 .pg-cabeza { cursor: default; grid-template-columns: auto minmax(0, 1fr); }
 .pg-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pg-kpis > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 4px 0 4px 8px; border-left: 1px solid var(--line); }
@@ -2302,10 +2320,11 @@ const fuerzaCabeza = (r, n) => `<span class="fza-n ${r.pct == null ? '' : fzaNiv
         <span class="small muted">${r.n ? `Últimas ${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
 function fuerzaDetalle() {
   const r = fuerzaResumen(), n = FZA.sem.length;
-  const tit = pgTitulo('fza', 'Fuerza estimada', r.pct == null ? '–' : pctTxt(r.pct), '<button class="info-i" data-a="fzaInfo" aria-label="Qué significa">i</button>');
+  // avance promedio acumulado semana a semana (cada ejercicio contra su primera semana)
+  const curva = FZA.sem.map((_, w) => { const xs = Object.values(FZA.ex).map(x => { const p = x.pts.find(q => q.w === w); return p && x.pts[0].w < w ? (p.v / x.pts[0].v - 1) * 100 : null; }).filter(v => v != null); return xs.length ? xs.reduce((a, v) => a + v, 0) / xs.length : (w === 0 ? 0 : null); });
+  const tit = pgTitulo('fza', 'Fuerza estimada', { valor: r.pct == null ? '–' : pctTxt(r.pct), cls: r.pct == null ? '' : fzaNivel(r.pct), sub: r.n ? `${r.suben} de ${r.n} ejercicios subiendo` : 'Sin datos todavía', graf: miniLinea(curva) }, '<span class="small muted">Últimas ' + n + ' semanas</span><button class="info-i" data-a="fzaInfo" aria-label="Qué significa">i</button>');
   if (pgPlegada('fza')) return tit;
   return `${tit}
-    <div class="cump-mini pg-cabeza">${fuerzaCabeza(r, n).replace('<h2>Avance de fuerza</h2>', '<b>Avance promedio</b>')}</div>
     <h3 class="cump-sub">Por músculo</h3>
     <div class="legend"><span><i style="background:var(--ok)"></i>Subió</span><span><i style="background:var(--bad)"></i>Bajó</span></div>
     <div class="mus-grupos">${porMusculoFuerza()}</div>
@@ -2350,14 +2369,10 @@ function cumpDatos() {
 }
 const cumpBarras = ({ celdas, NR }) => `<div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>`;
 function cumpDetalle({ sems, semW, R, ws, W, musR, col }) {
-  const tit = pgTitulo('cump', 'Cumplimiento', `${W.pts}%`, `<button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button><div class="seg pg-seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div>`);
+  const tit = pgTitulo('cump', 'Cumplimiento', { valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja' }[nivel(W.pts)], sub: `${musR.filter(x => x.a >= x.b).length} de ${musR.length} músculos en meta`, graf: miniBarras(sems.map(x => x.pts), v => nivel(v) || 'ok', 100) }, `<button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button><div class="seg pg-seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div>`);
   if (pgPlegada('cump')) return tit;
   return `${tit}
       <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
-      <div class="cump">
-        <div class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></div>
-        <p class="small muted cump-txt">Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre el mínimo de cada músculo, en promedio. <b>${musR.filter(x => x.a >= x.b).length} de ${musR.length}</b> músculos llegaron a su meta.</p>
-      </div>
       <!-- General y Por músculo juntos, sin selector, así la ventana no cambia de alto (Italo 2026-12-03) -->
       <h3 class="cump-sub">Por músculo</h3>
       <div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
@@ -2431,7 +2446,7 @@ function constanciaHtml({ sems, semW }) {
   const ult4 = cerradas.slice(-4), ant4 = cerradas.slice(-8, -4), suma = xs => xs.reduce((a, c) => a + c.series, 0);
   const cambio = ant4.length === 4 && suma(ant4) ? (suma(ult4) / suma(ant4) - 1) * 100 : null;
   const sel = col[semW] || col[col.length - 1];
-  const tit = pgTitulo('const', 'Constancia', `${fmt(Math.round(prom(c => c.dias) * 10) / 10)} días/sem`);
+  const tit = pgTitulo('const', 'Constancia', { valor: fmt(Math.round(prom(c => c.dias) * 10) / 10), unidad: ' días/sem', sub: `${Math.round(prom(c => c.series))} series por semana`, graf: miniBarras(col.map(c => c.series)) });
   if (pgPlegada('const')) return tit;
   return `${tit}
     <div class="pg-kpis">
@@ -2447,7 +2462,26 @@ function constanciaHtml({ sems, semW }) {
 // Cada parte se pliega tocando su título; plegada muestra solo su número principal (Italo 2026-12-04)
 // parten cerradas; se abren al tocar el título o al llegar desde Inicio (Italo 2026-12-04)
 const pgPlegada = k => !(S.pgFold && S.pgFold[k] === false);
-const pgTitulo = (k, titulo, resumen, extra = '') => `<div class="cump-top"><button class="fold-btn" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}"><span class="fold-chev ${pgPlegada(k) ? '' : 'open'}" aria-hidden="true">›</span><h2>${titulo}</h2></button>${pgPlegada(k) ? `<span class="pg-res">${resumen}</span>` : extra}</div>`;
+// Cada bloque muestra un resumen: valor grande, una línea corta y un mini gráfico de 12 semanas (Italo 2026-12-05)
+const pgTitulo = (k, titulo, r, extra = '') => `<button class="pg-card" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}">
+    <span class="pg-card-t"><span class="fold-chev ${pgPlegada(k) ? '' : 'open'}" aria-hidden="true">›</span><h2>${titulo}</h2></span>
+    <span class="pg-card-v ${r.cls || ''}">${r.valor}${r.unidad ? `<small>${r.unidad}</small>` : ''}</span>
+    <span class="pg-card-s">${r.sub}</span>
+    <span class="pg-card-g" aria-hidden="true">${r.graf}</span>
+  </button>${!pgPlegada(k) && extra ? `<div class="pg-ctl">${extra}</div>` : ''}`;
+// mini barras: una por semana; la última (en curso) más tenue
+function miniBarras(vals, clase = () => '', max = Math.max(1, ...vals)) {
+  const n = vals.length, w = 100 / n;
+  return `<svg viewBox="0 0 100 36" preserveAspectRatio="none">${vals.map((v, i) => `<rect class="${clase(v, i)}${i === n - 1 ? ' cur' : ''}" x="${(i * w + w * .18).toFixed(2)}" width="${(w * .64).toFixed(2)}" y="${(36 - Math.max(1.5, v / max * 34)).toFixed(2)}" height="${Math.max(1.5, v / max * 34).toFixed(2)}" rx="1"/>`).join('')}</svg>`;
+}
+// mini línea: puntos con dato unidos; el último marcado
+function miniLinea(vals) {
+  const ps = vals.map((v, i) => [i, v]).filter(([, v]) => v != null);
+  if (ps.length < 2) return '';
+  const lo = Math.min(0, ...ps.map(p => p[1])), hi = Math.max(...ps.map(p => p[1]), lo + 1), X = i => (i / (vals.length - 1) * 96 + 2), Y = v => 33 - (v - lo) / (hi - lo) * 30;
+  const d = ps.map(([i, v], k) => `${k ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(''), [ui, uv] = ps[ps.length - 1];
+  return `<svg viewBox="0 0 100 36" preserveAspectRatio="none"><line class="base" x1="0" x2="100" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/><path d="${d}"/></svg><i class="pg-dot" style="left:${X(ui)}%;top:${(Y(uv) / 36 * 100).toFixed(1)}%"></i>`;
+}
 function viewProgreso() {
   const d = cumpDatos();
   return `
