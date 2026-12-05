@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-05 | Hilo Claude "Recuperar series pendientes automáticamente" | `claude/project-thread-9kid6o` | `app/index.html`: rutina automática Comodín (`planComodin`, `armarComodin`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -26,7 +27,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
 
-- [ ] **Día 4 de rescate** (2026-11-26): se fue con la pestaña Semana; ver si Italo lo quiere en Inicio.
+- [x] **Día 4 de rescate** (2026-11-26): Italo lo pidió el 2026-12-05 como rutina automática **Comodín** en Entrenamiento (PR del hilo "Recuperar series pendientes automáticamente").
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
 - [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
 - [x] **Puntaje de cumplimiento** (2026-11-26): Italo decidió el 2026-12-03 que sea solo el porcentaje de series semanales (sin días ni esfuerzo).
@@ -36,6 +37,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+## 2026-12-05 · Claude (hilo "Recuperar series pendientes automáticamente") · Comodín con las series que faltan
+
+- Italo pidió generar sola la "serie de merma" del día comodín con lo que quedó pendiente, sin tener que repetir el mismo ejercicio. Nueva rutina interna `auto: true` llamada **Comodín** (como "Sin rutina", no se guarda en Supabase; viaja con la sesión en curso como `autoRut`). `planComodin` toma lo que falta por músculo para el mínimo semanal (`META`, lo mismo que Cumplimiento) y elige ejercicios de forma golosa por cobertura (principal 1, secundario 0,5, pesada por lo atrasado de cada músculo), con preferencia por ejercicios ya hechos y de tus rutinas, castigo a repetir músculo principal y tope de 6 ejercicios × 2-3 series (~18). `armarComodin` lo rearma en cada `recargarRegistro` (al terminar una sesión y al abrir la app), salvo que esté en curso; id fijo por usuario en `localStorage` para que su historial quede unido.
+- Lista de Entrenamiento: el Comodín no tiene lápiz ni se arrastra; `interna()` reúne Sin rutina y Comodín para borrar, agregar a rutina e insertar rutinas nuevas antes de ellas.
+- Probado con los datos de ejemplo (artifact): aparece, se entrena, queda en el historial como "Comodín" y al terminar se rearma sin lo ya hecho.
+- Pendiente: que Italo lo pruebe en `pr/N/` y diga si el tope (6 ejercicios, ~18 series) y que aparezca desde la primera sesión de la semana le acomodan. Al fusionar, sacar la línea de "En curso".
+- Commit: el de este PR.
 
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · % de subida o caída por serie
 
