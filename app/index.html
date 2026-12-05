@@ -399,6 +399,10 @@ p { margin: 0; }
 .note { border-left: 2px solid currentColor; padding: 9px 11px; font-size: 13px; display: flex; flex-direction: column; gap: 2px; }
 .note.warn { background: var(--warn-soft); color: var(--warn); }
 .note.ok { background: var(--ok-soft); color: var(--ok); }
+.lg-acepto { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 4px; line-height: 1.4; }
+.lg-acepto input { margin-top: 2px; flex: none; }
+a.hs-row { text-decoration: none; }
+.lg-acepto a, .lg-aviso a { color: var(--accent); }
 .note.info { background: var(--accent-soft); color: var(--accent); }
 .note.bad { background: var(--bad-soft); color: var(--bad); }
 .note b { font-weight: 700; }
@@ -1524,6 +1528,7 @@ function viewLogin() {
     <section class="card">
       <p class="small muted">Lo que anotes se guarda primero en este celular y se sube a tu cuenta cuando hay señal. Cada cuenta ve solo sus datos.</p>
       <button class="btn ghost block btn-google" data-a="lgGoogle" ${L.ocupado ? 'disabled' : ''}>${G_LOGO}Entrar con Google</button>
+      <p class="small muted lg-aviso">Al entrar aceptas la <a href="privacidad.html">política de privacidad y los términos</a>.</p>
       <p class="lg-o small muted">o con correo y contraseña</p>
       ${L.revisar ? `<div class="note ok"><b>Revisa tu correo</b><span>Te mandamos un enlace a ${esc(L.revisar)}. Tócalo para activar la cuenta y entrar.</span></div>
       ${L.error ? `<div class="note bad"><b>${esc(L.error)}</b></div>` : ''}
@@ -1537,7 +1542,8 @@ function viewLogin() {
       <label class="small muted" for="lgPass">Contraseña${crear ? ' (mínimo 6 caracteres)' : ''}</label>
       <input class="txt" id="lgPass" type="password" autocomplete="${crear ? 'new-password' : 'current-password'}">
       ${crear ? `<label class="small muted" for="lgPass2">Repetir contraseña</label>
-      <input class="txt" id="lgPass2" type="password" autocomplete="new-password">` : ''}
+      <input class="txt" id="lgPass2" type="password" autocomplete="new-password">
+      <label class="small lg-acepto"><input type="checkbox" id="lgAcepto" ${L.acepto ? 'checked' : ''}><span>Acepto la <a href="privacidad.html">política de privacidad y los términos</a>, y que mis datos de entrenamiento se guarden en mi cuenta.</span></label>` : ''}
       ${L.error ? `<div class="note bad"><b>${esc(L.error)}</b></div>` : ''}
       ${L.sinConfirmar ? `<button class="btn ghost block" data-a="lgReenviar" ${L.ocupado ? 'disabled' : ''}>${L.reenviado ? 'Correo reenviado ✓' : 'Reenviar correo de confirmación'}</button>` : ''}
       <button class="btn primary block" data-a="lgEntrar" ${L.ocupado ? 'disabled' : ''}>${L.ocupado ? 'Un momento…' : crear ? 'Crear cuenta' : 'Entrar'}</button>
@@ -1769,6 +1775,7 @@ function viewCuenta() {
     ${sesionesCuenta()}
     ${disenoCard()}
     ${comentariosCard()}
+    ${datosCard()}
     ${adminCard()}
     <footer class="cuenta-pie">
       ${u ? '<button class="btn ghost" data-a="lgSalir">Cerrar sesión</button>' : ''}
@@ -1776,7 +1783,48 @@ function viewCuenta() {
     </footer>
   </div>`;
 }
+// Tus datos (2026-12-05): política, descargar todo y borrar la cuenta (lo piden la ley y las tiendas)
+function datosCard() {
+  const u = DB && DB.estado().usuario, B = S.borrarF;
+  return `<section class="card cuenta-datos">
+    <div class="slot-head"><h2>Tus datos</h2></div>
+    <a class="hs-row cuenta-fila" href="privacidad.html"><span>Privacidad y términos</span><span class="fold-chev" aria-hidden="true">›</span></a>
+    <button class="hs-row cuenta-fila" data-a="datosBajar"><span>Descargar mis datos</span><span class="fold-chev" aria-hidden="true">›</span></button>
+    <button class="hs-row cuenta-fila" data-a="datosBorrar"><span>${u ? 'Borrar mi cuenta' : 'Borrar los datos de este celular'}</span><span class="fold-chev" aria-hidden="true">›</span></button>
+    ${B ? `<div class="note bad"><b>${u ? '¿Borrar tu cuenta?' : '¿Borrar los datos de este celular?'}</b>
+      <span>${u ? 'Se borran para siempre tu cuenta, tus rutinas, sesiones, series, ajustes y comentarios, en la nube y en este celular. No se puede deshacer.' : 'Se borran tus rutinas, sesiones y series guardadas en este celular. No se puede deshacer.'} Si quieres, primero descarga tus datos.</span></div>
+      ${B.error ? `<div class="note bad"><b>${esc(B.error)}</b></div>` : ''}
+      <button class="btn danger block" data-a="datosBorrarSi" ${B.ocupado ? 'disabled' : ''}>${B.ocupado ? 'Borrando…' : 'Sí, borrar todo'}</button>
+      <button class="btn ghost block" data-a="datosBorrarNo">Cancelar</button>` : ''}
+  </section>`;
+}
 const CUENTA_ACC = {
+  async datosBajar() {
+    await cola;
+    const d = await DB.exportar();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }));
+    a.download = `woodgym-mis-datos-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  },
+  datosBorrar() { S.borrarF = S.borrarF ? null : {}; render(); },
+  datosBorrarNo() { S.borrarF = null; render(); },
+  async datosBorrarSi() {
+    const B = S.borrarF; if (!B || B.ocupado) return;
+    B.ocupado = true; B.error = null; render();
+    try {
+      await cola; await DB.cuenta.borrar();
+      try { localStorage.removeItem('gym-invitado-ok'); } catch {}
+      location.reload();
+    } catch (err) {
+      B.ocupado = false;
+      B.error = err.estado === 0 ? 'Sin conexión. Para borrar la cuenta necesitas señal.'
+        : err.estado === 404 ? 'El borrado de cuentas todavía no está activado. Avísanos con un comentario y lo hacemos a mano.'
+        : `No se pudo borrar: ${err.message || err}`;
+      render();
+    }
+  },
   async hsAbrir(id) {
     const h = HIST.find(x => x.id === id); if (!h) return;
     S.hsVer = { id, nombre: h.nombre, f: h.f, series: await DB.series.deSesion(id) }; render();
@@ -1802,12 +1850,14 @@ const CUENTA_ACC = {
     const L = S.loginF, val = (id) => document.getElementById(id)?.value || '';
     const email = val('lgMail').trim(), pass = val('lgPass'), crear = L.modo === 'crear';
     const nombre = val('lgNombre').trim(), pass2 = val('lgPass2');
-    L.email = email; L.nombre = nombre; L.sinConfirmar = false; L.reenviado = false;
+    const acepto = !!document.getElementById('lgAcepto')?.checked;
+    L.email = email; L.nombre = nombre; L.acepto = acepto; L.sinConfirmar = false; L.reenviado = false;
     const falta = !email ? 'Falta el correo.'
       : crear && !nombre ? 'Falta tu nombre.'
       : !pass ? 'Falta la contraseña.'
       : crear && pass.length < 6 ? 'La contraseña debe tener al menos 6 caracteres.'
-      : crear && pass !== pass2 ? 'Las contraseñas no coinciden.' : null;
+      : crear && pass !== pass2 ? 'Las contraseñas no coinciden.'
+      : crear && !acepto ? 'Para crear la cuenta tienes que aceptar la política de privacidad y los términos.' : null;
     if (falta) { L.error = falta; render(); return; }
     L.ocupado = true; L.error = null; render();
     try {

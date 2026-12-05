@@ -20,7 +20,9 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        rutinas base: BASE_RUT, baseSheet, acciones baseAbrir/baseVer/baseInfo/baseUsar
                        botón Empezar entrenamiento (Inicio): empBoton, empSheet, acciones empAbrir/empGo/empNueva/empLibre (rutina interna libre: true, no se guarda)
                        pestaña Progreso: viewProgreso = fuerzaDetalle + cumpDetalle + constanciaHtml; cumpDatos calcula las 12 semanas
+                       Tus datos (Cuenta): datosCard, acciones datosBajar (DB.exportar) / datosBorrar / datosBorrarSi (DB.cuenta.borrar)
                        versiones de prueba de los PR: prCargar, prLimpiar, prCard, prItems (2 recientes + búsqueda) (en la tarjeta de administrador), EN_PRUEBA
+  privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
