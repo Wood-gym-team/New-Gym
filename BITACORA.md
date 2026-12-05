@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Pecho y Abdomen al final en Fuerza
+
+- Italo comentó en el artifact que las zonas sin despliegue vayan al final o al principio. En Fuerza › Por músculo, Pecho y Abdomen (un solo músculo) van al final; el resto mantiene su orden.
+- Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Guardar como rutina al terminar sin rutina
 
 - Italo: al terminar una sesión sin rutina, dar la opción de guardarla como rutina, aclarando que los datos quedan guardados igual.
