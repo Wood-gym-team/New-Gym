@@ -121,6 +121,10 @@ p { margin: 0; }
 .top { --hp: 0; }
 .top-sesion { flex-wrap: wrap; row-gap: 4px; }
 .top-sesion .lema { flex: 0 0 100%; }
+.bodyfab .bf-lado { order: -1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.pg-global { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.pg-global b { font-family: var(--display); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; } .pg-global b.sube { color: var(--ok); } .pg-global b.baja { color: var(--bad); }
+.pg-global span { font-size: 10px; color: var(--muted); white-space: nowrap; }
 .top .eyebrow { display: block; overflow: hidden; max-height: calc(16px * (1 - var(--hp))); opacity: calc(1 - var(--hp) * 1.4); }
 .top h1 { font-size: calc(22px - 5px * var(--hp)); }
 .top h1.marca-nombre {
@@ -2250,6 +2254,23 @@ function fuerzaResumen() {
   const con = Object.values(FZA.ex).filter(x => x.pct != null);
   return { pct: con.length ? con.reduce((a, x) => a + x.pct, 0) / con.length : null, n: con.length, suben: con.filter(x => x.pct > 0.5).length };
 }
+// Fuerza de hoy, al lado del muñeco en el entrenamiento en curso, en vez del lema (Italo 2026-12-05):
+// por cada ejercicio hecho hoy, su mejor fuerza estimada contra la de la última vez; se promedian.
+// Cambia al avanzar el entrenamiento, ejercicio a ejercicio.
+function fuerzaHoy() {
+  const hoy = {};
+  S.logs.forEach(l => { if (!l.w || !l.r) return; const v = e1rm(l.w, l.r, l.rir); if (!hoy[l.ex] || v > hoy[l.ex]) hoy[l.ex] = v; });
+  const xs = Object.entries(hoy).map(([id, v]) => {
+    const u = EX[id] && EX[id].last; if (!u) return null;
+    const antes = Math.max(0, ...u.ws.map((w, i) => w && u.r[i] ? e1rm(w, u.r[i], u.rir[i]) : 0));
+    return antes ? (v / antes - 1) * 100 : null;
+  }).filter(v => v != null);
+  return xs.length ? xs.reduce((a, v) => a + v, 0) / xs.length : null;
+}
+function progresoGlobal() {
+  const p = fuerzaHoy();
+  return `<span class="pg-global" aria-label="Fuerza de hoy contra la última vez"><b class="${p == null ? '' : fzaNivel(p)}">${p == null ? '–' : pctTxt(p)}</b><span>fuerza hoy</span></span>`;
+}
 // barra que parte del centro: a la derecha si subió, a la izquierda si bajó
 function filaAvance(nombre, a, cls, tope) {
   if (!a) return `<div class="fza-row sin ${cls}"><span class="m">${nombre}</span><div class="fza-bar"><i class="cero"></i></div><span class="v muted">sin datos</span></div>`;
@@ -2804,7 +2825,7 @@ const swElapsed = () => !S.startAt ? 0 : Math.max(0, Math.round(((S.pausedAt || 
 function bodyFab(mode) {
   if (mode === 'semana') { const lv = bodyLevels('semana'); return `<button class="bodyfab" data-a="bodyOpen" data-v="semana" aria-label="Ver músculos de la semana"><span class="bf-figs"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span><span class="bf-t">Semana</span></button>`; }
   const total = DAY.reduce((a, d, si) => a + (cutSet().has(si) && !logsFor(si).length ? 0 : Math.max(nS(si), logsFor(si).length)), 0);
-  return `<button class="bodyfab ${S.pulse ? 'pulse' : ''}" data-a="bodyOpen" aria-label="Ver músculos trabajados">${(() => { const lv = bodyLevels('hoy'); return `<span class="bf-figs"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span>`; })()}<span class="bf-t">${S.logs.length}/${total}</span></button>`;
+  return `<button class="bodyfab ${S.pulse ? 'pulse' : ''}" data-a="bodyOpen" aria-label="Ver músculos trabajados">${(() => { const lv = bodyLevels('hoy'); return `<span class="bf-figs"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span>`; })()}<span class="bf-lado">${progresoGlobal()}<span class="bf-t">${S.logs.length}/${total}</span></span></button>`;
 }
 // Inicio: el muñeco grande con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
 function musculosInicio() {
@@ -2948,7 +2969,6 @@ function render() {
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
       <div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
-      ${S.tab === 'hoy' ? `<p class="lema small muted">${LEMA_ENTRENAMIENTO}</p>` : ''}
     </header>`}
     ${(views[S.tab] || views.inicio)()}
   </main>
