@@ -4,7 +4,7 @@
     python3 scripts/armar_catalogo.py
 
 La app publicada solo ve la carpeta app/, así que el catálogo se copia ahí.
-Correrlo cada vez que cambie data/ejercicios.json o data/musculos.json.
+Correrlo cada vez que cambie data/ejercicios.json, data/musculos.json o data/rutinas-base.json.
 verificar.sh avisa si quedó desactualizado.
 """
 import json
@@ -69,9 +69,14 @@ def main():
             "como": como,
             "img": [FOTOS + i for i in (f or {}).get("images", [])[:2]],
         }
+    # rutinas base para quien parte (Italo 2026-12-05): plantillas que se copian a las rutinas propias
+    base = json.loads((RAIZ / "data/rutinas-base.json").read_text(encoding="utf-8"))["planes"]
+    BASE = [{"id": p["id"], "n": p["nombre"], "veces": p["veces"],
+             "rutinas": [{"n": r["nombre"], "slots": [{"alts": d["alts"], "sets": d["series"], "reps": d["reps"]}
+                                                      for d in r["slots"]]} for r in p["rutinas"]]} for p in base]
     salida = (
         "// Generado por scripts/armar_catalogo.py desde data/. No editar a mano.\n"
-        "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX}, ensure_ascii=False, indent=0) + ";\n"
+        "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE}, ensure_ascii=False, indent=0) + ";\n"
     )
     if "--revisar" in sys.argv:
         if not SALIDA.exists() or SALIDA.read_text(encoding="utf-8") != salida:

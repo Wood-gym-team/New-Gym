@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-05 | Hilo Claude "Recuperar series pendientes automáticamente" | `claude/project-thread-9kid6o` | `app/index.html`: rutina automática Comodín y Pendiente de la semana en la sesión |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -34,7 +33,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
 - [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
-- [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
+- [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
+- [ ] **Lanzamiento** (2026-12-05): Italo tiene que decidir precio y qué va gratis o pagado, persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
 
@@ -52,6 +52,28 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Probado con los datos de ejemplo (artifact): aparece, se entrena, queda en el historial como "Comodín" y al terminar se rearma sin lo ya hecho.
 - Pendiente: que Italo lo pruebe en `pr/N/` y diga si el tope (6 ejercicios, ~18 series) y que aparezca desde la primera sesión de la semana le acomodan. Al fusionar, sacar la línea de "En curso".
 - Commit: el de este PR.
+
+---
+
+## 2026-12-05 · Claude (hilo "Actualizar artefacto con la app actual") · Sin fecha arriba y nombre de rutina en una línea
+
+- Italo: sacar la fecha de hoy ("Sábado 5 dic") de todos lados y achicar el nombre de la rutina para que quepa en una línea.
+- Se quitó la fecha del encabezado de todas las pestañas (`fechaHoy` ya no se usa y se borró). En la sesión, el nombre de la rutina va a 18 px en una línea (con "…" si igual no cabe). Las fechas de sesiones pasadas (historial) se mantienen.
+
+---
+
+## 2026-12-05 · Claude (hilo "Agregar rutinas base para principiantes") · Rutinas base
+
+- Italo pidió rutinas base para ayudar a quien parte, como opción y no como foco. Botón "Rutinas base" junto a "+ Crear rutina" (lista de Entrenamiento y ventana "¿Qué entrenas hoy?") que abre una ventana con 3 planes: Cuerpo completo, Torso y pierna, y Empuje, tirón y pierna. Cada plan muestra su muñeco, cuántas rutinas trae y cuántas veces a la semana; al tocarlo se ven los ejercicios y "Agregar a mis rutinas" las copia como rutinas propias (luego se abre la primera en la lista). Explicación corta detrás de la "i".
+- Datos nuevos en `data/rutinas-base.json` (slots con A/B/C, series y reps); `armar_catalogo.py` los pasa a `app/catalogo.js` como `BASE` y `validar_datos.py` revisa que los ejercicios existan y que las alternativas sean equivalentes. En `app/index.html`: `BASE_RUT`, `baseSheet()`, acciones `baseAbrir/baseVer/baseInfo/baseUsar`.
+- Pendiente: que Italo revise los ejercicios y series de cada plan.
+- Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · Woodgym deja de ser solo personal
+
+- Italo decidió que Woodgym se lanza al público. En `DECISIONES.md` › Producto se cambió "App personal de un solo usuario (Italo)… Sin publicidad, sin pagos, no va a tiendas de apps" (2026-11-23) por el lanzamiento por fases con cobro freemium y sin publicidad dentro de la app.
+- El plan (publicar, seguridad, cobros, costos, ganancia, marketing y competencia) está en el Claude Doc "Woodgym: plan para publicar y ganar plata". Es una propuesta: lo que sigue abierto quedó en Pendientes abiertos.
+- Pendiente: ver Pendientes abiertos. Commit: el de este PR.
 
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · % de subida o caída por serie
 

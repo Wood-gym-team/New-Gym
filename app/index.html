@@ -121,6 +121,8 @@ p { margin: 0; }
 .top { --hp: 0; }
 .top-sesion { flex-wrap: wrap; row-gap: 4px; }
 .top-sesion .lema { flex: 0 0 100%; }
+/* sin fecha arriba y el nombre de la rutina en una línea (Italo 2026-12-05) */
+.top.top-sesion h1 { font-size: calc(18px - 2px * var(--hp)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bodyfab .bf-lado { order: -1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .pg-global { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
 .pg-global b { font-family: var(--display); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; } .pg-global b.sube { color: var(--ok); } .pg-global b.baja { color: var(--bad); }
@@ -838,6 +840,15 @@ html:has(.sheet-bg) { overflow: hidden; }
 .emp-sheet .rut-go { width: 100%; }
 /* se ven unas 3 rutinas y se baja dentro de la lista para ver las demás; libre y crear quedan siempre a la vista (Italo 2026-12-04) */
 .emp-sheet .rut-list { max-height: 400px; overflow-y: auto; overscroll-behavior: contain; flex: none; margin: 0 -4px; padding: 0 4px; }
+.base-plan { border-bottom: 1px solid var(--line); }
+.base-go { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 8px; align-items: center; width: 100%; border: 0; background: none; padding: 6px 0; text-align: left; color: inherit; }
+.base-fl { color: var(--muted); font-size: 20px; transition: transform .2s; }
+.base-go[aria-expanded="true"] .base-fl { transform: rotate(90deg); }
+.base-sheet .rut-det { padding: 0 4px 12px; }
+.base-sheet .rut-det .eyebrow { display: block; margin: 4px 0 6px; }
+.base-sheet .rut-list { max-height: none; }
+.base-info { background: var(--surface-2); border-radius: 0; padding: 10px 12px; margin: 0 0 10px; }
+.base-info p { margin: 0 0 6px; } .base-info p:last-child { margin: 0; }
 .emp-libre svg { width: 12px; height: 12px; fill: currentColor; }
 .sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
 .ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -1052,6 +1063,8 @@ body::before {
 // Catálogo real: app/catalogo.js (generado desde data/ por scripts/armar_catalogo.py)
 const CAT = window.CATALOGO;
 const MUS = CAT.MUS;
+// Rutinas base para quien parte (data/rutinas-base.json): se copian a las rutinas propias y se editan
+const BASE_RUT = CAT.BASE || [];
 // Metas semanales de partida por músculo [mínimo, máximo] de series duras. Se guardan en ajustes.
 const META_BASE = { espalda:[14,16], pecho:[12,14], cuad:[10,12], isq:[10,12], lat:[8,10], post:[8,10], tri:[8,10], bi:[8,10], pant:[6,8] };
 let META = { ...META_BASE };
@@ -1305,7 +1318,6 @@ let HIST = [];
 const nuevoId = () => crypto.randomUUID();
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const DIAS_L = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-const fechaHoy = () => { const f = new Date(); return `${DIAS_L[f.getDay()]} ${f.getDate()} ${MESES_C[f.getMonth()]}`; };
 const horaTxt = iso => { const f = new Date(iso); return `${f.getHours()}:${String(f.getMinutes()).padStart(2, '0')}`; };
 const lunesDe = f => { const l = new Date(f); l.setHours(0, 0, 0, 0); l.setDate(l.getDate() - (l.getDay() + 6) % 7); return l; };
 const kgDe = (peso, u) => peso == null ? null : u === 'lb' ? Math.round(peso / 2.20462 * 100) / 100 : +peso;
@@ -1904,7 +1916,7 @@ function act(a, v) {
     case 'finSi': S.finConf = false; act('finish'); return;
     case 'cambioSi': { const c = S.cambio; S.cambio = null; if (!c) break; S.cambioOk = true; act(c.a, c.v); return; }
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.empVer = false; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -1994,6 +2006,26 @@ function act(a, v) {
     case 'empNueva': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
       RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
       S.empNueva = RUT[S.edRut].id; break;
+    // Rutinas base (Italo 2026-12-05): opción para principiantes; se copian como rutinas propias, sin orden ni días
+    case 'baseAbrir': S.empVer = false; S.base = { ver: null }; break;
+    case 'baseCerrar': S.base = null; break;
+    case 'baseVer': if (S.base) S.base.ver = S.base.ver === +v ? null : +v; break;
+    case 'baseInfo': if (S.base) S.base.info = !S.base.info; break;
+    case 'baseUsar': {
+      const p = BASE_RUT[+v]; if (!p) break;
+      const at = RUT.findIndex(interna), ins = at < 0 ? RUT.length : at, usados = RUT.map(r => r.name);
+      const libre = n => { let m = n, i = 2; while (usados.includes(m)) m = `${n} ${i++}`; usados.push(m); return m; };
+      const nuevas = p.rutinas.map(r => ({ id: nuevoId(), name: libre(r.n), last: null,
+        slots: r.slots.map(d => ({ ...nuevoSlot(d.alts[0]), sets: d.sets, reps: [...d.reps], alts: d.alts.filter(x => EX[x]) })) }));
+      // la "Rutina 1" vacía con que parte una cuenta nueva se reemplaza
+      const vacia = RUT.findIndex(r => !interna(r) && !r.slots.length && r.name === 'Rutina 1');
+      RUT.splice(ins, 0, ...nuevas); if (at >= 0 && S.rut >= at) S.rut += nuevas.length;
+      if (vacia >= 0 && RUT.filter(r => !interna(r)).length > nuevas.length && rutCanDel(vacia) && !enCurso(vacia)) {
+        enCola(() => DB.rutinas.borrar(RUT[vacia].id)); delete guardados[RUT[vacia].id]; RUT.splice(vacia, 1); if (S.rut > vacia) S.rut--;
+      }
+      S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === nuevas[0].id); window.scrollTo(0, 0);
+      setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${nuevas[0].id}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); break;
+    }
     case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; break;
     case 'rutDel': {
       const k = S.edRut; if (!rutCanDel(k)) break;
@@ -2639,7 +2671,28 @@ function empSheet() {
     <span class="eyebrow">Empezar entrenamiento</span><h2>¿Qué entrenas hoy?</h2>
     ${conEx.length ? `<div class="rut-list">${conEx.map(item).join('')}</div>` : ''}
     <button class="btn ghost block emp-libre" data-a="empLibre"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Entrenar sin rutina</button>
-    <button class="btn ${conEx.length ? 'ghost' : 'primary'} block" data-a="empNueva">+ Crear rutina</button>
+    <div class="btn-row"><button class="btn ${conEx.length ? 'ghost' : 'primary'}" data-a="empNueva">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>
+  </div></div>`;
+}
+// Rutinas base (Italo 2026-12-05): planes listos para quien parte. Tocar uno muestra sus rutinas; se copian y quedan como propias.
+function baseSheet() {
+  const B = S.base;
+  const plan = (p, i) => `<div class="base-plan">
+      <button class="base-go" data-a="baseVer" data-v="${i}" aria-expanded="${B.ver === i}">${rutFoco({ slots: p.rutinas.flatMap(r => r.slots) })}<span style="min-width:0"><b>${esc(p.n)}</b><span class="rut-meta small muted"><span>${p.rutinas.length === 1 ? '1 rutina' : `${p.rutinas.length} rutinas`}</span><span>${esc(p.veces)}</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
+      ${B.ver === i ? `<div class="rut-det">${p.rutinas.map(r => `${p.rutinas.length > 1 ? `<span class="eyebrow">${esc(r.n)}</span>` : ''}
+        <ol class="rut-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>`).join('')}
+        <button class="btn primary block" data-a="baseUsar" data-v="${i}">${p.rutinas.length === 1 ? 'Agregar a mis rutinas' : `Agregar las ${p.rutinas.length} a mis rutinas`}</button>
+      </div>` : ''}
+    </div>`;
+  return `<div class="sheet-bg" data-a="baseCerrar"><div class="sheet emp-sheet base-sheet" data-a="noop">
+    <span class="eyebrow">Rutinas base</span><h2>Para partir <button class="info-i" data-a="baseInfo" aria-label="Cómo usarlas">i</button></h2>
+    ${B.info ? `<div class="base-info small">
+      <p>Elige un plan y agrégalo. Sus rutinas quedan como tuyas: cambia ejercicios, series o el orden cuando quieras.</p>
+      <p>Haz cada rutina cuando puedas, sin orden fijo. Lo indicado en cada plan es cuántas veces a la semana conviene entrenar.</p>
+      <p>Cada serie a 1-2 repeticiones de no poder más (RIR 1-2). Cuando la última serie llega al tope del rango, sube el peso.</p>
+      <p>Parte liviano: las primeras semanas son para aprender el movimiento.</p>
+    </div>` : ''}
+    <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
   </div></div>`;
 }
 // Constancia: entrenamientos y series de cada semana
@@ -2772,7 +2825,7 @@ function viewInicio() {
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO)}
     ${exCarrusel()}
     <div class="rut-list">${RUT.map(item).join('')}</div>
-    <button class="btn ghost block" data-a="rutNew">+ Crear rutina</button>`;
+    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>`;
 }
 function viewHoy() {
   if (S.home) return viewInicio();
@@ -3139,7 +3192,7 @@ function render() {
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
-      <div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}
@@ -3155,6 +3208,7 @@ function render() {
   ${S.hsVer ? hsSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
+  ${S.base ? baseSheet() : ''}
   ${S.finConf && RUT[S.rut] ? `<div class="sheet-bg" data-a="finNo"><div class="sheet" data-a="noop">
     <span class="eyebrow">Entrenamiento en curso</span><h2>¿Terminar ${esc(RUT[S.rut].name)}?</h2>
     <div class="btn-row"><button class="btn ghost" data-a="finNo">Seguir entrenando</button><button class="btn primary" data-a="finSi">Terminar</button></div>
