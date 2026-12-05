@@ -38,6 +38,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · títulos Ejercicios y Rutinas
+
+- Comentario de Italo sobre la fila de grupos: títulos "Ejercicios" (arriba de la fila) y "Rutinas" (arriba de la lista), y en vez de la tarjeta "Todos" con flecha, una lupa sutil junto al título que abre todos los ejercicios. Ahora la fila son 6 grupos. Mismo PR 78.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · grupos musculares compactos
 
 - Italo comentó que el carrusel de grupos musculares en Entrenamiento podía ser más compacto. Ahora es una sola fila fija de 6 grupos + "Todos" (muñeco de 40 px, nombre chico), sin deslizar, sin bordes. Probado a 320, 360 y 390 px de ancho. Solo CSS de `.exc*` en `app/index.html`.
