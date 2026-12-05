@@ -121,6 +121,8 @@ p { margin: 0; }
 .top { --hp: 0; }
 .top-sesion { flex-wrap: wrap; row-gap: 4px; }
 .top-sesion .lema { flex: 0 0 100%; }
+/* sin fecha arriba y el nombre de la rutina en una línea (Italo 2026-12-05) */
+.top.top-sesion h1 { font-size: calc(18px - 2px * var(--hp)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bodyfab .bf-lado { order: -1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .pg-global { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
 .pg-global b { font-family: var(--display); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; } .pg-global b.sube { color: var(--ok); } .pg-global b.baja { color: var(--bad); }
@@ -1313,7 +1315,6 @@ let HIST = [];
 const nuevoId = () => crypto.randomUUID();
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const DIAS_L = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-const fechaHoy = () => { const f = new Date(); return `${DIAS_L[f.getDay()]} ${f.getDate()} ${MESES_C[f.getMonth()]}`; };
 const horaTxt = iso => { const f = new Date(iso); return `${f.getHours()}:${String(f.getMinutes()).padStart(2, '0')}`; };
 const lunesDe = f => { const l = new Date(f); l.setHours(0, 0, 0, 0); l.setDate(l.getDate() - (l.getDay() + 6) % 7); return l; };
 const kgDe = (peso, u) => peso == null ? null : u === 'lb' ? Math.round(peso / 2.20462 * 100) / 100 : +peso;
@@ -3114,7 +3115,7 @@ function render() {
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
-      <div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}

@@ -47,6 +47,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `supabase/LEEME.md`: pasos para correo propio con Resend, publicar la app de Google y borrar cuenta.
 - Pendiente: ver Pendientes abiertos (Italo corre `esquema.sql`, correo de contacto en la política). Commit: el de este PR.
 
+## 2026-12-05 · Claude (hilo "Actualizar artefacto con la app actual") · Sin fecha arriba y nombre de rutina en una línea
+
+- Italo: sacar la fecha de hoy ("Sábado 5 dic") de todos lados y achicar el nombre de la rutina para que quepa en una línea.
+- Se quitó la fecha del encabezado de todas las pestañas (`fechaHoy` ya no se usa y se borró). En la sesión, el nombre de la rutina va a 18 px en una línea (con "…" si igual no cabe). Las fechas de sesiones pasadas (historial) se mantienen.
+
+---
+
 ## 2026-12-05 · Claude (hilo "Agregar rutinas base para principiantes") · Rutinas base
 
 - Italo pidió rutinas base para ayudar a quien parte, como opción y no como foco. Botón "Rutinas base" junto a "+ Crear rutina" (lista de Entrenamiento y ventana "¿Qué entrenas hoy?") que abre una ventana con 3 planes: Cuerpo completo, Torso y pierna, y Empuje, tirón y pierna. Cada plan muestra su muñeco, cuántas rutinas trae y cuántas veces a la semana; al tocarlo se ven los ejercicios y "Agregar a mis rutinas" las copia como rutinas propias (luego se abre la primera en la lista). Explicación corta detrás de la "i".
