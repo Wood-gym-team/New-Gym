@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-05 | Hilo Claude "Agregar récords personales" | `claude/project-thread-w83aqh` | `app/index.html`: récords por ejercicio (cálculo, placa al marcar, sección en Progreso) |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -45,7 +44,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Al marcar una serie que rompe un récord sale una placa dorada ("Récord de peso · 82,5 kg", "Récord de fuerza" o "Récord · 9 reps con 60 kg") que sube sobre la fila, después del % del PR 71, con vibración corta. La fila queda con una ★ en "Última vez".
 - En Progreso, sección nueva **Récords** (plegada como las otras): cuántos en 4 semanas, el último y barras por semana. Abierta: cada ejercicio con su mejor marca; al tocarlo, mayor peso, mejor fuerza y más reps con cada peso. Explicación detrás de la "i".
 - Código en `app/index.html`: `calcRecords`, `recDeLog`, `fiestaRecord`, `recordsDetalle`, `recInfoSheet`.
-- Pendiente: que Italo lo pruebe y dé el ok antes de fusionar. El artefacto Woodgym no se tocó (lo publica otro hilo).
+- Pasar de un ejercicio sin peso a hacerlo con lastre (dominadas de 0 a 5 kg) cuenta como récord de peso (lo encontró la revisión de Codex).
+- Italo dio el ok para fusionar. El artefacto Woodgym no se tocó (lo publica otro hilo).
 - Commit: el de este PR.
 
 ---

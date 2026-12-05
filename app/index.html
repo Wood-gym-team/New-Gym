@@ -2393,7 +2393,7 @@ const recCopia = s => ({ ...s, reps: { ...s.reps } });
 function recTipos(s, kg, r, rir) {
   const t = [];
   if (!r) return t;
-  if (kg > 0 && s.kg > 0 && kg > s.kg + 1e-6) t.push('peso');
+  if (kg > 0 && kg > s.kg + 1e-6) t.push('peso'); // de 0 (sin peso) a con lastre también cuenta
   if (kg > 0 && s.fz > 0 && e1rm(kg, r, rir) > s.fz + 0.05) t.push('fuerza');
   const k = s.reps[recClave(kg)]; if (k && r > k.r) t.push('reps');
   return t;
