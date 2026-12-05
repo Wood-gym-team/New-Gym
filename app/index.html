@@ -491,7 +491,8 @@ details.det { margin-top: -4px; }
 
 /* pestañas */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; padding: 4px max(16px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
-.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+/* la pestaña Entrenamiento lleva el nombre más largo: su columna es un poco más ancha (Italo 2026-12-05) */
+.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
 /* inicio: calendario de días entrenados */
 .cal-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
 .cal-dl { display: grid; grid-template-rows: 12px repeat(var(--nr), 18px) 30px; gap: 4px; font-size: 11px; color: var(--muted); line-height: 18px; white-space: nowrap; }
@@ -2359,7 +2360,7 @@ function viewInicio() {
       </div>` : ''}
     </div>`;
   return `
-    <div class="rut-head"><img class="rut-logo" src="iconos/logo.png" alt=""><h2>Tus rutinas</h2></div>
+    <div class="rut-head"><img class="rut-logo" src="iconos/logo.png" alt=""><h2>Entrenamiento</h2></div>
     <div class="rut-list">${RUT.map(item).join('')}</div>
     <button class="btn ghost block" data-a="rutNew">+ Crear rutina</button>`;
 }
@@ -2715,7 +2716,7 @@ function render() {
     ${(views[S.tab] || views.inicio)()}
   </main>
   <nav class="tabs"><div class="tabs-in">
-    ${[['inicio','Inicio'],['hoy','Sesión'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
+    ${[['inicio','Inicio'],['hoy','Entrenamiento'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
   </div></nav>
   ${S.edSheet ? edSheet() : ''}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
@@ -3051,7 +3052,7 @@ function fbPos() {
 function fbVista() {
   const bgs = [...document.querySelectorAll('#root .sheet-bg')], sh = bgs.pop();
   const ventana = sh ? ((sh.querySelector('h2') || sh.querySelector('.eyebrow') || {}).textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) : null;
-  const tab = { inicio: 'Inicio', hoy: 'Sesión', progreso: 'Progreso', cuenta: 'Cuenta' }[S.tab] || S.tab;
+  const tab = { inicio: 'Inicio', hoy: 'Entrenamiento', progreso: 'Progreso', cuenta: 'Cuenta' }[S.tab] || S.tab;
   const rut = S.tab === 'hoy' && !S.home && RUT[S.rut] ? RUT[S.rut].name : null;
   const pantalla = [tab, S.tab === 'hoy' && S.home ? 'lista de rutinas' : rut, ventana ? `ventana "${ventana}"` : null].filter(Boolean).join(' · ');
   // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno

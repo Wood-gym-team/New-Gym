@@ -37,6 +37,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Pestaña Sesión pasa a Entrenamiento
+
+- Italo: que la pestaña Sesión y el encabezado de esa pantalla se llamen "Entrenamiento". Cambian el nombre de la pestaña, el título de la lista de rutinas ("Tus rutinas" → "Entrenamiento") y el nombre de la pantalla que guardan los comentarios con burbuja. La columna de la pestaña es 1,25 veces más ancha para que quepa en celulares de 320-360 px. El código interno sigue usando `hoy`.
+- Revisado con Playwright a 320, 360 y 400 px: el nombre cabe sin cortarse. `verificar.sh` → TODO OK.
+
+---
+
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · zonas plegables en Cumplimiento
 
 - Italo pidió en el artifact que Por músculo de Cumplimiento también se pueda contraer. `porMusculoHtml` ahora hace lo mismo que Fuerza: zonas cerradas que se abren al tocarlas (`cumpGrupo`, `S.cumpGrupo`) y Pecho y Abdomen al final. Solo se usa en Progreso.
