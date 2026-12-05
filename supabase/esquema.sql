@@ -395,3 +395,46 @@ end;
 $$;
 revoke all on function public.metricas_uso(integer) from public, anon;
 grant execute on function public.metricas_uso(integer) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Cuentas Pro (2026-12-05, base para cobrar; todavía no se cobra).
+-- Una fila por usuario con plan pagado o regalado. La app solo la LEE (cada
+-- uno la suya). Nadie la escribe desde la app: la llenan el SQL Editor (para
+-- regalar Pro a testers) y, más adelante, el aviso de pago de Flow o de las
+-- tiendas, desde el servidor. Así nadie se marca Pro a sí mismo.
+-- Regalar Pro a alguien (en el SQL Editor, con su correo):
+--   insert into public.suscripciones (user_id, estado, fuente, hasta)
+--   select id, 'activa', 'manual', null from auth.users where email = 'CORREO'
+--   on conflict (user_id) do update set estado = 'activa', fuente = 'manual', hasta = null;
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.suscripciones (
+  user_id        uuid primary key references auth.users (id) on delete cascade,
+  plan           text not null default 'pro' check (plan in ('pro')),
+  estado         text not null check (estado in ('prueba', 'activa', 'cancelada', 'vencida')),
+  fuente         text not null check (fuente in ('manual', 'flow', 'mercado_pago', 'google_play', 'app_store')),
+  hasta          timestamptz,                         -- null = sin fecha de término
+  referencia     text,                                -- id del pago o de la suscripción en la pasarela
+  actualizado_en timestamptz not null default now()
+);
+alter table public.suscripciones enable row level security;
+drop policy if exists ve_la_suya on public.suscripciones;
+create policy ve_la_suya on public.suscripciones for select to authenticated
+  using (user_id = (select auth.uid()));
+revoke all on public.suscripciones from anon, authenticated;
+grant select on public.suscripciones to authenticated;
+
+create or replace function public.es_pro()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.suscripciones
+    where user_id = auth.uid() and estado in ('prueba', 'activa') and (hasta is null or hasta > now())
+  );
+$$;
+revoke all on function public.es_pro() from public, anon;
+grant execute on function public.es_pro() to authenticated;

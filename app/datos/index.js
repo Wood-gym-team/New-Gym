@@ -206,6 +206,20 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
       if (!v) throw new Error('Se perdió el inicio de sesión con Google. Prueba de nuevo.');
       return alEntrar(await remoto.canjearCodigo(codigo, v));
     },
+    // ¿La cuenta es Pro? { pro, hasta }. Sin señal usa lo último que se supo en este celular.
+    // Por ahora no bloquea nada: es la base para cobrar más adelante.
+    async plan() {
+      const clave = usuario ? `gym-plan-${usuario.id}` : null;
+      const copia = () => { try { return JSON.parse(almacen.getItem(clave)) || { pro: false }; } catch { return { pro: false }; } };
+      if (!usuario || !remoto) return { pro: false };
+      try {
+        const s = await remoto.suscripcion();
+        const vigente = !!s && ['prueba', 'activa'].includes(s.estado) && (!s.hasta || new Date(s.hasta) > new Date());
+        const p = { pro: vigente, hasta: vigente ? s.hasta || null : null };
+        try { almacen.setItem(clave, JSON.stringify(p)); } catch { /* sin espacio */ }
+        return p;
+      } catch { return copia(); }
+    },
     // Borra la cuenta en la nube y la copia de este celular. Sin cuenta, borra solo lo del celular.
     // Si la función no existe en Supabase (falta correr esquema.sql), lanza error con estado 404.
     async borrar() {

@@ -402,6 +402,7 @@ p { margin: 0; }
 .lg-acepto { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 4px; line-height: 1.4; }
 .lg-acepto input { margin-top: 2px; flex: none; }
 a.hs-row { text-decoration: none; }
+.cuenta-pro { color: var(--accent); font-weight: 600; }
 .uso-tabla { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .uso-tabla th, .uso-tabla td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--surface-2); }
 .uso-tabla th:first-child, .uso-tabla td:first-child { text-align: left; }
@@ -1634,8 +1635,8 @@ function usarDiseno() {
 }
 async function cargarConfigApp() {
   if (!DB || !DB.app) return;
-  const [d, admin] = await Promise.all([DB.app.leer(), DB.app.esAdmin()]);
-  S.configApp = d || {}; S.esAdmin = admin;
+  const [d, admin, plan] = await Promise.all([DB.app.leer(), DB.app.esAdmin(), DB.cuenta.plan ? DB.cuenta.plan() : { pro: false }]);
+  S.configApp = d || {}; S.esAdmin = admin; S.plan = plan;
   if (S.esAdmin && !S.prs) prCargar();
   if (S.tab === 'cuenta') render();
 }
@@ -1805,6 +1806,7 @@ function viewCuenta() {
     <section class="card cuenta-perfil">
       <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
       ${u && u.nombre ? `<p class="small muted">${esc(u.email || '')}</p>` : ''}
+      ${u && S.plan && S.plan.pro ? `<p class="small cuenta-pro">Woodgym Pro${S.plan.hasta ? ` · hasta el ${fechaTxt(new Date(S.plan.hasta))}` : ''}</p>` : ''}
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>

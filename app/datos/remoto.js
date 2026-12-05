@@ -238,6 +238,14 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     });
   }
 
+  // Plan de la cuenta conectada: la fila de suscripciones (solo se puede leer la propia) o null.
+  async function suscripcion() {
+    const pase = await paseVigente();
+    if (!pase) return null;
+    const filas = await pedir('/rest/v1/suscripciones?select=plan,estado,fuente,hasta', { pase });
+    return Array.isArray(filas) && filas[0] ? filas[0] : null;
+  }
+
   // Números de uso por semana (solo para administradores; función metricas_uso de esquema.sql).
   async function metricasUso(semanas = 12) {
     const pase = await paseVigente();
@@ -254,5 +262,5 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
   }
 
   return { crearCuenta, reenviarConfirmacion, paseDeEnlace, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp,
-    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso };
+    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso, suscripcion };
 }
