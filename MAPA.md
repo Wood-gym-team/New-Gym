@@ -35,6 +35,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
     remoto.js          cliente mínimo de Supabase por HTTP
     prueba.html        página para probar cuenta, series y sincronización
 disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
+multimedia/            galería de todas las imágenes del proyecto (capturas, mapa de calor, íconos de prueba) y muneco-3d/ para los prototipos de Blender; la app no usa nada de acá
 supabase/
   esquema.sql          tablas rutinas/sesiones/series/ajustes, admins/config_app y comentarios; triggers y permisos (RLS)
   LEEME.md             cómo crear el proyecto Supabase, activar Google y publicar
