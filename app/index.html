@@ -598,11 +598,11 @@ details.det { margin-top: -4px; }
 /* las semanas se desvanecen en los bordes en vez de cortarse (Italo 2026-11-30) */
 .wks { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }
 .wks::-webkit-scrollbar { display: none; }
-.wk { flex: none; scroll-snap-align: center; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 7px; display: inline-flex; align-items: baseline; gap: 4px; font-size: 10.5px; line-height: 16px; color: var(--muted); white-space: nowrap; }
+.wk { flex: none; scroll-snap-align: center; border: 0; border-bottom: 2px solid var(--line); background: none; border-radius: 0; padding: 6px 7px; display: inline-flex; align-items: baseline; gap: 4px; font-size: 11px; line-height: 16px; color: var(--muted); white-space: nowrap; }
 .wk b { font-family: var(--display); font-size: 12.5px; color: var(--ok); }
 .wk b.mid { color: var(--warn); } .wk b.low { color: var(--bad); }
-.wk.rng { background: var(--accent-soft); border-color: transparent; }
-.wk.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; color: var(--ink); }
+.wk.rng { border-bottom-color: color-mix(in srgb, var(--accent) 52%, var(--line)); }
+.wk.sel { border-bottom-color: var(--accent); color: var(--ink); }
 .wk i { font-style: normal; color: var(--accent); }
 /* sin el destello celeste del celular al tocar (Italo 2026-12-03) */
 button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
@@ -618,35 +618,34 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .cump-sheet > * { flex-shrink: 0; }
 /* Pestaña Progreso (Italo 2026-12-04) */
 #pg-cump, #pg-const, #pg-fza { scroll-margin-top: 80px; }
-#pg-cump .cump-top, #pg-const .cump-top, #pg-fza .cump-top { align-items: center; gap: 8px; }
-.pg-card { display: grid; grid-template-columns: minmax(0, 1fr) 112px; grid-template-areas: "t g" "v g" "s g"; column-gap: 14px; row-gap: 2px; align-items: center; width: 100%; padding: 14px 14px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.pg-card-t { grid-area: t; display: flex; align-items: center; gap: 4px; min-width: 0; }
-.pg-card-t h2 { margin: 0; font-size: 17px; }
-.pg-card-t .fold-chev { width: 10px; font-size: 15px; text-align: center; }
-.pg-card-v { grid-area: v; padding-left: 14px; font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.pg-card-v small { font-size: 14px; font-weight: 600; color: var(--muted); }
-.pg-card-v.sube { color: var(--ok); } .pg-card-v.baja { color: var(--bad); } .pg-card-v.mid { color: var(--warn); }
-.pg-card-s { grid-area: s; padding-left: 14px; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pg-card-g { grid-area: g; position: relative; height: 44px; align-self: end; }
-.pg-card-g svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.pg-card-g rect { fill: var(--accent); } .pg-card-g rect.cur { opacity: .45; }
-.pg-card-g rect.ok { fill: var(--ok); } .pg-card-g rect.mid { fill: var(--warn); } .pg-card-g rect.low { fill: var(--bad); }
-.pg-card-g path { fill: none; stroke: var(--ok); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.pg-card-g line.base { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.pg-resumen { display: grid; grid-template-columns: minmax(0, 1fr) clamp(72px, 27vw, 112px) 12px; gap: 10px; align-items: center; width: 100%; padding: 4px 2px; border: 0; border-radius: 0; background: none; color: inherit; text-align: left; }
+.pg-resumen:active { background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
+.pg-resumen-texto { display: flex; flex-direction: column; gap: 3px; }
+.pg-resumen-titulo { font: 700 20px/1.05 var(--display); }
+.pg-resumen-valor { font: 700 30px/1.05 var(--display); font-variant-numeric: tabular-nums; }
+.pg-resumen-valor small { font-size: 14px; font-weight: 600; color: var(--muted); }
+.pg-resumen-valor.sube { color: var(--ok); } .pg-resumen-valor.baja { color: var(--bad); } .pg-resumen-valor.mid { color: var(--warn); }
+.pg-resumen-sub { font: 400 12.5px/1.35 var(--body); color: var(--muted); }
+.pg-resumen .fold-chev { margin: 0; font-size: 20px; text-align: center; }
+.pg-resumen-grafico { position: relative; height: 44px; }
+.pg-resumen-grafico svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.pg-resumen-grafico rect { fill: var(--accent); } .pg-resumen-grafico rect.cur { opacity: .45; }
+.pg-resumen-grafico rect.ok { fill: var(--ok); } .pg-resumen-grafico rect.mid { fill: var(--warn); } .pg-resumen-grafico rect.low { fill: var(--bad); }
+.pg-resumen-grafico path { fill: none; stroke: var(--ok); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pg-resumen-grafico line.base { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .pg-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--ok); }
 .pg-ctl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: -2px; }
-.pg-ctl .seg { flex: none; width: 150px; padding: 3px; } .pg-ctl .seg button { padding: 5px 2px; font-size: 12px; }
-#pg-cump, #pg-const, #pg-fza { gap: 14px; }
-.inicio-seccion#pg-fza, .inicio-seccion#pg-cump, .inicio-seccion#pg-const { border-top: 0; padding-top: 4px; }
-.pg-cabeza { cursor: default; grid-template-columns: auto minmax(0, 1fr); }
+.pg-rango { display: flex; gap: 4px; }
+.pg-rango button { min-width: 44px; min-height: 36px; padding: 4px; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; background: none; font-size: 12px; color: var(--muted); }
+.pg-rango button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 600; }
 .pg-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pg-kpis > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 4px 0 4px 8px; border-left: 1px solid var(--line); }
 .pg-kpis b { font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .pg-kpis b.sube { color: var(--ok); } .pg-kpis b.baja { color: var(--bad); }
 .pg-kpis span { font-size: 12px; color: var(--muted); line-height: 1.25; }
 .pg-barras { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; }
-.pg-col { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; }
-.pg-col.sel { background: var(--surface-2); }
+.pg-col { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; font: inherit; }
+.pg-col.sel { border-bottom-color: var(--accent); }
 .pg-n { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 12px; }
 .pg-b { width: 60%; max-width: 18px; border-radius: 3px 3px 1px 1px; background: var(--accent); }
 .pg-col.cur .pg-b { opacity: .5; }
@@ -707,9 +706,6 @@ html:has(.sheet-bg) { overflow: hidden; }
 .mus-row.mus-h .bar { height: 7px; }
 .mus-row.sin-meta .fill { background: var(--line); }
 .cump-sub { margin: 6px 0 -4px; font-size: 15px; }
-.cump-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-.cump-top .seg { flex: none; width: 150px; padding: 3px; }
-.cump-top .seg button { padding: 5px 2px; font-size: 12px; }
 .seg-sm { width: 210px; padding: 3px; border-radius: 9px; }
 .seg-sm button { padding: 4px 6px; font-size: 12px; }
 .cump-how { font-size: 12px; color: var(--muted); }
@@ -2371,7 +2367,7 @@ function cumpDatos() {
 }
 const cumpBarras = ({ celdas, NR }) => `<div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>`;
 function cumpDetalle({ sems, semW, R, ws, W, musR, col }) {
-  const tit = pgTitulo('cump', 'Cumplimiento', { valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja' }[nivel(W.pts)], sub: `${musR.filter(x => x.a >= x.b).length} de ${musR.length} músculos en meta`, graf: miniBarras(sems.map(x => x.pts), v => nivel(v) || 'ok', 100) }, `<button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button><div class="seg pg-seg">${[1, 2, 4].map(n => `<button class="${R === n ? 'on' : ''}" data-a="cumpRange" data-v="${n}">${n} sem</button>`).join('')}</div>`);
+  const tit = pgTitulo('cump', 'Cumplimiento', { valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja' }[nivel(W.pts)], sub: `${musR.filter(x => x.a >= x.b).length} de ${musR.length} músculos en meta`, graf: miniBarras(sems.map(x => x.pts), v => nivel(v) || 'ok', 100) }, `<button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button><div class="pg-rango" role="group" aria-label="Rango de semanas">${[1, 2, 4].map(n => `<button data-a="cumpRange" data-v="${n}" aria-pressed="${R === n}">${n} sem</button>`).join('')}</div>`);
   if (pgPlegada('cump')) return tit;
   return `${tit}
       <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
@@ -2465,12 +2461,15 @@ function constanciaHtml({ sems, semW }) {
 // parten cerradas; se abren al tocar el título o al llegar desde Inicio (Italo 2026-12-04)
 const pgPlegada = k => !(S.pgFold && S.pgFold[k] === false);
 // Cada bloque muestra un resumen: valor grande, una línea corta y un mini gráfico de 12 semanas (Italo 2026-12-05)
-const pgTitulo = (k, titulo, r, extra = '') => `<button class="pg-card" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}">
-    <span class="pg-card-t"><span class="fold-chev ${pgPlegada(k) ? '' : 'open'}" aria-hidden="true">›</span><h2>${titulo}</h2></span>
-    <span class="pg-card-v ${r.cls || ''}">${r.valor}${r.unidad ? `<small>${r.unidad}</small>` : ''}</span>
-    <span class="pg-card-s">${r.sub}</span>
-    <span class="pg-card-g" aria-hidden="true">${r.graf}</span>
-  </button>${!pgPlegada(k) && extra ? `<div class="pg-ctl">${extra}</div>` : ''}`;
+const pgTitulo = (k, titulo, r, extra = '') => `<h2><button class="pg-resumen" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}" aria-labelledby="pg-titulo-${k}" aria-describedby="pg-valor-${k} pg-sub-${k}">
+    <span class="pg-resumen-texto">
+      <span class="pg-resumen-titulo" id="pg-titulo-${k}">${titulo}</span>
+      <span class="pg-resumen-valor ${r.cls || ''}" id="pg-valor-${k}">${r.valor}${r.unidad ? `<small>${r.unidad}</small>` : ''}</span>
+      <span class="pg-resumen-sub" id="pg-sub-${k}">${r.sub}</span>
+    </span>
+    <span class="pg-resumen-grafico" aria-hidden="true">${r.graf}</span>
+    <span class="fold-chev ${pgPlegada(k) ? '' : 'open'}" aria-hidden="true">›</span>
+  </button></h2>${!pgPlegada(k) && extra ? `<div class="pg-ctl">${extra}</div>` : ''}`;
 // mini barras: una por semana; la última (en curso) más tenue
 function miniBarras(vals, clase = () => '', max = Math.max(1, ...vals)) {
   const n = vals.length, w = 100 / n;
