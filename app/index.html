@@ -813,14 +813,14 @@ html:has(.sheet-bg) { overflow: hidden; }
 .btn.emp-btn.curso { --boton-tinte: var(--ok); }
 .emp-btn small { font-weight: 500; opacity: .85; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 /* carrusel de ejercicios en Entrenamiento (Italo 2026-12-05) */
-.exc { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: none; }
-.exc::-webkit-scrollbar { display: none; }
-.exc-it { flex: none; width: 96px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; border: 0; border-right: 1px solid var(--line); background: transparent; padding: 6px; text-align: left; color: inherit; }
-.exc-fig { height: 84px; display: grid; place-items: center; overflow: hidden; }
-.exc-fig .bodyfig { max-height: 80px; max-width: 100%; width: auto; height: auto; display: block; }
-.exc-n { text-align: center; font-size: 13px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.exc-mas { background: var(--accent-soft); color: var(--accent); font-size: 34px; font-weight: 300; }
-.exc-todos .exc-n { color: var(--accent); }
+.sec-t { display: flex; align-items: center; justify-content: space-between; min-height: 30px; margin: 4px 2px 2px; }
+.exc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; padding: 0 0 10px; }
+.exc-it { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; border-radius: 10px; background: transparent; padding: 4px 0; color: inherit; }
+.exc-it:active { background: var(--surface-2); }
+.exc-fig { height: 40px; width: 100%; display: grid; place-items: center; overflow: hidden; }
+.exc-fig .bodyfig { max-height: 40px; max-width: 100%; width: auto; height: auto; display: block; }
+.exc-n { text-align: center; font-size: clamp(9px, 2.65vw, 10.5px); font-weight: 600; line-height: 1.2; letter-spacing: -.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+@media (max-width: 340px) { .exc-n { font-size: 8.5px; letter-spacing: -.2px; } }
 .pk-pic.sin-foto { background: var(--accent-soft); }
 .exa-top { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; gap: 12px; align-items: center; }
 .exa-top h2 { margin: 2px 0; font-size: 20px; }
@@ -2779,9 +2779,10 @@ function excOrden() {
 }
 function exCarrusel() {
   const lv = g => { const o = {}; g.m.forEach(m => o[m] = { v: 1 }); if (g.m.includes('lat')) o.front = { v: 1 }; return o; };
-  return `<div class="exc" role="list">
+  return `<div class="sec-t"><span class="eyebrow">Ejercicios</span></div>
+  <div class="exc" role="list" aria-label="Ejercicios por músculo">
     ${excOrden().map(g => `<button class="exc-it" role="listitem" data-a="exGrupo" data-v="${g.n}"><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`).join('')}
-    <button class="exc-it exc-todos" data-a="exTodos"><span class="exc-fig exc-mas" aria-hidden="true">›</span><span class="exc-n">Todos</span></button>
+    <button class="exc-it" role="listitem" data-a="exTodos"><span class="exc-fig">${window.MUNECO.html(Object.fromEntries(Object.keys(MUS).map(m => [m, { v: 1 }])), 'frente')}</span><span class="exc-n">Todos</span></button>
   </div>`;
 }
 function exTodosItems() {
@@ -2824,6 +2825,7 @@ function viewInicio() {
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO)}
     ${exCarrusel()}
+    <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
     <div class="rut-list">${RUT.map(item).join('')}</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>`;
 }
