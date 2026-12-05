@@ -1756,9 +1756,13 @@ function act(a, v) {
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
     case 'cambioNo': S.cambio = null; break;
+    // el stop de la lista pregunta antes de terminar (Italo 2026-12-05)
+    case 'finPedir': S.finConf = true; break;
+    case 'finNo': S.finConf = false; break;
+    case 'finSi': S.finConf = false; act('finish'); return;
     case 'cambioSi': { const c = S.cambio; S.cambio = null; if (!c) break; S.cambioOk = true; act(c.a, c.v); return; }
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': S.cambio = null; S.exAcc = null; S.exTodos = false; S.empVer = false; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.empVer = false; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -2463,7 +2467,7 @@ function viewInicio() {
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
   const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item" data-rut="${k}" data-id="${x.id}">
       <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>${x.last ? `<span>${x.last}</span>` : ''}` : ''}</span></span></button>
-      <span class="rut-acts"><button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>${enCurso(k) ? `<button class="rut-stop" data-a="finish" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
+      <span class="rut-acts"><button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
         <button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>
@@ -2837,6 +2841,10 @@ function render() {
   ${S.hsVer ? hsSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
+  ${S.finConf && RUT[S.rut] ? `<div class="sheet-bg" data-a="finNo"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Entrenamiento en curso</span><h2>¿Terminar ${esc(RUT[S.rut].name)}?</h2>
+    <div class="btn-row"><button class="btn ghost" data-a="finNo">Seguir entrenando</button><button class="btn primary" data-a="finSi">Terminar</button></div>
+  </div></div>` : ''}
   ${S.cambio && RUT[S.rut] ? `<div class="sheet-bg" data-a="cambioNo"><div class="sheet" data-a="noop">
     <span class="eyebrow">Entrenamiento en curso</span><h2>¿Terminar ${esc(RUT[S.rut].name)}?</h2>
     <p class="small muted">Para empezar ${S.cambio.a === 'empLibre' ? 'sin rutina' : esc((RUT[+S.cambio.v] || {}).name || 'otro')} se termina el que está en curso. Lo que registraste queda guardado.</p>
