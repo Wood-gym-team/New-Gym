@@ -38,6 +38,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar rutinas base para principiantes") · Rutinas base
+
+- Italo pidió rutinas base para ayudar a quien parte, como opción y no como foco. Botón "Rutinas base" junto a "+ Crear rutina" (lista de Entrenamiento y ventana "¿Qué entrenas hoy?") que abre una ventana con 3 planes: Cuerpo completo, Torso y pierna, y Empuje, tirón y pierna. Cada plan muestra su muñeco, cuántas rutinas trae y cuántas veces a la semana; al tocarlo se ven los ejercicios y "Agregar a mis rutinas" las copia como rutinas propias (luego se abre la primera en la lista). Explicación corta detrás de la "i".
+- Datos nuevos en `data/rutinas-base.json` (slots con A/B/C, series y reps); `armar_catalogo.py` los pasa a `app/catalogo.js` como `BASE` y `validar_datos.py` revisa que los ejercicios existan y que las alternativas sean equivalentes. En `app/index.html`: `BASE_RUT`, `baseSheet()`, acciones `baseAbrir/baseVer/baseInfo/baseUsar`.
+- Pendiente: que Italo revise los ejercicios y series de cada plan.
+- Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · Woodgym deja de ser solo personal
 
 - Italo decidió que Woodgym se lanza al público. En `DECISIONES.md` › Producto se cambió "App personal de un solo usuario (Italo)… Sin publicidad, sin pagos, no va a tiendas de apps" (2026-11-23) por el lanzamiento por fases con cobro freemium y sin publicidad dentro de la app.
