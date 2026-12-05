@@ -2641,6 +2641,16 @@ function pickerHtml() {
 }
 
 // Muñeco de músculos: se pinta según lo que llevas hoy (o en la semana)
+// Cuánto pinta una serie de hoy en el muñeco: su fuerza estimada frente a tu mejor marca en ese ejercicio
+// (Italo 2026-12-05: 100 series sin peso no deberían pintar nada). Si el ejercicio nunca ha llevado peso
+// (dominadas, flexiones), cada serie cuenta entera, como antes.
+function intensidad(l) {
+  const kg = +l.w || 0, hist = FZA.ex[l.ex], hoy = S.logs.filter(x => x.ex === l.ex && +x.w > 0 && x.r);
+  const mejor = Math.max(0, ...(hist ? hist.pts.map(p => p.v) : []), ...hoy.map(x => e1rm(+x.w, x.r, x.rir)));
+  if (!mejor) return 1;
+  if (!kg || !l.r) return 0;
+  return Math.min(1, e1rm(kg, l.r, l.rir) / mejor);
+}
 function bodyLevels(mode) {
   const lv = {};
   if (mode === 'semana') {
@@ -2653,7 +2663,7 @@ function bodyLevels(mode) {
   const add = (t, e, k) => { e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * 0.5); };
   const cut = cutSet();
   DAY.forEach((d, si) => { if (!cut.has(si) || logsFor(si).length) add(plan, exOf(si), Math.max(nS(si), logsFor(si).length)); });
-  S.logs.forEach(l => add(done, EX[l.ex], 1));
+  S.logs.forEach(l => add(done, EX[l.ex], intensidad(l)));
   Object.keys(plan).forEach(m => lv[m] = { v: Math.min(1, (done[m] || 0) / plan[m]), a: done[m] || 0, b: plan[m] });
   return lv;
 }
@@ -2688,7 +2698,7 @@ function bodySheet() {
     <div class="body-big">${window.MUNECO.html(lv)}</div>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
     <div class="mus-list">${rows || '<span class="muted">Nada planificado.</span>'}</div>
-    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy. Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo semanal de cada músculo.'}</p>
+    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy, cada una según su fuerza estimada frente a tu mejor marca (una serie a tu mejor marca cuenta 1; sin peso, 0). Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo semanal de cada músculo.'}</p>
     <button class="btn primary block" data-a="bodyClose">Cerrar</button>
   </div></div>`;
 }
