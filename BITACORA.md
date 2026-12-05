@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Progreso sin bajada
+
+- Por comentario de Italo en el artefacto, la cabecera de Progreso ya no muestra la frase de abajo; queda solo el título.
+- Pendiente: nada.
+
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · barras antes/ahora en Por ejercicio
 
 - Italo dijo que el "+10%" de cada zona en Fuerza › Por ejercicio no se entiende y que es mucha información. Al abrir una zona, cada ejercicio muestra ahora dos barras en kg (fuerza estimada al empezar, en gris, y ahora, en verde o rojo) con la misma escala dentro de la zona, y el % al lado. Tocar el ejercicio sigue abriendo su gráfico semana a semana.
