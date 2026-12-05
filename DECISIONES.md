@@ -10,7 +10,7 @@
 
 ## Producto
 
-- App **personal** de un solo usuario (Italo), en español de Chile. Sin publicidad, sin pagos, no va a tiendas de apps. (Italo, 2026-11-23)
+- **Woodgym se lanza al público** (Italo, 2026-12-05; reemplaza "app personal de un solo usuario, sin publicidad, sin pagos, no va a tiendas" del 2026-11-23): en español de Chile, para público intermedio-avanzado (con una opción para principiantes). Plan por fases: primero seguridad y privacidad, luego beta gratis en la web, luego Play Store y App Store solo si Android funciona. Cobro **freemium**: registrar sigue gratis y lo que te hace avanzar va en un plan pagado. Sin publicidad dentro de la app. Precio, qué va gratis y qué va pagado, repo público o privado y persona o empresa siguen por decidir; la propuesta está en el documento "Woodgym: plan para publicar y ganar plata" (Claude Docs).
 - El problema central: elegir rápido una alternativa equivalente cuando una máquina está ocupada, llevar las series duras por músculo en la semana y saber cuándo subir peso. (Italo, 2026-11-23)
 - **La app parte en blanco.** La rutina personal de Italo no va en el repo ni en los datos; él arma, ordena y edita sus días y ejercicios a mano. (Italo, 2026-11-23)
 - El foco por ahora es la app; las consultas de series y volumen de su rutina vienen después. (Italo, 2026-11-23)
