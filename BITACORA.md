@@ -31,12 +31,36 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
 - [x] **Puntaje de cumplimiento** (2026-11-26): Italo decidió el 2026-12-03 que sea solo el porcentaje de series semanales (sin días ni esfuerzo).
 - [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
-- [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
+- [x] **Evitar la pausa de Supabase gratis** (2026-11-26): `.github/workflows/despertar-supabase.yml` consulta la base cada 3 días (2026-12-05, PR 77). Funciona solo cuando el PR esté en `main` y usa las variables `SUPABASE_URL`/`SUPABASE_CLAVE` que ya existen.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
+- [ ] **Fase 0 del lanzamiento** (2026-12-05): Italo tiene que volver a correr `supabase/esquema.sql` (crea `borrar_mi_cuenta`, `metricas_uso` y `suscripciones`), comprar el dominio y seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google. Falta poner en `app/privacidad.html` un correo de contacto y el nombre del responsable cuando haya dominio (el repo es público: Italo decide qué nombre va). Revisar el Security Advisor de Supabase (Advisors → Security) y pasar lo que diga.
 - [ ] **Lanzamiento** (2026-12-05): Italo tiene que decidir precio y qué va gratis o pagado, persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · Supabase despierto, Lighthouse y ficha de datos
+
+- **Supabase no se pausa**: workflow `.github/workflows/despertar-supabase.yml` (cada 3 días + botón manual) hace una lectura chica de `config_app` con la clave publishable. Si falla, el workflow queda en rojo.
+- **Lighthouse** (celular, invitado): rendimiento 84, accesibilidad 100, buenas prácticas 100, SEO 90 → se agregó `meta description` en `app/index.html`. Lo que frena es Google Fonts y `catalogo.js`; se deja así por ahora.
+- **Play Store**: borrador de la ficha "Seguridad de los datos" en `docs/publicar-play-store.md`. `app/privacidad.html#borrar-cuenta` explica cómo borrar la cuenta (Google pide un enlace web para eso).
+- Pendiente: lo mismo de la entrada anterior (Italo fusiona, corre `esquema.sql`, dominio, precio, Flow).
+
+## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · uso por semana, cuentas Pro y guía de Play Store
+
+- Italo pidió avanzar solo con lo que no necesita de él. **Uso de la app** en Ajustes de administrador (`usoCard`, `DB.app.metricas`, función `metricas_uso`): cuentas nuevas, activos, sesiones y cuántos siguen a las 4 semanas, solo números.
+- **Cuentas Pro** (base): tabla `suscripciones` + `es_pro()`, `DB.cuenta.plan()` (con copia en el celular) y "Woodgym Pro" en Cuenta. No bloquea nada todavía.
+- `docs/publicar-play-store.md`: pasos para la app de Play (TWA con Bubblewrap), qué falta de Italo y cómo se cobraría con Play Billing. `manifest.webmanifest` lleva `id`.
+- Probado: `esquema.sql` completo en un Postgres 16 local con un `auth` simulado (se puede correr dos veces; `metricas_uso` solo para administradores; `borrar_mi_cuenta` borra todo en cascada y anon no la puede usar; nadie se marca Pro a sí mismo). En el navegador con Supabase simulado: tabla de uso y "Woodgym Pro" sin errores.
+- Pendiente: Italo corre `esquema.sql` completo. Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · fase 0: privacidad, descargar y borrar cuenta
+
+- `app/privacidad.html`: política de privacidad y términos en español (datos que se guardan, proveedores, derechos, edad mínima 14, no es consejo médico). Crear cuenta pide aceptarla (queda en `user_metadata`); bajo Google se avisa.
+- Cuenta → **Tus datos**: Privacidad y términos, Descargar mis datos (JSON, `DB.exportar()`) y Borrar mi cuenta (`DB.cuenta.borrar()` → RPC `borrar_mi_cuenta`; sin cuenta borra la base del celular). Probado en el navegador como invitado: descarga y borrado OK.
+- `supabase/esquema.sql`: función `borrar_mi_cuenta()` y `set search_path` en `gym_al_guardar` (lo marca el Security Advisor). Revisión del esquema: las 8 tablas con RLS, solo la clave pública en la app; sin otros hallazgos graves.
+- `supabase/LEEME.md`: pasos para correo propio con Resend, publicar la app de Google y borrar cuenta.
+- Pendiente: ver Pendientes abiertos (Italo corre `esquema.sql`, correo de contacto en la política). Commit: el de este PR.
 
 ## 2026-12-05 · Claude (hilo "Agregar récords personales") · Récords por ejercicio
 

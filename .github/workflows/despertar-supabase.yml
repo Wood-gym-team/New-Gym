@@ -1,0 +1,29 @@
+# Mantiene despierto el proyecto de Supabase del plan gratis, que se pausa tras
+# 7 días sin uso (mientras haya pocos usuarios puede pasar). Cada 3 días hace una
+# lectura pública y chica (config_app, que todos pueden leer) con la clave pública.
+# Usa las mismas variables del repo que publicar.yml: SUPABASE_URL y SUPABASE_CLAVE.
+# Cuando se pase a Supabase Pro este aviso deja de hacer falta y se puede borrar.
+name: Despertar Supabase
+on:
+  schedule:
+    - cron: '17 11 */3 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lectura chica a Supabase
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_CLAVE: ${{ vars.SUPABASE_CLAVE }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_CLAVE" ]; then
+            echo "::warning::Faltan las variables SUPABASE_URL / SUPABASE_CLAVE"; exit 0
+          fi
+          codigo=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "apikey: $SUPABASE_CLAVE" \
+            "${SUPABASE_URL%/}/rest/v1/config_app?select=id&limit=1")
+          echo "Supabase respondió $codigo"
+          [ "$codigo" = "200" ] || { echo "::error::Supabase no respondió bien ($codigo). ¿Está pausado? Reactívalo en supabase.com."; exit 1; }

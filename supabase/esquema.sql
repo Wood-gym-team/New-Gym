@@ -24,6 +24,7 @@
 create or replace function public.gym_al_guardar()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   -- El dueño siempre es quien está conectado; no se puede escribir a nombre de otro.
@@ -322,3 +323,118 @@ create policy lector_lee on public.comentarios for select to authenticated
 -- Solo puede tocar resuelto y respuesta (ver los grant de arriba).
 create policy lector_responde on public.comentarios for update to authenticated
   using ((select public.es_lector_comentarios())) with check ((select public.es_lector_comentarios()));
+
+-- ---------------------------------------------------------------------------
+-- Borrar mi cuenta (2026-12-05). Lo pide la ley de datos y lo exigen Google
+-- Play y App Store: cada usuario puede borrar su cuenta desde la app.
+-- Borra el usuario de Supabase Auth; sus rutinas, sesiones, series, ajustes y
+-- comentarios se van con él (on delete cascade). Solo puede borrarse a sí
+-- mismo: la función usa auth.uid(), no recibe ningún id.
+-- ---------------------------------------------------------------------------
+
+create or replace function public.borrar_mi_cuenta()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'No hay sesión iniciada';
+  end if;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+revoke all on function public.borrar_mi_cuenta() from public, anon;
+grant execute on function public.borrar_mi_cuenta() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Métricas de uso para administradores (2026-12-05, fase 1 del lanzamiento).
+-- Solo números agregados por semana, nunca datos de una persona:
+--   cuentas_nuevas    cuentas creadas esa semana
+--   activos           personas con al menos una sesión esa semana
+--   sesiones          sesiones registradas esa semana
+--   siguen_4_semanas  de las cuentas creadas esa semana, cuántas entrenaron
+--                     4 semanas después (null si esa semana todavía no llega)
+-- Semanas de lunes a domingo, hora de Chile. Solo la puede usar un administrador.
+-- ---------------------------------------------------------------------------
+
+create or replace function public.metricas_uso(semanas integer default 12)
+returns table (semana date, cuentas_nuevas bigint, activos bigint, sesiones bigint, siguen_4_semanas bigint)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  hoy date := date_trunc('week', now() at time zone 'America/Santiago')::date;
+begin
+  if not public.es_admin() then
+    raise exception 'Solo administradores';
+  end if;
+  return query
+  with s as (
+    select date_trunc('week', x.inicio at time zone 'America/Santiago')::date as sem, x.user_id as uid
+    from public.sesiones x where not x.borrado
+  ), u as (
+    select a.id as uid, date_trunc('week', a.created_at at time zone 'America/Santiago')::date as sem
+    from auth.users a
+  ), w as (
+    select (hoy - 7 * g)::date as sem from generate_series(0, least(greatest(semanas, 1), 104) - 1) g
+  )
+  select w.sem,
+    (select count(*) from u where u.sem = w.sem),
+    (select count(distinct s.uid) from s where s.sem = w.sem),
+    (select count(*) from s where s.sem = w.sem),
+    case when w.sem + 28 > hoy then null else
+      (select count(*) from u where u.sem = w.sem
+         and exists (select 1 from s where s.uid = u.uid and s.sem = w.sem + 28)) end
+  from w
+  order by w.sem desc;
+end;
+$$;
+revoke all on function public.metricas_uso(integer) from public, anon;
+grant execute on function public.metricas_uso(integer) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Cuentas Pro (2026-12-05, base para cobrar; todavía no se cobra).
+-- Una fila por usuario con plan pagado o regalado. La app solo la LEE (cada
+-- uno la suya). Nadie la escribe desde la app: la llenan el SQL Editor (para
+-- regalar Pro a testers) y, más adelante, el aviso de pago de Flow o de las
+-- tiendas, desde el servidor. Así nadie se marca Pro a sí mismo.
+-- Regalar Pro a alguien (en el SQL Editor, con su correo):
+--   insert into public.suscripciones (user_id, estado, fuente, hasta)
+--   select id, 'activa', 'manual', null from auth.users where email = 'CORREO'
+--   on conflict (user_id) do update set estado = 'activa', fuente = 'manual', hasta = null;
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.suscripciones (
+  user_id        uuid primary key references auth.users (id) on delete cascade,
+  plan           text not null default 'pro' check (plan in ('pro')),
+  estado         text not null check (estado in ('prueba', 'activa', 'cancelada', 'vencida')),
+  fuente         text not null check (fuente in ('manual', 'flow', 'mercado_pago', 'google_play', 'app_store')),
+  hasta          timestamptz,                         -- null = sin fecha de término
+  referencia     text,                                -- id del pago o de la suscripción en la pasarela
+  actualizado_en timestamptz not null default now()
+);
+alter table public.suscripciones enable row level security;
+drop policy if exists ve_la_suya on public.suscripciones;
+create policy ve_la_suya on public.suscripciones for select to authenticated
+  using (user_id = (select auth.uid()));
+revoke all on public.suscripciones from anon, authenticated;
+grant select on public.suscripciones to authenticated;
+
+create or replace function public.es_pro()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.suscripciones
+    where user_id = auth.uid() and estado in ('prueba', 'activa') and (hasta is null or hasta > now())
+  );
+$$;
+revoke all on function public.es_pro() from public, anon;
+grant execute on function public.es_pro() to authenticated;
