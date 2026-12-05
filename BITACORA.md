@@ -38,6 +38,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar récords personales") · Récords por ejercicio
+
+- Pedido del plan de lanzamiento (la competencia muestra que la gente pide ver sus récords). Por ejercicio, en toda la historia: **mayor peso**, **mejor fuerza estimada** (la misma cuenta de Fuerza estimada) y **más reps con un peso** ya usado. La primera sesión de un ejercicio no cuenta como récord.
+- Al marcar una serie que rompe un récord sale una placa dorada ("Récord de peso · 82,5 kg", "Récord de fuerza" o "Récord · 9 reps con 60 kg") que sube sobre la fila, después del % del PR 71, con vibración corta. La fila queda con una ★ en "Última vez".
+- En Progreso, sección nueva **Récords** (plegada como las otras): cuántos en 4 semanas, el último y barras por semana. Abierta: cada ejercicio con su mejor marca; al tocarlo, mayor peso, mejor fuerza y más reps con cada peso. Explicación detrás de la "i".
+- Código en `app/index.html`: `calcRecords`, `recDeLog`, `fiestaRecord`, `recordsDetalle`, `recInfoSheet`.
+- Pasar de un ejercicio sin peso a hacerlo con lastre (dominadas de 0 a 5 kg) cuenta como récord de peso (lo encontró la revisión de Codex).
+- Italo dio el ok para fusionar. El artefacto Woodgym no se tocó (lo publica otro hilo).
+- Commit: el de este PR.
+
+---
+
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · "Todos" con muñeco completo
 
 - Italo encontró la lupa demasiado sutil (no la vio al buscar dónde agregar). Se saca la lupa y vuelve una séptima tarjeta "Todos" con el muñeco de cuerpo completo (todo en rojo) que abre todos los ejercicios. Mismo PR 78.
