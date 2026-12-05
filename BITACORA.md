@@ -37,6 +37,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Actualizar artefacto con la app actual") · Muñeco de la sesión según fuerza estimada
+
+- Italo: el rojo del muñeco de la sesión tiene que ir según la fuerza estimada; 100 series sin peso no deberían pintar casi nada.
+- `intensidad(l)` en `app/index.html`: cada serie de hoy suma su 1RM estimado (Epley con RIR, el mismo de Fuerza) dividido por tu mejor marca en ese ejercicio (historial de 12 semanas o la mejor serie de hoy), hasta 1. Sin peso suma 0. Si el ejercicio nunca ha llevado peso (dominadas, flexiones), cuenta entera como antes.
+- Solo cambia el muñeco de la sesión ("Hoy"); el de la semana y el cumplimiento siguen contando series.
+
+---
+
 ## 2026-12-05 · Codex · organización de Cuenta
 
 - Italo pidió simplificar Cuenta manteniendo la información. Se agruparon perfil y sincronización, historial, diseño y comentarios. Las versiones de prueba quedan dentro de Ajustes de administrador plegado y Cerrar sesión y la versión, al pie.
