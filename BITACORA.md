@@ -15,7 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-05 | Hilo Claude "Recuperar series pendientes automáticamente" | `claude/project-thread-9kid6o` | `app/index.html`: rutina automática Comodín (`planComodin`, `armarComodin`) |
+| 2026-12-05 | Hilo Claude "Recuperar series pendientes automáticamente" | `claude/project-thread-9kid6o` | `app/index.html`: rutina automática Comodín y Pendiente de la semana en la sesión |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -37,6 +37,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
 
 ---
+
+## 2026-12-05 · Claude (hilo "Recuperar series pendientes automáticamente") · Pendiente de la semana en otras rutinas
+
+- Italo amplió el Comodín: en cualquier rutina, ofrecer completar lo que quedó pendiente. `pendientesSemana` (en `recargarRegistro`, guarda `PEND`) cuenta por músculo las series que faltaron en los slots de tus rutinas esta semana, menos las de más que ya recuperaste. `recupSug`/`recupHtml` muestran en la sesión "Pendiente de la semana": +series a un ejercicio de hoy que trabaje ese músculo o, si no hay, un ejercicio nuevo (`planComodin` con topes chicos). Tope: el mínimo semanal. Acciones `recupSet`, `recupEj`, `recupNo`. Los slots `recup: true` no se guardan en la rutina (`filaRut` los filtra), viajan en el respaldo de la sesión (`recupSlots`) y se sacan al terminar.
+- `planComodin` ahora recibe lo que falta y los topes.
+- Pendiente: que Italo lo pruebe en la versión de prueba del PR 75.
+- Commit: el de este PR.
 
 ## 2026-12-05 · Claude (hilo "Recuperar series pendientes automáticamente") · Comodín con las series que faltan
 

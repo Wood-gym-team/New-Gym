@@ -19,6 +19,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso), fuerzaHoy + progresoGlobal (al lado del muñeco en la sesión abierta)
                        botón Empezar entrenamiento (Inicio): empBoton, empSheet, acciones empAbrir/empGo/empNueva/empLibre (rutina interna libre: true, no se guarda)
                        Comodín (rutina interna auto: true): planComodin (qué falta por músculo → ejercicios), armarComodin (en recargarRegistro), interna()
+                       Pendiente de la semana en la sesión: pendientesSemana → PEND, recupSug, recupHtml, acciones recupSet/recupEj/recupNo (slots recup: true no se guardan)
                        pestaña Progreso: viewProgreso = fuerzaDetalle + cumpDetalle + constanciaHtml; cumpDatos calcula las 12 semanas
                        versiones de prueba de los PR: prCargar, prLimpiar, prCard, prItems (2 recientes + búsqueda) (en la tarjeta de administrador), EN_PRUEBA
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
