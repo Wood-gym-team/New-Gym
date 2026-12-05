@@ -137,7 +137,12 @@ p { margin: 0; }
 .clock b { color: var(--ink); font-weight: 600; font-size: 15px; font-family: var(--display); letter-spacing: .02em; min-width: 34px; }
 .sw { width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; padding: 0; flex: none; }
 .sw.on { background: var(--surface-2); color: var(--ink); }
-.sw.sw-stop { background: var(--surface); border: 1px solid var(--bad); color: var(--bad); }
+.sw.sw-stop { background: var(--bad); color: var(--surface); }
+/* en pausa: play verde que late como el de la rutina en curso (Italo 2026-12-05) */
+.sw.pausa { position: relative; background: var(--ok); color: var(--surface); }
+.sw.pausa::before, .sw.pausa::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--ok); animation: latido 2.4s ease-out infinite; pointer-events: none; }
+.sw.pausa::after { animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) { .sw.pausa::before, .sw.pausa::after { animation: none; opacity: 0; } }
 .sw svg { width: 10px; height: 10px; fill: currentColor; }
 .top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .toggle { white-space: nowrap; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 10px; font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
@@ -2683,7 +2688,7 @@ function clockTxt() {
   const cut = cutSet();
   const left = Math.round(DAY.reduce((a, d, si) => a + (isDone(si) || cut.has(si) ? 0 : slotMins(si, nS(si) - logsFor(si).length)), 0));
   const run = S.startAt && !S.pausedAt;
-  const btn = `<button class="sw ${run ? 'on' : ''}" data-a="sw" aria-label="${run ? 'Pausar cronómetro' : 'Iniciar cronómetro'}">${run ? '<svg viewBox="0 0 10 10"><rect x="2" y="1.5" width="2" height="7" rx=".5"/><rect x="6" y="1.5" width="2" height="7" rx=".5"/></svg>' : '<svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z"/></svg>'}</button>`;
+  const btn = `<button class="sw ${run ? 'on' : S.startAt ? 'pausa' : ''}" data-a="sw" aria-label="${run ? 'Pausar cronómetro' : 'Iniciar cronómetro'}">${run ? '<svg viewBox="0 0 10 10"><rect x="2" y="1.5" width="2" height="7" rx=".5"/><rect x="6" y="1.5" width="2" height="7" rx=".5"/></svg>' : '<svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z"/></svg>'}</button>`;
   // stop junto al cronómetro: termina el entrenamiento después de preguntar (Italo 2026-12-05)
   const stop = S.startAt ? `<button class="sw sw-stop" data-a="finPedir" aria-label="Terminar entrenamiento"><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : '';
   return `${btn}${stop}<b class="sw-t" id="swT">${fm(swElapsed())}</b><span> · ${!S.startAt ? `rutina de ~${left} min` : left ? `faltan ~${left} min` : 'terminada'}</span>`;
