@@ -37,6 +37,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Codex · el muñeco toma el ámbar del logo
+
+- Italo pidió acercar la madera base del muñeco al tono del logo. Se usa un ámbar más cálido, con las mismas vetas y separaciones.
+- La carga al 50 % y al 100 % conserva el color de fábrica. Se respetan las preferencias personales de color.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Carrusel por grupo muscular en Entrenamiento
 
 - Italo: un carrusel al principio de Entrenamiento que lleve a los ejercicios; primero lo pidió de ejercicios y después lo cambió a grupos musculares, con el muñeco mostrando solo esa zona en rojo.

@@ -30,7 +30,7 @@ window.MUNECO = (() => {
   let naranja = NARANJA, coral = [222, 43, 43], cero = null;
   const imagen = new Image();
   const pinturas = new Map();
-  let base, zonas;
+  let base, madera, zonas;
 
   function plano() {
     const lienzo = document.createElement('canvas');
@@ -86,8 +86,17 @@ window.MUNECO = (() => {
     for (let i = 0; i < base.data.length; i += 4) {
       if (base.data[i + 3] <= 8) base.data.fill(0, i, i + 4);
     }
-    ctx.putImageData(base, 0, 0);
-    pinturas.set('', lienzo);
+    // Acerca la madera base al ámbar del logo usando las vetas que ya trae el WebP.
+    // La imagen original sigue dando el relieve de los músculos pintados.
+    madera = ctx.createImageData(ancho, alto);
+    madera.data.set(base.data);
+    for (let i = 0; i < madera.data.length; i += 4) {
+      if (!madera.data[i + 3]) continue;
+      const veta = base.data[i + 1] - 140;
+      madera.data[i] = base.data[i] - 2 + veta * (veta < 0 ? 2.5 : .65);
+      madera.data[i + 1] = 129 + veta * 2;
+      madera.data[i + 2] = base.data[i + 2] + veta + 2;
+    }
     zonas = separarZonas(base.data);
     actualizar(document);
   }
@@ -98,7 +107,7 @@ window.MUNECO = (() => {
     const lienzo = plano();
     const ctx = lienzo.getContext('2d');
     const salida = ctx.createImageData(ancho, alto);
-    salida.data.set(base.data);
+    salida.data.set(madera.data);
     zonas.forEach(({ pixeles, brillo }, zona) => {
       const carga = (niveles[zona] || 0) / 100;
       if (!carga && !cero) return;
@@ -112,13 +121,13 @@ window.MUNECO = (() => {
         // La veta se marca más a medida que sube el rojo, para que se vea madera roja y no un maniquí pintado (Italo 2026-12-03).
         const veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - brillo) * (.55 + 1.4 * mezclaCoral);
         for (let c = 0; c < 3; c++) {
-          salida.data[i + c] = base.data[i + c] * (1 - mezclaMadera) + (tono[c] + veta) * mezclaMadera;
+          salida.data[i + c] = madera.data[i + c] * (1 - mezclaMadera) + (tono[c] + veta) * mezclaMadera;
         }
       }
     });
     ctx.putImageData(salida, 0, 0);
     // Guarda la base y hasta once combinaciones recientes (encabezado, detalle y el muñeco de cada ejercicio).
-    if (pinturas.size >= 12) pinturas.delete([...pinturas.keys()][1]);
+    if (pinturas.size >= 12) pinturas.delete([...pinturas.keys()].find(k => k !== ''));
     pinturas.set(clave, lienzo);
     return lienzo;
   }
@@ -151,9 +160,7 @@ window.MUNECO = (() => {
     if (c) coral = c;
     if (z !== undefined) cero = z;
     naranja = cero ? cero.map((canal, i) => Math.round((canal + coral[i]) / 2)) : NARANJA;
-    const madera = pinturas.get('');
     pinturas.clear();
-    if (madera && !cero) pinturas.set('', madera);
     actualizar(document);
   }
 
