@@ -33,9 +33,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
 - [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
-- [ ] **Decidir si el repo vuelve a privado.** Hoy es público.
+- [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
+- [ ] **Lanzamiento** (2026-12-05): Italo tiene que decidir precio y qué va gratis o pagado, persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · Woodgym deja de ser solo personal
+
+- Italo decidió que Woodgym se lanza al público. En `DECISIONES.md` › Producto se cambió "App personal de un solo usuario (Italo)… Sin publicidad, sin pagos, no va a tiendas de apps" (2026-11-23) por el lanzamiento por fases con cobro freemium y sin publicidad dentro de la app.
+- El plan (publicar, seguridad, cobros, costos, ganancia, marketing y competencia) está en el Claude Doc "Woodgym: plan para publicar y ganar plata". Es una propuesta: lo que sigue abierto quedó en Pendientes abiertos.
+- Pendiente: ver Pendientes abiertos. Commit: el de este PR.
 
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · % de subida o caída por serie
 
