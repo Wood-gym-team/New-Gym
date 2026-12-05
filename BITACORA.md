@@ -37,6 +37,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Guardar como rutina al terminar sin rutina
+
+- Italo: al terminar una sesión sin rutina, dar la opción de guardarla como rutina, aclarando que los datos quedan guardados igual.
+- `app/index.html`: `finish` termina la sesión como siempre y, si era sin rutina y tuvo series, abre `libGuardarSheet()` ("¿Guardar como rutina?", nombre sugerido con `nombreSugerido()` según las zonas de `GRUPOS_MUS`). "Guardar rutina" (`libGuardarSi`) convierte la rutina interna en una normal con el mismo id (la sesión hecha queda unida a ella) y la deja antes de la interna; "No, gracias" la descarta.
+- Probado con Playwright sobre el artefacto armado (guardar y no guardar), sin errores. `verificar.sh` → TODO OK.
+
+---
+
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · zonas plegables en Fuerza
 
 - Italo comentó en el artifact: en Fuerza › Por músculo, mostrar las zonas cerradas y que al tocar una se vean sus músculos. `porMusculoFuerza` muestra la fila de la zona como botón (`fzaGrupo`, `S.fzaGrupo`); Pecho y Abdomen, que son un solo músculo, quedan igual. Por músculo de Cumplimiento no cambia.
