@@ -42,7 +42,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo (comentario en el artefacto): que el tiempo empiece cuando se entra al entrenamiento. `rutGo`, `empGo` y `empLibre` fijan `S.startAt` si no había uno; antes partía con la primera serie o al tocar el cronómetro.
 - Codex encontró que editar la rutina antes de la primera serie reiniciaba el cronómetro: `resetSession()` sin forzar ahora conserva el reloj si la sesión ya partió.
 - Italo (comentario en el artefacto): botón para finalizar con el símbolo de stop. La rutina en curso de la lista lleva un ■ rojo (`.rut-stop`, acción `finish`) junto al ▶.
-- Probado con Playwright (desde Empezar entrenamiento y desde el ▶ de una rutina, editar antes de la primera serie y el stop), sin errores. `verificar.sh` → TODO OK.
+- Italo (comentario): si hay un entrenamiento en curso y se empieza otro, que pregunte. Al inicio de `act`, `rutGo`/`empGo`/`empLibre` hacia otro entrenamiento guardan `S.cambio` y muestran la ventana; `cambioSi` repite la acción con `S.cambioOk`.
+- Probado con Playwright (desde Empezar entrenamiento y desde el ▶ de una rutina, editar antes de la primera serie, el stop y la pregunta al cambiar), sin errores. `verificar.sh` → TODO OK.
 
 ---
 

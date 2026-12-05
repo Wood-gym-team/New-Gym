@@ -1748,10 +1748,17 @@ function act(a, v) {
   if (a !== 'edDel' && a !== 'edMenu') S.slotMenu = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
   if (COM_ACC[a]) { COM_ACC[a](v); return; }
+  // empezar otro entrenamiento con uno en curso pide confirmar (Italo 2026-12-05)
+  if ((a === 'rutGo' || a === 'empGo' || a === 'empLibre') && !S.cambioOk && enCurso(S.rut) && RUT[S.rut] && (a === 'empLibre' || +v !== S.rut)) {
+    S.cambio = { a, v }; S.empVer = false; S.exAcc = null; S.exTodos = false; guardarTodo(); render(); return;
+  }
+  S.cambioOk = false;
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
+    case 'cambioNo': S.cambio = null; break;
+    case 'cambioSi': { const c = S.cambio; S.cambio = null; if (!c) break; S.cambioOk = true; act(c.a, c.v); return; }
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': S.exAcc = null; S.exTodos = false; S.empVer = false; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.cambio = null; S.exAcc = null; S.exTodos = false; S.empVer = false; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -2830,6 +2837,11 @@ function render() {
   ${S.hsVer ? hsSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
+  ${S.cambio && RUT[S.rut] ? `<div class="sheet-bg" data-a="cambioNo"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Entrenamiento en curso</span><h2>¿Terminar ${esc(RUT[S.rut].name)}?</h2>
+    <p class="small muted">Para empezar ${S.cambio.a === 'empLibre' ? 'sin rutina' : esc((RUT[+S.cambio.v] || {}).name || 'otro')} se termina el que está en curso. Lo que registraste queda guardado.</p>
+    <div class="btn-row"><button class="btn ghost" data-a="cambioNo">Seguir con el actual</button><button class="btn primary" data-a="cambioSi">Terminar y empezar</button></div>
+  </div></div>` : ''}
   ${S.comVer ? comSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">${DAY[S.si].name}</span><h2>Prioridad ${DAY[S.si].prio}</h2>
