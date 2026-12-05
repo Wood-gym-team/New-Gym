@@ -39,7 +39,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · progreso total en la sesión abierta
 
-- Por dos comentarios de Italo en el artefacto, la cabecera de la sesión abierta ya no muestra «Fuerza, cumplimiento y constancia»: en su lugar va un solo número chico, «Fuerza +X%» (avance promedio de fuerza de todos los ejercicios; Italo pidió algo más sutil que dos números). `progresoGlobal()` lo arma y `recargarFuerza()` lo recalcula después de guardar o cambiar una serie. Si no hay datos de fuerza, la línea no aparece.
+- Por dos comentarios de Italo en el artefacto, la cabecera de la sesión abierta ya no muestra «Fuerza, cumplimiento y constancia»: al lado del muñeco, sobre el contador de series, va un número chico «fuerza hoy»: por cada ejercicio hecho hoy, su mejor fuerza estimada contra la de la última vez, promediado (`fuerzaHoy()`, `progresoGlobal()` dentro de `bodyFab`). Italo pidió algo sutil, que no agrande la cabecera y que cambie al avanzar el entrenamiento; el promedio de 12 semanas casi no se movía. Antes de la primera serie muestra «–».
 - Pendiente: nada.
 
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · barras antes/ahora en Por ejercicio
