@@ -39,6 +39,6 @@ El brazo flexionado de madera dorada tiene fondo transparente y se usa junto al 
 
 - [PNG transparente](mapa-muscular/madera-dorada.png) exportado a partir del [WebP que usa la app](../app/mapa-muscular-madera-dorada.webp).
 - Vistas previas sobre [fondo claro](mapa-muscular/fondo-claro.webp) y [fondo oscuro](mapa-muscular/fondo-oscuro.webp).
-- El [renderizado de la app](../app/muneco.js) conserva las vetas y pinta los grupos según la carga. Madera al 0 %, naranja `#DF6D2F` al 50 % y coral `#F75437` al 100 %.
+- El [renderizado de la app](../app/muneco.js) conserva las vetas y pinta los grupos según la carga. Ámbar del logo (`#E98111` como referencia) al 0 %, naranja `#DF6D2F` al 50 % y rojo `#DE2B2B` al 100 % en la escala de fábrica.
 
 Al aplicar un diseño nuevo en la app, guarda sus archivos de referencia aquí y enlaza el recurso que se publica desde `app/`.

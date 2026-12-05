@@ -62,7 +62,7 @@ aplicarTema(temaInicial);
   --tag: #6B4FC4;
   --tag-soft: #ECE6FA;
   --mus: #C0392B; --mus-0: #F2D3CF; --mus-off: #DCE1E8; --mus-dim: #BFC7D2;
-  --fig-base: #ED8E10; --fig-naranja: #DF6D2F; --fig-coral: #DE2B2B;
+  --fig-base: #E98111; --fig-naranja: #DF6D2F; --fig-coral: #DE2B2B;
   /* corte de tronco del puntaje (Italo 2026-12-03) */
   --tronco-centro: #F7E6CA; --tronco-borde: #DDB07D; --tronco-anillo: rgba(132, 78, 36, .20); --tronco-aro: #C9965F;
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -1440,7 +1440,7 @@ function hsSheet() {
 // Cada persona elige el fondo (tema Roble oscuro o claro, queda en este celular) y el color del muñeco
 // a carga máxima (en sus propios ajustes, DB.ajustes, se sincroniza con su cuenta). No cambia nada para los demás.
 // Antes el color del muñeco era un ajuste de administrador para todos (2026-12-03).
-const CORAL_ORIGINAL = '#de2b2b', CERO_ORIGINAL = '#ed8e10'; // 0%: la madera natural (--fig-base)
+const CORAL_ORIGINAL = '#de2b2b', CERO_ORIGINAL = '#e98111'; // 0%: la madera natural (--fig-base)
 const hexARgb = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
 const rgbAHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 function hslARgb(h, s, l) {

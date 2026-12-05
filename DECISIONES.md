@@ -87,7 +87,7 @@
 ## Mapa de calor muscular (Italo, 2026-11-25)
 
 - Figura de frente y espalda. Desde el 2026-12-01, se usa la **madera dorada aprobada por Italo** con vetas y separaciones transparentes. Cada zona toma la carga del grupo correspondiente. El hombro frontal comparte contorno y usa el mayor valor entre deltoides anterior y lateral.
-- El color parte en madera ámbar al 0 %, pasa por el naranja de los hombros de la referencia al 50 % y llega al coral del pecho al 100 %. Las vetas se mantienen visibles. (Italo, 2026-12-01)
+- La escala de fábrica parte en la madera ámbar del logo al 0 %, pasa por naranja al 50 % y llega al rojo `#DE2B2B` al 100 %. Las vetas se mantienen visibles. (Italo, 2026-12-05)
 - Aductores y trapecio son grupos sin meta semanal. Oblicuos cuentan como abdomen, glúteo y abductores como isquios y glúteos, romboides y dorsal como espalda. Serrato y tibial se mantienen en madera base.
 - En el encabezado va sin recuadro, con el conteo de series al costado.
 
