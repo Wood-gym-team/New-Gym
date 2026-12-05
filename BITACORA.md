@@ -37,14 +37,9 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
-## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · progreso total en la cabecera
+## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · progreso total en la sesión abierta
 
-- Por otro comentario de Italo en el artefacto, la cabecera de Progreso muestra a la derecha el avance total de fuerza (promedio de todos los ejercicios) y el cambio de la última semana con series. Funciones `progresoGlobal()` y `fuerzaSemana()`; `cabeceraPestana` acepta un cuarto parámetro `extra`.
-- Pendiente: nada.
-
-## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Progreso sin bajada
-
-- Por comentario de Italo en el artefacto, la cabecera de Progreso ya no muestra la frase de abajo; queda solo el título.
+- Por dos comentarios de Italo en el artefacto, la cabecera de la sesión abierta ya no muestra «Fuerza, cumplimiento y constancia»: en su lugar va «Progreso total +X% · esta semana +Y%» (avance promedio de fuerza de todos los ejercicios y cambio de la última semana con series). Funciones `progresoGlobal()` y `fuerzaSemana()`. Si no hay datos de fuerza, la línea no aparece.
 - Pendiente: nada.
 
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · barras antes/ahora en Por ejercicio
