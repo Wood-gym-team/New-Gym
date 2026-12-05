@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · % de subida o caída por serie
+
+- Italo pidió guiar a progresar y no bajar la carga: la serie que toca muestra ▲+x% / ▼−x% frente a la misma serie de la vez anterior (fuerza estimada, o reps + RIR sin peso), en vivo al escribir. Al marcarla, el % salta con animación tipo "ka-ching" (verde sube con chispas, rojo tiembla y cae; respeta "reducir movimiento"). Funciones `pctSerie`, `pctHtml`, `kaching` en `app/index.html`.
+- Pendiente: nada.
+- Commit: el de este PR.
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · progreso total en la sesión abierta
 
 - Por dos comentarios de Italo en el artefacto, la cabecera de la sesión abierta ya no muestra «Fuerza, cumplimiento y constancia»: al lado del muñeco, sobre el contador de series, va un número chico «fuerza hoy»: por cada ejercicio hecho hoy, su mejor fuerza estimada contra la de la última vez, promediado (`fuerzaHoy()`, `progresoGlobal()` dentro de `bodyFab`). Italo pidió algo sutil, que no agrande la cabecera y que cambie al avanzar el entrenamiento; el promedio de 12 semanas casi no se movía. Antes de la primera serie muestra «–».
