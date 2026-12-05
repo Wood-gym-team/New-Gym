@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Codex · organización de Cuenta
+
+- Italo pidió simplificar Cuenta manteniendo la información. Se agruparon perfil y sincronización, historial, diseño y comentarios. Las versiones de prueba quedan dentro de Ajustes de administrador plegado y Cerrar sesión y la versión, al pie.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
 ## 2026-12-05 · Codex · botones de vidrio mate
 
 - Italo pidió que las acciones se reconozcan como botones. Empezar y Seguir entrenamiento y los demás botones de acción comparten una superficie de vidrio mate, con contorno completo, esquinas rectas y tinte según el tema.
