@@ -2106,7 +2106,8 @@ function filaAvance(nombre, a, cls, tope) {
 function porMusculoFuerza() {
   const vals = Object.values(FZA.ex).filter(x => x.pct != null).map(x => Math.abs(x.pct));
   const tope = Math.max(10, Math.ceil(Math.max(0, ...vals) / 5) * 5);
-  return GRUPOS_MUS.map(([g, ms]) => {
+  // las zonas de un solo músculo (Pecho, Abdomen) van al final (Italo 2026-12-05)
+  return [...GRUPOS_MUS].sort((a, b) => (a[1].length === 1) - (b[1].length === 1)).map(([g, ms]) => {
     if (ms.length === 1) return `<div class="mus-grupo">${filaAvance(MUS[ms[0]] || g, avanceDe(ms), 'mus-g', tope)}</div>`;
     // la zona va cerrada; al tocarla se ven sus músculos (Italo 2026-12-05)
     const ab = !!(S.fzaGrupo && S.fzaGrupo[g]);
