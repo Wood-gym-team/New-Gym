@@ -38,6 +38,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · "Todos" con muñeco completo
+
+- Italo encontró la lupa demasiado sutil (no la vio al buscar dónde agregar). Se saca la lupa y vuelve una séptima tarjeta "Todos" con el muñeco de cuerpo completo (todo en rojo) que abre todos los ejercicios. Mismo PR 78.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · títulos Ejercicios y Rutinas
 
 - Comentario de Italo sobre la fila de grupos: títulos "Ejercicios" (arriba de la fila) y "Rutinas" (arriba de la lista), y en vez de la tarjeta "Todos" con flecha, una lupa sutil junto al título que abre todos los ejercicios. Ahora la fila son 6 grupos. Mismo PR 78.
