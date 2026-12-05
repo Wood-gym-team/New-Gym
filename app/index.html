@@ -337,10 +337,11 @@ p { margin: 0; }
 .explain .row { display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 8px; }
 .explain .k { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 2px; }
 
-.btn { border: none; border-radius: 12px; padding: 13px 14px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn.ghost { background: var(--surface-2); }
-.btn.danger { background: var(--bad-soft); color: var(--bad); }
+/* Las acciones usan líneas y el color del tema, como las secciones de Inicio. */
+.btn { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); min-height: 44px; padding: 10px 12px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn.primary { border-bottom-color: currentColor; color: var(--accent); }
+.btn.danger { border-bottom-color: currentColor; color: var(--bad); }
+.btn:not(:disabled):active { background: var(--surface-2); }
 .btn.block { width: 100%; }
 .btn-google { margin-top: 4px; }
 .lg-o { text-align: center; margin: 12px 0 4px; }
@@ -390,7 +391,7 @@ p { margin: 0; }
 @keyframes restIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 .banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--warn-soft); color: var(--warn); border-left: 2px solid currentColor; padding: 10px 12px; font-size: 13.5px; }
-.banner .btn { padding: 8px 10px; font-size: 13px; background: var(--warn); color: var(--surface); white-space: nowrap; }
+.banner .btn { padding: 8px 10px; font-size: 13px; border-bottom-color: currentColor; color: inherit; white-space: nowrap; }
 
 /* tiempo */
 .time-opts { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -728,9 +729,10 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-ed svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .sheet.pick { max-height: 85vh; overflow-y: auto; }
 /* botón para empezar entrenamiento en Inicio y su ventana para elegir o crear rutina (Italo 2026-12-04) */
-.emp-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 8px; padding: 16px 14px; font-size: 16.5px; border-radius: 14px; }
+.emp-btn { justify-content: flex-start; gap: 10px; width: 100%; margin-top: 8px; padding: 12px 4px; border-top: 1px solid var(--line); font-size: 16.5px; text-align: left; }
+.emp-btn::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); flex: none; margin-inline-start: auto; margin-inline-end: 4px; }
 .emp-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
-.emp-btn.curso { background: var(--ok); color: var(--surface); }
+.emp-btn.curso { color: var(--ok); }
 .emp-btn small { font-weight: 500; opacity: .85; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 /* carrusel de ejercicios en Entrenamiento (Italo 2026-12-05) */
 .exc { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: none; }

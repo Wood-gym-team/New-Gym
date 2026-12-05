@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Codex · botones de acción planos
+
+- Italo pidió cambiar Empezar entrenamiento y los botones similares. Las acciones comparten un estilo sin relleno en reposo, con líneas y acentos del tema. Empezar y Seguir entrenamiento aparecen como una fila con ícono y flecha.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
 ## 2026-12-05 · Codex · diseño continuo en toda la app
 
 - Italo pidió extender el estilo de Inicio a las páginas y ventanas. Las tarjetas de contenido pasan a secciones, las rutinas y otros listados usan separadores y las ventanas tienen borde recto.
