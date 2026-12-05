@@ -45,6 +45,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo (comentario): si hay un entrenamiento en curso y se empieza otro, que pregunte. Al inicio de `act`, `rutGo`/`empGo`/`empLibre` hacia otro entrenamiento guardan `S.cambio` y muestran la ventana; `cambioSi` repite la acción con `S.cambioOk`.
 - Italo (comentario): que el stop también pregunte. `.rut-stop` usa `finPedir` → ventana "¿Terminar …?" → `finSi` llama a `finish`.
 - Italo (comentario): stop también junto al cronómetro. `clockTxt()` agrega `.sw-stop` (acción `finPedir`) cuando la sesión partió. Después: stop relleno en rojo y, en pausa, el play verde que late como el ▶ de la rutina en curso (`.sw.pausa`).
+- Italo (comentario): el ✓ de serie completa se sentía "muy animado". Ahora es un check fino en SVG sobre fondo verde suave, en vez de la caja verde llena con el carácter ✓.
 - Probado con Playwright (desde Empezar entrenamiento y desde el ▶ de una rutina, editar antes de la primera serie, el stop y la pregunta al cambiar), sin errores. `verificar.sh` → TODO OK.
 
 ---
