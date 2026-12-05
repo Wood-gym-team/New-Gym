@@ -22,6 +22,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        Comodín (rutina interna auto: true): planComodin (qué falta por músculo → ejercicios), armarComodin (en recargarRegistro), interna()
                        Pendiente de la semana en la sesión: pendientesSemana → PEND, recupSug, recupHtml, acciones recupSet/recupEj/recupNo (slots recup: true no se guardan)
                        pestaña Progreso: viewProgreso = fuerzaDetalle + cumpDetalle + constanciaHtml; cumpDatos calcula las 12 semanas
+                       Uso de la app (Ajustes de administrador): usoCard, usoCargar (DB.app.metricas); plan Pro: S.plan (DB.cuenta.plan)
                        Tus datos (Cuenta): datosCard, acciones datosBajar (DB.exportar) / datosBorrar / datosBorrarSi (DB.cuenta.borrar)
                        versiones de prueba de los PR: prCargar, prLimpiar, prCard, prItems (2 recientes + búsqueda) (en la tarjeta de administrador), EN_PRUEBA
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
@@ -53,6 +54,7 @@ data/
     lista-150-ejercicios.csv     150 ejercicios para dibujar íconos (UTF-8 con BOM)
 docs/
   contexto-app-entrenamiento.md  requisitos originales (2026-11-23)
+  publicar-play-store.md         cómo llevar la PWA a Google Play (TWA) y qué falta
   fuentes-de-datos.md            evaluación de bases de ejercicios y respaldo científico
   img/                           capturas: mapa de calor, encabezado, muestra de íconos
 scripts/

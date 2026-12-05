@@ -34,10 +34,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
-- [ ] **Fase 0 del lanzamiento** (2026-12-05): Italo tiene que volver a correr `supabase/esquema.sql` (crea `borrar_mi_cuenta`), comprar el dominio y seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google. Falta poner en `app/privacidad.html` un correo de contacto y el nombre del responsable cuando haya dominio (el repo es público: Italo decide qué nombre va). Revisar el Security Advisor de Supabase (Advisors → Security) y pasar lo que diga.
+- [ ] **Fase 0 del lanzamiento** (2026-12-05): Italo tiene que volver a correr `supabase/esquema.sql` (crea `borrar_mi_cuenta`, `metricas_uso` y `suscripciones`), comprar el dominio y seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google. Falta poner en `app/privacidad.html` un correo de contacto y el nombre del responsable cuando haya dominio (el repo es público: Italo decide qué nombre va). Revisar el Security Advisor de Supabase (Advisors → Security) y pasar lo que diga.
 - [ ] **Lanzamiento** (2026-12-05): Italo tiene que decidir precio y qué va gratis o pagado, persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · uso por semana, cuentas Pro y guía de Play Store
+
+- Italo pidió avanzar solo con lo que no necesita de él. **Uso de la app** en Ajustes de administrador (`usoCard`, `DB.app.metricas`, función `metricas_uso`): cuentas nuevas, activos, sesiones y cuántos siguen a las 4 semanas, solo números.
+- **Cuentas Pro** (base): tabla `suscripciones` + `es_pro()`, `DB.cuenta.plan()` (con copia en el celular) y "Woodgym Pro" en Cuenta. No bloquea nada todavía.
+- `docs/publicar-play-store.md`: pasos para la app de Play (TWA con Bubblewrap), qué falta de Italo y cómo se cobraría con Play Billing. `manifest.webmanifest` lleva `id`.
+- Probado: `esquema.sql` completo en un Postgres 16 local con un `auth` simulado (se puede correr dos veces; `metricas_uso` solo para administradores; `borrar_mi_cuenta` borra todo en cascada y anon no la puede usar; nadie se marca Pro a sí mismo). En el navegador con Supabase simulado: tabla de uso y "Woodgym Pro" sin errores.
+- Pendiente: Italo corre `esquema.sql` completo. Commit: el de este PR.
 
 ## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · fase 0: privacidad, descargar y borrar cuenta
 

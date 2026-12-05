@@ -86,6 +86,12 @@ Mientras la app de Google Cloud esté "en prueba", solo entran los correos agreg
 5. Si subes un logo, Google revisa la marca antes de mostrarlo (puede tardar unos días; mientras, la app funciona igual). Sin logo no hay revisión.
 6. Prueba entrando con una cuenta de Google que no esté en test users.
 
+## Uso de la app y cuentas Pro (2026-12-05)
+
+- **Uso de la app**: en Cuenta → Ajustes de administrador se ve, por semana, cuentas nuevas, activos, sesiones y cuántas cuentas nuevas siguen 4 semanas después. Usa la función `metricas_uso` (solo administradores, solo números).
+- **Cuentas Pro**: tabla `suscripciones`. Para regalar Pro a un tester, el bloque comentado en `esquema.sql` › Cuentas Pro. Todavía no bloquea nada.
+- Ambas cosas necesitan volver a correr `esquema.sql` completo.
+
 ## Borrar mi cuenta (2026-12-05)
 
 En **Cuenta → Tus datos**, cada usuario puede descargar sus datos y borrar su cuenta. Borrar llama a la función `borrar_mi_cuenta()` de `esquema.sql`, que borra al usuario y todo lo suyo. **Vuelve a correr `esquema.sql` completo** para que la función exista; si no, la app avisa que el borrado todavía no está activado.
