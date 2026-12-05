@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Codex · gráficos en el diseño continuo de Progreso
+
+- Italo pidió integrar los resúmenes nuevos con el diseño de la app. Los valores y mini gráficos quedan en filas sobre el fondo, separadas por líneas finas, con una flecha para desplegar el detalle. Los selectores de semanas usan un subrayado para mostrar su estado.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
 ## 2026-12-05 · Codex · orden de las métricas
 
 - Italo pidió el orden Fuerza, Cumplimiento y Constancia. Se aplica a los desplegables de Progreso y al orden relativo de los resúmenes de Inicio. Progreso y Entrenamiento muestran la misma bajada y también se ve al abrir una sesión.
