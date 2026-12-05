@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · zonas plegables en Cumplimiento
+
+- Italo pidió en el artifact que Por músculo de Cumplimiento también se pueda contraer. `porMusculoHtml` ahora hace lo mismo que Fuerza: zonas cerradas que se abren al tocarlas (`cumpGrupo`, `S.cumpGrupo`) y Pecho y Abdomen al final. Solo se usa en Progreso.
+- Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · Pecho y Abdomen al final en Fuerza
 
 - Italo comentó en el artifact que las zonas sin despliegue vayan al final o al principio. En Fuerza › Por músculo, Pecho y Abdomen (un solo músculo) van al final; el resto mantiene su orden.

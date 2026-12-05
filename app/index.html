@@ -1739,6 +1739,7 @@ function act(a, v) {
     case 'fzaInfo': S.fzaInfo = !S.fzaInfo; break;
     case 'fzaEx': S.fzaEx = S.fzaEx === v ? null : v; S.fzaPt = null; break;
     case 'fzaPt': S.fzaPt = +v; break;
+    case 'cumpGrupo': S.cumpGrupo = { ...(S.cumpGrupo || {}), [v]: !(S.cumpGrupo && S.cumpGrupo[v]) }; break;
     case 'fzaGrupo': S.fzaGrupo = { ...(S.fzaGrupo || {}), [v]: !(S.fzaGrupo && S.fzaGrupo[v]) }; break;
     case 'sugOk': case 'sugNo': {
       const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) break;
@@ -2043,13 +2044,18 @@ function porMusculoHtml(t, n) {
       <div class="bar"><span class="zone" style="left:${lo / maxV * 100}%;width:${(hi - lo) / maxV * 100}%"></span><span class="fill" style="width:${Math.min(a, maxV) / maxV * 100}%"></span></div><span class="v">${fmt(a)}<span class="muted"> / ${lo}-${hi}</span></span></div>`;
   };
   const metaDe = m => META[m] ? META[m].map(v => v * n) : null;
-  return GRUPOS_MUS.map(([g, ms]) => {
+  // igual que en Fuerza: zonas cerradas que se abren al tocarlas y las de un solo músculo al final (Italo 2026-12-05)
+  return [...GRUPOS_MUS].sort((a, b) => (a[1].length === 1) - (b[1].length === 1)).map(([g, ms]) => {
     if (ms.length === 1) return `<div class="mus-grupo">${fila(MUS[ms[0]] || g, t[ms[0]] || 0, metaDe(ms[0]), 'mus-g')}</div>`;
     // el grupo suma solo los músculos con meta contra la suma de sus metas
     const con = ms.filter(m => META[m]);
     const meta = con.length ? [0, 1].map(i => con.reduce((a, m) => a + metaDe(m)[i], 0)) : null;
     const a = (meta ? con : ms).reduce((x, m) => x + (t[m] || 0), 0);
-    return `<div class="mus-grupo">${fila(g, a, meta, 'mus-g')}${ms.map(m => fila(MUS[m].replace(/^Hombro /, '').replace(/^./, c => c.toUpperCase()), t[m] || 0, metaDe(m), 'mus-h')).join('')}</div>`;
+    const ab = !!(S.cumpGrupo && S.cumpGrupo[g]);
+    const cab = fila(`<span class="fold-chev ${ab ? 'open' : ''}" aria-hidden="true">›</span>${g}`, a, meta, 'mus-g')
+      .replace(/^<div class="mus-row ([^"]*)">/, `<button type="button" class="mus-row fza-tog $1" data-a="cumpGrupo" data-v="${g}" aria-expanded="${ab}">`).replace(/<\/div>$/, '</button>');
+    if (!ab) return `<div class="mus-grupo">${cab}</div>`;
+    return `<div class="mus-grupo">${cab}${ms.map(m => fila(MUS[m].replace(/^Hombro /, '').replace(/^./, c => c.toUpperCase()), t[m] || 0, metaDe(m), 'mus-h')).join('')}</div>`;
   }).join('');
 }
 function musSemana(l) {
