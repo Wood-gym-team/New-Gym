@@ -130,6 +130,10 @@ p { margin: 0; }
   white-space: nowrap;
 }
 .marca-nombre span { color: var(--marca-ambar); font-weight: 400; }
+.cab-pestana { display: flex; align-items: center; gap: 12px; padding: 4px 2px 0; }
+.cab-pestana img { width: 44px; height: 44px; flex: none; object-fit: contain; }
+.cab-pestana h1 { font-size: 29px; line-height: 1.05; }
+.cab-pestana p { margin-top: 4px; }
 .clock { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .clock { display: flex; align-items: center; gap: 6px; }
 .clock b { color: var(--ink); font-weight: 600; font-size: 15px; font-family: var(--display); letter-spacing: .02em; min-width: 34px; }
@@ -732,9 +736,6 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-item button:focus:not(:focus-visible) { outline: none; }
 .rut-item.dragging { position: relative; z-index: 14; background: var(--surface); box-shadow: 0 14px 34px rgba(10, 20, 40, .28); transition: none; }
 .rut-acts { display: flex; align-items: center; gap: 6px; }
-.rut-head { display: flex; align-items: center; gap: 8px; padding: 4px 2px 0; margin-bottom: -4px; }
-.rut-logo { height: 30px; width: auto; display: block; }
-.rut-head h2 { margin: 0; font-size: 19px; }
 .rut-fig { display: flex; gap: 2px; padding: 4px 2px; }
 .rut-fig .bodyfig { height: 84px; width: auto; display: block; }
 .rut-det { grid-column: 1 / -1; padding: 2px 4px 6px 12px; }
@@ -1671,7 +1672,8 @@ function viewCuenta() {
     : e.pendientes && e.error && e.error !== 'Sin conexión' ? `No se ${e.pendientes > 1 ? 'pudieron' : 'pudo'} subir ${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''}. Quedan guardados en el celular.`
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
-  return `<div class="cuenta">
+  return `${cabeceraPestana('Cuenta', 'Tus datos y la nube')}
+  <div class="cuenta">
     <section class="card cuenta-perfil">
       <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
       ${u && u.nombre ? `<p class="small muted">${esc(u.email || '')}</p>` : ''}
@@ -2449,6 +2451,7 @@ const pgTitulo = (k, titulo, resumen, extra = '') => `<div class="cump-top"><but
 function viewProgreso() {
   const d = cumpDatos();
   return `
+    ${cabeceraPestana('Progreso', 'Constancia, fuerza y cumplimiento', 'iconos/progreso-transparente.webp')}
     <!-- orden: Constancia, Fuerza y Cumplimiento al último (Italo 2026-12-04) -->
     <section class="inicio-seccion" id="pg-const">${constanciaHtml(d)}</section>
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
@@ -2525,7 +2528,7 @@ function viewInicio() {
       </div>` : ''}
     </div>`;
   return `
-    <div class="rut-head"><img class="rut-logo" src="iconos/logo.png" alt=""><h2>Entrenamiento</h2></div>
+    ${cabeceraPestana('Entrenamiento')}
     ${exCarrusel()}
     <div class="rut-list">${RUT.map(item).join('')}</div>
     <button class="btn ghost block" data-a="rutNew">+ Crear rutina</button>`;
@@ -2866,6 +2869,12 @@ const ICONS = {
   semana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
 };
 
+function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
+  return `<header class="cab-pestana">
+    <img src="${icono}" width="44" height="44" alt="">
+    <div><h1>${titulo}</h1>${bajada ? `<p class="small muted">${bajada}</p>` : ''}</div>
+  </header>`;
+}
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
@@ -2873,22 +2882,21 @@ function render() {
   const r = document.getElementById('root');
   guardarVista();
   const home = S.tab === 'hoy' && S.home;
+  // Las pestañas de resumen y la lista de rutinas llevan su propio encabezado.
+  const sinTop = home || S.tab === 'progreso' || S.tab === 'cuenta';
   useDay(S.rut);
   // el muñeco va arriba solo en Sesión; en Inicio va el logo y el muñeco grande abajo (Italo 2026-12-01)
-  const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'cuenta' ? 'Tus datos y la nube' : S.tab === 'progreso' ? 'Constancia, fuerza y cumplimiento' : S.tab === 'inicio' ? '' : home ? (n => `${n} rutina${n === 1 ? '' : 's'}`)(RUT.filter(r => !r.libre).length) : clockTxt();
+  const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'inicio' || sinTop ? '' : clockTxt();
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
   // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
-  // la lista de rutinas va sin encabezado; dentro de la rutina sí lo lleva (Italo 2026-12-01)
-  const sinTop = S.tab === 'hoy' && home;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
-      ${S.tab === 'progreso' ? '<img class="top-logo progreso-logo" src="iconos/progreso-transparente.webp" width="192" height="192" alt="">' : ''}
-      <div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?(home ? '¿Qué entrenas hoy?' : RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':S.tab==='cuenta'?'Cuenta':S.tab==='progreso'?'Progreso':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      <div class="top-l">${S.tab === 'inicio' ? '' : `<span class="eyebrow">${fechaHoy()}</span>`}<h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}

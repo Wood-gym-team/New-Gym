@@ -37,6 +37,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Codex · encabezados de pestañas
+
+- Italo pidió tomar el formato de Entrenamiento para Progreso y Cuenta y hacerlo más grande. Las tres pestañas usan una fila compartida, con ícono y título ampliados. Se retiró la fecha de Progreso y Cuenta y se conservaron sus bajadas.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Cronómetro parte al entrar
 
 - Italo (comentario en el artefacto): que el tiempo empiece cuando se entra al entrenamiento. `rutGo`, `empGo` y `empLibre` fijan `S.startAt` si no había uno; antes partía con la primera serie o al tocar el cronómetro.
