@@ -38,6 +38,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · grupos musculares compactos
+
+- Italo comentó que el carrusel de grupos musculares en Entrenamiento podía ser más compacto. Ahora es una sola fila fija de 6 grupos + "Todos" (muñeco de 40 px, nombre chico), sin deslizar, sin bordes. Probado a 320, 360 y 390 px de ancho. Solo CSS de `.exc*` en `app/index.html`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Recuperar series pendientes automáticamente") · Pendiente de la semana en otras rutinas
 
 - Italo amplió el Comodín: en cualquier rutina, ofrecer completar lo que quedó pendiente. `pendientesSemana` (en `recargarRegistro`, guarda `PEND`) cuenta por músculo las series que faltaron en los slots de tus rutinas esta semana, menos las de más que ya recuperaste. `recupSug`/`recupHtml` muestran en la sesión "Pendiente de la semana": +series a un ejercicio de hoy que trabaje ese músculo o, si no hay, un ejercicio nuevo (`planComodin` con topes chicos). Tope: el mínimo semanal. Acciones `recupSet`, `recupEj`, `recupNo`. Los slots `recup: true` no se guardan en la rutina (`filaRut` los filtra), viajan en el respaldo de la sesión (`recupSlots`) y se sacan al terminar.
