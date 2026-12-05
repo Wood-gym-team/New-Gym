@@ -206,6 +206,24 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
       if (!v) throw new Error('Se perdió el inicio de sesión con Google. Prueba de nuevo.');
       return alEntrar(await remoto.canjearCodigo(codigo, v));
     },
+    // Borra la cuenta en la nube y la copia de este celular. Sin cuenta, borra solo lo del celular.
+    // Si la función no existe en Supabase (falta correr esquema.sql), lanza error con estado 404.
+    async borrar() {
+      const nombre = local ? local.nombre : null;
+      if (usuario) {
+        if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
+        await remoto.borrarCuenta();
+      }
+      if (local) local.cerrar();
+      local = null;
+      if (nombre && idb) {
+        await new Promise((ok, mal) => { const r = idb.deleteDatabase(nombre); r.onsuccess = () => ok(); r.onerror = () => mal(r.error); r.onblocked = () => ok(); });
+      }
+      const id = usuario ? usuario.id : null;
+      try { guardarCola(leerCola().filter((c) => (id ? c.dueno !== id : c.dueno))); } catch { /* sin espacio: queda la cola */ }
+      await usarBase(null);
+      await avisar();
+    },
     // Lo que no alcanzó a subir queda guardado en el celular y sube al volver a entrar.
     async salir() {
       if (remoto) await remoto.salir();
@@ -369,11 +387,18 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     marcar: (id, resuelto) => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.marcarComentario(id, resuelto); },
   };
 
+  // Todo lo de la cuenta (o de este celular, sin cuenta), para descargarlo.
+  async function exportar() {
+    const datos = { app: 'Woodgym', exportado_en: ahora(), cuenta: usuario ? { email: usuario.email, nombre: usuario.nombre } : null };
+    for (const t of TABLAS) datos[t] = vivas(await local.todas(t)).map(limpiar);
+    return datos;
+  }
+
   await avisar();
   if (usuario) sincronizar();
 
   return {
-    cuenta, rutinas, sesiones, series, ajustes, app, comentarios, sincronizar,
+    cuenta, rutinas, sesiones, series, ajustes, app, comentarios, sincronizar, exportar,
     estado: () => ({ ...estado, usuario }),
     // f(estado) se llama cada vez que cambia algo (pendientes, sincronizando, error, usuario).
     alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); },

@@ -24,6 +24,7 @@
 create or replace function public.gym_al_guardar()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   -- El dueño siempre es quien está conectado; no se puede escribir a nombre de otro.
@@ -322,3 +323,27 @@ create policy lector_lee on public.comentarios for select to authenticated
 -- Solo puede tocar resuelto y respuesta (ver los grant de arriba).
 create policy lector_responde on public.comentarios for update to authenticated
   using ((select public.es_lector_comentarios())) with check ((select public.es_lector_comentarios()));
+
+-- ---------------------------------------------------------------------------
+-- Borrar mi cuenta (2026-12-05). Lo pide la ley de datos y lo exigen Google
+-- Play y App Store: cada usuario puede borrar su cuenta desde la app.
+-- Borra el usuario de Supabase Auth; sus rutinas, sesiones, series, ajustes y
+-- comentarios se van con él (on delete cascade). Solo puede borrarse a sí
+-- mismo: la función usa auth.uid(), no recibe ningún id.
+-- ---------------------------------------------------------------------------
+
+create or replace function public.borrar_mi_cuenta()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'No hay sesión iniciada';
+  end if;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+revoke all on function public.borrar_mi_cuenta() from public, anon;
+grant execute on function public.borrar_mi_cuenta() to authenticated;
