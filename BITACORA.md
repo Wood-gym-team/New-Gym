@@ -37,6 +37,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Actualizar artefacto con la app actual") · Sin fecha arriba y nombre de rutina en una línea
+
+- Italo: sacar la fecha de hoy ("Sábado 5 dic") de todos lados y achicar el nombre de la rutina para que quepa en una línea.
+- Se quitó la fecha del encabezado de todas las pestañas (`fechaHoy` ya no se usa y se borró). En la sesión, el nombre de la rutina va a 18 px en una línea (con "…" si igual no cabe). Las fechas de sesiones pasadas (historial) se mantienen.
+
+---
+
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · % de subida o caída por serie
 
 - Italo pidió guiar a progresar y no bajar la carga: la serie que toca muestra ▲+x% / ▼−x% frente a la misma serie de la vez anterior (fuerza estimada, o reps + RIR sin peso), en vivo al escribir. Al marcarla, el % salta con animación tipo "ka-ching" (verde sube con chispas, rojo tiembla y cae; respeta "reducir movimiento"). Funciones `pctSerie`, `pctHtml`, `kaching` en `app/index.html`.
