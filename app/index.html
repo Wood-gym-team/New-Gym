@@ -1783,6 +1783,8 @@ function act(a, v) {
     case 'rutGo': S.hoyVacio = false; {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
       if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
+      // el cronómetro parte al entrar al entrenamiento, no con la primera serie (Italo 2026-12-05)
+      if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
       S.home = false; S.rutVer = null; S.atrasLista = true; window.scrollTo(0, 0); break;
     }
     case 'rutEdit': S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; break;
@@ -1792,6 +1794,7 @@ function act(a, v) {
     case 'empGo': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; window.scrollTo(0, 0); {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
       if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
+      if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
       S.rutVer = null; S.irRutina = true; break;
     }
     // entrenamiento libre, sin rutina: parte vacío y se agregan ejercicios sobre la marcha (Italo 2026-12-04)
@@ -1800,7 +1803,7 @@ function act(a, v) {
       for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].libre) RUT.splice(i, 1);
       RUT.push({ id: nuevoId(), name: 'Sin rutina', libre: true, last: null, slots: [] });
       S.rut = RUT.length - 1; useDay(S.rut); resetSession(true);
-      S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = true; S.irRutina = true;
+      S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = true; S.irRutina = true; S.startAt = Date.now(); S.lastAct = Date.now();
       // desde el carrusel de ejercicios: parte con ese ejercicio ya puesto
       if (v && EX[v]) { DAY.push(nuevoSlot(v)); S.draft = makeDraft(0); S.hoyVacio = false; S.exAcc = null; S.exTodos = false; }
       break;

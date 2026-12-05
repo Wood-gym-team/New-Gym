@@ -37,6 +37,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Cronómetro parte al entrar
+
+- Italo (comentario en el artefacto): que el tiempo empiece cuando se entra al entrenamiento. `rutGo`, `empGo` y `empLibre` fijan `S.startAt` si no había uno; antes partía con la primera serie o al tocar el cronómetro.
+- Probado con Playwright (desde Empezar entrenamiento y desde el ▶ de una rutina), sin errores. `verificar.sh` → TODO OK.
+
+---
+
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Carrusel por grupo muscular en Entrenamiento
 
 - Italo: un carrusel al principio de Entrenamiento que lleve a los ejercicios; primero lo pidió de ejercicios y después lo cambió a grupos musculares, con el muñeco mostrando solo esa zona en rojo.
