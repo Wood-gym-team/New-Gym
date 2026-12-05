@@ -123,18 +123,20 @@ window.MUNECO = (() => {
     return lienzo;
   }
 
+  // vista: 'frente', 'espalda', 'ambas' o un recorte propio "x,y,ancho,alto" en píxeles del WebP (carrusel por músculo)
+  const recorte = v => vistas[v] || String(v).split(',').map(Number);
   function html(niveles, vista = 'ambas') {
     const cargas = regiones.map(({ grupos }) => Math.round(100 * Math.max(0,
       ...grupos.map(grupo => Math.min(1, Number(niveles[grupo]?.v) || 0)))));
     const clave = cargas.some(Boolean) ? cargas.join(',') : '';
-    const [, , anchoVista, altoVista] = vistas[vista];
+    const [, , anchoVista, altoVista] = recorte(vista);
     return `<canvas class="bodyfig" aria-hidden="true" data-muneco="${clave}" data-vista="${vista}" width="${Math.round(anchoVista * .6)}" height="${Math.round(altoVista * .6)}"></canvas>`;
   }
 
   function actualizar(raiz) {
     if (!zonas) return;
     for (const lienzo of raiz.querySelectorAll('[data-muneco]')) {
-      const vista = vistas[lienzo.dataset.vista];
+      const vista = recorte(lienzo.dataset.vista);
       const ctx = lienzo.getContext('2d');
       ctx.clearRect(0, 0, lienzo.width, lienzo.height);
       ctx.drawImage(pintar(lienzo.dataset.muneco), ...vista, 0, 0, lienzo.width, lienzo.height);

@@ -37,6 +37,22 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Carrusel por grupo muscular en Entrenamiento
+
+- Italo: un carrusel al principio de Entrenamiento que lleve a los ejercicios; primero lo pidió de ejercicios y después lo cambió a grupos musculares, con el muñeco mostrando solo esa zona en rojo.
+- `app/muneco.js`: `html(niveles, vista)` acepta además un recorte propio "x,y,ancho,alto" del WebP (`recorte()`).
+- `app/index.html`: `EXC_GRUPOS` (grupo, músculos y recorte), `exCarrusel()`, `excOrden()` (según series de las últimas 4 semanas), `exTodosSheet()` (filtra por `S.exGrupo`, con buscador) y `exAccSheet()` con las acciones `exAccHoy`, `empLibre` (ahora acepta un ejercicio para partir con él), `exAccRutGo` (lo agrega al final de la rutina y abre Editar) y `exAccNueva`. `nuevoSlot()` arma el slot de un ejercicio.
+- Probado con Playwright sobre el artefacto armado (grupo, todos, buscar, agregar a rutina, sin rutina, agregar a la sesión en curso), sin errores. `verificar.sh` → TODO OK.
+
+---
+
+## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · Pestaña Sesión pasa a Entrenamiento
+
+- Italo: que la pestaña Sesión y el encabezado de esa pantalla se llamen "Entrenamiento". Cambian el nombre de la pestaña, el título de la lista de rutinas ("Tus rutinas" → "Entrenamiento") y el nombre de la pantalla que guardan los comentarios con burbuja. La columna de la pestaña es 1,25 veces más ancha para que quepa en celulares de 320-360 px. El código interno sigue usando `hoy`.
+- Revisado con Playwright a 320, 360 y 400 px: el nombre cabe sin cortarse. `verificar.sh` → TODO OK.
+
+---
+
 ## 2026-12-05 · Claude (hilo "Agregar pestaña de gráficos y progreso") · zonas plegables en Cumplimiento
 
 - Italo pidió en el artifact que Por músculo de Cumplimiento también se pueda contraer. `porMusculoHtml` ahora hace lo mismo que Fuerza: zonas cerradas que se abren al tocarlas (`cumpGrupo`, `S.cumpGrupo`) y Pecho y Abdomen al final. Solo se usa en Progreso.

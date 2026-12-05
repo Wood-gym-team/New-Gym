@@ -491,7 +491,8 @@ details.det { margin-top: -4px; }
 
 /* pestañas */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: flex; justify-content: center; padding: 4px max(16px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 20; }
-.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+/* la pestaña Entrenamiento lleva el nombre más largo: su columna es un poco más ancha (Italo 2026-12-05) */
+.tabs-in { width: 100%; max-width: 480px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
 /* inicio: calendario de días entrenados */
 .cal-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
 .cal-dl { display: grid; grid-template-rows: 12px repeat(var(--nr), 18px) 30px; gap: 4px; font-size: 11px; color: var(--muted); line-height: 18px; white-space: nowrap; }
@@ -734,6 +735,22 @@ html:has(.sheet-bg) { overflow: hidden; }
 .emp-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
 .emp-btn.curso { background: var(--ok); color: var(--surface); }
 .emp-btn small { font-weight: 500; opacity: .85; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* carrusel de ejercicios en Entrenamiento (Italo 2026-12-05) */
+.exc { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: none; }
+.exc::-webkit-scrollbar { display: none; }
+.exc-it { flex: none; width: 96px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 6px; text-align: left; color: inherit; }
+.exc-fig { height: 84px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: var(--bg); }
+.exc-fig .bodyfig { max-height: 80px; max-width: 100%; width: auto; height: auto; display: block; }
+.exc-n { text-align: center; font-size: 13px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.exc-mas { background: var(--accent-soft); color: var(--accent); font-size: 34px; font-weight: 300; }
+.exc-todos .exc-n { color: var(--accent); }
+.pk-pic.sin-foto { background: var(--accent-soft); }
+.exa-top { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; gap: 12px; align-items: center; }
+.exa-top h2 { margin: 2px 0; font-size: 20px; }
+.exa-pic { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: #fff; display: block; }
+.exa-info { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-size: 18px; padding: 0; }
+.exa-ruts { display: flex; flex-wrap: wrap; gap: 8px; }
+.exa-ruts button { border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: 9px 14px; font-weight: 600; font-size: 14px; }
 .sheet.emp-sheet { max-height: 85vh; overflow-y: auto; }
 .emp-sheet .rut-item { grid-template-columns: minmax(0,1fr) auto; cursor: pointer; }
 .emp-sheet .rut-go { width: 100%; }
@@ -972,6 +989,8 @@ const useDay = k => { DAY = (RUT[k] || RUT[0] || { slots: [] }).slots; };
 const rutMins = sl => Math.round(sl.reduce((a, d) => a + d.sets * (45 + (d.type === 'comp' ? 150 : 75)) / 60 + 2, 0));
 const PRANK = { alta:3, media:2, baja:1 };
 // orden de hoy (se puede cambiar arrastrando); no toca la rutina guardada
+// slot nuevo con un solo ejercicio (A) y valores de partida según si es compuesto o aislado
+function nuevoSlot(v) { const e = EX[v]; return { id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts: [v] }; }
 const viewOrder = () => { const v = (S.view || []).filter(j => j < DAY.length); DAY.forEach((d, j) => { if (!v.includes(j)) v.push(j); }); return v; };
 function reorderCheck(oldV, newV, j) {
   // ¿quedó algo de menor prioridad antes de uno más importante que usa los mismos músculos?
@@ -1726,7 +1745,7 @@ function act(a, v) {
   useDay(S.edSheet ? S.edRut : S.rut);
   switch (a) {
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': S.empVer = false; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.exAcc = null; S.exTodos = false; S.empVer = false; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -1781,7 +1800,34 @@ function act(a, v) {
       for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].libre) RUT.splice(i, 1);
       RUT.push({ id: nuevoId(), name: 'Sin rutina', libre: true, last: null, slots: [] });
       S.rut = RUT.length - 1; useDay(S.rut); resetSession(true);
-      S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = true; S.irRutina = true; break;
+      S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = true; S.irRutina = true;
+      // desde el carrusel de ejercicios: parte con ese ejercicio ya puesto
+      if (v && EX[v]) { DAY.push(nuevoSlot(v)); S.draft = makeDraft(0); S.hoyVacio = false; S.exAcc = null; S.exTodos = false; }
+      break;
+    }
+    // carrusel de ejercicios de Entrenamiento (Italo 2026-12-05): tocar uno ofrece qué hacer con él
+    case 'exVer': S.exAcc = v; S.exAccRut = false; break;
+    case 'exAccCerrar': S.exAcc = null; S.exAccRut = false; break;
+    case 'exTodos': S.exTodos = true; S.exGrupo = null; S.exQ = ''; break;
+    case 'exGrupo': S.exTodos = true; S.exGrupo = v; S.exQ = ''; break;
+    case 'exTodosCerrar': S.exTodos = false; break;
+    case 'exAccRut': S.exAccRut = !S.exAccRut; break;
+    case 'exAccHoy': {
+      const id = S.exAcc; S.exAcc = null; S.exTodos = false; if (!EX[id] || !RUT[S.rut]) break;
+      useDay(S.rut); const order = viewOrder(); DAY.push(nuevoSlot(id)); const j = DAY.length - 1;
+      order.push(j); S.view = order; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j);
+      S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0); break;
+    }
+    case 'exAccRutGo': {
+      const id = S.exAcc, k = +v; S.exAcc = null; S.exAccRut = false; S.exTodos = false; if (!EX[id] || !RUT[k]) break;
+      RUT[k].slots.push(nuevoSlot(id)); S.edRut = k; S.ed = null; S.edSheet = true; S.edAncla = RUT[k].slots[RUT[k].slots.length - 1].id; break;
+    }
+    case 'exAccNueva': {
+      const id = S.exAcc; S.exAcc = null; S.exTodos = false; if (!EX[id]) break;
+      const sl = nuevoSlot(id), at = RUT.findIndex(x => x.libre);
+      RUT.splice(at < 0 ? RUT.length : at, 0, { id: nuevoId(), name: nombreSugerido([sl]), last: null, slots: [sl] });
+      S.edRut = at < 0 ? RUT.length - 1 : at; if (at >= 0 && S.rut >= at) S.rut++;
+      S.ed = null; S.edSheet = true; break;
     }
     case 'empNueva': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
       RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
@@ -2347,6 +2393,55 @@ function rutFoco(x) {
   if (max) Object.keys(t).forEach(m => lv[m] = { v: Math.max(.3, t[m] / max) });
   return `<span class="rut-fig" aria-hidden="true"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span>`;
 }
+// Carrusel por grupo muscular en Entrenamiento (Italo 2026-12-05): cada tarjeta muestra el muñeco recortado a su zona,
+// con sus músculos en rojo. Van primero los grupos que más entrenaste en las últimas 4 semanas.
+const EXC_GRUPOS = [
+  { n: 'Pecho', m: ['pecho'], v: '175,150,470,330' },
+  { n: 'Espalda', m: ['espalda', 'trap', 'lumbar'], v: '785,130,465,370' },
+  { n: 'Pierna', m: ['cuad', 'isq', 'adu', 'pant'], v: '215,470,390,610' },
+  { n: 'Hombros', m: ['front', 'lat', 'post'], v: '160,130,500,300' },
+  { n: 'Brazos', m: ['bi', 'tri', 'ante'], v: '137,200,542,360' },
+  { n: 'Abdomen', m: ['abs'], v: '270,250,280,280' },
+];
+const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMG[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
+function excOrden() {
+  const desde = Date.now() - 28 * 864e5, n = {};
+  HIST.forEach(h => { if (h.f >= desde) (h.ser || []).forEach(x => { const e = EX[x.ex]; if (!e) return; EXC_GRUPOS.forEach(g => { if (e.p.some(m => g.m.includes(m))) n[g.n] = (n[g.n] || 0) + 1; }); }); });
+  return EXC_GRUPOS.map((g, i) => [g, i]).sort((a, b) => (n[b[0].n] || 0) - (n[a[0].n] || 0) || a[1] - b[1]).map(([g]) => g);
+}
+function exCarrusel() {
+  const lv = g => { const o = {}; g.m.forEach(m => o[m] = { v: 1 }); if (g.m.includes('lat')) o.front = { v: 1 }; return o; };
+  return `<div class="exc" role="list">
+    ${excOrden().map(g => `<button class="exc-it" role="listitem" data-a="exGrupo" data-v="${g.n}"><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`).join('')}
+    <button class="exc-it exc-todos" data-a="exTodos"><span class="exc-fig exc-mas" aria-hidden="true">›</span><span class="exc-n">Todos</span></button>
+  </div>`;
+}
+function exTodosItems() {
+  const q = (S.exQ || '').toLowerCase().trim(), g = EXC_GRUPOS.find(x => x.n === S.exGrupo);
+  const list = Object.entries(EX).filter(([id, e]) => (!g || e.p.some(m => g.m.includes(m)))).filter(([id, e]) => !q || e.n.toLowerCase().includes(q) || e.eq.toLowerCase().includes(q) || e.p.some(m => MUS[m].toLowerCase().includes(q)))
+    .sort((a, b) => a[1].n.localeCompare(b[1].n, 'es'));
+  return list.map(([id, e]) => `<button class="alt pk" data-a="exVer" data-v="${id}">${exFoto(id, 'pk-pic')}<span style="min-width:0"><span class="name">${esc(e.n)}</span><br><span class="sub">${e.eq} · ${e.p.map(m => MUS[m]).join(', ')}</span></span><span></span></button>`).join('') || '<p class="small muted">No hay coincidencias.</p>';
+}
+function exTodosSheet() {
+  return `<div class="sheet-bg" data-a="exTodosCerrar"><div class="sheet pick" data-a="noop">
+    <span class="eyebrow">Ejercicios</span><h2>${S.exGrupo || 'Todos'}</h2>
+    <input class="txt" data-in="exQ" inputmode="search" placeholder="Busca por nombre, equipo o músculo" value="${esc(S.exQ || '')}">
+    <div class="alts pick-list" id="exLista">${exTodosItems()}</div>
+  </div></div>`;
+}
+function exAccSheet() {
+  const id = S.exAcc, x = EX[id], curso = enCurso(S.rut) && RUT[S.rut];
+  const ruts = RUT.map((r, k) => [r, k]).filter(([r]) => !r.libre);
+  return `<div class="sheet-bg" data-a="exAccCerrar"><div class="sheet exa" data-a="noop">
+    <div class="exa-top">${exFoto(id, 'exa-pic')}<span style="min-width:0"><span class="eyebrow">${x.eq}</span><h2>${esc(x.n)}</h2><span class="small muted">${x.p.map(m => MUS[m]).join(', ')}</span></span>
+      <button class="exa-info" data-a="exInfo" data-v="${id}" aria-label="Cómo se hace">⋯</button></div>
+    ${curso ? `<button class="btn primary block" data-a="exAccHoy">Agregar a ${esc(RUT[S.rut].name)} (en curso)</button>` : ''}
+    <button class="btn ${curso ? 'ghost' : 'primary'} block" data-a="empLibre" data-v="${id}">Entrenar sin rutina</button>
+    ${ruts.length ? `<button class="btn ghost block" data-a="exAccRut" aria-expanded="${!!S.exAccRut}">Agregar a una rutina</button>
+    ${S.exAccRut ? `<div class="exa-ruts">${ruts.map(([r, k]) => `<button data-a="exAccRutGo" data-v="${k}">${esc(r.name)}</button>`).join('')}</div>` : ''}` : ''}
+    <button class="btn ghost block" data-a="exAccNueva">+ Crear rutina con este ejercicio</button>
+  </div></div>`;
+}
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
@@ -2359,7 +2454,8 @@ function viewInicio() {
       </div>` : ''}
     </div>`;
   return `
-    <div class="rut-head"><img class="rut-logo" src="iconos/logo.png" alt=""><h2>Tus rutinas</h2></div>
+    <div class="rut-head"><img class="rut-logo" src="iconos/logo.png" alt=""><h2>Entrenamiento</h2></div>
+    ${exCarrusel()}
     <div class="rut-list">${RUT.map(item).join('')}</div>
     <button class="btn ghost block" data-a="rutNew">+ Crear rutina</button>`;
 }
@@ -2715,10 +2811,12 @@ function render() {
     ${(views[S.tab] || views.inicio)()}
   </main>
   <nav class="tabs"><div class="tabs-in">
-    ${[['inicio','Inicio'],['hoy','Sesión'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
+    ${[['inicio','Inicio'],['hoy','Entrenamiento'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
   </div></nav>
   ${S.edSheet ? edSheet() : ''}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
+  ${S.exTodos ? exTodosSheet() : ''}
+  ${S.exAcc && EX[S.exAcc] ? exAccSheet() : ''}
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
   ${S.hsVer ? hsSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
@@ -3015,6 +3113,7 @@ document.addEventListener('input', ev => {
   if (k === 'edName' || k === 'rutName') guardarLuego();
   if (k === 'dis') { disMover(ev.target.dataset.k); return; }
   if (k === 'prQ') { S.prQ = ev.target.value; const l = document.getElementById('prLista'); if (l) l.innerHTML = prItems(); return; }
+  if (k === 'exQ') { S.exQ = ev.target.value; const l = document.getElementById('exLista'); if (l) l.innerHTML = exTodosItems(); return; }
   if (k === 'q') { S.q = ev.target.value; const l = document.getElementById('pickList'); if (l) l.innerHTML = pickerHtml(); }
 });
 document.addEventListener('click', ev => {
@@ -3051,7 +3150,7 @@ function fbPos() {
 function fbVista() {
   const bgs = [...document.querySelectorAll('#root .sheet-bg')], sh = bgs.pop();
   const ventana = sh ? ((sh.querySelector('h2') || sh.querySelector('.eyebrow') || {}).textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) : null;
-  const tab = { inicio: 'Inicio', hoy: 'Sesión', progreso: 'Progreso', cuenta: 'Cuenta' }[S.tab] || S.tab;
+  const tab = { inicio: 'Inicio', hoy: 'Entrenamiento', progreso: 'Progreso', cuenta: 'Cuenta' }[S.tab] || S.tab;
   const rut = S.tab === 'hoy' && !S.home && RUT[S.rut] ? RUT[S.rut].name : null;
   const pantalla = [tab, S.tab === 'hoy' && S.home ? 'lista de rutinas' : rut, ventana ? `ventana "${ventana}"` : null].filter(Boolean).join(' · ');
   // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno
