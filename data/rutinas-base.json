@@ -1,0 +1,94 @@
+{
+  "_nota": "Rutinas base para quien parte (Italo 2026-12-05). Son plantillas: la persona las copia a sus rutinas y las edita. Sin días numerados ni orden obligatorio. Cada slot lleva sus alternativas A/B/C (mismo patrón y músculo principal), series y rango de reps. Partir con máquinas y poleas, que son más fáciles de aprender. Después de editar, corre python3 scripts/armar_catalogo.py.",
+  "planes": [
+    {
+      "id": "cuerpo_completo",
+      "nombre": "Cuerpo completo",
+      "veces": "2-3 veces por semana",
+      "rutinas": [
+        {
+          "nombre": "Cuerpo completo",
+          "slots": [
+            { "alts": ["prensa", "hack_smith", "sentadilla"], "series": 3, "reps": [10, 12] },
+            { "alts": ["press_banca_maquina", "press_banca_mancuernas", "press_banca_barra"], "series": 3, "reps": [8, 12] },
+            { "alts": ["jalon_pecho", "jalon_neutro", "dominadas"], "series": 3, "reps": [8, 12] },
+            { "alts": ["curl_femoral_sentado", "curl_femoral_tumbado"], "series": 2, "reps": [10, 15] },
+            { "alts": ["remo_maquina", "remo_polea_baja", "remo_pecho_apoyado"], "series": 2, "reps": [10, 12] },
+            { "alts": ["press_hombro_maquina", "press_hombro_mancuernas"], "series": 2, "reps": [10, 12] },
+            { "alts": ["crunch_polea", "elevacion_piernas"], "series": 2, "reps": [12, 15] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "torso_pierna",
+      "nombre": "Torso y pierna",
+      "veces": "2-4 veces por semana",
+      "rutinas": [
+        {
+          "nombre": "Torso",
+          "slots": [
+            { "alts": ["press_banca_maquina", "press_banca_mancuernas", "press_banca_barra"], "series": 3, "reps": [8, 12] },
+            { "alts": ["remo_maquina", "remo_polea_baja", "remo_pecho_apoyado"], "series": 3, "reps": [8, 12] },
+            { "alts": ["press_inclinado_mancuernas", "press_inclinado_smith"], "series": 2, "reps": [10, 12] },
+            { "alts": ["jalon_pecho", "jalon_neutro", "dominadas"], "series": 3, "reps": [10, 12] },
+            { "alts": ["lateral_mancuernas", "lateral_polea", "lateral_maquina"], "series": 2, "reps": [12, 15] },
+            { "alts": ["triceps_polea", "press_frances"], "series": 2, "reps": [12, 15] },
+            { "alts": ["curl_polea", "curl_barra_z", "curl_martillo"], "series": 2, "reps": [12, 15] }
+          ]
+        },
+        {
+          "nombre": "Pierna",
+          "slots": [
+            { "alts": ["prensa", "hack_smith", "sentadilla"], "series": 3, "reps": [10, 12] },
+            { "alts": ["rumano_mancuernas", "peso_muerto_rumano", "hip_thrust"], "series": 3, "reps": [8, 12] },
+            { "alts": ["extension_cuadriceps", "sissy"], "series": 2, "reps": [12, 15] },
+            { "alts": ["curl_femoral_tumbado", "curl_femoral_sentado"], "series": 2, "reps": [10, 15] },
+            { "alts": ["gemelos_de_pie", "gemelos_sentado", "gemelos_prensa"], "series": 2, "reps": [12, 15] },
+            { "alts": ["crunch_polea", "elevacion_piernas"], "series": 2, "reps": [12, 15] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empuje_tiron_pierna",
+      "nombre": "Empuje, tirón y pierna",
+      "veces": "3 veces por semana",
+      "rutinas": [
+        {
+          "nombre": "Empuje",
+          "slots": [
+            { "alts": ["press_banca_maquina", "press_banca_mancuernas", "press_banca_barra"], "series": 3, "reps": [8, 12] },
+            { "alts": ["press_hombro_maquina", "press_hombro_mancuernas", "press_arnold"], "series": 3, "reps": [8, 12] },
+            { "alts": ["press_inclinado_mancuernas", "press_inclinado_smith"], "series": 2, "reps": [10, 12] },
+            { "alts": ["lateral_mancuernas", "lateral_polea", "lateral_maquina"], "series": 3, "reps": [12, 15] },
+            { "alts": ["pec_deck", "cruce_polea", "aperturas_mancuernas"], "series": 2, "reps": [12, 15] },
+            { "alts": ["triceps_polea", "press_frances"], "series": 2, "reps": [12, 15] }
+          ]
+        },
+        {
+          "nombre": "Tirón",
+          "slots": [
+            { "alts": ["jalon_pecho", "jalon_neutro", "dominadas"], "series": 3, "reps": [8, 12] },
+            { "alts": ["remo_polea_baja", "remo_maquina", "remo_barra"], "series": 3, "reps": [8, 12] },
+            { "alts": ["remo_pecho_apoyado", "remo_mancuerna", "remo_t"], "series": 2, "reps": [10, 12] },
+            { "alts": ["face_pull", "pec_deck_inverso", "vuelos_posteriores"], "series": 2, "reps": [12, 15] },
+            { "alts": ["curl_barra_z", "curl_polea"], "series": 2, "reps": [10, 12] },
+            { "alts": ["curl_martillo", "curl_polea"], "series": 2, "reps": [12, 15] }
+          ]
+        },
+        {
+          "nombre": "Pierna",
+          "slots": [
+            { "alts": ["prensa", "hack_smith", "sentadilla"], "series": 3, "reps": [10, 12] },
+            { "alts": ["rumano_mancuernas", "peso_muerto_rumano", "hip_thrust"], "series": 3, "reps": [8, 12] },
+            { "alts": ["extension_cuadriceps", "sissy"], "series": 2, "reps": [12, 15] },
+            { "alts": ["curl_femoral_tumbado", "curl_femoral_sentado"], "series": 2, "reps": [10, 15] },
+            { "alts": ["gemelos_de_pie", "gemelos_sentado", "gemelos_prensa"], "series": 2, "reps": [12, 15] },
+            { "alts": ["crunch_polea", "elevacion_piernas"], "series": 2, "reps": [12, 15] }
+          ]
+        }
+      ]
+    }
+  ]
+}
