@@ -1299,11 +1299,11 @@ function filaSerie(si, l) {
 }
 function registrarSerie(si, l) {
   const f = filaSerie(si, l), rut = S.rut; l.n = f.numero;
-  enCola(async () => { const sid = await asegurarSesion(rut); await DB.series.agregar({ ...f, id: l.id, sesion_id: sid }); });
+  enCola(async () => { const sid = await asegurarSesion(rut); await DB.series.agregar({ ...f, id: l.id, sesion_id: sid }); await recargarFuerza(); });
 }
 function cambiarSerie(si, l) {
   if (!l.id) return; const f = filaSerie(si, l);
-  enCola(() => DB.series.cambiar(l.id, { peso: f.peso, unidad: f.unidad, reps: f.reps, rir: f.rir }));
+  enCola(async () => { await DB.series.cambiar(l.id, { peso: f.peso, unidad: f.unidad, reps: f.reps, rir: f.rir }); await recargarFuerza(); });
   (l.drops || []).forEach(dp => cambiarDrop(si, dp));
 }
 function borrarSerie(l) {
@@ -2251,17 +2251,16 @@ function fuerzaResumen() {
   const con = Object.values(FZA.ex).filter(x => x.pct != null);
   return { pct: con.length ? con.reduce((a, x) => a + x.pct, 0) / con.length : null, n: con.length, suben: con.filter(x => x.pct > 0.5).length };
 }
-// Progreso total en la cabecera del entrenamiento en curso, en vez del lema (Italo 2026-12-05): el avance promedio
-// de fuerza de todos los ejercicios y cuánto cambió en la última semana con series (cada ejercicio contra su semana anterior con datos).
-function fuerzaSemana() {
-  const L = Math.max(-1, ...Object.values(FZA.ex).flatMap(x => x.pts.map(p => p.w)));
-  const xs = Object.values(FZA.ex).map(x => { const i = x.pts.findIndex(p => p.w === L); return i > 0 ? (x.pts[i].v / x.pts[i - 1].v - 1) * 100 : null; }).filter(v => v != null);
-  return xs.length ? { pct: xs.reduce((a, v) => a + v, 0) / xs.length, actual: L === FZA.sem.length - 1 } : null;
-}
+// Fuerza total en la cabecera del entrenamiento en curso, en vez del lema (Italo 2026-12-05): un solo número chico,
+// el avance promedio de fuerza de todos los ejercicios. Se recalcula al guardar o cambiar una serie.
 function progresoGlobal() {
-  const r = fuerzaResumen(), s = fuerzaSemana();
-  if (r.pct == null) return '';
-  return `<p class="lema pg-global small muted">Progreso total <b class="${fzaNivel(r.pct)}">${pctTxt(r.pct)}</b>${s ? ` · ${s.actual ? 'esta semana' : 'última semana'} <b class="${fzaNivel(s.pct)}">${pctTxt(s.pct)}</b>` : ''}</p>`;
+  const r = fuerzaResumen();
+  return r.pct == null ? '' : `<p class="lema pg-global small muted">Fuerza <b class="${fzaNivel(r.pct)}">${pctTxt(r.pct)}</b></p>`;
+}
+async function recargarFuerza() {
+  const desde = lunesDe(new Date()); desde.setDate(desde.getDate() - 7 * 12);
+  try { calcFuerza(await DB.series.entre(desde.toISOString(), new Date(Date.now() + 864e5).toISOString()), desde); } catch (e) { console.error(e); return; }
+  const el = document.querySelector('.pg-global'); if (el) el.outerHTML = progresoGlobal();
 }
 // barra que parte del centro: a la derecha si subió, a la izquierda si bajó
 function filaAvance(nombre, a, cls, tope) {
