@@ -62,6 +62,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `supabase/LEEME.md`: pasos para correo propio con Resend, publicar la app de Google y borrar cuenta.
 - Pendiente: ver Pendientes abiertos (Italo corre `esquema.sql`, correo de contacto en la política). Commit: el de este PR.
 
+## 2026-12-05 · Codex · visualización aprobada de Progreso
+
+- Se aplican los bocetos de Fuerza estimada, Cumplimiento y Constancia, con un gráfico principal en cada sección abierta. Los detalles se abren aparte, el de Cumplimiento usa grupos desplegables y Constancia alterna Días y Series.
+- Se conserva Récords y la comparación antes/ahora por ejercicio. Pendiente al abrir el PR: verificar el despliegue.
+
 ## 2026-12-05 · Claude (hilo "Agregar récords personales") · Récords por ejercicio
 
 - Pedido del plan de lanzamiento (la competencia muestra que la gente pide ver sus récords). Por ejercicio, en toda la historia: **mayor peso**, **mejor fuerza estimada** (la misma cuenta de Fuerza estimada) y **más reps con un peso** ya usado. La primera sesión de un ejercicio no cuenta como récord.
