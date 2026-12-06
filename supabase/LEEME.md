@@ -33,7 +33,7 @@ La app trae el botón **Entrar con Google** (usa el inicio de sesión de Supabas
    - Contact information: tu correo → acepta y **Create**.
 3. **Clients** → **Create client**:
    - Application type: **Web application**. Name: `Woodgym`.
-   - **Authorized JavaScript origins**: `https://wood-gym-team.github.io`
+   - **Authorized JavaScript origins**: `https://woodgym.fit` (y `https://wood-gym-team.github.io` mientras se usa la dirección vieja)
    - **Authorized redirect URIs**: tu Project URL + `/auth/v1/callback`, por ejemplo `https://abcdefghij.supabase.co/auth/v1/callback` (Supabase te la muestra en el paso B, para copiarla tal cual).
    - Create. Aparecen el **Client ID** y el **Client secret**: déjalos a mano para el paso B. **El secret no se lo pases a nadie** (tampoco a la IA): va solo en Supabase.
 4. **Audience** → en **Test users** agrega tu correo de Gmail. Basta para que entres tú. Si más adelante entra más gente, toca **Publish app** (con correo y perfil no pide revisión de Google).
@@ -42,8 +42,8 @@ La app trae el botón **Entrar con Google** (usa el inicio de sesión de Supabas
 
 1. **Authentication → Sign In / Providers → Google** → actívalo, pega el **Client ID** y el **Client secret** → Save. Ahí mismo aparece la **Callback URL** que va en el paso A.3.
 2. **Authentication → URL Configuration**:
-   - **Site URL**: `https://wood-gym-team.github.io/New-Gym/`
-   - **Redirect URLs** → Add URL: `https://wood-gym-team.github.io/New-Gym/**` y, para probar en el computador, `http://localhost:8000/**`.
+   - **Site URL**: `https://woodgym.fit/`
+   - **Redirect URLs** → Add URL: `https://woodgym.fit/**` y, para probar en el computador, `http://localhost:8000/**`.
    - Si una dirección no está en esta lista, Supabase te devuelve a la Site URL en vez de a la app.
 
 **C. Tus datos de antes**
@@ -57,19 +57,19 @@ Entra con Google usando **el mismo Gmail** de tu cuenta con contraseña. Supabas
 Desde el 2026-12-03 crear cuenta con correo pide correo, nombre, contraseña y repetirla. Confirmar el correo quedó **pendiente** (Italo, 2026-12-03); la app ya lo maneja, solo falta hacer esto:
 
 1. **Authentication → Sign In / Providers → Email** → prende **Confirm email** → **Save**.
-2. **Authentication → URL Configuration**: **Site URL** `https://wood-gym-team.github.io/New-Gym/` y en **Redirect URLs** `https://wood-gym-team.github.io/New-Gym/**` (la misma que usa Google). El enlace del correo vuelve a la app y entra solo.
+2. **Authentication → URL Configuration**: **Site URL** `https://woodgym.fit/` y en **Redirect URLs** `https://woodgym.fit/**` (la misma que usa Google). El enlace del correo vuelve a la app y entra solo.
 3. **Ojo con el correo de Supabase gratis**: sin un servidor de correo propio, Supabase solo manda correos a los **miembros de tu organización de Supabase** y pocos por hora. Para que les llegue a amigos hay que poner un SMTP propio: ver **Correo propio con Resend**, abajo. Con Google no hace falta nada de esto.
 4. El nombre queda en los datos del usuario (`user_metadata.nombre`); se ve en **Authentication → Users** y arriba en Cuenta. Las cuentas de Google traen su nombre de Google.
 
 ### Correo propio con Resend (paso a paso)
 
-Hace falta un dominio propio (por ejemplo `woodgym.cl`) y poder agregarle registros DNS. NIC Chile no guarda registros DNS: lo más simple es poner el dominio en Cloudflare (plan gratis) y apuntar ahí los servidores de nombre desde NIC Chile.
+El dominio es `woodgym.fit` (Namecheap, 2026-12-06). Los registros DNS se agregan en Namecheap → Domain List → Manage → **Advanced DNS**. Ver `docs/dominio.md`.
 
 1. Crea la cuenta en [resend.com](https://resend.com) (plan gratis: 3.000 correos al mes, 100 al día).
-2. **Domains → Add Domain** → escribe el dominio (mejor un subdominio, como `correo.woodgym.cl`) → copia los registros que muestra (MX, SPF y DKIM) en el DNS de Cloudflare → **Verify**. Puede tardar unos minutos.
+2. **Domains → Add Domain** → escribe el dominio (mejor un subdominio, como `correo.woodgym.fit`) → copia los registros que muestra (MX, SPF y DKIM) en Advanced DNS de Namecheap (en Host va solo la parte antes de `.woodgym.fit`) → **Verify**. Puede tardar unos minutos.
 3. **API Keys → Create API Key** con permiso **Sending access**. Cópiala; se muestra una sola vez. **No la pegues en el chat ni en el repo.**
 4. En Supabase: **Authentication → Emails → SMTP Settings** → **Enable custom SMTP**:
-   - Sender email: `no-responder@correo.woodgym.cl` (el subdominio verificado) · Sender name: `Woodgym`
+   - Sender email: `no-responder@correo.woodgym.fit` (el subdominio verificado) · Sender name: `Woodgym`
    - Host: `smtp.resend.com` · Port: `465` · Username: `resend` · Password: la API key del paso 3
 5. **Authentication → Emails → Templates → Confirm signup**: cambia el asunto y el texto a español (por ejemplo "Confirma tu cuenta de Woodgym").
 6. Recién ahora haz los pasos 1 y 2 de arriba (prender **Confirm email** y revisar las URL).
@@ -79,7 +79,7 @@ Hace falta un dominio propio (por ejemplo `woodgym.cl`) y poder agregarle regist
 
 Mientras la app de Google Cloud esté "en prueba", solo entran los correos agregados como test users. Para abrirla a todos:
 
-1. Antes: tener publicada la política de privacidad (`https://wood-gym-team.github.io/New-Gym/privacidad.html`, o en el dominio propio cuando exista).
+1. Antes: tener publicada la política de privacidad (`https://woodgym.fit/privacidad.html`).
 2. [Google Cloud Console](https://console.cloud.google.com) → el proyecto de Woodgym → **Google Auth Platform → Branding**: nombre `Woodgym`, correo de soporte, página de inicio (la URL de la app), **política de privacidad** y **términos** (la misma página, `…/privacidad.html#terminos`), y en **Authorized domains** el dominio de la app.
 3. **Data Access**: deja solo `openid`, `email` y `profile`. Son permisos básicos: no piden auditoría de seguridad.
 4. **Audience → Publish app** → confirma.

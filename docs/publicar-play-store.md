@@ -12,14 +12,14 @@ Estado (2026-12-05): **preparado, sin empezar.** Falta lo que dice "Necesita a I
 
 ## Necesita a Italo
 
-1. **Dominio propio** (por ejemplo `woodgym.cl`) apuntando a la app. La TWA prueba que la app y la página son del mismo dueño con un archivo en `https://DOMINIO/.well-known/assetlinks.json`, en la **raíz** del dominio. En `wood-gym-team.github.io/New-Gym/` la raíz no es de este repo. Alternativa sin dominio: crear el repo `Wood-gym-team.github.io` (lo crea un Owner de la organización) solo para servir ese archivo.
+1. ~~Dominio propio~~: **`woodgym.fit`** (comprado 2026-12-06). Falta conectarlo (`docs/dominio.md`). La TWA prueba que la app y la página son del mismo dueño con `https://woodgym.fit/.well-known/assetlinks.json` (en el repo: `app/.well-known/assetlinks.json`).
 2. **Cuenta de Google Play Console** (US$ 25, una vez, con tarjeta). Cuenta personal: antes de publicar pide una **prueba cerrada con 12 testers durante 14 días seguidos**.
-3. Decidir el **nombre del paquete** (no se puede cambiar después). Propuesta: `cl.woodgym.app`.
+3. Decidir el **nombre del paquete** (no se puede cambiar después). Propuesta: `fit.woodgym.app` (el dominio al revés, como se acostumbra; reemplaza la propuesta `cl.woodgym.app`, que era para un `.cl` que no se compró).
 
 ## Pasos cuando esté lo anterior (los hace Claude)
 
 1. Instalar Bubblewrap (`npm i -g @bubblewrap/cli`) en un computador con Java y el SDK de Android, o en una sesión de Claude que los tenga.
-2. `bubblewrap init --manifest https://DOMINIO/manifest.webmanifest` → paquete `cl.woodgym.app`, color de fondo `#211711`.
+2. `bubblewrap init --manifest https://woodgym.fit/manifest.webmanifest` → paquete `fit.woodgym.app`, color de fondo `#211711`.
 3. Bubblewrap crea la **llave de firma**. Va fuera del repo (el repo es público) y con respaldo: si se pierde, no se puede actualizar la app. En Play Console se activa **Play App Signing** para que Google guarde la llave final.
 4. `bubblewrap build` → `app-release-bundle.aab`.
 5. Copiar la huella SHA-256 de la llave de Play App Signing (Play Console → Configuración → Integridad de la app) a `assetlinks.json` y publicarlo en la raíz del dominio. Sin esto, la app muestra la barra del navegador arriba.
