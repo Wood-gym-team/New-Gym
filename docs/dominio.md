@@ -2,13 +2,24 @@
 
 Italo compró `woodgym.fit` en Namecheap el 2026-12-06. La app sigue en GitHub Pages; el dominio solo cambia la dirección: queda en `https://woodgym.fit/` (sin `/New-Gym/`) y la dirección vieja `wood-gym-team.github.io/New-Gym/` redirige sola a la nueva.
 
-**El orden importa.** Si se pone el dominio en GitHub antes de que el DNS apunte, la dirección vieja redirige a un dominio que todavía no responde y la app deja de abrir. Primero Namecheap, después GitHub.
+**El orden importa.**
+- Primero se **verifica el dominio** en la organización de GitHub (paso 0). Si se apunta el DNS a GitHub Pages sin verificarlo, mientras no esté puesto en el repo otra cuenta de GitHub podría reclamarlo y mostrar su propia página ahí (GitHub lo advierte en su documentación).
+- Después el DNS (paso 1) y, recién cuando apunte, el dominio en el repo (paso 2). Si se pone en el repo antes, la dirección vieja redirige a un dominio que todavía no responde y la app deja de abrir.
 
-## 1. Namecheap (lo hace Italo, ~5 minutos)
+## 0. Verificar el dominio en GitHub (obligatorio, ~5 minutos)
+
+Lo hace un **Owner** de la organización Wood-gym-team (Italo o Franco).
+
+1. GitHub → foto de perfil → **Your organizations** → Wood-gym-team → **Settings → Pages** (en "Code, planning, and automation") → **Add a domain** → `woodgym.fit` → Add domain.
+2. GitHub muestra un registro **TXT**: un host que empieza con `_github-pages-challenge-wood-gym-team` y un valor largo.
+3. En Namecheap → Domain List → woodgym.fit → Manage → **Advanced DNS** → **Add new record** → **TXT Record**. En Host va **solo** `_github-pages-challenge-wood-gym-team` (sin `.woodgym.fit`, Namecheap lo agrega) y en Value el valor que mostró GitHub. Guarda con el ✔ verde.
+4. Vuelve a GitHub y toca **Verify**. Si dice que no lo encuentra, espera 10 minutos y prueba de nuevo.
+
+## 1. Namecheap: apuntar el dominio (~5 minutos, después del paso 0)
 
 **Domain List → woodgym.fit → Manage → Advanced DNS.**
 
-1. Borra los registros que trae de fábrica (`CNAME www → parkingpage.namecheap.com` y `URL Redirect @`).
+1. Borra los registros que trae de fábrica (`CNAME www → parkingpage.namecheap.com` y `URL Redirect @`). No borres el TXT del paso 0.
 2. Agrega (botón **Add new record**, TTL Automatic):
 
 | Tipo | Host | Valor |
@@ -20,8 +31,6 @@ Italo compró `woodgym.fit` en Namecheap el 2026-12-06. La app sigue en GitHub P
 | CNAME Record | `www` | `wood-gym-team.github.io.` |
 
 3. Guarda (el ✔ verde de cada fila). Suele andar en 10-30 minutos; puede tardar hasta 24 horas.
-
-Opcional, recomendado: en GitHub, **la organización** Wood-gym-team → Settings → Pages → **Add a domain** → `woodgym.fit`. GitHub muestra un registro TXT (host `_github-pages-challenge-wood-gym-team`): se agrega igual en Namecheap y se toca **Verify**. Así nadie más puede usar el dominio en GitHub. Lo puede hacer solo un Owner de la organización.
 
 ## 2. GitHub (cuando el DNS ya apunte)
 
