@@ -23,6 +23,7 @@ let temaInicial;
 try { temaInicial = localStorage.getItem(CLAVE_TEMA); } catch {}
 aplicarTema(temaInicial);
 </script>
+<meta name="description" content="Woodgym: registra tus series, sabe cuándo subir peso y encuentra una alternativa cuando la máquina está ocupada.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconos/favicon.ico" sizes="any">
 <link rel="icon" href="iconos/icono-192.png" type="image/png">
@@ -399,6 +400,15 @@ p { margin: 0; }
 .note { border-left: 2px solid currentColor; padding: 9px 11px; font-size: 13px; display: flex; flex-direction: column; gap: 2px; }
 .note.warn { background: var(--warn-soft); color: var(--warn); }
 .note.ok { background: var(--ok-soft); color: var(--ok); }
+.lg-acepto { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 4px; line-height: 1.4; }
+.lg-acepto input { margin-top: 2px; flex: none; }
+a.hs-row { text-decoration: none; }
+.cuenta-pro { color: var(--accent); font-weight: 600; }
+.uso-tabla { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.uso-tabla th, .uso-tabla td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--surface-2); }
+.uso-tabla th:first-child, .uso-tabla td:first-child { text-align: left; }
+.uso-tabla th { color: var(--muted); font-weight: 600; }
+.lg-acepto a, .lg-aviso a { color: var(--accent); }
 .note.info { background: var(--accent-soft); color: var(--accent); }
 .note.bad { background: var(--bad-soft); color: var(--bad); }
 .note b { font-weight: 700; }
@@ -1582,6 +1592,7 @@ function viewLogin() {
     <section class="card">
       <p class="small muted">Lo que anotes se guarda primero en este celular y se sube a tu cuenta cuando hay señal. Cada cuenta ve solo sus datos.</p>
       <button class="btn ghost block btn-google" data-a="lgGoogle" ${L.ocupado ? 'disabled' : ''}>${G_LOGO}Entrar con Google</button>
+      <p class="small muted lg-aviso">Al entrar aceptas la <a href="privacidad.html">política de privacidad y los términos</a>.</p>
       <p class="lg-o small muted">o con correo y contraseña</p>
       ${L.revisar ? `<div class="note ok"><b>Revisa tu correo</b><span>Te mandamos un enlace a ${esc(L.revisar)}. Tócalo para activar la cuenta y entrar.</span></div>
       ${L.error ? `<div class="note bad"><b>${esc(L.error)}</b></div>` : ''}
@@ -1595,7 +1606,8 @@ function viewLogin() {
       <label class="small muted" for="lgPass">Contraseña${crear ? ' (mínimo 6 caracteres)' : ''}</label>
       <input class="txt" id="lgPass" type="password" autocomplete="${crear ? 'new-password' : 'current-password'}">
       ${crear ? `<label class="small muted" for="lgPass2">Repetir contraseña</label>
-      <input class="txt" id="lgPass2" type="password" autocomplete="new-password">` : ''}
+      <input class="txt" id="lgPass2" type="password" autocomplete="new-password">
+      <label class="small lg-acepto"><input type="checkbox" id="lgAcepto" ${L.acepto ? 'checked' : ''}><span>Acepto la <a href="privacidad.html">política de privacidad y los términos</a>, y que mis datos de entrenamiento se guarden en mi cuenta.</span></label>` : ''}
       ${L.error ? `<div class="note bad"><b>${esc(L.error)}</b></div>` : ''}
       ${L.sinConfirmar ? `<button class="btn ghost block" data-a="lgReenviar" ${L.ocupado ? 'disabled' : ''}>${L.reenviado ? 'Correo reenviado ✓' : 'Reenviar correo de confirmación'}</button>` : ''}
       <button class="btn primary block" data-a="lgEntrar" ${L.ocupado ? 'disabled' : ''}>${L.ocupado ? 'Un momento…' : crear ? 'Crear cuenta' : 'Entrar'}</button>
@@ -1667,8 +1679,8 @@ function usarDiseno() {
 }
 async function cargarConfigApp() {
   if (!DB || !DB.app) return;
-  const [d, admin] = await Promise.all([DB.app.leer(), DB.app.esAdmin()]);
-  S.configApp = d || {}; S.esAdmin = admin;
+  const [d, admin, plan] = await Promise.all([DB.app.leer(), DB.app.esAdmin(), DB.cuenta.plan ? DB.cuenta.plan() : { pro: false }]);
+  S.configApp = d || {}; S.esAdmin = admin; S.plan = plan;
   if (S.esAdmin && !S.prs) prCargar();
   if (S.tab === 'cuenta') render();
 }
@@ -1730,12 +1742,29 @@ function prCard() {
         <div id="prLista">${prItems()}</div>`}
     <div class="btn-row"><button class="btn ghost" data-a="prActualizar" ${P.cargando ? 'disabled' : ''}>Actualizar lista</button></div>`;
 }
+// Uso de la app (2026-12-05): cuántos vuelven cada semana, solo números agregados (función metricas_uso)
+async function usoCargar() {
+  S.uso = { cargando: true };
+  try { S.uso = { filas: await DB.app.metricas(12) }; }
+  catch (e) { S.uso = { error: e.estado === 0 ? 'Sin conexión.' : e.estado === 404 ? 'Falta volver a correr supabase/esquema.sql.' : String(e.message || e) }; }
+  if (S.tab === 'cuenta') render();
+}
+function usoCard() {
+  const U = S.uso || { cargando: true };
+  const sem = d => { const f = new Date(d + 'T12:00:00'); return `${f.getDate()}/${f.getMonth() + 1}`; };
+  const fila = r => `<tr><td>${sem(r.semana)}</td><td>${r.cuentas_nuevas}</td><td>${r.activos}</td><td>${r.sesiones}</td><td>${r.siguen_4_semanas == null ? '–' : r.cuentas_nuevas ? `${r.siguen_4_semanas} (${Math.round(100 * r.siguen_4_semanas / r.cuentas_nuevas)}%)` : '–'}</td></tr>`;
+  return `<h3>Uso de la app</h3>
+    <p class="small muted">Por semana, desde el lunes. «Siguen» son las cuentas nuevas de esa semana que entrenaron 4 semanas después: la meta de la beta es 25-30%.</p>
+    ${U.cargando ? '<p class="small muted">Cargando…</p>' : U.error ? `<p class="small muted">${esc(U.error)}</p>`
+      : `<table class="uso-tabla"><thead><tr><th>Semana</th><th>Nuevas</th><th>Activos</th><th>Sesiones</th><th>Siguen</th></tr></thead><tbody>${U.filas.map(fila).join('')}</tbody></table>`}
+    <div class="btn-row"><button class="btn ghost" data-a="usoActualizar" ${U.cargando ? 'disabled' : ''}>Actualizar</button></div>`;
+}
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
 function adminCard() {
   if (!S.esAdmin) return '';
   return `<section class="card">
     <h2><button class="hs-row cuenta-fila" data-a="cuentaAdmin" aria-expanded="${Boolean(S.cuentaAdmin)}"><span class="cuenta-titulo">Ajustes de administrador</span><span class="fold-chev ${S.cuentaAdmin ? 'open' : ''}" aria-hidden="true">›</span></button></h2>
-    ${S.cuentaAdmin ? prCard() : ''}
+    ${S.cuentaAdmin ? usoCard() + prCard() : ''}
   </section>`;
 }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
@@ -1821,12 +1850,14 @@ function viewCuenta() {
     <section class="card cuenta-perfil">
       <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
       ${u && u.nombre ? `<p class="small muted">${esc(u.email || '')}</p>` : ''}
+      ${u && S.plan && S.plan.pro ? `<p class="small cuenta-pro">Woodgym Pro${S.plan.hasta ? ` · hasta el ${fechaTxt(new Date(S.plan.hasta))}` : ''}</p>` : ''}
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>
     ${sesionesCuenta()}
     ${disenoCard()}
     ${comentariosCard()}
+    ${datosCard()}
     ${adminCard()}
     <footer class="cuenta-pie">
       ${u ? '<button class="btn ghost" data-a="lgSalir">Cerrar sesión</button>' : ''}
@@ -1834,7 +1865,48 @@ function viewCuenta() {
     </footer>
   </div>`;
 }
+// Tus datos (2026-12-05): política, descargar todo y borrar la cuenta (lo piden la ley y las tiendas)
+function datosCard() {
+  const u = DB && DB.estado().usuario, B = S.borrarF;
+  return `<section class="card cuenta-datos">
+    <div class="slot-head"><h2>Tus datos</h2></div>
+    <a class="hs-row cuenta-fila" href="privacidad.html"><span>Privacidad y términos</span><span class="fold-chev" aria-hidden="true">›</span></a>
+    <button class="hs-row cuenta-fila" data-a="datosBajar"><span>Descargar mis datos</span><span class="fold-chev" aria-hidden="true">›</span></button>
+    <button class="hs-row cuenta-fila" data-a="datosBorrar"><span>${u ? 'Borrar mi cuenta' : 'Borrar los datos de este celular'}</span><span class="fold-chev" aria-hidden="true">›</span></button>
+    ${B ? `<div class="note bad"><b>${u ? '¿Borrar tu cuenta?' : '¿Borrar los datos de este celular?'}</b>
+      <span>${u ? 'Se borran para siempre tu cuenta, tus rutinas, sesiones, series, ajustes y comentarios, en la nube y en este celular. No se puede deshacer.' : 'Se borran tus rutinas, sesiones y series guardadas en este celular. No se puede deshacer.'} Si quieres, primero descarga tus datos.</span></div>
+      ${B.error ? `<div class="note bad"><b>${esc(B.error)}</b></div>` : ''}
+      <button class="btn danger block" data-a="datosBorrarSi" ${B.ocupado ? 'disabled' : ''}>${B.ocupado ? 'Borrando…' : 'Sí, borrar todo'}</button>
+      <button class="btn ghost block" data-a="datosBorrarNo">Cancelar</button>` : ''}
+  </section>`;
+}
 const CUENTA_ACC = {
+  async datosBajar() {
+    await cola;
+    const d = await DB.exportar();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }));
+    a.download = `woodgym-mis-datos-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  },
+  datosBorrar() { S.borrarF = S.borrarF ? null : {}; render(); },
+  datosBorrarNo() { S.borrarF = null; render(); },
+  async datosBorrarSi() {
+    const B = S.borrarF; if (!B || B.ocupado) return;
+    B.ocupado = true; B.error = null; render();
+    try {
+      await cola; await DB.cuenta.borrar();
+      try { localStorage.removeItem('gym-invitado-ok'); } catch {}
+      location.reload();
+    } catch (err) {
+      B.ocupado = false;
+      B.error = err.estado === 0 ? 'Sin conexión. Para borrar la cuenta necesitas señal.'
+        : err.estado === 404 ? 'El borrado de cuentas todavía no está activado. Avísanos con un comentario y lo hacemos a mano.'
+        : `No se pudo borrar: ${err.message || err}`;
+      render();
+    }
+  },
   async hsAbrir(id) {
     const h = HIST.find(x => x.id === id); if (!h) return;
     S.hsVer = { id, nombre: h.nombre, f: h.f, series: await DB.series.deSesion(id) }; render();
@@ -1860,12 +1932,14 @@ const CUENTA_ACC = {
     const L = S.loginF, val = (id) => document.getElementById(id)?.value || '';
     const email = val('lgMail').trim(), pass = val('lgPass'), crear = L.modo === 'crear';
     const nombre = val('lgNombre').trim(), pass2 = val('lgPass2');
-    L.email = email; L.nombre = nombre; L.sinConfirmar = false; L.reenviado = false;
+    const acepto = !!document.getElementById('lgAcepto')?.checked;
+    L.email = email; L.nombre = nombre; L.acepto = acepto; L.sinConfirmar = false; L.reenviado = false;
     const falta = !email ? 'Falta el correo.'
       : crear && !nombre ? 'Falta tu nombre.'
       : !pass ? 'Falta la contraseña.'
       : crear && pass.length < 6 ? 'La contraseña debe tener al menos 6 caracteres.'
-      : crear && pass !== pass2 ? 'Las contraseñas no coinciden.' : null;
+      : crear && pass !== pass2 ? 'Las contraseñas no coinciden.'
+      : crear && !acepto ? 'Para crear la cuenta tienes que aceptar la política de privacidad y los términos.' : null;
     if (falta) { L.error = falta; render(); return; }
     L.ocupado = true; L.error = null; render();
     try {
@@ -1913,7 +1987,8 @@ const CUENTA_ACC = {
     await cola; await DB.cuenta.salir(); location.reload();
   },
   syncAhora() { DB.sincronizar(); render(); },
-  cuentaAdmin() { S.cuentaAdmin = !S.cuentaAdmin; render(); },
+  cuentaAdmin() { S.cuentaAdmin = !S.cuentaAdmin; if (S.cuentaAdmin && !S.uso) usoCargar(); render(); },
+  usoActualizar() { usoCargar(); render(); },
   prActualizar() { prCargar(); render(); },
   prAbrir(n) {
     const p = (S.prs && S.prs.lista || []).find(x => x.numero === +n);
