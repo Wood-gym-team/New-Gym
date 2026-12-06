@@ -599,17 +599,6 @@ details.det { margin-top: -4px; }
 .mus-row .v .muted { font-size: 12px; }
 .mus-row.behind .fill { background: var(--bad); }
 .mus-row.midm .fill { background: var(--warn); } .mus-row.okm .fill { background: var(--ok); }
-/* el carrusel de semanas queda dentro del margen de la página, sin llegar al borde (Italo 2026-12-03) */
-.wks { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0; padding: 2px 6px 4px; scrollbar-width: none; }
-/* las semanas se desvanecen en los bordes en vez de cortarse (Italo 2026-11-30) */
-.wks { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }
-.wks::-webkit-scrollbar { display: none; }
-.wk { flex: none; scroll-snap-align: center; border: 0; border-bottom: 2px solid var(--line); background: none; border-radius: 0; padding: 6px 7px; display: inline-flex; align-items: baseline; gap: 4px; font-size: 11px; line-height: 16px; color: var(--muted); white-space: nowrap; }
-.wk b { font-family: var(--display); font-size: 12.5px; color: var(--ok); }
-.wk b.mid { color: var(--warn); } .wk b.low { color: var(--bad); }
-.wk.rng { border-bottom-color: color-mix(in srgb, var(--accent) 52%, var(--line)); }
-.wk.sel { border-bottom-color: var(--accent); color: var(--ink); }
-.wk i { font-style: normal; color: var(--accent); }
 /* sin el destello celeste del celular al tocar (Italo 2026-12-03) */
 button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .cump-mini { -webkit-user-select: none; user-select: none; }
@@ -652,20 +641,50 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-rango { display: flex; gap: 4px; }
 .pg-rango button { min-width: 44px; min-height: 36px; padding: 4px; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; background: none; font-size: 12px; color: var(--muted); }
 .pg-rango button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 600; }
-.pg-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.pg-kpis > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 4px 0 4px 8px; border-left: 1px solid var(--line); }
-.pg-kpis b { font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.pg-kpis b.sube { color: var(--ok); } .pg-kpis b.baja { color: var(--bad); }
-.pg-kpis span { font-size: 12px; color: var(--muted); line-height: 1.25; }
-.pg-barras { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; }
-.pg-col { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; font: inherit; }
-.pg-col.sel { border-bottom-color: var(--accent); }
-.pg-n { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 12px; }
-.pg-b { width: 60%; max-width: 18px; border-radius: 3px 3px 1px 1px; background: var(--accent); }
-.pg-col.cur .pg-b { opacity: .5; }
-.pg-d { display: flex; flex-direction: column-reverse; gap: 2px; min-height: 22px; justify-content: flex-start; }
-.pg-d i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); }
-.pg-f { font-size: 9px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-abierto { grid-template-columns: minmax(0, 1fr) 12px; }
+.pg-abierto .pg-resumen-valor { font-size: 44px; }
+.pg-abierto .pg-resumen-valor small { font-size: 16px; }
+.pg-tono-sube { color: var(--ok); }
+.pg-tono-baja { color: var(--bad); }
+.pg-datos { display: flex; flex-direction: column; gap: 12px; }
+.pg-grafico { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px 8px; padding-block: 8px 4px; }
+.pg-y { position: relative; text-align: right; }
+.pg-y span { position: absolute; right: 0; bottom: var(--nivel); transform: translateY(50%); white-space: nowrap; }
+.pg-y, .pg-x { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-trazado { position: relative; height: 118px; min-width: 0; }
+.pg-guia { position: absolute; inset: auto 0 var(--nivel); border-top: 1px solid var(--line); opacity: .65; pointer-events: none; }
+.pg-guia.referencia { border-top-style: dashed; opacity: 1; }
+.pg-x { grid-column: 2; display: flex; justify-content: space-between; gap: 4px; }
+.pg-barras { display: grid; position: relative; height: 100%; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1px; }
+.pg-col { position: relative; display: flex; align-items: flex-end; justify-content: center; padding: 0; min-width: 0; border: 0; background: none; }
+.pg-col:focus-visible { outline-offset: -1px; z-index: 1; }
+.pg-b { width: 70%; max-width: 24px; height: var(--nivel); background: color-mix(in srgb, var(--accent) 48%, var(--surface)); pointer-events: none; }
+.pg-col[aria-pressed="true"] .pg-b { background: var(--accent); }
+.pg-col[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 14% -3px; border-bottom: 2px solid var(--accent); }
+.pg-linea { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pg-linea path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pg-marca { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: currentColor; transform: translate(-50%, -50%); }
+.pg-separador { border-top: 1px solid var(--line); padding-top: 12px; }
+.pg-destacado { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; align-items: end; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.pg-destacado .small { grid-column: 1 / -1; }
+.pg-destacado strong { text-align: right; font-variant-numeric: tabular-nums; }
+.pg-enlace { min-height: 44px; width: 100%; text-align: left; font-weight: 600; }
+.pg-enlace .fold-chev { margin: 0; text-align: center; }
+.pg-opciones { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pg-opciones .pg-rango button { min-height: 40px; }
+.pg-lista-detalle { display: flex; flex-direction: column; }
+.pg-hoja { min-height: min(100dvh, 500px); max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+.pg-hoja > * { flex-shrink: 0; }
+.pg-hoja > h2 { font-size: 28px; }
+.pg-volver { align-self: flex-start; min-height: 44px; padding: 0 6px 0 0; border: 0; background: none; color: var(--accent); font-weight: 600; }
+.pg-grupo { padding-block: 4px; border-top: 1px solid var(--line); }
+.pg-grupo > .pg-enlace { display: grid; grid-template-columns: minmax(0, 1fr) auto 12px; align-items: center; }
+.pg-valor { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pg-hijos { border-inline-start: 1px solid var(--line); padding-inline-start: 10px; margin: 3px 0 6px 3px; }
+.pg-fila-detalle { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 9px 0; }
+.pg-fila-detalle + .pg-fila-detalle { border-top: 1px solid var(--line); }
+.pg-tabla-cump { grid-template-columns: minmax(0, 1fr) 88px 64px; }
+.pg-tabla-cump > :not(:first-child) { text-align: right; }
 .cump-sheet { display: flex; flex-direction: column; gap: 12px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
 /* con una ventana abierta, lo de atrás no se mueve al deslizar (Italo 2026-12-03) */
 html:has(.sheet-bg) { overflow: hidden; }
@@ -680,18 +699,6 @@ html:has(.sheet-bg) { overflow: hidden; }
 .fza-n span { font-size: 10.5px; color: var(--muted); }
 .fza-n.sube { background: var(--ok-soft); } .fza-n.sube b { color: var(--ok); }
 .fza-n.baja { background: var(--bad-soft); } .fza-n.baja b { color: var(--bad); }
-.fza-row { display: grid; grid-template-columns: 116px minmax(0, 1fr) 62px; gap: 8px; align-items: center; font-size: 12.5px; }
-.fza-row.mus-g .m { font-weight: 700; }
-.fza-tog { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
-.fza-tog .fold-chev { width: 10px; margin: 0 4px 0 0; font-size: 14px; line-height: 14px; text-align: center; vertical-align: -1px; }
-.fza-tog .m { padding-block: 1px; } .fza-row.mus-h { font-size: 12px; }
-.fza-row .m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fza-row .v { font-family: var(--display); font-size: 14px; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.fza-row.sin .v { font-family: var(--body); font-size: 11.5px; font-weight: 400; }
-.fza-bar { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); }
-.fza-bar .cero { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1.5px; margin-left: -.75px; background: var(--muted); opacity: .5; }
-.fza-bar .fill { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; background: var(--muted); }
-.fza-row.sube .fill { background: var(--ok); } .fza-row.baja .fill { background: var(--bad); }
 .fza-lista { display: flex; flex-direction: column; }
 .fza-ex + .fza-ex, .fza-zona + .fza-zona { border-top: 1px solid var(--line); }
 .fza-zona-t .m { font-weight: 700; } .fza-zona-t .fold-chev { width: 10px; margin-right: 4px; font-size: 14px; line-height: 14px; text-align: center; }
@@ -1952,7 +1959,7 @@ function act(a, v) {
     case 'finSi': S.finConf = false; act('finish'); return;
     case 'cambioSi': { const c = S.cambio; S.cambio = null; if (!c) break; S.cambioOk = true; act(c.a, c.v); return; }
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -1962,6 +1969,13 @@ function act(a, v) {
     case 'cumpVer': S.cumpVer = !S.cumpVer; break;
     // ir a una parte de Progreso (desde los resúmenes de Inicio o el índice de arriba)
     case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; S.pgFold = S.pgFold || {}; S.pgFold[{ 'pg-cump': 'cump', 'pg-const': 'const', 'pg-fza': 'fza', 'pg-rec': 'rec' }[v]] = false; break;
+    case 'pgDetalle':
+      S.pgDetalle = v || null;
+      if (v === 'cumpMusculo') S.cumpGrupo = {};
+      if (v === 'fzaMusculo') S.fzaGrupo = {};
+      break;
+    case 'pgConstModo': S.pgConstModo = v; break;
+    case 'pgConstSemana': S.pgConstSemana = +v; break;
     case 'pgFold': S.pgFold = { ...(S.pgFold || {}), [v]: !pgPlegada(v) }; break;
     case 'fzaVer': S.fzaVer = !S.fzaVer; if (!S.fzaVer) { S.fzaEx = null; S.fzaPt = null; } break;
     case 'fzaInfo': S.fzaInfo = !S.fzaInfo; break;
@@ -2325,27 +2339,30 @@ function seriesMusculos(l, dias = 7) {
 }
 // Por músculo, ordenado por zona y con sus músculos dentro (Italo 2026-12-03)
 const GRUPOS_MUS = [['Pierna', ['cuad', 'isq', 'adu', 'pant']], ['Espalda', ['espalda', 'trap', 'lumbar']], ['Pecho', ['pecho']], ['Hombros', ['front', 'lat', 'post']], ['Brazos', ['bi', 'tri', 'ante']], ['Abdomen', ['abs']]];
-function porMusculoHtml(t, n) {
-  const fila = (nombre, a, meta, cls) => {
-    a = Math.round(a * 2) / 2;
-    if (!meta) return `<div class="mus-row sin-meta ${cls}"><span class="m">${nombre}</span><div class="bar"><span class="fill" style="width:${Math.min(a, 10 * n) / (10 * n) * 100}%"></span></div><span class="v">${fmt(a)}<span class="muted"> · sin meta</span></span></div>`;
-    const [lo, hi] = meta, maxV = hi * 1.25;
-    return `<div class="mus-row ${a >= lo ? 'okm' : a >= lo * .6 ? 'midm' : 'behind'} ${cls}"><span class="m">${nombre}</span>
-      <div class="bar"><span class="zone" style="left:${lo / maxV * 100}%;width:${(hi - lo) / maxV * 100}%"></span><span class="fill" style="width:${Math.min(a, maxV) / maxV * 100}%"></span></div><span class="v">${fmt(a)}<span class="muted"> / ${lo}-${hi}</span></span></div>`;
-  };
-  const metaDe = m => META[m] ? META[m].map(v => v * n) : null;
-  // igual que en Fuerza: zonas cerradas que se abren al tocarlas y las de un solo músculo al final (Italo 2026-12-05)
-  return [...GRUPOS_MUS].sort((a, b) => (a[1].length === 1) - (b[1].length === 1)).map(([g, ms]) => {
-    if (ms.length === 1) return `<div class="mus-grupo">${fila(MUS[ms[0]] || g, t[ms[0]] || 0, metaDe(ms[0]), 'mus-g')}</div>`;
-    // el grupo suma solo los músculos con meta contra la suma de sus metas
-    const con = ms.filter(m => META[m]);
-    const meta = con.length ? [0, 1].map(i => con.reduce((a, m) => a + metaDe(m)[i], 0)) : null;
-    const a = (meta ? con : ms).reduce((x, m) => x + (t[m] || 0), 0);
-    const ab = !!(S.cumpGrupo && S.cumpGrupo[g]);
-    const cab = fila(`<span class="fold-chev ${ab ? 'open' : ''}" aria-hidden="true">›</span>${g}`, a, meta, 'mus-g')
-      .replace(/^<div class="mus-row ([^"]*)">/, `<button type="button" class="mus-row fza-tog $1" data-a="cumpGrupo" data-v="${g}" aria-expanded="${ab}">`).replace(/<\/div>$/, '</button>');
-    if (!ab) return `<div class="mus-grupo">${cab}</div>`;
-    return `<div class="mus-grupo">${cab}${ms.map(m => fila(MUS[m].replace(/^Hombro /, '').replace(/^./, c => c.toUpperCase()), t[m] || 0, metaDe(m), 'mus-h')).join('')}</div>`;
+function porMusculoCumplimiento({ musR, ws }) {
+  const metas = new Map(musR.map(x => [x.m, x]));
+  const totales = seriesMusculos(ws[0].f0, 7 * ws.length);
+  const grupos = [...GRUPOS_MUS].sort((a, b) => (a[1].length === 1) - (b[1].length === 1));
+  return grupos.map(([grupo, musculos]) => {
+    const conMeta = musculos.map(m => metas.get(m)).filter(Boolean);
+    const enMeta = conMeta.filter(x => x.a >= x.b).length;
+    const abierto = !!S.cumpGrupo?.[grupo];
+    const resumen = conMeta.length ? `${enMeta} de ${conMeta.length} en meta` : 'Sin metas';
+    const orden = [...musculos].sort((a, b) => (metas.get(a)?.p ?? Infinity) - (metas.get(b)?.p ?? Infinity));
+    return `<section class="pg-grupo">
+      ${pgGrupo(grupo, resumen, 'cumpGrupo', abierto, conMeta.length && enMeta === conMeta.length ? 'pg-tono-sube' : 'muted')}
+      ${abierto ? `<div class="pg-hijos">
+        <div class="pg-fila-detalle pg-tabla-cump small muted"><span>Músculo</span><span>Series / mínimo</span><span>Faltan</span></div>
+        ${orden.map(m => {
+          const x = metas.get(m), faltan = x ? Math.max(0, x.b - x.a) : 0;
+          return `<div class="pg-fila-detalle pg-tabla-cump">
+            <span>${esc(MUS[m] || m)}</span>
+            <span class="pg-valor">${x ? `${fmt(x.a)} / ${fmt(x.b)}` : fmt(totales[m] || 0)}</span>
+            ${!x ? '<span class="small muted">Sin meta</span>' : faltan > 0 ? `<strong class="pg-tono-baja">${fmt(faltan)}</strong>` : '<span class="pg-tono-sube" aria-label="Meta alcanzada">✓</span>'}
+          </div>`;
+        }).join('')}
+      </div>` : ''}
+    </section>`;
   }).join('');
 }
 function musSemana(l) {
@@ -2459,24 +2476,18 @@ function progresoGlobal() {
   const p = fuerzaHoy();
   return `<span class="pg-global" aria-label="Fuerza de hoy contra la última vez"><b class="${p == null ? '' : fzaNivel(p)}">${p == null ? '–' : pctTxt(p)}</b><span>fuerza hoy</span></span>`;
 }
-// barra que parte del centro: a la derecha si subió, a la izquierda si bajó
-function filaAvance(nombre, a, cls, tope) {
-  if (!a) return `<div class="fza-row sin ${cls}"><span class="m">${nombre}</span><div class="fza-bar"><i class="cero"></i></div><span class="v muted">sin datos</span></div>`;
-  const w = Math.min(Math.abs(a.pct), tope) / tope * 50;
-  return `<div class="fza-row ${fzaNivel(a.pct)} ${cls}"><span class="m">${nombre}</span><div class="fza-bar"><i class="cero"></i><span class="fill" style="${a.pct >= 0 ? 'left:50%' : `left:${50 - w}%`};width:${w}%"></span></div><span class="v">${pctTxt(a.pct)}</span></div>`;
-}
 function porMusculoFuerza() {
-  const vals = Object.values(FZA.ex).filter(x => x.pct != null).map(x => Math.abs(x.pct));
-  const tope = Math.max(10, Math.ceil(Math.max(0, ...vals) / 5) * 5);
-  // las zonas de un solo músculo (Pecho, Abdomen) van al final (Italo 2026-12-05)
-  return [...GRUPOS_MUS].sort((a, b) => (a[1].length === 1) - (b[1].length === 1)).map(([g, ms]) => {
-    if (ms.length === 1) return `<div class="mus-grupo">${filaAvance(MUS[ms[0]] || g, avanceDe(ms), 'mus-g', tope)}</div>`;
-    // la zona va cerrada; al tocarla se ven sus músculos (Italo 2026-12-05)
-    const ab = !!(S.fzaGrupo && S.fzaGrupo[g]);
-    const fila = filaAvance(`<span class="fold-chev ${ab ? 'open' : ''}" aria-hidden="true">›</span>${g}`, avanceDe(ms), 'mus-g', tope)
-      .replace(/^<div class="fza-row ([^"]*)">/, `<button type="button" class="fza-row fza-tog $1" data-a="fzaGrupo" data-v="${g}" aria-expanded="${ab}">`).replace(/<\/div>$/, '</button>');
-    if (!ab) return `<div class="mus-grupo">${fila}</div>`;
-    return `<div class="mus-grupo">${fila}${ms.map(m => filaAvance(MUS[m].replace(/^Hombro /, '').replace(/^./, c => c.toUpperCase()), avanceDe([m]), 'mus-h', tope)).join('')}</div>`;
+  const grupos = GRUPOS_MUS.map(([g, ms]) => ({ g, ms, avance: avanceDe(ms) }));
+  grupos.sort((a, b) => (a.avance?.pct ?? Infinity) - (b.avance?.pct ?? Infinity));
+  const valor = a => a ? pctTxt(a.pct) : 'Sin comparación';
+  const tono = a => a ? `pg-tono-${fzaNivel(a.pct)}` : 'muted';
+  const fila = (nombre, a) => `<div class="pg-fila-detalle"><span>${esc(nombre)}</span><strong class="pg-valor ${tono(a)}">${valor(a)}</strong></div>`;
+  return grupos.map(({ g, ms, avance }) => {
+    const abierto = !!S.fzaGrupo?.[g];
+    return `<section class="pg-grupo">
+      ${ms.length === 1 ? fila(g, avance) : pgGrupo(g, valor(avance), 'fzaGrupo', abierto, tono(avance))}
+      ${abierto && ms.length > 1 ? `<div class="pg-hijos">${ms.map(m => fila(MUS[m] || m, avanceDe([m]))).join('')}</div>` : ''}
+    </section>`;
   }).join('');
 }
 // gráfico de la fuerza estimada semana a semana de un ejercicio
@@ -2540,18 +2551,39 @@ function fuerzaMini() {
 const fuerzaCabeza = (r, n) => `<span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctTxt(r.pct)}</b><span>fuerza</span></span>
       <span class="cump-mini-t"><h2>Avance de fuerza</h2>
         <span class="small muted">${r.n ? `Últimas ${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
+function curvaFuerza(comparables) {
+  return FZA.sem.map((_, w) => {
+    if (!comparables.some(([, x]) => x.pts.some(p => p.w === w))) return null;
+    const valores = comparables.flatMap(([, x]) => {
+      const ultimo = x.pts.filter(p => p.w <= w).at(-1);
+      return ultimo ? [(ultimo.v / x.pts[0].v - 1) * 100] : [];
+    });
+    return valores.reduce((suma, valor) => suma + valor, 0) / valores.length;
+  });
+}
 function fuerzaDetalle() {
   const r = fuerzaResumen(), n = FZA.sem.length;
-  // avance promedio acumulado semana a semana (cada ejercicio contra su primera semana)
-  const curva = FZA.sem.map((_, w) => { const xs = Object.values(FZA.ex).map(x => { const p = x.pts.find(q => q.w === w); return p && x.pts[0].w < w ? (p.v / x.pts[0].v - 1) * 100 : null; }).filter(v => v != null); return xs.length ? xs.reduce((a, v) => a + v, 0) / xs.length : (w === 0 ? 0 : null); });
-  const tit = pgTitulo('fza', 'Fuerza estimada', { valor: r.pct == null ? '–' : pctTxt(r.pct), cls: r.pct == null ? '' : fzaNivel(r.pct), sub: r.n ? `${r.suben} de ${r.n} ejercicios subiendo` : 'Sin datos todavía', graf: miniLinea(curva) }, '<span class="small muted">Últimas ' + n + ' semanas</span><button class="info-i" data-a="fzaInfo" aria-label="Qué significa">i</button>');
+  const comparables = Object.entries(FZA.ex).filter(([, x]) => x.pct != null).sort((a, b) => a[1].pct - b[1].pct);
+  const curva = curvaFuerza(comparables);
+  const tit = pgTitulo('fza', 'Fuerza estimada', {
+    valor: r.pct == null ? '–' : pctTxt(r.pct),
+    cls: r.pct == null ? '' : fzaNivel(r.pct),
+    sub: `Cambio promedio en ${n} semanas`,
+    graf: miniLinea(curva),
+  });
   if (pgPlegada('fza')) return tit;
-  return `${tit}
-    <h3 class="cump-sub">Por músculo</h3>
-    <div class="legend"><span><i style="background:var(--ok)"></i>Subió</span><span><i style="background:var(--bad)"></i>Bajó</span></div>
-    <div class="mus-grupos">${porMusculoFuerza()}</div>
-    <h3 class="cump-sub">Por ejercicio</h3>
-    <div class="fza-lista">${porEjercicioFuerza()}</div>`;
+  const extremo = (label, [id, x]) => pgDestacado(label, EX[id].n, pctTxt(x.pct), `pg-tono-${fzaNivel(x.pct)}`);
+  const mayor = comparables.at(-1), menor = comparables[0];
+  return `${tit}<div class="pg-datos">
+    ${r.n ? pgGraficoFuerza(curva, FZA.sem) : '<p class="small muted">Registra series con peso en dos semanas para comparar.</p>'}
+    ${mayor && mayor[1].pct > 0.5 ? extremo('Mayor avance', mayor) : ''}
+    ${menor && menor[1].pct < -0.5 ? extremo('Mayor baja', menor) : ''}
+    <div class="pg-lista-detalle">
+      ${pgEnlace('Ver detalle por músculo', 'fzaMusculo')}
+      ${pgEnlace('Ver detalle por ejercicio', 'fzaEjercicio')}
+    </div>
+    <button class="info-i" data-a="fzaInfo" aria-label="Cómo se calcula la fuerza estimada">i</button>
+  </div>`;
 }
 function fzaInfoSheet() {
   return `<div class="sheet-bg" data-a="fzaInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Avance de fuerza</span><h2>Cómo leerlo</h2>
@@ -2630,18 +2662,36 @@ function cumpDatos() {
   return { sems, celdas, semW, R, ws, W, musR, col, SEM, NR };
 }
 const cumpBarras = ({ celdas, NR }) => `<div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>`;
-function cumpDetalle({ sems, semW, R, ws, W, musR, col }) {
-  const tit = pgTitulo('cump', 'Cumplimiento', { valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja' }[nivel(W.pts)], sub: `${musR.filter(x => x.a >= x.b).length} de ${musR.length} músculos en meta`, graf: miniBarras(sems.map(x => x.pts), v => nivel(v) || 'ok', 100) }, `<button class="info-i" data-a="cumpInfo" aria-label="Qué significa">i</button><div class="pg-rango" role="group" aria-label="Rango de semanas">${[1, 2, 4].map(n => `<button data-a="cumpRange" data-v="${n}" aria-pressed="${R === n}">${n} sem</button>`).join('')}</div>`);
+function periodoCumplimiento({ W, ws }) {
+  if (ws.length > 1) return `${ws.length} semanas hasta el ${fechaTxt(W.f6)}${W.cur ? ' · incluye la semana en curso' : ''}`;
+  return W.cur ? 'Esta semana · en curso' : `Semana del ${fechaTxt(W.f0)}`;
+}
+function cumpDetalle(d) {
+  const { sems, semW, R, W, musR } = d;
+  const enMeta = musR.filter(x => x.a >= x.b).length;
+  const tit = pgTitulo('cump', 'Cumplimiento', {
+    valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja' }[nivel(W.pts)],
+    sub: pgPlegada('cump') ? `${enMeta} de ${musR.length} músculos en meta` : periodoCumplimiento(d),
+    graf: miniBarras(sems.map(x => x.pts), () => '', 100),
+  });
   if (pgPlegada('cump')) return tit;
-  return `${tit}
-      <div class="wks" id="wks">${sems.map((x, w) => `<button class="wk ${w === semW ? 'sel' : w > semW - R && w < semW ? 'rng' : ''}" data-a="calWeek" data-v="${w}"><span>${x.f0.getDate()}/${x.f0.getMonth() + 1}</span><b class="${nivel(x.pts)}">${x.pts}</b>${x.cur ? '<i>•</i>' : ''}</button>`).join('')}</div>
-      <!-- General y Por músculo juntos, sin selector, así la ventana no cambia de alto (Italo 2026-12-03) -->
-      <h3 class="cump-sub">Por músculo</h3>
-      <div class="legend"><span><i style="background:var(--ok)"></i>Meta cumplida</span><span><i style="background:var(--warn)"></i>Cerca</span><span><i style="background:var(--bad)"></i>Atrasado</span></div>
-      <div class="mus-grupos">${porMusculoHtml(seriesMusculos(ws[0].f0, 7 * ws.length), ws.length)}</div>`;
+  const pendientes = musR.filter(x => x.a < x.b).sort((a, b) => a.a / a.b - b.a / b.b);
+  return `${tit}<div class="pg-datos">
+    <p>${musR.length ? `${enMeta} de ${musR.length} músculos llegaron a su meta` : 'Todavía no hay metas configuradas.'}</p>
+    <p class="small muted">Últimas ${sems.length} semanas</p>
+    ${pgGraficoBarras(sems, 'pts', [0, 50, 100], semW, 'calWeek', 'Puntaje de cumplimiento', '%')}
+    ${pendientes.length ? `<h3 class="pg-separador">Más lejos de la meta</h3>
+      ${pendientes.slice(0, 2).map(x => pgDestacado('', MUS[x.m] || x.m, `${fmt(x.a)} de ${fmt(x.b)} series`, 'pg-tono-baja')).join('')}` : ''}
+    ${pgEnlace('Ver todos los músculos', 'cumpMusculo')}
+    <div class="pg-opciones">
+      <span class="small muted">Ver por semanas</span>
+      <div class="pg-rango" role="group" aria-label="Rango de semanas">${[1, 2, 4].map(n => `<button data-a="cumpRange" data-v="${n}" aria-pressed="${R === n}">${n} sem</button>`).join('')}</div>
+      <button class="info-i" data-a="cumpInfo" aria-label="Cómo se calcula el cumplimiento">i</button>
+    </div>
+  </div>`;
 }
 function cumpInfoSheet({ R, ws, W }) {
-  return `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Desliza las semanas para moverte y elige 1, 2 o 4 semanas arriba.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. A la derecha: series hechas / meta. La zona verde es la meta. Verde: llegaste al mínimo; ámbar: 60% o más; rojo: menos del 60%, es lo que tienes más botado.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>`;
+  return `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Toca una barra para elegir una semana. Debajo puedes cambiar el rango a 1, 2 o 4 semanas.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. En cada grupo puedes ver cuántas series hiciste y cuántas faltan para llegar al mínimo.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>`;
 }
 function viewInicioApp() {
   const d = cumpDatos(), { R, W, musR, col } = d;
@@ -2822,41 +2872,61 @@ function baseSheet() {
     <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
   </div></div>`;
 }
-// Constancia: entrenamientos y series de cada semana
-function constanciaHtml({ sems, semW }) {
-  const fin = l => { const f = new Date(l); f.setDate(l.getDate() + 7); return f; };
-  const col = sems.map(x => { const ss = HIST.filter(h => h.f >= x.f0 && h.f < fin(x.f0)); return { f0: x.f0, cur: x.cur, dias: new Set(ss.map(h => diaKey(h.f))).size, series: ss.reduce((a, h) => a + (h.n || 0), 0) }; });
-  const max = Math.max(10, ...col.map(c => c.series));
-  const cerradas = col.filter(c => !c.cur), prom = f => cerradas.length ? cerradas.reduce((a, c) => a + f(c), 0) / cerradas.length : 0;
-  const ult4 = cerradas.slice(-4), ant4 = cerradas.slice(-8, -4), suma = xs => xs.reduce((a, c) => a + c.series, 0);
-  const cambio = ant4.length === 4 && suma(ant4) ? (suma(ult4) / suma(ant4) - 1) * 100 : null;
-  const sel = col[semW] || col[col.length - 1];
-  const tit = pgTitulo('const', 'Constancia', { valor: fmt(Math.round(prom(c => c.dias) * 10) / 10), unidad: ' días/sem', sub: `${Math.round(prom(c => c.series))} series por semana`, graf: miniBarras(col.map(c => c.series)) });
+// Constancia: entrenamientos y series de cada semana.
+function constanciaHtml({ sems }) {
+  const semanas = sems.map(x => {
+    const fin = new Date(x.f0); fin.setDate(fin.getDate() + 7);
+    const sesiones = HIST.filter(h => h.f >= x.f0 && h.f < fin);
+    return { f0: x.f0, cur: x.cur, dias: new Set(sesiones.map(h => diaKey(h.f))).size, series: sesiones.reduce((a, h) => a + (h.n || 0), 0) };
+  });
+  const modo = S.pgConstModo === 'series' ? 'series' : 'dias', dias = modo === 'dias';
+  const unidad = dias ? 'días' : 'series';
+  const cerradas = semanas.filter(x => !x.cur);
+  const promedio = xs => xs.length ? xs.reduce((suma, x) => suma + x[modo], 0) / xs.length : 0;
+  const mostrar = n => dias ? n.toFixed(1).replace('.', ',') : String(Math.round(n));
+  const semana = S.pgConstSemana ?? semanas.length - 1, sel = semanas[semana];
+  const tit = pgTitulo('const', 'Constancia', {
+    valor: mostrar(promedio(cerradas)), unidad: ` ${unidad} por semana`, sub: 'Promedio de semanas completas',
+    graf: miniBarras(semanas.map(x => x[modo])),
+  });
   if (pgPlegada('const')) return tit;
-  return `${tit}
-    <div class="pg-kpis">
-      <div><b>${fmt(Math.round(prom(c => c.dias) * 10) / 10)}</b><span>días por semana</span></div>
-      <div><b>${Math.round(prom(c => c.series))}</b><span>series por semana</span></div>
-      <div><b class="${cambio == null ? '' : cambio > 0.5 ? 'sube' : cambio < -0.5 ? 'baja' : ''}">${cambio == null ? '–' : pctTxt(Math.round(cambio))}</b><span>series, últimas 4 sem.</span></div>
+  const max = dias ? 7 : Math.max(10, Math.ceil(Math.max(...semanas.map(x => x.series)) / 10) * 10);
+  const ult = promedio(cerradas.slice(-4)), ant = promedio(cerradas.slice(-8, -4));
+  return `${tit}<div class="pg-datos">
+    <div class="pg-opciones">
+      <div class="pg-rango" role="group" aria-label="Mostrar constancia por">
+        <button data-a="pgConstModo" data-v="dias" aria-pressed="${dias}">Días</button>
+        <button data-a="pgConstModo" data-v="series" aria-pressed="${!dias}">Series</button>
+      </div>
+      <span class="small muted">Últimas ${semanas.length} semanas</span>
     </div>
-    <div class="pg-barras" role="img" aria-label="Series y días entrenados por semana">${col.map((c, w) => `<button class="pg-col ${w === semW ? 'sel' : ''} ${c.cur ? 'cur' : ''}" data-a="calWeek" data-v="${w}" aria-label="Semana del ${fechaTxt(c.f0)}: ${c.dias} días, ${c.series} series">
-      <span class="pg-n">${c.series || ''}</span><span class="pg-b" style="height:${Math.max(2, c.series / max * 72)}px"></span><span class="pg-d">${'<i></i>'.repeat(Math.min(c.dias, 6))}</span><span class="pg-f">${c.f0.getDate()}/${c.f0.getMonth() + 1}</span></button>`).join('')}</div>
-    <p class="small muted">Semana del ${fechaTxt(sel.f0)}${sel.cur ? ' (en curso)' : ''}: <b>${sel.dias} día${sel.dias === 1 ? '' : 's'}</b> y <b>${sel.series} series</b>. Cada punto es un día entrenado.</p>`;
+    ${pgGraficoBarras(semanas, modo, [0, Math.floor(max / 2), max], semana, 'pgConstSemana', dias ? 'Días entrenados por semana' : 'Series por semana', '', x => `${x.dias} días, ${x.series} series`)}
+    <div>
+      <p class="small muted">${sel.cur ? 'Esta semana · en curso' : `Semana del ${fechaTxt(sel.f0)}`}</p>
+      <p><b>${sel.dias} ${sel.dias === 1 ? 'día entrenado' : 'días entrenados'} · ${sel.series} ${sel.series === 1 ? 'serie' : 'series'}</b></p>
+    </div>
+    ${cerradas.length >= 8 ? `<h3 class="pg-separador">Comparación de semanas completas</h3>
+      ${pgDestacado('', 'Últimas 4 semanas', `${mostrar(ult)} ${unidad}/sem`, ult > ant ? 'pg-tono-sube' : ult < ant ? 'pg-tono-baja' : '')}
+      ${pgDestacado('', '4 semanas anteriores', `${mostrar(ant)} ${unidad}/sem`)}` : ''}
+  </div>`;
 }
 // Pestaña Progreso: gráficos de fuerza, cumplimiento y constancia (Italo 2026-12-05)
 // Cada parte se pliega tocando su título; plegada muestra solo su número principal (Italo 2026-12-04)
 // parten cerradas; se abren al tocar el título o al llegar desde Inicio (Italo 2026-12-04)
 const pgPlegada = k => !(S.pgFold && S.pgFold[k] === false);
 // Cada bloque muestra un resumen: valor grande, una línea corta y un mini gráfico de 12 semanas (Italo 2026-12-05)
-const pgTitulo = (k, titulo, r, extra = '') => `<h2><button class="pg-resumen" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}" aria-labelledby="pg-titulo-${k}" aria-describedby="pg-valor-${k} pg-sub-${k}">
+const pgTitulo = (k, titulo, r, extra = '') => {
+  const ampliado = k !== 'rec' && !pgPlegada(k);
+  return `<h2><button class="pg-resumen${ampliado ? ' pg-abierto' : ''}" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}" aria-labelledby="pg-titulo-${k}" aria-describedby="pg-valor-${k} pg-sub-${k}">
     <span class="pg-resumen-texto">
       <span class="pg-resumen-titulo" id="pg-titulo-${k}">${titulo}</span>
       <span class="pg-resumen-valor ${r.cls || ''}" id="pg-valor-${k}">${r.valor}${r.unidad ? `<small>${r.unidad}</small>` : ''}</span>
       <span class="pg-resumen-sub" id="pg-sub-${k}">${r.sub}</span>
     </span>
-    <span class="pg-resumen-grafico" aria-hidden="true">${r.graf}</span>
+    ${ampliado ? '' : `<span class="pg-resumen-grafico" aria-hidden="true">${r.graf}</span>`}
     <span class="fold-chev ${pgPlegada(k) ? '' : 'open'}" aria-hidden="true">›</span>
   </button></h2>${!pgPlegada(k) && extra ? `<div class="pg-ctl">${extra}</div>` : ''}`;
+};
 // mini barras: una por semana; la última (en curso) más tenue
 function miniBarras(vals, clase = () => '', max = Math.max(1, ...vals)) {
   const n = vals.length, w = 100 / n;
@@ -2870,6 +2940,72 @@ function miniLinea(vals) {
   const d = ps.map(([i, v], k) => `${k ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(''), [ui, uv] = ps[ps.length - 1];
   return `<svg viewBox="0 0 100 36" preserveAspectRatio="none"><line class="base" x1="0" x2="100" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/><path d="${d}"/></svg><i class="pg-dot" style="left:${X(ui)}%;top:${(Y(uv) / 36 * 100).toFixed(1)}%"></i>`;
 }
+function pgDestacado(etiqueta, nombre, valor, clase = '') {
+  return `<div class="pg-destacado">${etiqueta ? `<span class="small muted">${etiqueta}</span>` : ''}
+    <b>${esc(nombre)}</b><strong class="${clase}">${valor}</strong>
+  </div>`;
+}
+function pgEnlace(texto, destino) {
+  return `<button class="hs-row pg-enlace" data-a="pgDetalle" data-v="${destino}" aria-haspopup="dialog"><span>${texto}</span><span class="fold-chev" aria-hidden="true">›</span></button>`;
+}
+function pgGrupo(nombre, resumen, accion, abierto, clase) {
+  return `<button class="hs-row pg-enlace" data-a="${accion}" data-v="${esc(nombre)}" aria-expanded="${abierto}">
+    <strong>${esc(nombre)}</strong><span class="pg-valor small ${clase}">${resumen}</span><span class="fold-chev${abierto ? ' open' : ''}" aria-hidden="true">›</span>
+  </button>`;
+}
+// Ejes compartidos por el gráfico de línea y los selectores semanales.
+function pgGrafico(semanas, ejes, nivel, etiqueta, trazado, referencia = null) {
+  const hitos = [0, Math.floor((semanas.length - 1) / 2), semanas.length - 1];
+  return `<div class="pg-grafico" role="group" aria-label="${etiqueta}">
+    <div class="pg-y" aria-hidden="true">${ejes.map(x => `<span style="--nivel:${nivel(x.v)}%">${x.t}</span>`).join('')}</div>
+    <div class="pg-trazado">
+      ${ejes.map(x => `<i class="pg-guia${x.v === referencia ? ' referencia' : ''}" aria-hidden="true" style="--nivel:${nivel(x.v)}%"></i>`).join('')}
+      ${trazado}
+    </div>
+    <div class="pg-x" aria-hidden="true">${hitos.map(i => `<span>${semanas[i].getDate()}/${semanas[i].getMonth() + 1}</span>`).join('')}</div>
+  </div>`;
+}
+function pgGraficoBarras(semanas, campo, marcas, seleccion, accion, etiqueta, unidad = '', rotulo = x => `${x[campo]}${unidad}`) {
+  const max = marcas.at(-1), escala = x => x / max * 100;
+  const ejes = marcas.map(v => ({ v, t: `${v}${unidad}` }));
+  const barras = `<div class="pg-barras" style="--n:${semanas.length}">${semanas.map((x, i) => `
+    <button class="pg-col" data-a="${accion}" data-v="${i}" aria-pressed="${i === seleccion}"
+      aria-label="Semana del ${fechaTxt(x.f0)}${x.cur ? ' en curso' : ''}: ${rotulo(x)}">
+      <span class="pg-b" style="--nivel:${escala(x[campo])}%"></span>
+    </button>`).join('')}</div>`;
+  return pgGrafico(semanas.map(x => x.f0), ejes, escala, etiqueta, barras, unidad === '%' ? 100 : null);
+}
+function pgGraficoFuerza(curva, semanas) {
+  const valores = curva.filter(x => x != null);
+  const inferior = Math.floor(Math.min(0, ...valores) / 4) * 4;
+  const superior = Math.max(inferior + 4, Math.ceil(Math.max(0, ...valores) / 4) * 4);
+  const escala = x => (x - inferior) / (superior - inferior) * 100;
+  const marcas = inferior < 0 && superior > 0 ? [inferior, 0, superior] : [inferior, (inferior + superior) / 2, superior];
+  const puntos = curva.flatMap((valor, w) => valor == null ? [] : [[w / (curva.length - 1) * 100, 100 - escala(valor)]]);
+  const linea = puntos.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
+  const [x, y] = puntos.at(-1);
+  const clase = `pg-tono-${fzaNivel(valores.at(-1))}`;
+  const trazado = `<svg class="pg-linea ${clase}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${linea}"/></svg>
+    <i class="pg-marca ${clase}" aria-hidden="true" style="left:${x}%;top:${y}%"></i>`;
+  return pgGrafico(semanas, marcas.map(v => ({ v, t: pctTxt(v) })), escala, 'Evolución semanal del cambio promedio de fuerza estimada', trazado, 0);
+}
+function detalleProgreso(d) {
+  const destino = S.pgDetalle;
+  if (!destino) return '';
+  const cumplimiento = destino === 'cumpMusculo', ejercicios = destino === 'fzaEjercicio';
+  const titulo = cumplimiento ? 'Todos los músculos' : ejercicios ? 'Por ejercicio' : 'Por músculo';
+  const contexto = cumplimiento ? periodoCumplimiento(d) : `Cambio en ${FZA.sem.length} semanas`;
+  const contenido = cumplimiento ? porMusculoCumplimiento(d) : ejercicios ? porEjercicioFuerza() : porMusculoFuerza();
+  return `<div class="sheet-bg" data-a="pgDetalle">
+    <div class="sheet pg-hoja" data-a="noop" data-detalle="${destino}" role="dialog" aria-modal="true" aria-labelledby="pg-hoja-titulo">
+      <button class="pg-volver" data-a="pgDetalle">‹ ${cumplimiento ? 'Cumplimiento' : 'Fuerza estimada'}</button>
+      <h2 id="pg-hoja-titulo">${titulo}</h2>
+      <p class="small muted">${contexto}</p>
+      <div class="pg-lista-detalle">${contenido}</div>
+      ${cumplimiento || ejercicios ? '' : '<p class="small muted">Se necesitan registros en dos semanas para comparar.</p>'}
+    </div>
+  </div>`;
+}
 function viewProgreso() {
   const d = cumpDatos();
   return `
@@ -2878,6 +3014,7 @@ function viewProgreso() {
     <section class="inicio-seccion" id="pg-rec">${recordsDetalle()}</section>
     <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
     <section class="inicio-seccion" id="pg-const">${constanciaHtml(d)}</section>
+    ${detalleProgreso(d)}
     ${S.cumpInfo ? cumpInfoSheet(d) : ''}
     ${S.fzaInfo ? fzaInfoSheet() : ''}
     ${S.recInfo ? recInfoSheet() : ''}`;
@@ -3319,6 +3456,8 @@ function render() {
   const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
   // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
+  const pgAnterior = r.querySelector('.pg-hoja'), pgScroll = pgAnterior?.scrollTop;
+  const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
@@ -3382,9 +3521,15 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
       const a2 = ancY != null ? sh.querySelector(`[data-id="${S.edAncla}"]`) : null; if (a2) sh.scrollTop += a2.getBoundingClientRect().top - ancY; }
     S.edAncla = null; }
   { const sh = r.querySelector('.fza-sheet'); if (sh && fzTop != null) sh.scrollTop = fzTop; }
+  const pgHoja = r.querySelector('.pg-hoja');
+  if (pgHoja) r.querySelectorAll('main > :not(.sheet-bg), .tabs').forEach(el => { el.inert = true; });
+  if (pgHoja && pgAnterior) pgHoja.scrollTop = pgScroll;
+  const pgDestino = pgHoja && !pgAnterior ? pgHoja.querySelector('.pg-volver')
+    : pgAnterior && !pgHoja ? r.querySelector(`.pg-enlace[data-v="${CSS.escape(pgAnterior.dataset.detalle)}"]`)
+    : pgFoco ? r.querySelector(`button[data-a="${CSS.escape(pgFoco.dataset.a)}"]${pgFoco.dataset.v ? `[data-v="${CSS.escape(pgFoco.dataset.v)}"]` : ''}`) : null;
+  pgDestino?.focus({ preventScroll: true });
   if (S.focusName) { S.focusName = false; const n = document.getElementById('rutName'); if (n) { n.focus(); n.select(); } }
   setHp();
-  { const wk = r.querySelector('.wk.sel'), c = wk && wk.parentElement; if (c) c.scrollLeft = wk.offsetLeft - c.offsetLeft - (c.clientWidth - wk.offsetWidth) / 2; }
   if (S.irA) { const el = r.querySelector('#' + S.irA), top = r.querySelector('.top'); S.irA = null;
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0) - 4); }
   if (S.scrollVacio) { S.scrollVacio = false; const c = r.querySelector('#slotVacio'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
