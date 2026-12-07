@@ -43,7 +43,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-06 · Claude (hilo "Planificar lanzamiento y monetización de la app") · dominio woodgym.fit
 
 - Italo compró `woodgym.fit` en Namecheap. `docs/dominio.md`: verificación del dominio en la organización (TXT, primero, para que nadie más lo reclame; lo marcó la revisión de Codex), registros DNS (4 A de GitHub Pages + `www`), dominio en el repo recién cuando el DNS apunte, Supabase, Google, qué pasa con la app instalada y correo de contacto con el reenvío de Namecheap.
-- `supabase/LEEME.md` y `docs/publicar-play-store.md` pasan a `woodgym.fit`; paquete Android propuesto `fit.woodgym.app` (falta el ok de Italo). La app usa rutas relativas: no hubo que tocar código.
+- `supabase/LEEME.md` y `docs/publicar-play-store.md` pasan a `woodgym.fit`; paquete Android `fit.woodgym.app` (Italo lo aprobó el 2026-12-07). La app usa rutas relativas: no hubo que tocar código.
 - `contacto@woodgym.fit` (reenvío de Namecheap a Italo, ya funciona) queda como correo de contacto en `app/privacidad.html`. Responsable: "Italo Carrera", solo nombre y apellido (Italo, 2026-12-07).
 - Pendiente: hacer los pasos de `docs/dominio.md`. Commit: el de este PR.
 

@@ -59,4 +59,4 @@ Google Auth Platform → **Clients → Woodgym** → **Authorized JavaScript ori
 
 - **Correo de contacto**: Namecheap → Domain List → Manage → **Redirect Email** (gratis): `contacto@woodgym.fit` → tu Gmail. Ese correo va en `privacidad.html`.
 - **Correo de la app** (confirmar cuenta): Resend con el subdominio `correo.woodgym.fit` (`supabase/LEEME.md` › Correo propio con Resend). Usa registros en `correo.`, no choca con el reenvío.
-- **Play Store**: `assetlinks.json` va en `app/.well-known/` y queda en `https://woodgym.fit/.well-known/assetlinks.json`. Paquete propuesto: `fit.woodgym.app` (ver `docs/publicar-play-store.md`).
+- **Play Store**: `assetlinks.json` va en `app/.well-known/` y queda en `https://woodgym.fit/.well-known/assetlinks.json`. Paquete: `fit.woodgym.app` (decidido) (ver `docs/publicar-play-store.md`).

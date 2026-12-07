@@ -14,7 +14,7 @@ Estado (2026-12-05): **preparado, sin empezar.** Falta lo que dice "Necesita a I
 
 1. ~~Dominio propio~~: **`woodgym.fit`** (comprado 2026-12-06). Falta conectarlo (`docs/dominio.md`). La TWA prueba que la app y la página son del mismo dueño con `https://woodgym.fit/.well-known/assetlinks.json` (en el repo: `app/.well-known/assetlinks.json`).
 2. **Cuenta de Google Play Console** (US$ 25, una vez, con tarjeta). Cuenta personal: antes de publicar pide una **prueba cerrada con 12 testers durante 14 días seguidos**.
-3. Decidir el **nombre del paquete** (no se puede cambiar después). Propuesta: `fit.woodgym.app` (el dominio al revés, como se acostumbra; reemplaza la propuesta `cl.woodgym.app`, que era para un `.cl` que no se compró).
+3. ~~Nombre del paquete~~: **`fit.woodgym.app`** (Italo, 2026-12-07; el dominio al revés). No se puede cambiar después.
 
 ## Pasos cuando esté lo anterior (los hace Claude)
 
