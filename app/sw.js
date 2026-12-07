@@ -39,6 +39,10 @@ async function redPrimero(req) {
   const red = fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
   try {
     const r = await conTiempo(red, 3000);
+    // Si la página se mudó (2026-12-07: de wood-gym-team.github.io/New-Gym/ a woodgym.fit), seguir
+    // la redirección. Antes se entregaba la copia guardada y la app instalada en la dirección vieja
+    // quedaba congelada en esa versión, sin poder leer pr/lista.json ("Sin conexión").
+    if (r.type === 'opaqueredirect') return r;
     if (r.ok) return r;
     return await guardada() || r; // el servidor respondió con error: mejor la copia, si hay
   } catch {
