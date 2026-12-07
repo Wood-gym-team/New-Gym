@@ -62,6 +62,14 @@ function claveMusculo(m: string): string | null {
   return null
 }
 
+const PAGINA = 1000
+const MAX_FILAS = 20000 // tope de seguridad: 26 semanas de series sobran con esto
+type Sesion = { id: string; rutina_nombre: string | null; inicio: string; fin: string | null }
+type Serie = {
+  id: string; sesion_id: string; ejercicio_id: string; numero: number; peso: number | null; unidad: string
+  reps: number | null; rir: number | null; drop_de: string | null; hecha_en: string
+}
+
 const SOLO_LECTURA = { readOnlyHint: true, destructiveHint: false, openWorldHint: false }
 
 Deno.serve(
@@ -134,17 +142,26 @@ Deno.serve(
             },
           )
 
+          // Supabase entrega como mucho 1000 filas por consulta: se recorre de a páginas.
+          async function todas<T>(tabla: string, campos: string, fecha: string, desde: string): Promise<T[]> {
+            const filas: T[] = []
+            for (let salto = 0; ; salto += PAGINA) {
+              const { data, error } = await supabase.from(tabla).select(campos).eq('borrado', false).gte(fecha, desde)
+                .order(fecha).order('id').range(salto, salto + PAGINA - 1)
+              if (error) throw new Error(error.message)
+              filas.push(...((data ?? []) as T[]))
+              if (!data || data.length < PAGINA || filas.length >= MAX_FILAS) return filas
+            }
+          }
+
           // Series de las últimas semanas, con su sesión.
           async function leerSeries(semanas: number) {
             const desde = haceSemanas(semanas)
-            const [ses, ser] = await Promise.all([
-              supabase.from('sesiones').select('id, rutina_nombre, inicio, fin').eq('borrado', false).gte('inicio', desde).order('inicio'),
-              supabase.from('series').select('sesion_id, ejercicio_id, numero, peso, unidad, reps, rir, hecha_en')
-                .eq('borrado', false).gte('hecha_en', desde).order('hecha_en').limit(5000),
+            const [sesiones, series] = await Promise.all([
+              todas<Sesion>('sesiones', 'id, rutina_nombre, inicio, fin', 'inicio', desde),
+              todas<Serie>('series', 'id, sesion_id, ejercicio_id, numero, peso, unidad, reps, rir, drop_de, hecha_en', 'hecha_en', desde),
             ])
-            if (ses.error) throw new Error(ses.error.message)
-            if (ser.error) throw new Error(ser.error.message)
-            return { sesiones: ses.data ?? [], series: ser.data ?? [] }
+            return { sesiones, series }
           }
 
           server.registerTool(
@@ -162,8 +179,11 @@ Deno.serve(
               const porSesion = new Map<string, typeof series>()
               for (const s of series) porSesion.set(s.sesion_id, [...(porSesion.get(s.sesion_id) || []), s])
               const salida = sesiones.filter((x) => porSesion.has(x.id)).map((x) => {
-                const ej = new Map<string, Array<{ peso: number | null; unidad: string; reps: number | null; rir: number | null }>>()
-                for (const s of porSesion.get(x.id)!) ej.set(s.ejercicio_id, [...(ej.get(s.ejercicio_id) || []), { peso: s.peso, unidad: s.unidad, reps: s.reps, rir: s.rir }])
+                const ej = new Map<string, Array<{ peso: number | null; unidad: string; reps: number | null; rir: number | null; bajada_drop_set?: true }>>()
+                for (const s of porSesion.get(x.id)!) {
+                  const f = { peso: s.peso, unidad: s.unidad, reps: s.reps, rir: s.rir, ...(s.drop_de ? { bajada_drop_set: true as const } : {}) }
+                  ej.set(s.ejercicio_id, [...(ej.get(s.ejercicio_id) || []), f])
+                }
                 return {
                   fecha: x.inicio, rutina: x.rutina_nombre || 'Sin rutina',
                   ejercicios: [...ej].map(([id, ss]) => ({ id, nombre: nombreEj(id), series: ss })),
@@ -197,6 +217,8 @@ Deno.serve(
               const volumen = new Map<string, Record<string, number>>()
               const mejor = new Map<string, Record<string, number>>()
               for (const s of series) {
+                // las bajadas de un drop set no cuentan como serie ni para la fuerza (igual que en la app)
+                if (s.drop_de) continue
                 const w = lunes(s.hecha_en), e = EX[s.ejercicio_id]
                 // serie dura: RIR 0-3 (sin RIR anotado también cuenta)
                 if (e && (s.rir == null || s.rir <= 3)) {
@@ -214,11 +236,13 @@ Deno.serve(
               }
               const semanasOrden = [...new Set([...dias.keys(), ...volumen.keys()])].sort()
               return json({
-                nota: 'Semanas desde el lunes. Series duras ponderadas (principal 1, secundario 0,5). Meta = [mínimo, máximo] de series por semana.',
+                nota: 'Semanas desde el lunes. Series duras ponderadas (principal 1, secundario 0,5), sin las bajadas de drop sets. Meta = [mínimo, máximo] de series por semana.',
                 semanas: semanasOrden.map((w) => ({
                   semana: w,
                   dias_entrenados: dias.get(w)?.size || 0,
-                  series_por_musculo: Object.entries(volumen.get(w) || {}).map(([m, n]) => ({ musculo: MUS[m] || m, series: n, meta: metas[m] || null })),
+                  // también los músculos con meta y cero series: son justo los que van atrasados
+                  series_por_musculo: [...new Set([...Object.keys(metas), ...Object.keys(volumen.get(w) || {})])]
+                    .map((m) => ({ musculo: MUS[m] || m, series: volumen.get(w)?.[m] || 0, meta: metas[m] || null })),
                 })),
                 fuerza_estimada_kg: [...mejor].map(([id, b]) => ({ id, nombre: nombreEj(id), por_semana: b })),
               })
