@@ -41,6 +41,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · la IA cambia el diseño
+
+- Italo pidió que su IA pueda cambiar los colores del muñeco y el tema. Conector: `ver_diseno` y `cambiar_diseno` (tema dark/light/ash/forest/charcoal; color a 0% y 100% en #RRGGBB u "original"). Escribe en `ajustes.datos.diseno` con `actualizado_en` = ahora para ganarle a la copia del celular; si la cuenta no tiene fila de ajustes la crea con el id de la cuenta.
+- El tema antes vivía solo en el dispositivo (`gym-tema`). Ahora también se guarda en `ajustes.datos.diseno.tema` y `cargarAjustes()` lo aplica al abrir y al sincronizar (también con una sesión en curso, salvo con Opciones de diseño abierta).
+- `autorizar.html` y `privacidad.html` nombran el nuevo permiso. Probado: `deno check` y las 2 herramientas contra el Supabase falso (con y sin fila de ajustes, colores y temas inválidos rechazados).
+- Pendiente: nada. Se publica solo al fusionar (workflow del conector). Commit: el de este PR.
+
 ## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · botón Conectar con tu IA
 
 - Conector activado con Italo paso a paso: claves de firma ECC, OAuth Server (`/autorizar.html`, registro automático), token de Supabase solo con Edge Functions en el proyecto (secreto `SUPABASE_ACCESS_TOKEN`), publicación OK (la función responde 401 con `WWW-Authenticate` sin pase) y Pro manual para las cuentas de prueba. Italo lo conectó en Claude.

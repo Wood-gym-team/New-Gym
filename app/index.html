@@ -1505,9 +1505,19 @@ async function cargarRutinas() {
   if (!RUT.length) RUT.push({ id: nuevoId(), name: 'Rutina 1', last: null, slots: [] });
   if (lib) RUT.push(lib);
   if (aut) RUT.push(aut);
+  await cargarAjustes();
+}
+// Metas y diseño de la cuenta. El tema también: se guarda en la cuenta (así lo puede
+// cambiar el conector de IA y sigue a la persona en otro celular) y se copia al dispositivo.
+async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   META = { ...META_BASE, ...(a.metas || {}) };
   S.diseno = a.diseno || {}; usarDiseno();
+  const tema = S.diseno.tema;
+  if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
+    aplicarTema(tema);
+    try { localStorage.setItem(CLAVE_TEMA, tema); } catch {}
+  }
 }
 function restaurarSesion() {
   let o = null; try { o = JSON.parse(localStorage.getItem(claveSes())); } catch { o = null; }
@@ -1565,6 +1575,8 @@ async function alCambiarDatos(e) {
     // llegó algo de la nube: se vuelve a leer (sin tocar una sesión en curso ni el editor abierto)
     const libre = !S.logs.length && !S.startAt && !S.edSheet;
     if (libre || primera && !S.logs.length) { const id = RUT[S.rut] && RUT[S.rut].id; await cargarRutinas(); S.rut = Math.max(0, RUT.findIndex(r => r.id === id)); }
+    // el diseño (por ejemplo, si lo cambió el conector de IA) se aplica aunque haya una sesión en curso
+    else if (!S.disVer) await cargarAjustes();
     await recargarRegistro();
   }
   const a = document.activeElement;
@@ -3890,6 +3902,7 @@ document.addEventListener('change', ev => {
   if (t.id === 'temaCuenta') {
     aplicarTema(t.value);
     try { localStorage.setItem(CLAVE_TEMA, t.value); } catch {}
+    S.diseno = { ...(S.diseno || {}), tema: t.value }; disGuardar();
     return;
   }
   if (t.dataset && t.dataset.hs && S.hsVer) {
