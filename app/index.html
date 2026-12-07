@@ -108,6 +108,14 @@ h3 { font-size: 18px; }
 p { margin: 0; }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 .muted { color: var(--muted); }
+/* Ruedita de carga (Italo 2026-12-07): reemplaza el texto "Cargando…". El texto queda solo para lectores de pantalla. */
+.carga { display: flex; justify-content: center; padding: 14px 0; }
+.carga.pantalla { min-height: 70vh; align-items: center; padding: 24px; }
+.ruedita { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--accent-soft); border-top-color: var(--accent); animation: girar .8s linear infinite; }
+.carga.pantalla .ruedita { width: 44px; height: 44px; border-width: 4px; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ruedita { animation-duration: 2.4s; } }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .small { font-size: 13px; }
 
 /* encabezado */
@@ -1089,7 +1097,7 @@ body::before {
 </style>
 </head>
 <body>
-<div id="root"><p style="padding:24px;font-family:Inter,sans-serif">Cargando…</p></div>
+<div id="root"><div class="carga pantalla" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">Cargando…</span></div></div>
 
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
 <script src="catalogo.js"></script>
@@ -1745,7 +1753,7 @@ function prCard() {
   return `<h3>Versiones de prueba</h3>
     <p class="small muted">Abre la app como queda con un PR abierto, con tu misma cuenta y datos, para probarla antes de aprobarlo. Arriba sale un aviso para volver a la oficial.</p>
     ${EN_PRUEBA ? `<button class="btn primary block" data-a="prOficial">Volver a la versión oficial</button>` : ''}
-    ${P.cargando ? '<p class="small muted">Buscando…</p>'
+    ${P.cargando ? ruedita('Buscando…')
       : P.error ? `<p class="small muted">${esc(P.error)}</p>`
       : `<input class="txt" data-in="prQ" inputmode="search" placeholder="Otro PR: número o nombre" value="${esc(S.prQ || '')}" aria-label="Buscar otro PR">
         <div id="prLista">${prItems()}</div>`}
@@ -1764,7 +1772,7 @@ function usoCard() {
   const fila = r => `<tr><td>${sem(r.semana)}</td><td>${r.cuentas_nuevas}</td><td>${r.activos}</td><td>${r.sesiones}</td><td>${r.siguen_4_semanas == null ? '–' : r.cuentas_nuevas ? `${r.siguen_4_semanas} (${Math.round(100 * r.siguen_4_semanas / r.cuentas_nuevas)}%)` : '–'}</td></tr>`;
   return `<h3>Uso de la app</h3>
     <p class="small muted">Por semana, desde el lunes. «Siguen» son las cuentas nuevas de esa semana que entrenaron 4 semanas después: la meta de la beta es 25-30%.</p>
-    ${U.cargando ? '<p class="small muted">Cargando…</p>' : U.error ? `<p class="small muted">${esc(U.error)}</p>`
+    ${U.cargando ? ruedita('Cargando…') : U.error ? `<p class="small muted">${esc(U.error)}</p>`
       : `<table class="uso-tabla"><thead><tr><th>Semana</th><th>Nuevas</th><th>Activos</th><th>Sesiones</th><th>Siguen</th></tr></thead><tbody>${U.filas.map(fila).join('')}</tbody></table>`}
     <div class="btn-row"><button class="btn ghost" data-a="usoActualizar" ${U.cargando ? 'disabled' : ''}>Actualizar</button></div>`;
 }
@@ -3517,6 +3525,10 @@ const ICONS = {
 };
 
 const LEMA_ENTRENAMIENTO = 'Fuerza, cumplimiento y constancia';
+// Ruedita de carga: se ve girando y el lector de pantalla lee el texto. grande = pantalla completa al abrir la app.
+function ruedita(texto = 'Cargando…', grande = false) {
+  return `<div class="carga${grande ? ' pantalla' : ''}" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">${texto}</span></div>`;
+}
 function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
   return `<header class="cab-pestana">
     <img src="${icono}" width="44" height="44" alt="">
@@ -3524,7 +3536,7 @@ function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
   </header>`;
 }
 function render() {
-  if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; fbRender(); return; }
+  if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   const views = { inicio: viewInicioApp, hoy: viewHoy, progreso: viewProgreso, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
@@ -4065,7 +4077,7 @@ function comSheet() {
   return `<div class="sheet-bg" data-a="comCerrar"><div class="sheet com-sheet" data-a="noop">
     ${V.mios ? '<h2>Mis comentarios</h2><p class="small muted">Aquí ves si ya se resolvió y la respuesta, si hay.</p>' : '<span class="eyebrow">Administrador</span><h2>Comentarios</h2>'}
     <div class="seg">${[['pend', 'Pendientes'], ['hechos', 'Resueltos'], ['todos', 'Todos']].map(([k, l]) => `<button class="${V.filtro === k ? 'on' : ''}" data-a="comFiltro" data-v="${k}">${l}${V.filas ? ` ${n(k)}` : ''}</button>`).join('')}</div>
-    ${V.cargando ? '<p class="small muted">Cargando…</p>' : V.error ? `<div class="note bad"><b>${esc(V.error)}</b></div>` : lista.length ? `<div class="com-list">${lista.map(c => `<div class="com-it ${c.resuelto && !V.mios ? 'hecho' : ''}">
+    ${V.cargando ? ruedita('Cargando…') : V.error ? `<div class="note bad"><b>${esc(V.error)}</b></div>` : lista.length ? `<div class="com-list">${lista.map(c => `<div class="com-it ${c.resuelto && !V.mios ? 'hecho' : ''}">
       <p>${esc(c.texto)}</p>
       <span class="com-meta">${V.mios ? `${fecha(c.hecho_en || c.creado_en)} · ${c.resuelto ? 'Resuelto ✓' : 'Pendiente'}` : `${esc(c.email || 'sin correo')} · ${fecha(c.hecho_en || c.creado_en)}`}<br>${esc(c.pantalla || '')}${c.elemento ? ` · «${esc(c.elemento)}»` : ''}</span>
       ${c.respuesta ? `<div class="com-resp"><b>Respuesta${c.respondido_en ? ` · ${fecha(c.respondido_en)}` : ''}</b>${esc(c.respuesta)}</div>` : ''}

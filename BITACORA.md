@@ -40,6 +40,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-07 · Claude (hilo "Mejorar indicador de carga") · ruedita en vez de "Cargando…"
+
+- Italo encontró pobre el texto "Cargando…". Ahora es una **ruedita** que gira en el color de acento del tema (ámbar en roble oscuro), sobre un aro del tono suave. Función `ruedita(texto, grande)` en `app/index.html`: grande y centrada al abrir la app; chica dentro de las tarjetas (Uso de la app, Versiones de prueba, Comentarios). También en `app/autorizar.html`. El texto queda oculto solo para lectores de pantalla (`role="status"`). Con "reducir movimiento" gira más lento.
+- No se tocó `app/datos/prueba.html` (página de prueba interna).
+- Pendiente: nada. Commit: el de este PR.
+
 ## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · conector de IA (MCP)
 
 - Italo eligió partir por el conector. **Servidor MCP** en `supabase/functions/mcp/index.ts` (Edge Function, `@supabase/server` + `@modelcontextprotocol/server`): `ver_ejercicios`, `ver_rutinas`, `ver_historial`, `ver_progreso` (series duras por músculo contra la meta y fuerza estimada por semana) y `crear_rutina` (mismo formato de slot que `nuevoSlot`). Todo con el pase de la persona (RLS) y solo con Pro (`es_pro()`).
