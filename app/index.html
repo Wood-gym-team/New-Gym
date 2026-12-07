@@ -404,6 +404,12 @@ p { margin: 0; }
 .lg-acepto input { margin-top: 2px; flex: none; }
 a.hs-row { text-decoration: none; }
 .cuenta-pro { color: var(--accent); font-weight: 600; }
+.ia-url { display: flex; gap: 8px; align-items: center; background: var(--surface-2); padding: 8px 10px; margin: 10px 0; }
+.ia-url code { flex: 1; font-size: 12px; word-break: break-all; color: var(--ink); }
+.ia-url .btn { flex: none; }
+.ia-pasos { margin: 4px 0 12px; padding-left: 20px; font-size: 14px; line-height: 1.45; }
+.ia-pasos li { margin: 4px 0; }
+.sheet a.btn { text-decoration: none; text-align: center; }
 .uso-tabla { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .uso-tabla th, .uso-tabla td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--surface-2); }
 .uso-tabla th:first-child, .uso-tabla td:first-child { text-align: left; }
@@ -1863,6 +1869,7 @@ function viewCuenta() {
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>
+    ${iaCard()}
     ${sesionesCuenta()}
     ${disenoCard()}
     ${comentariosCard()}
@@ -1889,7 +1896,45 @@ function datosCard() {
       <button class="btn ghost block" data-a="datosBorrarNo">Cancelar</button>` : ''}
   </section>`;
 }
+// Conectar con tu IA (Italo 2026-12-07): solo Pro. Copia la dirección del conector (supabase/functions/mcp,
+// docs/conector-ia.md) y abre los conectores de Claude. El botón de un toque llega cuando el conector esté en el directorio de Claude.
+const urlConector = () => CONFIG && CONFIG.url ? CONFIG.url.replace(/\/+$/, '') + '/functions/v1/mcp' : null;
+function iaCard() {
+  const u = DB && DB.estado().usuario;
+  if (!u || !S.plan || !S.plan.pro || !urlConector()) return '';
+  return `<section class="card cuenta-ia">
+    <div class="slot-head"><h2>Tu IA</h2></div>
+    <button class="hs-row cuenta-fila" data-a="iaAbrir"><span>Conectar con tu IA</span><span class="fold-chev" aria-hidden="true">›</span></button>
+  </section>`;
+}
+function iaSheet() {
+  const V = S.iaVer;
+  return `<div class="sheet-bg" data-a="iaCerrar"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Woodgym Pro</span><h2>Conecta tu Claude</h2>
+    <div class="ia-url"><code>${esc(urlConector())}</code><button class="btn ${V.copiado ? 'ghost' : 'primary'}" data-a="iaCopiar">${V.copiado ? 'Copiada ✓' : 'Copiar'}</button></div>
+    <ol class="ia-pasos">
+      <li>Copia la dirección.</li>
+      <li>En Claude: <b>Configuración → Conectores → Agregar conector personalizado</b>. Pégala y ponle Woodgym.</li>
+      <li>Toca <b>Conectar</b> y acepta en Woodgym.</li>
+    </ol>
+    <a class="btn primary block" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Abrir Claude</a>
+    <button class="btn ghost block" data-a="iaCerrar">Listo</button>
+  </div></div>`;
+}
 const CUENTA_ACC = {
+  iaAbrir() { S.iaVer = {}; render(); },
+  iaCerrar() { S.iaVer = null; render(); },
+  async iaCopiar() {
+    const t = urlConector();
+    try { await navigator.clipboard.writeText(t); }
+    catch {
+      // sin permiso de portapapeles: se copia a la antigua
+      const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select();
+      try { document.execCommand('copy'); } catch { /* queda a la vista para copiarla a mano */ }
+      x.remove();
+    }
+    if (S.iaVer) { S.iaVer.copiado = true; render(); }
+  },
   async datosBajar() {
     await cola;
     const d = await DB.exportar();
@@ -3573,6 +3618,7 @@ function render() {
     <div class="btn-row"><button class="btn ghost" data-a="cambioNo">Seguir con el actual</button><button class="btn primary" data-a="cambioSi">Terminar y empezar</button></div>
   </div></div>` : ''}
   ${S.comVer ? comSheet() : ''}
+  ${S.iaVer && S.tab === 'cuenta' ? iaSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">${DAY[S.si].name}</span><h2>Prioridad ${DAY[S.si].prio}</h2>
     <div class="plegend">${['alta','media','baja'].map(k => `<div class="${k === DAY[S.si].prio ? 'cur' : ''}"><span class="pico ${k}">${prioSvg(k)}</span><span><b>${k[0].toUpperCase() + k.slice(1)}.</b> ${PRIO_TXT[k]}</span></div>`).join('')}</div>

@@ -1,6 +1,6 @@
 # Conector de IA · usar Woodgym desde Claude o ChatGPT
 
-> Estado (2026-12-07): código listo (PR del hilo "Evaluar IA para rutinas y progreso"). Falta que Italo haga los pasos de abajo en Supabase, GitHub y Claude. Todo es gratis: no hay que pagar nada.
+> Estado (2026-12-07): activo. Los pasos de abajo ya se hicieron una vez; quedan como referencia. Todo es gratis.
 
 ## Qué es
 
@@ -34,7 +34,7 @@ De a uno. Ninguno cuesta plata.
 2. **Prender el servidor OAuth.** Authentication → OAuth Server: activarlo, **Authorization Path** = `/autorizar.html` y activar **Allow dynamic client registration** (Claude y ChatGPT se registran solos). Revisar en Authentication → URL Configuration que la **Site URL** sea la dirección donde está la app (hoy `https://woodgym.fit`), porque la pantalla de permiso queda en Site URL + Authorization Path.
 3. **Token para publicar.** En supabase.com/dashboard/account/tokens crear un access token (si deja elegir permisos: `edge_functions_write` y `edge_functions_read`). Guardarlo en GitHub → Settings → Secrets and variables → Actions → **Secrets** → `SUPABASE_ACCESS_TOKEN`. Luego Actions → "Publicar conector de IA" → Run workflow.
 4. **Darse Pro** (si todavía no): el `insert` comentado arriba de `suscripciones` en `supabase/esquema.sql`, en el SQL Editor.
-5. **Conectarlo en Claude.** Claude → Configuración → Conectores → Agregar conector personalizado → nombre "Woodgym" y la dirección `https://<proyecto>.supabase.co/functions/v1/mcp`. Conectar, entrar y aceptar. El plan gratis de Claude permite un conector personalizado.
+5. **Conectarlo en Claude.** (Desde 2026-12-07 la app lo explica en Cuenta → Tu IA → Conectar con tu IA, con la dirección para copiar.) Claude → Configuración → Conectores → Agregar conector personalizado → nombre "Woodgym" y la dirección `https://<proyecto>.supabase.co/functions/v1/mcp`. Conectar, entrar y aceptar. El plan gratis de Claude permite un conector personalizado.
 6. **ChatGPT** (después): para uso propio, con el modo desarrollador. Para que cualquiera lo encuentre, hay que enviarlo al directorio de apps de OpenAI (revisión, política de privacidad, apto para todo público).
 
 ## Si algo falla
