@@ -34,12 +34,21 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Evitar la pausa de Supabase gratis** (2026-11-26): `.github/workflows/despertar-supabase.yml` consulta la base cada 3 días (2026-12-05, PR 77). Funciona solo cuando el PR esté en `main` y usa las variables `SUPABASE_URL`/`SUPABASE_CLAVE` que ya existen.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
-- [ ] **Fase 0 del lanzamiento** (2026-12-05): Italo tiene que volver a correr `supabase/esquema.sql` (crea `borrar_mi_cuenta`, `metricas_uso` y `suscripciones`), comprar el dominio y seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google. Falta poner en `app/privacidad.html` un correo de contacto y el nombre del responsable cuando haya dominio (el repo es público: Italo decide qué nombre va). Revisar el Security Advisor de Supabase (Advisors → Security) y pasar lo que diga.
+- [ ] **Fase 0 del lanzamiento** (2026-12-05): `esquema.sql` corrido y dominio conectado (2026-12-07). Falta seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google, y revisar el Security Advisor de Supabase (Advisors → Security). Responsable y correo de contacto ya están en `app/privacidad.html`.
+- [x] **Conectar `woodgym.fit`** (2026-12-06): conectado con HTTPS, Supabase al día (2026-12-07). Pasos en `docs/dominio.md`.
 - [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
-- [ ] **Lanzamiento** (2026-12-05): Italo tiene que decidir precio y qué va gratis o pagado, persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
+- [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-06 · Claude (hilo "Planificar lanzamiento y monetización de la app") · dominio woodgym.fit
+
+- Italo compró `woodgym.fit` en Namecheap. `docs/dominio.md`: verificación del dominio en la organización (TXT, primero, para que nadie más lo reclame; lo marcó la revisión de Codex), registros DNS (4 A de GitHub Pages + `www`), dominio en el repo recién cuando el DNS apunte, Supabase, Google, qué pasa con la app instalada y correo de contacto con el reenvío de Namecheap.
+- `supabase/LEEME.md` y `docs/publicar-play-store.md` pasan a `woodgym.fit`; paquete Android `fit.woodgym.app` (Italo lo aprobó el 2026-12-07). La app usa rutas relativas: no hubo que tocar código.
+- `contacto@woodgym.fit` (reenvío de Namecheap a Italo, ya funciona) queda como correo de contacto en `app/privacidad.html`. Responsable: "Italo Carrera", solo nombre y apellido (Italo, 2026-12-07).
+- Italo fijó precio y plan Pro como punto de partida (DECISIONES › Precio y plan Pro). Flow queda para cuando haya usuarios.
+- 2026-12-07: Italo conectó el dominio (HTTPS), actualizó Supabase y corrió `esquema.sql`. Commit: el de este PR.
 
 ## 2026-12-07 · Claude (hilo "Agregar botón para empezar entrenamiento") · animación del % más sutil
 
