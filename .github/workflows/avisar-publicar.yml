@@ -1,0 +1,29 @@
+# Pide publicar de nuevo la app (publicar.yml, siempre sobre main) cuando alguien sube
+# commits a una rama o la borra, para que las versiones de prueba de los PR (pr/N/)
+# aparezcan, se actualicen o se vayan al tiro.
+# Antes dependían solo del aviso "cada 10 minutos" de publicar.yml, pero GitHub lo
+# corre cuando puede (el 2026-12-07 pasaron más de 10 horas sin correr) y los PR nuevos
+# no salían en Cuenta → Ajustes de administrador → Versiones de prueba.
+# No baja ni ejecuta código de la rama: solo aprieta "Run workflow" de publicar.yml en main.
+# Espera un minuto para que alcance a abrirse el PR después del primer push, y si llegan
+# varios pushes seguidos, solo el último pide publicar.
+name: Avisar cambios de ramas
+on:
+  push:
+    branches-ignore: [main]
+  delete:
+permissions:
+  actions: write
+concurrency:
+  group: avisar-publicar
+  cancel-in-progress: true
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pedir publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 60
+          gh workflow run publicar.yml --ref main -R "$GITHUB_REPOSITORY"
