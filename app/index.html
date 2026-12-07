@@ -210,6 +210,8 @@ p { margin: 0; }
 .fold-sum .muted { font-size: 12px; }
 .slot-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .slot-line { font-size: 18px; min-width: 0; }
+.slot-r { display: flex; align-items: center; gap: 6px; flex: none; }
+.slot-r .pct { margin-top: 0; font-size: 12.5px; }
 .slot-type { font-family: var(--body); font-size: 13px; font-weight: 500; }
 .pico { border: none; background: var(--surface-2); border-radius: 8px; width: 34px; height: 30px; display: grid; place-items: center; padding: 0; flex-shrink: 0; }
 .pico svg { width: 18px; height: 16px; }
@@ -1211,6 +1213,11 @@ function pctSerie(si, i, w, r, rir) {
   const a = w0 > 0 ? fuerzaSerie(w0, r0, rir0) : !w && r0 > 0 ? r0 + (rir0 ?? 2) : null;
   const b = w0 > 0 ? fuerzaSerie(w, r, rir) : r > 0 ? r + (rir ?? 2) : null;
   return a && b ? Math.round((b / a - 1) * 100) : null;
+}
+// Avance del ejercicio hoy (Italo 2026-12-07): promedio del % de las series ya marcadas frente a la vez anterior.
+function pctSlot(si) {
+  const ps = logsFor(si).map((l, i) => pctSerie(si, i, l.w, l.r, l.rir)).filter(p => p != null);
+  return ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null;
 }
 const pctSigno = p => `${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(p)}%`;
 const pctHtml = p => p == null ? '' : `<span class="pct ${p > 0 ? 'up' : p < 0 ? 'down' : 'eq'}">${p > 0 ? '▲' : p < 0 ? '▼' : ''}${pctSigno(p)}</span>`;
@@ -3339,7 +3346,7 @@ function slotCard(si) {
     <section data-slot="${si}" class="card ${act0 ? 'cur-card' : ''} ${S.fold[si]?'folded':''} ${biPartner(si) != null ? (biFirst(si) ? 'bi-a' : 'bi-b') : ''}">
       <div class="slot-head">
         <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">Slot ${si+1}: ${d.name} <span class="muted slot-type">· ${d.type==='comp'?'Compuesto':'Aislado'}</span></h2></button>
-        ${prioIcon(d.prio)}
+        <span class="slot-r">${pctHtml(pctSlot(si))}${prioIcon(d.prio)}</span>
       </div>
       ${S.fold[si] ? `<button class="fold-sub" data-a="fold"><span>${e.n}</span><span class="muted"> · ${ls.length}/${nS(si)} series${ls.length ? ' · ' + ls.map(l=>`${fmt(toU(l.w))}×${l.r}`).join(', ') : ''}</span></button>` : `
       <div class="opts ${chosen ? 'mini' : ''}" style="grid-template-columns: repeat(${Math.max(3, d.alts.length)}, minmax(0,1fr)) 30px">${alts}${[...LET.slice(d.alts.length, 3)].map(l => `<button class="opt opt-add" data-a="altAddHoy" data-v="${si}" aria-label="Agregar opción ${l}"><span class="opt-pic"><span class="opt-l">${l}</span><span class="vacio-mas" aria-hidden="true">+</span></span></button>`).join('')}<button class="opt opt-more" data-a="altSheet" aria-label="Editar opciones">⋯</button></div>
