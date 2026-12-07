@@ -1,0 +1,277 @@
+// Conector de IA de Woodgym: un servidor MCP que deja a la persona usar su propio
+// Claude o ChatGPT con sus datos de Woodgym (ver docs/conector-ia.md).
+//
+// Corre como Edge Function de Supabase. La IA entra con OAuth 2.1 (Supabase Auth hace
+// de servidor de autorización y la persona da el permiso en app/autorizar.html).
+// Todas las consultas van con el pase de esa persona, así que las reglas RLS de
+// supabase/esquema.sql deciden qué ve: solo lo suyo. No usa ninguna clave secreta.
+//
+// Es una función Pro: sin Woodgym Pro (es_pro() en esquema.sql) las herramientas
+// responden que hace falta el plan.
+//
+// Publicar: .github/workflows/desplegar-conector.yml (o `supabase functions deploy mcp --no-verify-jwt`).
+
+import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
+
+import { createMcpHandler, McpServer } from 'npm:@modelcontextprotocol/server@^2.4.0'
+import { pipeline } from 'npm:@supabase/middleware@^1.0.0'
+import { withOAuthProtectedResource, withSupabase } from 'npm:@supabase/server@^1.10.0'
+import { z } from 'npm:zod@^4.3.6'
+
+import catalogo from './catalogo.json' with { type: 'json' }
+
+type Ej = { n: string; eq: string; p: string[]; s: string[]; comp: boolean; fat: string; pat: string; tec: string }
+const MUS = catalogo.MUS as Record<string, string>
+const EX = catalogo.EX as Record<string, Ej>
+
+// Metas semanales por defecto (series duras ponderadas). Las mismas de META_BASE en app/index.html;
+// cada cuenta puede cambiarlas y quedan en ajustes.datos.metas.
+const META_BASE: Record<string, [number, number]> = {
+  espalda: [14, 16], pecho: [12, 14], cuad: [10, 12], isq: [10, 12], lat: [8, 10], post: [8, 10], tri: [8, 10], bi: [8, 10], pant: [6, 8],
+}
+
+const INSTRUCCIONES = `Woodgym es una app de registro de gimnasio en español de Chile.
+Conceptos: una rutina tiene slots; cada slot es un hueco por patrón de movimiento con hasta 3 alternativas equivalentes (A/B/C) por si la máquina está ocupada.
+Serie dura: a RIR 0-3. El volumen se cuenta por músculo y semana: el músculo principal suma 1 serie y cada secundario 0,5.
+Regla de progresión: cada serie a 1-2 RIR dentro del rango de reps; es normal que las reps bajen de serie en serie. Se sube el peso (~5-8 % o el mínimo del equipo) cuando la ÚLTIMA serie llega al tope del rango con 1-2 RIR.
+Las rutinas no tienen días numerados ni orden: la persona elige qué rutina hace cada día.
+Fuerza estimada (1RM estimado) = peso × (1 + (reps + RIR) / 30).
+Usa solo ejercicios del catálogo (ver_ejercicios) y sus ids. Habla simple, sin jerga, en español de Chile.
+No inventes datos de entrenamiento: si no hay registros, dilo. No das consejo médico.`
+
+const texto = (t: string) => ({ content: [{ type: 'text' as const, text: t }] })
+const json = (d: unknown) => texto(JSON.stringify(d))
+const kg = (peso: number | null, unidad: string) => (peso == null ? null : unidad === 'lb' ? Math.round((peso / 2.20462) * 100) / 100 : +peso)
+const fuerza = (pesoKg: number | null, reps: number | null, rir: number | null) =>
+  pesoKg && reps ? Math.round(pesoKg * (1 + (reps + (rir ?? 0)) / 30) * 10) / 10 : null
+// semana que parte el lunes, como en la app (en UTC: basta para resumir)
+const lunes = (iso: string) => {
+  const f = new Date(iso)
+  f.setUTCHours(0, 0, 0, 0)
+  f.setUTCDate(f.getUTCDate() - ((f.getUTCDay() + 6) % 7))
+  return f.toISOString().slice(0, 10)
+}
+const haceSemanas = (n: number) => new Date(Date.now() - n * 7 * 864e5).toISOString()
+const nombreEj = (id: string) => (EX[id] ? EX[id].n : id)
+
+// Acepta la clave corta del catálogo ("cuad") o el nombre ("Cuádriceps", "cuadriceps").
+const sinTilde = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+function claveMusculo(m: string): string | null {
+  const b = sinTilde(m)
+  for (const [k, n] of Object.entries(MUS)) if (k === b || sinTilde(n) === b || sinTilde(n).startsWith(b)) return k
+  return null
+}
+
+const SOLO_LECTURA = { readOnlyHint: true, destructiveHint: false, openWorldHint: false }
+
+Deno.serve(
+  pipeline(
+    [withOAuthProtectedResource(), withSupabase({ auth: 'user' })],
+    async (req, { supabase }) => {
+      // es_pro() se pregunta una sola vez por pedido
+      let pro: boolean | null = null
+      async function esPro() {
+        if (pro === null) {
+          const { data, error } = await supabase.rpc('es_pro')
+          if (error) throw new Error('No se pudo revisar el plan: ' + error.message)
+          pro = data === true
+        }
+        return pro
+      }
+      const SIN_PRO = texto('El conector de IA es parte de Woodgym Pro. Esta cuenta todavía no es Pro: puedes verlo en Woodgym → Cuenta.')
+
+      const handler = createMcpHandler(
+        () => {
+          const server = new McpServer({ name: 'woodgym', version: '0.1.0' }, { instructions: INSTRUCCIONES })
+
+          server.registerTool(
+            'ver_ejercicios',
+            {
+              title: 'Ver ejercicios del catálogo',
+              description: 'Lista los ejercicios del catálogo de Woodgym (id, nombre, equipo, músculo principal y secundarios). Filtra por músculo o por texto. Usa estos ids para crear rutinas.',
+              inputSchema: z.object({
+                musculo: z.string().optional().describe('Músculo, por ejemplo "pecho", "espalda", "cuádriceps", "hombro lateral"'),
+                texto: z.string().optional().describe('Parte del nombre, por ejemplo "press" o "polea"'),
+              }),
+              annotations: SOLO_LECTURA,
+            },
+            async ({ musculo, texto: t }) => {
+              if (!(await esPro())) return SIN_PRO
+              const m = musculo ? claveMusculo(musculo) : null
+              if (musculo && !m) return texto(`No conozco el músculo "${musculo}". Músculos: ${Object.values(MUS).join(', ')}.`)
+              const b = t ? sinTilde(t) : null
+              const lista = Object.entries(EX)
+                .filter(([, e]) => !m || e.p.includes(m) || e.s.includes(m))
+                .filter(([id, e]) => !b || sinTilde(e.n).includes(b) || id.includes(b))
+                .map(([id, e]) => ({
+                  id, nombre: e.n, equipo: e.eq, tipo: e.comp ? 'compuesto' : 'aislado',
+                  principal: e.p.map((k) => MUS[k]), secundarios: e.s.map((k) => MUS[k]), tecnica: e.tec,
+                }))
+              return json({ musculos: Object.values(MUS), ejercicios: lista })
+            },
+          )
+
+          server.registerTool(
+            'ver_rutinas',
+            {
+              title: 'Ver mis rutinas',
+              description: 'Muestra las rutinas de la persona: cada slot con sus alternativas A/B/C, series y rango de reps.',
+              inputSchema: z.object({}),
+              annotations: SOLO_LECTURA,
+            },
+            async () => {
+              if (!(await esPro())) return SIN_PRO
+              const { data, error } = await supabase.from('rutinas').select('nombre, orden, slots').eq('borrado', false).order('orden')
+              if (error) throw new Error(error.message)
+              const rutinas = (data ?? []).map((r: { nombre: string; slots: Array<Record<string, unknown>> }) => ({
+                nombre: r.nombre,
+                ejercicios: (r.slots || []).map((d) => ({
+                  series: d.sets, reps: d.reps,
+                  alternativas: ((d.alts as string[]) || []).map((id, k) => ({ opcion: 'ABC'[k] || '', id, nombre: nombreEj(id) })),
+                })),
+              }))
+              return rutinas.length ? json(rutinas) : texto('Todavía no tiene rutinas guardadas.')
+            },
+          )
+
+          // Series de las últimas semanas, con su sesión.
+          async function leerSeries(semanas: number) {
+            const desde = haceSemanas(semanas)
+            const [ses, ser] = await Promise.all([
+              supabase.from('sesiones').select('id, rutina_nombre, inicio, fin').eq('borrado', false).gte('inicio', desde).order('inicio'),
+              supabase.from('series').select('sesion_id, ejercicio_id, numero, peso, unidad, reps, rir, hecha_en')
+                .eq('borrado', false).gte('hecha_en', desde).order('hecha_en').limit(5000),
+            ])
+            if (ses.error) throw new Error(ses.error.message)
+            if (ser.error) throw new Error(ser.error.message)
+            return { sesiones: ses.data ?? [], series: ser.data ?? [] }
+          }
+
+          server.registerTool(
+            'ver_historial',
+            {
+              title: 'Ver mi historial',
+              description: 'Entrenamientos de las últimas semanas: cada sesión con sus ejercicios y cada serie (peso, reps, RIR).',
+              inputSchema: z.object({ semanas: z.number().int().min(1).max(26).default(4).describe('Cuántas semanas hacia atrás (1 a 26)') }),
+              annotations: SOLO_LECTURA,
+            },
+            async ({ semanas }) => {
+              if (!(await esPro())) return SIN_PRO
+              const { sesiones, series } = await leerSeries(semanas)
+              if (!series.length) return texto(`No hay series registradas en las últimas ${semanas} semanas.`)
+              const porSesion = new Map<string, typeof series>()
+              for (const s of series) porSesion.set(s.sesion_id, [...(porSesion.get(s.sesion_id) || []), s])
+              const salida = sesiones.filter((x) => porSesion.has(x.id)).map((x) => {
+                const ej = new Map<string, Array<{ peso: number | null; unidad: string; reps: number | null; rir: number | null }>>()
+                for (const s of porSesion.get(x.id)!) ej.set(s.ejercicio_id, [...(ej.get(s.ejercicio_id) || []), { peso: s.peso, unidad: s.unidad, reps: s.reps, rir: s.rir }])
+                return {
+                  fecha: x.inicio, rutina: x.rutina_nombre || 'Sin rutina',
+                  ejercicios: [...ej].map(([id, ss]) => ({ id, nombre: nombreEj(id), series: ss })),
+                }
+              })
+              return json(salida)
+            },
+          )
+
+          server.registerTool(
+            'ver_progreso',
+            {
+              title: 'Ver mi progreso',
+              description: 'Resumen por semana: días entrenados, series duras por músculo contra su meta semanal, y la mejor fuerza estimada (1RM estimado, en kg) de cada ejercicio. Sirve para analizar el avance y qué músculos van atrasados.',
+              inputSchema: z.object({ semanas: z.number().int().min(1).max(26).default(8).describe('Cuántas semanas hacia atrás (1 a 26)') }),
+              annotations: SOLO_LECTURA,
+            },
+            async ({ semanas }) => {
+              if (!(await esPro())) return SIN_PRO
+              const [{ sesiones, series }, aj] = await Promise.all([
+                leerSeries(semanas),
+                supabase.from('ajustes').select('datos').eq('borrado', false).limit(1).maybeSingle(),
+              ])
+              if (!series.length) return texto(`No hay series registradas en las últimas ${semanas} semanas.`)
+              const metas = { ...META_BASE, ...((aj.data?.datos as { metas?: Record<string, [number, number]> })?.metas || {}) }
+              const dias = new Map<string, Set<string>>()
+              for (const x of sesiones) {
+                const w = lunes(x.inicio)
+                dias.set(w, (dias.get(w) || new Set()).add(x.inicio.slice(0, 10)))
+              }
+              const volumen = new Map<string, Record<string, number>>()
+              const mejor = new Map<string, Record<string, number>>()
+              for (const s of series) {
+                const w = lunes(s.hecha_en), e = EX[s.ejercicio_id]
+                // serie dura: RIR 0-3 (sin RIR anotado también cuenta)
+                if (e && (s.rir == null || s.rir <= 3)) {
+                  const v = volumen.get(w) || {}
+                  for (const m of e.p) v[m] = (v[m] || 0) + 1
+                  for (const m of e.s) v[m] = (v[m] || 0) + 0.5
+                  volumen.set(w, v)
+                }
+                const f = fuerza(kg(s.peso, s.unidad), s.reps, s.rir)
+                if (f) {
+                  const b = mejor.get(s.ejercicio_id) || {}
+                  b[w] = Math.max(b[w] || 0, f)
+                  mejor.set(s.ejercicio_id, b)
+                }
+              }
+              const semanasOrden = [...new Set([...dias.keys(), ...volumen.keys()])].sort()
+              return json({
+                nota: 'Semanas desde el lunes. Series duras ponderadas (principal 1, secundario 0,5). Meta = [mínimo, máximo] de series por semana.',
+                semanas: semanasOrden.map((w) => ({
+                  semana: w,
+                  dias_entrenados: dias.get(w)?.size || 0,
+                  series_por_musculo: Object.entries(volumen.get(w) || {}).map(([m, n]) => ({ musculo: MUS[m] || m, series: n, meta: metas[m] || null })),
+                })),
+                fuerza_estimada_kg: [...mejor].map(([id, b]) => ({ id, nombre: nombreEj(id), por_semana: b })),
+              })
+            },
+          )
+
+          server.registerTool(
+            'crear_rutina',
+            {
+              title: 'Crear una rutina',
+              description: 'Guarda una rutina nueva en Woodgym. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (mismo patrón y músculo), en orden A, B, C. Usa solo ids de ver_ejercicios. La persona la ve en la app y la puede editar. Confirma con la persona antes de crearla.',
+              inputSchema: z.object({
+                nombre: z.string().trim().min(1).max(60).describe('Nombre corto, por ejemplo "Torso" (sin "Día 1")'),
+                ejercicios: z.array(z.object({
+                  alternativas: z.array(z.string()).min(1).max(3).describe('ids del catálogo: la primera es la opción A'),
+                  series: z.number().int().min(1).max(8),
+                  reps_min: z.number().int().min(1).max(50),
+                  reps_max: z.number().int().min(1).max(50),
+                })).min(1).max(15),
+              }),
+              annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+            },
+            async ({ nombre, ejercicios }) => {
+              if (!(await esPro())) return SIN_PRO
+              const malos = ejercicios.flatMap((x) => x.alternativas).filter((id) => !EX[id])
+              if (malos.length) return texto(`Estos ids no están en el catálogo: ${[...new Set(malos)].join(', ')}. Búscalos con ver_ejercicios.`)
+              const { data: actuales, error: e1 } = await supabase.from('rutinas').select('nombre, orden').eq('borrado', false)
+              if (e1) throw new Error(e1.message)
+              // si el nombre ya existe se le suma un número, como con las rutinas base
+              const usados = new Set((actuales ?? []).map((r: { nombre: string }) => r.nombre))
+              let final = nombre, k = 2
+              while (usados.has(final)) final = `${nombre} ${k++}`
+              const orden = Math.max(-1, ...(actuales ?? []).map((r: { orden: number }) => r.orden)) + 1
+              // mismo formato de slot que nuevoSlot() en app/index.html
+              const slots = ejercicios.map((x) => {
+                const alts = [...new Set(x.alternativas)], e = EX[alts[0]]
+                return {
+                  id: crypto.randomUUID(), name: e.n, sets: x.series,
+                  reps: [Math.min(x.reps_min, x.reps_max), Math.max(x.reps_min, x.reps_max)],
+                  prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts,
+                }
+              })
+              const { error } = await supabase.from('rutinas').insert({ id: crypto.randomUUID(), nombre: final, orden, slots })
+              if (error) throw new Error(error.message)
+              return texto(`Listo: la rutina "${final}" quedó guardada con ${slots.length} ${slots.length === 1 ? "ejercicio" : "ejercicios"}. Aparece en Woodgym → Entrenamiento al abrir la app con señal.`)
+            },
+          )
+
+          return server
+        },
+        { onerror: (error: unknown) => console.error('Falló un pedido MCP', error) },
+      )
+      return handler.fetch(req)
+    },
+  ),
+)

@@ -1,0 +1,796 @@
+{
+"MUS": {
+"espalda": "Espalda",
+"pecho": "Pecho",
+"cuad": "Cuádriceps",
+"isq": "Isquios y glúteos",
+"lat": "Hombro lateral",
+"post": "Hombro posterior",
+"tri": "Tríceps",
+"bi": "Bíceps",
+"pant": "Pantorrillas",
+"front": "Hombro anterior",
+"abs": "Abdomen",
+"lumbar": "Lumbar",
+"ante": "Antebrazo",
+"adu": "Aductores",
+"trap": "Trapecio"
+},
+"EX": {
+"press_banca_barra": {
+"n": "Press de banca con barra",
+"eq": "Barra",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"tec": "Escápulas juntas y hacia abajo, pies firmes. Baja la barra controlada a la parte baja del pecho y empuja sin rebotar."
+},
+"press_banca_mancuernas": {
+"n": "Press plano con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"tec": "Codos a unos 45° del cuerpo. Baja hasta sentir estiramiento en el pecho y sube juntando un poco las mancuernas."
+},
+"press_banca_maquina": {
+"n": "Press de pecho en máquina (o Smith)",
+"eq": "Máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"tec": "Ajusta el asiento para que las manillas queden a la altura media del pecho. Espalda pegada al respaldo."
+},
+"press_inclinado_mancuernas": {
+"n": "Press inclinado con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_inclinado",
+"tec": "Banco a 30°, no más, para que trabaje pecho y no solo hombro. Baja controlado hasta la parte alta del pecho."
+},
+"press_inclinado_smith": {
+"n": "Press inclinado en Smith o máquina",
+"eq": "Smith",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_inclinado",
+"tec": "Coloca el banco para que la barra baje a la parte alta del pecho, bajo la clavícula."
+},
+"flexiones_con_peso": {
+"n": "Flexiones con peso",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"tec": "Cuerpo recto como tabla. Para que se parezcan a la inclinada, pon los pies en un banco. Suma peso con un disco en la espalda."
+},
+"cruce_polea": {
+"n": "Cruces en polea",
+"eq": "Polea",
+"p": [
+"pecho"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_horizontal",
+"tec": "Codos levemente doblados y fijos. Junta las manos frente al pecho como si abrazaras un árbol."
+},
+"pec_deck": {
+"n": "Pec deck (apertura en máquina)",
+"eq": "Máquina",
+"p": [
+"pecho"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_horizontal",
+"tec": "Asiento a la altura en que los brazos quedan paralelos al suelo. No dejes que los hombros se vayan hacia adelante."
+},
+"aperturas_mancuernas": {
+"n": "Aperturas con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"pecho"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_horizontal",
+"tec": "Baja abriendo los brazos con codos semiflexionados hasta sentir estiramiento. No bajes más de lo cómodo para el hombro."
+},
+"lateral_mancuernas": {
+"n": "Elevaciones laterales con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"lat"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"tec": "Sube hasta la altura del hombro, guiando con los codos. Sin balanceo; mejor menos peso y control."
+},
+"lateral_polea": {
+"n": "Elevaciones laterales en polea",
+"eq": "Polea",
+"p": [
+"lat"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"tec": "Polea baja, cable por delante o detrás del cuerpo. Sube el brazo hacia el lado hasta la altura del hombro."
+},
+"lateral_maquina": {
+"n": "Elevaciones laterales en máquina",
+"eq": "Máquina",
+"p": [
+"lat"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"tec": "Hombros alineados con el eje de la máquina. Empuja con los codos hacia afuera, no con las manos."
+},
+"press_hombro_mancuernas": {
+"n": "Press de hombro con mancuernas sentado",
+"eq": "Mancuernas",
+"p": [
+"front"
+],
+"s": [
+"lat",
+"tri"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical",
+"tec": "Respaldo casi vertical. Baja las mancuernas a la altura de las orejas y empuja hacia arriba sin arquear la espalda."
+},
+"press_hombro_maquina": {
+"n": "Press de hombro en máquina",
+"eq": "Máquina",
+"p": [
+"front"
+],
+"s": [
+"lat",
+"tri"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical",
+"tec": "Asiento a la altura en que las manillas quedan a la altura de los hombros al empezar."
+},
+"press_arnold": {
+"n": "Press Arnold",
+"eq": "Mancuernas",
+"p": [
+"front"
+],
+"s": [
+"lat",
+"tri"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical",
+"tec": "Empieza con palmas hacia ti y gíralas hacia adelante mientras subes. Movimiento lento y continuo."
+},
+"triceps_polea": {
+"n": "Extensión de tríceps en polea",
+"eq": "Polea",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"tec": "Codos pegados al cuerpo y quietos. Estira por completo abajo y abre la cuerda al final."
+},
+"fondos_asistidos": {
+"n": "Fondos asistidos",
+"eq": "Máquina",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical_abajo",
+"tec": "Torso lo más vertical posible para cargar tríceps. Baja hasta que el codo quede a 90°."
+},
+"press_frances": {
+"n": "Press francés con barra Z",
+"eq": "Barra",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"tec": "Acostado, baja la barra hacia la frente o detrás de la cabeza moviendo solo los codos. Codos apuntando al techo."
+},
+"dominadas": {
+"n": "Dominadas",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"tec": "Empieza colgado con brazos estirados. Tira de los codos hacia los costados hasta pasar el mentón. Si no salen, usa banda o máquina asistida."
+},
+"jalon_pecho": {
+"n": "Jalón al pecho",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"tec": "Agarre un poco más ancho que los hombros. Baja la barra a la parte alta del pecho llevando los codos hacia abajo y atrás."
+},
+"jalon_neutro": {
+"n": "Jalón con agarre neutro",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"tec": "Palmas enfrentadas. Lleva el agarre al pecho inclinando apenas el torso hacia atrás."
+},
+"remo_barra": {
+"n": "Remo con barra",
+"eq": "Barra",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post",
+"lumbar",
+"trap"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_horizontal",
+"tec": "Torso inclinado unos 45°, espalda recta. Lleva la barra al ombligo sin levantar el torso."
+},
+"remo_mancuerna": {
+"n": "Remo con mancuerna a un brazo",
+"eq": "Mancuernas",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_horizontal",
+"tec": "Mano y rodilla en el banco. Lleva la mancuerna hacia la cadera, no hacia el hombro."
+},
+"remo_t": {
+"n": "Remo en T",
+"eq": "Barra",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post",
+"lumbar",
+"trap"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_horizontal",
+"tec": "Espalda recta y rodillas algo dobladas. Tira hacia el abdomen juntando los omóplatos."
+},
+"remo_polea_baja": {
+"n": "Remo en polea baja",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"tec": "Torso quieto y erguido. Tira hacia el abdomen y deja que los omóplatos se separen al volver."
+},
+"remo_pecho_apoyado": {
+"n": "Remo con pecho apoyado",
+"eq": "Mancuernas",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post",
+"trap"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"tec": "Pecho apoyado en banco inclinado. Al no cargar la lumbar, sirve aunque ya estés cansado."
+},
+"remo_maquina": {
+"n": "Remo en máquina",
+"eq": "Máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"tec": "Ajusta el apoyo de pecho para llegar a las manillas con los brazos estirados."
+},
+"pullover_polea": {
+"n": "Pullover en polea",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_hombro",
+"tec": "Polea alta con cuerda, torso inclinado. Baja la cuerda hasta los muslos con brazos casi rectos."
+},
+"jalon_brazos_rectos": {
+"n": "Jalón con brazos rectos",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_hombro",
+"tec": "Igual que el pullover en polea pero con barra. Codos fijos, el movimiento sale del hombro."
+},
+"pullover_mancuerna": {
+"n": "Pullover con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"espalda"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_hombro",
+"tec": "Acostado en el banco, baja la mancuerna por detrás de la cabeza y vuelve hasta encima del pecho."
+},
+"face_pull": {
+"n": "Face pull",
+"eq": "Polea",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"tec": "Polea a la altura de la cara con cuerda. Tira hacia la frente separando las manos y abriendo los codos."
+},
+"pec_deck_inverso": {
+"n": "Pec deck inverso",
+"eq": "Máquina",
+"p": [
+"post"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"tec": "Mirando a la máquina, abre los brazos hacia atrás con codos levemente doblados. Sin juntar fuerte los omóplatos."
+},
+"vuelos_posteriores": {
+"n": "Vuelos posteriores con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"post"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"tec": "Sentado e inclinado hacia adelante, abre los brazos hacia los lados. Peso liviano."
+},
+"curl_barra_z": {
+"n": "Curl con barra Z",
+"eq": "Barra",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"tec": "Codos quietos al costado. Sube sin balancear el cuerpo y baja lento."
+},
+"curl_polea": {
+"n": "Curl en polea",
+"eq": "Polea",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"tec": "Polea baja con barra. Codos fijos, tensión constante en todo el recorrido."
+},
+"curl_martillo": {
+"n": "Curl martillo",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"tec": "Palmas enfrentadas todo el recorrido. Trabaja bíceps y más antebrazo."
+},
+"sentadilla": {
+"n": "Sentadilla con barra",
+"eq": "Barra",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"lumbar",
+"adu"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"tec": "Barra sobre los trapecios, pies al ancho de hombros. Baja con el pecho arriba hasta que la cadera pase la rodilla si tu movilidad lo permite."
+},
+"prensa": {
+"n": "Prensa de piernas",
+"eq": "Máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"tec": "Pies al ancho de cadera en el centro de la plataforma. Baja hasta donde la zona lumbar no se despegue del respaldo."
+},
+"hack_smith": {
+"n": "Sentadilla hack (o en Smith)",
+"eq": "Máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"tec": "Espalda pegada al respaldo, pies a media plataforma. Baja profundo y controlado."
+},
+"peso_muerto_rumano": {
+"n": "Peso muerto rumano",
+"eq": "Barra",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "alta",
+"pat": "bisagra_cadera",
+"tec": "Rodillas casi rectas. Lleva la cadera hacia atrás bajando la barra pegada a las piernas hasta sentir estiramiento en los isquios."
+},
+"hip_thrust": {
+"n": "Hip thrust",
+"eq": "Barra",
+"p": [
+"isq"
+],
+"s": [],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"tec": "Espalda alta apoyada en el banco, barra sobre la cadera. Sube hasta alinear torso y muslos y aprieta glúteos arriba."
+},
+"extension_espalda": {
+"n": "Extensión de espalda (hiperextensión)",
+"eq": "Máquina",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"tec": "Apoyo bajo la cadera para que el movimiento salga de la cadera y no de la columna. Sube hasta quedar en línea recta."
+},
+"bulgara": {
+"n": "Sentadilla búlgara",
+"eq": "Mancuernas",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"tec": "Pie trasero sobre un banco. Baja recto hasta que la rodilla trasera casi toque el suelo. La imagen de referencia es sin banco."
+},
+"zancadas": {
+"n": "Zancadas con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"tec": "Paso largo hacia adelante, baja hasta que ambas rodillas queden a 90° y vuelve empujando con el pie de adelante."
+},
+"step_ups": {
+"n": "Step-ups con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"tec": "Sube al cajón empujando solo con la pierna de arriba, sin impulsarte con la de abajo."
+},
+"extension_cuadriceps": {
+"n": "Extensión de cuádriceps",
+"eq": "Máquina",
+"p": [
+"cuad"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_rodilla",
+"tec": "Rodilla alineada con el eje de la máquina. Estira completo arriba y baja lento."
+},
+"sissy": {
+"n": "Sentadilla sissy",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_rodilla",
+"tec": "Sujétate de algo. Lleva las rodillas hacia adelante inclinando el cuerpo hacia atrás en línea recta desde la rodilla a la cabeza."
+},
+"prensa_pies_bajos": {
+"n": "Prensa con pies bajos",
+"eq": "Máquina",
+"p": [
+"cuad"
+],
+"s": [],
+"comp": true,
+"fat": "media",
+"pat": "extension_rodilla",
+"tec": "Pies en la parte baja de la plataforma y juntos para cargar el cuádriceps. Peso moderado y recorrido completo."
+},
+"curl_femoral_sentado": {
+"n": "Curl femoral sentado",
+"eq": "Máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_rodilla",
+"tec": "Rodilla alineada con el eje. Inclina el torso un poco hacia adelante para estirar más los isquios."
+},
+"curl_femoral_tumbado": {
+"n": "Curl femoral tumbado",
+"eq": "Máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_rodilla",
+"tec": "Cadera pegada al banco todo el recorrido. Sube el rodillo hacia los glúteos y baja lento."
+},
+"rumano_mancuernas": {
+"n": "Peso muerto rumano con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"tec": "Igual que el rumano con barra: cadera atrás, mancuernas pegadas a las piernas, rodillas apenas dobladas."
+},
+"gemelos_de_pie": {
+"n": "Gemelos de pie",
+"eq": "Máquina",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"tec": "Baja el talón hasta el máximo estiramiento, pausa un segundo y sube a puntillas."
+},
+"gemelos_sentado": {
+"n": "Gemelos sentado",
+"eq": "Máquina",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"tec": "Recorrido completo con pausa abajo. Trabaja más el sóleo."
+},
+"gemelos_prensa": {
+"n": "Gemelos en prensa",
+"eq": "Máquina",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"tec": "Solo la punta de los pies en el borde bajo de la plataforma, rodillas casi rectas."
+},
+"crunch_polea": {
+"n": "Crunch en polea",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"tec": "De rodillas, cuerda junto a la cabeza. Enrolla la columna llevando los codos a los muslos."
+},
+"elevacion_piernas": {
+"n": "Elevación de piernas colgado",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"tec": "Colgado de la barra, sube las rodillas o piernas sin balancearte, enrollando la pelvis."
+},
+"rueda_abdominal": {
+"n": "Rueda abdominal",
+"eq": "Otro",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "anti_extension",
+"tec": "De rodillas, rueda hacia adelante sin que la zona lumbar se hunda. Recorrido corto al principio."
+}
+}
+}
