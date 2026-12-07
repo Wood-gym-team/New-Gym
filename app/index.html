@@ -1534,6 +1534,15 @@ function restaurarVista(conSesion) {
 }
 
 async function entrarApp() {
+  // venía de app/autorizar.html (conectar su IA) sin sesión: ya entró, vuelve a dar el permiso
+  try {
+    const a = JSON.parse(localStorage.getItem('gym-autorizar'));
+    if (a && DB.cuenta.usuario()) {
+      localStorage.removeItem('gym-autorizar');
+      // la solicitud de la IA dura poco: pasados 15 minutos se ignora
+      if (Date.now() - a.t < 15 * 60 * 1000) { location.replace('autorizar.html?authorization_id=' + encodeURIComponent(a.id)); return; }
+    }
+  } catch { /* sin localStorage: sigue normal */ }
   S.pantalla = 'cargando'; render();
   await cargarRutinas();
   restaurarVista(!!restaurarSesion());

@@ -31,6 +31,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
   fuentes/             Open Sans para el nombre gráfico de Woodgym y su licencia
+  autorizar.html       pantalla donde la persona da permiso a su Claude o ChatGPT (conector de IA)
   sw.js                service worker (sin señal; deja pasar pr/); manifest.webmanifest e iconos/ para instalar
   config.ejemplo.js    molde de config.js (URL + clave pública de Supabase); config.js no va al repo
   datos/               capa de datos: lo único que lee y guarda (ver datos/LEEME.md)
@@ -43,6 +44,7 @@ supabase/
   esquema.sql          tablas rutinas/sesiones/series/ajustes, admins/config_app y comentarios; triggers y permisos (RLS)
   LEEME.md             cómo crear el proyecto Supabase, activar Google y publicar
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
+  functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
   ejercicios.json      catálogo curado: 57 ejercicios, músculos, fedb_id, og_id, equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
@@ -55,6 +57,7 @@ data/
     lista-150-ejercicios.csv     150 ejercicios para dibujar íconos (UTF-8 con BOM)
 docs/
   contexto-app-entrenamiento.md  requisitos originales (2026-11-23)
+  conector-ia.md                 conector para usar Woodgym desde Claude o ChatGPT: cómo funciona y pasos para activarlo
   publicar-play-store.md         cómo llevar la PWA a Google Play (TWA) y qué falta
   fuentes-de-datos.md            evaluación de bases de ejercicios y respaldo científico
   img/                           capturas: mapa de calor, encabezado, muestra de íconos
@@ -62,13 +65,13 @@ scripts/
   sincronizar.sh       trae main al día y muestra qué llegó
   verificar.sh         datos + sintaxis del prototipo y de app/ + secretos → "TODO OK"
   validar_datos.py     coherencia de data/
-  armar_catalogo.py    data/ → app/catalogo.js (verificar.sh avisa si quedó viejo)
+  armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
   importar_opengym.py  regenera data/fuentes/opengym/biblioteca.json
   publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html
   artefacto/           armar.py + datos-demo.js: app/ → un HTML con datos de ejemplo para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
-.github/workflows/      publicar.yml (GitHub Pages) y despertar-supabase.yml (lectura cada 3 días para que Supabase gratis no se pause)
+.github/workflows/      publicar.yml (GitHub Pages) y despertar-supabase.yml (lectura cada 3 días para que Supabase gratis no se pause) y desplegar-conector.yml (sube el conector de IA a Supabase)
 ```
 
 ## `prototipo/index.html` por dentro

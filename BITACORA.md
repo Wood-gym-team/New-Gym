@@ -35,9 +35,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
 - [ ] **Fase 0 del lanzamiento** (2026-12-05): Italo tiene que volver a correr `supabase/esquema.sql` (crea `borrar_mi_cuenta`, `metricas_uso` y `suscripciones`), comprar el dominio y seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google. Falta poner en `app/privacidad.html` un correo de contacto y el nombre del responsable cuando haya dominio (el repo es público: Italo decide qué nombre va). Revisar el Security Advisor de Supabase (Advisors → Security) y pasar lo que diga.
+- [ ] **Activar el conector de IA** (2026-12-07): Italo hace los pasos de `docs/conector-ia.md` (claves de firma nuevas, prender OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, darse Pro y conectarlo en Claude).
 - [ ] **Lanzamiento** (2026-12-05): Italo tiene que decidir precio y qué va gratis o pagado, persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · conector de IA (MCP)
+
+- Italo eligió partir por el conector. **Servidor MCP** en `supabase/functions/mcp/index.ts` (Edge Function, `@supabase/server` + `@modelcontextprotocol/server`): `ver_ejercicios`, `ver_rutinas`, `ver_historial`, `ver_progreso` (series duras por músculo contra la meta y fuerza estimada por semana) y `crear_rutina` (mismo formato de slot que `nuevoSlot`). Todo con el pase de la persona (RLS) y solo con Pro (`es_pro()`).
+- **`app/autorizar.html`**: pantalla de permiso del OAuth 2.1 de Supabase ("Claude quiere conectarse a tu Woodgym"). Sin sesión, guarda la solicitud 15 min y `entrarApp` vuelve ahí después de entrar. `remoto.js` suma `autorizacion` y `decidirAutorizacion`.
+- `armar_catalogo.py` también genera `supabase/functions/mcp/catalogo.json`. `.github/workflows/desplegar-conector.yml` publica la función cuando cambia en `main` (necesita el secreto `SUPABASE_ACCESS_TOKEN`; sin él avisa y no falla). La política de privacidad explica qué pasa si conectas tu IA.
+- Probado: `deno check` sin errores; las 5 herramientas contra un Supabase falso (JWKS ES256, cuenta Pro y no Pro, pase falso → 401 con `WWW-Authenticate`); la pantalla de permiso y la vuelta después de entrar en Chromium con Supabase simulado; `supabase functions deploy --use-api` sube los dos archivos. Falta probarlo contra el Supabase real.
+- Pendiente: los pasos de Italo (ver Pendientes abiertos). Commit: el de este PR.
 
 ## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · Supabase despierto, Lighthouse y ficha de datos
 

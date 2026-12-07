@@ -261,6 +261,24 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     await guardarPase(null);
   }
 
+  // ---- Permiso a una IA (conector de Woodgym, OAuth 2.1 de Supabase) ------
+  // La página app/autorizar.html las usa para que la persona acepte o rechace que su
+  // Claude o ChatGPT lea sus datos. Ver docs/conector-ia.md.
+
+  // Qué IA pide permiso. Si ya lo había dado, Supabase devuelve solo { redirect_url }.
+  async function autorizacion(id) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    return pedir(`/auth/v1/oauth/authorizations/${encodeURIComponent(id)}`, { pase });
+  }
+
+  // accion: 'approve' o 'deny'. Devuelve { redirect_url } para volver a la IA.
+  async function decidirAutorizacion(id, accion) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    return pedir(`/auth/v1/oauth/authorizations/${encodeURIComponent(id)}/consent`, { metodo: 'POST', cuerpo: { action: accion }, pase });
+  }
+
   return { crearCuenta, reenviarConfirmacion, paseDeEnlace, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp,
-    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso, suscripcion };
+    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso, suscripcion, autorizacion, decidirAutorizacion };
 }

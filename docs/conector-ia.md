@@ -1,0 +1,44 @@
+# Conector de IA · usar Woodgym desde Claude o ChatGPT
+
+> Estado (2026-12-07): código listo (PR del hilo "Evaluar IA para rutinas y progreso"). Falta que Italo haga los pasos de abajo en Supabase, GitHub y Claude. Todo es gratis: no hay que pagar nada.
+
+## Qué es
+
+Cada persona conecta **su propio** Claude o ChatGPT a su cuenta de Woodgym. Después le puede pedir cosas como "revisa cómo me fue esta semana", "¿qué músculo voy dejando atrás?" o "arma una rutina de torso con lo que tengo". La IA la paga esa persona con su suscripción; a Woodgym no le cuesta nada en IA.
+
+Es una función **Pro**: sin Woodgym Pro (tabla `suscripciones`, función `es_pro()`), la IA responde que hace falta el plan.
+
+## Cómo funciona
+
+1. La persona agrega el conector en su IA con la dirección `https://<proyecto>.supabase.co/functions/v1/mcp`.
+2. La IA la manda a entrar con su cuenta de Woodgym (OAuth 2.1 de Supabase Auth) y le muestra **`app/autorizar.html`**: "Claude quiere conectarse a tu Woodgym · Aceptar / No, gracias". Si no había entrado a la app, entra y vuelve sola a esa pantalla.
+3. Con el permiso, la IA usa estas herramientas (todas leen con el pase de la persona, así que las reglas RLS dejan ver solo lo suyo):
+
+| Herramienta | Qué hace |
+|---|---|
+| `ver_ejercicios` | catálogo (ids, músculos, equipo), filtrado por músculo o texto |
+| `ver_rutinas` | sus rutinas, con alternativas A/B/C, series y reps |
+| `ver_historial` | sesiones y series de las últimas semanas (peso, reps, RIR) |
+| `ver_progreso` | por semana: días, series duras por músculo contra su meta y fuerza estimada por ejercicio |
+| `crear_rutina` | guarda una rutina nueva (solo ids del catálogo; si el nombre existe le suma un número) |
+
+No hay herramientas para borrar ni para cambiar lo ya anotado, ni para inventar series.
+
+Código: `supabase/functions/mcp/index.ts` (Edge Function). `catalogo.json` lo genera `scripts/armar_catalogo.py`. Se publica solo con `.github/workflows/desplegar-conector.yml` cuando cambia en `main`.
+
+## Pasos para activarlo (una sola vez)
+
+De a uno. Ninguno cuesta plata.
+
+1. **Claves de firma nuevas en Supabase.** Dashboard → Project Settings → JWT Keys → pasar a las claves nuevas (asimétricas, ES256 o RS256). Sirve para que el conector pueda comprobar que el pase es verdadero sin conocer ningún secreto. Las sesiones abiertas siguen funcionando.
+2. **Prender el servidor OAuth.** Authentication → OAuth Server: activarlo, **Authorization Path** = `/autorizar.html` y activar **Allow dynamic client registration** (Claude y ChatGPT se registran solos). Revisar en Authentication → URL Configuration que la **Site URL** sea la dirección donde está la app (hoy `https://woodgym.fit`), porque la pantalla de permiso queda en Site URL + Authorization Path.
+3. **Token para publicar.** En supabase.com/dashboard/account/tokens crear un access token (si deja elegir permisos: `edge_functions_write` y `edge_functions_read`). Guardarlo en GitHub → Settings → Secrets and variables → Actions → **Secrets** → `SUPABASE_ACCESS_TOKEN`. Luego Actions → "Publicar conector de IA" → Run workflow.
+4. **Darse Pro** (si todavía no): el `insert` comentado arriba de `suscripciones` en `supabase/esquema.sql`, en el SQL Editor.
+5. **Conectarlo en Claude.** Claude → Configuración → Conectores → Agregar conector personalizado → nombre "Woodgym" y la dirección `https://<proyecto>.supabase.co/functions/v1/mcp`. Conectar, entrar y aceptar. El plan gratis de Claude permite un conector personalizado.
+6. **ChatGPT** (después): para uso propio, con el modo desarrollador. Para que cualquiera lo encuentre, hay que enviarlo al directorio de apps de OpenAI (revisión, política de privacidad, apto para todo público).
+
+## Si algo falla
+
+- La IA dice "no autorizado" o pide entrar de nuevo: revisar el paso 1 (con claves antiguas HS256 el conector rechaza todos los pases).
+- La pantalla de permiso da 404: revisar Site URL y Authorization Path (paso 2).
+- Errores del conector: Supabase → Edge Functions → mcp → Logs.

@@ -1,0 +1,52 @@
+# Publica el conector de IA (supabase/functions/mcp) en Supabase cuando cambia en main.
+# Ver docs/conector-ia.md.
+# Una sola vez en GitHub:
+#   Settings → Secrets and variables → Actions → Secrets: SUPABASE_ACCESS_TOKEN
+#   (un "access token" personal de Supabase: supabase.com/dashboard/account/tokens).
+# El proyecto se saca de la variable SUPABASE_URL que ya usa la publicación de la app
+# (https://<proyecto>.supabase.co); si algún día cambia, se puede fijar con la variable SUPABASE_PROYECTO.
+# Solo sube el código de la función: no toca la base de datos ni los ajustes de Auth.
+name: Publicar conector de IA
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/functions/**', '.github/workflows/desplegar-conector.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: conector-ia
+  cancel-in-progress: false
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Revisar que esté todo
+        id: datos
+        env:
+          TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          URL: ${{ vars.SUPABASE_URL }}
+          PROYECTO: ${{ vars.SUPABASE_PROYECTO }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::Falta el secreto SUPABASE_ACCESS_TOKEN: el conector no se publicó (ver docs/conector-ia.md)."
+            echo "listo=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ -z "$PROYECTO" ]; then PROYECTO=$(echo "$URL" | sed -nE 's#^https://([a-z0-9]+)\.supabase\.co/?$#\1#p'); fi
+          if [ -z "$PROYECTO" ]; then echo "::error::No se pudo sacar el proyecto de SUPABASE_URL. Agrega la variable SUPABASE_PROYECTO."; exit 1; fi
+          echo "proyecto=$PROYECTO" >> "$GITHUB_OUTPUT"
+          echo "listo=si" >> "$GITHUB_OUTPUT"
+      - uses: supabase/setup-cli@v1
+        if: steps.datos.outputs.listo == 'si'
+        with:
+          version: 3.5.0
+      - name: Publicar la función mcp
+        if: steps.datos.outputs.listo == 'si'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        # --no-verify-jwt: la función revisa el pase ella misma (withSupabase) y la IA tiene que
+        # poder pedir los datos de OAuth sin pase. --use-api: arma la función sin Docker.
+        run: supabase functions deploy mcp --remote="${{ steps.datos.outputs.proyecto }}" --no-verify-jwt --use-api --yes
