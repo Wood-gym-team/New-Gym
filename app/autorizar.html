@@ -77,8 +77,9 @@ async function empezar() {
     <ul>
       <li>Ver tus rutinas, tus entrenamientos (peso, repeticiones y RIR) y tu progreso.</li>
       <li>Crear rutinas nuevas en tu cuenta, cuando tú se lo pidas.</li>
+      <li>Cambiar el color del fondo y del muñeco, cuando tú se lo pidas.</li>
     </ul>
-    <div class="caja"><p class="muted" style="margin:0">No puede borrar ni cambiar lo que ya anotaste. Entras como <b>${esc(d.user && d.user.email)}</b>${sitio ? ` y vuelves a <b>${esc(sitio)}</b>` : ''}. Lo que tu IA lea queda en esa conversación, bajo las reglas de esa empresa. Puedes quitar el permiso cuando quieras desde tu IA.</p></div>
+    <div class="caja"><p class="muted" style="margin:0">No puede borrar ni cambiar tus entrenamientos ni tus rutinas. Entras como <b>${esc(d.user && d.user.email)}</b>${sitio ? ` y vuelves a <b>${esc(sitio)}</b>` : ''}. Lo que tu IA lea queda en esa conversación, bajo las reglas de esa empresa. Puedes quitar el permiso cuando quieras desde tu IA.</p></div>
     <button class="btn primary" id="si">Aceptar</button>
     <button class="btn" id="no">No, gracias</button>`);
   const decidir = async (accion) => {

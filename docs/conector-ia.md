@@ -21,6 +21,8 @@ Es una función **Pro**: sin Woodgym Pro (tabla `suscripciones`, función `es_pr
 | `ver_historial` | sesiones y series de las últimas semanas (peso, reps, RIR) |
 | `ver_progreso` | por semana: días, series duras por músculo contra su meta y fuerza estimada por ejercicio |
 | `crear_rutina` | guarda una rutina nueva (solo ids del catálogo; si el nombre existe le suma un número) |
+| `ver_diseno` | el tema (color del fondo) y los colores del muñeco a 0% y 100% |
+| `cambiar_diseno` | cambia el tema y/o los colores del muñeco (#RRGGBB u "original"); queda en `ajustes.datos.diseno` y la app lo aplica al sincronizar |
 
 No hay herramientas para borrar ni para cambiar lo ya anotado, ni para inventar series.
 

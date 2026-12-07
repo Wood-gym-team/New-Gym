@@ -70,12 +70,23 @@ type Serie = {
   reps: number | null; rir: number | null; drop_de: string | null; hecha_en: string
 }
 
+// Opciones de diseño, iguales a TEMAS y a los colores originales de app/index.html.
+const TEMAS: Record<string, string> = { dark: 'Roble oscuro', light: 'Roble claro', ash: 'Fresno claro', forest: 'Verde bosque', charcoal: 'Carbón' }
+const COLOR_CIEN_ORIGINAL = '#de2b2b'
+const color = z.string().trim().regex(/^(#[0-9a-fA-F]{6}|original)$/, 'Usa un color #RRGGBB (por ejemplo #2b6cde) o "original"')
+type Diseno = { tema?: string; coral?: string; cero?: string }
+const describirDiseno = (d: Diseno) => ({
+  tema: d.tema && TEMAS[d.tema] ? { id: d.tema, nombre: TEMAS[d.tema] } : { id: null, nombre: 'el de cada dispositivo (Roble oscuro si nunca se eligió)' },
+  color_cien: d.coral || `${COLOR_CIEN_ORIGINAL} (original)`,
+  color_cero: d.cero || 'original (la madera natural)',
+})
+
 const SOLO_LECTURA = { readOnlyHint: true, destructiveHint: false, openWorldHint: false }
 
 Deno.serve(
   pipeline(
     [withOAuthProtectedResource(), withSupabase({ auth: 'user' })],
-    async (req, { supabase }) => {
+    async (req, { supabase, userClaims }) => {
       // es_pro() se pregunta una sola vez por pedido
       let pro: boolean | null = null
       async function esPro() {
@@ -246,6 +257,67 @@ Deno.serve(
                 })),
                 fuerza_estimada_kg: [...mejor].map(([id, b]) => ({ id, nombre: nombreEj(id), por_semana: b })),
               })
+            },
+          )
+
+          // Diseño: la fila de ajustes de la cuenta (su id es el de la cuenta, como en la app).
+          async function leerAjustes() {
+            const { data, error } = await supabase.from('ajustes').select('id, datos').eq('borrado', false).limit(1).maybeSingle()
+            if (error) throw new Error(error.message)
+            return data as { id: string; datos: Record<string, unknown> } | null
+          }
+
+          server.registerTool(
+            'ver_diseno',
+            {
+              title: 'Ver el diseño de la app',
+              description: `Muestra el tema (color del fondo) y los colores del muñeco muscular de esta cuenta. Temas posibles: ${Object.entries(TEMAS).map(([k, v]) => `${k} = ${v}`).join(', ')}.`,
+              inputSchema: z.object({}),
+              annotations: SOLO_LECTURA,
+            },
+            async () => {
+              if (!(await esPro())) return SIN_PRO
+              const a = await leerAjustes()
+              return json({ ...describirDiseno(((a?.datos ?? {}) as { diseno?: Diseno }).diseno ?? {}), temas_posibles: TEMAS })
+            },
+          )
+
+          server.registerTool(
+            'cambiar_diseno',
+            {
+              title: 'Cambiar el diseño de la app',
+              description: 'Cambia el tema de la app (color del fondo) y/o los colores del muñeco muscular: color_cien es el de un músculo con la carga de la semana completa (100%) y color_cero el de un músculo sin carga (0%); la media carga queda entre los dos. Colores en #RRGGBB, o "original" para volver al de fábrica. Elige colores que se distingan bien entre sí y sobre el fondo del tema. Solo cambia cómo ve la app esta persona. Se ve en Woodgym al abrir la app con señal.',
+              inputSchema: z.object({
+                tema: z.enum(Object.keys(TEMAS) as [string, ...string[]]).optional()
+                  .describe(Object.entries(TEMAS).map(([k, v]) => `${k} = ${v}`).join(', ')),
+                color_cien: color.optional().describe('Color a carga completa (100%), por ejemplo #de2b2b, o "original"'),
+                color_cero: color.optional().describe('Color sin carga (0%), o "original" para la madera natural'),
+              }),
+              annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+            },
+            async ({ tema, color_cien, color_cero }) => {
+              if (!(await esPro())) return SIN_PRO
+              if (!tema && !color_cien && !color_cero) return texto('No pediste ningún cambio: indica tema, color_cien o color_cero.')
+              const a = await leerAjustes()
+              const datos = { ...(a?.datos ?? {}) }
+              const d: Diseno = { ...((datos.diseno ?? {}) as Diseno) }
+              if (tema) d.tema = tema
+              // "original" borra el color guardado, igual que "Volver al original" en la app
+              const poner = (k: 'coral' | 'cero', v?: string) => {
+                if (!v) return
+                if (v === 'original') delete d[k]
+                else d[k] = v.toLowerCase()
+              }
+              poner('coral', color_cien)
+              poner('cero', color_cero)
+              datos.diseno = d
+              // actualizado_en = ahora: así gana sobre la copia del celular al sincronizar
+              const ahora = new Date().toISOString()
+              const { error } = a
+                ? await supabase.from('ajustes').update({ datos, actualizado_en: ahora }).eq('id', a.id)
+                : await supabase.from('ajustes').insert({ id: userClaims!.id, datos, actualizado_en: ahora })
+              if (error) throw new Error(error.message)
+              return json({ listo: true, aviso: 'Se ve en Woodgym al abrir la app (o al sincronizar) con señal.', diseno: describirDiseno(d) })
             },
           )
 
