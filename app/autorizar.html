@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Woodgym · Conectar tu IA</title>
+<link rel="icon" href="iconos/favicon.ico">
+<!-- Pantalla de permiso del conector de IA (docs/conector-ia.md). Supabase Auth trae aquí a la
+     persona con ?authorization_id=… cuando su Claude o ChatGPT pide conectarse a Woodgym. -->
+<style>
+  :root { color-scheme: dark; --bg: #211711; --surface: #2D2119; --ink: #F4E8D6; --muted: #CBB7A0; --line: #735641; --accent: #E5A94B; --bad: #E07A5F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 32px 18px 48px; }
+  .eyebrow { color: var(--accent); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { font-size: 24px; margin: 6px 0 14px; line-height: 1.25; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  ul { padding-left: 20px; margin: 6px 0 16px; }
+  li { margin: 4px 0; }
+  .caja { background: var(--surface); border-left: 2px solid var(--accent); padding: 12px 14px; margin: 14px 0 18px; }
+  .btn { display: block; width: 100%; padding: 14px; margin: 10px 0 0; border-radius: 0; font: 600 16px system-ui, sans-serif; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink); text-align: center; text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #211711; }
+  .btn:disabled { opacity: .5; }
+  .error { color: var(--bad); }
+  a { color: var(--accent); }
+  .carga { display: flex; justify-content: center; align-items: center; min-height: 60vh; }
+  .ruedita { width: 44px; height: 44px; border-radius: 50%; border: 4px solid #4C3520; border-top-color: var(--accent); animation: girar .8s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .ruedita { animation-duration: 2.4s; } }
+  .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main id="root"><div class="carga" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">Cargando…</span></div></main>
+<script src="config.js" onerror="window.GYM_CONFIG = null"></script>
+<script type="module">
+import { crearRemoto } from './datos/remoto.js';
+
+const root = document.getElementById('root');
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const pintar = (html) => { root.innerHTML = `<span class="eyebrow">Woodgym</span>${html}`; };
+const fallo = (m) => pintar(`<h1>No se pudo conectar</h1><p class="error">${esc(m)}</p><a class="btn" href="./">Ir a Woodgym</a>`);
+
+let config = window.GYM_CONFIG;
+if (!config) { try { config = JSON.parse(localStorage.getItem('gym-config')); } catch { config = null; } }
+const id = new URLSearchParams(location.search).get('authorization_id');
+
+// Las mismas claves que usa app/datos/index.js para guardar la sesión.
+const remoto = config && crearRemoto({
+  url: config.url, clave: config.clave,
+  leerPase: async () => { try { return JSON.parse(localStorage.getItem('gym-pase')); } catch { return null; } },
+  guardarPase: async (p) => { if (p) localStorage.setItem('gym-pase', JSON.stringify(p)); else localStorage.removeItem('gym-pase'); },
+});
+
+async function empezar() {
+  if (!id) return fallo('Falta el código de la solicitud. Vuelve a conectar Woodgym desde tu IA.');
+  if (!remoto) return fallo('Esta copia de Woodgym no está conectada a la nube.');
+  let pase = null;
+  try { pase = await remoto.paseVigente(); } catch { pase = null; }
+  if (!pase) {
+    // Sin sesión: se entra en la app y ella devuelve a esta página (entrarApp en app/index.html).
+    localStorage.setItem('gym-autorizar', JSON.stringify({ id, t: Date.now() }));
+    pintar(`<h1>Entra a tu cuenta</h1><p>Para conectar tu IA primero tienes que entrar a Woodgym. Después vuelves aquí solo.</p><a class="btn primary" href="./">Entrar a Woodgym</a>`);
+    return;
+  }
+  let d;
+  try { d = await remoto.autorizacion(id); }
+  catch (e) { return fallo(e.estado === 0 ? 'Sin conexión. Prueba de nuevo con señal.' : 'La solicitud venció o ya se usó. Vuelve a conectar Woodgym desde tu IA.'); }
+  // ya había dado el permiso antes: se vuelve directo a la IA
+  if (d && d.redirect_url && !d.authorization_id) { location.replace(d.redirect_url); return; }
+  const ia = (d.client && d.client.name) || 'Una aplicación';
+  const sitio = (() => { try { return new URL(d.redirect_uri).hostname; } catch { return ''; } })();
+  pintar(`<h1>${esc(ia)} quiere conectarse a tu Woodgym</h1>
+    <p>Si aceptas, podrá:</p>
+    <ul>
+      <li>Ver tus rutinas, tus entrenamientos (peso, repeticiones y RIR) y tu progreso.</li>
+      <li>Crear rutinas nuevas en tu cuenta, cuando tú se lo pidas.</li>
+      <li>Cambiar el color del fondo y del muñeco, cuando tú se lo pidas.</li>
+    </ul>
+    <div class="caja"><p class="muted" style="margin:0">No puede borrar ni cambiar tus entrenamientos ni tus rutinas. Entras como <b>${esc(d.user && d.user.email)}</b>${sitio ? ` y vuelves a <b>${esc(sitio)}</b>` : ''}. Lo que tu IA lea queda en esa conversación, bajo las reglas de esa empresa. Puedes quitar el permiso cuando quieras desde tu IA.</p></div>
+    <button class="btn primary" id="si">Aceptar</button>
+    <button class="btn" id="no">No, gracias</button>`);
+  const decidir = async (accion) => {
+    document.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    try {
+      const r = await remoto.decidirAutorizacion(id, accion);
+      if (r && r.redirect_url) location.replace(r.redirect_url);
+      else fallo('Supabase no devolvió a dónde volver.');
+    } catch (e) { fallo(e.estado === 0 ? 'Sin conexión. Prueba de nuevo con señal.' : `No se pudo guardar tu respuesta: ${e.message}`); }
+  };
+  document.getElementById('si').onclick = () => decidir('approve');
+  document.getElementById('no').onclick = () => decidir('deny');
+}
+empezar();
+</script>
+</body>
+</html>

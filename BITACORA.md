@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
-- [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada; arreglado en `app/sw.js` el 2026-11-29, pero la instalación vieja no recibe el arreglo porque su `sw.js` ya no existe). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
+- [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
@@ -34,8 +34,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Evitar la pausa de Supabase gratis** (2026-11-26): `.github/workflows/despertar-supabase.yml` consulta la base cada 3 días (2026-12-05, PR 77). Funciona solo cuando el PR esté en `main` y usa las variables `SUPABASE_URL`/`SUPABASE_CLAVE` que ya existen.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
-- [ ] **Fase 0 del lanzamiento** (2026-12-05): Italo tiene que volver a correr `supabase/esquema.sql` (crea `borrar_mi_cuenta`, `metricas_uso` y `suscripciones`), comprar el dominio y seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google. Responsable y correo de contacto ya están en `app/privacidad.html` (2026-12-07) (el repo es público: Italo decide qué nombre va). Revisar el Security Advisor de Supabase (Advisors → Security) y pasar lo que diga.
-- [ ] **Conectar `woodgym.fit`** (2026-12-06): un Owner verifica el dominio en la organización (TXT), Italo hace el DNS en Namecheap y después pone el dominio en GitHub Pages, Supabase y Google Cloud. Pasos en `docs/dominio.md`. Al cambiar hay que entrar de nuevo e instalar otra vez desde el dominio.
+- [ ] **Fase 0 del lanzamiento** (2026-12-05): `esquema.sql` corrido y dominio conectado (2026-12-07). Falta seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google, y revisar el Security Advisor de Supabase (Advisors → Security). Responsable y correo de contacto ya están en `app/privacidad.html`.
+- [x] **Conectar `woodgym.fit`** (2026-12-06): conectado con HTTPS, Supabase al día (2026-12-07). Pasos en `docs/dominio.md`.
+- [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
+- [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
@@ -46,7 +48,42 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `supabase/LEEME.md` y `docs/publicar-play-store.md` pasan a `woodgym.fit`; paquete Android `fit.woodgym.app` (Italo lo aprobó el 2026-12-07). La app usa rutas relativas: no hubo que tocar código.
 - `contacto@woodgym.fit` (reenvío de Namecheap a Italo, ya funciona) queda como correo de contacto en `app/privacidad.html`. Responsable: "Italo Carrera", solo nombre y apellido (Italo, 2026-12-07).
 - Italo fijó precio y plan Pro como punto de partida (DECISIONES › Precio y plan Pro). Flow queda para cuando haya usuarios.
-- Pendiente: hacer los pasos de `docs/dominio.md`. Commit: el de este PR.
+- 2026-12-07: Italo conectó el dominio (HTTPS), actualizó Supabase y corrió `esquema.sql`. Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · la IA cambia el diseño
+
+- Italo pidió que su IA pueda cambiar los colores del muñeco y el tema. Conector: `ver_diseno` y `cambiar_diseno` (tema dark/light/ash/forest/charcoal; color a 0% y 100% en #RRGGBB u "original"). Escribe en `ajustes.datos.diseno` con `actualizado_en` = ahora para ganarle a la copia del celular; si la cuenta no tiene fila de ajustes la crea con el id de la cuenta.
+- El tema antes vivía solo en el dispositivo (`gym-tema`). Ahora también se guarda en `ajustes.datos.diseno.tema` y `cargarAjustes()` lo aplica al abrir y al sincronizar (también con una sesión en curso, salvo con Opciones de diseño abierta).
+- `autorizar.html` y `privacidad.html` nombran el nuevo permiso. Probado: `deno check` y las 2 herramientas contra el Supabase falso (con y sin fila de ajustes, colores y temas inválidos rechazados).
+- Pendiente: nada. Se publica solo al fusionar (workflow del conector). Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Mejorar indicador de carga") · ruedita en vez de "Cargando…"
+
+- Italo encontró pobre el texto "Cargando…". Ahora es una **ruedita** que gira en el color de acento del tema (ámbar en roble oscuro), sobre un aro del tono suave. Función `ruedita(texto, grande)` en `app/index.html`: grande y centrada al abrir la app; chica dentro de las tarjetas (Uso de la app, Versiones de prueba, Comentarios). También en `app/autorizar.html`. El texto queda oculto solo para lectores de pantalla (`role="status"`). Con "reducir movimiento" gira más lento.
+- No se tocó `app/datos/prueba.html` (página de prueba interna).
+- Pendiente: nada. Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · botón Conectar con tu IA
+
+- Conector activado con Italo paso a paso: claves de firma ECC, OAuth Server (`/autorizar.html`, registro automático), token de Supabase solo con Edge Functions en el proyecto (secreto `SUPABASE_ACCESS_TOKEN`), publicación OK (la función responde 401 con `WWW-Authenticate` sin pase) y Pro manual para las cuentas de prueba. Italo lo conectó en Claude.
+- Nuevo en Cuenta (solo Pro): "Tu IA" → "Conectar con tu IA" abre una ventana con la dirección del conector, Copiar, 3 pasos y "Abrir Claude" (`iaCard`, `iaSheet`, `urlConector`). Probado en Chromium con Supabase simulado: la tarjeta sale con Pro, Copiar deja la dirección en el portapapeles, sin errores.
+- Pendiente: directorios de Claude y ChatGPT (ver Pendientes abiertos). Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Arreglar versiones de prueba en la app") · "Sin conexión" en Versiones de prueba
+
+- Italo: en Ajustes de administrador, Versiones de prueba decía "Sin conexión" y no mostraba los PR 84 y 85. La app de la captura era la versión `dbc0154`, aunque `main` ya estaba publicado en `3171b79`.
+- Causa 1: la app instalada desde `wood-gym-team.github.io/New-Gym/` (antes del dominio). GitHub ahora redirige esa dirección a `woodgym.fit`; el service worker no seguía la redirección y entregaba la copia guardada, así que la app quedó congelada en esa versión, y `pr/lista.json` (redirigido a otro dominio) fallaba como "sin conexión". `app/sw.js`: si la respuesta es una redirección (`opaqueredirect`), la entrega para que el navegador la siga. La instalación vieja no recibe el arreglo: hay que instalar de nuevo desde `woodgym.fit` (ver Pendientes).
+- Causa 2: las versiones de prueba se publicaban solo con push a `main` o con el aviso "cada 10 minutos", que GitHub corrió dos veces en el día (la última a las 10:03 UTC), así que los PR 84 y 85 todavía no estaban. Nuevo `.github/workflows/avisar-publicar.yml`: con cada push a una rama (o al borrarla) espera un minuto y aprieta "Run workflow" de `publicar.yml` en `main`. No baja código de la rama. Solo actúa en ramas que ya tengan este archivo (las que salgan de `main` después de fusionar, o al traer `main`).
+- `DECISIONES.md` y `docs/instalar-en-el-celular.md` pasan a `woodgym.fit`.
+- Pendiente: confirmar en Actions que el primer push a una rama dispara "Avisar cambios de ramas" (en este repo `pull_request_target` no partía; `push` a ramas no se había probado). Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · conector de IA (MCP)
+
+- Italo eligió partir por el conector. **Servidor MCP** en `supabase/functions/mcp/index.ts` (Edge Function, `@supabase/server` + `@modelcontextprotocol/server`): `ver_ejercicios`, `ver_rutinas`, `ver_historial`, `ver_progreso` (series duras por músculo contra la meta y fuerza estimada por semana) y `crear_rutina` (mismo formato de slot que `nuevoSlot`). Todo con el pase de la persona (RLS) y solo con Pro (`es_pro()`).
+- **`app/autorizar.html`**: pantalla de permiso del OAuth 2.1 de Supabase ("Claude quiere conectarse a tu Woodgym"). Sin sesión, guarda la solicitud 15 min y `entrarApp` vuelve ahí después de entrar. `remoto.js` suma `autorizacion` y `decidirAutorizacion`.
+- `armar_catalogo.py` también genera `supabase/functions/mcp/catalogo.json`. `.github/workflows/desplegar-conector.yml` publica la función cuando cambia en `main` (necesita el secreto `SUPABASE_ACCESS_TOKEN`; sin él avisa y no falla). La política de privacidad explica qué pasa si conectas tu IA.
+- Probado: `deno check` sin errores; las 5 herramientas contra un Supabase falso (JWKS ES256, cuenta Pro y no Pro, pase falso → 401 con `WWW-Authenticate`); la pantalla de permiso y la vuelta después de entrar en Chromium con Supabase simulado; `supabase functions deploy --use-api` sube los dos archivos. Falta probarlo contra el Supabase real.
+- Pendiente: los pasos de Italo (ver Pendientes abiertos). Commit: el de este PR.
 
 ## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · Supabase despierto, Lighthouse y ficha de datos
 

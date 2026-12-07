@@ -108,6 +108,14 @@ h3 { font-size: 18px; }
 p { margin: 0; }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 .muted { color: var(--muted); }
+/* Ruedita de carga (Italo 2026-12-07): reemplaza el texto "Cargando…". El texto queda solo para lectores de pantalla. */
+.carga { display: flex; justify-content: center; padding: 14px 0; }
+.carga.pantalla { min-height: 70vh; align-items: center; padding: 24px; }
+.ruedita { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--accent-soft); border-top-color: var(--accent); animation: girar .8s linear infinite; }
+.carga.pantalla .ruedita { width: 44px; height: 44px; border-width: 4px; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ruedita { animation-duration: 2.4s; } }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .small { font-size: 13px; }
 
 /* encabezado */
@@ -404,6 +412,12 @@ p { margin: 0; }
 .lg-acepto input { margin-top: 2px; flex: none; }
 a.hs-row { text-decoration: none; }
 .cuenta-pro { color: var(--accent); font-weight: 600; }
+.ia-url { display: flex; gap: 8px; align-items: center; background: var(--surface-2); padding: 8px 10px; margin: 10px 0; }
+.ia-url code { flex: 1; font-size: 12px; word-break: break-all; color: var(--ink); }
+.ia-url .btn { flex: none; }
+.ia-pasos { margin: 4px 0 12px; padding-left: 20px; font-size: 14px; line-height: 1.45; }
+.ia-pasos li { margin: 4px 0; }
+.sheet a.btn { text-decoration: none; text-align: center; }
 .uso-tabla { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .uso-tabla th, .uso-tabla td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--surface-2); }
 .uso-tabla th:first-child, .uso-tabla td:first-child { text-align: left; }
@@ -1089,7 +1103,7 @@ body::before {
 </style>
 </head>
 <body>
-<div id="root"><p style="padding:24px;font-family:Inter,sans-serif">Cargando…</p></div>
+<div id="root"><div class="carga pantalla" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">Cargando…</span></div></div>
 
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
 <script src="catalogo.js"></script>
@@ -1499,9 +1513,19 @@ async function cargarRutinas() {
   if (!RUT.length) RUT.push({ id: nuevoId(), name: 'Rutina 1', last: null, slots: [] });
   if (lib) RUT.push(lib);
   if (aut) RUT.push(aut);
+  await cargarAjustes();
+}
+// Metas y diseño de la cuenta. El tema también: se guarda en la cuenta (así lo puede
+// cambiar el conector de IA y sigue a la persona en otro celular) y se copia al dispositivo.
+async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   META = { ...META_BASE, ...(a.metas || {}) };
   S.diseno = a.diseno || {}; usarDiseno();
+  const tema = S.diseno.tema;
+  if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
+    aplicarTema(tema);
+    try { localStorage.setItem(CLAVE_TEMA, tema); } catch {}
+  }
 }
 function restaurarSesion() {
   let o = null; try { o = JSON.parse(localStorage.getItem(claveSes())); } catch { o = null; }
@@ -1534,6 +1558,15 @@ function restaurarVista(conSesion) {
 }
 
 async function entrarApp() {
+  // venía de app/autorizar.html (conectar su IA) sin sesión: ya entró, vuelve a dar el permiso
+  try {
+    const a = JSON.parse(localStorage.getItem('gym-autorizar'));
+    if (a && DB.cuenta.usuario()) {
+      localStorage.removeItem('gym-autorizar');
+      // la solicitud de la IA dura poco: pasados 15 minutos se ignora
+      if (Date.now() - a.t < 15 * 60 * 1000) { location.replace('autorizar.html?authorization_id=' + encodeURIComponent(a.id)); return; }
+    }
+  } catch { /* sin localStorage: sigue normal */ }
   S.pantalla = 'cargando'; render();
   await cargarRutinas();
   restaurarVista(!!restaurarSesion());
@@ -1550,6 +1583,8 @@ async function alCambiarDatos(e) {
     // llegó algo de la nube: se vuelve a leer (sin tocar una sesión en curso ni el editor abierto)
     const libre = !S.logs.length && !S.startAt && !S.edSheet;
     if (libre || primera && !S.logs.length) { const id = RUT[S.rut] && RUT[S.rut].id; await cargarRutinas(); S.rut = Math.max(0, RUT.findIndex(r => r.id === id)); }
+    // el diseño (por ejemplo, si lo cambió el conector de IA) se aplica aunque haya una sesión en curso
+    else if (!S.disVer) await cargarAjustes();
     await recargarRegistro();
   }
   const a = document.activeElement;
@@ -1736,7 +1771,7 @@ function prCard() {
   return `<h3>Versiones de prueba</h3>
     <p class="small muted">Abre la app como queda con un PR abierto, con tu misma cuenta y datos, para probarla antes de aprobarlo. Arriba sale un aviso para volver a la oficial.</p>
     ${EN_PRUEBA ? `<button class="btn primary block" data-a="prOficial">Volver a la versión oficial</button>` : ''}
-    ${P.cargando ? '<p class="small muted">Buscando…</p>'
+    ${P.cargando ? ruedita('Buscando…')
       : P.error ? `<p class="small muted">${esc(P.error)}</p>`
       : `<input class="txt" data-in="prQ" inputmode="search" placeholder="Otro PR: número o nombre" value="${esc(S.prQ || '')}" aria-label="Buscar otro PR">
         <div id="prLista">${prItems()}</div>`}
@@ -1755,7 +1790,7 @@ function usoCard() {
   const fila = r => `<tr><td>${sem(r.semana)}</td><td>${r.cuentas_nuevas}</td><td>${r.activos}</td><td>${r.sesiones}</td><td>${r.siguen_4_semanas == null ? '–' : r.cuentas_nuevas ? `${r.siguen_4_semanas} (${Math.round(100 * r.siguen_4_semanas / r.cuentas_nuevas)}%)` : '–'}</td></tr>`;
   return `<h3>Uso de la app</h3>
     <p class="small muted">Por semana, desde el lunes. «Siguen» son las cuentas nuevas de esa semana que entrenaron 4 semanas después: la meta de la beta es 25-30%.</p>
-    ${U.cargando ? '<p class="small muted">Cargando…</p>' : U.error ? `<p class="small muted">${esc(U.error)}</p>`
+    ${U.cargando ? ruedita('Cargando…') : U.error ? `<p class="small muted">${esc(U.error)}</p>`
       : `<table class="uso-tabla"><thead><tr><th>Semana</th><th>Nuevas</th><th>Activos</th><th>Sesiones</th><th>Siguen</th></tr></thead><tbody>${U.filas.map(fila).join('')}</tbody></table>`}
     <div class="btn-row"><button class="btn ghost" data-a="usoActualizar" ${U.cargando ? 'disabled' : ''}>Actualizar</button></div>`;
 }
@@ -1854,6 +1889,7 @@ function viewCuenta() {
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>
+    ${iaCard()}
     ${sesionesCuenta()}
     ${disenoCard()}
     ${comentariosCard()}
@@ -1880,7 +1916,45 @@ function datosCard() {
       <button class="btn ghost block" data-a="datosBorrarNo">Cancelar</button>` : ''}
   </section>`;
 }
+// Conectar con tu IA (Italo 2026-12-07): solo Pro. Copia la dirección del conector (supabase/functions/mcp,
+// docs/conector-ia.md) y abre los conectores de Claude. El botón de un toque llega cuando el conector esté en el directorio de Claude.
+const urlConector = () => CONFIG && CONFIG.url ? CONFIG.url.replace(/\/+$/, '') + '/functions/v1/mcp' : null;
+function iaCard() {
+  const u = DB && DB.estado().usuario;
+  if (!u || !S.plan || !S.plan.pro || !urlConector()) return '';
+  return `<section class="card cuenta-ia">
+    <div class="slot-head"><h2>Tu IA</h2></div>
+    <button class="hs-row cuenta-fila" data-a="iaAbrir"><span>Conectar con tu IA</span><span class="fold-chev" aria-hidden="true">›</span></button>
+  </section>`;
+}
+function iaSheet() {
+  const V = S.iaVer;
+  return `<div class="sheet-bg" data-a="iaCerrar"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Woodgym Pro</span><h2>Conecta tu Claude</h2>
+    <div class="ia-url"><code>${esc(urlConector())}</code><button class="btn ${V.copiado ? 'ghost' : 'primary'}" data-a="iaCopiar">${V.copiado ? 'Copiada ✓' : 'Copiar'}</button></div>
+    <ol class="ia-pasos">
+      <li>Copia la dirección.</li>
+      <li>En Claude: <b>Configuración → Conectores → Agregar conector personalizado</b>. Pégala y ponle Woodgym.</li>
+      <li>Toca <b>Conectar</b> y acepta en Woodgym.</li>
+    </ol>
+    <a class="btn primary block" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Abrir Claude</a>
+    <button class="btn ghost block" data-a="iaCerrar">Listo</button>
+  </div></div>`;
+}
 const CUENTA_ACC = {
+  iaAbrir() { S.iaVer = {}; render(); },
+  iaCerrar() { S.iaVer = null; render(); },
+  async iaCopiar() {
+    const t = urlConector();
+    try { await navigator.clipboard.writeText(t); }
+    catch {
+      // sin permiso de portapapeles: se copia a la antigua
+      const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select();
+      try { document.execCommand('copy'); } catch { /* queda a la vista para copiarla a mano */ }
+      x.remove();
+    }
+    if (S.iaVer) { S.iaVer.copiado = true; render(); }
+  },
   async datosBajar() {
     await cola;
     const d = await DB.exportar();
@@ -3508,6 +3582,10 @@ const ICONS = {
 };
 
 const LEMA_ENTRENAMIENTO = 'Fuerza, cumplimiento y constancia';
+// Ruedita de carga: se ve girando y el lector de pantalla lee el texto. grande = pantalla completa al abrir la app.
+function ruedita(texto = 'Cargando…', grande = false) {
+  return `<div class="carga${grande ? ' pantalla' : ''}" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">${texto}</span></div>`;
+}
 function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
   return `<header class="cab-pestana">
     <img src="${icono}" width="44" height="44" alt="">
@@ -3515,7 +3593,7 @@ function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
   </header>`;
 }
 function render() {
-  if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : '<p style="padding:24px">Cargando…</p>'; fbRender(); return; }
+  if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   const views = { inicio: viewInicioApp, hoy: viewHoy, progreso: viewProgreso, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
@@ -3564,6 +3642,7 @@ function render() {
     <div class="btn-row"><button class="btn ghost" data-a="cambioNo">Seguir con el actual</button><button class="btn primary" data-a="cambioSi">Terminar y empezar</button></div>
   </div></div>` : ''}
   ${S.comVer ? comSheet() : ''}
+  ${S.iaVer && S.tab === 'cuenta' ? iaSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">${DAY[S.si].name}</span><h2>Prioridad ${DAY[S.si].prio}</h2>
     <div class="plegend">${['alta','media','baja'].map(k => `<div class="${k === DAY[S.si].prio ? 'cur' : ''}"><span class="pico ${k}">${prioSvg(k)}</span><span><b>${k[0].toUpperCase() + k.slice(1)}.</b> ${PRIO_TXT[k]}</span></div>`).join('')}</div>
@@ -3835,6 +3914,7 @@ document.addEventListener('change', ev => {
   if (t.id === 'temaCuenta') {
     aplicarTema(t.value);
     try { localStorage.setItem(CLAVE_TEMA, t.value); } catch {}
+    S.diseno = { ...(S.diseno || {}), tema: t.value }; disGuardar();
     return;
   }
   if (t.dataset && t.dataset.hs && S.hsVer) {
@@ -4056,7 +4136,7 @@ function comSheet() {
   return `<div class="sheet-bg" data-a="comCerrar"><div class="sheet com-sheet" data-a="noop">
     ${V.mios ? '<h2>Mis comentarios</h2><p class="small muted">Aquí ves si ya se resolvió y la respuesta, si hay.</p>' : '<span class="eyebrow">Administrador</span><h2>Comentarios</h2>'}
     <div class="seg">${[['pend', 'Pendientes'], ['hechos', 'Resueltos'], ['todos', 'Todos']].map(([k, l]) => `<button class="${V.filtro === k ? 'on' : ''}" data-a="comFiltro" data-v="${k}">${l}${V.filas ? ` ${n(k)}` : ''}</button>`).join('')}</div>
-    ${V.cargando ? '<p class="small muted">Cargando…</p>' : V.error ? `<div class="note bad"><b>${esc(V.error)}</b></div>` : lista.length ? `<div class="com-list">${lista.map(c => `<div class="com-it ${c.resuelto && !V.mios ? 'hecho' : ''}">
+    ${V.cargando ? ruedita('Cargando…') : V.error ? `<div class="note bad"><b>${esc(V.error)}</b></div>` : lista.length ? `<div class="com-list">${lista.map(c => `<div class="com-it ${c.resuelto && !V.mios ? 'hecho' : ''}">
       <p>${esc(c.texto)}</p>
       <span class="com-meta">${V.mios ? `${fecha(c.hecho_en || c.creado_en)} · ${c.resuelto ? 'Resuelto ✓' : 'Pendiente'}` : `${esc(c.email || 'sin correo')} · ${fecha(c.hecho_en || c.creado_en)}`}<br>${esc(c.pantalla || '')}${c.elemento ? ` · «${esc(c.elemento)}»` : ''}</span>
       ${c.respuesta ? `<div class="com-resp"><b>Respuesta${c.respondido_en ? ` · ${fecha(c.respondido_en)}` : ''}</b>${esc(c.respuesta)}</div>` : ''}

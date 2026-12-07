@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma app/catalogo.js a partir de data/ (ejercicios, músculos y textos de openGym).
+"""Arma app/catalogo.js (y la copia del conector de IA) a partir de data/ (ejercicios, músculos y textos de openGym).
 
     python3 scripts/armar_catalogo.py
 
@@ -13,6 +13,8 @@ import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "app" / "catalogo.js"
+# copia corta para el conector de IA (supabase/functions/mcp), que no ve la carpeta app/
+SALIDA_MCP = RAIZ / "supabase" / "functions" / "mcp" / "catalogo.json"
 
 # claves cortas que usa la interfaz (las mismas del prototipo y del muñeco)
 CORTO = {
@@ -78,12 +80,17 @@ def main():
         "// Generado por scripts/armar_catalogo.py desde data/. No editar a mano.\n"
         "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE}, ensure_ascii=False, indent=0) + ";\n"
     )
+    MCP = {"MUS": MUS, "EX": {k: {c: v[c] for c in ("n", "eq", "p", "s", "comp", "fat", "pat", "tec")} for k, v in EX.items()}}
+    salida_mcp = json.dumps(MCP, ensure_ascii=False, indent=0) + "\n"
     if "--revisar" in sys.argv:
-        if not SALIDA.exists() or SALIDA.read_text(encoding="utf-8") != salida:
-            print("app/catalogo.js está desactualizado: corre python3 scripts/armar_catalogo.py")
-            sys.exit(1)
+        for ruta, texto in ((SALIDA, salida), (SALIDA_MCP, salida_mcp)):
+            if not ruta.exists() or ruta.read_text(encoding="utf-8") != texto:
+                print(f"{ruta.relative_to(RAIZ)} está desactualizado: corre python3 scripts/armar_catalogo.py")
+                sys.exit(1)
         return
     SALIDA.write_text(salida, encoding="utf-8")
+    SALIDA_MCP.parent.mkdir(parents=True, exist_ok=True)
+    SALIDA_MCP.write_text(salida_mcp, encoding="utf-8")
     print(f"app/catalogo.js: {len(EX)} ejercicios")
 
 

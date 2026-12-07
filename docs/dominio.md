@@ -1,6 +1,6 @@
 # Conectar woodgym.fit a la app
 
-Italo compró `woodgym.fit` en Namecheap el 2026-12-06. La app sigue en GitHub Pages; el dominio solo cambia la dirección: queda en `https://woodgym.fit/` (sin `/New-Gym/`) y la dirección vieja `wood-gym-team.github.io/New-Gym/` redirige sola a la nueva.
+Italo compró `woodgym.fit` en Namecheap el 2026-12-06 y quedó conectado con HTTPS el 2026-12-07 (esta guía queda de referencia). La app sigue en GitHub Pages; el dominio solo cambia la dirección: queda en `https://woodgym.fit/` (sin `/New-Gym/`) y la dirección vieja `wood-gym-team.github.io/New-Gym/` redirige sola a la nueva.
 
 **El orden importa.**
 - Primero se **verifica el dominio** en la organización de GitHub (paso 0). Si se apunta el DNS a GitHub Pages sin verificarlo, mientras no esté puesto en el repo otra cuenta de GitHub podría reclamarlo y mostrar su propia página ahí (GitHub lo advierte en su documentación).
