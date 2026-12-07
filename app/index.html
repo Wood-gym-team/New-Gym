@@ -1216,7 +1216,7 @@ function pctSerie(si, i, w, r, rir) {
 }
 // Avance del ejercicio hoy (Italo 2026-12-07): promedio del % de las series ya marcadas frente a la vez anterior.
 function pctSlot(si) {
-  const ps = logsFor(si).map((l, i) => pctSerie(si, i, l.w, l.r, l.rir)).filter(p => p != null);
+  const ex = exIdOf(si), ps = logsFor(si).map((l, i) => l.ex === ex ? pctSerie(si, i, l.w, l.r, l.rir) : null).filter(p => p != null); // solo series del ejercicio elegido, contra su propio historial
   return ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null;
 }
 const pctSigno = p => `${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(p)}%`;
