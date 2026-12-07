@@ -48,6 +48,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `autorizar.html` y `privacidad.html` nombran el nuevo permiso. Probado: `deno check` y las 2 herramientas contra el Supabase falso (con y sin fila de ajustes, colores y temas inválidos rechazados).
 - Pendiente: nada. Se publica solo al fusionar (workflow del conector). Commit: el de este PR.
 
+## 2026-12-07 · Claude (hilo "Mejorar indicador de carga") · ruedita en vez de "Cargando…"
+
+- Italo encontró pobre el texto "Cargando…". Ahora es una **ruedita** que gira en el color de acento del tema (ámbar en roble oscuro), sobre un aro del tono suave. Función `ruedita(texto, grande)` en `app/index.html`: grande y centrada al abrir la app; chica dentro de las tarjetas (Uso de la app, Versiones de prueba, Comentarios). También en `app/autorizar.html`. El texto queda oculto solo para lectores de pantalla (`role="status"`). Con "reducir movimiento" gira más lento.
+- No se tocó `app/datos/prueba.html` (página de prueba interna).
+- Pendiente: nada. Commit: el de este PR.
+
 ## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · botón Conectar con tu IA
 
 - Conector activado con Italo paso a paso: claves de firma ECC, OAuth Server (`/autorizar.html`, registro automático), token de Supabase solo con Edge Functions en el proyecto (secreto `SUPABASE_ACCESS_TOKEN`), publicación OK (la función responde 401 con `WWW-Authenticate` sin pase) y Pro manual para las cuentas de prueba. Italo lo conectó en Claude.

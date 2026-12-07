@@ -25,10 +25,15 @@
   .btn:disabled { opacity: .5; }
   .error { color: var(--bad); }
   a { color: var(--accent); }
+  .carga { display: flex; justify-content: center; align-items: center; min-height: 60vh; }
+  .ruedita { width: 44px; height: 44px; border-radius: 50%; border: 4px solid #4C3520; border-top-color: var(--accent); animation: girar .8s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .ruedita { animation-duration: 2.4s; } }
+  .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
 <body>
-<main id="root"><p class="muted">Cargando…</p></main>
+<main id="root"><div class="carga" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">Cargando…</span></div></main>
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
 <script type="module">
 import { crearRemoto } from './datos/remoto.js';
