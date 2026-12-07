@@ -41,6 +41,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-07 · Claude (hilo "Agregar botón para empezar entrenamiento") · animación del % más sutil
+
+- Italo pidió que la animación del % al marcar una serie sea más sutil. Ahora sale del tamaño de la etiqueta (14 px, sin borde ni sombra), sin chispas ni temblor, se mueve poco y dura ~1,1 s. Solo CSS de `.kaching` y tiempos en `kaching()` de `app/index.html`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · la IA cambia el diseño
 
 - Italo pidió que su IA pueda cambiar los colores del muñeco y el tema. Conector: `ver_diseno` y `cambiar_diseno` (tema dark/light/ash/forest/charcoal; color a 0% y 100% en #RRGGBB u "original"). Escribe en `ajustes.datos.diseno` con `actualizado_en` = ahora para ganarle a la copia del celular; si la cuenta no tiene fila de ajustes la crea con el id de la cuenta.
