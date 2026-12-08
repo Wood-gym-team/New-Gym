@@ -42,6 +42,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-07 · Claude (hilo "Agregar botón para empezar entrenamiento") · % por ejercicio en el encabezado del slot
+
+- Italo propuso mostrar la mejora por ejercicio, más chica y visible que el % general. El encabezado de cada slot muestra el promedio del % de las series marcadas hoy frente a la vez anterior (`pctSlot` en `app/index.html`). El % general de arriba no se tocó (es del hilo de Progreso).
+- 2026-12-08: Italo pidió sacar el % general de arriba (se borró `progresoGlobal`/`fuerzaHoy`, «fuerza hoy» junto al muñeco) y que al tocar el % del slot salga de dónde viene (`pctInfoSheet`: serie por serie, hoy vs antes, y la fórmula).
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-06 · Claude (hilo "Planificar lanzamiento y monetización de la app") · dominio woodgym.fit
 
 - Italo compró `woodgym.fit` en Namecheap. `docs/dominio.md`: verificación del dominio en la organización (TXT, primero, para que nadie más lo reclame; lo marcó la revisión de Codex), registros DNS (4 A de GitHub Pages + `www`), dominio en el repo recién cuando el DNS apunte, Supabase, Google, qué pasa con la app instalada y correo de contacto con el reenvío de Namecheap.
