@@ -42,6 +42,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-08 · Claude (hilo "Actualizar artefacto con la app actual") · Color a 0% pinta todo el muñeco
+
+- Italo: cuando se elige el color a 0% (sin carga), también se tienen que pintar las partes que no se entrenan.
+- `app/muneco.js`: al preparar la imagen se guarda `resto`, los píxeles del cuerpo que no son de ningún músculo (cabeza, cuello, manos, pies, articulaciones). Con color a 0% esos píxeles toman ese color, con su veta. Sin color a 0% todo sigue en madera, como antes.
+
+---
+
 ## 2026-12-07 · Claude (hilo "Agregar botón para empezar entrenamiento") · % por ejercicio en el encabezado del slot
 
 - Italo propuso mostrar la mejora por ejercicio, más chica y visible que el % general. El encabezado de cada slot muestra el promedio del % de las series marcadas hoy frente a la vez anterior (`pctSlot` en `app/index.html`). El % general de arriba no se tocó (es del hilo de Progreso).
