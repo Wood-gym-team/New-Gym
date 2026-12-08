@@ -45,6 +45,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-08 · Claude (hilo "Agregar botón para empezar entrenamiento") · el abdomen ya no pinta una costilla
 
 - Italo notó que el muñeco de Abdomen pintaba una de las costillas. La región `abs` de `app/muneco.js` tenía dos puntos ([332, 354] y [485, 354]) que caían en la franja de arriba de los serratos, no en los oblicuos. Se sacaron; los oblicuos siguen en rojo porque se llenan desde el recto.
+- También (comentario de Italo): el botón "Empezar entrenamiento" queda más chico (alto 42 px, letra 15 px). Probó sacarle el borde amarillo y no le gustó, así que el borde se queda.
 - Pendiente: nada.
 - Commit: el de este PR.
 
