@@ -133,9 +133,6 @@ p { margin: 0; }
 /* sin fecha arriba y el nombre de la rutina en una línea (Italo 2026-12-05) */
 .top.top-sesion h1 { font-size: calc(18px - 2px * var(--hp)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bodyfab .bf-lado { order: -1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.pg-global { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
-.pg-global b { font-family: var(--display); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; } .pg-global b.sube { color: var(--ok); } .pg-global b.baja { color: var(--bad); }
-.pg-global span { font-size: 10px; color: var(--muted); white-space: nowrap; }
 .top .eyebrow { display: block; overflow: hidden; max-height: calc(16px * (1 - var(--hp))); opacity: calc(1 - var(--hp) * 1.4); }
 .top h1 { font-size: calc(22px - 5px * var(--hp)); }
 .top h1.marca-nombre {
@@ -212,6 +209,11 @@ p { margin: 0; }
 .slot-line { font-size: 18px; min-width: 0; }
 .slot-r { display: flex; align-items: center; gap: 6px; flex: none; }
 .slot-r .pct { margin-top: 0; font-size: 12.5px; }
+.pct-btn { border: 0; background: none; padding: 4px 0; display: flex; }
+.pi-list { display: flex; flex-direction: column; margin: 6px 0 10px; }
+.pi-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.pi-n { font-family: var(--display); font-weight: 700; color: var(--muted); text-align: center; }
+.pi-c { display: flex; flex-direction: column; min-width: 0; }
 .slot-type { font-family: var(--body); font-size: 13px; font-weight: 500; }
 .pico { border: none; background: var(--surface-2); border-radius: 8px; width: 34px; height: 30px; display: grid; place-items: center; padding: 0; flex-shrink: 0; }
 .pico svg { width: 18px; height: 16px; }
@@ -2131,6 +2133,7 @@ function act(a, v) {
     case 'pgFold': S.pgFold = { ...(S.pgFold || {}), [v]: !pgPlegada(v) }; break;
     case 'fzaVer': S.fzaVer = !S.fzaVer; if (!S.fzaVer) { S.fzaEx = null; S.fzaPt = null; } break;
     case 'fzaInfo': S.fzaInfo = !S.fzaInfo; break;
+    case 'pctInfo': S.pctInfo = v == null || S.pctInfo != null ? null : +v; break;
     case 'recInfo': S.recInfo = !S.recInfo; break;
     case 'recEx': S.recEx = S.recEx === v ? null : v; break;
     case 'fzaEx': S.fzaEx = S.fzaEx === v ? null : v; S.fzaPt = null; break;
@@ -2610,23 +2613,6 @@ const fzaNivel = p => p > 0.5 ? 'sube' : p < -0.5 ? 'baja' : 'igual';
 function fuerzaResumen() {
   const con = Object.values(FZA.ex).filter(x => x.pct != null);
   return { pct: con.length ? con.reduce((a, x) => a + x.pct, 0) / con.length : null, n: con.length, suben: con.filter(x => x.pct > 0.5).length };
-}
-// Fuerza de hoy, al lado del muñeco en el entrenamiento en curso, en vez del lema (Italo 2026-12-05):
-// por cada ejercicio hecho hoy, su mejor fuerza estimada contra la de la última vez; se promedian.
-// Cambia al avanzar el entrenamiento, ejercicio a ejercicio.
-function fuerzaHoy() {
-  const hoy = {};
-  S.logs.forEach(l => { if (!l.w || !l.r) return; const v = e1rm(l.w, l.r, l.rir); if (!hoy[l.ex] || v > hoy[l.ex]) hoy[l.ex] = v; });
-  const xs = Object.entries(hoy).map(([id, v]) => {
-    const u = EX[id] && EX[id].last; if (!u) return null;
-    const antes = Math.max(0, ...u.ws.map((w, i) => w && u.r[i] ? e1rm(w, u.r[i], u.rir[i]) : 0));
-    return antes ? (v / antes - 1) * 100 : null;
-  }).filter(v => v != null);
-  return xs.length ? xs.reduce((a, v) => a + v, 0) / xs.length : null;
-}
-function progresoGlobal() {
-  const p = fuerzaHoy();
-  return `<span class="pg-global" aria-label="Fuerza de hoy contra la última vez"><b class="${p == null ? '' : fzaNivel(p)}">${p == null ? '–' : pctTxt(p)}</b><span>fuerza hoy</span></span>`;
 }
 function porMusculoFuerza() {
   const grupos = GRUPOS_MUS.map(([g, ms]) => ({ g, ms, avance: avanceDe(ms) }));
@@ -3209,6 +3195,21 @@ function exTodosItems() {
     .sort((a, b) => a[1].n.localeCompare(b[1].n, 'es'));
   return list.map(([id, e]) => `<button class="alt pk" data-a="exVer" data-v="${id}">${exFoto(id, 'pk-pic')}<span style="min-width:0"><span class="name">${esc(e.n)}</span><br><span class="sub">${e.eq} · ${e.p.map(m => MUS[m]).join(', ')}</span></span><span></span></button>`).join('') || '<p class="small muted">No hay coincidencias.</p>';
 }
+// Detalle del % del encabezado del slot: serie por serie, hoy contra la vez anterior (Italo 2026-12-08).
+function pctInfoSheet(si) {
+  const L = exOf(si).last, ex = exIdOf(si), p = pctSlot(si), u = S.unit;
+  const sv = (w, r, rir) => `${w > 0 ? `${fmt(toU(w))} ${u} × ` : ''}${r} reps · ${rir ?? 2} RIR`;
+  const filas = logsFor(si).map((l, i) => {
+    const q = l.ex === ex ? pctSerie(si, i, l.w, l.r, l.rir) : null; if (q == null) return '';
+    const w0 = L.ws ? L.ws[i] : L.w;
+    return `<div class="pi-row"><span class="pi-n">${i + 1}</span><span class="pi-c"><span>${sv(l.w, l.r, l.rir)}</span><span class="small muted">antes ${sv(w0, L.r[i], L.rir ? L.rir[i] : 2)}</span></span>${pctHtml(q)}</div>`;
+  }).join('');
+  return `<div class="sheet-bg" data-a="pctInfo"><div class="sheet" data-a="noop"><span class="eyebrow">${esc(exOf(si).n)}</span><h2>${p === 0 ? 'Igual que la vez anterior' : `${pctSigno(p)} ${p > 0 ? 'mejor' : 'peor'} que la vez anterior`}</h2>
+    <p class="small">Cada serie de hoy contra la misma serie de la última vez que hiciste este ejercicio. El número de arriba es el promedio.</p>
+    <div class="pi-list">${filas}</div>
+    <p class="small muted">Se compara la fuerza estimada: peso × (1 + (reps + RIR) / 30). Sube si levantas más peso, haces más reps o te queda más reserva.${exOf(si).last && !(L.ws ? L.ws.some(w => w > 0) : L.w > 0) ? ' Sin peso se comparan reps + RIR.' : ''}</p>
+    <button class="btn primary block" data-a="pctInfo">Entendido</button></div></div>`;
+}
 function exTodosSheet() {
   return `<div class="sheet-bg" data-a="exTodosCerrar"><div class="sheet pick" data-a="noop">
     <span class="eyebrow">Ejercicios</span><h2>${S.exGrupo || 'Todos'}</h2>
@@ -3346,7 +3347,7 @@ function slotCard(si) {
     <section data-slot="${si}" class="card ${act0 ? 'cur-card' : ''} ${S.fold[si]?'folded':''} ${biPartner(si) != null ? (biFirst(si) ? 'bi-a' : 'bi-b') : ''}">
       <div class="slot-head">
         <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">Slot ${si+1}: ${d.name} <span class="muted slot-type">· ${d.type==='comp'?'Compuesto':'Aislado'}</span></h2></button>
-        <span class="slot-r">${pctHtml(pctSlot(si))}${prioIcon(d.prio)}</span>
+        <span class="slot-r">${pctSlot(si) == null ? '' : `<button class="pct-btn" data-a="pctInfo" data-v="${si}" aria-label="De dónde sale este porcentaje">${pctHtml(pctSlot(si))}</button>`}${prioIcon(d.prio)}</span>
       </div>
       ${S.fold[si] ? `<button class="fold-sub" data-a="fold"><span>${e.n}</span><span class="muted"> · ${ls.length}/${nS(si)} series${ls.length ? ' · ' + ls.map(l=>`${fmt(toU(l.w))}×${l.r}`).join(', ') : ''}</span></button>` : `
       <div class="opts ${chosen ? 'mini' : ''}" style="grid-template-columns: repeat(${Math.max(3, d.alts.length)}, minmax(0,1fr)) 30px">${alts}${[...LET.slice(d.alts.length, 3)].map(l => `<button class="opt opt-add" data-a="altAddHoy" data-v="${si}" aria-label="Agregar opción ${l}"><span class="opt-pic"><span class="opt-l">${l}</span><span class="vacio-mas" aria-hidden="true">+</span></span></button>`).join('')}<button class="opt opt-more" data-a="altSheet" aria-label="Editar opciones">⋯</button></div>
@@ -3470,7 +3471,7 @@ const swElapsed = () => !S.startAt ? 0 : Math.max(0, Math.round(((S.pausedAt || 
 function bodyFab(mode) {
   if (mode === 'semana') { const lv = bodyLevels('semana'); return `<button class="bodyfab" data-a="bodyOpen" data-v="semana" aria-label="Ver músculos de la semana"><span class="bf-figs"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span><span class="bf-t">Semana</span></button>`; }
   const total = DAY.reduce((a, d, si) => a + (cutSet().has(si) && !logsFor(si).length ? 0 : Math.max(nS(si), logsFor(si).length)), 0);
-  return `<button class="bodyfab ${S.pulse ? 'pulse' : ''}" data-a="bodyOpen" aria-label="Ver músculos trabajados">${(() => { const lv = bodyLevels('hoy'); return `<span class="bf-figs"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span>`; })()}<span class="bf-lado">${progresoGlobal()}<span class="bf-t">${S.logs.length}/${total}</span></span></button>`;
+  return `<button class="bodyfab ${S.pulse ? 'pulse' : ''}" data-a="bodyOpen" aria-label="Ver músculos trabajados">${(() => { const lv = bodyLevels('hoy'); return `<span class="bf-figs"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span>`; })()}<span class="bf-lado"><span class="bf-t">${S.logs.length}/${total}</span></span></button>`;
 }
 // Inicio: el muñeco grande con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
 function musculosInicio() {
@@ -3628,6 +3629,7 @@ function render() {
   </div></nav>
   ${S.edSheet ? edSheet() : ''}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
+  ${S.pctInfo != null && DAY[S.pctInfo] ? pctInfoSheet(S.pctInfo) : ''}
   ${S.exTodos ? exTodosSheet() : ''}
   ${S.exAcc && EX[S.exAcc] ? exAccSheet() : ''}
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
