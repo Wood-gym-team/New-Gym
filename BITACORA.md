@@ -42,6 +42,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-08 · Claude (hilo "Actualizar artefacto con la app actual") · Abdomen ya no pinta una costilla
+
+- Italo comentó en el artefacto que la figura de Abdomen pintaba "una de las costillas". Dos puntos de la región `abs` en `app/muneco.js` ([332,354] y [485,354]) caían en una franja del serrato a cada lado. Se sacaron: el abdomen queda con los seis cuadros y los oblicuos de abajo.
+- Pendiente: nada.
+
 ## 2026-12-08 · Claude (hilo "Actualizar artefacto con la app actual") · Color a 0% pinta todo el muñeco
 
 - Italo: cuando se elige el color a 0% (sin carga), también se tienen que pintar las partes que no se entrenan.
