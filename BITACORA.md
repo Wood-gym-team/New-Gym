@@ -42,6 +42,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-08 · Codex · poses de la mascota
+
+- Se agregan las cuatro poses de madera ámbar en `app/iconos/poses/`: Entrenamiento, Récords, Cuenta y Músculos. Son WebP de 1254 × 1254 con fondo transparente, disponibles para asignar a las pantallas.
+- Pendiente: elegir dónde aplicar cada pose. Commit: el de este PR.
+
 ## 2026-12-07 · Claude (hilo "Agregar botón para empezar entrenamiento") · % por ejercicio en el encabezado del slot
 
 - Italo propuso mostrar la mejora por ejercicio, más chica y visible que el % general. El encabezado de cada slot muestra el promedio del % de las series marcadas hoy frente a la vez anterior (`pctSlot` en `app/index.html`). El % general de arriba no se tocó (es del hilo de Progreso).
