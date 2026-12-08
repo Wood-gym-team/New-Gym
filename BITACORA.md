@@ -42,6 +42,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-08 · Codex · pose del encabezado de Entrenamiento
+
+- Italo eligió la pose de espalda con un brazo arriba para el encabezado de la pestaña Entrenamiento. Se usa el WebP transparente que ya estaba en el repo y se incluye en la copia sin conexión y en la versión de revisión.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
 ## 2026-12-08 · Codex · dos poses adicionales de la mascota
 
 - Se agregan `espalda-brazo-arriba.webp` y `pecho-lateral.webp` en `app/iconos/poses/`, con transparencia. Pecho lateral usa la versión recortada debajo de los antebrazos.

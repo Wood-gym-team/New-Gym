@@ -30,10 +30,14 @@ rep('<link rel="icon" href="iconos/icono-192.png" type="image/png">\n', '')
 rep('<link rel="apple-touch-icon" href="iconos/icono-180.png">\n', '')
 rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<script>window.GYM_CONFIG = { revision: true };</script>')  # para que se vea el formulario de cuenta (la capa demo no usa la nube)
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
-logo = 'data:image/png;base64,' + base64.b64encode(open(f'{APP}/iconos/logo.png', 'rb').read()).decode()
-h = h.replace('iconos/logo.png', logo)  # el logo puede ir en src="..." o como texto en el código
-progreso = 'data:image/webp;base64,' + base64.b64encode(open(f'{APP}/iconos/progreso-transparente.webp', 'rb').read()).decode()
-h = h.replace('iconos/progreso-transparente.webp', progreso)
+for ruta, tipo in (
+    ('iconos/logo.png', 'png'),
+    ('iconos/progreso-transparente.webp', 'webp'),
+    ('iconos/poses/espalda-brazo-arriba.webp', 'webp'),
+):
+    with open(f'{APP}/{ruta}', 'rb') as archivo:
+        url = f'data:image/{tipo};base64,' + base64.b64encode(archivo.read()).decode()
+    h = h.replace(ruta, url)  # La ruta puede aparecer en src o en el código.
 for peso in ('regular', 'semibold'):
     ruta = f'fuentes/woodgym-{peso}.woff'
     fuente = 'data:font/woff;base64,' + base64.b64encode(open(f'{APP}/{ruta}', 'rb').read()).decode()
