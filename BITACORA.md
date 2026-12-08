@@ -42,6 +42,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-08 · Codex · reintentos de publicación
+
+- GitHub Pages encontró dos archivos con el mismo nombre al reintentar la publicación. Se usa un nombre por intento y se apunta el despliegue al archivo correspondiente.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
 ## 2026-12-08 · Codex · pose del encabezado de Entrenamiento
 
 - Italo eligió la pose de espalda con un brazo arriba para el encabezado de la pestaña Entrenamiento. Se usa el WebP transparente que ya estaba en el repo y se incluye en la copia sin conexión y en la versión de revisión.
