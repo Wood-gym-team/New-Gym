@@ -42,6 +42,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-08 · Codex · dos poses adicionales de la mascota
+
+- Se agregan `espalda-brazo-arriba.webp` y `pecho-lateral.webp` en `app/iconos/poses/`, con transparencia. Pecho lateral usa la versión recortada debajo de los antebrazos.
+- Pendiente: asignar las poses a pantallas. Commit: el de este PR.
+
 ## 2026-12-08 · Codex · poses de la mascota
 
 - Se agregan las cuatro poses de madera ámbar en `app/iconos/poses/`: Entrenamiento, Récords, Cuenta y Músculos. Son WebP de 1254 × 1254 con fondo transparente, disponibles para asignar a las pantallas.
