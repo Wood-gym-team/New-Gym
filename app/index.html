@@ -844,14 +844,17 @@ html:has(.sheet-bg) { overflow: hidden; }
   --boton-borde: color-mix(in srgb, var(--boton-tinte) 78%, var(--line));
   justify-content: flex-start;
   gap: 10px;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+  justify-self: start;
   min-height: 42px;
   margin-top: 8px;
   padding: 8px 12px;
   font-size: 15px;
   text-align: left;
 }
-.emp-btn::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); flex: none; margin-inline-start: auto; margin-inline-end: 4px; }
+.emp-btn::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); flex: none; margin-inline-start: 4px; margin-inline-end: 2px; }
 .emp-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
 .btn.emp-btn.curso { --boton-tinte: var(--ok); }
 .emp-btn small { font-weight: 500; opacity: .85; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
