@@ -42,6 +42,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-08 · Claude (hilo "Agregar botón para empezar entrenamiento") · el abdomen ya no pinta una costilla
+
+- Italo notó que el muñeco de Abdomen pintaba una de las costillas. La región `abs` de `app/muneco.js` tenía dos puntos ([332, 354] y [485, 354]) que caían en la franja de arriba de los serratos, no en los oblicuos. Se sacaron; los oblicuos siguen en rojo porque se llenan desde el recto.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-07 · Claude (hilo "Agregar botón para empezar entrenamiento") · % por ejercicio en el encabezado del slot
 
 - Italo propuso mostrar la mejora por ejercicio, más chica y visible que el % general. El encabezado de cada slot muestra el promedio del % de las series marcadas hoy frente a la vez anterior (`pctSlot` en `app/index.html`). El % general de arriba no se tocó (es del hilo de Progreso).
