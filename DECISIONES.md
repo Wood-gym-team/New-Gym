@@ -14,6 +14,7 @@
 - El problema central: elegir rápido una alternativa equivalente cuando una máquina está ocupada, llevar las series duras por músculo en la semana y saber cuándo subir peso. (Italo, 2026-11-23)
 - **La app parte en blanco.** La rutina personal de Italo no va en el repo ni en los datos; él arma, ordena y edita sus días y ejercicios a mano. (Italo, 2026-11-23)
 - **Sesiones de ejemplo en la app real** (Italo, 2026-12-09): en Cuenta → Ajustes de administrador, «Agregar sesiones de ejemplo» suma a las sesiones reales las 12 semanas de ejemplo del artefacto (`app/datos-demo.js`). Se guardan aparte en el navegador, sin avisos en pantalla, y «Volver: quitar las de ejemplo» las saca. Nunca se suben a la cuenta. La app sigue partiendo en blanco para todos.
+- **Datos personales y dominadas** (Italo, 2026-12-09): el peso corporal se pide al crear la cuenta y se puede editar junto a la altura opcional en Cuenta → Datos personales. En dominadas, 0 significa peso corporal, un número positivo agrega lastre y uno negativo resta asistencia con elástico o máquina. Se guarda el peso corporal de cada serie para calcular su carga estimada y mantener el historial al editar el perfil.
 - El foco por ahora es la app; las consultas de series y volumen de su rutina vienen después. (Italo, 2026-11-23)
 
 ## Stack
