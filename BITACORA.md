@@ -42,6 +42,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Buscador de ejercicios con sinónimos
+
+- Italo pidió que el buscador encuentre sin tildes, en cualquier orden y con otras formas de decir el nombre (inglés, "tirón" por "jalón"). `exCoincide()` en app/index.html; campo opcional `alias` en data/ejercicios.json; `armar_catalogo.py` suma el nombre en inglés (fedb_id). El filtro de equipo quedó en un botón con símbolo de filtro al lado del buscador, y la ventana usa toda la pantalla.
+- Pendiente: Italo puede pedir más sinónimos; se agregan en `alias` y se corre `python3 scripts/armar_catalogo.py`.
+- Commit: el de este PR.
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Ventana de ejercicios con muñecos arriba y filtro por equipo
 
 - Italo pidió que al tocar un grupo de Entrenamiento la ventana de ejercicios se abra con los muñecos arriba (animación desde donde estaban) para seguir filtrando ahí, y un filtro simple por equipo. `excFila()` se usa en la página y en la ventana; `EX_EQUIPOS`, `S.exEq`, `excFlip()` (animación) llamada desde `render()`.

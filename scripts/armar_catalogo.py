@@ -68,6 +68,8 @@ def main():
             "why": f"Patrón {pat}; principal {MUS[CORTO[e['principal']]].lower()}.",
             "adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
             "tec": e["tecnica"],
+            # otras formas de decirlo, para el buscador (Italo 2026-12-09): sinónimos y el nombre en inglés
+            "alias": list(dict.fromkeys(e.get("alias", []) + ([e["fedb_id"].replace("_", " ").replace("-", " ").strip()] if e.get("fedb_id") else []))),
             "como": como,
             "img": [FOTOS + i for i in (f or {}).get("images", [])[:2]],
         }
