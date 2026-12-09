@@ -1785,7 +1785,8 @@ async function prLimpiar(abiertos) {
 // Sin búsqueda muestra los 2 PR más recientes; con texto busca entre todos por número, título o rama (Italo 2026-12-04).
 const prSinTilde = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // búsqueda de ejercicios: sin tildes y con las palabras en cualquier orden (Italo 2026-12-09)
-const exCoincide = (e, q) => { const t = prSinTilde([e.n, e.eq, ...e.p.map(m => MUS[m])].join(' ')); return prSinTilde(q).split(/\s+/).filter(Boolean).every(w => t.includes(w)); };
+const exSinTilde = x => String(x || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+const exCoincide = (e, q) => { const t = exSinTilde([e.n, e.eq, ...e.p.map(m => MUS[m])].join(' ')); return exSinTilde(q).split(/\s+/).filter(Boolean).every(w => t.includes(w)); };
 function prItems() {
   const P = S.prs || {}, todos = (P.lista || []).slice().sort((a, b) => (b.actualizado || '').localeCompare(a.actualizado || ''));
   const q = prSinTilde(S.prQ).replace(/^#/, '').trim();
