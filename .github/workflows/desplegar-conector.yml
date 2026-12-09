@@ -1,8 +1,11 @@
 # Publica el conector de IA (supabase/functions/mcp) en Supabase cuando cambia en main.
 # Ver docs/conector-ia.md.
 # Una sola vez en GitHub:
-#   Settings → Secrets and variables → Actions → Secrets: SUPABASE_ACCESS_TOKEN
-#   (un "access token" personal de Supabase: supabase.com/dashboard/account/tokens).
+#   Settings → Environments → New environment "supabase" → Deployment branches: solo main
+#   → Add secret SUPABASE_ACCESS_TOKEN (un "access token" personal de Supabase:
+#   supabase.com/dashboard/account/tokens). Va en el environment y no en los secretos del
+#   repo para que solo un flujo que corre en main lo pueda leer: con el secreto del repo,
+#   cualquier rama podría agregar un flujo que lo lea (ver docs/seguridad.md).
 # El proyecto se saca de la variable SUPABASE_URL que ya usa la publicación de la app
 # (https://<proyecto>.supabase.co); si algún día cambia, se puede fijar con la variable SUPABASE_PROYECTO.
 # Solo sube el código de la función: no toca la base de datos ni los ajustes de Auth.
@@ -20,6 +23,7 @@ concurrency:
 jobs:
   desplegar:
     runs-on: ubuntu-latest
+    environment: supabase
     steps:
       - uses: actions/checkout@v4
         with:
