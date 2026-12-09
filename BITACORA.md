@@ -238,6 +238,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-05 · Claude (hilo "Crear carpeta multimedia en el repo") · carpeta multimedia
+
+- Italo pidió una carpeta para ver todas las fotos del proyecto en GitHub. Nueva `multimedia/` con `capturas-app/` (general, progreso, rutinas, rutinas-base), `mapa-calor/`, `iconos-prototipo/` y `muneco-3d/` (para los prototipos del muñeco que Italo hace en Blender). El `README.md` muestra todo como galería y enlaza las imágenes que la app sí usa (`app/iconos/`, `disenos/`, `docs/img/`), que no se copiaron ni se movieron.
+- Se copiaron las imágenes de la carpeta compartida del proyecto (todas con datos de ejemplo). No se subieron los pantallazos del celular que Italo mandó por el chat, porque pueden traer sus datos reales y el repo es público.
+- Pendiente: Italo irá pasando imágenes (sobre todo del muñeco 3D) para sumarlas.
+- Commit: el de este PR.
+
 ## 2026-12-05 · Claude (hilo "Agregar botón para empezar entrenamiento") · "Todos" con muñeco completo
 
 - Italo encontró la lupa demasiado sutil (no la vio al buscar dónde agregar). Se saca la lupa y vuelve una séptima tarjeta "Todos" con el muñeco de cuerpo completo (todo en rojo) que abre todos los ejercicios. Mismo PR 78.
