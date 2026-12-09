@@ -1918,7 +1918,7 @@ function viewCuenta() {
     : e.pendientes && e.error && e.error !== 'Sin conexión' ? `No se ${e.pendientes > 1 ? 'pudieron' : 'pudo'} subir ${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''}. Quedan guardados en el celular.`
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
-  return `${cabeceraPestana('Cuenta', 'Tus datos y la nube', 'iconos/poses/entrenamiento.svg')}
+  return `${cabeceraPestana('Cuenta', 'Tus datos y la nube', 'iconos/poses/chicas/entrenamiento.webp')}
   <div class="cuenta">
     <section class="card cuenta-perfil">
       <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
@@ -3222,7 +3222,7 @@ function detalleProgreso(d) {
 function viewProgreso() {
   const d = cumpDatos();
   return `
-    ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/poses/pecho-lateral.svg')}
+    ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/pecho-lateral.webp')}
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
     <section class="inicio-seccion" id="pg-rec">${recordsDetalle()}</section>
     <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
@@ -3339,7 +3339,7 @@ function viewInicio() {
       </div>` : ''}
     </div>`;
   return `
-    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/espalda-brazo-arriba.svg')}
+    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
     <div class="rut-list">${RUT.map((x, k) => x.auto ? '' : item(x, k)).join('')}</div>
@@ -3678,7 +3678,7 @@ function ruedita(texto = 'Cargando…', grande = false) {
 }
 function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
   return `<header class="cab-pestana">
-    <img src="${icono}" width="44" height="44" alt="">
+    <img src="${icono}" width="44" height="44" alt="" data-fija>
     <div><h1>${titulo}</h1>${bajada ? `<p class="small muted">${bajada}</p>` : ''}</div>
   </header>`;
 }
@@ -3702,9 +3702,14 @@ function render() {
   const pgAnterior = r.querySelector('.pg-hoja'), pgScroll = pgAnterior?.scrollTop;
   const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
+  // Las imágenes fijas de los encabezados se guardan antes de redibujar y se vuelven a poner después.
+  // Si se creara un <img> nuevo en cada redibujo, el navegador la decodifica de nuevo y a veces
+  // pinta un cuadro vacío: ese era el parpadeo de los encabezados (Italo, 2026-12-09).
+  const fijas = new Map();
+  r.querySelectorAll('img[data-fija]').forEach(im => { if (im.complete && im.naturalWidth) fijas.set(im.outerHTML, im); });
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
-      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
+      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
       <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${S.tab === 'inicio' ? empBoton(true) : fab}
     </header>`}
@@ -3760,6 +3765,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     ${tag('cambiar el orden sin saber que afecta el rendimiento')}
     <div class="btn-row"><button class="btn ghost" data-a="sheetClose">Mantener orden</button><button class="btn primary" data-a="sheetGo">Hacerlo igual</button></div>
   </div></div>` : ''}`;
+  if (fijas.size) r.querySelectorAll('img[data-fija]').forEach(im => { const v = fijas.get(im.outerHTML); if (v) { im.replaceWith(v); fijas.delete(im.outerHTML); } });
   window.MUNECO.actualizar(r);
   excFlip();
   S.pulse = false; S.restIn = false;
