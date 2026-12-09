@@ -42,6 +42,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · Aclaración de marcha blanca al instalar
+
+- Italo: que quien instala sin conocernos entienda por qué no está en Google Play ni App Store y confíe. Solo al tocar el botón, no al lado.
+- `app/instalar.js`: al tocar Instalar o Abrir, el aviso de arriba agrega una línea chica: "Woodgym está en marcha blanca, el paso previo para postular a Google Play y App Store. Por eso se instala directo desde woodgym.fit: es segura y no descarga archivos." Con Chrome, sale junto a la ventana de instalación del navegador.
+- Commit: el de este PR.
+
+---
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · Botón fijo "Instalar app" / "Abrir aplicación"
 
 - Italo: a él no le salía nada con la app desinstalada (Chrome no siempre lanza `beforeinstallprompt` justo después de desinstalar, y el botón dependía de ese evento). Pidió el botón siempre fijo y que diga "Abrir aplicación" si ya está instalada.
