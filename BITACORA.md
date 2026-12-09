@@ -42,6 +42,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Actualizar artefacto con la app actual") · Modo ejemplo en la app real
+
+- Italo quería ver en la app real las sesiones de ejemplo que ve en el artefacto (eligió "Modo ejemplo en la app"). `scripts/artefacto/datos-demo.js` pasa a `app/datos-demo.js` (armar.py lo lee de ahí). En Cuenta hay una tarjeta «Ver con datos de ejemplo»: guarda `gym-ejemplo` en el navegador, recarga y arranca con `crearDatosDemo` (12 semanas, guardadas aparte en `gym-demo-v4`, sin nube). En ese modo, Cuenta muestra «Estás viendo datos de ejemplo» con «Volver a mis datos». El artefacto no muestra la tarjeta. `sw.js` guarda `datos-demo.js` para usarlo sin señal.
+- También se fusionó el PR 90 (color a 0% en todo el muñeco), con aprobación de Italo.
+- Pendiente: nada.
+
 ## 2026-12-08 · Claude (hilo "Actualizar artefacto con la app actual") · Abdomen ya no pinta una costilla
 
 - Italo comentó en el artefacto que la figura de Abdomen pintaba "una de las costillas". Dos puntos de la región `abs` en `app/muneco.js` ([332,354] y [485,354]) caían en una franja del serrato a cada lado. Se sacaron: el abdomen queda con los seis cuadros y los oblicuos de abajo.
