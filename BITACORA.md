@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-09 | Hilo Claude "Agregar botón para instalar la app" | `claude/project-thread-hwwn3g` | `app/instalar.js` (nuevo), una línea en `app/index.html` y `app/sw.js` |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
