@@ -42,6 +42,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · Botón fijo "Instalar app" / "Abrir aplicación"
+
+- Italo: a él no le salía nada con la app desinstalada (Chrome no siempre lanza `beforeinstallprompt` justo después de desinstalar, y el botón dependía de ese evento). Pidió el botón siempre fijo y que diga "Abrir aplicación" si ya está instalada.
+- `app/instalar.js`: `WG_INSTALAR.estado()` da 'instalar', 'abrir' o null (dentro de la app). Sin evento, el botón abre el aviso con la pista del menú del navegador (⋮ → Instalar app / Agregar a la pantalla principal; en iPhone, Compartir). Si `navigator.getInstalledRelatedApps()` dice que está instalada (Chrome con Android; el manifiesto ahora se nombra en `related_applications`), dice "Abrir aplicación" y en Android intenta abrirla con un `intent://` (si el sistema no la abre, queda la pista "Ábrela desde el ícono Woodgym"). En iPhone no se puede saber si está instalada.
+- Sin probar en un celular real: el `intent://` y `getInstalledRelatedApps` solo se probaron simulados.
+- Commit: el de este PR.
+
+---
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · "Instalar app" chico bajo el logo
 
 - Italo: el botón para instalar, chico y sutil, fijo bajo el logo, en vez de en Cuenta.

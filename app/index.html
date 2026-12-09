@@ -1868,7 +1868,10 @@ function disControl(k, fig = '') {
 // que se prueba en vivo y solo se guarda con "Confirmar" (Italo 2026-12-04: que no cambie por un toque sin querer).
 // Instalar app (Italo 2026-12-09): botón chico bajo el nombre en Inicio. Solo sale si se puede instalar.
 function instalarMini() {
-  return window.WG_INSTALAR && window.WG_INSTALAR.puede() ? '<button class="inst-mini" data-a="instalarApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar app</button>' : '';
+  const e = window.WG_INSTALAR && window.WG_INSTALAR.estado();
+  if (!e) return '';
+  const ico = e === 'abrir' ? '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>' : '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
+  return `<button class="inst-mini" data-a="instalarApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico}</svg>${e === 'abrir' ? 'Abrir aplicación' : 'Instalar app'}</button>`;
 }
 window.addEventListener('wg-instalar', () => { if (S.tab === 'inicio') render(); });
 function disenoCard() {
