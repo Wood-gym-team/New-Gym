@@ -3281,9 +3281,9 @@ function viewInicio() {
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
     <div class="rut-list">${RUT.map((x, k) => x.auto ? '' : item(x, k)).join('')}</div>
-    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>
     ${RUT.some(x => x.auto) ? `<div class="sec-t sec-recup"><span class="eyebrow">Por recuperar</span></div>
-    <div class="rut-list">${RUT.map((x, k) => x.auto ? item(x, k) : '').join('')}</div>` : ''}`;
+    <div class="rut-list">${RUT.map((x, k) => x.auto ? item(x, k) : '').join('')}</div>` : ''}
+    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>`;
 }
 function viewHoy() {
   if (S.home) return viewInicio();
