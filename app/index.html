@@ -1863,6 +1863,14 @@ function disControl(k, fig = '') {
 }
 // En Cuenta, un botón abre la ventana "Opciones de diseño"; dentro, otro botón abre el color del muñeco,
 // que se prueba en vivo y solo se guarda con "Confirmar" (Italo 2026-12-04: que no cambie por un toque sin querer).
+// Instalar aplicación (Italo 2026-12-09): queda en Cuenta para quien cerró el aviso de arriba. Solo sale si se puede instalar.
+function instalarCard() {
+  if (!window.WG_INSTALAR || !window.WG_INSTALAR.puede()) return '';
+  return `<section class="card">
+    <h2><button class="hs-row cuenta-fila" data-a="instalarApp"><span><span class="cuenta-titulo">Instalar aplicación</span><span class="small muted">Woodgym en tu pantalla de inicio</span></span><span class="fold-chev" aria-hidden="true">›</span></button></h2>
+  </section>`;
+}
+window.addEventListener('wg-instalar', () => { if (S.tab === 'cuenta') render(); });
 function disenoCard() {
   return `<section class="card">
     <h2><button class="hs-row cuenta-fila" data-a="disAbrir" data-v="menu"><span><span class="cuenta-titulo">Opciones de diseño</span><span class="small muted">Color del fondo y del muñeco</span></span><span class="fold-chev" aria-hidden="true">›</span></button></h2>
@@ -1930,6 +1938,7 @@ function viewCuenta() {
     </section>
     ${iaCard()}
     ${sesionesCuenta()}
+    ${instalarCard()}
     ${disenoCard()}
     ${comentariosCard()}
     ${datosCard()}
@@ -2134,6 +2143,7 @@ const CUENTA_ACC = {
     location.replace(new URL((EN_PRUEBA ? '../' : 'pr/') + (+n) + '/', location.href).href);
   },
   prOficial() { location.replace(new URL('../../', location.href).href); },
+  instalarApp() { if (window.WG_INSTALAR) window.WG_INSTALAR.abrir(); },
   disAbrir(v) { if (v === 'muneco') S.disAntes = { ...(S.diseno || {}) }; S.disVer = v; render(); },
   disCerrar() { S.disVer = null; render(); },
   disCancelar() { S.diseno = S.disAntes || S.diseno; usarDiseno(); S.disVer = 'menu'; render(); },
