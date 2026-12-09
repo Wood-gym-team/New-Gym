@@ -1223,6 +1223,18 @@ const S = { hsFold: true, fold: {}, orderOk: {}, conflictOk: {},
 };
 
 const fmt = n => (Math.round(n*10)/10).toString().replace('.', ',');
+const esDominada = id => id === 'dominadas';
+const numeroIngresado = valor => Number(String(valor).trim().replace('−', '-').replace(',', '.'));
+const pesoDelPerfil = () => S.perfil?.pesoKg ?? null;
+function cargaEfectiva(id, peso, corporal) {
+  if (!esDominada(id)) return peso;
+  return corporal > 0 && peso != null && corporal + peso > 0 ? corporal + peso : null;
+}
+function pesoDominadaTxt(peso, unidad) {
+  if (peso === 0) return 'Peso corporal';
+  return peso > 0 ? `+${fmt(peso)} ${unidad} de lastre` : `${fmt(Math.abs(peso))} ${unidad} de asistencia`;
+}
+
 // kg/lb se elige por slot: S.unit lee el del slot que se está dibujando (o el activo)
 let unitSlot = null;
 Object.defineProperty(S, 'unit', { get() { return S.units[unitSlot ?? S.si] || 'kg'; }, set(v) { S.units[S.si] = v; } });
@@ -1239,17 +1251,26 @@ const muscles = si => { const e = exOf(si); return [...e.p, ...e.s]; };
 // Subida o caída de una serie frente a la misma serie de la vez anterior (Italo 2026-12-05).
 // Compara fuerza estimada: peso × (1 + (reps + RIR) / 30). Sin vez anterior no hay número.
 const fuerzaSerie = (w, r, rir) => w > 0 && r > 0 ? w * (1 + (r + (rir ?? 2)) / 30) : null;
-function pctSerie(si, i, w, r, rir) {
+function pctSerie(si, i, w, r, rir, corporal = pesoDelPerfil()) {
   const L = exOf(si).last; if (!L || L.r[i] == null) return null;
   const w0 = L.ws ? L.ws[i] : L.w, r0 = L.r[i], rir0 = L.rir ? L.rir[i] : 2;
-  // Sin peso (peso corporal) se comparan reps + RIR.
+  if (esDominada(exIdOf(si))) {
+    const anterior = cargaEfectiva('dominadas', w0, L.corporal?.[i]);
+    const actual = cargaEfectiva('dominadas', w, corporal);
+    if (anterior != null && actual != null) {
+      const a = fuerzaSerie(anterior, r0, rir0), b = fuerzaSerie(actual, r, rir);
+      return a && b ? Math.round((b / a - 1) * 100) : null;
+    }
+    return w != null && w === w0 && r0 > 0 && r > 0 ? Math.round(((r + (rir ?? 2)) / (r0 + (rir0 ?? 2)) - 1) * 100) : null;
+  }
+  // Sin peso se comparan reps + RIR.
   const a = w0 > 0 ? fuerzaSerie(w0, r0, rir0) : !w && r0 > 0 ? r0 + (rir0 ?? 2) : null;
   const b = w0 > 0 ? fuerzaSerie(w, r, rir) : r > 0 ? r + (rir ?? 2) : null;
   return a && b ? Math.round((b / a - 1) * 100) : null;
 }
 // Avance del ejercicio hoy (Italo 2026-12-07): promedio del % de las series ya marcadas frente a la vez anterior.
 function pctSlot(si) {
-  const ex = exIdOf(si), ps = logsFor(si).map((l, i) => l.ex === ex ? pctSerie(si, i, l.w, l.r, l.rir) : null).filter(p => p != null); // solo series del ejercicio elegido, contra su propio historial
+  const ex = exIdOf(si), ps = logsFor(si).map((l, i) => l.ex === ex ? pctSerie(si, i, l.w, l.r, l.rir, l.corporal ?? null) : null).filter(p => p != null); // solo series del ejercicio elegido, contra su propio historial
   return ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null;
 }
 const pctSigno = p => `${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(p)}%`;
@@ -1268,7 +1289,9 @@ function kaching(k) {
 }
 // Récord personal al marcar la serie: una placa dorada que sube sobre la fila, después del % (2026-12-05).
 function recTexto(k) {
-  const u = unidadDe(k.si), peso = k.w > 0 ? `${fmt(enUnidad(k.w, u))} ${u}` : 'sin peso';
+  const u = unidadDe(k.si);
+  const peso = esDominada(k.ex ?? exIdOf(k.si)) ? pesoDominadaTxt(enUnidad(k.w, u), u).toLowerCase()
+    : k.w > 0 ? `${fmt(enUnidad(k.w, u))} ${u}` : 'sin peso';
   return k.t.includes('peso') ? `Récord de peso · ${peso}` : k.t.includes('fuerza') ? 'Récord de fuerza' : `Récord · ${k.r} reps con ${peso}`;
 }
 function fiestaRecord(k) {
@@ -1302,21 +1325,22 @@ const stepOf = e => e.eq === 'Mancuernas' ? 2 : (e.eq === 'Sin máquina' ? 5 : 2
 const roundTo = (x, st) => Math.round(x / st) * st;
 function plan(si) {
   const d = DAY[si], e = exOf(si), [lo, hi] = d.reps, n = nS(si);
-  if (!e.last) return { why: 'nuevo', w: e.sugW ?? 0, reps: Array.from({length: n}, () => lo) };
+  const dom = esDominada(exIdOf(si));
+  if (!e.last) return { why: 'nuevo', w: dom ? 0 : e.sugW ?? 0, reps: Array.from({length: n}, () => lo) };
   const L = e.last, lr = L.r, rr = L.rir || lr.map(() => 2), k = lr.length - 1, st = stepOf(e);
   const descend = Array.from({length: n}, (_, i) => Math.min(hi, lo + (n - 1 - i)));
   // validación de un salto reciente
-  if (L.jump && lr.some(x => x < lo)) {
+  if (!dom && L.jump && lr.some(x => x < lo)) {
     const w = Math.max(st, Math.min(L.w - st, roundTo(L.w * 0.95, st)));
     return { why: 'grande', w, reps: descend, from: L.w };
   }
-  if (L.jump && rr[k] >= 3) {
+  if (!dom && L.jump && rr[k] >= 3) {
     const w = Math.max(L.w + st, roundTo(L.w * 1.05, st));
     return { why: 'chico', w, reps: descend, from: L.w };
   }
   // subir peso: la última serie llegó al tope con 1-2 en reserva (aislados: 0-2)
   const minRir = d.type === 'iso' ? 0 : 1;
-  if (lr[k] >= hi && rr[k] >= minRir && rr[k] <= 2) {
+  if (!dom && lr[k] >= hi && rr[k] >= minRir && rr[k] <= 2) {
     const w = Math.max(L.w + st, roundTo(L.w * 1.06, st));
     return { why: 'peso', w, reps: descend, from: L.w, pct: Math.round((w / L.w - 1) * 100) };
   }
@@ -1404,7 +1428,12 @@ function progressionNote(si) {
   if (ls.length < nS(si)) return null;
   const l = ls[ls.length - 1], minRir = d.type === 'iso' ? 0 : 1;
   if (l.r >= d.reps[1] && l.rir >= minRir && l.rir <= 2) {
-    const st = stepOf(e), w = Math.max(l.w + st, roundTo(l.w * 1.06, st));
+    const st = stepOf(e);
+    if (esDominada(l.ex)) {
+      const w = l.w < 0 ? Math.min(0, l.w + st) : l.w + st;
+      return `Llegaste al tope con ${l.rir} en reserva. Para la próxima, prueba ${pesoDominadaTxt(toU(w), S.unit).toLowerCase()}.`;
+    }
+    const w = Math.max(l.w + st, roundTo(l.w * 1.06, st));
     return `La última serie llegó al tope (${d.reps[1]}) con ${l.rir} en reserva. La próxima vez sube a ${fmt(toU(w))} ${S.unit} (+${Math.round((w / l.w - 1) * 100)}%): la última serie debería caer cerca de ${d.reps[0]}.`;
   }
   return null;
@@ -1475,7 +1504,7 @@ function filaSerie(si, l) {
 }
 function registrarSerie(si, l) {
   const f = filaSerie(si, l), rut = S.rut; l.n = f.numero;
-  enCola(async () => { const sid = await asegurarSesion(rut); await DB.series.agregar({ ...f, id: l.id, sesion_id: sid }); });
+  enCola(async () => { const sid = await asegurarSesion(rut); await DB.series.agregar({ ...f, id: l.id, sesion_id: sid, ...(esDominada(l.ex) ? { peso_corporal_kg: l.corporal } : {}) }); });
 }
 function cambiarSerie(si, l) {
   if (!l.id) return; const f = filaSerie(si, l);
@@ -1491,7 +1520,7 @@ function renumerar(si) {
 function registrarDrop(si, l, dp) {
   const u = unidadDe(si), d = DAY[si], rut = S.rut;
   const f = { ejercicio_id: l.ex, slot_id: d.id || null, posicion: pos(si), numero: l.n || logsFor(si).indexOf(l) + 1, peso: enUnidad(dp.w, u), unidad: u, reps: dp.r, rir: 0, drop_de: l.id };
-  enCola(async () => { const sid = await asegurarSesion(rut); await DB.series.agregar({ ...f, id: dp.id, sesion_id: sid }); });
+  enCola(async () => { const sid = await asegurarSesion(rut); await DB.series.agregar({ ...f, id: dp.id, sesion_id: sid, ...(esDominada(l.ex) ? { peso_corporal_kg: l.corporal ?? null } : {}) }); });
 }
 function cambiarDrop(si, dp) {
   if (!dp.id) return; const u = unidadDe(si);
@@ -1512,7 +1541,7 @@ async function recargarRegistro() {
   await Promise.all(Object.keys(EX).map(async id => {
     const u = await DB.series.ultimaVez(id, { sinSesion: sid });
     const ss = u ? u.series.filter(x => !x.drop_de) : [];
-    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? 2), pos: ss[0].posicion ?? null, jump: false } : null;
+    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? 2), corporal: id === 'dominadas' ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
   }));
   const lunes = lunesDe(new Date()), desde = new Date(lunes); desde.setDate(desde.getDate() - 7 * 12);
   const ses = await DB.sesiones.listar({ desde: desde.toISOString() });
@@ -1561,6 +1590,7 @@ async function cargarRutinas() {
 async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   META = { ...META_BASE, ...(a.metas || {}) };
+  S.perfil = a.perfil || {};
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
@@ -1629,14 +1659,21 @@ async function alCambiarDatos(e) {
     await recargarRegistro();
   }
   const a = document.activeElement;
-  if (!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) { useDay(S.edSheet ? S.edRut : S.rut); render(); }
+  if (!S.perfilF && !(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) { useDay(S.edSheet ? S.edRut : S.rut); render(); }
 }
 async function arrancar(crearDatos) {
   try { DB = await crearDatos(CONFIG || {}); if (EJEMPLO && window.crearDatosDemo && !(CONFIG && CONFIG.revision)) { const u = DB.cuenta.usuario(); EJEMPLO = !!u && localStorage.getItem('gym-ejemplo') === u.id; if (EJEMPLO) await sumarEjemplos(); } }
   catch (e) { document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el registro del celular: ${esc(e.message || e)}</p>`; return; }
   DB.alCambiar(alCambiarDatos);
   // volviendo de Google con el código: termina de entrar (o muestra por qué no se pudo)
-  try { if (await DB.cuenta.volverDeGoogle?.()) { await entrarApp(); return; } }
+  try {
+    const u = await DB.cuenta.volverDeGoogle?.();
+    if (u) {
+      await entrarApp();
+      if (u.googleNuevo && pesoDelPerfil() == null) CUENTA_ACC.perfilAbrir('nuevo');
+      return;
+    }
+  }
   catch (err) { S.pantalla = 'login'; S.loginF = { error: errorGoogle(err) }; render(); return; }
   const e = DB.estado();
   let invitado = false; try { invitado = localStorage.getItem('gym-invitado-ok') === '1'; } catch {}
@@ -1678,7 +1715,10 @@ function viewLogin() {
       <label class="small muted" for="lgMail">Correo</label>
       <input class="txt" id="lgMail" type="email" autocomplete="email" inputmode="email" value="${esc(L.email || '')}">
       ${crear ? `<label class="small muted" for="lgNombre">Nombre</label>
-      <input class="txt" id="lgNombre" type="text" autocomplete="name" autocapitalize="words" value="${esc(L.nombre || '')}">` : ''}
+      <input class="txt" id="lgNombre" type="text" autocomplete="name" autocapitalize="words" value="${esc(L.nombre || '')}">
+      <label class="small muted" for="lgPeso">Peso corporal (kg)</label>
+      <input class="txt" id="lgPeso" inputmode="decimal" required value="${esc(L.peso || '')}" aria-describedby="lgPesoAyuda">
+      <small class="small muted" id="lgPesoAyuda">Para calcular la carga de tus dominadas. Lo puedes cambiar en Cuenta.</small>` : ''}
       <label class="small muted" for="lgPass">Contraseña${crear ? ' (mínimo 6 caracteres)' : ''}</label>
       <input class="txt" id="lgPass" type="password" autocomplete="${crear ? 'new-password' : 'current-password'}">
       ${crear ? `<label class="small muted" for="lgPass2">Repetir contraseña</label>
@@ -1708,7 +1748,7 @@ function hsSheet() {
   const grupos = [];
   V.series.filter(x => !x.drop_de).forEach(x => { let g = grupos.find(g => g.ex === x.ejercicio_id && g.pos === x.posicion); if (!g) grupos.push(g = { ex: x.ejercicio_id, pos: x.posicion, filas: [] }); g.filas.push(x); });
   const fila = (x, drop) => `<div class="hs-set ${drop ? 'drop' : ''}"><span class="hs-n">${drop ? '↳' : x.numero}</span>
-      <label class="cellw"><input class="cell" inputmode="decimal" data-hs="${x.id}" data-f="peso" value="${x.peso ?? ''}" aria-label="Peso"><span class="u">${x.unidad || 'kg'}</span></label>
+      <label class="cellw"><input class="cell" inputmode="${esDominada(x.ejercicio_id) ? 'text' : 'decimal'}" data-hs="${x.id}" data-f="peso" value="${x.peso ?? ''}" aria-label="Peso"><span class="u">${x.unidad || 'kg'}</span></label>
       <label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="reps" value="${x.reps ?? ''}" aria-label="Repeticiones"><span class="u">reps</span></label>
       ${drop ? '<span></span>' : `<label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="rir" value="${x.rir ?? ''}" aria-label="RIR"><span class="u">RIR</span></label>`}
       <button class="hs-del" data-a="hsDel" data-v="${x.id}" aria-label="Borrar serie">✕</button></div>`;
@@ -1941,6 +1981,7 @@ function viewCuenta() {
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>
+    ${perfilCard()}
     ${iaCard()}
     ${sesionesCuenta()}
     ${disenoCard()}
@@ -1952,6 +1993,31 @@ function viewCuenta() {
       <p class="small muted">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>
     </footer>
   </div>`;
+}
+function perfilCard() {
+  const { pesoKg, alturaCm } = S.perfil || {};
+  const peso = pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar';
+  const altura = alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar';
+  return `<section class="card">
+    <button class="hs-row cuenta-fila" data-a="perfilAbrir">
+      <span><b class="cuenta-titulo">Datos personales</b><span class="small muted">${peso} · ${altura}</span></span>
+      <span class="fold-chev" aria-hidden="true">›</span>
+    </button>
+  </section>`;
+}
+function perfilSheet() {
+  const F = S.perfilF;
+  return `<div class="sheet-bg" data-a="perfilCerrar"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo">
+    <h2 id="perfilTitulo">Datos personales</h2>
+    <p class="small muted">Tu peso corporal se usa para calcular la carga de las dominadas.</p>
+    <label class="small" for="perfilPeso">Peso corporal (kg)</label>
+    <input class="txt" id="perfilPeso" inputmode="decimal" value="${esc(F.peso)}" ${F.guardando ? 'disabled' : ''}>
+    <label class="small" for="perfilAltura">Altura (cm) · opcional</label>
+    <input class="txt" id="perfilAltura" inputmode="decimal" value="${esc(F.altura)}" ${F.guardando ? 'disabled' : ''}>
+    ${F.error ? `<p class="small" role="alert">${esc(F.error)}</p>` : ''}
+    <button class="btn primary block" data-a="perfilGuardar" ${F.guardando ? 'disabled' : ''}>${F.guardando ? 'Guardando…' : 'Guardar'}</button>
+    <button class="btn ghost block" data-a="perfilCerrar" ${F.guardando ? 'disabled' : ''}>${F.nuevo ? 'Ahora no' : 'Cancelar'}</button>
+  </div></div>`;
 }
 // Tus datos (2026-12-05): política, descargar todo y borrar la cuenta (lo piden la ley y las tiendas)
 function datosCard() {
@@ -2078,14 +2144,49 @@ const CUENTA_ACC = {
   },
   async hsCerrar() { const V = S.hsVer; S.hsVer = null; if (V && V.cambio) await enCola(recargarRegistro); render(); },
   lgModo() { const L = S.loginF; L.modo = L.modo === 'crear' ? 'entrar' : 'crear'; L.error = null; L.sinConfirmar = false; L.email = document.getElementById('lgMail')?.value || L.email; render(); },
+  perfilAbrir(modo) {
+    const { pesoKg, alturaCm } = S.perfil || {};
+    S.perfilF = { peso: pesoKg ?? '', altura: alturaCm ?? '', nuevo: modo === 'nuevo' };
+    render();
+    document.getElementById('perfilPeso')?.focus({ preventScroll: true });
+  },
+  perfilCerrar() {
+    if (S.perfilF?.guardando) return;
+    S.perfilF = null;
+    render();
+  },
+  async perfilGuardar() {
+    const F = S.perfilF;
+    if (!F || F.guardando) return;
+    F.peso = document.getElementById('perfilPeso').value.trim();
+    F.altura = document.getElementById('perfilAltura').value.trim();
+    const pesoKg = F.peso ? numeroIngresado(F.peso) : null;
+    const alturaCm = F.altura ? numeroIngresado(F.altura) : null;
+    F.error = (F.peso || F.nuevo) && !(Number.isFinite(pesoKg) && pesoKg > 0) ? 'Ingresa un peso mayor que cero.'
+      : F.altura && !(Number.isFinite(alturaCm) && alturaCm > 0) ? 'Ingresa una altura mayor que cero.' : null;
+    if (F.error) { render(); return; }
+    F.guardando = true; render();
+    try {
+      const perfil = { pesoKg, alturaCm };
+      await DB.ajustes.guardar({ perfil });
+      S.perfil = perfil;
+      S.perfilF = null;
+    } catch {
+      F.error = 'El cambio no se pudo guardar. Intenta de nuevo.';
+      F.guardando = false;
+    }
+    render();
+  },
   async lgEntrar() {
     const L = S.loginF, val = (id) => document.getElementById(id)?.value || '';
     const email = val('lgMail').trim(), pass = val('lgPass'), crear = L.modo === 'crear';
     const nombre = val('lgNombre').trim(), pass2 = val('lgPass2');
+    const peso = val('lgPeso').trim(), pesoKg = numeroIngresado(peso);
     const acepto = !!document.getElementById('lgAcepto')?.checked;
-    L.email = email; L.nombre = nombre; L.acepto = acepto; L.sinConfirmar = false; L.reenviado = false;
+    L.email = email; L.nombre = nombre; L.peso = peso; L.acepto = acepto; L.sinConfirmar = false; L.reenviado = false;
     const falta = !email ? 'Falta el correo.'
       : crear && !nombre ? 'Falta tu nombre.'
+      : crear && !(Number.isFinite(pesoKg) && pesoKg > 0) ? 'Ingresa tu peso corporal en kg.'
       : !pass ? 'Falta la contraseña.'
       : crear && pass.length < 6 ? 'La contraseña debe tener al menos 6 caracteres.'
       : crear && pass !== pass2 ? 'Las contraseñas no coinciden.'
@@ -2094,7 +2195,7 @@ const CUENTA_ACC = {
     L.ocupado = true; L.error = null; render();
     try {
       if (crear) {
-        const r = await DB.cuenta.crear(email, pass, nombre);
+        const r = await DB.cuenta.crear(email, pass, nombre, pesoKg);
         if (r.confirmarCorreo) { L.ocupado = false; L.modo = 'entrar'; L.revisar = email; render(); return; }
       } else await DB.cuenta.entrar(email, pass);
       L.ocupado = false; await entrarApp();
@@ -2355,13 +2456,21 @@ function act(a, v) {
     }
     case 'sheetGo': { if (S.sheet.reorder) { S.view = S.sheet.reorder; S.sheet = null; break; } const j = S.sheet.go; S.sheet = null; S.si = j; S.fold[j] = false; S.draft = makeDraft(j); S.swap = null; S.showWhy = false; S.scrollCur = true; break; }
     case 'sheetClose': S.sheet = null; break;
-    case 'w': S.draft.w = Math.max(0, S.draft.w + (+v)); break;
+    case 'w': S.draft.w = esDominada(exIdOf(si)) ? S.draft.w + Number(v) : Math.max(0, S.draft.w + Number(v)); break;
     case 'r': S.draft.r = Math.max(0, S.draft.r + (+v)); break;
     case 'rir': S.draft.rir = +v; break;
     case 'log': {
       if (S.draft.rir == null) { S.msg = { cls:'info', t:'Falta el RIR.', s:'Anota en la casilla RIR cuántas repeticiones más podías hacer.' }; break; }
+      const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir };
+      if (esDominada(nl.ex)) {
+        nl.corporal = pesoDelPerfil();
+        if (nl.corporal != null && nl.w < 0 && nl.corporal + nl.w <= 0) {
+          S.msg = { cls: 'info', t: 'Revisa la asistencia.', s: 'Debe ser menor que tu peso corporal registrado.' };
+          break;
+        }
+      }
       if (!S.order.includes(si)) S.order.push(si);
-      const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir }; S.logs.push(nl); registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
+      S.logs.push(nl); registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
       S.msg = feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
       const pn = progressionNote(si); if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
       S.restLen = restSecs(si); S.restEnd = Date.now() + S.restLen * 1000; S.restIn = true; S.restSlot = si;
@@ -2465,7 +2574,7 @@ function act(a, v) {
     case 'hoyVacioA': S.pick = 'today'; S.q = ''; break;
     case 'hoyVacioNo': S.hoyVacio = false; S.insAfter = null; break;
     case 'insBi': S.insBi = v === '1'; break;
-    case 'dropAdd': { const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) break; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd) S.restEnd = Date.now() + S.restLen * 1000; break; }
+    case 'dropAdd': { const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) break; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: esDominada(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd) S.restEnd = Date.now() + S.restLen * 1000; break; }
     case 'dropNow': { if (isDone(si)) break; const n = logsFor(si).length; act('log'); if (logsFor(si).length === n) return; if (S.si !== si) { S.si = si; S.draft = makeDraft(si); S.msg = null; S.scrollCur = false; } act('dropAdd'); return; }
     case 'dropDel': { const [i, k] = v.split(',').map(Number), l = logsFor(si)[i]; if (l && l.drops && l.drops[k]) { const dp = l.drops.splice(k, 1)[0]; if (dp.id) enCola(() => DB.series.borrar(dp.id)); } break; }
     case 'exInfoClose': S.exInfo = null; break;
@@ -2616,8 +2725,8 @@ function calcFuerza(ser, desde) {
   const ex = {};
   ser.forEach(x => {
     if (x.drop_de || !EX[x.ejercicio_id]) return;
-    const kg = kgDe(x.peso, x.unidad);
-    if (!kg || !x.reps) return; // sin peso (dominadas, flexiones) no hay fuerza estimada
+    const kg = cargaEfectiva(x.ejercicio_id, kgDe(x.peso, x.unidad), x.peso_corporal_kg);
+    if (!(kg > 0) || !x.reps) return;
     const w = Math.round((lunesDe(new Date(x.hecha_en)) - desde) / 6048e5);
     if (w < 0 || w >= nSem) return;
     const v = e1rm(kg, x.reps, x.rir), e = ex[x.ejercicio_id] = ex[x.ejercicio_id] || {};
@@ -2638,18 +2747,18 @@ let REC_BASE = {}, REC = { st: {}, ev: [] };
 const recClave = kg => String(Math.round((kg || 0) * 4) / 4);
 const recNuevo = () => ({ kg: 0, kgR: 0, kgF: null, fz: 0, fzS: null, reps: {} });
 const recCopia = s => ({ ...s, reps: { ...s.reps } });
-function recTipos(s, kg, r, rir) {
+function recTipos(s, kg, r, rir, carga = kg) {
   const t = [];
   if (!r) return t;
   if (kg > 0 && kg > s.kg + 1e-6) t.push('peso'); // de 0 (sin peso) a con lastre también cuenta
-  if (kg > 0 && s.fz > 0 && e1rm(kg, r, rir) > s.fz + 0.05) t.push('fuerza');
+  if (carga > 0 && s.fz > 0 && e1rm(carga, r, rir) > s.fz + 0.05) t.push('fuerza');
   const k = s.reps[recClave(kg)]; if (k && r > k.r) t.push('reps');
   return t;
 }
-function recAplicar(s, kg, r, rir, f) {
+function recAplicar(s, kg, r, rir, f, carga = kg) {
   if (!r) return;
   if (kg > s.kg + 1e-6) { s.kg = kg; s.kgR = r; s.kgF = f; } else if (Math.abs(kg - s.kg) < 1e-6 && r > s.kgR) { s.kgR = r; s.kgF = f; }
-  if (kg > 0) { const v = e1rm(kg, r, rir); if (v > s.fz) { s.fz = v; s.fzS = { kg, r, rir, f }; } }
+  if (carga > 0) { const v = e1rm(carga, r, rir); if (v > s.fz) { s.fz = v; s.fzS = { kg: carga, r, rir, f }; } }
   const c = recClave(kg); if (!s.reps[c] || r > s.reps[c].r) s.reps[c] = { kg, r, f };
 }
 function calcRecords(ser, sid) {
@@ -2657,17 +2766,18 @@ function calcRecords(ser, sid) {
     .sort((a, b) => a.hecha_en < b.hecha_en ? -1 : a.hecha_en > b.hecha_en ? 1 : (a.numero || 0) - (b.numero || 0));
   const st = {}, base = {}, ses1 = {}, ev = {};
   filas.forEach(x => {
-    const id = x.ejercicio_id, kg = kgDe(x.peso, x.unidad) || 0, f = new Date(x.hecha_en);
+    const id = x.ejercicio_id, kg = kgDe(x.peso, x.unidad) ?? 0, f = new Date(x.hecha_en);
+    const carga = cargaEfectiva(id, kg, x.peso_corporal_kg);
     const s = st[id] = st[id] || recNuevo(); ses1[id] = ses1[id] || x.sesion_id;
     if (ses1[id] !== x.sesion_id) {
-      const t = recTipos(s, kg, x.reps, x.rir);
+      const t = recTipos(s, kg, x.reps, x.rir, carga);
       if (t.length) { // un récord por ejercicio y sesión, con todos sus tipos
         const k = x.sesion_id + '|' + id, e = ev[k] = ev[k] || { id, f, t: [] };
         t.forEach(y => { if (!e.t.includes(y)) e.t.push(y); }); e.f = f;
       }
     }
-    recAplicar(s, kg, x.reps, x.rir, f);
-    if (x.sesion_id !== sid) recAplicar(base[id] = base[id] || recNuevo(), kg, x.reps, x.rir, f);
+    recAplicar(s, kg, x.reps, x.rir, f, carga);
+    if (x.sesion_id !== sid) recAplicar(base[id] = base[id] || recNuevo(), kg, x.reps, x.rir, f, carga);
   });
   REC_BASE = base;
   REC = { st, ev: Object.values(ev).sort((a, b) => b.f - a.f) };
@@ -2676,8 +2786,8 @@ function calcRecords(ser, sid) {
 function recDeLog(l) {
   if (!l || !l.r || !REC_BASE[l.ex]) return [];
   const s = recCopia(REC_BASE[l.ex]);
-  for (const x of S.logs) { if (x === l) break; if (x.ex === l.ex) recAplicar(s, x.w || 0, x.r, x.rir); }
-  return recTipos(s, l.w || 0, l.r, l.rir);
+  for (const x of S.logs) { if (x === l) break; if (x.ex === l.ex) recAplicar(s, x.w || 0, x.r, x.rir, null, cargaEfectiva(x.ex, x.w, x.corporal)); }
+  return recTipos(s, l.w || 0, l.r, l.rir, cargaEfectiva(l.ex, l.w, l.corporal));
 }
 // avance de un grupo de músculos: promedio de los ejercicios (sin repetir) donde alguno es principal
 function avanceDe(ms) {
@@ -2822,19 +2932,21 @@ function recordsDetalle() {
   if (!ids.length) return `${tit}<p class="small muted">Registra series para ver tus mejores marcas.</p>`;
   const fila = id => {
     const x = REC.st[id], e = ultRec[id], ab = S.recEx === id, nuevo = e && e.f >= hace(7);
-    const top = x.kg > 0 ? `${kg(x.kg)} × ${x.kgR}` : `${(x.reps['0'] || { r: 0 }).r} reps`;
+    const etiqueta = w => esDominada(id) ? pesoDominadaTxt(w, 'kg') : w > 0 ? kg(w) : 'Sin peso';
     const reps = Object.values(x.reps).sort((a, b) => b.kg - a.kg).slice(0, 8);
+    const mejor = reps[0];
+    const top = x.kg > 0 ? `${esDominada(id) ? '+' : ''}${kg(x.kg)} × ${x.kgR}` : `${mejor.r} reps`;
     return `<div class="fza-ex rec-ex ${ab ? 'abierto' : ''}">
       <button class="rec-ex-t" data-a="recEx" data-v="${id}" aria-expanded="${ab}">
         <span class="m">${nuevo ? '<span class="rec-m" aria-label="Récord esta semana">★</span> ' : ''}${esc(EX[id].n)}</span>
         <span class="v">${top}</span>
-        <span class="small muted rec-sub">${x.fz ? `Fuerza est. ${kg(x.fz)}` : 'Sin peso'}${e ? ` · último récord ${fch(e.f)}` : ''}</span>
+        <span class="small muted rec-sub">${x.fz ? `Fuerza est. ${kg(x.fz)}` : etiqueta(mejor.kg)}${e ? ` · último récord ${fch(e.f)}` : ''}</span>
       </button>
       ${ab ? `<div class="rec-det">
-        ${x.kg > 0 ? `<p class="small"><b>Mayor peso:</b> ${kg(x.kg)} × ${x.kgR} · ${fch(x.kgF)}</p>` : ''}
+        ${x.kg > 0 ? `<p class="small"><b>${esDominada(id) ? 'Mayor lastre' : 'Mayor peso'}:</b> ${kg(x.kg)} × ${x.kgR} · ${fch(x.kgF)}</p>` : ''}
         ${x.fzS ? `<p class="small"><b>Mejor fuerza estimada:</b> ${kg(x.fz)} (${kg(x.fzS.kg)} × ${x.fzS.r}${x.fzS.rir != null ? ` a RIR ${x.fzS.rir}` : ''}) · ${fch(x.fzS.f)}</p>` : ''}
         <p class="small"><b>Más reps con cada peso</b></p>
-        <div class="rec-chips">${reps.map(c => `<span>${c.kg > 0 ? kg(c.kg) : 'Sin peso'} <b>× ${c.r}</b></span>`).join('')}</div>
+        <div class="rec-chips">${reps.map(c => `<span>${etiqueta(c.kg)} <b>× ${c.r}</b></span>`).join('')}</div>
       </div>` : ''}
     </div>`;
   };
@@ -3307,16 +3419,20 @@ function exTodosItems() {
 // Detalle del % del encabezado del slot: serie por serie, hoy contra la vez anterior (Italo 2026-12-08).
 function pctInfoSheet(si) {
   const L = exOf(si).last, ex = exIdOf(si), p = pctSlot(si), u = S.unit;
-  const sv = (w, r, rir) => `${w > 0 ? `${fmt(toU(w))} ${u} × ` : ''}${r} reps · ${rir ?? 2} RIR`;
+  const sv = (w, r, rir) => {
+    const peso = esDominada(ex) ? pesoDominadaTxt(toU(w), u) : w > 0 ? `${fmt(toU(w))} ${u}` : '';
+    return `${peso ? peso + ' × ' : ''}${r} reps · ${rir ?? 2} RIR`;
+  };
   const filas = logsFor(si).map((l, i) => {
-    const q = l.ex === ex ? pctSerie(si, i, l.w, l.r, l.rir) : null; if (q == null) return '';
+    const q = l.ex === ex ? pctSerie(si, i, l.w, l.r, l.rir, l.corporal ?? null) : null; if (q == null) return '';
     const w0 = L.ws ? L.ws[i] : L.w;
     return `<div class="pi-row"><span class="pi-n">${i + 1}</span><span class="pi-c"><span>${sv(l.w, l.r, l.rir)}</span><span class="small muted">antes ${sv(w0, L.r[i], L.rir ? L.rir[i] : 2)}</span></span>${pctHtml(q)}</div>`;
   }).join('');
   return `<div class="sheet-bg" data-a="pctInfo"><div class="sheet" data-a="noop"><span class="eyebrow">${esc(exOf(si).n)}</span><h2>${p === 0 ? 'Igual que la vez anterior' : `${pctSigno(p)} ${p > 0 ? 'mejor' : 'peor'} que la vez anterior`}</h2>
     <p class="small">Cada serie de hoy contra la misma serie de la última vez que hiciste este ejercicio. El número de arriba es el promedio.</p>
     <div class="pi-list">${filas}</div>
-    <p class="small muted">Se compara la fuerza estimada: peso × (1 + (reps + RIR) / 30). Sube si levantas más peso, haces más reps o te queda más reserva.${exOf(si).last && !(L.ws ? L.ws.some(w => w > 0) : L.w > 0) ? ' Sin peso se comparan reps + RIR.' : ''}</p>
+    <p class="small muted">Se compara la fuerza estimada: peso × (1 + (reps + RIR) / 30). Sube si levantas más peso, haces más reps o te queda más reserva.${esDominada(ex) ? ' En dominadas se usa el peso corporal de cada día, ajustado por lastre o asistencia. Si falta el peso corporal, se comparan reps + RIR al mismo ajuste.'
+      : !(L.ws ? L.ws.some(w => w > 0) : L.w > 0) ? ' Sin peso se comparan reps + RIR.' : ''}</p>
     <button class="btn primary block" data-a="pctInfo">Entendido</button></div></div>`;
 }
 function exTodosSheet() {
@@ -3380,6 +3496,7 @@ function slotCard(si) {
   unitSlot = si;
   const act0 = si === S.si, DR = act0 ? S.draft : makeDraft(si);
   const d = DAY[si], e = exOf(si), ls = logsFor(si), done = isDone(si), cut = cutSet();
+  const dom = esDominada(exIdOf(si)), pesoModo = dom ? 'text' : 'decimal';
   const p = pos(si), filler = findFiller(si);
   const allBusy = d.alts.every(x => S.busy[x]);
 
@@ -3464,6 +3581,9 @@ function slotCard(si) {
       <p class="opt-cap"><b>${LET[altIdx(si)]}</b> · ${e.n}</p>
       ${act0 ? swapHtml : ''}
       ${chosen ? `<div class="setlist">
+        ${dom ? `<p class="small muted">0 = peso corporal · + lastre · − asistencia (elástico o máquina)</p>
+        ${pesoDelPerfil() == null ? '<button class="btn ghost" data-a="perfilAbrir">Agregar peso corporal</button>'
+          : `<p class="small muted">Tu peso registrado: ${fmt(toU(pesoDelPerfil()))} ${S.unit}</p>`}` : ''}
         <div class="sl-row sl-h"><span></span><button class="unit-sw" data-a="unit" aria-label="Cambiar a ${S.unit==='kg'?'libras':'kilos'}"><span class="${S.unit==='kg'?'on':''}">kg</span><span class="${S.unit==='lb'?'on':''}">lb</span></button><span class="antes">Última vez</span></div>
         ${Array.from({length: nS(si)}, (_, i) => {
           const l = ls[i], prev = e.last && e.last.r[i] != null ? `<b>${fmt(toU(e.last.ws ? e.last.ws[i] : e.last.w))}×${e.last.r[i]}</b>${e.last.rir ? `${e.last.rir[i] === 3 ? '3+' : e.last.rir[i]} RIR` : ''}` : '–';
@@ -3473,8 +3593,8 @@ function slotCard(si) {
             const pre = S.pre[`${si}-${i}`] || {};
             const w = l ? l.w : cur ? DR.w : pre.w ?? target(si, i).w, r = l ? l.r : cur ? DR.r : pre.r ?? target(si, i).r;
             const tg = target(si, i), ph = [toU(tg.w), tg.r];
-            return `<label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso serie ${i+1}" data-set="${i}" data-f="w" value="${toU(w) ?? ''}" placeholder="${ph[0]}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones serie ${i+1}" data-set="${i}" data-f="r" value="${r ?? ''}" placeholder="${ph[1]}"><span class="u">reps</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones en reserva serie ${i+1}" data-set="${i}" data-f="rir" value="${(l ? l.rir : cur ? DR.rir : pre.rir ?? defRir(si, i)) ?? ''}" placeholder="${d.type === 'iso' && i === nS(si) - 1 ? '0' : '1-2'}"><span class="u">RIR</span></label>`;
-          })()}</span><span class="antes">${pend && !l ? '<span class="sl-pend">Pendiente</span>' : ''}${pend && !l && prev === '–' ? '' : prev}${l && recDeLog(l).length ? `<span class="rec-m" title="${esc(recTexto({ si, t: recDeLog(l), w: l.w, r: l.r }))}" aria-label="Récord personal">★</span>` : ''}${cur ? `<span class="pct-box">${pctHtml(pctSerie(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" value="${toU(dp.w)}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" value="${dp.r ?? ''}" placeholder="–"><span class="u">reps</span></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>`).join('') + (i === ls.length - 1 && act0 ? `<div class="sl-dropadd"><button data-a="dropAdd">↓ Bajar peso y seguir (drop set)</button></div>` : '') : ''}`;
+            return `<label class="cellw"><input class="cell" inputmode="${pesoModo}" aria-label="Peso serie ${i+1}" data-set="${i}" data-f="w" value="${toU(w) ?? ''}" placeholder="${ph[0]}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones serie ${i+1}" data-set="${i}" data-f="r" value="${r ?? ''}" placeholder="${ph[1]}"><span class="u">reps</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones en reserva serie ${i+1}" data-set="${i}" data-f="rir" value="${(l ? l.rir : cur ? DR.rir : pre.rir ?? defRir(si, i)) ?? ''}" placeholder="${d.type === 'iso' && i === nS(si) - 1 ? '0' : '1-2'}"><span class="u">RIR</span></label>`;
+          })()}</span><span class="antes">${pend && !l ? '<span class="sl-pend">Pendiente</span>' : ''}${pend && !l && prev === '–' ? '' : prev}${l && recDeLog(l).length ? `<span class="rec-m" title="${esc(recTexto({ si, t: recDeLog(l), w: l.w, r: l.r, ex: l.ex }))}" aria-label="Récord personal">★</span>` : ''}${cur ? `<span class="pct-box">${pctHtml(pctSerie(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="${esDominada(l.ex) ? 'text' : 'decimal'}" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" value="${toU(dp.w)}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" value="${dp.r ?? ''}" placeholder="–"><span class="u">reps</span></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>`).join('') + (i === ls.length - 1 && act0 ? `<div class="sl-dropadd"><button data-a="dropAdd">↓ Bajar peso y seguir (drop set)</button></div>` : '') : ''}`;
         }).join('')}
         <div class="sl-add"><button data-a="addSet">+ Agregar serie</button>${act0 && !isDone(si) ? `<button class="drop-now" data-a="dropNow">↓ Drop set en la serie ${ls.length + 1}</button>` : ''}</div>
       </div>
@@ -3538,8 +3658,10 @@ function pickerHtml() {
 // (Italo 2026-12-05: 100 series sin peso no deberían pintar nada). Si el ejercicio nunca ha llevado peso
 // (dominadas, flexiones), cada serie cuenta entera, como antes.
 function intensidad(l) {
-  const kg = +l.w || 0, hist = FZA.ex[l.ex], hoy = S.logs.filter(x => x.ex === l.ex && +x.w > 0 && x.r);
-  const mejor = Math.max(0, ...(hist ? hist.pts.map(p => p.v) : []), ...hoy.map(x => e1rm(+x.w, x.r, x.rir)));
+  const kg = cargaEfectiva(l.ex, l.w, l.corporal), hist = FZA.ex[l.ex];
+  if (esDominada(l.ex) && l.corporal == null) return 1;
+  const hoy = S.logs.filter(x => x.ex === l.ex).map(x => fuerzaSerie(cargaEfectiva(x.ex, x.w, x.corporal), x.r, x.rir) || 0);
+  const mejor = Math.max(0, ...(hist ? hist.pts.map(p => p.v) : []), ...hoy);
   if (!mejor) return 1;
   if (!kg || !l.r) return 0;
   return Math.min(1, e1rm(kg, l.r, l.rir) / mejor);
@@ -3742,6 +3864,7 @@ function render() {
   ${S.exAcc && EX[S.exAcc] ? exAccSheet() : ''}
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
   ${S.hsVer ? hsSheet() : ''}
+  ${S.perfilF ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.base ? baseSheet() : ''}
@@ -4033,18 +4156,27 @@ document.addEventListener('change', ev => {
     return;
   }
   if (t.dataset && t.dataset.hs && S.hsVer) {
-    const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = String(t.value).trim().replace(',', '.'), v = raw === '' ? null : parseFloat(raw);
-    if (!x || (v != null && (isNaN(v) || v < 0))) { render(); return; }
+    const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = t.value.trim();
+    const v = raw === '' ? null : numeroIngresado(raw);
+    if (!x || (v != null && (!Number.isFinite(v) || (v < 0 && (f !== 'peso' || !esDominada(x.ejercicio_id)))))) { render(); return; }
     x[f] = f === 'peso' || v == null ? v : Math.round(v); S.hsVer.cambio = true;
     enCola(() => DB.series.cambiar(x.id, { [f]: x[f] }));
     return;
   }
-  if (t.dataset && t.dataset.drop != null) { selSlot(ev); const [i, k] = t.dataset.drop.split(',').map(Number), raw = parseFloat(String(t.value).replace(',', '.')); const l = logsFor(S.si)[i]; if (!isNaN(raw) && l && l.drops && l.drops[k]) { l.drops[k][t.dataset.f] = t.dataset.f === 'w' ? fromU(raw) : raw; cambiarDrop(S.si, l.drops[k]); } guardarTodo(); render(); return; }
+  if (t.dataset && t.dataset.drop != null) {
+    selSlot(ev);
+    const [i, k] = t.dataset.drop.split(',').map(Number), f = t.dataset.f, raw = t.value.trim(), v = numeroIngresado(raw);
+    const l = logsFor(S.si)[i], dp = l?.drops?.[k];
+    if (raw && Number.isFinite(v) && dp && (v >= 0 || (f === 'w' && esDominada(l.ex)))) {
+      dp[f] = f === 'w' ? fromU(v) : v; cambiarDrop(S.si, dp);
+    }
+    guardarTodo(); render(); return;
+  }
   if (!t.dataset || t.dataset.set == null) return;
   selSlot(ev);
-  const i = +t.dataset.set, f = t.dataset.f, raw = parseFloat(String(t.value).replace(',', '.')), v = f === 'w' ? fromU(raw) : raw;
-  if (isNaN(v)) return;
-  const si = S.si, l = logsFor(si)[i];
+  const i = +t.dataset.set, f = t.dataset.f, raw = t.value.trim(), n = numeroIngresado(raw);
+  const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : n;
+  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { render(); return; }
   if (l) { l[f] = v; cambiarSerie(si, l); }
   else if (i === logsFor(si).length) { S.draft[f] = v; const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
   else { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
@@ -4055,7 +4187,7 @@ document.addEventListener('input', ev => {
   const fila = ev.target.dataset && ev.target.dataset.set != null && ev.target.closest('.sl-row.cur');
   if (fila) {
     const box = fila.querySelector('.pct-box'), sc = ev.target.closest('[data-slot]'); if (!box || !sc) return;
-    const v = f => { const x = parseFloat(String((fila.querySelector(`[data-f="${f}"]`) || {}).value || '').replace(',', '.')); return isNaN(x) ? null : x; };
+    const v = f => { const raw = fila.querySelector(`[data-f="${f}"]`)?.value.trim(), x = numeroIngresado(raw); return raw && Number.isFinite(x) ? x : null; };
     const w = v('w');
     box.innerHTML = pctHtml(pctSerie(+sc.dataset.slot, +ev.target.dataset.set, w == null ? null : fromU(w), v('r'), v('rir')));
     return;

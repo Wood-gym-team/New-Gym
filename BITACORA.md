@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Codex · peso corporal en dominadas
+
+- Cuenta incorpora Datos personales con peso y altura. Se pide peso en el registro por correo y al volver del primer ingreso con una cuenta nueva de Google.
+- Dominadas usa cero para peso corporal y admite lastre y asistencia. Las nuevas series guardan el peso corporal de ese momento. La sincronización conserva el ajuste negativo con el esquema actual de Supabase.
+- En la rama `codex/dominadas-peso-corporal`.
+
 ## 2026-12-09 · Codex · acceso a Entrenar sin rutina desde Entrenamiento
 
 - Se agrega el botón al pie de Entrenamiento, encima de Crear rutina y Rutinas base. Comparte la acción y el diseño del acceso que ya existe en Inicio.

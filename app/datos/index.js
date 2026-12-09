@@ -165,9 +165,9 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   const cuenta = {
     usuario: () => usuario,
-    async crear(email, contrasena, nombre) {
+    async crear(email, contrasena, nombre, pesoInicialKg) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
-      const r = await remoto.crearCuenta(email, contrasena, nombre, aqui());
+      const r = await remoto.crearCuenta(email, contrasena, nombre, aqui(), pesoInicialKg);
       if (r.pase) await alEntrar(r.pase);
       return { confirmarCorreo: r.confirmarCorreo };
     },
@@ -316,7 +316,15 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   const ID_AJUSTES = () => (usuario ? usuario.id : 'invitado');
   const ajustes = {
-    async leer() { const a = await local.una('ajustes', ID_AJUSTES()); return a ? a.datos : {}; },
+    async leer() {
+      const a = await local.una('ajustes', ID_AJUSTES());
+      const datos = a?.datos || {};
+      // El dato inicial viaja con el enlace de confirmación. Los ajustes
+      // posteriores de la cuenta, incluso un peso borrado, tienen prioridad.
+      const inicial = usuario?.pesoInicialKg;
+      return Number.isFinite(inicial) && inicial > 0 && !Object.hasOwn(datos, 'perfil')
+        ? { ...datos, perfil: { pesoKg: inicial } } : datos;
+    },
     async guardar(cambios) {
       const id = ID_AJUSTES();
       const a = await local.una('ajustes', id);
@@ -405,7 +413,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   // Todo lo de la cuenta (o de este celular, sin cuenta), para descargarlo.
   async function exportar() {
-    const datos = { app: 'Woodgym', exportado_en: ahora(), cuenta: usuario ? { email: usuario.email, nombre: usuario.nombre } : null };
+    const datos = { app: 'Woodgym', exportado_en: ahora(), cuenta: usuario ? { email: usuario.email, nombre: usuario.nombre, peso_inicial_kg: usuario.pesoInicialKg } : null };
     for (const t of TABLAS) datos[t] = vivas(await local.todas(t)).map(limpiar);
     return datos;
   }

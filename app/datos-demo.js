@@ -61,7 +61,7 @@ window.crearDatosDemo = async function () {
   const cuenta = {
     usuario: () => null,
     // Crear cuenta entra directo (Confirm email sigue apagado); acá se sigue sin cuenta real.
-    crear: async (email) => { creados.add(email.toLowerCase()); try { localStorage.setItem('gym-invitado-ok', '1'); } catch {} return { confirmarCorreo: false }; },
+    crear: async (email, _clave, _nombre, pesoKg) => { creados.add(email.toLowerCase()); await ajustes.guardar({ perfil: { pesoKg } }); try { localStorage.setItem('gym-invitado-ok', '1'); } catch {} return { confirmarCorreo: false }; },
     reenviarConfirmacion: async () => {},
     entrar: async (email) => { throw new Error(creados.has(email.toLowerCase()) ? 'Email not confirmed' : 'En esta versión de revisión no se entra de verdad.'); },
     salir: async () => {},
