@@ -1391,7 +1391,8 @@ const VERSION = '__VERSION__';
 let CONFIG = window.GYM_CONFIG;
 // Sesiones de ejemplo (Italo 2026-12-09, solo administradores): a los datos reales se le suman las 12 semanas
 // de ejemplo del artefacto (datos-demo.js, guardadas aparte en este navegador, gym-demo-v4). Nada de eso va a la cuenta.
-let EJEMPLO = false; try { EJEMPLO = localStorage.getItem('gym-ejemplo') === '1'; } catch {}
+// gym-ejemplo guarda el id de la cuenta que los activó: otra cuenta o un invitado en este celular no los ve
+let EJEMPLO = false; try { EJEMPLO = !!localStorage.getItem('gym-ejemplo'); } catch {}
 if (!CONFIG) { try { CONFIG = JSON.parse(localStorage.getItem('gym-config')); } catch { CONFIG = null; } }
 let DB = null;
 let HIST = [];
@@ -1606,7 +1607,7 @@ async function alCambiarDatos(e) {
   if (!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) { useDay(S.edSheet ? S.edRut : S.rut); render(); }
 }
 async function arrancar(crearDatos) {
-  try { DB = await crearDatos(CONFIG || {}); if (EJEMPLO && window.crearDatosDemo && !(CONFIG && CONFIG.revision)) await sumarEjemplos(); }
+  try { DB = await crearDatos(CONFIG || {}); if (EJEMPLO && window.crearDatosDemo && !(CONFIG && CONFIG.revision)) { const u = DB.cuenta.usuario(); EJEMPLO = !!u && localStorage.getItem('gym-ejemplo') === u.id; if (EJEMPLO) await sumarEjemplos(); } }
   catch (e) { document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el registro del celular: ${esc(e.message || e)}</p>`; return; }
   DB.alCambiar(alCambiarDatos);
   // volviendo de Google con el código: termina de entrar (o muestra por qué no se pudo)
@@ -1979,7 +1980,7 @@ async function sumarEjemplos() {
   };
 }
 const CUENTA_ACC = {
-  ejEntrar() { try { localStorage.setItem('gym-ejemplo', '1'); } catch {} location.reload(); },
+  ejEntrar() { const u = DB.cuenta.usuario(); if (!u) return; try { localStorage.setItem('gym-ejemplo', u.id); } catch {} location.reload(); },
   ejSalir() { try { localStorage.removeItem('gym-ejemplo'); } catch {} location.reload(); },
   iaAbrir() { S.iaVer = {}; render(); },
   iaCerrar() { S.iaVer = null; render(); },
