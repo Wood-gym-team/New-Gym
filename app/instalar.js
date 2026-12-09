@@ -49,11 +49,15 @@
 .inst-b { border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 19%, var(--surface)); color: var(--ink); font: inherit; font-weight: 600; font-size: 14px; padding: 8px 12px; min-height: 36px; }
 .inst-x { border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; width: 36px; height: 36px; flex: none; }
 .inst-p { flex-basis: 100%; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-size: 14px; padding: 4px 0 2px; text-align: center; }
-.inst-p svg { width: 20px; height: 20px; flex: none; }`;
+.inst-p svg { width: 20px; height: 20px; flex: none; }
+.inst-n { order: 9; flex-basis: 100%; margin: 0; padding: 6px 4px 2px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.35; color: var(--muted); text-align: center; }`;
 
   // Íconos: Compartir de Safari y los tres puntos del menú de Chrome
   const compartir = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Compartir"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
   const menu = '<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Menú"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+
+  // Por qué se instala desde la web (Italo, 2026-12-09): para que quien no nos conoce confíe.
+  const NOTA = 'Woodgym está en marcha blanca, el paso previo para postular a Google Play y App Store. Por eso se instala directo desde woodgym.fit: es segura y no descarga archivos.';
 
   function cerrar(recordar) {
     if (!caja) return;
@@ -91,10 +95,18 @@
     caja.querySelector('.inst-b').hidden = false;
   }
 
+  // La aclaración sale solo al tocar Instalar o Abrir, nunca en el aviso inicial ni junto al botón (Italo, 2026-12-09).
+  function nota() {
+    if (!caja || caja.querySelector('.inst-n')) return;
+    const n = document.createElement('p'); n.className = 'inst-n'; n.textContent = NOTA; caja.appendChild(n);
+  }
+
   async function accion(desdeAviso) {
     if (dentroDeLaApp) return;
     if (evento) {
       const e = evento; evento = null;
+      mostrar();
+      nota();
       e.prompt();
       try { await e.userChoice; } catch {}
       cerrar(false);
@@ -103,6 +115,7 @@
     }
     if (instalada) {
       mostrar('Woodgym ya está instalada', 'Abrir');
+      nota();
       if (desdeAviso && android) {
         // Android: pedirle al sistema que abra esta dirección con la app instalada; si no puede, se queda aquí.
         const aqui = location.href.split('#')[0];
@@ -112,6 +125,7 @@
       return;
     }
     mostrar();
+    nota();
     caja.querySelector('.inst-b').hidden = true; // sin evento el botón no puede hacer más: manda la pista
     if (ios) pista(`Toca ${compartir} y luego <b>Agregar a pantalla de inicio</b>`);
     else if (android) pista(`Toca ${menu} arriba y luego <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>`);
