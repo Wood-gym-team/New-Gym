@@ -52,6 +52,6 @@ rep('</body>\n</html>', '')
 # versión de revisión: entra directo, sin pantalla de cuenta
 rep("if (!e.usuario && !invitado) {", "if (false) {")
 i = h.index('<script type="module">'); j = h.index('</script>', i) + len('</script>')
-h = h[:i] + '<script>\n' + open(os.path.join(AQUI, 'datos-demo.js'), encoding='utf8').read() + '\nwindow.arrancarApp(window.crearDatosDemo);\n</script>' + h[j:]
+h = h[:i] + '<script>\n' + open(f'{APP}/datos-demo.js', encoding='utf8').read() + '\nwindow.arrancarApp(window.crearDatosDemo);\n</script>' + h[j:]
 open(os.path.join(OUT, 'app-gym.html'), 'w', encoding='utf8').write(h)
 print(len(h))

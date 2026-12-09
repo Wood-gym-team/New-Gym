@@ -29,6 +29,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
+  datos-demo.js        datos de ejemplo en memoria (12 semanas): los usa el artefacto y el modo ejemplo de Cuenta
   iconos/poses/        poses transparentes de la mascota para encabezados y secciones
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
   fuentes/             Open Sans para el nombre gráfico de Woodgym y su licencia
@@ -71,7 +72,7 @@ scripts/
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
   importar_opengym.py  regenera data/fuentes/opengym/biblioteca.json
   publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html
-  artefacto/           armar.py + datos-demo.js: app/ → un HTML con datos de ejemplo para el artifact de Claude
+  artefacto/           armar.py: app/ → un HTML con datos de ejemplo (app/datos-demo.js) para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
 .github/workflows/      publicar.yml (GitHub Pages) y despertar-supabase.yml (lectura cada 3 días para que Supabase gratis no se pause) y desplegar-conector.yml (sube el conector de IA a Supabase)
 ```
