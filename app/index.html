@@ -1389,8 +1389,8 @@ function progressionNote(si) {
 // Versión publicada: la reemplaza el paso de publicación por el commit. Sirve para reportar bugs.
 const VERSION = '__VERSION__';
 let CONFIG = window.GYM_CONFIG;
-// Modo ejemplo (Italo 2026-12-09): la app real puede mostrar las mismas 12 semanas de ejemplo del artefacto.
-// Usa datos-demo.js, que guarda todo aparte en este navegador (gym-demo-v4): no toca la cuenta ni la nube.
+// Sesiones de ejemplo (Italo 2026-12-09, solo administradores): a los datos reales se le suman las 12 semanas
+// de ejemplo del artefacto (datos-demo.js, guardadas aparte en este navegador, gym-demo-v4). Nada de eso va a la cuenta.
 let EJEMPLO = false; try { EJEMPLO = localStorage.getItem('gym-ejemplo') === '1'; } catch {}
 if (!CONFIG) { try { CONFIG = JSON.parse(localStorage.getItem('gym-config')); } catch { CONFIG = null; } }
 let DB = null;
@@ -1414,7 +1414,7 @@ const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); 
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
 const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','lastAct','home','recupNo'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
-const claveSes = () => `gym-sesion-${EJEMPLO ? 'ejemplo' : DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
+const claveSes = () => `gym-sesion-${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
 function guardarTodo() {
   if (!DB || S.pantalla) return;
   RUT.forEach((r, k) => {
@@ -1606,7 +1606,7 @@ async function alCambiarDatos(e) {
   if (!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) { useDay(S.edSheet ? S.edRut : S.rut); render(); }
 }
 async function arrancar(crearDatos) {
-  try { DB = await crearDatos(CONFIG || {}); }
+  try { DB = await crearDatos(CONFIG || {}); if (EJEMPLO && window.crearDatosDemo && !(CONFIG && CONFIG.revision)) await sumarEjemplos(); }
   catch (e) { document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el registro del celular: ${esc(e.message || e)}</p>`; return; }
   DB.alCambiar(alCambiarDatos);
   // volviendo de Google con el código: termina de entrar (o muestra por qué no se pudo)
@@ -1614,7 +1614,6 @@ async function arrancar(crearDatos) {
   catch (err) { S.pantalla = 'login'; S.loginF = { error: errorGoogle(err) }; render(); return; }
   const e = DB.estado();
   let invitado = false; try { invitado = localStorage.getItem('gym-invitado-ok') === '1'; } catch {}
-  if (EJEMPLO) { await entrarApp(); return; }
   if (!e.usuario && !invitado) { S.pantalla = 'login'; S.loginF = {}; render(); return; }
   await entrarApp();
 }
@@ -1815,7 +1814,7 @@ function adminCard() {
   if (!S.esAdmin) return '';
   return `<section class="card">
     <h2><button class="hs-row cuenta-fila" data-a="cuentaAdmin" aria-expanded="${Boolean(S.cuentaAdmin)}"><span class="cuenta-titulo">Ajustes de administrador</span><span class="fold-chev ${S.cuentaAdmin ? 'open' : ''}" aria-hidden="true">›</span></button></h2>
-    ${S.cuentaAdmin ? usoCard() + prCard() : ''}
+    ${S.cuentaAdmin ? usoCard() + prCard() + ejemploAdmin() : ''}
   </section>`;
 }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
@@ -1889,8 +1888,7 @@ function disGuardar() { const d = { ...(S.diseno || {}) }; enCola(() => DB.ajust
 function cuentaAviso() { const e = DB ? DB.estado() : {}; return !!((e.usuario && e.debeEntrar) || S.errorGuardar); }
 function viewCuenta() {
   const e = DB ? DB.estado() : {}, u = e.usuario;
-  const est = EJEMPLO ? 'Modo ejemplo: lo que ves y anotas aquí queda aparte, en este navegador.'
-    : !e.nube ? 'Sin nube: todo queda solo en este celular.'
+  const est = !e.nube ? 'Sin nube: todo queda solo en este celular.'
     : !u ? 'Lo que anotes queda en este celular. Al entrar, se pasa a tu cuenta.'
     : e.debeEntrar ? 'Tu sesión venció. Vuelve a entrar para subir lo pendiente; no se pierde nada.'
     : e.sincronizando ? 'Sincronizando…'
@@ -1900,13 +1898,12 @@ function viewCuenta() {
   return `${cabeceraPestana('Cuenta', 'Tus datos y la nube', 'iconos/poses/entrenamiento.webp')}
   <div class="cuenta">
     <section class="card cuenta-perfil">
-      <h2>${EJEMPLO ? 'Datos de ejemplo' : u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
+      <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
       ${u && u.nombre ? `<p class="small muted">${esc(u.email || '')}</p>` : ''}
       ${u && S.plan && S.plan.pro ? `<p class="small cuenta-pro">Woodgym Pro${S.plan.hasta ? ` · hasta el ${fechaTxt(new Date(S.plan.hasta))}` : ''}</p>` : ''}
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
-      ${EJEMPLO ? '' : u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
+      ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>
-    ${ejemploCard()}
     ${iaCard()}
     ${sesionesCuenta()}
     ${disenoCard()}
@@ -1959,16 +1956,27 @@ function iaSheet() {
     <button class="btn ghost block" data-a="iaCerrar">Listo</button>
   </div></div>`;
 }
-function ejemploCard() {
-  if (CONFIG && CONFIG.revision) return ''; // el artefacto ya es todo de ejemplo
-  return EJEMPLO ? `<section class="card note warn">
-      <h2>Estás viendo datos de ejemplo</h2>
-      <p class="small">Son 12 semanas de sesiones inventadas para recorrer la app. Lo que anotes aquí no va a tu cuenta.</p>
-      <button class="btn primary block" data-a="ejSalir">Volver a mis datos</button>
-    </section>`
-    : `<section class="card">
-      <h2><button class="hs-row cuenta-fila" data-a="ejEntrar"><span><span class="cuenta-titulo">Ver con datos de ejemplo</span><span class="small muted">12 semanas de sesiones para recorrer la app. Tus datos no se tocan.</span></span><span class="fold-chev" aria-hidden="true">›</span></button></h2>
-    </section>`;
+function ejemploAdmin() {
+  return `<h3>Sesiones de ejemplo</h3>
+    <p class="small muted">Suma 12 semanas de sesiones inventadas a las tuyas, solo en este celular. No se suben a tu cuenta.</p>
+    <button class="btn ghost block" data-a="${EJEMPLO ? 'ejSalir' : 'ejEntrar'}">${EJEMPLO ? 'Volver: quitar las de ejemplo' : 'Agregar sesiones de ejemplo'}</button>`;
+}
+// Junta las lecturas de sesiones y series con las de ejemplo; lo que se cambia en una de ejemplo queda en ejemplo.
+async function sumarEjemplos() {
+  const demo = await window.crearDatosDemo();
+  const desdeDemo = new Set([...(await demo.sesiones.listar()).map(x => x.id), ...(await demo.series.entre('', '9999')).map(x => x.id)]);
+  const de = id => desdeDemo.has(id);
+  const { sesiones, series } = DB;
+  DB = { ...DB,
+    sesiones: { ...sesiones,
+      listar: async o => [...await sesiones.listar(o), ...await demo.sesiones.listar(o)].sort((a, b) => b.inicio.localeCompare(a.inicio)),
+      borrar: id => de(id) ? demo.sesiones.borrar(id) : sesiones.borrar(id) },
+    series: { ...series,
+      entre: async (d, h) => [...await series.entre(d, h), ...await demo.series.entre(d, h)],
+      deSesion: sid => de(sid) ? demo.series.deSesion(sid) : series.deSesion(sid),
+      cambiar: (id, c) => de(id) ? demo.series.cambiar(id, c) : series.cambiar(id, c),
+      borrar: id => de(id) ? demo.series.borrar(id) : series.borrar(id) },
+  };
 }
 const CUENTA_ACC = {
   ejEntrar() { try { localStorage.setItem('gym-ejemplo', '1'); } catch {} location.reload(); },
@@ -4216,10 +4224,10 @@ window.arrancarApp = arrancar;
 <script type="module">
 import { crearDatos } from './datos/index.js';
 if (EJEMPLO) {
-  // modo ejemplo: la misma capa de datos del artefacto, guardada aparte en este navegador
+  // sesiones de ejemplo: se carga la capa del artefacto y se suma a la real
   const s = document.createElement('script');
   s.src = 'datos-demo.js';
-  s.onload = () => window.arrancarApp(window.crearDatosDemo);
+  s.onload = s.onerror = () => window.arrancarApp(crearDatos);
   document.head.append(s);
 } else window.arrancarApp(crearDatos);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('service worker', e));
