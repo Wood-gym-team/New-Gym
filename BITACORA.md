@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Codex · acceso a Entrenar sin rutina desde Entrenamiento
+
+- Se agrega el botón al pie de Entrenamiento, encima de Crear rutina y Rutinas base. Comparte la acción y el diseño del acceso que ya existe en Inicio.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
 ## 2026-12-09 · Codex · fondo en el borde inferior
 
 - El fondo del borde inferior y las barras web siguen el tema activo. Se iguala el color de Roble claro en la barra y el metadato.

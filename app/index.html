@@ -3066,6 +3066,7 @@ function empBoton(corto) {
     ? `<button class="btn primary emp-btn curso" data-a="empAbrir">${play}<span>${corto ? 'Seguir' : 'Seguir entrenamiento'}</span><small>${esc(RUT[S.rut].name)}</small></button>`
     : `<button class="btn primary emp-btn" data-a="empAbrir">${play}<span>${corto ? 'Entrenar' : 'Empezar entrenamiento'}</span></button>`;
 }
+const empLibreBoton = () => `<button class="btn ghost block emp-libre" data-a="empLibre"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Entrenar sin rutina</button>`;
 function empSheet() {
   const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre);
   const item = ([x, k]) => `<div class="rut-item" data-a="empGo" data-v="${k}">
@@ -3075,7 +3076,7 @@ function empSheet() {
   return `<div class="sheet-bg" data-a="empCerrar"><div class="sheet emp-sheet" data-a="noop">
     <span class="eyebrow">Empezar entrenamiento</span><h2>¿Qué entrenas hoy?</h2>
     ${conEx.length ? `<div class="rut-list">${conEx.map(item).join('')}</div>` : ''}
-    <button class="btn ghost block emp-libre" data-a="empLibre"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Entrenar sin rutina</button>
+    ${empLibreBoton()}
     <div class="btn-row"><button class="btn ${conEx.length ? 'ghost' : 'primary'}" data-a="empNueva">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>
   </div></div>`;
 }
@@ -3360,6 +3361,7 @@ function viewInicio() {
     <div class="rut-list">${RUT.map((x, k) => x.auto ? '' : item(x, k)).join('')}</div>
     ${RUT.some(x => x.auto) ? `<div class="sec-t sec-recup"><span class="eyebrow">Por recuperar</span></div>
     <div class="rut-list">${RUT.map((x, k) => x.auto ? item(x, k) : '').join('')}</div>` : ''}
+    ${empLibreBoton()}
     <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>`;
 }
 function viewHoy() {
