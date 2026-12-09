@@ -104,9 +104,15 @@
   async function accion(desdeAviso) {
     if (dentroDeLaApp) return;
     if (evento) {
+      // Primero la aclaración con su propio botón; recién al confirmar se abre la ventana de Chrome,
+      // que si no tapa la aclaración (Italo, 2026-12-09).
+      if (!caja || !caja.dataset.listo) {
+        mostrar('Instalar Woodgym', 'Instalar app');
+        nota();
+        caja.dataset.listo = '1';
+        return;
+      }
       const e = evento; evento = null;
-      mostrar();
-      nota();
       e.prompt();
       try { await e.userChoice; } catch {}
       cerrar(false);

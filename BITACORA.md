@@ -42,6 +42,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · Confirmar antes de la ventana de Chrome
+
+- Italo probó: la ventana de instalación de Chrome salía al mismo tiempo que la aclaración y la tapaba.
+- `app/instalar.js`: con el evento de Chrome, el primer toque (botón de Inicio o Instalar del aviso) muestra solo la aclaración con el botón "Instalar app"; el segundo abre la ventana de Chrome.
+- Commit: el de este PR.
+
+---
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · Aclaración de marcha blanca al instalar
 
 - Italo: que quien instala sin conocernos entienda por qué no está en Google Play ni App Store y confíe. Solo al tocar el botón, no al lado.
