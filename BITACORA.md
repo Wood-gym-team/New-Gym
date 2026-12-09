@@ -42,6 +42,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · "Instalar aplicación" en Cuenta
+
+- Italo: si alguien cierra el aviso de arriba (o se lo salta), que la opción de instalar siga en algún lado.
+- `app/instalar.js` ahora escucha `beforeinstallprompt` siempre (antes no hacía nada si la × estaba puesta) y expone `window.WG_INSTALAR` (`puede()`, `abrir()`) con el evento `wg-instalar`. En Cuenta, bajo Sesiones anteriores, la fila "Instalar aplicación" aparece solo cuando se puede instalar: en Android abre la instalación de Chrome; en iPhone abre el aviso de arriba con la línea de Compartir. Al instalarse, la fila se va.
+- Pendiente: que Italo lo pruebe en `pr/N/` o tras fusionar.
+- Commit: el de este PR.
+
+---
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · Aviso "Instalar Woodgym"
 
 - Italo: al abrir woodgym.fit en el navegador, que salga arriba una sugerencia con un botón para instalar la app, como hace Chrome.

@@ -3,7 +3,8 @@
 // - iPhone/iPad: no existe ese evento; el botón muestra cómo agregarla a la pantalla de inicio.
 // - No sale si la app ya está instalada ni dentro de un iframe (artefacto). En las versiones de prueba (pr/N/)
 //   sí sale, para verlo, y la × se recuerda aparte.
-// - Al cerrarlo con × no vuelve a salir en 14 días.
+// - Al cerrarlo con × no vuelve a salir solo en 14 días, pero en Cuenta queda "Instalar aplicación"
+//   (window.WG_INSTALAR: puede() dice si se puede instalar, abrir() lo hace; avisa con el evento 'wg-instalar').
 (() => {
   const prueba = location.pathname.match(/\/pr\/\d+\//);
   const CLAVE = 'gym-instalar-cerrado' + (prueba ? '-' + prueba[0] : '');
@@ -11,15 +12,22 @@
   const instalada = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
   let enIframe = true;
   try { enIframe = window.top !== window.self; } catch {}
-  if (instalada || enIframe) return;
+  if (enIframe) return;
+  let cerradoHace = false;
   try {
     const t = Number(localStorage.getItem(CLAVE));
-    if (t && Date.now() - t < DIAS * 864e5) return;
+    cerradoHace = !!t && Date.now() - t < DIAS * 864e5;
   } catch {}
 
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let evento = null;
   let caja = null;
+  let yaInstalada = instalada;
+  const avisar = () => window.dispatchEvent(new Event('wg-instalar'));
+  window.WG_INSTALAR = {
+    puede: () => !yaInstalada && (!!evento || ios),
+    abrir: () => { mostrar(); if (caja) caja.querySelector('.inst-b').click(); },
+  };
 
   const css = `
 .inst { position: fixed; z-index: 90; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, -140%); width: min(448px, calc(100% - 16px)); display: flex; align-items: center; gap: 10px; padding: 8px 6px 8px 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.25); color: var(--ink); font-family: inherit; transition: transform .35s ease; }
@@ -44,7 +52,7 @@
   }
 
   function mostrar() {
-    if (caja) return;
+    if (caja || yaInstalada) return;
     if (!document.getElementById('inst-css')) {
       const s = document.createElement('style'); s.id = 'inst-css'; s.textContent = css; document.head.appendChild(s);
     }
@@ -60,6 +68,7 @@
         e.prompt();
         try { await e.userChoice; } catch {}
         cerrar(false);
+        avisar();
       } else if (ios && !caja.querySelector('.inst-ios')) {
         caja.classList.add('abierto');
         const p = document.createElement('div');
@@ -75,8 +84,9 @@
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     evento = e;
-    setTimeout(mostrar, 1500);
+    avisar();
+    if (!cerradoHace) setTimeout(mostrar, 1500);
   });
-  window.addEventListener('appinstalled', () => cerrar(true));
-  if (ios) setTimeout(mostrar, 2000);
+  window.addEventListener('appinstalled', () => { yaInstalada = true; evento = null; cerrar(true); avisar(); });
+  if (ios && !instalada && !cerradoHace) setTimeout(mostrar, 2000);
 })();
