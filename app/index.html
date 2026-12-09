@@ -881,9 +881,10 @@ html:has(.sheet-bg) { overflow: hidden; }
 .ex-filtro[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .ex-filtro.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .ex-filtro.on svg { fill: currentColor; }
-.ex-eqs { display: flex; flex-wrap: wrap; gap: 6px; }
-.ex-eq { flex: none; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; }
-.ex-eq.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.ex-eqs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ex-eq { display: flex; justify-content: space-between; align-items: center; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; padding: 11px 2px; font-size: 14.5px; font-weight: 500; text-align: left; }
+.ex-eq.on { color: var(--accent); font-weight: 600; }
+.ex-eq.on::after { content: '✓'; font-weight: 700; }
 .exc-fig { height: 40px; width: 100%; display: grid; place-items: center; overflow: hidden; }
 .exc-fig .bodyfig { max-height: 40px; max-width: 100%; width: auto; height: auto; display: block; }
 .exc-n { text-align: center; font-size: clamp(9px, 2.65vw, 10.5px); font-weight: 600; line-height: 1.2; letter-spacing: -.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -2249,7 +2250,7 @@ function act(a, v) {
       // desde Entrenamiento abre la ventana; dentro de la ventana solo cambia el filtro
       if (!S.exTodos) { S.exQ = ''; S.exEq = null; S.exEqVer = false; EXC_FLIP = [...document.querySelectorAll('main .exc .exc-it')].map(b => b.getBoundingClientRect()); }
       S.exTodos = true; S.exGrupo = a === 'exGrupo' ? v : null; break;
-    case 'exEq': S.exEq = v || null; break;
+    case 'exEq': S.exEq = v || null; S.exEqVer = false; break;
     case 'exEqVer': S.exEqVer = !S.exEqVer; break;
     case 'exTodosCerrar': S.exTodos = false; break;
     case 'exAccRut': S.exAccRut = !S.exAccRut; break;
