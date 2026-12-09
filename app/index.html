@@ -866,6 +866,18 @@ html:has(.sheet-bg) { overflow: hidden; }
 .exc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; padding: 0 0 10px; }
 .exc-it { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; border-radius: 10px; background: transparent; padding: 4px 0; color: inherit; }
 .exc-it:active { background: var(--surface-2); }
+/* ventana de ejercicios: los muñecos quedan arriba como filtro (Italo 2026-12-09) */
+.sheet.ex-sheet { height: 92vh; height: 92dvh; max-height: none; padding-top: 0; gap: 0; }
+.ex-sheet-top { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-top: 12px; margin: 0 -4px; }
+.ex-sheet-top .exc { padding-bottom: 6px; }
+.ex-sheet .exc-it { opacity: .55; }
+.ex-sheet .exc-it.on { opacity: 1; background: var(--accent-soft); }
+.ex-sheet .exc-it.on .exc-n { color: var(--accent); }
+.ex-sheet-cuerpo { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.ex-eqs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -2px; padding: 0 2px; }
+.ex-eqs::-webkit-scrollbar { display: none; }
+.ex-eq { flex: none; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; }
+.ex-eq.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .exc-fig { height: 40px; width: 100%; display: grid; place-items: center; overflow: hidden; }
 .exc-fig .bodyfig { max-height: 40px; max-width: 100%; width: auto; height: auto; display: block; }
 .exc-n { text-align: center; font-size: clamp(9px, 2.65vw, 10.5px); font-weight: 600; line-height: 1.2; letter-spacing: -.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -2224,8 +2236,11 @@ function act(a, v) {
     // carrusel de ejercicios de Entrenamiento (Italo 2026-12-05): tocar uno ofrece qué hacer con él
     case 'exVer': S.exAcc = v; S.exAccRut = false; break;
     case 'exAccCerrar': S.exAcc = null; S.exAccRut = false; break;
-    case 'exTodos': S.exTodos = true; S.exGrupo = null; S.exQ = ''; break;
-    case 'exGrupo': S.exTodos = true; S.exGrupo = v; S.exQ = ''; break;
+    case 'exTodos': case 'exGrupo':
+      // desde Entrenamiento abre la ventana; dentro de la ventana solo cambia el filtro
+      if (!S.exTodos) { S.exQ = ''; S.exEq = null; EXC_FLIP = [...document.querySelectorAll('main .exc .exc-it')].map(b => b.getBoundingClientRect()); }
+      S.exTodos = true; S.exGrupo = a === 'exGrupo' ? v : null; break;
+    case 'exEq': S.exEq = v || null; break;
     case 'exTodosCerrar': S.exTodos = false; break;
     case 'exAccRut': S.exAccRut = !S.exAccRut; break;
     case 'exAccHoy': {
@@ -3230,17 +3245,35 @@ function excOrden() {
   HIST.forEach(h => { if (h.f >= desde) (h.ser || []).forEach(x => { const e = EX[x.ex]; if (!e) return; EXC_GRUPOS.forEach(g => { if (e.p.some(m => g.m.includes(m))) n[g.n] = (n[g.n] || 0) + 1; }); }); });
   return EXC_GRUPOS.map((g, i) => [g, i]).sort((a, b) => (n[b[0].n] || 0) - (n[a[0].n] || 0) || a[1] - b[1]).map(([g]) => g);
 }
-function exCarrusel() {
+// fila de muñecos por grupo: en Entrenamiento y arriba de la ventana de ejercicios, donde marca el filtro elegido
+function excFila(enHoja) {
   const lv = g => { const o = {}; g.m.forEach(m => o[m] = { v: 1 }); if (g.m.includes('lat')) o.front = { v: 1 }; return o; };
-  return `<div class="sec-t"><span class="eyebrow">Ejercicios</span></div>
-  <div class="exc" role="list" aria-label="Ejercicios por músculo">
-    ${excOrden().map(g => `<button class="exc-it" role="listitem" data-a="exGrupo" data-v="${g.n}"><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`).join('')}
-    <button class="exc-it" role="listitem" data-a="exTodos"><span class="exc-fig">${window.MUNECO.html(Object.fromEntries(Object.keys(MUS).map(m => [m, { v: 1 }])), 'frente')}</span><span class="exc-n">Todos</span></button>
+  const on = n => enHoja && (S.exGrupo || 'Todos') === n ? ' on' : '';
+  return `<div class="exc" role="list" aria-label="Ejercicios por músculo">
+    ${excOrden().map(g => `<button class="exc-it${on(g.n)}" role="listitem" data-a="exGrupo" data-v="${g.n}" aria-pressed="${!!on(g.n)}"><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`).join('')}
+    <button class="exc-it${on('Todos')}" role="listitem" data-a="exTodos" aria-pressed="${!!on('Todos')}"><span class="exc-fig">${window.MUNECO.html(Object.fromEntries(Object.keys(MUS).map(m => [m, { v: 1 }])), 'frente')}</span><span class="exc-n">Todos</span></button>
   </div>`;
 }
+function exCarrusel() {
+  return `<div class="sec-t"><span class="eyebrow">Ejercicios</span></div>${excFila(false)}`;
+}
+// filtro simple por equipo, sin imágenes (Italo 2026-12-09)
+const EX_EQUIPOS = [['Máquina', ['Máquina', 'Smith']], ['Mancuernas', ['Mancuernas']], ['Polea', ['Polea']], ['Barra', ['Barra']], ['Sin máquina', ['Sin máquina']], ['Otro', ['Otro']]];
+// al abrir la ventana desde Entrenamiento, los muñecos suben desde donde estaban hasta arriba de la ventana
+let EXC_FLIP = null;
+function excFlip() {
+  const antes = EXC_FLIP; EXC_FLIP = null; if (!antes) return;
+  const hoja = document.querySelector('.ex-sheet'); if (!hoja || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  hoja.querySelectorAll('.exc-it').forEach((b, i) => {
+    const a = antes[i]; if (!a) return; const d = b.getBoundingClientRect();
+    b.animate([{ transform: `translate(${a.left - d.left}px, ${a.top - d.top}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  });
+  hoja.animate([{ backgroundColor: 'transparent' }, { backgroundColor: getComputedStyle(hoja).backgroundColor }], { duration: 300, easing: 'ease-out' });
+  hoja.querySelectorAll('.ex-sheet-cuerpo').forEach(c => c.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 80, easing: 'ease-out', fill: 'backwards' }));
+}
 function exTodosItems() {
-  const q = (S.exQ || '').toLowerCase().trim(), g = EXC_GRUPOS.find(x => x.n === S.exGrupo);
-  const list = Object.entries(EX).filter(([id, e]) => (!g || e.p.some(m => g.m.includes(m)))).filter(([id, e]) => !q || e.n.toLowerCase().includes(q) || e.eq.toLowerCase().includes(q) || e.p.some(m => MUS[m].toLowerCase().includes(q)))
+  const q = (S.exQ || '').toLowerCase().trim(), g = EXC_GRUPOS.find(x => x.n === S.exGrupo), eq = EX_EQUIPOS.find(x => x[0] === S.exEq);
+  const list = Object.entries(EX).filter(([id, e]) => (!g || e.p.some(m => g.m.includes(m))) && (!eq || eq[1].includes(e.eq))).filter(([id, e]) => !q || e.n.toLowerCase().includes(q) || e.eq.toLowerCase().includes(q) || e.p.some(m => MUS[m].toLowerCase().includes(q)))
     .sort((a, b) => a[1].n.localeCompare(b[1].n, 'es'));
   return list.map(([id, e]) => `<button class="alt pk" data-a="exVer" data-v="${id}">${exFoto(id, 'pk-pic')}<span style="min-width:0"><span class="name">${esc(e.n)}</span><br><span class="sub">${e.eq} · ${e.p.map(m => MUS[m]).join(', ')}</span></span><span></span></button>`).join('') || '<p class="small muted">No hay coincidencias.</p>';
 }
@@ -3260,10 +3293,14 @@ function pctInfoSheet(si) {
     <button class="btn primary block" data-a="pctInfo">Entendido</button></div></div>`;
 }
 function exTodosSheet() {
-  return `<div class="sheet-bg" data-a="exTodosCerrar"><div class="sheet pick" data-a="noop">
-    <span class="eyebrow">Ejercicios</span><h2>${S.exGrupo || 'Todos'}</h2>
-    <input class="txt" data-in="exQ" inputmode="search" placeholder="Busca por nombre, equipo o músculo" value="${esc(S.exQ || '')}">
-    <div class="alts pick-list" id="exLista">${exTodosItems()}</div>
+  const chip = (n, v) => `<button class="ex-eq${(S.exEq || null) === v ? ' on' : ''}" data-a="exEq" data-v="${v || ''}" aria-pressed="${(S.exEq || null) === v}">${n}</button>`;
+  return `<div class="sheet-bg" data-a="exTodosCerrar"><div class="sheet pick ex-sheet" data-a="noop">
+    <div class="ex-sheet-top">${excFila(true)}</div>
+    <div class="ex-sheet-cuerpo">
+      <div class="ex-eqs" role="group" aria-label="Equipo">${chip('Todo', null)}${EX_EQUIPOS.map(([n]) => chip(n, n)).join('')}</div>
+      <input class="txt" data-in="exQ" inputmode="search" placeholder="Busca por nombre, equipo o músculo" value="${esc(S.exQ || '')}">
+      <div class="alts pick-list" id="exLista">${exTodosItems()}</div>
+    </div>
   </div></div>`;
 }
 function exAccSheet() {
@@ -3713,6 +3750,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     <div class="btn-row"><button class="btn ghost" data-a="sheetClose">Mantener orden</button><button class="btn primary" data-a="sheetGo">Hacerlo igual</button></div>
   </div></div>` : ''}`;
   window.MUNECO.actualizar(r);
+  excFlip();
   S.pulse = false; S.restIn = false;
   { const sh = r.querySelector('.ed-sheet'); if (sh && shTop != null) { sh.scrollTop = shTop;
       const a2 = ancY != null ? sh.querySelector(`[data-id="${S.edAncla}"]`) : null; if (a2) sh.scrollTop += a2.getBoundingClientRect().top - ancY; }

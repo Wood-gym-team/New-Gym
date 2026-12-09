@@ -42,6 +42,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Ventana de ejercicios con muñecos arriba y filtro por equipo
+
+- Italo pidió que al tocar un grupo de Entrenamiento la ventana de ejercicios se abra con los muñecos arriba (animación desde donde estaban) para seguir filtrando ahí, y un filtro simple por equipo. `excFila()` se usa en la página y en la ventana; `EX_EQUIPOS`, `S.exEq`, `excFlip()` (animación) llamada desde `render()`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Series del Comodín dentro de la rutina y lista más compacta
 
 - Italo pidió que, si una rutina tiene un ejercicio que está en el Comodín, esas series pendientes aparezcan en la tabla de ese ejercicio con otro color, y que se puedan borrar (siguen pendientes). `aplicarPend()` las agrega una vez al abrir la rutina (`S.pend`, `S.pendListo`), filas `.sl-row.pend` con color `--tag`.
