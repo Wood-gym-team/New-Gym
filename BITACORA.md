@@ -42,6 +42,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · Aviso "Instalar Woodgym"
+
+- Italo: al abrir woodgym.fit en el navegador, que salga arriba una sugerencia con un botón para instalar la app, como hace Chrome.
+- Nuevo `app/instalar.js`: aviso fijo arriba con el ícono, "Instalar Woodgym", botón Instalar y ×. En Chrome/Edge/Android usa `beforeinstallprompt` y el botón abre la instalación del navegador. En iPhone/iPad (sin ese evento) el botón despliega una línea "Toca [Compartir] y luego Agregar a pantalla de inicio". No sale con la app ya instalada, dentro del artefacto (iframe) (en las versiones de prueba `pr/N/` sí sale, para poder verlo, y su × se recuerda aparte). Con × no vuelve en 14 días. `armar.py` saca el script del artefacto y `sw.js` lo guarda para usar sin señal.
+- Pendiente: que Italo lo pruebe en el celular (Android y, si puede, iPhone).
+- Commit: el de este PR.
+
+---
+
 ## 2026-12-09 · Claude (hilo "Quitar parpadeo de imágenes del encabezado") · encabezados sin parpadeo
 
 - Italo veía que las poses de los encabezados (y el logo de Inicio) parpadeaban a veces. Causa: `render()` rehace todo con `innerHTML`, así que en cada toque se creaba un `<img>` nuevo y el navegador volvía a decodificar una imagen de 1254×1254 (dentro de un SVG, desde el PR 101) para mostrarla a 44 px; mientras tanto pintaba un cuadro vacío.

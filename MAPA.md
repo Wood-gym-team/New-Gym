@@ -34,6 +34,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
   fuentes/             Open Sans para el nombre gráfico de Woodgym y su licencia
   autorizar.html       pantalla donde la persona da permiso a su Claude o ChatGPT (conector de IA)
+  instalar.js          aviso "Instalar Woodgym" arriba (beforeinstallprompt en Chrome/Android; pasos de Compartir en iPhone)
   sw.js                service worker (sin señal; deja pasar pr/); manifest.webmanifest e iconos/ para instalar
   config.ejemplo.js    molde de config.js (URL + clave pública de Supabase); config.js no va al repo
   datos/               capa de datos: lo único que lee y guarda (ver datos/LEEME.md)
