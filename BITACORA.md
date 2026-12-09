@@ -42,6 +42,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Quitar parpadeo de imágenes del encabezado") · encabezados sin parpadeo
+
+- Italo veía que las poses de los encabezados (y el logo de Inicio) parpadeaban a veces. Causa: `render()` rehace todo con `innerHTML`, así que en cada toque se creaba un `<img>` nuevo y el navegador volvía a decodificar una imagen de 1254×1254 (dentro de un SVG, desde el PR 101) para mostrarla a 44 px; mientras tanto pintaba un cuadro vacío.
+- Arreglo: las imágenes con `data-fija` se guardan antes de redibujar y se vuelven a poner (el mismo nodo ya decodificado). Y las tres poses del encabezado van ahora en `app/iconos/poses/chicas/` a 132 px (WebP, ~6 KB cada una, antes SVG de 190-280 KB). Se borraron los SVG: solo envolvían el mismo WebP en base64, no eran dibujo vectorial ni cargaban más rápido. Los WebP grandes originales siguen en `app/iconos/poses/`.
+- Pendiente: nada. Commit: el de este PR.
+
 ## 2026-12-09 · Codex · poses SVG en los encabezados
 
 - Las poses de Entrenamiento, Progreso y Cuenta se sirven como SVG autónomos con los WebP originales incrustados. Conservan la imagen y la transparencia, también en la copia sin conexión y la versión de revisión.
