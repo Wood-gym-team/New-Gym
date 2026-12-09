@@ -63,6 +63,7 @@ docs/
   contexto-app-entrenamiento.md  requisitos originales (2026-11-23)
   conector-ia.md                 conector para usar Woodgym desde Claude o ChatGPT: cómo funciona y pasos para activarlo
   publicar-play-store.md         cómo llevar la PWA a Google Play (TWA) y qué falta
+  seguridad.md                   qué protege la app, reglas de secretos y estado de la revisión de seguridad
   dominio.md                     conectar woodgym.fit (Namecheap, GitHub Pages, Supabase, Google) y qué abre
   fuentes-de-datos.md            evaluación de bases de ejercicios y respaldo científico
   img/                           capturas: mapa de calor, encabezado, muestra de íconos

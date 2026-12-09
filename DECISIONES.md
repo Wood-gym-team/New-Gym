@@ -42,6 +42,7 @@
 - Hosting en **GitHub Pages**, publicado solo desde `main` con GitHub Actions; URL fija `https://wood-gym-team.github.io/New-Gym/` (cambió al pasar el repo a la organización Wood-gym-team; la vieja, `italocarreran.github.io/New-Gym/`, da 404). Sirve gratis porque el repo es público; si vuelve a privado, se pasa a Cloudflare Pages. Reemplaza "Cloudflare Pages" (2026-11-23). (Italo, 2026-11-26)
 - **Dominio `woodgym.fit`** (Italo lo compró en Namecheap, 2026-12-06): la app está en `https://woodgym.fit/` (conectado con HTTPS el 2026-12-07) sobre el mismo GitHub Pages; la dirección vieja redirige sola. Pasos en `docs/dominio.md`.
 - **Paquete Android `fit.woodgym.app`** (Italo, 2026-12-07): el identificador de la app en Google Play. No se puede cambiar una vez publicada.
+- **Tokens con poder sobre una cuenta van en un environment de GitHub limitado a `main`**, no en los secretos del repo, que cualquier rama puede leer (Claude, 2026-12-09, revisión de seguridad pedida por Italo). Hoy: `SUPABASE_ACCESS_TOKEN` en el environment `supabase`. Reglas en `docs/seguridad.md`.
 - La URL y la publishable key de Supabase van como **variables del repo** (`SUPABASE_URL`, `SUPABASE_CLAVE`) y el workflow arma `app/config.js` al publicar. (2026-11-26)
 - Scripts de datos en Python 3 sin dependencias. (2026-11-23)
 - Rama oficial: **`main`**. (Italo, 2026-11-25)
