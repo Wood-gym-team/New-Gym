@@ -43,6 +43,17 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Codex · integración de la guía de peso inicial
+
+- Se verifica el flujo en pantalla de celular. En dominadas la guía admite peso corporal, asistencia y lastre con los mismos signos que el registro.
+- Italo aprobó fusionar el PR #111.
+
+## 2026-12-09 · Codex · Guía para elegir el peso inicial
+
+- En la sesión, al abrir un ejercicio sin historial, aparece «Elegir peso inicial». Permite indicar una carga conocida o ajustar una carga de prueba según cómo se sintió el movimiento.
+- La carga elegida rellena la primera serie y se recuerda por ejercicio durante la sesión. Las pruebas no cuentan como series. La carga llega al historial al registrar la serie.
+- Pendiente: revisión del flujo en celular. Commit: el de este PR.
+
 ## 2026-12-09 · Codex · rutinas base a la medida
 
 - Rutinas base arma un plan según días, minutos, objetivo y hasta dos zonas de foco. Los planes listos siguen disponibles en la misma ventana.
