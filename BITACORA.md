@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-09 | Hilo Claude "Personalizar rutinas base para principiantes" | `claude/project-thread-0paek0` | `app/armar-rutina.js` (nuevo), ventana Rutinas base en `app/index.html` (`baseSheet`, acciones `base*`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -34,12 +33,62 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
 - [x] **Evitar la pausa de Supabase gratis** (2026-11-26): `.github/workflows/despertar-supabase.yml` consulta la base cada 3 días (2026-12-05, PR 77). Funciona solo cuando el PR esté en `main` y usa las variables `SUPABASE_URL`/`SUPABASE_CLAVE` que ya existen.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
-- [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
+- [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Los textos de openGym (AGPL) ya se reemplazaron por texto propio (2026-12-09), así que eso no lo impide. Opciones y costos en `docs/seguridad.md` y el doc "Woodgym: seguridad del repo y la app" (2026-12-09).
+- [ ] **Seguridad, pasos de Italo** (2026-12-09): mover `SUPABASE_ACCESS_TOKEN` al environment `supabase` (solo `main`) y borrarlo de los secretos del repo; prender secret scanning, push protection y Dependabot; revisar miembros de la org y exigir 2FA; 2FA en GitHub, Supabase, Namecheap y Google; ocultar su correo en los commits; decidir licencia.
 - [ ] **Fase 0 del lanzamiento** (2026-12-05): `esquema.sql` corrido y dominio conectado (2026-12-07). Falta seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google, y revisar el Security Advisor de Supabase (Advisors → Security). Responsable y correo de contacto ya están en `app/privacidad.html`.
 - [x] **Conectar `woodgym.fit`** (2026-12-06): conectado con HTTPS, Supabase al día (2026-12-07). Pasos en `docs/dominio.md`.
 - [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
+
+---
+
+## 2026-12-09 · Codex · rutinas base a la medida
+
+- Rutinas base arma un plan según días, minutos, objetivo y hasta dos zonas de foco. Los planes listos siguen disponibles en la misma ventana.
+- Italo aprobó fusionar el PR #109.
+
+## 2026-12-09 · Codex · comparación contra sesiones de ejemplo
+
+- Con las sesiones de ejemplo activas, «Última vez» puede usar una sesión de ejemplo previa si el ejercicio todavía no tiene historial propio. Si hay una sesión real, se compara contra ella.
+- En la rama `codex/comparacion-sesiones-ejemplo`.
+
+## 2026-12-09 · Codex · peso corporal en dominadas
+
+- Cuenta incorpora Datos personales con peso y altura. Se pide peso en el registro por correo y al volver del primer ingreso con una cuenta nueva de Google.
+- Dominadas usa cero para peso corporal y admite lastre y asistencia. Las nuevas series guardan el peso corporal de ese momento. La sincronización conserva el ajuste negativo con el esquema actual de Supabase.
+- En la rama `codex/dominadas-peso-corporal`.
+
+## 2026-12-09 · Codex · acceso a Entrenar sin rutina desde Entrenamiento
+
+- Se agrega el botón al pie de Entrenamiento, encima de Crear rutina y Rutinas base. Comparte la acción y el diseño del acceso que ya existe en Inicio.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
+## 2026-12-09 · Codex · fondo en el borde inferior
+
+- El fondo del borde inferior y las barras web siguen el tema activo. Se iguala el color de Roble claro en la barra y el metadato.
+- Las instalaciones Android que toman el color de la franja del sistema del manifiesto reciben un respaldo Carbón. La barra nativa puede conservar el color de instalación hasta que Chrome actualice el manifiesto.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Reescribir textos de ejercicios propios") · Textos propios, fuera openGym
+
+- Italo: el repo sigue público por ahora, pero los textos de openGym (AGPL-3.0) se cambian ya para poder pasarlo a privado sin problemas.
+- `data/ejercicios.json`: nuevo campo `pasos` (4 pasos de cómo se hace, escritos desde cero en español de Chile) para los 57 ejercicios; se sacó `og_id`. La `tecnica` (consejo clave) ya era propia y sigue igual.
+- Borrados `data/fuentes/opengym/` (biblioteca, AGPL y MIT) y `scripts/importar_opengym.py`. `armar_catalogo.py` toma los pasos de `data/`; `validar_datos.py` exige que cada ejercicio tenga pasos.
+- Actualizados `DECISIONES.md` (reemplaza "openGym: solo el texto"), `AGENTS.md`, `MAPA.md`, `README.md`, `data/fuentes/LEEME.md`, `docs/fuentes-de-datos.md` y `docs/seguridad.md`.
+- Ojo: el texto viejo sigue en el historial de git (no se reescribe historia); no se publica ni se usa.
+- Pendiente: Italo revisa los textos en la versión de prueba del PR. Las fotos siguen siendo de free-exercise-db.
+- Commit: el de este PR.
+
+---
+
+## 2026-12-09 · Claude (hilo "Proteger el repo y la app") · Revisión de seguridad
+
+- Revisados: secretos en todo el historial (ninguno), RLS de todas las tablas (bien), regla "Proteger main" (bien), versiones `pr/N/` (no publican forks), conector de IA (sin clave secreta).
+- Problema: `SUPABASE_ACCESS_TOKEN` estaba en los secretos del repo, que cualquier rama puede leer con un flujo nuevo. `desplegar-conector.yml` ahora usa el environment `supabase`; falta que Italo cree el environment (solo `main`), le ponga el secreto y lo borre de los del repo. Mientras tanto sigue funcionando con el del repo.
+- Nuevo `docs/seguridad.md` con las reglas y el estado. Plan completo en el doc "Woodgym: seguridad del repo y la app".
+- Pendiente: pasos de Italo (ver Pendientes abiertos) y decidir licencia y repo privado.
+- Commit: el de este PR.
 
 ---
 

@@ -8,6 +8,25 @@
 const PRIVACIDAD = '2026-12-05';
 const MARGEN_RENOVAR = 60; // segundos antes de que venza el pase para renovarlo
 
+// El campo peso de la nube acepta solo valores no negativos. La extensión
+// versionada de Dominadas conserva el peso corporal y la asistencia en la misma
+// fila usando el campo de texto existente. IndexedDB y las exportaciones ven
+// los valores originales, y un aviso de orden previo se conserva.
+const SERIE_DOM_V1 = 'woodgym:dominadas:v1:';
+function serieParaNube(fila) {
+  if (fila.ejercicio_id !== 'dominadas' || (!Object.hasOwn(fila, 'peso_corporal_kg') && !(fila.peso < 0))) return fila;
+  const { peso_corporal_kg, ...f } = fila;
+  const ext = { corporal: peso_corporal_kg ?? null, asistencia: f.peso < 0 ? f.peso : null, aviso: f.aviso_orden ?? null };
+  return { ...f, peso: ext.asistencia == null ? f.peso : null, aviso_orden: SERIE_DOM_V1 + JSON.stringify(ext) };
+}
+function serieDesdeNube(fila) {
+  if (fila.ejercicio_id !== 'dominadas' || !fila.aviso_orden?.startsWith(SERIE_DOM_V1)) return fila;
+  try {
+    const { corporal, asistencia, aviso } = JSON.parse(fila.aviso_orden.slice(SERIE_DOM_V1.length));
+    return { ...fila, peso: asistencia ?? fila.peso, peso_corporal_kg: corporal, aviso_orden: aviso };
+  } catch { return fila; }
+}
+
 export class ErrorRemoto extends Error {
   constructor(mensaje, estado, detalle) {
     super(mensaje);
@@ -56,7 +75,10 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
   // El nombre lo guarda la app al crear la cuenta (`nombre`); Google trae `full_name` o `name`.
   function aUsuario(u) {
     const m = u.user_metadata || {};
-    return { id: u.id, email: u.email, nombre: m.nombre || m.full_name || m.name || '' };
+    const googleNuevo = u.app_metadata?.provider === 'google'
+      && Math.abs(Date.parse(u.last_sign_in_at) - Date.parse(u.created_at)) < 60_000;
+    return { id: u.id, email: u.email, nombre: m.nombre || m.full_name || m.name || '',
+      pesoInicialKg: m.peso_inicial_kg, googleNuevo };
   }
   const conVuelta = (ruta, volverA) => (volverA ? `${ruta}?redirect_to=${encodeURIComponent(volverA)}` : ruta);
 
@@ -64,9 +86,9 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
 
   // `volverA`: a dónde lleva el enlace del correo de confirmación (tiene que
   // estar en las Redirect URLs de Supabase; si no, usa la Site URL).
-  async function crearCuenta(email, clave_, nombre, volverA) {
+  async function crearCuenta(email, clave_, nombre, volverA, pesoInicialKg) {
     const d = await pedir(conVuelta('/auth/v1/signup', volverA), {
-      metodo: 'POST', cuerpo: { email, password: clave_, data: { nombre, acepto_privacidad: PRIVACIDAD, acepto_en: new Date().toISOString() } },
+      metodo: 'POST', cuerpo: { email, password: clave_, data: { nombre, peso_inicial_kg: pesoInicialKg, acepto_privacidad: PRIVACIDAD, acepto_en: new Date().toISOString() } },
     });
     // Con "Confirm email" prendido, si el correo ya tiene cuenta Supabase no
     // da error (para no revelar quién está registrado): devuelve un usuario sin identidades.
@@ -170,7 +192,8 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     const pase = await paseVigente();
     if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
     const grupos = new Map();
-    for (const f of filas) {
+    for (const fila of filas) {
+      const f = tabla === 'series' ? serieParaNube(fila) : fila;
       const firma = Object.keys(f).sort().join(',');
       if (!grupos.has(firma)) grupos.set(firma, []);
       grupos.get(firma).push(f);
@@ -189,7 +212,8 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
     const q = `select=*&order=servidor_en.asc,id.asc&limit=${limite}&offset=${salto}` +
       (desde ? `&servidor_en=gt.${encodeURIComponent(desde)}` : '');
-    return pedir(`/rest/v1/${tabla}?${q}`, { pase });
+    const filas = await pedir(`/rest/v1/${tabla}?${q}`, { pase });
+    return tabla === 'series' ? filas.map(serieDesdeNube) : filas;
   }
 
   // ---- Ajustes de la app (iguales para todos; solo un administrador los cambia) ----

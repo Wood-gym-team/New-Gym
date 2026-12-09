@@ -45,8 +45,9 @@ window.crearDatosDemo = async function () {
     cambiar: async (id, c) => cambiar('series', id, c),
     borrar: async (id) => borrar('series', id),
     deSesion: async (sid) => todas('series').filter((f) => f.sesion_id === sid).sort((a, b) => (a.posicion ?? 0) - (b.posicion ?? 0) || a.numero - b.numero),
-    async ultimaVez(ej, { sinSesion = null } = {}) {
-      const fs = todas('series').filter((f) => f.ejercicio_id === ej && f.sesion_id !== sinSesion).sort((a, b) => b.hecha_en.localeCompare(a.hecha_en));
+    async ultimaVez(ej, { sinSesion = null, hasta = '9999' } = {}) {
+      const fs = todas('series').filter(f => f.ejercicio_id === ej && f.sesion_id !== sinSesion && f.hecha_en < hasta)
+        .sort((a, b) => b.hecha_en.localeCompare(a.hecha_en));
       if (!fs.length) return null;
       const sid = fs[0].sesion_id;
       return { sesion: await sesiones.obtener(sid), series: fs.filter((f) => f.sesion_id === sid).sort((a, b) => a.numero - b.numero) };
@@ -61,7 +62,7 @@ window.crearDatosDemo = async function () {
   const cuenta = {
     usuario: () => null,
     // Crear cuenta entra directo (Confirm email sigue apagado); acá se sigue sin cuenta real.
-    crear: async (email) => { creados.add(email.toLowerCase()); try { localStorage.setItem('gym-invitado-ok', '1'); } catch {} return { confirmarCorreo: false }; },
+    crear: async (email, _clave, _nombre, pesoKg) => { creados.add(email.toLowerCase()); await ajustes.guardar({ perfil: { pesoKg } }); try { localStorage.setItem('gym-invitado-ok', '1'); } catch {} return { confirmarCorreo: false }; },
     reenviarConfirmacion: async () => {},
     entrar: async (email) => { throw new Error(creados.has(email.toLowerCase()) ? 'Email not confirmed' : 'En esta versión de revisión no se entra de verdad.'); },
     salir: async () => {},
