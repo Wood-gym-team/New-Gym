@@ -920,6 +920,20 @@ html:has(.sheet-bg) { overflow: hidden; }
 .base-sheet .rut-list { max-height: none; }
 .base-info { background: var(--surface-2); border-radius: 0; padding: 10px 12px; margin: 0 0 10px; }
 .base-info p { margin: 0 0 6px; } .base-info p:last-child { margin: 0; }
+.arm { display: flex; flex-direction: column; gap: 10px; }
+.arm-q .eyebrow { display: block; margin: 0 0 5px; }
+.arm-foco { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; }
+.arm-foco .exc-it { opacity: .5; }
+.arm-foco .exc-it.on { opacity: 1; background: var(--accent-soft); }
+.arm-foco .exc-it.on .exc-n { color: var(--accent); }
+.arm-res { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.arm-sem { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; align-items: center; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.arm-sem b { font-size: 17px; }
+.arm-res > .btn { margin-top: 8px; }
+.arm-exs li { overflow: hidden; }
+.base-sheet .arm-res .rut-fig .bodyfig, .base-sheet .arm-res .rut-fig svg { height: 60px; }
+.rut-exs li > .arm-alts { display: block; float: none; clear: both; font-size: 12px; margin-top: 1px; }
+.arm-listos { grid-template-columns: 0 minmax(0,1fr) auto; margin-top: 4px; }
 .emp-libre svg { width: 12px; height: 12px; fill: currentColor; }
 .sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
 .ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -1136,6 +1150,7 @@ body::before {
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
 <script src="catalogo.js"></script>
 <script src="muneco.js"></script>
+<script src="armar-rutina.js"></script>
 <script src="instalar.js"></script>
 <script>
 // ---------- Datos ----------
@@ -2288,12 +2303,23 @@ function act(a, v) {
       RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
       S.empNueva = RUT[S.edRut].id; break;
     // Rutinas base (Italo 2026-12-05): opción para principiantes; se copian como rutinas propias, sin orden ni días
-    case 'baseAbrir': S.empVer = false; S.base = { ver: null }; break;
+    // Italo 2026-12-09: arriba se arma a la medida (días, minutos, objetivo y foco); los planes fijos quedan abajo
+    case 'baseAbrir': S.empVer = false; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; break;
     case 'baseCerrar': S.base = null; break;
-    case 'baseVer': if (S.base) S.base.ver = S.base.ver === +v ? null : +v; break;
+    case 'baseVer': if (S.base) S.base.ver = S.base.ver === v ? null : v; break;
     case 'baseInfo': if (S.base) S.base.info = !S.base.info; break;
+    case 'baseListos': if (S.base) S.base.listos = !S.base.listos; break;
+    case 'baseDias': if (S.base) { S.base.dias = +v; S.base.ver = null; } break;
+    case 'baseMin': if (S.base) { S.base.min = +v; S.base.ver = null; } break;
+    case 'baseObj': if (S.base) { S.base.obj = v; S.base.ver = null; } break;
+    case 'baseFoco': if (S.base) {
+      // hasta 2 zonas; sin ninguna, equilibrado
+      const f = S.base.foco, i = f.indexOf(v);
+      if (i >= 0) f.splice(i, 1); else { f.push(v); if (f.length > 2) f.shift(); }
+      S.base.ver = null;
+    } break;
     case 'baseUsar': {
-      const p = BASE_RUT[+v]; if (!p) break;
+      const p = v === 'armado' ? (S.base && baseArmado()) : BASE_RUT[+v]; if (!p) break;
       const at = RUT.findIndex(interna), ins = at < 0 ? RUT.length : at, usados = RUT.map(r => r.name);
       const libre = n => { let m = n, i = 2; while (usados.includes(m)) m = `${n} ${i++}`; usados.push(m); return m; };
       const nuevas = p.rutinas.map(r => ({ id: nuevoId(), name: libre(r.n), last: null,
@@ -3078,24 +3104,56 @@ function empSheet() {
   </div></div>`;
 }
 // Rutinas base (Italo 2026-12-05): planes listos para quien parte. Tocar uno muestra sus rutinas; se copian y quedan como propias.
-function baseSheet() {
+// Desde el 2026-12-09 (Italo) arriba se arma un plan a la medida con app/armar-rutina.js (la misma lógica podrá usarla la IA).
+const ARM_OBJ = [['musculo', 'Músculo'], ['fuerza', 'Fuerza'], ['forma', 'Forma']];
+function baseArmado() {
   const B = S.base;
-  const plan = (p, i) => `<div class="base-plan">
-      <button class="base-go" data-a="baseVer" data-v="${i}" aria-expanded="${B.ver === i}">${rutFoco({ slots: p.rutinas.flatMap(r => r.slots) })}<span style="min-width:0"><b>${esc(p.n)}</b><span class="rut-meta small muted"><span>${p.rutinas.length === 1 ? '1 rutina' : `${p.rutinas.length} rutinas`}</span><span>${esc(p.veces)}</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
-      ${B.ver === i ? `<div class="rut-det">${p.rutinas.map(r => `${p.rutinas.length > 1 ? `<span class="eyebrow">${esc(r.n)}</span>` : ''}
+  return window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: B.foco }, { EX, META });
+}
+function baseRutinas(p, clave) {
+  const B = S.base;
+  return p.rutinas.map((r, k) => {
+    const id = `${clave}-${k}`, abierta = B.ver === id, series = r.slots.reduce((a, d) => a + d.sets, 0);
+    return `<div class="base-plan">
+      <button class="base-go" data-a="baseVer" data-v="${id}" aria-expanded="${abierta}">${rutFoco(r)}<span style="min-width:0"><b>${esc(r.n)}</b><span class="rut-meta small muted"><span>${r.slots.length} ejercicios</span><span>${series} series</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
+      ${abierta ? `<div class="rut-det"><ol class="rut-exs arm-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span>${d.alts.length > 1 ? `<span class="arm-alts small muted">${d.alts.slice(1).map(x => esc((EX[x] || {}).n || x)).join(' · ')}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
+    </div>`;
+  }).join('');
+}
+function baseSheet() {
+  const B = S.base, p = baseArmado();
+  const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  const lv = g => { const o = {}; g.m.forEach(m => o[m] = { v: 1 }); if (g.m.includes('lat')) o.front = { v: 1 }; return o; };
+  const foco = `<div class="exc arm-foco" role="group" aria-label="Foco">${EXC_GRUPOS.map(g => { const on = B.foco.includes(g.n); return `<button class="exc-it${on ? ' on' : ''}" data-a="baseFoco" data-v="${g.n}" aria-pressed="${on}"><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`; }).join('')}</div>`;
+  const todas = { slots: p.rutinas.flatMap(r => r.slots) }, total = todas.slots.reduce((a, d) => a + d.sets, 0);
+  const plan = (q, i) => `<div class="base-plan">
+      <button class="base-go" data-a="baseVer" data-v="fijo${i}" aria-expanded="${B.ver === 'fijo' + i}">${rutFoco({ slots: q.rutinas.flatMap(r => r.slots) })}<span style="min-width:0"><b>${esc(q.n)}</b><span class="rut-meta small muted"><span>${q.rutinas.length === 1 ? '1 rutina' : `${q.rutinas.length} rutinas`}</span><span>${esc(q.veces)}</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
+      ${B.ver === 'fijo' + i ? `<div class="rut-det">${q.rutinas.map(r => `${q.rutinas.length > 1 ? `<span class="eyebrow">${esc(r.n)}</span>` : ''}
         <ol class="rut-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>`).join('')}
-        <button class="btn primary block" data-a="baseUsar" data-v="${i}">${p.rutinas.length === 1 ? 'Agregar a mis rutinas' : `Agregar las ${p.rutinas.length} a mis rutinas`}</button>
+        <button class="btn primary block" data-a="baseUsar" data-v="${i}">${q.rutinas.length === 1 ? 'Agregar a mis rutinas' : `Agregar las ${q.rutinas.length} a mis rutinas`}</button>
       </div>` : ''}
     </div>`;
   return `<div class="sheet-bg" data-a="baseCerrar"><div class="sheet emp-sheet base-sheet" data-a="noop">
-    <span class="eyebrow">Rutinas base</span><h2>Para partir <button class="info-i" data-a="baseInfo" aria-label="Cómo usarlas">i</button></h2>
+    <span class="eyebrow">Rutinas base</span><h2>A tu medida <button class="info-i" data-a="baseInfo" aria-label="Cómo se arma">i</button></h2>
     ${B.info ? `<div class="base-info small">
-      <p>Elige un plan y agrégalo. Sus rutinas quedan como tuyas: cambia ejercicios, series o el orden cuando quieras.</p>
-      <p>Haz cada rutina cuando puedas, sin orden fijo. Lo indicado en cada plan es cuántas veces a la semana conviene entrenar.</p>
-      <p>Cada serie a 1-2 repeticiones de no poder más (RIR 1-2). Cuando la última serie llega al tope del rango, sube el peso.</p>
-      <p>Parte liviano: las primeras semanas son para aprender el movimiento.</p>
+      <p>Elige cuántos días entrenas, cuánto dura cada sesión, tu objetivo y, si quieres, hasta 2 zonas de foco. Sin foco, el plan queda equilibrado.</p>
+      <p>Los días definen cuántas rutinas se arman y las series de la semana, no un orden: haz la que quieras cada día. Con 2 o 3 días, cuerpo completo; con 4, torso y pierna; con 5 o 6, se suma empuje y tirón.</p>
+      <p>Músculo: 8-12 repeticiones en los ejercicios grandes. Fuerza: 5-8, con más descanso y básicos con barra. Forma: 10-15 y menos series.</p>
+      <p>Cada ejercicio trae 2 alternativas por si la máquina está ocupada. Cada serie a 1-2 repeticiones de no poder más (RIR 1-2); cuando la última llega al tope del rango, sube el peso. Parte liviano.</p>
     </div>` : ''}
-    <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
+    <div class="arm">
+      <div class="arm-q"><span class="eyebrow">Días por semana</span>${seg('baseDias', B.dias, [2, 3, 4, 5, 6].map(n => [n, n]))}</div>
+      <div class="arm-q"><span class="eyebrow">Minutos</span>${seg('baseMin', B.min, [45, 60, 75].map(n => [n, n]))}</div>
+      <div class="arm-q"><span class="eyebrow">Objetivo</span>${seg('baseObj', B.obj, ARM_OBJ)}</div>
+      <div class="arm-q"><span class="eyebrow">Foco</span>${foco}</div>
+    </div>
+    <div class="arm-res">
+      <div class="arm-sem">${rutFoco(todas)}<span style="min-width:0"><b>${esc(p.n)}</b><span class="rut-meta small muted"><span>${p.rutinas.length === 1 ? '1 rutina' : `${p.rutinas.length} rutinas`}</span><span>${total} series a la semana</span></span></span></div>
+      <div class="rut-list">${baseRutinas(p, 'arm')}</div>
+      <button class="btn primary block" data-a="baseUsar" data-v="armado">${p.rutinas.length === 1 ? 'Agregar a mis rutinas' : `Agregar las ${p.rutinas.length} a mis rutinas`}</button>
+    </div>
+    <button class="base-go arm-listos" data-a="baseListos" aria-expanded="${!!B.listos}"><span></span><span class="eyebrow">Planes listos</span><span class="base-fl" aria-hidden="true">›</span></button>
+    ${B.listos ? `<div class="rut-list">${BASE_RUT.map(plan).join('')}</div>` : ''}
   </div></div>`;
 }
 // Constancia: entrenamientos y series de cada semana.
