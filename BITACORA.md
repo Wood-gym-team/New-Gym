@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Codex · fondo en el borde inferior
+
+- El fondo del borde inferior y las barras web siguen el tema activo. Se iguala el color de Roble claro en la barra y el metadato.
+- Las instalaciones Android que toman el color de la franja del sistema del manifiesto reciben un respaldo Carbón. La barra nativa puede conservar el color de instalación hasta que Chrome actualice el manifiesto.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
 ## 2026-12-09 · Claude (hilo "Reescribir textos de ejercicios propios") · Textos propios, fuera openGym
 
 - Italo: el repo sigue público por ahora, pero los textos de openGym (AGPL-3.0) se cambian ya para poder pasarlo a privado sin problemas.
