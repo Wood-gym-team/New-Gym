@@ -9,7 +9,7 @@ const APP = `gym-app-${VERSION}`;
 const FOTOS = 'gym-fotos-1';
 const PRUEBAS = new URL('pr/', self.registration.scope).pathname;
 const BASE = [
-  './', 'index.html', 'catalogo.js', 'muneco.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'manifest.webmanifest',
+  './', 'index.html', 'catalogo.js', 'muneco.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'manifest.webmanifest', 'instalar.js',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/woodgym-regular.woff', 'fuentes/woodgym-semibold.woff',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/poses/chicas/pecho-lateral.webp',

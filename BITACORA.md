@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-09 | Hilo Claude "Agregar botón para instalar la app" | `claude/project-thread-hwwn3g` | `app/instalar.js` (nuevo), una línea en `app/index.html` y `app/sw.js` |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -39,6 +40,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
+
+---
+
+## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · Aviso "Instalar Woodgym"
+
+- Italo: al abrir woodgym.fit en el navegador, que salga arriba una sugerencia con un botón para instalar la app, como hace Chrome.
+- Nuevo `app/instalar.js`: aviso fijo arriba con el ícono, "Instalar Woodgym", botón Instalar y ×. En Chrome/Edge/Android usa `beforeinstallprompt` y el botón abre la instalación del navegador. En iPhone/iPad (sin ese evento) el botón despliega una línea "Toca [Compartir] y luego Agregar a pantalla de inicio". No sale con la app ya instalada, dentro del artefacto (iframe) (en las versiones de prueba `pr/N/` sí sale, para poder verlo, y su × se recuerda aparte). Con × no vuelve en 14 días. `armar.py` saca el script del artefacto y `sw.js` lo guarda para usar sin señal.
+- Pendiente: que Italo lo pruebe en el celular (Android y, si puede, iPhone).
+- Commit: el de este PR.
 
 ---
 
