@@ -2076,6 +2076,8 @@ async function sumarEjemplos() {
       borrar: id => de(id) ? demo.sesiones.borrar(id) : sesiones.borrar(id) },
     series: { ...series,
       entre: async (d, h) => [...await series.entre(d, h), ...await demo.series.entre(d, h)],
+      ultimaVez: async (id, o) => (await series.ultimaVez(id, o))
+        ?? demo.series.ultimaVez(id, { ...o, hasta: new Date(S.startAt || Date.now()).toISOString() }),
       deSesion: sid => de(sid) ? demo.series.deSesion(sid) : series.deSesion(sid),
       cambiar: (id, c) => de(id) ? demo.series.cambiar(id, c) : series.cambiar(id, c),
       borrar: id => de(id) ? demo.series.borrar(id) : series.borrar(id) },

@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Codex · comparación contra sesiones de ejemplo
+
+- Con las sesiones de ejemplo activas, «Última vez» puede usar una sesión de ejemplo previa si el ejercicio todavía no tiene historial propio. Si hay una sesión real, se compara contra ella.
+- En la rama `codex/comparacion-sesiones-ejemplo`.
+
 ## 2026-12-09 · Codex · peso corporal en dominadas
 
 - Cuenta incorpora Datos personales con peso y altura. Se pide peso en el registro por correo y al volver del primer ingreso con una cuenta nueva de Google.
