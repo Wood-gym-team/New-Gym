@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Codex · rutinas base a la medida
+
+- Rutinas base arma un plan según días, minutos, objetivo y hasta dos zonas de foco. Los planes listos siguen disponibles en la misma ventana.
+- Italo aprobó fusionar el PR #109.
+
 ## 2026-12-09 · Codex · comparación contra sesiones de ejemplo
 
 - Con las sesiones de ejemplo activas, «Última vez» puede usar una sesión de ejemplo previa si el ejercicio todavía no tiene historial propio. Si hay una sesión real, se compara contra ella.
