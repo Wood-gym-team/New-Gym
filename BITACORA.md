@@ -48,6 +48,35 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - También (comentario de Italo): el botón "Empezar entrenamiento" queda más chico (alto 42 px, letra 15 px) y ya no ocupa todo el ancho: mide lo que su texto. Después Italo pidió subirlo al encabezado de Inicio: ahí va a la derecha de "woodgym" como "▶ Entrenar" (o "▶ Seguir" en verde si hay uno en curso), siempre visible. Probó sacarle el borde amarillo y no le gustó, así que el borde se queda.
 - Pendiente: nada.
 - Commit: el de este PR.
+## 2026-12-08 · Codex · pose del encabezado de Cuenta
+
+- Italo eligió la pose de tres cuartos con los puños abajo para el encabezado de Cuenta. Se reutiliza `iconos/poses/entrenamiento.webp` y se incluye en la copia sin conexión y en el artefacto de revisión.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-08 · Codex · pose del encabezado de Progreso
+
+- Italo eligió la pose de pecho lateral para el encabezado de Progreso. Se usa el WebP transparente del repo y se incluye en la copia sin conexión y en el artefacto de revisión.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-08 · Codex · reintentos de publicación
+
+- GitHub Pages encontró dos archivos con el mismo nombre al reintentar la publicación. Se usa un nombre por intento y se apunta el despliegue al archivo correspondiente.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
+## 2026-12-08 · Codex · pose del encabezado de Entrenamiento
+
+- Italo eligió la pose de espalda con un brazo arriba para el encabezado de la pestaña Entrenamiento. Se usa el WebP transparente que ya estaba en el repo y se incluye en la copia sin conexión y en la versión de revisión.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-08 · Codex · dos poses adicionales de la mascota
+
+- Se agregan `espalda-brazo-arriba.webp` y `pecho-lateral.webp` en `app/iconos/poses/`, con transparencia. Pecho lateral usa la versión recortada debajo de los antebrazos.
+- Pendiente: asignar las poses a pantallas. Commit: el de este PR.
+
+## 2026-12-08 · Codex · poses de la mascota
+
+- Se agregan las cuatro poses de madera ámbar en `app/iconos/poses/`: Entrenamiento, Récords, Cuenta y Músculos. Son WebP de 1254 × 1254 con fondo transparente, disponibles para asignar a las pantallas.
+- Pendiente: elegir dónde aplicar cada pose. Commit: el de este PR.
 
 ## 2026-12-07 · Claude (hilo "Agregar botón para empezar entrenamiento") · % por ejercicio en el encabezado del slot
 

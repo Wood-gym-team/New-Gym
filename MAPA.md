@@ -29,6 +29,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
+  iconos/poses/        poses transparentes de la mascota para encabezados y secciones
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
   fuentes/             Open Sans para el nombre gráfico de Woodgym y su licencia
   autorizar.html       pantalla donde la persona da permiso a su Claude o ChatGPT (conector de IA)

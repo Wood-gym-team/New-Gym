@@ -1891,7 +1891,7 @@ function viewCuenta() {
     : e.pendientes && e.error && e.error !== 'Sin conexión' ? `No se ${e.pendientes > 1 ? 'pudieron' : 'pudo'} subir ${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''}. Quedan guardados en el celular.`
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
-  return `${cabeceraPestana('Cuenta', 'Tus datos y la nube')}
+  return `${cabeceraPestana('Cuenta', 'Tus datos y la nube', 'iconos/poses/entrenamiento.webp')}
   <div class="cuenta">
     <section class="card cuenta-perfil">
       <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
@@ -3152,7 +3152,7 @@ function detalleProgreso(d) {
 function viewProgreso() {
   const d = cumpDatos();
   return `
-    ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/progreso-transparente.webp')}
+    ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/poses/pecho-lateral.webp')}
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
     <section class="inicio-seccion" id="pg-rec">${recordsDetalle()}</section>
     <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
@@ -3247,7 +3247,7 @@ function viewInicio() {
       </div>` : ''}
     </div>`;
   return `
-    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO)}
+    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
     <div class="rut-list">${RUT.map(item).join('')}</div>
