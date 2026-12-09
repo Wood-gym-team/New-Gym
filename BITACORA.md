@@ -42,6 +42,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · "Instalar app" chico bajo el logo
+
+- Italo: el botón para instalar, chico y sutil, fijo bajo el logo, en vez de en Cuenta.
+- En Inicio, bajo "woodgym", un botón chico con contorno "⤓ Instalar app" (`instalarMini()` en `app/index.html`); se esconde al achicarse el encabezado al bajar. Se quitó la fila de Cuenta. Igual que antes, solo sale si `WG_INSTALAR.puede()`: con la app instalada (también al abrir woodgym.fit en Chrome con la app ya instalada) no sale nada.
+- Commit: el de este PR.
+
+---
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para instalar la app") · "Instalar aplicación" en Cuenta
 
 - Italo: si alguien cierra el aviso de arriba (o se lo salta), que la opción de instalar siga en algún lado.
