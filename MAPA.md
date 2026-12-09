@@ -54,6 +54,7 @@ data/
   ejercicios.json      catálogo curado: 57 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
   rutinas-base.json    planes listos para principiantes (se copian a las rutinas propias; van a catalogo.js como BASE)
+                       La variante a la medida se genera con app/armar-rutina.js.
   fuentes/             datos de terceros, no se editan a mano
     free-exercise-db.json        copia completa (dominio público)
     LEEME.md                     de dónde salen y cómo actualizarlos

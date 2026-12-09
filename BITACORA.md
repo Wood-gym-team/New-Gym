@@ -43,13 +43,43 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Codex · integración de la guía de peso inicial
+
+- Se verifica el flujo en pantalla de celular. En dominadas la guía admite peso corporal, asistencia y lastre con los mismos signos que el registro.
+- Italo aprobó fusionar el PR #111.
+
 ## 2026-12-09 · Codex · Guía para elegir el peso inicial
 
 - En la sesión, al abrir un ejercicio sin historial, aparece «Elegir peso inicial». Permite indicar una carga conocida o ajustar una carga de prueba según cómo se sintió el movimiento.
 - La carga elegida rellena la primera serie y se recuerda por ejercicio durante la sesión. Las pruebas no cuentan como series. La carga llega al historial al registrar la serie.
 - Pendiente: revisión del flujo en celular. Commit: el de este PR.
 
----
+## 2026-12-09 · Codex · rutinas base a la medida
+
+- Rutinas base arma un plan según días, minutos, objetivo y hasta dos zonas de foco. Los planes listos siguen disponibles en la misma ventana.
+- Italo aprobó fusionar el PR #109.
+
+## 2026-12-09 · Codex · comparación contra sesiones de ejemplo
+
+- Con las sesiones de ejemplo activas, «Última vez» puede usar una sesión de ejemplo previa si el ejercicio todavía no tiene historial propio. Si hay una sesión real, se compara contra ella.
+- En la rama `codex/comparacion-sesiones-ejemplo`.
+
+## 2026-12-09 · Codex · peso corporal en dominadas
+
+- Cuenta incorpora Datos personales con peso y altura. Se pide peso en el registro por correo y al volver del primer ingreso con una cuenta nueva de Google.
+- Dominadas usa cero para peso corporal y admite lastre y asistencia. Las nuevas series guardan el peso corporal de ese momento. La sincronización conserva el ajuste negativo con el esquema actual de Supabase.
+- En la rama `codex/dominadas-peso-corporal`.
+
+## 2026-12-09 · Codex · acceso a Entrenar sin rutina desde Entrenamiento
+
+- Se agrega el botón al pie de Entrenamiento, encima de Crear rutina y Rutinas base. Comparte la acción y el diseño del acceso que ya existe en Inicio.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
+## 2026-12-09 · Codex · fondo en el borde inferior
+
+- El fondo del borde inferior y las barras web siguen el tema activo. Se iguala el color de Roble claro en la barra y el metadato.
+- Las instalaciones Android que toman el color de la franja del sistema del manifiesto reciben un respaldo Carbón. La barra nativa puede conservar el color de instalación hasta que Chrome actualice el manifiesto.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
 
 ## 2026-12-09 · Claude (hilo "Reescribir textos de ejercicios propios") · Textos propios, fuera openGym
 
