@@ -844,16 +844,22 @@ html:has(.sheet-bg) { overflow: hidden; }
   --boton-borde: color-mix(in srgb, var(--boton-tinte) 78%, var(--line));
   justify-content: flex-start;
   gap: 10px;
-  width: 100%;
-  min-height: 52px;
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+  justify-self: start;
+  min-height: 42px;
   margin-top: 8px;
-  padding: 12px 14px;
-  font-size: 16.5px;
+  padding: 8px 12px;
+  font-size: 15px;
   text-align: left;
 }
-.emp-btn::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); flex: none; margin-inline-start: auto; margin-inline-end: 4px; }
+.emp-btn::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); flex: none; margin-inline-start: 4px; margin-inline-end: 2px; }
 .emp-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
 .btn.emp-btn.curso { --boton-tinte: var(--ok); }
+.top .btn.emp-btn { margin-top: 0; min-height: 38px; padding: 6px 14px 6px 12px; font-size: 14px; gap: 7px; flex: none; align-self: center; }
+.top .emp-btn small { display: none; }
+.top .emp-btn::after { display: none; }
 .emp-btn small { font-weight: 500; opacity: .85; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 /* carrusel de ejercicios en Entrenamiento (Italo 2026-12-05) */
 .sec-t { display: flex; align-items: center; justify-content: space-between; min-height: 30px; margin: 4px 2px 2px; }
@@ -2835,7 +2841,6 @@ function viewInicioApp() {
   const d = cumpDatos(), { R, W, musR, col } = d;
   // Inicio muestra solo los resúmenes; al tocarlos se va al detalle en la pestaña Progreso (Italo 2026-12-04)
   return `
-    ${empBoton()}
     ${fuerzaMini()}
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="irProgreso" data-v="pg-cump" aria-label="Ver el detalle de cumplimiento">
@@ -2969,12 +2974,12 @@ function libGuardarSheet() {
 }
 // Botón "Empezar entrenamiento" (Italo 2026-12-04): abre una ventana para elegir una rutina o crear una.
 // Si hay una sesión en curso, el botón la retoma directo.
-function empBoton() {
+function empBoton(corto) {
   const curso = enCurso(S.rut) && RUT[S.rut];
   const play = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>';
   return curso
-    ? `<button class="btn primary emp-btn curso" data-a="empAbrir">${play}<span>Seguir entrenamiento</span><small>${esc(RUT[S.rut].name)}</small></button>`
-    : `<button class="btn primary emp-btn" data-a="empAbrir">${play}<span>Empezar entrenamiento</span></button>`;
+    ? `<button class="btn primary emp-btn curso" data-a="empAbrir">${play}<span>${corto ? 'Seguir' : 'Seguir entrenamiento'}</span><small>${esc(RUT[S.rut].name)}</small></button>`
+    : `<button class="btn primary emp-btn" data-a="empAbrir">${play}<span>${corto ? 'Entrenar' : 'Empezar entrenamiento'}</span></button>`;
 }
 function empSheet() {
   const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre);
@@ -3620,7 +3625,7 @@ function render() {
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="">' : ''}
       <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
-      ${fab}
+      ${S.tab === 'inicio' ? empBoton(true) : fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}
   </main>
