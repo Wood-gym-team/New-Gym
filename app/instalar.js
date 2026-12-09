@@ -1,15 +1,17 @@
-// Aviso "Instalar Woodgym" arriba de la pantalla cuando se abre la app en el navegador.
-// - Chrome/Edge/Android: usa el evento beforeinstallprompt y el botón abre la instalación del navegador.
-// - iPhone/iPad: no existe ese evento; el botón muestra cómo agregarla a la pantalla de inicio.
-// - No sale si la app ya está instalada ni dentro de un iframe (artefacto). En las versiones de prueba (pr/N/)
-//   sí sale, para verlo, y la × se recuerda aparte.
-// - Al cerrarlo con × no vuelve a salir solo en 14 días, pero en Cuenta queda "Instalar aplicación"
-//   (window.WG_INSTALAR: puede() dice si se puede instalar, abrir() lo hace; avisa con el evento 'wg-instalar').
+// Instalar Woodgym desde el navegador.
+// - Aviso arriba al abrir la app en el navegador (Chrome/Edge/Android con beforeinstallprompt; iPhone con el paso de Compartir).
+//   Con × no vuelve a salir solo en 14 días.
+// - Botón fijo "Instalar app" bajo el logo de Inicio (Italo, 2026-12-09), siempre en el navegador:
+//   con el evento abre la instalación; sin él muestra cómo hacerlo desde el menú del navegador.
+//   Si la app ya está instalada (getInstalledRelatedApps, Chrome en Android), dice "Abrir aplicación".
+// - window.WG_INSTALAR: estado() → 'instalar' | 'abrir' | null (dentro de la app), abrir() hace lo que toca.
+//   Avisa los cambios con el evento 'wg-instalar'.
+// - Nada de esto corre dentro de un iframe (artefacto). En pr/N/ la × se recuerda aparte.
 (() => {
   const prueba = location.pathname.match(/\/pr\/\d+\//);
   const CLAVE = 'gym-instalar-cerrado' + (prueba ? '-' + prueba[0] : '');
   const DIAS = 14;
-  const instalada = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+  const dentroDeLaApp = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
   let enIframe = true;
   try { enIframe = window.top !== window.self; } catch {}
   if (enIframe) return;
@@ -19,29 +21,39 @@
     cerradoHace = !!t && Date.now() - t < DIAS * 864e5;
   } catch {}
 
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /android/i.test(ua);
   let evento = null;
   let caja = null;
-  let yaInstalada = instalada;
+  let instalada = false;
   const avisar = () => window.dispatchEvent(new Event('wg-instalar'));
   window.WG_INSTALAR = {
-    puede: () => !yaInstalada && (!!evento || ios),
-    abrir: () => { mostrar(); if (caja) caja.querySelector('.inst-b').click(); },
+    estado: () => dentroDeLaApp ? null : instalada && !evento ? 'abrir' : 'instalar',
+    abrir: () => accion(true),
   };
 
+  // ¿Ya está instalada? Chrome en Android (y en computador) lo dice si el manifiesto se nombra a sí mismo
+  // en related_applications. En iPhone no hay forma de saberlo.
+  if (!dentroDeLaApp && navigator.getInstalledRelatedApps) {
+    navigator.getInstalledRelatedApps().then((apps) => {
+      if (apps && apps.length) { instalada = true; avisar(); }
+    }).catch(() => {});
+  }
+
   const css = `
-.inst { position: fixed; z-index: 90; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, -140%); width: min(448px, calc(100% - 16px)); display: flex; align-items: center; gap: 10px; padding: 8px 6px 8px 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.25); color: var(--ink); font-family: inherit; transition: transform .35s ease; }
+.inst { position: fixed; z-index: 90; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, -140%); width: min(448px, calc(100% - 16px)); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 6px 8px 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.25); color: var(--ink); font-family: inherit; transition: transform .35s ease; }
 .inst.ver { transform: translate(-50%, 0); }
 .inst img { width: 34px; height: 34px; border-radius: 8px; flex: none; }
 .inst-t { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; line-height: 1.2; }
 .inst-b { border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 19%, var(--surface)); color: var(--ink); font: inherit; font-weight: 600; font-size: 14px; padding: 8px 12px; min-height: 36px; }
 .inst-x { border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; width: 36px; height: 36px; flex: none; }
-.inst-ios { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; padding: 4px 0 2px; }
-.inst-ios svg { width: 20px; height: 20px; flex: none; }
-.inst.abierto { flex-wrap: wrap; }`;
+.inst-p { flex-basis: 100%; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-size: 14px; padding: 4px 0 2px; text-align: center; }
+.inst-p svg { width: 20px; height: 20px; flex: none; }`;
 
-  // Ícono de Compartir de Safari (cuadro con flecha hacia arriba)
+  // Íconos: Compartir de Safari y los tres puntos del menú de Chrome
   const compartir = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Compartir"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  const menu = '<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Menú"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
 
   function cerrar(recordar) {
     if (!caja) return;
@@ -51,42 +63,68 @@
     setTimeout(() => c.remove(), 400);
   }
 
-  function mostrar() {
-    if (caja || yaInstalada) return;
-    if (!document.getElementById('inst-css')) {
-      const s = document.createElement('style'); s.id = 'inst-css'; s.textContent = css; document.head.appendChild(s);
-    }
-    caja = document.createElement('div');
-    caja.className = 'inst';
-    caja.setAttribute('role', 'region');
-    caja.setAttribute('aria-label', 'Instalar la app');
-    caja.innerHTML = `<img src="iconos/icono-192.png" alt=""><div class="inst-t">Instalar Woodgym</div><button type="button" class="inst-b">Instalar</button><button type="button" class="inst-x" aria-label="Cerrar">×</button>`;
-    caja.querySelector('.inst-x').onclick = () => cerrar(true);
-    caja.querySelector('.inst-b').onclick = async () => {
-      if (evento) {
-        const e = evento; evento = null;
-        e.prompt();
-        try { await e.userChoice; } catch {}
-        cerrar(false);
-        avisar();
-      } else if (ios && !caja.querySelector('.inst-ios')) {
-        caja.classList.add('abierto');
-        const p = document.createElement('div');
-        p.className = 'inst-ios';
-        p.innerHTML = `Toca ${compartir} y luego <b>Agregar a pantalla de inicio</b>`;
-        caja.appendChild(p);
+  function pista(html) {
+    if (!caja) return;
+    let p = caja.querySelector('.inst-p');
+    if (!p) { p = document.createElement('div'); p.className = 'inst-p'; caja.appendChild(p); }
+    p.innerHTML = html;
+  }
+
+  function mostrar(titulo = 'Instalar Woodgym', boton = 'Instalar') {
+    if (dentroDeLaApp) return;
+    if (!caja) {
+      if (!document.getElementById('inst-css')) {
+        const s = document.createElement('style'); s.id = 'inst-css'; s.textContent = css; document.head.appendChild(s);
       }
-    };
-    document.body.appendChild(caja);
-    requestAnimationFrame(() => requestAnimationFrame(() => caja && caja.classList.add('ver')));
+      caja = document.createElement('div');
+      caja.className = 'inst';
+      caja.setAttribute('role', 'region');
+      caja.innerHTML = '<img src="iconos/icono-192.png" alt=""><div class="inst-t"></div><button type="button" class="inst-b"></button><button type="button" class="inst-x" aria-label="Cerrar">×</button>';
+      caja.querySelector('.inst-x').onclick = () => cerrar(true);
+      caja.querySelector('.inst-b').onclick = () => accion(true);
+      document.body.appendChild(caja);
+      requestAnimationFrame(() => requestAnimationFrame(() => caja && caja.classList.add('ver')));
+    }
+    caja.setAttribute('aria-label', titulo);
+    caja.querySelector('.inst-t').textContent = titulo;
+    caja.querySelector('.inst-b').textContent = boton;
+    caja.querySelector('.inst-b').hidden = false;
+  }
+
+  async function accion(desdeAviso) {
+    if (dentroDeLaApp) return;
+    if (evento) {
+      const e = evento; evento = null;
+      e.prompt();
+      try { await e.userChoice; } catch {}
+      cerrar(false);
+      avisar();
+      return;
+    }
+    if (instalada) {
+      mostrar('Woodgym ya está instalada', 'Abrir');
+      if (desdeAviso && android) {
+        // Android: pedirle al sistema que abra esta dirección con la app instalada; si no puede, se queda aquí.
+        const aqui = location.href.split('#')[0];
+        location.href = `intent://${location.host}${location.pathname}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(aqui)};end`;
+      }
+      pista('Ábrela desde el ícono <b>Woodgym</b> de tu pantalla de inicio');
+      return;
+    }
+    mostrar();
+    caja.querySelector('.inst-b').hidden = true; // sin evento el botón no puede hacer más: manda la pista
+    if (ios) pista(`Toca ${compartir} y luego <b>Agregar a pantalla de inicio</b>`);
+    else if (android) pista(`Toca ${menu} arriba y luego <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>`);
+    else pista(`En el menú ${menu} del navegador, elige <b>Instalar Woodgym</b>`);
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     evento = e;
+    instalada = false;
     avisar();
-    if (!cerradoHace) setTimeout(mostrar, 1500);
+    if (!cerradoHace) setTimeout(() => mostrar(), 1500);
   });
-  window.addEventListener('appinstalled', () => { yaInstalada = true; evento = null; cerrar(true); avisar(); });
-  if (ios && !instalada && !cerradoHace) setTimeout(mostrar, 2000);
+  window.addEventListener('appinstalled', () => { instalada = true; evento = null; cerrar(true); avisar(); });
+  if (ios && !dentroDeLaApp && !cerradoHace) setTimeout(() => mostrar(), 2000);
 })();

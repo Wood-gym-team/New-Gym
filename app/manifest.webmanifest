@@ -7,6 +7,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "related_applications": [{ "platform": "webapp", "url": "https://woodgym.fit/manifest.webmanifest" }],
   "orientation": "portrait",
   "background_color": "#211711",
   "theme_color": "#281C14",
