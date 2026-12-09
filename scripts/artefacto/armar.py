@@ -32,9 +32,9 @@ rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<sc
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
 for ruta, tipo in (
     ('iconos/logo.png', 'png'),
-    ('iconos/poses/pecho-lateral.webp', 'webp'),
-    ('iconos/poses/espalda-brazo-arriba.webp', 'webp'),
-    ('iconos/poses/entrenamiento.webp', 'webp'),
+    ('iconos/poses/pecho-lateral.svg', 'svg+xml'),
+    ('iconos/poses/espalda-brazo-arriba.svg', 'svg+xml'),
+    ('iconos/poses/entrenamiento.svg', 'svg+xml'),
 ):
     with open(f'{APP}/{ruta}', 'rb') as archivo:
         url = f'data:image/{tipo};base64,' + base64.b64encode(archivo.read()).decode()

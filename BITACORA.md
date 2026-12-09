@@ -42,6 +42,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Codex · poses SVG en los encabezados
+
+- Las poses de Entrenamiento, Progreso y Cuenta se sirven como SVG autónomos con los WebP originales incrustados. Conservan la imagen y la transparencia, también en la copia sin conexión y la versión de revisión.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Buscador de ejercicios con sinónimos
 
 - Italo pidió que el buscador encuentre sin tildes, en cualquier orden y con otras formas de decir el nombre (inglés, "tirón" por "jalón"). `exCoincide()` en app/index.html; campo opcional `alias` en data/ejercicios.json; `armar_catalogo.py` suma el nombre en inglés (fedb_id). El filtro de equipo quedó en un botón con símbolo de filtro al lado del buscador, y la ventana usa toda la pantalla.
