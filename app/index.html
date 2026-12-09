@@ -9,7 +9,7 @@
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
   dark: { nombre: 'Roble oscuro', barra: '#281C14' },
-  light: { nombre: 'Roble claro', barra: '#F3E4D0' },
+  light: { nombre: 'Roble claro', barra: '#FBF3E8' },
   ash: { nombre: 'Fresno claro', barra: '#F0EFE8' },
   forest: { nombre: 'Verde bosque', barra: '#1B2D25' },
   charcoal: { nombre: 'Carbón', barra: '#22262D' },
@@ -45,6 +45,8 @@ aplicarTema(temaInicial);
 }
 /* Layout: una columna tipo app de celular (máx. 480px), barra de pestañas fija abajo, todo operable con el pulgar */
 :root {
+  /* El fondo del área visible y de los bordes seguros sigue el tema activo. */
+  background: var(--roble-cromo, var(--bg));
   --bg: #EEF1F5;
   --surface: #FFFFFF;
   --surface-2: #E4E9F0;
@@ -96,7 +98,7 @@ aplicarTema(temaInicial);
   --tono-alerta-texto: #211711;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
+body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .app { max-width: 480px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px calc(76px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 14px; }

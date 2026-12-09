@@ -10,7 +10,7 @@
   "related_applications": [{ "platform": "webapp", "url": "https://woodgym.fit/manifest.webmanifest" }],
   "orientation": "portrait",
   "background_color": "#211711",
-  "theme_color": "#281C14",
+  "theme_color": "#22262D",
   "icons": [
     { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
