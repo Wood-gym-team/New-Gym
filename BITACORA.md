@@ -42,6 +42,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Sin "Detalles" en la sesión
+
+- Italo pidió sacar el desplegable "Detalles" de cada ejercicio en la sesión (cómo progresar hoy y la equivalencia de la alternativa). Se quitaron el bloque, sus variables (`orderShort`, `why`) y su CSS. DECISIONES.md actualizado.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Comodín aparte en Entrenamiento
 
 - Italo pidió que el Comodín quede separado de las rutinas porque no es parte de la semana, es para recuperar. En la lista de Entrenamiento ahora va bajo las rutinas y arriba de los botones "+ Crear rutina" y "Rutinas base", con su propio título "Por recuperar" y una línea arriba.
