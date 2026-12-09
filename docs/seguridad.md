@@ -26,5 +26,5 @@ Revisión del 2026-12-09 y reglas para cualquier IA o persona que trabaje en el 
 | `main` protegida (regla "Proteger main") | Sí: solo por PR, sin borrar ni forzar |
 | `SUPABASE_ACCESS_TOKEN` en environment `supabase` | El flujo ya lo pide; falta que Italo mueva el secreto |
 | Secret scanning, push protection, Dependabot | Apagados: falta prenderlos (gratis con repo público) |
-| Licencia | Sin archivo LICENSE; por decidir (los textos de openGym son AGPL-3.0) |
+| Licencia | Sin archivo LICENSE; por decidir. Desde el 2026-12-09 los textos de los ejercicios son propios: ya no hay nada de openGym (AGPL) que impida pasar a privado |
 | Repo privado | Por decidir. Si pasa a privado, la app se muda a Cloudflare Pages (GitHub Pages gratis no publica desde un repo privado de organización) |

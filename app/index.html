@@ -1152,7 +1152,7 @@ let BASE = {};
 // EX: ejercicios del catálogo. last = la vez anterior (sale del registro), sugW = peso sugerido la primera vez
 const EX = {};
 Object.entries(CAT.EX).forEach(([id, e]) => { EX[id] = { ...e, last: null, sugW: null }; });
-// técnica: pasos de openGym en español + el consejo del catálogo
+// técnica: pasos propios de data/ejercicios.json + el consejo del catálogo
 const TEC = {};
 Object.entries(CAT.EX).forEach(([id, e]) => { TEC[id] = { como: e.como, ojo: e.como.length === 1 && e.como[0] === e.tec ? [] : [e.tec] }; });
 // fotos: free-exercise-db (dominio público), 2 cuadros por ejercicio; el service worker las guarda para usarlas sin señal

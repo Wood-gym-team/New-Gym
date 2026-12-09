@@ -42,13 +42,10 @@ window.CATALOGO = {
 "Barbell Bench Press   Medium Grip"
 ],
 "como": [
-"Túmbate sobre un banco con los pies apoyados en el suelo y la espalda presionada contra el banco.",
-"Agarra la barra con un agarre pronado un poco más ancho que la separación de los hombros.",
-"Levanta la barra del soporte y sostenla directamente sobre el pecho con los brazos completamente extendidos.",
-"Baja la barra lentamente hacia el pecho, manteniendo los codos pegados al cuerpo.",
-"Haz una pausa breve cuando la barra toque el pecho.",
-"Empuja la barra de vuelta a la posición inicial extendiendo los brazos.",
-"Repite el número de repeticiones deseado."
+"Acuéstate en el banco con los ojos justo bajo la barra y los pies bien apoyados en el suelo.",
+"Toma la barra un poco más ancho que tus hombros y sácala del soporte con los brazos estirados.",
+"Bájala despacio hasta tocar el pecho a la altura de los pezones, con los codos un poco hacia el cuerpo.",
+"Empuja hacia arriba hasta estirar los brazos y repite. Al terminar, devuélvela al soporte."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
@@ -77,11 +74,10 @@ window.CATALOGO = {
 "Dumbbell Bench Press"
 ],
 "como": [
-"Túmbate sobre un banco con los pies apoyados en el suelo y la espalda presionada contra el banco.",
-"Sujeta una mancuerna en cada mano, con las palmas hacia adelante y los brazos extendidos por encima del pecho.",
-"Baja lentamente las mancuernas hacia los lados del pecho, manteniendo los codos en un ángulo de 90 grados.",
-"Haz una pausa breve, luego empuja las mancuernas de vuelta hacia arriba hasta la posición inicial, extendiendo completamente los brazos.",
-"Repite el número de repeticiones deseado."
+"Siéntate en el banco con las mancuernas sobre los muslos y recuéstate llevándolas al pecho.",
+"Parte con los brazos estirados sobre el pecho y las palmas mirando hacia tus pies.",
+"Baja las mancuernas a los costados del pecho, despacio y en control.",
+"Empuja hacia arriba hasta estirar los brazos, sin chocar las mancuernas."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
@@ -111,11 +107,10 @@ window.CATALOGO = {
 "Machine Bench Press"
 ],
 "como": [
-"Ajusta la altura del asiento y colócate en la máquina con la espalda totalmente apoyada en la almohadilla.",
-"Sujeta las asas con un agarre prono y coloca los codos en un ángulo de 90 grados.",
-"Empuja las asas hacia adelante hasta que los brazos queden completamente extendidos, exhalando durante el movimiento.",
-"Haz una pausa breve al final del movimiento, luego vuelve lentamente a la posición inicial, inhalando mientras lo haces.",
-"Repite el número de repeticiones deseado."
+"Regula el asiento y siéntate con la espalda y la cabeza apoyadas.",
+"Toma las manillas con los codos un poco por debajo de los hombros.",
+"Empuja hacia adelante hasta casi estirar los brazos, sin despegar la espalda.",
+"Vuelve lento hasta sentir el pecho estirado y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/0.jpg",
@@ -144,12 +139,10 @@ window.CATALOGO = {
 "Incline Dumbbell Press"
 ],
 "como": [
-"Coloca un banco inclinado a un ángulo de 45 grados.",
-"Siéntate en el banco con los pies apoyados en el suelo y la espalda firmemente apoyada contra el banco.",
-"Sostén una mancuerna en cada mano, con las palmas hacia adelante, y levántalas hasta la altura de los hombros.",
-"Baja lentamente las mancuernas hacia los lados del pecho, manteniendo los codos en un ángulo de 90 grados.",
-"Empuja las mancuernas de nuevo hacia arriba hasta la posición inicial, extendiendo completamente los brazos.",
-"Repite el número de repeticiones deseado."
+"Deja el respaldo del banco inclinado, más o menos a 30°.",
+"Recuéstate con las mancuernas arriba del pecho y los brazos estirados.",
+"Bájalas hacia la parte alta del pecho, con los codos algo abiertos pero no en cruz.",
+"Súbelas de nuevo hasta estirar los brazos y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg",
@@ -178,12 +171,10 @@ window.CATALOGO = {
 "Smith Machine Incline Bench Press"
 ],
 "como": [
-"Ajusta el banco a una inclinación de 30-45 grados.",
-"Siéntate en el banco con la espalda plana contra la almohadilla y los pies firmemente apoyados en el suelo.",
-"Agarra la barra con un agarre pronado un poco más ancho que la separación de los hombros.",
-"Suelta la barra y bájala lentamente hacia la parte alta del pecho, manteniendo los codos ligeramente pegados al cuerpo.",
-"Haz una pausa por un momento en la posición baja, luego empuja la barra de vuelta a la posición inicial, extendiendo los brazos por completo.",
-"Repite el número de repeticiones deseado."
+"Pon el banco inclinado bajo la barra del Smith (o usa la máquina de press inclinado).",
+"Toma la barra un poco más ancho que los hombros y desbloquéala girándola.",
+"Baja controlado hasta rozar la parte alta del pecho.",
+"Empuja hasta estirar los brazos. Al terminar, gira la barra para dejarla trabada."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Incline_Bench_Press/0.jpg",
@@ -214,11 +205,10 @@ window.CATALOGO = {
 "Pushups"
 ],
 "como": [
-"Have a partner place a plate on your upper back, or set it carefully yourself.",
-"Get into a high plank.",
-"Lower your chest to the floor, elbows at about 45 degrees.",
-"Press back up to straight arms.",
-"Keep your body in a straight line."
+"Ponte en el suelo boca abajo, manos algo más anchas que los hombros y brazos estirados.",
+"Pide que te pongan un disco sobre la espalda alta, o usa un chaleco con peso.",
+"Baja el cuerpo entero, sin que se hunda la cadera, hasta que el pecho casi toque el suelo.",
+"Empuja el suelo para volver arriba y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
@@ -247,15 +237,10 @@ window.CATALOGO = {
 "Cable Crossover"
 ],
 "como": [
-"Coloca los mangos en los cables a la altura del pecho.",
-"Ponte de pie con los pies separados a la altura de los hombros, de espaldas a la máquina de cable.",
-"Agarra los mangos con un agarre prono, con las palmas hacia adelante.",
-"Da un paso adelante para crear tensión en los cables.",
-"Mantén el core activado y la espalda recta durante todo el ejercicio.",
-"Con una ligera flexión en los codos, lleva lentamente los brazos hacia adelante y júntalos frente al pecho.",
-"Aprieta los músculos del pecho en el punto máximo del movimiento.",
-"Invierte lentamente el movimiento, regresando los brazos a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Pon las dos poleas arriba y toma una manilla en cada mano.",
+"Da un paso adelante, inclínate un poco y abre los brazos a los lados.",
+"Junta las manos frente al pecho en un arco, sin doblar más los codos.",
+"Vuelve lento hasta sentir el pecho estirado y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
@@ -284,11 +269,10 @@ window.CATALOGO = {
 "Butterfly"
 ],
 "como": [
-"Sit on the pec deck with your back flat and the arms at chest level.",
-"Place your forearms or hands on the pads with elbows slightly bent.",
-"Bring the arms together in front of your chest.",
-"Squeeze for a moment, then open slowly until you feel a chest stretch.",
-"Keep your shoulders down and back."
+"Ajusta el asiento y siéntate con la espalda pegada al respaldo.",
+"Toma las manillas (o apoya los antebrazos en las almohadillas) con los brazos abiertos.",
+"Junta los brazos al frente apretando el pecho.",
+"Ábrelos de vuelta lento hasta sentir estiramiento, sin que el peso choque."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
@@ -315,11 +299,10 @@ window.CATALOGO = {
 "Dumbbell Flyes"
 ],
 "como": [
-"Túmbate boca arriba en un banco con una mancuerna en cada mano, con las palmas enfrentadas entre sí.",
-"Extiende los brazos rectos hacia arriba sobre el pecho, con una ligera flexión en los codos.",
-"Manteniendo una ligera flexión en los codos, baja los brazos hacia los lados en un amplio arco hasta sentir un estiramiento en el pecho.",
-"Haz una pausa por un momento, luego invierte el movimiento y lleva las mancuernas de nuevo hacia arriba hasta la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Recuéstate en un banco plano con las mancuernas arriba del pecho y las palmas enfrentadas.",
+"Dobla un poco los codos y déjalos así todo el ejercicio.",
+"Abre los brazos hacia los lados bajando en un arco amplio.",
+"Vuelve a juntarlos arriba del pecho por el mismo camino."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
@@ -347,11 +330,10 @@ window.CATALOGO = {
 "Side Lateral Raise"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros y sostén una mancuerna en cada mano, con las palmas hacia el cuerpo.",
-"Mantén la espalda recta y activa el core.",
-"Levanta los brazos hacia los lados hasta que queden paralelos al suelo, manteniendo una ligera flexión en los codos.",
-"Haz una pausa por un momento en la parte superior, luego baja lentamente los brazos de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"De pie, con una mancuerna en cada mano a los costados y los codos apenas doblados.",
+"Sube los brazos hacia los lados hasta que queden a la altura de los hombros.",
+"Arriba, el codo va un poquito más alto que la mano.",
+"Baja lento y repite sin impulso."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
@@ -377,11 +359,10 @@ window.CATALOGO = {
 "Cable Seated Lateral Raise"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros, frente a la máquina de cable.",
-"Sujeta la agarradera del cable con una mano, con la palma hacia abajo, y colócate lo suficientemente alejado de la máquina para que haya tensión en el cable.",
-"Mantén el brazo recto y levántalo lentamente hacia el lado hasta que quede paralelo al suelo.",
-"Haz una pausa breve en la parte más alta, luego baja lentamente el brazo de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado, luego cambia de lado."
+"Pon la polea abajo y párate de lado a ella.",
+"Toma la manilla con la mano más lejana a la máquina.",
+"Sube el brazo hacia el lado, con el codo apenas doblado, hasta la altura del hombro.",
+"Baja lento y termina todas las repeticiones antes de cambiar de brazo."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Seated_Lateral_Raise/0.jpg",
@@ -406,11 +387,10 @@ window.CATALOGO = {
 "machine lateral raise"
 ],
 "como": [
-"Ajusta la altura del asiento y colócate en la máquina con la espalda apoyada en la almohadilla.",
-"Sujeta las asas con un agarre prono y mantén los brazos rectos.",
-"Exhala y levanta los brazos hacia los lados hasta que queden paralelos al suelo.",
-"Haz una pausa breve en lo alto, luego inhala y baja lentamente los brazos de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Ajusta el asiento y siéntate con el pecho contra el respaldo o el apoyo.",
+"Apoya los brazos en las almohadillas, a los costados.",
+"Sube los codos hacia los lados hasta la altura de los hombros.",
+"Baja lento sin dejar que el peso descanse abajo."
 ],
 "img": []
 },
@@ -437,11 +417,10 @@ window.CATALOGO = {
 "Dumbbell Shoulder Press"
 ],
 "como": [
-"Siéntate en un banco con una mancuerna en cada mano, apoyadas en los muslos.",
-"Sube las mancuernas hasta la altura de los hombros, con las palmas hacia adelante.",
-"Presiona las mancuernas hacia arriba hasta que los brazos queden completamente extendidos por encima de la cabeza.",
-"Haz una pausa por un momento en la parte superior, luego baja lentamente las mancuernas de vuelta a la altura de los hombros.",
-"Repite el número de repeticiones deseado."
+"Siéntate en un banco con respaldo y sube las mancuernas a la altura de los hombros.",
+"Palmas mirando hacia adelante y codos un poco hacia delante del cuerpo.",
+"Empuja hacia arriba hasta casi estirar los brazos.",
+"Baja controlado hasta la altura de las orejas y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/0.jpg",
@@ -470,11 +449,10 @@ window.CATALOGO = {
 "Machine Shoulder Military Press"
 ],
 "como": [
-"Ajusta la altura del asiento y colócate en la máquina con la espalda apoyada en el respaldo.",
-"Agarra las asas con un agarre prono y coloca las manos a la altura de los hombros.",
-"Empuja las asas hacia arriba hasta que los brazos queden completamente extendidos, pero sin bloquear los codos.",
-"Haz una pausa breve en lo alto, luego baja lentamente las asas de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Ajusta el asiento y siéntate con la espalda apoyada.",
+"Toma las manillas con las manos a la altura de los hombros.",
+"Empuja hacia arriba hasta casi estirar los brazos.",
+"Baja lento hasta la posición de partida."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Shoulder_Military_Press/0.jpg",
@@ -502,11 +480,10 @@ window.CATALOGO = {
 "Arnold Dumbbell Press"
 ],
 "como": [
-"Siéntate en un banco con respaldo y sujeta una mancuerna en cada mano a la altura del hombro, con las palmas hacia tu cuerpo y los codos flexionados.",
-"Empuja las mancuernas hacia arriba hasta que los brazos estén completamente extendidos y las palmas miren hacia adelante.",
-"Rota las muñecas mientras levantas, de modo que las palmas miren hacia adelante en la parte alta del movimiento.",
-"Haz una pausa breve en la parte alta, luego baja lentamente las mancuernas de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Siéntate con respaldo y las mancuernas frente a la cara, palmas mirando hacia ti.",
+"Mientras empujas hacia arriba, abre los codos y gira las palmas hacia adelante.",
+"Termina arriba con los brazos casi estirados.",
+"Baja haciendo el giro al revés hasta volver al inicio."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg",
@@ -535,13 +512,10 @@ window.CATALOGO = {
 "Triceps Pushdown   Rope Attachment"
 ],
 "como": [
-"Sujeta una barra recta a una máquina de cable con polea alta.",
-"Ponte de pie frente a la máquina con los pies separados a la altura de los hombros y una ligera flexión en las rodillas.",
-"Sujeta la barra con un agarre prono, con las manos separadas a la altura de los hombros.",
-"Mantén los codos cerca de los costados y los brazos superiores quietos.",
-"Exhala y empuja la barra hacia abajo hasta que los codos queden completamente extendidos.",
-"Haz una pausa por un momento, luego inhala y regresa lentamente la barra a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Pon la polea arriba con cuerda o barra y tómala con las dos manos.",
+"Párate cerca, inclínate un poco y deja los codos pegados a los costados.",
+"Empuja hacia abajo hasta estirar los brazos.",
+"Sube lento hasta que los antebrazos queden más o menos horizontales."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg",
@@ -571,11 +545,10 @@ window.CATALOGO = {
 "Dips   Triceps Version"
 ],
 "como": [
-"Ajusta la máquina al peso y la altura deseados.",
-"Arrodíllate sobre la almohadilla frente a la máquina, con las manos sujetando las agarraderas.",
-"Baja el cuerpo flexionando los codos, manteniendo la espalda recta y cerca de la máquina.",
-"Haz una pausa por un momento en la parte inferior, luego empuja tu cuerpo de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Elige el peso de ayuda: más peso en la máquina es más ayuda.",
+"Sube a las barras paralelas y apoya las rodillas o los pies en la plataforma.",
+"Baja doblando los codos, sin abrirlos mucho hacia los lados.",
+"Empuja hasta estirar los brazos y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/0.jpg",
@@ -602,11 +575,10 @@ window.CATALOGO = {
 "EZ Bar Skullcrusher"
 ],
 "como": [
-"Lie on a bench holding an EZ bar above your chest.",
-"Keep your upper arms vertical.",
-"Bend your elbows to lower the bar toward your forehead.",
-"Extend your arms back to the start.",
-"Keep your elbows from flaring."
+"Acuéstate en un banco plano con la barra Z arriba de la cara y los brazos estirados.",
+"Sin mover la parte de arriba del brazo, dobla los codos y baja la barra.",
+"Para cuando la barra llegue cerca de la frente.",
+"Estira los brazos para volver arriba."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Skullcrusher/0.jpg",
@@ -636,11 +608,10 @@ window.CATALOGO = {
 "Pullups"
 ],
 "como": [
-"Cuélgate de una barra de dominadas con las palmas hacia afuera y los brazos completamente extendidos.",
-"Activa el core y junta los omóplatos.",
-"Tira de tu cuerpo hacia la barra flexionando los codos y llevando el pecho hacia la barra.",
-"Haz una pausa en la parte alta del movimiento y luego baja lentamente el cuerpo de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Cuélgate de la barra con las palmas hacia adelante, un poco más ancho que los hombros.",
+"Baja los hombros, alejándolos de las orejas, antes de tirar.",
+"Sube llevando los codos hacia abajo hasta que el mentón pase la barra.",
+"Baja lento hasta estirar los brazos y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/0.jpg",
@@ -671,13 +642,10 @@ window.CATALOGO = {
 "Wide Grip Lat Pulldown"
 ],
 "como": [
-"Ajusta la polea del cable a una posición alta y coloca una barra recta.",
-"Siéntate frente a la máquina de cable con los pies planos en el suelo y las rodillas ligeramente flexionadas.",
-"Sujeta la barra con agarre prono, un poco más separado que el ancho de los hombros.",
-"Inclínate ligeramente hacia atrás y mantén el pecho elevado, conservando un ligero arco en la zona lumbar.",
-"Tira de la barra hacia el pecho, guiando el movimiento con los codos y juntando los omóplatos.",
-"Haz una pausa breve en la parte más baja del movimiento, luego vuelve lentamente la barra a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Ajusta el apoyo para que los muslos queden trabados y toma la barra ancha.",
+"Siéntate con el pecho arriba y la espalda apenas inclinada hacia atrás.",
+"Baja la barra hasta la parte alta del pecho tirando con los codos.",
+"Deja que suba lento hasta estirar los brazos."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
@@ -707,12 +675,10 @@ window.CATALOGO = {
 "V Bar Pulldown"
 ],
 "como": [
-"Siéntate en la máquina de jalón de cable y agarra el accesorio en V con un agarre prono.",
-"Ajusta la almohadilla de rodillas para que tus muslos queden asegurados debajo de ella.",
-"Mantén la espalda recta e inclínate ligeramente hacia atrás.",
-"Jala el accesorio en V hacia la parte superior del pecho manteniendo los codos cerca del cuerpo.",
-"Aprieta los músculos de la espalda en la parte baja del movimiento.",
-"Regresa lentamente el accesorio en V a la posición inicial y repite el número de repeticiones deseado."
+"Pon un agarre en V (o una barra con manillas paralelas) en la polea alta.",
+"Siéntate con las piernas trabadas y tómalo con las palmas enfrentadas.",
+"Tira hacia la parte alta del pecho llevando los codos hacia abajo.",
+"Vuelve lento hasta estirar los brazos."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pulldown/0.jpg",
@@ -744,12 +710,10 @@ window.CATALOGO = {
 "Bent Over Barbell Row"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros y las rodillas ligeramente flexionadas.",
-"Inclínate hacia delante desde las caderas manteniendo la espalda recta y el pecho elevado.",
-"Agarra la barra con un agarre pronado, con las manos un poco más separadas que el ancho de los hombros.",
-"Tira de la barra hacia la parte inferior del pecho retrayendo los omóplatos y contrayendo los músculos de la espalda.",
-"Haz una pausa breve en la parte alta y luego baja lentamente la barra de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"De pie, toma la barra con las manos al ancho de los hombros.",
+"Dobla un poco las rodillas y echa la cadera atrás hasta inclinar el torso.",
+"Tira la barra hacia el ombligo llevando los codos hacia atrás.",
+"Bájala controlada hasta estirar los brazos, sin enderezarte."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
@@ -779,12 +743,10 @@ window.CATALOGO = {
 "One Arm Dumbbell Row"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros, sosteniendo una mancuerna en una mano con la palma hacia el cuerpo.",
-"Flexiona ligeramente las rodillas e inclínate hacia adelante desde las caderas, manteniendo la espalda recta y el core activado.",
-"Deja que la mancuerna cuelgue recta hacia el suelo, con el brazo completamente extendido.",
-"Tira de la mancuerna hacia el pecho, manteniendo el codo cerca del cuerpo y juntando los omóplatos.",
-"Haz una pausa breve en la parte más alta, luego baja lentamente la mancuerna de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado, luego cambia de lado."
+"Apoya una mano y una rodilla en el banco y deja la otra pierna en el suelo.",
+"Toma la mancuerna con el brazo libre, colgando bajo el hombro.",
+"Tira de ella hacia la cadera con el codo pegado al cuerpo.",
+"Bájala lento hasta estirar el brazo. Haz todas antes de cambiar de lado."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
@@ -815,13 +777,10 @@ window.CATALOGO = {
 "T Bar Row with Handle"
 ],
 "como": [
-"Ajusta la altura del asiento y la posición de la placa para los pies para asegurar una alineación correcta.",
-"Siéntate en la máquina con el pecho contra la almohadilla y los pies planos sobre la placa para los pies.",
-"Agarra las agarraderas con un agarre prono, un poco más separadas que el ancho de los hombros.",
-"Mantén la espalda recta y activa el core.",
-"Tira de las asas hacia el torso, juntando los omóplatos.",
-"Haz una pausa en el punto de máxima contracción y luego suelta lentamente las asas hasta la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Párate sobre la plataforma (o apoya el pecho, si la máquina lo tiene).",
+"Toma las manillas con la espalda recta y el torso inclinado.",
+"Tira hacia el abdomen llevando los codos atrás.",
+"Baja controlado hasta estirar los brazos."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/T-Bar_Row_with_Handle/0.jpg",
@@ -851,11 +810,10 @@ window.CATALOGO = {
 "Seated Cable Rows"
 ],
 "como": [
-"Siéntate en la máquina de remo con cable con los pies planos sobre los apoyapiés y las rodillas ligeramente flexionadas.",
-"Sujeta las agarraderas con un agarre prono, manteniendo la espalda recta y los hombros relajados.",
-"Jala las agarraderas hacia el cuerpo, apretando los omóplatos entre sí.",
-"Haz una pausa por un momento en el punto máximo del movimiento, luego suelta lentamente las agarraderas de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Siéntate con los pies en los apoyos y las rodillas un poco dobladas.",
+"Toma el agarre con los brazos estirados y la espalda recta.",
+"Tira hacia el abdomen, llevando los codos atrás y sacando pecho.",
+"Vuelve lento hasta estirar los brazos sin doblarte hacia adelante."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg",
@@ -885,12 +843,10 @@ window.CATALOGO = {
 "Dumbbell Incline Row"
 ],
 "como": [
-"Coloca un banco inclinado a un ángulo de 45 grados.",
-"Toma una mancuerna en cada mano y siéntate en el banco con el pecho apoyado contra la inclinación.",
-"Extiende completamente los brazos, dejando que las mancuernas cuelguen rectas hacia abajo desde los hombros.",
-"Tira de las mancuernas hacia arriba, hacia el pecho, apretando los omóplatos entre sí.",
-"Haz una pausa breve en la parte alta, luego baja lentamente las mancuernas de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Inclina un banco a unos 30-45° y acuéstate boca abajo sobre él.",
+"Deja las mancuernas colgando con los brazos estirados.",
+"Tíralas hacia la cadera llevando los codos atrás.",
+"Bájalas lento hasta estirar los brazos."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg",
@@ -919,14 +875,10 @@ window.CATALOGO = {
 "Leverage Iso Row"
 ],
 "como": [
-"Ajusta la altura del asiento y los apoyapiés a una posición cómoda.",
-"Siéntate en la máquina con el pecho apoyado en la almohadilla y los pies sobre los apoyapiés.",
-"Agarra las asas con un agarre prono, con las manos separadas a la altura de los hombros.",
-"Mantén la espalda recta y el core activado.",
-"Jala las agarraderas hacia el cuerpo, apretando los omóplatos entre sí.",
-"Haz una pausa breve en la parte alta del movimiento.",
-"Suelta lentamente las asas y vuelve a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Ajusta el asiento y apoya el pecho en el cojín.",
+"Toma las manillas con los brazos estirados.",
+"Tira hacia ti llevando los codos atrás y juntando la espalda.",
+"Vuelve lento hasta estirar los brazos."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Iso_Row/0.jpg",
@@ -952,13 +904,10 @@ window.CATALOGO = {
 "Rope Straight Arm Pulldown"
 ],
 "como": [
-"Sujeta una cuerda a la máquina de cable en el ajuste más alto.",
-"Ponte de pie frente a la máquina con los pies separados a la altura de los hombros.",
-"Agarra la cuerda con ambas manos, con las palmas hacia abajo.",
-"Extiende completamente los brazos frente a ti, manteniendo los codos ligeramente flexionados.",
-"Activa los dorsales y tira lentamente de la cuerda hacia abajo, hacia los muslos, manteniendo los brazos rectos.",
-"Haz una pausa por un momento en la parte inferior, luego suelta lentamente la tensión y regresa a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Pon la cuerda en la polea alta y da un par de pasos atrás.",
+"Inclínate un poco hacia adelante con los brazos estirados arriba.",
+"Lleva la cuerda hacia los muslos en un arco, moviendo solo los hombros.",
+"Vuelve lento hasta sentir la espalda estirada."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Straight-Arm_Pulldown/0.jpg",
@@ -985,12 +934,10 @@ window.CATALOGO = {
 "Straight Arm Pulldown"
 ],
 "como": [
-"Coloca una barra recta en la polea alta de una máquina de cable.",
-"Ponte de pie frente a la máquina con los pies separados a la altura de los hombros.",
-"Sujeta la barra con un agarre prono, manteniendo los brazos rectos y las palmas hacia abajo.",
-"Activa los dorsales y tira de la barra hacia abajo, hacia los muslos, manteniendo los brazos rectos durante todo el movimiento.",
-"Haz una pausa por un momento en la parte baja y luego regresa lentamente la barra a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Pon una barra recta en la polea alta y tómala al ancho de los hombros.",
+"Aléjate un paso y inclínate un poco, brazos estirados al frente.",
+"Baja la barra hasta los muslos en un arco, sin doblar los codos.",
+"Sube lento hasta la altura de la cabeza."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/0.jpg",
@@ -1015,11 +962,10 @@ window.CATALOGO = {
 "Straight Arm Dumbbell Pullover"
 ],
 "como": [
-"Túmbate boca arriba en un banco con la cabeza en un extremo y los pies en el suelo.",
-"Sujeta una mancuerna con ambas manos y extiende los brazos rectos por encima del pecho.",
-"Manteniendo una ligera flexión en los codos, baja lentamente la mancuerna detrás de la cabeza hasta sentir un estiramiento en el pecho y los hombros.",
-"Haz una pausa por un momento, luego levanta la mancuerna de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Acuéstate en un banco plano y toma una mancuerna con las dos manos sobre el pecho.",
+"Con los codos apenas doblados, bájala por detrás de la cabeza.",
+"Para cuando sientas estiramiento en la espalda y el pecho.",
+"Súbela por el mismo arco hasta arriba del pecho."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/0.jpg",
@@ -1047,11 +993,10 @@ window.CATALOGO = {
 "Face Pull"
 ],
 "como": [
-"Set a cable at upper chest height with a handle.",
-"Stand tall and pull toward your face.",
-"Spread your hands apart at the end.",
-"Squeeze your shoulder blades.",
-"Return slowly."
+"Pon la cuerda en la polea a la altura de la cara.",
+"Tómala con las palmas hacia abajo y da un paso atrás.",
+"Tira hacia la cara separando las manos, con los codos altos.",
+"Vuelve lento hasta estirar los brazos."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg",
@@ -1079,11 +1024,10 @@ window.CATALOGO = {
 "Reverse Machine Flyes"
 ],
 "como": [
-"Ajusta la altura del asiento y colócate en la máquina con el pecho contra la almohadilla y los pies planos en el suelo.",
-"Agarra las asas con un agarre prono y mantén los brazos ligeramente flexionados.",
-"Exhala y junta las escápulas mientras llevas las asas hacia atrás y hacia afuera, alejándolas de tu cuerpo.",
-"Haz una pausa breve en el punto máximo de contracción, luego inhala y vuelve lentamente a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Siéntate mirando hacia el respaldo de la máquina, con el pecho apoyado.",
+"Ajusta las manillas para que queden adelante, y tómalas con los brazos casi estirados.",
+"Abre los brazos hacia atrás hasta que queden en línea con el cuerpo.",
+"Vuelve lento al frente."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Machine_Flyes/0.jpg",
@@ -1111,12 +1055,10 @@ window.CATALOGO = {
 "Seated Bent Over Rear Delt Raise"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros y sostén una mancuerna en cada mano.",
-"Flexiona ligeramente las rodillas e inclínate hacia adelante desde las caderas, manteniendo la espalda recta.",
-"Extiende los brazos rectos hacia el suelo, con las palmas mirándose entre sí.",
-"Manteniendo una ligera flexión en los codos, levanta los brazos hacia los lados y aprieta los omóplatos entre sí.",
-"Haz una pausa por un momento en la parte superior, luego baja lentamente los brazos de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Siéntate al borde del banco e inclina el pecho hacia los muslos.",
+"Deja las mancuernas colgando bajo las piernas, palmas enfrentadas.",
+"Abre los brazos hacia los lados con los codos apenas doblados.",
+"Baja lento y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Bent-Over_Rear_Delt_Raise/0.jpg",
@@ -1145,11 +1087,10 @@ window.CATALOGO = {
 "EZ Bar Curl"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros y sostén la barra EZ con agarre supino, palmas hacia arriba.",
-"Mantén los codos cerca del torso y los brazos superiores quietos durante todo el movimiento.",
-"Exhala mientras subes la barra hacia los hombros, contrayendo los bíceps.",
-"Haz una pausa breve en la parte más alta, luego inhala mientras bajas lentamente la barra de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"De pie, toma la barra Z por la parte curva, palmas mirando hacia adelante.",
+"Deja los brazos estirados y los codos al costado del cuerpo.",
+"Dobla los codos y sube la barra hacia los hombros.",
+"Bájala lento hasta estirar los brazos."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Curl/0.jpg",
@@ -1177,13 +1118,10 @@ window.CATALOGO = {
 "Standing Biceps Cable Curl"
 ],
 "como": [
-"Ponte de pie frente a la máquina de cable con los pies separados a la altura de los hombros.",
-"Sujeta el accesorio del cable con agarre supino, palmas hacia arriba.",
-"Mantén los codos cerca de los costados y los brazos superiores quietos.",
-"Exhala y flexiona el accesorio del cable hacia los hombros, contrayendo los bíceps.",
-"Haz una pausa breve en la parte más alta del movimiento, contrayendo los bíceps.",
-"Inhala y baja lentamente el accesorio del cable de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Pon una barra en la polea baja y tómala con las palmas hacia arriba.",
+"Párate cerca, con los codos pegados al cuerpo.",
+"Sube la barra doblando los codos hasta los hombros.",
+"Baja lento hasta estirar los brazos."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/0.jpg",
@@ -1211,14 +1149,10 @@ window.CATALOGO = {
 "Hammer Curls"
 ],
 "como": [
-"Ponte de pie con una mancuerna en cada mano, con las palmas mirando hacia el torso.",
-"Mantén los codos cerca del torso y gira las palmas de las manos hasta que queden mirando hacia adelante.",
-"Esta será tu posición inicial.",
-"Ahora, manteniendo los brazos superiores quietos, exhala y flexiona los brazos contrayendo los bíceps.",
-"Continúa levantando las pesas hasta que los bíceps estén completamente contraídos y las mancuernas estén a la altura de los hombros.",
-"Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps.",
-"Luego, inhala y comienza a bajar lentamente las mancuernas de vuelta a la posición inicial.",
-"Repite el número de repeticiones recomendado."
+"De pie, con una mancuerna en cada mano y las palmas mirando hacia el cuerpo.",
+"Sube una o las dos mancuernas doblando el codo, sin girar la muñeca.",
+"Llega hasta la altura del hombro.",
+"Baja lento hasta estirar el brazo."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
@@ -1249,14 +1183,10 @@ window.CATALOGO = {
 "Barbell Squat"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros, con los dedos de los pies ligeramente hacia afuera.",
-"Sujeta la barra sobre la parte superior de la espalda, apoyándola en los trapecios o los deltoides posteriores.",
-"Activa el core y mantén el pecho elevado mientras comienzas a bajar el cuerpo.",
-"Flexiona las rodillas y las caderas, empujando las caderas hacia atrás y hacia abajo como si te sentaras en una silla.",
-"Baja hasta que los muslos queden paralelos al suelo o un poco por debajo.",
-"Mantén las rodillas alineadas con los dedos de los pies y el peso sobre los talones.",
-"Empuja con los talones para volver a ponerte de pie, extendiendo las caderas y las rodillas.",
-"Repite el número de repeticiones deseado."
+"Ponte bajo la barra en el rack y apóyala en la parte alta de la espalda.",
+"Sácala del soporte, retrocede dos pasos y abre los pies al ancho de los hombros.",
+"Baja echando la cadera atrás y doblando las rodillas, con la espalda recta.",
+"Sube empujando el suelo con todo el pie. Al terminar, devuelve la barra al rack."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
@@ -1285,13 +1215,10 @@ window.CATALOGO = {
 "Leg Press"
 ],
 "como": [
-"Ajusta el asiento y la placa de la máquina de trineo a una posición cómoda.",
-"Siéntate en la máquina de trineo con la espalda contra el respaldo y los pies separados a la altura de los hombros sobre la placa.",
-"Sujeta las asas a los lados del asiento para mayor estabilidad.",
-"Empuja la placa alejándola de tu cuerpo extendiendo las piernas, manteniendo los talones sobre la placa.",
-"Continúa empujando hasta que las piernas estén casi completamente extendidas, pero sin bloquear las rodillas.",
-"Haz una pausa por un momento en la parte alta del movimiento, luego baja lentamente la placa de vuelta hacia tu cuerpo doblando las rodillas.",
-"Repite el número de repeticiones deseado."
+"Siéntate con la espalda pegada al respaldo y los pies en el centro de la plataforma.",
+"Empuja un poco y quita los seguros.",
+"Baja la plataforma doblando las rodillas, sin despegar la cadera del asiento.",
+"Empuja hasta casi estirar las piernas, sin trabar las rodillas. Al final, pon los seguros."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
@@ -1320,13 +1247,10 @@ window.CATALOGO = {
 "Hack Squat"
 ],
 "como": [
-"Ajusta la máquina de trineo a una posición cómoda según tu altura.",
-"Ponte de pie con los pies separados a la altura de los hombros sobre la plataforma, con los dedos de los pies ligeramente apuntando hacia fuera.",
-"Sujétate de las asas o barras para mayor estabilidad.",
-"Baja el cuerpo doblando las rodillas y las caderas, manteniendo la espalda recta y el pecho elevado.",
-"Continúa bajando hasta que los muslos queden paralelos al suelo o un poco por debajo.",
-"Haz una pausa por un momento, luego empuja con los talones para subir el cuerpo de nuevo a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Apoya la espalda y los hombros en las almohadillas de la máquina.",
+"Pon los pies al ancho de los hombros a media plataforma y quita los seguros.",
+"Baja doblando las rodillas lo más profundo que puedas sin despegar la espalda.",
+"Sube empujando con todo el pie y pon los seguros al terminar."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
@@ -1355,14 +1279,10 @@ window.CATALOGO = {
 "Romanian Deadlift"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros y los dedos de los pies apuntando hacia delante.",
-"Sujeta la barra con un agarre pronado, manos un poco más separadas que el ancho de los hombros.",
-"Flexiona las caderas, manteniendo la espalda recta y las rodillas ligeramente flexionadas.",
-"Baja la barra hacia el suelo, manteniéndola cerca del cuerpo.",
-"Siente el estiramiento en los isquiotibiales mientras bajas la barra.",
-"Cuando sientas el estiramiento en los isquiotibiales, empuja las caderas hacia delante y ponte de pie.",
-"Aprieta los glúteos en la parte alta del movimiento.",
-"Baja la barra de vuelta a la posición inicial y repite el número de repeticiones deseado."
+"De pie, con la barra en las manos frente a los muslos y los pies al ancho de la cadera.",
+"Dobla apenas las rodillas y déjalas así.",
+"Echa la cadera atrás y baja la barra rozando las piernas, con la espalda recta.",
+"Cuando sientas tirantez atrás de los muslos, sube llevando la cadera adelante."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg",
@@ -1389,12 +1309,10 @@ window.CATALOGO = {
 "Barbell Hip Thrust"
 ],
 "como": [
-"Sit on the floor with your upper back against a bench and a padded barbell over your hips.",
-"Plant your feet hip-width apart and drive through your heels.",
-"Lift your hips until your torso is level with the floor.",
-"Squeeze your glutes at the top and keep your chin tucked.",
-"Lower your hips under control.",
-"Repeat without arching your lower back."
+"Siéntate en el suelo con la espalda alta apoyada en el borde de un banco.",
+"Pon la barra sobre la cadera, mejor con una almohadilla, y apoya los pies en el suelo.",
+"Empuja con los talones y sube la cadera hasta que el cuerpo quede recto de rodillas a hombros.",
+"Baja lento y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/0.jpg",
@@ -1423,11 +1341,10 @@ window.CATALOGO = {
 "Hyperextensions Back Extensions"
 ],
 "como": [
-"Ajusta el banco de hiperextensiones para que la parte superior de los muslos quede apoyada en la almohadilla y los pies queden asegurados.",
-"Cruza los brazos sobre el pecho o coloca las manos detrás de la cabeza.",
-"Baja la parte superior del cuerpo hacia el suelo manteniendo la espalda recta.",
-"Haz una pausa breve en la parte baja, luego eleva la parte superior del cuerpo hasta que quede alineada con las piernas.",
-"Repite el número de repeticiones deseado."
+"Ajusta el banco para que el cojín quede bajo la cadera y engancha los tobillos.",
+"Cruza los brazos en el pecho (o toma un disco para sumar peso).",
+"Baja el torso doblándote en la cadera, con la espalda recta.",
+"Sube apretando glúteos hasta quedar en línea con las piernas, sin pasarte hacia atrás."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_Back_Extensions/0.jpg",
@@ -1456,12 +1373,10 @@ window.CATALOGO = {
 "Split Squat with Dumbbells"
 ],
 "como": [
-"Stand a stride length in front of a bench holding a dumbbell in each hand.",
-"Rest the top of your back foot on the bench.",
-"Lower straight down until your front thigh is about parallel to the floor.",
-"Keep your torso upright and your front knee tracking over your toes.",
-"Drive through your front heel to stand back up.",
-"Finish all reps, then switch legs."
+"Párate de espaldas a un banco, a un paso largo, con una mancuerna en cada mano.",
+"Apoya el empeine del pie de atrás sobre el banco.",
+"Baja doblando la rodilla de adelante, con el torso apenas inclinado.",
+"Sube empujando con el pie de adelante. Haz todas antes de cambiar de pierna."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Squat_with_Dumbbells/0.jpg",
@@ -1491,12 +1406,10 @@ window.CATALOGO = {
 "Dumbbell Lunges"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros, sujetando una mancuerna en cada mano.",
-"Da un paso adelante con el pie derecho, bajando el cuerpo hasta una posición de zancada.",
-"Mantén la espalda recta y el pecho erguido mientras bajas el cuerpo.",
-"Empuja con el talón derecho para regresar a la posición inicial.",
-"Repite con la pierna izquierda.",
-"Alterna las piernas el número de repeticiones deseado."
+"De pie, con una mancuerna en cada mano a los costados.",
+"Da un paso largo hacia adelante con una pierna.",
+"Baja hasta que la rodilla de atrás casi toque el suelo.",
+"Empuja con el pie de adelante para volver y alterna las piernas."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg",
@@ -1524,12 +1437,10 @@ window.CATALOGO = {
 "Dumbbell Step Ups"
 ],
 "como": [
-"Ponte de pie frente a un banco o escalón con una mancuerna en cada mano, con las palmas hacia tu cuerpo.",
-"Coloca el pie derecho sobre el banco o escalón, asegurándote de que todo el pie esté en contacto con la superficie.",
-"Empuja con el talón derecho y sube el cuerpo sobre el banco o escalón, enderezando la pierna derecha.",
-"Sube el pie izquierdo hasta el banco o escalón, quedando completamente erguido.",
-"Baja con el pie izquierdo, seguido del pie derecho, volviendo a la posición inicial.",
-"Repite el número de repeticiones deseado, luego cambia de pierna."
+"Párate frente a un cajón o banco firme, con una mancuerna en cada mano.",
+"Pon un pie completo arriba del cajón.",
+"Sube empujando con esa pierna hasta quedar de pie arriba.",
+"Baja lento con la otra pierna. Haz todas antes de cambiar."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg",
@@ -1556,12 +1467,10 @@ window.CATALOGO = {
 "Leg Extensions"
 ],
 "como": [
-"Ajusta la altura del asiento y el respaldo de la máquina a tu cuerpo.",
-"Siéntate en la máquina con la espalda apoyada en el respaldo y los pies sobre la almohadilla para los pies.",
-"Sujeta las asas o las barras laterales para mayor estabilidad.",
-"Extiende las piernas hacia adelante enderezando las rodillas, levantando el peso.",
-"Haz una pausa breve en lo alto, luego baja lentamente el peso de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Ajusta el respaldo y el rodillo para que quede sobre los tobillos.",
+"Siéntate con la espalda apoyada y toma las manillas del asiento.",
+"Estira las piernas hasta dejarlas rectas.",
+"Baja lento sin que el peso choque abajo."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg",
@@ -1586,12 +1495,10 @@ window.CATALOGO = {
 "Weighted Sissy Squat"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros y los dedos de los pies ligeramente hacia afuera.",
-"Sostén un peso frente al pecho con ambas manos, o coloca una barra sobre la parte superior de la espalda.",
-"Manteniendo el pecho elevado y el core activado, baja lentamente el cuerpo flexionando las rodillas y las caderas.",
-"Continúa bajando hasta que los muslos queden paralelos al suelo, o tan abajo como puedas hacerlo cómodamente.",
-"Haz una pausa por un momento en la parte inferior, luego empuja con los talones para regresar a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Párate al lado de algo firme y tómate con una mano.",
+"Sube a la punta de los pies.",
+"Baja llevando las rodillas hacia adelante y el cuerpo hacia atrás, recto como una tabla.",
+"Baja lo que tu rodilla aguante cómoda y vuelve arriba. Para sumar peso, sostén un disco en el pecho."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Sissy_Squat/0.jpg",
@@ -1616,13 +1523,10 @@ window.CATALOGO = {
 "Leg Press"
 ],
 "como": [
-"Ajusta el asiento y la placa de la máquina de trineo a una posición cómoda.",
-"Siéntate en la máquina de trineo con la espalda contra el respaldo y los pies separados a la altura de los hombros sobre la placa.",
-"Sujeta las asas a los lados del asiento para mayor estabilidad.",
-"Empuja la placa alejándola de tu cuerpo extendiendo las piernas, manteniendo los talones sobre la placa.",
-"Continúa empujando hasta que las piernas estén casi completamente extendidas, pero sin bloquear las rodillas.",
-"Haz una pausa por un momento en la parte alta del movimiento, luego baja lentamente la placa de vuelta hacia tu cuerpo doblando las rodillas.",
-"Repite el número de repeticiones deseado."
+"Siéntate en la prensa con la espalda bien pegada.",
+"Pon los pies en la parte baja de la plataforma, más juntos que en la prensa normal.",
+"Baja doblando las rodillas en control, sin despegar la cadera.",
+"Empuja hasta casi estirar las piernas y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
@@ -1649,13 +1553,10 @@ window.CATALOGO = {
 "Seated Leg Curl"
 ],
 "como": [
-"Ajusta la máquina a tu cuerpo y siéntate en ella con la espalda apoyada en el respaldo.",
-"Coloca la parte baja de las piernas debajo de la palanca acolchada, justo por encima de los tobillos.",
-"Sujeta las asas a los lados de la máquina para mayor apoyo.",
-"Manteniendo la parte superior de las piernas inmóvil, exhala y flexiona las piernas hacia arriba todo lo que puedas.",
-"Mantén la posición contraída durante una pausa breve mientras aprietas los isquiotibiales.",
-"Inhala y baja lentamente la palanca de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Ajusta el respaldo y pon el rodillo de abajo detrás de los tobillos.",
+"Baja el apoyo de arriba hasta que trabe los muslos.",
+"Dobla las rodillas llevando los talones hacia abajo y atrás.",
+"Vuelve lento hasta estirar las piernas."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/0.jpg",
@@ -1682,13 +1583,10 @@ window.CATALOGO = {
 "Lying Leg Curls"
 ],
 "como": [
-"Ajusta la máquina a tu cuerpo y selecciona el peso deseado.",
-"Túmbate boca abajo en la máquina con las piernas rectas y los talones contra la palanca acolchada.",
-"Sujeta las asas o los lados de la máquina para mayor estabilidad.",
-"Manteniendo la parte superior del cuerpo inmóvil, exhala y flexiona las piernas hacia arriba tanto como sea posible sin levantar las caderas de la almohadilla.",
-"Mantén la posición contraída durante una pausa breve mientras aprietas los isquiotibiales.",
-"Inhala y baja lentamente la palanca de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Acuéstate boca abajo con las rodillas justo pasado el borde del banco.",
+"Pon el rodillo detrás de los tobillos y toma las manillas.",
+"Dobla las rodillas subiendo el rodillo hacia los glúteos.",
+"Baja lento hasta casi estirar las piernas."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/0.jpg",
@@ -1717,10 +1615,10 @@ window.CATALOGO = {
 "Stiff Legged Dumbbell Deadlift"
 ],
 "como": [
-"Ponte de pie con los pies separados a la altura de los hombros, sujetando una mancuerna en cada mano con un agarre prono.",
-"Manteniendo la espalda recta y el core activado, inclínate desde las caderas y baja las mancuernas hacia el suelo, permitiendo que las rodillas se flexionen ligeramente.",
-"Baja las mancuernas hasta sentir un estiramiento en los isquiotibiales, luego empuja con los talones y activa los glúteos para volver a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"De pie, con una mancuerna en cada mano frente a los muslos.",
+"Dobla apenas las rodillas y mantenlas así.",
+"Echa la cadera atrás y baja las mancuernas pegadas a las piernas, con la espalda recta.",
+"Cuando sientas tirantez atrás de los muslos, sube llevando la cadera adelante."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Dumbbell_Deadlift/0.jpg",
@@ -1747,11 +1645,10 @@ window.CATALOGO = {
 "Standing Calf Raises"
 ],
 "como": [
-"Ajusta la máquina a tu altura y ponte de pie con los pies separados a la altura de los hombros.",
-"Coloca los hombros debajo de las almohadillas y sujétate de las asas para mayor estabilidad.",
-"Eleva los talones tan alto como puedas extendiendo los tobillos.",
-"Haz una pausa breve en la parte alta y luego baja lentamente los talones de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Ponte bajo las almohadillas de la máquina con la punta de los pies en el borde.",
+"Deja las piernas estiradas, sin trabar las rodillas.",
+"Baja los talones lo más que puedas.",
+"Sube en punta de pies lo más alto que puedas y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
@@ -1777,12 +1674,10 @@ window.CATALOGO = {
 "Seated Calf Raise"
 ],
 "como": [
-"Ajusta la altura del asiento de modo que las rodillas queden ligeramente flexionadas y los pies queden planos sobre la placa para los pies.",
-"Coloca los dedos de los pies sobre la placa para los pies, con los talones colgando fuera del borde.",
-"Sujeta las asas o los lados del asiento para mayor estabilidad.",
-"Empuja con la parte delantera de los pies para elevar los talones tan alto como sea posible.",
-"Haz una pausa breve en la parte alta y luego baja lentamente los talones de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Siéntate y pon la punta de los pies en el borde del apoyo.",
+"Ajusta el cojín para que quede firme sobre los muslos, cerca de las rodillas, y quita el seguro.",
+"Baja los talones lo más que puedas.",
+"Sube en punta de pies lo más alto que puedas y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Calf_Raise/0.jpg",
@@ -1808,11 +1703,10 @@ window.CATALOGO = {
 "Calf Press On The Leg Press Machine"
 ],
 "como": [
-"Ajusta el asiento de la máquina de prensa de piernas de modo que las rodillas queden ligeramente flexionadas cuando los pies estén sobre el trineo.",
-"Coloca los pies separados a la altura de los hombros sobre el trineo, con los dedos de los pies apuntando hacia delante.",
-"Suelta las asas de seguridad y empuja el trineo alejándolo de ti extendiendo las rodillas y los tobillos.",
-"Haz una pausa por un momento en la parte alta del movimiento, luego baja lentamente el trineo doblando las rodillas y los tobillos.",
-"Repite el número de repeticiones deseado."
+"Siéntate en la prensa y pon solo la punta de los pies en la parte baja de la plataforma.",
+"Estira las piernas y deja los seguros puestos si la máquina lo permite.",
+"Deja que la plataforma baje doblando los tobillos.",
+"Empuja con la punta de los pies lo más lejos que puedas y repite."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/0.jpg",
@@ -1838,11 +1732,10 @@ window.CATALOGO = {
 "Cable Crunch"
 ],
 "como": [
-"Sujeta una agarradera de cuerda a una polea alta y ponte de rodillas de espaldas a la máquina.",
-"Sujeta la agarradera de cuerda con ambas manos y colócala detrás de la cabeza, manteniendo los codos hacia afuera a los lados.",
-"Manteniendo las caderas inmóviles, flexiona la cintura y encoge el torso hacia los muslos.",
-"Haz una pausa por un momento en la parte inferior, luego regresa lentamente a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Pon la cuerda en la polea alta y arrodíllate frente a ella.",
+"Toma la cuerda y llévala a los lados de la cabeza.",
+"Dobla el tronco hacia abajo, redondeando la espalda, sin mover la cadera.",
+"Vuelve lento hasta estirar el tronco."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg",
@@ -1868,11 +1761,10 @@ window.CATALOGO = {
 "Hanging Leg Raise"
 ],
 "como": [
-"Cuélgate de una barra de dominadas con los brazos completamente extendidos y las palmas mirando hacia afuera.",
-"Activa el core y levanta las piernas frente a ti, manteniéndolas rectas.",
-"Continúa levantando hasta que las piernas estén paralelas al suelo o tan alto como puedas llegar cómodamente.",
-"Haz una pausa por un momento en la parte superior, luego baja lentamente las piernas de vuelta a la posición inicial.",
-"Repite el número de repeticiones deseado."
+"Cuélgate de una barra con los brazos estirados.",
+"Aprieta el abdomen para no balancearte.",
+"Sube las rodillas (o las piernas estiradas, si puedes) hacia el pecho.",
+"Bájalas lento hasta colgar de nuevo."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg",
@@ -1899,12 +1791,10 @@ window.CATALOGO = {
 "Ab Roller"
 ],
 "como": [
-"Kneel holding the EZ bar on the floor.",
-"Brace your core.",
-"Roll forward with a flat back.",
-"Stop before your back sags.",
-"Pull the bar back to the start.",
-"Keep your hips in line."
+"Arrodíllate en el suelo con la rueda frente a ti y tómala con las dos manos.",
+"Aprieta el abdomen y los glúteos.",
+"Rueda hacia adelante estirando el cuerpo hasta donde puedas sin arquear la espalda.",
+"Vuelve tirando con el abdomen hasta la posición inicial."
 ],
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/0.jpg",
