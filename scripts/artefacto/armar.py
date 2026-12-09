@@ -32,7 +32,7 @@ rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<sc
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
 for ruta, tipo in (
     ('iconos/logo.png', 'png'),
-    ('iconos/progreso-transparente.webp', 'webp'),
+    ('iconos/poses/pecho-lateral.webp', 'webp'),
     ('iconos/poses/espalda-brazo-arriba.webp', 'webp'),
 ):
     with open(f'{APP}/{ruta}', 'rb') as archivo:

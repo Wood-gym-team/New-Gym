@@ -42,6 +42,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-08 · Codex · pose del encabezado de Progreso
+
+- Italo eligió la pose de pecho lateral para el encabezado de Progreso. Se usa el WebP transparente del repo y se incluye en la copia sin conexión y en el artefacto de revisión.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
 ## 2026-12-08 · Codex · reintentos de publicación
 
 - GitHub Pages encontró dos archivos con el mismo nombre al reintentar la publicación. Se usa un nombre por intento y se apunta el despliegue al archivo correspondiente.
