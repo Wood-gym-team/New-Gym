@@ -51,7 +51,7 @@
 ## Datos e imágenes
 
 - **free-exercise-db** (dominio público): se usan sus datos y **sus fotos**. (2026-11-23)
-- **openGym**: **solo el texto** (nombres e instrucciones en español). **Sus imágenes nunca** (licencia privada de Gymvisual). (2026-11-23)
+- **Textos de los ejercicios propios** (Italo, 2026-12-09; reemplaza "openGym: solo el texto" del 2026-11-23): cómo se hace cada ejercicio va en `pasos` de `data/ejercicios.json`, escrito desde cero para Woodgym. **No se usa nada de openGym** (texto AGPL-3.0, imágenes de Gymvisual): se sacaron su biblioteca, su licencia y el script que la importaba, para poder pasar el repo a privado sin problemas de licencia. El repo sigue público por ahora.
 - No usar imágenes de ExerciseDB, WorkoutLabs, RepDB ni Exercise Animatic. (2026-11-23 / 2026-11-25)
 - Catálogo curado propio en `data/ejercicios.json` es la fuente de verdad de músculos y equivalencias. (2026-11-23)
 - Conteo semanal ponderado: **principal = 1, secundario = 0,5**. Configurable. (2026-11-23)

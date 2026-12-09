@@ -47,7 +47,7 @@ REGLAS.md · DECISIONES.md · BITACORA.md · AGENTS.md (CLAUDE.md) · MAPA.md ·
 prototipo/index.html   prototipo interactivo (un solo archivo)
 data/                  catálogo de ejercicios, músculos, fuentes de terceros, lista de íconos
 docs/                  requisitos, evaluación de fuentes, capturas
-scripts/               sincronizar.sh, verificar.sh, validar_datos.py, importar_opengym.py
+scripts/               sincronizar.sh, verificar.sh, validar_datos.py, armar_catalogo.py
 herramientas/iconos/   prototipo del generador de íconos
 ```
 
@@ -64,11 +64,11 @@ bash scripts/sincronizar.sh   # trae main al día
 bash scripts/verificar.sh     # tiene que decir TODO OK
 ```
 
-**Regenerar la biblioteca de openGym** (solo si se actualiza la fuente):
+**Después de tocar `data/`:**
 
 ```bash
-git clone https://github.com/DuarteSantos8/openGym /tmp/openGym
-python3 scripts/importar_opengym.py /tmp/openGym
+python3 scripts/validar_datos.py
+python3 scripts/armar_catalogo.py
 ```
 
 ## Deploy
@@ -78,5 +78,5 @@ Todavía no hay deploy. Plan: conectar este repo a Cloudflare Pages (sin paso de
 ## Licencias de datos
 
 - free-exercise-db: dominio público (Unlicense), incluidas las fotos.
-- openGym: solo texto (AGPL-3.0 / MIT). **Sus imágenes no se usan.**
+- Nombres, pasos y consejos de los ejercicios: texto propio de Woodgym.
 - Detalle en [`data/fuentes/LEEME.md`](data/fuentes/LEEME.md) y [`docs/fuentes-de-datos.md`](docs/fuentes-de-datos.md).

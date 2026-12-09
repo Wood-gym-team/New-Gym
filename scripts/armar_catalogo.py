@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma app/catalogo.js (y la copia del conector de IA) a partir de data/ (ejercicios, músculos y textos de openGym).
+"""Arma app/catalogo.js (y la copia del conector de IA) a partir de data/ (ejercicios, músculos y rutinas base).
 
     python3 scripts/armar_catalogo.py
 
@@ -45,8 +45,6 @@ FOTOS = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercis
 def main():
     ej = json.loads((RAIZ / "data/ejercicios.json").read_text(encoding="utf-8"))["ejercicios"]
     mus = json.loads((RAIZ / "data/musculos.json").read_text(encoding="utf-8"))
-    og = {e["og_id"]: e for e in json.loads(
-        (RAIZ / "data/fuentes/opengym/biblioteca.json").read_text(encoding="utf-8"))["ejercicios"]}
     fedb = {e["id"]: e for e in json.loads(
         (RAIZ / "data/fuentes/free-exercise-db.json").read_text(encoding="utf-8"))}
 
@@ -54,9 +52,8 @@ def main():
     EX = {}
     for e in ej:
         pat = PATRON.get(e["patron"], e["patron"].replace("_", " "))
-        o = og.get(e.get("og_id") or "")
         f = fedb.get(e.get("fedb_id") or "")
-        como = (o or {}).get("instrucciones") or [e["tecnica"]]
+        como = e.get("pasos") or [e["tecnica"]]  # texto propio (2026-12-09)
         EX[e["id"]] = {
             "n": e["nombre"],
             "eq": EQUIPO.get(e["equipo"], e["equipo"]),

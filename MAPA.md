@@ -50,12 +50,11 @@ supabase/
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
-  ejercicios.json      catálogo curado: 57 ejercicios, músculos, fedb_id, og_id, equivalencias
+  ejercicios.json      catálogo curado: 57 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
   rutinas-base.json    planes listos para principiantes (se copian a las rutinas propias; van a catalogo.js como BASE)
   fuentes/             datos de terceros, no se editan a mano
     free-exercise-db.json        copia completa (dominio público)
-    opengym/biblioteca.json      solo texto de openGym (AGPL/MIT) + licencias
     LEEME.md                     de dónde salen y cómo actualizarlos
   iconos/
     lista-150-ejercicios.csv     150 ejercicios para dibujar íconos (UTF-8 con BOM)
@@ -73,7 +72,6 @@ scripts/
   validar_datos.py     coherencia de data/
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
-  importar_opengym.py  regenera data/fuentes/opengym/biblioteca.json
   publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html
   artefacto/           armar.py: app/ → un HTML con datos de ejemplo (app/datos-demo.js) para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
@@ -108,4 +106,4 @@ Pestañas (clave interna → nombre en pantalla): `inicio` → Inicio, `hoy` →
 
 ## `data/ejercicios.json`
 
-Objeto con `_nota` y `ejercicios`. Cada ejercicio trae sus músculos con los grupos de `musculos.json`, el `fedb_id` (foto en free-exercise-db) y el `og_id` (texto en openGym). Las fotos se cargan desde `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<ruta>`.
+Objeto con `_nota` y `ejercicios`. Cada ejercicio trae sus músculos con los grupos de `musculos.json`, el `fedb_id` (foto en free-exercise-db) los `pasos` de cómo se hace (texto propio) y la `tecnica` (consejo clave). Las fotos se cargan desde `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<ruta>`.

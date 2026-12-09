@@ -4,24 +4,23 @@ Revisado el 23-11-2026.
 
 ## Recomendación
 
-Tres capas:
+Dos capas (hasta el 2026-12-09 había una tercera, openGym, que se sacó para que todo el texto sea propio):
 
-1. **Catálogo curado propio en español** (`data/ejercicios.json`): 57 ejercicios comunes de gimnasio con el mapa de músculos, la fatiga y las alternativas explicadas. Es lo que usa la app para contar series y decidir.
-2. **openGym** (`data/fuentes/opengym/biblioteca.json`): biblioteca de 5.632 ejercicios con nombre en español para todos e instrucciones en español para 1.249. Separa hombro anterior, lateral y posterior, y dice qué máquina necesita cada uno. Sirve para buscar más alternativas y para las instrucciones en español.
-3. **free-exercise-db** (`data/fuentes/free-exercise-db.json`): fotos de dominio público, que es lo único que openGym no permite usar. Ninguna base abierta trae lo que la app necesita para decidir alternativas: músculos con el detalle de la meta semanal (hombro lateral vs. posterior), peso de cada músculo, fatiga y explicaciones de equivalencia. Eso hay que curarlo, y ya está hecho para 57 ejercicios comunes.
+1. **Catálogo curado propio en español** (`data/ejercicios.json`): 57 ejercicios comunes de gimnasio con el mapa de músculos, la fatiga, las alternativas explicadas y los pasos de cómo se hace, todo escrito para Woodgym. Es lo que usa la app para contar series, decidir y explicar.
+2. **free-exercise-db** (`data/fuentes/free-exercise-db.json`): fotos de dominio público. Ninguna base abierta trae lo que la app necesita para decidir alternativas: músculos con el detalle de la meta semanal (hombro lateral vs. posterior), peso de cada músculo, fatiga y explicaciones de equivalencia. Eso hay que curarlo, y ya está hecho para 57 ejercicios comunes.
 
 ## Bases de ejercicios evaluadas
 
 | Fuente | Licencia | Qué trae | Español | Veredicto |
 |---|---|---|---|---|
-| [openGym](https://github.com/DuarteSantos8/openGym) | Texto: AGPL-3.0 (lo escrito por openGym) y MIT (1.323 entradas que vienen de ExerciseDB v1). Imágenes y animaciones: licencia privada de Gym visual, **prohibido reutilizarlas** | 5.632 ejercicios (6.554 contando versiones femeninas), nombres traducidos a 22 idiomas, instrucciones en español en 1.249, músculo principal con deltoides separado, tipo de máquina (`pec-deck`, `leg-press`...), si necesita banco o barra | Sí: nombres completos, instrucciones parciales | **Usar el texto.** Importado sin imágenes con `scripts/importar_opengym.py` (versión del 15-11-2026). |
+| [openGym](https://github.com/DuarteSantos8/openGym) | Texto: AGPL-3.0 (lo escrito por openGym) y MIT (1.323 entradas que vienen de ExerciseDB v1). Imágenes y animaciones: licencia privada de Gym visual, **prohibido reutilizarlas** | 5.632 ejercicios (6.554 contando versiones femeninas), nombres traducidos a 22 idiomas, instrucciones en español en 1.249, músculo principal con deltoides separado, tipo de máquina (`pec-deck`, `leg-press`...), si necesita banco o barra | Sí: nombres completos, instrucciones parciales | Se usó su texto del 23-11 al 09-12-2026. **Ya no se usa**: se reemplazó por texto propio para no depender de la AGPL. |
 | [free-exercise-db](https://github.com/yuhonas/free-exercise-db) | Unlicense (dominio público), datos e imágenes | 876 ejercicios en un JSON, 2 fotos por ejercicio, instrucciones en inglés, músculo principal/secundario, equipo, compuesto/aislado, nivel | No | **Usar.** Sin API, sin claves, sin restricciones. Copia en `data/fuentes/`. |
 | [wger](https://github.com/wger-project/wger) | Código AGPL-3.0; datos de ejercicios con licencias Creative Commons por entrada (en general CC-BY-SA) | API abierta, traducciones a varios idiomas incluido español, imágenes y videos subidos por la comunidad | Parcial | **Complemento opcional** para traducir instrucciones. Exige atribución por ejercicio y la cobertura en español es desigual. Su API no fue accesible desde este entorno, así que no la descargué. |
 | ExerciseDB (RapidAPI / exercisedb.dev) | Términos propios del proveedor, no es licencia abierta | 1.300+ ejercicios con GIFs animados | No | **No usar** como base. Los GIFs son de un proveedor comercial y no pude leer los términos (página en Notion que requiere navegador). Para una app personal no vale el riesgo ni la dependencia de una API con cuota. |
 | ExRx, MuscleWiki | Licencias comerciales / términos de API restrictivos | Muy buen contenido técnico | No | Solo como referencia de lectura, no para copiar datos. |
 
 ### Sobre la licencia de openGym
-Para una app personal en un repo privado, la AGPL no exige nada. Si algún día la app se publica para otras personas, la biblioteca de openGym obliga a publicar el código bajo AGPL y a mantener el aviso de autoría (copia de la licencia en `data/fuentes/opengym/`). El catálogo curado es texto propio y no dependen de eso. Sus imágenes no se copiaron ni se enlazan.
+Su texto es AGPL-3.0: si la app lo muestra a otras personas, obliga a publicar el código de la app bajo AGPL. Como Woodgym se lanza al público y el repo puede pasar a privado, el 2026-12-09 (Italo) se sacó todo lo de openGym y se escribieron pasos propios desde cero. Sus imágenes nunca se copiaron ni se enlazaron.
 
 openGym también tiene un botón para cambiar ejercicio, pero solo filtra "mismo músculo principal, mismo equipo primero". No ordena alternativas ni explica la equivalencia, que es lo que agrega esta app.
 
@@ -44,7 +43,7 @@ o copiarse al repo más adelante si se quiere que la app funcione sin internet.
 
 ## Recuperación por músculo (para orden y día 4)
 
-openGym documenta su modelo de fatiga en `docs/dev/FATIGUE_SETS_MODEL.md`, con estas fuentes:
+Referencias (vistas en la documentación de openGym; solo como lectura, no se copió nada):
 - Reproducibilidad de 10RM: a las 24 h la sentadilla rinde 12,6% menos y la banca 9,2% menos; a las 36 h, 6,6% y 3,0%; recuperación completa a las 48-72 h. [PMC6719818](https://pmc.ncbi.nlm.nih.gov/articles/PMC6719818)
 - Su modelo usa vidas medias por músculo: brazos y deltoides 24 h, pecho y espalda alta 30 h, piernas y lumbar 48 h. Es una calibración suya, no un resultado de un estudio.
 
