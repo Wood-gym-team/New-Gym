@@ -862,6 +862,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .top .emp-btn::after { display: none; }
 .emp-btn small { font-weight: 500; opacity: .85; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 /* carrusel de ejercicios en Entrenamiento (Italo 2026-12-05) */
+.sec-recup { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
 .sec-t { display: flex; align-items: center; justify-content: space-between; min-height: 30px; margin: 4px 2px 2px; }
 .exc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; padding: 0 0 10px; }
 .exc-it { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; border-radius: 10px; background: transparent; padding: 4px 0; color: inherit; }
@@ -3279,8 +3280,10 @@ function viewInicio() {
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
-    <div class="rut-list">${RUT.map(item).join('')}</div>
-    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>`;
+    <div class="rut-list">${RUT.map((x, k) => x.auto ? '' : item(x, k)).join('')}</div>
+    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>
+    ${RUT.some(x => x.auto) ? `<div class="sec-t sec-recup"><span class="eyebrow">Para recuperar</span></div>
+    <div class="rut-list">${RUT.map((x, k) => x.auto ? item(x, k) : '').join('')}</div>` : ''}`;
 }
 function viewHoy() {
   if (S.home) return viewInicio();

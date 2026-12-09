@@ -42,6 +42,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Comodín aparte en Entrenamiento
+
+- Italo pidió que el Comodín quede separado de las rutinas porque no es parte de la semana, es para recuperar. En la lista de Entrenamiento ahora va al final, bajo los botones, con su propio título "Para recuperar" y una línea arriba.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-09 · Claude (hilo "Actualizar artefacto con la app actual") · Sesiones de ejemplo en Ajustes de administrador
 
 - Italo pidió tres cosas: dejar los ejemplos en Ajustes de administrador, que solo se sumen las sesiones de ejemplo (con un botón para volver) y que no haya avisos. Cambios: la app arranca siempre con la capa real. Con `gym-ejemplo` activo, `sumarEjemplos()` junta en `DB.sesiones.listar`, `DB.series.entre` y `DB.series.deSesion` las sesiones reales con las de `datos-demo.js`. Lo que se cambie o borre en una sesión de ejemplo queda en ejemplo. Se sacan la tarjeta de Cuenta, el aviso y los textos de "modo ejemplo", y `claveSes` vuelve a como estaba. En Ajustes de administrador hay un solo botón: «Agregar sesiones de ejemplo» o «Volver: quitar las de ejemplo».
