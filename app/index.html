@@ -867,8 +867,8 @@ html:has(.sheet-bg) { overflow: hidden; }
 .exc-it { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; border-radius: 10px; background: transparent; padding: 4px 0; color: inherit; }
 .exc-it:active { background: var(--surface-2); }
 /* ventana de ejercicios: los muñecos quedan arriba como filtro (Italo 2026-12-09) */
-.sheet.ex-sheet { height: 92vh; height: 92dvh; max-height: none; padding-top: 0; gap: 0; }
-.ex-sheet-top { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-top: 12px; margin: 0 -4px; }
+.sheet.ex-sheet { height: 100vh; height: 100dvh; max-height: none; padding-top: 0; gap: 0; border-top: 0; }
+.ex-sheet-top { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-top: calc(12px + env(safe-area-inset-top, 0px)); margin: 0 -4px; }
 .ex-sheet-top .exc { padding-bottom: 6px; }
 .ex-sheet .exc-it { opacity: .55; }
 .ex-sheet .exc-it.on { opacity: 1; background: var(--accent-soft); }
