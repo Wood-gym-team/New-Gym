@@ -14,7 +14,7 @@ window.MUNECO = (() => {
     { grupos: ['tri'], puntos: [[873, 343], [1161, 343], [223, 342], [593, 342], [834, 343], [1200, 343]] },
     { grupos: ['ante'], puntos: [[226, 455], [591, 456], [857, 425], [1176, 426], [818, 471], [1216, 471]] },
     { grupos: ['ante'], puntos: [[190, 468], [628, 468], [803, 468], [1232, 468]], hasta: 525 },
-    { grupos: ['abs'], puntos: [[408, 335], [437, 375], [381, 375], [385, 415], [434, 415], [407, 464], [332, 354], [485, 354]] },
+    { grupos: ['abs'], puntos: [[408, 335], [437, 375], [381, 375], [385, 415], [434, 415], [407, 464]] },
     { grupos: ['trap', 'espalda'], puntos: [[350, 190], [468, 190], [1053, 198], [982, 198], [1003, 274], [1033, 274]], desde: 160, admite: fueraDelCuello },
     { grupos: ['espalda'], puntos: [[959, 274], [1076, 274], [1067, 352], [967, 352]] },
     { grupos: ['lumbar'], puntos: [[948, 443], [1087, 442], [1018, 463]] },
@@ -30,7 +30,7 @@ window.MUNECO = (() => {
   let naranja = NARANJA, coral = [222, 43, 43], cero = null;
   const imagen = new Image();
   const pinturas = new Map();
-  let base, madera, zonas;
+  let base, madera, zonas, resto;
 
   function plano() {
     const lienzo = document.createElement('canvas');
@@ -98,6 +98,17 @@ window.MUNECO = (() => {
       madera.data[i + 2] = base.data[i + 2] + veta + 2;
     }
     zonas = separarZonas(base.data);
+    // El resto del cuerpo (cabeza, cuello, manos, pies, articulaciones): sin músculo propio.
+    // Con color a 0% también se pinta, para que todo el muñeco tome ese color (Italo 2026-12-08).
+    const enZona = new Uint8Array(ancho * alto);
+    zonas.forEach(({ pixeles }) => { for (const p of pixeles) enZona[p] = 1; });
+    const pixRes = []; let brilloRes = 0;
+    for (let p = 0; p < ancho * alto; p++) {
+      const i = p * 4;
+      if (enZona[p] || !base.data[i + 3]) continue;
+      pixRes.push(p); brilloRes += Math.max(base.data[i], base.data[i + 1], base.data[i + 2]);
+    }
+    resto = { pixeles: pixRes, brillo: brilloRes / Math.max(1, pixRes.length) };
     actualizar(document);
   }
 
@@ -125,6 +136,12 @@ window.MUNECO = (() => {
         }
       }
     });
+    if (cero) {
+      for (const pixel of resto.pixeles) {
+        const i = pixel * 4, veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - resto.brillo) * .55;
+        for (let c = 0; c < 3; c++) salida.data[i + c] = cero[c] + veta;
+      }
+    }
     ctx.putImageData(salida, 0, 0);
     // Guarda la base y hasta once combinaciones recientes (encabezado, detalle y el muñeco de cada ejercicio).
     if (pinturas.size >= 12) pinturas.delete([...pinturas.keys()].find(k => k !== ''));

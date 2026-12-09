@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
-- [ ] **La app cambió de URL** (2026-11-29): ahora es `https://wood-gym-team.github.io/New-Gym/`; la vieja (`italocarreran.github.io/New-Gym/`) da 404. La app instalada desde la vieja deja de abrir cuando hay señal (el service worker entrega el 404 en vez de la copia guardada; arreglado en `app/sw.js` el 2026-11-29, pero la instalación vieja no recibe el arreglo porque su `sw.js` ya no existe). Italo tiene que instalarla de nuevo desde la URL nueva y entrar con su cuenta; lo que no se haya sincronizado con Supabase queda solo en la instalación vieja. Revisar también la Site URL y las Redirect URLs de Supabase Auth.
+- [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
@@ -31,10 +31,210 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
 - [x] **Puntaje de cumplimiento** (2026-11-26): Italo decidió el 2026-12-03 que sea solo el porcentaje de series semanales (sin días ni esfuerzo).
 - [ ] **Rotación de rutinas en la PWA real** (2026-11-25): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
-- [ ] **Evitar la pausa de Supabase gratis** (2026-11-26): se pausa tras 7 días sin uso. Opcional: un aviso automático semanal (GitHub Action) que lo mantenga despierto.
+- [x] **Evitar la pausa de Supabase gratis** (2026-11-26): `.github/workflows/despertar-supabase.yml` consulta la base cada 3 días (2026-12-05, PR 77). Funciona solo cuando el PR esté en `main` y usa las variables `SUPABASE_URL`/`SUPABASE_CLAVE` que ya existen.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Ojo: los textos de openGym son AGPL; para pasar a privado hay que reemplazarlos primero (2026-12-05).
-- [ ] **Lanzamiento** (2026-12-05): Italo tiene que decidir precio y qué va gratis o pagado, persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
+- [ ] **Fase 0 del lanzamiento** (2026-12-05): `esquema.sql` corrido y dominio conectado (2026-12-07). Falta seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google, y revisar el Security Advisor de Supabase (Advisors → Security). Responsable y correo de contacto ya están en `app/privacidad.html`.
+- [x] **Conectar `woodgym.fit`** (2026-12-06): conectado con HTTPS, Supabase al día (2026-12-07). Pasos en `docs/dominio.md`.
+- [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
+- [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
+- [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
+
+---
+
+## 2026-12-09 · Claude (hilo "Quitar parpadeo de imágenes del encabezado") · encabezados sin parpadeo
+
+- Italo veía que las poses de los encabezados (y el logo de Inicio) parpadeaban a veces. Causa: `render()` rehace todo con `innerHTML`, así que en cada toque se creaba un `<img>` nuevo y el navegador volvía a decodificar una imagen de 1254×1254 (dentro de un SVG, desde el PR 101) para mostrarla a 44 px; mientras tanto pintaba un cuadro vacío.
+- Arreglo: las imágenes con `data-fija` se guardan antes de redibujar y se vuelven a poner (el mismo nodo ya decodificado). Y las tres poses del encabezado van ahora en `app/iconos/poses/chicas/` a 132 px (WebP, ~6 KB cada una, antes SVG de 190-280 KB). Se borraron los SVG: solo envolvían el mismo WebP en base64, no eran dibujo vectorial ni cargaban más rápido. Los WebP grandes originales siguen en `app/iconos/poses/`.
+- Pendiente: nada. Commit: el de este PR.
+
+## 2026-12-09 · Codex · poses SVG en los encabezados
+
+- Las poses de Entrenamiento, Progreso y Cuenta se sirven como SVG autónomos con los WebP originales incrustados. Conservan la imagen y la transparencia, también en la copia sin conexión y la versión de revisión.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Buscador de ejercicios con sinónimos
+
+- Italo pidió que el buscador encuentre sin tildes, en cualquier orden y con otras formas de decir el nombre (inglés, "tirón" por "jalón"). `exCoincide()` en app/index.html; campo opcional `alias` en data/ejercicios.json; `armar_catalogo.py` suma el nombre en inglés (fedb_id). El filtro de equipo quedó en un botón con símbolo de filtro al lado del buscador, y la ventana usa toda la pantalla.
+- Pendiente: Italo puede pedir más sinónimos; se agregan en `alias` y se corre `python3 scripts/armar_catalogo.py`.
+- Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Ventana de ejercicios con muñecos arriba y filtro por equipo
+
+- Italo pidió que al tocar un grupo de Entrenamiento la ventana de ejercicios se abra con los muñecos arriba (animación desde donde estaban) para seguir filtrando ahí, y un filtro simple por equipo. `excFila()` se usa en la página y en la ventana; `EX_EQUIPOS`, `S.exEq`, `excFlip()` (animación) llamada desde `render()`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Series del Comodín dentro de la rutina y lista más compacta
+
+- Italo pidió que, si una rutina tiene un ejercicio que está en el Comodín, esas series pendientes aparezcan en la tabla de ese ejercicio con otro color, y que se puedan borrar (siguen pendientes). `aplicarPend()` las agrega una vez al abrir la rutina (`S.pend`, `S.pendListo`), filas `.sl-row.pend` con color `--tag`.
+- Italo encontró mucha separación entre las tarjetas de rutina: se bajó el relleno de `.rut-list`, `.rut-item`, `.rut-go` y `.rut-fig`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Sin "Detalles" en la sesión
+
+- Italo pidió sacar el desplegable "Detalles" de cada ejercicio en la sesión (cómo progresar hoy y la equivalencia de la alternativa). Se quitaron el bloque, sus variables (`orderShort`, `why`) y su CSS. DECISIONES.md actualizado.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Comodín aparte en Entrenamiento
+
+- Italo pidió que el Comodín quede separado de las rutinas porque no es parte de la semana, es para recuperar. En la lista de Entrenamiento ahora va bajo las rutinas y arriba de los botones "+ Crear rutina" y "Rutinas base", con su propio título "Por recuperar" y una línea arriba.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Actualizar artefacto con la app actual") · Sesiones de ejemplo en Ajustes de administrador
+
+- Italo pidió tres cosas: dejar los ejemplos en Ajustes de administrador, que solo se sumen las sesiones de ejemplo (con un botón para volver) y que no haya avisos. Cambios: la app arranca siempre con la capa real. Con `gym-ejemplo` activo, `sumarEjemplos()` junta en `DB.sesiones.listar`, `DB.series.entre` y `DB.series.deSesion` las sesiones reales con las de `datos-demo.js`. Lo que se cambie o borre en una sesión de ejemplo queda en ejemplo. Se sacan la tarjeta de Cuenta, el aviso y los textos de "modo ejemplo", y `claveSes` vuelve a como estaba. En Ajustes de administrador hay un solo botón: «Agregar sesiones de ejemplo» o «Volver: quitar las de ejemplo».
+- Pendiente: nada.
+
+## 2026-12-09 · Claude (hilo "Actualizar artefacto con la app actual") · Modo ejemplo en la app real
+
+- Italo quería ver en la app real las sesiones de ejemplo que ve en el artefacto (eligió "Modo ejemplo en la app"). `scripts/artefacto/datos-demo.js` pasa a `app/datos-demo.js` (armar.py lo lee de ahí). En Cuenta hay una tarjeta «Ver con datos de ejemplo»: guarda `gym-ejemplo` en el navegador, recarga y arranca con `crearDatosDemo` (12 semanas, guardadas aparte en `gym-demo-v4`, sin nube). En ese modo, Cuenta muestra «Estás viendo datos de ejemplo» con «Volver a mis datos». El artefacto no muestra la tarjeta. `sw.js` guarda `datos-demo.js` para usarlo sin señal.
+- También se fusionó el PR 90 (color a 0% en todo el muñeco), con aprobación de Italo.
+- Pendiente: nada.
+
+## 2026-12-08 · Claude (hilo "Actualizar artefacto con la app actual") · Abdomen ya no pinta una costilla
+
+- Italo comentó en el artefacto que la figura de Abdomen pintaba "una de las costillas". Dos puntos de la región `abs` en `app/muneco.js` ([332,354] y [485,354]) caían en una franja del serrato a cada lado. Se sacaron: el abdomen queda con los seis cuadros y los oblicuos de abajo.
+- Pendiente: nada.
+
+## 2026-12-08 · Claude (hilo "Actualizar artefacto con la app actual") · Color a 0% pinta todo el muñeco
+
+- Italo: cuando se elige el color a 0% (sin carga), también se tienen que pintar las partes que no se entrenan.
+- `app/muneco.js`: al preparar la imagen se guarda `resto`, los píxeles del cuerpo que no son de ningún músculo (cabeza, cuello, manos, pies, articulaciones). Con color a 0% esos píxeles toman ese color, con su veta. Sin color a 0% todo sigue en madera, como antes.
+
+## 2026-12-08 · Claude (hilo "Agregar botón para empezar entrenamiento") · el abdomen ya no pinta una costilla
+
+- Italo notó que el muñeco de Abdomen pintaba una de las costillas. La región `abs` de `app/muneco.js` tenía dos puntos ([332, 354] y [485, 354]) que caían en la franja de arriba de los serratos, no en los oblicuos. Se sacaron; los oblicuos siguen en rojo porque se llenan desde el recto.
+- También (comentario de Italo): el botón "Empezar entrenamiento" queda más chico (alto 42 px, letra 15 px) y ya no ocupa todo el ancho: mide lo que su texto. Después Italo pidió subirlo al encabezado de Inicio: ahí va a la derecha de "woodgym" como "▶ Entrenar" (o "▶ Seguir" en verde si hay uno en curso), siempre visible. Probó sacarle el borde amarillo y no le gustó, así que el borde se queda.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-08 · Codex · pose del encabezado de Cuenta
+
+- Italo eligió la pose de tres cuartos con los puños abajo para el encabezado de Cuenta. Se reutiliza `iconos/poses/entrenamiento.webp` y se incluye en la copia sin conexión y en el artefacto de revisión.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-08 · Codex · pose del encabezado de Progreso
+
+- Italo eligió la pose de pecho lateral para el encabezado de Progreso. Se usa el WebP transparente del repo y se incluye en la copia sin conexión y en el artefacto de revisión.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-08 · Codex · reintentos de publicación
+
+- GitHub Pages encontró dos archivos con el mismo nombre al reintentar la publicación. Se usa un nombre por intento y se apunta el despliegue al archivo correspondiente.
+- Pendiente al abrir el PR: verificar la publicación. Commit: el de este PR.
+
+## 2026-12-08 · Codex · pose del encabezado de Entrenamiento
+
+- Italo eligió la pose de espalda con un brazo arriba para el encabezado de la pestaña Entrenamiento. Se usa el WebP transparente que ya estaba en el repo y se incluye en la copia sin conexión y en la versión de revisión.
+- Pendiente al abrir el PR: verificar el despliegue. Commit: el de este PR.
+
+## 2026-12-08 · Codex · dos poses adicionales de la mascota
+
+- Se agregan `espalda-brazo-arriba.webp` y `pecho-lateral.webp` en `app/iconos/poses/`, con transparencia. Pecho lateral usa la versión recortada debajo de los antebrazos.
+- Pendiente: asignar las poses a pantallas. Commit: el de este PR.
+
+## 2026-12-08 · Codex · poses de la mascota
+
+- Se agregan las cuatro poses de madera ámbar en `app/iconos/poses/`: Entrenamiento, Récords, Cuenta y Músculos. Son WebP de 1254 × 1254 con fondo transparente, disponibles para asignar a las pantallas.
+- Pendiente: elegir dónde aplicar cada pose. Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Agregar botón para empezar entrenamiento") · % por ejercicio en el encabezado del slot
+
+- Italo propuso mostrar la mejora por ejercicio, más chica y visible que el % general. El encabezado de cada slot muestra el promedio del % de las series marcadas hoy frente a la vez anterior (`pctSlot` en `app/index.html`). El % general de arriba no se tocó (es del hilo de Progreso).
+- 2026-12-08: Italo pidió sacar el % general de arriba (se borró `progresoGlobal`/`fuerzaHoy`, «fuerza hoy» junto al muñeco) y que al tocar el % del slot salga de dónde viene (`pctInfoSheet`: serie por serie, hoy vs antes, y la fórmula).
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-06 · Claude (hilo "Planificar lanzamiento y monetización de la app") · dominio woodgym.fit
+
+- Italo compró `woodgym.fit` en Namecheap. `docs/dominio.md`: verificación del dominio en la organización (TXT, primero, para que nadie más lo reclame; lo marcó la revisión de Codex), registros DNS (4 A de GitHub Pages + `www`), dominio en el repo recién cuando el DNS apunte, Supabase, Google, qué pasa con la app instalada y correo de contacto con el reenvío de Namecheap.
+- `supabase/LEEME.md` y `docs/publicar-play-store.md` pasan a `woodgym.fit`; paquete Android `fit.woodgym.app` (Italo lo aprobó el 2026-12-07). La app usa rutas relativas: no hubo que tocar código.
+- `contacto@woodgym.fit` (reenvío de Namecheap a Italo, ya funciona) queda como correo de contacto en `app/privacidad.html`. Responsable: "Italo Carrera", solo nombre y apellido (Italo, 2026-12-07).
+- Italo fijó precio y plan Pro como punto de partida (DECISIONES › Precio y plan Pro). Flow queda para cuando haya usuarios.
+- 2026-12-07: Italo conectó el dominio (HTTPS), actualizó Supabase y corrió `esquema.sql`. Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Agregar botón para empezar entrenamiento") · animación del % más sutil
+
+- Italo pidió que la animación del % al marcar una serie sea más sutil. Ahora sale del tamaño de la etiqueta (14 px, sin borde ni sombra), sin chispas ni temblor, se mueve poco y dura ~1,1 s. Solo CSS de `.kaching` y tiempos en `kaching()` de `app/index.html`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · la IA cambia el diseño
+
+- Italo pidió que su IA pueda cambiar los colores del muñeco y el tema. Conector: `ver_diseno` y `cambiar_diseno` (tema dark/light/ash/forest/charcoal; color a 0% y 100% en #RRGGBB u "original"). Escribe en `ajustes.datos.diseno` con `actualizado_en` = ahora para ganarle a la copia del celular; si la cuenta no tiene fila de ajustes la crea con el id de la cuenta.
+- El tema antes vivía solo en el dispositivo (`gym-tema`). Ahora también se guarda en `ajustes.datos.diseno.tema` y `cargarAjustes()` lo aplica al abrir y al sincronizar (también con una sesión en curso, salvo con Opciones de diseño abierta).
+- `autorizar.html` y `privacidad.html` nombran el nuevo permiso. Probado: `deno check` y las 2 herramientas contra el Supabase falso (con y sin fila de ajustes, colores y temas inválidos rechazados).
+- Pendiente: nada. Se publica solo al fusionar (workflow del conector). Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Mejorar indicador de carga") · ruedita en vez de "Cargando…"
+
+- Italo encontró pobre el texto "Cargando…". Ahora es una **ruedita** que gira en el color de acento del tema (ámbar en roble oscuro), sobre un aro del tono suave. Función `ruedita(texto, grande)` en `app/index.html`: grande y centrada al abrir la app; chica dentro de las tarjetas (Uso de la app, Versiones de prueba, Comentarios). También en `app/autorizar.html`. El texto queda oculto solo para lectores de pantalla (`role="status"`). Con "reducir movimiento" gira más lento.
+- No se tocó `app/datos/prueba.html` (página de prueba interna).
+- Pendiente: nada. Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · botón Conectar con tu IA
+
+- Conector activado con Italo paso a paso: claves de firma ECC, OAuth Server (`/autorizar.html`, registro automático), token de Supabase solo con Edge Functions en el proyecto (secreto `SUPABASE_ACCESS_TOKEN`), publicación OK (la función responde 401 con `WWW-Authenticate` sin pase) y Pro manual para las cuentas de prueba. Italo lo conectó en Claude.
+- Nuevo en Cuenta (solo Pro): "Tu IA" → "Conectar con tu IA" abre una ventana con la dirección del conector, Copiar, 3 pasos y "Abrir Claude" (`iaCard`, `iaSheet`, `urlConector`). Probado en Chromium con Supabase simulado: la tarjeta sale con Pro, Copiar deja la dirección en el portapapeles, sin errores.
+- Pendiente: directorios de Claude y ChatGPT (ver Pendientes abiertos). Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Arreglar versiones de prueba en la app") · "Sin conexión" en Versiones de prueba
+
+- Italo: en Ajustes de administrador, Versiones de prueba decía "Sin conexión" y no mostraba los PR 84 y 85. La app de la captura era la versión `dbc0154`, aunque `main` ya estaba publicado en `3171b79`.
+- Causa 1: la app instalada desde `wood-gym-team.github.io/New-Gym/` (antes del dominio). GitHub ahora redirige esa dirección a `woodgym.fit`; el service worker no seguía la redirección y entregaba la copia guardada, así que la app quedó congelada en esa versión, y `pr/lista.json` (redirigido a otro dominio) fallaba como "sin conexión". `app/sw.js`: si la respuesta es una redirección (`opaqueredirect`), la entrega para que el navegador la siga. La instalación vieja no recibe el arreglo: hay que instalar de nuevo desde `woodgym.fit` (ver Pendientes).
+- Causa 2: las versiones de prueba se publicaban solo con push a `main` o con el aviso "cada 10 minutos", que GitHub corrió dos veces en el día (la última a las 10:03 UTC), así que los PR 84 y 85 todavía no estaban. Nuevo `.github/workflows/avisar-publicar.yml`: con cada push a una rama (o al borrarla) espera un minuto y aprieta "Run workflow" de `publicar.yml` en `main`. No baja código de la rama. Solo actúa en ramas que ya tengan este archivo (las que salgan de `main` después de fusionar, o al traer `main`).
+- `DECISIONES.md` y `docs/instalar-en-el-celular.md` pasan a `woodgym.fit`.
+- Pendiente: confirmar en Actions que el primer push a una rama dispara "Avisar cambios de ramas" (en este repo `pull_request_target` no partía; `push` a ramas no se había probado). Commit: el de este PR.
+
+## 2026-12-07 · Claude (hilo "Evaluar IA para rutinas y progreso") · conector de IA (MCP)
+
+- Italo eligió partir por el conector. **Servidor MCP** en `supabase/functions/mcp/index.ts` (Edge Function, `@supabase/server` + `@modelcontextprotocol/server`): `ver_ejercicios`, `ver_rutinas`, `ver_historial`, `ver_progreso` (series duras por músculo contra la meta y fuerza estimada por semana) y `crear_rutina` (mismo formato de slot que `nuevoSlot`). Todo con el pase de la persona (RLS) y solo con Pro (`es_pro()`).
+- **`app/autorizar.html`**: pantalla de permiso del OAuth 2.1 de Supabase ("Claude quiere conectarse a tu Woodgym"). Sin sesión, guarda la solicitud 15 min y `entrarApp` vuelve ahí después de entrar. `remoto.js` suma `autorizacion` y `decidirAutorizacion`.
+- `armar_catalogo.py` también genera `supabase/functions/mcp/catalogo.json`. `.github/workflows/desplegar-conector.yml` publica la función cuando cambia en `main` (necesita el secreto `SUPABASE_ACCESS_TOKEN`; sin él avisa y no falla). La política de privacidad explica qué pasa si conectas tu IA.
+- Probado: `deno check` sin errores; las 5 herramientas contra un Supabase falso (JWKS ES256, cuenta Pro y no Pro, pase falso → 401 con `WWW-Authenticate`); la pantalla de permiso y la vuelta después de entrar en Chromium con Supabase simulado; `supabase functions deploy --use-api` sube los dos archivos. Falta probarlo contra el Supabase real.
+- Pendiente: los pasos de Italo (ver Pendientes abiertos). Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · Supabase despierto, Lighthouse y ficha de datos
+
+- **Supabase no se pausa**: workflow `.github/workflows/despertar-supabase.yml` (cada 3 días + botón manual) hace una lectura chica de `config_app` con la clave publishable. Si falla, el workflow queda en rojo.
+- **Lighthouse** (celular, invitado): rendimiento 84, accesibilidad 100, buenas prácticas 100, SEO 90 → se agregó `meta description` en `app/index.html`. Lo que frena es Google Fonts y `catalogo.js`; se deja así por ahora.
+- **Play Store**: borrador de la ficha "Seguridad de los datos" en `docs/publicar-play-store.md`. `app/privacidad.html#borrar-cuenta` explica cómo borrar la cuenta (Google pide un enlace web para eso).
+- Pendiente: lo mismo de la entrada anterior (Italo fusiona, corre `esquema.sql`, dominio, precio, Flow).
+
+## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · uso por semana, cuentas Pro y guía de Play Store
+
+- Italo pidió avanzar solo con lo que no necesita de él. **Uso de la app** en Ajustes de administrador (`usoCard`, `DB.app.metricas`, función `metricas_uso`): cuentas nuevas, activos, sesiones y cuántos siguen a las 4 semanas, solo números.
+- **Cuentas Pro** (base): tabla `suscripciones` + `es_pro()`, `DB.cuenta.plan()` (con copia en el celular) y "Woodgym Pro" en Cuenta. No bloquea nada todavía.
+- `docs/publicar-play-store.md`: pasos para la app de Play (TWA con Bubblewrap), qué falta de Italo y cómo se cobraría con Play Billing. `manifest.webmanifest` lleva `id`.
+- Probado: `esquema.sql` completo en un Postgres 16 local con un `auth` simulado (se puede correr dos veces; `metricas_uso` solo para administradores; `borrar_mi_cuenta` borra todo en cascada y anon no la puede usar; nadie se marca Pro a sí mismo). En el navegador con Supabase simulado: tabla de uso y "Woodgym Pro" sin errores.
+- Pendiente: Italo corre `esquema.sql` completo. Commit: el de este PR.
+
+## 2026-12-05 · Claude (hilo "Planificar lanzamiento y monetización de la app") · fase 0: privacidad, descargar y borrar cuenta
+
+- `app/privacidad.html`: política de privacidad y términos en español (datos que se guardan, proveedores, derechos, edad mínima 14, no es consejo médico). Crear cuenta pide aceptarla (queda en `user_metadata`); bajo Google se avisa.
+- Cuenta → **Tus datos**: Privacidad y términos, Descargar mis datos (JSON, `DB.exportar()`) y Borrar mi cuenta (`DB.cuenta.borrar()` → RPC `borrar_mi_cuenta`; sin cuenta borra la base del celular). Probado en el navegador como invitado: descarga y borrado OK.
+- `supabase/esquema.sql`: función `borrar_mi_cuenta()` y `set search_path` en `gym_al_guardar` (lo marca el Security Advisor). Revisión del esquema: las 8 tablas con RLS, solo la clave pública en la app; sin otros hallazgos graves.
+- `supabase/LEEME.md`: pasos para correo propio con Resend, publicar la app de Google y borrar cuenta.
+- Pendiente: ver Pendientes abiertos (Italo corre `esquema.sql`, correo de contacto en la política). Commit: el de este PR.
+
+## 2026-12-05 · Codex · visualización aprobada de Progreso
+
+- Se aplican los bocetos de Fuerza estimada, Cumplimiento y Constancia, con un gráfico principal en cada sección abierta. Los detalles se abren aparte, el de Cumplimiento usa grupos desplegables y Constancia alterna Días y Series.
+- Se conserva Récords y la comparación antes/ahora por ejercicio. Pendiente al abrir el PR: verificar el despliegue.
+
+## 2026-12-05 · Claude (hilo "Agregar récords personales") · Récords por ejercicio
+
+- Pedido del plan de lanzamiento (la competencia muestra que la gente pide ver sus récords). Por ejercicio, en toda la historia: **mayor peso**, **mejor fuerza estimada** (la misma cuenta de Fuerza estimada) y **más reps con un peso** ya usado. La primera sesión de un ejercicio no cuenta como récord.
+- Al marcar una serie que rompe un récord sale una placa dorada ("Récord de peso · 82,5 kg", "Récord de fuerza" o "Récord · 9 reps con 60 kg") que sube sobre la fila, después del % del PR 71, con vibración corta. La fila queda con una ★ en "Última vez".
+- En Progreso, sección nueva **Récords** (plegada como las otras): cuántos en 4 semanas, el último y barras por semana. Abierta: cada ejercicio con su mejor marca; al tocarlo, mayor peso, mejor fuerza y más reps con cada peso. Explicación detrás de la "i".
+- Código en `app/index.html`: `calcRecords`, `recDeLog`, `fiestaRecord`, `recordsDetalle`, `recInfoSheet`.
+- Pasar de un ejercicio sin peso a hacerlo con lastre (dominadas de 0 a 5 kg) cuenta como récord de peso (lo encontró la revisión de Codex).
+- Italo dio el ok para fusionar. El artefacto Woodgym no se tocó (lo publica otro hilo).
+- Commit: el de este PR.
 
 ---
 

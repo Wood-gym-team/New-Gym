@@ -2,7 +2,9 @@
 
 La app se publica sola en **GitHub Pages** cada vez que cambia `main` (`.github/workflows/publicar.yml`). Dirección:
 
-**https://wood-gym-team.github.io/New-Gym/**
+**https://woodgym.fit/**
+
+(Antes era `https://wood-gym-team.github.io/New-Gym/`, que ahora redirige al dominio. Si la instalaste desde ahí, sincroniza, desinstálala e instálala de nuevo desde `woodgym.fit`.)
 
 ## Una sola vez, en GitHub (Italo)
 

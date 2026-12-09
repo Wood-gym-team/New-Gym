@@ -10,9 +10,10 @@ const FOTOS = 'gym-fotos-1';
 const PRUEBAS = new URL('pr/', self.registration.scope).pathname;
 const BASE = [
   './', 'index.html', 'catalogo.js', 'muneco.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'manifest.webmanifest',
-  'datos/index.js', 'datos/local.js', 'datos/remoto.js',
+  'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/woodgym-regular.woff', 'fuentes/woodgym-semibold.woff',
-  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/progreso-transparente.webp',
+  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/poses/chicas/pecho-lateral.webp',
+  'iconos/poses/chicas/espalda-brazo-arriba.webp', 'iconos/poses/chicas/entrenamiento.webp',
 ];
 
 self.addEventListener('install', (e) => {
@@ -39,6 +40,10 @@ async function redPrimero(req) {
   const red = fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
   try {
     const r = await conTiempo(red, 3000);
+    // Si la página se mudó (2026-12-07: de wood-gym-team.github.io/New-Gym/ a woodgym.fit), seguir
+    // la redirección. Antes se entregaba la copia guardada y la app instalada en la dirección vieja
+    // quedaba congelada en esa versión, sin poder leer pr/lista.json ("Sin conexión").
+    if (r.type === 'opaqueredirect') return r;
     if (r.ok) return r;
     return await guardada() || r; // el servidor respondió con error: mejor la copia, si hay
   } catch {

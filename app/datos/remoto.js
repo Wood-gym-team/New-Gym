@@ -4,6 +4,8 @@
 //   - /rest/v1  → tablas (leer y guardar filas)
 // Solo usa la clave pública (anon o publishable). Nunca pongas acá la clave secreta.
 
+// Versión de la política de privacidad y términos (app/privacidad.html) que acepta quien crea cuenta.
+const PRIVACIDAD = '2026-12-05';
 const MARGEN_RENOVAR = 60; // segundos antes de que venza el pase para renovarlo
 
 export class ErrorRemoto extends Error {
@@ -64,7 +66,7 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
   // estar en las Redirect URLs de Supabase; si no, usa la Site URL).
   async function crearCuenta(email, clave_, nombre, volverA) {
     const d = await pedir(conVuelta('/auth/v1/signup', volverA), {
-      metodo: 'POST', cuerpo: { email, password: clave_, data: { nombre } },
+      metodo: 'POST', cuerpo: { email, password: clave_, data: { nombre, acepto_privacidad: PRIVACIDAD, acepto_en: new Date().toISOString() } },
     });
     // Con "Confirm email" prendido, si el correo ya tiene cuenta Supabase no
     // da error (para no revelar quién está registrado): devuelve un usuario sin identidades.
@@ -236,6 +238,47 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     });
   }
 
+  // Plan de la cuenta conectada: la fila de suscripciones (solo se puede leer la propia) o null.
+  async function suscripcion() {
+    const pase = await paseVigente();
+    if (!pase) return null;
+    const filas = await pedir('/rest/v1/suscripciones?select=plan,estado,fuente,hasta', { pase });
+    return Array.isArray(filas) && filas[0] ? filas[0] : null;
+  }
+
+  // Números de uso por semana (solo para administradores; función metricas_uso de esquema.sql).
+  async function metricasUso(semanas = 12) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    return pedir('/rest/v1/rpc/metricas_uso', { metodo: 'POST', cuerpo: { semanas }, pase });
+  }
+
+  // Borra la cuenta de quien está conectado y todo lo suyo (función borrar_mi_cuenta de esquema.sql).
+  async function borrarCuenta() {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    await pedir('/rest/v1/rpc/borrar_mi_cuenta', { metodo: 'POST', cuerpo: {}, pase });
+    await guardarPase(null);
+  }
+
+  // ---- Permiso a una IA (conector de Woodgym, OAuth 2.1 de Supabase) ------
+  // La página app/autorizar.html las usa para que la persona acepte o rechace que su
+  // Claude o ChatGPT lea sus datos. Ver docs/conector-ia.md.
+
+  // Qué IA pide permiso. Si ya lo había dado, Supabase devuelve solo { redirect_url }.
+  async function autorizacion(id) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    return pedir(`/auth/v1/oauth/authorizations/${encodeURIComponent(id)}`, { pase });
+  }
+
+  // accion: 'approve' o 'deny'. Devuelve { redirect_url } para volver a la IA.
+  async function decidirAutorizacion(id, accion) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    return pedir(`/auth/v1/oauth/authorizations/${encodeURIComponent(id)}/consent`, { metodo: 'POST', cuerpo: { action: accion }, pase });
+  }
+
   return { crearCuenta, reenviarConfirmacion, paseDeEnlace, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp,
-    enviarComentario, listarComentarios, marcarComentario };
+    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso, suscripcion, autorizacion, decidirAutorizacion };
 }

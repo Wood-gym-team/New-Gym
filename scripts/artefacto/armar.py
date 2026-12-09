@@ -30,10 +30,15 @@ rep('<link rel="icon" href="iconos/icono-192.png" type="image/png">\n', '')
 rep('<link rel="apple-touch-icon" href="iconos/icono-180.png">\n', '')
 rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<script>window.GYM_CONFIG = { revision: true };</script>')  # para que se vea el formulario de cuenta (la capa demo no usa la nube)
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
-logo = 'data:image/png;base64,' + base64.b64encode(open(f'{APP}/iconos/logo.png', 'rb').read()).decode()
-h = h.replace('iconos/logo.png', logo)  # el logo puede ir en src="..." o como texto en el código
-progreso = 'data:image/webp;base64,' + base64.b64encode(open(f'{APP}/iconos/progreso-transparente.webp', 'rb').read()).decode()
-h = h.replace('iconos/progreso-transparente.webp', progreso)
+for ruta, tipo in (
+    ('iconos/logo.png', 'png'),
+    ('iconos/poses/chicas/pecho-lateral.webp', 'webp'),
+    ('iconos/poses/chicas/espalda-brazo-arriba.webp', 'webp'),
+    ('iconos/poses/chicas/entrenamiento.webp', 'webp'),
+):
+    with open(f'{APP}/{ruta}', 'rb') as archivo:
+        url = f'data:image/{tipo};base64,' + base64.b64encode(archivo.read()).decode()
+    h = h.replace(ruta, url)  # La ruta puede aparecer en src o en el código.
 for peso in ('regular', 'semibold'):
     ruta = f'fuentes/woodgym-{peso}.woff'
     fuente = 'data:font/woff;base64,' + base64.b64encode(open(f'{APP}/{ruta}', 'rb').read()).decode()
@@ -47,6 +52,6 @@ rep('</body>\n</html>', '')
 # versión de revisión: entra directo, sin pantalla de cuenta
 rep("if (!e.usuario && !invitado) {", "if (false) {")
 i = h.index('<script type="module">'); j = h.index('</script>', i) + len('</script>')
-h = h[:i] + '<script>\n' + open(os.path.join(AQUI, 'datos-demo.js'), encoding='utf8').read() + '\nwindow.arrancarApp(window.crearDatosDemo);\n</script>' + h[j:]
+h = h[:i] + '<script>\n' + open(f'{APP}/datos-demo.js', encoding='utf8').read() + '\nwindow.arrancarApp(window.crearDatosDemo);\n</script>' + h[j:]
 open(os.path.join(OUT, 'app-gym.html'), 'w', encoding='utf8').write(h)
 print(len(h))
