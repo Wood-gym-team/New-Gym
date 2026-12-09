@@ -52,7 +52,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo: cuando se elige el color a 0% (sin carga), también se tienen que pintar las partes que no se entrenan.
 - `app/muneco.js`: al preparar la imagen se guarda `resto`, los píxeles del cuerpo que no son de ningún músculo (cabeza, cuello, manos, pies, articulaciones). Con color a 0% esos píxeles toman ese color, con su veta. Sin color a 0% todo sigue en madera, como antes.
 
----
+## 2026-12-08 · Claude (hilo "Agregar botón para empezar entrenamiento") · el abdomen ya no pinta una costilla
+
+- Italo notó que el muñeco de Abdomen pintaba una de las costillas. La región `abs` de `app/muneco.js` tenía dos puntos ([332, 354] y [485, 354]) que caían en la franja de arriba de los serratos, no en los oblicuos. Se sacaron; los oblicuos siguen en rojo porque se llenan desde el recto.
+- También (comentario de Italo): el botón "Empezar entrenamiento" queda más chico (alto 42 px, letra 15 px) y ya no ocupa todo el ancho: mide lo que su texto. Después Italo pidió subirlo al encabezado de Inicio: ahí va a la derecha de "woodgym" como "▶ Entrenar" (o "▶ Seguir" en verde si hay uno en curso), siempre visible. Probó sacarle el borde amarillo y no le gustó, así que el borde se queda.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-08 · Codex · pose del encabezado de Cuenta
 
 - Italo eligió la pose de tres cuartos con los puños abajo para el encabezado de Cuenta. Se reutiliza `iconos/poses/entrenamiento.webp` y se incluye en la copia sin conexión y en el artefacto de revisión.
