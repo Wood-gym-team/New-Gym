@@ -1784,6 +1784,8 @@ async function prLimpiar(abiertos) {
 }
 // Sin búsqueda muestra los 2 PR más recientes; con texto busca entre todos por número, título o rama (Italo 2026-12-04).
 const prSinTilde = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// búsqueda de ejercicios: sin tildes y con las palabras en cualquier orden (Italo 2026-12-09)
+const exCoincide = (e, q) => { const t = prSinTilde([e.n, e.eq, ...e.p.map(m => MUS[m])].join(' ')); return prSinTilde(q).split(/\s+/).filter(Boolean).every(w => t.includes(w)); };
 function prItems() {
   const P = S.prs || {}, todos = (P.lista || []).slice().sort((a, b) => (b.actualizado || '').localeCompare(a.actualizado || ''));
   const q = prSinTilde(S.prQ).replace(/^#/, '').trim();
@@ -3279,8 +3281,8 @@ function excFlip() {
   hoja.querySelectorAll('.ex-sheet-cuerpo').forEach(c => c.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 80, easing: 'ease-out', fill: 'backwards' }));
 }
 function exTodosItems() {
-  const q = (S.exQ || '').toLowerCase().trim(), g = EXC_GRUPOS.find(x => x.n === S.exGrupo), eq = EX_EQUIPOS.find(x => x[0] === S.exEq);
-  const list = Object.entries(EX).filter(([id, e]) => (!g || e.p.some(m => g.m.includes(m))) && (!eq || eq[1].includes(e.eq))).filter(([id, e]) => !q || e.n.toLowerCase().includes(q) || e.eq.toLowerCase().includes(q) || e.p.some(m => MUS[m].toLowerCase().includes(q)))
+  const q = (S.exQ || '').trim(), g = EXC_GRUPOS.find(x => x.n === S.exGrupo), eq = EX_EQUIPOS.find(x => x[0] === S.exEq);
+  const list = Object.entries(EX).filter(([id, e]) => (!g || e.p.some(m => g.m.includes(m))) && (!eq || eq[1].includes(e.eq))).filter(([id, e]) => !q || exCoincide(e, q))
     .sort((a, b) => a[1].n.localeCompare(b[1].n, 'es'));
   return list.map(([id, e]) => `<button class="alt pk" data-a="exVer" data-v="${id}">${exFoto(id, 'pk-pic')}<span style="min-width:0"><span class="name">${esc(e.n)}</span><br><span class="sub">${e.eq} · ${e.p.map(m => MUS[m]).join(', ')}</span></span><span></span></button>`).join('') || '<p class="small muted">No hay coincidencias.</p>';
 }
@@ -3506,8 +3508,8 @@ function pickerHtml() {
   const fresh = S.pick === 'new' || S.pick === 'today';
   const used = fresh ? [] : DAY[S.ed].alts;
   const ref = fresh ? null : EX[DAY[S.ed].alts[0]];
-  const q = (S.q || '').toLowerCase();
-  let list = Object.entries(EX).filter(([id, e]) => !used.includes(id) && (!q || e.n.toLowerCase().includes(q) || e.eq.toLowerCase().includes(q) || e.p.some(m => MUS[m].toLowerCase().includes(q))));
+  const q = (S.q || '').trim();
+  let list = Object.entries(EX).filter(([id, e]) => !used.includes(id) && (!q || exCoincide(e, q)));
   if (ref) list.sort((a, b) => (b[1].p[0] === ref.p[0]) - (a[1].p[0] === ref.p[0]));
   return list.slice(0, 12).map(([id, e]) => `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`).join('') || '<p class="small muted">No hay coincidencias.</p>';
 }
