@@ -1413,7 +1413,8 @@ const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
 const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','lastAct','home','recupNo'];
-const claveSes = () => `gym-sesion-${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
+// el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
+const claveSes = () => `gym-sesion-${EJEMPLO ? 'ejemplo' : DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
 function guardarTodo() {
   if (!DB || S.pantalla) return;
   RUT.forEach((r, k) => {
@@ -1924,8 +1925,8 @@ function datosCard() {
   return `<section class="card cuenta-datos">
     <div class="slot-head"><h2>Tus datos</h2></div>
     <a class="hs-row cuenta-fila" href="privacidad.html"><span>Privacidad y términos</span><span class="fold-chev" aria-hidden="true">›</span></a>
-    <button class="hs-row cuenta-fila" data-a="datosBajar"><span>Descargar mis datos</span><span class="fold-chev" aria-hidden="true">›</span></button>
-    <button class="hs-row cuenta-fila" data-a="datosBorrar"><span>${u ? 'Borrar mi cuenta' : 'Borrar los datos de este celular'}</span><span class="fold-chev" aria-hidden="true">›</span></button>
+    ${DB && DB.exportar ? `<button class="hs-row cuenta-fila" data-a="datosBajar"><span>Descargar mis datos</span><span class="fold-chev" aria-hidden="true">›</span></button>` : ''}
+    ${DB && DB.cuenta.borrar ? `<button class="hs-row cuenta-fila" data-a="datosBorrar"><span>${u ? 'Borrar mi cuenta' : 'Borrar los datos de este celular'}</span><span class="fold-chev" aria-hidden="true">›</span></button>` : ''}
     ${B ? `<div class="note bad"><b>${u ? '¿Borrar tu cuenta?' : '¿Borrar los datos de este celular?'}</b>
       <span>${u ? 'Se borran para siempre tu cuenta, tus rutinas, sesiones, series, ajustes y comentarios, en la nube y en este celular. No se puede deshacer.' : 'Se borran tus rutinas, sesiones y series guardadas en este celular. No se puede deshacer.'} Si quieres, primero descarga tus datos.</span></div>
       ${B.error ? `<div class="note bad"><b>${esc(B.error)}</b></div>` : ''}
