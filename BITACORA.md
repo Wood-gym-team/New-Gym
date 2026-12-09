@@ -42,6 +42,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Series del Comodín dentro de la rutina y lista más compacta
+
+- Italo pidió que, si una rutina tiene un ejercicio que está en el Comodín, esas series pendientes aparezcan en la tabla de ese ejercicio con otro color, y que se puedan borrar (siguen pendientes). `aplicarPend()` las agrega una vez al abrir la rutina (`S.pend`, `S.pendListo`), filas `.sl-row.pend` con color `--tag`.
+- Italo encontró mucha separación entre las tarjetas de rutina: se bajó el relleno de `.rut-list`, `.rut-item`, `.rut-go` y `.rut-fig`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Sin "Detalles" en la sesión
 
 - Italo pidió sacar el desplegable "Detalles" de cada ejercicio en la sesión (cómo progresar hoy y la equivalencia de la alternativa). Se quitaron el bloque, sus variables (`orderShort`, `why`) y su CSS. DECISIONES.md actualizado.
