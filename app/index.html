@@ -2433,7 +2433,8 @@ function act(a, v) {
       const vacia = RUT.findIndex(r => !interna(r) && !r.slots.length && r.name === 'Rutina 1');
       RUT.splice(ins, 0, ...nuevas); if (at >= 0 && S.rut >= at) S.rut += nuevas.length;
       if (vacia >= 0 && RUT.filter(r => !interna(r)).length > nuevas.length && rutCanDel(vacia) && !enCurso(vacia)) {
-        enCola(() => DB.rutinas.borrar(RUT[vacia].id)); delete guardados[RUT[vacia].id]; RUT.splice(vacia, 1); if (S.rut > vacia) S.rut--;
+        const id = RUT[vacia].id;
+        enCola(() => DB.rutinas.borrar(id)); delete guardados[id]; RUT.splice(vacia, 1); if (S.rut > vacia) S.rut--;
       }
       S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === nuevas[0].id); window.scrollTo(0, 0);
       setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${nuevas[0].id}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); break;
