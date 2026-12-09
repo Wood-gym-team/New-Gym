@@ -42,6 +42,37 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Buscador de ejercicios con sinónimos
+
+- Italo pidió que el buscador encuentre sin tildes, en cualquier orden y con otras formas de decir el nombre (inglés, "tirón" por "jalón"). `exCoincide()` en app/index.html; campo opcional `alias` en data/ejercicios.json; `armar_catalogo.py` suma el nombre en inglés (fedb_id). El filtro de equipo quedó en un botón con símbolo de filtro al lado del buscador, y la ventana usa toda la pantalla.
+- Pendiente: Italo puede pedir más sinónimos; se agregan en `alias` y se corre `python3 scripts/armar_catalogo.py`.
+- Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Ventana de ejercicios con muñecos arriba y filtro por equipo
+
+- Italo pidió que al tocar un grupo de Entrenamiento la ventana de ejercicios se abra con los muñecos arriba (animación desde donde estaban) para seguir filtrando ahí, y un filtro simple por equipo. `excFila()` se usa en la página y en la ventana; `EX_EQUIPOS`, `S.exEq`, `excFlip()` (animación) llamada desde `render()`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Series del Comodín dentro de la rutina y lista más compacta
+
+- Italo pidió que, si una rutina tiene un ejercicio que está en el Comodín, esas series pendientes aparezcan en la tabla de ese ejercicio con otro color, y que se puedan borrar (siguen pendientes). `aplicarPend()` las agrega una vez al abrir la rutina (`S.pend`, `S.pendListo`), filas `.sl-row.pend` con color `--tag`.
+- Italo encontró mucha separación entre las tarjetas de rutina: se bajó el relleno de `.rut-list`, `.rut-item`, `.rut-go` y `.rut-fig`.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Sin "Detalles" en la sesión
+
+- Italo pidió sacar el desplegable "Detalles" de cada ejercicio en la sesión (cómo progresar hoy y la equivalencia de la alternativa). Se quitaron el bloque, sus variables (`orderShort`, `why`) y su CSS. DECISIONES.md actualizado.
+- Pendiente: nada.
+- Commit: el de este PR.
+
+## 2026-12-09 · Claude (hilo "Agregar botón para empezar entrenamiento") · Comodín aparte en Entrenamiento
+
+- Italo pidió que el Comodín quede separado de las rutinas porque no es parte de la semana, es para recuperar. En la lista de Entrenamiento ahora va bajo las rutinas y arriba de los botones "+ Crear rutina" y "Rutinas base", con su propio título "Por recuperar" y una línea arriba.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-09 · Claude (hilo "Actualizar artefacto con la app actual") · Sesiones de ejemplo en Ajustes de administrador
 
 - Italo pidió tres cosas: dejar los ejemplos en Ajustes de administrador, que solo se sumen las sesiones de ejemplo (con un botón para volver) y que no haya avisos. Cambios: la app arranca siempre con la capa real. Con `gym-ejemplo` activo, `sumarEjemplos()` junta en `DB.sesiones.listar`, `DB.series.entre` y `DB.series.deSesion` las sesiones reales con las de `datos-demo.js`. Lo que se cambie o borre en una sesión de ejemplo queda en ejemplo. Se sacan la tarjeta de Cuenta, el aviso y los textos de "modo ejemplo", y `claveSes` vuelve a como estaba. En Ajustes de administrador hay un solo botón: «Agregar sesiones de ejemplo» o «Volver: quitar las de ejemplo».
