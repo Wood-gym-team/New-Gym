@@ -289,7 +289,11 @@ p { margin: 0; }
 .bi-link.on .bi-tag { font-size: 11px; font-weight: 700; color: var(--accent); }
 .bi-link.on button { color: var(--accent); text-decoration: underline; padding: 2px 0; }
 .card:is(.bi-a, .bi-b) { border-top-color: var(--accent); }
-.peso-inicial-entrada { align-self: flex-start; }
+/* el peso registrado es un botón que abre Datos personales (Italo 2026-12-10) */
+.peso-registrado { align-self: flex-start; padding: 4px 0; border: 0; background: none; color: var(--muted); text-align: left; }
+.peso-registrado b { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* «Elegir peso inicial» y, en dominadas sin peso registrado, «Agregar peso corporal»: botón delgado y centrado; llega hasta la «t» de «Última vez» (Italo 2026-12-10) */
+.btn.peso-inicial-entrada, .btn.peso-corporal-entrada { align-self: center; width: calc(100% - 40px); min-height: 34px; padding: 5px 12px; margin-block: 6px; font-size: 14px; }
 .peso-inicial .txt { border-radius: 0; }
 .peso-inicial label { display: grid; gap: 6px; }
 .peso-inicial p { margin: 0; }
@@ -728,6 +732,15 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 /* con una ventana abierta, lo de atrás no se mueve al deslizar (Italo 2026-12-03) */
 html:has(.sheet-bg) { overflow: hidden; }
 .sheet-bg { overscroll-behavior: contain; }
+/* con el teclado abierto, la ventana sube y queda sobre él; si no cabe, se desliza (Italo 2026-12-10) */
+.sheet-bg { top: var(--teclado-arriba, 0px); bottom: var(--teclado, 0px); }
+.sheet-bg > .sheet { max-height: 100%; overflow-y: auto; }
+/* Datos personales abre con el teclado: en el artefacto y en algunos celulares el teclado
+   tapa la pantalla sin avisar, así que esa ventana se abre arriba, lejos de él (Italo 2026-12-10) */
+.sheet-bg.sheet-arriba { align-items: flex-start; }
+.sheet-arriba > .sheet { border-top: 0; border-bottom: 1px solid var(--line); padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: 18px; }
+.sheet-bg.saliendo .sheet-arriba > .sheet, .sheet-bg.sheet-arriba.saliendo > .sheet { animation-name: hojaFueraArriba; }
+@keyframes hojaFueraArriba { to { transform: translateY(-100%); } }
 /* cerrar una ventana con el gesto atrás: baja y se va, sin la animación de cambio de página */
 .sheet-bg.saliendo { animation: fondoFuera .2s ease-in forwards; pointer-events: none; }
 .sheet-bg.saliendo .sheet { animation: hojaFuera .2s ease-in forwards; }
@@ -1141,6 +1154,8 @@ body::before {
 .fb-pin::before { content: ""; position: absolute; inset: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 2px solid var(--accent-ink); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
 .fb-pin b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-ink); font-size: 12px; transform: translateY(-1px); }
 .fb-toast { position: fixed; z-index: 70; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--ink); color: var(--surface); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.aviso-breve { font-weight: 500; text-align: center; animation: avisoSube .3s ease-out; }
+@keyframes avisoSube { from { transform: translate(-50%, 6px); opacity: 0; } }
 .com-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; max-height: 58vh; }
 .com-it { border-bottom: 1px solid var(--line); padding: 10px 0; display: flex; flex-direction: column; gap: 6px; }
 .com-it.hecho { opacity: .6; }
@@ -2030,7 +2045,7 @@ function perfilCard() {
 }
 function perfilSheet() {
   const F = S.perfilF;
-  return `<div class="sheet-bg" data-a="perfilCerrar"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo">
+  return `<div class="sheet-bg sheet-arriba" data-a="perfilCerrar"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo">
     <h2 id="perfilTitulo">Datos personales</h2>
     <p class="small muted">Tu peso corporal se usa para calcular la carga de las dominadas.</p>
     <label class="small" for="perfilPeso">Peso corporal (kg)</label>
@@ -2196,6 +2211,8 @@ const CUENTA_ACC = {
       await DB.ajustes.guardar({ perfil });
       S.perfil = perfil;
       S.perfilF = null;
+      // fuera de Cuenta, un aviso breve de dónde se cambian después (Italo 2026-12-10)
+      if (S.tab !== 'cuenta') avisoBreve('Puedes cambiarlos cuando quieras en Cuenta → Datos personales.');
     } catch {
       F.error = 'El cambio no se pudo guardar. Intenta de nuevo.';
       F.guardando = false;
@@ -3731,8 +3748,8 @@ function slotCard(si) {
       ${puedeGuiarPeso(si) ? `<button class="btn ghost peso-inicial-entrada" data-a="pesoGuia">${S.pesosIniciales[exIdOf(si)] == null ? 'Elegir peso inicial' : 'Cambiar peso inicial'}</button>` : ''}
       ${chosen ? `<div class="setlist">
         ${dom ? `<p class="small muted">0 = peso corporal · + lastre · − asistencia (elástico o máquina)</p>
-        ${pesoDelPerfil() == null ? '<button class="btn ghost" data-a="perfilAbrir">Agregar peso corporal</button>'
-          : `<p class="small muted">Tu peso registrado: ${fmt(toU(pesoDelPerfil()))} ${S.unit}</p>`}` : ''}
+        ${pesoDelPerfil() == null ? '<button class="btn ghost peso-corporal-entrada" data-a="perfilAbrir">Agregar peso corporal</button>'
+          : `<button class="peso-registrado small" data-a="perfilAbrir" aria-label="Cambiar tu peso corporal">Tu peso registrado: <b>${fmt(toU(pesoDelPerfil()))} ${S.unit}</b></button>`}` : ''}
         <div class="sl-row sl-h"><span></span><button class="unit-sw" data-a="unit" aria-label="Cambiar a ${S.unit==='kg'?'libras':'kilos'}"><span class="${S.unit==='kg'?'on':''}">kg</span><span class="${S.unit==='lb'?'on':''}">lb</span></button><span class="antes">Última vez</span></div>
         ${Array.from({length: nS(si)}, (_, i) => {
           const l = ls[i], prev = e.last && e.last.r[i] != null ? `<b>${fmt(toU(e.last.ws ? e.last.ws[i] : e.last.w))}×${e.last.r[i]}</b>${e.last.rir ? `${e.last.rir[i] === 3 ? '3+' : e.last.rir[i]} RIR` : ''}` : '–';
@@ -3973,6 +3990,22 @@ function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
 // casillas de las series (peso, reps, RIR); ver renderTrasCasilla
 const esCasilla = el => !!(el && el.matches && el.matches('input.cell'));
 let renderPendiente = false;
+// El teclado del celular tapa la parte de abajo de la pantalla sin achicarla.
+// visualViewport dice cuánto queda visible; las ventanas (.sheet-bg) se apoyan
+// sobre el teclado con --teclado (Italo, 2026-12-10).
+function ajustarTeclado() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const arriba = Math.max(0, vv.offsetTop), abajo = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+  document.documentElement.style.setProperty('--teclado-arriba', arriba + 'px');
+  document.documentElement.style.setProperty('--teclado', abajo + 'px');
+}
+window.visualViewport?.addEventListener('resize', ajustarTeclado);
+window.visualViewport?.addEventListener('scroll', ajustarTeclado);
+document.addEventListener('focusin', e => {
+  if (!e.target.closest?.('.sheet') || !e.target.matches('input, textarea, select')) return;
+  setTimeout(() => { ajustarTeclado(); e.target.scrollIntoView({ block: 'nearest' }); }, 300);
+});
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
@@ -4476,6 +4509,14 @@ function fbRender() {
   r.innerHTML = fbRender.ult = fbHTML();
   const t2 = document.getElementById('fbTexto');
   if (t2 && FB.card && FB.card.foco) { FB.card.foco = false; t2.focus(); }
+}
+// Aviso breve abajo, sobre las pestañas; no depende de render() (Italo 2026-12-10)
+function avisoBreve(txt) {
+  document.getElementById('avisoBreve')?.remove();
+  const d = document.createElement('div');
+  d.id = 'avisoBreve'; d.className = 'fb-toast aviso-breve'; d.setAttribute('role', 'status'); d.textContent = txt;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 3500);
 }
 function fbAviso(txt) { FB.toast = txt; fbRender(); clearTimeout(fbAviso.t); fbAviso.t = setTimeout(() => { FB.toast = null; fbRender(); }, 2800); }
 function fbAbrir(extra = {}) { FB.menu = false; FB.marcando = false; FB.card = { ...fbVista(), ...extra, foco: true }; fbRender(); }
