@@ -391,6 +391,22 @@ p { margin: 0; }
 .alt.pk { grid-template-columns: 72px minmax(0,1fr) auto; }
 .alt.pk .letter { width: 72px; height: 48px; }
 .pk-pic { width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: #fff; display: block; }
+/* «Ordena tus opciones» (Italo 2026-12-10) */
+.alt-fila { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); width: 100%; text-align: left; }
+.alt-toca { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: none; border: 0; color: inherit; font: inherit; text-align: left; }
+button.alt-fila.alt-toca { padding: 8px 10px; border: 1px solid var(--line); background: var(--surface); }
+.alt-fila .letter { font-family: var(--display); font-weight: 700; font-size: 18px; width: 28px; height: 28px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); }
+.alt-fila.actual { border-color: var(--accent); }
+.alt-fila .pk-pic { width: 56px; height: 40px; flex: none; }
+.alt-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.alt-txt .name { font-weight: 600; font-size: 14px; }
+.alt-txt .sub { font-size: 12px; color: var(--muted); }
+.alt-asa { flex: none; width: 44px; display: grid; place-items: center; color: var(--muted); cursor: grab; touch-action: none; }
+.alt-asa svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.alt-fila.dragging { position: relative; z-index: 14; box-shadow: 0 14px 34px rgba(10, 20, 40, .28); transition: none; }
+.alt-fila.alt-sale { opacity: .45; }
+.alt-sec { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.alt-orden .ed-sheet-top { align-items: flex-start; }
 .alt .name { font-weight: 600; font-size: 14.5px; }
 .alt .sub { font-size: 12px; color: var(--muted); }
 .state { font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
@@ -2664,10 +2680,25 @@ function act(a, v) {
       break;
     case 'bodyClose': S.bodySheet = false; break;
     case 'bodyMode': S.bodyMode = v; break;
-    case 'altSheet': S.ed = si; S.altSheet = true; break;
+    case 'altSheet': S.ed = si; S.altSheet = true; S.altQ = ''; S.altElegir = null; break;
+    case 'altElegir': { const [t, x] = [v.slice(0, v.indexOf(':')), v.slice(v.indexOf(':') + 1)]; S.altElegir = t === 'k' ? { k: +x } : { id: x }; S.altQ2 = ''; break; }
+    case 'altElegirNo': S.altElegir = null; break;
+    case 'altPoner': {
+      const d = DAY[S.ed], e = S.altElegir; S.altElegir = null; if (!d || !e) break;
+      if (e.k != null) {
+        const j = d.alts.indexOf(v), id = d.alts[e.k];
+        if (j >= 0) { d.alts[j] = id; d.alts[e.k] = v; }
+        else if (EX[v] && id) { d.alts[e.k] = v; d.noSug = [...(d.noSug || []).filter(y => y !== id), id]; }
+      } else if (EX[e.id] && !d.alts.includes(e.id)) {
+        if (v === 'nueva') d.alts.push(e.id);
+        else if (d.alts[+v]) { const id = d.alts[+v]; d.alts[+v] = e.id; d.noSug = [...(d.noSug || []).filter(y => y !== id), id]; }
+      }
+      afterAltEdit(); break;
+    }
+    case 'altQuitarK': { const d = DAY[S.ed], e = S.altElegir; S.altElegir = null; if (d && e && e.k != null && altMover(d, d.alts[e.k], e.k, 'quitar')) afterAltEdit(); break; }
     // cuadros vacíos con + en la tarjeta del slot: agregan la opción B o C ahí mismo (Italo 2026-12-03)
     case 'altAddHoy': S.altHoyPrev = S.ed; S.ed = +v; S.altHoy = true; S.pick = 'alt'; S.q = ''; break;
-    case 'altSheetClose': S.altSheet = false; break;
+    case 'altSheetClose': S.altSheet = false; S.altElegir = null; break;
     case 'exInfo': S.exInfo = v; break;
     case 'pesoGuia':
       if (puedeGuiarPeso(si)) S.guiaPeso = { si, id: exIdOf(si), paso: 'elegir' };
@@ -4026,6 +4057,79 @@ const prioIcon = lvl => `<button class="pico ${lvl}" data-a="prioSheet" aria-lab
 const LET = 'ABCD', MAXALT = 4;
 const altRows = d => d.alts.map((a, k) => `<div class="alt"><span class="letter">${LET[k]}</span><span style="min-width:0"><span class="name">${EX[a].n}</span><br><span class="sub">${EX[a].eq} · ${EX[a].p.map(m=>MUS[m]).join(', ')}</span></span>
         <span class="ed-move"><button data-a="altMove" data-v="${k},-1" aria-label="Subir" ${k===0?'disabled':''}>↑</button><button data-a="altMove" data-v="${k},1" aria-label="Bajar" ${k===d.alts.length-1?'disabled':''}>↓</button><button data-a="altDel" data-v="${k}" aria-label="Quitar" ${d.alts.length===1?'disabled':''}>✕</button></span></div>`).join('');
+// Ventana «Ordena tus opciones» (Italo 2026-12-10): arriba las opciones actuales, que se reordenan con ≡;
+// abajo los ejercicios relacionados (mismo músculo principal que la opción A) y después todos los demás.
+// Uno de abajo se arrastra arriba al lugar que quieras y desplaza a la última opción. Tocar uno de abajo
+// pregunta qué opción reemplaza; tocar una actual muestra todos: otra actual se intercambia, una nueva la reemplaza.
+const ALT_N = 3; // con menos de 3 opciones, lo que llega desde abajo se suma en vez de desplazar
+const altAsa = '<span class="alt-asa" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg></span>';
+const altFoto = id => IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="pk-pic sin-foto"></span>';
+const altTexto = id => `<span class="alt-txt"><span class="name">${EX[id].n}</span><span class="sub">${EX[id].eq} · ${EX[id].p.map(m => MUS[m]).join(', ')}</span></span>`;
+function altResto(d, q, conActuales) {
+  const ref = EX[d.alts[0]], nombre = (a, b) => a[1].n.localeCompare(b[1].n, 'es');
+  const lista = Object.entries(EX).filter(([id, e]) => (conActuales || !d.alts.includes(id)) && (!q || exCoincide(e, q)));
+  const rel = ref ? lista.filter(([id, e]) => !d.alts.includes(id) && e.p[0] === ref.p[0]).sort((a, b) => (b[1].pat === ref.pat) - (a[1].pat === ref.pat) || nombre(a, b)) : [];
+  const otros = lista.filter(x => !d.alts.includes(x[0]) && !rel.includes(x)).sort(nombre);
+  return { rel: rel.map(x => x[0]), otros: otros.map(x => x[0]) };
+}
+function altRestoHtml(d) {
+  const { rel, otros } = altResto(d, (S.altQ || '').trim());
+  const fila = id => `<div class="alt-fila" data-altid="${id}"><button class="alt-toca" data-a="altElegir" data-v="id:${id}">${altFoto(id)}${altTexto(id)}</button>${altAsa}</div>`;
+  return (rel.length ? `<p class="alt-sec">Relacionados</p><div class="alts">${rel.map(fila).join('')}</div>` : '')
+    + (otros.length ? `<p class="alt-sec">${rel.length ? 'Todos los demás' : 'Ejercicios'}</p><div class="alts">${otros.map(fila).join('')}</div>` : '')
+    || '<p class="small muted">No hay coincidencias.</p>';
+}
+function altOrdenSheet(d) {
+  const actuales = d.alts.map((id, k) => `<div class="alt-fila actual" data-altid="${id}" data-arriba="${k}"><button class="alt-toca" data-a="altElegir" data-v="k:${k}"><span class="letter">${LET[k]}</span>${altFoto(id)}${altTexto(id)}</button>${altAsa}</div>`).join('');
+  return `<div class="sheet-bg" data-a="altSheetClose"><div class="sheet pick alt-orden" data-a="noop">
+    <div class="ed-sheet-top"><span><span class="eyebrow">Opciones de ${esc(d.name.toLowerCase())}</span><h2>Ordena tus opciones</h2></span><button class="btn primary" data-a="altSheetClose">Listo</button></div>
+    <p class="small muted">La de arriba es tu primera opción y la que sale elegida al iniciar.</p>
+    <div class="alts alt-actuales" id="altActuales">${actuales}</div>
+    <input class="txt" data-in="altQ" inputmode="search" placeholder="Busca un ejercicio" value="${esc(S.altQ || '')}" aria-label="Buscar ejercicio">
+    <div id="altResto">${altRestoHtml(d)}</div>
+  </div></div>`;
+}
+// Al tocar uno de abajo: qué opción actual reemplaza. Al tocar una actual: todos los ejercicios.
+function altElegirListaHtml(d) {
+  const k = S.altElegir.k, { rel, otros } = altResto(d, (S.altQ2 || '').trim(), true);
+  const fila = (id, letra) => `<button class="alt-fila alt-toca" data-a="altPoner" data-v="${id}">${letra ? `<span class="letter">${letra}</span>` : ''}${altFoto(id)}${altTexto(id)}${letra ? '<span class="state free">Intercambiar</span>' : ''}</button>`;
+  const act = d.alts.map((id, j) => j === k ? '' : fila(id, LET[j])).join('');
+  return (act ? `<p class="alt-sec">Opciones actuales</p><div class="alts">${act}</div>` : '')
+    + (rel.length ? `<p class="alt-sec">Relacionados</p><div class="alts">${rel.map(id => fila(id)).join('')}</div>` : '')
+    + (otros.length ? `<p class="alt-sec">Todos los demás</p><div class="alts">${otros.map(id => fila(id)).join('')}</div>` : '');
+}
+function altElegirSheet(d) {
+  const e = S.altElegir;
+  if (e.k != null) {
+    const id = d.alts[e.k]; if (!id) return '';
+    return `<div class="sheet-bg" data-a="altElegirNo"><div class="sheet pick" data-a="noop">
+      <span class="eyebrow">Opción ${LET[e.k]} · ${EX[id].n}</span><h2>Reemplazar por</h2>
+      <input class="txt" data-in="altQ2" inputmode="search" placeholder="Busca un ejercicio" value="${esc(S.altQ2 || '')}" aria-label="Buscar ejercicio">
+      <div id="altElegirLista">${altElegirListaHtml(d)}</div>
+      <div class="btn-row">${d.alts.length > 1 ? `<button class="btn ghost" data-a="altQuitarK">Quitar opción ${LET[e.k]}</button>` : ''}<button class="btn ghost" data-a="altElegirNo">Cancelar</button></div>
+    </div></div>`;
+  }
+  if (!EX[e.id]) return '';
+  return `<div class="sheet-bg" data-a="altElegirNo"><div class="sheet" data-a="noop">
+    <span class="eyebrow">${EX[e.id].n}</span><h2>¿Qué opción reemplaza?</h2>
+    <div class="alts">${d.alts.map((id, k) => `<button class="alt-fila alt-toca" data-a="altPoner" data-v="${k}"><span class="letter">${LET[k]}</span>${altFoto(id)}${altTexto(id)}</button>`).join('')}
+    ${d.alts.length < ALT_N ? `<button class="alt-fila alt-toca" data-a="altPoner" data-v="nueva"><span class="letter">${LET[d.alts.length]}</span><span class="pk-pic sin-foto"></span><span class="alt-txt"><span class="name">Agregar como opción ${LET[d.alts.length]}</span></span></button>` : ''}</div>
+    <button class="btn ghost block" data-a="altElegirNo">Cancelar</button>
+  </div></div>`;
+}
+// Mover un ejercicio dentro de las opciones del slot. desde: índice actual (o null si viene de abajo);
+// a: índice donde queda; 'quitar' lo saca. Lo que sale por desplazamiento no se vuelve a sugerir.
+function altMover(d, id, desde, a) {
+  const fuera = x => { d.noSug = [...(d.noSug || []).filter(y => y !== x), x]; };
+  if (a === 'quitar') { if (desde == null || d.alts.length < 2) return false; d.alts.splice(desde, 1); fuera(id); return true; }
+  if (desde != null) { if (a === desde) return false; d.alts.splice(desde, 1); d.alts.splice(a, 0, id); return true; }
+  if (d.alts.includes(id) || !EX[id]) return false;
+  const lleno = d.alts.length >= ALT_N;
+  d.alts.splice(a, 0, id);
+  if (lleno) fuera(d.alts.pop());
+  d.noSug = (d.noSug || []).filter(y => y !== id);
+  return true;
+}
 // Editar rutina: ventana que se abre encima de Sesión (Italo 2026-11-30), no una pestaña aparte.
 function edSheet() {
   return `<div class="sheet-bg" data-a="edClose"><div class="sheet pick ed-sheet" data-a="noop">
@@ -4212,13 +4316,8 @@ function render() {
     <div class="plegend">${['alta','media','baja'].map(k => `<div class="${k === DAY[S.si].prio ? 'cur' : ''}"><span class="pico ${k}">${prioSvg(k)}</span><span><b>${k[0].toUpperCase() + k.slice(1)}.</b> ${PRIO_TXT[k]}</span></div>`).join('')}</div>
     <button class="btn primary block" data-a="prioClose">Entendido</button>
   </div></div>` : ''}
-  ${S.altSheet && !S.pick ? `<div class="sheet-bg" data-a="altSheetClose"><div class="sheet" data-a="noop">
-    <span class="eyebrow">Opciones de ${DAY[S.ed].name.toLowerCase()}</span><h2>Ordena tus opciones</h2>
-    <p class="small muted">La de arriba es tu primera opción y la que sale elegida al iniciar.</p>
-    <div class="alts">${altRows(DAY[S.ed])}</div>
-    ${DAY[S.ed].alts.length < MAXALT ? `<button class="btn ghost block" data-a="pickOpen" data-v="alt">+ Agregar otra opción</button>` : ''}
-    <button class="btn primary block" data-a="altSheetClose">Listo</button>
-  </div></div>` : ''}
+  ${S.altSheet && !S.pick && DAY[S.ed] ? altOrdenSheet(DAY[S.ed]) : ''}
+  ${S.altSheet && !S.pick && S.altElegir && DAY[S.ed] ? altElegirSheet(DAY[S.ed]) : ''}
 ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" data-a="noop">
       <span class="eyebrow">${S.pick === 'new' ? 'Nuevo slot' : S.pick === 'today' ? (S.insAfter != null ? `Después de ${DAY[S.insAfter].name.toLowerCase()}` : 'Al final de la rutina de hoy') : `Opción ${LET[S.cambiarK != null ? S.cambiarK : DAY[S.ed].alts.length]} para ${DAY[S.ed].name}`}</span>
       <h2>${S.pick === 'today' ? 'Agregar ejercicio a hoy' : 'Elige un ejercicio'}</h2>
@@ -4477,6 +4576,50 @@ function deslizar(antes, sel) {
 document.addEventListener('pointerup', rpSoltar);
 document.addEventListener('pointercancel', rpSoltar);
 
+// Arrastrar opciones con ≡ en «Ordena tus opciones» (Italo 2026-12-10): parte al tiro, sin mantener apretado.
+// Arriba se reordenan; uno de abajo se suelta entre las opciones; una opción soltada abajo se quita.
+const ad = { el: null, id: null, desde: null, y0: 0, caja: null, s0: 0, a: null };
+function adLimpiar() { document.querySelectorAll('.alt-orden .drop-before, .alt-orden .drop-after, .alt-orden .alt-sale').forEach(x => x.classList.remove('drop-before', 'drop-after', 'alt-sale')); }
+document.addEventListener('pointerdown', ev => {
+  const asa = ev.target.closest('.alt-orden .alt-asa'); if (!asa) return;
+  const f = asa.closest('[data-altid]'), caja = asa.closest('.alt-orden'); if (!f || !caja) return;
+  ev.preventDefault();
+  Object.assign(ad, { el: f, id: f.dataset.altid, desde: f.dataset.arriba != null ? +f.dataset.arriba : null, y0: ev.clientY, caja, s0: caja.scrollTop, a: null });
+  f.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(10);
+});
+document.addEventListener('pointermove', ev => {
+  if (!ad.el) return;
+  ev.preventDefault();
+  const c = ad.caja.getBoundingClientRect();
+  if (ev.clientY < c.top + 70) ad.caja.scrollTop -= 14; else if (ev.clientY > c.bottom - 60) ad.caja.scrollTop += 14;
+  ad.el.style.transform = `translateY(${ev.clientY - ad.y0 + ad.caja.scrollTop - ad.s0}px)`;
+  adLimpiar();
+  const zona = document.getElementById('altActuales'); if (!zona) return;
+  const z = zona.getBoundingClientRect(), filas = [...zona.querySelectorAll('[data-altid]')].filter(x => x !== ad.el);
+  if (ev.clientY > z.bottom + 28) {
+    ad.a = ad.desde != null && filas.length ? 'quitar' : null;
+    if (ad.a) ad.el.classList.add('alt-sale');
+    return;
+  }
+  const i = filas.findIndex(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
+  ad.a = i < 0 ? filas.length : i;
+  if (i >= 0) filas[i].classList.add('drop-before'); else if (filas.length) filas[filas.length - 1].classList.add('drop-after');
+  // la última opción que se va a desplazar se marca
+  if (ad.desde == null && filas.length >= ALT_N) filas[filas.length - 1].classList.add('alt-sale');
+}, { passive: false });
+document.addEventListener('touchmove', ev => { if (ad.el) ev.preventDefault(); }, { passive: false });
+function adSoltar() {
+  if (!ad.el) return;
+  const { el, id, desde, a } = ad; ad.el = null; adLimpiar();
+  el.classList.remove('dragging'); el.style.transform = '';
+  lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
+  const d = DAY[S.ed];
+  if (d && a != null && altMover(d, id, desde, a)) { afterAltEdit(); guardarTodo(); }
+  render();
+}
+document.addEventListener('pointerup', adSoltar);
+document.addEventListener('pointercancel', adSoltar);
+
 // cada tarjeta abierta es su propio ejercicio: tocar dentro la vuelve la activa
 function selSlot(ev) {
   const c = ev.target.closest && ev.target.closest('[data-slot]'); if (!c) return;
@@ -4555,6 +4698,8 @@ document.addEventListener('input', ev => {
   if (k === 'dis') { disMover(ev.target.dataset.k); return; }
   if (k === 'prQ') { S.prQ = ev.target.value; const l = document.getElementById('prLista'); if (l) l.innerHTML = prItems(); return; }
   if (k === 'exQ') { S.exQ = ev.target.value; const l = document.getElementById('exLista'); if (l) l.innerHTML = exTodosItems(); return; }
+  if (k === 'altQ') { S.altQ = ev.target.value; const l = document.getElementById('altResto'); if (l && DAY[S.ed]) l.innerHTML = altRestoHtml(DAY[S.ed]); return; }
+  if (k === 'altQ2') { S.altQ2 = ev.target.value; const l = document.getElementById('altElegirLista'); if (l && DAY[S.ed] && S.altElegir) l.innerHTML = altElegirListaHtml(DAY[S.ed]); return; }
   if (k === 'q') { S.q = ev.target.value; const l = document.getElementById('pickList'); if (l) l.innerHTML = pickerHtml(); }
 });
 document.addEventListener('click', ev => {

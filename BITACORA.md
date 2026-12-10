@@ -43,6 +43,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · Claude (hilo "Reordenar opciones de un ejercicio") · Ventana «Ordena tus opciones»
+
+- Italo (comentario en el artefacto): la ventana del ⋯ de un ejercicio ahora tiene arriba las opciones actuales, reordenables con ≡, y abajo los relacionados y todos los demás, con buscador. Arrastrar uno de abajo hacia arriba lo deja en ese lugar y saca la última opción; tocar uno de abajo pregunta cuál reemplaza; tocar una actual muestra todos (actual = intercambio, otra = reemplazo). Ver `DECISIONES.md`.
+- Código en `app/index.html`: `altOrdenSheet`, `altElegirSheet`, `altMover` y el arrastre `ad`. El editor de rutina (↑ ↓ ✕) no cambia.
+- Probado con Playwright en el artefacto a 390 px (reordenar, meter desde abajo, reemplazar, intercambiar, quitar). Pendiente: que Italo lo pruebe en el celular.
+- Commit: el de este PR.
+
 ## 2026-12-10 · ChatGPT · Sesión guiada
 
 - A pedido de Italo, el PR #121 incluye «Guíame en esta sesión» como vista opcional. Presenta un ejercicio y una serie a la vez, muestra el equipo y la preparación del catálogo, y deja cambiar a una alternativa antes de la primera serie.
