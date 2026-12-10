@@ -730,6 +730,9 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 /* con una ventana abierta, lo de atrás no se mueve al deslizar (Italo 2026-12-03) */
 html:has(.sheet-bg) { overflow: hidden; }
 .sheet-bg { overscroll-behavior: contain; }
+/* con el teclado abierto, la ventana sube y queda sobre él; si no cabe, se desliza (Italo 2026-12-10) */
+.sheet-bg { top: var(--teclado-arriba, 0px); bottom: var(--teclado, 0px); }
+.sheet-bg > .sheet { max-height: 100%; overflow-y: auto; }
 /* cerrar una ventana con el gesto atrás: baja y se va, sin la animación de cambio de página */
 .sheet-bg.saliendo { animation: fondoFuera .2s ease-in forwards; pointer-events: none; }
 .sheet-bg.saliendo .sheet { animation: hojaFuera .2s ease-in forwards; }
@@ -3975,6 +3978,22 @@ function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
 // casillas de las series (peso, reps, RIR); ver renderTrasCasilla
 const esCasilla = el => !!(el && el.matches && el.matches('input.cell'));
 let renderPendiente = false;
+// El teclado del celular tapa la parte de abajo de la pantalla sin achicarla.
+// visualViewport dice cuánto queda visible; las ventanas (.sheet-bg) se apoyan
+// sobre el teclado con --teclado (Italo, 2026-12-10).
+function ajustarTeclado() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const arriba = Math.max(0, vv.offsetTop), abajo = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+  document.documentElement.style.setProperty('--teclado-arriba', arriba + 'px');
+  document.documentElement.style.setProperty('--teclado', abajo + 'px');
+}
+window.visualViewport?.addEventListener('resize', ajustarTeclado);
+window.visualViewport?.addEventListener('scroll', ajustarTeclado);
+document.addEventListener('focusin', e => {
+  if (!e.target.closest?.('.sheet') || !e.target.matches('input, textarea, select')) return;
+  setTimeout(() => { ajustarTeclado(); e.target.scrollIntoView({ block: 'nearest' }); }, 300);
+});
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
