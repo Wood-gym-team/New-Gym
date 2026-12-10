@@ -43,6 +43,32 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · Claude (hilo "Ordenar rutinas por día de la semana") · Semana de rutinas tipo calendario
+
+- Italo mandó una imagen de 7 íconos de calendario (LUN–DOM) y uno de calendario completo, y pidió ordenar las rutinas en la semana y arrastrarlas de un día a otro, con un acceso a todas.
+- En Entrenamiento, bajo "Rutinas": 8 hojas de calendario (4 × 2). Cada día muestra el nombre de sus rutinas; hoy va con el borde del color del tema. Tocar un día muestra sus rutinas abajo; "Todas" muestra la lista completa con los días de cada una ("· Vie, Dom").
+- Arrastrar: mantener apretado el nombre en un día y soltarlo en otro (se mueve); o mantener apretada una rutina de la lista y soltarla sobre un día (desde un día se mueve, desde Todas se agrega). Soltar en "Todas" la saca del día. Sin arrastrar: al abrir una rutina, botones L M M J V S D.
+- Se guarda en `ajustes.datos.semana` (sin tocar la base). "¿Qué entrenas hoy?" muestra primero las de hoy. Una rutina nueva creada mirando un día queda en ese día. Datos de ejemplo: Lun, Mié y Vie con las 3 rutinas.
+- Es un plan flexible: no vuelve la rotación ni "Te toca" (DECISIONES "Sin días numerados"); día vacío = "Libre".
+- Italo (comentario en el artefacto): "quítale protagonismo al día, déjalo más chico, arribita". El nombre del día ahora es chico, gris y pegado arriba de la hoja (hoy sigue en el color del tema).
+- Italo (comentario): "deja los días ordenados en 2 columnas". Ahora van como en su imagen: LUN–JUE a la izquierda, VIE–DOM y Todas a la derecha; las hojas son más anchas y bajas.
+- Italo (comentario): "dale más altura a los días". Las hojas ahora miden al menos 92 px de alto (antes 54).
+- Italo (comentario): "que dentro del calendario se vea el muñeco, por el lado principal". Cada día con rutinas muestra el muñeco del lado que más trabajan sus rutinas (frente o espalda, `semFig`), con los músculos en rojo, a la izquierda de los nombres.
+- Italo (comentario): "2 columnas dentro del día, el muñeco y abajo el nombre de la rutina, 2 rutinas por día". Cada día muestra hasta 2 rutinas lado a lado, cada una con su muñeco (lado principal) y el nombre abajo; si hay más, "+N". Se arrastra tomando el muñeco o el nombre.
+- Italo (comentario): "el por recuperar se debe incluir en un día, el último de la semana". El Comodín ya no va en la sección aparte "Por recuperar": aparece dentro del domingo (con su muñeco y el nombre en un borde punteado, no se arrastra) y en la lista del domingo. No sale en "Todas" porque no es una rutina guardada. Si está en curso, se ve en el día que estés mirando.
+- Italo (comentario): el muñeco "queda muy flotando" y con más de 2 rutinas "queda raro". Ahora cada día tiene un solo muñeco con los músculos de todas sus rutinas, apoyado en el borde de abajo a la izquierda (los pies se cortan en el borde), y los nombres en lista a la derecha (hasta 3, luego "+N rutinas más").
+- Italo (comentario): el Comodín "lo tengo que poder mover". Parte en domingo y se arrastra a otro día como las demás (o con L M M J V S D al abrirlo; ahí se elige un solo día). Soltarlo en "Todas" no hace nada: siempre está en algún día. Se guarda en `ajustes.datos.semanaComodin`.
+- Italo (comentario): "déjalo en 4x2 para ver cómo se ve". Prueba en 4 columnas × 2 filas (clase `.sem.c4`): nombres arriba y el muñeco apoyado abajo al centro. El diseño en 2 columnas sigue en el CSS; para volver basta sacar `c4`. Falta que Italo elija cuál queda.
+- Italo (comentario): "opaca los vacíos, ponle punteado". Los días sin rutinas van con borde punteado, sin fondo y más transparentes (menos si es hoy o el elegido).
+- Italo (comentario): "si agarro el muñeco, que igual pueda arrastrar las rutinas". Mantener apretado el muñeco de un día lleva todas sus rutinas (y el Comodín, si está ahí) a otro día; soltarlo en "Todas" saca del día las rutinas (el Comodín se queda).
+- Italo (comentario): "mejor no opaques los vacíos; que se opaquen levemente todos menos el seleccionado". Los vacíos solo llevan borde punteado; todas las hojas quedan un poco atenuadas salvo la elegida.
+- Italo (comentario): en vez de "Comodín", que se llame "Series pendientes" o parecido. En pantalla ahora dice **Series pendientes** (las sesiones ya guardadas como "Comodín" conservan su nombre en el historial).
+- Se trajo `main` al día (PR 121 de ChatGPT, sesión guiada); el único choque fue la bitácora.
+- Italo (comentario): "saca las fechas, nada que ver ahí". Las tarjetas de rutina en Entrenamiento ya no muestran la fecha de la última vez.
+- Se trajo `main` al día otra vez (PR 122, «Ordena tus opciones», y PR 124, Comentarios compactos); el único choque fue la bitácora.
+- Italo pidió fusionar tal como está en el artefacto: queda en 4 × 2. Se sacó la línea de "En curso".
+- Commit: el de este PR.
+
 ## 2026-12-10 · Claude (hilo "Actualizar artefacto") · Comentarios de Cuenta más compacto
 
 - Comentario de Italo en el artefacto ("Esto que se compacte"): la tarjeta Comentarios de Cuenta pasa de dos filas altas a dos botones lado a lado (Dejar comentario / Mis comentarios o Ver comentarios). Baja de ~147 a ~99 px.
