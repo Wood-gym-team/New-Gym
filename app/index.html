@@ -4796,10 +4796,12 @@ function semFuera(x, y) {
 }
 document.addEventListener('touchmove', ev => { if (sc.active) ev.preventDefault(); }, { passive: false });
 document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('.sem-dia')) ev.preventDefault(); });
-function scSoltar() {
+function scSoltar(ev) {
   const was = sc.active, el = sc.el, d = sc.dia, fuera = sc.fuera; scFin(); sc.el = null; sc.active = false; sc.fuera = false;
   if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
   if (el) el.style.opacity = '';
+  // si el navegador corta el gesto no se soltó nada: no se cambia la semana
+  if (ev && ev.type === 'pointercancel') { render(); return; }
   if (fuera) { semSoltar(sc.id, sc.de, 7); return; }
   if (d == null) { render(); return; }
   semSoltar(sc.id, sc.de, d);
