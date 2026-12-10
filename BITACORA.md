@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · Claude (hilo "Actualizar artefacto") · Comentarios de Cuenta más compacto
+
+- Comentario de Italo en el artefacto ("Esto que se compacte"): la tarjeta Comentarios de Cuenta pasa de dos filas altas a dos botones lado a lado (Dejar comentario / Mis comentarios o Ver comentarios). Baja de ~147 a ~99 px.
+- Pendiente: nada.
+
 ## 2026-12-10 · Claude (hilo "Agregar botón para empezar entrenamiento") · Rehace «Ordena tus opciones»
 
 - Comentario de Italo en el artefacto: la hoja ahora muestra arriba, fija, las opciones del slot (se reordenan arrastrando la manilla de 3 rayas) y abajo todos los demás ejercicios, primero los relacionados (mismo músculo o patrón).
