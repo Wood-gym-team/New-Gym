@@ -899,7 +899,11 @@ html:has(.sheet-bg) { overflow: hidden; }
 .sem-dia.hoy .sem-n { color: var(--accent); }
 .sem-dia.sel { background: var(--accent-soft); }
 .sem-dia.sem-drop { border-color: var(--ok); background: var(--ok-soft); transform: scale(1.05); }
-.sem-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-width: 0; }
+.sem-cuerpo { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1; min-width: 0; }
+.sem-fig { flex: none; display: block; }
+.sem-fig .bodyfig, .sem-fig svg { height: 64px; width: auto; display: block; }
+.sem-chips { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.sem-fig + .sem-chips { text-align: left; }
 .sem-chip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; padding: 2px 3px; border-radius: 4px; background: var(--surface-2); font-size: 11.5px; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; max-width: 100%; }
 .sem-chip.mas { display: block; background: none; color: var(--muted); padding: 0; }
 .sem-todas .sem-cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; width: 30px; margin: 2px auto 0; }
@@ -3514,6 +3518,17 @@ function rutFoco(x) {
   if (max) Object.keys(t).forEach(m => lv[m] = { v: Math.max(.3, t[m] / max) });
   return `<span class="rut-fig" aria-hidden="true"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span>`;
 }
+// Muñeco de un día de la semana (Italo 2026-12-10): suma las rutinas del día y muestra solo el lado que más trabajan.
+const MUS_ESPALDA = new Set(['espalda', 'trap', 'lumbar', 'post', 'tri', 'isq', 'pant']);
+function semFig(ids) {
+  const t = {};
+  ids.forEach(id => { const r = RUT.find(x => x.id === id); if (!r) return;
+    r.slots.forEach(d => { const e = EX[d.alts[0]]; if (!e) return; e.p.forEach(m => t[m] = (t[m] || 0) + d.sets); e.s.forEach(m => t[m] = (t[m] || 0) + d.sets * .5); }); });
+  const max = Math.max(0, ...Object.values(t)); if (!max) return '';
+  const lv = {}; let fr = 0, es = 0;
+  Object.keys(t).forEach(m => { lv[m] = { v: Math.max(.3, t[m] / max) }; if (MUS_ESPALDA.has(m)) es += t[m]; else fr += t[m]; });
+  return `<span class="sem-fig" aria-hidden="true">${window.MUNECO.html(lv, es > fr ? 'espalda' : 'frente')}</span>`;
+}
 // Carrusel por grupo muscular en Entrenamiento (Italo 2026-12-05): cada tarjeta muestra el muñeco recortado a su zona,
 // con sus músculos en rojo. Van primero los grupos que más entrenaste en las últimas 4 semanas.
 const EXC_GRUPOS = [
@@ -3625,7 +3640,7 @@ function semHtml() {
     const ids = semIds(d), max = 2;
     return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${ids.length ? ids.map(nom).map(esc).join(', ') : 'libre'}">
       <span class="sem-n">${DIAS[d]}</span>
-      <span class="sem-chips">${ids.slice(0, max).map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${ids.length > max ? `<span class="sem-chip mas">+${ids.length - max}</span>` : ''}</span>
+      <span class="sem-cuerpo">${semFig(ids)}<span class="sem-chips">${ids.slice(0, max).map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${ids.length > max ? `<span class="sem-chip mas">+${ids.length - max}</span>` : ''}</span></span>
     </button>`;
   };
   const n = RUT.filter(r => !interna(r)).length;
