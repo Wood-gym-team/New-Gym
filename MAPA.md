@@ -18,8 +18,8 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso), fuerzaHoy + progresoGlobal (al lado del muñeco en la sesión abierta)
                        récords: calcRecords (en recargarRegistro, toda la historia) → REC_BASE / REC; recDeLog (récords de una serie de hoy), fiestaRecord (placa al marcar), recordsDetalle (Progreso)
-                       rutinas base: BASE_RUT, baseSheet, acciones baseAbrir/baseVer/baseInfo/baseUsar
-                       carga inicial en sesión: pesoInicialSheet, acciones pesoGuia/pesoPaso/pesoAplicar, borrador por ejercicio en pesosIniciales
+                       rutinas guiadas: BASE_RUT, baseSheet, acciones baseAbrir/basePrev/baseVer/baseUsar
+                       carga inicial en sesión: pesoInicialSheet, acciones pesoGuia/pesoPaso/pesoAjuste/pesoAplicar, borrador por ejercicio en pesosIniciales
                        botón Empezar entrenamiento (Inicio): empBoton, empSheet, acciones empAbrir/empGo/empNueva/empLibre (rutina interna libre: true, no se guarda)
                        Comodín (rutina interna auto: true): planComodin (qué falta por músculo → ejercicios), armarComodin (en recargarRegistro), interna()
                        Pendiente de la semana en la sesión: pendientesSemana → PEND, recupSug, recupHtml, acciones recupSet/recupEj/recupNo (slots recup: true no se guardan)
@@ -70,6 +70,7 @@ docs/
   img/                           capturas: mapa de calor, encabezado, muestra de íconos
 scripts/
   sincronizar.sh       trae main al día y muestra qué llegó
+  probar_armar_rutina.cjs  regresión del foco y duración estimada (node)
   verificar.sh         datos + sintaxis del prototipo y de app/ + secretos → "TODO OK"
   validar_datos.py     coherencia de data/
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)

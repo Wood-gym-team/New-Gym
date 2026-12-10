@@ -300,6 +300,8 @@ p { margin: 0; }
 .peso-inicial summary { cursor: pointer; color: var(--accent); }
 .peso-inicial ol { margin: 8px 0 0; padding-inline-start: 20px; }
 .peso-inicial .peso-opciones { display: grid; gap: 6px; }
+.peso-inicial .peso-ajuste { padding: 8px 10px; border-inline-start: 2px solid var(--accent); background: var(--surface-2); }
+.peso-inicial .peso-opciones .btn { text-align: start; white-space: normal; }
 .sl-foot { font-size: 11.5px; color: var(--muted); margin-top: -4px; }
 .sl-h { background: var(--surface-2); font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-block: 6px; }
 .sl-row.cur { background: var(--accent-soft); }
@@ -940,12 +942,12 @@ html:has(.sheet-bg) { overflow: hidden; }
 .base-sheet .rut-det { padding: 0 4px 12px; }
 .base-sheet .rut-det .eyebrow { display: block; margin: 4px 0 6px; }
 .base-sheet .rut-list { max-height: none; }
-.base-info { background: var(--surface-2); border-radius: 0; padding: 10px 12px; margin: 0 0 10px; }
-.base-info p { margin: 0 0 6px; } .base-info p:last-child { margin: 0; }
 .arm { display: flex; flex-direction: column; gap: 10px; }
+.arm-ayuda { margin: 5px 0 0; }
 .arm-q .eyebrow { display: block; margin: 0 0 5px; }
 .arm-foco { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; }
-.arm-foco .exc-it { opacity: .5; }
+.arm-foco .exc-it { opacity: .65; }
+.arm-foco .exc-it:disabled { opacity: .35; }
 .arm-foco .exc-it.on { opacity: 1; background: var(--accent-soft); }
 .arm-foco .exc-it.on .exc-n { color: var(--accent); }
 .arm-res { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
@@ -955,7 +957,6 @@ html:has(.sheet-bg) { overflow: hidden; }
 .arm-exs li { overflow: hidden; }
 .base-sheet .arm-res .rut-fig .bodyfig, .base-sheet .arm-res .rut-fig svg { height: 60px; }
 .rut-exs li > .arm-alts { display: block; float: none; clear: both; font-size: 12px; margin-top: 1px; }
-.arm-listos { grid-template-columns: 0 minmax(0,1fr) auto; margin-top: 4px; }
 .emp-libre svg { width: 12px; height: 12px; fill: currentColor; }
 .sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
 .ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -2437,16 +2438,16 @@ function act(a, v) {
     case 'baseAbrir': S.empVer = false; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; break;
     case 'baseCerrar': S.base = null; break;
     case 'baseVer': if (S.base) S.base.ver = S.base.ver === v ? null : v; break;
-    case 'baseInfo': if (S.base) S.base.info = !S.base.info; break;
-    case 'baseListos': if (S.base) S.base.listos = !S.base.listos; break;
-    case 'baseDias': if (S.base) { S.base.dias = +v; S.base.ver = null; } break;
-    case 'baseMin': if (S.base) { S.base.min = +v; S.base.ver = null; } break;
-    case 'baseObj': if (S.base) { S.base.obj = v; S.base.ver = null; } break;
+    case 'baseListos': if (S.base) { S.base.listos = !S.base.listos; S.base.ver = null; } break;
+    case 'basePrev': if (S.base) { S.base.preview = !S.base.preview; S.base.ver = null; } break;
+    case 'baseDias': if (S.base) { S.base.dias = +v; S.base.ver = null; S.base.preview = false; } break;
+    case 'baseMin': if (S.base) { S.base.min = +v; S.base.ver = null; S.base.preview = false; } break;
+    case 'baseObj': if (S.base) { S.base.obj = v; S.base.ver = null; S.base.preview = false; } break;
     case 'baseFoco': if (S.base) {
       // hasta 2 zonas; sin ninguna, equilibrado
       const f = S.base.foco, i = f.indexOf(v);
-      if (i >= 0) f.splice(i, 1); else { f.push(v); if (f.length > 2) f.shift(); }
-      S.base.ver = null;
+      if (i >= 0) f.splice(i, 1); else if (f.length < 2) f.push(v);
+      S.base.ver = null; S.base.preview = false;
     } break;
     case 'baseUsar': {
       const p = v === 'armado' ? (S.base && baseArmado()) : BASE_RUT[+v]; if (!p) break;
@@ -2626,16 +2627,19 @@ function act(a, v) {
       break;
     case 'pesoCerrar': S.guiaPeso = null; break;
     case 'pesoPaso':
-      if (S.guiaPeso) S.guiaPeso = { ...S.guiaPeso, paso: v, error: false };
+      if (S.guiaPeso) Object.assign(S.guiaPeso, { paso: v, ajuste: null, error: null });
+      break;
+    case 'pesoAjuste':
+      if (S.guiaPeso) Object.assign(S.guiaPeso, { ajuste: v, error: null });
       break;
     case 'pesoAplicar': {
       const g = S.guiaPeso;
       if (!g || !puedeGuiarPeso(g.si) || g.id !== exIdOf(g.si)) { S.guiaPeso = null; break; }
-      const valor = document.getElementById('pesoInicialValor').value.trim();
+      const valor = (document.getElementById('pesoInicialValor')?.value || '').trim();
       const peso = kgDe(numeroIngresado(valor), unidadDe(g.si));
       const dom = esDominada(g.id), corporal = pesoDelPerfil();
-      if (!valor || !Number.isFinite(peso) || (!dom && peso < 0)) {
-        g.error = 'Ingresa un peso válido.';
+      if (!/^[+−-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(valor) || !Number.isFinite(peso) || (!dom && peso < 0)) {
+        g.error = 'Escribe la carga que usaste.';
         g.valor = valor;
         break;
       }
@@ -3272,12 +3276,18 @@ function empSheet() {
     <span class="eyebrow">Empezar entrenamiento</span><h2>¿Qué entrenas hoy?</h2>
     ${conEx.length ? `<div class="rut-list">${conEx.map(item).join('')}</div>` : ''}
     ${empLibreBoton()}
-    <div class="btn-row"><button class="btn ${conEx.length ? 'ghost' : 'primary'}" data-a="empNueva">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>
+    <div class="btn-row"><button class="btn ${conEx.length ? 'ghost' : 'primary'}" data-a="empNueva">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>
   </div></div>`;
 }
 // Rutinas base (Italo 2026-12-05): planes listos para quien parte. Tocar uno muestra sus rutinas; se copian y quedan como propias.
 // Desde el 2026-12-09 (Italo) arriba se arma un plan a la medida con app/armar-rutina.js (la misma lógica podrá usarla la IA).
-const ARM_OBJ = [['musculo', 'Músculo'], ['fuerza', 'Fuerza'], ['forma', 'Forma']];
+const ARM_OBJ = [['musculo', 'Ganar músculo'], ['fuerza', 'Ganar fuerza'], ['forma', 'Ponerse en forma']];
+const ARM_AYUDA = {
+  musculo: 'Repeticiones moderadas para ganar músculo.',
+  fuerza: 'Menos repeticiones en ejercicios grandes y más descanso.',
+  forma: 'Menos series y cargas que puedas mover con control.',
+};
+const minsArmado = r => rutMins(r.slots.map(d => ({ ...d, type: EX[d.alts[0]].comp ? 'comp' : 'iso' })));
 function baseArmado() {
   const B = S.base;
   return window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: B.foco }, { EX, META });
@@ -3287,17 +3297,24 @@ function baseRutinas(p, clave) {
   return p.rutinas.map((r, k) => {
     const id = `${clave}-${k}`, abierta = B.ver === id, series = r.slots.reduce((a, d) => a + d.sets, 0);
     return `<div class="base-plan">
-      <button class="base-go" data-a="baseVer" data-v="${id}" aria-expanded="${abierta}">${rutFoco(r)}<span style="min-width:0"><b>${esc(r.n)}</b><span class="rut-meta small muted"><span>${r.slots.length} ejercicios</span><span>${series} series</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
-      ${abierta ? `<div class="rut-det"><ol class="rut-exs arm-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span>${d.alts.length > 1 ? `<span class="arm-alts small muted">${d.alts.slice(1).map(x => esc((EX[x] || {}).n || x)).join(' · ')}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
+      <button class="base-go" data-a="baseVer" data-v="${id}" aria-expanded="${abierta}">${rutFoco(r)}<span style="min-width:0"><b>${esc(r.n)}</b><span class="rut-meta small muted"><span>${r.slots.length} ejercicios</span><span>${series} series · ~${minsArmado(r)} min</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
+      ${abierta ? `<div class="rut-det"><ol class="rut-exs arm-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span>${d.alts.length > 1 ? `<span class="arm-alts small muted">Alternativas: ${d.alts.slice(1).map(x => esc((EX[x] || {}).n || x)).join(' · ')}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
     </div>`;
   }).join('');
 }
 function baseSheet() {
-  const B = S.base, p = baseArmado();
-  const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  const B = S.base, p = !B.listos && B.preview ? baseArmado() : null;
+  const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
   const lv = g => { const o = {}; g.m.forEach(m => o[m] = { v: 1 }); if (g.m.includes('lat')) o.front = { v: 1 }; return o; };
-  const foco = `<div class="exc arm-foco" role="group" aria-label="Foco">${EXC_GRUPOS.map(g => { const on = B.foco.includes(g.n); return `<button class="exc-it${on ? ' on' : ''}" data-a="baseFoco" data-v="${g.n}" aria-pressed="${on}"><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`; }).join('')}</div>`;
-  const todas = { slots: p.rutinas.flatMap(r => r.slots) }, total = todas.slots.reduce((a, d) => a + d.sets, 0);
+  const foco = `<div class="exc arm-foco" role="group" aria-label="Músculos que quieres priorizar">${EXC_GRUPOS.map(g => { const on = B.foco.includes(g.n); return `<button class="exc-it${on ? ' on' : ''}" data-a="baseFoco" data-v="${g.n}" aria-pressed="${on}" ${!on && B.foco.length === 2 ? 'disabled' : ''}><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`; }).join('')}</div>`;
+  const todas = { slots: p ? p.rutinas.flatMap(r => r.slots) : [] };
+  const total = todas.slots.reduce((a, d) => a + d.sets, 0);
+  const zonas = { Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'isq', 'pant'], Hombros: ['lat', 'post', 'front'], Brazos: ['bi', 'tri'], Abdomen: ['abs'] };
+  const base = p && B.foco.length ? window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: [] }, { EX, META }) : null;
+  const prioridad = base ? B.foco.map(z => {
+    const diferencia = (zonas[z] || []).reduce((sum, m) => sum + (p.semana[m] || 0) - (base.semana[m] || 0), 0);
+    return diferencia > 0 ? `${z}: más trabajo que en el plan equilibrado.` : `${z}: no aumentó el trabajo con esta combinación de días y tiempo.`;
+  }).join(' ') : 'Plan equilibrado, sin una zona prioritaria.';
   const plan = (q, i) => `<div class="base-plan">
       <button class="base-go" data-a="baseVer" data-v="fijo${i}" aria-expanded="${B.ver === 'fijo' + i}">${rutFoco({ slots: q.rutinas.flatMap(r => r.slots) })}<span style="min-width:0"><b>${esc(q.n)}</b><span class="rut-meta small muted"><span>${q.rutinas.length === 1 ? '1 rutina' : `${q.rutinas.length} rutinas`}</span><span>${esc(q.veces)}</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
       ${B.ver === 'fijo' + i ? `<div class="rut-det">${q.rutinas.map(r => `${q.rutinas.length > 1 ? `<span class="eyebrow">${esc(r.n)}</span>` : ''}
@@ -3306,26 +3323,30 @@ function baseSheet() {
       </div>` : ''}
     </div>`;
   return `<div class="sheet-bg" data-a="baseCerrar"><div class="sheet emp-sheet base-sheet" data-a="noop">
-    <span class="eyebrow">Rutinas base</span><h2>A tu medida <button class="info-i" data-a="baseInfo" aria-label="Cómo se arma">i</button></h2>
-    ${B.info ? `<div class="base-info small">
-      <p>Elige cuántos días entrenas, cuánto dura cada sesión, tu objetivo y, si quieres, hasta 2 zonas de foco. Sin foco, el plan queda equilibrado.</p>
-      <p>Los días definen cuántas rutinas se arman y las series de la semana, no un orden: haz la que quieras cada día. Con 2 o 3 días, cuerpo completo; con 4, torso y pierna; con 5 o 6, se suma empuje y tirón.</p>
-      <p>Músculo: 8-12 repeticiones en los ejercicios grandes. Fuerza: 5-8, con más descanso y básicos con barra. Forma: 10-15 y menos series.</p>
-      <p>Cada ejercicio trae 2 alternativas por si la máquina está ocupada. Cada serie a 1-2 repeticiones de no poder más (RIR 1-2); cuando la última llega al tope del rango, sube el peso. Parte liviano.</p>
-    </div>` : ''}
+    <span class="eyebrow">Rutinas guiadas</span><h2>${B.listos ? 'Planes listos' : 'Arma tu plan'}</h2>
+    ${B.listos ? `
+      <p class="small muted arm-ayuda">Elige un plan para ver qué incluye antes de guardarlo.</p>
+      <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
+      <button class="btn ghost block" data-a="baseListos">Volver a mi plan</button>` : `
+    <p class="small muted arm-ayuda">Cuéntanos cómo quieres entrenar y revisa el plan antes de guardarlo. Si no sabes qué peso usar, te guiamos al abrir el ejercicio.</p>
     <div class="arm">
-      <div class="arm-q"><span class="eyebrow">Días por semana</span>${seg('baseDias', B.dias, [2, 3, 4, 5, 6].map(n => [n, n]))}</div>
-      <div class="arm-q"><span class="eyebrow">Minutos</span>${seg('baseMin', B.min, [45, 60, 75].map(n => [n, n]))}</div>
-      <div class="arm-q"><span class="eyebrow">Objetivo</span>${seg('baseObj', B.obj, ARM_OBJ)}</div>
-      <div class="arm-q"><span class="eyebrow">Foco</span>${foco}</div>
+      <div class="arm-q"><span class="eyebrow">¿Cuántos días por semana?</span>${seg('baseDias', B.dias, [2, 3, 4, 5, 6].map(n => [n, n]))}</div>
+      <div class="arm-q"><span class="eyebrow">¿Cuánto dura cada sesión?</span>${seg('baseMin', B.min, [45, 60, 75].map(n => [n, n + ' min']))}</div>
+      <div class="arm-q"><span class="eyebrow">¿Qué quieres lograr?</span>${seg('baseObj', B.obj, ARM_OBJ)}<p class="small muted arm-ayuda">${ARM_AYUDA[B.obj]}</p></div>
+      <div class="arm-q"><span class="eyebrow">¿Qué quieres priorizar? (opcional)</span>${foco}
+        <p class="small muted arm-ayuda">${B.foco.length === 2 ? 'Seleccionaste 2 zonas. Quita una para cambiarla.' : B.foco.length === 1 ? 'Puedes elegir una zona más.' : 'Elige hasta 2 zonas o déjalo equilibrado.'}</p>
+      </div>
     </div>
-    <div class="arm-res">
+    <button class="btn ${p ? 'ghost' : 'primary'} block" data-a="basePrev" aria-expanded="${!!p}">${p ? 'Ocultar vista previa' : 'Ver mi plan'}</button>
+    ${p ? `<div class="arm-res">
       <div class="arm-sem">${rutFoco(todas)}<span style="min-width:0"><b>${esc(p.n)}</b><span class="rut-meta small muted"><span>${p.rutinas.length === 1 ? '1 rutina' : `${p.rutinas.length} rutinas`}</span><span>${total} series a la semana</span></span></span></div>
+      <p class="small muted arm-ayuda">${esc(prioridad)} Toca una rutina para ver sus ejercicios; puedes hacerlas en el orden que prefieras.</p>
       <div class="rut-list">${baseRutinas(p, 'arm')}</div>
-      <button class="btn primary block" data-a="baseUsar" data-v="armado">${p.rutinas.length === 1 ? 'Agregar a mis rutinas' : `Agregar las ${p.rutinas.length} a mis rutinas`}</button>
-    </div>
-    <button class="base-go arm-listos" data-a="baseListos" aria-expanded="${!!B.listos}"><span></span><span class="eyebrow">Planes listos</span><span class="base-fl" aria-hidden="true">›</span></button>
-    ${B.listos ? `<div class="rut-list">${BASE_RUT.map(plan).join('')}</div>` : ''}
+      <details class="small"><summary>Cómo leer el plan</summary><p>3 × 8–12 significa 3 series de 8 a 12 repeticiones. Hay hasta 2 alternativas según el ejercicio, por si un equipo está ocupado. Los minutos son estimados.</p></details>
+      <button class="btn primary block" data-a="baseUsar" data-v="armado">Guardar en mis rutinas</button>
+    </div>` : ''}
+    <button class="btn ghost block" data-a="baseListos">Prefiero un plan listo</button>`}
+    <button class="btn ghost block" data-a="baseCerrar">Cerrar</button>
   </div></div>`;
 }
 // Constancia: entrenamientos y series de cada semana.
@@ -3593,7 +3614,7 @@ function viewInicio() {
     ${RUT.some(x => x.auto) ? `<div class="sec-t sec-recup"><span class="eyebrow">Por recuperar</span></div>
     <div class="rut-list">${RUT.map((x, k) => x.auto ? item(x, k) : '').join('')}</div>` : ''}
     ${empLibreBoton()}
-    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas base</button></div>`;
+    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>`;
 }
 function viewHoy() {
   if (S.home) return viewInicio();
@@ -3615,44 +3636,54 @@ function puedeGuiarPeso(si) {
 
 function pesoInicialSheet() {
   const g = S.guiaPeso, e = EX[g.id], unidad = unidadDe(g.si);
-  const dom = esDominada(g.id), cuerpo = dom || e.eq === 'Sin máquina';
-  const probar = dom ? 'Prueba una carga que puedas mover con control. Puedes partir con asistencia de un elástico o una máquina.' : cuerpo
-    ? 'Prueba el movimiento con tu propio peso. Si te cuesta controlarlo, elige una alternativa más fácil.'
-    : 'Parte con la carga más liviana que puedas usar con control. Haz unas pocas repeticiones lentas para probar.';
-  const guardar = g.paso === 'manual' || g.paso === 'bien';
-  const mensaje = {
-    probar,
-    facil: cuerpo ? 'Puedes partir con tu peso corporal y practicar el movimiento.' : 'Descansa y prueba el ajuste más pequeño que permita el equipo. Si el salto se siente grande, quédate con el peso anterior.',
-    dificil: cuerpo ? 'Prueba una variante más fácil o con apoyo. Si te duele, detén el ejercicio.' : 'Descansa y baja al ajuste anterior. Si ya estás en el mínimo, elige una alternativa más fácil. Si te duele, detén el ejercicio.',
-    bien: 'Anota la carga que pudiste mover con control y con la que sentiste que todavía podías hacer unas pocas repeticiones más.',
-  }[g.paso];
+  const dom = esDominada(g.id), cuerpo = e.eq === 'Sin máquina';
+  const reps = DAY[g.si].reps[0];
+  const probar = g.paso === 'probar', manual = g.paso === 'manual';
+  const inicio = dom ? 'Parte con tu peso corporal si lo controlas; si no, usa una máquina con asistencia o un elástico.'
+    : cuerpo ? 'Prueba primero solo con tu peso corporal.'
+    : e.eq === 'Barra' ? 'Prueba la barra sin discos solo si puedes controlarla. Si ya es pesada, usa una barra más liviana u otra variante.'
+    : 'Parte con la carga más liviana que puedas mover con control.';
+  const ajuste = g.ajuste === 'facil' ? (cuerpo
+    ? 'Si estás aprendiendo, puedes quedarte con esa carga. Si usas asistencia y quieres probar más dificultad, reduce la ayuda un poco.'
+    : 'Descansa. Si quieres, sube el mínimo que permita el equipo, anota la nueva carga y vuelve a probar. Si el salto es grande, quédate con la carga anterior.')
+    : g.ajuste === 'dificil' ? (dom
+      ? 'Descansa y quita lastre o aumenta la asistencia. Si no puedes controlar el movimiento, prueba otra variante.'
+      : cuerpo ? 'Descansa y prueba una variante más fácil o con apoyo.'
+      : 'Descansa, baja al ajuste anterior y vuelve a probar. Si ya estás en el mínimo, prueba una alternativa más fácil.') : '';
   const conocido = S.pesosIniciales[g.id];
   const valor = g.valor ?? (conocido != null ? enUnidad(conocido, unidad) : cuerpo ? 0 : '');
+  const ayuda = dom ? '0 = peso corporal · + lastre · − asistencia'
+    : cuerpo ? 'Anota 0 si entrenas solo con tu peso corporal.'
+    : e.eq === 'Mancuernas' ? 'Anota el peso de una mancuerna, no la suma.'
+    : e.eq === 'Barra' ? 'Anota el peso total: barra más discos.'
+    : 'Anota la carga que indica el equipo.';
+  const campo = `<label for="pesoInicialValor">${probar ? 'Carga de prueba' : 'Peso'} (${unidad})
+      <input class="txt" id="pesoInicialValor" inputmode="${dom ? 'text' : 'decimal'}" value="${esc(valor)}" aria-describedby="pesoUnidadAyuda" aria-invalid="${!!g.error}">
+    </label><p class="small muted" id="pesoUnidadAyuda">${ayuda}</p>`;
   return `<div class="sheet-bg" data-a="pesoCerrar"><div class="sheet peso-inicial" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="pesoInicialTitulo">
-    <span class="eyebrow">${esc(e.n)}</span><h2 id="pesoInicialTitulo">Elige tu peso inicial</h2>
-    ${mensaje ? `<p>${mensaje}</p>` : ''}
-    ${g.paso === 'elegir' ? `
-      <button class="btn primary block" data-a="pesoPaso" data-v="probar">Ayúdame a elegirlo</button>
+    <span class="eyebrow">${esc(e.n)} · Meta inicial: ${reps} repeticiones</span>
+    <h2 id="pesoInicialTitulo">${probar ? 'Prueba una carga' : 'Elige tu peso inicial'}</h2>
+    ${!probar && !manual ? `
+      <p>No necesitas saber tu máximo. Prueba una carga liviana y ajústala según cómo se sienta.</p>
+      <button class="btn primary block" data-a="pesoPaso" data-v="probar">No sé qué peso usar</button>
       <button class="btn ghost block" data-a="pesoPaso" data-v="manual">Ya sé qué peso usar</button>` : ''}
-    ${g.paso === 'probar' || g.paso === 'evaluar' ? `
+    ${probar ? `
+      <p>${inicio} Intenta hasta ${reps} repeticiones controladas. Para antes si pierdes la técnica o sientes dolor.</p>
       <details class="small"><summary>Cómo hacer el ejercicio</summary><ol>${TEC[g.id].como.map(paso => `<li>${esc(paso)}</li>`).join('')}</ol></details>
-      <p class="small muted">Descansa entre pruebas. Estas repeticiones quedan fuera del registro.</p>
-      <b>¿Cómo se sintió?</b>
+      <p class="small muted">Las pruebas no se registran. Si no sabes si podrías hacer más, quédate con la opción liviana.</p>` : ''}
+    ${probar || manual ? campo : ''}
+    ${g.error ? `<p class="small" role="alert">${esc(g.error)}</p>` : ''}
+    ${probar ? `
+      <b>¿Cómo te fue?</b>
       <div class="peso-opciones">
-        <button class="btn ghost block" data-a="pesoPaso" data-v="facil">Muy fácil</button>
-        <button class="btn primary block" data-a="pesoPaso" data-v="bien">Me costó, pero podía hacer un poco más</button>
-        <button class="btn ghost block" data-a="pesoPaso" data-v="dificil">Me costó controlar el movimiento</button>
-      </div>` : ''}
-    ${g.paso === 'facil' || g.paso === 'dificil' ? `
-      <button class="btn primary block" data-a="pesoPaso" data-v="evaluar">Evaluar otra prueba</button>
-      ${g.paso === 'facil' ? '<button class="btn ghost block" data-a="pesoPaso" data-v="manual">Quedarme con la carga liviana</button>' : ''}` : ''}
-    ${guardar ? `
-      <label for="pesoInicialValor">Peso (${unidad})<input class="txt" id="pesoInicialValor" inputmode="${dom ? 'text' : 'decimal'}" value="${esc(valor)}" aria-invalid="${!!g.error}"></label>
-      ${dom ? '<p class="small muted">0 = peso corporal · + lastre · − asistencia</p>'
-        : cuerpo ? '<p class="small muted">Anota 0 si entrenas solo con tu peso corporal.</p>' : e.eq === 'Mancuernas' ? '<p class="small muted">Anota el peso de una mancuerna.</p>' : ''}
-      ${g.error ? `<p class="small" role="alert">${esc(g.error)}</p>` : ''}
-      <button class="btn primary block" data-a="pesoAplicar">Usar en mi primera serie</button>
-      <p class="small muted">El peso se guarda en tu historial cuando registres la serie.</p>` : ''}
+        <button class="btn ghost block" data-a="pesoAjuste" data-v="facil">Fácil: me quedaban varias más</button>
+        <button class="btn primary block" data-a="pesoAplicar">Bien: me quedaban 2 o 3 más</button>
+        <button class="btn ghost block" data-a="pesoAjuste" data-v="dificil">Difícil: no llegué con control o no me quedaban 2 más</button>
+      </div>
+      ${ajuste ? `<p class="peso-ajuste" role="status">${ajuste}</p>` : ''}
+      ${g.ajuste === 'facil' ? '<button class="btn ghost block" data-a="pesoAplicar">Usar esta carga liviana</button>' : ''}` : ''}
+    ${manual ? '<button class="btn primary block" data-a="pesoAplicar">Usar en mi primera serie</button>' : ''}
+    ${probar || manual ? '<p class="small muted">La carga rellena tu primera serie. Solo entra al historial cuando registres la serie.</p><button class="btn ghost block" data-a="pesoPaso" data-v="elegir">Volver</button>' : ''}
     <button class="btn ghost block" data-a="pesoCerrar">Cerrar</button>
   </div></div>`;
 }
@@ -4024,6 +4055,8 @@ function render() {
   // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
   const pgAnterior = r.querySelector('.pg-hoja'), pgScroll = pgAnterior?.scrollTop;
+  const baseScroll = r.querySelector('.base-sheet')?.scrollTop;
+  const pesoScroll = r.querySelector('.peso-inicial')?.scrollTop;
   const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
   // Las imágenes fijas de los encabezados se guardan antes de redibujar y se vuelven a poner después.
@@ -4109,6 +4142,10 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
       const a2 = ancY != null ? sh.querySelector(`[data-id="${S.edAncla}"]`) : null; if (a2) sh.scrollTop += a2.getBoundingClientRect().top - ancY; }
     S.edAncla = null; }
   { const sh = r.querySelector('.fza-sheet'); if (sh && fzTop != null) sh.scrollTop = fzTop; }
+  for (const [sel, pos] of [['.base-sheet', baseScroll], ['.peso-inicial', pesoScroll]]) {
+    const sh = r.querySelector(sel);
+    if (sh && pos != null) sh.scrollTop = pos;
+  }
   const pgHoja = r.querySelector('.pg-hoja');
   if (pgHoja) r.querySelectorAll('main > :not(.sheet-bg), .tabs').forEach(el => { el.inert = true; });
   if (pgHoja && pgAnterior) pgHoja.scrollTop = pgScroll;
@@ -4397,6 +4434,10 @@ document.addEventListener('input', ev => {
     const v = f => { const raw = fila.querySelector(`[data-f="${f}"]`)?.value.trim(), x = numeroIngresado(raw); return raw && Number.isFinite(x) ? x : null; };
     const w = v('w');
     box.innerHTML = pctHtml(pctSerie(+sc.dataset.slot, +ev.target.dataset.set, w == null ? null : fromU(w), v('r'), v('rir')));
+    return;
+  }
+  if (ev.target.id === 'pesoInicialValor' && S.guiaPeso) {
+    S.guiaPeso.valor = ev.target.value;
     return;
   }
   const k = ev.target.dataset && ev.target.dataset.in; if (!k) return;

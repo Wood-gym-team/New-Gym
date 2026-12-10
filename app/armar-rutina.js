@@ -91,7 +91,9 @@
     const foco = (pref0.foco || []).flatMap(z => ZONAS[z] || []);
     const eqOrden = obj.pesado ? EQ_FUERZA : EQ_PARTE;
     const pref = { ...(obj.pesado ? {} : PREFIERE), ...((pref0.foco || []).includes('Gluteo') ? PREFIERE_GLUTEO : {}) };
-    let tope = SERIES_SESION[pref0.minutos] || SERIES_SESION[60];
+    const minutos = +pref0.minutos || 60;
+    const costoSerie = e => (45 + (e.comp ? 150 : 75)) / 60;
+    let tope = SERIES_SESION[minutos] || SERIES_SESION[60];
     if (obj.pesado) tope -= 2; // más descanso entre series
 
     // lo que la semana debería sumar por músculo (series ponderadas)
@@ -102,7 +104,9 @@
       if (foco.length) f *= foco.includes(m) ? 1.35 : 0.9;
       falta[m] = r[0] * f;
     });
-    const objetivo = { ...falta };
+    // Normaliza contra la meta sin foco. Así el peso del foco no se cancela al comparar candidatos.
+    const objetivo = Object.fromEntries(Object.entries({ ...META, ...EXTRA }).filter(([, r]) => r)
+      .map(([m, r]) => [m, r[0] * obj.vol]));
 
     const clases = REPARTO[dias];
     const veces = {}; // cuántas rutinas de cada clase van, para nombrarlas A, B…
@@ -110,7 +114,7 @@
     const visto = {};
     const rutinas = clases.map(c => {
       const k = visto[c] = (visto[c] || 0) + 1;
-      return { clase: c, vez: k - 1, n: CLASES[c].n + (veces[c] > 1 ? ' ' + 'ABC'[k - 1] : ''), slots: [], series: 0 };
+      return { clase: c, vez: k - 1, n: CLASES[c].n + (veces[c] > 1 ? ' ' + 'ABC'[k - 1] : ''), slots: [], series: 0, minutos: 0 };
     });
     // cuántas veces se usó cada tipo en la semana, para variar el ejercicio entre rutinas parecidas
     const usosTipo = {};
@@ -132,11 +136,11 @@
       if (!alts) return false;
       const e = EX[alts[0]];
       let sets = e.comp ? obj.setsComp : obj.setsIso;
-      sets = Math.min(sets, tope - r.series);
+      sets = Math.min(sets, tope - r.series, Math.floor((minutos - r.minutos - 2) / costoSerie(e)));
       if (sets < 2) return false;
       usosTipo[tipo] = (usosTipo[tipo] || 0) + 1;
       r.slots.push({ tipo, alts, sets, reps: [...(e.comp ? obj.comp : obj.iso)] });
-      r.series += sets;
+      r.series += sets; r.minutos += 2 + sets * costoSerie(e);
       Object.entries(aporte(alts[0], sets)).forEach(([m, v]) => { if (m in falta) falta[m] -= v; });
       return true;
     };
@@ -155,7 +159,7 @@
         let mejor = null, gMejor = 0.15;
         libres.forEach(t => {
           const alts = alternativas(t, EX, eqOrden, usosTipo[t] || 0, pref);
-          if (!alts) return;
+          if (!alts || r.minutos + 2 + 2 * costoSerie(EX[alts[0]]) > minutos) return;
           const g = ganancia(alts[0]);
           if (g > gMejor) { gMejor = g; mejor = t; }
         });
@@ -168,11 +172,11 @@
       let mejor = null, gMejor = 0.25;
       rutinas.forEach(r => {
         if (r.series >= tope) return;
-        r.slots.forEach(s => { if (s.sets < 4) { const g = ganancia(s.alts[0]); if (g > gMejor) { gMejor = g; mejor = [r, s]; } } });
+        r.slots.forEach(s => { if (s.sets < 4 && r.minutos + costoSerie(EX[s.alts[0]]) <= minutos) { const g = ganancia(s.alts[0]); if (g > gMejor) { gMejor = g; mejor = [r, s]; } } });
       });
       if (!mejor) break;
       const [r, s] = mejor;
-      s.sets++; r.series++;
+      s.sets++; r.series++; r.minutos += costoSerie(EX[s.alts[0]]);
       Object.entries(aporte(s.alts[0], 1)).forEach(([m, v]) => { if (m in falta) falta[m] -= v; });
     }
 

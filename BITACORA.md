@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-10 | ChatGPT Dot | `chatgpt/rutinas-guia-peso` | Armador y guía de peso en `app/index.html` y `app/armar-rutina.js` |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -43,6 +42,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-10 · ChatGPT · Armador y primera carga
+
+- «Rutinas guiadas» separa elegir preferencias, ver el plan y guardarlo; conserva el acceso a los planes listos.
+- El foco compite con una referencia equilibrada y la vista previa indica si aumenta el trabajo en cada zona. El cálculo respeta los minutos estimados por sesión y cada ejercicio muestra las alternativas disponibles.
+- «Elegir peso inicial» usa el objetivo de repeticiones de la rutina, conserva la carga de prueba al ajustar y la aplica sin registrar series automáticamente. Se conserva la opción de introducir una carga conocida.
+- Se probó el flujo como invitado a 360 px (guardar plan, probar carga, registrar serie y asistencia en dominadas), además de 1305 combinaciones del armador. Pendiente: prueba en el teléfono de Italo desde la vista previa. Commit: el de este PR.
 
 ## 2026-12-10 · Claude (hilo "Traer cambios de ChatGPT a la app") · Botón «Agregar peso corporal» más chico
 
