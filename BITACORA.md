@@ -65,9 +65,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo (comentario): en vez de "Comodín", que se llame "Series pendientes" o parecido. En pantalla ahora dice **Series pendientes** (las sesiones ya guardadas como "Comodín" conservan su nombre en el historial).
 - Se trajo `main` al día (PR 121 de ChatGPT, sesión guiada); el único choque fue la bitácora.
 - Italo (comentario): "saca las fechas, nada que ver ahí". Las tarjetas de rutina en Entrenamiento ya no muestran la fecha de la última vez.
-- Se trajo `main` al día otra vez (PR 122, «Ordena tus opciones»); el único choque fue la bitácora.
+- Se trajo `main` al día otra vez (PR 122, «Ordena tus opciones», y PR 124, Comentarios compactos); el único choque fue la bitácora.
 - Italo pidió fusionar tal como está en el artefacto: queda en 4 × 2. Se sacó la línea de "En curso".
 - Commit: el de este PR.
+
+## 2026-12-10 · Claude (hilo "Actualizar artefacto") · Comentarios de Cuenta más compacto
+
+- Comentario de Italo en el artefacto ("Esto que se compacte"): la tarjeta Comentarios de Cuenta pasa de dos filas altas a dos botones lado a lado (Dejar comentario / Mis comentarios o Ver comentarios). Baja de ~147 a ~99 px.
+- Pendiente: nada.
 
 ## 2026-12-10 · Claude (hilo "Agregar botón para empezar entrenamiento") · Rehace «Ordena tus opciones»
 
