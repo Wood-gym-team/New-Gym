@@ -45,6 +45,8 @@ aplicarTema(temaInicial);
 }
 /* Layout: una columna tipo app de celular (máx. 480px), barra de pestañas fija abajo, todo operable con el pulgar */
 :root {
+  --foto-fondo: #fff;
+  --sombra-arrastre: rgba(10, 20, 40, .35);
   /* El fondo del área visible y de los bordes seguros sigue el tema activo. */
   background: var(--roble-cromo, var(--bg));
   --bg: #EEF1F5;
@@ -203,6 +205,10 @@ p { margin: 0; }
 .card.dragging { position: relative; z-index: 14; background: var(--surface); box-shadow: 0 14px 34px rgba(10, 20, 40, .28); opacity: .96; transition: none; }
 .drop-before { box-shadow: 0 -4px 0 0 var(--accent); }
 .drop-after { box-shadow: 0 4px 0 0 var(--accent); }
+.opts .opt.drop-before { box-shadow: -4px 0 0 0 var(--accent); }
+.opts .opt.drop-after { box-shadow: 4px 0 0 0 var(--accent); }
+.opts .opt.dragging { position: relative; z-index: 14; opacity: .9; transition: none; }
+.opts .opt img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
 .fold-card, .cur-card.folded { padding-block: 12px; gap: 2px; }
 .fold-card { cursor: pointer; }
 .fold-card.done .slot-line { color: var(--ok); }
@@ -234,6 +240,26 @@ p { margin: 0; }
 
 .alts { display: flex; flex-direction: column; gap: 6px; }
 .alt { display: grid; grid-template-columns: 30px minmax(0,1fr) auto; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; background: var(--surface); text-align: left; width: 100%; }
+.sheet.alt-sheet { max-height: 90vh; max-height: 90dvh; padding-top: 0; }
+.alt-top { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 16px 0 10px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
+.alt-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.alt-cab h2 { margin: 2px 0 0; }
+.alt-sec { margin-top: 4px; }
+.alt-f { cursor: pointer; }
+.alt-cab-b { display: flex; gap: 8px; flex: none; }
+.alt-pic-l { position: relative; display: block; }
+.alt-l { position: absolute; top: -5px; left: -5px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 4px; background: var(--accent); color: var(--bg); font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; }
+.alt-f.abierta { border-color: var(--accent); }
+.alt-det { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.alt-det-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.alt-det-fotos img { width: 100%; aspect-ratio: 3 / 2; max-height: 72px; object-fit: cover; border-radius: 6px; background: var(--foto-fondo); display: block; }
+.alt-det-tip { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.alt-f .alt-pic { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; background: var(--foto-fondo); display: block; }
+.alt-asa { width: 34px; height: 34px; display: grid; place-items: center; color: var(--muted); touch-action: none; cursor: grab; }
+.alt-asa svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.alt-orig { opacity: .35; }
+.alt-fant { position: fixed; z-index: 60; pointer-events: none; box-shadow: 0 14px 34px var(--sombra-arrastre); }
+.alt-nueva { color: var(--accent); font-weight: 600; border-style: dashed; }
 .alt .letter { font-family: var(--display); font-weight: 700; font-size: 20px; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); }
 .alt.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .alt.on .letter { background: var(--accent); color: var(--accent-ink); }
@@ -2666,10 +2692,17 @@ function act(a, v) {
       break;
     case 'bodyClose': S.bodySheet = false; break;
     case 'bodyMode': S.bodyMode = v; break;
-    case 'altSheet': S.ed = si; S.altSheet = true; break;
+    case 'altSheet': { S.ed = si; S.altSheet = true; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; break; }
+    // Cancelar deja las opciones como estaban al abrir la hoja
+    case 'altCancela': { const d = DAY[S.ed], c = S.altCopia; if (d && c) { d.alts = [...c.alts]; d.noSug = [...c.noSug]; afterAltEdit(); S.alt[S.ed] = c.alt || 0; S.draft = makeDraft(S.si); } S.altSheet = false; S.altElige = null; S.altAbre = null; S.altCopia = null; break; }
+    case 'altAbre': S.altAbre = S.altAbre === v ? null : v; break;
     // cuadros vacíos con + en la tarjeta del slot: agregan la opción B o C ahí mismo (Italo 2026-12-03)
     case 'altAddHoy': S.altHoyPrev = S.ed; S.ed = +v; S.altHoy = true; S.pick = 'alt'; S.q = ''; break;
-    case 'altSheetClose': S.altSheet = false; break;
+    case 'altSheetClose': S.altSheet = false; S.altElige = null; S.altAbre = null; S.altCopia = null; break;
+    case 'altToca': S.altElige = { k: +v }; S.altAbre = null; break;
+    case 'altOtro': S.altElige = { id: v }; S.altAbre = null; break;
+    case 'altEligeNo': S.altElige = null; break;
+    case 'altPone': { const i = v.lastIndexOf(','), id = v.slice(0, i), k = +v.slice(i + 1); const d = DAY[S.ed]; if (d && EX[id]) { altPoner(d, id, k); afterAltEdit(); } S.altElige = null; break; }
     case 'exInfo': S.exInfo = v; break;
     case 'pesoGuia':
       if (puedeGuiarPeso(si)) S.guiaPeso = { si, id: exIdOf(si), paso: 'elegir' };
@@ -4035,6 +4068,98 @@ function edSheet() {
     ${viewRutina()}
   </div></div>`;
 }
+// ---------- Ordena tus opciones (Italo 2026-12-10) ----------
+// Arriba las opciones del slot, que se ordenan arrastrando por las tres líneas. Abajo el resto de los ejercicios,
+// primero los que se parecen a la opción A. Uno de abajo se puede arrastrar hacia arriba (entra en esa posición y
+// saca la última) o tocar para elegir cuál reemplaza. Tocar una de arriba ofrece con cuál cambiarla: si es otra
+// opción, se intercambian; si no, la reemplaza.
+const ASA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg>';
+function altOtros(d, sin) {
+  const a = EX[d.alts[0]] || {}, p = a.p || [], pt = x => (x.p[0] === p[0] ? 2 : 0) + (x.pat === a.pat ? 2 : 0) + (x.p.some(m => p.includes(m)) || x.s.some(m => p.includes(m)) ? 1 : 0);
+  return Object.entries(EX).filter(([id]) => !(sin || d.alts).includes(id))
+    .sort((x, y) => pt(y[1]) - pt(x[1]) || x[1].n.localeCompare(y[1].n, 'es'));
+}
+const altFila = (id, l, a, v, asa, extra, det) => `<div class="alt alt-f${det ? ' abierta' : ''}" data-a="${a}" data-v="${v}" role="button" tabindex="0" aria-expanded="${det ? 'true' : 'false'}"${asa ? ` data-arr="${asa}"` : ''}>${l != null ? `<span class="alt-pic-l">${exFoto(id, 'alt-pic')}<span class="alt-l">${l}</span></span>` : `${exFoto(id, 'alt-pic')}`}<span style="min-width:0"><span class="name">${esc(EX[id].n)}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m => MUS[m]).join(', ')}</span></span>${extra || ''}${asa ? `<span class="alt-asa" aria-label="Arrastrar">${ASA}</span>` : '<span></span>'}${det || ''}</div>`;
+// Detalle compacto al tocar una fila: fotos, músculos, el consejo clave y el botón para cambiarla o agregarla.
+function altDet(id, btn, a, v) {
+  const e = EX[id], tip = (TEC[id] && (TEC[id].ojo[0] || TEC[id].como[0])) || '';
+  return `<div class="alt-det">${IMG[id] ? `<div class="alt-det-fotos"><img src="${IMG[id][0]}" alt=""><img src="${IMG[id][1]}" alt=""></div>` : ''}
+    <span class="sub">${e.p.map(m => MUS[m]).join(', ')}${e.s.length ? ` · también ${e.s.map(m => MUS[m]).join(', ')}` : ''}</span>
+    ${tip ? `<span class="alt-det-tip">${esc(tip)}</span>` : ''}
+    <button class="btn primary block" data-a="${a}" data-v="${v}">${btn}</button></div>`;
+}
+function altSheetHtml() {
+  const d = DAY[S.ed], x = S.altElige;
+  if (x) {
+    // segundo paso: con qué cambiar una opción (x.k) o cuál opción reemplaza un ejercicio de abajo (x.id)
+    if (x.id) return `<div class="sheet-bg" data-a="altEligeNo"><div class="sheet pick alt-sheet" data-a="noop">
+      <span class="eyebrow">${esc(EX[x.id].n)}</span><h2>¿Cuál reemplaza?</h2>
+      <div class="alts">${d.alts.map((id, k) => altFila(id, LET[k], 'altPone', `${x.id},${k}`)).join('')}
+      ${d.alts.length < MAXALT ? `<button class="alt alt-nueva" data-a="altPone" data-v="${x.id},${d.alts.length}"><span class="letter">${LET[d.alts.length]}</span><span>Agregar como opción ${LET[d.alts.length]}</span><span></span></button>` : ''}</div>
+      <button class="btn ghost block" data-a="altEligeNo">Volver</button></div></div>`;
+    const id = d.alts[x.k];
+    return `<div class="sheet-bg" data-a="altEligeNo"><div class="sheet pick alt-sheet" data-a="noop">
+      <span class="eyebrow">Opción ${LET[x.k]} · ${esc(EX[id].n)}</span><h2>Cambiar por…</h2>
+      ${d.alts.length > 1 ? `<span class="eyebrow alt-sec">Tus opciones</span><div class="alts">${d.alts.map((o, k) => k === x.k ? '' : altFila(o, LET[k], 'altPone', `${o},${x.k}`)).join('')}</div>` : ''}
+      <span class="eyebrow alt-sec">Otros ejercicios</span>
+      <div class="alts">${altOtros(d).map(([o]) => altFila(o, null, 'altPone', `${o},${x.k}`)).join('')}</div>
+      <button class="btn ghost block" data-a="altEligeNo">Volver</button></div></div>`;
+  }
+  return `<div class="sheet-bg" data-a="altSheetClose"><div class="sheet pick alt-sheet" data-a="noop">
+    <div class="alt-top">
+      <div class="alt-cab"><span style="min-width:0"><span class="eyebrow">${esc(d.name)}</span><h2>Ordena tus opciones</h2></span><span class="alt-cab-b"><button class="btn ghost" data-a="altCancela">Cancelar</button><button class="btn primary" data-a="altSheetClose">Listo</button></span></div>
+      <div class="alts" id="altMias">${d.alts.map((id, k) => altFila(id, LET[k], 'altAbre', `k:${k}`, `k:${k}`, '', S.altAbre === `k:${k}` ? altDet(id, 'Cambiar ejercicio', 'altToca', k) : '')).join('')}</div>
+    </div>
+    <span class="eyebrow alt-sec">Otros ejercicios</span>
+    <div class="alts">${altOtros(d).map(([id]) => altFila(id, null, 'altAbre', id, `id:${id}`, '', S.altAbre === id ? altDet(id, 'Agregar', 'altOtro', id) : '')).join('')}</div>
+  </div></div>`;
+}
+// Pone el ejercicio id en la posición k: si ya es opción, se intercambian; si no, reemplaza (o se agrega si k es nueva).
+function altPoner(d, id, k) {
+  const a = d.alts, j = a.indexOf(id);
+  if (j >= 0) { [a[j], a[k]] = [a[k], a[j]]; return; }
+  if (k < a.length) d.noSug = [...(d.noSug || []), a[k]];
+  a[k] = id;
+}
+// Soltar al arrastrar: src 'k:2' (una opción) o 'id:press_banca' (uno de abajo); t = posición de llegada.
+function altSoltar(d, src, t) {
+  const a = d.alts;
+  if (src.startsWith('k:')) { const k = +src.slice(2), [x] = a.splice(k, 1); a.splice(Math.min(t, a.length), 0, x); return; }
+  const id = src.slice(3); if (a.includes(id)) return;
+  a.splice(Math.min(t, a.length), 0, id);
+  if (a.length > Math.max(3, MAXALT - 1)) d.noSug = [...(d.noSug || []), a.pop()];
+}
+const ap = { el: null, src: null, y0: 0, t: null, fant: null };
+document.addEventListener('pointerdown', ev => {
+  const h = ev.target.closest('.alt-sheet .alt-asa'); if (!h) return;
+  const fila = h.closest('[data-arr]'); if (!fila) return;
+  ev.preventDefault();
+  const r = fila.getBoundingClientRect(), f = fila.cloneNode(true);
+  f.classList.add('alt-fant'); Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px' });
+  document.body.appendChild(f); fila.classList.add('alt-orig');
+  Object.assign(ap, { el: fila, src: fila.dataset.arr, y0: ev.clientY - r.top, t: null, fant: f });
+  if (navigator.vibrate) navigator.vibrate(10);
+});
+document.addEventListener('pointermove', ev => {
+  if (!ap.el) return; ev.preventDefault();
+  ap.fant.style.top = (ev.clientY - ap.y0) + 'px';
+  const mias = document.getElementById('altMias'); if (!mias) return;
+  const filas = [...mias.children].filter(x => x !== ap.el), caja = mias.getBoundingClientRect();
+  filas.forEach(x => x.classList.remove('drop-before', 'drop-after'));
+  if (ev.clientY > caja.bottom + 30) { ap.t = null; return; }
+  const i = filas.findIndex(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
+  if (i >= 0) { filas[i].classList.add('drop-before'); ap.t = i; } else if (filas.length) { filas[filas.length - 1].classList.add('drop-after'); ap.t = filas.length; } else ap.t = 0;
+}, { passive: false });
+document.addEventListener('touchmove', ev => { if (ap.el) ev.preventDefault(); }, { passive: false });
+function apSoltar() {
+  if (!ap.el) return;
+  const { src, t, fant } = ap; ap.el.classList.remove('alt-orig'); ap.el = null; fant.remove();
+  lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
+  const d = S.altSheet && DAY[S.ed]; if (!d || t == null) { render(); return; }
+  altSoltar(d, src, t); afterAltEdit(); guardarTodo(); render();
+}
+document.addEventListener('pointerup', apSoltar);
+document.addEventListener('pointercancel', apSoltar);
 // Alternativas sugeridas para un slot: mismo patrón y músculo principal que la opción A,
 // primero las de otro equipo. Se muestran aparte y hay que confirmarlas (Italo 2026-11-30).
 function sugAlts(d) {
@@ -4214,13 +4339,7 @@ function render() {
     <div class="plegend">${['alta','media','baja'].map(k => `<div class="${k === DAY[S.si].prio ? 'cur' : ''}"><span class="pico ${k}">${prioSvg(k)}</span><span><b>${k[0].toUpperCase() + k.slice(1)}.</b> ${PRIO_TXT[k]}</span></div>`).join('')}</div>
     <button class="btn primary block" data-a="prioClose">Entendido</button>
   </div></div>` : ''}
-  ${S.altSheet && !S.pick ? `<div class="sheet-bg" data-a="altSheetClose"><div class="sheet" data-a="noop">
-    <span class="eyebrow">Opciones de ${DAY[S.ed].name.toLowerCase()}</span><h2>Ordena tus opciones</h2>
-    <p class="small muted">La de arriba es tu primera opción y la que sale elegida al iniciar.</p>
-    <div class="alts">${altRows(DAY[S.ed])}</div>
-    ${DAY[S.ed].alts.length < MAXALT ? `<button class="btn ghost block" data-a="pickOpen" data-v="alt">+ Agregar otra opción</button>` : ''}
-    <button class="btn primary block" data-a="altSheetClose">Listo</button>
-  </div></div>` : ''}
+  ${S.altSheet && !S.pick ? altSheetHtml() : ''}
 ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" data-a="noop">
       <span class="eyebrow">${S.pick === 'new' ? 'Nuevo slot' : S.pick === 'today' ? (S.insAfter != null ? `Después de ${DAY[S.insAfter].name.toLowerCase()}` : 'Al final de la rutina de hoy') : `Opción ${LET[S.cambiarK != null ? S.cambiarK : DAY[S.ed].alts.length]} para ${DAY[S.ed].name}`}</span>
       <h2>${S.pick === 'today' ? 'Agregar ejercicio a hoy' : 'Elige un ejercicio'}</h2>
@@ -4288,7 +4407,8 @@ const ATRAS = { idx: 0, ignorar: 0, listo: false };
 // siguen dejando su entrada en el historial y el vigía solo suma cerrar con Esc.
 const VIGIAS = typeof CloseWatcher === 'function' ? [] : null;
 const VENTANAS_SIN_HISTORIAL = !!VIGIAS && /Android/i.test(navigator.userAgent);
-function nVentanas() { return document.querySelectorAll('#root .sheet-bg[data-a]').length; }
+// el segundo paso de «Ordena tus opciones» reemplaza la hoja, pero cuenta como un nivel más para que atrás vuelva al primero
+function nVentanas() { return document.querySelectorAll('#root .sheet-bg[data-a]').length + (S.altSheet && S.altElige ? 1 : 0); }
 function nivelAtras() {
   return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
 }
@@ -4379,6 +4499,41 @@ document.addEventListener('pointercancel', () => { if (swEl) { swEl.style.transi
 let hpRaf = 0;
 const setHp = () => { hpRaf = 0; const t = document.querySelector('.top'); if (t) t.style.setProperty('--hp', Math.min(1, Math.max(0, scrollY / 140)).toFixed(3)); };
 addEventListener('scroll', () => { if (!hpRaf) hpRaf = requestAnimationFrame(setHp); }, { passive: true });
+
+// mantener apretada una opción A/B/C en la sesión para moverla a otra posición (Italo 2026-12-10)
+const op = { timer: null, active: false, el: null, si: null, k: null, x0: 0, y0: 0, t: null };
+function opFin() { clearTimeout(op.timer); op.timer = null; document.querySelectorAll('.opts .drop-before,.opts .drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
+const opHermanos = () => [...op.el.parentNode.querySelectorAll('.opt[data-a="pick"]')];
+document.addEventListener('pointerdown', ev => {
+  if (S.tab !== 'hoy' || ev.target.closest('.opt-info')) return;
+  const o = ev.target.closest('section[data-slot] .opts .opt[data-a="pick"]'); if (!o) return;
+  const sec = o.closest('[data-slot]'); if (DAY[+sec.dataset.slot].alts.length < 2) return;
+  Object.assign(op, { el: o, si: +sec.dataset.slot, k: +o.dataset.v, x0: ev.clientX, y0: ev.clientY, active: false, t: null });
+  op.timer = setTimeout(() => { op.active = true; o.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
+});
+document.addEventListener('pointermove', ev => {
+  if (!op.el) return;
+  if (!op.active) { if (Math.hypot(ev.clientX - op.x0, ev.clientY - op.y0) > 8) { opFin(); op.el = null; } return; }
+  ev.preventDefault();
+  op.el.style.transform = `translateX(${ev.clientX - op.x0}px)`;
+  const hs = opHermanos(), otros = hs.filter(x => x !== op.el);
+  otros.forEach(x => x.classList.remove('drop-before', 'drop-after'));
+  const i = otros.findIndex(x => { const r = x.getBoundingClientRect(); return ev.clientX < r.left + r.width / 2; });
+  if (i >= 0) { otros[i].classList.add('drop-before'); op.t = i; } else { otros[otros.length - 1].classList.add('drop-after'); op.t = otros.length; }
+}, { passive: false });
+document.addEventListener('touchmove', ev => { if (op.active) ev.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', ev => { if (ev.target.closest('.opts .opt')) ev.preventDefault(); });
+const opSoltar = () => {
+  if (!op.el) return;
+  const was = op.active, el = op.el, si = op.si, k = op.k, t = op.t; opFin(); op.el = null; op.active = false;
+  if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
+  el.classList.remove('dragging'); el.style.transform = '';
+  if (t == null || t === k) { render(); return; }
+  const a = DAY[si].alts, sel = exIdOf(si), [x] = a.splice(k, 1); a.splice(t, 0, x);
+  S.alt[si] = a.indexOf(sel); guardarTodo(); render();
+};
+document.addEventListener('pointerup', opSoltar);
+document.addEventListener('pointercancel', opSoltar);
 
 // mantener apretado el encabezado de un slot para moverlo
 const lp = { timer: null, active: false, el: null, slot: null, y0: 0, x0: 0, target: null, suppress: false };
