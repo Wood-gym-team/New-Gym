@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · Claude (hilo "Actualizar artefacto") · Comentarios de Cuenta más compacto
+
+- Comentario de Italo en el artefacto ("Esto que se compacte"): la tarjeta Comentarios de Cuenta pasa de dos filas altas a dos botones lado a lado (Dejar comentario / Mis comentarios o Ver comentarios). Baja de ~147 a ~99 px.
+- Pendiente: nada.
+
 ## 2026-12-10 · ChatGPT · Sesión guiada
 
 - A pedido de Italo, el PR #121 incluye «Guíame en esta sesión» como vista opcional. Presenta un ejercicio y una serie a la vez, muestra el equipo y la preparación del catálogo, y deja cambiar a una alternativa antes de la primera serie.

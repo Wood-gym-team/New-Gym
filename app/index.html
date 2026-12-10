@@ -1019,6 +1019,8 @@ html:has(.sheet-bg) { overflow: hidden; }
 .cuenta-titulo, .cuenta .cuenta-comentarios h2 { font: 700 20px/1.1 var(--display); }
 .cuenta-fila .small { font: 400 13px/1.35 var(--body); }
 .cuenta .cuenta-comentarios .slot-head { min-height: 30px; }
+.cuenta .com-acciones { margin-top: 8px; }
+.cuenta .com-acciones .btn { min-height: 38px; padding: 6px 10px; font-size: 14px; }
 .cuenta-pie { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
 .hs-ex { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--surface-2); }
 .hs-set { display: grid; grid-template-columns: 22px 1fr 1fr 1fr 32px; gap: 6px; align-items: center; }
@@ -4735,8 +4737,10 @@ function comentariosCard() {
   const pend = DB && DB.comentarios ? DB.comentarios.pendientes() : 0;
   return `<section class="card cuenta-comentarios">
     <div class="slot-head"><h2>Comentarios</h2>${pend ? `<span class="small muted">${pend} esperando envío</span>` : ''}</div>
-    <button class="hs-row cuenta-fila" data-a="fbBoton"><span>${FB.on ? 'Quitar burbuja' : 'Dejar comentario'}</span><span class="fold-chev" aria-hidden="true">›</span></button>
-    <button class="hs-row cuenta-fila" data-a="comAbrir"><span>${S.esAdmin ? 'Ver comentarios' : 'Mis comentarios'}</span><span class="fold-chev" aria-hidden="true">›</span></button>
+    <div class="btn-row com-acciones">
+      <button class="btn" data-a="fbBoton">${FB.on ? 'Quitar burbuja' : 'Dejar comentario'}</button>
+      <button class="btn" data-a="comAbrir">${S.esAdmin ? 'Ver comentarios' : 'Mis comentarios'}</button>
+    </div>
   </section>`;
 }
 function comSheet() {
