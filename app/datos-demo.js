@@ -8,6 +8,15 @@ window.crearDatosDemo = async function () {
   let T = null;
   try { T = JSON.parse(localStorage.getItem(CLAVE)); } catch { T = null; }
   if (!T || !T.rutinas) T = sembrar();
+  // semana de ejemplo (2026-12-10): lunes, miércoles y viernes con las 3 rutinas; se agrega una vez también a datos ya guardados
+  if (!T.ajustes) T.ajustes = {};
+  const aj = T.ajustes.invitado || { id: 'invitado', datos: {} };
+  if (!aj.datos) aj.datos = {};
+  if (!('semana' in aj.datos)) {
+    const ids = Object.values(T.rutinas).filter((r) => !r.borrado).sort((a, b) => a.orden - b.orden).map((r) => r.id);
+    aj.datos.semana = [[ids[0]], [], [ids[1]], [], [ids[2]], [], []].map((l) => l.filter(Boolean));
+    T.ajustes.invitado = aj;
+  }
   const persistir = () => { try { localStorage.setItem(CLAVE, JSON.stringify(T)); } catch {} };
   persistir();
   const oyentes = new Set();

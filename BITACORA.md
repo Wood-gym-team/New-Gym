@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-10 | Hilo Claude "Ordenar rutinas por día de la semana" | `claude/project-thread-mzi2ty` | `app/index.html` (lista de rutinas de Entrenamiento, arrastrar), `app/datos-demo.js` |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -42,6 +43,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-10 · Claude (hilo "Ordenar rutinas por día de la semana") · Semana de rutinas tipo calendario
+
+- Italo mandó una imagen de 7 íconos de calendario (LUN–DOM) y uno de calendario completo, y pidió ordenar las rutinas en la semana y arrastrarlas de un día a otro, con un acceso a todas.
+- En Entrenamiento, bajo "Rutinas": 8 hojas de calendario (4 × 2). Cada día muestra el nombre de sus rutinas; hoy va con el borde del color del tema. Tocar un día muestra sus rutinas abajo; "Todas" muestra la lista completa con los días de cada una ("· Vie, Dom").
+- Arrastrar: mantener apretado el nombre en un día y soltarlo en otro (se mueve); o mantener apretada una rutina de la lista y soltarla sobre un día (desde un día se mueve, desde Todas se agrega). Soltar en "Todas" la saca del día. Sin arrastrar: al abrir una rutina, botones L M M J V S D.
+- Se guarda en `ajustes.datos.semana` (sin tocar la base). "¿Qué entrenas hoy?" muestra primero las de hoy. Una rutina nueva creada mirando un día queda en ese día. Datos de ejemplo: Lun, Mié y Vie con las 3 rutinas.
+- Es un plan flexible: no vuelve la rotación ni "Te toca" (DECISIONES "Sin días numerados"); día vacío = "Libre".
+- Pendiente: que Italo lo pruebe en la versión de prueba del PR y confirme antes de fusionar. Al fusionar, sacar la línea de "En curso".
+- Commit: el de este PR.
 
 ## 2026-12-10 · Claude (hilo "Traer cambios de ChatGPT a la app") · Botón «Agregar peso corporal» más chico
 

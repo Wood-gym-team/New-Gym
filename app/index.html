@@ -888,6 +888,28 @@ html:has(.sheet-bg) { overflow: hidden; }
 /* carrusel de ejercicios en Entrenamiento (Italo 2026-12-05) */
 .sec-recup { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
 .sec-t { display: flex; align-items: center; justify-content: space-between; min-height: 0; margin: 6px 2px -8px; }
+/* Semana de rutinas (Italo 2026-12-10): 7 días como hojas de calendario + "Todas". Se arrastra de un día a otro. */
+.sem { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; margin: 14px 0 4px; }
+.sem-dia { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-height: 84px; padding: 13px 5px 6px; border: 1.5px solid var(--line); border-top-width: 7px; border-radius: 7px; background: var(--surface); color: var(--ink); text-align: center; font: inherit; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; transition: border-color .15s, background .15s, transform .15s; }
+/* argollas del calendario */
+.sem-dia::before { content: ""; position: absolute; top: -12px; left: 14%; right: 14%; height: 10px; background: radial-gradient(circle at 50% 50%, var(--muted) 0 2.2px, transparent 2.7px) 0 0 / 20% 100% repeat-x; pointer-events: none; }
+.sem-dia .sem-n { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: .04em; line-height: 1; }
+.sem-dia.hoy { border-color: var(--accent); }
+.sem-dia.hoy .sem-n { color: var(--accent); }
+.sem-dia.sel { background: var(--accent-soft); }
+.sem-dia.sem-drop { border-color: var(--ok); background: var(--ok-soft); transform: scale(1.05); }
+.sem-chips { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sem-chip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; padding: 2px 3px; border-radius: 4px; background: var(--surface-2); font-size: 10.5px; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; }
+.sem-chip.mas { display: block; background: none; color: var(--muted); padding: 0; }
+.sem-todas .sem-cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; width: 62%; margin: 2px auto 0; }
+.sem-todas .sem-cal i { aspect-ratio: 1; border-radius: 1.5px; background: var(--ink); opacity: .75; }
+.sem-todas .sem-c { font-size: 11px; color: var(--muted); }
+.sem-fant { position: fixed; z-index: 60; pointer-events: none; padding: 5px 9px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 12.5px; font-weight: 600; box-shadow: 0 10px 26px rgba(10, 20, 40, .3); transform: translate(-50%, -130%); white-space: nowrap; }
+.sem-libre { padding: 14px 2px; border-bottom: 1px solid var(--line); }
+.rut-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 2px 0 10px; }
+.rut-dias button { height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; }
+.rut-dias button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.rut-item.dragging.hacia-dia { opacity: 0; }
 .exc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; padding: 0 0 10px; }
 .exc-it { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; border-radius: 10px; background: transparent; padding: 4px 0; color: inherit; }
 .exc-it:active { background: var(--surface-2); }
@@ -1629,6 +1651,7 @@ async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   META = { ...META_BASE, ...(a.metas || {}) };
   S.perfil = a.perfil || {};
+  S.semana = semNorm(a.semana);
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
@@ -2373,6 +2396,8 @@ function act(a, v) {
     case 'goSesion': S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0); break;
     case 'home': S.home = true; window.scrollTo(0, 0); break;
     case 'rutVer': S.rutVer = S.rutVer === +v ? null : +v; break;
+    case 'semVer': S.semDia = +v; S.rutVer = null; break;
+    case 'semTog': { const [d, id] = v.split(','); if (semDiasDe(id).includes(+d)) semQuitar(id, +d); else semPoner(id, +d); semGuardar(); break; }
     case 'rutGo': S.hoyVacio = false; {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
       if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
@@ -2464,7 +2489,10 @@ function act(a, v) {
       S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === nuevas[0].id); window.scrollTo(0, 0);
       setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${nuevas[0].id}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); break;
     }
-    case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; break;
+    case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
+      // creada mirando un día: queda en ese día
+      { const d = semVista(); if (d < 7) { semPoner(RUT[RUT.length - 1].id, d); semGuardar(); } }
+      S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; break;
     case 'rutDel': {
       const k = S.edRut; if (!rutCanDel(k)) break;
       if (k === S.rut && S.logs.length) { S.edMsg = 'Esta rutina tiene una sesión en curso. Termínala antes de eliminarla.'; break; }
@@ -3263,7 +3291,9 @@ function empBoton(corto) {
 }
 const empLibreBoton = () => `<button class="btn ghost block emp-libre" data-a="empLibre"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Entrenar sin rutina</button>`;
 function empSheet() {
-  const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre);
+  // primero las que pusiste para hoy en la semana (Italo 2026-12-10); las demás siguen igual
+  const deHoy = new Set(semIds(hoyDia()));
+  const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre).sort(([a], [b]) => deHoy.has(b.id) - deHoy.has(a.id));
   const item = ([x, k]) => `<div class="rut-item" data-a="empGo" data-v="${k}">
       <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span>${x.last ? `<span>${x.last}</span>` : ''}</span></span></button>
       <span class="rut-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
@@ -3574,22 +3604,57 @@ function exAccSheet() {
     <button class="btn ghost block" data-a="exAccNueva">+ Crear rutina con este ejercicio</button>
   </div></div>`;
 }
+// Semana de rutinas (Italo 2026-12-10): cada día de la semana tiene las rutinas que la persona le asignó.
+// Es un plan flexible: un día vacío es día libre y nada obliga a seguirlo (DECISIONES: sin "Te toca").
+// Se guarda en los ajustes de la cuenta (ajustes.datos.semana: 7 listas de ids de rutina, lunes primero).
+const DIAS = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'], SEM_L = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'], DIAS_1 = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+const hoyDia = () => (new Date().getDay() + 6) % 7;
+const semNorm = v => Array.from({ length: 7 }, (_, d) => Array.isArray(v && v[d]) ? [...new Set(v[d].filter(x => typeof x === 'string'))] : []);
+// ids de un día que siguen existiendo como rutina propia
+const semIds = d => { const ok = new Set(RUT.filter(r => !interna(r)).map(r => r.id)); return ((S.semana || [])[d] || []).filter(id => ok.has(id)); };
+const semDiasDe = id => (S.semana || []).map((l, d) => l.includes(id) ? d : -1).filter(d => d >= 0);
+function semGuardar() { S.semana = Array.from({ length: 7 }, (_, d) => semIds(d)); const v = S.semana; enCola(() => DB.ajustes.guardar({ semana: v })); }
+function semPoner(id, d) { S.semana = semNorm(S.semana); if (!S.semana[d].includes(id)) S.semana[d].push(id); }
+function semQuitar(id, d) { S.semana = semNorm(S.semana); S.semana[d] = S.semana[d].filter(x => x !== id); }
+// día que se ve abajo: el que tocaste; si no, hoy; y si la semana está vacía, todas (así quien parte ve sus rutinas)
+const semVista = () => S.semDia != null ? S.semDia : (S.semana || []).some((_, d) => semIds(d).length) ? hoyDia() : 7;
+function semHtml() {
+  const sel = semVista(), hoy = hoyDia(), nom = id => { const r = RUT.find(x => x.id === id); return r ? r.name : ''; };
+  const dia = d => {
+    const ids = semIds(d), max = 2;
+    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${ids.length ? ids.map(nom).map(esc).join(', ') : 'libre'}">
+      <span class="sem-n">${DIAS[d]}</span>
+      <span class="sem-chips">${ids.slice(0, max).map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${ids.length > max ? `<span class="sem-chip mas">+${ids.length - max}</span>` : ''}</span>
+    </button>`;
+  };
+  const n = RUT.filter(r => !interna(r)).length;
+  return `<div class="sem" role="group" aria-label="Rutinas de la semana">${[0, 1, 2, 3, 4, 5, 6].map(dia).join('')}
+    <button class="sem-dia sem-todas${sel === 7 ? ' sel' : ''}" data-a="semVer" data-v="7" data-sem="7" aria-pressed="${sel === 7}" aria-label="Todas las rutinas">
+      <span class="sem-n">TODAS</span><span class="sem-cal" aria-hidden="true">${'<i></i>'.repeat(8)}</span><span class="sem-c">${n}</span>
+    </button></div>`;
+}
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
   const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}" data-rut="${k}" data-id="${x.id}">
-      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>${x.last ? `<span>${x.last}</span>` : ''}` : ''}</span></span></button>
+      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>${x.last ? `<span>${x.last}</span>` : ''}` : ''}</span></span></button>
       <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
+        ${x.auto || x.libre ? '' : `<div class="rut-dias" role="group" aria-label="Días de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semTog" data-v="${d},${x.id}" aria-pressed="${semDiasDe(x.id).includes(d)}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>`}
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
         <button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>
       </div>` : ''}
     </div>`;
+  const sel = semVista(), todas = sel === 7, delDia = todas ? null : new Set(semIds(sel));
+  // en un día: sus rutinas, más la que está en curso aunque no sea de ese día
+  const lista = RUT.map((x, k) => x.auto || (delDia && !delDia.has(x.id) && !enCurso(k)) ? '' : item(x, k));
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
-    <div class="rut-list">${RUT.map((x, k) => x.auto ? '' : item(x, k)).join('')}</div>
+    ${semHtml()}
+    <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
+    <div class="rut-list">${lista.join('')}${!todas && !lista.join('') ? '<p class="sem-libre small muted">Libre</p>' : ''}</div>
     ${RUT.some(x => x.auto) ? `<div class="sec-t sec-recup"><span class="eyebrow">Por recuperar</span></div>
     <div class="rut-list">${RUT.map((x, k) => x.auto ? item(x, k) : '').join('')}</div>` : ''}
     ${empLibreBoton()}
@@ -4296,9 +4361,17 @@ document.addEventListener('pointermove', ev => {
   if (!rp.active) { if (Math.hypot(ev.clientX - rp.x0, ev.clientY - rp.y0) > 8) { rpLimpiar(); rp.el = null; } return; }
   ev.preventDefault();
   if (rp.caja) { const r = rp.caja.getBoundingClientRect(); if (ev.clientY < r.top + 90) rp.caja.scrollTop -= 12; else if (ev.clientY > r.bottom - 70) rp.caja.scrollTop += 12; }
-  rp.el.style.transform = `translateY(${ev.clientY - rp.y0 + (rp.caja ? rp.caja.scrollTop - rp.s0 : 0)}px)`;
+  rp.el.style.transform = `translate(${rp.tipo === 'rut' ? ev.clientX - rp.x0 : 0}px, ${ev.clientY - rp.y0 + (rp.caja ? rp.caja.scrollTop - rp.s0 : 0)}px)`;
   const items = [...document.querySelectorAll(RP_SEL[rp.tipo])].filter(x => x !== rp.el);
   document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
+  // rutina sobre un día de la semana: se suelta ahí (Italo 2026-12-10)
+  const dia = rp.tipo === 'rut' ? semBajo(ev.clientX, ev.clientY) : null;
+  rp.el.classList.toggle('hacia-dia', dia != null);
+  // sobre los días, la tarjeta se achica a una etiqueta con el nombre que sigue al dedo
+  if (dia != null && !rp.fant) { const r = RUT[rp.k]; rp.fant = document.createElement('div'); rp.fant.className = 'sem-fant'; rp.fant.textContent = r ? r.name : ''; document.body.appendChild(rp.fant); }
+  if (dia == null && rp.fant) { rp.fant.remove(); rp.fant = null; }
+  if (rp.fant) { rp.fant.style.left = ev.clientX + 'px'; rp.fant.style.top = ev.clientY + 'px'; }
+  if (dia != null) { rp.target = { dia }; return; }
   const t = items.find(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
   if (t) { t.classList.add('drop-before'); rp.target = { k: rpKey(t), after: false }; }
   else if (items.length) { const l = items[items.length - 1]; l.classList.add('drop-after'); rp.target = { k: rpKey(l), after: true }; }
@@ -4311,7 +4384,9 @@ function rpSoltar() {
   // posición de cada una antes de soltar, para que el cambio de orden se vea deslizándose
   const sel = RP_SEL[tipo], antes = {}; document.querySelectorAll(sel).forEach(x => { antes[x.dataset.id] = x.getBoundingClientRect().top; });
   if (el) { el.classList.remove('dragging'); el.style.transform = ''; }
+  semMarcar(null); if (el) el.classList.remove('hacia-dia'); if (rp.fant) { rp.fant.remove(); rp.fant = null; }
   if (!tg) { render(); deslizar(antes, sel); return; }
+  if (tg.dia != null) { semSoltar(RUT[k] && RUT[k].id, semVista(), tg.dia); return; }
   const at = (tg.k > k ? tg.k - 1 : tg.k) + (tg.after ? 1 : 0);
   if (tipo === 'ed') {
     if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; render(); deslizar(antes, sel); return; }
@@ -4327,6 +4402,50 @@ function rpSoltar() {
   useDay(S.rut); guardarTodo(); render(); deslizar(antes, sel);
   enCola(async () => { await recargarRegistro(); setTimeout(render, 350); });
 }
+// Semana: qué día está bajo el dedo y qué pasa al soltar ahí.
+function semBajo(x, y) {
+  const t = [...document.querySelectorAll('.sem-dia[data-sem]')].find(e => { const r = e.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top - 8 && y <= r.bottom; });
+  const d = t ? +t.dataset.sem : null; semMarcar(d); return d;
+}
+function semMarcar(d) { document.querySelectorAll('.sem-dia').forEach(e => e.classList.toggle('sem-drop', d != null && +e.dataset.sem === d)); }
+// de: día de donde viene (7 = desde Todas); a: día donde se suelta (7 = Todas, o sea quitarla del día)
+function semSoltar(id, de, a) {
+  if (!id || de === a) { render(); return; }
+  if (a === 7) semQuitar(id, de);
+  else { if (de < 7) semQuitar(id, de); semPoner(id, a); }
+  semGuardar(); if (navigator.vibrate) navigator.vibrate(10); render();
+}
+// mantener apretado el nombre de una rutina en un día del calendario para llevarla a otro día
+const sc = { timer: null, active: false, el: null, de: null, id: null, x0: 0, y0: 0, dia: null, fant: null };
+function scFin() { clearTimeout(sc.timer); sc.timer = null; if (sc.fant) sc.fant.remove(); sc.fant = null; semMarcar(null); }
+document.addEventListener('pointerdown', ev => {
+  const c = ev.target.closest && ev.target.closest('.sem-chip[data-chip]'); if (!c) return;
+  const [de, id] = c.dataset.chip.split(',');
+  Object.assign(sc, { el: c, de: +de, id, x0: ev.clientX, y0: ev.clientY, active: false, dia: null });
+  sc.timer = setTimeout(() => {
+    sc.active = true; if (navigator.vibrate) navigator.vibrate(15);
+    const f = document.createElement('div'); f.className = 'sem-fant'; f.textContent = c.textContent;
+    f.style.left = sc.x0 + 'px'; f.style.top = sc.y0 + 'px'; document.body.appendChild(f); sc.fant = f; c.style.opacity = '.35';
+  }, 320);
+});
+document.addEventListener('pointermove', ev => {
+  if (!sc.el) return;
+  if (!sc.active) { if (Math.hypot(ev.clientX - sc.x0, ev.clientY - sc.y0) > 8) { scFin(); sc.el = null; } return; }
+  ev.preventDefault();
+  sc.fant.style.left = ev.clientX + 'px'; sc.fant.style.top = ev.clientY + 'px';
+  sc.dia = semBajo(ev.clientX, ev.clientY);
+}, { passive: false });
+document.addEventListener('touchmove', ev => { if (sc.active) ev.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('.sem-dia')) ev.preventDefault(); });
+function scSoltar() {
+  const was = sc.active, el = sc.el, d = sc.dia; scFin(); sc.el = null; sc.active = false;
+  if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
+  if (el) el.style.opacity = '';
+  if (d == null) { render(); return; }
+  semSoltar(sc.id, sc.de, d);
+}
+document.addEventListener('pointerup', scSoltar);
+document.addEventListener('pointercancel', scSoltar);
 function deslizar(antes, sel) {
   document.querySelectorAll(sel).forEach(x => {
     const dy = (antes[x.dataset.id] ?? 0) - x.getBoundingClientRect().top; if (!dy) return;
