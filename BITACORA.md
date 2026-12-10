@@ -47,7 +47,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - Comentario de Italo en el artefacto: la hoja ahora muestra arriba, fija, las opciones del slot (se reordenan arrastrando la manilla de 3 rayas) y abajo todos los demás ejercicios, primero los relacionados (mismo músculo o patrón).
 - Arrastrar uno de abajo hacia arriba lo pone en esa posición y saca a la última opción. Tocar uno de abajo pregunta a cuál reemplaza. Tocar una opción de arriba ofrece todo: otra opción actual (intercambian posición) u otro ejercicio (la reemplaza).
-- Pendiente: que Italo lo pruebe y apruebe el PR. Rama `claude/project-thread-zi24yg`.
+- Pendiente: que Italo lo pruebe y apruebe el PR. Rama `claude/ordena-opciones-17969344985762`.
 
 ## 2026-12-10 · ChatGPT · Sesión guiada
 
