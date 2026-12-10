@@ -3970,6 +3970,9 @@ function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
     <div><h1>${titulo}</h1>${bajada ? `<p class="small muted">${bajada}</p>` : ''}</div>
   </header>`;
 }
+// casillas de las series (peso, reps, RIR); ver renderTrasCasilla
+const esCasilla = el => !!(el && el.matches && el.matches('input.cell'));
+let renderPendiente = false;
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
@@ -3993,6 +3996,12 @@ function render() {
   // Las imágenes fijas de los encabezados se guardan antes de redibujar y se vuelven a poner después.
   // Si se creara un <img> nuevo en cada redibujo, el navegador la decodifica de nuevo y a veces
   // pinta un cuadro vacío: ese era el parpadeo de los encabezados (Italo, 2026-12-09).
+  renderPendiente = false;
+  // si se redibuja con una casilla de serie activa (p. ej. al sincronizar), el foco vuelve a la misma casilla
+  const act = document.activeElement, focoCasilla = esCasilla(act) && r.contains(act) ? {
+    sel: act.dataset.drop != null ? `input.cell[data-drop="${act.dataset.drop}"][data-f="${act.dataset.f}"]` : act.dataset.set != null ? `input.cell[data-set="${act.dataset.set}"][data-f="${act.dataset.f}"]` : null,
+    slot: act.closest('[data-slot]')?.dataset.slot, ini: act.selectionStart, fin: act.selectionEnd, valor: act.value,
+  } : null;
   const fijas = new Map();
   r.querySelectorAll('img[data-fija]').forEach(im => { if (im.complete && im.naturalWidth) fijas.set(im.outerHTML, im); });
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
@@ -4057,6 +4066,10 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   </div></div>` : ''}`;
   if (fijas.size) r.querySelectorAll('img[data-fija]').forEach(im => { const v = fijas.get(im.outerHTML); if (v) { im.replaceWith(v); fijas.delete(im.outerHTML); } });
   window.MUNECO.actualizar(r);
+  if (focoCasilla && focoCasilla.sel) {
+    const caja = focoCasilla.slot != null ? r.querySelector(`[data-slot="${focoCasilla.slot}"]`) : r, el = caja && caja.querySelector(focoCasilla.sel);
+    if (el) { if (el.value !== focoCasilla.valor) el.value = focoCasilla.valor; el.focus({ preventScroll: true }); try { el.setSelectionRange(focoCasilla.ini, focoCasilla.fin); } catch {} }
+  }
   excFlip();
   S.pulse = false; S.restIn = false;
   { const sh = r.querySelector('.ed-sheet'); if (sh && shTop != null) { sh.scrollTop = shTop;
@@ -4320,18 +4333,29 @@ document.addEventListener('change', ev => {
     if (raw && Number.isFinite(v) && dp && (v >= 0 || (f === 'w' && esDominada(l.ex)))) {
       dp[f] = f === 'w' ? fromU(v) : v; cambiarDrop(S.si, dp);
     }
-    guardarTodo(); render(); return;
+    guardarTodo(); renderTrasCasilla(); return;
   }
   if (!t.dataset || t.dataset.set == null) return;
   selSlot(ev);
   const i = +t.dataset.set, f = t.dataset.f, raw = t.value.trim(), n = numeroIngresado(raw);
   const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : n;
-  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { render(); return; }
+  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { renderTrasCasilla(); return; }
   if (l) { l[f] = v; cambiarSerie(si, l); }
   else if (i === logsFor(si).length) { S.draft[f] = v; const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
   else { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
   guardarTodo();
-  render();
+  renderTrasCasilla();
+});
+// Al pasar de una casilla de la serie (peso, reps, RIR) a otra, no se redibuja: redibujar borra la casilla
+// donde ibas y el celular cierra el teclado (Italo, 2026-12-10). El valor ya quedó guardado; se dibuja
+// cuando el foco sale de las casillas o al tocar un botón.
+function renderTrasCasilla() {
+  renderPendiente = true;
+  // el cambio se avisa antes de que el foco llegue a la casilla nueva: se espera a que llegue
+  setTimeout(() => { if (renderPendiente && !esCasilla(document.activeElement)) { renderPendiente = false; render(); } }, 0);
+}
+document.addEventListener('focusout', ev => {
+  if (renderPendiente && !esCasilla(ev.relatedTarget)) setTimeout(() => { if (renderPendiente && !esCasilla(document.activeElement)) { renderPendiente = false; render(); } }, 0);
 });
 document.addEventListener('input', ev => {
   const fila = ev.target.dataset && ev.target.dataset.set != null && ev.target.closest('.sl-row.cur');
