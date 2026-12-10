@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-10 | Hilo Claude "Ordenar rutinas por día de la semana" | `claude/project-thread-mzi2ty` | `app/index.html` (lista de rutinas de Entrenamiento, arrastrar), `app/datos-demo.js` |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -66,8 +65,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo (comentario): en vez de "Comodín", que se llame "Series pendientes" o parecido. En pantalla ahora dice **Series pendientes** (las sesiones ya guardadas como "Comodín" conservan su nombre en el historial).
 - Se trajo `main` al día (PR 121 de ChatGPT, sesión guiada); el único choque fue la bitácora.
 - Italo (comentario): "saca las fechas, nada que ver ahí". Las tarjetas de rutina en Entrenamiento ya no muestran la fecha de la última vez.
-- Pendiente: que Italo lo pruebe en la versión de prueba del PR y confirme antes de fusionar. Al fusionar, sacar la línea de "En curso".
+- Se trajo `main` al día otra vez (PR 122, «Ordena tus opciones»); el único choque fue la bitácora.
+- Italo pidió fusionar tal como está en el artefacto: queda en 4 × 2. Se sacó la línea de "En curso".
 - Commit: el de este PR.
+
+## 2026-12-10 · Claude (hilo "Agregar botón para empezar entrenamiento") · Rehace «Ordena tus opciones»
+
+- Comentario de Italo en el artefacto: la hoja ahora muestra arriba, fija, las opciones del slot (se reordenan arrastrando la manilla de 3 rayas) y abajo todos los demás ejercicios, primero los relacionados (mismo músculo o patrón).
+- Arrastrar uno de abajo hacia arriba lo pone en esa posición y saca a la última opción. Tocar uno de abajo pregunta a cuál reemplaza. Tocar una opción de arriba ofrece todo: otra opción actual (intercambian posición) u otro ejercicio (la reemplaza).
+- Después (más comentarios de Italo): botón «Cancelar»; tocar una fila abre un detalle compacto con fotos y «Cambiar ejercicio» o «Agregar»; atrás vuelve al primer paso; en la sesión, mantener apretada una opción A/B/C la mueve.
+- Pendiente: que Italo lo pruebe y apruebe el PR. Rama `claude/ordena-opciones-17969344985762`.
 
 ## 2026-12-10 · ChatGPT · Sesión guiada
 
