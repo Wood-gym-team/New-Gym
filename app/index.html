@@ -3649,7 +3649,7 @@ function semHtml() {
     const nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])];
     return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
       <span class="sem-n">${DIAS[d]}</span>
-      ${vistas ? `<span class="sem-cuerpo">${semFig([...ids, ...(rec ? [rec.id] : [])])}<span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
+      ${vistas ? `<span class="sem-cuerpo">${semFig([...ids, ...(rec ? [rec.id] : [])])}<span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} ${total - vistas > 1 ? 'rutinas' : 'rutina'} más</span>` : ''}</span></span>` : ''}
     </button>`;
   };
   const n = RUT.filter(r => !interna(r)).length;
