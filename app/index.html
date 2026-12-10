@@ -890,10 +890,10 @@ html:has(.sheet-bg) { overflow: hidden; }
 .sec-t { display: flex; align-items: center; justify-content: space-between; min-height: 0; margin: 6px 2px -8px; }
 /* Semana de rutinas (Italo 2026-12-10): 7 días como hojas de calendario + "Todas". Se arrastra de un día a otro. */
 .sem { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; margin: 14px 0 4px; }
-.sem-dia { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-height: 84px; padding: 13px 5px 6px; border: 1.5px solid var(--line); border-top-width: 7px; border-radius: 7px; background: var(--surface); color: var(--ink); text-align: center; font: inherit; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; transition: border-color .15s, background .15s, transform .15s; }
+.sem-dia { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 80px; padding: 7px 5px 6px; border: 1.5px solid var(--line); border-top-width: 7px; border-radius: 7px; background: var(--surface); color: var(--ink); text-align: center; font: inherit; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; transition: border-color .15s, background .15s, transform .15s; }
 /* argollas del calendario */
 .sem-dia::before { content: ""; position: absolute; top: -12px; left: 14%; right: 14%; height: 10px; background: radial-gradient(circle at 50% 50%, var(--muted) 0 2.2px, transparent 2.7px) 0 0 / 20% 100% repeat-x; pointer-events: none; }
-.sem-dia .sem-n { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: .04em; line-height: 1; }
+.sem-dia .sem-n { font-family: var(--display); font-weight: 600; font-size: 11.5px; letter-spacing: .08em; line-height: 1; color: var(--muted); margin-top: -3px; }
 .sem-dia.hoy { border-color: var(--accent); }
 .sem-dia.hoy .sem-n { color: var(--accent); }
 .sem-dia.sel { background: var(--accent-soft); }
@@ -901,7 +901,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .sem-chips { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .sem-chip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; padding: 2px 3px; border-radius: 4px; background: var(--surface-2); font-size: 10.5px; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; }
 .sem-chip.mas { display: block; background: none; color: var(--muted); padding: 0; }
-.sem-todas .sem-cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; width: 62%; margin: 2px auto 0; }
+.sem-todas .sem-cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; width: 58%; margin: 4px auto 0; }
 .sem-todas .sem-cal i { aspect-ratio: 1; border-radius: 1.5px; background: var(--ink); opacity: .75; }
 .sem-todas .sem-c { font-size: 11px; color: var(--muted); }
 .sem-fant { position: fixed; z-index: 60; pointer-events: none; padding: 5px 9px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 12.5px; font-weight: 600; box-shadow: 0 10px 26px rgba(10, 20, 40, .3); transform: translate(-50%, -130%); white-space: nowrap; }

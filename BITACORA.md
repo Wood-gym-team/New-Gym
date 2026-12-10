@@ -51,6 +51,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Arrastrar: mantener apretado el nombre en un día y soltarlo en otro (se mueve); o mantener apretada una rutina de la lista y soltarla sobre un día (desde un día se mueve, desde Todas se agrega). Soltar en "Todas" la saca del día. Sin arrastrar: al abrir una rutina, botones L M M J V S D.
 - Se guarda en `ajustes.datos.semana` (sin tocar la base). "¿Qué entrenas hoy?" muestra primero las de hoy. Una rutina nueva creada mirando un día queda en ese día. Datos de ejemplo: Lun, Mié y Vie con las 3 rutinas.
 - Es un plan flexible: no vuelve la rotación ni "Te toca" (DECISIONES "Sin días numerados"); día vacío = "Libre".
+- Italo (comentario en el artefacto): "quítale protagonismo al día, déjalo más chico, arribita". El nombre del día ahora es chico, gris y pegado arriba de la hoja (hoy sigue en el color del tema).
 - Pendiente: que Italo lo pruebe en la versión de prueba del PR y confirme antes de fusionar. Al fusionar, sacar la línea de "En curso".
 - Commit: el de este PR.
 
