@@ -62,6 +62,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo (comentario): "déjalo en 4x2 para ver cómo se ve". Prueba en 4 columnas × 2 filas (clase `.sem.c4`): nombres arriba y el muñeco apoyado abajo al centro. El diseño en 2 columnas sigue en el CSS; para volver basta sacar `c4`. Falta que Italo elija cuál queda.
 - Italo (comentario): "opaca los vacíos, ponle punteado". Los días sin rutinas van con borde punteado, sin fondo y más transparentes (menos si es hoy o el elegido).
 - Italo (comentario): "si agarro el muñeco, que igual pueda arrastrar las rutinas". Mantener apretado el muñeco de un día lleva todas sus rutinas (y el Comodín, si está ahí) a otro día; soltarlo en "Todas" saca del día las rutinas (el Comodín se queda).
+- Italo (comentario): "mejor no opaques los vacíos; que se opaquen levemente todos menos el seleccionado". Los vacíos solo llevan borde punteado; todas las hojas quedan un poco atenuadas salvo la elegida.
 - Pendiente: que Italo lo pruebe en la versión de prueba del PR y confirme antes de fusionar. Al fusionar, sacar la línea de "En curso".
 - Commit: el de este PR.
 

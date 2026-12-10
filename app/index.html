@@ -908,9 +908,10 @@ html:has(.sheet-bg) { overflow: hidden; }
 .sem-dia.hoy { border-color: var(--accent); }
 .sem-dia.hoy .sem-n { color: var(--accent); }
 .sem-dia.sel { background: var(--accent-soft); }
-/* días sin rutinas: más opacos y con borde punteado (Italo 2026-12-10) */
-.sem-dia.vacio { border-style: solid dashed dashed; background: transparent; opacity: .5; }
-.sem-dia.vacio.sel, .sem-dia.vacio.hoy { opacity: .85; }
+/* días sin rutinas: borde punteado. Todas las hojas se atenúan un poco menos la elegida (Italo 2026-12-10) */
+.sem-dia.vacio { border-style: solid dashed dashed; }
+.sem-dia:not(.sel) { opacity: .72; }
+.sem-dia.sel { opacity: 1; }
 .sem-dia.sem-drop { border-color: var(--ok); background: var(--ok-soft); transform: scale(1.05); }
 /* dentro del día: un muñeco apoyado abajo a la izquierda y los nombres en lista (Italo 2026-12-10) */
 .sem-cuerpo { display: flex; align-items: flex-end; gap: 4px; flex: 1; margin: 0 -7px -8px; overflow: hidden; border-radius: 0 0 6px 6px; }
