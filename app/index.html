@@ -914,6 +914,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .sem-dia.sem-drop { border-color: var(--ok); background: var(--ok-soft); transform: scale(1.05); }
 /* dentro del día: un muñeco apoyado abajo a la izquierda y los nombres en lista (Italo 2026-12-10) */
 .sem-cuerpo { display: flex; align-items: flex-end; gap: 4px; flex: 1; margin: 0 -7px -8px; overflow: hidden; border-radius: 0 0 6px 6px; }
+.sem-arr { flex: none; display: flex; align-items: flex-end; align-self: stretch; }
 .sem-fig { flex: none; display: block; margin-left: 4px; transform: translateY(12px); }
 .sem-fig .bodyfig, .sem-fig svg { height: 82px; width: auto; display: block; }
 .sem-lista { flex: 1; min-width: 0; align-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 0 7px 8px 0; text-align: left; }
@@ -3644,6 +3645,7 @@ const hoyDia = () => (new Date().getDay() + 6) % 7;
 // día del Comodín (Por recuperar): parte en el último de la semana y se puede mover (Italo 2026-12-10); va en ajustes.datos.semanaComodin
 const semRecup = () => Number.isInteger(S.semRecup) && S.semRecup >= 0 && S.semRecup < 7 ? S.semRecup : 6;
 const SEM_COMODIN = 'comodin';
+const SEM_TODO = 'todo'; // al arrastrar el muñeco de un día se mueven todas sus rutinas (Italo 2026-12-10)
 function semRecupPoner(d) { S.semRecup = d; enCola(() => DB.ajustes.guardar({ semanaComodin: d })); }
 const semNorm = v => Array.from({ length: 7 }, (_, d) => Array.isArray(v && v[d]) ? [...new Set(v[d].filter(x => typeof x === 'string'))] : []);
 // ids de un día que siguen existiendo como rutina propia
@@ -3666,7 +3668,7 @@ function semHtml() {
     const nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])];
     return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${vistas ? '' : ' vacio'}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
       <span class="sem-n">${DIAS[d]}</span>
-      ${vistas ? `<span class="sem-cuerpo">${semFig([...ids, ...(rec ? [rec.id] : [])])}<span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
+      ${vistas ? `<span class="sem-cuerpo"><span class="sem-arr" data-chip="${d},${SEM_TODO}" data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])])}</span><span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
     </button>`;
   };
   const n = RUT.filter(r => !interna(r)).length;
@@ -4452,6 +4454,12 @@ function semMarcar(d) { document.querySelectorAll('.sem-dia').forEach(e => e.cla
 // de: día de donde viene (7 = desde Todas); a: día donde se suelta (7 = Todas, o sea quitarla del día)
 function semSoltar(id, de, a) {
   if (!id || de === a) { render(); return; }
+  // el muñeco lleva todo el día: sus rutinas y, si está ahí, el Comodín
+  if (id === SEM_TODO) {
+    if (a < 7 && semRecup() === de && RUT.some(x => x.auto)) semRecupPoner(a);
+    semIds(de).forEach(r => { semQuitar(r, de); if (a < 7) semPoner(r, a); });
+    semGuardar(); if (navigator.vibrate) navigator.vibrate(10); render(); return;
+  }
   // el Comodín no se saca de la semana: solo cambia de día
   if (id === SEM_COMODIN) { if (a < 7) semRecupPoner(a); if (navigator.vibrate) navigator.vibrate(10); render(); return; }
   if (a === 7) semQuitar(id, de);
@@ -4462,12 +4470,12 @@ function semSoltar(id, de, a) {
 const sc = { timer: null, active: false, el: null, de: null, id: null, x0: 0, y0: 0, dia: null, fant: null };
 function scFin() { clearTimeout(sc.timer); sc.timer = null; if (sc.fant) sc.fant.remove(); sc.fant = null; semMarcar(null); }
 document.addEventListener('pointerdown', ev => {
-  const c = ev.target.closest && ev.target.closest('.sem-chip[data-chip]'); if (!c) return;
+  const c = ev.target.closest && ev.target.closest('.sem-chip[data-chip], .sem-arr[data-chip]'); if (!c) return;
   const [de, id] = c.dataset.chip.split(',');
   Object.assign(sc, { el: c, de: +de, id, x0: ev.clientX, y0: ev.clientY, active: false, dia: null });
   sc.timer = setTimeout(() => {
     sc.active = true; if (navigator.vibrate) navigator.vibrate(15);
-    const f = document.createElement('div'); f.className = 'sem-fant'; f.textContent = (c.querySelector('.sem-chip') || c).textContent;
+    const f = document.createElement('div'); f.className = 'sem-fant'; f.textContent = c.dataset.nom || c.textContent;
     f.style.left = sc.x0 + 'px'; f.style.top = sc.y0 + 'px'; document.body.appendChild(f); sc.fant = f; c.style.opacity = '.35';
   }, 320);
 });
