@@ -49,7 +49,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo (comentario en el artefacto): el botón «Agregar peso corporal» de dominadas, más delgado y menos largo, centrado. Ahora mide 34 px de alto y llega hasta la «t» de «Última vez» (ancho total menos 40 px) 
 - Italo: al tocarlo, la ventana de Datos personales quedaba bajo el teclado. Ahora las ventanas (`.sheet-bg`) se apoyan sobre el teclado usando `visualViewport` (variables `--teclado` y `--teclado-arriba`) y se deslizan si no caben. Como en el artefacto el teclado igual la tapaba, Datos personales (que abre con el teclado) ahora se abre arriba (`.sheet-arriba`).
 - Italo: al guardar peso y altura fuera de Cuenta, aparece un aviso breve: «Puedes cambiarlos cuando quieras en Cuenta → Datos personales» (`avisoBreve`).
-- Italo: «Tu peso registrado» en dominadas ahora es un botón que abre Datos personales (`.peso-registrado`).(clase `.peso-corporal-entrada`).
+- Italo: «Tu peso registrado» en dominadas ahora es un botón que abre Datos personales (`.peso-registrado`).
+- Italo: «Elegir peso inicial» (de Codex) queda igual que «Agregar peso corporal»: delgado, centrado y hasta la «t» de «Última vez».(clase `.peso-corporal-entrada`).
 - Commit: el de este PR.
 
 ## 2026-12-10 · Claude (hilo "Evitar que el teclado se cierre al registrar") · El teclado sigue abierto al pasar de casilla
