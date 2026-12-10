@@ -3667,21 +3667,21 @@ function pesoInicialSheet() {
     <h2 id="pesoInicialTitulo">${probar ? 'Prueba una carga' : 'Elige tu peso inicial'}</h2>
     <p><b>Tu plan para este ejercicio:</b> ${series} ${series === 1 ? 'serie' : 'series'} de ${rango} repeticiones. En la primera, apunta a ${reps}.</p>
     ${!probar && !manual ? `
-      <p>No necesitas saber tu máximo. Prueba una carga liviana y ajústala según cómo se sienta.</p>
+      <p>No necesitas saber tu máximo. Busca una carga con la que puedas hacer las ${reps} repeticiones de tu primera serie y todavía te queden 2 o 3 más.</p>
       <button class="btn primary block" data-a="pesoPaso" data-v="probar">No sé qué peso usar</button>
       <button class="btn ghost block" data-a="pesoPaso" data-v="manual">Ya sé qué peso usar</button>` : ''}
     ${probar ? `
-      <p>${inicio} Haz una prueba de hasta ${reps} repeticiones controladas. Para antes si pierdes la técnica o sientes dolor.</p>
+      <p>${inicio} Tu meta de prueba son <b>${reps} repeticiones</b>. Al llegar a esa meta, para y estima cuántas más podrías hacer con buena técnica. Para antes si pierdes el control o sientes dolor.</p>
       <details class="small"><summary>Cómo hacer el ejercicio</summary><ol>${TEC[g.id].como.map(paso => `<li>${esc(paso)}</li>`).join('')}</ol></details>
       <p class="small muted">La prueba no cuenta. Si necesitas ajustar la carga, descansa y prueba de nuevo. Si tienes dudas, quédate con la opción liviana.</p>` : ''}
     ${probar || manual ? campo : ''}
     ${g.error ? `<p class="small" role="alert">${esc(g.error)}</p>` : ''}
     ${probar ? `
-      <b>¿Cómo te fue?</b>
+      <b>¿Cómo te fue con la meta de ${reps} repeticiones?</b>
       <div class="peso-opciones">
-        <button class="btn ghost block" data-a="pesoAjuste" data-v="facil">Fácil: me quedaban varias más</button>
-        <button class="btn primary block" data-a="pesoAplicar">Bien: me quedaban 2 o 3 más</button>
-        <button class="btn ghost block" data-a="pesoAjuste" data-v="dificil">Difícil: no llegué con control o no me quedaban 2 más</button>
+        <button class="btn ghost block" data-a="pesoAjuste" data-v="facil">Hice ${reps} y me quedaban 4 o más</button>
+        <button class="btn primary block" data-a="pesoAplicar">Hice ${reps} y me quedaban 2 o 3</button>
+        <button class="btn ghost block" data-a="pesoAjuste" data-v="dificil">No llegué a ${reps} con control o me quedaban menos de 2</button>
       </div>
       ${ajuste ? `<p class="peso-ajuste" role="status">${ajuste}</p>` : ''}
       ${g.ajuste === 'facil' ? '<button class="btn ghost block" data-a="pesoAplicar">Usar esta carga liviana</button>' : ''}` : ''}
