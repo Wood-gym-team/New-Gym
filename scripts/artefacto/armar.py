@@ -52,6 +52,9 @@ rep('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta na
     # el visor del artefacto pinta el body de blanco; la app pone el fondo en <html> (PR 112), así que el body va transparente
     '<style>body{background:transparent}</style>\n')
 rep('</head>\n<body>\n', '')
+# el visor de artefactos pone data-theme="light"/"dark" en <html> según el modo de claude.ai y pisaba el tema de la app;
+# en el artefacto la app usa data-tema, que el visor no toca (woodgym.fit no cambia)
+h = h.replace('data-theme', 'data-tema').replace('dataset.theme', 'dataset.tema')
 rep('</body>\n</html>', '')
 # versión de revisión: entra directo, sin pantalla de cuenta
 rep("if (!e.usuario && !invitado) {", "if (false) {")
