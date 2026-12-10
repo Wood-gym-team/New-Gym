@@ -65,6 +65,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo (comentario): "mejor no opaques los vacíos; que se opaquen levemente todos menos el seleccionado". Los vacíos solo llevan borde punteado; todas las hojas quedan un poco atenuadas salvo la elegida.
 - Italo (comentario): en vez de "Comodín", que se llame "Series pendientes" o parecido. En pantalla ahora dice **Series pendientes** (las sesiones ya guardadas como "Comodín" conservan su nombre en el historial).
 - Se trajo `main` al día (PR 121 de ChatGPT, sesión guiada); el único choque fue la bitácora.
+- Italo (comentario): "saca las fechas, nada que ver ahí". Las tarjetas de rutina en Entrenamiento ya no muestran la fecha de la última vez.
 - Pendiente: que Italo lo pruebe en la versión de prueba del PR y confirme antes de fusionar. Al fusionar, sacar la línea de "En curso".
 - Commit: el de este PR.
 
