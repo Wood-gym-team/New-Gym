@@ -58,6 +58,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo (comentario): "2 columnas dentro del día, el muñeco y abajo el nombre de la rutina, 2 rutinas por día". Cada día muestra hasta 2 rutinas lado a lado, cada una con su muñeco (lado principal) y el nombre abajo; si hay más, "+N". Se arrastra tomando el muñeco o el nombre.
 - Italo (comentario): "el por recuperar se debe incluir en un día, el último de la semana". El Comodín ya no va en la sección aparte "Por recuperar": aparece dentro del domingo (con su muñeco y el nombre en un borde punteado, no se arrastra) y en la lista del domingo. No sale en "Todas" porque no es una rutina guardada. Si está en curso, se ve en el día que estés mirando.
 - Italo (comentario): el muñeco "queda muy flotando" y con más de 2 rutinas "queda raro". Ahora cada día tiene un solo muñeco con los músculos de todas sus rutinas, apoyado en el borde de abajo a la izquierda (los pies se cortan en el borde), y los nombres en lista a la derecha (hasta 3, luego "+N rutinas más").
+- Italo (comentario): el Comodín "lo tengo que poder mover". Parte en domingo y se arrastra a otro día como las demás (o con L M M J V S D al abrirlo; ahí se elige un solo día). Soltarlo en "Todas" no hace nada: siempre está en algún día. Se guarda en `ajustes.datos.semanaComodin`.
 - Pendiente: que Italo lo pruebe en la versión de prueba del PR y confirme antes de fusionar. Al fusionar, sacar la línea de "En curso".
 - Commit: el de este PR.
 

@@ -1658,7 +1658,7 @@ async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   META = { ...META_BASE, ...(a.metas || {}) };
   S.perfil = a.perfil || {};
-  S.semana = semNorm(a.semana);
+  S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
@@ -2404,6 +2404,7 @@ function act(a, v) {
     case 'home': S.home = true; window.scrollTo(0, 0); break;
     case 'rutVer': S.rutVer = S.rutVer === +v ? null : +v; break;
     case 'semVer': S.semDia = +v; S.rutVer = null; break;
+    case 'semRecup': semRecupPoner(+v); break;
     case 'semTog': { const [d, id] = v.split(','); if (semDiasDe(id).includes(+d)) semQuitar(id, +d); else semPoner(id, +d); semGuardar(); break; }
     case 'rutGo': S.hoyVacio = false; {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
@@ -3627,7 +3628,10 @@ function exAccSheet() {
 // Se guarda en los ajustes de la cuenta (ajustes.datos.semana: 7 listas de ids de rutina, lunes primero).
 const DIAS = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'], SEM_L = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'], DIAS_1 = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 const hoyDia = () => (new Date().getDay() + 6) % 7;
-const SEM_RECUP = 6; // día del Comodín (Por recuperar): el último de la semana
+// día del Comodín (Por recuperar): parte en el último de la semana y se puede mover (Italo 2026-12-10); va en ajustes.datos.semanaComodin
+const semRecup = () => Number.isInteger(S.semRecup) && S.semRecup >= 0 && S.semRecup < 7 ? S.semRecup : 6;
+const SEM_COMODIN = 'comodin';
+function semRecupPoner(d) { S.semRecup = d; enCola(() => DB.ajustes.guardar({ semanaComodin: d })); }
 const semNorm = v => Array.from({ length: 7 }, (_, d) => Array.isArray(v && v[d]) ? [...new Set(v[d].filter(x => typeof x === 'string'))] : []);
 // ids de un día que siguen existiendo como rutina propia
 const semIds = d => { const ok = new Set(RUT.filter(r => !interna(r)).map(r => r.id)); return ((S.semana || [])[d] || []).filter(id => ok.has(id)); };
@@ -3644,12 +3648,12 @@ function semHtml() {
   const dia = d => {
     // un solo muñeco por día con los músculos de todas sus rutinas, apoyado en el borde de abajo de la hoja,
     // y los nombres en lista al lado (Italo 2026-12-10: con un muñeco por rutina "quedaba flotando")
-    const ids = semIds(d), rec = d === SEM_RECUP && auto ? auto : null, max = 3, propias = ids.slice(0, rec ? max - 1 : max);
+    const ids = semIds(d), rec = d === semRecup() && auto ? auto : null, max = 3, propias = ids.slice(0, rec ? max - 1 : max);
     const total = ids.length + (rec ? 1 : 0), vistas = propias.length + (rec ? 1 : 0);
     const nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])];
     return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
       <span class="sem-n">${DIAS[d]}</span>
-      ${vistas ? `<span class="sem-cuerpo">${semFig([...ids, ...(rec ? [rec.id] : [])])}<span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} ${total - vistas > 1 ? 'rutinas' : 'rutina'} más</span>` : ''}</span></span>` : ''}
+      ${vistas ? `<span class="sem-cuerpo">${semFig([...ids, ...(rec ? [rec.id] : [])])}<span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} ${total - vistas > 1 ? 'rutinas' : 'rutina'} más</span>` : ''}</span></span>` : ''}
     </button>`;
   };
   const n = RUT.filter(r => !interna(r)).length;
@@ -3665,7 +3669,7 @@ function viewInicio() {
       <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>${x.last ? `<span>${x.last}</span>` : ''}` : ''}</span></span></button>
       <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
-        ${x.auto || x.libre ? '' : `<div class="rut-dias" role="group" aria-label="Días de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semTog" data-v="${d},${x.id}" aria-pressed="${semDiasDe(x.id).includes(d)}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>`}
+        ${x.auto ? `<div class="rut-dias" role="group" aria-label="Día de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semRecup" data-v="${d}" aria-pressed="${semRecup() === d}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>` : x.libre ? '' : `<div class="rut-dias" role="group" aria-label="Días de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semTog" data-v="${d},${x.id}" aria-pressed="${semDiasDe(x.id).includes(d)}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>`}
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
         <button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>
       </div>` : ''}
@@ -3673,7 +3677,7 @@ function viewInicio() {
   const sel = semVista(), todas = sel === 7, delDia = todas ? null : new Set(semIds(sel));
   // en un día: sus rutinas, más la que está en curso aunque no sea de ese día
   // el Comodín va en el domingo (o donde sea, si está en curso); no está entre "Todas" porque no es una rutina guardada
-  const lista = RUT.map((x, k) => x.auto ? (sel === SEM_RECUP || enCurso(k) ? item(x, k) : '') : (delDia && !delDia.has(x.id) && !enCurso(k)) ? '' : item(x, k));
+  const lista = RUT.map((x, k) => x.auto ? (sel === semRecup() || enCurso(k) ? item(x, k) : '') : (delDia && !delDia.has(x.id) && !enCurso(k)) ? '' : item(x, k));
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
@@ -4435,6 +4439,8 @@ function semMarcar(d) { document.querySelectorAll('.sem-dia').forEach(e => e.cla
 // de: día de donde viene (7 = desde Todas); a: día donde se suelta (7 = Todas, o sea quitarla del día)
 function semSoltar(id, de, a) {
   if (!id || de === a) { render(); return; }
+  // el Comodín no se saca de la semana: solo cambia de día
+  if (id === SEM_COMODIN) { if (a < 7) semRecupPoner(a); if (navigator.vibrate) navigator.vibrate(10); render(); return; }
   if (a === 7) semQuitar(id, de);
   else { if (de < 7) semQuitar(id, de); semPoner(id, a); }
   semGuardar(); if (navigator.vibrate) navigator.vibrate(10); render();
