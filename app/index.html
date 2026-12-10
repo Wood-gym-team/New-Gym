@@ -3637,7 +3637,9 @@ function puedeGuiarPeso(si) {
 function pesoInicialSheet() {
   const g = S.guiaPeso, e = EX[g.id], unidad = unidadDe(g.si);
   const dom = esDominada(g.id), cuerpo = e.eq === 'Sin máquina';
-  const reps = DAY[g.si].reps[0];
+  const [reps, maxReps] = DAY[g.si].reps;
+  const series = nS(g.si);
+  const rango = reps === maxReps ? reps : `${reps}–${maxReps}`;
   const probar = g.paso === 'probar', manual = g.paso === 'manual';
   const inicio = dom ? 'Parte con tu peso corporal si lo controlas; si no, usa una máquina con asistencia o un elástico.'
     : cuerpo ? 'Prueba primero solo con tu peso corporal.'
@@ -3661,16 +3663,17 @@ function pesoInicialSheet() {
       <input class="txt" id="pesoInicialValor" inputmode="${dom ? 'text' : 'decimal'}" value="${esc(valor)}" aria-describedby="pesoUnidadAyuda" aria-invalid="${!!g.error}">
     </label><p class="small muted" id="pesoUnidadAyuda">${ayuda}</p>`;
   return `<div class="sheet-bg" data-a="pesoCerrar"><div class="sheet peso-inicial" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="pesoInicialTitulo">
-    <span class="eyebrow">${esc(e.n)} · Meta inicial: ${reps} repeticiones</span>
+    <span class="eyebrow">${esc(e.n)}</span>
     <h2 id="pesoInicialTitulo">${probar ? 'Prueba una carga' : 'Elige tu peso inicial'}</h2>
+    <p><b>Tu plan para este ejercicio:</b> ${series} ${series === 1 ? 'serie' : 'series'} de ${rango} repeticiones. En la primera, apunta a ${reps}.</p>
     ${!probar && !manual ? `
       <p>No necesitas saber tu máximo. Prueba una carga liviana y ajústala según cómo se sienta.</p>
       <button class="btn primary block" data-a="pesoPaso" data-v="probar">No sé qué peso usar</button>
       <button class="btn ghost block" data-a="pesoPaso" data-v="manual">Ya sé qué peso usar</button>` : ''}
     ${probar ? `
-      <p>${inicio} Intenta hasta ${reps} repeticiones controladas. Para antes si pierdes la técnica o sientes dolor.</p>
+      <p>${inicio} Haz una prueba de hasta ${reps} repeticiones controladas. Para antes si pierdes la técnica o sientes dolor.</p>
       <details class="small"><summary>Cómo hacer el ejercicio</summary><ol>${TEC[g.id].como.map(paso => `<li>${esc(paso)}</li>`).join('')}</ol></details>
-      <p class="small muted">Las pruebas no se registran. Si no sabes si podrías hacer más, quédate con la opción liviana.</p>` : ''}
+      <p class="small muted">La prueba no cuenta. Si necesitas ajustar la carga, descansa y prueba de nuevo. Si tienes dudas, quédate con la opción liviana.</p>` : ''}
     ${probar || manual ? campo : ''}
     ${g.error ? `<p class="small" role="alert">${esc(g.error)}</p>` : ''}
     ${probar ? `
@@ -3683,7 +3686,7 @@ function pesoInicialSheet() {
       ${ajuste ? `<p class="peso-ajuste" role="status">${ajuste}</p>` : ''}
       ${g.ajuste === 'facil' ? '<button class="btn ghost block" data-a="pesoAplicar">Usar esta carga liviana</button>' : ''}` : ''}
     ${manual ? '<button class="btn primary block" data-a="pesoAplicar">Usar en mi primera serie</button>' : ''}
-    ${probar || manual ? '<p class="small muted">La carga rellena tu primera serie. Solo entra al historial cuando registres la serie.</p><button class="btn ghost block" data-a="pesoPaso" data-v="elegir">Volver</button>' : ''}
+    ${probar || manual ? '<p class="small muted">La carga queda lista para tu primera serie. La app solo la registra cuando tú la marcas.</p><button class="btn ghost block" data-a="pesoPaso" data-v="elegir">Volver</button>' : ''}
     <button class="btn ghost block" data-a="pesoCerrar">Cerrar</button>
   </div></div>`;
 }
