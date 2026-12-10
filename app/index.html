@@ -908,6 +908,9 @@ html:has(.sheet-bg) { overflow: hidden; }
 .sem-dia.hoy { border-color: var(--accent); }
 .sem-dia.hoy .sem-n { color: var(--accent); }
 .sem-dia.sel { background: var(--accent-soft); }
+/* días sin rutinas: más opacos y con borde punteado (Italo 2026-12-10) */
+.sem-dia.vacio { border-style: solid dashed dashed; background: transparent; opacity: .5; }
+.sem-dia.vacio.sel, .sem-dia.vacio.hoy { opacity: .85; }
 .sem-dia.sem-drop { border-color: var(--ok); background: var(--ok-soft); transform: scale(1.05); }
 /* dentro del día: un muñeco apoyado abajo a la izquierda y los nombres en lista (Italo 2026-12-10) */
 .sem-cuerpo { display: flex; align-items: flex-end; gap: 4px; flex: 1; margin: 0 -7px -8px; overflow: hidden; border-radius: 0 0 6px 6px; }
@@ -3661,7 +3664,7 @@ function semHtml() {
     const ids = semIds(d), rec = d === semRecup() && auto ? auto : null, max = 3, propias = ids.slice(0, rec ? max - 1 : max);
     const total = ids.length + (rec ? 1 : 0), vistas = propias.length + (rec ? 1 : 0);
     const nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])];
-    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
+    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${vistas ? '' : ' vacio'}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
       <span class="sem-n">${DIAS[d]}</span>
       ${vistas ? `<span class="sem-cuerpo">${semFig([...ids, ...(rec ? [rec.id] : [])])}<span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
     </button>`;
