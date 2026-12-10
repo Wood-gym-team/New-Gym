@@ -43,6 +43,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · Claude (hilo "Evitar que el teclado se cierre al registrar") · El teclado sigue abierto al pasar de casilla
+
+- Italo (comentario en el artefacto): al cambiar el peso de una serie y tocar otra casilla, el teclado se cerraba y había que volver a tocarla. El `change` de la primera casilla redibujaba toda la pantalla y borraba la casilla que recibía el foco.
+- Ahora, si el foco pasa a otra casilla de serie (peso, reps, RIR o bajada), el valor se guarda igual pero no se redibuja (`renderTrasCasilla`); se redibuja cuando el foco sale de las casillas o al tocar un botón. No se vuelve a enfocar a la fuerza porque en iPhone un `focus()` fuera del toque no reabre el teclado. Además, si algo redibuja con una casilla activa (por ejemplo al sincronizar), `render()` devuelve el foco y el cursor a la misma casilla.
+- Reemplaza el PR 116 (mismo arreglo, pero redibujaba y volvía a enfocar).
+- Pendiente: que Italo lo pruebe en el celular en `pr/N/`.
+- Commit: el de este PR.
+
 ## 2026-12-09 · Codex · integración de la guía de peso inicial
 
 - Se verifica el flujo en pantalla de celular. En dominadas la guía admite peso corporal, asistencia y lastre con los mismos signos que el registro.
