@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · Claude (hilo "Ordenar rutinas por día de la semana") · Sacar rutinas arrastrando fuera del calendario
+
+- Italo (comentario en el artefacto): "si quiero sacar una rutina de un día, quiero poder hacerlo arrastrando el mono pa' afuera del calendario". Ahora, al soltar fuera de las hojas el muñeco de un día, se sacan todas las rutinas de ese día; al soltar un nombre, solo esa. Mientras se arrastra fuera, la etiqueta se pone roja con una ✕. Las Series pendientes no se sacan de la semana (soltarlas fuera no hace nada).
+- Pendiente: que Italo lo pruebe y apruebe el PR.
+- Commit: el de este PR.
+
 ## 2026-12-10 · Claude (hilo "Ordenar rutinas por día de la semana") · Semana de rutinas tipo calendario
 
 - Italo mandó una imagen de 7 íconos de calendario (LUN–DOM) y uno de calendario completo, y pidió ordenar las rutinas en la semana y arrastrarlas de un día a otro, con un acceso a todas.

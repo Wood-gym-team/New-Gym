@@ -964,6 +964,8 @@ html:has(.sheet-bg) { overflow: hidden; }
 .sem-todas .sem-cal i { aspect-ratio: 1; border-radius: 1.5px; background: var(--ink); opacity: .75; }
 .sem-todas .sem-c { font-size: 11px; color: var(--muted); line-height: 1; }
 .sem-fant { position: fixed; z-index: 60; pointer-events: none; padding: 5px 9px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 12.5px; font-weight: 600; box-shadow: 0 10px 26px rgba(10, 20, 40, .3); transform: translate(-50%, -130%); white-space: nowrap; }
+.sem-fant.fuera { background: var(--bad); color: var(--surface); opacity: .9; }
+.sem-fant.fuera::before { content: "✕ "; }
 .sem-libre { padding: 14px 2px; border-bottom: 1px solid var(--line); }
 .rut-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 2px 0 10px; }
 .rut-dias button { height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; }
@@ -4766,7 +4768,7 @@ function semSoltar(id, de, a) {
   semGuardar(); if (navigator.vibrate) navigator.vibrate(10); render();
 }
 // mantener apretado el nombre de una rutina en un día del calendario para llevarla a otro día
-const sc = { timer: null, active: false, el: null, de: null, id: null, x0: 0, y0: 0, dia: null, fant: null };
+const sc = { timer: null, active: false, el: null, de: null, id: null, x0: 0, y0: 0, dia: null, fant: null, fuera: false };
 function scFin() { clearTimeout(sc.timer); sc.timer = null; if (sc.fant) sc.fant.remove(); sc.fant = null; semMarcar(null); }
 document.addEventListener('pointerdown', ev => {
   const c = ev.target.closest && ev.target.closest('.sem-chip[data-chip], .sem-arr[data-chip]'); if (!c) return;
@@ -4784,13 +4786,21 @@ document.addEventListener('pointermove', ev => {
   ev.preventDefault();
   sc.fant.style.left = ev.clientX + 'px'; sc.fant.style.top = ev.clientY + 'px';
   sc.dia = semBajo(ev.clientX, ev.clientY);
+  // fuera del calendario: al soltar se saca del día (el Comodín no se saca de la semana)
+  sc.fuera = sc.dia == null && sc.id !== SEM_COMODIN && semFuera(ev.clientX, ev.clientY);
+  sc.fant.classList.toggle('fuera', sc.fuera);
 }, { passive: false });
+function semFuera(x, y) {
+  const g = document.querySelector('.sem'); if (!g) return false;
+  const r = g.getBoundingClientRect(); return x < r.left - 4 || x > r.right + 4 || y < r.top - 12 || y > r.bottom + 4;
+}
 document.addEventListener('touchmove', ev => { if (sc.active) ev.preventDefault(); }, { passive: false });
 document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('.sem-dia')) ev.preventDefault(); });
 function scSoltar() {
-  const was = sc.active, el = sc.el, d = sc.dia; scFin(); sc.el = null; sc.active = false;
+  const was = sc.active, el = sc.el, d = sc.dia, fuera = sc.fuera; scFin(); sc.el = null; sc.active = false; sc.fuera = false;
   if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
   if (el) el.style.opacity = '';
+  if (fuera) { semSoltar(sc.id, sc.de, 7); return; }
   if (d == null) { render(); return; }
   semSoltar(sc.id, sc.de, d);
 }
