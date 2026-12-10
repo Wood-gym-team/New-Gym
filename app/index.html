@@ -247,6 +247,8 @@ p { margin: 0; }
 .alt-sec { margin-top: 4px; }
 .alt-f { cursor: pointer; }
 .alt-cab-b { display: flex; gap: 8px; flex: none; }
+.alt-pic-l { position: relative; display: block; }
+.alt-l { position: absolute; top: -5px; left: -5px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 4px; background: var(--accent); color: var(--bg); font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; }
 .alt-f.abierta { border-color: var(--accent); }
 .alt-det { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
 .alt-det-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -4075,7 +4077,7 @@ function altOtros(d, sin) {
   return Object.entries(EX).filter(([id]) => !(sin || d.alts).includes(id))
     .sort((x, y) => pt(y[1]) - pt(x[1]) || x[1].n.localeCompare(y[1].n, 'es'));
 }
-const altFila = (id, l, a, v, asa, extra, det) => `<div class="alt alt-f${det ? ' abierta' : ''}" data-a="${a}" data-v="${v}" role="button" tabindex="0" aria-expanded="${det ? 'true' : 'false'}"${asa ? ` data-arr="${asa}"` : ''}>${l != null ? `<span class="letter">${l}</span>` : `${exFoto(id, 'alt-pic')}`}<span style="min-width:0"><span class="name">${esc(EX[id].n)}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m => MUS[m]).join(', ')}</span></span>${extra || ''}${asa ? `<span class="alt-asa" aria-label="Arrastrar">${ASA}</span>` : '<span></span>'}${det || ''}</div>`;
+const altFila = (id, l, a, v, asa, extra, det) => `<div class="alt alt-f${det ? ' abierta' : ''}" data-a="${a}" data-v="${v}" role="button" tabindex="0" aria-expanded="${det ? 'true' : 'false'}"${asa ? ` data-arr="${asa}"` : ''}>${l != null ? `<span class="alt-pic-l">${exFoto(id, 'alt-pic')}<span class="alt-l">${l}</span></span>` : `${exFoto(id, 'alt-pic')}`}<span style="min-width:0"><span class="name">${esc(EX[id].n)}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m => MUS[m]).join(', ')}</span></span>${extra || ''}${asa ? `<span class="alt-asa" aria-label="Arrastrar">${ASA}</span>` : '<span></span>'}${det || ''}</div>`;
 // Detalle compacto al tocar una fila: fotos, músculos, el consejo clave y el botón para cambiarla o agregarla.
 function altDet(id, btn, a, v) {
   const e = EX[id], tip = (TEC[id] && (TEC[id].ojo[0] || TEC[id].como[0])) || '';
