@@ -891,6 +891,16 @@ html:has(.sheet-bg) { overflow: hidden; }
 /* Semana de rutinas (Italo 2026-12-10): 7 días como hojas de calendario + "Todas". Se arrastra de un día a otro. */
 /* 2 columnas como la imagen de Italo: LUN–JUE a la izquierda, VIE–DOM y Todas a la derecha (Italo 2026-12-10) */
 .sem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 14px 10px; margin: 14px 0 4px; }
+/* 4 × 2 para probar (Italo 2026-12-10): LUN–JUE arriba, VIE–DOM y Todas abajo; nombres arriba y el muñeco apoyado abajo al centro */
+.sem.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-flow: row; gap: 14px 6px; }
+.sem.c4 .sem-dia { min-height: 132px; padding-left: 4px; padding-right: 4px; }
+.sem.c4 .sem-dia::before { left: 14%; right: 14%; }
+.sem.c4 .sem-cuerpo { flex-direction: column-reverse; align-items: center; justify-content: space-between; gap: 2px; margin: 0 -4px -8px; }
+.sem.c4 .sem-fig { margin-left: 0; transform: translateY(10px); }
+.sem.c4 .sem-fig .bodyfig, .sem.c4 .sem-fig svg { height: 64px; }
+.sem.c4 .sem-lista { align-self: stretch; align-items: center; padding: 0 4px; text-align: center; }
+.sem.c4 .sem-chip { font-size: 10.5px; }
+.sem.c4 .sem-mas { font-size: 10px; padding: 0; }
 .sem-dia { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-height: 92px; padding: 8px 7px 8px; border: 1.5px solid var(--line); border-top-width: 7px; border-radius: 7px; background: var(--surface); color: var(--ink); text-align: center; font: inherit; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; transition: border-color .15s, background .15s, transform .15s; }
 /* argollas del calendario */
 .sem-dia::before { content: ""; position: absolute; top: -12px; left: 22%; right: 22%; height: 10px; background: radial-gradient(circle at 50% 50%, var(--muted) 0 2.2px, transparent 2.7px) 0 0 / 20% 100% repeat-x; pointer-events: none; }
@@ -3653,11 +3663,11 @@ function semHtml() {
     const nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])];
     return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
       <span class="sem-n">${DIAS[d]}</span>
-      ${vistas ? `<span class="sem-cuerpo">${semFig([...ids, ...(rec ? [rec.id] : [])])}<span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} ${total - vistas > 1 ? 'rutinas' : 'rutina'} más</span>` : ''}</span></span>` : ''}
+      ${vistas ? `<span class="sem-cuerpo">${semFig([...ids, ...(rec ? [rec.id] : [])])}<span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
     </button>`;
   };
   const n = RUT.filter(r => !interna(r)).length;
-  return `<div class="sem" role="group" aria-label="Rutinas de la semana">${[0, 1, 2, 3, 4, 5, 6].map(dia).join('')}
+  return `<div class="sem c4" role="group" aria-label="Rutinas de la semana">${[0, 1, 2, 3, 4, 5, 6].map(dia).join('')}
     <button class="sem-dia sem-todas${sel === 7 ? ' sel' : ''}" data-a="semVer" data-v="7" data-sem="7" aria-pressed="${sel === 7}" aria-label="Todas las rutinas">
       <span class="sem-n">TODAS</span><span class="sem-cal" aria-hidden="true">${'<i></i>'.repeat(8)}</span><span class="sem-c">${n}</span>
     </button></div>`;
