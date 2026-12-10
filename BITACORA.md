@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · Claude (hilo "Evitar que el teclado se cierre al registrar") · Fondo blanco en el artefacto
+
+- Italo (comentario en el artefacto): "¿Por qué el fondo está blanco?". Desde el PR 112 la app pone el fondo en `<html>` y deja el `body` sin fondo; el visor de artefactos pinta el `body` de blanco y lo tapaba. `scripts/artefacto/armar.py` ahora agrega `body{background:transparent}` (solo en el artefacto; la app publicada no cambia). Artefacto republicado.
+- Commit: el de este PR.
+
 ## 2026-12-10 · Claude (hilo "Evitar que el teclado se cierre al registrar") · El teclado sigue abierto al pasar de casilla
 
 - Italo (comentario en el artefacto): al cambiar el peso de una serie y tocar otra casilla, el teclado se cerraba y había que volver a tocarla. El `change` de la primera casilla redibujaba toda la pantalla y borraba la casilla que recibía el foco.

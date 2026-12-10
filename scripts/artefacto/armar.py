@@ -48,7 +48,9 @@ for peso in ('regular', 'semibold'):
 muneco = 'data:image/webp;base64,' + base64.b64encode(open(f'{APP}/mapa-muscular-madera-dorada.webp', 'rb').read()).decode()
 rep('<script src="muneco.js"></script>', '<script>\nwindow.MUNECO_IMAGEN = ' + json.dumps(muneco) + ';\n'
     + open(f'{APP}/muneco.js', encoding='utf8').read() + '\n</script>')
-rep('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Woodgym</title>\n', '<title>Woodgym</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n')
+rep('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Woodgym</title>\n', '<title>Woodgym</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
+    # el visor del artefacto pinta el body de blanco; la app pone el fondo en <html> (PR 112), así que el body va transparente
+    '<style>body{background:transparent}</style>\n')
 rep('</head>\n<body>\n', '')
 rep('</body>\n</html>', '')
 # versión de revisión: entra directo, sin pantalla de cuenta
