@@ -733,6 +733,12 @@ html:has(.sheet-bg) { overflow: hidden; }
 /* con el teclado abierto, la ventana sube y queda sobre él; si no cabe, se desliza (Italo 2026-12-10) */
 .sheet-bg { top: var(--teclado-arriba, 0px); bottom: var(--teclado, 0px); }
 .sheet-bg > .sheet { max-height: 100%; overflow-y: auto; }
+/* Datos personales abre con el teclado: en el artefacto y en algunos celulares el teclado
+   tapa la pantalla sin avisar, así que esa ventana se abre arriba, lejos de él (Italo 2026-12-10) */
+.sheet-bg.sheet-arriba { align-items: flex-start; }
+.sheet-arriba > .sheet { border-top: 0; border-bottom: 1px solid var(--line); padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: 18px; }
+.sheet-bg.saliendo .sheet-arriba > .sheet, .sheet-bg.sheet-arriba.saliendo > .sheet { animation-name: hojaFueraArriba; }
+@keyframes hojaFueraArriba { to { transform: translateY(-100%); } }
 /* cerrar una ventana con el gesto atrás: baja y se va, sin la animación de cambio de página */
 .sheet-bg.saliendo { animation: fondoFuera .2s ease-in forwards; pointer-events: none; }
 .sheet-bg.saliendo .sheet { animation: hojaFuera .2s ease-in forwards; }
@@ -2035,7 +2041,7 @@ function perfilCard() {
 }
 function perfilSheet() {
   const F = S.perfilF;
-  return `<div class="sheet-bg" data-a="perfilCerrar"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo">
+  return `<div class="sheet-bg sheet-arriba" data-a="perfilCerrar"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo">
     <h2 id="perfilTitulo">Datos personales</h2>
     <p class="small muted">Tu peso corporal se usa para calcular la carga de las dominadas.</p>
     <label class="small" for="perfilPeso">Peso corporal (kg)</label>
