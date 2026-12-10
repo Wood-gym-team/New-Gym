@@ -52,6 +52,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Se guarda en `ajustes.datos.semana` (sin tocar la base). "¿Qué entrenas hoy?" muestra primero las de hoy. Una rutina nueva creada mirando un día queda en ese día. Datos de ejemplo: Lun, Mié y Vie con las 3 rutinas.
 - Es un plan flexible: no vuelve la rotación ni "Te toca" (DECISIONES "Sin días numerados"); día vacío = "Libre".
 - Italo (comentario en el artefacto): "quítale protagonismo al día, déjalo más chico, arribita". El nombre del día ahora es chico, gris y pegado arriba de la hoja (hoy sigue en el color del tema).
+- Italo (comentario): "deja los días ordenados en 2 columnas". Ahora van como en su imagen: LUN–JUE a la izquierda, VIE–DOM y Todas a la derecha; las hojas son más anchas y bajas.
 - Pendiente: que Italo lo pruebe en la versión de prueba del PR y confirme antes de fusionar. Al fusionar, sacar la línea de "En curso".
 - Commit: el de este PR.
 
