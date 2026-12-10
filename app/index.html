@@ -294,6 +294,14 @@ p { margin: 0; }
 .peso-registrado b { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 /* «Elegir peso inicial» y, en dominadas sin peso registrado, «Agregar peso corporal»: botón delgado y centrado; llega hasta la «t» de «Última vez» (Italo 2026-12-10) */
 .btn.peso-inicial-entrada, .btn.peso-corporal-entrada { align-self: center; width: calc(100% - 40px); min-height: 34px; padding: 5px 12px; margin-block: 6px; font-size: 14px; }
+.sesion-guia, .sesion-guia-serie, .sesion-guia-alts { display: grid; gap: 10px; min-width: 0; }
+.sesion-guia p, .sesion-guia h2, .sesion-guia h3 { margin: 0; }
+.sesion-guia-cab { display: grid; grid-template-columns: 64px minmax(0,1fr); align-items: center; gap: 10px; }
+.sesion-guia-foto { display: block; width: 64px; height: 56px; object-fit: contain; background: var(--surface-2); }
+.sesion-guia-serie { border-top: 1px solid var(--line); padding-top: 12px; }
+.sesion-guia-serie label { display: grid; gap: 4px; font-size: 13px; }
+.sesion-guia-serie .txt { min-width: 0; width: 100%; min-height: 42px; border-radius: 0; text-align: start; font-size: 16px; }
+.sesion-guia-campos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
 .peso-inicial .txt { border-radius: 0; }
 .peso-inicial label { display: grid; gap: 6px; }
 .peso-inicial p { margin: 0; }
@@ -1244,7 +1252,7 @@ const afterAltEdit = () => { if (S.edSheet) { resetSession(); return; } S.alt[S.
 const resetSession = force => { if (!force && S.edSheet && S.edRut !== S.rut) return; if (!force && S.logs.length) return;
   const reloj = !force && S.startAt ? { startAt: S.startAt, pausedAt: S.pausedAt, pausedTotal: S.pausedTotal, lastAct: S.lastAct } : null;
   resetBase(); if (reloj) Object.assign(S, reloj); };
-const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, pesosIniciales:{}, guiaPeso:null }); S.draft = makeDraft(0); };
+const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -1506,7 +1514,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','lastAct','home','recupNo','pend','pendListo'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 const claveSes = () => `gym-sesion-${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
 function guardarTodo() {
@@ -2381,6 +2389,45 @@ function act(a, v) {
       if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
       S.home = false; S.rutVer = null; S.atrasLista = true; window.scrollTo(0, 0); break;
     }
+    case 'sesionVistaGuiada': {
+      const disponibles = viewOrder().filter(j => !cutSet().has(j));
+      const j = disponibles.includes(si) && !isDone(si) ? si : disponibles.find(k => !isDone(k)) ?? disponibles[0];
+      if (j == null) break;
+      S.guiaSesion = true; S.guiaEsfuerzo = null; S.guiaVerAlts = null;
+      if (j !== si) { S.si = j; S.draft = makeDraft(j); S.msg = null; }
+      S.fold[j] = false; window.scrollTo(0, 0); break;
+    }
+    case 'sesionVistaNormal':
+      S.guiaSesion = false; S.guiaEsfuerzo = null;
+      if (DAY[si]) S.fold[si] = false;
+      break;
+    case 'sesionGuiaVerAlts':
+      S.guiaVerAlts = S.guiaVerAlts === si ? null : si; break;
+    case 'sesionGuiaAlternativa': {
+      if (!S.guiaSesion || !DAY[si]?.alts[+v] || logsFor(si).length || +v === altIdx(si)) break;
+      // Una alternativa puede necesitar otra carga: no reutilizar la que se digitó para el ejercicio anterior.
+      for (const k of Object.keys(S.pre)) if (k.startsWith(`${si}-`)) delete S.pre[k];
+      S.guiaVerAlts = null; act('pick', v); return;
+    }
+    case 'sesionGuiaRegistrar': {
+      if (!S.guiaSesion || !DAY[si] || isDone(si)) break;
+      const esfuerzo = S.guiaEsfuerzo;
+      if (esfuerzo?.si !== si || esfuerzo.i !== logsFor(si).length || !['0', '1', '2', '3'].includes(esfuerzo.v)) {
+        S.msg = { cls: 'info', t: 'Falta indicar el esfuerzo.', s: 'Elige cuántas repeticiones más podías hacer con control.' };
+        break;
+      }
+      const valor = f => document.querySelector(`.sesion-guia [data-f="${f}"]`)?.value.trim() ?? '';
+      const reps = Number(valor('r')), kg = kgDe(numeroIngresado(valor('w')), unidadDe(si));
+      if (!/^\d+$/.test(valor('r')) || !Number.isSafeInteger(reps) || reps <= 0) {
+        S.msg = { cls: 'info', t: 'Revisa las repeticiones.', s: 'Anota cuántas repeticiones completas hiciste.' };
+        break;
+      }
+      if (!valor('w') || !Number.isFinite(kg) || (!esDominada(exIdOf(si)) && kg < 0)) {
+        S.msg = { cls: 'info', t: 'Revisa el peso.', s: 'Anota la carga que usaste.' };
+        break;
+      }
+      Object.assign(S.draft, { w: kg, r: reps, rir: +esfuerzo.v }); act('log'); return;
+    }
     case 'rutEdit': S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; break;
     // botón de Inicio: elegir una rutina o crear una y entrar a la sesión (Italo 2026-12-04)
     case 'empAbrir': if (enCurso(S.rut) && RUT[S.rut]) { S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0); break; } S.empVer = true; break;
@@ -2486,7 +2533,7 @@ function act(a, v) {
     case 'pick': {
       const k = +v, id = DAY[si].alts[k];
       if (k === altIdx(si) && !S.busy[id]) { act('busy'); return; }   // tocar la elegida otra vez = está ocupada
-      S.chosen[si] = true; delete S.busy[id]; S.alt[si] = k; S.draft = makeDraft(si); S.swap = null; S.showWhy = false; break;
+      S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[id]; S.alt[si] = k; S.draft = makeDraft(si); S.swap = null; S.showWhy = false; break;
     }
     case 'whyToggle': S.showWhy = !S.showWhy; break;
     case 'busy': {
@@ -2525,7 +2572,7 @@ function act(a, v) {
         }
       }
       if (!S.order.includes(si)) S.order.push(si);
-      S.logs.push(nl); registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
+      S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
       S.msg = feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
       const pn = progressionNote(si); if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
       S.restLen = restSecs(si); S.restEnd = Date.now() + S.restLen * 1000; S.restIn = true; S.restSlot = si;
@@ -3616,10 +3663,63 @@ function viewInicio() {
     ${empLibreBoton()}
     <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>`;
 }
+
+function sesionGuiadaHtml() {
+  const orden = viewOrder().filter(j => !cutSet().has(j));
+  const si = S.si, hechas = orden.filter(isDone).length;
+  const otra = orden.find(j => j !== si && !isDone(j));
+  const salida = '<button class="btn ghost block" data-a="sesionVistaNormal">Volver a la vista normal</button>';
+  if (!DAY[si] || !orden.includes(si)) return salida;
+  const e = exOf(si), id = exIdOf(si), ls = logsFor(si), i = ls.length;
+  const total = nS(si), done = isDone(si), dom = esDominada(id), u = unidadDe(si);
+  const [lo, hi] = DAY[si].reps;
+  const left = S.restEnd == null ? null : Math.max(0, Math.round((S.restEnd - Date.now()) / 1000));
+  const esfuerzo = S.guiaEsfuerzo?.si === si && S.guiaEsfuerzo?.i === i ? S.guiaEsfuerzo.v : '';
+  const exAlts = DAY[si].alts.flatMap((a, k) => k === altIdx(si) ? [] : [[EX[a], k]]);
+  const ajuste = TEC[id]?.como?.[0], verAlts = S.guiaVerAlts === si;
+  const mensaje = S.msg ? `<div class="note ${S.msg.cls}" role="status"><b>${esc(S.msg.t)}</b><span>${esc(S.msg.s)}</span></div>` : '';
+  return `<section class="card cur-card sesion-guia" data-slot="${si}" aria-labelledby="sesionGuiaNombre">
+      <span class="eyebrow">Sesión guiada · ${hechas} de ${orden.length} ejercicios listos</span>
+      <div class="sesion-guia-cab">${exFoto(id, 'sesion-guia-foto')}<div>
+        <span class="small muted">${esc(e.eq)}</span><h2 id="sesionGuiaNombre">${esc(e.n)}</h2>
+      </div></div>
+      ${left != null ? restHtml(left) : ''}
+      ${mensaje}
+      ${done ? `
+        <p><b>Ejercicio listo.</b> Registraste ${i} de ${total} series.</p>
+        ${otra == null ? '<button class="btn primary block" data-a="finPedir">Terminar sesión</button>'
+          : `<button class="btn primary block" data-a="next">Siguiente: ${esc(exOf(otra).n)}</button>`}
+        <button class="btn ghost block" data-a="undo">Deshacer última serie</button>
+      ` : `
+        ${!i && ajuste ? `<p class="small">${esc(ajuste)}</p>` : ''}
+        <button class="btn ghost block" data-a="exInfo" data-v="${id}">Cómo hacer el ejercicio</button>
+        ${!i && exAlts.length ? `<button class="btn ghost block" data-a="sesionGuiaVerAlts" aria-expanded="${verAlts}">¿Está ocupado el equipo?</button>
+          ${verAlts ? `<div class="sesion-guia-alts">${exAlts.map(([x, k]) => `<button class="btn ghost block" data-a="sesionGuiaAlternativa" data-v="${k}">${esc(x.n)} · ${esc(x.eq)}</button>`).join('')}</div>` : ''}` : ''}
+        <div class="sesion-guia-serie">
+          <h3>Serie ${i + 1} de ${total}</h3>
+          <p class="small muted">Meta: ${target(si, i).r} repeticiones${lo === hi ? '' : ` · Rango: ${lo}–${hi}`}</p>
+          ${puedeGuiarPeso(si) ? `<button class="btn ghost block" data-a="pesoGuia">${S.pesosIniciales[id] == null ? 'Ayúdame a elegir el peso' : 'Cambiar peso inicial'}</button>` : ''}
+          ${dom ? '<p class="small muted">0 = peso corporal · + lastre · − asistencia</p>' : ''}
+          <div class="sesion-guia-campos">
+            <label>Peso (${u})<input class="txt cell" inputmode="${dom ? 'text' : 'decimal'}" data-set="${i}" data-f="w" value="${esc(enUnidad(S.draft.w, u))}"></label>
+            <label>Repeticiones hechas<input class="txt cell" inputmode="numeric" data-set="${i}" data-f="r" value="${esc(S.draft.r)}"></label>
+          </div>
+          <label for="guiaReserva">¿Cuántas repeticiones más podías hacer bien?
+            <select class="txt" id="guiaReserva">${[['', 'Selecciona una opción'], ['0', 'Ninguna'], ['1', 'Una'], ['2', 'Dos'], ['3', 'Tres o más']].map(([v, l]) => `<option value="${v}" ${esfuerzo === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+          </label>
+          <button class="btn primary block" data-a="sesionGuiaRegistrar">Registrar serie ${i + 1}</button>
+        </div>
+      `}
+    </section>
+    ${salida}`;
+}
+
 function viewHoy() {
   if (S.home) return viewInicio();
   aplicarPend();
+  if (S.guiaSesion) return sesionGuiadaHtml();
   return `
+    ${DAY.length && !interna(RUT[S.rut]) ? '<button class="btn ghost block" data-a="sesionVistaGuiada">Guíame en esta sesión</button>' : ''}
     <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
@@ -4385,6 +4485,10 @@ function selSlot(ev) {
 }
 document.addEventListener('change', ev => {
   const t = ev.target;
+  if (t.id === 'guiaReserva') {
+    S.guiaEsfuerzo = { si: S.si, i: logsFor(S.si).length, v: t.value };
+    return;
+  }
   if (t.id === 'temaCuenta') {
     aplicarTema(t.value);
     try { localStorage.setItem(CLAVE_TEMA, t.value); } catch {}
@@ -4412,12 +4516,13 @@ document.addEventListener('change', ev => {
   selSlot(ev);
   const i = +t.dataset.set, f = t.dataset.f, raw = t.value.trim(), n = numeroIngresado(raw);
   const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : n;
-  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { renderTrasCasilla(); return; }
+  const guiada = !!t.closest('.sesion-guia');
+  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
   if (l) { l[f] = v; cambiarSerie(si, l); }
   else if (i === logsFor(si).length) { S.draft[f] = v; const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
   else { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
   guardarTodo();
-  renderTrasCasilla();
+  if (!guiada) renderTrasCasilla();
 });
 // Al pasar de una casilla de la serie (peso, reps, RIR) a otra, no se redibuja: redibujar borra la casilla
 // donde ibas y el celular cierra el teclado (Italo, 2026-12-10). El valor ya quedó guardado; se dibuja

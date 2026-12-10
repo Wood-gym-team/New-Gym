@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · ChatGPT · Sesión guiada
+
+- A pedido de Italo, el PR #121 incluye «Guíame en esta sesión» como vista opcional. Presenta un ejercicio y una serie a la vez, muestra el equipo y la preparación del catálogo, y deja cambiar a una alternativa antes de la primera serie.
+- La carga se prueba contra las repeticiones objetivo; las pruebas no se registran. La vista guiada usa el mismo registro de series, descanso e historial. Cambiar de vista conserva el avance.
+- Verificado como invitado en vista móvil de 360 px, desde crear el plan hasta terminar la sesión, incluyendo recargar y cambiar de vista. Pendiente: probar en un teléfono real. Commit: el de este PR.
+
 ## 2026-12-10 · ChatGPT · Armador y primera carga
 
 - «Rutinas guiadas» separa elegir preferencias, ver el plan y guardarlo; conserva el acceso a los planes listos.
