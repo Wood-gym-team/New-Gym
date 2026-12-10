@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · Claude (hilo "Traer cambios de ChatGPT a la app") · Botón «Agregar peso corporal» más chico
+
+- Revisé lo que Codex fusionó el 2026-12-09 (PR 111 a 115) junto con los PR 109, 110 y 117: convive bien, `verificar.sh` en TODO OK. Artefacto Woodgym republicado con main.
+- Italo (comentario en el artefacto): el botón «Agregar peso corporal» de dominadas, más delgado y menos largo, centrado. Ahora mide 60% del ancho y 34 px de alto (clase `.peso-corporal-entrada`).
+- Commit: el de este PR.
+
 ## 2026-12-10 · Claude (hilo "Evitar que el teclado se cierre al registrar") · El teclado sigue abierto al pasar de casilla
 
 - Italo (comentario en el artefacto): al cambiar el peso de una serie y tocar otra casilla, el teclado se cerraba y había que volver a tocarla. El `change` de la primera casilla redibujaba toda la pantalla y borraba la casilla que recibía el foco.
