@@ -4297,6 +4297,19 @@ function selSlot(ev) {
   const j = +c.dataset.slot; if (j === S.si) return;
   S.si = j; S.draft = makeDraft(j); S.swap = null; S.msg = null; S.showWhy = false;
 }
+// Al pasar de una casilla a otra, el cambio de la primera redibuja la pantalla. Se redibuja recién cuando la otra
+// casilla ya tiene el foco y se le devuelve, para que el teclado no se cierre (Italo 2026-12-10).
+function renderConFoco() {
+  setTimeout(() => {
+    const a = document.activeElement, sc = a && a.closest && a.closest('[data-slot]');
+    const sel = a && a.matches && a.matches('input[data-f]') && sc
+      ? `[data-slot="${sc.dataset.slot}"] input[data-f="${a.dataset.f}"]` + (a.dataset.set != null ? `[data-set="${a.dataset.set}"]` : a.dataset.drop != null ? `[data-drop="${a.dataset.drop}"]` : '')
+      : null;
+    render();
+    const b = sel && document.querySelector(sel);
+    if (b) { b.focus({ preventScroll: true }); try { b.select(); } catch {} }
+  }, 0);
+}
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.id === 'temaCuenta') {
@@ -4320,18 +4333,18 @@ document.addEventListener('change', ev => {
     if (raw && Number.isFinite(v) && dp && (v >= 0 || (f === 'w' && esDominada(l.ex)))) {
       dp[f] = f === 'w' ? fromU(v) : v; cambiarDrop(S.si, dp);
     }
-    guardarTodo(); render(); return;
+    guardarTodo(); renderConFoco(); return;
   }
   if (!t.dataset || t.dataset.set == null) return;
   selSlot(ev);
   const i = +t.dataset.set, f = t.dataset.f, raw = t.value.trim(), n = numeroIngresado(raw);
   const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : n;
-  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { render(); return; }
+  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { renderConFoco(); return; }
   if (l) { l[f] = v; cambiarSerie(si, l); }
   else if (i === logsFor(si).length) { S.draft[f] = v; const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
   else { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
   guardarTodo();
-  render();
+  renderConFoco();
 });
 document.addEventListener('input', ev => {
   const fila = ev.target.dataset && ev.target.dataset.set != null && ev.target.closest('.sl-row.cur');

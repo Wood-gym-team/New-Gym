@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-10 · Claude (hilo "Agregar botón para empezar entrenamiento") · El teclado no se cierra al pasar de casilla
+
+- Italo: al cambiar un valor de una serie y tocar otra casilla, el teclado se cerraba. El `change` de la primera redibujaba la pantalla y reemplazaba la casilla que acababa de recibir el foco. Ahora `renderConFoco()` redibuja después y le devuelve el foco (con el texto seleccionado) a la casilla nueva.
+- Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-09 · Codex · integración de la guía de peso inicial
 
 - Se verifica el flujo en pantalla de celular. En dominadas la guía admite peso corporal, asistencia y lastre con los mismos signos que el registro.
