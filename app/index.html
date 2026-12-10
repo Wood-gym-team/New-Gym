@@ -1152,6 +1152,8 @@ body::before {
 .fb-pin::before { content: ""; position: absolute; inset: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 2px solid var(--accent-ink); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
 .fb-pin b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-ink); font-size: 12px; transform: translateY(-1px); }
 .fb-toast { position: fixed; z-index: 70; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--ink); color: var(--surface); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.aviso-breve { font-weight: 500; text-align: center; animation: avisoSube .3s ease-out; }
+@keyframes avisoSube { from { transform: translate(-50%, 6px); opacity: 0; } }
 .com-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; max-height: 58vh; }
 .com-it { border-bottom: 1px solid var(--line); padding: 10px 0; display: flex; flex-direction: column; gap: 6px; }
 .com-it.hecho { opacity: .6; }
@@ -2207,6 +2209,8 @@ const CUENTA_ACC = {
       await DB.ajustes.guardar({ perfil });
       S.perfil = perfil;
       S.perfilF = null;
+      // fuera de Cuenta, un aviso breve de dónde se cambian después (Italo 2026-12-10)
+      if (S.tab !== 'cuenta') avisoBreve('Puedes cambiarlos cuando quieras en Cuenta → Datos personales.');
     } catch {
       F.error = 'El cambio no se pudo guardar. Intenta de nuevo.';
       F.guardando = false;
@@ -4503,6 +4507,14 @@ function fbRender() {
   r.innerHTML = fbRender.ult = fbHTML();
   const t2 = document.getElementById('fbTexto');
   if (t2 && FB.card && FB.card.foco) { FB.card.foco = false; t2.focus(); }
+}
+// Aviso breve abajo, sobre las pestañas; no depende de render() (Italo 2026-12-10)
+function avisoBreve(txt) {
+  document.getElementById('avisoBreve')?.remove();
+  const d = document.createElement('div');
+  d.id = 'avisoBreve'; d.className = 'fb-toast aviso-breve'; d.setAttribute('role', 'status'); d.textContent = txt;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 3500);
 }
 function fbAviso(txt) { FB.toast = txt; fbRender(); clearTimeout(fbAviso.t); fbAviso.t = setTimeout(() => { FB.toast = null; fbRender(); }, 2800); }
 function fbAbrir(extra = {}) { FB.menu = false; FB.marcando = false; FB.card = { ...fbVista(), ...extra, foco: true }; fbRender(); }
