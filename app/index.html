@@ -290,6 +290,9 @@ p { margin: 0; }
 .bi-link.on button { color: var(--accent); text-decoration: underline; padding: 2px 0; }
 .card:is(.bi-a, .bi-b) { border-top-color: var(--accent); }
 .peso-inicial-entrada { align-self: flex-start; }
+/* el peso registrado es un botón que abre Datos personales (Italo 2026-12-10) */
+.peso-registrado { align-self: flex-start; padding: 4px 0; border: 0; background: none; color: var(--muted); text-align: left; }
+.peso-registrado b { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 /* Dominadas sin peso registrado: botón delgado y centrado; llega hasta la «t» de «Última vez» (Italo 2026-12-10) */
 .btn.peso-corporal-entrada { align-self: center; width: calc(100% - 40px); min-height: 34px; padding: 5px 12px; margin-block: 6px; font-size: 14px; }
 .peso-inicial .txt { border-radius: 0; }
@@ -3747,7 +3750,7 @@ function slotCard(si) {
       ${chosen ? `<div class="setlist">
         ${dom ? `<p class="small muted">0 = peso corporal · + lastre · − asistencia (elástico o máquina)</p>
         ${pesoDelPerfil() == null ? '<button class="btn ghost peso-corporal-entrada" data-a="perfilAbrir">Agregar peso corporal</button>'
-          : `<p class="small muted">Tu peso registrado: ${fmt(toU(pesoDelPerfil()))} ${S.unit}</p>`}` : ''}
+          : `<button class="peso-registrado small" data-a="perfilAbrir" aria-label="Cambiar tu peso corporal">Tu peso registrado: <b>${fmt(toU(pesoDelPerfil()))} ${S.unit}</b></button>`}` : ''}
         <div class="sl-row sl-h"><span></span><button class="unit-sw" data-a="unit" aria-label="Cambiar a ${S.unit==='kg'?'libras':'kilos'}"><span class="${S.unit==='kg'?'on':''}">kg</span><span class="${S.unit==='lb'?'on':''}">lb</span></button><span class="antes">Última vez</span></div>
         ${Array.from({length: nS(si)}, (_, i) => {
           const l = ls[i], prev = e.last && e.last.r[i] != null ? `<b>${fmt(toU(e.last.ws ? e.last.ws[i] : e.last.w))}×${e.last.r[i]}</b>${e.last.rir ? `${e.last.rir[i] === 3 ? '3+' : e.last.rir[i]} RIR` : ''}` : '–';

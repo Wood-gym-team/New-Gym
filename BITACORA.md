@@ -48,7 +48,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Revisé lo que Codex fusionó el 2026-12-09 (PR 111 a 115) junto con los PR 109, 110 y 117: convive bien, `verificar.sh` en TODO OK. Artefacto Woodgym republicado con main.
 - Italo (comentario en el artefacto): el botón «Agregar peso corporal» de dominadas, más delgado y menos largo, centrado. Ahora mide 34 px de alto y llega hasta la «t» de «Última vez» (ancho total menos 40 px) 
 - Italo: al tocarlo, la ventana de Datos personales quedaba bajo el teclado. Ahora las ventanas (`.sheet-bg`) se apoyan sobre el teclado usando `visualViewport` (variables `--teclado` y `--teclado-arriba`) y se deslizan si no caben. Como en el artefacto el teclado igual la tapaba, Datos personales (que abre con el teclado) ahora se abre arriba (`.sheet-arriba`).
-- Italo: al guardar peso y altura fuera de Cuenta, aparece un aviso breve: «Puedes cambiarlos cuando quieras en Cuenta → Datos personales» (`avisoBreve`).(clase `.peso-corporal-entrada`).
+- Italo: al guardar peso y altura fuera de Cuenta, aparece un aviso breve: «Puedes cambiarlos cuando quieras en Cuenta → Datos personales» (`avisoBreve`).
+- Italo: «Tu peso registrado» en dominadas ahora es un botón que abre Datos personales (`.peso-registrado`).(clase `.peso-corporal-entrada`).
 - Commit: el de este PR.
 
 ## 2026-12-10 · Claude (hilo "Evitar que el teclado se cierre al registrar") · El teclado sigue abierto al pasar de casilla
