@@ -1800,6 +1800,137 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/1.jpg"
 ]
+},
+"pallof_press": {
+"n": "Pallof press",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "anti_rotacion",
+"why": "Patrón resistir el giro; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "De lado a la polea, empuja el agarre al frente y no dejes que el tronco gire hacia la máquina.",
+"alias": [
+"press pallof",
+"antirrotación",
+"anti rotacion",
+"Pallof Press"
+],
+"como": [
+"Pon la polea a la altura del pecho y párate de lado, a un paso de la máquina.",
+"Toma el agarre con las dos manos y llévalo al centro del pecho, con los pies a lo ancho de los hombros.",
+"Estira los brazos hacia adelante y aguanta un segundo sin girar el tronco ni la cadera.",
+"Vuelve el agarre al pecho despacio y repite. Haz el otro lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"lenador_polea": {
+"n": "Leñador en polea",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "rotacion_tronco",
+"why": "Patrón giro del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El giro sale del tronco y la cadera acompaña; los brazos casi estirados solo guían el agarre.",
+"alias": [
+"wood chop",
+"leñador",
+"giro en polea",
+"Standing Cable Wood Chop"
+],
+"como": [
+"Pon la polea arriba, párate de lado y toma el agarre con las dos manos sobre el hombro más cercano a la máquina.",
+"Separa los pies y dobla un poco las rodillas.",
+"Tira en diagonal hacia la cadera contraria girando el tronco, con los brazos casi estirados.",
+"Vuelve lento a la posición de partida y repite. Haz el otro lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Wood_Chop/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Wood_Chop/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"inclinacion_lateral": {
+"n": "Inclinación lateral con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_lateral",
+"why": "Patrón inclinación lateral; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Muévete solo hacia el lado, sin echar el tronco adelante ni atrás. Sube con el costado contrario a la mancuerna.",
+"alias": [
+"side bend",
+"flexión lateral",
+"oblicuos con mancuerna",
+"Dumbbell Side Bend"
+],
+"como": [
+"Párate derecho con una mancuerna en una mano y la otra mano en la cintura.",
+"Baja la mancuerna por el costado de la pierna inclinando el tronco hacia ese lado.",
+"Sube apretando el costado contrario hasta quedar derecho.",
+"Haz todas las repeticiones y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Side_Bend/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Side_Bend/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"plancha_lateral": {
+"n": "Plancha lateral",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_lateral",
+"why": "Patrón inclinación lateral; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cuerpo en línea recta de la cabeza a los pies; que la cadera no se caiga hacia el suelo.",
+"alias": [
+"side plank",
+"puente lateral",
+"Side Bridge"
+],
+"como": [
+"Acuéstate de lado apoyado en el antebrazo, con el codo bajo el hombro y las piernas estiradas.",
+"Levanta la cadera hasta que el cuerpo quede en línea recta.",
+"Aguanta el tiempo que te propongas respirando normal.",
+"Baja con control y haz el otro lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
 }
 },
 "BASE": [

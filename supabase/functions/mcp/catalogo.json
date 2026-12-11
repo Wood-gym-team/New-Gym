@@ -791,6 +791,54 @@
 "fat": "baja",
 "pat": "anti_extension",
 "tec": "De rodillas, rueda hacia adelante sin que la zona lumbar se hunda. Recorrido corto al principio."
+},
+"pallof_press": {
+"n": "Pallof press",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "anti_rotacion",
+"tec": "De lado a la polea, empuja el agarre al frente y no dejes que el tronco gire hacia la máquina."
+},
+"lenador_polea": {
+"n": "Leñador en polea",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "rotacion_tronco",
+"tec": "El giro sale del tronco y la cadera acompaña; los brazos casi estirados solo guían el agarre."
+},
+"inclinacion_lateral": {
+"n": "Inclinación lateral con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_lateral",
+"tec": "Muévete solo hacia el lado, sin echar el tronco adelante ni atrás. Sube con el costado contrario a la mancuerna."
+},
+"plancha_lateral": {
+"n": "Plancha lateral",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_lateral",
+"tec": "Cuerpo en línea recta de la cabeza a los pies; que la cadera no se caiga hacia el suelo."
 }
 }
 }

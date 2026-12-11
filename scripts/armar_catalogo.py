@@ -38,6 +38,7 @@ PATRON = {
     "abduccion_horizontal": "abrir los brazos atrás", "extension_hombro": "extensión de hombro",
     "flexion_codo": "flexión de codo", "extension_codo": "extensión de codo",
     "flexion_tronco": "flexión de tronco", "anti_extension": "estabilidad del tronco",
+    "anti_rotacion": "resistir el giro", "rotacion_tronco": "giro del tronco", "flexion_lateral": "inclinación lateral",
 }
 FOTOS = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
 
@@ -69,6 +70,8 @@ def main():
             "alias": list(dict.fromkeys(e.get("alias", []) + ([e["fedb_id"].replace("_", " ").replace("-", " ").strip()] if e.get("fedb_id") else []))),
             "como": como,
             "img": [FOTOS + i for i in (f or {}).get("images", [])[:2]],
+            # parte del músculo que trabaja más, para el filtro por zonas (Italo 2026-12-11: Oblicuos dentro de Core)
+            **({"enf": e["enfoque"]} if e.get("enfoque") else {}),
         }
     # rutinas base para quien parte (Italo 2026-12-05): plantillas que se copian a las rutinas propias
     base = json.loads((RAIZ / "data/rutinas-base.json").read_text(encoding="utf-8"))["planes"]
