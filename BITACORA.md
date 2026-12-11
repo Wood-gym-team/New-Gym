@@ -52,6 +52,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Tocar un músculo abre la ventana de ejercicios: arriba quedan las 4 zonas (marca la elegida) y debajo fichas con los músculos de esa zona (Todo, Pecho, Hombros…) para cambiar sin volver. Con un músculo elegido, primero van los ejercicios donde es principal y abajo "También lo trabajan" (donde es secundario), porque Lumbar, Trapecio, Aductores y Antebrazo casi no tienen ejercicios propios. Volver desde la lista regresa a la hoja de la zona.
 - `EXC_GRUPOS` sigue igual: lo usa el foco de Armar rutina. Se sacó `excOrden` (ordenaba la fila por lo más entrenado; con 3 zonas fijas no hace falta).
 - Probado con Chromium a 390 × 844 en el artefacto: las 3 zonas, Tríceps, Lumbar y volver, sin errores de JavaScript. `verificar.sh`: TODO OK.
+- También pedido por Italo: todas las ventanas (`.sheet`) abren por lo menos a media pantalla, aunque tengan poco (regla CSS al final del estilo). En la hoja de una zona, «Ver los N ejercicios» queda abajo.
 - Pendiente: que Italo lo pruebe y diga "fusionar". Commit: el de este PR.
 
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Llegada y salida en sesiones anteriores

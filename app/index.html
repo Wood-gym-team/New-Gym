@@ -1536,12 +1536,15 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 .exz-circ { flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .exz-circ .bodyfig { max-width: 44px; max-height: 44px; width: auto; height: auto; display: block; }
 .exz-cn { font-size: 14px; font-weight: 600; line-height: 1.2; min-width: 0; }
-.exz-ver { margin-top: 8px; }
+.exz-ver { margin-top: auto; }
 .exz-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 4px 8px; scrollbar-width: none; }
 .exz-chips::-webkit-scrollbar { display: none; }
 .exz-chip { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .exz-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .exz-card:active { transform: none; } }
+
+/* todas las ventanas se abren por lo menos a la mitad de la pantalla (Italo 2026-12-11) */
+.sheet { min-height: 50vh; min-height: 50dvh; }
 </style>
 </head>
 <body>
