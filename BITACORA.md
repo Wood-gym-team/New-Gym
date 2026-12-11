@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Vidrio, fases 2 a 5** (Franco, 2026-12-11): 2) paneles de vidrio en Inicio, Progreso y Cuenta; 3) Entrenamiento y la sesión (tarjetas, tabla de series, calendario); 4) letra mínima de 12 px, radios y zonas táctiles de 44 px (calendario, ⓘ, borrar serie); 5) temas claros y contraste en los 5 temas. Ver la entrada del 2026-12-11.
+- [ ] **Vidrio, fases 3 a 5** (Franco, 2026-12-11; la 1 y la 2 van en el PR #132): 3) Entrenamiento y la sesión (tarjetas, tabla de series, calendario); 4) letra mínima de 12 px, radios y zonas táctiles de 44 px (calendario, ⓘ, borrar serie); 5) temas claros y contraste en los 5 temas. Ver la entrada del 2026-12-11.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
@@ -44,6 +44,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 2: paneles en Inicio, Progreso y Cuenta
+
+- Cada sección de Inicio y Progreso (`.inicio-seccion`) y cada bloque de Cuenta (`.cuenta > .card`) es un panel de vidrio: relleno translúcido con un degradado de luz, borde de luz, brillo arriba, sombra suave y esquinas de 16 px. Sin `backdrop-filter`, como se decidió (no cuesta al deslizar). Valores propios para Roble claro y Fresno, y para Verde bosque y Carbón.
+- Los resúmenes que se tocan (Cumplimiento, filas de Progreso y de Cuenta) se achican un poco al apretarlos.
+- Probado con Chromium en 390 × 844, Roble oscuro y Roble claro: Inicio, Progreso y Cuenta, sin errores de JavaScript. `verificar.sh`: TODO OK.
+- Pendiente: fases 3 a 5. Commit: el de este PR (#132).
 
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 1: barras, ventanas y botones
 

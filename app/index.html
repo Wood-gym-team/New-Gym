@@ -1340,6 +1340,41 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .btn:not(:disabled):active, .tabs button:active { transform: none; }
 }
+
+/* ===== Vidrio, fase 2 (Fran 2026-12-11): paneles de vidrio en Inicio, Progreso y Cuenta =====
+   Sin backdrop-filter a propósito: relleno translúcido, borde de luz y brillo arriba sobre la veta
+   se ven casi igual y no cuestan nada al deslizar. */
+:root {
+  --vidrio-panel: linear-gradient(165deg, rgba(255, 238, 214, .075), rgba(255, 238, 214, .025) 60%), color-mix(in srgb, var(--surface) 42%, transparent);
+  --vidrio-panel-sombra: 0 8px 22px rgba(0, 0, 0, .20);
+}
+:root:is([data-theme="light"], [data-theme="ash"]) {
+  --vidrio-panel: linear-gradient(165deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .45) 60%);
+  --vidrio-panel-sombra: 0 8px 22px rgba(70, 45, 20, .08);
+}
+:root:is([data-theme="forest"], [data-theme="charcoal"]) {
+  --vidrio-panel: linear-gradient(165deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02) 60%), color-mix(in srgb, var(--surface) 42%, transparent);
+}
+.panel-vidrio, .inicio-seccion, .cuenta > .card {
+  background: var(--vidrio-panel);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--r-tarjeta);
+  box-shadow: var(--vidrio-brillo), var(--vidrio-panel-sombra);
+}
+.inicio-seccion { padding: 14px 16px; }
+.inicio-seccion ~ .inicio-seccion { border-top: 1px solid var(--vidrio-borde); padding-top: 14px; }
+.cuenta { gap: 12px; }
+.cuenta > .card { border-top: 1px solid var(--vidrio-borde); padding: 6px 16px; }
+.cuenta > .cuenta-perfil { padding: 16px; }
+.cuenta > .card .hs-row { border-bottom-color: var(--vidrio-borde); }
+.cuenta-pie { border-top: 0; padding: 4px 4px 0; }
+/* lo que se toca dentro de un panel responde al dedo */
+.cump-mini, .pg-resumen, .cuenta-fila, .body-card { transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.cump-mini:active, .pg-resumen:active, .cuenta-fila:active { transform: scale(0.985); }
+.pg-resumen { border-radius: var(--r-control); }
+@media (prefers-reduced-motion: reduce) {
+  .cump-mini:active, .pg-resumen:active, .cuenta-fila:active { transform: none; }
+}
 </style>
 </head>
 <body>
