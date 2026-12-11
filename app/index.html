@@ -167,6 +167,9 @@ p { margin: 0; }
 .sw.pausa::after { animation-delay: 1.2s; }
 @media (prefers-reduced-motion: reduce) { .sw.pausa::before, .sw.pausa::after { animation: none; opacity: 0; } }
 .sw svg { width: 10px; height: 10px; fill: currentColor; }
+button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.hora-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hora-fila label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
 .top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .toggle { white-space: nowrap; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 10px; font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
 .toggle .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
@@ -1327,7 +1330,7 @@ const afterAltEdit = () => { if (S.edSheet) { resetSession(); return; } S.alt[S.
 const resetSession = force => { if (!force && S.edSheet && S.edRut !== S.rut) return; if (!force && S.logs.length) return;
   const reloj = !force && S.startAt ? { startAt: S.startAt, pausedAt: S.pausedAt, pausedTotal: S.pausedTotal, lastAct: S.lastAct } : null;
   resetBase(); if (reloj) Object.assign(S, reloj); };
-const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
+const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -1589,7 +1592,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 const claveSes = () => `gym-sesion-${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
 function guardarTodo() {
@@ -1650,7 +1653,8 @@ function cambiarDrop(si, dp) {
 }
 function terminarSesion() {
   const sid = S.sesionId, hubo = S.logs.length > 0;
-  if (sid) enCola(() => DB.sesiones.terminar(sid));
+  const salida = S.salidaAt;
+  if (sid) enCola(() => salida ? DB.sesiones.cambiar(sid, { fin: new Date(salida).toISOString() }) : DB.sesiones.terminar(sid));
   if (hubo) { S.lastDone = S.rut; if (RUT[S.rut]) RUT[S.rut].last = fechaTxt(new Date()); }
   const sl = RUT[S.rut] && RUT[S.rut].slots; if (sl) for (let i = sl.length - 1; i >= 0; i--) if (sl[i].recup) sl.splice(i, 1);
   try { localStorage.removeItem(claveSes()); } catch {}
@@ -1729,7 +1733,7 @@ function restaurarSesion() {
   const k = RUT.findIndex(r => r.id === o.rutId), ult = o.lastAct || o.startAt || 0;
   // una sesión sin movimiento hace más de 12 horas se da por terminada
   if (k < 0 || Date.now() - ult > 12 * 3600e3) {
-    if (o.sesionId) enCola(() => DB.sesiones.terminar(o.sesionId));
+    if (o.sesionId) enCola(() => o.lastAct ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(o.lastAct + SALIDA_EXTRA).toISOString() }) : DB.sesiones.terminar(o.sesionId));
     try { localStorage.removeItem(claveSes()); } catch {}
     return;
   }
@@ -2409,6 +2413,14 @@ function act(a, v) {
     case 'cambioNo': S.cambio = null; break;
     // el stop de la lista pregunta antes de terminar (Italo 2026-12-05)
     case 'finPedir': S.finConf = true; break;
+    // corregir la hora de llegada y de salida cuando se olvidó parar el cronómetro (Italo 2026-12-10)
+    case 'horaAbrir': S.horaVer = true; break;
+    case 'horaNo': S.horaVer = false; S.horaFinProp = null; break;
+    case 'horaOk': { horaGuardar(); S.horaVer = false; S.salidaProp = null; S.horaFinProp = null; break; }
+    // aviso de salida: se propone la hora de la última serie + 5 min (Italo 2026-12-10)
+    case 'salidaSi': if (S.salidaProp) { S.pausedAt = Math.max(S.salidaProp, S.startAt); S.salidaAt = S.pausedAt; } S.salidaProp = null; S.finConf = true; break;
+    case 'salidaCambiar': S.horaFinProp = S.salidaProp; S.salidaProp = null; S.horaVer = true; break;
+    case 'salidaNo': S.salidaNo = S.lastAct; S.salidaProp = null; break;
     case 'finNo': S.finConf = false; break;
     case 'finSi': S.finConf = false; act('finish'); return;
     case 'cambioSi': { const c = S.cambio; S.cambio = null; if (!c) break; S.cambioOk = true; act(c.a, c.v); return; }
@@ -2741,7 +2753,7 @@ function act(a, v) {
     case 'bodyOpen': S.bodySheet = true; if (v) S.bodyMode = v; break;
     case 'sw':
       if (!S.startAt) S.startAt = Date.now();
-      else if (S.pausedAt) { S.pausedTotal = (S.pausedTotal || 0) + Date.now() - S.pausedAt; S.pausedAt = null; }
+      else if (S.pausedAt) { S.pausedTotal = (S.pausedTotal || 0) + Date.now() - S.pausedAt; S.pausedAt = null; S.salidaAt = null; }
       else S.pausedAt = Date.now();
       break;
     case 'bodyClose': S.bodySheet = false; break;
@@ -4144,7 +4156,45 @@ function clockTxt() {
   const btn = `<button class="sw ${run ? 'on' : S.startAt ? 'pausa' : ''}" data-a="sw" aria-label="${run ? 'Pausar cronómetro' : 'Iniciar cronómetro'}">${run ? '<svg viewBox="0 0 10 10"><rect x="2" y="1.5" width="2" height="7" rx=".5"/><rect x="6" y="1.5" width="2" height="7" rx=".5"/></svg>' : '<svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z"/></svg>'}</button>`;
   // stop junto al cronómetro: termina el entrenamiento después de preguntar (Italo 2026-12-05)
   const stop = S.startAt ? `<button class="sw sw-stop" data-a="finPedir" aria-label="Terminar entrenamiento"><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : '';
-  return `${btn}${stop}<b class="sw-t" id="swT">${fm(swElapsed())}</b><span> · ${!S.startAt ? `rutina de ~${left} min` : left ? `faltan ~${left} min` : 'terminada'}</span>`;
+  return `${btn}${stop}${S.startAt ? `<button class="sw-t" id="swT" data-a="horaAbrir" aria-label="Cambiar hora de llegada y salida">${fm(swElapsed())}</button>` : `<b class="sw-t" id="swT">${fm(swElapsed())}</b>`}<span> · ${!S.startAt ? `rutina de ~${left} min` : left ? `faltan ~${left} min` : 'terminada'}</span>`;
+}
+const hhmm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+// la hora HH:MM más reciente que no pase de "hasta" (si ya pasó hoy es de hoy; si no, de ayer)
+const horaAntes = (txt, hasta) => { const [h, m] = txt.split(':').map(Number), d = new Date(hasta); d.setHours(h, m, 0, 0); if (d.getTime() > hasta) d.setDate(d.getDate() - 1); return d.getTime(); };
+// Si pasan 30 min sin registrar series con el cronómetro corriendo, se pregunta si ya saliste del gimnasio.
+const SALIDA_PAUSA = 30 * 60e3, SALIDA_EXTRA = 5 * 60e3;
+function revisarSalida() {
+  if (S.salidaProp || !S.startAt || S.pausedAt || !S.lastAct || !S.logs.length || S.salidaNo === S.lastAct) return false;
+  if (Date.now() - S.lastAct < SALIDA_PAUSA) return false;
+  S.salidaProp = S.lastAct + SALIDA_EXTRA; return true;
+}
+function salidaSheet() {
+  return `<div class="sheet-bg" data-a="salidaNo"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Cronómetro</span><h2>¿Saliste a las ${hhmm(S.salidaProp)}?</h2>
+    <p class="small muted">Tu última serie fue a las ${hhmm(S.lastAct)}.</p>
+    <button class="btn primary block" data-a="salidaSi">Sí, terminar a esa hora</button>
+    <div class="btn-row"><button class="btn ghost" data-a="salidaCambiar">Otra hora</button><button class="btn ghost" data-a="salidaNo">Sigo entrenando</button></div>
+  </div></div>`;
+}
+function horaSheet() {
+  return `<div class="sheet-bg" data-a="horaNo"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Cronómetro</span><h2>Llegada y salida</h2>
+    <div class="hora-fila"><label>Llegada<input id="horaIni" class="txt" type="time" value="${hhmm(S.startAt)}"></label>
+    <label>Salida<input id="horaFin" class="txt" type="time" value="${S.salidaAt || S.horaFinProp ? hhmm(S.salidaAt || S.horaFinProp) : ''}"></label></div>
+    <div class="btn-row"><button class="btn ghost" data-a="horaNo">Cancelar</button><button class="btn primary" data-a="horaOk">Guardar</button></div>
+  </div></div>`;
+}
+// Con salida, el cronómetro queda detenido en esa hora y la sesión se guarda con ella al terminar.
+function horaGuardar() {
+  const ini = (document.getElementById('horaIni') || {}).value, fin = (document.getElementById('horaFin') || {}).value, ahora = Date.now();
+  const sal = fin ? horaAntes(fin, ahora) : null;
+  if (ini) {
+    const t = horaAntes(ini, sal || ahora);
+    S.startAt = t; S.pausedTotal = 0; if (!sal && S.pausedAt) S.pausedAt = ahora;
+    if (S.sesionId) { const sid = S.sesionId; enCola(() => DB.sesiones.cambiar(sid, { inicio: new Date(t).toISOString() })); }
+  }
+  if (sal) { S.pausedAt = Math.max(sal, S.startAt); S.salidaAt = S.pausedAt; }
+  else if (S.salidaAt) { S.salidaAt = null; }
 }
 const swElapsed = () => !S.startAt ? 0 : Math.max(0, Math.round(((S.pausedAt || Date.now()) - S.startAt - (S.pausedTotal || 0)) / 1000));
 function bodyFab(mode) {
@@ -4442,8 +4492,11 @@ function render() {
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.base ? baseSheet() : ''}
+  ${S.horaVer && S.startAt ? horaSheet() : ''}
+  ${S.salidaProp && S.startAt && !S.horaVer && !S.finConf ? salidaSheet() : ''}
   ${S.finConf && RUT[S.rut] ? `<div class="sheet-bg" data-a="finNo"><div class="sheet" data-a="noop">
     <span class="eyebrow">Entrenamiento en curso</span><h2>¿Terminar ${esc(RUT[S.rut].name)}?</h2>
+    ${S.startAt ? `<button class="hs-row cuenta-fila" data-a="horaAbrir"><span><span>Llegada ${hhmm(S.startAt)} · salida ${hhmm(S.salidaAt || Date.now())}</span></span><span class="small muted">Cambiar</span></button>` : ''}
     <div class="btn-row"><button class="btn ghost" data-a="finNo">Seguir entrenando</button><button class="btn primary" data-a="finSi">Terminar</button></div>
   </div></div>` : ''}
   ${S.cambio && RUT[S.rut] ? `<div class="sheet-bg" data-a="cambioNo"><div class="sheet" data-a="noop">
@@ -4579,7 +4632,7 @@ window.addEventListener('popstate', ev => {
   for (let k = 0; k < 6 && nivelAtras() > meta; k++) atras();
 });
 // al salir de la app (cambiar de app o cerrarla) se guarda al tiro la sesión en curso
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardarTodo(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardarTodo(); else if (revisarSalida()) render(); });
 window.addEventListener('pagehide', () => guardarTodo());
 
 // deslizar una serie a la izquierda muestra "Eliminar": la fila sigue al dedo y al soltar se abre o se cierra
@@ -4911,6 +4964,7 @@ document.addEventListener('click', ev => {
   act(b.dataset.a, b.dataset.v);
 });
 setInterval(() => {
+  if (revisarSalida()) render();
   const ck = document.getElementById('swT'); if (ck && S.startAt && !S.pausedAt) { const e = swElapsed(); ck.textContent = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; }
   if (!S.restEnd) return;
   const el = document.getElementById('restT'); if (!el) return;
