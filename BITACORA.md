@@ -44,6 +44,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Encabezados compactos en Entrenamiento, Progreso y Cuenta
+
+- Franco encontró que los encabezados de las otras pestañas metían ruido y ocupaban mucho espacio.
+- `cabeceraPestana()` ahora arma `header.top.cab-pestana`: la misma barra fija de vidrio de Inicio (57 px, se achica al bajar con `--hp`), pose de 32 px y título de 22 px, sin bajada. Ver `DECISIONES.md` › Encabezados compactos.
+- Probado con Chromium en 390 × 844: Inicio, Entrenamiento, Progreso y Cuenta miden 57 px; sin errores. `verificar.sh`: TODO OK.
+
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Botón Entrenar en píldora de vidrio
 
 - Franco encontró genérico el botón "▶ Entrenar" de Inicio y lo pidió redondo, más de vidrio y mínimo.

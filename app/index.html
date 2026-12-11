@@ -157,10 +157,9 @@ p { margin: 0; }
 .marca-wood, .marca-gym { display: block; height: 100%; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 .marca-wood { aspect-ratio: 454 / 96; background: var(--ink); -webkit-mask-image: url(iconos/marca-wood.png); mask-image: url(iconos/marca-wood.png); }
 .marca-gym { aspect-ratio: 310 / 96; background: var(--marca-ambar); -webkit-mask-image: url(iconos/marca-gym.png); mask-image: url(iconos/marca-gym.png); }
-.cab-pestana { display: flex; align-items: center; gap: 12px; padding: 4px 2px 0; }
-.cab-pestana img { width: 44px; height: 44px; flex: none; object-fit: contain; }
-.cab-pestana h1 { font-size: 29px; line-height: 1.05; }
-.cab-pestana p { margin-top: 4px; }
+.top.cab-pestana { justify-content: flex-start; gap: 10px; min-height: 57px; }
+.cab-pestana img { width: calc(32px - 6px * var(--hp)); height: calc(32px - 6px * var(--hp)); flex: none; object-fit: contain; }
+.top.cab-pestana h1 { font-size: calc(22px - 4px * var(--hp)); line-height: 1.05; }
 .clock { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .clock { display: flex; align-items: center; gap: 6px; }
 .clock b { color: var(--ink); font-weight: 600; font-size: 15px; font-family: var(--display); letter-spacing: .02em; min-width: 34px; }
@@ -4715,9 +4714,11 @@ function ruedita(texto = 'Cargando…', grande = false) {
   return `<div class="carga${grande ? ' pantalla' : ''}" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">${texto}</span></div>`;
 }
 function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
-  return `<header class="cab-pestana">
-    <img src="${icono}" width="44" height="44" alt="" data-fija>
-    <div><h1>${titulo}</h1>${bajada ? `<p class="small muted">${bajada}</p>` : ''}</div>
+  // Encabezado compacto como el de Inicio (Franco 2026-12-11): barra fija de vidrio, pose chica y título, sin bajada
+  // (la bajada repetía "Fuerza, cumplimiento y constancia" en cada pestaña y metía ruido). El parámetro queda por si vuelve.
+  return `<header class="top cab-pestana">
+    <img src="${icono}" width="32" height="32" alt="" data-fija>
+    <h1>${titulo}</h1>
   </header>`;
 }
 // casillas de las series (peso, reps, RIR); ver renderTrasCasilla
