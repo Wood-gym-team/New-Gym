@@ -1446,6 +1446,13 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 /* pausa y detener del cronómetro: 24 px a la vista, 36 px al dedo (están pegados, no da para 44) */
 .clock .sw { box-sizing: content-box; padding: 6px; margin: -6px; background-clip: content-box; }
 .clock .sw.pausa::before, .clock .sw.pausa::after { inset: 6px; }
+
+/* ===== Vidrio, fase 5 (Fran 2026-12-11): contraste en los 5 temas =====
+   En los temas claros, el ámbar (#D2690C) y el verde (#1D8048) quedaban bajo 4,5:1 sobre los paneles
+   (2,9 y 4,0). Se oscurecen lo justo para leerse: 4,9 y 5,4 sobre el fondo más oscuro del tema. */
+:root:is([data-theme="light"], [data-theme="ash"]) { --warn: #9A4E08; --ok: #17693B; }
+/* "Unir en biserie" y "Agregar ejercicio" iban al 70 % de opacidad: en Fresno quedaban en 3,2:1 */
+.bi-link:not(.on) button { opacity: 1; }
 </style>
 </head>
 <body>

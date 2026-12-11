@@ -15,13 +15,12 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-11 | Claude (Franco, desde la VM franai) · vidrio | `claude/vidrio-fase1-1796990610` y siguientes | `app/index.html`: CSS de vidrio (fases 1 a 5) y la entrada de las ventanas en `render()` |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
-- [ ] **Vidrio, fase 5** (Franco, 2026-12-11; de la 1 a la 4 van en el PR #132): 5) temas claros y contraste en los 5 temas. Ver la entrada del 2026-12-11.
+- [ ] **Vidrio: probar en Safari del iPhone y en Android** (Franco, 2026-12-11): las 5 fases están en el PR #132 (versión de prueba `woodgym.fit/pr/132/`). Solo se probó con Chromium en la VM. Falta que Franco lo vea en su iPhone e Italo en su Android antes de fusionar.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
@@ -44,6 +43,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 5: los 5 temas y el contraste
+
+- Revisados Roble oscuro, Roble claro, Fresno claro, Verde bosque y Carbón en Inicio, Progreso, Cuenta, Entrenamiento y la sesión, con capturas a 390 × 844 y la regla de contraste de axe-core, más un cálculo propio sobre los paneles de vidrio (axe se salta los fondos translúcidos).
+- Hallazgos: en los temas claros el ámbar (`--warn` #D2690C) quedaba en 2,9:1 y el verde (`--ok` #1D8048) en 4,0:1 sobre los paneles; "Unir en biserie" y "Agregar ejercicio" iban al 70 % de opacidad (3,2:1 en Fresno).
+- Arreglo: en Roble claro y Fresno, `--warn` #9A4E08 (4,9:1) y `--ok` #17693B (5,4:1); los botones entre ejercicios a opacidad completa. Después: 0 fallas de contraste en los 5 temas y sin errores de JavaScript. `verificar.sh`: TODO OK.
+- Con esto terminan las 5 fases del vidrio (PR #132). Me saqué de "En curso". Pendiente: probarlo en Safari del iPhone y en Android antes de fusionar. Commit: el de este PR.
 
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 4: letra legible y zonas de toque
 
