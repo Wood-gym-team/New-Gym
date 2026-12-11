@@ -15,11 +15,13 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-11 | Claude (Franco, desde la VM franai) · vidrio | `claude/vidrio-fase1-1796990610` y siguientes | `app/index.html`: CSS de vidrio (fases 1 a 5) y la entrada de las ventanas en `render()` |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
+- [ ] **Vidrio, fases 2 a 5** (Franco, 2026-12-11): 2) paneles de vidrio en Inicio, Progreso y Cuenta; 3) Entrenamiento y la sesión (tarjetas, tabla de series, calendario); 4) letra mínima de 12 px, radios y zonas táctiles de 44 px (calendario, ⓘ, borrar serie); 5) temas claros y contraste en los 5 temas. Ver la entrada del 2026-12-11.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
@@ -42,6 +44,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 1: barras, ventanas y botones
+
+- Franco pidió llevar la app a glassmorphism. Antes se hizo una auditoría con las skills de Emil Kowalski y UI/UX Pro Max sobre capturas de la versión de revisión a 390 px. Hallazgos: la app es plana (todo sobre la veta con líneas finas), el vidrio de los botones era de 6 px y no se notaba, no había respuesta al apretar, las ventanas no tenían entrada y salían con ease-in, 3 familias de letra más Georgia en un título, 70 reglas con letra bajo 12 px, 12 radios distintos, zonas táctiles de 16 a 32 px y el violeta de "Pendiente" como único color frío.
+- Franco decidió (ver `DECISIONES.md` › Vidrio): esquinas redondas (cambia las rectas de Italo del 2026-12-05), título en sans y pendientes en ámbar. Pidió cuidar las medidas de Android (Italo) y de iPhone (Franco).
+- Fase 1, en `app/index.html`: variables de vidrio y de radios (con valores propios para Roble claro y Fresno); la barra de arriba de la sesión, la de pestañas y las ventanas son de vidrio con desenfoque real; ventanas con esquinas de 22 px; las ventanas nuevas suben desde abajo (`hojasQueEntran` en `render()`, solo las que no estaban antes, para que no se repita en cada toque) y se cierran con una curva rápida; botones y pestañas se achican al apretar (sin movimiento si el sistema pide reducirlo); plan B sin `backdrop-filter`; series pendientes en ámbar; título de músculos en la letra de los títulos. Después, a pedido de Franco: la barra de pestañas flota redonda en vidrio neutro (antes café rojizo, y el vidrio subía el rojo de las fotos que pasan por detrás).
+- Probado con Chromium en 390 × 844 y 412 × 915 (Roble oscuro y Roble claro): la sesión, Opciones de diseño y Cumplimiento. La entrada de la ventana corre una vez y no se repite al tocar dentro. `verificar.sh`: TODO OK. Safari del iPhone no se pudo probar en la VM: revisarlo en la versión de prueba del PR.
+- Pendiente: fases 2 a 5 (en "Pendientes abiertos"). Commit: el de este PR.
 
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Corregir llegada y salida del cronómetro
 

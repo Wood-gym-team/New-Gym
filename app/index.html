@@ -1204,10 +1204,8 @@ body::before {
 .top { border-bottom: 0; box-shadow: 0 0 0 100vmax var(--roble-cromo, var(--bg)), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
 
 .inicio-musculos h2 {
-  font-family: Georgia, serif;
+  font-family: var(--display);
   font-size: 23px;
-  font-weight: 500;
-  letter-spacing: -.035em;
 }
 
 :is(.tabs, .seg) button.on {
@@ -1240,7 +1238,7 @@ body::before {
 .fb-pin { position: fixed; z-index: 47; width: 26px; height: 26px; margin: -26px 0 0 -13px; pointer-events: none; }
 .fb-pin::before { content: ""; position: absolute; inset: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 2px solid var(--accent-ink); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
 .fb-pin b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-ink); font-size: 12px; transform: translateY(-1px); }
-.fb-toast { position: fixed; z-index: 70; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--ink); color: var(--surface); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.fb-toast { position: fixed; z-index: 70; left: 50%; bottom: calc(94px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--ink); color: var(--surface); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
 .aviso-breve { font-weight: 500; text-align: center; animation: avisoSube .3s ease-out; }
 @keyframes avisoSube { from { transform: translate(-50%, 6px); opacity: 0; } }
 .com-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; max-height: 58vh; }
@@ -1253,6 +1251,95 @@ body::before {
 .com-acc { display: flex; gap: 8px; flex-wrap: wrap; }
 .com-acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; }
 .com-sheet { max-height: 90vh; }
+
+/* ===== Vidrio, fase 1 (Fran 2026-12-11): barras, ventanas y botones de vidrio sobre la veta =====
+   El desenfoque real (backdrop-filter) va solo en la barra de arriba, la de abajo y las ventanas:
+   son pocas piezas y así la app no tirita al deslizar en un Android de gama media.
+   Ojo: -webkit-backdrop-filter siempre antes que backdrop-filter (Safari del iPhone lo necesita). */
+:root {
+  --r-control: 10px; --r-boton: 12px; --r-tarjeta: 16px; --r-ventana: 22px;
+  --vidrio-cromo: color-mix(in srgb, var(--roble-cromo, var(--bg)) 58%, transparent);
+  --vidrio-hoja: color-mix(in srgb, var(--bg) 74%, transparent);
+  --vidrio-borde: color-mix(in srgb, var(--ink) 13%, transparent);
+  --vidrio-brillo: inset 0 1px 0 rgba(255, 240, 222, .09);
+  --vidrio-sombra: 0 -10px 34px rgba(0, 0, 0, .34);
+  --vidrio-desenfoque: blur(22px) saturate(105%);
+  --vidrio-barra: rgba(22, 19, 17, .66);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-cajon: cubic-bezier(0.32, 0.72, 0, 1);
+}
+:root:is([data-theme="light"], [data-theme="ash"]) {
+  --vidrio-cromo: color-mix(in srgb, var(--roble-cromo, var(--bg)) 66%, transparent);
+  --vidrio-hoja: color-mix(in srgb, var(--surface) 72%, transparent);
+  --vidrio-borde: color-mix(in srgb, var(--ink) 16%, transparent);
+  --vidrio-brillo: inset 0 1px 0 rgba(255, 255, 255, .75);
+  --vidrio-sombra: 0 -10px 34px rgba(70, 45, 20, .14);
+  --vidrio-barra: rgba(255, 253, 249, .70);
+}
+:root:is([data-theme="forest"], [data-theme="charcoal"]) { --vidrio-barra: color-mix(in srgb, var(--surface) 70%, transparent); }
+/* encabezado de la sesión: vidrio a todo el ancho */
+.top {
+  background: var(--vidrio-cromo);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  backdrop-filter: var(--vidrio-desenfoque);
+  border-bottom: 1px solid var(--vidrio-borde);
+  box-shadow: 0 0 0 100vmax var(--vidrio-cromo);
+  clip-path: inset(0 -100vmax -1px);
+}
+/* barra de pestañas: flota redonda sobre el contenido, en vidrio neutro (Fran 2026-12-11: sin tono rojizo).
+   En iPhone queda sobre la raya de inicio (safe-area); en Android, a 10 px del borde. */
+.tabs {
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  max-width: 456px;
+  margin-inline: auto;
+  padding: 6px;
+  border-radius: 26px;
+  background: var(--vidrio-barra);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  backdrop-filter: var(--vidrio-desenfoque);
+  border: 1px solid var(--vidrio-borde);
+  box-shadow: var(--vidrio-brillo), 0 10px 30px rgba(0, 0, 0, .30);
+}
+.app { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.tabs button { border-radius: 20px; min-height: 48px; transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.tabs button:active { transform: scale(0.94); }
+/* ventanas de vidrio que suben desde abajo */
+.sheet-bg { background: rgba(5, 8, 12, .38); }
+.sheet {
+  background: var(--vidrio-hoja);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  backdrop-filter: var(--vidrio-desenfoque);
+  border-top: 1px solid var(--vidrio-borde);
+  border-radius: var(--r-ventana) var(--r-ventana) 0 0;
+  box-shadow: var(--vidrio-brillo), var(--vidrio-sombra);
+}
+.sheet-arriba > .sheet { border-radius: 0 0 var(--r-ventana) var(--r-ventana); border-bottom: 1px solid var(--vidrio-borde); }
+.sheet.ex-sheet { border-radius: 0; }
+.sheet.ed-sheet { background: var(--vidrio-hoja); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top { background: var(--roble-cromo, var(--bg)); }
+  .tabs { background: var(--surface); }
+  .sheet, .sheet.ed-sheet { background: var(--bg); }
+}
+/* cerrar: rápido y sin ease-in */
+.sheet-bg.saliendo { animation: fondoFuera 200ms var(--ease-out) forwards; }
+.sheet-bg.saliendo .sheet { animation: hojaFuera 220ms var(--ease-cajon) forwards; }
+/* botones: esquinas redondas (Fran 2026-12-11, reemplaza las rectas del 2026-12-05) y respuesta al apretar */
+.btn { border-radius: var(--r-boton); transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.btn:not(:disabled):active { transform: scale(0.97); }
+.inst-mini { border-radius: 999px; }
+.sesion-guia-serie .txt, .peso-inicial .txt { border-radius: var(--r-control); }
+.fb-menu, .fb-card { border-radius: var(--r-tarjeta); }
+/* series pendientes del Comodín en ámbar, no violeta (Fran 2026-12-11) */
+.sl-swipe .sl-row.pend:not(.cur):not(.done) { background: var(--warn-soft); }
+.sl-row.pend:not(.done):not(.cur) .chk { border-color: var(--warn); color: var(--warn); }
+.sl-row.pend:not(.done):not(.cur) .cell { border-color: var(--warn); }
+.sl-pend { color: var(--warn); font-size: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled):active, .tabs button:active { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -4436,6 +4523,20 @@ document.addEventListener('focusin', e => {
   if (!e.target.closest?.('.sheet') || !e.target.matches('input, textarea, select')) return;
   setTimeout(() => { ajustarTeclado(); e.target.scrollIntoView({ block: 'nearest' }); }, 300);
 });
+// Una ventana nueva sube desde abajo (o baja, si se abre arriba). render() rehace todo con innerHTML,
+// así que la animación va solo en las ventanas que no estaban antes; si no, se repetiría en cada toque.
+function hojasQueEntran(r, antes) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  r.querySelectorAll('.sheet-bg > .sheet').forEach(h => {
+    if (antes.has(h.className) || !h.animate) return;
+    const arriba = h.parentElement.classList.contains('sheet-arriba');
+    h.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    h.animate(quieto ? [{ opacity: 0 }, { opacity: 1 }]
+      : [{ transform: `translateY(${arriba ? '-' : ''}100%)` }, { transform: 'none' }],
+      { duration: quieto ? 160 : 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+  });
+}
+
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
@@ -4467,6 +4568,7 @@ function render() {
     sel: act.dataset.drop != null ? `input.cell[data-drop="${act.dataset.drop}"][data-f="${act.dataset.f}"]` : act.dataset.set != null ? `input.cell[data-set="${act.dataset.set}"][data-f="${act.dataset.f}"]` : null,
     slot: act.closest('[data-slot]')?.dataset.slot, ini: act.selectionStart, fin: act.selectionEnd, valor: act.value,
   } : null;
+  const hojasAntes = new Set([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => h.className));
   const fijas = new Map();
   r.querySelectorAll('img[data-fija]').forEach(im => { if (im.complete && im.naturalWidth) fijas.set(im.outerHTML, im); });
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
@@ -4556,6 +4658,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.kaching) { const k = S.kaching; S.kaching = null; kaching(k); }
   if (S.recFiesta) { const k = S.recFiesta; S.recFiesta = null; fiestaRecord(k); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  hojasQueEntran(r, hojasAntes);
   armarAtras();
   fbRender();
   // primero queda la lista en el historial (con su foto) y en el cuadro siguiente se entra a la rutina
