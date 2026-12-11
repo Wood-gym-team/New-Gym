@@ -1203,6 +1203,23 @@ body::before {
 /* el encabezado ocupa todo el ancho aunque la columna mida 480 px (si no, se ve cortado sobre la veta) */
 .top { border-bottom: 0; box-shadow: 0 0 0 100vmax var(--roble-cromo, var(--bg)), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
 
+/* volumen de la semana por grupo, dentro de Músculos de la semana (Franco 2026-12-11) */
+.vol { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
+.vol-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.vol-cab h3 { font-size: 18px; }
+.vol-res { color: var(--muted); margin-bottom: 6px; }
+.vol-res b { color: var(--ink); font-weight: 600; }
+.vol-fila { display: grid; grid-template-columns: 74px minmax(0, 1fr) 62px 70px; align-items: center; gap: 10px; min-height: 44px; padding: 0 2px; border: 0; background: none; color: inherit; font: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
+.vol-fila + .vol-fila { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.vol-g { font-weight: 600; font-size: 14px; }
+.vol-barra { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+.vol-barra i { display: block; height: 100%; border-radius: 4px; background: var(--warn); }
+.vol-fila.ok .vol-barra i { background: var(--ok); }
+.vol-n { text-align: right; font-size: 16px; font-weight: 600; }
+.vol-n small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.vol-f { text-align: right; font-size: 12px; font-weight: 600; color: var(--warn); white-space: nowrap; }
+.vol-fila.ok .vol-f { color: var(--ok); }
+.vol-fila:active { opacity: .7; }
 .inicio-musculos h2 {
   font-family: Georgia, serif;
   font-size: 23px;
@@ -4208,7 +4225,35 @@ function musculosInicio() {
     <div class="slot-head"><h2>Músculos de la semana</h2></div>
     <button class="body-card" data-a="bodyOpen" data-v="semana" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
+    ${volumenSemana()}
   </section>`;
+}
+// Volumen de la semana por grupo (Franco 2026-12-11): series que llevas contra la meta mínima de cada músculo
+// (META, principal 1 y secundario 0,5) y cuántas faltan. Lo que sobra en un músculo no tapa lo que falta en otro
+// del mismo grupo: "faltan" suma lo que le falta a cada músculo. Arriba, cuánto toca por día en lo que queda de semana.
+function volumenSemana() {
+  const lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7);
+  const por = Object.fromEntries(musSemana(lunes).map(x => [x.m, x]));
+  const filas = GRUPOS_MUS.map(([g, ms]) => {
+    const xs = ms.map(m => por[m]).filter(x => x && x.b > 0);
+    if (!xs.length) return null;
+    const sum = f => xs.reduce((t, x) => t + f(x), 0);
+    const meta = sum(x => x.b), hecho = sum(x => Math.min(x.a, x.b)), falta = sum(x => Math.max(0, x.b - x.a));
+    return { g, meta, llevas: sum(x => x.a), falta, p: Math.round(hecho / meta * 100) };
+  }).filter(Boolean).sort((a, b) => b.falta - a.falta);
+  const falta = filas.reduce((t, f) => t + f.falta, 0), dias = 7 - (HOY.getDay() + 6) % 7;
+  const resumen = falta <= 0 ? 'Llegaste a la meta de todos los grupos esta semana.'
+    : `Faltan <b>${fmt(falta)} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
+  return `<div class="vol">
+    <div class="vol-cab"><h3>Volumen de la semana</h3><span class="small muted">Series hechas / meta</span></div>
+    <p class="small vol-res">${resumen}</p>
+    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="bodyOpen" data-v="semana" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
+      <span class="vol-g">${f.g}</span>
+      <span class="vol-barra" aria-hidden="true"><i style="width:${f.p}%"></i></span>
+      <span class="vol-n num">${fmt(f.llevas)}<small>/${fmt(f.meta)}</small></span>
+      <span class="vol-f">${f.falta > 0 ? `faltan ${fmt(f.falta)}` : '✓ meta'}</span>
+    </button>`).join('')}
+  </div>`;
 }
 function bodySheet() {
   const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);

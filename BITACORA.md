@@ -43,6 +43,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Volumen de la semana en Inicio
+
+- Franco pidió ver en Inicio cuánto volumen lleva en la semana y cuánto le falta por grupo muscular, para repartir lo que queda de semana.
+- `volumenSemana()` en `app/index.html`, dentro de Músculos de la semana (no cambia el orden de Inicio): usa `musSemana()` de la semana actual y agrupa con `GRUPOS_MUS`. Ver `DECISIONES.md` › Orden de Inicio.
+- Probado con Chromium en 390 × 844 y 412 × 915 con los datos de ejemplo (Faltan 50,5 series, 3 días, unas 17 por día); tocar una fila abre el detalle por músculo. Sin errores de JavaScript. `verificar.sh`: TODO OK.
+- Pendiente: Abdomen no sale porque no tiene meta en `META_BASE`. Commit: el de este PR.
+
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Corregir llegada y salida del cronómetro
 
 - Comentario de Italo en el artefacto ("modificar el tiempo cuando se me olvida pararlo, el tiempo de llegada y salida"): tocar el cronómetro de la sesión abre "Llegada y salida" con dos horas. La llegada mueve el inicio (y el `inicio` de la sesión guardada); la salida detiene el cronómetro en esa hora y al terminar se guarda como `fin`. La hoja de "¿Terminar…?" muestra llegada y salida con "Cambiar".
