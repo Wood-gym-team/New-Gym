@@ -55,6 +55,17 @@ async function redPrimero(req) {
   }
 }
 
+// Íconos de los encabezados (Italo 2026-12-11): se entregan al tiro desde la copia guardada y se
+// actualizan por detrás, así la pose no espera a la red al cambiar de pestaña.
+const ICONOS = BASE.filter((u) => u.startsWith('iconos/')).map((u) => new URL(u, self.registration.scope).pathname);
+async function iconoAlTiro(req) {
+  const c = await caches.open(APP);
+  const g = await c.match(req, { ignoreSearch: true });
+  const red = fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
+  if (g) { red.catch(() => {}); return g; }
+  return red;
+}
+
 async function guardadoPrimero(req) {
   const c = await caches.open(FOTOS);
   const g = await c.match(req.url);
@@ -70,6 +81,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === self.location.origin && u.pathname.startsWith(PRUEBAS)) return;
+  if (u.origin === self.location.origin && ICONOS.includes(u.pathname)) { e.respondWith(iconoAlTiro(req)); return; }
   if (u.origin === self.location.origin) { e.respondWith(redPrimero(req)); return; }
   if (u.hostname === 'raw.githubusercontent.com' || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
     e.respondWith(guardadoPrimero(req));
