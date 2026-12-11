@@ -44,6 +44,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+
+## 2026-12-11 · Claude (hilo "Registrar tiempos entre series") · Tiempos entre series, con estimado y corrección a mano
+
+- Pedido de Italo: guardar el tiempo entre series, no solo el total, y estimarlo cuando marca dos seguidas (se le olvidó una o marcó la última de un ejercicio junto con la primera del siguiente).
+- Cada serie ya guardaba `hecha_en`; ahora la sesión en curso lo toma del momento exacto en que se marca (antes podía atrasarse un poco por la cola de guardado).
+- "Tiempos entre series" (plegable) en la ventana del cronómetro (Llegada y salida) y en Cuenta → Sesiones anteriores: cada serie con su hora, el tiempo desde la anterior (la primera, desde la llegada) y el descanso promedio entre series del mismo ejercicio.
+- Estimado: si dos series quedan a menos de 40 s, la última del grupo es la real y las anteriores se reparten parejas entre la serie de antes y esa. Sin serie antes, se cuenta hacia atrás con 2:30 (compuesto) o 1:15 (aislado) más 40 s. Las biseries no cuentan como pegadas. Se calcula al mostrar (sale en cursiva con ≈); lo guardado no cambia.
+- Corregir a mano: se escribe el tiempo (m:ss, o minutos como 2 o 2,5) y la serie queda a esa distancia de la anterior, sin pasar a la siguiente; ahí se guardan también las horas estimadas de esa sesión, para que el orden no cambie. Sin cambios en Supabase (usa `hecha_en`).
+- Iba encima de los PR 129 y 130; ya están en `main`.
+- Revisión de Codex: lo escrito en Llegada/Salida ya no se pierde al desplegar o corregir tiempos antes de Guardar, y una corrección a mano no baja de 40 s (menos se volvería a leer como serie olvidada).
+- Pendiente: que Italo lo pruebe en la versión de prueba y diga si se fusiona.
+- Commit: el de este PR.
+
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Llegada y salida en sesiones anteriores
 
 - Italo pidió poder corregir también la llegada y la salida de sesiones ya guardadas: en Cuenta → Sesiones anteriores, cada sesión muestra Llegada y Salida (editables, se guardan como `inicio` y `fin`) y la duración.
