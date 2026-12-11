@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Botón Volver en la ventana de ejercicios
+
+- Franco no podía salir de la ventana de ejercicios (la que se abre al tocar un grupo muscular en Entrenamiento) en el iPhone: ocupa toda la pantalla y solo se cerraba con el gesto atrás, que no siempre existe (app instalada en iPhone).
+- Arreglo en `app/index.html`: arriba de la ventana va una fila con "‹ Volver" (44 px de alto, cierra con `exTodosCerrar`) y el título "Ejercicios". La animación de los muñecos al abrir sigue igual.
+- Probado con Chromium en 390 × 844: abre desde Pecho, Volver la cierra, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Corregir llegada y salida del cronómetro
 
 - Comentario de Italo en el artefacto ("modificar el tiempo cuando se me olvida pararlo, el tiempo de llegada y salida"): tocar el cronómetro de la sesión abre "Llegada y salida" con dos horas. La llegada mueve el inicio (y el `inicio` de la sesión guardada); la salida detiene el cronómetro en esa hora y al terminar se guarda como `fin`. La hoja de "¿Terminar…?" muestra llegada y salida con "Cambiar".
