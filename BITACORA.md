@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Vidrio, fases 4 y 5** (Franco, 2026-12-11; de la 1 a la 3 van en el PR #132): 4) letra mínima de 12 px, radios y zonas táctiles de 44 px (calendario, ⓘ, borrar serie); 5) temas claros y contraste en los 5 temas. Ver la entrada del 2026-12-11.
+- [ ] **Vidrio, fase 5** (Franco, 2026-12-11; de la 1 a la 4 van en el PR #132): 5) temas claros y contraste en los 5 temas. Ver la entrada del 2026-12-11.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
@@ -44,6 +44,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 4: letra legible y zonas de toque
+
+- Letra: el texto que se lee o se toca va a 12 px como mínimo (Agregar serie, Drop set, Unir en biserie, descanso, pestañas, etc.); etiquetas y fichas chicas a 11 px; rótulos de gráficos y del calendario a 10 px (antes 8,5 a 11,5).
+- Toque: Agregar serie y Drop set de 40 px de alto; Unir en biserie de 36; ajustes de descanso de 34; borrar serie de 40; cerrar "Por recuperar" de 44; kg/lb más alto. Pausa y detener del cronómetro: 24 px a la vista y 36 px al dedo (están pegados, no da para 44). La ⓘ, el ícono de prioridad y el ⓘ de las fotos tienen un área invisible alrededor que no cambia el dibujo.
+- Probado con Chromium en 390 × 844 y 412 × 915: Inicio, Progreso (con el detalle de fuerza), Cuenta, Entrenamiento y la sesión, sin errores de JavaScript. Medido: pausa y detener de 36 × 36, Agregar serie de 40 de alto. `verificar.sh`: TODO OK.
+- Pendiente: fase 5 (temas y contraste). Commit: el de este PR (#132).
 
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 3: Entrenamiento y la sesión
 

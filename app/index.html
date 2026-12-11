@@ -1422,6 +1422,30 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .exc-it:active, .rut-play:active, .rut-ed:active, .opt:active, .chk:not(:disabled):active { transform: none; }
 }
+
+/* ===== Vidrio, fase 4 (Fran 2026-12-11): letra legible y zonas de toque =====
+   Texto que se lee o se toca: mínimo 12 px. Etiquetas en mayúsculas: 11 px. Rótulos de gráficos: 10 px.
+   Zonas de toque: lo más cerca de 44 px sin pisar al vecino; el dibujo queda igual y crece el área invisible. */
+.sl-add button, .sl-dropadd button, .bi-link button, .rest-adj button, .sl-foot, .tabs button,
+.inst-mini, .ed-opts .sug-act button, .alt-l, .opt-s, .stepper .lab, .target small, .pct, .cal-stats span, .fza-ab em { font-size: 12px; }
+.sem-chip, .sem-mas, .sem-todas .sem-c, .rut-tag, .prio, .opt-b, .chip-slot .l, .cellw .u, .drop-t, .bodyfab .bf-t, .fza-n span, .rir button .tiny, .sl-row small, .antes { font-size: 11px; }
+.sem.c4 .sem-chip, .sem.c4 .sem-mas { font-size: 11px; }
+.cal-mes, .cal-dl .eje i, .cump-n span, .fza-graf .eje text, .sl-h .antes, .info-i.sm { font-size: 10px; }
+.sl-pend { font-size: 10px; }
+/* botones de texto dentro de la tabla y entre ejercicios: más alto para el pulgar */
+.sl-add button, .sl-dropadd button { min-height: 40px; padding-inline: 6px; }
+.bi-link button { min-height: 36px; }
+.rest-adj button { min-height: 34px; padding-inline: 10px; border-radius: 9px; }
+.hs-del { height: 40px; }
+.recup-x { min-width: 44px; min-height: 44px; }
+.unit-sw span { padding: 5px 10px; }
+/* área invisible alrededor de botones chicos */
+.info-i, .opt-info, .pico { position: relative; }
+.info-i::after, .pico::after { content: ""; position: absolute; inset: -10px; }
+.opt-info::after { content: ""; position: absolute; inset: -6px -3px -8px -8px; }
+/* pausa y detener del cronómetro: 24 px a la vista, 36 px al dedo (están pegados, no da para 44) */
+.clock .sw { box-sizing: content-box; padding: 6px; margin: -6px; background-clip: content-box; }
+.clock .sw.pausa::before, .clock .sw.pausa::after { inset: 6px; }
 </style>
 </head>
 <body>
