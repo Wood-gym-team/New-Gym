@@ -44,6 +44,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Volumen de la semana en Inicio
+
+- Franco pidió ver en Inicio cuánto volumen lleva en la semana y cuánto le falta por grupo muscular, para repartir lo que queda de semana.
+- `volumenSemana()` en `app/index.html`, dentro de Músculos de la semana (no cambia el orden de Inicio): usa `musSemana()` de la semana actual y agrupa con `GRUPOS_MUS`. Ver `DECISIONES.md` › Orden de Inicio.
+- Probado con Chromium en 390 × 844 y 412 × 915 con los datos de ejemplo (Faltan 50,5 series, 3 días, unas 17 por día); tocar una fila abre el detalle por músculo. Sin errores de JavaScript. `verificar.sh`: TODO OK.
+- Pendiente: Abdomen no sale porque no tiene meta en `META_BASE`. Commit: el de este PR.
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Botón Volver en la ventana de ejercicios
 
 - Franco no podía salir de la ventana de ejercicios (la que se abre al tocar un grupo muscular en Entrenamiento) en el iPhone: ocupa toda la pantalla y solo se cerraba con el gesto atrás, que no siempre existe (app instalada en iPhone).
