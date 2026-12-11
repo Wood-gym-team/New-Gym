@@ -10,6 +10,8 @@ También están **Fresno claro** (gris cálido y verde oliva), **Verde bosque** 
 
 ## Nombre gráfico
 
+**Desde el 11 de diciembre de 2026 (Franco)** el encabezado de Inicio usa **WOODGYM en mayúsculas** con las letras de la [imagen de referencia](nombre/woodgym-mayusculas-referencia.jpg) (la G y la M van cortadas). Las letras se recortaron de esa imagen como máscaras (`app/iconos/marca-wood.png` y `marca-gym.png`): la app las pinta con el color del tema, WOOD con la tinta y GYM con el ámbar, así sirven en los 5 temas. Es más chico que antes: el encabezado bajó de 75 a 57 px. Lo de abajo es el nombre anterior, que queda como referencia.
+
 La opción aprobada el 1 de diciembre de 2026 se usa en el encabezado de Inicio. Lleva **wood** en Open Sans Semibold y **gym** en Open Sans Regular, todo en minúsculas.
 
 | Variante | Archivo |

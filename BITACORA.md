@@ -44,6 +44,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Logo de Inicio: WOODGYM en mayúsculas, más chico
+
+- Franco mandó una imagen de marca (muñeco y WOODGYM con la G y la M cortadas) y pidió que el logo de Inicio sea así y ocupe menos.
+- Las letras se recortaron de su imagen como máscaras con transparencia (`app/iconos/marca-wood.png` 454 × 96 y `marca-gym.png` 310 × 96); el CSS las pinta con `--ink` y `--marca-ambar`, así cambian con el tema. El nombre sigue en el `h1` para lectores de pantalla. El muñeco baja de 56 a 38 px y el encabezado de 75 a 57 px. Se agregaron al service worker (`sw.js`) y al artefacto (`armar.py`). La imagen original quedó en `disenos/nombre/`.
+- Probado con Chromium en 390 × 844 en Roble oscuro, Roble claro y Carbón; sin errores. `verificar.sh`: TODO OK.
+
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Volver y cerrar en todas las pantallas
 
 - Franco pidió que todas las secciones, subsecciones y cuadros se puedan cerrar o volver: había errores por no tener botón.
