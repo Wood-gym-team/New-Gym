@@ -1733,7 +1733,7 @@ function restaurarSesion() {
   const k = RUT.findIndex(r => r.id === o.rutId), ult = o.lastAct || o.startAt || 0;
   // una sesión sin movimiento hace más de 12 horas se da por terminada
   if (k < 0 || Date.now() - ult > 12 * 3600e3) {
-    if (o.sesionId) enCola(() => o.lastAct ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(o.lastAct + SALIDA_EXTRA).toISOString() }) : DB.sesiones.terminar(o.sesionId));
+    if (o.sesionId) { const fin = o.salidaAt || (o.lastAct && o.lastAct + SALIDA_EXTRA); enCola(() => fin ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(fin).toISOString() }) : DB.sesiones.terminar(o.sesionId)); }
     try { localStorage.removeItem(claveSes()); } catch {}
     return;
   }
@@ -2414,9 +2414,9 @@ function act(a, v) {
     // el stop de la lista pregunta antes de terminar (Italo 2026-12-05)
     case 'finPedir': S.finConf = true; break;
     // corregir la hora de llegada y de salida cuando se olvidó parar el cronómetro (Italo 2026-12-10)
-    case 'horaAbrir': S.horaVer = true; break;
-    case 'horaNo': S.horaVer = false; S.horaFinProp = null; break;
-    case 'horaOk': { horaGuardar(); S.horaVer = false; S.salidaProp = null; S.horaFinProp = null; break; }
+    case 'horaAbrir': S.horaVer = true; S.horaFin = S.finConf; S.finConf = false; break;
+    case 'horaNo': S.horaVer = false; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break;
+    case 'horaOk': { horaGuardar(); S.horaVer = false; S.salidaProp = null; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break; }
     // aviso de salida: se propone la hora de la última serie + 5 min (Italo 2026-12-10)
     case 'salidaSi': if (S.salidaProp) { S.pausedAt = Math.max(S.salidaProp, S.startAt); S.salidaAt = S.pausedAt; } S.salidaProp = null; S.finConf = true; break;
     case 'salidaCambiar': S.horaFinProp = S.salidaProp; S.salidaProp = null; S.horaVer = true; break;
