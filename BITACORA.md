@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Corregir llegada y salida del cronómetro
+
+- Comentario de Italo en el artefacto ("modificar el tiempo cuando se me olvida pararlo, el tiempo de llegada y salida"): tocar el cronómetro de la sesión abre "Llegada y salida" con dos horas. La llegada mueve el inicio (y el `inicio` de la sesión guardada); la salida detiene el cronómetro en esa hora y al terminar se guarda como `fin`. La hoja de "¿Terminar…?" muestra llegada y salida con "Cambiar".
+- Pendiente: ok de Italo para fusionar.
+
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Sugeridos al agregar una opción
 
 - Comentario de Italo en el artefacto ("al querer agregar, que me ofrezca autocompletar"): al tocar "Agregar opción B/C" en la sesión, arriba salen 3 "Sugeridos" (los que mejor reemplazan a la opción A: mismo músculo y patrón), que se agregan con un toque; abajo "Todos". Se quitó el texto explicativo "Arriba salen los que…".
