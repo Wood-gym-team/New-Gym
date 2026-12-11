@@ -20,11 +20,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Vidrio: probar en Android** (Franco, 2026-12-11): el PR #132 está en producción desde el 2026-12-11 y Franco lo confirmó en su iPhone (la app instalada se actualizó). Falta que Italo abra la app una vez en su Android con señal; desde ahí se actualiza sola.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
-- [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
+- [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina. (El aviso de versión nueva quedó hecho el 2026-12-11.)
 
 - [x] **Día 4 de rescate** (2026-11-26): Italo lo pidió el 2026-12-05 como rutina automática **Comodín** en Entrenamiento (PR del hilo "Recuperar series pendientes automáticamente").
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
@@ -51,6 +52,99 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Arreglos de llegada y salida
 
 - Revisión de Codex sobre el PR 128 (ya fusionado): "Cambiar" en "¿Terminar…?" abría el editor de horas debajo de la confirmación; ahora la confirmación se esconde mientras se editan y vuelve al guardar o cancelar. Una sesión que se cierra sola tras 12 h respeta la salida corregida.
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Encabezados compactos en Entrenamiento, Progreso y Cuenta
+
+- Franco encontró que los encabezados de las otras pestañas metían ruido y ocupaban mucho espacio.
+- `cabeceraPestana()` ahora arma `header.top.cab-pestana`: la misma barra fija de vidrio de Inicio (57 px, se achica al bajar con `--hp`), pose de 32 px y título de 22 px, sin bajada. Ver `DECISIONES.md` › Encabezados compactos.
+- Probado con Chromium en 390 × 844: Inicio, Entrenamiento, Progreso y Cuenta miden 57 px; sin errores. `verificar.sh`: TODO OK.
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Botón Entrenar en píldora de vidrio
+
+- Franco encontró genérico el botón "▶ Entrenar" de Inicio y lo pidió redondo, más de vidrio y mínimo.
+- CSS en `app/index.html` (solo `.top .btn.emp-btn`): píldora de 38 px de alto, relleno translúcido con degradado de luz, borde fino, brillo arriba y sombra suave; en vez del ▶ va un brazo flexionado (ícono `biceps-flexed` de Lucide, licencia ISC; Franco lo pidió para que se entienda que es para entrenar) en un círculo de 28 px del color del tema (verde en "Seguir"); zona de toque de 46 px; se achica al apretar. Sin `backdrop-filter` (el encabezado ya desenfoca). Valores propios para Roble claro y Fresno.
+- Probado con Chromium en 390 × 844 en Roble oscuro (Entrenar y Seguir), Roble claro y Carbón; sin errores. `verificar.sh`: TODO OK.
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Publicar con reintento
+
+- El 10 y 11 de diciembre, 7 de 40 publicaciones fallaron con "No artifacts named github-pages-N were found": el archivo sí se subía, pero GitHub todavía no lo veía cuando `deploy-pages` lo buscaba. Hubo que relanzarlas a mano (también la del PR #132).
+- `.github/workflows/publicar.yml`: espera 10 s antes de publicar y, si falla, reintenta a los 30 s y a los 60 s más (`continue-on-error` en los dos primeros intentos). La URL del entorno toma la del intento que funcionó.
+- El PR #132 quedó en producción el 2026-12-11 (`d985e9a`) y Franco confirmó que la app instalada en su iPhone se actualizó. Pendiente: Italo en Android.
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · La app instalada se actualiza sola
+
+- Franco quiere que la app instalada (PWA) se actualice junto con la web, sin reinstalarla.
+- Cómo estaba: el service worker ya pedía primero a la red, pero (1) GitHub Pages manda `Cache-Control: max-age=600`, así que el navegador podía entregar su copia vieja hasta 10 minutos; y (2) en el iPhone la app instalada no se recarga al volver de segundo plano, así que seguía con el código viejo hasta cerrarla del todo.
+- Arreglo: `sw.js` pide con `cache: 'no-cache'` (si no cambió, 304). En `index.html`, al volver a la pantalla y cada 30 min se llama `reg.update()`; con `controllerchange` (solo si ya había una versión antes) se recarga sola si estaba en segundo plano o no se está escribiendo, y si se está escribiendo aparece un aviso con "Actualizar". La sesión en curso (`gym-sesion-*` en localStorage) y la vista (`gym-vista`) se recuperan al recargar.
+- Probado con Chromium contra un servidor local armado con `armar_sitio.py` (SIN_PR=1): versión aaaaaaa → se publicó bbbbbbb → la app se recargó sola en bbbbbbb. Con una casilla en foco: no recargó, salió el aviso, y "Actualizar" la llevó a la versión nueva. `verificar.sh`: TODO OK.
+- Ojo: la primera vez después de fusionar, la app instalada todavía tiene el service worker viejo (sin este código); se actualiza al abrirla con señal y desde ahí ya se actualiza sola.
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Logo de Inicio: WOODGYM en mayúsculas, más chico
+
+- Franco mandó una imagen de marca (muñeco y WOODGYM con la G y la M cortadas) y pidió que el logo de Inicio sea así y ocupe menos.
+- Las letras se recortaron de su imagen como máscaras con transparencia (`app/iconos/marca-wood.png` 454 × 96 y `marca-gym.png` 310 × 96); el CSS las pinta con `--ink` y `--marca-ambar`, así cambian con el tema. El nombre sigue en el `h1` para lectores de pantalla. El muñeco baja de 56 a 38 px y el encabezado de 75 a 57 px. Se agregaron al service worker (`sw.js`) y al artefacto (`armar.py`). La imagen original quedó en `disenos/nombre/`.
+- Probado con Chromium en 390 × 844 en Roble oscuro, Roble claro y Carbón; sin errores. `verificar.sh`: TODO OK.
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Volver y cerrar en todas las pantallas
+
+- Franco pidió que todas las secciones, subsecciones y cuadros se puedan cerrar o volver: había errores por no tener botón.
+- Revisión de las 30 ventanas (`sheet-bg`) de `app/index.html`: dos no tenían ningún botón para cerrarse ("¿Qué entrenas hoy?" y la ficha de un ejercicio); el resto se cerraba con un botón al pie (Listo, Entendido, Cancelar), muchas veces abajo de todo. Además, una rutina abierta no tenía cómo volver a la lista de rutinas (solo con el gesto atrás) y Entrar o crear cuenta no tenía cómo volver a la app.
+- Arreglos: `ponerCerrar()` (después de cada `render()`) agrega un ✕ fijo arriba a la derecha en toda ventana que no traiga su ‹ Volver o su ✕; hace lo mismo que tocar afuera. ‹ en el encabezado de una rutina abierta (`home`). ‹ en Entrar o crear cuenta cuando se llegó desde Cuenta (`lgVolver`). Ver `DECISIONES.md` › Siempre se puede volver.
+- Probado con Chromium en 390 × 844: ¿Qué entrenas hoy?, ventana de ejercicios, ficha de un ejercicio, Opciones de diseño, Datos personales, una sesión anterior, Rutinas guiadas, detalle de músculos, Progreso › Por músculo, una rutina abierta y Entrar o crear cuenta: todas abren y se cierran o vuelven con su botón, sin errores. `verificar.sh`: TODO OK.
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Bíceps y Tríceps por separado; los PR #133 y #134 entran al #132
+
+- Franco pidió separar Brazos en Bíceps y Tríceps en el volumen de Inicio y en los ejercicios de Entrenamiento. `GRUPOS_MUS` y `EXC_GRUPOS` tienen ahora Bíceps (`bi` y `ante`) y Tríceps (`tri`, muñeco de espalda); eso también cambia el cumplimiento por grupo de Progreso y el nombre sugerido de una rutina sin nombre. El foco de Armar rutina sigue con Brazos junto (`FOCO_GRUPOS`), porque así lo entiende `ArmarRutina`.
+- La fila de muñecos pasa a 8 (se reparte sola con `grid-auto-flow: column`); los nombres van un poco más juntos y no se cortan en 360, 390 ni 412 px.
+- Franco no veía el vidrio en el PR #134 porque salía de `main`. Se juntaron los tres: las ramas de #133 (Volver) y #134 (volumen) se fusionaron en la del #132, que ahora tiene todo; #133 y #134 se cierran.
+- Probado con Chromium: volumen con Bíceps 4/8 y Tríceps 7/8, ventana de ejercicios filtrada por Bíceps (3 curls) y Tríceps (3 ejercicios), Volver, sin errores. `verificar.sh`: TODO OK.
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Volumen de la semana en Inicio
+
+- Franco pidió ver en Inicio cuánto volumen lleva en la semana y cuánto le falta por grupo muscular, para repartir lo que queda de semana.
+- `volumenSemana()` en `app/index.html`, dentro de Músculos de la semana (no cambia el orden de Inicio): usa `musSemana()` de la semana actual y agrupa con `GRUPOS_MUS`. Ver `DECISIONES.md` › Orden de Inicio.
+- Probado con Chromium en 390 × 844 y 412 × 915 con los datos de ejemplo (Faltan 50,5 series, 3 días, unas 17 por día); tocar una fila abre el detalle por músculo. Sin errores de JavaScript. `verificar.sh`: TODO OK.
+- Pendiente: Abdomen no sale porque no tiene meta en `META_BASE`. Commit: el de este PR.
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Botón Volver en la ventana de ejercicios
+
+- Franco no podía salir de la ventana de ejercicios (la que se abre al tocar un grupo muscular en Entrenamiento) en el iPhone: ocupa toda la pantalla y solo se cerraba con el gesto atrás, que no siempre existe (app instalada en iPhone).
+- Arreglo en `app/index.html`: arriba de la ventana va una fila con "‹ Volver" (44 px de alto, cierra con `exTodosCerrar`) y el título "Ejercicios". La animación de los muñecos al abrir sigue igual.
+- Probado con Chromium en 390 × 844: abre desde Pecho, Volver la cierra, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 5: los 5 temas y el contraste
+
+- Revisados Roble oscuro, Roble claro, Fresno claro, Verde bosque y Carbón en Inicio, Progreso, Cuenta, Entrenamiento y la sesión, con capturas a 390 × 844 y la regla de contraste de axe-core, más un cálculo propio sobre los paneles de vidrio (axe se salta los fondos translúcidos).
+- Hallazgos: en los temas claros el ámbar (`--warn` #D2690C) quedaba en 2,9:1 y el verde (`--ok` #1D8048) en 4,0:1 sobre los paneles; "Unir en biserie" y "Agregar ejercicio" iban al 70 % de opacidad (3,2:1 en Fresno).
+- Arreglo: en Roble claro y Fresno, `--warn` #9A4E08 (4,9:1) y `--ok` #17693B (5,4:1); los botones entre ejercicios a opacidad completa. Después: 0 fallas de contraste en los 5 temas y sin errores de JavaScript. `verificar.sh`: TODO OK.
+- Con esto terminan las 5 fases del vidrio (PR #132). Me saqué de "En curso". Pendiente: probarlo en Safari del iPhone y en Android antes de fusionar. Commit: el de este PR.
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 4: letra legible y zonas de toque
+
+- Letra: el texto que se lee o se toca va a 12 px como mínimo (Agregar serie, Drop set, Unir en biserie, descanso, pestañas, etc.); etiquetas y fichas chicas a 11 px; rótulos de gráficos y del calendario a 10 px (antes 8,5 a 11,5).
+- Toque: Agregar serie y Drop set de 40 px de alto; Unir en biserie de 36; ajustes de descanso de 34; borrar serie de 40; cerrar "Por recuperar" de 44; kg/lb más alto. Pausa y detener del cronómetro: 24 px a la vista y 36 px al dedo (están pegados, no da para 44). La ⓘ, el ícono de prioridad y el ⓘ de las fotos tienen un área invisible alrededor que no cambia el dibujo.
+- Probado con Chromium en 390 × 844 y 412 × 915: Inicio, Progreso (con el detalle de fuerza), Cuenta, Entrenamiento y la sesión, sin errores de JavaScript. Medido: pausa y detener de 36 × 36, Agregar serie de 40 de alto. `verificar.sh`: TODO OK.
+- Pendiente: fase 5 (temas y contraste). Commit: el de este PR (#132).
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 3: Entrenamiento y la sesión
+
+- Entrenamiento: la fila de grupos musculares, la lista de rutinas del día y "Por recuperar" son paneles de vidrio; las 8 hojas de la semana son de vidrio con esquinas de 12 px (conservan el aro de calendario y el borde punteado de los días vacíos) y el día elegido lleva un degradado del color del tema. Los botones redondos de editar y empezar son de vidrio y se achican al apretarlos. Las hojas de la semana no se achican, porque sobre ellas se arrastran rutinas.
+- Sesión: cada ejercicio es un panel de vidrio (`main.app > .card`); el ejercicio en curso lleva el borde teñido y las biseries el borde del color del tema. Las opciones A/B/C, la tabla de series, las casillas (mínimo 40 px de alto), el check y el selector kg/lb tienen esquinas redondas y relleno translúcido. Las opciones y el check se achican al apretarlos; el arrastre de opciones sigue igual (la clase `dragging` quita la transición).
+- Sin `backdrop-filter` en nada de esto: la sesión tiene hasta ~30 filas y fotos.
+- Probado con Chromium en 390 × 844 y 412 × 915 (Roble oscuro) y Roble claro: Entrenamiento y la sesión de Pierna, sin errores de JavaScript. `verificar.sh`: TODO OK.
+- Pendiente: fases 4 y 5. Commit: el de este PR (#132).
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 2: paneles en Inicio, Progreso y Cuenta
+
+- Cada sección de Inicio y Progreso (`.inicio-seccion`) y cada bloque de Cuenta (`.cuenta > .card`) es un panel de vidrio: relleno translúcido con un degradado de luz, borde de luz, brillo arriba, sombra suave y esquinas de 16 px. Sin `backdrop-filter`, como se decidió (no cuesta al deslizar). Valores propios para Roble claro y Fresno, y para Verde bosque y Carbón.
+- Los resúmenes que se tocan (Cumplimiento, filas de Progreso y de Cuenta) se achican un poco al apretarlos.
+- Probado con Chromium en 390 × 844, Roble oscuro y Roble claro: Inicio, Progreso y Cuenta, sin errores de JavaScript. `verificar.sh`: TODO OK.
+- Pendiente: fases 3 a 5. Commit: el de este PR (#132).
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 1: barras, ventanas y botones
+
+- Franco pidió llevar la app a glassmorphism. Antes se hizo una auditoría con las skills de Emil Kowalski y UI/UX Pro Max sobre capturas de la versión de revisión a 390 px. Hallazgos: la app es plana (todo sobre la veta con líneas finas), el vidrio de los botones era de 6 px y no se notaba, no había respuesta al apretar, las ventanas no tenían entrada y salían con ease-in, 3 familias de letra más Georgia en un título, 70 reglas con letra bajo 12 px, 12 radios distintos, zonas táctiles de 16 a 32 px y el violeta de "Pendiente" como único color frío.
+- Franco decidió (ver `DECISIONES.md` › Vidrio): esquinas redondas (cambia las rectas de Italo del 2026-12-05), título en sans y pendientes en ámbar. Pidió cuidar las medidas de Android (Italo) y de iPhone (Franco).
+- Fase 1, en `app/index.html`: variables de vidrio y de radios (con valores propios para Roble claro y Fresno); la barra de arriba de la sesión, la de pestañas y las ventanas son de vidrio con desenfoque real; ventanas con esquinas de 22 px; las ventanas nuevas suben desde abajo (`hojasQueEntran` en `render()`, solo las que no estaban antes, para que no se repita en cada toque) y se cierran con una curva rápida; botones y pestañas se achican al apretar (sin movimiento si el sistema pide reducirlo); plan B sin `backdrop-filter`; series pendientes en ámbar; título de músculos en la letra de los títulos. Después, a pedido de Franco: la barra de pestañas flota redonda en vidrio neutro (antes café rojizo, y el vidrio subía el rojo de las fotos que pasan por detrás).
+- Probado con Chromium en 390 × 844 y 412 × 915 (Roble oscuro y Roble claro): la sesión, Opciones de diseño y Cumplimiento. La entrada de la ventana corre una vez y no se repite al tocar dentro. `verificar.sh`: TODO OK. Safari del iPhone no se pudo probar en la VM: revisarlo en la versión de prueba del PR.
+- Pendiente: fases 2 a 5 (en "Pendientes abiertos"). Commit: el de este PR.
 
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Corregir llegada y salida del cronómetro
 
