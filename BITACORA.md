@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-11 | Hilo Claude "Agrupar filtro de músculos por zonas" | `claude/project-thread-hnt6os` | `app/index.html`: fila de músculos de Entrenamiento y ventana de ejercicios (`excFila`, `exTodosItems`, `exZonaSheet`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -43,6 +44,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-11 · Claude (hilo "Agrupar filtro de músculos por zonas") · Filtro de ejercicios por zonas
+
+- Idea de Italo y Franco (con capturas de otra app como referencia del patrón, sin copiar imágenes): arriba en Entrenamiento, en vez de 8 muñecos (Pecho, Espalda, Pierna, Hombros, Bíceps, Tríceps, Abdomen, Todos), van **Tren superior, Tren inferior, Core y Ver todos** (este último sin muñeco, con un ícono de cuadritos).
+- Tocar una zona abre una hoja con sus músculos en tarjetas de 2 columnas (muñeco chico en un círculo, músculo en rojo) y abajo "Ver los N ejercicios". El tren superior va separado en **Empuje** (Pecho, Hombros, Tríceps) y **Jalón** (Espalda, Trapecio, Hombro posterior, Bíceps, Antebrazo). Tren inferior: Cuádriceps, Isquios y glúteos, Aductores, Pantorrillas. Core: Abdomen y Lumbar.
+- Tocar un músculo abre la ventana de ejercicios: arriba quedan las 4 zonas (marca la elegida) y debajo fichas con los músculos de esa zona (Todo, Pecho, Hombros…) para cambiar sin volver. Con un músculo elegido, primero van los ejercicios donde es principal y abajo "También lo trabajan" (donde es secundario), porque Lumbar, Trapecio, Aductores y Antebrazo casi no tienen ejercicios propios. Volver desde la lista regresa a la hoja de la zona.
+- `EXC_GRUPOS` sigue igual: lo usa el foco de Armar rutina. Se sacó `excOrden` (ordenaba la fila por lo más entrenado; con 3 zonas fijas no hace falta).
+- Probado con Chromium a 390 × 844 en el artefacto: las 3 zonas, Tríceps, Lumbar y volver, sin errores de JavaScript. `verificar.sh`: TODO OK.
+- Pendiente: que Italo lo pruebe y diga "fusionar". Commit: el de este PR.
 
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Encabezados compactos en Entrenamiento, Progreso y Cuenta
 
