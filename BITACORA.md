@@ -47,7 +47,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Botón Entrenar en píldora de vidrio
 
 - Franco encontró genérico el botón "▶ Entrenar" de Inicio y lo pidió redondo, más de vidrio y mínimo.
-- CSS en `app/index.html` (solo `.top .btn.emp-btn`): píldora de 38 px de alto, relleno translúcido con degradado de luz, borde fino, brillo arriba y sombra suave; el ▶ va en un círculo de 28 px del color del tema (verde en "Seguir"); zona de toque de 46 px; se achica al apretar. Sin `backdrop-filter` (el encabezado ya desenfoca). Valores propios para Roble claro y Fresno.
+- CSS en `app/index.html` (solo `.top .btn.emp-btn`): píldora de 38 px de alto, relleno translúcido con degradado de luz, borde fino, brillo arriba y sombra suave; en vez del ▶ va un brazo flexionado (ícono `biceps-flexed` de Lucide, licencia ISC; Franco lo pidió para que se entienda que es para entrenar) en un círculo de 28 px del color del tema (verde en "Seguir"); zona de toque de 46 px; se achica al apretar. Sin `backdrop-filter` (el encabezado ya desenfoca). Valores propios para Roble claro y Fresno.
 - Probado con Chromium en 390 × 844 en Roble oscuro (Entrenar y Seguir), Roble claro y Carbón; sin errores. `verificar.sh`: TODO OK.
 
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Publicar con reintento
