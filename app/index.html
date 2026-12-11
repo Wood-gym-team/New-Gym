@@ -1955,7 +1955,7 @@ async function recargarRegistro() {
     const k = RUT.findIndex(r => r.id === s.rutina_id), xs = porSes[s.id], f = new Date(s.inicio);
     if (k >= 0 && !RUT[k].last) RUT[k].last = fechaTxt(f);
     const bien = xs.filter(x => x.rir === 1 || x.rir === 2 || (x.rir === 0 && EX[x.ejercicio_id] && !EX[x.ejercicio_id].comp)).length;
-    return { f, k, id: s.id, nombre: s.rutina_nombre || (k >= 0 ? RUT[k].name : 'Sesión'), n: xs.length, sd: setsRut(k) ? Math.min(1, xs.length / setsRut(k)) : 1, ri: bien / xs.length, ser: xs.map(x => ({ ex: x.ejercicio_id, rir: x.rir })) };
+    return { f, fin: s.fin ? new Date(s.fin) : null, k, id: s.id, nombre: s.rutina_nombre || (k >= 0 ? RUT[k].name : 'Sesión'), n: xs.length, sd: setsRut(k) ? Math.min(1, xs.length / setsRut(k)) : 1, ri: bien / xs.length, ser: xs.map(x => ({ ex: x.ejercicio_id, rir: x.rir })) };
   }).sort((a, b) => a.f - b.f);
   const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
   S.lastDone = ult ? ult.k : RUT.length - 1;
@@ -1999,7 +1999,7 @@ function restaurarSesion() {
   const k = RUT.findIndex(r => r.id === o.rutId), ult = o.lastAct || o.startAt || 0;
   // una sesión sin movimiento hace más de 12 horas se da por terminada
   if (k < 0 || Date.now() - ult > 12 * 3600e3) {
-    if (o.sesionId) enCola(() => o.lastAct ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(o.lastAct + SALIDA_EXTRA).toISOString() }) : DB.sesiones.terminar(o.sesionId));
+    if (o.sesionId) { const fin = o.salidaAt || (o.lastAct && o.lastAct + SALIDA_EXTRA); enCola(() => fin ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(fin).toISOString() }) : DB.sesiones.terminar(o.sesionId)); }
     try { localStorage.removeItem(claveSes()); } catch {}
     return;
   }
@@ -2146,7 +2146,10 @@ function hsSheet() {
       ${drop ? '<span></span>' : `<label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="rir" value="${x.rir ?? ''}" aria-label="RIR"><span class="u">RIR</span></label>`}
       <button class="hs-del" data-a="hsDel" data-v="${x.id}" aria-label="Borrar serie">✕</button></div>`;
   return `<div class="sheet-bg" data-a="hsCerrar"><div class="sheet" data-a="noop">
-    <span class="eyebrow">${fechaTxt(V.f)} · ${horaTxt(V.f.toISOString())}</span><h2>${esc(V.nombre)}</h2>
+    <span class="eyebrow">${fechaTxt(V.f)}</span><h2>${esc(V.nombre)}</h2>
+    <div class="hora-fila"><label>Llegada<input class="txt" type="time" data-hsh="inicio" value="${hhmm(V.f)}"></label>
+    <label>Salida<input class="txt" type="time" data-hsh="fin" value="${V.fin ? hhmm(V.fin) : ''}"></label></div>
+    ${V.fin && V.fin > V.f ? `<p class="small muted">Duración ${durTxt(V.fin - V.f)}</p>` : ''}
     ${grupos.length ? grupos.map(g => `<div class="hs-ex"><b>${esc(EX[g.ex] ? EX[g.ex].n : g.ex)}</b>${g.filas.map(x => fila(x, false) + V.series.filter(d => d.drop_de === x.id).map(d => fila(d, true)).join('')).join('')}</div>`).join('') : '<p class="small muted">Esta sesión ya no tiene series.</p>'}
     <p class="small muted">Los cambios se guardan al salir de cada casilla.</p>
     <button class="btn ${V.confirmar ? 'danger' : 'ghost'} block" data-a="hsBorrarSes">${V.confirmar ? 'Toca de nuevo para borrar la sesión entera' : 'Borrar sesión'}</button>
@@ -2466,6 +2469,7 @@ async function sumarEjemplos() {
   DB = { ...DB,
     sesiones: { ...sesiones,
       listar: async o => [...await sesiones.listar(o), ...await demo.sesiones.listar(o)].sort((a, b) => b.inicio.localeCompare(a.inicio)),
+      cambiar: (id, c) => de(id) ? demo.sesiones.cambiar(id, c) : sesiones.cambiar(id, c),
       borrar: id => de(id) ? demo.sesiones.borrar(id) : sesiones.borrar(id) },
     series: { ...series,
       entre: async (d, h) => [...await series.entre(d, h), ...await demo.series.entre(d, h)],
@@ -2520,7 +2524,7 @@ const CUENTA_ACC = {
   },
   async hsAbrir(id) {
     const h = HIST.find(x => x.id === id); if (!h) return;
-    S.hsVer = { id, nombre: h.nombre, f: h.f, series: await DB.series.deSesion(id) }; render();
+    S.hsVer = { id, nombre: h.nombre, f: h.f, fin: h.fin, series: await DB.series.deSesion(id) }; render();
   },
   hsTodas() { S.histTodas = true; render(); },
   hsFold() { S.hsFold = !S.hsFold; render(); },
@@ -2681,9 +2685,9 @@ function act(a, v) {
     // el stop de la lista pregunta antes de terminar (Italo 2026-12-05)
     case 'finPedir': S.finConf = true; break;
     // corregir la hora de llegada y de salida cuando se olvidó parar el cronómetro (Italo 2026-12-10)
-    case 'horaAbrir': S.horaVer = true; break;
-    case 'horaNo': S.horaVer = false; S.horaFinProp = null; break;
-    case 'horaOk': { horaGuardar(); S.horaVer = false; S.salidaProp = null; S.horaFinProp = null; break; }
+    case 'horaAbrir': S.horaVer = true; S.horaFin = S.finConf; S.finConf = false; break;
+    case 'horaNo': S.horaVer = false; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break;
+    case 'horaOk': { horaGuardar(); S.horaVer = false; S.salidaProp = null; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break; }
     // aviso de salida: se propone la hora de la última serie + 5 min (Italo 2026-12-10)
     case 'salidaSi': if (S.salidaProp) { S.pausedAt = Math.max(S.salidaProp, S.startAt); S.salidaAt = S.pausedAt; } S.salidaProp = null; S.finConf = true; break;
     case 'salidaCambiar': S.horaFinProp = S.salidaProp; S.salidaProp = null; S.horaVer = true; break;
@@ -4432,6 +4436,7 @@ function clockTxt() {
   const stop = S.startAt ? `<button class="sw sw-stop" data-a="finPedir" aria-label="Terminar entrenamiento"><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : '';
   return `${btn}${stop}${S.startAt ? `<button class="sw-t" id="swT" data-a="horaAbrir" aria-label="Cambiar hora de llegada y salida">${fm(swElapsed())}</button>` : `<b class="sw-t" id="swT">${fm(swElapsed())}</b>`}<span> · ${!S.startAt ? `rutina de ~${left} min` : left ? `faltan ~${left} min` : 'terminada'}</span>`;
 }
+const durTxt = ms => { const m = Math.round(ms / 60e3); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`; };
 const hhmm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 // la hora HH:MM más reciente que no pase de "hasta" (si ya pasó hoy es de hoy; si no, de ayer)
 const horaAntes = (txt, hasta) => { const [h, m] = txt.split(':').map(Number), d = new Date(hasta); d.setHours(h, m, 0, 0); if (d.getTime() > hasta) d.setDate(d.getDate() - 1); return d.getTime(); };
@@ -5230,6 +5235,19 @@ document.addEventListener('change', ev => {
     try { localStorage.setItem(CLAVE_TEMA, t.value); } catch {}
     S.diseno = { ...(S.diseno || {}), tema: t.value }; disGuardar();
     return;
+  }
+  // llegada y salida de una sesión anterior (Italo 2026-12-10): la salida se toma después de la llegada
+  if (t.dataset && t.dataset.hsh && S.hsVer && t.value) {
+    const V = S.hsVer, [h, m] = t.value.split(':').map(Number), h0 = HIST.find(x => x.id === V.id);
+    if (t.dataset.hsh === 'inicio') {
+      const d = new Date(V.f); d.setHours(h, m, 0, 0); V.f = d; if (h0) h0.f = d;
+      if (V.fin) { const e = new Date(d); e.setHours(V.fin.getHours(), V.fin.getMinutes(), 0, 0); if (e <= d) e.setDate(e.getDate() + 1); V.fin = e; }
+      enCola(() => DB.sesiones.cambiar(V.id, { inicio: d.toISOString(), ...(V.fin ? { fin: V.fin.toISOString() } : {}) }));
+    } else {
+      const d = new Date(V.f); d.setHours(h, m, 0, 0); if (d <= V.f) d.setDate(d.getDate() + 1); V.fin = d;
+      enCola(() => DB.sesiones.cambiar(V.id, { fin: d.toISOString() }));
+    }
+    if (h0) h0.fin = V.fin; V.cambio = true; render(); return;
   }
   if (t.dataset && t.dataset.hs && S.hsVer) {
     const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = t.value.trim();

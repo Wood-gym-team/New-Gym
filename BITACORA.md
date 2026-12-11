@@ -44,6 +44,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Llegada y salida en sesiones anteriores
+
+- Italo pidió poder corregir también la llegada y la salida de sesiones ya guardadas: en Cuenta → Sesiones anteriores, cada sesión muestra Llegada y Salida (editables, se guardan como `inicio` y `fin`) y la duración.
+- Sale encima de la rama del PR 129 (arreglos del cronómetro), que sigue sin fusionar.
+
+## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Arreglos de llegada y salida
+
+- Revisión de Codex sobre el PR 128 (ya fusionado): "Cambiar" en "¿Terminar…?" abría el editor de horas debajo de la confirmación; ahora la confirmación se esconde mientras se editan y vuelve al guardar o cancelar. Una sesión que se cierra sola tras 12 h respeta la salida corregida.
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Encabezados compactos en Entrenamiento, Progreso y Cuenta
 
 - Franco encontró que los encabezados de las otras pestañas metían ruido y ocupaban mucho espacio.
