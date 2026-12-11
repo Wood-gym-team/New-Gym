@@ -44,6 +44,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (hilo "Agrupar filtro de músculos por zonas") · Filtro de ejercicios por zonas
+
+- Idea de Italo y Franco (con capturas de otra app como referencia del patrón, sin copiar imágenes): arriba en Entrenamiento, en vez de 8 muñecos (Pecho, Espalda, Pierna, Hombros, Bíceps, Tríceps, Abdomen, Todos), van **Tren superior, Tren inferior, Core y Ver todos** (este último sin muñeco, con un ícono de cuadritos; por pedido de Italo abre una hoja con todas las zonas y sus músculos, igual que la foto, y abajo «Ver los N ejercicios»).
+- Tocar una zona abre una hoja con sus músculos en tarjetas de 2 columnas (muñeco chico en un círculo, músculo en rojo) y abajo "Ver los N ejercicios". El tren superior va separado en **Empuje** (Pecho, Hombros, Tríceps) y **Jalón** (Espalda, Trapecio, Hombro posterior, Bíceps, Antebrazo). Tren inferior: Cuádriceps, Isquios y glúteos, Aductores, Pantorrillas. Core: Abdomen, Oblicuos y Lumbar. Oblicuos lo pidió Italo: como el muñeco y el conteo no los separan (cuentan como abdomen), se agregó el campo opcional `enfoque` en `data/ejercicios.json` (en el catálogo, `enf`) y 4 ejercicios nuevos de abdomen con enfoque oblicuos (Pallof press, Leñador en polea, Inclinación lateral con mancuerna, Plancha lateral), con fotos de free-exercise-db y pasos escritos desde cero. Patrones nuevos: `anti_rotacion`, `rotacion_tronco`, `flexion_lateral`.
+- Tocar un músculo abre la ventana de ejercicios: arriba quedan las 4 zonas (marca la elegida) y debajo fichas con los músculos de esa zona (Todo, Pecho, Hombros…) para cambiar sin volver. Con un músculo elegido, primero van los ejercicios donde es principal y abajo "También lo trabajan" (donde es secundario), porque Lumbar, Trapecio, Aductores y Antebrazo casi no tienen ejercicios propios. Volver desde la lista regresa a la hoja de la zona.
+- `EXC_GRUPOS` sigue igual: lo usa el foco de Armar rutina. Se sacó `excOrden` (ordenaba la fila por lo más entrenado; con 3 zonas fijas no hace falta).
+- Probado con Chromium a 390 × 844 en el artefacto: las 3 zonas, Tríceps, Lumbar y volver, sin errores de JavaScript. `verificar.sh`: TODO OK.
+- También pedido por Italo: todas las ventanas (`.sheet`) abren por lo menos a media pantalla, aunque tengan poco (regla CSS al final del estilo). En la hoja de una zona, «Ver los N ejercicios» queda abajo.
+- Italo lo probó y dijo "fusiona" (2026-12-11). Me saqué de "En curso". Commit: el de este PR (#138).
+
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Llegada y salida en sesiones anteriores
 
 - Italo pidió poder corregir también la llegada y la salida de sesiones ya guardadas: en Cuenta → Sesiones anteriores, cada sesión muestra Llegada y Salida (editables, se guardan como `inicio` y `fin`) y la duración.
@@ -52,6 +62,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Arreglos de llegada y salida
 
 - Revisión de Codex sobre el PR 128 (ya fusionado): "Cambiar" en "¿Terminar…?" abría el editor de horas debajo de la confirmación; ahora la confirmación se esconde mientras se editan y vuelve al guardar o cancelar. Una sesión que se cierra sola tras 12 h respeta la salida corregida.
+
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Encabezados compactos en Entrenamiento, Progreso y Cuenta
 
 - Franco encontró que los encabezados de las otras pestañas metían ruido y ocupaban mucho espacio.

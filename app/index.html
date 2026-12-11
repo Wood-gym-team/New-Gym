@@ -1519,6 +1519,32 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 .top .btn.emp-btn.curso svg.emp-ico { background: var(--ok); stroke: var(--bg); }
 .top .btn.emp-btn::after { display: block; content: ""; position: absolute; inset: -4px; width: auto; height: auto; border: 0; transform: none; margin: 0; }
 .top .btn.emp-btn:not(:disabled):active { transform: scale(0.96); background-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 244, 228, .10); }
+
+/* filtro por zonas (Italo y Franco 2026-12-11): 3 zonas y «Ver todos», con muñecos más grandes */
+.exz .exc-fig { height: 54px; }
+.exz .exc-fig .bodyfig { max-height: 54px; }
+.exz .exc-n { font-size: 11.5px; letter-spacing: 0; }
+.exz-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); }
+.exz-ico svg { width: 18px; height: 18px; fill: currentColor; }
+.exz-sheet { gap: 10px; }
+.exz-sheet .ex-cab { margin: -6px -4px 2px; }
+.exz-sec { margin-top: 6px; }
+.exz-zona { margin: 10px 0 0; font: 700 17px/1.2 var(--display); }
+.exz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.exz-card { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 10px; border: 1px solid var(--vidrio-borde, var(--line)); border-radius: var(--r-tarjeta, 14px); background: var(--vidrio-panel, var(--surface)); box-shadow: var(--vidrio-brillo, none); color: inherit; text-align: left; transition: transform 160ms var(--ease-out, ease-out); -webkit-tap-highlight-color: transparent; }
+.exz-card:active { transform: scale(0.96); }
+.exz-circ { flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.exz-circ .bodyfig { max-width: 44px; max-height: 44px; width: auto; height: auto; display: block; }
+.exz-cn { font-size: 14px; font-weight: 600; line-height: 1.2; min-width: 0; }
+.exz-ver { margin-top: auto; }
+.exz-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 4px 8px; scrollbar-width: none; }
+.exz-chips::-webkit-scrollbar { display: none; }
+.exz-chip { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.exz-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .exz-card:active { transform: none; } }
+
+/* todas las ventanas se abren por lo menos a la mitad de la pantalla (Italo 2026-12-11) */
+.sheet { min-height: 50vh; min-height: 50dvh; }
 </style>
 </head>
 <body>
@@ -2676,7 +2702,7 @@ function act(a, v) {
   if (COM_ACC[a]) { COM_ACC[a](v); return; }
   // empezar otro entrenamiento con uno en curso pide confirmar (Italo 2026-12-05)
   if ((a === 'rutGo' || a === 'empGo' || a === 'empLibre') && !S.cambioOk && enCurso(S.rut) && RUT[S.rut] && (a === 'empLibre' || +v !== S.rut)) {
-    S.cambio = { a, v }; S.empVer = false; S.exAcc = null; S.exTodos = false; guardarTodo(); render(); return;
+    S.cambio = { a, v }; S.empVer = false; S.exAcc = null; S.exTodos = false; S.exZona = null; guardarTodo(); render(); return;
   }
   S.cambioOk = false;
   useDay(S.edSheet ? S.edRut : S.rut);
@@ -2696,7 +2722,7 @@ function act(a, v) {
     case 'finSi': S.finConf = false; act('finish'); return;
     case 'cambioSi': { const c = S.cambio; S.cambio = null; if (!c) break; S.cambioOk = true; act(c.a, c.v); return; }
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -2808,32 +2834,41 @@ function act(a, v) {
       S.rut = RUT.length - 1; useDay(S.rut); resetSession(true);
       S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = true; S.irRutina = true; S.startAt = Date.now(); S.lastAct = Date.now();
       // desde el carrusel de ejercicios: parte con ese ejercicio ya puesto
-      if (v && EX[v]) { DAY.push(nuevoSlot(v)); S.draft = makeDraft(0); S.hoyVacio = false; S.exAcc = null; S.exTodos = false; }
+      if (v && EX[v]) { DAY.push(nuevoSlot(v)); S.draft = makeDraft(0); S.hoyVacio = false; S.exAcc = null; S.exTodos = false; S.exZona = null; }
       break;
     }
     // carrusel de ejercicios de Entrenamiento (Italo 2026-12-05): tocar uno ofrece qué hacer con él
     case 'exVer': S.exAcc = v; S.exAccRut = false; break;
     case 'exAccCerrar': S.exAcc = null; S.exAccRut = false; break;
-    case 'exTodos': case 'exGrupo':
-      // desde Entrenamiento abre la ventana; dentro de la ventana solo cambia el filtro
-      if (!S.exTodos) { S.exQ = ''; S.exEq = null; S.exEqVer = false; EXC_FLIP = [...document.querySelectorAll('main .exc .exc-it')].map(b => b.getBoundingClientRect()); }
-      S.exTodos = true; S.exGrupo = a === 'exGrupo' ? v : null; break;
+    case 'exTodos':
+      // desde Entrenamiento abre la hoja con todos los músculos; dentro de la ventana de ejercicios solo saca el filtro
+      if (!S.exTodos) { S.exZona = 'Todos'; break; }
+      S.exGrupo = null; S.exMus = null; break;
+    case 'exZona':
+      // desde Entrenamiento abre la hoja de músculos de la zona; dentro de la ventana de ejercicios filtra por la zona
+      if (S.exTodos) { S.exGrupo = v; S.exMus = null; break; }
+      S.exZona = v; break;
+    case 'exZonaCerrar': S.exZona = null; break;
+    case 'exMus':
+      // desde la hoja de la zona abre la lista; dentro de la lista cambia el músculo
+      if (!S.exTodos) { S.exQ = ''; S.exEq = null; S.exEqVer = false; S.exGrupo = S.exZona === 'Todos' ? (v ? (EXZ.find(z => z.mus.includes(v)) || {}).n || null : null) : S.exZona; }
+      S.exTodos = true; S.exMus = v || null; break;
     case 'exEq': S.exEq = v || null; S.exEqVer = false; break;
     case 'exEqVer': S.exEqVer = !S.exEqVer; break;
-    case 'exTodosCerrar': S.exTodos = false; break;
+    case 'exTodosCerrar': S.exTodos = false; break; // vuelve a la hoja de músculos de donde vino
     case 'exAccRut': S.exAccRut = !S.exAccRut; break;
     case 'exAccHoy': {
-      const id = S.exAcc; S.exAcc = null; S.exTodos = false; if (!EX[id] || !RUT[S.rut]) break;
+      const id = S.exAcc; S.exAcc = null; S.exTodos = false; S.exZona = null; if (!EX[id] || !RUT[S.rut]) break;
       useDay(S.rut); const order = viewOrder(); DAY.push(nuevoSlot(id)); const j = DAY.length - 1;
       order.push(j); S.view = order; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j);
       S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0); break;
     }
     case 'exAccRutGo': {
-      const id = S.exAcc, k = +v; S.exAcc = null; S.exAccRut = false; S.exTodos = false; if (!EX[id] || !RUT[k]) break;
+      const id = S.exAcc, k = +v; S.exAcc = null; S.exAccRut = false; S.exTodos = false; S.exZona = null; if (!EX[id] || !RUT[k]) break;
       RUT[k].slots.push(nuevoSlot(id)); S.edRut = k; S.ed = null; S.edSheet = true; S.edAncla = RUT[k].slots[RUT[k].slots.length - 1].id; break;
     }
     case 'exAccNueva': {
-      const id = S.exAcc; S.exAcc = null; S.exTodos = false; if (!EX[id]) break;
+      const id = S.exAcc; S.exAcc = null; S.exTodos = false; S.exZona = null; if (!EX[id]) break;
       const sl = nuevoSlot(id), at = RUT.findIndex(interna);
       RUT.splice(at < 0 ? RUT.length : at, 0, { id: nuevoId(), name: nombreSugerido([sl]), last: null, slots: [sl] });
       S.edRut = at < 0 ? RUT.length - 1 : at; if (at >= 0 && S.rut >= at) S.rut++;
@@ -3952,19 +3987,62 @@ const EXC_GRUPOS = [
 // el foco de Armar rutina sigue con Brazos junto: así lo entiende ArmarRutina (ZONAS en armar-rutina.js)
 const FOCO_GRUPOS = [...EXC_GRUPOS.filter(g => !['Bíceps', 'Tríceps'].includes(g.n)).slice(0, 4), { n: 'Brazos', m: ['bi', 'tri', 'ante'], v: '137,200,542,360' }, EXC_GRUPOS.find(g => g.n === 'Abdomen')];
 const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMG[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
-function excOrden() {
-  const desde = Date.now() - 28 * 864e5, n = {};
-  HIST.forEach(h => { if (h.f >= desde) (h.ser || []).forEach(x => { const e = EX[x.ex]; if (!e) return; EXC_GRUPOS.forEach(g => { if (e.p.some(m => g.m.includes(m))) n[g.n] = (n[g.n] || 0) + 1; }); }); });
-  return EXC_GRUPOS.map((g, i) => [g, i]).sort((a, b) => (n[b[0].n] || 0) - (n[a[0].n] || 0) || a[1] - b[1]).map(([g]) => g);
-}
-// fila de muñecos por grupo: en Entrenamiento y arriba de la ventana de ejercicios, donde marca el filtro elegido
+// Filtro por zonas (Italo y Franco 2026-12-11): arriba van 3 zonas genéricas y «Ver todos». Al tocar una zona se abre
+// la hoja con sus músculos (tarjetas con el muñeco chico) y de ahí la lista de ejercicios. El tren superior se separa
+// en Empuje y Jalón para que se entienda qué mueve cada músculo.
+const EXZ_MUS = {
+  'Pecho': { m: ['pecho'], v: '175,150,470,330' },
+  'Hombros': { m: ['front', 'lat'], v: '160,130,500,300' },
+  'Tríceps': { m: ['tri'], v: '747,200,542,360' },
+  'Espalda': { m: ['espalda'], v: '785,130,465,370' },
+  'Trapecio': { m: ['trap'], v: '820,100,400,260' },
+  'Hombro posterior': { m: ['post'], v: '790,130,456,300' },
+  'Bíceps': { m: ['bi'], v: '137,200,542,360' },
+  'Antebrazo': { m: ['ante'], v: '137,330,542,300' },
+  'Cuádriceps': { m: ['cuad'], v: '240,450,340,380' },
+  'Isquios y glúteos': { m: ['isq'], v: '845,400,350,450' },
+  'Aductores': { m: ['adu'], v: '240,470,340,300' },
+  'Pantorrillas': { m: ['pant'], v: '845,720,350,330' },
+  'Abdomen': { m: ['abs'], v: '270,250,280,280', sinEnf: 'oblicuos' },
+  // el muñeco no tiene oblicuos aparte (cuentan como abdomen): se filtra por el campo enfoque de data/ejercicios.json
+  'Oblicuos': { m: ['abs'], v: '250,300,200,200', enf: 'oblicuos' },
+  'Lumbar': { m: ['lumbar'], v: '850,330,340,250' },
+};
+const EXZ = [
+  { n: 'Tren superior', v: '137,30,542,540', secs: [['Empuje', ['Pecho', 'Hombros', 'Tríceps']], ['Jalón', ['Espalda', 'Trapecio', 'Hombro posterior', 'Bíceps', 'Antebrazo']]] },
+  { n: 'Tren inferior', v: '215,470,390,610', secs: [['', ['Cuádriceps', 'Isquios y glúteos', 'Aductores', 'Pantorrillas']]] },
+  { n: 'Core', v: '280,290,260,240', secs: [['', ['Abdomen', 'Oblicuos', 'Lumbar']]] },
+];
+EXZ.forEach(z => { z.mus = z.secs.flatMap(([, ns]) => ns); z.m = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].m))]; });
+const exzLv = ms => { const o = {}; ms.forEach(m => o[m] = { v: 1 }); return o; };
+const exzFig = (ms, v) => window.MUNECO.html(exzLv(ms), v);
+const exzTodosIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>';
+// ejercicios de una zona o de un músculo: los que lo trabajan como principal (y aparte, los que lo trabajan de secundario)
+// g: { m, enf, sinEnf } de una zona o un músculo; enf deja solo los ejercicios con ese enfoque y sinEnf los saca
+const exzIds = (g, sec) => Object.keys(EX).filter(id => {
+  const e = EX[id], enf = e.enf || [];
+  if (g.enf && !enf.includes(g.enf)) return false; if (g.sinEnf && enf.includes(g.sinEnf)) return false;
+  return sec ? !e.p.some(m => g.m.includes(m)) && e.s.some(m => g.m.includes(m)) : e.p.some(m => g.m.includes(m));
+});
+// fila de zonas: en Entrenamiento y arriba de la ventana de ejercicios, donde marca la zona elegida
 function excFila(enHoja) {
-  const lv = g => { const o = {}; g.m.forEach(m => o[m] = { v: 1 }); if (g.m.includes('lat')) o.front = { v: 1 }; return o; };
   const on = n => enHoja && (S.exGrupo || 'Todos') === n ? ' on' : '';
-  return `<div class="exc" role="list" aria-label="Ejercicios por músculo">
-    ${excOrden().map(g => `<button class="exc-it${on(g.n)}" role="listitem" data-a="exGrupo" data-v="${g.n}" aria-pressed="${!!on(g.n)}"><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`).join('')}
-    <button class="exc-it${on('Todos')}" role="listitem" data-a="exTodos" aria-pressed="${!!on('Todos')}"><span class="exc-fig">${window.MUNECO.html(Object.fromEntries(Object.keys(MUS).map(m => [m, { v: 1 }])), 'frente')}</span><span class="exc-n">Todos</span></button>
+  return `<div class="exc exz" role="list" aria-label="Ejercicios por zona">
+    ${EXZ.map(z => `<button class="exc-it${on(z.n)}" role="listitem" data-a="exZona" data-v="${z.n}" aria-pressed="${!!on(z.n)}"><span class="exc-fig">${exzFig(z.m, z.v)}</span><span class="exc-n">${z.n}</span></button>`).join('')}
+    <button class="exc-it exz-todos${on('Todos')}" role="listitem" data-a="exTodos" aria-pressed="${!!on('Todos')}"><span class="exc-fig"><span class="exz-ico">${exzTodosIco}</span></span><span class="exc-n">Ver todos</span></button>
   </div>`;
+}
+// hoja con los músculos de una zona (Italo 2026-12-11)
+function exZonaSheet() {
+  // «Ver todos» muestra todas las zonas con sus músculos en una sola hoja (Italo 2026-12-11)
+  const todas = S.exZona === 'Todos', z = todas ? null : EXZ.find(x => x.n === S.exZona); if (!todas && !z) return '';
+  const n = todas ? Object.keys(EX).length : exzIds(z).length;
+  const card = nm => { const g = EXZ_MUS[nm]; return `<button class="exz-card" data-a="exMus" data-v="${nm}"><span class="exz-circ">${exzFig(g.m, g.v)}</span><span class="exz-cn">${nm}</span></button>`; };
+  return `<div class="sheet-bg" data-a="exZonaCerrar"><div class="sheet pick exz-sheet" data-a="noop">
+    <div class="ex-cab"><button class="ex-volver" data-a="exZonaCerrar"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button><span class="ex-cab-t">${todas ? 'Músculos' : z.n}</span></div>
+    ${(todas ? EXZ : [z]).map(zz => `${todas ? `<h3 class="exz-zona">${zz.n}</h3>` : ''}${zz.secs.map(([t, ns]) => `${t ? `<span class="eyebrow exz-sec">${t}</span>` : ''}<div class="exz-grid">${ns.map(card).join('')}</div>`).join('')}`).join('')}
+    <button class="btn primary block exz-ver" data-a="exMus" data-v="">Ver los ${n} ejercicios</button>
+  </div></div>`;
 }
 function exCarrusel() {
   return `<div class="sec-t"><span class="eyebrow">Ejercicios</span></div>${excFila(false)}`;
@@ -3984,10 +4062,16 @@ function excFlip() {
   hoja.querySelectorAll('.ex-sheet-cuerpo').forEach(c => c.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 80, easing: 'ease-out', fill: 'backwards' }));
 }
 function exTodosItems() {
-  const q = (S.exQ || '').trim(), g = EXC_GRUPOS.find(x => x.n === S.exGrupo), eq = EX_EQUIPOS.find(x => x[0] === S.exEq);
-  const list = Object.entries(EX).filter(([id, e]) => (!g || e.p.some(m => g.m.includes(m))) && (!eq || eq[1].includes(e.eq))).filter(([id, e]) => !q || exCoincide(e, q))
-    .sort((a, b) => a[1].n.localeCompare(b[1].n, 'es'));
-  return list.map(([id, e]) => `<button class="alt pk" data-a="exVer" data-v="${id}">${exFoto(id, 'pk-pic')}<span style="min-width:0"><span class="name">${esc(e.n)}</span><br><span class="sub">${e.eq} · ${e.p.map(m => MUS[m]).join(', ')}</span></span><span></span></button>`).join('') || '<p class="small muted">No hay coincidencias.</p>';
+  const q = (S.exQ || '').trim(), z = EXZ.find(x => x.n === S.exGrupo), mu = z && EXZ_MUS[S.exMus], eq = EX_EQUIPOS.find(x => x[0] === S.exEq);
+  const g = mu || z || null;
+  const ok = id => (!eq || eq[1].includes(EX[id].eq)) && (!q || exCoincide(EX[id], q));
+  const orden = ids => ids.filter(ok).sort((a, b) => EX[a].n.localeCompare(EX[b].n, 'es'));
+  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="exVer" data-v="${id}">${exFoto(id, 'pk-pic')}<span style="min-width:0"><span class="name">${esc(e.n)}</span><br><span class="sub">${e.eq} · ${e.p.map(m => MUS[m]).join(', ')}</span></span><span></span></button>`; };
+  const prin = orden(g ? exzIds(g) : Object.keys(EX));
+  // con un músculo elegido, abajo van los que lo trabajan de apoyo (si no, Lumbar o Trapecio quedaban casi vacíos)
+  const apoyo = mu ? orden(exzIds(mu, true)) : [];
+  if (!prin.length && !apoyo.length) return '<p class="small muted">No hay coincidencias.</p>';
+  return prin.map(fila).join('') + (apoyo.length ? `<span class="eyebrow alt-sec">También lo trabajan</span>${apoyo.map(fila).join('')}` : '');
 }
 // Detalle del % del encabezado del slot: serie por serie, hoy contra la vez anterior (Italo 2026-12-08).
 function pctInfoSheet(si) {
@@ -4013,7 +4097,8 @@ function exTodosSheet() {
   return `<div class="sheet-bg" data-a="exTodosCerrar"><div class="sheet pick ex-sheet" data-a="noop">
     <div class="ex-sheet-top">
       <div class="ex-cab"><button class="ex-volver" data-a="exTodosCerrar"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button><span class="ex-cab-t">Ejercicios</span></div>
-      ${excFila(true)}</div>
+      ${excFila(true)}
+      ${S.exGrupo && EXZ.find(x => x.n === S.exGrupo) ? `<div class="exz-chips" role="group" aria-label="Músculo">${[['Todo', ''], ...EXZ.find(x => x.n === S.exGrupo).mus.map(n => [n, n])].map(([n, v]) => `<button class="exz-chip${(S.exMus || '') === v ? ' on' : ''}" data-a="exMus" data-v="${v}" aria-pressed="${(S.exMus || '') === v}">${n}</button>`).join('')}</div>` : ''}</div>
     <div class="ex-sheet-cuerpo">
       <div class="ex-busca"><input class="txt" data-in="exQ" inputmode="search" placeholder="Busca un ejercicio" value="${esc(S.exQ || '')}"><button class="ex-filtro${S.exEq ? ' on' : ''}" data-a="exEqVer" aria-expanded="${!!S.exEqVer}" aria-label="Filtrar por equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></button></div>
       ${S.exEqVer ? `<div class="ex-eqs" role="group" aria-label="Equipo">${chip('Todo', null)}${EX_EQUIPOS.map(([n]) => chip(n, n)).join('')}</div>` : ''}
@@ -4822,6 +4907,7 @@ function render() {
   ${S.edSheet ? edSheet() : ''}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.pctInfo != null && DAY[S.pctInfo] ? pctInfoSheet(S.pctInfo) : ''}
+  ${S.exZona ? exZonaSheet() : ''}
   ${S.exTodos ? exTodosSheet() : ''}
   ${S.exAcc && EX[S.exAcc] ? exAccSheet() : ''}
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
