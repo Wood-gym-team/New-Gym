@@ -1375,6 +1375,53 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .cump-mini:active, .pg-resumen:active, .cuenta-fila:active { transform: none; }
 }
+
+/* ===== Vidrio, fase 3 (Fran 2026-12-11): Entrenamiento y la sesión =====
+   Mismos paneles de la fase 2 (sin backdrop-filter): en la sesión hay hasta ~30 filas y fotos. */
+.exc, .rut-list, .recup, main.app > .card {
+  background: var(--vidrio-panel);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--r-tarjeta);
+  box-shadow: var(--vidrio-brillo), var(--vidrio-panel-sombra);
+}
+/* grupos musculares */
+.exc { padding: 6px 4px 8px; }
+.exc-it { transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.exc-it:active { transform: scale(0.94); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+/* hojas de la semana: vidrio, con el aro de calendario arriba */
+.sem-dia { background: var(--vidrio-panel); border-color: var(--vidrio-borde); border-radius: 12px; box-shadow: var(--vidrio-brillo); transition: transform 160ms var(--ease-out); }
+.sem-dia.hoy { border-color: var(--accent); }
+.sem-dia.sel { background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 10%, transparent)); }
+/* las hojas de la semana no se achican: se arrastran rutinas sobre ellas */
+/* lista de rutinas del día */
+.rut-list { padding: 4px 12px; }
+.rut-item { border-bottom-color: var(--vidrio-borde); }
+.rut-item:last-child { border-bottom: 0; }
+.rut-play, .rut-ed { background: color-mix(in srgb, var(--surface) 55%, transparent); border-color: var(--vidrio-borde); box-shadow: var(--vidrio-brillo); transition: transform 160ms var(--ease-out); }
+.rut-play:active, .rut-ed:active { transform: scale(0.92); }
+.recup { padding: 10px 14px 6px; margin: 4px 0 12px; }
+/* tarjeta de cada ejercicio en la sesión */
+main.app > .card { padding: 12px 12px 6px; }
+main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 45%, var(--vidrio-borde)); }
+main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
+.card.dragging { border-radius: var(--r-tarjeta); }
+.opt { border-radius: var(--r-boton); border-color: var(--vidrio-borde); background: color-mix(in srgb, var(--surface) 50%, transparent); transition: transform 160ms var(--ease-out); }
+.opts.mini .opt { border-radius: var(--r-boton); }
+.opt:active { transform: scale(0.96); }
+.opt-pic { border-radius: 9px; }
+.pico { border-radius: var(--r-control); }
+/* tabla de series */
+.setlist { border: 1px solid var(--vidrio-borde); border-radius: var(--r-boton); }
+.sl-h { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.sl-row { border-top-color: var(--vidrio-borde); }
+.cell { background: color-mix(in srgb, var(--surface) 70%, transparent); border-color: var(--vidrio-borde); border-radius: var(--r-control); min-height: 40px; }
+.chk { border-radius: 9px; background: color-mix(in srgb, var(--surface) 70%, transparent); transition: transform 160ms var(--ease-out); }
+.chk:not(:disabled):active { transform: scale(0.9); }
+.unit-sw { border-radius: 9px; border-color: var(--vidrio-borde); background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.unit-sw span { border-radius: 7px; }
+@media (prefers-reduced-motion: reduce) {
+  .exc-it:active, .rut-play:active, .rut-ed:active, .opt:active, .chk:not(:disabled):active { transform: none; }
+}
 </style>
 </head>
 <body>
