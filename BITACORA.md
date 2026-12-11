@@ -46,6 +46,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Corregir llegada y salida del cronómetro
 
 - Comentario de Italo en el artefacto ("modificar el tiempo cuando se me olvida pararlo, el tiempo de llegada y salida"): tocar el cronómetro de la sesión abre "Llegada y salida" con dos horas. La llegada mueve el inicio (y el `inicio` de la sesión guardada); la salida detiene el cronómetro en esa hora y al terminar se guarda como `fin`. La hoja de "¿Terminar…?" muestra llegada y salida con "Cambiar".
+- Además (Italo aprobó; la ubicación no sirve porque una app web no puede seguirla en segundo plano): si pasan 30 min sin registrar series con el cronómetro corriendo, la app pregunta "¿Saliste a las HH:MM?" (última serie + 5 min), con "Sí, terminar a esa hora", "Otra hora" y "Sigo entrenando". Una sesión que se cierra sola tras 12 h se guarda con fin = última serie + 5 min.
 - Pendiente: ok de Italo para fusionar.
 
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Sugeridos al agregar una opción
