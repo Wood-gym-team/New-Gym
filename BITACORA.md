@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Botón Volver en la ventana de ejercicios
+
+- Franco no podía salir de la ventana de ejercicios (la que se abre al tocar un grupo muscular en Entrenamiento) en el iPhone: ocupa toda la pantalla y solo se cerraba con el gesto atrás, que no siempre existe (app instalada en iPhone).
+- Arreglo en `app/index.html`: arriba de la ventana va una fila con "‹ Volver" (44 px de alto, cierra con `exTodosCerrar`) y el título "Ejercicios". La animación de los muñecos al abrir sigue igual.
+- Probado con Chromium en 390 × 844: abre desde Pecho, Volver la cierra, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Vidrio, fase 5: los 5 temas y el contraste
 
 - Revisados Roble oscuro, Roble claro, Fresno claro, Verde bosque y Carbón en Inicio, Progreso, Cuenta, Entrenamiento y la sesión, con capturas a 390 × 844 y la regla de contraste de axe-core, más un cálculo propio sobre los paneles de vidrio (axe se salta los fondos translúcidos).
