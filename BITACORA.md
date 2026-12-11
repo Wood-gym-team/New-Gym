@@ -44,6 +44,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (hilo "Fijar íconos de encabezados") · íconos del encabezado listos al cambiar de pestaña
+
+- Italo veía que la pose del encabezado aparecía un rato después de cambiar de pestaña, sobre todo la primera vez. El arreglo del 2026-12-09 solo reusaba la imagen si ya estaba en pantalla; al cambiar de pestaña la pose es otra, así que se creaba un `<img>` nuevo que esperaba la red (el service worker pregunta primero a la red, hasta 3 s) y después se decodificaba.
+- `app/index.html`: al abrir la app se cargan y decodifican el logo, las tres poses y las letras de la marca (`ICONOS_FIJOS`, más `<link rel="preload">` en el `<head>`). `render()` llama a `usarIconosFijos()`, que cambia cada `img[data-fija]` por el mismo nodo ya decodificado (copia clases y medidas). Reemplaza el `Map` de `fijas` anterior.
+- `app/sw.js`: los archivos de `iconos/` que están en `BASE` se entregan al tiro desde la copia guardada y se actualizan por detrás (`iconoAlTiro`).
+- `scripts/artefacto/armar.py`: quita los `<link rel="preload">` (en el artefacto las imágenes van dentro).
+- Probado con Chromium a 390 px: en el mismo instante del toque, la imagen de Entrenamiento, Progreso, Cuenta e Inicio ya está cargada. `verificar.sh`: TODO OK.
+- Pendiente: que Italo lo pruebe en su celular. Commit: el de este PR.
+
 ## 2026-12-11 · Claude (hilo "Agrupar filtro de músculos por zonas") · Filtro de ejercicios por zonas
 
 - Idea de Italo y Franco (con capturas de otra app como referencia del patrón, sin copiar imágenes): arriba en Entrenamiento, en vez de 8 muñecos (Pecho, Espalda, Pierna, Hombros, Bíceps, Tríceps, Abdomen, Todos), van **Tren superior, Tren inferior, Core y Ver todos** (este último sin muñeco, con un ícono de cuadritos; por pedido de Italo abre una hoja con todas las zonas y sus músculos, igual que la foto, y abajo «Ver los N ejercicios»).

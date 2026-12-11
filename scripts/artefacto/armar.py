@@ -25,6 +25,7 @@ def rep(old, new, count=1):
     global h
     assert h.count(old) == count, (old, h.count(old)); h = h.replace(old, new)
 rep('<link rel="manifest" href="manifest.webmanifest">\n', '')
+h = re.sub(r'<link rel="preload" as="image" href="[^"]+">\n', '', h)  # las imágenes van dentro del archivo: no hace falta precargarlas
 rep('<link rel="icon" href="iconos/favicon.ico" sizes="any">\n', '')
 rep('<link rel="icon" href="iconos/icono-192.png" type="image/png">\n', '')
 rep('<link rel="apple-touch-icon" href="iconos/icono-180.png">\n', '')

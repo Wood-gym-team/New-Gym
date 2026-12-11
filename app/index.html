@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
 <meta name="theme-color" content="#281C14">
+<link rel="preload" as="image" href="iconos/logo.png">
+<link rel="preload" as="image" href="iconos/marca-wood.png">
+<link rel="preload" as="image" href="iconos/marca-gym.png">
+<link rel="preload" as="image" href="iconos/poses/chicas/espalda-brazo-arriba.webp">
+<link rel="preload" as="image" href="iconos/poses/chicas/pecho-lateral.webp">
+<link rel="preload" as="image" href="iconos/poses/chicas/entrenamiento.webp">
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
@@ -1556,6 +1562,29 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 <script src="armar-rutina.js"></script>
 <script src="instalar.js"></script>
 <script>
+// ---------- Íconos fijos de los encabezados ----------
+// Italo (2026-12-11): al cambiar de pestaña la pose del encabezado aparecía un rato después, sobre todo
+// la primera vez (el <img> nuevo esperaba la red y después se decodificaba). Ahora todas se cargan y
+// decodifican al abrir la app, y render() pone siempre el mismo nodo ya listo (ver usarIconosFijos).
+const ICONOS_FIJOS = ['iconos/logo.png', 'iconos/poses/chicas/espalda-brazo-arriba.webp', 'iconos/poses/chicas/pecho-lateral.webp', 'iconos/poses/chicas/entrenamiento.webp'];
+const iconoListo = new Map(); // src → <img> ya decodificada
+for (const src of [...ICONOS_FIJOS, 'iconos/marca-wood.png', 'iconos/marca-gym.png']) {
+  const im = new Image();
+  im.decoding = 'sync';
+  im.src = src;
+  const listo = () => { if (ICONOS_FIJOS.includes(src)) iconoListo.set(src, im); };
+  (im.decode ? im.decode() : Promise.reject()).then(listo, () => { if (im.complete && im.naturalWidth) listo(); else im.addEventListener('load', listo, { once: true }); });
+}
+// Cambia cada <img data-fija> recién dibujada por la misma imagen ya decodificada (con sus clases y medidas).
+function usarIconosFijos(raiz) {
+  raiz.querySelectorAll('img[data-fija]').forEach(nueva => {
+    const lista = iconoListo.get(nueva.getAttribute('src'));
+    if (!lista || lista === nueva) return;
+    for (const at of [...lista.attributes]) if (at.name !== 'src' && !nueva.hasAttribute(at.name)) lista.removeAttribute(at.name);
+    for (const at of nueva.attributes) if (at.name !== 'src') lista.setAttribute(at.name, at.value);
+    nueva.replaceWith(lista);
+  });
+}
 // ---------- Datos ----------
 // Catálogo real: app/catalogo.js (generado desde data/ por scripts/armar_catalogo.py)
 const CAT = window.CATALOGO;
@@ -4880,9 +4909,8 @@ function render() {
   const pesoScroll = r.querySelector('.peso-inicial')?.scrollTop;
   const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
   const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
-  // Las imágenes fijas de los encabezados se guardan antes de redibujar y se vuelven a poner después.
-  // Si se creara un <img> nuevo en cada redibujo, el navegador la decodifica de nuevo y a veces
-  // pinta un cuadro vacío: ese era el parpadeo de los encabezados (Italo, 2026-12-09).
+  // Las imágenes fijas de los encabezados no se recrean: usarIconosFijos() pone el nodo ya decodificado
+  // (antes parpadeaban, Italo 2026-12-09, y aparecían tarde al cambiar de pestaña, 2026-12-11).
   renderPendiente = false;
   // si se redibuja con una casilla de serie activa (p. ej. al sincronizar), el foco vuelve a la misma casilla
   const act = document.activeElement, focoCasilla = esCasilla(act) && r.contains(act) ? {
@@ -4890,8 +4918,6 @@ function render() {
     slot: act.closest('[data-slot]')?.dataset.slot, ini: act.selectionStart, fin: act.selectionEnd, valor: act.value,
   } : null;
   const hojasAntes = new Set([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => h.className));
-  const fijas = new Map();
-  r.querySelectorAll('img[data-fija]').forEach(im => { if (im.complete && im.naturalWidth) fijas.set(im.outerHTML, im); });
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
@@ -4950,7 +4976,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     ${tag('cambiar el orden sin saber que afecta el rendimiento')}
     <div class="btn-row"><button class="btn ghost" data-a="sheetClose">Mantener orden</button><button class="btn primary" data-a="sheetGo">Hacerlo igual</button></div>
   </div></div>` : ''}`;
-  if (fijas.size) r.querySelectorAll('img[data-fija]').forEach(im => { const v = fijas.get(im.outerHTML); if (v) { im.replaceWith(v); fijas.delete(im.outerHTML); } });
+  usarIconosFijos(r);
   window.MUNECO.actualizar(r);
   if (focoCasilla && focoCasilla.sel) {
     const caja = focoCasilla.slot != null ? r.querySelector(`[data-slot="${focoCasilla.slot}"]`) : r, el = caja && caja.querySelector(focoCasilla.sel);
