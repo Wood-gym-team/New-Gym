@@ -44,6 +44,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Volver y cerrar en todas las pantallas
+
+- Franco pidió que todas las secciones, subsecciones y cuadros se puedan cerrar o volver: había errores por no tener botón.
+- Revisión de las 30 ventanas (`sheet-bg`) de `app/index.html`: dos no tenían ningún botón para cerrarse ("¿Qué entrenas hoy?" y la ficha de un ejercicio); el resto se cerraba con un botón al pie (Listo, Entendido, Cancelar), muchas veces abajo de todo. Además, una rutina abierta no tenía cómo volver a la lista de rutinas (solo con el gesto atrás) y Entrar o crear cuenta no tenía cómo volver a la app.
+- Arreglos: `ponerCerrar()` (después de cada `render()`) agrega un ✕ fijo arriba a la derecha en toda ventana que no traiga su ‹ Volver o su ✕; hace lo mismo que tocar afuera. ‹ en el encabezado de una rutina abierta (`home`). ‹ en Entrar o crear cuenta cuando se llegó desde Cuenta (`lgVolver`). Ver `DECISIONES.md` › Siempre se puede volver.
+- Probado con Chromium en 390 × 844: ¿Qué entrenas hoy?, ventana de ejercicios, ficha de un ejercicio, Opciones de diseño, Datos personales, una sesión anterior, Rutinas guiadas, detalle de músculos, Progreso › Por músculo, una rutina abierta y Entrar o crear cuenta: todas abren y se cierran o vuelven con su botón, sin errores. `verificar.sh`: TODO OK.
+
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Bíceps y Tríceps por separado; los PR #133 y #134 entran al #132
 
 - Franco pidió separar Brazos en Bíceps y Tríceps en el volumen de Inicio y en los ejercicios de Entrenamiento. `GRUPOS_MUS` y `EXC_GRUPOS` tienen ahora Bíceps (`bi` y `ante`) y Tríceps (`tri`, muñeco de espalda); eso también cambia el cumplimiento por grupo de Progreso y el nombre sugerido de una rutina sin nombre. El foco de Armar rutina sigue con Brazos junto (`FOCO_GRUPOS`), porque así lo entiende `ArmarRutina`.

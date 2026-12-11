@@ -1480,6 +1480,17 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 /* con Bíceps y Tríceps son 8 muñecos en la fila: nombres un poco más juntos para que no se corten (Franco 2026-12-11) */
 .exc { padding-inline: 2px; }
 .exc-n { font-size: clamp(9.5px, 2.6vw, 10.5px); letter-spacing: -.25px; max-width: none; text-overflow: clip; }
+
+/* volver y cerrar en todas partes (Franco 2026-12-11) */
+.cerrar-x { position: sticky; top: 0; z-index: 4; align-self: flex-end; flex: none; width: 34px; height: 34px; margin: -4px -4px -34px auto; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--vidrio-borde, var(--line)); background: color-mix(in srgb, var(--surface) 75%, transparent); color: var(--ink); -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--ease-out, ease-out); }
+.cerrar-x::after { content: ""; position: absolute; inset: -6px; }
+.cerrar-x svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.cerrar-x:active { transform: scale(0.92); }
+.sheet > .cerrar-x + * { padding-right: 40px; }
+.top-atras { flex: none; display: grid; place-items: center; width: 36px; height: 44px; margin-left: -8px; margin-right: -8px; padding: 0; border: 0; background: none; color: var(--accent); -webkit-tap-highlight-color: transparent; }
+.top-atras svg { width: 11px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.top-atras:active { opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .cerrar-x:active { transform: none; } }
 </style>
 </head>
 <body>
@@ -2050,7 +2061,7 @@ function viewLogin() {
   const L = S.loginF || {};
   const crear = L.modo === 'crear';
   return `<main class="app">
-    <header class="top"><div class="top-l"><span class="eyebrow">Woodgym</span><h1>${crear ? 'Crear cuenta' : 'Entrar'}</h1></div></header>
+    <header class="top">${S.loginVolver ? '<button class="top-atras" data-a="lgVolver" aria-label="Volver a la app"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}<div class="top-l"><span class="eyebrow">Woodgym</span><h1>${crear ? 'Crear cuenta' : 'Entrar'}</h1></div></header>
     ${!CONFIG ? `<section class="card"><h2>Conectar con la nube</h2>
       <p class="small muted">Esta copia no trae los datos de Supabase. Pega la Project URL y la publishable key (la pública, empieza con sb_publishable_). Quedan solo en este celular.</p>
       <input class="txt" id="cfgUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
@@ -2589,7 +2600,8 @@ const CUENTA_ACC = {
     catch (err) { L.ocupado = false; L.error = errorGoogle(err); render(); }
   },
   async lgInvitado() { try { localStorage.setItem('gym-invitado-ok', '1'); } catch {} await entrarApp(); },
-  lgIr() { S.pantalla = 'login'; S.loginF = {}; render(); },
+  lgIr() { S.pantalla = 'login'; S.loginF = {}; S.loginVolver = true; render(); },
+  lgVolver() { S.pantalla = null; S.loginVolver = false; render(); },
   async lgSalir() {
     if (S.logs.length && !confirmarSalida()) return;
     try { localStorage.removeItem('gym-invitado-ok'); } catch {}
@@ -4711,6 +4723,20 @@ function hojasQueEntran(r, antes) {
   });
 }
 
+// Toda ventana lleva un ✕ arriba a la derecha que hace lo mismo que tocar afuera (Franco 2026-12-11: había ventanas
+// sin forma de cerrarse, y en el iPhone instalado no hay gesto atrás). Se salta las que ya traen su ‹ Volver o su ✕.
+function ponerCerrar(r) {
+  r.querySelectorAll('.sheet-bg[data-a] > .sheet').forEach(h => {
+    if (h.querySelector('.cerrar-x, .ex-volver, .pg-volver, [data-cierre]')) return;
+    if ([...h.querySelectorAll('button')].some(b => /^[✕×]$/.test(b.textContent.trim()))) return;
+    const bg = h.parentElement, x = document.createElement('button');
+    x.className = 'cerrar-x'; x.dataset.a = bg.dataset.a; if (bg.dataset.v != null) x.dataset.v = bg.dataset.v;
+    x.setAttribute('aria-label', 'Cerrar');
+    x.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>';
+    h.prepend(x);
+  });
+}
+
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
@@ -4748,6 +4774,7 @@ function render() {
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
+      ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
       <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${S.tab === 'inicio' ? empBoton(true) : fab}
     </header>`}
@@ -4832,6 +4859,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.kaching) { const k = S.kaching; S.kaching = null; kaching(k); }
   if (S.recFiesta) { const k = S.recFiesta; S.recFiesta = null; fiestaRecord(k); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  ponerCerrar(r);
   hojasQueEntran(r, hojasAntes);
   armarAtras();
   fbRender();
