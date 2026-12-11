@@ -1500,6 +1500,25 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 .top-atras svg { width: 11px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .top-atras:active { opacity: .6; }
 @media (prefers-reduced-motion: reduce) { .cerrar-x:active { transform: none; } }
+
+/* botón Entrenar de Inicio (Franco 2026-12-11): píldora de vidrio, mínima. El play va en un círculo del color del tema
+   (verde si hay una sesión en curso). Sin backdrop-filter: el encabezado ya desenfoca y no se puede anidar. */
+.top .btn.emp-btn {
+  min-height: 36px; padding: 4px 14px 4px 4px; gap: 9px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 240, 222, .11), rgba(255, 240, 222, .03)), color-mix(in srgb, var(--surface) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 228, .14), 0 4px 14px rgba(0, 0, 0, .18);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: var(--ink); font-size: 14.5px; font-weight: 600; letter-spacing: .01em; position: relative;
+}
+:root:is([data-theme="light"], [data-theme="ash"]) .top .btn.emp-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .55));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 4px 14px rgba(70, 45, 20, .10);
+}
+.top .btn.emp-btn svg { box-sizing: border-box; width: 28px; height: 28px; padding: 8.5px 7.5px 8.5px 9.5px; border-radius: 50%; background: var(--accent); fill: var(--accent-ink); }
+.top .btn.emp-btn.curso svg { background: var(--ok); fill: var(--bg); }
+.top .btn.emp-btn::after { display: block; content: ""; position: absolute; inset: -4px; width: auto; height: auto; border: 0; transform: none; margin: 0; }
+.top .btn.emp-btn:not(:disabled):active { transform: scale(0.96); background-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 244, 228, .10); }
 </style>
 </head>
 <body>
