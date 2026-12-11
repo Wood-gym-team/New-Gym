@@ -44,6 +44,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Bíceps y Tríceps por separado; los PR #133 y #134 entran al #132
+
+- Franco pidió separar Brazos en Bíceps y Tríceps en el volumen de Inicio y en los ejercicios de Entrenamiento. `GRUPOS_MUS` y `EXC_GRUPOS` tienen ahora Bíceps (`bi` y `ante`) y Tríceps (`tri`, muñeco de espalda); eso también cambia el cumplimiento por grupo de Progreso y el nombre sugerido de una rutina sin nombre. El foco de Armar rutina sigue con Brazos junto (`FOCO_GRUPOS`), porque así lo entiende `ArmarRutina`.
+- La fila de muñecos pasa a 8 (se reparte sola con `grid-auto-flow: column`); los nombres van un poco más juntos y no se cortan en 360, 390 ni 412 px.
+- Franco no veía el vidrio en el PR #134 porque salía de `main`. Se juntaron los tres: las ramas de #133 (Volver) y #134 (volumen) se fusionaron en la del #132, que ahora tiene todo; #133 y #134 se cierran.
+- Probado con Chromium: volumen con Bíceps 4/8 y Tríceps 7/8, ventana de ejercicios filtrada por Bíceps (3 curls) y Tríceps (3 ejercicios), Volver, sin errores. `verificar.sh`: TODO OK.
+
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Volumen de la semana en Inicio
 
 - Franco pidió ver en Inicio cuánto volumen lleva en la semana y cuánto le falta por grupo muscular, para repartir lo que queda de semana.

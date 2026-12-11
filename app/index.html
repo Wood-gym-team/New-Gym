@@ -974,7 +974,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-dias button { height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; }
 .rut-dias button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .rut-item.dragging.hacia-dia { opacity: 0; }
-.exc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; padding: 0 0 10px; }
+.exc { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; padding: 0 0 10px; }
 .exc-it { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; border-radius: 10px; background: transparent; padding: 4px 0; color: inherit; }
 .exc-it:active { background: var(--surface-2); }
 /* ventana de ejercicios: los muñecos quedan arriba como filtro (Italo 2026-12-09) */
@@ -1476,6 +1476,10 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 :root:is([data-theme="light"], [data-theme="ash"]) { --warn: #9A4E08; --ok: #17693B; }
 /* "Unir en biserie" y "Agregar ejercicio" iban al 70 % de opacidad: en Fresno quedaban en 3,2:1 */
 .bi-link:not(.on) button { opacity: 1; }
+
+/* con Bíceps y Tríceps son 8 muñecos en la fila: nombres un poco más juntos para que no se corten (Franco 2026-12-11) */
+.exc { padding-inline: 2px; }
+.exc-n { font-size: clamp(9.5px, 2.6vw, 10.5px); letter-spacing: -.25px; max-width: none; text-overflow: clip; }
 </style>
 </head>
 <body>
@@ -3136,7 +3140,8 @@ function seriesMusculos(l, dias = 7) {
   return t;
 }
 // Por músculo, ordenado por zona y con sus músculos dentro (Italo 2026-12-03)
-const GRUPOS_MUS = [['Pierna', ['cuad', 'isq', 'adu', 'pant']], ['Espalda', ['espalda', 'trap', 'lumbar']], ['Pecho', ['pecho']], ['Hombros', ['front', 'lat', 'post']], ['Brazos', ['bi', 'tri', 'ante']], ['Abdomen', ['abs']]];
+const GRUPOS_MUS = [['Pierna', ['cuad', 'isq', 'adu', 'pant']], ['Espalda', ['espalda', 'trap', 'lumbar']], ['Pecho', ['pecho']], ['Hombros', ['front', 'lat', 'post']], ['Bíceps', ['bi', 'ante']], ['Tríceps', ['tri']], ['Abdomen', ['abs']]];
+// Brazos se separó en Bíceps (con antebrazo) y Tríceps (Franco 2026-12-11)
 function porMusculoCumplimiento({ musR, ws }) {
   const metas = new Map(musR.map(x => [x.m, x]));
   const totales = seriesMusculos(ws[0].f0, 7 * ws.length);
@@ -3679,7 +3684,7 @@ function baseSheet() {
   const B = S.base, p = !B.listos && B.preview ? baseArmado() : null;
   const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
   const lv = g => { const o = {}; g.m.forEach(m => o[m] = { v: 1 }); if (g.m.includes('lat')) o.front = { v: 1 }; return o; };
-  const foco = `<div class="exc arm-foco" role="group" aria-label="Músculos que quieres priorizar">${EXC_GRUPOS.map(g => { const on = B.foco.includes(g.n); return `<button class="exc-it${on ? ' on' : ''}" data-a="baseFoco" data-v="${g.n}" aria-pressed="${on}" ${!on && B.foco.length === 2 ? 'disabled' : ''}><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`; }).join('')}</div>`;
+  const foco = `<div class="exc arm-foco" role="group" aria-label="Músculos que quieres priorizar">${FOCO_GRUPOS.map(g => { const on = B.foco.includes(g.n); return `<button class="exc-it${on ? ' on' : ''}" data-a="baseFoco" data-v="${g.n}" aria-pressed="${on}" ${!on && B.foco.length === 2 ? 'disabled' : ''}><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`; }).join('')}</div>`;
   const todas = { slots: p ? p.rutinas.flatMap(r => r.slots) : [] };
   const total = todas.slots.reduce((a, d) => a + d.sets, 0);
   const zonas = { Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'isq', 'pant'], Hombros: ['lat', 'post', 'front'], Brazos: ['bi', 'tri'], Abdomen: ['abs'] };
@@ -3895,9 +3900,12 @@ const EXC_GRUPOS = [
   { n: 'Espalda', m: ['espalda', 'trap', 'lumbar'], v: '785,130,465,370' },
   { n: 'Pierna', m: ['cuad', 'isq', 'adu', 'pant'], v: '215,470,390,610' },
   { n: 'Hombros', m: ['front', 'lat', 'post'], v: '160,130,500,300' },
-  { n: 'Brazos', m: ['bi', 'tri', 'ante'], v: '137,200,542,360' },
+  { n: 'Bíceps', m: ['bi', 'ante'], v: '137,200,542,360' },
+  { n: 'Tríceps', m: ['tri'], v: '747,200,542,360' },
   { n: 'Abdomen', m: ['abs'], v: '270,250,280,280' },
 ];
+// el foco de Armar rutina sigue con Brazos junto: así lo entiende ArmarRutina (ZONAS en armar-rutina.js)
+const FOCO_GRUPOS = [...EXC_GRUPOS.filter(g => !['Bíceps', 'Tríceps'].includes(g.n)).slice(0, 4), { n: 'Brazos', m: ['bi', 'tri', 'ante'], v: '137,200,542,360' }, EXC_GRUPOS.find(g => g.n === 'Abdomen')];
 const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMG[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
 function excOrden() {
   const desde = Date.now() - 28 * 864e5, n = {};
