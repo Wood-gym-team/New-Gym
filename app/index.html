@@ -2427,13 +2427,13 @@ function act(a, v) {
     // el stop de la lista pregunta antes de terminar (Italo 2026-12-05)
     case 'finPedir': S.finConf = true; break;
     // corregir la hora de llegada y de salida cuando se olvidó parar el cronómetro (Italo 2026-12-10)
-    case 'tpVer': S.tpVer = !S.tpVer; break;
-    case 'horaAbrir': S.horaVer = true; S.horaFin = S.finConf; S.finConf = false; break;
-    case 'horaNo': S.horaVer = false; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break;
-    case 'horaOk': { horaGuardar(); S.horaVer = false; S.salidaProp = null; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break; }
+    case 'tpVer': horaRecordar(); S.tpVer = !S.tpVer; break;
+    case 'horaAbrir': S.horaTxt = null; S.horaVer = true; S.horaFin = S.finConf; S.finConf = false; break;
+    case 'horaNo': S.horaTxt = null; S.horaVer = false; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break;
+    case 'horaOk': { horaGuardar(); S.horaTxt = null; S.horaVer = false; S.salidaProp = null; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break; }
     // aviso de salida: se propone la hora de la última serie + 5 min (Italo 2026-12-10)
     case 'salidaSi': if (S.salidaProp) { S.pausedAt = Math.max(S.salidaProp, S.startAt); S.salidaAt = S.pausedAt; } S.salidaProp = null; S.finConf = true; break;
-    case 'salidaCambiar': S.horaFinProp = S.salidaProp; S.salidaProp = null; S.horaVer = true; break;
+    case 'salidaCambiar': S.horaTxt = null; S.horaFinProp = S.salidaProp; S.salidaProp = null; S.horaVer = true; break;
     case 'salidaNo': S.salidaNo = S.lastAct; S.salidaProp = null; break;
     case 'finNo': S.finConf = false; break;
     case 'finSi': S.finConf = false; act('finish'); return;
@@ -4235,7 +4235,8 @@ function tiemposHtml(o, abierto, accion) {
 function tiempoCorregir(o, id, txt, inicio, fijar) {
   const i = o.findIndex(x => x.id === id), seg = leerMss(txt); if (i < 0 || seg == null) return false;
   const base = i ? o[i - 1].t : inicio; if (!base) return false;
-  let t = base + seg * 1000; if (o[i + 1]) t = Math.min(t, o[i + 1].t - 1000); t = Math.max(t, i ? base + 1000 : base);
+  // menos de 40 s se volvería a leer como serie olvidada, así que ese es el mínimo entre series
+  let t = base + Math.max(seg * 1000, i ? PEGADA : 0); if (o[i + 1]) t = Math.min(t, o[i + 1].t - PEGADA); t = Math.max(t, i ? base + PEGADA : base);
   o.forEach(x => { if (x.id === id) fijar(x.id, t); else if (x.est) fijar(x.id, x.t); });
   return true;
 }
@@ -4246,12 +4247,14 @@ function tiemposHoy() {
 function horaSheet() {
   return `<div class="sheet-bg" data-a="horaNo"><div class="sheet" data-a="noop">
     <span class="eyebrow">Cronómetro</span><h2>Llegada y salida</h2>
-    <div class="hora-fila"><label>Llegada<input id="horaIni" class="txt" type="time" value="${hhmm(S.startAt)}"></label>
-    <label>Salida<input id="horaFin" class="txt" type="time" value="${S.salidaAt || S.horaFinProp ? hhmm(S.salidaAt || S.horaFinProp) : ''}"></label></div>
+    <div class="hora-fila"><label>Llegada<input id="horaIni" class="txt" type="time" value="${S.horaTxt ? S.horaTxt.ini : hhmm(S.startAt)}"></label>
+    <label>Salida<input id="horaFin" class="txt" type="time" value="${S.horaTxt ? S.horaTxt.fin : S.salidaAt || S.horaFinProp ? hhmm(S.salidaAt || S.horaFinProp) : ''}"></label></div>
     ${tiemposHtml(tiemposHoy(), Boolean(S.tpVer), 'tpVer')}
     <div class="btn-row"><button class="btn ghost" data-a="horaNo">Cancelar</button><button class="btn primary" data-a="horaOk">Guardar</button></div>
   </div></div>`;
 }
+// lo escrito en llegada y salida sobrevive a los repintados hasta Guardar o Cancelar
+function horaRecordar() { const a = document.getElementById('horaIni'), b = document.getElementById('horaFin'); if (a && b) S.horaTxt = { ini: a.value, fin: b.value }; }
 // Con salida, el cronómetro queda detenido en esa hora y la sesión se guarda con ella al terminar.
 function horaGuardar() {
   const ini = (document.getElementById('horaIni') || {}).value, fin = (document.getElementById('horaFin') || {}).value, ahora = Date.now();
@@ -4986,6 +4989,7 @@ document.addEventListener('change', ev => {
         x.hecha_en = iso; V.cambio = true; enCola(() => DB.series.cambiar(sid, { hecha_en: iso }));
       });
     } else {
+      horaRecordar();
       tiempoCorregir(tiemposHoy(), id, t.value, S.startAt, (sid, ms) => {
         const l = S.logs.find(y => y.id === sid); if (!l || l.t === ms) return;
         l.t = ms; enCola(() => DB.series.cambiar(sid, { hecha_en: new Date(ms).toISOString() }));

@@ -52,6 +52,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Estimado: si dos series quedan a menos de 40 s, la última del grupo es la real y las anteriores se reparten parejas entre la serie de antes y esa. Sin serie antes, se cuenta hacia atrás con 2:30 (compuesto) o 1:15 (aislado) más 40 s. Las biseries no cuentan como pegadas. Se calcula al mostrar (sale en cursiva con ≈); lo guardado no cambia.
 - Corregir a mano: se escribe el tiempo (m:ss, o minutos como 2 o 2,5) y la serie queda a esa distancia de la anterior, sin pasar a la siguiente; ahí se guardan también las horas estimadas de esa sesión, para que el orden no cambie. Sin cambios en Supabase (usa `hecha_en`).
 - Va encima de los PR 129 y 130 (rama de PR 130).
+- Revisión de Codex: lo escrito en Llegada/Salida ya no se pierde al desplegar o corregir tiempos antes de Guardar, y una corrección a mano no baja de 40 s (menos se volvería a leer como serie olvidada).
 - Pendiente: que Italo lo pruebe en la versión de prueba y diga si se fusiona.
 - Commit: el de este PR.
 
