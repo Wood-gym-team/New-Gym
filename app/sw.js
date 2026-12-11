@@ -12,7 +12,7 @@ const BASE = [
   './', 'index.html', 'catalogo.js', 'muneco.js', 'armar-rutina.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'manifest.webmanifest', 'instalar.js',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/woodgym-regular.woff', 'fuentes/woodgym-semibold.woff',
-  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/poses/chicas/pecho-lateral.webp',
+  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/marca-wood.png', 'iconos/marca-gym.png', 'iconos/poses/chicas/pecho-lateral.webp',
   'iconos/poses/chicas/espalda-brazo-arriba.webp', 'iconos/poses/chicas/entrenamiento.webp',
 ];
 
@@ -37,7 +37,9 @@ const conTiempo = (p, ms) => new Promise((ok, mal) => { const t = setTimeout(() 
 async function redPrimero(req) {
   const c = await caches.open(APP);
   const guardada = async () => await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await c.match('index.html') : null);
-  const red = fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
+  // cache: 'no-cache' (Franco 2026-12-11): GitHub Pages manda max-age=600 y sin esto el navegador entregaba
+  // su copia de hasta 10 minutos aunque hubiera versión nueva. Así pregunta siempre (si no cambió, responde 304 y es liviano).
+  const red = fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
   try {
     const r = await conTiempo(red, 3000);
     // Si la página se mudó (2026-12-07: de wood-gym-team.github.io/New-Gym/ a woodgym.fit), seguir

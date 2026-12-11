@@ -129,7 +129,7 @@ p { margin: 0; }
 .inst-mini { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; margin-top: 3px; border: 1px solid var(--line); border-radius: 0; background: none; padding: 2px 7px 2px 5px; font: inherit; font-size: 11px; font-weight: 600; line-height: 1.3; color: var(--muted); }
 .inst-mini svg { width: 11px; height: 11px; }
 .top .inst-mini { overflow: hidden; max-height: calc(22px * (1 - var(--hp))); opacity: calc(1 - var(--hp) * 1.4); }
-.top-logo { flex: none; height: calc(56px - 20px * var(--hp)); width: auto; display: block; }
+.top-logo { flex: none; height: calc(38px - 8px * var(--hp)); width: auto; display: block; margin-right: -2px; }
 .body-card { display: block; width: 100%; padding: 4px 0 0; background: none; border: 0; cursor: pointer; }
 .body-card .bodyfig { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
 .tabs button { position: relative; }
@@ -151,6 +151,12 @@ p { margin: 0; }
   white-space: nowrap;
 }
 .marca-nombre span { color: var(--marca-ambar); font-weight: 400; }
+/* logo de Inicio (Franco 2026-12-11): WOODGYM con las letras de la imagen de marca (G y M cortadas), más chico.
+   Las letras son máscaras: toman el color del tema (WOOD = tinta, GYM = ámbar), así sirven en los 5 temas. */
+.top h1.marca-nombre { display: flex; align-items: center; gap: calc(3px - 1px * var(--hp)); height: calc(17px - 3px * var(--hp)); }
+.marca-wood, .marca-gym { display: block; height: 100%; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.marca-wood { aspect-ratio: 454 / 96; background: var(--ink); -webkit-mask-image: url(iconos/marca-wood.png); mask-image: url(iconos/marca-wood.png); }
+.marca-gym { aspect-ratio: 310 / 96; background: var(--marca-ambar); -webkit-mask-image: url(iconos/marca-gym.png); mask-image: url(iconos/marca-gym.png); }
 .cab-pestana { display: flex; align-items: center; gap: 12px; padding: 4px 2px 0; }
 .cab-pestana img { width: 44px; height: 44px; flex: none; object-fit: contain; }
 .cab-pestana h1 { font-size: 29px; line-height: 1.05; }
@@ -974,13 +980,19 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-dias button { height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; }
 .rut-dias button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .rut-item.dragging.hacia-dia { opacity: 0; }
-.exc { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; padding: 0 0 10px; }
+.exc { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; padding: 0 0 10px; }
 .exc-it { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; border-radius: 10px; background: transparent; padding: 4px 0; color: inherit; }
 .exc-it:active { background: var(--surface-2); }
 /* ventana de ejercicios: los muñecos quedan arriba como filtro (Italo 2026-12-09) */
 .sheet.ex-sheet { height: 100vh; height: 100dvh; max-height: none; padding-top: 0; gap: 0; border-top: 0; }
 .ex-sheet-top { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-top: calc(12px + env(safe-area-inset-top, 0px)); margin: 0 -4px; }
 .ex-sheet-top .exc { padding-bottom: 6px; }
+/* la ventana ocupa toda la pantalla: sin este botón no había cómo volver en el iPhone (Fran 2026-12-11) */
+.ex-cab { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 44px; margin-bottom: 4px; padding-inline: 4px; }
+.ex-volver { justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 2px; border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 16px; -webkit-tap-highlight-color: transparent; }
+.ex-volver svg { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ex-volver:active { opacity: .6; }
+.ex-cab-t { font: 700 18px/1 var(--display); }
 .ex-sheet .exc-it { opacity: .55; }
 .ex-sheet .exc-it.on { opacity: 1; background: var(--accent-soft); }
 .ex-sheet .exc-it.on .exc-n { color: var(--accent); }
@@ -1203,11 +1215,26 @@ body::before {
 /* el encabezado ocupa todo el ancho aunque la columna mida 480 px (si no, se ve cortado sobre la veta) */
 .top { border-bottom: 0; box-shadow: 0 0 0 100vmax var(--roble-cromo, var(--bg)), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
 
+/* volumen de la semana por grupo, dentro de Músculos de la semana (Franco 2026-12-11) */
+.vol { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; }
+.vol-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.vol-cab h3 { font-size: 18px; }
+.vol-res { color: var(--muted); margin-bottom: 6px; }
+.vol-res b { color: var(--ink); font-weight: 600; }
+.vol-fila { display: grid; grid-template-columns: 74px minmax(0, 1fr) 62px 70px; align-items: center; gap: 10px; min-height: 44px; padding: 0 2px; border: 0; background: none; color: inherit; font: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
+.vol-fila + .vol-fila { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.vol-g { font-weight: 600; font-size: 14px; }
+.vol-barra { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+.vol-barra i { display: block; height: 100%; border-radius: 4px; background: var(--warn); }
+.vol-fila.ok .vol-barra i { background: var(--ok); }
+.vol-n { text-align: right; font-size: 16px; font-weight: 600; }
+.vol-n small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.vol-f { text-align: right; font-size: 12px; font-weight: 600; color: var(--warn); white-space: nowrap; }
+.vol-fila.ok .vol-f { color: var(--ok); }
+.vol-fila:active { opacity: .7; }
 .inicio-musculos h2 {
-  font-family: Georgia, serif;
+  font-family: var(--display);
   font-size: 23px;
-  font-weight: 500;
-  letter-spacing: -.035em;
 }
 
 :is(.tabs, .seg) button.on {
@@ -1240,7 +1267,7 @@ body::before {
 .fb-pin { position: fixed; z-index: 47; width: 26px; height: 26px; margin: -26px 0 0 -13px; pointer-events: none; }
 .fb-pin::before { content: ""; position: absolute; inset: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 2px solid var(--accent-ink); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
 .fb-pin b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-ink); font-size: 12px; transform: translateY(-1px); }
-.fb-toast { position: fixed; z-index: 70; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--ink); color: var(--surface); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.fb-toast { position: fixed; z-index: 70; left: 50%; bottom: calc(94px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--ink); color: var(--surface); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
 .aviso-breve { font-weight: 500; text-align: center; animation: avisoSube .3s ease-out; }
 @keyframes avisoSube { from { transform: translate(-50%, 6px); opacity: 0; } }
 .com-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; max-height: 58vh; }
@@ -1253,6 +1280,226 @@ body::before {
 .com-acc { display: flex; gap: 8px; flex-wrap: wrap; }
 .com-acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; }
 .com-sheet { max-height: 90vh; }
+/* aviso de versión nueva (solo si se estaba escribiendo cuando llegó) */
+.aviso-version { position: fixed; z-index: 80; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 16px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); animation: avisoSube .3s ease-out; }
+.aviso-version button { flex: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; }
+
+/* ===== Vidrio, fase 1 (Fran 2026-12-11): barras, ventanas y botones de vidrio sobre la veta =====
+   El desenfoque real (backdrop-filter) va solo en la barra de arriba, la de abajo y las ventanas:
+   son pocas piezas y así la app no tirita al deslizar en un Android de gama media.
+   Ojo: -webkit-backdrop-filter siempre antes que backdrop-filter (Safari del iPhone lo necesita). */
+:root {
+  --r-control: 10px; --r-boton: 12px; --r-tarjeta: 16px; --r-ventana: 22px;
+  --vidrio-cromo: color-mix(in srgb, var(--roble-cromo, var(--bg)) 58%, transparent);
+  --vidrio-hoja: color-mix(in srgb, var(--bg) 74%, transparent);
+  --vidrio-borde: color-mix(in srgb, var(--ink) 13%, transparent);
+  --vidrio-brillo: inset 0 1px 0 rgba(255, 240, 222, .09);
+  --vidrio-sombra: 0 -10px 34px rgba(0, 0, 0, .34);
+  --vidrio-desenfoque: blur(22px) saturate(105%);
+  --vidrio-barra: rgba(22, 19, 17, .66);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-cajon: cubic-bezier(0.32, 0.72, 0, 1);
+}
+:root:is([data-theme="light"], [data-theme="ash"]) {
+  --vidrio-cromo: color-mix(in srgb, var(--roble-cromo, var(--bg)) 66%, transparent);
+  --vidrio-hoja: color-mix(in srgb, var(--surface) 72%, transparent);
+  --vidrio-borde: color-mix(in srgb, var(--ink) 16%, transparent);
+  --vidrio-brillo: inset 0 1px 0 rgba(255, 255, 255, .75);
+  --vidrio-sombra: 0 -10px 34px rgba(70, 45, 20, .14);
+  --vidrio-barra: rgba(255, 253, 249, .70);
+}
+:root:is([data-theme="forest"], [data-theme="charcoal"]) { --vidrio-barra: color-mix(in srgb, var(--surface) 70%, transparent); }
+/* encabezado de la sesión: vidrio a todo el ancho */
+.top {
+  background: var(--vidrio-cromo);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  backdrop-filter: var(--vidrio-desenfoque);
+  border-bottom: 1px solid var(--vidrio-borde);
+  box-shadow: 0 0 0 100vmax var(--vidrio-cromo);
+  clip-path: inset(0 -100vmax -1px);
+}
+/* barra de pestañas: flota redonda sobre el contenido, en vidrio neutro (Fran 2026-12-11: sin tono rojizo).
+   En iPhone queda sobre la raya de inicio (safe-area); en Android, a 10 px del borde. */
+.tabs {
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  max-width: 456px;
+  margin-inline: auto;
+  padding: 6px;
+  border-radius: 26px;
+  background: var(--vidrio-barra);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  backdrop-filter: var(--vidrio-desenfoque);
+  border: 1px solid var(--vidrio-borde);
+  box-shadow: var(--vidrio-brillo), 0 10px 30px rgba(0, 0, 0, .30);
+}
+.app { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.tabs button { border-radius: 20px; min-height: 48px; transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.tabs button:active { transform: scale(0.94); }
+/* ventanas de vidrio que suben desde abajo */
+.sheet-bg { background: rgba(5, 8, 12, .38); }
+.sheet {
+  background: var(--vidrio-hoja);
+  -webkit-backdrop-filter: var(--vidrio-desenfoque);
+  backdrop-filter: var(--vidrio-desenfoque);
+  border-top: 1px solid var(--vidrio-borde);
+  border-radius: var(--r-ventana) var(--r-ventana) 0 0;
+  box-shadow: var(--vidrio-brillo), var(--vidrio-sombra);
+}
+.sheet-arriba > .sheet { border-radius: 0 0 var(--r-ventana) var(--r-ventana); border-bottom: 1px solid var(--vidrio-borde); }
+.sheet.ex-sheet { border-radius: 0; }
+.sheet.ed-sheet { background: var(--vidrio-hoja); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top { background: var(--roble-cromo, var(--bg)); }
+  .tabs { background: var(--surface); }
+  .sheet, .sheet.ed-sheet { background: var(--bg); }
+}
+/* cerrar: rápido y sin ease-in */
+.sheet-bg.saliendo { animation: fondoFuera 200ms var(--ease-out) forwards; }
+.sheet-bg.saliendo .sheet { animation: hojaFuera 220ms var(--ease-cajon) forwards; }
+/* botones: esquinas redondas (Fran 2026-12-11, reemplaza las rectas del 2026-12-05) y respuesta al apretar */
+.btn { border-radius: var(--r-boton); transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.btn:not(:disabled):active { transform: scale(0.97); }
+.inst-mini { border-radius: 999px; }
+.sesion-guia-serie .txt, .peso-inicial .txt { border-radius: var(--r-control); }
+.fb-menu, .fb-card { border-radius: var(--r-tarjeta); }
+/* series pendientes del Comodín en ámbar, no violeta (Fran 2026-12-11) */
+.sl-swipe .sl-row.pend:not(.cur):not(.done) { background: var(--warn-soft); }
+.sl-row.pend:not(.done):not(.cur) .chk { border-color: var(--warn); color: var(--warn); }
+.sl-row.pend:not(.done):not(.cur) .cell { border-color: var(--warn); }
+.sl-pend { color: var(--warn); font-size: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled):active, .tabs button:active { transform: none; }
+}
+
+/* ===== Vidrio, fase 2 (Fran 2026-12-11): paneles de vidrio en Inicio, Progreso y Cuenta =====
+   Sin backdrop-filter a propósito: relleno translúcido, borde de luz y brillo arriba sobre la veta
+   se ven casi igual y no cuestan nada al deslizar. */
+:root {
+  --vidrio-panel: linear-gradient(165deg, rgba(255, 238, 214, .075), rgba(255, 238, 214, .025) 60%), color-mix(in srgb, var(--surface) 42%, transparent);
+  --vidrio-panel-sombra: 0 8px 22px rgba(0, 0, 0, .20);
+}
+:root:is([data-theme="light"], [data-theme="ash"]) {
+  --vidrio-panel: linear-gradient(165deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .45) 60%);
+  --vidrio-panel-sombra: 0 8px 22px rgba(70, 45, 20, .08);
+}
+:root:is([data-theme="forest"], [data-theme="charcoal"]) {
+  --vidrio-panel: linear-gradient(165deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02) 60%), color-mix(in srgb, var(--surface) 42%, transparent);
+}
+.panel-vidrio, .inicio-seccion, .cuenta > .card {
+  background: var(--vidrio-panel);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--r-tarjeta);
+  box-shadow: var(--vidrio-brillo), var(--vidrio-panel-sombra);
+}
+.inicio-seccion { padding: 14px 16px; }
+.inicio-seccion ~ .inicio-seccion { border-top: 1px solid var(--vidrio-borde); padding-top: 14px; }
+.cuenta { gap: 12px; }
+.cuenta > .card { border-top: 1px solid var(--vidrio-borde); padding: 6px 16px; }
+.cuenta > .cuenta-perfil { padding: 16px; }
+.cuenta > .card .hs-row { border-bottom-color: var(--vidrio-borde); }
+.cuenta-pie { border-top: 0; padding: 4px 4px 0; }
+/* lo que se toca dentro de un panel responde al dedo */
+.cump-mini, .pg-resumen, .cuenta-fila, .body-card { transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.cump-mini:active, .pg-resumen:active, .cuenta-fila:active { transform: scale(0.985); }
+.pg-resumen { border-radius: var(--r-control); }
+@media (prefers-reduced-motion: reduce) {
+  .cump-mini:active, .pg-resumen:active, .cuenta-fila:active { transform: none; }
+}
+
+/* ===== Vidrio, fase 3 (Fran 2026-12-11): Entrenamiento y la sesión =====
+   Mismos paneles de la fase 2 (sin backdrop-filter): en la sesión hay hasta ~30 filas y fotos. */
+.exc, .rut-list, .recup, main.app > .card {
+  background: var(--vidrio-panel);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--r-tarjeta);
+  box-shadow: var(--vidrio-brillo), var(--vidrio-panel-sombra);
+}
+/* grupos musculares */
+.exc { padding: 6px 4px 8px; }
+.exc-it { transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.exc-it:active { transform: scale(0.94); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+/* hojas de la semana: vidrio, con el aro de calendario arriba */
+.sem-dia { background: var(--vidrio-panel); border-color: var(--vidrio-borde); border-radius: 12px; box-shadow: var(--vidrio-brillo); transition: transform 160ms var(--ease-out); }
+.sem-dia.hoy { border-color: var(--accent); }
+.sem-dia.sel { background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 10%, transparent)); }
+/* las hojas de la semana no se achican: se arrastran rutinas sobre ellas */
+/* lista de rutinas del día */
+.rut-list { padding: 4px 12px; }
+.rut-item { border-bottom-color: var(--vidrio-borde); }
+.rut-item:last-child { border-bottom: 0; }
+.rut-play, .rut-ed { background: color-mix(in srgb, var(--surface) 55%, transparent); border-color: var(--vidrio-borde); box-shadow: var(--vidrio-brillo); transition: transform 160ms var(--ease-out); }
+.rut-play:active, .rut-ed:active { transform: scale(0.92); }
+.recup { padding: 10px 14px 6px; margin: 4px 0 12px; }
+/* tarjeta de cada ejercicio en la sesión */
+main.app > .card { padding: 12px 12px 6px; }
+main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 45%, var(--vidrio-borde)); }
+main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
+.card.dragging { border-radius: var(--r-tarjeta); }
+.opt { border-radius: var(--r-boton); border-color: var(--vidrio-borde); background: color-mix(in srgb, var(--surface) 50%, transparent); transition: transform 160ms var(--ease-out); }
+.opts.mini .opt { border-radius: var(--r-boton); }
+.opt:active { transform: scale(0.96); }
+.opt-pic { border-radius: 9px; }
+.pico { border-radius: var(--r-control); }
+/* tabla de series */
+.setlist { border: 1px solid var(--vidrio-borde); border-radius: var(--r-boton); }
+.sl-h { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.sl-row { border-top-color: var(--vidrio-borde); }
+.cell { background: color-mix(in srgb, var(--surface) 70%, transparent); border-color: var(--vidrio-borde); border-radius: var(--r-control); min-height: 40px; }
+.chk { border-radius: 9px; background: color-mix(in srgb, var(--surface) 70%, transparent); transition: transform 160ms var(--ease-out); }
+.chk:not(:disabled):active { transform: scale(0.9); }
+.unit-sw { border-radius: 9px; border-color: var(--vidrio-borde); background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.unit-sw span { border-radius: 7px; }
+@media (prefers-reduced-motion: reduce) {
+  .exc-it:active, .rut-play:active, .rut-ed:active, .opt:active, .chk:not(:disabled):active { transform: none; }
+}
+
+/* ===== Vidrio, fase 4 (Fran 2026-12-11): letra legible y zonas de toque =====
+   Texto que se lee o se toca: mínimo 12 px. Etiquetas en mayúsculas: 11 px. Rótulos de gráficos: 10 px.
+   Zonas de toque: lo más cerca de 44 px sin pisar al vecino; el dibujo queda igual y crece el área invisible. */
+.sl-add button, .sl-dropadd button, .bi-link button, .rest-adj button, .sl-foot, .tabs button,
+.inst-mini, .ed-opts .sug-act button, .alt-l, .opt-s, .stepper .lab, .target small, .pct, .cal-stats span, .fza-ab em { font-size: 12px; }
+.sem-chip, .sem-mas, .sem-todas .sem-c, .rut-tag, .prio, .opt-b, .chip-slot .l, .cellw .u, .drop-t, .bodyfab .bf-t, .fza-n span, .rir button .tiny, .sl-row small, .antes { font-size: 11px; }
+.sem.c4 .sem-chip, .sem.c4 .sem-mas { font-size: 11px; }
+.cal-mes, .cal-dl .eje i, .cump-n span, .fza-graf .eje text, .sl-h .antes, .info-i.sm { font-size: 10px; }
+.sl-pend { font-size: 10px; }
+/* botones de texto dentro de la tabla y entre ejercicios: más alto para el pulgar */
+.sl-add button, .sl-dropadd button { min-height: 40px; padding-inline: 6px; }
+.bi-link button { min-height: 36px; }
+.rest-adj button { min-height: 34px; padding-inline: 10px; border-radius: 9px; }
+.hs-del { height: 40px; }
+.recup-x { min-width: 44px; min-height: 44px; }
+.unit-sw span { padding: 5px 10px; }
+/* área invisible alrededor de botones chicos */
+.info-i, .opt-info, .pico { position: relative; }
+.info-i::after, .pico::after { content: ""; position: absolute; inset: -10px; }
+.opt-info::after { content: ""; position: absolute; inset: -6px -3px -8px -8px; }
+/* pausa y detener del cronómetro: 24 px a la vista, 36 px al dedo (están pegados, no da para 44) */
+.clock .sw { box-sizing: content-box; padding: 6px; margin: -6px; background-clip: content-box; }
+.clock .sw.pausa::before, .clock .sw.pausa::after { inset: 6px; }
+
+/* ===== Vidrio, fase 5 (Fran 2026-12-11): contraste en los 5 temas =====
+   En los temas claros, el ámbar (#D2690C) y el verde (#1D8048) quedaban bajo 4,5:1 sobre los paneles
+   (2,9 y 4,0). Se oscurecen lo justo para leerse: 4,9 y 5,4 sobre el fondo más oscuro del tema. */
+:root:is([data-theme="light"], [data-theme="ash"]) { --warn: #9A4E08; --ok: #17693B; }
+/* "Unir en biserie" y "Agregar ejercicio" iban al 70 % de opacidad: en Fresno quedaban en 3,2:1 */
+.bi-link:not(.on) button { opacity: 1; }
+
+/* con Bíceps y Tríceps son 8 muñecos en la fila: nombres un poco más juntos para que no se corten (Franco 2026-12-11) */
+.exc { padding-inline: 2px; }
+.exc-n { font-size: clamp(9.5px, 2.6vw, 10.5px); letter-spacing: -.25px; max-width: none; text-overflow: clip; }
+
+/* volver y cerrar en todas partes (Franco 2026-12-11) */
+.cerrar-x { position: sticky; top: 0; z-index: 4; align-self: flex-end; flex: none; width: 34px; height: 34px; margin: -4px -4px -34px auto; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--vidrio-borde, var(--line)); background: color-mix(in srgb, var(--surface) 75%, transparent); color: var(--ink); -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--ease-out, ease-out); }
+.cerrar-x::after { content: ""; position: absolute; inset: -6px; }
+.cerrar-x svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.cerrar-x:active { transform: scale(0.92); }
+.sheet > .cerrar-x + * { padding-right: 40px; }
+.top-atras { flex: none; display: grid; place-items: center; width: 36px; height: 44px; margin-left: -8px; margin-right: -8px; padding: 0; border: 0; background: none; color: var(--accent); -webkit-tap-highlight-color: transparent; }
+.top-atras svg { width: 11px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.top-atras:active { opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .cerrar-x:active { transform: none; } }
 </style>
 </head>
 <body>
@@ -1823,7 +2070,7 @@ function viewLogin() {
   const L = S.loginF || {};
   const crear = L.modo === 'crear';
   return `<main class="app">
-    <header class="top"><div class="top-l"><span class="eyebrow">Woodgym</span><h1>${crear ? 'Crear cuenta' : 'Entrar'}</h1></div></header>
+    <header class="top">${S.loginVolver ? '<button class="top-atras" data-a="lgVolver" aria-label="Volver a la app"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}<div class="top-l"><span class="eyebrow">Woodgym</span><h1>${crear ? 'Crear cuenta' : 'Entrar'}</h1></div></header>
     ${!CONFIG ? `<section class="card"><h2>Conectar con la nube</h2>
       <p class="small muted">Esta copia no trae los datos de Supabase. Pega la Project URL y la publishable key (la pública, empieza con sb_publishable_). Quedan solo en este celular.</p>
       <input class="txt" id="cfgUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
@@ -2362,7 +2609,8 @@ const CUENTA_ACC = {
     catch (err) { L.ocupado = false; L.error = errorGoogle(err); render(); }
   },
   async lgInvitado() { try { localStorage.setItem('gym-invitado-ok', '1'); } catch {} await entrarApp(); },
-  lgIr() { S.pantalla = 'login'; S.loginF = {}; render(); },
+  lgIr() { S.pantalla = 'login'; S.loginF = {}; S.loginVolver = true; render(); },
+  lgVolver() { S.pantalla = null; S.loginVolver = false; render(); },
   async lgSalir() {
     if (S.logs.length && !confirmarSalida()) return;
     try { localStorage.removeItem('gym-invitado-ok'); } catch {}
@@ -2913,7 +3161,8 @@ function seriesMusculos(l, dias = 7) {
   return t;
 }
 // Por músculo, ordenado por zona y con sus músculos dentro (Italo 2026-12-03)
-const GRUPOS_MUS = [['Pierna', ['cuad', 'isq', 'adu', 'pant']], ['Espalda', ['espalda', 'trap', 'lumbar']], ['Pecho', ['pecho']], ['Hombros', ['front', 'lat', 'post']], ['Brazos', ['bi', 'tri', 'ante']], ['Abdomen', ['abs']]];
+const GRUPOS_MUS = [['Pierna', ['cuad', 'isq', 'adu', 'pant']], ['Espalda', ['espalda', 'trap', 'lumbar']], ['Pecho', ['pecho']], ['Hombros', ['front', 'lat', 'post']], ['Bíceps', ['bi', 'ante']], ['Tríceps', ['tri']], ['Abdomen', ['abs']]];
+// Brazos se separó en Bíceps (con antebrazo) y Tríceps (Franco 2026-12-11)
 function porMusculoCumplimiento({ musR, ws }) {
   const metas = new Map(musR.map(x => [x.m, x]));
   const totales = seriesMusculos(ws[0].f0, 7 * ws.length);
@@ -3456,7 +3705,7 @@ function baseSheet() {
   const B = S.base, p = !B.listos && B.preview ? baseArmado() : null;
   const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
   const lv = g => { const o = {}; g.m.forEach(m => o[m] = { v: 1 }); if (g.m.includes('lat')) o.front = { v: 1 }; return o; };
-  const foco = `<div class="exc arm-foco" role="group" aria-label="Músculos que quieres priorizar">${EXC_GRUPOS.map(g => { const on = B.foco.includes(g.n); return `<button class="exc-it${on ? ' on' : ''}" data-a="baseFoco" data-v="${g.n}" aria-pressed="${on}" ${!on && B.foco.length === 2 ? 'disabled' : ''}><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`; }).join('')}</div>`;
+  const foco = `<div class="exc arm-foco" role="group" aria-label="Músculos que quieres priorizar">${FOCO_GRUPOS.map(g => { const on = B.foco.includes(g.n); return `<button class="exc-it${on ? ' on' : ''}" data-a="baseFoco" data-v="${g.n}" aria-pressed="${on}" ${!on && B.foco.length === 2 ? 'disabled' : ''}><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`; }).join('')}</div>`;
   const todas = { slots: p ? p.rutinas.flatMap(r => r.slots) : [] };
   const total = todas.slots.reduce((a, d) => a + d.sets, 0);
   const zonas = { Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'isq', 'pant'], Hombros: ['lat', 'post', 'front'], Brazos: ['bi', 'tri'], Abdomen: ['abs'] };
@@ -3672,9 +3921,12 @@ const EXC_GRUPOS = [
   { n: 'Espalda', m: ['espalda', 'trap', 'lumbar'], v: '785,130,465,370' },
   { n: 'Pierna', m: ['cuad', 'isq', 'adu', 'pant'], v: '215,470,390,610' },
   { n: 'Hombros', m: ['front', 'lat', 'post'], v: '160,130,500,300' },
-  { n: 'Brazos', m: ['bi', 'tri', 'ante'], v: '137,200,542,360' },
+  { n: 'Bíceps', m: ['bi', 'ante'], v: '137,200,542,360' },
+  { n: 'Tríceps', m: ['tri'], v: '747,200,542,360' },
   { n: 'Abdomen', m: ['abs'], v: '270,250,280,280' },
 ];
+// el foco de Armar rutina sigue con Brazos junto: así lo entiende ArmarRutina (ZONAS en armar-rutina.js)
+const FOCO_GRUPOS = [...EXC_GRUPOS.filter(g => !['Bíceps', 'Tríceps'].includes(g.n)).slice(0, 4), { n: 'Brazos', m: ['bi', 'tri', 'ante'], v: '137,200,542,360' }, EXC_GRUPOS.find(g => g.n === 'Abdomen')];
 const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMG[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
 function excOrden() {
   const desde = Date.now() - 28 * 864e5, n = {};
@@ -3735,7 +3987,9 @@ function pctInfoSheet(si) {
 function exTodosSheet() {
   const chip = (n, v) => `<button class="ex-eq${(S.exEq || null) === v ? ' on' : ''}" data-a="exEq" data-v="${v || ''}" aria-pressed="${(S.exEq || null) === v}">${n}</button>`;
   return `<div class="sheet-bg" data-a="exTodosCerrar"><div class="sheet pick ex-sheet" data-a="noop">
-    <div class="ex-sheet-top">${excFila(true)}</div>
+    <div class="ex-sheet-top">
+      <div class="ex-cab"><button class="ex-volver" data-a="exTodosCerrar"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button><span class="ex-cab-t">Ejercicios</span></div>
+      ${excFila(true)}</div>
     <div class="ex-sheet-cuerpo">
       <div class="ex-busca"><input class="txt" data-in="exQ" inputmode="search" placeholder="Busca un ejercicio" value="${esc(S.exQ || '')}"><button class="ex-filtro${S.exEq ? ' on' : ''}" data-a="exEqVer" aria-expanded="${!!S.exEqVer}" aria-label="Filtrar por equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></button></div>
       ${S.exEqVer ? `<div class="ex-eqs" role="group" aria-label="Equipo">${chip('Todo', null)}${EX_EQUIPOS.map(([n]) => chip(n, n)).join('')}</div>` : ''}
@@ -4208,7 +4462,35 @@ function musculosInicio() {
     <div class="slot-head"><h2>Músculos de la semana</h2></div>
     <button class="body-card" data-a="bodyOpen" data-v="semana" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
+    ${volumenSemana()}
   </section>`;
+}
+// Volumen de la semana por grupo (Franco 2026-12-11): series que llevas contra la meta mínima de cada músculo
+// (META, principal 1 y secundario 0,5) y cuántas faltan. Lo que sobra en un músculo no tapa lo que falta en otro
+// del mismo grupo: "faltan" suma lo que le falta a cada músculo. Arriba, cuánto toca por día en lo que queda de semana.
+function volumenSemana() {
+  const lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7);
+  const por = Object.fromEntries(musSemana(lunes).map(x => [x.m, x]));
+  const filas = GRUPOS_MUS.map(([g, ms]) => {
+    const xs = ms.map(m => por[m]).filter(x => x && x.b > 0);
+    if (!xs.length) return null;
+    const sum = f => xs.reduce((t, x) => t + f(x), 0);
+    const meta = sum(x => x.b), hecho = sum(x => Math.min(x.a, x.b)), falta = sum(x => Math.max(0, x.b - x.a));
+    return { g, meta, llevas: sum(x => x.a), falta, p: Math.round(hecho / meta * 100) };
+  }).filter(Boolean).sort((a, b) => b.falta - a.falta);
+  const falta = filas.reduce((t, f) => t + f.falta, 0), dias = 7 - (HOY.getDay() + 6) % 7;
+  const resumen = falta <= 0 ? 'Llegaste a la meta de todos los grupos esta semana.'
+    : `Faltan <b>${fmt(falta)} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
+  return `<div class="vol">
+    <div class="vol-cab"><h3>Volumen de la semana</h3><span class="small muted">Series hechas / meta</span></div>
+    <p class="small vol-res">${resumen}</p>
+    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="bodyOpen" data-v="semana" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
+      <span class="vol-g">${f.g}</span>
+      <span class="vol-barra" aria-hidden="true"><i style="width:${f.p}%"></i></span>
+      <span class="vol-n num">${fmt(f.llevas)}<small>/${fmt(f.meta)}</small></span>
+      <span class="vol-f">${f.falta > 0 ? `faltan ${fmt(f.falta)}` : '✓ meta'}</span>
+    </button>`).join('')}
+  </div>`;
 }
 function bodySheet() {
   const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
@@ -4436,6 +4718,34 @@ document.addEventListener('focusin', e => {
   if (!e.target.closest?.('.sheet') || !e.target.matches('input, textarea, select')) return;
   setTimeout(() => { ajustarTeclado(); e.target.scrollIntoView({ block: 'nearest' }); }, 300);
 });
+// Una ventana nueva sube desde abajo (o baja, si se abre arriba). render() rehace todo con innerHTML,
+// así que la animación va solo en las ventanas que no estaban antes; si no, se repetiría en cada toque.
+function hojasQueEntran(r, antes) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  r.querySelectorAll('.sheet-bg > .sheet').forEach(h => {
+    if (antes.has(h.className) || !h.animate) return;
+    const arriba = h.parentElement.classList.contains('sheet-arriba');
+    h.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    h.animate(quieto ? [{ opacity: 0 }, { opacity: 1 }]
+      : [{ transform: `translateY(${arriba ? '-' : ''}100%)` }, { transform: 'none' }],
+      { duration: quieto ? 160 : 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+  });
+}
+
+// Toda ventana lleva un ✕ arriba a la derecha que hace lo mismo que tocar afuera (Franco 2026-12-11: había ventanas
+// sin forma de cerrarse, y en el iPhone instalado no hay gesto atrás). Se salta las que ya traen su ‹ Volver o su ✕.
+function ponerCerrar(r) {
+  r.querySelectorAll('.sheet-bg[data-a] > .sheet').forEach(h => {
+    if (h.querySelector('.cerrar-x, .ex-volver, .pg-volver, [data-cierre]')) return;
+    if ([...h.querySelectorAll('button')].some(b => /^[✕×]$/.test(b.textContent.trim()))) return;
+    const bg = h.parentElement, x = document.createElement('button');
+    x.className = 'cerrar-x'; x.dataset.a = bg.dataset.a; if (bg.dataset.v != null) x.dataset.v = bg.dataset.v;
+    x.setAttribute('aria-label', 'Cerrar');
+    x.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>';
+    h.prepend(x);
+  });
+}
+
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
@@ -4467,12 +4777,14 @@ function render() {
     sel: act.dataset.drop != null ? `input.cell[data-drop="${act.dataset.drop}"][data-f="${act.dataset.f}"]` : act.dataset.set != null ? `input.cell[data-set="${act.dataset.set}"][data-f="${act.dataset.f}"]` : null,
     slot: act.closest('[data-slot]')?.dataset.slot, ini: act.selectionStart, fin: act.selectionEnd, valor: act.value,
   } : null;
+  const hojasAntes = new Set([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => h.className));
   const fijas = new Map();
   r.querySelectorAll('img[data-fija]').forEach(im => { if (im.complete && im.naturalWidth) fijas.set(im.outerHTML, im); });
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
-      <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'wood<span>gym</span>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
+      <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="marca-wood" aria-hidden="true"></i><i class="marca-gym" aria-hidden="true"></i>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${S.tab === 'inicio' ? empBoton(true) : fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}
@@ -4556,6 +4868,8 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.kaching) { const k = S.kaching; S.kaching = null; kaching(k); }
   if (S.recFiesta) { const k = S.recFiesta; S.recFiesta = null; fiestaRecord(k); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  ponerCerrar(r);
+  hojasQueEntran(r, hojasAntes);
   armarAtras();
   fbRender();
   // primero queda la lista en el historial (con su foto) y en el cuadro siguiente se entra a la rutina
@@ -5206,7 +5520,38 @@ if (EJEMPLO) {
   s.onload = s.onerror = () => window.arrancarApp(crearDatos);
   document.head.append(s);
 } else window.arrancarApp(crearDatos);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('service worker', e));
+// Actualizar sola la app instalada (Franco 2026-12-11): cada vez que vuelve a la pantalla (el iPhone no la recarga
+// al salir de segundo plano) y cada 30 min se pregunta si hay versión nueva. Cuando la nueva toma el control:
+// si la app estaba en segundo plano o no se está escribiendo nada, se recarga sola (la sesión en curso y la vista
+// se guardan y se recuperan); si se está escribiendo, aparece un aviso para actualizar con un toque.
+if ('serviceWorker' in navigator) {
+  const habiaVersion = !!navigator.serviceWorker.controller;
+  let nueva = false, recargando = false;
+  const recargar = () => { if (recargando) return; recargando = true; try { guardarVista(); } catch {} location.reload(); };
+  const escribiendo = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
+  const aviso = () => {
+    if (document.querySelector('.aviso-version')) return;
+    const d = document.createElement('div');
+    d.className = 'aviso-version'; d.setAttribute('role', 'status');
+    d.innerHTML = '<span>Hay una versión nueva de Woodgym</span><button type="button">Actualizar</button>';
+    d.querySelector('button').onclick = recargar;
+    document.body.append(d);
+  };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!habiaVersion) return; // primera instalación: no es una actualización
+    nueva = true;
+    if (document.hidden || !escribiendo()) recargar(); else aviso();
+  });
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const revisar = () => reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (nueva) { recargar(); return; }
+      revisar();
+    });
+    setInterval(revisar, 30 * 60e3);
+  }).catch(e => console.warn('service worker', e));
+}
 </script>
 </body>
 </html>

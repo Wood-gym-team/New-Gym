@@ -34,6 +34,8 @@ rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
 rep('<script src="armar-rutina.js"></script>', '<script>\n' + open(f'{APP}/armar-rutina.js', encoding='utf8').read() + '\n</script>')
 for ruta, tipo in (
     ('iconos/logo.png', 'png'),
+    ('iconos/marca-wood.png', 'png'),
+    ('iconos/marca-gym.png', 'png'),
     ('iconos/poses/chicas/pecho-lateral.webp', 'webp'),
     ('iconos/poses/chicas/espalda-brazo-arriba.webp', 'webp'),
     ('iconos/poses/chicas/entrenamiento.webp', 'webp'),
