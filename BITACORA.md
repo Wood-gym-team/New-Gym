@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Sugeridos al agregar una opción
+
+- Comentario de Italo en el artefacto ("al querer agregar, que me ofrezca autocompletar"): al tocar "Agregar opción B/C" en la sesión, arriba salen 3 "Sugeridos" (los que mejor reemplazan a la opción A: mismo músculo y patrón), que se agregan con un toque; abajo "Todos". Se quitó el texto explicativo "Arriba salen los que…".
+- Pendiente: ok de Italo para fusionar.
+
 ## 2026-12-10 · Claude (hilo "Ordenar rutinas por día de la semana") · Sacar rutinas arrastrando fuera del calendario
 
 - Italo (comentario en el artefacto): "si quiero sacar una rutina de un día, quiero poder hacerlo arrastrando el mono pa' afuera del calendario". Ahora, al soltar fuera de las hojas el muñeco de un día, se sacan todas las rutinas de ese día; al soltar un nombre, solo esa. Mientras se arrastra fuera, la etiqueta se pone roja con una ✕. Las Series pendientes no se sacan de la semana (soltarlas fuera no hace nada).
