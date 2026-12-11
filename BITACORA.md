@@ -20,7 +20,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Vidrio: probar en Safari del iPhone y en Android** (Franco, 2026-12-11): las 5 fases están en el PR #132 (versión de prueba `woodgym.fit/pr/132/`). Solo se probó con Chromium en la VM. Falta que Franco lo vea en su iPhone e Italo en su Android antes de fusionar.
+- [ ] **Vidrio: probar en Android** (Franco, 2026-12-11): el PR #132 está en producción desde el 2026-12-11 y Franco lo confirmó en su iPhone (la app instalada se actualizó). Falta que Italo abra la app una vez en su Android con señal; desde ahí se actualiza sola.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · Publicar con reintento
+
+- El 10 y 11 de diciembre, 7 de 40 publicaciones fallaron con "No artifacts named github-pages-N were found": el archivo sí se subía, pero GitHub todavía no lo veía cuando `deploy-pages` lo buscaba. Hubo que relanzarlas a mano (también la del PR #132).
+- `.github/workflows/publicar.yml`: espera 10 s antes de publicar y, si falla, reintenta a los 30 s y a los 60 s más (`continue-on-error` en los dos primeros intentos). La URL del entorno toma la del intento que funcionó.
+- El PR #132 quedó en producción el 2026-12-11 (`d985e9a`) y Franco confirmó que la app instalada en su iPhone se actualizó. Pendiente: Italo en Android.
 
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · La app instalada se actualiza sola
 
