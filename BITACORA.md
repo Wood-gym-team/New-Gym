@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-11 | Hilo Claude "Agrupar filtro de músculos por zonas" | `claude/project-thread-hnt6os` | `app/index.html`: fila de músculos de Entrenamiento y ventana de ejercicios (`excFila`, `exTodosItems`, `exZonaSheet`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -53,7 +52,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - `EXC_GRUPOS` sigue igual: lo usa el foco de Armar rutina. Se sacó `excOrden` (ordenaba la fila por lo más entrenado; con 3 zonas fijas no hace falta).
 - Probado con Chromium a 390 × 844 en el artefacto: las 3 zonas, Tríceps, Lumbar y volver, sin errores de JavaScript. `verificar.sh`: TODO OK.
 - También pedido por Italo: todas las ventanas (`.sheet`) abren por lo menos a media pantalla, aunque tengan poco (regla CSS al final del estilo). En la hoja de una zona, «Ver los N ejercicios» queda abajo.
-- Pendiente: que Italo lo pruebe y diga "fusionar". Commit: el de este PR.
+- Italo lo probó y dijo "fusiona" (2026-12-11). Me saqué de "En curso". Commit: el de este PR (#138).
 
 ## 2026-12-11 · Claude (hilo "Agregar botón para empezar entrenamiento") · Llegada y salida en sesiones anteriores
 
