@@ -1280,6 +1280,9 @@ body::before {
 .com-acc { display: flex; gap: 8px; flex-wrap: wrap; }
 .com-acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; }
 .com-sheet { max-height: 90vh; }
+/* aviso de versión nueva (solo si se estaba escribiendo cuando llegó) */
+.aviso-version { position: fixed; z-index: 80; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 16px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); animation: avisoSube .3s ease-out; }
+.aviso-version button { flex: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; }
 
 /* ===== Vidrio, fase 1 (Fran 2026-12-11): barras, ventanas y botones de vidrio sobre la veta =====
    El desenfoque real (backdrop-filter) va solo en la barra de arriba, la de abajo y las ventanas:
@@ -5517,7 +5520,38 @@ if (EJEMPLO) {
   s.onload = s.onerror = () => window.arrancarApp(crearDatos);
   document.head.append(s);
 } else window.arrancarApp(crearDatos);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('service worker', e));
+// Actualizar sola la app instalada (Franco 2026-12-11): cada vez que vuelve a la pantalla (el iPhone no la recarga
+// al salir de segundo plano) y cada 30 min se pregunta si hay versión nueva. Cuando la nueva toma el control:
+// si la app estaba en segundo plano o no se está escribiendo nada, se recarga sola (la sesión en curso y la vista
+// se guardan y se recuperan); si se está escribiendo, aparece un aviso para actualizar con un toque.
+if ('serviceWorker' in navigator) {
+  const habiaVersion = !!navigator.serviceWorker.controller;
+  let nueva = false, recargando = false;
+  const recargar = () => { if (recargando) return; recargando = true; try { guardarVista(); } catch {} location.reload(); };
+  const escribiendo = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
+  const aviso = () => {
+    if (document.querySelector('.aviso-version')) return;
+    const d = document.createElement('div');
+    d.className = 'aviso-version'; d.setAttribute('role', 'status');
+    d.innerHTML = '<span>Hay una versión nueva de Woodgym</span><button type="button">Actualizar</button>';
+    d.querySelector('button').onclick = recargar;
+    document.body.append(d);
+  };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!habiaVersion) return; // primera instalación: no es una actualización
+    nueva = true;
+    if (document.hidden || !escribiendo()) recargar(); else aviso();
+  });
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const revisar = () => reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (nueva) { recargar(); return; }
+      revisar();
+    });
+    setInterval(revisar, 30 * 60e3);
+  }).catch(e => console.warn('service worker', e));
+}
 </script>
 </body>
 </html>

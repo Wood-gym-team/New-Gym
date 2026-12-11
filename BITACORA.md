@@ -25,7 +25,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
-- [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina, sin aviso de versión nueva.
+- [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina. (El aviso de versión nueva quedó hecho el 2026-12-11.)
 
 - [x] **Día 4 de rescate** (2026-11-26): Italo lo pidió el 2026-12-05 como rutina automática **Comodín** en Entrenamiento (PR del hilo "Recuperar series pendientes automáticamente").
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
@@ -43,6 +43,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-11 · Claude (Franco, desde la VM franai) · La app instalada se actualiza sola
+
+- Franco quiere que la app instalada (PWA) se actualice junto con la web, sin reinstalarla.
+- Cómo estaba: el service worker ya pedía primero a la red, pero (1) GitHub Pages manda `Cache-Control: max-age=600`, así que el navegador podía entregar su copia vieja hasta 10 minutos; y (2) en el iPhone la app instalada no se recarga al volver de segundo plano, así que seguía con el código viejo hasta cerrarla del todo.
+- Arreglo: `sw.js` pide con `cache: 'no-cache'` (si no cambió, 304). En `index.html`, al volver a la pantalla y cada 30 min se llama `reg.update()`; con `controllerchange` (solo si ya había una versión antes) se recarga sola si estaba en segundo plano o no se está escribiendo, y si se está escribiendo aparece un aviso con "Actualizar". La sesión en curso (`gym-sesion-*` en localStorage) y la vista (`gym-vista`) se recuperan al recargar.
+- Probado con Chromium contra un servidor local armado con `armar_sitio.py` (SIN_PR=1): versión aaaaaaa → se publicó bbbbbbb → la app se recargó sola en bbbbbbb. Con una casilla en foco: no recargó, salió el aviso, y "Actualizar" la llevó a la versión nueva. `verificar.sh`: TODO OK.
+- Ojo: la primera vez después de fusionar, la app instalada todavía tiene el service worker viejo (sin este código); se actualiza al abrirla con señal y desde ahí ya se actualiza sola.
 
 ## 2026-12-11 · Claude (Franco, desde la VM franai) · Logo de Inicio: WOODGYM en mayúsculas, más chico
 
