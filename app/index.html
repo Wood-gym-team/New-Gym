@@ -2203,6 +2203,7 @@ async function sumarEjemplos() {
   DB = { ...DB,
     sesiones: { ...sesiones,
       listar: async o => [...await sesiones.listar(o), ...await demo.sesiones.listar(o)].sort((a, b) => b.inicio.localeCompare(a.inicio)),
+      cambiar: (id, c) => de(id) ? demo.sesiones.cambiar(id, c) : sesiones.cambiar(id, c),
       borrar: id => de(id) ? demo.sesiones.borrar(id) : sesiones.borrar(id) },
     series: { ...series,
       entre: async (d, h) => [...await series.entre(d, h), ...await demo.series.entre(d, h)],
@@ -4904,7 +4905,7 @@ document.addEventListener('change', ev => {
     const V = S.hsVer, [h, m] = t.value.split(':').map(Number), h0 = HIST.find(x => x.id === V.id);
     if (t.dataset.hsh === 'inicio') {
       const d = new Date(V.f); d.setHours(h, m, 0, 0); V.f = d; if (h0) h0.f = d;
-      if (V.fin && V.fin <= d) { const e = new Date(V.fin); e.setDate(e.getDate() + 1); V.fin = e; }
+      if (V.fin) { const e = new Date(d); e.setHours(V.fin.getHours(), V.fin.getMinutes(), 0, 0); if (e <= d) e.setDate(e.getDate() + 1); V.fin = e; }
       enCola(() => DB.sesiones.cambiar(V.id, { inicio: d.toISOString(), ...(V.fin ? { fin: V.fin.toISOString() } : {}) }));
     } else {
       const d = new Date(V.f); d.setHours(h, m, 0, 0); if (d <= V.f) d.setDate(d.getDate() + 1); V.fin = d;
