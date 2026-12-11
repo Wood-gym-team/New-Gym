@@ -170,6 +170,12 @@ p { margin: 0; }
 button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .hora-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .hora-fila label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.tiempos { display: flex; flex-direction: column; margin: 6px 0; }
+.tp-fila { display: grid; grid-template-columns: 40px 14px 1fr 100px; gap: 8px; align-items: center; padding: 4px 0; font-size: 13px; }
+.tp-h, .tp-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tp-fila .u { width: 12px; flex: none; }
+.tp-ex { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-fila.est .cell { font-style: italic; color: var(--muted); }
 .top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .toggle { white-space: nowrap; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 10px; font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
 .toggle .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
@@ -1629,7 +1635,7 @@ function filaSerie(si, l) {
 }
 function registrarSerie(si, l) {
   const f = filaSerie(si, l), rut = S.rut; l.n = f.numero;
-  enCola(async () => { const sid = await asegurarSesion(rut); await DB.series.agregar({ ...f, id: l.id, sesion_id: sid, ...(esDominada(l.ex) ? { peso_corporal_kg: l.corporal } : {}) }); });
+  enCola(async () => { const sid = await asegurarSesion(rut); await DB.series.agregar({ ...f, id: l.id, sesion_id: sid, ...(l.t ? { hecha_en: new Date(l.t).toISOString() } : {}), ...(esDominada(l.ex) ? { peso_corporal_kg: l.corporal } : {}) }); });
 }
 function cambiarSerie(si, l) {
   if (!l.id) return; const f = filaSerie(si, l);
@@ -1870,6 +1876,7 @@ function sesionesCuenta() {
     : '<p class="small muted">Todavía no hay sesiones. Las que termines aparecen aquí y las puedes revisar, corregir o borrar.</p>'}
   </section>`;
 }
+const tiemposPasada = V => tiemposSeries(V.series.filter(x => !x.drop_de).map(x => ({ id: x.id, ex: x.ejercicio_id, t: x.hecha_en ? new Date(x.hecha_en).getTime() : null, n: x.numero, bi: Boolean(x.biserie_con) })), V.f.getTime());
 function hsSheet() {
   const V = S.hsVer; if (!V) return '';
   const grupos = [];
@@ -1884,6 +1891,7 @@ function hsSheet() {
     <div class="hora-fila"><label>Llegada<input class="txt" type="time" data-hsh="inicio" value="${hhmm(V.f)}"></label>
     <label>Salida<input class="txt" type="time" data-hsh="fin" value="${V.fin ? hhmm(V.fin) : ''}"></label></div>
     ${V.fin && V.fin > V.f ? `<p class="small muted">Duración ${durTxt(V.fin - V.f)}</p>` : ''}
+    ${tiemposHtml(tiemposPasada(V), Boolean(V.tpVer), 'hsTp')}
     ${grupos.length ? grupos.map(g => `<div class="hs-ex"><b>${esc(EX[g.ex] ? EX[g.ex].n : g.ex)}</b>${g.filas.map(x => fila(x, false) + V.series.filter(d => d.drop_de === x.id).map(d => fila(d, true)).join('')).join('')}</div>`).join('') : '<p class="small muted">Esta sesión ya no tiene series.</p>'}
     <p class="small muted">Los cambios se guardan al salir de cada casilla.</p>
     <button class="btn ${V.confirmar ? 'danger' : 'ghost'} block" data-a="hsBorrarSes">${V.confirmar ? 'Toca de nuevo para borrar la sesión entera' : 'Borrar sesión'}</button>
@@ -2261,6 +2269,7 @@ const CUENTA_ACC = {
     S.hsVer = { id, nombre: h.nombre, f: h.f, fin: h.fin, series: await DB.series.deSesion(id) }; render();
   },
   hsTodas() { S.histTodas = true; render(); },
+  hsTp() { if (S.hsVer) { S.hsVer.tpVer = !S.hsVer.tpVer; render(); } },
   hsFold() { S.hsFold = !S.hsFold; render(); },
   async hsDel(id) {
     const V = S.hsVer; if (!V) return;
@@ -2418,6 +2427,7 @@ function act(a, v) {
     // el stop de la lista pregunta antes de terminar (Italo 2026-12-05)
     case 'finPedir': S.finConf = true; break;
     // corregir la hora de llegada y de salida cuando se olvidó parar el cronómetro (Italo 2026-12-10)
+    case 'tpVer': S.tpVer = !S.tpVer; break;
     case 'horaAbrir': S.horaVer = true; S.horaFin = S.finConf; S.finConf = false; break;
     case 'horaNo': S.horaVer = false; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break;
     case 'horaOk': { horaGuardar(); S.horaVer = false; S.salidaProp = null; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } break; }
@@ -2661,7 +2671,7 @@ function act(a, v) {
     case 'rir': S.draft.rir = +v; break;
     case 'log': {
       if (S.draft.rir == null) { S.msg = { cls:'info', t:'Falta el RIR.', s:'Anota en la casilla RIR cuántas repeticiones más podías hacer.' }; break; }
-      const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir };
+      const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir, t: Date.now() };
       if (esDominada(nl.ex)) {
         nl.corporal = pesoDelPerfil();
         if (nl.corporal != null && nl.w < 0 && nl.corporal + nl.w <= 0) {
@@ -4181,11 +4191,64 @@ function salidaSheet() {
     <div class="btn-row"><button class="btn ghost" data-a="salidaCambiar">Otra hora</button><button class="btn ghost" data-a="salidaNo">Sigo entrenando</button></div>
   </div></div>`;
 }
+// Tiempos entre series (Italo 2026-12-11). Cada serie guarda la hora en que se marcó. Si dos quedan
+// casi pegadas (se olvidó marcar una y se marcaron juntas), la última del grupo es la real y las
+// anteriores se reparten parejas entre la serie de antes y esa. Sin serie antes, se cuenta hacia atrás
+// con el descanso típico (2:30 compuestos, 1:15 aislados) más lo que dura una serie. Se calcula al
+// mostrar: lo guardado no cambia hasta que se corrige un tiempo a mano.
+const PEGADA = 40e3, DUR_SERIE = 40e3;
+function tiemposSeries(xs, inicio) {
+  const o = xs.filter(x => x.t).map(x => ({ ...x, t0: x.t })).sort((a, b) => a.t - b.t);
+  const pegada = (a, b) => b.t - a.t < PEGADA && !(a.bi && b.bi && a.ex !== b.ex); // biserie: sin descanso a propósito
+  for (let i = 1; i < o.length;) {
+    if (!pegada(o[i - 1], o[i])) { i++; continue; }
+    const a = i - 1; let j = i; while (j + 1 < o.length && pegada(o[j], o[j + 1])) j++;
+    const n = j - a, fin = o[j].t;
+    if (a > 0) { const paso = (fin - o[a - 1].t) / (n + 1); for (let k = 0; k < n; k++) o[a + k].t = Math.round(o[a - 1].t + (k + 1) * paso); }
+    else {
+      const tip = (EX[o[a].ex] && EX[o[a].ex].comp ? 150e3 : 75e3) + DUR_SERIE;
+      const paso = inicio && inicio < fin ? Math.min(tip, (fin - inicio) / (n + 1)) : tip;
+      for (let k = 0; k < n; k++) o[a + k].t = Math.round(fin - (n - k) * paso);
+    }
+    for (let k = 0; k < n; k++) o[a + k].est = true;
+    i = j + 1;
+  }
+  o.forEach((x, i) => { x.gap = i ? x.t - o[i - 1].t : (inicio && x.t > inicio ? x.t - inicio : null); });
+  return o;
+}
+const mss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+// "2:30" → 150 s; "2" o "2,5" → minutos
+const leerMss = txt => { const t = String(txt).trim().replace(',', '.'); if (!t) return null; const m = t.match(/^(\d+):(\d{1,2})$/); if (m) return +m[1] * 60 + +m[2]; const n = Number(t); return Number.isFinite(n) && n >= 0 ? Math.round(n * 60) : null; };
+// descanso promedio: solo entre series seguidas del mismo ejercicio
+function descansoProm(o) { const g = o.filter((x, i) => i && o[i - 1].ex === x.ex && !x.bi).map(x => x.gap); return g.length ? g.reduce((a, b) => a + b, 0) / g.length : null; }
+function tiemposHtml(o, abierto, accion) {
+  if (!o.length) return '';
+  const prom = descansoProm(o), nEst = o.filter(x => x.est).length;
+  const res = [prom != null ? `descanso promedio ${mss(prom)}` : '', nEst ? `${nEst} estimada${nEst === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ');
+  return `<div class="tiempos"><button class="hs-row cuenta-fila" data-a="${accion}" aria-expanded="${abierto}"><span><span>Tiempos entre series</span>${res ? `<span class="small muted">${res}</span>` : ''}</span><span class="fold-chev ${abierto ? 'open' : ''}" aria-hidden="true">›</span></button>
+    ${abierto ? o.map((x, i) => `<div class="tp-fila ${x.est ? 'est' : ''}"><span class="tp-h">${hhmm(x.t)}</span><span class="tp-n">${x.n}</span><span class="tp-ex">${esc(EX[x.ex] ? EX[x.ex].n : x.ex)}</span>
+      <label class="cellw"><input class="cell" inputmode="decimal" data-tdesc="${x.id}" value="${x.gap != null ? mss(x.gap) : ''}" placeholder="m:ss" aria-label="${i ? 'Tiempo desde la serie anterior' : 'Tiempo desde la llegada'}"><span class="u">${x.est ? '≈' : ''}</span></label></div>`).join('') : ''}
+  </div>`;
+}
+// Corrige a mano el tiempo de una serie: queda a esa distancia de la anterior (o de la llegada).
+// Antes se fijan las horas estimadas, para que el orden no cambie.
+function tiempoCorregir(o, id, txt, inicio, fijar) {
+  const i = o.findIndex(x => x.id === id), seg = leerMss(txt); if (i < 0 || seg == null) return false;
+  const base = i ? o[i - 1].t : inicio; if (!base) return false;
+  let t = base + seg * 1000; if (o[i + 1]) t = Math.min(t, o[i + 1].t - 1000); t = Math.max(t, i ? base + 1000 : base);
+  o.forEach(x => { if (x.id === id) fijar(x.id, t); else if (x.est) fijar(x.id, x.t); });
+  return true;
+}
+// sesión en curso: las series marcadas, sin drops
+function tiemposHoy() {
+  return tiemposSeries(S.logs.map(l => ({ id: l.id, ex: l.ex, t: l.t, n: logsFor(l.si).indexOf(l) + 1, bi: biPartner(l.si) != null })), S.startAt);
+}
 function horaSheet() {
   return `<div class="sheet-bg" data-a="horaNo"><div class="sheet" data-a="noop">
     <span class="eyebrow">Cronómetro</span><h2>Llegada y salida</h2>
     <div class="hora-fila"><label>Llegada<input id="horaIni" class="txt" type="time" value="${hhmm(S.startAt)}"></label>
     <label>Salida<input id="horaFin" class="txt" type="time" value="${S.salidaAt || S.horaFinProp ? hhmm(S.salidaAt || S.horaFinProp) : ''}"></label></div>
+    ${tiemposHtml(tiemposHoy(), Boolean(S.tpVer), 'tpVer')}
     <div class="btn-row"><button class="btn ghost" data-a="horaNo">Cancelar</button><button class="btn primary" data-a="horaOk">Guardar</button></div>
   </div></div>`;
 }
@@ -4912,6 +4975,24 @@ document.addEventListener('change', ev => {
       enCola(() => DB.sesiones.cambiar(V.id, { fin: d.toISOString() }));
     }
     if (h0) h0.fin = V.fin; V.cambio = true; render(); return;
+  }
+  // tiempo entre series corregido a mano (Italo 2026-12-11)
+  if (t.dataset && t.dataset.tdesc) {
+    const id = t.dataset.tdesc;
+    if (S.hsVer && S.hsVer.series.some(x => x.id === id)) {
+      const V = S.hsVer;
+      tiempoCorregir(tiemposPasada(V), id, t.value, V.f.getTime(), (sid, ms) => {
+        const x = V.series.find(y => y.id === sid), iso = new Date(ms).toISOString(); if (!x || x.hecha_en === iso) return;
+        x.hecha_en = iso; V.cambio = true; enCola(() => DB.series.cambiar(sid, { hecha_en: iso }));
+      });
+    } else {
+      tiempoCorregir(tiemposHoy(), id, t.value, S.startAt, (sid, ms) => {
+        const l = S.logs.find(y => y.id === sid); if (!l || l.t === ms) return;
+        l.t = ms; enCola(() => DB.series.cambiar(sid, { hecha_en: new Date(ms).toISOString() }));
+      });
+      guardarTodo();
+    }
+    render(); return;
   }
   if (t.dataset && t.dataset.hs && S.hsVer) {
     const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = t.value.trim();
