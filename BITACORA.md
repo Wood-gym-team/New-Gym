@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · El brazo de Entrenar palpita al abrir Inicio
+
+- Italo lo pidió en un comentario del artefacto de prueba: sin entrenamiento en curso, al llegar a Inicio el círculo del brazo del botón Entrenar palpita dos veces con un brillo suave (`llamarEntrenar`, Web Animations, ~1,4 s), y no se repite en cada redibujo, solo al llegar a Inicio. Con movimiento reducido no se anima.
+- Probado con Chromium a 390 × 844: anima al abrir y al volver a Inicio, se detiene sola, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · Play en el botón Seguir
 
 - Italo lo pidió en un comentario del artefacto de prueba: con un entrenamiento en curso, el círculo verde del botón «Seguir» de Inicio muestra el símbolo de play en vez del brazo flexionado (sigue con los aros). Sin entrenamiento en curso sigue el brazo.
