@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · Aros en el botón Seguir
+
+- Italo lo pidió en un comentario del artefacto de prueba: con una sesión en curso, el botón «Seguir» del encabezado de Inicio lleva alrededor del círculo verde los mismos aros sutiles que laten del ▶ en curso de Entrenamiento (`.emp-aro`, animación `latido`; sin animación con movimiento reducido).
+- Probado con Chromium a 390 × 844, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR (#140).
+
 ## 2026-12-11 · Claude (hilo "Fijar íconos de encabezados") · íconos del encabezado listos al cambiar de pestaña
 
 - Italo veía que la pose del encabezado aparecía un rato después de cambiar de pestaña, sobre todo la primera vez. El arreglo del 2026-12-09 solo reusaba la imagen si ya estaba en pantalla; al cambiar de pestaña la pose es otra, así que se creaba un `<img>` nuevo que esperaba la red (el service worker pregunta primero a la red, hasta 3 s) y después se decodificaba.
