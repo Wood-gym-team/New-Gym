@@ -4090,6 +4090,23 @@ function exCarrusel() {
 const EX_EQUIPOS = [['Máquina', ['Máquina', 'Smith']], ['Mancuernas', ['Mancuernas']], ['Polea', ['Polea']], ['Barra', ['Barra']], ['Sin máquina', ['Sin máquina']], ['Otro', ['Otro']]];
 // al abrir la ventana desde Entrenamiento, los muñecos suben desde donde estaban hasta arriba de la ventana
 let EXC_FLIP = null;
+// Al abrir Inicio sin un entrenamiento en curso, el brazo del botón Entrenar palpita dos veces para invitar a entrenar,
+// solo al llegar a Inicio, no todo el rato (Italo 2026-12-12)
+let LLAMADO_TAB = null;
+function llamarEntrenar() {
+  const antes = LLAMADO_TAB; LLAMADO_TAB = S.tab; if (S.tab !== 'inicio' || antes === 'inicio') return;
+  const ico = document.querySelector('#root .top .emp-btn:not(.curso) .emp-ico');
+  if (!ico || !ico.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const brillo = 'color-mix(in srgb, var(--accent) 55%, transparent)';
+  ico.animate([
+    { transform: 'scale(1)', boxShadow: `0 0 0 0 ${brillo}` },
+    { transform: 'scale(1.2)', boxShadow: `0 0 0 5px transparent`, offset: .18 },
+    { transform: 'scale(1)', boxShadow: `0 0 0 0 transparent`, offset: .36 },
+    { transform: 'scale(1)', boxShadow: `0 0 0 0 ${brillo}`, offset: .5 },
+    { transform: 'scale(1.14)', boxShadow: `0 0 0 5px transparent`, offset: .66 },
+    { transform: 'scale(1)', boxShadow: `0 0 0 0 transparent` },
+  ], { duration: 1400, delay: 450, easing: 'ease-out' });
+}
 function excFlip() {
   const antes = EXC_FLIP; EXC_FLIP = null; if (!antes) return;
   const hoja = document.querySelector('.ex-sheet'); if (!hoja || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -4993,6 +5010,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     if (el) { if (el.value !== focoCasilla.valor) el.value = focoCasilla.valor; el.focus({ preventScroll: true }); try { el.setSelectionRange(focoCasilla.ini, focoCasilla.fin); } catch {} }
   }
   excFlip();
+  llamarEntrenar();
   S.pulse = false; S.restIn = false;
   { const sh = r.querySelector('.ed-sheet'); if (sh && shTop != null) { sh.scrollTop = shTop;
       const a2 = ancY != null ? sh.querySelector(`[data-id="${S.edAncla}"]`) : null; if (a2) sh.scrollTop += a2.getBoundingClientRect().top - ancY; }
