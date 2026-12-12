@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · Play en el botón Seguir
+
+- Italo lo pidió en un comentario del artefacto de prueba: con un entrenamiento en curso, el círculo verde del botón «Seguir» de Inicio muestra el símbolo de play en vez del brazo flexionado (sigue con los aros). Sin entrenamiento en curso sigue el brazo.
+- Probado con Chromium a 390 × 844, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · Aros en el botón Seguir
 
 - Italo lo pidió en un comentario del artefacto de prueba: con una sesión en curso, el botón «Seguir» del encabezado de Inicio lleva alrededor del círculo verde los mismos aros sutiles que laten del ▶ en curso de Entrenamiento (`.emp-aro`, animación `latido`; sin animación con movimiento reducido).
