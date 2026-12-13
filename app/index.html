@@ -4059,8 +4059,8 @@ const EXZ_MUS = {
 };
 const EXZ = [
   { n: 'Tren superior', v: '137,30,542,540', secs: [['Empuje', ['Pecho', 'Hombros', 'Tríceps']], ['Jalón', ['Espalda', 'Trapecio', 'Hombro posterior', 'Bíceps', 'Antebrazo']]] },
+  { n: 'Core', v: '137,30,542,540', secs: [['', ['Abdomen', 'Oblicuos', 'Lumbar']]] },
   { n: 'Tren inferior', v: '215,470,390,610', secs: [['', ['Cuádriceps', 'Isquios y glúteos', 'Aductores', 'Pantorrillas']]] },
-  { n: 'Core', v: '280,290,260,240', secs: [['', ['Abdomen', 'Oblicuos', 'Lumbar']]] },
 ];
 EXZ.forEach(z => { z.mus = z.secs.flatMap(([, ns]) => ns); z.m = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].m))]; });
 const exzLv = ms => { const o = {}; ms.forEach(m => o[m] = { v: 1 }); return o; };
