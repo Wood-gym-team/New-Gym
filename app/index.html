@@ -1567,6 +1567,18 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 /* ¿Qué entrenas hoy?: rutinas agrupadas bajo el día de la semana (Italo 2026-12-13) */
 .emp-dia { display: block; padding: 12px 4px 2px; color: var(--accent); }
 .emp-list > .emp-dia:first-child { padding-top: 4px; }
+
+/* gráficos con un poco de volumen (Italo 2026-12-13): las barras llevan luz a un lado y sombra al otro, y barras y curvas
+   una sombra corta abajo, como si se levantaran apenas de la pantalla. Sutil, sin cambiar los colores. */
+.cal-sc, .pg-b, .vol-barra i, .bar .fill {
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, .22), inset -2px 0 0 rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .25), 0 2px 3px rgba(0, 0, 0, .28);
+}
+.pg-resumen-grafico svg, svg.pg-linea, .fza-graf svg { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .45)); }
+.pg-dot, .pg-marca { box-shadow: 0 1.5px 2px rgba(0, 0, 0, .35); }
+:root:is([data-theme="light"], [data-theme="ash"]) :is(.cal-sc, .pg-b, .vol-barra i, .bar .fill) {
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, .3), inset -2px 0 0 rgba(0, 0, 0, .1), inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 3px rgba(70, 45, 20, .18);
+}
+:root:is([data-theme="light"], [data-theme="ash"]) :is(.pg-resumen-grafico svg, svg.pg-linea, .fza-graf svg) { filter: drop-shadow(0 1.5px 1.5px rgba(70, 45, 20, .22)); }
 </style>
 </head>
 <body>
