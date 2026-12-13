@@ -47,7 +47,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-13 · Claude (hilo "Agrupar filtro de músculos por zonas") · Días de la semana con el nombre completo
 
 - Italo lo pidió en un comentario del artefacto de prueba: las hojas de la semana en Entrenamiento dicen LUNES, MARTES, MIÉRCOLES… en vez de LUN, MAR, MIÉ. Letra un poco más junta y que se achica en pantallas angostas para que MIÉRCOLES quepa.
-- En el mismo PR, también por un comentario de Italo: en «¿Qué entrenas hoy?» las rutinas van ordenadas por el próximo día que les toca (desde hoy) y muestran sus días («Hoy», «Lunes») en vez de la fecha de la última vez; las sin día van al final.
+- En el mismo PR, también por comentarios de Italo: en «¿Qué entrenas hoy?» las rutinas van agrupadas bajo cada día de la semana desde hoy («Hoy · Domingo», «Lunes»…; varias por día, y una rutina de varios días sale en cada uno), y las sin día al final en «Sin día». Primero lo hice como una lista con los días al lado, pero Italo lo quería con el día como título.
 - Probado con Chromium a 360, 390 y 412 px de ancho: ningún nombre se corta, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
 
 ## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · El brazo de Entrenar palpita al abrir Inicio
