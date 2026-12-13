@@ -30,7 +30,7 @@ window.MUNECO = (() => {
   let naranja = NARANJA, coral = [222, 43, 43], cero = null;
   const imagen = new Image();
   const pinturas = new Map();
-  let base, madera, zonas, resto;
+  let base, madera, zonas, resto, relieve;
 
   function plano() {
     const lienzo = document.createElement('canvas');
@@ -98,6 +98,27 @@ window.MUNECO = (() => {
       madera.data[i + 2] = base.data[i + 2] + veta + 2;
     }
     zonas = separarZonas(base.data);
+    // Relieve (Italo 2026-12-13: los tonos intermedios «pierden volumen»): cada músculo se oscurece un poco hacia sus bordes
+    // y se aclara al centro, según la distancia al borde de su zona. Sutil, para que se vea redondeado sin exagerar.
+    const zonaDe = new Int16Array(ancho * alto).fill(-1);
+    zonas.forEach(({ pixeles }, z) => { for (const q of pixeles) zonaDe[q] = z; });
+    const dist = new Uint8Array(ancho * alto), cola = new Int32Array(ancho * alto); let ini = 0, fin = 0;
+    const MAX = 16;
+    zonas.forEach(({ pixeles }, z) => { for (const q of pixeles) {
+      const x = q % ancho;
+      const borde = (x > 0 && zonaDe[q - 1] !== z) || (x < ancho - 1 && zonaDe[q + 1] !== z) || zonaDe[q - ancho] !== z || zonaDe[q + ancho] !== z;
+      if (borde) { dist[q] = 1; cola[fin++] = q; }
+    } });
+    while (ini < fin) {
+      const q = cola[ini++], d = dist[q]; if (d >= MAX) continue;
+      const x = q % ancho;
+      for (const n of [x > 0 ? q - 1 : -1, x < ancho - 1 ? q + 1 : -1, q - ancho, q + ancho]) {
+        if (n < 0 || n >= dist.length || dist[n] || zonaDe[n] !== zonaDe[q]) continue;
+        dist[n] = d + 1; cola[fin++] = n;
+      }
+    }
+    relieve = new Float32Array(ancho * alto);
+    zonas.forEach(({ pixeles }) => { for (const q of pixeles) { const t = Math.min(1, (dist[q] || MAX) / MAX); relieve[q] = .84 + .26 * Math.sqrt(t); } });
     // El resto del cuerpo (cabeza, cuello, manos, pies, articulaciones): sin músculo propio.
     // Con color a 0% también se pinta, para que todo el muñeco tome ese color (Italo 2026-12-08).
     const enZona = new Uint8Array(ancho * alto);
@@ -130,9 +151,10 @@ window.MUNECO = (() => {
       for (const pixel of pixeles) {
         const i = pixel * 4;
         // La veta se marca más a medida que sube el rojo, para que se vea madera roja y no un maniquí pintado (Italo 2026-12-03).
-        const veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - brillo) * (.55 + 1.4 * mezclaCoral);
+        // Desde el 2026-12-13 (Italo) parte un poco más marcada y suma el relieve (ver relieve): los tonos intermedios se veían planos.
+        const veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - brillo) * (.8 + 1.15 * mezclaCoral);
         for (let c = 0; c < 3; c++) {
-          salida.data[i + c] = madera.data[i + c] * (1 - mezclaMadera) + (tono[c] + veta) * mezclaMadera;
+          salida.data[i + c] = madera.data[i + c] * (1 - mezclaMadera) + (tono[c] * relieve[pixel] + veta) * mezclaMadera;
         }
       }
     });

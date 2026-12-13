@@ -51,6 +51,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - También por un comentario de Italo: en la fila de zonas, Core va al medio (Tren superior, Core, Tren inferior, Ver todos) y su muñeco usa el mismo recorte que Tren superior, sin zoom, con el abdomen pintado.
 - También por un comentario de Italo: el tren superior se separa en dos zonas arriba, **Empuje** (Pecho, Hombros, Tríceps; muñeco de frente) y **Tirón** (Espalda, Trapecio, Hombro posterior, Bíceps, Antebrazo; muñeco de espalda). La fila queda Empuje, Tirón, Core, Tren inferior, Ver todos, con los nombres un poco más chicos para que quepan a 360 px.
 - El muñeco de Tren inferior se recorta más angosto para que no se vean las puntas de las manos (comentario de Italo).
+- Muñeco con más volumen (comentario de Italo: los tonos entre 0% y 100% «pierden volumen»): en `app/muneco.js`, al preparar la imagen se calcula la distancia de cada píxel al borde de su músculo (hasta 16 px) y al pintar el tono se multiplica por 0,84 a 1,10 según esa distancia; la veta parte en 0,8 en vez de 0,55. La madera sin carga no cambia.
 - Probado con Chromium a 360, 390 y 412 px de ancho: ningún nombre se corta, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
 
 ## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · El brazo de Entrenar palpita al abrir Inicio
