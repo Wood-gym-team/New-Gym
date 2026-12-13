@@ -1562,6 +1562,9 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 
 /* días de la semana con el nombre completo (Italo 2026-12-13): un poco más juntos para que MIÉRCOLES quepa en la hoja */
 .sem-dia .sem-n { letter-spacing: .03em; font-size: clamp(10px, 2.9vw, 11.5px); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: clip; }
+
+/* ¿Qué entrenas hoy?: los días de cada rutina, en el color del tema (Italo 2026-12-13) */
+.emp-dias { color: var(--accent); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -3765,11 +3768,14 @@ function empBoton(corto) {
 }
 const empLibreBoton = () => `<button class="btn ghost block emp-libre" data-a="empLibre"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Entrenar sin rutina</button>`;
 function empSheet() {
-  // primero las que pusiste para hoy en la semana (Italo 2026-12-10); las demás siguen igual
-  const deHoy = new Set(semIds(hoyDia()));
-  const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre).sort(([a], [b]) => deHoy.has(b.id) - deHoy.has(a.id));
+  // ordenadas por día de la semana desde hoy, con sus días a la vista en vez de la fecha de la última vez (Italo 2026-12-13);
+  // las que no tienen día van al final, en su orden de siempre
+  const hoy = hoyDia(), dias = x => x.auto ? [semRecup()] : semDiasDe(x.id).filter(d => semIds(d).includes(x.id));
+  const prox = x => { const ds = dias(x); return ds.length ? Math.min(...ds.map(d => (d - hoy + 7) % 7)) : 99; };
+  const diaTxt = x => [...dias(x)].sort((a, b) => (a - hoy + 7) % 7 - (b - hoy + 7) % 7).map(d => d === hoy ? 'Hoy' : SEM_L[d]).join(' · ');
+  const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre).sort(([a, i], [b, j]) => prox(a) - prox(b) || i - j);
   const item = ([x, k]) => `<div class="rut-item" data-a="empGo" data-v="${k}">
-      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span>${x.last ? `<span>${x.last}</span>` : ''}</span></span></button>
+      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span>${diaTxt(x) ? `<span class="emp-dias">${diaTxt(x)}</span>` : ''}</span></span></button>
       <span class="rut-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
     </div>`;
   return `<div class="sheet-bg" data-a="empCerrar"><div class="sheet emp-sheet" data-a="noop">
