@@ -49,6 +49,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo lo pidió en un comentario del artefacto de prueba: las hojas de la semana en Entrenamiento dicen LUNES, MARTES, MIÉRCOLES… en vez de LUN, MAR, MIÉ. Letra un poco más junta y que se achica en pantallas angostas para que MIÉRCOLES quepa.
 - En el mismo PR, también por comentarios de Italo: en «¿Qué entrenas hoy?» las rutinas van agrupadas bajo cada día de la semana desde hoy («Hoy · Domingo», «Lunes»…; varias por día, y una rutina de varios días sale en cada uno), y las sin día al final en «Sin día». Primero lo hice como una lista con los días al lado, pero Italo lo quería con el día como título.
 - También por un comentario de Italo: en la fila de zonas, Core va al medio (Tren superior, Core, Tren inferior, Ver todos) y su muñeco usa el mismo recorte que Tren superior, sin zoom, con el abdomen pintado.
+- También por un comentario de Italo: el tren superior se separa en dos zonas arriba, **Empuje** (Pecho, Hombros, Tríceps; muñeco de frente) y **Tirón** (Espalda, Trapecio, Hombro posterior, Bíceps, Antebrazo; muñeco de espalda). La fila queda Empuje, Tirón, Core, Tren inferior, Ver todos, con los nombres un poco más chicos para que quepan a 360 px.
 - Probado con Chromium a 360, 390 y 412 px de ancho: ningún nombre se corta, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
 
 ## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · El brazo de Entrenar palpita al abrir Inicio

@@ -1529,7 +1529,8 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 /* filtro por zonas (Italo y Franco 2026-12-11): 3 zonas y «Ver todos», con muñecos más grandes */
 .exz .exc-fig { height: 54px; }
 .exz .exc-fig .bodyfig { max-height: 54px; }
-.exz .exc-n { font-size: 11.5px; letter-spacing: 0; }
+.exz .exc-n { font-size: clamp(10px, 2.85vw, 11.5px); letter-spacing: -.1px; }
+.exz { gap: 4px; }
 .exz-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); }
 .exz-ico svg { width: 18px; height: 18px; fill: currentColor; }
 .exz-sheet { gap: 10px; }
@@ -4038,7 +4039,7 @@ const FOCO_GRUPOS = [...EXC_GRUPOS.filter(g => !['Bíceps', 'Tríceps'].includes
 const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMG[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
 // Filtro por zonas (Italo y Franco 2026-12-11): arriba van 3 zonas genéricas y «Ver todos». Al tocar una zona se abre
 // la hoja con sus músculos (tarjetas con el muñeco chico) y de ahí la lista de ejercicios. El tren superior se separa
-// en Empuje y Jalón para que se entienda qué mueve cada músculo.
+// en Empuje y Tirón (Italo 2026-12-13) para que se entienda qué mueve cada músculo.
 const EXZ_MUS = {
   'Pecho': { m: ['pecho'], v: '175,150,470,330' },
   'Hombros': { m: ['front', 'lat'], v: '160,130,500,300' },
@@ -4058,7 +4059,9 @@ const EXZ_MUS = {
   'Lumbar': { m: ['lumbar'], v: '850,330,340,250' },
 };
 const EXZ = [
-  { n: 'Tren superior', v: '137,30,542,540', secs: [['Empuje', ['Pecho', 'Hombros', 'Tríceps']], ['Jalón', ['Espalda', 'Trapecio', 'Hombro posterior', 'Bíceps', 'Antebrazo']]] },
+  // el tren superior va separado en Empuje y Tirón (Italo 2026-12-13): de frente lo que empuja, de espalda lo que tira
+  { n: 'Empuje', v: '137,30,542,540', secs: [['', ['Pecho', 'Hombros', 'Tríceps']]] },
+  { n: 'Tirón', v: '747,30,541,540', secs: [['', ['Espalda', 'Trapecio', 'Hombro posterior', 'Bíceps', 'Antebrazo']]] },
   { n: 'Core', v: '137,30,542,540', secs: [['', ['Abdomen', 'Oblicuos', 'Lumbar']]] },
   { n: 'Tren inferior', v: '215,470,390,610', secs: [['', ['Cuádriceps', 'Isquios y glúteos', 'Aductores', 'Pantorrillas']]] },
 ];
