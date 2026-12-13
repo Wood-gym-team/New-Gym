@@ -637,7 +637,7 @@ details[open] summary { margin-bottom: 6px; }
 .cal-mes { font-size: 9.5px; font-weight: 600; color: var(--muted); line-height: 12px; white-space: nowrap; overflow: visible; }
 .cal-d { width: 16px; height: 18px; border: 0; border-radius: 3px; background: var(--surface-2); padding: 0; }
 .cal-d.on { background: color-mix(in srgb, var(--accent) var(--q, 100%), var(--surface-2)); }
-.cal-sc { align-self: end; width: 16px; border: 0; padding: 0; border-radius: 3px 3px 1px 1px; background: var(--ok); min-height: 2px; }
+.cal-sc { align-self: end; width: 16px; border: 0; padding: 0; border-radius: 3px; background: var(--ok); min-height: 2px; }
 .cal-sc.mid { background: var(--warn); } .cal-sc.low { background: var(--bad); } .cal-sc.cur { opacity: .5; }
 .cal-sc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cal-dl .sc { align-self: end; line-height: 12px; }
@@ -649,8 +649,7 @@ details[open] summary { margin-bottom: 6px; }
 .cal-dl .eje i:nth-child(1) { top: 0; } .cal-dl .eje i:nth-child(2) { top: 50%; } .cal-dl .eje i:nth-child(3) { top: 100%; }
 .cal-wrap.solo .cal { background:
   linear-gradient(var(--line), var(--line)) 0 16px / 100% 1px no-repeat,
-  linear-gradient(var(--line), var(--line)) 0 40px / 100% 1px no-repeat,
-  linear-gradient(var(--line), var(--line)) 0 63px / 100% 1px no-repeat; }
+  linear-gradient(var(--line), var(--line)) 0 40px / 100% 1px no-repeat; }
 /* línea punteada donde empieza cada mes (Italo 2026-12-03) */
 .cal-mes { position: relative; }
 .cal-mes.corte::before { content: ""; position: absolute; left: -3px; top: 0; height: 64px; border-left: 1.5px dashed var(--line); }
@@ -1567,17 +1566,14 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 .emp-dia { display: block; padding: 12px 4px 2px; color: var(--accent); }
 .emp-list > .emp-dia:first-child { padding-top: 4px; }
 
-/* gráficos con un poco de volumen (Italo 2026-12-13): las barras llevan luz a un lado y sombra al otro, y barras y curvas
-   una sombra corta abajo, como si se levantaran apenas de la pantalla. Sutil, sin cambiar los colores. */
-.cal-sc, .pg-b, .vol-barra i, .bar .fill {
-  box-shadow: inset 2px 0 0 rgba(255, 255, 255, .22), inset -2px 0 0 rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .25), 0 2px 3px rgba(0, 0, 0, .28);
-}
-.pg-resumen-grafico svg, svg.pg-linea, .fza-graf svg { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .45)); }
-.pg-dot, .pg-marca { box-shadow: 0 1.5px 2px rgba(0, 0, 0, .35); }
-:root:is([data-theme="light"], [data-theme="ash"]) :is(.cal-sc, .pg-b, .vol-barra i, .bar .fill) {
-  box-shadow: inset 2px 0 0 rgba(255, 255, 255, .3), inset -2px 0 0 rgba(0, 0, 0, .1), inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 3px rgba(70, 45, 20, .18);
-}
-:root:is([data-theme="light"], [data-theme="ash"]) :is(.pg-resumen-grafico svg, svg.pg-linea, .fza-graf svg) { filter: drop-shadow(0 1.5px 1.5px rgba(70, 45, 20, .22)); }
+/* gráficos que flotan (Italo 2026-12-13): como las miniaturas, sin línea del eje X abajo, barras con esquinas redondeadas
+   y una sombra suave alrededor de todo el borde, para que se despeguen apenas de la pantalla. Planas, sin efecto 3D. */
+.pg-b { border-radius: 3px; }
+.cal-sc, .pg-b, .vol-barra i, .bar .fill { box-shadow: 0 1px 4px rgba(0, 0, 0, .45); }
+.pg-resumen-grafico svg, svg.pg-linea, .fza-graf .lin, .fza-graf .pt { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+.pg-dot, .pg-marca { box-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+:root:is([data-theme="light"], [data-theme="ash"]) :is(.cal-sc, .pg-b, .vol-barra i, .bar .fill) { box-shadow: 0 1px 4px rgba(70, 45, 20, .25); }
+:root:is([data-theme="light"], [data-theme="ash"]) :is(.pg-resumen-grafico svg, svg.pg-linea, .fza-graf .lin, .fza-graf .pt) { filter: drop-shadow(0 1px 2px rgba(70, 45, 20, .28)); }
 </style>
 </head>
 <body>
@@ -3420,7 +3416,7 @@ function graficoFuerza(id) {
   const X = w => L + (N > 1 ? w / (N - 1) : .5) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
   const linea = x.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.w).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
   const sel = S.fzaPt != null && x.pts.find(p => p.w === S.fzaPt) || x.pts[x.pts.length - 1];
-  const eje = [lo0, hi0].filter((v, i, a) => i === 0 || Math.abs(v - a[0]) > .5).map(v => `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text><line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`).join('');
+  const eje = [lo0, hi0].filter((v, i, a) => i === 0 || Math.abs(v - a[0]) > .5).map((v, i) => `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text>${i === 0 ? '' : `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`}`).join('');
   const meses = FZA.sem.map((f, w) => w === 0 || w === N - 1 || w === Math.floor((N - 1) / 2) ? `<text x="${X(w)}" y="${H - 6}" text-anchor="${w === 0 ? 'start' : w === N - 1 ? 'end' : 'middle'}">${f.getDate()}/${f.getMonth() + 1}</text>` : '').join('');
   const f0 = FZA.sem[sel.w];
   return `<div class="fza-graf">
@@ -3955,7 +3951,7 @@ function pgGrafico(semanas, ejes, nivel, etiqueta, trazado, referencia = null) {
   return `<div class="pg-grafico" role="group" aria-label="${etiqueta}">
     <div class="pg-y" aria-hidden="true">${ejes.map(x => `<span style="--nivel:${nivel(x.v)}%">${x.t}</span>`).join('')}</div>
     <div class="pg-trazado">
-      ${ejes.map(x => `<i class="pg-guia${x.v === referencia ? ' referencia' : ''}" aria-hidden="true" style="--nivel:${nivel(x.v)}%"></i>`).join('')}
+      ${ejes.filter(x => nivel(x.v) > Math.min(...ejes.map(e => nivel(e.v)))).map(x => `<i class="pg-guia${x.v === referencia ? ' referencia' : ''}" aria-hidden="true" style="--nivel:${nivel(x.v)}%"></i>`).join('')}
       ${trazado}
     </div>
     <div class="pg-x" aria-hidden="true">${hitos.map(i => `<span>${semanas[i].getDate()}/${semanas[i].getMonth() + 1}</span>`).join('')}</div>
