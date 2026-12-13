@@ -53,6 +53,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - El muñeco de Tren inferior se recorta más angosto para que no se vean las puntas de las manos (comentario de Italo).
 - Muñeco con más volumen (comentario de Italo: los tonos entre 0% y 100% «pierden volumen»): en `app/muneco.js`, al preparar la imagen se calcula la distancia de cada píxel al borde de su músculo (hasta 16 px) y al pintar el tono se multiplica por 0,84 a 1,10 según esa distancia; la veta parte en 0,8 en vez de 0,55. La madera sin carga no cambia.
 - Gráficos con un poco de volumen (comentario de Italo): las barras (Cumplimiento, Progreso, volumen) llevan un brillo arriba e izquierda, sombra al otro lado y una sombra corta abajo, y las curvas y barritas en SVG una sombra suave, así se despegan apenas del fondo. En los temas claros la sombra es más suave.
+- En el detalle de Cumplimiento se saca la rayita bajo la semana elegida, que asomaba bajo el 0% (comentario de Italo). La semana elegida se sigue viendo por su color más fuerte.
 - Probado con Chromium a 360, 390 y 412 px de ancho: ningún nombre se corta, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
 
 ## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · El brazo de Entrenar palpita al abrir Inicio
