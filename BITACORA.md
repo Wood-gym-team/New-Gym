@@ -44,6 +44,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-13 · Claude (hilo "Agrupar filtro de músculos por zonas") · Días de la semana con el nombre completo
+
+- Italo lo pidió en un comentario del artefacto de prueba: las hojas de la semana en Entrenamiento dicen LUNES, MARTES, MIÉRCOLES… en vez de LUN, MAR, MIÉ. Letra un poco más junta y que se achica en pantallas angostas para que MIÉRCOLES quepa.
+- En el mismo PR, también por comentarios de Italo: en «¿Qué entrenas hoy?» las rutinas van agrupadas bajo cada día de la semana desde hoy («Hoy · Domingo», «Lunes»…; varias por día, y una rutina de varios días sale en cada uno), y las sin día al final en «Sin día». Primero lo hice como una lista con los días al lado, pero Italo lo quería con el día como título.
+- También por un comentario de Italo: en la fila de zonas, Core va al medio (Tren superior, Core, Tren inferior, Ver todos) y su muñeco usa el mismo recorte que Tren superior, sin zoom, con el abdomen pintado.
+- También por un comentario de Italo: el tren superior se separa en dos zonas arriba, **Empuje** (Pecho, Hombros, Tríceps; muñeco de frente) y **Tirón** (Espalda, Trapecio, Hombro posterior, Bíceps, Antebrazo; muñeco de espalda). La fila queda Empuje, Tirón, Core, Tren inferior, Ver todos, con los nombres un poco más chicos para que quepan a 360 px.
+- El muñeco de Tren inferior se recorta más angosto para que no se vean las puntas de las manos (comentario de Italo).
+- Muñeco con más volumen (comentario de Italo: los tonos entre 0% y 100% «pierden volumen»): en `app/muneco.js`, al preparar la imagen se calcula la distancia de cada píxel al borde de su músculo (hasta 16 px) y al pintar el tono se multiplica por 0,84 a 1,10 según esa distancia; la veta parte en 0,8 en vez de 0,55. La madera sin carga no cambia.
+- Gráficos con un poco de volumen (comentario de Italo): las barras (Cumplimiento, Progreso, volumen) llevan un brillo arriba e izquierda, sombra al otro lado y una sombra corta abajo, y las curvas y barritas en SVG una sombra suave, así se despegan apenas del fondo. En los temas claros la sombra es más suave.
+- En el detalle de Cumplimiento se saca la rayita bajo la semana elegida, que asomaba bajo el 0% (comentario de Italo). La semana elegida se sigue viendo por su color más fuerte.
+- Después Italo pidió otra cosa para los gráficos: igual que las miniaturas. Se saca el brillo y la sombra interna (nada de 3D); barras con esquinas redondeadas y una sombra suave alrededor de todo el borde, así flotan apenas. Sin la línea de abajo del eje X en Cumplimiento (Inicio y detalle), en los gráficos de Progreso y en el de fuerza por ejercicio. Las curvas llevan la misma sombra suave.
+- Probado con Chromium a 360, 390 y 412 px de ancho: ningún nombre se corta, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · El brazo de Entrenar palpita al abrir Inicio
 
 - Italo lo pidió en un comentario del artefacto de prueba: sin entrenamiento en curso, al llegar a Inicio el círculo del brazo del botón Entrenar palpita dos veces con un brillo suave (`llamarEntrenar`, Web Animations, ~1,4 s), y no se repite en cada redibujo, solo al llegar a Inicio. Con movimiento reducido no se anima.

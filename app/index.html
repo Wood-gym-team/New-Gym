@@ -637,7 +637,7 @@ details[open] summary { margin-bottom: 6px; }
 .cal-mes { font-size: 9.5px; font-weight: 600; color: var(--muted); line-height: 12px; white-space: nowrap; overflow: visible; }
 .cal-d { width: 16px; height: 18px; border: 0; border-radius: 3px; background: var(--surface-2); padding: 0; }
 .cal-d.on { background: color-mix(in srgb, var(--accent) var(--q, 100%), var(--surface-2)); }
-.cal-sc { align-self: end; width: 16px; border: 0; padding: 0; border-radius: 3px 3px 1px 1px; background: var(--ok); min-height: 2px; }
+.cal-sc { align-self: end; width: 16px; border: 0; padding: 0; border-radius: 3px; background: var(--ok); min-height: 2px; }
 .cal-sc.mid { background: var(--warn); } .cal-sc.low { background: var(--bad); } .cal-sc.cur { opacity: .5; }
 .cal-sc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cal-dl .sc { align-self: end; line-height: 12px; }
@@ -649,8 +649,7 @@ details[open] summary { margin-bottom: 6px; }
 .cal-dl .eje i:nth-child(1) { top: 0; } .cal-dl .eje i:nth-child(2) { top: 50%; } .cal-dl .eje i:nth-child(3) { top: 100%; }
 .cal-wrap.solo .cal { background:
   linear-gradient(var(--line), var(--line)) 0 16px / 100% 1px no-repeat,
-  linear-gradient(var(--line), var(--line)) 0 40px / 100% 1px no-repeat,
-  linear-gradient(var(--line), var(--line)) 0 63px / 100% 1px no-repeat; }
+  linear-gradient(var(--line), var(--line)) 0 40px / 100% 1px no-repeat; }
 /* línea punteada donde empieza cada mes (Italo 2026-12-03) */
 .cal-mes { position: relative; }
 .cal-mes.corte::before { content: ""; position: absolute; left: -3px; top: 0; height: 64px; border-left: 1.5px dashed var(--line); }
@@ -753,7 +752,6 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-col:focus-visible { outline-offset: -1px; z-index: 1; }
 .pg-b { width: 70%; max-width: 24px; height: var(--nivel); background: color-mix(in srgb, var(--accent) 48%, var(--surface)); pointer-events: none; }
 .pg-col[aria-pressed="true"] .pg-b { background: var(--accent); }
-.pg-col[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 14% -3px; border-bottom: 2px solid var(--accent); }
 .pg-linea { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pg-linea path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .pg-marca { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: currentColor; transform: translate(-50%, -50%); }
@@ -1529,7 +1527,8 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 /* filtro por zonas (Italo y Franco 2026-12-11): 3 zonas y «Ver todos», con muñecos más grandes */
 .exz .exc-fig { height: 54px; }
 .exz .exc-fig .bodyfig { max-height: 54px; }
-.exz .exc-n { font-size: 11.5px; letter-spacing: 0; }
+.exz .exc-n { font-size: clamp(10px, 2.85vw, 11.5px); letter-spacing: -.1px; }
+.exz { gap: 4px; }
 .exz-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); }
 .exz-ico svg { width: 18px; height: 18px; fill: currentColor; }
 .exz-sheet { gap: 10px; }
@@ -1559,6 +1558,22 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .emp-aro::before, .emp-aro::after { animation: none; opacity: 0; } }
 
 .top .btn.emp-btn.curso svg.emp-play { fill: var(--bg); stroke: var(--bg); stroke-width: 1.5; padding: 7px 6px 7px 8px; }
+
+/* días de la semana con el nombre completo (Italo 2026-12-13): un poco más juntos para que MIÉRCOLES quepa en la hoja */
+.sem-dia .sem-n { letter-spacing: .03em; font-size: clamp(10px, 2.9vw, 11.5px); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: clip; }
+
+/* ¿Qué entrenas hoy?: rutinas agrupadas bajo el día de la semana (Italo 2026-12-13) */
+.emp-dia { display: block; padding: 12px 4px 2px; color: var(--accent); }
+.emp-list > .emp-dia:first-child { padding-top: 4px; }
+
+/* gráficos que flotan (Italo 2026-12-13): como las miniaturas, sin línea del eje X abajo, barras con esquinas redondeadas
+   y una sombra suave alrededor de todo el borde, para que se despeguen apenas de la pantalla. Planas, sin efecto 3D. */
+.pg-b { border-radius: 3px; }
+.cal-sc, .pg-b, .vol-barra i, .bar .fill { box-shadow: 0 1px 4px rgba(0, 0, 0, .45); }
+.pg-resumen-grafico svg, svg.pg-linea, .fza-graf .lin, .fza-graf .pt { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+.pg-dot, .pg-marca { box-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+:root:is([data-theme="light"], [data-theme="ash"]) :is(.cal-sc, .pg-b, .vol-barra i, .bar .fill) { box-shadow: 0 1px 4px rgba(70, 45, 20, .25); }
+:root:is([data-theme="light"], [data-theme="ash"]) :is(.pg-resumen-grafico svg, svg.pg-linea, .fza-graf .lin, .fza-graf .pt) { filter: drop-shadow(0 1px 2px rgba(70, 45, 20, .28)); }
 </style>
 </head>
 <body>
@@ -3401,7 +3416,7 @@ function graficoFuerza(id) {
   const X = w => L + (N > 1 ? w / (N - 1) : .5) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
   const linea = x.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.w).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
   const sel = S.fzaPt != null && x.pts.find(p => p.w === S.fzaPt) || x.pts[x.pts.length - 1];
-  const eje = [lo0, hi0].filter((v, i, a) => i === 0 || Math.abs(v - a[0]) > .5).map(v => `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text><line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`).join('');
+  const eje = [lo0, hi0].filter((v, i, a) => i === 0 || Math.abs(v - a[0]) > .5).map((v, i) => `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text>${i === 0 ? '' : `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`}`).join('');
   const meses = FZA.sem.map((f, w) => w === 0 || w === N - 1 || w === Math.floor((N - 1) / 2) ? `<text x="${X(w)}" y="${H - 6}" text-anchor="${w === 0 ? 'start' : w === N - 1 ? 'end' : 'middle'}">${f.getDate()}/${f.getMonth() + 1}</text>` : '').join('');
   const f0 = FZA.sem[sel.w];
   return `<div class="fza-graf">
@@ -3762,16 +3777,19 @@ function empBoton(corto) {
 }
 const empLibreBoton = () => `<button class="btn ghost block emp-libre" data-a="empLibre"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Entrenar sin rutina</button>`;
 function empSheet() {
-  // primero las que pusiste para hoy en la semana (Italo 2026-12-10); las demás siguen igual
-  const deHoy = new Set(semIds(hoyDia()));
-  const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre).sort(([a], [b]) => deHoy.has(b.id) - deHoy.has(a.id));
+  // agrupadas por día de la semana desde hoy, con el día como título (Italo 2026-12-13: puede haber más de una rutina por día);
+  // una rutina de varios días sale en cada uno; las que no tienen día van al final, en «Sin día»
+  const hoy = hoyDia(), dias = x => x.auto ? [semRecup()] : semDiasDe(x.id).filter(d => semIds(d).includes(x.id));
+  const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre);
+  const grupos = [...Array.from({ length: 7 }, (_, i) => (hoy + i) % 7).map(d => [d === hoy ? `Hoy · ${SEM_L[d]}` : SEM_L[d], conEx.filter(([x]) => dias(x).includes(d))]),
+    ['Sin día', conEx.filter(([x]) => !dias(x).length)]].filter(([, xs]) => xs.length);
   const item = ([x, k]) => `<div class="rut-item" data-a="empGo" data-v="${k}">
-      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span>${x.last ? `<span>${x.last}</span>` : ''}</span></span></button>
+      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span></span></span></button>
       <span class="rut-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
     </div>`;
   return `<div class="sheet-bg" data-a="empCerrar"><div class="sheet emp-sheet" data-a="noop">
     <span class="eyebrow">Empezar entrenamiento</span><h2>¿Qué entrenas hoy?</h2>
-    ${conEx.length ? `<div class="rut-list">${conEx.map(item).join('')}</div>` : ''}
+    ${conEx.length ? `<div class="rut-list emp-list">${grupos.map(([t, xs]) => `<span class="eyebrow emp-dia">${t}</span>${xs.map(item).join('')}`).join('')}</div>` : ''}
     ${empLibreBoton()}
     <div class="btn-row"><button class="btn ${conEx.length ? 'ghost' : 'primary'}" data-a="empNueva">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>
   </div></div>`;
@@ -3933,7 +3951,7 @@ function pgGrafico(semanas, ejes, nivel, etiqueta, trazado, referencia = null) {
   return `<div class="pg-grafico" role="group" aria-label="${etiqueta}">
     <div class="pg-y" aria-hidden="true">${ejes.map(x => `<span style="--nivel:${nivel(x.v)}%">${x.t}</span>`).join('')}</div>
     <div class="pg-trazado">
-      ${ejes.map(x => `<i class="pg-guia${x.v === referencia ? ' referencia' : ''}" aria-hidden="true" style="--nivel:${nivel(x.v)}%"></i>`).join('')}
+      ${ejes.filter(x => nivel(x.v) > Math.min(...ejes.map(e => nivel(e.v)))).map(x => `<i class="pg-guia${x.v === referencia ? ' referencia' : ''}" aria-hidden="true" style="--nivel:${nivel(x.v)}%"></i>`).join('')}
       ${trazado}
     </div>
     <div class="pg-x" aria-hidden="true">${hitos.map(i => `<span>${semanas[i].getDate()}/${semanas[i].getMonth() + 1}</span>`).join('')}</div>
@@ -4028,7 +4046,7 @@ const FOCO_GRUPOS = [...EXC_GRUPOS.filter(g => !['Bíceps', 'Tríceps'].includes
 const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMG[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
 // Filtro por zonas (Italo y Franco 2026-12-11): arriba van 3 zonas genéricas y «Ver todos». Al tocar una zona se abre
 // la hoja con sus músculos (tarjetas con el muñeco chico) y de ahí la lista de ejercicios. El tren superior se separa
-// en Empuje y Jalón para que se entienda qué mueve cada músculo.
+// en Empuje y Tirón (Italo 2026-12-13) para que se entienda qué mueve cada músculo.
 const EXZ_MUS = {
   'Pecho': { m: ['pecho'], v: '175,150,470,330' },
   'Hombros': { m: ['front', 'lat'], v: '160,130,500,300' },
@@ -4048,9 +4066,11 @@ const EXZ_MUS = {
   'Lumbar': { m: ['lumbar'], v: '850,330,340,250' },
 };
 const EXZ = [
-  { n: 'Tren superior', v: '137,30,542,540', secs: [['Empuje', ['Pecho', 'Hombros', 'Tríceps']], ['Jalón', ['Espalda', 'Trapecio', 'Hombro posterior', 'Bíceps', 'Antebrazo']]] },
-  { n: 'Tren inferior', v: '215,470,390,610', secs: [['', ['Cuádriceps', 'Isquios y glúteos', 'Aductores', 'Pantorrillas']]] },
-  { n: 'Core', v: '280,290,260,240', secs: [['', ['Abdomen', 'Oblicuos', 'Lumbar']]] },
+  // el tren superior va separado en Empuje y Tirón (Italo 2026-12-13): de frente lo que empuja, de espalda lo que tira
+  { n: 'Empuje', v: '137,30,542,540', secs: [['', ['Pecho', 'Hombros', 'Tríceps']]] },
+  { n: 'Tirón', v: '747,30,541,540', secs: [['', ['Espalda', 'Trapecio', 'Hombro posterior', 'Bíceps', 'Antebrazo']]] },
+  { n: 'Core', v: '137,30,542,540', secs: [['', ['Abdomen', 'Oblicuos', 'Lumbar']]] },
+  { n: 'Tren inferior', v: '262,470,296,610', secs: [['', ['Cuádriceps', 'Isquios y glúteos', 'Aductores', 'Pantorrillas']]] },
 ];
 EXZ.forEach(z => { z.mus = z.secs.flatMap(([, ns]) => ns); z.m = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].m))]; });
 const exzLv = ms => { const o = {}; ms.forEach(m => o[m] = { v: 1 }); return o; };
@@ -4205,7 +4225,7 @@ function semHtml() {
     const total = ids.length + (rec ? 1 : 0), vistas = propias.length + (rec ? 1 : 0);
     const nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])];
     return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${vistas ? '' : ' vacio'}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
-      <span class="sem-n">${DIAS[d]}</span>
+      <span class="sem-n">${SEM_L[d].toUpperCase()}</span>
       ${vistas ? `<span class="sem-cuerpo"><span class="sem-arr" data-chip="${d},${SEM_TODO}" data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])])}</span><span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
     </button>`;
   };
