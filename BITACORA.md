@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-13 · Claude (hilo "Agrupar filtro de músculos por zonas") · Días de la semana con el nombre completo
+
+- Italo lo pidió en un comentario del artefacto de prueba: las hojas de la semana en Entrenamiento dicen LUNES, MARTES, MIÉRCOLES… en vez de LUN, MAR, MIÉ. Letra un poco más junta y que se achica en pantallas angostas para que MIÉRCOLES quepa.
+- Probado con Chromium a 360, 390 y 412 px de ancho: ningún nombre se corta, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-12 · Claude (hilo "Agrupar filtro de músculos por zonas") · El brazo de Entrenar palpita al abrir Inicio
 
 - Italo lo pidió en un comentario del artefacto de prueba: sin entrenamiento en curso, al llegar a Inicio el círculo del brazo del botón Entrenar palpita dos veces con un brillo suave (`llamarEntrenar`, Web Animations, ~1,4 s), y no se repite en cada redibujo, solo al llegar a Inicio. Con movimiento reducido no se anima.
