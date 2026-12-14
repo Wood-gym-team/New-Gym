@@ -44,6 +44,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Eliminar la última rutina y sin parpadeo al abrir Editar
+
+- Italo aclaró que el problema era con rutinas enteras: en la última no salía "Eliminar rutina". Era a propósito (siempre debía quedar otra rutina con ejercicios). Ahora `rutBorrable` deja eliminar cualquier rutina propia; si no queda ninguna, `rutDel` deja una "Rutina 1" vacía. `rutCanDel` sigue igual para la limpieza automática de rutinas vacías.
+- Parpadeo al abrir Editar (Android): la ventana subía con el vidrio (desenfoque y fondo translúcido) en movimiento y las fotos esperaban sobre blanco. Ahora la hoja lleva la clase `entrando` mientras sube (sin desenfoque, fondo lleno) y las fotos esperan sobre `--surface-2`.
+- Revisión de Codex en el PR 144: `S.restSlot` y `S.restPref` también se corren al sacar un slot de la sesión.
+- Probado con Chromium (Pixel 7): eliminar las 4 rutinas una por una, la última deja "Rutina 1" vacía; video del abrir sin transparencia. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Eliminar slots con un entrenamiento en curso
 
 - Italo mandó una captura de Editar rutina: al apretar Eliminar en el menú ⋯ de un slot "se pega". Causa: con un entrenamiento en curso de esa rutina, `edDel` no borraba y ponía el aviso (`S.edMsg`) arriba de la ventana, fuera de la vista, con el menú abierto igual. Lo mismo pasaba con Eliminar rutina.
