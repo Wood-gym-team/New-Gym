@@ -55,6 +55,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Revisión de Codex: las dominadas nuevas (supinas, neutras, asistidas, con lastre) no aceptaban peso negativo ni guardaban el peso corporal. `esDominada` ahora reconoce las cinco.
 - Pendiente: que Italo lo pruebe en Versiones de prueba antes de fusionar. El artefacto "Woodgym" no se republicó.
 
+## 2026-12-14 · Claude (hilo "Ordenar ejercicios al agregar a un slot") · Filtro por zonas al elegir un ejercicio
+
+- Italo pidió que al agregar un ejercicio a un slot (Editar rutina: «+ Agregar slot», «Cambiar», opción B/C; también «Agregar ejercicio a hoy») la lista use la misma estructura del filtro de ejercicios de Entrenamiento.
+- La ventana «Elige un ejercicio» lleva arriba la misma fila de zonas (Empuje, Tirón, Core, Tren inferior, Ver todos) y, al tocar una zona, las fichas de sus músculos. Con una zona elegida la lista es completa y alfabética, con «También lo trabajan» al elegir un músculo (Oblicuos por `enfoque`, igual que en Entrenamiento). Sin zona queda como antes (Sugeridos arriba al agregar una opción). La fila, las fichas y la búsqueda quedan fijas arriba al bajar.
+- Se reutiliza lo de Entrenamiento: `excFila()` recibe el prefijo de las acciones, y salen `exzChips()` y `exzOrden()` que usan las dos ventanas. El filtro vuelve a cero cada vez que se cierra la ventana.
+- La ventana ya abría a media pantalla como mínimo y con la misma subida suave que Editar (`hojasQueEntran`), así que no hubo que tocar eso.
+- Probado con Chromium en 390 × 844 (artefacto): zonas, músculos, búsqueda dentro de la zona y Cambiar → elegir, sin errores. `verificar.sh`: TODO OK.
+- Pendiente: que Italo lo pruebe (Versiones de prueba → este PR o el artefacto) y diga si fusionar.
+
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Listo abajo y Cancelar al crear
 
 - Italo: el Listo de arriba quedaba mal y al terminar uno tiende a apretar "Eliminar rutina". Ahora Listo va abajo, bajo "+ Agregar slot", y Eliminar queda más separado. Arriba solo el título y la ✕.
