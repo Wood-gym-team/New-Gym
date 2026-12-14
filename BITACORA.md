@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Crear rutina: primero la ventana, después la tarjeta
+
+- Italo: al tocar "Crear rutina" la tarjeta nueva aparecía en la lista un instante antes de que subiera Editar, y se veía raro. Ahora `rutRecien(id)` marca la rutina nueva (`S.rutRecien`): su tarjeta va oculta (`.rut-item.recien`) mientras sube la ventana y aparece a los 400 ms, ya tapada. Si la lista estaba vacía, "Sin rutinas" o "Libre" siguen ahí hasta ese momento. Vale para "+ Crear rutina" de Entrenamiento y de ¿Qué entrenas hoy?
+- Probado con Chromium (Pixel 7) con cero y una rutina, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Cero rutinas, sin "Rutina 1" de relleno
 
 - Italo no quiere que al borrar la última rutina aparezca una "Rutina 1" vacía: si borra todas, quedan cero. Se sacó el relleno en `rutDel` y en `cargarRutinas` (también una cuenta nueva parte sin rutinas). `rutBorrable` ya no tiene excepciones. En Entrenamiento, con la lista vacía sale "Sin rutinas".

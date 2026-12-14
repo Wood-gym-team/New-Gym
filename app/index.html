@@ -878,6 +878,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-tag.ok { background: var(--ok-soft); color: var(--ok); }
 .rut-list { display: flex; flex-direction: column; gap: 0; }
 .nw { white-space: nowrap; }
+.rut-item.recien, .rut-list.rut-vacia { display: none; }
 .rut-item { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .rut-item button { -webkit-tap-highlight-color: transparent; }
 .rut-item button:focus:not(:focus-visible) { outline: none; }
@@ -2953,7 +2954,7 @@ function act(a, v) {
     }
     case 'empNueva': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
       RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
-      S.empNueva = RUT[S.edRut].id; break;
+      S.empNueva = RUT[S.edRut].id; rutRecien(S.empNueva); break;
     // Rutinas base (Italo 2026-12-05): opción para principiantes; se copian como rutinas propias, sin orden ni días
     // Italo 2026-12-09: arriba se arma a la medida (días, minutos, objetivo y foco); los planes fijos quedan abajo
     case 'baseAbrir': S.empVer = false; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; break;
@@ -2989,7 +2990,7 @@ function act(a, v) {
     case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
       // creada mirando un día: queda en ese día
       { const d = semVista(); if (d < 7) { semPoner(RUT[RUT.length - 1].id, d); semGuardar(); } }
-      S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; break;
+      S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; rutRecien(RUT[S.edRut].id); break;
     case 'rutDel': {
       const k = S.edRut; if (!rutBorrable(k)) break;
       if (k === S.rut && S.logs.length) { S.rutDelNo = true; break; }
@@ -3259,6 +3260,14 @@ function biLink(a, b) {
 const rutLv = sl => { const lv = {}; sl.forEach(d => { const e = EX[d.alts[0]]; e.s.forEach(m => lv[m] = lv[m] || { v: .25 }); e.p.forEach(m => lv[m] = { v: .75 }); }); return lv; };
 const interna = r => !!(r && (r.libre || r.auto)); // Sin rutina y Comodín: viven solo en el celular
 // Eliminar rutina desde Editar: cualquiera propia, también la última; pueden quedar cero rutinas (Italo 2026-12-14).
+// Rutina recién creada: primero sube la ventana de Editar y recién después aparece su tarjeta en la lista de atrás
+// (Italo 2026-12-14: verla aparecer antes de que suba la ventana se veía raro).
+function rutRecien(id) {
+  S.rutRecien = id;
+  setTimeout(() => { if (S.rutRecien !== id) return; S.rutRecien = null;
+    document.querySelectorAll('.rut-item.recien').forEach(e => { e.classList.remove('recien'); const l = e.closest('.rut-vacia');
+      if (l) { l.classList.remove('rut-vacia'); l.previousElementSibling?.classList.contains('rut-sin') && l.previousElementSibling.remove(); } }); }, 400);
+}
 const rutBorrable = k => !!RUT[k] && !interna(RUT[k]);
 const rutCanDel = k => !interna(RUT[k]) && RUT.filter(r => !interna(r)).length > 1 && RUT.some((r, i) => i !== k && !interna(r) && r.slots.length);
 const enCurso = k => k === S.rut && (S.logs.length > 0 || !!S.startAt);
@@ -4270,7 +4279,7 @@ function semHtml() {
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
-  const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}" data-rut="${k}" data-id="${x.id}">
+  const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}${x.id === S.rutRecien ? ' recien' : ''}" data-rut="${k}" data-id="${x.id}">
       <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}</span></span></button>
       <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
@@ -4283,13 +4292,15 @@ function viewInicio() {
   // en un día: sus rutinas, más la que está en curso aunque no sea de ese día
   // el Comodín va en el domingo (o donde sea, si está en curso); no está entre "Todas" porque no es una rutina guardada
   const lista = RUT.map((x, k) => x.auto ? (sel === semRecup() || enCurso(k) ? item(x, k) : '') : (delDia && !delDia.has(x.id) && !enCurso(k)) ? '' : item(x, k));
+  // sin tarjetas a la vista (la recién creada todavía no aparece): "Sin rutinas" en Todas o "Libre" en un día
+  const vacia = !lista.some((t, k) => t && RUT[k].id !== S.rutRecien);
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
     ${semHtml()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
-    ${todas && !lista.join('') ? '<p class="sem-libre small muted">Sin rutinas</p>' : `<div class="rut-list">${lista.join('')}${!todas && !lista.join('') ? '<p class="sem-libre small muted">Libre</p>' : ''}</div>`}
+    ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
     ${empLibreBoton()}
     <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>`;
 }
