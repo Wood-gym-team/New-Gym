@@ -50,7 +50,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/1.jpg"
-]
+],
+"b": 1
 },
 "press_banca_mancuernas": {
 "n": "Press plano con mancuernas",
@@ -82,7 +83,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
-]
+],
+"b": 1
 },
 "press_banca_maquina": {
 "n": "Press de pecho en máquina (o Smith)",
@@ -115,7 +117,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/1.jpg"
-]
+],
+"b": 1
 },
 "press_inclinado_mancuernas": {
 "n": "Press inclinado con mancuernas",
@@ -147,7 +150,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/1.jpg"
-]
+],
+"b": 1
 },
 "press_inclinado_smith": {
 "n": "Press inclinado en Smith o máquina",
@@ -179,7 +183,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Incline_Bench_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Incline_Bench_Press/1.jpg"
-]
+],
+"b": 1
 },
 "flexiones_con_peso": {
 "n": "Flexiones con peso",
@@ -213,7 +218,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg"
-]
+],
+"b": 1
 },
 "cruce_polea": {
 "n": "Cruces en polea",
@@ -245,7 +251,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
-]
+],
+"b": 1
 },
 "pec_deck": {
 "n": "Pec deck (apertura en máquina)",
@@ -277,7 +284,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
-]
+],
+"b": 1
 },
 "aperturas_mancuernas": {
 "n": "Aperturas con mancuernas",
@@ -307,7 +315,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
-]
+],
+"b": 1
 },
 "lateral_mancuernas": {
 "n": "Elevaciones laterales con mancuernas",
@@ -338,7 +347,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/1.jpg"
-]
+],
+"b": 1
 },
 "lateral_polea": {
 "n": "Elevaciones laterales en polea",
@@ -367,7 +377,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Seated_Lateral_Raise/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Seated_Lateral_Raise/1.jpg"
-]
+],
+"b": 1
 },
 "lateral_maquina": {
 "n": "Elevaciones laterales en máquina",
@@ -392,7 +403,8 @@ window.CATALOGO = {
 "Sube los codos hacia los lados hasta la altura de los hombros.",
 "Baja lento sin dejar que el peso descanse abajo."
 ],
-"img": []
+"img": [],
+"b": 1
 },
 "press_hombro_mancuernas": {
 "n": "Press de hombro con mancuernas sentado",
@@ -425,7 +437,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/1.jpg"
-]
+],
+"b": 1
 },
 "press_hombro_maquina": {
 "n": "Press de hombro en máquina",
@@ -457,7 +470,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Shoulder_Military_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Shoulder_Military_Press/1.jpg"
-]
+],
+"b": 1
 },
 "press_arnold": {
 "n": "Press Arnold",
@@ -488,7 +502,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/1.jpg"
-]
+],
+"b": 1
 },
 "triceps_polea": {
 "n": "Extensión de tríceps en polea",
@@ -520,7 +535,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/1.jpg"
-]
+],
+"b": 1
 },
 "fondos_asistidos": {
 "n": "Fondos asistidos",
@@ -553,7 +569,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/1.jpg"
-]
+],
+"b": 1
 },
 "press_frances": {
 "n": "Press francés con barra Z",
@@ -583,7 +600,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Skullcrusher/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Skullcrusher/1.jpg"
-]
+],
+"b": 1
 },
 "dominadas": {
 "n": "Dominadas",
@@ -616,7 +634,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/1.jpg"
-]
+],
+"b": 1
 },
 "jalon_pecho": {
 "n": "Jalón al pecho",
@@ -650,7 +669,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/1.jpg"
-]
+],
+"b": 1
 },
 "jalon_neutro": {
 "n": "Jalón con agarre neutro",
@@ -683,7 +703,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pulldown/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pulldown/1.jpg"
-]
+],
+"b": 1
 },
 "remo_barra": {
 "n": "Remo con barra",
@@ -718,7 +739,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
-]
+],
+"b": 1
 },
 "remo_mancuerna": {
 "n": "Remo con mancuerna a un brazo",
@@ -751,7 +773,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
-]
+],
+"b": 1
 },
 "remo_t": {
 "n": "Remo en T",
@@ -785,7 +808,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/T-Bar_Row_with_Handle/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/T-Bar_Row_with_Handle/1.jpg"
-]
+],
+"b": 1
 },
 "remo_polea_baja": {
 "n": "Remo en polea baja",
@@ -818,7 +842,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/1.jpg"
-]
+],
+"b": 1
 },
 "remo_pecho_apoyado": {
 "n": "Remo con pecho apoyado",
@@ -851,7 +876,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/1.jpg"
-]
+],
+"b": 1
 },
 "remo_maquina": {
 "n": "Remo en máquina",
@@ -883,7 +909,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Iso_Row/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Iso_Row/1.jpg"
-]
+],
+"b": 1
 },
 "pullover_polea": {
 "n": "Pullover en polea",
@@ -912,7 +939,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Straight-Arm_Pulldown/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Straight-Arm_Pulldown/1.jpg"
-]
+],
+"b": 1
 },
 "jalon_brazos_rectos": {
 "n": "Jalón con brazos rectos",
@@ -942,7 +970,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/1.jpg"
-]
+],
+"b": 1
 },
 "pullover_mancuerna": {
 "n": "Pullover con mancuerna",
@@ -970,7 +999,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/1.jpg"
-]
+],
+"b": 1
 },
 "face_pull": {
 "n": "Face pull",
@@ -1001,7 +1031,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/1.jpg"
-]
+],
+"b": 1
 },
 "pec_deck_inverso": {
 "n": "Pec deck inverso",
@@ -1032,7 +1063,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Machine_Flyes/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Machine_Flyes/1.jpg"
-]
+],
+"b": 1
 },
 "vuelos_posteriores": {
 "n": "Vuelos posteriores con mancuernas",
@@ -1063,7 +1095,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Bent-Over_Rear_Delt_Raise/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Bent-Over_Rear_Delt_Raise/1.jpg"
-]
+],
+"b": 1
 },
 "curl_barra_z": {
 "n": "Curl con barra Z",
@@ -1095,7 +1128,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Curl/1.jpg"
-]
+],
+"b": 1
 },
 "curl_polea": {
 "n": "Curl en polea",
@@ -1126,7 +1160,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/1.jpg"
-]
+],
+"b": 1
 },
 "curl_martillo": {
 "n": "Curl martillo",
@@ -1157,7 +1192,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
-]
+],
+"b": 1
 },
 "sentadilla": {
 "n": "Sentadilla con barra",
@@ -1191,7 +1227,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/1.jpg"
-]
+],
+"b": 1
 },
 "prensa": {
 "n": "Prensa de piernas",
@@ -1223,7 +1260,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/1.jpg"
-]
+],
+"b": 1
 },
 "hack_smith": {
 "n": "Sentadilla hack (o en Smith)",
@@ -1255,7 +1293,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
-]
+],
+"b": 1
 },
 "peso_muerto_rumano": {
 "n": "Peso muerto rumano",
@@ -1287,7 +1326,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/1.jpg"
-]
+],
+"b": 1
 },
 "hip_thrust": {
 "n": "Hip thrust",
@@ -1317,7 +1357,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hip_Thrust/1.jpg"
-]
+],
+"b": 1
 },
 "extension_espalda": {
 "n": "Extensión de espalda (hiperextensión)",
@@ -1349,7 +1390,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_Back_Extensions/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_Back_Extensions/1.jpg"
-]
+],
+"b": 1
 },
 "bulgara": {
 "n": "Sentadilla búlgara",
@@ -1381,7 +1423,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Squat_with_Dumbbells/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Squat_with_Dumbbells/1.jpg"
-]
+],
+"b": 1
 },
 "zancadas": {
 "n": "Zancadas con mancuernas",
@@ -1414,7 +1457,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/1.jpg"
-]
+],
+"b": 1
 },
 "step_ups": {
 "n": "Step-ups con mancuernas",
@@ -1445,7 +1489,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/1.jpg"
-]
+],
+"b": 1
 },
 "extension_cuadriceps": {
 "n": "Extensión de cuádriceps",
@@ -1475,7 +1520,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/1.jpg"
-]
+],
+"b": 1
 },
 "sissy": {
 "n": "Sentadilla sissy",
@@ -1503,7 +1549,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Sissy_Squat/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Sissy_Squat/1.jpg"
-]
+],
+"b": 1
 },
 "prensa_pies_bajos": {
 "n": "Prensa con pies bajos",
@@ -1531,7 +1578,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/1.jpg"
-]
+],
+"b": 1
 },
 "curl_femoral_sentado": {
 "n": "Curl femoral sentado",
@@ -1561,7 +1609,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Leg_Curl/1.jpg"
-]
+],
+"b": 1
 },
 "curl_femoral_tumbado": {
 "n": "Curl femoral tumbado",
@@ -1591,7 +1640,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Leg_Curls/1.jpg"
-]
+],
+"b": 1
 },
 "rumano_mancuernas": {
 "n": "Peso muerto rumano con mancuernas",
@@ -1623,7 +1673,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Dumbbell_Deadlift/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Dumbbell_Deadlift/1.jpg"
-]
+],
+"b": 1
 },
 "gemelos_de_pie": {
 "n": "Gemelos de pie",
@@ -1653,7 +1704,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Calf_Raises/1.jpg"
-]
+],
+"b": 1
 },
 "gemelos_sentado": {
 "n": "Gemelos sentado",
@@ -1682,7 +1734,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Calf_Raise/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Calf_Raise/1.jpg"
-]
+],
+"b": 1
 },
 "gemelos_prensa": {
 "n": "Gemelos en prensa",
@@ -1711,7 +1764,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/1.jpg"
-]
+],
+"b": 1
 },
 "crunch_polea": {
 "n": "Crunch en polea",
@@ -1740,7 +1794,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/1.jpg"
-]
+],
+"b": 1
 },
 "elevacion_piernas": {
 "n": "Elevación de piernas colgado",
@@ -1769,7 +1824,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/1.jpg"
-]
+],
+"b": 1
 },
 "rueda_abdominal": {
 "n": "Rueda abdominal",
@@ -1799,7 +1855,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/1.jpg"
-]
+],
+"b": 1
 },
 "pallof_press": {
 "n": "Pallof press",
@@ -1832,7 +1889,8 @@ window.CATALOGO = {
 ],
 "enf": [
 "oblicuos"
-]
+],
+"b": 1
 },
 "lenador_polea": {
 "n": "Leñador en polea",
@@ -1865,7 +1923,8 @@ window.CATALOGO = {
 ],
 "enf": [
 "oblicuos"
-]
+],
+"b": 1
 },
 "inclinacion_lateral": {
 "n": "Inclinación lateral con mancuerna",
@@ -1898,7 +1957,8 @@ window.CATALOGO = {
 ],
 "enf": [
 "oblicuos"
-]
+],
+"b": 1
 },
 "plancha_lateral": {
 "n": "Plancha lateral",
@@ -1930,6 +1990,7424 @@ window.CATALOGO = {
 ],
 "enf": [
 "oblicuos"
+],
+"b": 1
+},
+"encogimientos_barra": {
+"n": "Encogimientos con barra",
+"eq": "Barra",
+"p": [
+"trap"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "encogimiento",
+"why": "Patrón encogimiento de hombros; principal trapecio.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube los hombros recto hacia las orejas, sin girarlos. Aguanta un segundo arriba.",
+"alias": [
+"shrug",
+"encogimiento de hombros",
+"trapecio barra",
+"Barbell Shrug"
+],
+"como": [
+"Párate con la barra colgando frente a los muslos, tomada un poco más ancho que las caderas.",
+"Con los brazos estirados, sube los hombros lo más alto que puedas.",
+"Aprieta un segundo arriba sin doblar los codos.",
+"Baja lento hasta sentir el cuello estirado y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug/1.jpg"
+]
+},
+"encogimientos_mancuernas": {
+"n": "Encogimientos con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"trap"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "encogimiento",
+"why": "Patrón encogimiento de hombros; principal trapecio.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Mancuernas a los costados y brazos muertos: el movimiento sale solo de los hombros.",
+"alias": [
+"shrug mancuernas",
+"encogimiento de hombros mancuernas",
+"Dumbbell Shrug"
+],
+"como": [
+"De pie, toma una mancuerna en cada mano con las palmas hacia el cuerpo.",
+"Deja los brazos estirados a los costados y la mirada al frente.",
+"Sube los hombros hacia las orejas y aprieta arriba.",
+"Bájalos despacio hasta abajo del todo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shrug/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shrug/1.jpg"
+]
+},
+"encogimientos_polea": {
+"n": "Encogimientos en polea",
+"eq": "Polea",
+"p": [
+"trap"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "encogimiento",
+"why": "Patrón encogimiento de hombros; principal trapecio.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La polea mantiene la tensión también abajo: no sueltes de golpe.",
+"alias": [
+"shrug polea",
+"encogimientos cable",
+"Cable Shrugs"
+],
+"como": [
+"Pon una barra recta en la polea baja y tómala con las palmas hacia ti.",
+"Párate cerca de la máquina con los brazos estirados frente a los muslos.",
+"Sube los hombros hacia las orejas sin doblar los codos.",
+"Baja controlando el peso y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Shrugs/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Shrugs/1.jpg"
+]
+},
+"encogimientos_maquina": {
+"n": "Encogimientos en máquina",
+"eq": "Máquina",
+"p": [
+"trap"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "encogimiento",
+"why": "Patrón encogimiento de hombros; principal trapecio.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Ajusta la altura para partir con los hombros bien abajo y el pecho alto.",
+"alias": [
+"shrug máquina",
+"encogimiento palanca",
+"Leverage Shrug"
+],
+"como": [
+"Ponte dentro de la máquina y toma las manillas con los brazos estirados.",
+"Endereza el cuerpo para despegar el peso del soporte.",
+"Sube los hombros recto hacia arriba y aguanta un segundo.",
+"Baja despacio hasta el estiramiento completo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Shrug/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Shrug/1.jpg"
+]
+},
+"encogimientos_smith_atras": {
+"n": "Encogimientos en Smith por detrás",
+"eq": "Smith",
+"p": [
+"trap"
+],
+"s": [
+"post"
+],
+"comp": false,
+"fat": "baja",
+"pat": "encogimiento",
+"why": "Patrón encogimiento de hombros; principal trapecio.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Con la barra atrás los hombros van un poco hacia atrás: sirve para la parte media del trapecio.",
+"alias": [
+"shrug por detrás",
+"encogimiento smith",
+"Smith Machine Behind the Back Shrug"
+],
+"como": [
+"Pon la barra del Smith a media pierna y párate de espaldas a ella.",
+"Tómala por detrás con las palmas hacia atrás y desbloquéala.",
+"Sube los hombros hacia las orejas, llevándolos un poco hacia atrás.",
+"Baja lento y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Behind_the_Back_Shrug/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Behind_the_Back_Shrug/1.jpg"
+]
+},
+"encogimientos_barra_atras": {
+"n": "Encogimientos con barra por detrás",
+"eq": "Barra",
+"p": [
+"trap"
+],
+"s": [
+"ante",
+"post"
+],
+"comp": false,
+"fat": "baja",
+"pat": "encogimiento",
+"why": "Patrón encogimiento de hombros; principal trapecio.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Parte con poco peso: el agarre por detrás es más incómodo.",
+"alias": [
+"shrug detrás",
+"encogimiento trasero",
+"Barbell Shrug Behind The Back"
+],
+"como": [
+"Toma la barra por detrás de los muslos con las palmas mirando hacia atrás.",
+"Párate derecho con los brazos estirados.",
+"Sube los hombros lo más alto que puedas.",
+"Aguanta un segundo y baja controlando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug_Behind_The_Back/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug_Behind_The_Back/1.jpg"
+]
+},
+"encogimientos_gemelo": {
+"n": "Encogimientos en máquina de gemelos",
+"eq": "Máquina",
+"p": [
+"trap"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "encogimiento",
+"why": "Patrón encogimiento de hombros; principal trapecio.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Truco útil si la máquina de encogimientos está ocupada: los cojines van sobre los hombros.",
+"alias": [
+"shrug en gemelos",
+"encogimiento cojines",
+"Calf Machine Shoulder Shrug"
+],
+"como": [
+"Ponte bajo los cojines de la máquina de gemelos de pie, con las rodillas apenas dobladas.",
+"Deja que el peso baje los hombros todo lo posible.",
+"Súbelos hacia las orejas sin usar las piernas.",
+"Baja lento y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf-Machine_Shoulder_Shrug/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf-Machine_Shoulder_Shrug/1.jpg"
+]
+},
+"encogimiento_escapular": {
+"n": "Dominada escapular",
+"eq": "Sin máquina",
+"p": [
+"trap"
+],
+"s": [
+"espalda"
+],
+"comp": false,
+"fat": "baja",
+"pat": "encogimiento",
+"why": "Patrón encogimiento de hombros; principal trapecio.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Los codos no se doblan: solo bajas los hombros y te elevas unos centímetros.",
+"alias": [
+"scapular pull up",
+"retracción escapular colgado",
+"depresión escapular",
+"Scapular Pull Up"
+],
+"como": [
+"Cuélgate de la barra con agarre de dominada y los brazos estirados.",
+"Sin doblar los codos, lleva los hombros hacia abajo y atrás.",
+"Notarás que el cuerpo sube un poco. Aguanta un segundo.",
+"Vuelve a colgar relajado y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/1.jpg"
+]
+},
+"encogimiento_inclinado": {
+"n": "Retracción de escápulas con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"trap"
+],
+"s": [
+"post"
+],
+"comp": false,
+"fat": "baja",
+"pat": "retraccion_escapular",
+"why": "Patrón juntar escápulas; principal trapecio.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Piensa en juntar los omóplatos, no en doblar los codos.",
+"alias": [
+"middle back shrug",
+"trapecio medio",
+"retracción escapular",
+"Middle Back Shrug"
+],
+"como": [
+"Acuéstate boca abajo en un banco inclinado con una mancuerna en cada mano.",
+"Deja colgar los brazos estirados hacia el suelo.",
+"Junta los omóplatos llevando los hombros hacia atrás.",
+"Aguanta un segundo y suelta despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Middle_Back_Shrug/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Middle_Back_Shrug/1.jpg"
+]
+},
+"remo_menton_barra": {
+"n": "Remo al mentón con barra",
+"eq": "Barra",
+"p": [
+"lat"
+],
+"s": [
+"trap",
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "remo_al_menton",
+"why": "Patrón remo al mentón; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Agarre al ancho de hombros o más y sube solo hasta que los codos queden a la altura de los hombros.",
+"alias": [
+"upright row",
+"remo vertical",
+"remo al cuello",
+"Upright Barbell Row"
+],
+"como": [
+"De pie, toma la barra con las palmas hacia ti, un poco más ancho que los hombros.",
+"Sube la barra pegada al cuerpo llevando los codos hacia arriba y afuera.",
+"Detente cuando los codos lleguen a la altura de los hombros.",
+"Baja despacio hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Barbell_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Barbell_Row/1.jpg"
+]
+},
+"remo_menton_mancuernas": {
+"n": "Remo al mentón con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"lat"
+],
+"s": [
+"trap",
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "remo_al_menton",
+"why": "Patrón remo al mentón; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Las mancuernas dejan que cada brazo siga su camino: más cómodo para el hombro que la barra.",
+"alias": [
+"upright row mancuernas",
+"remo vertical mancuernas",
+"Standing Dumbbell Upright Row"
+],
+"como": [
+"De pie, con una mancuerna en cada mano frente a los muslos.",
+"Sube las mancuernas llevando los codos hacia los lados y arriba.",
+"Para cuando los codos queden a la altura de los hombros.",
+"Baja con control."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Upright_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Upright_Row/1.jpg"
+]
+},
+"remo_menton_polea": {
+"n": "Remo al mentón en polea",
+"eq": "Polea",
+"p": [
+"lat"
+],
+"s": [
+"trap",
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "remo_al_menton",
+"why": "Patrón remo al mentón; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Párate cerca de la polea para que el cable suba recto y no te tire hacia adelante.",
+"alias": [
+"upright row polea",
+"remo vertical cable",
+"Upright Cable Row"
+],
+"como": [
+"Pon una barra recta en la polea baja y tómala con las palmas hacia ti.",
+"Párate derecho con la barra frente a los muslos.",
+"Sube la barra pegada al cuerpo con los codos por delante.",
+"Llega hasta la altura del pecho y baja lento."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Cable_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Cable_Row/1.jpg"
+]
+},
+"remo_menton_smith": {
+"n": "Remo al mentón en Smith",
+"eq": "Smith",
+"p": [
+"lat"
+],
+"s": [
+"trap",
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "remo_al_menton",
+"why": "Patrón remo al mentón; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La guía fija te deja concentrarte en subir los codos.",
+"alias": [
+"upright row smith",
+"remo vertical smith",
+"Smith Machine Upright Row"
+],
+"como": [
+"Pon la barra del Smith a la altura de los muslos y tómala con las palmas hacia ti.",
+"Desbloquéala y párate derecho, pegado a la barra.",
+"Sube llevando los codos hacia afuera hasta la altura de los hombros.",
+"Baja con control y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Upright_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Upright_Row/1.jpg"
+]
+},
+"curl_muneca_barra": {
+"n": "Curl de muñeca con barra",
+"eq": "Barra",
+"p": [
+"ante"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_muneca",
+"why": "Patrón flexión de muñeca; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Solo se mueve la muñeca; los antebrazos quedan quietos sobre el banco.",
+"alias": [
+"wrist curl",
+"flexión de muñeca",
+"curl muñeca",
+"Palms Up Barbell Wrist Curl Over A Bench"
+],
+"como": [
+"Arrodíllate frente a un banco y apoya los antebrazos encima, con las manos afuera del borde.",
+"Toma la barra con las palmas hacia arriba.",
+"Deja bajar la barra doblando la muñeca hacia el suelo.",
+"Súbela cerrando la muñeca lo más arriba posible y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Barbell_Wrist_Curl_Over_A_Bench/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Barbell_Wrist_Curl_Over_A_Bench/1.jpg"
+]
+},
+"curl_muneca_mancuerna": {
+"n": "Curl de muñeca con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"ante"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_muneca",
+"why": "Patrón flexión de muñeca; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Rango completo: deja que la mancuerna ruede hasta los dedos y vuelve a cerrar.",
+"alias": [
+"wrist curl mancuernas",
+"flexión de muñeca mancuerna",
+"Palms Up Dumbbell Wrist Curl Over A Bench"
+],
+"como": [
+"Arrodíllate frente a un banco y apoya los antebrazos con las muñecas fuera del borde.",
+"Toma una mancuerna en cada mano con las palmas hacia arriba.",
+"Baja las mancuernas doblando la muñeca.",
+"Súbelas cerrando la muñeca y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench/1.jpg"
+]
+},
+"curl_muneca_polea": {
+"n": "Curl de muñeca en polea",
+"eq": "Polea",
+"p": [
+"ante"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_muneca",
+"why": "Patrón flexión de muñeca; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La polea da tensión pareja en todo el recorrido.",
+"alias": [
+"wrist curl cable",
+"flexión muñeca polea",
+"Cable Wrist Curl"
+],
+"como": [
+"Pon una barra corta en la polea baja y siéntate frente a ella.",
+"Apoya los antebrazos sobre los muslos con las palmas hacia arriba.",
+"Deja que la barra baje doblando la muñeca.",
+"Ciérrala hacia arriba y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Wrist_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Wrist_Curl/1.jpg"
+]
+},
+"curl_muneca_atras": {
+"n": "Curl de muñeca con barra por detrás",
+"eq": "Barra",
+"p": [
+"ante"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_muneca",
+"why": "Patrón flexión de muñeca; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "De pie y con la barra atrás puedes mover más peso que sentado.",
+"alias": [
+"wrist curl detrás",
+"curl muñeca de pie",
+"Standing Palms Up Barbell Behind The Back Wrist Curl"
+],
+"como": [
+"Toma la barra por detrás de los muslos con las palmas hacia atrás.",
+"Deja los brazos estirados y quietos.",
+"Sube la barra doblando solo las muñecas.",
+"Baja lento y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl/1.jpg"
+]
+},
+"extension_muneca_barra": {
+"n": "Extensión de muñeca con barra",
+"eq": "Barra",
+"p": [
+"ante"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_muneca",
+"why": "Patrón extensión de muñeca; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Usa poco peso: los extensores son más débiles que los flexores.",
+"alias": [
+"reverse wrist curl",
+"curl de muñeca invertido",
+"extensores",
+"Palms Down Wrist Curl Over A Bench"
+],
+"como": [
+"Arrodíllate frente a un banco con los antebrazos encima y las manos fuera del borde.",
+"Toma la barra con las palmas hacia abajo.",
+"Sube el dorso de la mano hacia arriba doblando la muñeca.",
+"Baja lento y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Wrist_Curl_Over_A_Bench/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Wrist_Curl_Over_A_Bench/1.jpg"
+]
+},
+"extension_muneca_mancuerna": {
+"n": "Extensión de muñeca con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"ante"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_muneca",
+"why": "Patrón extensión de muñeca; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Antebrazos apoyados y quietos; mueve solo la mano.",
+"alias": [
+"reverse wrist curl mancuerna",
+"extensión muñeca",
+"Palms Down Dumbbell Wrist Curl Over A Bench"
+],
+"como": [
+"Arrodíllate frente a un banco y apoya los antebrazos con las muñecas fuera.",
+"Toma las mancuernas con las palmas hacia abajo.",
+"Levanta las manos doblando la muñeca hacia arriba.",
+"Baja controlando y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench/1.jpg"
+]
+},
+"curl_invertido_barra": {
+"n": "Curl invertido con barra",
+"eq": "Barra",
+"p": [
+"ante"
+],
+"s": [
+"bi"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas hacia abajo y muñecas firmes, sin doblarlas.",
+"alias": [
+"reverse curl",
+"curl prono",
+"curl agarre prono",
+"Reverse Barbell Curl"
+],
+"como": [
+"De pie, toma la barra con las palmas hacia abajo al ancho de hombros.",
+"Pega los codos a los costados.",
+"Sube la barra doblando los codos hasta la altura del pecho.",
+"Baja despacio hasta estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/1.jpg"
+]
+},
+"curl_invertido_polea": {
+"n": "Curl invertido en polea",
+"eq": "Polea",
+"p": [
+"ante"
+],
+"s": [
+"bi"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos quietos al costado; la polea no te deja descansar abajo.",
+"alias": [
+"reverse curl cable",
+"curl prono polea",
+"Reverse Cable Curl"
+],
+"como": [
+"Pon una barra recta en la polea baja y tómala con las palmas hacia abajo.",
+"Párate derecho con los codos pegados al cuerpo.",
+"Sube la barra doblando los codos.",
+"Baja lento hasta estirar y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Cable_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Cable_Curl/1.jpg"
+]
+},
+"curl_invertido_mancuernas": {
+"n": "Curl invertido con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"ante"
+],
+"s": [
+"bi"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Mantén los nudillos mirando al techo durante toda la subida.",
+"alias": [
+"reverse curl mancuernas",
+"curl prono mancuerna",
+"Standing Dumbbell Reverse Curl"
+],
+"como": [
+"De pie, toma una mancuerna en cada mano con las palmas hacia atrás.",
+"Pega los codos a los costados.",
+"Sube las mancuernas sin girar las muñecas.",
+"Baja controlando y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Reverse_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Reverse_Curl/1.jpg"
+]
+},
+"rodillo_muneca": {
+"n": "Rodillo de muñeca",
+"eq": "Otro",
+"p": [
+"ante"
+],
+"s": [
+"front"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_muneca",
+"why": "Patrón flexión de muñeca; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Brazos estirados al frente; enrolla con giros cortos de muñeca.",
+"alias": [
+"wrist roller",
+"enrollar cuerda",
+"Wrist Roller"
+],
+"como": [
+"Toma el rodillo con las dos manos y los brazos estirados al frente.",
+"Gira las muñecas una y otra vez para enrollar la cuerda y subir el disco.",
+"Cuando llegue arriba, desenrolla despacio para bajarlo.",
+"Repite cambiando el sentido del giro."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wrist_Roller/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wrist_Roller/1.jpg"
+]
+},
+"pinza_discos": {
+"n": "Pinza de discos",
+"eq": "Otro",
+"p": [
+"ante"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "agarre",
+"why": "Patrón agarre; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Discos lisos hacia afuera: obliga a apretar con los dedos.",
+"alias": [
+"plate pinch",
+"agarre de pinza",
+"pinch grip",
+"Plate Pinch"
+],
+"como": [
+"Junta dos discos con la cara lisa hacia afuera.",
+"Tómalos con los dedos de un lado y el pulgar del otro.",
+"Levántalos y aguanta con el brazo estirado el tiempo que te propongas.",
+"Déjalos con cuidado y cambia de mano."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plate_Pinch/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plate_Pinch/1.jpg"
+]
+},
+"paseo_granjero": {
+"n": "Paseo del granjero",
+"eq": "Mancuernas",
+"p": [
+"ante"
+],
+"s": [
+"trap",
+"abs"
+],
+"comp": true,
+"fat": "media",
+"pat": "acarreo",
+"why": "Patrón acarreo; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Camina derecho, con pasos cortos y los hombros atrás. No dejes que el peso te incline.",
+"alias": [
+"farmer walk",
+"farmers carry",
+"caminata del granjero",
+"acarreo",
+"Farmers Walk"
+],
+"como": [
+"Toma una mancuerna pesada en cada mano (o las manillas de granjero).",
+"Párate derecho, abdomen firme y hombros atrás.",
+"Camina con pasos cortos la distancia o el tiempo que te propongas.",
+"Deja el peso con la espalda recta, doblando las piernas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/1.jpg"
+]
+},
+"curl_dedos": {
+"n": "Curl de dedos con barra",
+"eq": "Barra",
+"p": [
+"ante"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "agarre",
+"why": "Patrón agarre; principal antebrazo.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Deja rodar la barra hasta la punta de los dedos y ciérrala de nuevo.",
+"alias": [
+"finger curl",
+"flexión de dedos",
+"Finger Curls"
+],
+"como": [
+"Sentado o de pie, toma la barra con las palmas hacia arriba.",
+"Abre los dedos para que la barra ruede hasta las yemas.",
+"Vuelve a cerrar la mano subiendo la barra.",
+"Repite sin mover los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Finger_Curls/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Finger_Curls/1.jpg"
+]
+},
+"superman": {
+"n": "Superman",
+"eq": "Sin máquina",
+"p": [
+"lumbar"
+],
+"s": [
+"isq"
+],
+"comp": false,
+"fat": "baja",
+"pat": "extension_lumbar",
+"why": "Patrón extensión lumbar; principal lumbar.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube poco y aguanta: no se trata de arquear al máximo.",
+"alias": [
+"superman",
+"extensión lumbar en suelo",
+"avión",
+"Superman"
+],
+"como": [
+"Acuéstate boca abajo con los brazos estirados por delante.",
+"Levanta a la vez brazos, pecho y piernas unos centímetros del suelo.",
+"Aguanta dos segundos apretando glúteos y espalda baja.",
+"Baja despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Superman/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Superman/1.jpg"
+]
+},
+"hiperextension_suelo": {
+"n": "Extensión lumbar sin máquina",
+"eq": "Sin máquina",
+"p": [
+"lumbar"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "extension_lumbar",
+"why": "Patrón extensión lumbar; principal lumbar.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Alguien o algo tiene que sujetarte los tobillos firme.",
+"alias": [
+"hiperextensión en banco",
+"extensión de espalda en banco",
+"Hyperextensions With No Hyperextension Bench"
+],
+"como": [
+"Acuéstate boca abajo sobre un banco plano con la cadera en el borde y el torso afuera.",
+"Pide que te sujeten los tobillos o engánchalos bajo algo firme.",
+"Baja el torso doblándote por la cadera y sube hasta quedar en línea recta.",
+"No pases de la línea recta. Repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_With_No_Hyperextension_Bench/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_With_No_Hyperextension_Bench/1.jpg"
+]
+},
+"hiperextension_balon": {
+"n": "Extensión lumbar en balón",
+"eq": "Otro",
+"p": [
+"lumbar"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "extension_lumbar",
+"why": "Patrón extensión lumbar; principal lumbar.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pies apoyados contra la pared para no resbalar.",
+"alias": [
+"hiperextensión fitball",
+"extensión espalda pelota",
+"Weighted Ball Hyperextension"
+],
+"como": [
+"Acuéstate boca abajo sobre un balón suizo con la cadera encima.",
+"Apoya las puntas de los pies en el suelo o contra la pared.",
+"Baja el pecho rodeando el balón y sube hasta quedar en línea recta.",
+"Puedes sostener un disco contra el pecho para sumar peso."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Ball_Hyperextension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Ball_Hyperextension/1.jpg"
+]
+},
+"buenos_dias": {
+"n": "Buenos días con barra",
+"eq": "Barra",
+"p": [
+"lumbar"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal lumbar.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Espalda neutra todo el tiempo; baja solo hasta donde puedas mantenerla así.",
+"alias": [
+"good morning",
+"buenos días",
+"Good Morning"
+],
+"como": [
+"Pon la barra sobre la parte alta de la espalda, como para sentadilla.",
+"Con las rodillas apenas dobladas, lleva la cadera hacia atrás inclinando el torso.",
+"Baja hasta sentir los isquios estirados, con la espalda recta.",
+"Sube empujando la cadera hacia adelante."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Good_Morning/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Good_Morning/1.jpg"
+]
+},
+"buenos_dias_sentado": {
+"n": "Buenos días sentado",
+"eq": "Barra",
+"p": [
+"lumbar"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "extension_lumbar",
+"why": "Patrón extensión lumbar; principal lumbar.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sentado se aísla la espalda baja: usa poco peso y baja con control.",
+"alias": [
+"seated good morning",
+"buenos días sentado",
+"Seated Good Mornings"
+],
+"como": [
+"Siéntate al borde de un banco con la barra sobre la parte alta de la espalda.",
+"Separa los pies y apóyalos firmes.",
+"Inclínate hacia adelante con la espalda recta hasta donde te sea cómodo.",
+"Vuelve a sentarte derecho y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Good_Mornings/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Good_Mornings/1.jpg"
+]
+},
+"rack_pull": {
+"n": "Peso muerto desde soportes",
+"eq": "Barra",
+"p": [
+"lumbar"
+],
+"s": [
+"isq",
+"trap",
+"espalda",
+"ante"
+],
+"comp": true,
+"fat": "alta",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal lumbar.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Parte con la barra a la altura de las rodillas. Hombros atrás al terminar, sin echarte hacia atrás.",
+"alias": [
+"rack pull",
+"peso muerto parcial",
+"jalón desde rack",
+"Rack Pulls"
+],
+"como": [
+"Pon la barra en los soportes a la altura de las rodillas o un poco más abajo.",
+"Tómala al ancho de hombros con la espalda recta y el pecho alto.",
+"Levántala empujando la cadera hacia adelante hasta quedar derecho.",
+"Bájala controlada hasta los soportes."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rack_Pulls/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rack_Pulls/1.jpg"
+]
+},
+"hiper_inversa": {
+"n": "Hiperextensión inversa",
+"eq": "Máquina",
+"p": [
+"lumbar"
+],
+"s": [
+"isq"
+],
+"comp": false,
+"fat": "baja",
+"pat": "extension_lumbar",
+"why": "Patrón extensión lumbar; principal lumbar.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube las piernas con los glúteos, no con impulso.",
+"alias": [
+"reverse hyper",
+"hiperextensión invertida",
+"Reverse Hyperextension"
+],
+"como": [
+"Acuéstate boca abajo en la máquina con la cadera en el borde y las piernas colgando.",
+"Agárrate firme de las manillas.",
+"Sube las piernas estiradas hasta que queden en línea con el cuerpo.",
+"Bájalas controladas y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Hyperextension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Hyperextension/1.jpg"
+]
+},
+"aductor_maquina": {
+"n": "Aductores en máquina",
+"eq": "Máquina",
+"p": [
+"adu"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_cadera",
+"why": "Patrón cerrar las piernas; principal aductores.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Abre lo justo para sentir estiramiento y cierra sin golpear los cojines.",
+"alias": [
+"aductor",
+"máquina de aductores",
+"cerrar piernas",
+"adductor machine",
+"Thigh Adductor"
+],
+"como": [
+"Siéntate en la máquina con la espalda apoyada y las piernas abiertas contra los cojines.",
+"Ajusta la apertura para partir con un estiramiento cómodo.",
+"Junta las piernas apretando por dentro de los muslos.",
+"Abre despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Thigh_Adductor/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Thigh_Adductor/1.jpg"
+]
+},
+"aduccion_polea": {
+"n": "Aducción de cadera en polea",
+"eq": "Polea",
+"p": [
+"adu"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_cadera",
+"why": "Patrón cerrar las piernas; principal aductores.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Tronco quieto; la pierna cruza por delante de la otra.",
+"alias": [
+"cable adduction",
+"aducción en cable",
+"aductor polea",
+"Cable Hip Adduction"
+],
+"como": [
+"Pon una tobillera en la polea baja y engánchala al tobillo más cercano a la máquina.",
+"Párate de lado, agarrado de la máquina, con la pierna abierta hacia la polea.",
+"Lleva la pierna hacia adentro, cruzando por delante de la otra.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Hip_Adduction/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Hip_Adduction/1.jpg"
+]
+},
+"aduccion_banda": {
+"n": "Aducción de cadera con banda",
+"eq": "Otro",
+"p": [
+"adu"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_cadera",
+"why": "Patrón cerrar las piernas; principal aductores.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Buena opción en casa o si la máquina está ocupada.",
+"alias": [
+"band adduction",
+"aductor con elástico",
+"Band Hip Adductions"
+],
+"como": [
+"Amarra una banda elástica a algo firme a la altura del tobillo.",
+"Pasa la banda por el tobillo más cercano y aléjate hasta que tense.",
+"Lleva la pierna hacia la otra, sin inclinar el cuerpo.",
+"Vuelve controlando y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Hip_Adductions/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Hip_Adductions/1.jpg"
+]
+},
+"sentadilla_sumo_mancuerna": {
+"n": "Sentadilla sumo con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"adu"
+],
+"s": [
+"cuad",
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "sentadilla_sumo",
+"why": "Patrón sentadilla abierta; principal aductores.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pies bien abiertos y puntas hacia afuera; las rodillas siguen la dirección de los pies.",
+"alias": [
+"sumo squat",
+"sentadilla plié",
+"sentadilla abierta",
+"Plie Dumbbell Squat"
+],
+"como": [
+"Párate con los pies más abiertos que los hombros y las puntas hacia afuera.",
+"Sostén una mancuerna con las dos manos entre las piernas.",
+"Baja doblando las rodillas con el torso derecho.",
+"Sube apretando los glúteos y la parte de adentro de los muslos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/1.jpg"
+]
+},
+"zancada_lateral": {
+"n": "Zancada lateral con barra",
+"eq": "Barra",
+"p": [
+"adu"
+],
+"s": [
+"cuad",
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "sentadilla_sumo",
+"why": "Patrón sentadilla abierta; principal aductores.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La pierna estirada siente el estiramiento por dentro; el pie de la pierna que se dobla, completo en el suelo.",
+"alias": [
+"side lunge",
+"zancada lateral",
+"cossack",
+"Barbell Side Split Squat"
+],
+"como": [
+"Pon la barra sobre la espalda y abre mucho las piernas, puntas un poco afuera.",
+"Baja hacia un lado doblando esa rodilla y dejando la otra pierna estirada.",
+"Sube empujando con el pie de la pierna doblada.",
+"Repite hacia el otro lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Side_Split_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Side_Split_Squat/1.jpg"
+]
+},
+"abductor_maquina": {
+"n": "Abductores en máquina",
+"eq": "Máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_cadera",
+"why": "Patrón abrir las piernas; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Trabaja el glúteo medio. Inclinarte un poco hacia adelante lo hace sentir más.",
+"alias": [
+"abductor",
+"máquina de abductores",
+"abrir piernas",
+"glúteo medio",
+"Thigh Abductor"
+],
+"como": [
+"Siéntate en la máquina con las piernas juntas y los cojines por fuera de las rodillas.",
+"Toma las manillas y apoya la espalda.",
+"Abre las piernas empujando hacia afuera.",
+"Ciérralas despacio sin que los pesos choquen."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Thigh_Abductor/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Thigh_Abductor/1.jpg"
+]
+},
+"caminata_monstruo": {
+"n": "Caminata lateral con banda",
+"eq": "Otro",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_cadera",
+"why": "Patrón abrir las piernas; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Rodillas apenas dobladas y la banda siempre tensa.",
+"alias": [
+"monster walk",
+"caminata lateral",
+"band walk",
+"Monster Walk"
+],
+"como": [
+"Pon una banda elástica alrededor de los tobillos o sobre las rodillas.",
+"Dobla un poco las rodillas y separa los pies hasta tensar la banda.",
+"Camina de lado con pasos cortos sin juntar los pies.",
+"Haz los pasos que te propongas y vuelve hacia el otro lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Monster_Walk/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Monster_Walk/1.jpg"
+]
+},
+"press_banca_smith": {
+"n": "Press de banca en Smith",
+"eq": "Smith",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Ubica el banco para que la barra caiga en la parte baja del pecho.",
+"alias": [
+"smith bench press",
+"press plano smith",
+"Smith Machine Bench Press"
+],
+"como": [
+"Pon el banco plano bajo la barra del Smith y acuéstate con los ojos bajo ella.",
+"Tómala un poco más ancho que los hombros y desbloquéala girando las muñecas.",
+"Bájala controlada hasta rozar el pecho.",
+"Empuja hasta estirar los brazos y bloquéala al terminar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Bench_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Bench_Press/1.jpg"
+]
+},
+"press_pecho_palanca": {
+"n": "Press de pecho en máquina de palanca",
+"eq": "Máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Manillas a la altura media del pecho y espalda pegada.",
+"alias": [
+"hammer chest press",
+"press palanca",
+"chest press",
+"Leverage Chest Press"
+],
+"como": [
+"Ajusta el asiento y siéntate con la espalda apoyada.",
+"Toma las manillas con los codos un poco bajo los hombros.",
+"Empuja hacia adelante hasta casi estirar los brazos.",
+"Vuelve despacio hasta sentir el pecho estirado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Chest_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Chest_Press/1.jpg"
+]
+},
+"press_pecho_polea": {
+"n": "Press de pecho en polea",
+"eq": "Polea",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Un pie adelante para tener base y que el cuerpo no se vaya hacia atrás.",
+"alias": [
+"cable chest press",
+"press cable",
+"press de pie en polea",
+"Cable Chest Press"
+],
+"como": [
+"Pon las poleas a la altura del pecho y toma una manilla en cada mano.",
+"Da un paso adelante, con un pie delante del otro.",
+"Empuja las manillas al frente hasta juntar casi las manos.",
+"Vuelve despacio hasta que los codos queden un poco detrás del cuerpo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Chest_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Chest_Press/1.jpg"
+]
+},
+"press_declinado_barra": {
+"n": "Press declinado con barra",
+"eq": "Barra",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pies bien trabados; baja la barra a la parte baja del pecho.",
+"alias": [
+"decline bench press",
+"press declinado",
+"Decline Barbell Bench Press"
+],
+"como": [
+"Acuéstate en el banco declinado con los pies trabados bajo los rodillos.",
+"Toma la barra un poco más ancho que los hombros y sácala del soporte.",
+"Bájala controlada hasta la parte baja del pecho.",
+"Empuja hacia arriba hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Barbell_Bench_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Barbell_Bench_Press/1.jpg"
+]
+},
+"press_declinado_mancuernas": {
+"n": "Press declinado con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube las mancuernas a la posición inicial con ayuda o desde los muslos, con calma.",
+"alias": [
+"decline dumbbell press",
+"declinado mancuernas",
+"Decline Dumbbell Bench Press"
+],
+"como": [
+"Acuéstate en el banco declinado con los pies trabados y una mancuerna en cada mano.",
+"Parte con los brazos estirados sobre el pecho.",
+"Baja las mancuernas a los costados del pecho.",
+"Empuja hasta estirar y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Bench_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Bench_Press/1.jpg"
+]
+},
+"press_banca_neutro": {
+"n": "Press plano con mancuernas agarre neutro",
+"eq": "Mancuernas",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas enfrentadas y codos cerca del cuerpo: suele ser más amable con los hombros.",
+"alias": [
+"neutral grip press",
+"press agarre neutro",
+"press martillo",
+"Dumbbell Bench Press with Neutral Grip"
+],
+"como": [
+"Acuéstate en el banco con las mancuernas sobre el pecho y las palmas mirándose.",
+"Baja las mancuernas pegando los codos al cuerpo.",
+"Llega hasta que queden a los lados del pecho.",
+"Empuja hacia arriba hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/1.jpg"
+]
+},
+"press_banca_ancho": {
+"n": "Press de banca agarre ancho",
+"eq": "Barra",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Más ancho no es más pecho a cualquier precio: si te molesta el hombro, cierra un poco.",
+"alias": [
+"wide grip bench",
+"press ancho",
+"Wide Grip Barbell Bench Press"
+],
+"como": [
+"Acuéstate en el banco y toma la barra bastante más ancho que los hombros.",
+"Sácala del soporte con los brazos estirados.",
+"Bájala controlada hasta tocar el pecho.",
+"Empuja hacia arriba y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Barbell_Bench_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Barbell_Bench_Press/1.jpg"
+]
+},
+"fondos_pecho": {
+"n": "Fondos para pecho",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical_abajo",
+"why": "Patrón empuje hacia abajo; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Inclina el torso hacia adelante y abre un poco los codos para cargar el pecho.",
+"alias": [
+"chest dips",
+"fondos en paralelas pecho",
+"Dips   Chest Version"
+],
+"como": [
+"Súbete a las paralelas con los brazos estirados.",
+"Inclina el cuerpo hacia adelante y cruza los pies atrás.",
+"Baja doblando los codos hasta sentir el pecho estirado.",
+"Empuja hasta estirar los brazos y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Chest_Version/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Chest_Version/1.jpg"
+]
+},
+"flexiones_pies_elevados": {
+"n": "Flexiones con pies elevados",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_inclinado",
+"why": "Patrón empuje inclinado; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Con los pies arriba trabaja más la parte alta del pecho. Cuerpo como una tabla.",
+"alias": [
+"decline push up",
+"flexiones declinadas",
+"lagartijas pies arriba",
+"Decline Push Up"
+],
+"como": [
+"Apoya los pies en un banco y las manos en el suelo, un poco más ancho que los hombros.",
+"Mantén el cuerpo recto de la cabeza a los talones.",
+"Baja el pecho hasta casi tocar el suelo.",
+"Empuja hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/1.jpg"
+]
+},
+"flexiones_inclinadas": {
+"n": "Flexiones inclinadas",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Manos en un banco: más fácil que en el suelo, ideal para partir.",
+"alias": [
+"incline push up",
+"flexiones en banco",
+"lagartijas inclinadas",
+"Incline Push Up"
+],
+"como": [
+"Apoya las manos en el borde de un banco, al ancho de hombros.",
+"Lleva los pies atrás hasta quedar con el cuerpo recto.",
+"Baja el pecho hacia el banco doblando los codos.",
+"Empuja hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/1.jpg"
+]
+},
+"press_inclinado_barra": {
+"n": "Press inclinado con barra",
+"eq": "Barra",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_inclinado",
+"why": "Patrón empuje inclinado; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Banco a 30-45°. Baja la barra a la parte alta del pecho, bajo las clavículas.",
+"alias": [
+"incline bench press",
+"press inclinado",
+"Barbell Incline Bench Press   Medium Grip"
+],
+"como": [
+"Acuéstate en el banco inclinado con los pies firmes en el suelo.",
+"Toma la barra un poco más ancho que los hombros y sácala del soporte.",
+"Bájala hasta la parte alta del pecho.",
+"Empuja hacia arriba hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Incline_Bench_Press_-_Medium_Grip/1.jpg"
+]
+},
+"press_inclinado_maquina": {
+"n": "Press inclinado en máquina",
+"eq": "Máquina",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_inclinado",
+"why": "Patrón empuje inclinado; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Asiento a una altura en que las manillas partan a la altura del pecho alto.",
+"alias": [
+"incline chest press",
+"press inclinado palanca",
+"Leverage Incline Chest Press"
+],
+"como": [
+"Ajusta el asiento y apoya bien la espalda.",
+"Toma las manillas con los codos un poco bajo los hombros.",
+"Empuja hacia arriba y adelante hasta casi estirar.",
+"Vuelve despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Incline_Chest_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Incline_Chest_Press/1.jpg"
+]
+},
+"press_inclinado_polea": {
+"n": "Press inclinado en polea",
+"eq": "Polea",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_inclinado",
+"why": "Patrón empuje inclinado; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Banco inclinado entre dos poleas bajas: tensión constante arriba.",
+"alias": [
+"incline cable press",
+"press inclinado cable",
+"Incline Cable Chest Press"
+],
+"como": [
+"Pon un banco inclinado entre las poleas bajas y toma una manilla en cada mano.",
+"Acuéstate con las manillas a los costados del pecho.",
+"Empuja hacia arriba juntando un poco las manos.",
+"Baja despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Cable_Chest_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Cable_Chest_Press/1.jpg"
+]
+},
+"press_inclinado_neutro": {
+"n": "Press inclinado con mancuernas agarre neutro",
+"eq": "Mancuernas",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_inclinado",
+"why": "Patrón empuje inclinado; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas enfrentadas; codos cerca del cuerpo al bajar.",
+"alias": [
+"incline neutral grip",
+"inclinado martillo",
+"Incline Dumbbell Bench With Palms Facing In"
+],
+"como": [
+"Siéntate en el banco inclinado con las mancuernas sobre los muslos y recuéstate.",
+"Ponlas sobre el pecho con las palmas mirándose.",
+"Baja hasta los costados del pecho alto.",
+"Empuja hacia arriba y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Bench_With_Palms_Facing_In/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Bench_With_Palms_Facing_In/1.jpg"
+]
+},
+"aperturas_inclinadas": {
+"n": "Aperturas inclinadas con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"pecho"
+],
+"s": [
+"front"
+],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_horizontal",
+"why": "Patrón cerrar los brazos; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos apenas doblados y fijos; abre hasta sentir estiramiento, no más.",
+"alias": [
+"incline flyes",
+"aperturas banco inclinado",
+"Incline Dumbbell Flyes"
+],
+"como": [
+"Acuéstate en el banco inclinado con las mancuernas arriba y las palmas mirándose.",
+"Abre los brazos en arco hacia los lados.",
+"Baja hasta sentir el pecho estirado.",
+"Ciérralos en el mismo arco hasta juntar las mancuernas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Flyes/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Flyes/1.jpg"
+]
+},
+"aperturas_polea_plano": {
+"n": "Aperturas en polea en banco plano",
+"eq": "Polea",
+"p": [
+"pecho"
+],
+"s": [
+"front"
+],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_horizontal",
+"why": "Patrón cerrar los brazos; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Igual que las aperturas con mancuernas, pero con tensión también arriba.",
+"alias": [
+"cable flyes",
+"aperturas cable banco",
+"Flat Bench Cable Flyes"
+],
+"como": [
+"Pon un banco plano entre dos poleas bajas y toma una manilla en cada mano.",
+"Acuéstate con los brazos arriba y los codos un poco doblados.",
+"Abre en arco hasta sentir el pecho estirado.",
+"Cierra juntando las manos sobre el pecho."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flat_Bench_Cable_Flyes/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flat_Bench_Cable_Flyes/1.jpg"
+]
+},
+"aperturas_polea_inclinado": {
+"n": "Aperturas en polea en banco inclinado",
+"eq": "Polea",
+"p": [
+"pecho"
+],
+"s": [
+"front"
+],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_horizontal",
+"why": "Patrón cerrar los brazos; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Para la parte alta del pecho. Mismo arco de siempre, sin convertirlo en press.",
+"alias": [
+"incline cable fly",
+"aperturas inclinadas cable",
+"Incline Cable Flye"
+],
+"como": [
+"Pon un banco inclinado entre dos poleas bajas y toma una manilla en cada mano.",
+"Recuéstate con los brazos arriba y los codos un poco doblados.",
+"Abre los brazos en arco hacia los lados.",
+"Ciérralos hasta juntar las manos sobre el pecho alto."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Cable_Flye/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Cable_Flye/1.jpg"
+]
+},
+"cruce_polea_baja": {
+"n": "Cruce de poleas desde abajo",
+"eq": "Polea",
+"p": [
+"pecho"
+],
+"s": [
+"front"
+],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_horizontal",
+"why": "Patrón cerrar los brazos; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube las manos desde abajo hacia la altura del mentón: carga el pecho alto.",
+"alias": [
+"low cable crossover",
+"cruce de poleas bajo",
+"Low Cable Crossover"
+],
+"como": [
+"Pon las poleas abajo y toma una manilla en cada mano.",
+"Da un paso adelante con los brazos abajo y un poco abiertos.",
+"Sube las manos en arco hasta juntarlas frente al pecho alto.",
+"Baja despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/1.jpg"
+]
+},
+"aperturas_polea_un_brazo": {
+"n": "Cruce de polea a un brazo",
+"eq": "Polea",
+"p": [
+"pecho"
+],
+"s": [
+"front"
+],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_horizontal",
+"why": "Patrón cerrar los brazos; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Un brazo a la vez permite cruzar más allá de la línea media.",
+"alias": [
+"single arm crossover",
+"cruce un brazo",
+"Single Arm Cable Crossover"
+],
+"como": [
+"Pon la polea alta y toma la manilla con la mano más lejana.",
+"Párate de lado a la máquina con el brazo abierto.",
+"Lleva la mano en arco hacia la cadera contraria.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Cable_Crossover/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Cable_Crossover/1.jpg"
+]
+},
+"aperturas_declinadas": {
+"n": "Aperturas declinadas con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"pecho"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_horizontal",
+"why": "Patrón cerrar los brazos; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Carga la parte baja del pecho. Peso moderado.",
+"alias": [
+"decline flyes",
+"aperturas declinado",
+"Decline Dumbbell Flyes"
+],
+"como": [
+"Acuéstate en el banco declinado con los pies trabados y las mancuernas arriba.",
+"Con los codos un poco doblados, abre los brazos en arco.",
+"Baja hasta sentir estiramiento en el pecho.",
+"Ciérralos hasta juntar las mancuernas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Flyes/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Flyes/1.jpg"
+]
+},
+"pullover_doblado": {
+"n": "Pullover con mancuerna brazos doblados",
+"eq": "Mancuernas",
+"p": [
+"pecho"
+],
+"s": [
+"espalda",
+"tri"
+],
+"comp": true,
+"fat": "media",
+"pat": "extension_hombro",
+"why": "Patrón extensión de hombro; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cadera baja y costillas abajo. Baja hasta donde el hombro esté cómodo.",
+"alias": [
+"pullover pecho",
+"bent arm pullover",
+"Bent Arm Dumbbell Pullover"
+],
+"como": [
+"Acuéstate cruzado en un banco con la parte alta de la espalda apoyada.",
+"Sostén una mancuerna con las dos manos sobre el pecho, codos doblados.",
+"Llévala hacia atrás por sobre la cabeza.",
+"Vuelve al punto inicial apretando el pecho."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Dumbbell_Pullover/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Dumbbell_Pullover/1.jpg"
+]
+},
+"press_suelo_mancuernas": {
+"n": "Press en el suelo con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El suelo corta el recorrido: menos hombro y más tríceps.",
+"alias": [
+"floor press",
+"press en suelo",
+"Dumbbell Floor Press"
+],
+"como": [
+"Acuéstate en el suelo con las rodillas dobladas y una mancuerna en cada mano.",
+"Parte con los brazos estirados sobre el pecho.",
+"Baja hasta que los codos toquen el suelo.",
+"Empuja hasta estirar y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/1.jpg"
+]
+},
+"press_suelo_barra": {
+"n": "Press en el suelo con barra",
+"eq": "Barra",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pausa breve con los codos en el suelo, sin rebotar.",
+"alias": [
+"barbell floor press",
+"press suelo barra",
+"Floor Press"
+],
+"como": [
+"Acuéstate en el suelo dentro de un rack con la barra a la altura de los brazos estirados.",
+"Sácala y sostenla sobre el pecho.",
+"Bájala hasta que los codos toquen el suelo.",
+"Empuja hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/1.jpg"
+]
+},
+"press_militar_barra": {
+"n": "Press militar con barra de pie",
+"eq": "Barra",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Glúteos y abdomen apretados para no arquear la espalda. Mete la cabeza bajo la barra al final.",
+"alias": [
+"overhead press",
+"press militar",
+"OHP",
+"Standing Military Press"
+],
+"como": [
+"Saca la barra del rack a la altura de las clavículas, agarre al ancho de hombros.",
+"Párate firme con los pies al ancho de cadera.",
+"Empuja la barra hacia arriba pasando cerca de la cara.",
+"Estira los brazos arriba y baja controlando hasta las clavículas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Military_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Military_Press/1.jpg"
+]
+},
+"press_militar_sentado": {
+"n": "Press militar con barra sentado",
+"eq": "Barra",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Respaldo casi vertical y espalda pegada.",
+"alias": [
+"seated military press",
+"press militar sentado",
+"Seated Barbell Military Press"
+],
+"como": [
+"Siéntate en un banco con respaldo dentro del rack.",
+"Toma la barra al ancho de hombros y sácala a la altura de las clavículas.",
+"Empújala hacia arriba hasta estirar los brazos.",
+"Bájala controlada hasta el mentón."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Barbell_Military_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Barbell_Military_Press/1.jpg"
+]
+},
+"press_hombro_smith": {
+"n": "Press de hombro en Smith",
+"eq": "Smith",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Ubica el banco para que la barra baje frente a la cara, no sobre la cabeza.",
+"alias": [
+"smith shoulder press",
+"press militar smith",
+"Smith Machine Overhead Shoulder Press"
+],
+"como": [
+"Pon un banco con respaldo vertical bajo la barra del Smith.",
+"Tómala al ancho de hombros y desbloquéala.",
+"Bájala hasta la altura del mentón.",
+"Empuja hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Overhead_Shoulder_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Overhead_Shoulder_Press/1.jpg"
+]
+},
+"press_hombro_palanca": {
+"n": "Press de hombro en máquina de palanca",
+"eq": "Máquina",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Manillas a la altura de los hombros al partir.",
+"alias": [
+"hammer shoulder press",
+"press hombro palanca",
+"Leverage Shoulder Press"
+],
+"como": [
+"Ajusta el asiento y siéntate con la espalda apoyada.",
+"Toma las manillas a la altura de los hombros.",
+"Empuja hacia arriba hasta casi estirar los brazos.",
+"Baja despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Shoulder_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Shoulder_Press/1.jpg"
+]
+},
+"press_hombro_polea": {
+"n": "Press de hombro en polea",
+"eq": "Polea",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Tensión pareja en todo el recorrido; sirve para series largas.",
+"alias": [
+"cable shoulder press",
+"press hombro cable",
+"Cable Shoulder Press"
+],
+"como": [
+"Pon las poleas bajas y siéntate en un banco con respaldo entre ellas.",
+"Toma las manillas y súbelas a la altura de los hombros.",
+"Empuja hacia arriba hasta estirar los brazos.",
+"Baja despacio a la altura de los hombros."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Shoulder_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Shoulder_Press/1.jpg"
+]
+},
+"press_hombro_mancuernas_pie": {
+"n": "Press de hombro con mancuernas de pie",
+"eq": "Mancuernas",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat",
+"abs"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "De pie el abdomen trabaja para que no arquees la espalda.",
+"alias": [
+"standing dumbbell press",
+"press de pie mancuernas",
+"Standing Dumbbell Press"
+],
+"como": [
+"De pie, sube las mancuernas a la altura de los hombros.",
+"Aprieta glúteos y abdomen.",
+"Empuja las mancuernas hacia arriba hasta estirar los brazos.",
+"Baja controlando hasta los hombros."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Press/1.jpg"
+]
+},
+"press_hombro_un_brazo": {
+"n": "Press de hombro a un brazo con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"abs"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Un lado a la vez exige al abdomen y deja ver si un brazo es más débil.",
+"alias": [
+"one arm press",
+"press unilateral",
+"Dumbbell One Arm Shoulder Press"
+],
+"como": [
+"De pie o sentado, sube una mancuerna a la altura del hombro.",
+"Pon la otra mano en la cintura y mantén el cuerpo derecho.",
+"Empuja la mancuerna hacia arriba hasta estirar el brazo.",
+"Baja controlando y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Shoulder_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Shoulder_Press/1.jpg"
+]
+},
+"elevacion_frontal_mancuernas": {
+"n": "Elevación frontal con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"front"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_hombro",
+"why": "Patrón elevación frontal; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube hasta la altura de los ojos, sin balancear el cuerpo.",
+"alias": [
+"front raise",
+"elevaciones frontales",
+"deltoides anterior",
+"Front Dumbbell Raise"
+],
+"como": [
+"De pie, toma una mancuerna en cada mano frente a los muslos.",
+"Con los codos apenas doblados, sube una o ambas al frente.",
+"Para a la altura de los ojos.",
+"Baja despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Dumbbell_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Dumbbell_Raise/1.jpg"
+]
+},
+"elevacion_frontal_polea": {
+"n": "Elevación frontal en polea",
+"eq": "Polea",
+"p": [
+"front"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_hombro",
+"why": "Patrón elevación frontal; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "De espaldas a la polea, con el cable entre las piernas.",
+"alias": [
+"cable front raise",
+"elevación frontal cable",
+"Front Cable Raise"
+],
+"como": [
+"Pon la polea baja con una manilla y párate de espaldas a la máquina.",
+"Toma la manilla con el brazo estirado frente al muslo.",
+"Sube el brazo al frente hasta la altura de los ojos.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Cable_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Cable_Raise/1.jpg"
+]
+},
+"elevacion_frontal_disco": {
+"n": "Elevación frontal con disco",
+"eq": "Otro",
+"p": [
+"front"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_hombro",
+"why": "Patrón elevación frontal; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Toma el disco por los lados, como un volante.",
+"alias": [
+"plate raise",
+"elevación disco",
+"Front Plate Raise"
+],
+"como": [
+"De pie, sostén un disco con las dos manos frente a la cadera.",
+"Con los brazos casi estirados, súbelo al frente.",
+"Para a la altura de los ojos.",
+"Baja controlando y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Plate_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Plate_Raise/1.jpg"
+]
+},
+"elevacion_frontal_barra": {
+"n": "Elevación frontal con barra",
+"eq": "Barra",
+"p": [
+"front"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_hombro",
+"why": "Patrón elevación frontal; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Peso liviano; sin echar el cuerpo atrás.",
+"alias": [
+"barbell front raise",
+"elevación frontal barra",
+"Standing Front Barbell Raise Over Head"
+],
+"como": [
+"De pie, toma una barra con las palmas hacia abajo al ancho de hombros.",
+"Súbela al frente con los brazos casi estirados.",
+"Llega a la altura de los ojos o un poco más.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Front_Barbell_Raise_Over_Head/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Front_Barbell_Raise_Over_Head/1.jpg"
+]
+},
+"lateral_sentado": {
+"n": "Elevaciones laterales sentado",
+"eq": "Mancuernas",
+"p": [
+"lat"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"why": "Patrón elevación lateral; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sentado no hay impulso de piernas. Sube hasta la altura de los hombros.",
+"alias": [
+"seated lateral raise",
+"laterales sentado",
+"Seated Side Lateral Raise"
+],
+"como": [
+"Siéntate al borde de un banco con una mancuerna en cada mano a los costados.",
+"Con los codos un poco doblados, sube los brazos hacia los lados.",
+"Para cuando lleguen a la altura de los hombros.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Side_Lateral_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Side_Lateral_Raise/1.jpg"
+]
+},
+"lateral_un_brazo": {
+"n": "Elevación lateral a un brazo",
+"eq": "Mancuernas",
+"p": [
+"lat"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"why": "Patrón elevación lateral; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Agárrate de algo con la otra mano e inclínate un poco hacia afuera.",
+"alias": [
+"one arm lateral raise",
+"lateral unilateral",
+"One Arm Side Laterals"
+],
+"como": [
+"Toma una mancuerna con una mano y agárrate de un soporte con la otra.",
+"Inclínate levemente alejándote del soporte.",
+"Sube el brazo hacia el lado hasta la altura del hombro.",
+"Baja lento y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Side_Laterals/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Side_Laterals/1.jpg"
+]
+},
+"lateral_inclinado": {
+"n": "Elevación lateral acostado de lado",
+"eq": "Mancuernas",
+"p": [
+"lat"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"why": "Patrón elevación lateral; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Acostado en un banco inclinado, la tensión empieza desde abajo.",
+"alias": [
+"incline lateral raise",
+"lateral acostado",
+"One Arm Incline Lateral Raise"
+],
+"como": [
+"Acuéstate de lado sobre un banco inclinado con una mancuerna en la mano de arriba.",
+"Deja el brazo colgando hacia el suelo frente a ti.",
+"Súbelo en arco hasta que quede casi vertical.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Incline_Lateral_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Incline_Lateral_Raise/1.jpg"
+]
+},
+"lateral_polea_baja": {
+"n": "Elevación lateral en polea baja de pie",
+"eq": "Polea",
+"p": [
+"lat"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"why": "Patrón elevación lateral; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El cable pasa por delante del cuerpo; sube hasta la altura del hombro.",
+"alias": [
+"cable lateral raise",
+"lateral polea de pie",
+"Standing Low Pulley Deltoid Raise"
+],
+"como": [
+"Pon una manilla en la polea baja y tómala con la mano más lejana.",
+"Párate de lado a la máquina.",
+"Sube el brazo hacia afuera con el codo apenas doblado.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Low-Pulley_Deltoid_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Low-Pulley_Deltoid_Raise/1.jpg"
+]
+},
+"press_cubano": {
+"n": "Press cubano",
+"eq": "Mancuernas",
+"p": [
+"post"
+],
+"s": [
+"lat",
+"trap"
+],
+"comp": true,
+"fat": "baja",
+"pat": "rotacion_externa",
+"why": "Patrón rotación externa; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Peso muy liviano: es para la salud del hombro, no para levantar mucho.",
+"alias": [
+"cuban press",
+"rotación externa con press",
+"Cuban Press"
+],
+"como": [
+"De pie, sube las mancuernas como un remo al mentón hasta que los codos queden a la altura de los hombros.",
+"Gira los antebrazos hacia arriba sin bajar los codos.",
+"Empuja las mancuernas sobre la cabeza.",
+"Deshaz el camino despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cuban_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cuban_Press/1.jpg"
+]
+},
+"vuelos_polea": {
+"n": "Vuelos posteriores en polea",
+"eq": "Polea",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"why": "Patrón abrir los brazos atrás; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cruza los cables: mano derecha toma la polea izquierda y al revés.",
+"alias": [
+"rear delt fly cable",
+"pájaros en polea",
+"cruce inverso",
+"Cable Rear Delt Fly"
+],
+"como": [
+"Pon las poleas a la altura de los hombros y cruza los cables.",
+"Toma cada uno con la mano contraria, brazos estirados al frente.",
+"Abre los brazos hacia atrás hasta que queden en cruz.",
+"Vuelve despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rear_Delt_Fly/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rear_Delt_Fly/1.jpg"
+]
+},
+"vuelos_inclinado": {
+"n": "Vuelos posteriores con pecho apoyado",
+"eq": "Mancuernas",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"why": "Patrón abrir los brazos atrás; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Apoyar la cabeza o el pecho evita el balanceo.",
+"alias": [
+"rear delt raise",
+"pájaros apoyado",
+"Bent Over Dumbbell Rear Delt Raise With Head On Bench"
+],
+"como": [
+"Inclínate hacia adelante apoyando la frente en un banco inclinado.",
+"Deja colgar una mancuerna en cada mano.",
+"Abre los brazos hacia los lados con los codos apenas doblados.",
+"Baja despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/1.jpg"
+]
+},
+"vuelos_acostado": {
+"n": "Vuelos posteriores acostado boca abajo",
+"eq": "Mancuernas",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"why": "Patrón abrir los brazos atrás; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pulgares un poco hacia abajo y peso liviano.",
+"alias": [
+"lying rear delt raise",
+"pájaros acostado",
+"Dumbbell Lying Rear Lateral Raise"
+],
+"como": [
+"Acuéstate boca abajo en un banco inclinado con una mancuerna en cada mano.",
+"Deja los brazos colgando con los codos apenas doblados.",
+"Ábrelos hacia los lados hasta la altura de los hombros.",
+"Baja controlando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lying_Rear_Lateral_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lying_Rear_Lateral_Raise/1.jpg"
+]
+},
+"vuelos_de_pie": {
+"n": "Vuelos posteriores de pie inclinado",
+"eq": "Mancuernas",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"why": "Patrón abrir los brazos atrás; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Torso casi paralelo al suelo y espalda recta.",
+"alias": [
+"reverse flyes",
+"pájaros de pie",
+"bent over reverse fly",
+"Reverse Flyes"
+],
+"como": [
+"De pie, inclínate hacia adelante desde la cadera con las rodillas un poco dobladas.",
+"Deja colgar las mancuernas bajo el pecho.",
+"Abre los brazos hacia los lados hasta la altura de los hombros.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Flyes/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Flyes/1.jpg"
+]
+},
+"remo_cara_cuerda": {
+"n": "Remo con cuerda a la cara sentado",
+"eq": "Polea",
+"p": [
+"post"
+],
+"s": [
+"trap",
+"espalda"
+],
+"comp": true,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"why": "Patrón abrir los brazos atrás; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos altos, a la altura de los hombros, y tira hacia el cuello.",
+"alias": [
+"rear delt row",
+"remo posterior cuerda",
+"Cable Rope Rear Delt Rows"
+],
+"como": [
+"Pon una cuerda en la polea a la altura del pecho y siéntate frente a ella.",
+"Tómala con las palmas hacia abajo.",
+"Tira hacia la cara abriendo los codos hacia los lados.",
+"Vuelve despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Rear-Delt_Rows/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Rear-Delt_Rows/1.jpg"
+]
+},
+"remo_posterior_barra": {
+"n": "Remo posterior con barra",
+"eq": "Barra",
+"p": [
+"post"
+],
+"s": [
+"espalda",
+"trap",
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "abduccion_horizontal",
+"why": "Patrón abrir los brazos atrás; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos abiertos y barra hacia el pecho alto, no hacia el ombligo.",
+"alias": [
+"rear delt row barbell",
+"remo abierto",
+"Barbell Rear Delt Row"
+],
+"como": [
+"Inclínate hacia adelante con la espalda recta y toma la barra con agarre ancho.",
+"Deja colgar la barra con los brazos estirados.",
+"Súbela hacia el pecho alto abriendo los codos.",
+"Baja controlando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Rear_Delt_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Rear_Delt_Row/1.jpg"
+]
+},
+"rotacion_externa_polea": {
+"n": "Rotación externa en polea",
+"eq": "Polea",
+"p": [
+"post"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "rotacion_externa",
+"why": "Patrón rotación externa; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codo pegado al cuerpo (una toalla enrollada ayuda) y peso muy liviano.",
+"alias": [
+"external rotation",
+"rotador externo",
+"manguito rotador",
+"External Rotation with Cable"
+],
+"como": [
+"Pon la polea a la altura del codo y párate de lado.",
+"Toma la manilla con la mano más lejana, codo doblado a 90° y pegado al cuerpo.",
+"Gira el antebrazo hacia afuera sin despegar el codo.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation_with_Cable/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation_with_Cable/1.jpg"
+]
+},
+"rotacion_externa_mancuerna": {
+"n": "Rotación externa con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"post"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "rotacion_externa",
+"why": "Patrón rotación externa; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Muy liviano. Es prevención, no fuerza máxima.",
+"alias": [
+"external rotation dumbbell",
+"manguito rotador mancuerna",
+"External Rotation"
+],
+"como": [
+"Acuéstate de lado con una mancuerna en la mano de arriba.",
+"Codo doblado a 90° y pegado a la cintura.",
+"Gira el antebrazo hacia arriba sin despegar el codo.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation/1.jpg"
+]
+},
+"triceps_polea_barra": {
+"n": "Extensión de tríceps en polea con barra",
+"eq": "Polea",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos pegados al cuerpo y quietos; solo se mueven los antebrazos.",
+"alias": [
+"pushdown",
+"jalón de tríceps",
+"tríceps en polea barra",
+"Triceps Pushdown"
+],
+"como": [
+"Pon una barra recta o en V en la polea alta y tómala con las palmas hacia abajo.",
+"Pega los codos a los costados con los antebrazos paralelos al suelo.",
+"Empuja la barra hacia abajo hasta estirar los brazos.",
+"Sube despacio hasta la altura del pecho."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+]
+},
+"triceps_polea_v": {
+"n": "Extensión de tríceps en polea con barra V",
+"eq": "Polea",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La barra en V deja las muñecas en una posición más natural.",
+"alias": [
+"v bar pushdown",
+"tríceps barra v",
+"Triceps Pushdown   V Bar Attachment"
+],
+"como": [
+"Pon la barra en V en la polea alta y tómala.",
+"Codos pegados al cuerpo y el torso un poco inclinado.",
+"Empuja hacia abajo hasta estirar los brazos.",
+"Vuelve despacio sin despegar los codos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_V-Bar_Attachment/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_V-Bar_Attachment/1.jpg"
+]
+},
+"triceps_polea_supino": {
+"n": "Extensión de tríceps en polea agarre supino",
+"eq": "Polea",
+"p": [
+"tri"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas hacia arriba: usa menos peso que en el agarre normal.",
+"alias": [
+"reverse grip pushdown",
+"tríceps agarre invertido",
+"Reverse Grip Triceps Pushdown"
+],
+"como": [
+"Pon una barra recta en la polea alta y tómala con las palmas hacia arriba.",
+"Pega los codos a los costados.",
+"Empuja hacia abajo hasta estirar los brazos.",
+"Sube controlando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Triceps_Pushdown/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Triceps_Pushdown/1.jpg"
+]
+},
+"triceps_polea_un_brazo": {
+"n": "Extensión de tríceps en polea a un brazo",
+"eq": "Polea",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Un brazo a la vez para igualar lados.",
+"alias": [
+"one arm pushdown",
+"tríceps unilateral polea",
+"Cable One Arm Tricep Extension"
+],
+"como": [
+"Pon una manilla en la polea alta y tómala con una mano.",
+"Pega el codo al cuerpo con el antebrazo paralelo al suelo.",
+"Estira el brazo hacia abajo.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_One_Arm_Tricep_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_One_Arm_Tricep_Extension/1.jpg"
+]
+},
+"triceps_cuerda_sobre_cabeza": {
+"n": "Extensión de tríceps con cuerda sobre la cabeza",
+"eq": "Polea",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo_arriba",
+"why": "Patrón extensión de codo sobre la cabeza; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Con los brazos arriba el tríceps se estira más. Codos apuntando al frente.",
+"alias": [
+"overhead rope extension",
+"tríceps sobre cabeza polea",
+"francés en polea",
+"Cable Rope Overhead Triceps Extension"
+],
+"como": [
+"Pon una cuerda en la polea, date vuelta y tómala sobre la cabeza.",
+"Da un paso adelante e inclina un poco el torso.",
+"Estira los brazos hacia adelante y arriba.",
+"Dobla los codos despacio hasta sentir estiramiento y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Overhead_Triceps_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Overhead_Triceps_Extension/1.jpg"
+]
+},
+"triceps_mancuerna_sobre_cabeza": {
+"n": "Extensión de tríceps con mancuerna sobre la cabeza",
+"eq": "Mancuernas",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo_arriba",
+"why": "Patrón extensión de codo sobre la cabeza; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos cerca de la cabeza y mirando al frente.",
+"alias": [
+"overhead dumbbell extension",
+"copa",
+"tríceps tras nuca",
+"Standing Dumbbell Triceps Extension"
+],
+"como": [
+"De pie o sentado, toma una mancuerna con las dos manos sobre la cabeza.",
+"Bájala por detrás de la cabeza doblando los codos.",
+"Llega hasta sentir el tríceps estirado.",
+"Estira los brazos hacia arriba y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/1.jpg"
+]
+},
+"triceps_sentado_mancuerna": {
+"n": "Extensión de tríceps sentado con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo_arriba",
+"why": "Patrón extensión de codo sobre la cabeza; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sentado con respaldo, la espalda no se arquea.",
+"alias": [
+"seated triceps press",
+"copa sentado",
+"Seated Triceps Press"
+],
+"como": [
+"Siéntate en un banco con respaldo y sostén una mancuerna con las dos manos sobre la cabeza.",
+"Bájala por detrás de la cabeza.",
+"Mantén los codos cerca de la cabeza.",
+"Súbela estirando los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Triceps_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Triceps_Press/1.jpg"
+]
+},
+"triceps_polea_tras_nuca_un_brazo": {
+"n": "Extensión de tríceps tras nuca a un brazo",
+"eq": "Mancuernas",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo_arriba",
+"why": "Patrón extensión de codo sobre la cabeza; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La otra mano puede sujetar el codo para que no se abra.",
+"alias": [
+"one arm overhead extension",
+"tríceps unilateral tras nuca",
+"Dumbbell One Arm Triceps Extension"
+],
+"como": [
+"Sentado o de pie, sube una mancuerna sobre la cabeza con el brazo estirado.",
+"Bájala por detrás de la cabeza doblando el codo.",
+"Mantén el codo apuntando al techo.",
+"Estira el brazo y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Triceps_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Triceps_Extension/1.jpg"
+]
+},
+"patada_triceps": {
+"n": "Patada de tríceps con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El brazo queda pegado al cuerpo y paralelo al suelo; solo se mueve el antebrazo.",
+"alias": [
+"kickback",
+"patada de tríceps",
+"Tricep Dumbbell Kickback"
+],
+"como": [
+"Apoya una rodilla y una mano en un banco, con la espalda recta.",
+"Toma la mancuerna con el brazo pegado al cuerpo y el codo doblado.",
+"Estira el brazo hacia atrás.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Tricep_Dumbbell_Kickback/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Tricep_Dumbbell_Kickback/1.jpg"
+]
+},
+"triceps_maquina": {
+"n": "Extensión de tríceps en máquina",
+"eq": "Máquina",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Alinea el codo con el eje de giro de la máquina.",
+"alias": [
+"triceps machine",
+"máquina de tríceps",
+"Machine Triceps Extension"
+],
+"como": [
+"Ajusta el asiento y apoya los brazos en el cojín.",
+"Toma las manillas con los codos doblados.",
+"Estira los brazos empujando hacia abajo.",
+"Vuelve despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Triceps_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Triceps_Extension/1.jpg"
+]
+},
+"fondos_maquina": {
+"n": "Fondos en máquina",
+"eq": "Máquina",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical_abajo",
+"why": "Patrón empuje hacia abajo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Torso derecho para cargar el tríceps; baja hasta 90° en el codo.",
+"alias": [
+"dip machine",
+"fondos máquina",
+"Dip Machine"
+],
+"como": [
+"Siéntate en la máquina y toma las manillas a los costados.",
+"Empuja hacia abajo hasta estirar los brazos.",
+"Sube controlando hasta que los codos queden a 90°.",
+"Repite sin despegar la espalda."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dip_Machine/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dip_Machine/1.jpg"
+]
+},
+"fondos_banco": {
+"n": "Fondos en banco",
+"eq": "Sin máquina",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical_abajo",
+"why": "Patrón empuje hacia abajo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La espalda baja cerca del banco. Si molesta el hombro, no bajes tanto.",
+"alias": [
+"bench dips",
+"fondos en silla",
+"Bench Dips"
+],
+"como": [
+"Siéntate en el borde de un banco con las manos al lado de la cadera.",
+"Despega la cadera del banco y estira las piernas al frente.",
+"Baja doblando los codos hasta unos 90°.",
+"Empuja hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/1.jpg"
+]
+},
+"fondos_paralelas": {
+"n": "Fondos en paralelas",
+"eq": "Sin máquina",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical_abajo",
+"why": "Patrón empuje hacia abajo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cuerpo derecho y codos hacia atrás para cargar el tríceps.",
+"alias": [
+"parallel bar dips",
+"fondos",
+"Parallel Bar Dip"
+],
+"como": [
+"Súbete a las paralelas con los brazos estirados y el cuerpo vertical.",
+"Baja doblando los codos hacia atrás.",
+"Para cuando los brazos queden paralelos al suelo.",
+"Empuja hasta estirar y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Parallel_Bar_Dip/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Parallel_Bar_Dip/1.jpg"
+]
+},
+"press_cerrado_barra": {
+"n": "Press de banca agarre cerrado",
+"eq": "Barra",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Manos al ancho de hombros, no más juntas. Codos pegados al bajar.",
+"alias": [
+"close grip bench",
+"press cerrado",
+"Close Grip Barbell Bench Press"
+],
+"como": [
+"Acuéstate en el banco y toma la barra al ancho de hombros.",
+"Sácala del soporte con los brazos estirados.",
+"Bájala hasta la parte baja del pecho con los codos cerca del cuerpo.",
+"Empuja hasta estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+]
+},
+"press_cerrado_smith": {
+"n": "Press cerrado en Smith",
+"eq": "Smith",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La guía te deja empujar sin preocuparte del equilibrio.",
+"alias": [
+"smith close grip",
+"press cerrado smith",
+"Smith Machine Close Grip Bench Press"
+],
+"como": [
+"Pon un banco plano bajo la barra del Smith.",
+"Tómala al ancho de hombros y desbloquéala.",
+"Bájala hasta el pecho con los codos pegados.",
+"Empuja hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Close-Grip_Bench_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Close-Grip_Bench_Press/1.jpg"
+]
+},
+"press_cerrado_mancuernas": {
+"n": "Press cerrado con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Mancuernas juntas, tocándose todo el recorrido.",
+"alias": [
+"close grip dumbbell press",
+"press juntas",
+"Close Grip Dumbbell Press"
+],
+"como": [
+"Acuéstate en el banco con las mancuernas juntas sobre el pecho, palmas enfrentadas.",
+"Bájalas juntas hasta el pecho con los codos pegados.",
+"Empuja hacia arriba sin separarlas.",
+"Repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Dumbbell_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Dumbbell_Press/1.jpg"
+]
+},
+"rompecraneos_mancuernas": {
+"n": "Rompecráneos con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas enfrentadas y codos apuntando al techo.",
+"alias": [
+"dumbbell skullcrusher",
+"francés mancuernas",
+"Lying Dumbbell Tricep Extension"
+],
+"como": [
+"Acuéstate en el banco con las mancuernas arriba y las palmas mirándose.",
+"Dobla los codos y baja las mancuernas a los lados de la cabeza.",
+"Mantén los brazos quietos.",
+"Estira los codos para volver arriba."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Dumbbell_Tricep_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Dumbbell_Tricep_Extension/1.jpg"
+]
+},
+"triceps_polea_tumbado": {
+"n": "Extensión de tríceps en polea acostado",
+"eq": "Polea",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Como el press francés, pero con tensión constante.",
+"alias": [
+"lying cable extension",
+"francés en polea",
+"Cable Lying Triceps Extension"
+],
+"como": [
+"Pon un banco frente a la polea baja y acuéstate con la cabeza hacia la máquina.",
+"Toma la barra con los brazos estirados sobre el pecho.",
+"Baja la barra hacia la frente doblando los codos.",
+"Estira los brazos y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Lying_Triceps_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Lying_Triceps_Extension/1.jpg"
+]
+},
+"flexiones_diamante": {
+"n": "Flexiones cerradas",
+"eq": "Sin máquina",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Manos bajo los hombros o más juntas y codos rozando el cuerpo.",
+"alias": [
+"diamond push up",
+"flexiones diamante",
+"lagartijas cerradas",
+"Push Ups   Close Triceps Position"
+],
+"como": [
+"Ponte en posición de flexión con las manos juntas bajo el pecho.",
+"Cuerpo recto de cabeza a talones.",
+"Baja doblando los codos pegados al cuerpo.",
+"Empuja hasta estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_-_Close_Triceps_Position/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_-_Close_Triceps_Position/1.jpg"
+]
+},
+"press_jm": {
+"n": "Press JM",
+"eq": "Barra",
+"p": [
+"tri"
+],
+"s": [
+"pecho"
+],
+"comp": false,
+"fat": "media",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Mezcla de press cerrado y rompecráneos: baja la barra hacia el mentón con los codos al frente.",
+"alias": [
+"jm press",
+"JM Press"
+],
+"como": [
+"Acuéstate en el banco con la barra en agarre cerrado sobre el pecho.",
+"Baja la barra hacia el mentón llevando los codos hacia los pies.",
+"Para unos centímetros antes del cuello.",
+"Empuja de vuelta hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/JM_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/JM_Press/1.jpg"
+]
+},
+"dominadas_supinas": {
+"n": "Dominadas supinas",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"ante"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas hacia ti: más bíceps que la dominada normal. Baja hasta estirar los brazos.",
+"alias": [
+"chin up",
+"dominada supina",
+"dominada agarre supino",
+"Chin Up"
+],
+"como": [
+"Cuélgate de la barra con las palmas hacia ti, al ancho de hombros.",
+"Tira hasta que el mentón pase la barra.",
+"Lleva el pecho hacia la barra y los codos hacia abajo.",
+"Baja controlado hasta estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/1.jpg"
+]
+},
+"dominadas_asistidas": {
+"n": "Dominadas asistidas",
+"eq": "Máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Con elástico o máquina asistida: anota la ayuda como peso negativo.",
+"alias": [
+"assisted pull up",
+"dominadas con elástico",
+"máquina asistida",
+"Band Assisted Pull Up"
+],
+"como": [
+"Pon el elástico en la barra (o la rodilla en la máquina asistida).",
+"Cuélgate con agarre un poco más ancho que los hombros.",
+"Tira hasta pasar el mentón por sobre la barra.",
+"Baja despacio hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/1.jpg"
+]
+},
+"dominadas_lastre": {
+"n": "Dominadas con lastre",
+"eq": "Otro",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"ante"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cinturón con disco o mancuerna entre los pies. Rango completo siempre.",
+"alias": [
+"weighted pull ups",
+"dominadas con peso",
+"Weighted Pull Ups"
+],
+"como": [
+"Ponte el cinturón con el peso colgando.",
+"Cuélgate de la barra con agarre de dominada.",
+"Tira hasta pasar el mentón por sobre la barra.",
+"Baja controlado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/1.jpg"
+]
+},
+"jalon_cerrado": {
+"n": "Jalón al pecho agarre cerrado",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Agarre al ancho de hombros con palmas hacia abajo; tira al pecho alto.",
+"alias": [
+"close grip pulldown",
+"jalón cerrado",
+"Close Grip Front Lat Pulldown"
+],
+"como": [
+"Siéntate en la máquina con los muslos trabados bajo los cojines.",
+"Toma la barra al ancho de hombros.",
+"Inclínate un poco atrás y tira la barra hacia el pecho alto.",
+"Sube despacio hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Front_Lat_Pulldown/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Front_Lat_Pulldown/1.jpg"
+]
+},
+"jalon_supino": {
+"n": "Jalón al pecho agarre supino",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas hacia ti y codos hacia las costillas.",
+"alias": [
+"underhand pulldown",
+"jalón supino",
+"reverse grip pulldown",
+"Underhand Cable Pulldowns"
+],
+"como": [
+"Siéntate con los muslos trabados y toma la barra con las palmas hacia ti.",
+"Inclínate un poco atrás con el pecho alto.",
+"Tira la barra hacia el pecho llevando los codos abajo.",
+"Sube despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Underhand_Cable_Pulldowns/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Underhand_Cable_Pulldowns/1.jpg"
+]
+},
+"jalon_un_brazo": {
+"n": "Jalón a un brazo",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Tira el codo hacia la cadera; un brazo a la vez permite más recorrido.",
+"alias": [
+"single arm pulldown",
+"jalón unilateral",
+"One Arm Lat Pulldown"
+],
+"como": [
+"Pon una manilla en la polea alta y siéntate trabando los muslos.",
+"Toma la manilla con un brazo estirado arriba.",
+"Tira llevando el codo hacia la cadera.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Lat_Pulldown/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Lat_Pulldown/1.jpg"
+]
+},
+"jalon_arrodillado": {
+"n": "Remo alto arrodillado en polea",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Arrodillado frente a la polea alta: útil si la máquina de jalón está ocupada.",
+"alias": [
+"kneeling pulldown",
+"jalón arrodillado",
+"Kneeling High Pulley Row"
+],
+"como": [
+"Pon una barra o cuerda en la polea alta y arrodíllate frente a ella.",
+"Tómala con los brazos estirados hacia arriba.",
+"Tira hacia el pecho llevando los codos hacia abajo y atrás.",
+"Vuelve despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_High_Pulley_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_High_Pulley_Row/1.jpg"
+]
+},
+"remo_mancuernas_dos": {
+"n": "Remo con dos mancuernas",
+"eq": "Mancuernas",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post",
+"lumbar"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Inclinado con la espalda recta; tira los codos hacia atrás pegados al cuerpo.",
+"alias": [
+"bent over dumbbell row",
+"remo inclinado mancuernas",
+"Bent Over Two Dumbbell Row"
+],
+"como": [
+"Toma una mancuerna en cada mano e inclínate desde la cadera, rodillas un poco dobladas.",
+"Deja colgar los brazos bajo los hombros.",
+"Tira las mancuernas hacia la cintura.",
+"Baja controlando y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/1.jpg"
+]
+},
+"remo_barra_supino": {
+"n": "Remo con barra agarre supino",
+"eq": "Barra",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"lumbar"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas hacia arriba, codos pegados: más dorsal bajo y bíceps.",
+"alias": [
+"reverse grip row",
+"remo Yates",
+"remo supino",
+"Reverse Grip Bent Over Rows"
+],
+"como": [
+"Toma la barra con las palmas hacia arriba al ancho de hombros.",
+"Inclínate desde la cadera con la espalda recta.",
+"Tira la barra hacia el ombligo.",
+"Baja controlando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Bent-Over_Rows/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Bent-Over_Rows/1.jpg"
+]
+},
+"remo_smith": {
+"n": "Remo en Smith",
+"eq": "Smith",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"lumbar"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La guía te deja concentrarte en la espalda.",
+"alias": [
+"smith row",
+"remo smith",
+"Smith Machine Bent Over Row"
+],
+"como": [
+"Pon la barra del Smith a media pierna.",
+"Tómala un poco más ancho que los hombros e inclínate con la espalda recta.",
+"Desbloquéala y tira hacia la parte baja del pecho.",
+"Baja controlando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Bent_Over_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Bent_Over_Row/1.jpg"
+]
+},
+"remo_landmine": {
+"n": "Remo landmine a un brazo",
+"eq": "Barra",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"lumbar"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Barra anclada en una esquina; párate al costado de ella.",
+"alias": [
+"landmine row",
+"remo barra en esquina",
+"meadows row",
+"One Arm Long Bar Row"
+],
+"como": [
+"Pon un extremo de la barra en una esquina o en el landmine y carga el otro.",
+"Párate al lado, inclinado, y toma la barra cerca del disco.",
+"Tira llevando el codo hacia atrás.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Long_Bar_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Long_Bar_Row/1.jpg"
+]
+},
+"remo_polea_un_brazo": {
+"n": "Remo en polea a un brazo",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Deja que el hombro se estire adelante y luego tira el codo atrás.",
+"alias": [
+"one arm cable row",
+"remo unilateral polea",
+"Seated One arm Cable Pulley Rows"
+],
+"como": [
+"Pon una manilla en la polea baja y siéntate frente a ella.",
+"Tómala con un brazo estirado.",
+"Tira la manilla hacia la cintura girando apenas el torso.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_One-arm_Cable_Pulley_Rows/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_One-arm_Cable_Pulley_Rows/1.jpg"
+]
+},
+"remo_alto_maquina": {
+"n": "Remo alto en máquina",
+"eq": "Máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Tiras desde arriba y adelante hacia los costados: entre jalón y remo.",
+"alias": [
+"high row",
+"remo alto",
+"Leverage High Row"
+],
+"como": [
+"Ajusta el asiento y traba los muslos.",
+"Toma las manillas con los brazos estirados hacia arriba y adelante.",
+"Tira hacia abajo y atrás hasta que las manos queden junto al pecho.",
+"Vuelve despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_High_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_High_Row/1.jpg"
+]
+},
+"remo_t_pecho_apoyado": {
+"n": "Remo T con pecho apoyado",
+"eq": "Máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pecho siempre pegado al cojín: cero impulso.",
+"alias": [
+"chest supported t bar",
+"remo T apoyado",
+"Lying T Bar Row"
+],
+"como": [
+"Acuéstate boca abajo en la máquina con el pecho en el cojín.",
+"Toma las manillas con los brazos estirados.",
+"Tira hacia arriba llevando los codos atrás.",
+"Baja controlando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_T-Bar_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_T-Bar_Row/1.jpg"
+]
+},
+"remo_invertido": {
+"n": "Remo invertido",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cuerpo recto como plancha. Más horizontal = más difícil.",
+"alias": [
+"inverted row",
+"remo australiano",
+"australian pull up",
+"Inverted Row"
+],
+"como": [
+"Ponte bajo una barra baja (Smith o rack) y tómala un poco más ancho que los hombros.",
+"Cuélgate con el cuerpo recto y los talones en el suelo.",
+"Tira el pecho hacia la barra.",
+"Baja controlado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/1.jpg"
+]
+},
+"remo_polea_cuerda_alto": {
+"n": "Remo en polea alta sentado",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"trap"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Siéntate alto en un banco frente a la polea baja para cambiar el ángulo.",
+"alias": [
+"elevated cable row",
+"remo polea elevado",
+"Elevated Cable Rows"
+],
+"como": [
+"Pon un banco frente a la polea baja y siéntate encima con los pies apoyados.",
+"Toma la manilla con los brazos estirados.",
+"Tira hacia el abdomen juntando los omóplatos.",
+"Vuelve despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elevated_Cable_Rows/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elevated_Cable_Rows/1.jpg"
+]
+},
+"pullover_barra": {
+"n": "Pullover con barra",
+"eq": "Barra",
+"p": [
+"espalda"
+],
+"s": [
+"pecho",
+"tri"
+],
+"comp": true,
+"fat": "media",
+"pat": "extension_hombro",
+"why": "Patrón extensión de hombro; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos doblados fijos; el movimiento es solo del hombro.",
+"alias": [
+"barbell pullover",
+"pullover barra",
+"Bent Arm Barbell Pullover"
+],
+"como": [
+"Acuéstate en un banco plano con una barra (o barra Z) sobre el pecho.",
+"Con los codos doblados, llévala hacia atrás por sobre la cabeza.",
+"Baja hasta sentir la espalda estirada.",
+"Tráela de vuelta sobre el pecho."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Barbell_Pullover/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Barbell_Pullover/1.jpg"
+]
+},
+"remo_mancuerna_neutro": {
+"n": "Remo con mancuernas agarre neutro",
+"eq": "Mancuernas",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"lumbar"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas enfrentadas y codos rozando el cuerpo.",
+"alias": [
+"neutral grip row",
+"remo palmas enfrentadas",
+"Bent Over Two Dumbbell Row With Palms In"
+],
+"como": [
+"Inclínate desde la cadera con una mancuerna en cada mano, palmas enfrentadas.",
+"Espalda recta y brazos colgando.",
+"Tira las mancuernas hacia la cintura.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row_With_Palms_In/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row_With_Palms_In/1.jpg"
+]
+},
+"remo_banco_barra": {
+"n": "Remo con barra en banco",
+"eq": "Barra",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pecho apoyado en un banco alto: sin carga en la espalda baja.",
+"alias": [
+"seal row",
+"remo foca",
+"remo en banco",
+"Straight Bar Bench Mid Rows"
+],
+"como": [
+"Acuéstate boca abajo en un banco alto con una barra debajo.",
+"Tómala con los brazos estirados.",
+"Tira hacia el banco juntando los omóplatos.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight_Bar_Bench_Mid_Rows/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight_Bar_Bench_Mid_Rows/1.jpg"
+]
+},
+"curl_barra": {
+"n": "Curl con barra recta",
+"eq": "Barra",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos quietos al costado; sin balancear el cuerpo.",
+"alias": [
+"barbell curl",
+"curl de bíceps barra",
+"Barbell Curl"
+],
+"como": [
+"De pie, toma la barra con las palmas hacia arriba al ancho de hombros.",
+"Pega los codos al cuerpo.",
+"Sube la barra doblando los codos hasta el pecho.",
+"Baja despacio hasta estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/1.jpg"
+]
+},
+"curl_mancuernas": {
+"n": "Curl con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Gira la palma hacia arriba mientras subes.",
+"alias": [
+"dumbbell curl",
+"curl bíceps mancuernas",
+"Dumbbell Bicep Curl"
+],
+"como": [
+"De pie, con una mancuerna en cada mano a los costados.",
+"Sube doblando los codos y girando las palmas hacia arriba.",
+"Aprieta arriba un segundo.",
+"Baja despacio hasta estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/1.jpg"
+]
+},
+"curl_alterno": {
+"n": "Curl alterno con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Un brazo baja mientras el otro sube, sin mover el torso.",
+"alias": [
+"alternate curl",
+"curl alternado",
+"Dumbbell Alternate Bicep Curl"
+],
+"como": [
+"De pie, con una mancuerna en cada mano.",
+"Sube una mancuerna girando la palma hacia arriba.",
+"Bájala despacio mientras subes la otra.",
+"Sigue alternando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/1.jpg"
+]
+},
+"curl_inclinado": {
+"n": "Curl en banco inclinado",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Los brazos cuelgan detrás del cuerpo: estira más el bíceps.",
+"alias": [
+"incline curl",
+"curl inclinado",
+"Incline Dumbbell Curl"
+],
+"como": [
+"Siéntate en un banco inclinado con una mancuerna en cada mano.",
+"Deja colgar los brazos estirados.",
+"Sube las mancuernas sin mover los codos.",
+"Baja despacio hasta estirar completo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Curl/1.jpg"
+]
+},
+"curl_concentrado": {
+"n": "Curl concentrado",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codo apoyado en la cara interna del muslo.",
+"alias": [
+"concentration curl",
+"curl concentración",
+"Concentration Curls"
+],
+"como": [
+"Siéntate con las piernas abiertas y una mancuerna en una mano.",
+"Apoya el codo en la parte interna del muslo.",
+"Sube la mancuerna hacia el hombro.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Concentration_Curls/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Concentration_Curls/1.jpg"
+]
+},
+"curl_predicador_barra": {
+"n": "Curl en banco Scott con barra",
+"eq": "Barra",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Axilas pegadas al cojín y sin estirar de golpe abajo.",
+"alias": [
+"preacher curl",
+"curl scott",
+"curl predicador",
+"Preacher Curl"
+],
+"como": [
+"Siéntate en el banco Scott con los brazos sobre el cojín.",
+"Toma la barra con las palmas hacia arriba.",
+"Sube la barra doblando los codos.",
+"Baja despacio sin bloquear de golpe."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Preacher_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Preacher_Curl/1.jpg"
+]
+},
+"curl_predicador_maquina": {
+"n": "Curl Scott en máquina",
+"eq": "Máquina",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Alinea el codo con el eje de la máquina.",
+"alias": [
+"machine preacher curl",
+"curl máquina",
+"Machine Preacher Curls"
+],
+"como": [
+"Ajusta el asiento y apoya los brazos en el cojín.",
+"Toma las manillas con las palmas hacia arriba.",
+"Sube doblando los codos.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Preacher_Curls/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Preacher_Curls/1.jpg"
+]
+},
+"curl_predicador_mancuerna": {
+"n": "Curl Scott a un brazo con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Un brazo a la vez para no compensar con el más fuerte.",
+"alias": [
+"one arm preacher curl",
+"scott mancuerna",
+"One Arm Dumbbell Preacher Curl"
+],
+"como": [
+"Apoya un brazo en el banco Scott con una mancuerna en la mano.",
+"Parte con el brazo casi estirado.",
+"Sube la mancuerna hacia el hombro.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Dumbbell_Preacher_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Dumbbell_Preacher_Curl/1.jpg"
+]
+},
+"curl_predicador_polea": {
+"n": "Curl Scott en polea",
+"eq": "Polea",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La polea da tensión arriba, donde la barra pierde carga.",
+"alias": [
+"cable preacher curl",
+"scott polea",
+"Cable Preacher Curl"
+],
+"como": [
+"Pon el banco Scott frente a la polea baja con una barra.",
+"Apoya los brazos en el cojín y toma la barra.",
+"Sube doblando los codos.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Preacher_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Preacher_Curl/1.jpg"
+]
+},
+"curl_maquina": {
+"n": "Curl de bíceps en máquina",
+"eq": "Máquina",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos en el eje y espalda apoyada.",
+"alias": [
+"machine curl",
+"bíceps máquina",
+"Machine Bicep Curl"
+],
+"como": [
+"Ajusta el asiento y apoya los brazos en el cojín.",
+"Toma las manillas.",
+"Sube doblando los codos.",
+"Baja controlando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bicep_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bicep_Curl/1.jpg"
+]
+},
+"curl_martillo_cuerda": {
+"n": "Curl martillo en polea con cuerda",
+"eq": "Polea",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas enfrentadas todo el recorrido.",
+"alias": [
+"rope hammer curl",
+"martillo polea",
+"Cable Hammer Curls   Rope Attachment"
+],
+"como": [
+"Pon una cuerda en la polea baja y tómala con las palmas enfrentadas.",
+"Pega los codos al cuerpo.",
+"Sube la cuerda hacia los hombros.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Hammer_Curls_-_Rope_Attachment/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Hammer_Curls_-_Rope_Attachment/1.jpg"
+]
+},
+"curl_martillo_cruzado": {
+"n": "Curl martillo cruzado",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube la mancuerna cruzando hacia el hombro contrario.",
+"alias": [
+"cross body hammer curl",
+"martillo cruzado",
+"Cross Body Hammer Curl"
+],
+"como": [
+"De pie, con una mancuerna en cada mano y las palmas hacia el cuerpo.",
+"Sube una cruzando por delante hacia el hombro contrario.",
+"Baja despacio.",
+"Alterna los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Body_Hammer_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Body_Hammer_Curl/1.jpg"
+]
+},
+"curl_arana": {
+"n": "Curl araña",
+"eq": "Barra",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pecho apoyado en el lado vertical del banco Scott; los brazos cuelgan rectos.",
+"alias": [
+"spider curl",
+"curl araña",
+"Spider Curl"
+],
+"como": [
+"Apóyate boca abajo en el lado vertical del banco Scott o en un banco inclinado.",
+"Toma la barra Z con los brazos colgando rectos.",
+"Sube la barra doblando los codos.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spider_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spider_Curl/1.jpg"
+]
+},
+"curl_polea_alta": {
+"n": "Curl en polea alta",
+"eq": "Polea",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Brazos en cruz y a la altura de los hombros, como mostrando el bíceps.",
+"alias": [
+"high cable curl",
+"curl polea alta",
+"High Cable Curls"
+],
+"como": [
+"Párate entre dos poleas altas y toma una manilla en cada mano.",
+"Deja los brazos estirados a los lados a la altura de los hombros.",
+"Dobla los codos llevando las manos hacia la cabeza.",
+"Vuelve despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/High_Cable_Curls/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/High_Cable_Curls/1.jpg"
+]
+},
+"curl_zottman": {
+"n": "Curl Zottman",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube con palmas arriba y baja con palmas abajo: bíceps y antebrazo en uno.",
+"alias": [
+"zottman curl",
+"Zottman Curl"
+],
+"como": [
+"De pie, con una mancuerna en cada mano y las palmas hacia adelante.",
+"Sube las mancuernas hasta los hombros.",
+"Arriba, gira las palmas hacia abajo.",
+"Baja despacio así y vuelve a girar abajo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zottman_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zottman_Curl/1.jpg"
+]
+},
+"curl_barra_z_cerrado": {
+"n": "Curl con barra Z agarre cerrado",
+"eq": "Barra",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Manos más juntas que los hombros en la parte curva de la barra.",
+"alias": [
+"close grip ez curl",
+"curl z cerrado",
+"Close Grip EZ Bar Curl"
+],
+"como": [
+"De pie, toma la barra Z con agarre cerrado y palmas hacia arriba.",
+"Pega los codos al cuerpo.",
+"Sube la barra hasta el pecho.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_EZ_Bar_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_EZ_Bar_Curl/1.jpg"
+]
+},
+"sentadilla_frontal": {
+"n": "Sentadilla frontal con barra",
+"eq": "Barra",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"abs"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos altos para que la barra no se caiga; torso más vertical que en la sentadilla normal.",
+"alias": [
+"front squat",
+"sentadilla delantera",
+"Front Barbell Squat"
+],
+"como": [
+"Saca la barra del rack apoyada sobre la parte delantera de los hombros, codos altos.",
+"Pies al ancho de hombros, puntas un poco afuera.",
+"Baja con el torso derecho hasta que los muslos pasen la horizontal o hasta donde controles.",
+"Sube empujando el suelo con todo el pie."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Barbell_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Barbell_Squat/1.jpg"
+]
+},
+"sentadilla_smith": {
+"n": "Sentadilla en Smith",
+"eq": "Smith",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pies un poco adelante de la barra para bajar derecho.",
+"alias": [
+"smith squat",
+"sentadilla multipower",
+"Smith Machine Squat"
+],
+"como": [
+"Ponte bajo la barra del Smith con ella apoyada en la parte alta de la espalda.",
+"Desbloquéala y adelanta un poco los pies.",
+"Baja doblando rodillas y cadera.",
+"Sube empujando el suelo y bloquea al terminar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Squat/1.jpg"
+]
+},
+"sentadilla_goblet": {
+"n": "Sentadilla goblet",
+"eq": "Mancuernas",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"abs"
+],
+"comp": true,
+"fat": "media",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sostén el peso pegado al pecho; los codos bajan entre las rodillas.",
+"alias": [
+"goblet squat",
+"sentadilla copa",
+"Goblet Squat"
+],
+"como": [
+"Toma una mancuerna o pesa rusa con las dos manos pegada al pecho.",
+"Pies al ancho de hombros, puntas un poco afuera.",
+"Baja con el torso derecho lo más profundo que controles.",
+"Sube empujando con todo el pie."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/1.jpg"
+]
+},
+"sentadilla_mancuernas": {
+"n": "Sentadilla con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Mancuernas a los costados y espalda recta.",
+"alias": [
+"dumbbell squat",
+"sentadilla mancuernas",
+"Dumbbell Squat"
+],
+"como": [
+"De pie, con una mancuerna en cada mano a los costados.",
+"Pies al ancho de hombros.",
+"Baja doblando rodillas y cadera, pecho alto.",
+"Sube empujando el suelo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Squat/1.jpg"
+]
+},
+"sentadilla_caja": {
+"n": "Sentadilla a cajón",
+"eq": "Barra",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Siéntate controlado en el cajón, sin dejarte caer, y sube sin rebotar.",
+"alias": [
+"box squat",
+"sentadilla al banco",
+"Box Squat"
+],
+"como": [
+"Pon un cajón o banco detrás tuyo a la altura de la rodilla.",
+"Con la barra en la espalda, lleva la cadera atrás hasta sentarte suave.",
+"Pausa un instante con el tronco firme.",
+"Sube empujando el suelo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Box_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Box_Squat/1.jpg"
+]
+},
+"sentadilla_peso_corporal": {
+"n": "Sentadilla sin peso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Para aprender el movimiento o calentar.",
+"alias": [
+"air squat",
+"sentadilla libre",
+"sentadilla peso corporal",
+"Bodyweight Squat"
+],
+"como": [
+"Párate con los pies al ancho de hombros y los brazos al frente.",
+"Baja llevando la cadera atrás y doblando las rodillas.",
+"Mantén el pecho alto y los talones en el suelo.",
+"Sube hasta quedar derecho."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/1.jpg"
+]
+},
+"hack_barra": {
+"n": "Sentadilla hack con barra",
+"eq": "Barra",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"ante"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La barra va detrás de las piernas; sube pegada al cuerpo.",
+"alias": [
+"barbell hack squat",
+"hack con barra",
+"Barbell Hack Squat"
+],
+"como": [
+"Pon la barra en el suelo detrás de los talones y tómala con las palmas hacia atrás.",
+"Agáchate con la espalda recta y el pecho alto.",
+"Levántate empujando con las piernas.",
+"Baja con control y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hack_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Hack_Squat/1.jpg"
+]
+},
+"prensa_horizontal": {
+"n": "Prensa en Smith",
+"eq": "Smith",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Alternativa si la prensa está ocupada. Barra sobre la planta de los pies.",
+"alias": [
+"smith leg press",
+"prensa smith",
+"Smith Machine Leg Press"
+],
+"como": [
+"Acuéstate en el suelo bajo el Smith con los pies sobre la barra.",
+"Desbloquéala estirando las piernas.",
+"Baja doblando las rodillas hacia el pecho.",
+"Empuja hasta casi estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Leg_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Leg_Press/1.jpg"
+]
+},
+"prensa_pies_juntos": {
+"n": "Prensa con pies juntos",
+"eq": "Máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pies juntos y bajos en la plataforma para cargar más el cuádriceps.",
+"alias": [
+"narrow leg press",
+"prensa cerrada",
+"Narrow Stance Leg Press"
+],
+"como": [
+"Siéntate en la prensa con los pies juntos en la parte baja de la plataforma.",
+"Desbloquea los seguros.",
+"Baja doblando las rodillas sin despegar la cadera.",
+"Empuja hasta casi estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Narrow_Stance_Leg_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Narrow_Stance_Leg_Press/1.jpg"
+]
+},
+"hack_pies_juntos": {
+"n": "Sentadilla hack pies juntos",
+"eq": "Máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pies juntos para más cuádriceps; rodillas siguen las puntas.",
+"alias": [
+"narrow hack squat",
+"hack cerrada",
+"Narrow Stance Hack Squats"
+],
+"como": [
+"Ponte en la máquina hack con los hombros bajo los cojines.",
+"Pies juntos en el centro de la plataforma.",
+"Baja doblando las rodillas.",
+"Sube empujando con todo el pie."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Narrow_Stance_Hack_Squats/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Narrow_Stance_Hack_Squats/1.jpg"
+]
+},
+"sentadilla_maquina_acostado": {
+"n": "Sentadilla en máquina acostado",
+"eq": "Máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Espalda pegada al respaldo todo el recorrido.",
+"alias": [
+"lying squat machine",
+"pendulum",
+"sentadilla péndulo",
+"Lying Machine Squat"
+],
+"como": [
+"Acomódate en la máquina con los hombros bajo los cojines.",
+"Pies al ancho de hombros en la plataforma.",
+"Baja doblando las rodillas.",
+"Empuja hasta casi estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Machine_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Machine_Squat/1.jpg"
+]
+},
+"extension_un_pie": {
+"n": "Extensión de cuádriceps a una pierna",
+"eq": "Máquina",
+"p": [
+"cuad"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_rodilla",
+"why": "Patrón extensión de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Una pierna a la vez: iguala diferencias entre lados.",
+"alias": [
+"single leg extension",
+"extensión unilateral",
+"Single Leg Leg Extension"
+],
+"como": [
+"Siéntate en la máquina con un tobillo bajo el rodillo.",
+"Agárrate de las manillas.",
+"Estira la rodilla hasta arriba y aprieta un segundo.",
+"Baja despacio y cambia de pierna."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/1.jpg"
+]
+},
+"zancada_atras": {
+"n": "Zancada hacia atrás con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Dar el paso atrás es más amable con la rodilla que hacia adelante.",
+"alias": [
+"reverse lunge",
+"zancada inversa",
+"Dumbbell Rear Lunge"
+],
+"como": [
+"De pie, con una mancuerna en cada mano.",
+"Da un paso largo hacia atrás y baja la rodilla de atrás casi al suelo.",
+"La rodilla de adelante queda sobre el pie.",
+"Vuelve empujando con el pie de adelante y cambia de pierna."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Rear_Lunge/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Rear_Lunge/1.jpg"
+]
+},
+"zancada_barra": {
+"n": "Zancadas con barra",
+"eq": "Barra",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pasos largos y torso derecho; equilibrio antes que peso.",
+"alias": [
+"barbell lunge",
+"estocadas con barra",
+"Barbell Lunge"
+],
+"como": [
+"Pon la barra sobre la espalda.",
+"Da un paso largo adelante y baja hasta que las dos rodillas queden a 90°.",
+"Empuja con el pie de adelante para volver.",
+"Alterna piernas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/1.jpg"
+]
+},
+"zancada_caminando": {
+"n": "Zancadas caminando",
+"eq": "Barra",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Avanza en línea recta; también puedes hacerla con mancuernas.",
+"alias": [
+"walking lunge",
+"estocadas caminando",
+"Barbell Walking Lunge"
+],
+"como": [
+"Con la barra en la espalda (o mancuernas), da un paso largo adelante.",
+"Baja la rodilla de atrás casi al suelo.",
+"Sube y lleva la pierna de atrás adelante para el siguiente paso.",
+"Sigue avanzando alternando piernas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Walking_Lunge/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Walking_Lunge/1.jpg"
+]
+},
+"bulgara_smith": {
+"n": "Sentadilla búlgara en Smith",
+"eq": "Smith",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La guía da estabilidad para cargar más.",
+"alias": [
+"smith split squat",
+"búlgara smith",
+"Smith Single Leg Split Squat"
+],
+"como": [
+"Ponte bajo la barra del Smith con un pie adelante y el otro apoyado atrás en un banco.",
+"Desbloquea la barra.",
+"Baja doblando la rodilla de adelante.",
+"Sube empujando y cambia de pierna al terminar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Single-Leg_Split_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Single-Leg_Split_Squat/1.jpg"
+]
+},
+"step_up_barra": {
+"n": "Subida al cajón con barra",
+"eq": "Barra",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube empujando con la pierna de arriba, sin impulsarte con la de abajo.",
+"alias": [
+"barbell step up",
+"step up barra",
+"Barbell Step Ups"
+],
+"como": [
+"Con la barra en la espalda, párate frente a un cajón a la altura de la rodilla.",
+"Pon un pie completo arriba.",
+"Sube empujando con esa pierna hasta quedar derecho.",
+"Baja controlado y alterna."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Step_Ups/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Step_Ups/1.jpg"
+]
+},
+"sentadilla_pistola_smith": {
+"n": "Sentadilla a una pierna en Smith",
+"eq": "Smith",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Baja solo hasta donde mantengas el control.",
+"alias": [
+"smith pistol squat",
+"pistol smith",
+"Smith Machine Pistol Squat"
+],
+"como": [
+"Ponte bajo la barra del Smith y apoya un solo pie, un poco adelante.",
+"Deja la otra pierna estirada al frente.",
+"Baja doblando la rodilla de apoyo.",
+"Sube y cambia de pierna al terminar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Pistol_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Pistol_Squat/1.jpg"
+]
+},
+"sentadilla_una_pierna_cajon": {
+"n": "Sentadilla a una pierna a cajón",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El cajón marca la profundidad: siéntate suave y sube.",
+"alias": [
+"single leg box squat",
+"pistol a cajón",
+"Single Leg High Box Squat"
+],
+"como": [
+"Párate frente a un cajón alto, de espaldas a él, apoyado en una pierna.",
+"Estira la otra pierna al frente.",
+"Baja hasta sentarte suave en el cajón.",
+"Sube con la misma pierna y cambia al terminar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_High_Box_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_High_Box_Squat/1.jpg"
+]
+},
+"prensa_un_pie": {
+"n": "Prensa a una pierna",
+"eq": "Máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Un pie al centro de la plataforma; el otro descansa en el suelo.",
+"alias": [
+"single leg press",
+"prensa unilateral",
+"Leg Press"
+],
+"como": [
+"Siéntate en la prensa y apoya un pie al centro de la plataforma.",
+"Desbloquea los seguros.",
+"Baja doblando la rodilla sin despegar la cadera.",
+"Empuja y cambia de pierna al terminar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/1.jpg"
+]
+},
+"peso_muerto": {
+"n": "Peso muerto con barra",
+"eq": "Barra",
+"p": [
+"isq"
+],
+"s": [
+"lumbar",
+"espalda",
+"trap",
+"cuad",
+"ante"
+],
+"comp": true,
+"fat": "alta",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Barra pegada a las piernas y espalda neutra. Empuja el suelo, no tires con los brazos.",
+"alias": [
+"deadlift",
+"peso muerto convencional",
+"Barbell Deadlift"
+],
+"como": [
+"Párate con la barra sobre la mitad del pie.",
+"Agáchate y tómala justo afuera de las piernas, con la espalda recta.",
+"Levántala empujando el suelo y llevando la cadera adelante.",
+"Bájala por el mismo camino, pegada a las piernas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+]
+},
+"peso_muerto_sumo": {
+"n": "Peso muerto sumo",
+"eq": "Barra",
+"p": [
+"isq"
+],
+"s": [
+"adu",
+"cuad",
+"lumbar",
+"trap"
+],
+"comp": true,
+"fat": "alta",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pies muy abiertos y manos entre las piernas. Rodillas empujan hacia afuera.",
+"alias": [
+"sumo deadlift",
+"peso muerto sumo",
+"Sumo Deadlift"
+],
+"como": [
+"Párate con los pies bien abiertos y las puntas hacia afuera, barra sobre el medio del pie.",
+"Toma la barra con las manos entre las piernas.",
+"Pecho alto, levántala empujando el suelo hacia los lados.",
+"Bájala controlada."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sumo_Deadlift/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sumo_Deadlift/1.jpg"
+]
+},
+"peso_muerto_hexagonal": {
+"n": "Peso muerto con barra hexagonal",
+"eq": "Barra",
+"p": [
+"isq"
+],
+"s": [
+"cuad",
+"trap",
+"lumbar",
+"ante"
+],
+"comp": true,
+"fat": "alta",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Te paras dentro de la barra: más cómodo para la espalda.",
+"alias": [
+"trap bar deadlift",
+"hex bar",
+"barra hexagonal",
+"Trap Bar Deadlift"
+],
+"como": [
+"Párate al centro de la barra hexagonal.",
+"Agáchate y toma las manillas con la espalda recta.",
+"Levántate empujando el suelo hasta quedar derecho.",
+"Baja controlado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Trap_Bar_Deadlift/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Trap_Bar_Deadlift/1.jpg"
+]
+},
+"peso_muerto_piernas_rectas": {
+"n": "Peso muerto con piernas rígidas",
+"eq": "Barra",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "alta",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Rodillas casi rectas y cadera atrás; baja hasta donde mantengas la espalda recta.",
+"alias": [
+"stiff leg deadlift",
+"peso muerto piernas rígidas",
+"Stiff Legged Barbell Deadlift"
+],
+"como": [
+"De pie, con la barra frente a los muslos.",
+"Con las rodillas casi rectas, lleva la cadera atrás y baja la barra.",
+"Baja hasta sentir los isquios estirados.",
+"Sube llevando la cadera adelante."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Barbell_Deadlift/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Barbell_Deadlift/1.jpg"
+]
+},
+"rumano_smith": {
+"n": "Peso muerto rumano en Smith",
+"eq": "Smith",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "alta",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La guía te deja centrarte en llevar la cadera atrás.",
+"alias": [
+"smith rdl",
+"rumano smith",
+"Smith Machine Stiff Legged Deadlift"
+],
+"como": [
+"Pon la barra del Smith a media pierna y tómala al ancho de hombros.",
+"Desbloquéala de pie.",
+"Lleva la cadera atrás bajando la barra pegada a las piernas.",
+"Sube llevando la cadera adelante."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Stiff-Legged_Deadlift/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Stiff-Legged_Deadlift/1.jpg"
+]
+},
+"rumano_deficit": {
+"n": "Peso muerto rumano en déficit",
+"eq": "Barra",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "alta",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Parado sobre un disco o plataforma para ganar recorrido.",
+"alias": [
+"deficit rdl",
+"rumano déficit",
+"Romanian Deadlift from Deficit"
+],
+"como": [
+"Párate sobre una plataforma baja con la barra frente a los muslos.",
+"Lleva la cadera atrás con las rodillas un poco dobladas.",
+"Baja más allá de la altura de los pies si tu espalda sigue recta.",
+"Sube llevando la cadera adelante."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift_from_Deficit/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift_from_Deficit/1.jpg"
+]
+},
+"peso_muerto_polea": {
+"n": "Peso muerto en polea",
+"eq": "Polea",
+"p": [
+"isq"
+],
+"s": [
+"cuad",
+"lumbar"
+],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Opción liviana para aprender la bisagra de cadera.",
+"alias": [
+"cable deadlift",
+"peso muerto cable",
+"Cable Deadlifts"
+],
+"como": [
+"Pon una barra en la polea baja y párate frente a ella.",
+"Agáchate y tómala con la espalda recta.",
+"Levántate llevando la cadera adelante.",
+"Baja controlado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Deadlifts/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Deadlifts/1.jpg"
+]
+},
+"pull_through": {
+"n": "Pull through en polea",
+"eq": "Polea",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "De espaldas a la polea; el cable pasa entre las piernas y empujas con la cadera.",
+"alias": [
+"pull through",
+"tirón entre piernas",
+"Pull Through"
+],
+"como": [
+"Pon una cuerda en la polea baja y párate de espaldas a ella.",
+"Toma la cuerda entre las piernas y da unos pasos adelante.",
+"Lleva la cadera atrás dejando que la cuerda pase entre las piernas.",
+"Empuja la cadera adelante apretando los glúteos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pull_Through/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pull_Through/1.jpg"
+]
+},
+"puente_gluteo_barra": {
+"n": "Puente de glúteo con barra",
+"eq": "Barra",
+"p": [
+"isq"
+],
+"s": [],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Como el hip thrust pero desde el suelo; aprieta arriba un segundo.",
+"alias": [
+"glute bridge",
+"puente de glúteos",
+"Barbell Glute Bridge"
+],
+"como": [
+"Acuéstate en el suelo con las rodillas dobladas y la barra sobre la cadera.",
+"Apoya los pies firmes cerca de los glúteos.",
+"Sube la cadera hasta quedar en línea de rodillas a hombros.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Glute_Bridge/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Glute_Bridge/1.jpg"
+]
+},
+"puente_una_pierna": {
+"n": "Puente de glúteo a una pierna",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cadera nivelada: que no se caiga hacia el lado de la pierna libre.",
+"alias": [
+"single leg glute bridge",
+"puente unilateral",
+"Single Leg Glute Bridge"
+],
+"como": [
+"Acuéstate boca arriba con una rodilla doblada y la otra pierna estirada al aire.",
+"Apoya el pie firme.",
+"Sube la cadera empujando con ese pie.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single_Leg_Glute_Bridge/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single_Leg_Glute_Bridge/1.jpg"
+]
+},
+"patada_gluteo_polea": {
+"n": "Patada de glúteo en polea",
+"eq": "Polea",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_cadera",
+"why": "Patrón extensión de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Lleva la pierna atrás sin arquear la espalda.",
+"alias": [
+"cable kickback",
+"patada de glúteo",
+"One Legged Cable Kickback"
+],
+"como": [
+"Pon una tobillera en la polea baja y engánchala a un tobillo.",
+"Párate frente a la máquina agarrado de ella.",
+"Lleva la pierna estirada hacia atrás apretando el glúteo.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Legged_Cable_Kickback/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Legged_Cable_Kickback/1.jpg"
+]
+},
+"patada_gluteo_suelo": {
+"n": "Patada de glúteo en cuadrupedia",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_cadera",
+"why": "Patrón extensión de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Abdomen firme; el movimiento sale de la cadera.",
+"alias": [
+"glute kickback",
+"patada de burro",
+"donkey kick",
+"Glute Kickback"
+],
+"como": [
+"Ponte en cuatro apoyos, manos bajo los hombros y rodillas bajo la cadera.",
+"Lleva una pierna hacia atrás y arriba con la rodilla doblada.",
+"Aprieta el glúteo arriba.",
+"Baja y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Glute_Kickback/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Glute_Kickback/1.jpg"
+]
+},
+"curl_femoral_de_pie": {
+"n": "Curl femoral de pie",
+"eq": "Máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_rodilla",
+"why": "Patrón flexión de rodilla; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Una pierna a la vez; cadera quieta contra el cojín.",
+"alias": [
+"standing leg curl",
+"curl femoral parado",
+"Standing Leg Curl"
+],
+"como": [
+"Ponte en la máquina con el tobillo de una pierna bajo el rodillo.",
+"Agárrate de las manillas.",
+"Dobla la rodilla llevando el talón al glúteo.",
+"Baja despacio y cambia de pierna."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Leg_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Leg_Curl/1.jpg"
+]
+},
+"curl_femoral_balon": {
+"n": "Curl femoral en balón",
+"eq": "Otro",
+"p": [
+"isq"
+],
+"s": [
+"pant"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_rodilla",
+"why": "Patrón flexión de rodilla; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cadera arriba todo el tiempo mientras recoges el balón.",
+"alias": [
+"ball leg curl",
+"curl femoral fitball",
+"Ball Leg Curl"
+],
+"como": [
+"Acuéstate boca arriba con los talones sobre un balón suizo.",
+"Sube la cadera hasta quedar recto.",
+"Recoge el balón hacia ti doblando las rodillas.",
+"Estira las piernas despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ball_Leg_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ball_Leg_Curl/1.jpg"
+]
+},
+"glute_ham": {
+"n": "Glute ham raise",
+"eq": "Máquina",
+"p": [
+"isq"
+],
+"s": [
+"pant"
+],
+"comp": false,
+"fat": "media",
+"pat": "flexion_rodilla",
+"why": "Patrón flexión de rodilla; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Muy exigente: usa las manos para ayudarte al principio.",
+"alias": [
+"ghr",
+"glute ham raise",
+"Glute Ham Raise"
+],
+"como": [
+"Ajústate en la máquina con los tobillos trabados y las rodillas sobre el cojín.",
+"Parte con el cuerpo derecho, como arrodillado.",
+"Baja el cuerpo hacia adelante controlando con los isquios.",
+"Sube doblando las rodillas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Glute_Ham_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Glute_Ham_Raise/1.jpg"
+]
+},
+"curl_nordico": {
+"n": "Curl nórdico",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "media",
+"pat": "flexion_rodilla",
+"why": "Patrón flexión de rodilla; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Baja lo más lento que puedas; ayúdate con las manos al llegar abajo.",
+"alias": [
+"nordic curl",
+"nórdico",
+"nordic hamstring",
+"Natural Glute Ham Raise"
+],
+"como": [
+"Arrodíllate con los tobillos trabados bajo algo firme o sujetos por alguien.",
+"Mantén el cuerpo recto de rodillas a cabeza.",
+"Déjate caer hacia adelante lo más lento posible.",
+"Ayúdate con las manos para volver arriba."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Natural_Glute_Ham_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Natural_Glute_Ham_Raise/1.jpg"
+]
+},
+"swing_pesa_rusa": {
+"n": "Swing con pesa rusa",
+"eq": "Otro",
+"p": [
+"isq"
+],
+"s": [
+"lumbar",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Es un golpe de cadera, no una sentadilla ni una elevación de brazos.",
+"alias": [
+"kettlebell swing",
+"swing",
+"One Arm Kettlebell Swings"
+],
+"como": [
+"Párate con los pies algo más abiertos que la cadera y la pesa adelante.",
+"Tómala y llévala atrás entre las piernas como un pase de rugby.",
+"Empuja la cadera adelante fuerte para que la pesa suba hasta el pecho.",
+"Deja que baje y encadena la siguiente."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Swings/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Swings/1.jpg"
+]
+},
+"rumano_una_pierna": {
+"n": "Peso muerto rumano a una pierna",
+"eq": "Mancuernas",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cadera nivelada; la pierna libre sube atrás en línea con el torso.",
+"alias": [
+"single leg rdl",
+"rumano unilateral",
+"peso muerto a una pierna",
+"Kettlebell One Legged Deadlift"
+],
+"como": [
+"De pie sobre una pierna con una mancuerna o pesa en la mano contraria.",
+"Inclina el torso adelante llevando la otra pierna atrás.",
+"Baja hasta sentir el isquio estirado.",
+"Vuelve a quedar derecho y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_One-Legged_Deadlift/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_One-Legged_Deadlift/1.jpg"
+]
+},
+"hip_thrust_maquina": {
+"n": "Hip thrust en Smith",
+"eq": "Smith",
+"p": [
+"isq"
+],
+"s": [],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La guía evita que la barra ruede; pon un cojín sobre la cadera.",
+"alias": [
+"smith hip thrust",
+"empuje de cadera smith",
+"Smith Machine Hip Raise"
+],
+"como": [
+"Siéntate en el suelo con la espalda apoyada en un banco bajo la barra del Smith.",
+"Pon la barra sobre la cadera con un cojín.",
+"Sube la cadera hasta quedar en línea de rodillas a hombros.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Hip_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Hip_Raise/1.jpg"
+]
+},
+"gemelos_smith": {
+"n": "Gemelos de pie en Smith",
+"eq": "Smith",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pon un disco o step bajo las puntas para bajar más.",
+"alias": [
+"smith calf raise",
+"pantorrilla smith",
+"Smith Machine Calf Raise"
+],
+"como": [
+"Ponte bajo la barra del Smith con las puntas sobre un step.",
+"Desbloquéala de pie.",
+"Sube en puntas lo más alto posible.",
+"Baja hasta estirar bien la pantorrilla."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Calf_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Calf_Raise/1.jpg"
+]
+},
+"gemelos_mancuerna": {
+"n": "Gemelos a una pierna con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Una pierna a la vez; agárrate de algo para el equilibrio.",
+"alias": [
+"single leg calf raise",
+"gemelo unilateral",
+"Calf Raise On A Dumbbell"
+],
+"como": [
+"Párate con la punta de un pie sobre un step y una mancuerna en la mano del mismo lado.",
+"Agárrate con la otra mano.",
+"Sube en punta lo más alto posible.",
+"Baja despacio y cambia de pierna."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Raise_On_A_Dumbbell/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Raise_On_A_Dumbbell/1.jpg"
+]
+},
+"gemelos_burro": {
+"n": "Gemelos tipo burro",
+"eq": "Máquina",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Inclinado a 90° la pantorrilla se estira más.",
+"alias": [
+"donkey calf raise",
+"gemelo burro",
+"Donkey Calf Raises"
+],
+"como": [
+"Ponte en la máquina de gemelos tipo burro con la cadera bajo el cojín.",
+"Apoya las puntas en el borde.",
+"Sube en puntas lo más alto posible.",
+"Baja hasta estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Donkey_Calf_Raises/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Donkey_Calf_Raises/1.jpg"
+]
+},
+"gemelos_barra": {
+"n": "Gemelos de pie con barra",
+"eq": "Barra",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Rodillas estiradas pero no bloqueadas.",
+"alias": [
+"barbell calf raise",
+"gemelos barra",
+"Standing Barbell Calf Raise"
+],
+"como": [
+"Pon la barra sobre la espalda y las puntas sobre un disco.",
+"Mantén el cuerpo derecho.",
+"Sube en puntas lo más alto posible.",
+"Baja controlado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Barbell_Calf_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Barbell_Calf_Raise/1.jpg"
+]
+},
+"gemelos_sentado_mancuerna": {
+"n": "Gemelos sentado con mancuerna",
+"eq": "Mancuernas",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sentado trabaja más el sóleo; sin máquina, la mancuerna sobre el muslo.",
+"alias": [
+"seated dumbbell calf raise",
+"sóleo mancuerna",
+"Dumbbell Seated One Leg Calf Raise"
+],
+"como": [
+"Siéntate con la punta de un pie sobre un step.",
+"Apoya una mancuerna sobre ese muslo, cerca de la rodilla.",
+"Sube el talón lo más alto posible.",
+"Baja despacio y cambia de pierna."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Seated_One-Leg_Calf_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Seated_One-Leg_Calf_Raise/1.jpg"
+]
+},
+"gemelos_prensa_maquina": {
+"n": "Gemelos en máquina de prensa de gemelos",
+"eq": "Máquina",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Solo se mueven los tobillos; rodillas fijas.",
+"alias": [
+"calf press",
+"prensa de gemelos",
+"Calf Press"
+],
+"como": [
+"Siéntate en la máquina con las puntas sobre la plataforma.",
+"Estira las piernas sin bloquear las rodillas.",
+"Empuja con las puntas lo más lejos posible.",
+"Vuelve despacio hasta estirar la pantorrilla."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press/1.jpg"
+]
+},
+"crunch_maquina": {
+"n": "Crunch en máquina",
+"eq": "Máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Enrolla la columna; no tires con los brazos.",
+"alias": [
+"ab machine",
+"abdominales en máquina",
+"Ab Crunch Machine"
+],
+"como": [
+"Ajusta el asiento y toma las manillas.",
+"Apoya los pies.",
+"Enrolla el torso hacia las rodillas apretando el abdomen.",
+"Vuelve despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/1.jpg"
+]
+},
+"crunch": {
+"n": "Abdominales crunch",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Despega solo los hombros; la espalda baja queda en el suelo.",
+"alias": [
+"crunch",
+"abdominales",
+"encogimientos abdominales",
+"Crunches"
+],
+"como": [
+"Acuéstate boca arriba con las rodillas dobladas.",
+"Pon las manos a los lados de la cabeza sin tirar del cuello.",
+"Sube los hombros enrollando el torso.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/1.jpg"
+]
+},
+"crunch_declinado": {
+"n": "Crunch declinado",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Más difícil que en el suelo. Puedes sostener un disco al pecho.",
+"alias": [
+"decline crunch",
+"abdominales declinados",
+"Decline Crunch"
+],
+"como": [
+"Acuéstate en un banco declinado con los pies trabados.",
+"Manos al pecho o a los lados de la cabeza.",
+"Enrolla el torso hacia arriba.",
+"Baja despacio sin apoyarte del todo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Crunch/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Crunch/1.jpg"
+]
+},
+"crunch_inverso": {
+"n": "Crunch inverso",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Despega la cadera del suelo, no solo muevas las piernas.",
+"alias": [
+"reverse crunch",
+"abdominales inversos",
+"Reverse Crunch"
+],
+"como": [
+"Acuéstate boca arriba con las rodillas dobladas en el aire.",
+"Brazos a los lados apoyados.",
+"Lleva las rodillas al pecho despegando la cadera.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/1.jpg"
+]
+},
+"elevacion_piernas_banco": {
+"n": "Elevación de piernas acostado",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Espalda baja pegada al banco; si se despega, dobla un poco las rodillas.",
+"alias": [
+"lying leg raise",
+"elevación de piernas",
+"Flat Bench Lying Leg Raise"
+],
+"como": [
+"Acuéstate en un banco plano y agárrate detrás de la cabeza.",
+"Estira las piernas.",
+"Súbelas hasta que queden verticales.",
+"Bájalas despacio sin tocar el suelo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flat_Bench_Lying_Leg_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flat_Bench_Lying_Leg_Raise/1.jpg"
+]
+},
+"elevacion_rodillas_paralelas": {
+"n": "Elevación de rodillas en paralelas",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Apoyado en la silla romana: sube las rodillas al pecho sin balancearte.",
+"alias": [
+"captain's chair",
+"silla romana",
+"knee raise",
+"Knee Hip Raise On Parallel Bars"
+],
+"como": [
+"Apóyate en los antebrazos en la silla romana con la espalda en el respaldo.",
+"Deja colgar las piernas.",
+"Sube las rodillas hacia el pecho.",
+"Bájalas despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Hip_Raise_On_Parallel_Bars/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Hip_Raise_On_Parallel_Bars/1.jpg"
+]
+},
+"crunch_polea_cuerda_pie": {
+"n": "Crunch en polea de pie",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Enrolla el torso hacia abajo; la cadera queda quieta.",
+"alias": [
+"standing cable crunch",
+"crunch de pie polea",
+"Standing Rope Crunch"
+],
+"como": [
+"Pon una cuerda en la polea alta y párate de espaldas a ella.",
+"Toma la cuerda a los lados de la cabeza.",
+"Enrolla el torso hacia adelante y abajo.",
+"Vuelve despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Rope_Crunch/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Rope_Crunch/1.jpg"
+]
+},
+"crunch_inverso_polea": {
+"n": "Crunch inverso en polea",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Tobillera en la polea baja; lleva las rodillas al pecho.",
+"alias": [
+"cable reverse crunch",
+"Cable Reverse Crunch"
+],
+"como": [
+"Engancha los tobillos a la polea baja y acuéstate boca arriba, alejado de la máquina.",
+"Dobla las rodillas.",
+"Llévalas al pecho despegando la cadera.",
+"Vuelve despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Reverse_Crunch/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Reverse_Crunch/1.jpg"
+]
+},
+"plancha": {
+"n": "Plancha",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "anti_extension",
+"why": "Patrón estabilidad del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cuerpo recto; no subas ni dejes caer la cadera.",
+"alias": [
+"plank",
+"plancha abdominal",
+"Plank"
+],
+"como": [
+"Apóyate en los antebrazos y las puntas de los pies.",
+"Codos bajo los hombros.",
+"Mantén el cuerpo recto apretando abdomen y glúteos.",
+"Aguanta el tiempo que te propongas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/1.jpg"
+]
+},
+"rueda_barra": {
+"n": "Rodillo abdominal con barra",
+"eq": "Barra",
+"p": [
+"abs"
+],
+"s": [
+"espalda",
+"lumbar"
+],
+"comp": true,
+"fat": "media",
+"pat": "anti_extension",
+"why": "Patrón estabilidad del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Si no hay rueda: barra con discos redondos. Avanza solo hasta donde no se hunda la espalda.",
+"alias": [
+"barbell rollout",
+"rollout",
+"Barbell Ab Rollout   On Knees"
+],
+"como": [
+"Arrodíllate frente a una barra cargada con discos.",
+"Tómala al ancho de hombros.",
+"Rueda hacia adelante estirando el cuerpo.",
+"Vuelve apretando el abdomen."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Ab_Rollout_-_On_Knees/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Ab_Rollout_-_On_Knees/1.jpg"
+]
+},
+"bicho_muerto": {
+"n": "Bicho muerto",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "anti_extension",
+"why": "Patrón estabilidad del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Espalda baja siempre pegada al suelo.",
+"alias": [
+"dead bug",
+"bicho muerto",
+"Dead Bug"
+],
+"como": [
+"Acuéstate boca arriba con brazos al techo y rodillas dobladas a 90°.",
+"Estira a la vez un brazo atrás y la pierna contraria.",
+"Vuelve al centro.",
+"Alterna lados."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/1.jpg"
+]
+},
+"giro_ruso": {
+"n": "Giro ruso",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "rotacion_tronco",
+"why": "Patrón giro del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Gira desde el torso, no solo los brazos. Puedes sostener un disco.",
+"alias": [
+"russian twist",
+"giros rusos",
+"Russian Twist"
+],
+"como": [
+"Siéntate con las rodillas dobladas e inclina el torso atrás.",
+"Junta las manos frente al pecho.",
+"Gira el torso a un lado y al otro.",
+"Mantén la espalda recta."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"giro_polea": {
+"n": "Giro de tronco en polea",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "rotacion_tronco",
+"why": "Patrón giro del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Brazos estirados; gira desde el torso.",
+"alias": [
+"cable twist",
+"rotación polea",
+"Cable Russian Twists"
+],
+"como": [
+"Pon la polea a la altura del pecho y párate de lado a ella.",
+"Toma la manilla con las dos manos y los brazos estirados.",
+"Gira el torso alejándote de la máquina.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Russian_Twists/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Russian_Twists/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"crunch_oblicuo": {
+"n": "Crunch oblicuo",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_lateral",
+"why": "Patrón inclinación lateral; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Lleva el hombro hacia la cadera del mismo lado.",
+"alias": [
+"oblique crunch",
+"crunch lateral",
+"Oblique Crunches   On The Floor"
+],
+"como": [
+"Acuéstate de lado con las rodillas dobladas.",
+"Mano de arriba detrás de la cabeza.",
+"Sube el torso de lado acortando la cintura.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Oblique_Crunches_-_On_The_Floor/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Oblique_Crunches_-_On_The_Floor/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"inclinacion_lateral_polea": {
+"n": "Inclinación lateral en polea",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_lateral",
+"why": "Patrón inclinación lateral; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Muévete solo de lado; sin girar.",
+"alias": [
+"cable side bend",
+"flexión lateral polea",
+"One Arm High Pulley Cable Side Bends"
+],
+"como": [
+"Pon una manilla en la polea alta y párate de lado.",
+"Tómala con la mano más cercana.",
+"Inclínate alejándote de la máquina.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_High-Pulley_Cable_Side_Bends/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_High-Pulley_Cable_Side_Bends/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"pallof_giro": {
+"n": "Pallof press con giro",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "anti_rotacion",
+"why": "Patrón resistir el giro; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Caderas al frente; el giro sale del torso.",
+"alias": [
+"pallof rotation",
+"Pallof Press With Rotation"
+],
+"como": [
+"Pon la polea a la altura del pecho y párate de lado.",
+"Toma la manilla con las dos manos junto al pecho.",
+"Empuja al frente y gira un poco alejándote.",
+"Vuelve al centro y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press_With_Rotation/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press_With_Rotation/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"inclinacion_lateral_barra": {
+"n": "Inclinación lateral con barra",
+"eq": "Barra",
+"p": [
+"abs"
+],
+"s": [
+"lumbar"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_lateral",
+"why": "Patrón inclinación lateral; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Peso moderado y sin rebote.",
+"alias": [
+"barbell side bend",
+"Barbell Side Bend"
+],
+"como": [
+"Pon la barra sobre la espalda.",
+"Párate derecho con los pies al ancho de cadera.",
+"Inclina el torso hacia un lado.",
+"Vuelve y repite al otro lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Side_Bend/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Side_Bend/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"landmine_giro": {
+"n": "Giro con landmine",
+"eq": "Barra",
+"p": [
+"abs"
+],
+"s": [
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "rotacion_tronco",
+"why": "Patrón giro del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Brazos estirados; la barra dibuja un arco de lado a lado.",
+"alias": [
+"landmine 180",
+"landmine rotation",
+"Landmine 180s"
+],
+"como": [
+"Pon un extremo de la barra en el landmine y toma el otro con las dos manos.",
+"Brazos estirados frente al pecho.",
+"Lleva la barra hacia una cadera girando el torso.",
+"Pásala al otro lado en arco."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Landmine_180s/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Landmine_180s/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"crunch_polea_sentado": {
+"n": "Crunch en polea sentado",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sentado frente a la polea alta, enrolla el torso.",
+"alias": [
+"seated cable crunch",
+"Cable Seated Crunch"
+],
+"como": [
+"Siéntate frente a la polea alta con una cuerda.",
+"Toma la cuerda a los lados de la cabeza.",
+"Enrolla el torso hacia las rodillas.",
+"Vuelve despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Seated_Crunch/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Seated_Crunch/1.jpg"
+]
+},
+"abdominales_completos": {
+"n": "Abdominales completos",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pies trabados; sube enrollando, no de golpe.",
+"alias": [
+"sit up",
+"abdominales",
+"Sit Up"
+],
+"como": [
+"Acuéstate boca arriba con las rodillas dobladas y los pies trabados.",
+"Manos al pecho.",
+"Sube el torso hasta sentarte.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sit-Up/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sit-Up/1.jpg"
+]
+},
+"flexiones_abiertas": {
+"n": "Flexiones abiertas",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Manos más anchas que los hombros; cuerpo recto como tabla.",
+"alias": [
+"wide push up",
+"lagartijas abiertas",
+"flexiones de pecho",
+"Push Up Wide"
+],
+"como": [
+"Ponte en posición de flexión con las manos bastante más abiertas que los hombros.",
+"Aprieta abdomen y glúteos.",
+"Baja el pecho hasta casi tocar el suelo.",
+"Empuja hasta estirar los brazos."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Up_Wide/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Up_Wide/1.jpg"
+]
+},
+"press_declinado_maquina": {
+"n": "Press declinado en máquina",
+"eq": "Máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Empuja hacia abajo y adelante; espalda pegada.",
+"alias": [
+"decline chest press",
+"declinado máquina",
+"Leverage Decline Chest Press"
+],
+"como": [
+"Ajusta el asiento y apoya la espalda.",
+"Toma las manillas a la altura de la parte baja del pecho.",
+"Empuja hasta casi estirar los brazos.",
+"Vuelve despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Decline_Chest_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Decline_Chest_Press/1.jpg"
+]
+},
+"press_landmine": {
+"n": "Press landmine a un brazo",
+"eq": "Barra",
+"p": [
+"front"
+],
+"s": [
+"pecho",
+"tri"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El arco de la barra es amable con el hombro. Empuja arriba y adelante.",
+"alias": [
+"landmine press",
+"press en esquina",
+"Single Arm Linear Jammer"
+],
+"como": [
+"Pon un extremo de la barra en el landmine y toma el otro a la altura del hombro.",
+"Párate con un pie adelante y el abdomen firme.",
+"Empuja la barra arriba y adelante hasta estirar el brazo.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Linear_Jammer/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Linear_Jammer/1.jpg"
+]
+},
+"push_press": {
+"n": "Press con impulso",
+"eq": "Barra",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"cuad"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Flexión corta de rodillas y empuje explosivo; los brazos terminan el trabajo.",
+"alias": [
+"push press",
+"press de empuje",
+"Push Press"
+],
+"como": [
+"Pon la barra sobre los hombros con agarre al ancho de hombros.",
+"Dobla un poco las rodillas manteniendo el torso derecho.",
+"Estira las piernas de golpe y empuja la barra arriba.",
+"Bájala controlada a los hombros."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Press/1.jpg"
+]
+},
+"elevacion_y": {
+"n": "Elevación en Y con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"lat"
+],
+"s": [
+"front",
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"why": "Patrón elevación lateral; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Brazos en V, un poco por delante del cuerpo; pulgares hacia arriba.",
+"alias": [
+"scaption",
+"elevación en Y",
+"Dumbbell Scaption"
+],
+"como": [
+"De pie, con una mancuerna en cada mano a los costados.",
+"Sube los brazos estirados formando una V, un poco adelante.",
+"Para a la altura de los hombros.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Scaption/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Scaption/1.jpg"
+]
+},
+"vuelos_polea_baja": {
+"n": "Vuelo posterior en polea baja a un brazo",
+"eq": "Polea",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"why": "Patrón abrir los brazos atrás; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Inclinado, el cable cruza por debajo del cuerpo.",
+"alias": [
+"low pulley rear delt",
+"pájaro polea",
+"Bent Over Low Pulley Side Lateral"
+],
+"como": [
+"Pon una manilla en la polea baja y tómala con la mano más lejana.",
+"Inclínate hacia adelante con la espalda recta.",
+"Abre el brazo hacia el lado hasta la altura del hombro.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Low-Pulley_Side_Lateral/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Low-Pulley_Side_Lateral/1.jpg"
+]
+},
+"press_tate": {
+"n": "Press Tate",
+"eq": "Mancuernas",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Codos abiertos hacia los lados; las mancuernas bajan hacia el pecho.",
+"alias": [
+"tate press",
+"Tate Press"
+],
+"como": [
+"Acuéstate en el banco con las mancuernas arriba y las palmas hacia los pies.",
+"Dobla los codos hacia afuera bajando las mancuernas hacia el pecho.",
+"Tócalo suave con las mancuernas.",
+"Estira los codos para volver."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Tate_Press/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Tate_Press/1.jpg"
+]
+},
+"frances_inclinado": {
+"n": "Press francés en banco inclinado",
+"eq": "Barra",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo_arriba",
+"why": "Patrón extensión de codo sobre la cabeza; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Al estar inclinado, el tríceps se estira más que en plano.",
+"alias": [
+"incline skullcrusher",
+"francés inclinado",
+"Incline Barbell Triceps Extension"
+],
+"como": [
+"Acuéstate en un banco inclinado con una barra sobre la cabeza.",
+"Dobla los codos bajando la barra por detrás de la cabeza.",
+"Mantén los codos apuntando al frente.",
+"Estira los brazos y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Barbell_Triceps_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Barbell_Triceps_Extension/1.jpg"
+]
+},
+"frances_tras_nuca": {
+"n": "Press francés tras nuca",
+"eq": "Barra",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo_arriba",
+"why": "Patrón extensión de codo sobre la cabeza; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La barra baja por detrás de la cabeza, no a la frente.",
+"alias": [
+"french press",
+"francés detrás de la cabeza",
+"Lying Close Grip Barbell Triceps Extension Behind The Head"
+],
+"como": [
+"Acuéstate en un banco plano con una barra en agarre cerrado sobre el pecho.",
+"Lleva los brazos un poco hacia atrás.",
+"Dobla los codos bajando la barra detrás de la cabeza.",
+"Estira los brazos y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head/1.jpg"
+]
+},
+"patada_triceps_dos": {
+"n": "Patada de tríceps a dos brazos",
+"eq": "Mancuernas",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Inclinado con la espalda recta; brazos pegados y quietos.",
+"alias": [
+"two arm kickback",
+"patada doble",
+"Standing Bent Over Two Arm Dumbbell Triceps Extension"
+],
+"como": [
+"Inclínate hacia adelante con una mancuerna en cada mano.",
+"Pega los brazos al cuerpo con los codos doblados.",
+"Estira los dos brazos hacia atrás.",
+"Vuelve despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension/1.jpg"
+]
+},
+"dominadas_neutras": {
+"n": "Dominadas agarre neutro",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"ante"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas enfrentadas: el agarre más cómodo para muchos hombros.",
+"alias": [
+"neutral grip pull up",
+"dominadas neutras",
+"V Bar Pullup"
+],
+"como": [
+"Cuélgate de una manilla en V o de barras paralelas con las palmas enfrentadas.",
+"Tira llevando el pecho hacia las manos.",
+"Sube hasta pasar el mentón.",
+"Baja controlado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pullup/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pullup/1.jpg"
+]
+},
+"jalon_arrodillado_un_brazo": {
+"n": "Jalón arrodillado a un brazo",
+"eq": "Polea",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Lleva el codo hacia la cadera; el torso no gira.",
+"alias": [
+"kneeling single arm pulldown",
+"Kneeling Single Arm High Pulley Row"
+],
+"como": [
+"Pon una manilla en la polea alta y arrodíllate frente a ella.",
+"Tómala con un brazo estirado hacia arriba.",
+"Tira llevando el codo hacia la cadera.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Single-Arm_High_Pulley_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Single-Arm_High_Pulley_Row/1.jpg"
+]
+},
+"remo_trx": {
+"n": "Remo en TRX o anillas",
+"eq": "Otro",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cuerpo recto; más inclinado es más difícil.",
+"alias": [
+"trx row",
+"remo en suspensión",
+"remo anillas",
+"Inverted Row with Straps"
+],
+"como": [
+"Toma las manillas del TRX o las anillas y échate hacia atrás.",
+"Cuerpo recto y talones en el suelo.",
+"Tira el pecho hacia las manos.",
+"Baja controlado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row_with_Straps/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row_with_Straps/1.jpg"
+]
+},
+"remo_t_barra": {
+"n": "Remo T con barra en esquina",
+"eq": "Barra",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"lumbar"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sin máquina de remo T: barra en una esquina y una manilla en V bajo los discos.",
+"alias": [
+"t bar row",
+"remo en punta",
+"Bent Over Two Arm Long Bar Row"
+],
+"como": [
+"Pon un extremo de la barra en una esquina y carga el otro.",
+"Párate sobre la barra y tómala cerca de los discos con las dos manos.",
+"Inclinado y con la espalda recta, tira hacia el pecho.",
+"Baja controlando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Arm_Long_Bar_Row/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Arm_Long_Bar_Row/1.jpg"
+]
+},
+"curl_martillo_alterno": {
+"n": "Curl martillo alterno",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Palmas enfrentadas y un brazo a la vez.",
+"alias": [
+"alternate hammer curl",
+"martillo alterno",
+"Alternate Hammer Curl"
+],
+"como": [
+"De pie, con una mancuerna en cada mano y las palmas hacia el cuerpo.",
+"Sube una mancuerna sin girar la muñeca.",
+"Bájala despacio mientras subes la otra.",
+"Sigue alternando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Hammer_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Hammer_Curl/1.jpg"
+]
+},
+"curl_sentado": {
+"n": "Curl con mancuernas sentado",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sentado cuesta más hacer trampa con el cuerpo.",
+"alias": [
+"seated curl",
+"curl sentado",
+"Seated Dumbbell Curl"
+],
+"como": [
+"Siéntate al borde de un banco con una mancuerna en cada mano.",
+"Deja los brazos estirados a los costados.",
+"Sube las mancuernas girando las palmas hacia arriba.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Curl/1.jpg"
+]
+},
+"curl_arrastre": {
+"n": "Curl arrastrado con barra",
+"eq": "Barra",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Los codos van hacia atrás y la barra sube rozando el cuerpo.",
+"alias": [
+"drag curl",
+"Drag Curl"
+],
+"como": [
+"De pie, toma la barra con las palmas hacia arriba.",
+"Súbela pegada al cuerpo llevando los codos hacia atrás.",
+"Llega hasta la parte baja del pecho.",
+"Baja por el mismo camino."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Drag_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Drag_Curl/1.jpg"
+]
+},
+"curl_polea_un_brazo": {
+"n": "Curl en polea a un brazo",
+"eq": "Polea",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Un brazo a la vez, codo fijo al costado.",
+"alias": [
+"one arm cable curl",
+"curl polea unilateral",
+"Standing One Arm Cable Curl"
+],
+"como": [
+"Pon una manilla en la polea baja y tómala con una mano.",
+"Párate derecho con el codo pegado.",
+"Sube la manilla hacia el hombro.",
+"Baja despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_One-Arm_Cable_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_One-Arm_Cable_Curl/1.jpg"
+]
+},
+"curl_martillo_inclinado": {
+"n": "Curl martillo en banco inclinado",
+"eq": "Mancuernas",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Brazos colgando detrás del cuerpo y palmas enfrentadas.",
+"alias": [
+"incline hammer curl",
+"Incline Hammer Curls"
+],
+"como": [
+"Siéntate en un banco inclinado con una mancuerna en cada mano.",
+"Deja colgar los brazos con las palmas hacia el cuerpo.",
+"Sube las mancuernas sin mover los codos.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Hammer_Curls/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Hammer_Curls/1.jpg"
+]
+},
+"curl_barra_ancho": {
+"n": "Curl con barra agarre ancho",
+"eq": "Barra",
+"p": [
+"bi"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Manos más abiertas que los hombros; codos quietos.",
+"alias": [
+"wide grip curl",
+"Wide Grip Standing Barbell Curl"
+],
+"como": [
+"De pie, toma la barra con las palmas hacia arriba más ancho que los hombros.",
+"Pega los codos al cuerpo.",
+"Sube la barra hasta el pecho.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Standing_Barbell_Curl/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Standing_Barbell_Curl/1.jpg"
+]
+},
+"sentadilla_abierta": {
+"n": "Sentadilla con barra pies abiertos",
+"eq": "Barra",
+"p": [
+"cuad"
+],
+"s": [
+"adu",
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pies más abiertos que los hombros y rodillas hacia afuera: suma aductores.",
+"alias": [
+"wide stance squat",
+"sentadilla sumo con barra",
+"Wide Stance Barbell Squat"
+],
+"como": [
+"Saca la barra del rack sobre la parte alta de la espalda.",
+"Abre los pies bastante más que los hombros, puntas afuera.",
+"Baja empujando las rodillas hacia afuera.",
+"Sube empujando el suelo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide_Stance_Barbell_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide_Stance_Barbell_Squat/1.jpg"
+]
+},
+"sentadilla_zercher": {
+"n": "Sentadilla Zercher",
+"eq": "Barra",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"abs"
+],
+"comp": true,
+"fat": "alta",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La barra va en el pliegue de los codos; una toalla ayuda.",
+"alias": [
+"zercher squat",
+"Zercher Squats"
+],
+"como": [
+"Pon la barra en el rack a la altura de la cintura.",
+"Sácala sosteniéndola en el pliegue de los codos.",
+"Baja con el torso derecho.",
+"Sube empujando el suelo."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zercher_Squats/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zercher_Squats/1.jpg"
+]
+},
+"sentadilla_salto": {
+"n": "Sentadilla con salto",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"pant"
+],
+"comp": true,
+"fat": "media",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Aterriza suave, con las rodillas dobladas, y encadena el siguiente.",
+"alias": [
+"jump squat",
+"sentadilla saltando",
+"Freehand Jump Squat"
+],
+"como": [
+"Párate con los pies al ancho de hombros.",
+"Baja a media sentadilla.",
+"Salta hacia arriba lo más alto que puedas.",
+"Aterriza suave y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Freehand_Jump_Squat/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Freehand_Jump_Squat/1.jpg"
+]
+},
+"zancadas_sin_peso": {
+"n": "Zancadas caminando sin peso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Para aprender o calentar antes de cargar.",
+"alias": [
+"walking lunge",
+"estocadas",
+"Bodyweight Walking Lunge"
+],
+"como": [
+"Párate derecho con las manos en la cintura.",
+"Da un paso largo adelante y baja la rodilla de atrás casi al suelo.",
+"Sube y avanza con la otra pierna.",
+"Sigue alternando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Walking_Lunge/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Walking_Lunge/1.jpg"
+]
+},
+"puente_gluteo": {
+"n": "Puente de glúteo sin peso",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Aprieta el glúteo arriba un par de segundos.",
+"alias": [
+"glute bridge",
+"puente",
+"Butt Lift Bridge"
+],
+"como": [
+"Acuéstate boca arriba con las rodillas dobladas y los pies apoyados.",
+"Brazos a los lados.",
+"Sube la cadera hasta quedar en línea de rodillas a hombros.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt_Lift_Bridge/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt_Lift_Bridge/1.jpg"
+]
+},
+"curl_femoral_deslizante": {
+"n": "Curl femoral deslizante",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_rodilla",
+"why": "Patrón flexión de rodilla; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Toalla o discos deslizantes bajo los talones; cadera arriba.",
+"alias": [
+"hamstring slide",
+"curl femoral con toalla",
+"Platform Hamstring Slides"
+],
+"como": [
+"Acuéstate boca arriba con los talones sobre algo que deslice.",
+"Sube la cadera.",
+"Recoge los talones hacia ti doblando las rodillas.",
+"Estira las piernas despacio y repite."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Platform_Hamstring_Slides/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Platform_Hamstring_Slides/1.jpg"
+]
+},
+"gemelos_sentado_barra": {
+"n": "Gemelos sentado con barra",
+"eq": "Barra",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Barra sobre los muslos con una toalla, cerca de las rodillas.",
+"alias": [
+"seated barbell calf raise",
+"Barbell Seated Calf Raise"
+],
+"como": [
+"Siéntate con las puntas sobre un disco o step.",
+"Apoya la barra sobre los muslos, cerca de las rodillas.",
+"Sube los talones lo más alto posible.",
+"Baja despacio hasta estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Seated_Calf_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Seated_Calf_Raise/1.jpg"
+]
+},
+"gemelos_mancuernas": {
+"n": "Gemelos de pie con mancuernas",
+"eq": "Mancuernas",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pausa arriba y abajo; sin rebotar.",
+"alias": [
+"dumbbell calf raise",
+"Standing Dumbbell Calf Raise"
+],
+"como": [
+"De pie, con una mancuerna en cada mano y las puntas sobre un step.",
+"Mantén las rodillas casi estiradas.",
+"Sube en puntas lo más alto posible.",
+"Baja hasta estirar."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Calf_Raise/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Calf_Raise/1.jpg"
+]
+},
+"bicicleta_abdominal": {
+"n": "Bicicleta abdominal",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "rotacion_tronco",
+"why": "Patrón giro del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Lento y controlado: codo hacia la rodilla contraria.",
+"alias": [
+"bicycle crunch",
+"bicicleta",
+"Air Bike"
+],
+"como": [
+"Acuéstate boca arriba con las manos a los lados de la cabeza.",
+"Sube los hombros y las piernas del suelo.",
+"Lleva un codo hacia la rodilla contraria mientras estiras la otra pierna.",
+"Alterna como pedaleando."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"navaja": {
+"n": "Abdominales navaja",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Brazos y piernas se encuentran arriba, sin tirones.",
+"alias": [
+"jackknife",
+"v-up",
+"navajas",
+"Jackknife Sit Up"
+],
+"como": [
+"Acuéstate boca arriba con brazos estirados atrás y piernas estiradas.",
+"Sube a la vez brazos y piernas.",
+"Intenta tocar los pies con las manos.",
+"Baja despacio."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jackknife_Sit-Up/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jackknife_Sit-Up/1.jpg"
+]
+},
+"lenador_bajo_alto": {
+"n": "Leñador en polea de abajo hacia arriba",
+"eq": "Polea",
+"p": [
+"abs"
+],
+"s": [
+"front"
+],
+"comp": true,
+"fat": "baja",
+"pat": "rotacion_tronco",
+"why": "Patrón giro del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Gira desde el torso y pivota el pie de atrás.",
+"alias": [
+"cable lift",
+"leñador inverso",
+"Standing Cable Lift"
+],
+"como": [
+"Pon la polea abajo y párate de lado a ella.",
+"Toma la manilla con las dos manos junto a la cadera.",
+"Súbela en diagonal hasta sobre el hombro contrario.",
+"Vuelve despacio y cambia de lado."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Lift/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Lift/1.jpg"
+],
+"enf": [
+"oblicuos"
+]
+},
+"escaladores": {
+"n": "Escaladores",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [
+"front",
+"cuad"
+],
+"comp": true,
+"fat": "baja",
+"pat": "anti_extension",
+"why": "Patrón estabilidad del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cadera baja y abdomen firme mientras cambias de pierna.",
+"alias": [
+"mountain climbers",
+"escaladores",
+"Mountain Climbers"
+],
+"como": [
+"Ponte en posición de plancha con los brazos estirados.",
+"Lleva una rodilla al pecho.",
+"Cambia de pierna rápido, como corriendo.",
+"Sigue el tiempo que te propongas."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/1.jpg"
+]
+},
+"crunch_balon": {
+"n": "Crunch en balón suizo",
+"eq": "Otro",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El balón deja estirar el abdomen antes de subir.",
+"alias": [
+"ball crunch",
+"crunch fitball",
+"Exercise Ball Crunch"
+],
+"como": [
+"Siéntate en el balón y camina hasta apoyar la espalda baja.",
+"Manos a los lados de la cabeza.",
+"Enrolla el torso hacia arriba.",
+"Baja despacio estirando sobre el balón."
+],
+"img": [
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Crunch/0.jpg",
+"https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Crunch/1.jpg"
 ]
 }
 },

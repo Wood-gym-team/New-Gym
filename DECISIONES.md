@@ -55,6 +55,7 @@
 - **Textos de los ejercicios propios** (Italo, 2026-12-09; reemplaza "openGym: solo el texto" del 2026-11-23): cómo se hace cada ejercicio va en `pasos` de `data/ejercicios.json`, escrito desde cero para Woodgym. **No se usa nada de openGym** (texto AGPL-3.0, imágenes de Gymvisual): se sacaron su biblioteca, su licencia y el script que la importaba, para poder pasar el repo a privado sin problemas de licencia. El repo sigue público por ahora.
 - No usar imágenes de ExerciseDB, WorkoutLabs, RepDB ni Exercise Animatic. (2026-11-23 / 2026-11-25)
 - Catálogo curado propio en `data/ejercicios.json` es la fuente de verdad de músculos y equivalencias. (2026-11-23)
+- **Catálogo de ~300 ejercicios** (Italo, 2026-12-14; antes 61): se suman 240 de free-exercise-db, todos con textos propios en español, priorizando trapecio, antebrazo, lumbar y aductores (que no tenían ninguno) y luego Empuje, Tirón, Core y Tren inferior con varios equipos por patrón. Sin ejercicios olímpicos, de strongman ni de estiramiento. Los 61 de partida llevan `basico: true`: las rutinas a la medida y Series pendientes los prefieren, así los planes de siempre no cambian (solo ganan una alternativa C donde tenían dos). Las listas largas cargan las fotos al verse en pantalla y no dibujan las filas fuera de ella.
 - Conteo semanal ponderado: **principal = 1, secundario = 0,5**. Configurable. (2026-11-23)
 - Metas semanales por músculo: las define el usuario en la app (`meta_semanal: null` por defecto). (2026-11-23)
 

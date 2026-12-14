@@ -429,6 +429,8 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .sug-act button[data-a="altQuitar"] { color: var(--bad); }
 .sug-act button.ok { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .alt.pk { grid-template-columns: 72px minmax(0,1fr) auto; }
+/* listas largas (~300 ejercicios): el navegador no dibuja las filas que están fuera de la pantalla */
+.pick-list > .alt, .alt-sheet .alts > .alt-f:not(.abierta) { content-visibility: auto; contain-intrinsic-size: auto 66px; }
 .alt.pk .letter { width: 72px; height: 48px; }
 .pk-pic { width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: #fff; display: block; }
 .alt .name { font-weight: 600; font-size: 14.5px; }
@@ -2036,7 +2038,11 @@ function terminarSesion() {
 // Lee del celular lo necesario para la progresión, el conteo semanal y el calendario.
 async function recargarRegistro() {
   const sid = S.sesionId;
+  // toda la historia una vez: sirve para los récords y para saber qué ejercicios ya tienen series
+  // (con ~300 en el catálogo, preguntar la vez anterior solo por esos ahorra cientos de consultas)
+  const historia = await DB.series.entre('', '9999'), conSeries = new Set(historia.map(x => x.ejercicio_id));
   await Promise.all(Object.keys(EX).map(async id => {
+    if (!conSeries.has(id)) { EX[id].last = null; return; }
     const u = await DB.series.ultimaVez(id, { sinSesion: sid });
     const ss = u ? u.series.filter(x => !x.drop_de) : [];
     EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? 2), corporal: id === 'dominadas' ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
@@ -2045,7 +2051,7 @@ async function recargarRegistro() {
   const ses = await DB.sesiones.listar({ desde: desde.toISOString() });
   const ser = await DB.series.entre(desde.toISOString(), new Date(Date.now() + 864e5).toISOString());
   calcFuerza(ser, desde);
-  calcRecords(await DB.series.entre('', '9999'), sid); // récords: toda la historia
+  calcRecords(historia, sid); // récords: toda la historia
   const porSes = {};
   ser.forEach(x => { if (!x.drop_de) (porSes[x.sesion_id] = porSes[x.sesion_id] || []).push(x); });
   BASE = {};
@@ -3711,7 +3717,7 @@ function planComodin(falta, o = COMODIN) {
       if (slots.some(d => d.alts.includes(id)) || !e.p.some(m => falta[m] >= 1)) return;
       const n = Math.min(o.maxSets, o.maxSeries - total, Math.max(o.minSets, Math.ceil(Math.max(...e.p.map(m => falta[m] || 0)))));
       let p = cubre(e, n, falta) / n;
-      if (e.last) p *= 1.3; else if (enRut.has(id)) p *= 1.15;
+      if (e.last) p *= 1.3; else if (enRut.has(id)) p *= 1.15; else if (!e.b) p *= .85; // si no, los básicos del catálogo
       if (e.fat === 'alta') p *= .9;
       if (e.p.some(m => usados[m])) p *= .4; // mejor repartir entre músculos que cargar uno solo
       if (!mejor || p > mejor.p) mejor = { id, n, p };

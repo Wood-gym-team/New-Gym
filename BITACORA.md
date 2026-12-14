@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-14 | Hilo Claude "Ampliar base a 300 ejercicios" | `claude/project-thread-f25enr` | `data/ejercicios.json`, `app/catalogo.js`, `app/armar-rutina.js`, en `app/index.html` solo `recargarRegistro`, el Comodín y un CSS de listas |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
