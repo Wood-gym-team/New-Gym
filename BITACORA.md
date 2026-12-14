@@ -52,6 +52,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Para no cambiar los planes a la medida que Italo ya vio, los 61 de partida llevan `basico: true` (en el catálogo `b: 1`): `armar-rutina.js` los ordena primero y Series pendientes castiga un poco (×0,85) los que no son básicos ni conocidos. Comparé las 360 combinaciones del armador antes y después: los ejercicios A y B son los mismos; solo se suma una C donde había dos (crunch en máquina, curl femoral de pie, press inclinado en máquina o con barra, tríceps en máquina).
 - Carga: las fotos de las listas ya iban con `loading="lazy"` (con 301 ejercicios, abrir «Ver todos» pide 26 fotos). Se agregó `content-visibility: auto` a las filas de la ventana de ejercicios y de Ordena tus opciones, y `recargarRegistro` ya no hace una consulta por cada ejercicio del catálogo: lee la historia una vez y pregunta la vez anterior solo por los que tienen series. `app/catalogo.js` pesa 287 KB (42 KB comprimido).
 - Probado con Chromium: «Ver todos» muestra los 301 y el buscador encuentra los nuevos. `probar_armar_rutina.cjs` y `verificar.sh`: TODO OK.
+- Revisión de Codex: las dominadas nuevas (supinas, neutras, asistidas, con lastre) no aceptaban peso negativo ni guardaban el peso corporal. `esDominada` ahora reconoce las cinco.
 - Pendiente: que Italo lo pruebe en Versiones de prueba antes de fusionar. El artefacto "Woodgym" no se republicó.
 
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Listo abajo y Cancelar al crear
