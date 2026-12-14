@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-14 | Hilo Claude "Ampliar base a 300 ejercicios" | `claude/project-thread-f25enr` | `data/ejercicios.json`, `app/catalogo.js`, `app/armar-rutina.js`, en `app/index.html` solo `recargarRegistro`, el Comodín y un CSS de listas |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -44,6 +43,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-14 · Claude (hilo "Ampliar base a 300 ejercicios") · Catálogo de 61 a 301 ejercicios
+
+- Italo pidió llevar `data/ejercicios.json` a unos 300. Se sumaron 240 de free-exercise-db (sus fotos, dominio público), cada uno con `pasos`, `tecnica` y `alias` escritos desde cero en español, sin mirar ni parafrasear los textos de esa base ni de otras. Se dejaron fuera los olímpicos, strongman, estiramientos y casi todo lo de pesa rusa o balón medicinal.
+- Prioridad: trapecio (9: encogimientos con barra, mancuernas, polea, máquina, Smith…), antebrazo (13: curl y extensión de muñeca, curl invertido, rodillo, pinza, paseo del granjero), lumbar (7: superman, extensiones, buenos días, peso muerto desde soportes) y aductores (5: máquina, polea, banda, sentadilla sumo, zancada lateral; free-exercise-db casi no tiene más con foto). Después se repartió entre Empuje, Tirón, Core y Tren inferior con varios equipos por patrón (ej.: remo al mentón con barra, mancuernas, polea y Smith).
+- Patrones nuevos (con su nombre en `scripts/armar_catalogo.py`): `encogimiento`, `retraccion_escapular`, `remo_al_menton`, `flexion_hombro`, `rotacion_externa`, `extension_codo_arriba` (tríceps sobre la cabeza, aparte del jalón en polea), `flexion_muneca`, `extension_muneca`, `agarre`, `acarreo`, `extension_lumbar`, `aduccion_cadera`, `abduccion_cadera`, `sentadilla_sumo`, `extension_cadera`.
+- Para no cambiar los planes a la medida que Italo ya vio, los 61 de partida llevan `basico: true` (en el catálogo `b: 1`): `armar-rutina.js` los ordena primero y Series pendientes castiga un poco (×0,85) los que no son básicos ni conocidos. Comparé las 360 combinaciones del armador antes y después: los ejercicios A y B son los mismos; solo se suma una C donde había dos (crunch en máquina, curl femoral de pie, press inclinado en máquina o con barra, tríceps en máquina).
+- Carga: las fotos de las listas ya iban con `loading="lazy"` (con 301 ejercicios, abrir «Ver todos» pide 26 fotos). Se agregó `content-visibility: auto` a las filas de la ventana de ejercicios y de Ordena tus opciones, y `recargarRegistro` ya no hace una consulta por cada ejercicio del catálogo: lee la historia una vez y pregunta la vez anterior solo por los que tienen series. `app/catalogo.js` pesa 287 KB (42 KB comprimido).
+- Probado con Chromium: «Ver todos» muestra los 301 y el buscador encuentra los nuevos. `probar_armar_rutina.cjs` y `verificar.sh`: TODO OK.
+- Pendiente: que Italo lo pruebe en Versiones de prueba antes de fusionar. El artefacto "Woodgym" no se republicó.
 
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Listo abajo y Cancelar al crear
 
