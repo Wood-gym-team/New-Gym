@@ -2074,7 +2074,7 @@ async function cargarRutinas() {
     const r = { id: f.id, name: f.nombre, last: null, slots };
     RUT.push(r); guardados[r.id] = JSON.stringify(filaRut(r, RUT.length - 1));
   });
-  if (!RUT.length) RUT.push({ id: nuevoId(), name: 'Rutina 1', last: null, slots: [] });
+  // sin rutinas también vale: si la persona las borró todas, no se crea una de relleno (Italo 2026-12-14)
   if (lib) RUT.push(lib);
   if (aut) RUT.push(aut);
   await cargarAjustes();
@@ -2999,7 +2999,6 @@ function act(a, v) {
       const rid = RUT[k].id; delete guardados[rid]; enCola(() => DB.rutinas.borrar(rid));
       const era = S.rut === k, idRut = RUT[S.rut] && RUT[S.rut].id, idUlt = RUT[S.lastDone] && RUT[S.lastDone].id;
       RUT.splice(k, 1);
-      if (!RUT.some(r => !interna(r))) RUT.unshift({ id: nuevoId(), name: 'Rutina 1', last: null, slots: [] });
       const en = id => RUT.findIndex(x => x.id === id);
       S.lastDone = Math.max(0, en(idUlt)); S.edRut = Math.min(k, RUT.length - 1); S.ed = null;
       if (era) { S.rut = Math.max(0, RUT.findIndex(r => r.slots.length)); useDay(S.rut); resetSession(true); }
@@ -3259,9 +3258,8 @@ function biLink(a, b) {
 }
 const rutLv = sl => { const lv = {}; sl.forEach(d => { const e = EX[d.alts[0]]; e.s.forEach(m => lv[m] = lv[m] || { v: .25 }); e.p.forEach(m => lv[m] = { v: .75 }); }); return lv; };
 const interna = r => !!(r && (r.libre || r.auto)); // Sin rutina y Comodín: viven solo en el celular
-// Eliminar rutina desde Editar: cualquiera propia, también la última (Italo 2026-12-14). Si no queda ninguna,
-// queda una "Rutina 1" vacía, como al empezar; por eso no se ofrece en esa única rutina vacía.
-const rutBorrable = k => !interna(RUT[k]) && (RUT[k].slots.length > 0 || RUT.filter(r => !interna(r)).length > 1);
+// Eliminar rutina desde Editar: cualquiera propia, también la última; pueden quedar cero rutinas (Italo 2026-12-14).
+const rutBorrable = k => !!RUT[k] && !interna(RUT[k]);
 const rutCanDel = k => !interna(RUT[k]) && RUT.filter(r => !interna(r)).length > 1 && RUT.some((r, i) => i !== k && !interna(r) && r.slots.length);
 const enCurso = k => k === S.rut && (S.logs.length > 0 || !!S.startAt);
 // ---------- Inicio: calendario de días entrenados (historial de ejemplo) ----------
@@ -4291,7 +4289,7 @@ function viewInicio() {
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
     ${semHtml()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
-    <div class="rut-list">${lista.join('')}${!todas && !lista.join('') ? '<p class="sem-libre small muted">Libre</p>' : ''}</div>
+    ${todas && !lista.join('') ? '<p class="sem-libre small muted">Sin rutinas</p>' : `<div class="rut-list">${lista.join('')}${!todas && !lista.join('') ? '<p class="sem-libre small muted">Libre</p>' : ''}</div>`}
     ${empLibreBoton()}
     <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>`;
 }

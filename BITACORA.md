@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Cero rutinas, sin "Rutina 1" de relleno
+
+- Italo no quiere que al borrar la última rutina aparezca una "Rutina 1" vacía: si borra todas, quedan cero. Se sacó el relleno en `rutDel` y en `cargarRutinas` (también una cuenta nueva parte sin rutinas). `rutBorrable` ya no tiene excepciones. En Entrenamiento, con la lista vacía sale "Sin rutinas".
+- Probado con Chromium (Pixel 7) sin rutinas: Inicio, Entrenamiento, Progreso, Cuenta, ¿Qué entrenas hoy?, Entrenar sin rutina, Crear rutina, Rutinas guiadas y recargar, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Eliminar la última rutina y sin parpadeo al abrir Editar
 
 - Italo aclaró que el problema era con rutinas enteras: en la última no salía "Eliminar rutina". Era a propósito (siempre debía quedar otra rutina con ejercicios). Ahora `rutBorrable` deja eliminar cualquier rutina propia; si no queda ninguna, `rutDel` deja una "Rutina 1" vacía. `rutCanDel` sigue igual para la limpieza automática de rutinas vacías.
