@@ -44,6 +44,23 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Listo abajo y Cancelar al crear
+
+- Italo: el Listo de arriba quedaba mal y al terminar uno tiende a apretar "Eliminar rutina". Ahora Listo va abajo, bajo "+ Agregar slot", y Eliminar queda más separado. Arriba solo el título y la ✕.
+- Mientras se crea una rutina (`S.edNueva`, desde "+ Crear rutina" en Entrenamiento o en ¿Qué entrenas hoy?), el título dice "Nueva rutina" y en vez de "Eliminar rutina" sale "Cancelar" (`rutCancelar`). Italo pidió que pregunte antes: primero muestra "¿Seguro que quieres cancelar?" con "Seguir creando" y "Sí, cancelar" (`S.rutCancConf`). Al tocar Listo o cerrar deja de ser nueva.
+- Probado con Chromium (Pixel 7): crear y cancelar, crear y Listo, editar una existente. `verificar.sh`: TODO OK. Commit: el de este PR.
+
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Ventanas y sesión que entran suave
+
+- Italo probó el PR 146: Editar se abría de golpe al crear una rutina. Causa: al crear, la app guarda y se redibuja al instante, y la ventana nueva (misma clase) no se animaba. Ahora `render()` anota en qué punto iba la subida de cada ventana y `hojasQueEntran` la sigue desde ahí en la ventana redibujada (solo animaciones de entrada, no las CSS de salida).
+- También pidió revisar otras ventanas: "Entrenar sin rutina" (y entrar a cualquier sesión) mostraba la lista un instante y cambiaba de golpe. Ahora esa pasada por la lista va invisible (`main.app.pasando`) y la sesión aparece con `entrarVista` (aparece y sube 28 px en 320 ms; con movimiento reducido solo aparece).
+- Revisadas con Chromium (Pixel 7) las ventanas ¿Qué entrenas hoy?, Crear rutina, Editar, Rutinas guiadas, Datos personales y Músculos: todas suben completas. `verificar.sh`: TODO OK. Commit: el de este PR.
+
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Crear rutina: primero la ventana, después la tarjeta
+
+- Italo: al tocar "Crear rutina" la tarjeta nueva aparecía en la lista un instante antes de que subiera Editar, y se veía raro. Ahora `rutRecien(id)` marca la rutina nueva (`S.rutRecien`): su tarjeta va oculta (`.rut-item.recien`) mientras sube la ventana y aparece a los 400 ms, ya tapada. Si la lista estaba vacía, "Sin rutinas" o "Libre" siguen ahí hasta ese momento. Vale para "+ Crear rutina" de Entrenamiento y de ¿Qué entrenas hoy?
+- Probado con Chromium (Pixel 7) con cero y una rutina, sin errores. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Cero rutinas, sin "Rutina 1" de relleno
 
 - Italo no quiere que al borrar la última rutina aparezca una "Rutina 1" vacía: si borra todas, quedan cero. Se sacó el relleno en `rutDel` y en `cargarRutinas` (también una cuenta nueva parte sin rutinas). `rutBorrable` ya no tiene excepciones. En Entrenamiento, con la lista vacía sale "Sin rutinas".

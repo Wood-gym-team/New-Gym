@@ -878,6 +878,8 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-tag.ok { background: var(--ok-soft); color: var(--ok); }
 .rut-list { display: flex; flex-direction: column; gap: 0; }
 .nw { white-space: nowrap; }
+.rut-item.recien, .rut-list.rut-vacia { display: none; }
+main.app.pasando { opacity: 0; }
 .rut-item { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .rut-item button { -webkit-tap-highlight-color: transparent; }
 .rut-item button:focus:not(:focus-visible) { outline: none; }
@@ -1061,6 +1063,8 @@ html:has(.sheet-bg) { overflow: hidden; }
 .sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
 .ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .ed-sheet-top .btn { padding: 8px 16px; }
+.ed-listo { margin-top: 8px; }
+.ed-quitar { margin-top: 28px; }
 .btn:disabled { opacity: .4; cursor: default; }
 .tabs button { border: none; background: transparent; border-radius: 10px; padding: 4px 4px; font-weight: 600; font-size: 11.5px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; }
 .tabs button svg { width: 19px; height: 19px; }
@@ -2773,6 +2777,7 @@ function act(a, v) {
   if (a === 'noop') return;
   if (a !== 'edDel') S.edDelConf = null;
   if (a !== 'rutDel') { S.rutDelConf = false; S.rutDelNo = false; }
+  if (a !== 'rutCancelar') S.rutCancConf = false;
   if (a !== 'edDel' && a !== 'edMenu') S.slotMenu = null;
   if (a !== 'edDel') S.edNo = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
@@ -2833,7 +2838,7 @@ function act(a, v) {
       // "Otro": abre la lista para que elijas tú; la sugerida se descarta solo si eliges otro
       S.sugPrevEd = S.ed; S.ed = +i; S.sugRep = id; S.pick = 'alt'; S.q = ''; break;
     }
-    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false;
+    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false; S.edNueva = null;
       // rutina creada desde "Empezar entrenamiento": al cerrar Editar se entra a la sesión si ya tiene ejercicios
       if (S.empNueva) { const k = RUT.findIndex(r => r.id === S.empNueva); S.empNueva = null;
         if (k >= 0 && RUT[k].slots.length) { guardarTodo(); act('empGo', k); return; } }
@@ -2953,7 +2958,7 @@ function act(a, v) {
     }
     case 'empNueva': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
       RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
-      S.empNueva = RUT[S.edRut].id; break;
+      S.empNueva = RUT[S.edRut].id; rutRecien(S.empNueva); S.edNueva = S.empNueva; break;
     // Rutinas base (Italo 2026-12-05): opción para principiantes; se copian como rutinas propias, sin orden ni días
     // Italo 2026-12-09: arriba se arma a la medida (días, minutos, objetivo y foco); los planes fijos quedan abajo
     case 'baseAbrir': S.empVer = false; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; break;
@@ -2989,7 +2994,7 @@ function act(a, v) {
     case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
       // creada mirando un día: queda en ese día
       { const d = semVista(); if (d < 7) { semPoner(RUT[RUT.length - 1].id, d); semGuardar(); } }
-      S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; break;
+      S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; rutRecien(RUT[S.edRut].id); S.edNueva = RUT[S.edRut].id; break;
     case 'rutDel': {
       const k = S.edRut; if (!rutBorrable(k)) break;
       if (k === S.rut && S.logs.length) { S.rutDelNo = true; break; }
@@ -3006,7 +3011,11 @@ function act(a, v) {
       S.edSheet = false; S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
       break;
     }
-    case 'rutDelNo': break; // la confirmación ya se limpió arriba
+    // Cancelar mientras se crea una rutina: pide confirmar y la borra como si no se hubiera creado (Italo 2026-12-14)
+    case 'rutCancelar': if (!S.edNueva || !RUT[S.edRut] || RUT[S.edRut].id !== S.edNueva) break;
+      if (!S.rutCancConf) { S.rutCancConf = true; break; }
+      S.rutCancConf = false; S.edNueva = null; S.empNueva = null; S.slotVacio = false; S.rutDelConf = true; act('rutDel'); return;
+    case 'rutDelNo': case 'rutCancNo': break; // la confirmación ya se limpió arriba
     case 'tags': S.tags = !S.tags; break;
     case 'pick': {
       const k = +v, id = DAY[si].alts[k];
@@ -3259,6 +3268,14 @@ function biLink(a, b) {
 const rutLv = sl => { const lv = {}; sl.forEach(d => { const e = EX[d.alts[0]]; e.s.forEach(m => lv[m] = lv[m] || { v: .25 }); e.p.forEach(m => lv[m] = { v: .75 }); }); return lv; };
 const interna = r => !!(r && (r.libre || r.auto)); // Sin rutina y Comodín: viven solo en el celular
 // Eliminar rutina desde Editar: cualquiera propia, también la última; pueden quedar cero rutinas (Italo 2026-12-14).
+// Rutina recién creada: primero sube la ventana de Editar y recién después aparece su tarjeta en la lista de atrás
+// (Italo 2026-12-14: verla aparecer antes de que suba la ventana se veía raro).
+function rutRecien(id) {
+  S.rutRecien = id;
+  setTimeout(() => { if (S.rutRecien !== id) return; S.rutRecien = null;
+    document.querySelectorAll('.rut-item.recien').forEach(e => { e.classList.remove('recien'); const l = e.closest('.rut-vacia');
+      if (l) { l.classList.remove('rut-vacia'); l.previousElementSibling?.classList.contains('rut-sin') && l.previousElementSibling.remove(); } }); }, 400);
+}
 const rutBorrable = k => !!RUT[k] && !interna(RUT[k]);
 const rutCanDel = k => !interna(RUT[k]) && RUT.filter(r => !interna(r)).length > 1 && RUT.some((r, i) => i !== k && !interna(r) && r.slots.length);
 const enCurso = k => k === S.rut && (S.logs.length > 0 || !!S.startAt);
@@ -4270,7 +4287,7 @@ function semHtml() {
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
-  const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}" data-rut="${k}" data-id="${x.id}">
+  const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}${x.id === S.rutRecien ? ' recien' : ''}" data-rut="${k}" data-id="${x.id}">
       <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}</span></span></button>
       <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
@@ -4283,13 +4300,15 @@ function viewInicio() {
   // en un día: sus rutinas, más la que está en curso aunque no sea de ese día
   // el Comodín va en el domingo (o donde sea, si está en curso); no está entre "Todas" porque no es una rutina guardada
   const lista = RUT.map((x, k) => x.auto ? (sel === semRecup() || enCurso(k) ? item(x, k) : '') : (delDia && !delDia.has(x.id) && !enCurso(k)) ? '' : item(x, k));
+  // sin tarjetas a la vista (la recién creada todavía no aparece): "Sin rutinas" en Todas o "Libre" en un día
+  const vacia = !lista.some((t, k) => t && RUT[k].id !== S.rutRecien);
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
     ${semHtml()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
-    ${todas && !lista.join('') ? '<p class="sem-libre small muted">Sin rutinas</p>' : `<div class="rut-list">${lista.join('')}${!todas && !lista.join('') ? '<p class="sem-libre small muted">Libre</p>' : ''}</div>`}
+    ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
     ${empLibreBoton()}
     <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>`;
 }
@@ -4733,7 +4752,7 @@ const altRows = d => d.alts.map((a, k) => `<div class="alt"><span class="letter"
 // Editar rutina: ventana que se abre encima de Sesión (Italo 2026-11-30), no una pestaña aparte.
 function edSheet() {
   return `<div class="sheet-bg" data-a="edClose"><div class="sheet pick ed-sheet" data-a="noop">
-    <div class="ed-sheet-top"><h2>Editar rutina</h2><button class="btn primary" data-a="edClose">Listo</button></div>
+    <div class="ed-sheet-top"><h2>${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? 'Nueva rutina' : 'Editar rutina'}</h2></div>
     ${viewRutina()}
   </div></div>`;
 }
@@ -4892,9 +4911,14 @@ function viewRutina() {
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
     ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>`}
-    ${rutBorrable(S.edRut) ? (S.rutDelNo ? `<div class="note warn" role="status">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>` : S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
+    <!-- Listo va abajo, donde queda el dedo al terminar, y lejos de Eliminar (Italo 2026-12-14) -->
+    <button class="btn primary block ed-listo" data-a="edClose">Listo</button>
+    ${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? (S.rutCancConf ? `<div class="note warn ed-quitar"><b>¿Seguro que quieres cancelar?</b> Se borra esta rutina nueva con lo que le agregaste.</div>
+    <div class="btn-row"><button class="btn ghost" data-a="rutCancNo">Seguir creando</button><button class="btn danger" data-a="rutCancelar">Sí, cancelar</button></div>`
+      : `<button class="btn ghost block ed-quitar" data-a="rutCancelar">Cancelar</button>`)
+      : rutBorrable(S.edRut) ? (S.rutDelNo ? `<div class="note warn" role="status">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>` : S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
-      : `<button class="btn danger block" data-a="rutDel">Eliminar rutina</button>`) : ''}
+      : `<button class="btn danger block ed-quitar" data-a="rutDel">Eliminar rutina</button>`) : ''}
 `;
 }
 
@@ -4941,17 +4965,26 @@ document.addEventListener('focusin', e => {
 });
 // Una ventana nueva sube desde abajo (o baja, si se abre arriba). render() rehace todo con innerHTML,
 // así que la animación va solo en las ventanas que no estaban antes; si no, se repetiría en cada toque.
+function entrarVista(r) {
+  const m = r.querySelector('main.app'); if (!m || !m.animate) return;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+  if (!quieto) [...m.children].filter(e => !e.classList.contains('top')).forEach(e =>
+    e.animate([{ transform: 'translateY(28px)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' }));
+}
 function hojasQueEntran(r, antes) {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.querySelectorAll('.sheet-bg > .sheet').forEach(h => {
-    if (antes.has(h.className) || !h.animate) return;
+    const sigue = antes.get(h.className);
+    if ((antes.has(h.className) && sigue == null) || !h.animate) return;
     const arriba = h.parentElement.classList.contains('sheet-arriba');
-    h.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    const fondo = h.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
     // mientras sube va sin desenfoque y con fondo lleno: en Android el vidrio en movimiento parpadeaba (Italo 2026-12-14)
     h.classList.add('entrando');
     const an = h.animate(quieto ? [{ opacity: 0 }, { opacity: 1 }]
       : [{ transform: `translateY(${arriba ? '-' : ''}100%)` }, { transform: 'none' }],
       { duration: quieto ? 160 : 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+    if (sigue != null) { an.currentTime = sigue; fondo.currentTime = Math.min(sigue, 199); }
     const listo = () => h.classList.remove('entrando');
     an.finished.then(listo, listo);
   });
@@ -5001,8 +5034,14 @@ function render() {
     sel: act.dataset.drop != null ? `input.cell[data-drop="${act.dataset.drop}"][data-f="${act.dataset.f}"]` : act.dataset.set != null ? `input.cell[data-set="${act.dataset.set}"][data-f="${act.dataset.f}"]` : null,
     slot: act.closest('[data-slot]')?.dataset.slot, ini: act.selectionStart, fin: act.selectionEnd, valor: act.value,
   } : null;
-  const hojasAntes = new Set([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => h.className.replace(' entrando', '')));
-  r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
+  // si una ventana se redibuja mientras sube, la nueva sigue la animación desde el mismo punto (Italo 2026-12-14:
+  // al crear una rutina se guardaba y redibujaba al tiro, y la ventana aparecía de golpe)
+  const hojasAntes = new Map([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => [h.className.replace(' entrando', ''),
+    (h.getAnimations ? h.getAnimations() : []).map(a => a.playState === 'running' && !(window.CSSAnimation && a instanceof CSSAnimation) ? a.currentTime : null).find(t => t != null) ?? null]));
+  // Entrar a una sesión (rutina, sin rutina, seguir): la lista solo pasa por el historial sin verse, y la sesión
+  // aparece subiendo suave en vez de cambiar de golpe (Italo 2026-12-14)
+  const vista = S.tab === 'hoy' && !S.home ? 'sesion' : S.tab, pasando = !!(S.irRutina && !S.pantalla && S.tab === 'hoy');
+  r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
@@ -5094,6 +5133,8 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   ponerCerrar(r);
   hojasQueEntran(r, hojasAntes);
+  if (vista === 'sesion' && render.vista !== 'sesion' && !pasando) entrarVista(r);
+  render.vista = pasando ? render.vista : vista;
   armarAtras();
   fbRender();
   // primero queda la lista en el historial (con su foto) y en el cuadro siguiente se entra a la rutina
