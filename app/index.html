@@ -856,6 +856,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .ed-menu { position: absolute; right: 0; top: 40px; z-index: 5; min-width: 190px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(10, 20, 40, .18); padding: 4px; display: flex; flex-direction: column; }
 .ed-menu button { border: 0; background: none; text-align: left; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; width: auto; height: auto; }
 .ed-menu button.bad { color: var(--bad); }
+.ed-menu-no { padding: 10px 12px; font-size: 13px; line-height: 1.35; color: var(--muted); max-width: 230px; white-space: normal; }
 .ed.open { border-color: var(--accent); }
 .ed-field { display: flex; flex-direction: column; gap: 6px; }
 .ed3 { grid-template-columns: repeat(3, 1fr); }
@@ -1674,6 +1675,25 @@ const afterAltEdit = () => { if (S.edSheet) { resetSession(); return; } S.alt[S.
 const resetSession = force => { if (!force && S.edSheet && S.edRut !== S.rut) return; if (!force && S.logs.length) return;
   const reloj = !force && S.startAt ? { startAt: S.startAt, pausedAt: S.pausedAt, pausedTotal: S.pausedTotal, lastAct: S.lastAct } : null;
   resetBase(); if (reloj) Object.assign(S, reloj); };
+// Sacar el slot j de un entrenamiento en curso (sin series suyas): todo lo que la sesión guarda por número de slot
+// se corre un lugar para los que venían después. Las series de la nube van por slot_id, así que no cambian.
+function sacarSlotDeSesion(j) {
+  const m = x => x == null ? x : x < j ? x : x > j ? x - 1 : null;
+  const obj = o => { const r = {}; for (const [k, v] of Object.entries(o || {})) { const n = m(+k); if (n != null) r[n] = v; } return r; };
+  S.logs.forEach(l => { l.si = m(l.si); });
+  for (const k of ['chosen', 'extra', 'fold', 'orderOk', 'conflictOk', 'alt', 'pend', 'units']) S[k] = obj(S[k]);
+  const pre = {}; for (const [k, v] of Object.entries(S.pre || {})) { const [a, n] = k.split('-'), x = m(+a); if (x != null) pre[`${x}-${n}`] = v; } S.pre = pre;
+  const bi = {}; for (const [k, v] of Object.entries(S.bi || {})) { const [a, b] = k.split('-').map(Number), x = m(a), y = m(b); if (x != null && y != null) bi[biKey(x, y)] = v; } S.bi = bi;
+  if (S.view) S.view = S.view.map(m).filter(x => x != null);
+  S.order = (S.order || []).map(m).filter(x => x != null);
+  S.returnTo = m(S.returnTo);
+  S.guiaVerAlts = m(S.guiaVerAlts);
+  if (S.guiaPeso && S.guiaPeso.si === j) S.guiaPeso = null; else if (S.guiaPeso) S.guiaPeso.si = m(S.guiaPeso.si);
+  if (S.guiaEsfuerzo && S.guiaEsfuerzo.si === j) S.guiaEsfuerzo = null; else if (S.guiaEsfuerzo) S.guiaEsfuerzo.si = m(S.guiaEsfuerzo.si);
+  S.si = S.si === j ? viewOrder().find(x => logsFor(x).length < nS(x)) ?? 0 : m(S.si);
+  S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null;
+  S.draft = makeDraft(S.si);
+}
 const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
@@ -2748,8 +2768,9 @@ function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
   if (a !== 'edDel') S.edDelConf = null;
-  if (a !== 'rutDel') S.rutDelConf = false;
+  if (a !== 'rutDel') { S.rutDelConf = false; S.rutDelNo = false; }
   if (a !== 'edDel' && a !== 'edMenu') S.slotMenu = null;
+  if (a !== 'edDel') S.edNo = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
   if (COM_ACC[a]) { COM_ACC[a](v); return; }
   // empezar otro entrenamiento con uno en curso pide confirmar (Italo 2026-12-05)
@@ -2967,7 +2988,7 @@ function act(a, v) {
       S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; break;
     case 'rutDel': {
       const k = S.edRut; if (!rutCanDel(k)) break;
-      if (k === S.rut && S.logs.length) { S.edMsg = 'Esta rutina tiene una sesión en curso. Termínala antes de eliminarla.'; break; }
+      if (k === S.rut && S.logs.length) { S.rutDelNo = true; break; }
       // primer toque pide confirmar; al borrar se cierra la ventana y vuelves a la lista de rutinas (Italo 2026-12-01)
       if (!S.rutDelConf) { S.rutDelConf = true; break; }
       S.rutDelConf = false;
@@ -3081,9 +3102,13 @@ function act(a, v) {
     case 'edOpen': S.edMsg = null; S.edAncla = DAY[+v] && DAY[+v].id; S.ed = S.ed === +v ? null : +v; S.pick = null; break;
     case 'edMove': { if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; break; } const [i, d] = v.split(',').map(Number); move(DAY, i, d); if (S.ed === i) S.ed = i + d >= 0 && i + d < DAY.length ? i + d : i; resetSession(); break; }
     case 'edDel': {
-      if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; break; }
-      if (S.edDelConf !== +v) { S.edDelConf = +v; break; }
-      DAY.splice(+v, 1); S.ed = null; S.edDelConf = null; S.slotMenu = null; resetSession(); break;
+      // con un entrenamiento en curso se puede eliminar un slot que todavía no tiene series de hoy (Italo 2026-12-14);
+      // el aviso sale ahí mismo, no arriba de la ventana, donde no se veía y parecía que la app se pegaba
+      const j = +v, enSes = S.edRut === S.rut && S.logs.length;
+      if (enSes && logsFor(j).length) { S.edNo = j; break; }
+      if (S.edDelConf !== j) { S.edDelConf = j; break; }
+      DAY.splice(j, 1); S.ed = null; S.edDelConf = null; S.slotMenu = null;
+      if (enSes) sacarSlotDeSesion(j); else resetSession(); break;
     }
     case 'altCambiar': { const [i, k] = v.split(',').map(Number); if (!DAY[i]) break; S.sugPrevEd = S.ed; S.ed = i; S.cambiarK = k; S.pick = 'alt'; S.q = ''; break; }
     case 'edMenu': S.slotMenu = S.slotMenu === +v ? null : +v; S.edDelConf = null; break;
@@ -4827,12 +4852,13 @@ function slotVacioCard(hoy) {
     <div class="opts ed-opts">${hueco('A', true)}${hueco('B')}${hueco('C')}</div>
   </section>`;
 }
+const ED_NO = 'Ya registraste series de este slot hoy. Bórralas en la sesión o termina el entrenamiento para eliminarlo.';
 function viewRutina() {
   const slots = DAY.map((d, i) => {
     const open = S.ed === i;
     const head = `<div class="ed-head">
         <button class="ed-title" data-a="edOpen" data-v="${i}"><span class="num ed-n">${i+1}</span><span style="min-width:0"><b>${d.name}</b><br><span class="small muted">${d.sets} series × ${d.reps[0]}-${d.reps[1]} reps</span></span></button>
-        <span class="ed-move"><button class="ed-more" data-a="edMenu" data-v="${i}" aria-label="Más opciones de ${d.name}" aria-expanded="${S.slotMenu === i}"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></button>${S.slotMenu === i ? `<span class="ed-menu" role="menu"><button role="menuitem" class="bad" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Sí, eliminar slot' : 'Eliminar slot'}</button></span>` : ''}</span>
+        <span class="ed-move"><button class="ed-more" data-a="edMenu" data-v="${i}" aria-label="Más opciones de ${d.name}" aria-expanded="${S.slotMenu === i}"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></button>${S.slotMenu === i ? `<span class="ed-menu" role="menu">${S.edNo === i ? `<span class="ed-menu-no" role="status">${ED_NO}</span>` : `<button role="menuitem" class="bad" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Sí, eliminar slot' : 'Eliminar slot'}</button>`}</span>` : ''}</span>
       </div>`;
     const tiles = edTiles(d, i);
     if (!open) return `<section class="card ed" data-ed="${i}" data-id="${d.id}">${head}${tiles}</section>`;
@@ -4848,7 +4874,7 @@ function viewRutina() {
       <div class="ed-field"><span class="small muted">Alternativas, en orden de preferencia</span><div class="alts">${alts}</div>
       ${d.alts.length < MAXALT ? `<button class="btn ghost block" data-a="pickOpen" data-v="alt">+ Agregar alternativa ${LET[d.alts.length]}</button>` : ''}</div>
       ${tag('armar tu rutina a tu manera, con plan B y C listos antes de llegar al gimnasio')}
-      <button class="btn danger block" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Toca de nuevo para eliminar el slot' : 'Eliminar slot'}</button>
+      ${S.edNo === i ? `<div class="note warn" role="status">${ED_NO}</div>` : `<button class="btn danger block" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Toca de nuevo para eliminar el slot' : 'Eliminar slot'}</button>`}
     </section>`;
   }).join('');
   return `
@@ -4859,7 +4885,7 @@ function viewRutina() {
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
     ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>`}
-    ${RUT.filter(r => !interna(r)).length > 1 && !interna(RUT[S.edRut]) ? (S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
+    ${RUT.filter(r => !interna(r)).length > 1 && !interna(RUT[S.edRut]) ? (S.rutDelNo ? `<div class="note warn" role="status">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>` : S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
       : `<button class="btn danger block" data-a="rutDel" ${rutCanDel(S.edRut) ? '' : 'disabled'}>Eliminar rutina</button>`) : ''}
 `;

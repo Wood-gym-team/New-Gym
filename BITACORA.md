@@ -44,6 +44,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Eliminar slots con un entrenamiento en curso
+
+- Italo mandó una captura de Editar rutina: al apretar Eliminar en el menú ⋯ de un slot "se pega". Causa: con un entrenamiento en curso de esa rutina, `edDel` no borraba y ponía el aviso (`S.edMsg`) arriba de la ventana, fuera de la vista, con el menú abierto igual. Lo mismo pasaba con Eliminar rutina.
+- Ahora un slot sin series de hoy se puede eliminar en pleno entrenamiento: `sacarSlotDeSesion(j)` corre un lugar todo lo que la sesión guarda por número de slot (series, opción elegida, series extra, unidades, biseries, orden, guías…). Las series de la nube van por `slot_id`, así que no cambian. Si el slot ya tiene series de hoy, el menú ⋯ muestra el aviso en vez del botón (`S.edNo`). Eliminar rutina en curso muestra el aviso junto al botón (`S.rutDelNo`).
+- No pude reproducir aparte "en la última no sale la opción": en Chromium el menú del último slot abre bien. Probablemente era el mismo bloqueo; queda que Italo lo confirme en la versión de prueba.
+- Pendiente menor: mover slots con un entrenamiento en curso sigue bloqueado y su aviso todavía sale arriba de la ventana.
+- Probado con Chromium a 360 × 760 con una sesión de ejemplo: borrar el 2º y el último slot sin series, aviso en el que tiene series, y la sesión sigue bien. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-13 · Claude (hilo "Agrupar filtro de músculos por zonas") · Días de la semana con el nombre completo
 
 - Italo lo pidió en un comentario del artefacto de prueba: las hojas de la semana en Entrenamiento dicen LUNES, MARTES, MIÉRCOLES… en vez de LUN, MAR, MIÉ. Letra un poco más junta y que se achica en pantallas angostas para que MIÉRCOLES quepa.
