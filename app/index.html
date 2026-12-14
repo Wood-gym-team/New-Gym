@@ -879,6 +879,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-list { display: flex; flex-direction: column; gap: 0; }
 .nw { white-space: nowrap; }
 .rut-item.recien, .rut-list.rut-vacia { display: none; }
+main.app.pasando { opacity: 0; }
 .rut-item { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .rut-item button { -webkit-tap-highlight-color: transparent; }
 .rut-item button:focus:not(:focus-visible) { outline: none; }
@@ -4952,17 +4953,26 @@ document.addEventListener('focusin', e => {
 });
 // Una ventana nueva sube desde abajo (o baja, si se abre arriba). render() rehace todo con innerHTML,
 // así que la animación va solo en las ventanas que no estaban antes; si no, se repetiría en cada toque.
+function entrarVista(r) {
+  const m = r.querySelector('main.app'); if (!m || !m.animate) return;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+  if (!quieto) [...m.children].filter(e => !e.classList.contains('top')).forEach(e =>
+    e.animate([{ transform: 'translateY(28px)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' }));
+}
 function hojasQueEntran(r, antes) {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.querySelectorAll('.sheet-bg > .sheet').forEach(h => {
-    if (antes.has(h.className) || !h.animate) return;
+    const sigue = antes.get(h.className);
+    if ((antes.has(h.className) && sigue == null) || !h.animate) return;
     const arriba = h.parentElement.classList.contains('sheet-arriba');
-    h.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    const fondo = h.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
     // mientras sube va sin desenfoque y con fondo lleno: en Android el vidrio en movimiento parpadeaba (Italo 2026-12-14)
     h.classList.add('entrando');
     const an = h.animate(quieto ? [{ opacity: 0 }, { opacity: 1 }]
       : [{ transform: `translateY(${arriba ? '-' : ''}100%)` }, { transform: 'none' }],
       { duration: quieto ? 160 : 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+    if (sigue != null) { an.currentTime = sigue; fondo.currentTime = Math.min(sigue, 199); }
     const listo = () => h.classList.remove('entrando');
     an.finished.then(listo, listo);
   });
@@ -5012,8 +5022,14 @@ function render() {
     sel: act.dataset.drop != null ? `input.cell[data-drop="${act.dataset.drop}"][data-f="${act.dataset.f}"]` : act.dataset.set != null ? `input.cell[data-set="${act.dataset.set}"][data-f="${act.dataset.f}"]` : null,
     slot: act.closest('[data-slot]')?.dataset.slot, ini: act.selectionStart, fin: act.selectionEnd, valor: act.value,
   } : null;
-  const hojasAntes = new Set([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => h.className.replace(' entrando', '')));
-  r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
+  // si una ventana se redibuja mientras sube, la nueva sigue la animación desde el mismo punto (Italo 2026-12-14:
+  // al crear una rutina se guardaba y redibujaba al tiro, y la ventana aparecía de golpe)
+  const hojasAntes = new Map([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => [h.className.replace(' entrando', ''),
+    (h.getAnimations ? h.getAnimations() : []).map(a => a.playState === 'running' && !(window.CSSAnimation && a instanceof CSSAnimation) ? a.currentTime : null).find(t => t != null) ?? null]));
+  // Entrar a una sesión (rutina, sin rutina, seguir): la lista solo pasa por el historial sin verse, y la sesión
+  // aparece subiendo suave en vez de cambiar de golpe (Italo 2026-12-14)
+  const vista = S.tab === 'hoy' && !S.home ? 'sesion' : S.tab, pasando = !!(S.irRutina && !S.pantalla && S.tab === 'hoy');
+  r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
@@ -5105,6 +5121,8 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   ponerCerrar(r);
   hojasQueEntran(r, hojasAntes);
+  if (vista === 'sesion' && render.vista !== 'sesion' && !pasando) entrarVista(r);
+  render.vista = pasando ? render.vista : vista;
   armarAtras();
   fbRender();
   // primero queda la lista en el historial (con su foto) y en el cuadro siguiente se entra a la rutina

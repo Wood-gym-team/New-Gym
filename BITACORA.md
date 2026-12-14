@@ -44,6 +44,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Ventanas y sesión que entran suave
+
+- Italo probó el PR 146: Editar se abría de golpe al crear una rutina. Causa: al crear, la app guarda y se redibuja al instante, y la ventana nueva (misma clase) no se animaba. Ahora `render()` anota en qué punto iba la subida de cada ventana y `hojasQueEntran` la sigue desde ahí en la ventana redibujada (solo animaciones de entrada, no las CSS de salida).
+- También pidió revisar otras ventanas: "Entrenar sin rutina" (y entrar a cualquier sesión) mostraba la lista un instante y cambiaba de golpe. Ahora esa pasada por la lista va invisible (`main.app.pasando`) y la sesión aparece con `entrarVista` (aparece y sube 28 px en 320 ms; con movimiento reducido solo aparece).
+- Revisadas con Chromium (Pixel 7) las ventanas ¿Qué entrenas hoy?, Crear rutina, Editar, Rutinas guiadas, Datos personales y Músculos: todas suben completas. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Crear rutina: primero la ventana, después la tarjeta
 
 - Italo: al tocar "Crear rutina" la tarjeta nueva aparecía en la lista un instante antes de que subiera Editar, y se veía raro. Ahora `rutRecien(id)` marca la rutina nueva (`S.rutRecien`): su tarjeta va oculta (`.rut-item.recien`) mientras sube la ventana y aparece a los 400 ms, ya tapada. Si la lista estaba vacía, "Sin rutinas" o "Libre" siguen ahí hasta ese momento. Vale para "+ Crear rutina" de Entrenamiento y de ¿Qué entrenas hoy?
