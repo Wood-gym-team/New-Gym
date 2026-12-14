@@ -72,7 +72,8 @@
     const pats = TIPOS[tipo], primero = (pref && pref[tipo]) || [];
     const lugar = id => { const i = primero.indexOf(id); return i < 0 ? 99 : i; };
     return Object.entries(EX).filter(([, e]) => pats.includes(e.pat))
-      .sort(([ia, a], [ib, b]) => lugar(ia) - lugar(ib) || eqOrden.indexOf(a.eq) - eqOrden.indexOf(b.eq) || (b.comp - a.comp));
+      // primero los ejercicios básicos (los 61 de partida); los demás del catálogo completan las alternativas
+      .sort(([ia, a], [ib, b]) => lugar(ia) - lugar(ib) || (b.b ? 1 : 0) - (a.b ? 1 : 0) || eqOrden.indexOf(a.eq) - eqOrden.indexOf(b.eq) || (b.comp - a.comp));
   }
 
   // A/B/C: la primera opción y hasta dos más del mismo patrón y músculo principal; "vez" rota la A entre variantes
