@@ -1982,6 +1982,7 @@ function guardarTodo() {
   if (!DB || S.pantalla) return;
   RUT.forEach((r, k) => {
     if (r.libre || r.auto) return; // entrenamiento libre y comodín: no son rutinas guardadas, viajan con la sesión en curso
+    if (r.id === S.edNueva) return; // la que se está creando se guarda recién al aceptarla con Listo (Italo 2026-12-14)
     const f = filaRut(r, k), j = JSON.stringify(f);
     if (guardados[r.id] !== j) { guardados[r.id] = j; enCola(() => DB.rutinas.guardar(f)); }
   });
@@ -2086,7 +2087,7 @@ async function recargarRegistro() {
 
 async function cargarRutinas() {
   const filas = await DB.rutinas.listar();
-  const lib = RUT.find(r => r.libre), aut = RUT.find(r => r.auto);
+  const lib = RUT.find(r => r.libre), aut = RUT.find(r => r.auto), borr = S.edNueva && RUT.find(r => r.id === S.edNueva);
   RUT.length = 0; Object.keys(guardados).forEach(k => delete guardados[k]);
   filas.forEach(f => {
     const slots = (f.slots || []).map(d => ({ ...d, alts: (d.alts || []).filter(a => EX[a]) })).filter(d => d.alts.length);
@@ -2094,6 +2095,9 @@ async function cargarRutinas() {
     RUT.push(r); guardados[r.id] = JSON.stringify(filaRut(r, RUT.length - 1));
   });
   // sin rutinas también vale: si la persona las borró todas, no se crea una de relleno (Italo 2026-12-14)
+  // la rutina que se está creando todavía no está en la nube: se conserva y Editar sigue apuntando a ella
+  if (borr && !RUT.some(r => r.id === borr.id)) RUT.push(borr);
+  if (borr && S.edSheet) S.edRut = RUT.indexOf(borr);
   if (lib) RUT.push(lib);
   if (aut) RUT.push(aut);
   await cargarAjustes();
@@ -2856,7 +2860,8 @@ function act(a, v) {
     case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false;
       // rutina recién creada que se cierra sin ejercicios (Listo, ✕ o atrás): no se guarda (Italo 2026-12-14)
       if (S.edNueva) { const k = RUT.findIndex(r => r.id === S.edNueva); S.edNueva = null;
-        if (k >= 0 && !RUT[k].slots.length) { S.empNueva = null; quitarRutina(k); break; } }
+        if (k >= 0 && !RUT[k].slots.length) { S.empNueva = null; quitarRutina(k); break; }
+        if (k >= 0 && S.edNuevaDia != null) { semPoner(RUT[k].id, S.edNuevaDia); semGuardar(); } S.edNuevaDia = null; }
       // rutina creada desde "Empezar entrenamiento": al cerrar Editar se entra a la sesión si ya tiene ejercicios
       if (S.empNueva) { const k = RUT.findIndex(r => r.id === S.empNueva); S.empNueva = null;
         if (k >= 0 && RUT[k].slots.length) { guardarTodo(); act('empGo', k); return; } }
@@ -2976,7 +2981,7 @@ function act(a, v) {
     }
     case 'empNueva': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
       RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
-      S.empNueva = RUT[S.edRut].id; rutRecien(S.empNueva); S.edNueva = S.empNueva; break;
+      S.empNueva = RUT[S.edRut].id; S.edNueva = S.empNueva; S.edNuevaDia = null; break;
     // Rutinas base (Italo 2026-12-05): opción para principiantes; se copian como rutinas propias, sin orden ni días
     // Italo 2026-12-09: arriba se arma a la medida (días, minutos, objetivo y foco); los planes fijos quedan abajo
     case 'baseAbrir': S.empVer = false; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; break;
@@ -3010,9 +3015,9 @@ function act(a, v) {
       setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${nuevas[0].id}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); break;
     }
     case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
-      // creada mirando un día: queda en ese día
-      { const d = semVista(); if (d < 7) { semPoner(RUT[RUT.length - 1].id, d); semGuardar(); } }
-      S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; rutRecien(RUT[S.edRut].id); S.edNueva = RUT[S.edRut].id; break;
+      // creada mirando un día: queda en ese día (al aceptarla)
+      { const d = semVista(); S.edNuevaDia = d < 7 ? d : null; }
+      S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; S.edNueva = RUT[S.edRut].id; break;
     case 'rutDel': {
       const k = S.edRut; if (!rutBorrable(k)) break;
       if (k === S.rut && S.logs.length) { S.rutDelNo = true; break; }
@@ -3284,18 +3289,9 @@ function biLink(a, b) {
 }
 const rutLv = sl => { const lv = {}; sl.forEach(d => { const e = EX[d.alts[0]]; e.s.forEach(m => lv[m] = lv[m] || { v: .25 }); e.p.forEach(m => lv[m] = { v: .75 }); }); return lv; };
 const interna = r => !!(r && (r.libre || r.auto)); // Sin rutina y Comodín: viven solo en el celular
-// Eliminar rutina desde Editar: cualquiera propia, también la última; pueden quedar cero rutinas (Italo 2026-12-14).
-// Rutina recién creada: primero sube la ventana de Editar y recién después aparece su tarjeta en la lista de atrás
-// (Italo 2026-12-14: verla aparecer antes de que suba la ventana se veía raro).
-function rutRecien(id) {
-  S.rutRecien = id;
-  setTimeout(() => { if (S.rutRecien !== id) return; S.rutRecien = null;
-    document.querySelectorAll('.rut-item.recien').forEach(e => { e.classList.remove('recien'); const l = e.closest('.rut-vacia');
-      if (l) { l.classList.remove('rut-vacia'); l.previousElementSibling?.classList.contains('rut-sin') && l.previousElementSibling.remove(); } }); }, 400);
-}
 // Saca la rutina k (y de la nube); los índices de la rutina activa, la editada y la última hecha siguen a sus rutinas.
 function quitarRutina(k) {
-  const rid = RUT[k].id; delete guardados[rid]; enCola(() => DB.rutinas.borrar(rid));
+  const rid = RUT[k].id, guardada = rid in guardados; delete guardados[rid]; if (guardada) enCola(() => DB.rutinas.borrar(rid));
   const era = S.rut === k, idRut = RUT[S.rut] && RUT[S.rut].id, idUlt = RUT[S.lastDone] && RUT[S.lastDone].id;
   RUT.splice(k, 1);
   const en = id => RUT.findIndex(x => x.id === id);
@@ -3303,6 +3299,7 @@ function quitarRutina(k) {
   if (era) { S.rut = Math.max(0, RUT.findIndex(r => r.slots.length)); useDay(S.rut); resetSession(true); }
   else S.rut = Math.max(0, en(idRut));
 }
+// Eliminar rutina desde Editar: cualquiera propia, también la última; pueden quedar cero rutinas (Italo 2026-12-14).
 const rutBorrable = k => !!RUT[k] && !interna(RUT[k]);
 const rutCanDel = k => !interna(RUT[k]) && RUT.filter(r => !interna(r)).length > 1 && RUT.some((r, i) => i !== k && !interna(r) && r.slots.length);
 const enCurso = k => k === S.rut && (S.logs.length > 0 || !!S.startAt);
@@ -4315,7 +4312,7 @@ function semHtml() {
       ${vistas ? `<span class="sem-cuerpo"><span class="sem-arr" data-chip="${d},${SEM_TODO}" data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])])}</span><span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
     </button>`;
   };
-  const n = RUT.filter(r => !interna(r)).length;
+  const n = RUT.filter(r => !interna(r) && r.id !== S.edNueva).length;
   return `<div class="sem c4" role="group" aria-label="Rutinas de la semana">${[0, 1, 2, 3, 4, 5, 6].map(dia).join('')}
     <button class="sem-dia sem-todas${sel === 7 ? ' sel' : ''}" data-a="semVer" data-v="7" data-sem="7" aria-pressed="${sel === 7}" aria-label="Todas las rutinas">
       <span class="sem-n">TODAS</span><span class="sem-cal" aria-hidden="true">${'<i></i>'.repeat(8)}</span><span class="sem-c">${n}</span>
@@ -4324,7 +4321,7 @@ function semHtml() {
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
-  const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}${x.id === S.rutRecien ? ' recien' : ''}" data-rut="${k}" data-id="${x.id}">
+  const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}${x.id === S.edNueva ? ' recien' : ''}" data-rut="${k}" data-id="${x.id}">
       <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}</span></span></button>
       <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
@@ -4337,8 +4334,8 @@ function viewInicio() {
   // en un día: sus rutinas, más la que está en curso aunque no sea de ese día
   // el Comodín va en el domingo (o donde sea, si está en curso); no está entre "Todas" porque no es una rutina guardada
   const lista = RUT.map((x, k) => x.auto ? (sel === semRecup() || enCurso(k) ? item(x, k) : '') : (delDia && !delDia.has(x.id) && !enCurso(k)) ? '' : item(x, k));
-  // sin tarjetas a la vista (la recién creada todavía no aparece): "Sin rutinas" en Todas o "Libre" en un día
-  const vacia = !lista.some((t, k) => t && RUT[k].id !== S.rutRecien);
+  // sin tarjetas a la vista (la que se está creando no aparece hasta aceptarla): "Sin rutinas" en Todas o "Libre" en un día
+  const vacia = !lista.some((t, k) => t && RUT[k].id !== S.edNueva);
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
