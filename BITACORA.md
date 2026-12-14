@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Rutina nueva sin ejercicios no se guarda
+
+- Italo: si toca "Crear rutina" y cierra sin agregar nada, la rutina no debe quedar. Ahora `edClose`, con una rutina recién creada (`S.edNueva`) que no tiene ejercicios, la saca con `quitarRutina(k)` (también de la nube). Vale para Listo, la ✕ y el gesto atrás. `rutDel` usa la misma función.
+- Probado con Chromium (Pixel 7): Listo, ✕ y atrás sin ejercicios no dejan rutina; con un ejercicio sí queda; desde ¿Qué entrenas hoy? igual; editar una existente no cambia. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Listo abajo y Cancelar al crear
 
 - Italo: el Listo de arriba quedaba mal y al terminar uno tiende a apretar "Eliminar rutina". Ahora Listo va abajo, bajo "+ Agregar slot", y Eliminar queda más separado. Arriba solo el título y la ✕.

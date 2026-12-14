@@ -2838,7 +2838,10 @@ function act(a, v) {
       // "Otro": abre la lista para que elijas tú; la sugerida se descarta solo si eliges otro
       S.sugPrevEd = S.ed; S.ed = +i; S.sugRep = id; S.pick = 'alt'; S.q = ''; break;
     }
-    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false; S.edNueva = null;
+    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false;
+      // rutina recién creada que se cierra sin ejercicios (Listo, ✕ o atrás): no se guarda (Italo 2026-12-14)
+      if (S.edNueva) { const k = RUT.findIndex(r => r.id === S.edNueva); S.edNueva = null;
+        if (k >= 0 && !RUT[k].slots.length) { S.empNueva = null; quitarRutina(k); break; } }
       // rutina creada desde "Empezar entrenamiento": al cerrar Editar se entra a la sesión si ya tiene ejercicios
       if (S.empNueva) { const k = RUT.findIndex(r => r.id === S.empNueva); S.empNueva = null;
         if (k >= 0 && RUT[k].slots.length) { guardarTodo(); act('empGo', k); return; } }
@@ -3001,13 +3004,7 @@ function act(a, v) {
       // primer toque pide confirmar; al borrar se cierra la ventana y vuelves a la lista de rutinas (Italo 2026-12-01)
       if (!S.rutDelConf) { S.rutDelConf = true; break; }
       S.rutDelConf = false;
-      const rid = RUT[k].id; delete guardados[rid]; enCola(() => DB.rutinas.borrar(rid));
-      const era = S.rut === k, idRut = RUT[S.rut] && RUT[S.rut].id, idUlt = RUT[S.lastDone] && RUT[S.lastDone].id;
-      RUT.splice(k, 1);
-      const en = id => RUT.findIndex(x => x.id === id);
-      S.lastDone = Math.max(0, en(idUlt)); S.edRut = Math.min(k, RUT.length - 1); S.ed = null;
-      if (era) { S.rut = Math.max(0, RUT.findIndex(r => r.slots.length)); useDay(S.rut); resetSession(true); }
-      else S.rut = Math.max(0, en(idRut));
+      quitarRutina(k);
       S.edSheet = false; S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
       break;
     }
@@ -3275,6 +3272,16 @@ function rutRecien(id) {
   setTimeout(() => { if (S.rutRecien !== id) return; S.rutRecien = null;
     document.querySelectorAll('.rut-item.recien').forEach(e => { e.classList.remove('recien'); const l = e.closest('.rut-vacia');
       if (l) { l.classList.remove('rut-vacia'); l.previousElementSibling?.classList.contains('rut-sin') && l.previousElementSibling.remove(); } }); }, 400);
+}
+// Saca la rutina k (y de la nube); los índices de la rutina activa, la editada y la última hecha siguen a sus rutinas.
+function quitarRutina(k) {
+  const rid = RUT[k].id; delete guardados[rid]; enCola(() => DB.rutinas.borrar(rid));
+  const era = S.rut === k, idRut = RUT[S.rut] && RUT[S.rut].id, idUlt = RUT[S.lastDone] && RUT[S.lastDone].id;
+  RUT.splice(k, 1);
+  const en = id => RUT.findIndex(x => x.id === id);
+  S.lastDone = Math.max(0, en(idUlt)); S.edRut = Math.min(k, Math.max(0, RUT.length - 1)); S.ed = null;
+  if (era) { S.rut = Math.max(0, RUT.findIndex(r => r.slots.length)); useDay(S.rut); resetSession(true); }
+  else S.rut = Math.max(0, en(idRut));
 }
 const rutBorrable = k => !!RUT[k] && !interna(RUT[k]);
 const rutCanDel = k => !interna(RUT[k]) && RUT.filter(r => !interna(r)).length > 1 && RUT.some((r, i) => i !== k && !interna(r) && r.slots.length);
