@@ -1354,6 +1354,9 @@ body::before {
 .sheet-arriba > .sheet { border-radius: 0 0 var(--r-ventana) var(--r-ventana); border-bottom: 1px solid var(--vidrio-borde); }
 .sheet.ex-sheet { border-radius: 0; }
 .sheet.ed-sheet { background: var(--vidrio-hoja); }
+.sheet-bg > .sheet.entrando { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
+/* las fotos de los ejercicios esperan sobre un fondo apagado, no blanco: al redibujar no destellan */
+.opt-pic:has(img) { background: var(--surface-2); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .top { background: var(--roble-cromo, var(--bg)); }
   .tabs { background: var(--surface); }
@@ -1681,7 +1684,8 @@ function sacarSlotDeSesion(j) {
   const m = x => x == null ? x : x < j ? x : x > j ? x - 1 : null;
   const obj = o => { const r = {}; for (const [k, v] of Object.entries(o || {})) { const n = m(+k); if (n != null) r[n] = v; } return r; };
   S.logs.forEach(l => { l.si = m(l.si); });
-  for (const k of ['chosen', 'extra', 'fold', 'orderOk', 'conflictOk', 'alt', 'pend', 'units']) S[k] = obj(S[k]);
+  for (const k of ['chosen', 'extra', 'fold', 'orderOk', 'conflictOk', 'alt', 'pend', 'units', 'restPref']) S[k] = obj(S[k]);
+  S.restSlot = m(S.restSlot);
   const pre = {}; for (const [k, v] of Object.entries(S.pre || {})) { const [a, n] = k.split('-'), x = m(+a); if (x != null) pre[`${x}-${n}`] = v; } S.pre = pre;
   const bi = {}; for (const [k, v] of Object.entries(S.bi || {})) { const [a, b] = k.split('-').map(Number), x = m(a), y = m(b); if (x != null && y != null) bi[biKey(x, y)] = v; } S.bi = bi;
   if (S.view) S.view = S.view.map(m).filter(x => x != null);
@@ -2070,7 +2074,7 @@ async function cargarRutinas() {
     const r = { id: f.id, name: f.nombre, last: null, slots };
     RUT.push(r); guardados[r.id] = JSON.stringify(filaRut(r, RUT.length - 1));
   });
-  if (!RUT.length) RUT.push({ id: nuevoId(), name: 'Rutina 1', last: null, slots: [] });
+  // sin rutinas también vale: si la persona las borró todas, no se crea una de relleno (Italo 2026-12-14)
   if (lib) RUT.push(lib);
   if (aut) RUT.push(aut);
   await cargarAjustes();
@@ -2987,17 +2991,18 @@ function act(a, v) {
       { const d = semVista(); if (d < 7) { semPoner(RUT[RUT.length - 1].id, d); semGuardar(); } }
       S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; break;
     case 'rutDel': {
-      const k = S.edRut; if (!rutCanDel(k)) break;
+      const k = S.edRut; if (!rutBorrable(k)) break;
       if (k === S.rut && S.logs.length) { S.rutDelNo = true; break; }
       // primer toque pide confirmar; al borrar se cierra la ventana y vuelves a la lista de rutinas (Italo 2026-12-01)
       if (!S.rutDelConf) { S.rutDelConf = true; break; }
       S.rutDelConf = false;
       const rid = RUT[k].id; delete guardados[rid]; enCola(() => DB.rutinas.borrar(rid));
+      const era = S.rut === k, idRut = RUT[S.rut] && RUT[S.rut].id, idUlt = RUT[S.lastDone] && RUT[S.lastDone].id;
       RUT.splice(k, 1);
-      if (S.lastDone >= k) S.lastDone = (S.lastDone - 1 + RUT.length) % RUT.length;
-      S.edRut = Math.min(k, RUT.length - 1); S.ed = null;
-      if (k === S.rut) { S.rut = Math.max(0, RUT.findIndex(r => r.slots.length)); useDay(S.rut); resetSession(true); S.home = true; }
-      else if (k < S.rut) S.rut--;
+      const en = id => RUT.findIndex(x => x.id === id);
+      S.lastDone = Math.max(0, en(idUlt)); S.edRut = Math.min(k, RUT.length - 1); S.ed = null;
+      if (era) { S.rut = Math.max(0, RUT.findIndex(r => r.slots.length)); useDay(S.rut); resetSession(true); }
+      else S.rut = Math.max(0, en(idRut));
       S.edSheet = false; S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
       break;
     }
@@ -3253,6 +3258,8 @@ function biLink(a, b) {
 }
 const rutLv = sl => { const lv = {}; sl.forEach(d => { const e = EX[d.alts[0]]; e.s.forEach(m => lv[m] = lv[m] || { v: .25 }); e.p.forEach(m => lv[m] = { v: .75 }); }); return lv; };
 const interna = r => !!(r && (r.libre || r.auto)); // Sin rutina y Comodín: viven solo en el celular
+// Eliminar rutina desde Editar: cualquiera propia, también la última; pueden quedar cero rutinas (Italo 2026-12-14).
+const rutBorrable = k => !!RUT[k] && !interna(RUT[k]);
 const rutCanDel = k => !interna(RUT[k]) && RUT.filter(r => !interna(r)).length > 1 && RUT.some((r, i) => i !== k && !interna(r) && r.slots.length);
 const enCurso = k => k === S.rut && (S.logs.length > 0 || !!S.startAt);
 // ---------- Inicio: calendario de días entrenados (historial de ejemplo) ----------
@@ -4282,7 +4289,7 @@ function viewInicio() {
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
     ${semHtml()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
-    <div class="rut-list">${lista.join('')}${!todas && !lista.join('') ? '<p class="sem-libre small muted">Libre</p>' : ''}</div>
+    ${todas && !lista.join('') ? '<p class="sem-libre small muted">Sin rutinas</p>' : `<div class="rut-list">${lista.join('')}${!todas && !lista.join('') ? '<p class="sem-libre small muted">Libre</p>' : ''}</div>`}
     ${empLibreBoton()}
     <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>`;
 }
@@ -4885,9 +4892,9 @@ function viewRutina() {
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
     ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>`}
-    ${RUT.filter(r => !interna(r)).length > 1 && !interna(RUT[S.edRut]) ? (S.rutDelNo ? `<div class="note warn" role="status">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>` : S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
+    ${rutBorrable(S.edRut) ? (S.rutDelNo ? `<div class="note warn" role="status">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>` : S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
-      : `<button class="btn danger block" data-a="rutDel" ${rutCanDel(S.edRut) ? '' : 'disabled'}>Eliminar rutina</button>`) : ''}
+      : `<button class="btn danger block" data-a="rutDel">Eliminar rutina</button>`) : ''}
 `;
 }
 
@@ -4940,9 +4947,13 @@ function hojasQueEntran(r, antes) {
     if (antes.has(h.className) || !h.animate) return;
     const arriba = h.parentElement.classList.contains('sheet-arriba');
     h.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
-    h.animate(quieto ? [{ opacity: 0 }, { opacity: 1 }]
+    // mientras sube va sin desenfoque y con fondo lleno: en Android el vidrio en movimiento parpadeaba (Italo 2026-12-14)
+    h.classList.add('entrando');
+    const an = h.animate(quieto ? [{ opacity: 0 }, { opacity: 1 }]
       : [{ transform: `translateY(${arriba ? '-' : ''}100%)` }, { transform: 'none' }],
       { duration: quieto ? 160 : 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+    const listo = () => h.classList.remove('entrando');
+    an.finished.then(listo, listo);
   });
 }
 
@@ -4990,7 +5001,7 @@ function render() {
     sel: act.dataset.drop != null ? `input.cell[data-drop="${act.dataset.drop}"][data-f="${act.dataset.f}"]` : act.dataset.set != null ? `input.cell[data-set="${act.dataset.set}"][data-f="${act.dataset.f}"]` : null,
     slot: act.closest('[data-slot]')?.dataset.slot, ini: act.selectionStart, fin: act.selectionEnd, valor: act.value,
   } : null;
-  const hojasAntes = new Set([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => h.className));
+  const hojasAntes = new Set([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => h.className.replace(' entrando', '')));
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
