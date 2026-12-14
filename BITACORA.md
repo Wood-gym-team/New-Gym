@@ -47,6 +47,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · La rutina nueva existe recién al aceptarla
 
 - Italo: al cancelar, la tarjeta de la rutina nueva se veía un segundo detrás. Ahora, mientras se crea (`S.edNueva`), su tarjeta no aparece en la lista ni cuenta en "Todas" ni en el día, y `guardarTodo` no la sube a la nube. Recién al tocar Listo con al menos un ejercicio se guarda, aparece y, si se creó mirando un día, queda en ese día (`S.edNuevaDia`). Se saca `rutRecien` (el retraso de 400 ms). `quitarRutina` solo la borra de la nube si ya estaba guardada.
+- Revisión de Codex: si la primera sincronización llega con el editor abierto, `cargarRutinas` rehacía `RUT` desde la nube y se perdía la rutina en creación. Ahora la conserva y deja `S.edRut` apuntando a ella.
 - Probado con Chromium (Pixel 7): mientras se crea no se ve ni se guarda; cancelar no deja rastro; aceptar la guarda y la pone en el día. `verificar.sh`: TODO OK. Commit: el de este PR.
 
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Rutina nueva sin ejercicios no se guarda

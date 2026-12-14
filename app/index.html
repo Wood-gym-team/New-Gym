@@ -2087,7 +2087,7 @@ async function recargarRegistro() {
 
 async function cargarRutinas() {
   const filas = await DB.rutinas.listar();
-  const lib = RUT.find(r => r.libre), aut = RUT.find(r => r.auto);
+  const lib = RUT.find(r => r.libre), aut = RUT.find(r => r.auto), borr = S.edNueva && RUT.find(r => r.id === S.edNueva);
   RUT.length = 0; Object.keys(guardados).forEach(k => delete guardados[k]);
   filas.forEach(f => {
     const slots = (f.slots || []).map(d => ({ ...d, alts: (d.alts || []).filter(a => EX[a]) })).filter(d => d.alts.length);
@@ -2095,6 +2095,9 @@ async function cargarRutinas() {
     RUT.push(r); guardados[r.id] = JSON.stringify(filaRut(r, RUT.length - 1));
   });
   // sin rutinas también vale: si la persona las borró todas, no se crea una de relleno (Italo 2026-12-14)
+  // la rutina que se está creando todavía no está en la nube: se conserva y Editar sigue apuntando a ella
+  if (borr && !RUT.some(r => r.id === borr.id)) RUT.push(borr);
+  if (borr && S.edSheet) S.edRut = RUT.indexOf(borr);
   if (lib) RUT.push(lib);
   if (aut) RUT.push(aut);
   await cargarAjustes();
