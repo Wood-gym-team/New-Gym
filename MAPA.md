@@ -52,7 +52,7 @@ supabase/
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
-  ejercicios.json      catálogo curado: 57 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
+  ejercicios.json      catálogo curado: 301 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
   rutinas-base.json    planes listos para principiantes (se copian a las rutinas propias; van a catalogo.js como BASE)
                        La variante a la medida se genera con app/armar-rutina.js.
@@ -111,4 +111,4 @@ Pestañas (clave interna → nombre en pantalla): `inicio` → Inicio, `hoy` →
 
 ## `data/ejercicios.json`
 
-Objeto con `_nota` y `ejercicios`. Cada ejercicio trae sus músculos con los grupos de `musculos.json`, el `fedb_id` (foto en free-exercise-db) los `pasos` de cómo se hace (texto propio) y la `tecnica` (consejo clave). Las fotos se cargan desde `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<ruta>`.
+Objeto con `_nota` y `ejercicios`. Cada ejercicio trae sus músculos con los grupos de `musculos.json`, el `fedb_id` (foto en free-exercise-db) los `pasos` de cómo se hace (texto propio) y la `tecnica` (consejo clave). `basico: true` marca los 61 de partida (los más comunes): el armador de rutinas (`app/armar-rutina.js`) los pone primero y Series pendientes los prefiere; el resto del catálogo completa las alternativas B/C. Las alternativas B/C y los Sugeridos salen de `patron` + `principal`, así que un ejercicio nuevo tiene que usar un patrón existente si debe ser equivalente a otros. Las fotos se cargan desde `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/<ruta>`.

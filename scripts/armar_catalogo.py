@@ -39,6 +39,11 @@ PATRON = {
     "flexion_codo": "flexión de codo", "extension_codo": "extensión de codo",
     "flexion_tronco": "flexión de tronco", "anti_extension": "estabilidad del tronco",
     "anti_rotacion": "resistir el giro", "rotacion_tronco": "giro del tronco", "flexion_lateral": "inclinación lateral",
+    "extension_codo_arriba": "extensión de codo sobre la cabeza", "flexion_hombro": "elevación frontal",
+    "remo_al_menton": "remo al mentón", "rotacion_externa": "rotación externa", "encogimiento": "encogimiento de hombros",
+    "retraccion_escapular": "juntar escápulas", "flexion_muneca": "flexión de muñeca", "extension_muneca": "extensión de muñeca",
+    "agarre": "agarre", "acarreo": "acarreo", "extension_lumbar": "extensión lumbar", "aduccion_cadera": "cerrar las piernas",
+    "abduccion_cadera": "abrir las piernas", "sentadilla_sumo": "sentadilla abierta", "extension_cadera": "extensión de cadera",
 }
 FOTOS = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
 
@@ -72,6 +77,8 @@ def main():
             "img": [FOTOS + i for i in (f or {}).get("images", [])[:2]],
             # parte del músculo que trabaja más, para el filtro por zonas (Italo 2026-12-11: Oblicuos dentro de Core)
             **({"enf": e["enfoque"]} if e.get("enfoque") else {}),
+            # de los 61 de partida, los más comunes: el armador de rutinas y Series pendientes los prefieren
+            **({"b": 1} if e.get("basico") else {}),
         }
     # rutinas base para quien parte (Italo 2026-12-05): plantillas que se copian a las rutinas propias
     base = json.loads((RAIZ / "data/rutinas-base.json").read_text(encoding="utf-8"))["planes"]
