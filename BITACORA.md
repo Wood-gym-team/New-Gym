@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Rutina nueva sin ejercicios no se guarda
+
+- Italo: si toca "Crear rutina" y cierra sin agregar nada, la rutina no debe quedar. Ahora `edClose`, con una rutina recién creada (`S.edNueva`) que no tiene ejercicios, la saca con `quitarRutina(k)` (también de la nube). Vale para Listo, la ✕ y el gesto atrás. `rutDel` usa la misma función.
+- Probado con Chromium (Pixel 7): Listo, ✕ y atrás sin ejercicios no dejan rutina; con un ejercicio sí queda; desde ¿Qué entrenas hoy? igual; editar una existente no cambia. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-14 · Claude (hilo "Ampliar base a 300 ejercicios") · Catálogo de 61 a 301 ejercicios
 
 - Italo pidió llevar `data/ejercicios.json` a unos 300. Se sumaron 240 de free-exercise-db (sus fotos, dominio público), cada uno con `pasos`, `tecnica` y `alias` escritos desde cero en español, sin mirar ni parafrasear los textos de esa base ni de otras. Se dejaron fuera los olímpicos, strongman, estiramientos y casi todo lo de pesa rusa o balón medicinal.
