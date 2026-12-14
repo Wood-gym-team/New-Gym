@@ -2777,6 +2777,7 @@ function act(a, v) {
   if (a === 'noop') return;
   if (a !== 'edDel') S.edDelConf = null;
   if (a !== 'rutDel') { S.rutDelConf = false; S.rutDelNo = false; }
+  if (a !== 'rutCancelar') S.rutCancConf = false;
   if (a !== 'edDel' && a !== 'edMenu') S.slotMenu = null;
   if (a !== 'edDel') S.edNo = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
@@ -3010,10 +3011,11 @@ function act(a, v) {
       S.edSheet = false; S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
       break;
     }
-    // Cancelar mientras se crea una rutina: se borra sin preguntar, como si no se hubiera creado (Italo 2026-12-14)
+    // Cancelar mientras se crea una rutina: pide confirmar y la borra como si no se hubiera creado (Italo 2026-12-14)
     case 'rutCancelar': if (!S.edNueva || !RUT[S.edRut] || RUT[S.edRut].id !== S.edNueva) break;
-      S.edNueva = null; S.empNueva = null; S.slotVacio = false; S.rutDelConf = true; act('rutDel'); return;
-    case 'rutDelNo': break; // la confirmación ya se limpió arriba
+      if (!S.rutCancConf) { S.rutCancConf = true; break; }
+      S.rutCancConf = false; S.edNueva = null; S.empNueva = null; S.slotVacio = false; S.rutDelConf = true; act('rutDel'); return;
+    case 'rutDelNo': case 'rutCancNo': break; // la confirmación ya se limpió arriba
     case 'tags': S.tags = !S.tags; break;
     case 'pick': {
       const k = +v, id = DAY[si].alts[k];
@@ -4911,7 +4913,9 @@ function viewRutina() {
     ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>`}
     <!-- Listo va abajo, donde queda el dedo al terminar, y lejos de Eliminar (Italo 2026-12-14) -->
     <button class="btn primary block ed-listo" data-a="edClose">Listo</button>
-    ${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? `<button class="btn ghost block ed-quitar" data-a="rutCancelar">Cancelar</button>`
+    ${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? (S.rutCancConf ? `<div class="note warn ed-quitar"><b>¿Seguro que quieres cancelar?</b> Se borra esta rutina nueva con lo que le agregaste.</div>
+    <div class="btn-row"><button class="btn ghost" data-a="rutCancNo">Seguir creando</button><button class="btn danger" data-a="rutCancelar">Sí, cancelar</button></div>`
+      : `<button class="btn ghost block ed-quitar" data-a="rutCancelar">Cancelar</button>`)
       : rutBorrable(S.edRut) ? (S.rutDelNo ? `<div class="note warn" role="status">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>` : S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
       : `<button class="btn danger block ed-quitar" data-a="rutDel">Eliminar rutina</button>`) : ''}

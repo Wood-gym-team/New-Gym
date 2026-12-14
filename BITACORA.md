@@ -47,7 +47,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Listo abajo y Cancelar al crear
 
 - Italo: el Listo de arriba quedaba mal y al terminar uno tiende a apretar "Eliminar rutina". Ahora Listo va abajo, bajo "+ Agregar slot", y Eliminar queda más separado. Arriba solo el título y la ✕.
-- Mientras se crea una rutina (`S.edNueva`, desde "+ Crear rutina" en Entrenamiento o en ¿Qué entrenas hoy?), el título dice "Nueva rutina" y en vez de "Eliminar rutina" sale "Cancelar", que la borra sin preguntar (`rutCancelar`). Al tocar Listo o cerrar deja de ser nueva.
+- Mientras se crea una rutina (`S.edNueva`, desde "+ Crear rutina" en Entrenamiento o en ¿Qué entrenas hoy?), el título dice "Nueva rutina" y en vez de "Eliminar rutina" sale "Cancelar" (`rutCancelar`). Italo pidió que pregunte antes: primero muestra "¿Seguro que quieres cancelar?" con "Seguir creando" y "Sí, cancelar" (`S.rutCancConf`). Al tocar Listo o cerrar deja de ser nueva.
 - Probado con Chromium (Pixel 7): crear y cancelar, crear y Listo, editar una existente. `verificar.sh`: TODO OK. Commit: el de este PR.
 
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Ventanas y sesión que entran suave
