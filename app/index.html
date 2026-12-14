@@ -1063,6 +1063,8 @@ main.app.pasando { opacity: 0; }
 .sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
 .ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .ed-sheet-top .btn { padding: 8px 16px; }
+.ed-listo { margin-top: 8px; }
+.ed-quitar { margin-top: 28px; }
 .btn:disabled { opacity: .4; cursor: default; }
 .tabs button { border: none; background: transparent; border-radius: 10px; padding: 4px 4px; font-weight: 600; font-size: 11.5px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; }
 .tabs button svg { width: 19px; height: 19px; }
@@ -2835,7 +2837,7 @@ function act(a, v) {
       // "Otro": abre la lista para que elijas tú; la sugerida se descarta solo si eliges otro
       S.sugPrevEd = S.ed; S.ed = +i; S.sugRep = id; S.pick = 'alt'; S.q = ''; break;
     }
-    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false;
+    case 'edClose': S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false; S.edNueva = null;
       // rutina creada desde "Empezar entrenamiento": al cerrar Editar se entra a la sesión si ya tiene ejercicios
       if (S.empNueva) { const k = RUT.findIndex(r => r.id === S.empNueva); S.empNueva = null;
         if (k >= 0 && RUT[k].slots.length) { guardarTodo(); act('empGo', k); return; } }
@@ -2955,7 +2957,7 @@ function act(a, v) {
     }
     case 'empNueva': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
       RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
-      S.empNueva = RUT[S.edRut].id; rutRecien(S.empNueva); break;
+      S.empNueva = RUT[S.edRut].id; rutRecien(S.empNueva); S.edNueva = S.empNueva; break;
     // Rutinas base (Italo 2026-12-05): opción para principiantes; se copian como rutinas propias, sin orden ni días
     // Italo 2026-12-09: arriba se arma a la medida (días, minutos, objetivo y foco); los planes fijos quedan abajo
     case 'baseAbrir': S.empVer = false; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; break;
@@ -2991,7 +2993,7 @@ function act(a, v) {
     case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
       // creada mirando un día: queda en ese día
       { const d = semVista(); if (d < 7) { semPoner(RUT[RUT.length - 1].id, d); semGuardar(); } }
-      S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; rutRecien(RUT[S.edRut].id); break;
+      S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; rutRecien(RUT[S.edRut].id); S.edNueva = RUT[S.edRut].id; break;
     case 'rutDel': {
       const k = S.edRut; if (!rutBorrable(k)) break;
       if (k === S.rut && S.logs.length) { S.rutDelNo = true; break; }
@@ -3008,6 +3010,9 @@ function act(a, v) {
       S.edSheet = false; S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
       break;
     }
+    // Cancelar mientras se crea una rutina: se borra sin preguntar, como si no se hubiera creado (Italo 2026-12-14)
+    case 'rutCancelar': if (!S.edNueva || !RUT[S.edRut] || RUT[S.edRut].id !== S.edNueva) break;
+      S.edNueva = null; S.empNueva = null; S.slotVacio = false; S.rutDelConf = true; act('rutDel'); return;
     case 'rutDelNo': break; // la confirmación ya se limpió arriba
     case 'tags': S.tags = !S.tags; break;
     case 'pick': {
@@ -4745,7 +4750,7 @@ const altRows = d => d.alts.map((a, k) => `<div class="alt"><span class="letter"
 // Editar rutina: ventana que se abre encima de Sesión (Italo 2026-11-30), no una pestaña aparte.
 function edSheet() {
   return `<div class="sheet-bg" data-a="edClose"><div class="sheet pick ed-sheet" data-a="noop">
-    <div class="ed-sheet-top"><h2>Editar rutina</h2><button class="btn primary" data-a="edClose">Listo</button></div>
+    <div class="ed-sheet-top"><h2>${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? 'Nueva rutina' : 'Editar rutina'}</h2></div>
     ${viewRutina()}
   </div></div>`;
 }
@@ -4904,9 +4909,12 @@ function viewRutina() {
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
     ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>`}
-    ${rutBorrable(S.edRut) ? (S.rutDelNo ? `<div class="note warn" role="status">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>` : S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
+    <!-- Listo va abajo, donde queda el dedo al terminar, y lejos de Eliminar (Italo 2026-12-14) -->
+    <button class="btn primary block ed-listo" data-a="edClose">Listo</button>
+    ${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? `<button class="btn ghost block ed-quitar" data-a="rutCancelar">Cancelar</button>`
+      : rutBorrable(S.edRut) ? (S.rutDelNo ? `<div class="note warn" role="status">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>` : S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
-      : `<button class="btn danger block" data-a="rutDel">Eliminar rutina</button>`) : ''}
+      : `<button class="btn danger block ed-quitar" data-a="rutDel">Eliminar rutina</button>`) : ''}
 `;
 }
 
