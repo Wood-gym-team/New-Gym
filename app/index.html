@@ -3030,7 +3030,8 @@ function act(a, v) {
     }
     // Cancelar mientras se crea una rutina: pide confirmar y la borra como si no se hubiera creado (Italo 2026-12-14)
     case 'rutCancelar': if (!S.edNueva || !RUT[S.edRut] || RUT[S.edRut].id !== S.edNueva) break;
-      if (!S.rutCancConf) { S.rutCancConf = true; break; }
+      // sin ejercicios no hay nada que perder: se cancela sin preguntar (Italo 2026-12-14)
+      if (!S.rutCancConf && RUT[S.edRut].slots.length) { S.rutCancConf = true; break; }
       S.rutCancConf = false; S.edNueva = null; S.empNueva = null; S.slotVacio = false; S.rutDelConf = true; act('rutDel'); return;
     case 'rutDelNo': case 'rutCancNo': break; // la confirmación ya se limpió arriba
     case 'tags': S.tags = !S.tags; break;

@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Cancelar sin preguntar si la rutina nueva está vacía
+
+- Italo: si la rutina que está creando no tiene nada, Cancelar no debe pedir confirmación. `rutCancelar` pregunta solo si ya tiene ejercicios; sin ejercicios la saca al tiro.
+- Probado con Chromium (Pixel 7): vacía se cancela directo; con un ejercicio pregunta y después la saca. `verificar.sh`: TODO OK. Commit: el de este PR.
+
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · La rutina nueva existe recién al aceptarla
 
 - Italo: al cancelar, la tarjeta de la rutina nueva se veía un segundo detrás. Ahora, mientras se crea (`S.edNueva`), su tarjeta no aparece en la lista ni cuenta en "Todas" ni en el día, y `guardarTodo` no la sube a la nube. Recién al tocar Listo con al menos un ejercicio se guarda, aparece y, si se creó mirando un día, queda en ese día (`S.edNuevaDia`). Se saca `rutRecien` (el retraso de 400 ms). `quitarRutina` solo la borra de la nube si ya estaba guardada.
