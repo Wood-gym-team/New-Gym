@@ -1554,6 +1554,13 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 .exz-chips::-webkit-scrollbar { display: none; }
 .exz-chip { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .exz-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+/* al elegir un ejercicio para un slot: la fila de zonas, las fichas y la búsqueda quedan fijas arriba (Italo 2026-12-14) */
+.sheet.pick .pk-top { position: sticky; top: -18px; z-index: 2; margin: 0 -16px; padding: 4px 16px 8px; background: var(--bg); display: flex; flex-direction: column; gap: 4px; }
+.sheet.pick .pk-top .exc { padding: 0 0 4px; }
+.sheet.pick .pk-top .exc-it { opacity: .55; }
+.sheet.pick .pk-top .exc-it.on { opacity: 1; background: var(--accent-soft); }
+.sheet.pick .pk-top .exc-it.on .exc-n { color: var(--accent); }
+.sheet.pick .pk-top .exz-chips { margin: 0 -4px; padding-bottom: 2px; }
 @media (prefers-reduced-motion: reduce) { .exz-card:active { transform: none; } }
 
 /* todas las ventanas se abren por lo menos a la mitad de la pantalla (Italo 2026-12-11) */
@@ -3211,6 +3218,10 @@ function act(a, v) {
     case 'dropDel': { const [i, k] = v.split(',').map(Number), l = logsFor(si)[i]; if (l && l.drops && l.drops[k]) { const dp = l.drops.splice(k, 1)[0]; if (dp.id) enCola(() => DB.series.borrar(dp.id)); } break; }
     case 'exInfoClose': S.exInfo = null; break;
     case 'pickOpen': S.pick = v; S.q = ''; break;
+    // filtro por zonas al elegir un ejercicio (Italo 2026-12-14): misma fila que en Entrenamiento, filtra la lista
+    case 'pkZona': S.pkGrupo = S.pkGrupo === v ? null : v; S.pkMus = null; break;
+    case 'pkTodos': S.pkGrupo = null; S.pkMus = null; break;
+    case 'pkMus': S.pkMus = v || null; break;
     case 'pickClose': S.pick = null; if (S.altHoy) { S.altHoy = false; S.ed = S.altHoyPrev; } if (S.sugRep || S.cambiarK != null) { S.sugRep = null; S.cambiarK = null; S.ed = S.sugPrevEd; } break;
     case 'pickEx': {
       const e = EX[v];
@@ -3240,6 +3251,7 @@ function act(a, v) {
       S.pick = null; afterAltEdit(); break;
     }
   }
+  if (!S.pick) { S.pkGrupo = null; S.pkMus = null; } // cada vez que se elige un ejercicio, la lista parte sin filtro
   guardarTodo();
   render();
 }
@@ -4132,13 +4144,26 @@ const exzIds = (g, sec) => Object.keys(EX).filter(id => {
   if (g.enf && !enf.includes(g.enf)) return false; if (g.sinEnf && enf.includes(g.sinEnf)) return false;
   return sec ? !e.p.some(m => g.m.includes(m)) && e.s.some(m => g.m.includes(m)) : e.p.some(m => g.m.includes(m));
 });
-// fila de zonas: en Entrenamiento y arriba de la ventana de ejercicios, donde marca la zona elegida
-function excFila(enHoja) {
-  const on = n => enHoja && (S.exGrupo || 'Todos') === n ? ' on' : '';
+// fila de zonas: en Entrenamiento, arriba de la ventana de ejercicios y al elegir un ejercicio para un slot
+// (Italo 2026-12-14), donde marca la zona elegida. a: prefijo de las acciones (ex = Entrenamiento, pk = elegir ejercicio)
+function excFila(enHoja, a = 'ex', grupo = S.exGrupo) {
+  const on = n => enHoja && (grupo || 'Todos') === n ? ' on' : '';
   return `<div class="exc exz" role="list" aria-label="Ejercicios por zona">
-    ${EXZ.map(z => `<button class="exc-it${on(z.n)}" role="listitem" data-a="exZona" data-v="${z.n}" aria-pressed="${!!on(z.n)}"><span class="exc-fig">${exzFig(z.m, z.v)}</span><span class="exc-n">${z.n}</span></button>`).join('')}
-    <button class="exc-it exz-todos${on('Todos')}" role="listitem" data-a="exTodos" aria-pressed="${!!on('Todos')}"><span class="exc-fig"><span class="exz-ico">${exzTodosIco}</span></span><span class="exc-n">Ver todos</span></button>
+    ${EXZ.map(z => `<button class="exc-it${on(z.n)}" role="listitem" data-a="${a}Zona" data-v="${z.n}" aria-pressed="${!!on(z.n)}"><span class="exc-fig">${exzFig(z.m, z.v)}</span><span class="exc-n">${z.n}</span></button>`).join('')}
+    <button class="exc-it exz-todos${on('Todos')}" role="listitem" data-a="${a}Todos" aria-pressed="${!!on('Todos')}"><span class="exc-fig"><span class="exz-ico">${exzTodosIco}</span></span><span class="exc-n">Ver todos</span></button>
   </div>`;
+}
+// fichas con los músculos de la zona elegida, bajo la fila de zonas
+function exzChips(grupo, mus, a = 'ex') {
+  const z = EXZ.find(x => x.n === grupo); if (!z) return '';
+  return `<div class="exz-chips" role="group" aria-label="Músculo">${[['Todo', ''], ...z.mus.map(n => [n, n])].map(([n, v]) => `<button class="exz-chip${(mus || '') === v ? ' on' : ''}" data-a="${a}Mus" data-v="${v}" aria-pressed="${(mus || '') === v}">${n}</button>`).join('')}</div>`;
+}
+// ejercicios de la zona o del músculo elegido, en orden alfabético: los que lo trabajan como principal y,
+// con un músculo elegido, aparte los que lo trabajan de apoyo. ok: los demás filtros (búsqueda, equipo, ya usados)
+function exzOrden(grupo, mus, ok) {
+  const z = EXZ.find(x => x.n === grupo), mu = z && EXZ_MUS[mus], g = mu || z || null;
+  const orden = ids => ids.filter(ok).sort((a, b) => EX[a].n.localeCompare(EX[b].n, 'es'));
+  return { prin: orden(g ? exzIds(g) : Object.keys(EX)), apoyo: mu ? orden(exzIds(mu, true)) : [] };
 }
 // hoja con los músculos de una zona (Italo 2026-12-11)
 function exZonaSheet() {
@@ -4187,14 +4212,11 @@ function excFlip() {
   hoja.querySelectorAll('.ex-sheet-cuerpo').forEach(c => c.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 80, easing: 'ease-out', fill: 'backwards' }));
 }
 function exTodosItems() {
-  const q = (S.exQ || '').trim(), z = EXZ.find(x => x.n === S.exGrupo), mu = z && EXZ_MUS[S.exMus], eq = EX_EQUIPOS.find(x => x[0] === S.exEq);
-  const g = mu || z || null;
+  const q = (S.exQ || '').trim(), eq = EX_EQUIPOS.find(x => x[0] === S.exEq);
   const ok = id => (!eq || eq[1].includes(EX[id].eq)) && (!q || exCoincide(EX[id], q));
-  const orden = ids => ids.filter(ok).sort((a, b) => EX[a].n.localeCompare(EX[b].n, 'es'));
   const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="exVer" data-v="${id}">${exFoto(id, 'pk-pic')}<span style="min-width:0"><span class="name">${esc(e.n)}</span><br><span class="sub">${e.eq} · ${e.p.map(m => MUS[m]).join(', ')}</span></span><span></span></button>`; };
-  const prin = orden(g ? exzIds(g) : Object.keys(EX));
   // con un músculo elegido, abajo van los que lo trabajan de apoyo (si no, Lumbar o Trapecio quedaban casi vacíos)
-  const apoyo = mu ? orden(exzIds(mu, true)) : [];
+  const { prin, apoyo } = exzOrden(S.exGrupo, S.exMus, ok);
   if (!prin.length && !apoyo.length) return '<p class="small muted">No hay coincidencias.</p>';
   return prin.map(fila).join('') + (apoyo.length ? `<span class="eyebrow alt-sec">También lo trabajan</span>${apoyo.map(fila).join('')}` : '');
 }
@@ -4223,7 +4245,7 @@ function exTodosSheet() {
     <div class="ex-sheet-top">
       <div class="ex-cab"><button class="ex-volver" data-a="exTodosCerrar"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button><span class="ex-cab-t">Ejercicios</span></div>
       ${excFila(true)}
-      ${S.exGrupo && EXZ.find(x => x.n === S.exGrupo) ? `<div class="exz-chips" role="group" aria-label="Músculo">${[['Todo', ''], ...EXZ.find(x => x.n === S.exGrupo).mus.map(n => [n, n])].map(([n, v]) => `<button class="exz-chip${(S.exMus || '') === v ? ' on' : ''}" data-a="exMus" data-v="${v}" aria-pressed="${(S.exMus || '') === v}">${n}</button>`).join('')}</div>` : ''}</div>
+      ${exzChips(S.exGrupo, S.exMus)}</div>
     <div class="ex-sheet-cuerpo">
       <div class="ex-busca"><input class="txt" data-in="exQ" inputmode="search" placeholder="Busca un ejercicio" value="${esc(S.exQ || '')}"><button class="ex-filtro${S.exEq ? ' on' : ''}" data-a="exEqVer" aria-expanded="${!!S.exEqVer}" aria-label="Filtrar por equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></button></div>
       ${S.exEqVer ? `<div class="ex-eqs" role="group" aria-label="Equipo">${chip('Todo', null)}${EX_EQUIPOS.map(([n]) => chip(n, n)).join('')}</div>` : ''}
@@ -4597,6 +4619,13 @@ function pickerHtml() {
   const used = fresh ? [] : DAY[S.ed].alts;
   const ref = fresh ? null : EX[DAY[S.ed].alts[0]];
   const q = (S.q || '').trim();
+  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`; };
+  // con una zona elegida arriba (Italo 2026-12-14): la misma lista que el filtro de Entrenamiento, completa y en orden
+  if (EXZ.some(x => x.n === S.pkGrupo)) {
+    const { prin, apoyo } = exzOrden(S.pkGrupo, S.pkMus, id => !used.includes(id) && (!q || exCoincide(EX[id], q)));
+    if (!prin.length && !apoyo.length) return '<p class="small muted">No hay coincidencias.</p>';
+    return prin.map(fila).join('') + (apoyo.length ? `<span class="eyebrow alt-sec">También lo trabajan</span>${apoyo.map(fila).join('')}` : '');
+  }
   let list = Object.entries(EX).filter(([id, e]) => !used.includes(id) && (!q || exCoincide(e, q)));
   if (ref) list.sort((a, b) => (b[1].p[0] === ref.p[0]) - (a[1].p[0] === ref.p[0]));
   // al agregar una opción, sin buscar nada, arriba van los que reemplazan mejor a la opción A (Italo 2026-12-10)
@@ -4606,7 +4635,7 @@ function pickerHtml() {
     sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span><span class="state free">Agregar</span></button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
     list = list.filter(([id]) => !ids.includes(id));
   }
-  return sug + list.slice(0, 12).map(([id, e]) => `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`).join('') || '<p class="small muted">No hay coincidencias.</p>';
+  return sug + list.slice(0, 12).map(([id]) => fila(id)).join('') || '<p class="small muted">No hay coincidencias.</p>';
 }
 
 // Muñeco de músculos: se pinta según lo que llevas hoy (o en la semana)
@@ -5090,7 +5119,8 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
       <span class="eyebrow">${S.pick === 'new' ? 'Nuevo slot' : S.pick === 'today' ? (S.insAfter != null ? `Después de ${DAY[S.insAfter].name.toLowerCase()}` : 'Al final de la rutina de hoy') : `Opción ${LET[S.cambiarK != null ? S.cambiarK : DAY[S.ed].alts.length]} para ${DAY[S.ed].name}`}</span>
       <h2>${S.pick === 'today' ? 'Agregar ejercicio a hoy' : 'Elige un ejercicio'}</h2>
       ${S.pick === 'today' && S.insAfter != null ? `<div class="seg"><button class="${S.insBi ? '' : 'on'}" data-a="insBi" data-v="0">Solo agregar</button><button class="${S.insBi ? 'on' : ''}" data-a="insBi" data-v="1">⇅ En biserie con ${DAY[S.insAfter].name.toLowerCase()}</button></div>` : ''}
-      <input id="pickQ" class="txt" data-in="q" placeholder="Busca por nombre, equipo o músculo" value="${S.q||''}">
+      <div class="pk-top">${excFila(true, 'pk', S.pkGrupo)}${exzChips(S.pkGrupo, S.pkMus, 'pk')}
+      <input id="pickQ" class="txt" data-in="q" placeholder="Busca por nombre, equipo o músculo" value="${S.q||''}"></div>
       <div class="alts pick-list" id="pickList">${pickerHtml()}</div>
       <button class="btn ghost block" data-a="pickClose">Cancelar</button>
     </div></div>` : ''}
