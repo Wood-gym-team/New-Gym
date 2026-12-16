@@ -1,8 +1,9 @@
 // Versión de revisión (artifact de Claude): reemplaza a app/datos/ solo en ese HTML.
 // Capa de datos de REVISIÓN: misma interfaz que app/datos/index.js, pero todo en memoria
 // (con copia en localStorage si el navegador lo deja). No habla con Supabase.
-window.crearDatosDemo = async function () {
-  const CLAVE = 'gym-demo-v4'; // v4: sesiones en orden de fecha (avance de fuerza); v3: 12 semanas con ejemplos de buen cumplimiento (v2: series en la semana actual)
+window.crearDatosDemo = async function ({ claveLocal } = {}) {
+  // clave aparte: el modo pruebas de la app real guarda su copia en gym-pruebas-<cuenta> (Italo 2026-12-16)
+  const CLAVE = claveLocal || 'gym-demo-v4'; // v4: sesiones en orden de fecha (avance de fuerza); v3: 12 semanas con ejemplos de buen cumplimiento (v2: series en la semana actual)
   const nuevoId = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36));
   const ahora = () => new Date().toISOString();
   let T = null;
