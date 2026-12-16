@@ -602,6 +602,9 @@ details[open] summary { margin-bottom: 6px; }
 .mus-list > div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); padding: 3px 0; }
 .mus-list .muted { font-variant-numeric: tabular-nums; }
 .mus-scale { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); justify-content: center; }
+/* Modo pruebas: aviso fijo al centro, justo sobre la barra de pestañas (arriba tapaba el logo y el aviso de los PR) */
+#avisoPruebas { position: fixed; z-index: 2147482000; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); display: flex; align-items: center; gap: 6px; padding: 3px 3px 3px 10px; border-radius: 999px; background: var(--warn-soft); color: var(--ink); border: 1px solid var(--warn); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); font: 600 12px/1.2 system-ui, sans-serif; white-space: nowrap; }
+#avisoPruebas button { border: 0; font: inherit; cursor: pointer; border-radius: 999px; padding: 4px 10px; background: var(--warn); color: var(--accent-ink); }
 /* Ajustes de administrador: color del muñeco (el degradado de Tono es el círculo de colores, no un color del tema) */
 .admin-color { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; }
 .admin-fig .bodyfig { height: 150px; width: auto; display: block; }
@@ -1989,6 +1992,12 @@ let CONFIG = window.GYM_CONFIG;
 // de ejemplo del artefacto (datos-demo.js, guardadas aparte en este navegador, gym-demo-v4). Nada de eso va a la cuenta.
 // gym-ejemplo guarda el id de la cuenta que los activó: otra cuenta o un invitado en este celular no los ve
 let EJEMPLO = false; try { EJEMPLO = !!localStorage.getItem('gym-ejemplo'); } catch {}
+// Modo pruebas (Italo 2026-12-16, solo administradores): rutinas, sesiones, series y ajustes van a una copia aparte
+// en este navegador (datos-demo.js con la clave gym-pruebas-<cuenta>), para probar y corregir sin tocar los datos reales.
+// La cuenta, los ajustes de administrador, los comentarios y el conector de IA siguen siendo los reales.
+// gym-pruebas guarda el id de la cuenta que lo activó: otra cuenta o un invitado en este celular no lo ve.
+let PRUEBAS = false; try { PRUEBAS = !!localStorage.getItem('gym-pruebas'); } catch {}
+let DB_REAL = null;
 if (!CONFIG) { try { CONFIG = JSON.parse(localStorage.getItem('gym-config')); } catch { CONFIG = null; } }
 let DB = null;
 let HIST = [];
@@ -2011,7 +2020,8 @@ const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); 
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
 const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo','comDia'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
-const claveSes = () => `gym-sesion-${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
+// el modo pruebas también: su sesión en curso no pisa la real
+const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
 function guardarTodo() {
   if (!DB || S.pantalla) return;
   RUT.forEach((r, k) => {
@@ -2218,7 +2228,22 @@ async function alCambiarDatos(e) {
   if (!S.perfilF && !(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) { useDay(S.edSheet ? S.edRut : S.rut); render(); }
 }
 async function arrancar(crearDatos) {
-  try { DB = await crearDatos(CONFIG || {}); if (EJEMPLO && window.crearDatosDemo && !(CONFIG && CONFIG.revision)) { const u = DB.cuenta.usuario(); EJEMPLO = !!u && localStorage.getItem('gym-ejemplo') === u.id; if (EJEMPLO) await sumarEjemplos(); } }
+  try {
+    DB = await crearDatos(CONFIG || {});
+    const u = DB.cuenta.usuario(), real = window.crearDatosDemo && !(CONFIG && CONFIG.revision);
+    PRUEBAS = PRUEBAS && !(CONFIG && CONFIG.revision) && !!u && localStorage.getItem('gym-pruebas') === u.id;
+    // pidió pruebas pero no cargó datos-demo.js (sin señal y sin copia): no se sigue con los datos reales sin avisar
+    if (PRUEBAS && !window.crearDatosDemo) {
+      document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el modo pruebas (¿sin señal?). Tus datos reales no se tocaron.</p>
+        <p style="padding:0 24px"><button class="btn primary block" onclick="location.reload()">Reintentar</button>
+        <button class="btn ghost block" onclick="localStorage.removeItem('gym-pruebas');location.reload()">Volver a mis datos reales</button></p>`;
+      return;
+    }
+    if (PRUEBAS) await usarPruebas(u);
+    // con el modo pruebas no se suman los ejemplos: la copia de pruebas ya trae los suyos
+    EJEMPLO = EJEMPLO && !PRUEBAS && real && !!u && localStorage.getItem('gym-ejemplo') === u.id;
+    if (EJEMPLO) await sumarEjemplos();
+  }
   catch (e) { document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el registro del celular: ${esc(e.message || e)}</p>`; return; }
   DB.alCambiar(alCambiarDatos);
   // volviendo de Google con el código: termina de entrar (o muestra por qué no se pudo)
@@ -2442,7 +2467,7 @@ function adminCard() {
   if (!S.esAdmin) return '';
   return `<section class="card">
     <h2><button class="hs-row cuenta-fila" data-a="cuentaAdmin" aria-expanded="${Boolean(S.cuentaAdmin)}"><span class="cuenta-titulo">Ajustes de administrador</span><span class="fold-chev ${S.cuentaAdmin ? 'open' : ''}" aria-hidden="true">›</span></button></h2>
-    ${S.cuentaAdmin ? usoCard() + prCard() + ejemploAdmin() : ''}
+    ${S.cuentaAdmin ? pruebasAdmin() + usoCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin()) : ''}
   </section>`;
 }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
@@ -2618,6 +2643,35 @@ function iaSheet() {
     <button class="btn ghost block" data-a="iaCerrar">Listo</button>
   </div></div>`;
 }
+// ---------- Modo pruebas ----------
+const clavePruebas = u => `gym-pruebas-${u.id}`;
+// Cambia rutinas, sesiones, series y ajustes por la copia de pruebas. La primera vez parte con las rutinas y
+// sesiones de ejemplo y con los ajustes reales (diseño, metas, perfil), salvo la semana, que apunta a rutinas reales.
+async function usarPruebas(u) {
+  let nueva = true; try { nueva = !localStorage.getItem(clavePruebas(u)); } catch {}
+  const p = await window.crearDatosDemo({ claveLocal: clavePruebas(u) });
+  if (nueva) { const { semana, ...resto } = (await DB.ajustes.leer()) || {}; await p.ajustes.guardar(resto); }
+  DB_REAL = DB;
+  DB = { ...DB, rutinas: p.rutinas, sesiones: p.sesiones, series: p.series, ajustes: p.ajustes };
+  pruebasAviso();
+}
+// Aviso fijo mientras se está en pruebas, para no confundirse con los datos reales.
+function pruebasAviso() {
+  const a = document.createElement('div');
+  a.id = 'avisoPruebas';
+  a.innerHTML = '<span>Modo pruebas</span><button type="button">Salir</button>';
+  a.querySelector('button').onclick = () => CUENTA_ACC.pruebasSalir();
+  document.body.append(a);
+}
+function pruebasAdmin() {
+  const P = S.pruebasF || {};
+  return `<h3>Modo pruebas</h3>
+    <p class="small muted">Rutinas, sesiones y ajustes aparte, solo en este celular, para probar sin tocar tus datos reales. Parte con rutinas y sesiones de ejemplo.</p>
+    ${PRUEBAS ? `<button class="btn primary block" data-a="pruebasSalir">Volver a mis datos reales</button>
+      <button class="btn ghost block" data-a="pruebasTraer" ${P.ocupado ? 'disabled' : ''}>${P.traidas ? `Copiada${P.traidas === 1 ? '' : 's'} ${P.traidas} rutina${P.traidas === 1 ? '' : 's'} ✓` : 'Copiar acá mis rutinas reales'}</button>
+      <button class="btn ghost block" data-a="pruebasBorrar">${P.borrar ? 'Toca otra vez para borrar todo lo de pruebas' : 'Empezar las pruebas de cero'}</button>`
+      : `<button class="btn ghost block" data-a="pruebasEntrar">Entrar al modo pruebas</button>`}`;
+}
 function ejemploAdmin() {
   return `<h3>Sesiones de ejemplo</h3>
     <p class="small muted">Suma 12 semanas de sesiones inventadas a las tuyas, solo en este celular. No se suben a tu cuenta.</p>
@@ -2646,6 +2700,27 @@ async function sumarEjemplos() {
 const CUENTA_ACC = {
   ejEntrar() { const u = DB.cuenta.usuario(); if (!u) return; try { localStorage.setItem('gym-ejemplo', u.id); } catch {} location.reload(); },
   ejSalir() { try { localStorage.removeItem('gym-ejemplo'); } catch {} location.reload(); },
+  // al entrar o salir se guarda lo pendiente y se recarga: cada lado retoma su propia sesión en curso
+  async pruebasEntrar() { const u = DB.cuenta.usuario(); if (!u) return; guardarTodo(); await cola; try { localStorage.setItem('gym-pruebas', u.id); } catch {} location.reload(); },
+  async pruebasSalir() { guardarTodo(); await cola; try { localStorage.removeItem('gym-pruebas'); } catch {} location.reload(); },
+  async pruebasTraer() {
+    if (!PRUEBAS || !DB_REAL) return;
+    const P = S.pruebasF = { ocupado: true }; render();
+    guardarTodo(); await cola;
+    const reales = await DB_REAL.rutinas.listar(), ya = await DB.rutinas.listar();
+    let orden = ya.reduce((m, r) => Math.max(m, r.orden ?? 0), -1);
+    // id nuevos (rutina y slots): la copia es independiente de la real
+    for (const r of reales) await DB.rutinas.guardar({ nombre: r.nombre, orden: ++orden, slots: (r.slots || []).map(d => ({ ...d, id: nuevoId() })) });
+    P.ocupado = false; P.traidas = reales.length;
+    await cargarRutinas(); await recargarRegistro(); render();
+  },
+  pruebasBorrar() {
+    const P = S.pruebasF = S.pruebasF || {};
+    if (!P.borrar) { P.borrar = true; render(); return; }
+    const u = DB.cuenta.usuario(); if (!u) return;
+    try { localStorage.removeItem(clavePruebas(u)); localStorage.removeItem(claveSes()); } catch {}
+    location.reload();
+  },
   iaAbrir() { S.iaVer = {}; render(); },
   iaCerrar() { S.iaVer = null; render(); },
   async iaCopiar() {
@@ -5936,8 +6011,8 @@ window.arrancarApp = arrancar;
 </script>
 <script type="module">
 import { crearDatos } from './datos/index.js';
-if (EJEMPLO) {
-  // sesiones de ejemplo: se carga la capa del artefacto y se suma a la real
+if (EJEMPLO || PRUEBAS) {
+  // sesiones de ejemplo o modo pruebas: se carga la capa del artefacto (se suma a la real o la reemplaza)
   const s = document.createElement('script');
   s.src = 'datos-demo.js';
   s.onload = s.onerror = () => window.arrancarApp(crearDatos);
