@@ -515,7 +515,7 @@ Deno.serve(
                   if (!previa) return texto(`No encontré la rutina "${borrador.reemplaza}". Sus rutinas: ${rutinas.map((r) => `"${r.nombre}"`).join(', ') || 'ninguna'}.`)
                 }
                 // una rutina nueva todavía no tiene día: cuenta una vez, salvo que se diga otra cosa
-                const veces = borrador.veces_por_semana ?? (previa ? previa.veces || 1 : 1)
+                const veces = borrador.veces_por_semana ?? (previa ? previa.veces : 1)
                 const nueva: RutinaPlan = { id: previa?.id ?? 'borrador', nombre: previa?.nombre ?? 'Rutina nueva (borrador)', slots, veces }
                 lista = previa ? rutinas.map((r) => (r.id === previa!.id ? nueva : r)) : [...rutinas, nueva]
               }
