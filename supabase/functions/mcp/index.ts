@@ -62,7 +62,7 @@ Las rutinas no tienen días numerados ni orden: la persona elige qué rutina hac
 Fuerza estimada (1RM estimado) = peso × (1 + (reps + RIR) / 30).
 Usa solo ejercicios del catálogo (ver_ejercicios) y sus ids. Habla simple, sin jerga, en español de Chile.
 No inventes datos de entrenamiento: si no hay registros, dilo. No das consejo médico.
-Rutinas y metas: la persona tiene una meta de series duras por semana para cada músculo (ver_metas). Cada vez que armes, crees o edites una rutina, antes de guardarla revisa con revisar_volumen cómo queda la semana completa (todas sus rutinas, con la nueva o la editada en vez de la anterior) contra esas metas. Si algún músculo queda bajo su mínimo, o claramente sobre su máximo, díselo en simple (músculo, series que quedarían y su meta) y pregúntale qué prefiere: ajustar la rutina (propón cambios concretos: más o menos series, o un ejercicio para ese músculo), ajustar sus metas (con cambiar_metas) o dejarlo así. No decidas por la persona ni cambies sus metas sin que lo pida. Si todo calza, dilo en una línea y sigue.`
+Rutinas y metas: la persona tiene una meta de series duras por semana para cada músculo (ver_metas). Cada vez que armes, crees o edites una rutina, antes de guardarla revisa con revisar_volumen cómo queda la semana completa (todas sus rutinas, con la nueva o la editada en vez de la anterior) contra esas metas. Si la persona eligió cumplir sus metas sin su día comodín (revisar_volumen lo indica), lo que va ese día no cuenta y las metas se tienen que cumplir con los otros días. Si algún músculo queda bajo su mínimo, o claramente sobre su máximo, díselo en simple (músculo, series que quedarían y su meta) y pregúntale qué prefiere: ajustar la rutina (propón cambios concretos: más o menos series, o un ejercicio para ese músculo), ajustar sus metas (con cambiar_metas) o dejarlo así. No decidas por la persona ni cambies sus metas sin que lo pida. Si todo calza, dilo en una línea y sigue.`
 
 const texto = (t: string) => ({ content: [{ type: 'text' as const, text: t }] })
 const json = (d: unknown) => texto(JSON.stringify(d))
@@ -466,31 +466,38 @@ Deno.serve(
 
           // Rutinas actuales con cuántas veces va cada una en la semana (ajustes.datos.semana: 7 listas de ids,
           // lunes primero). Si la persona no ha repartido ninguna rutina en días, se supone una vez por semana cada una.
+          const DIAS_SEMANA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
           async function rutinasDeLaSemana() {
             const [{ data, error }, a] = await Promise.all([
               supabase.from('rutinas').select('id, nombre, orden, slots').eq('borrado', false).order('orden'),
               leerAjustes(),
             ])
             if (error) throw new Error(error.message)
-            const datos = (a?.datos ?? {}) as { semana?: unknown; metas?: Metas }
+            const datos = (a?.datos ?? {}) as { semana?: unknown; metas?: Metas; semanaComodin?: unknown; comodinAparte?: unknown }
             const semana = Array.isArray(datos.semana) ? (datos.semana as unknown[]).map((d) => (Array.isArray(d) ? d as string[] : [])) : []
             const conDias = semana.some((d) => d.length)
+            // día comodín (Italo 2026-12-16): si la persona lo marcó en Metas («Cumplir sin el día comodín»), es un día
+            // extra para recuperar lo que faltó y las metas se cumplen con los otros días: lo que va ese día no suma al
+            // plan (sí suma lo que entrene de verdad). Es opcional; por defecto cuentan todos los días.
+            const c = datos.semanaComodin
+            const comodin = datos.comodinAparte === true ? (typeof c === 'number' && Number.isInteger(c) && c >= 0 && c < 7 ? c : 6) : -1
             const rutinas: RutinaPlan[] = ((data ?? []) as Array<{ id: string; nombre: string; slots: RutinaPlan['slots'] }>).map((r) => ({
-              ...r, veces: conDias ? semana.filter((d) => d.includes(r.id)).length : 1,
+              ...r, veces: conDias ? semana.filter((d, i) => i !== comodin && d.includes(r.id)).length : 1,
             }))
-            return { rutinas, conDias, metas: metasDe(datos.metas) }
+            const delComodin = comodin < 0 ? [] : rutinas.filter((r) => (semana[comodin] ?? []).includes(r.id)).map((r) => r.nombre)
+            return { rutinas, conDias, metas: metasDe(datos.metas), comodin, delComodin }
           }
 
           server.registerTool(
             'revisar_volumen',
             {
               title: 'Revisar la semana contra las metas',
-              description: 'Calcula las series duras por músculo que suma la semana con las rutinas de la persona (cada rutina por las veces que va en su semana; solo cuenta la opción A de cada ejercicio; principal 1, secundario 0,5) y las compara con sus metas semanales. Úsala ANTES de crear_rutina o editar_rutina, pasando la rutina propuesta en borrador: así ves cómo quedaría la semana sin guardar nada. Si algo queda bajo o sobre la meta, pregúntale a la persona si ajusta la rutina o sus metas.',
+              description: 'Calcula las series duras por músculo que suma la semana con las rutinas de la persona (cada rutina por las veces que va en su semana, sin su día comodín si la persona eligió cumplir sin él; solo cuenta la opción A de cada ejercicio; principal 1, secundario 0,5) y las compara con sus metas semanales. Úsala ANTES de crear_rutina o editar_rutina, pasando la rutina propuesta en borrador: así ves cómo quedaría la semana sin guardar nada. Si algo queda bajo o sobre la meta, pregúntale a la persona si ajusta la rutina o sus metas.',
               inputSchema: z.object({
                 borrador: z.object({
                   reemplaza: z.string().trim().optional().describe('id o nombre de la rutina que se está editando. Omítelo si es una rutina nueva.'),
                   ejercicios: EJERCICIOS.describe('La lista completa de ejercicios propuesta, igual que en crear_rutina o editar_rutina'),
-                  veces_por_semana: z.number().int().min(0).max(7).optional().describe('Cuántas veces por semana la hará. Por defecto: si edita, las mismas de antes; si es nueva, 1.'),
+                  veces_por_semana: z.number().int().min(0).max(7).optional().describe('Cuántas veces por semana la hará (sin el día comodín, si la persona eligió cumplir sin él). Por defecto: si edita, las mismas de antes; si es nueva, 1.'),
                 }).optional(),
               }),
               annotations: SOLO_LECTURA,
@@ -501,7 +508,7 @@ Deno.serve(
                 const malos = idsMalos(borrador.ejercicios)
                 if (malos) return malos
               }
-              const { rutinas, conDias, metas } = await rutinasDeLaSemana()
+              const { rutinas, conDias, metas, comodin, delComodin } = await rutinasDeLaSemana()
               let lista = rutinas
               if (borrador) {
                 const slots = borrador.ejercicios.map((x) => ({ sets: x.series, alts: x.alternativas }))
@@ -522,9 +529,10 @@ Deno.serve(
               if (!lista.length) return texto('Todavía no tiene rutinas: no hay semana que revisar.')
               return json({
                 nota: conDias
-                  ? 'Cada rutina cuenta tantas veces como días tiene en su semana (Entrenamiento → Rutinas). Una rutina sin día no suma. No incluye Series pendientes.'
+                  ? `Cada rutina cuenta tantas veces como días tiene en su semana (Entrenamiento → Rutinas). Una rutina sin día no suma.${comodin >= 0 ? ` La persona eligió cumplir sus metas sin su día comodín (el ${DIAS_SEMANA[comodin]}, día extra para recuperar lo que faltó): lo que va ese día no cuenta.` : ''} No incluye Series pendientes.`
                   : 'La persona no ha puesto sus rutinas en días de la semana: se supone que hace cada rutina una vez por semana. Pregúntale si no es así.',
                 rutinas: lista.map((r) => ({ nombre: r.nombre, veces_por_semana: r.veces })),
+                ...(conDias && comodin >= 0 ? { dia_comodin: { dia: DIAS_SEMANA[comodin], rutinas_que_no_cuentan: delComodin } } : {}),
                 ...volumenPlan(lista, metas),
               })
             },
