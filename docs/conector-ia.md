@@ -23,6 +23,8 @@ Es una función **Pro**: sin Woodgym Pro (tabla `suscripciones`, función `es_pr
 | `crear_rutina` | guarda una rutina nueva (solo ids del catálogo; si el nombre existe le suma un número) |
 | `editar_rutina` | por id o nombre (si el nombre se repite pide el id), cambia el nombre y/o la lista de ejercicios de una rutina que ya existe (la lista nueva reemplaza a la anterior; cada ejercicio que sigue conserva su slot, así lo anotado sigue unido a él) |
 | `ver_diseno` | el tema (color del fondo) y los colores del muñeco a 0% y 100% |
+| `ver_metas` | meta de series duras por semana de cada músculo (mínimo y máximo; null = sin meta) y si son las de partida |
+| `cambiar_metas` | cambia el mínimo (y opcionalmente el máximo) de uno o más músculos, 0 = sin meta, o vuelve a las de partida; queda en `ajustes.datos.metas` (solo lo distinto de `META_BASE`) |
 | `cambiar_diseno` | cambia el tema y/o los colores del muñeco (#RRGGBB u "original"); queda en `ajustes.datos.diseno` y la app lo aplica al sincronizar |
 
 No hay herramientas para borrar (ni rutinas ni lo anotado), para cambiar lo ya anotado, ni para inventar series.

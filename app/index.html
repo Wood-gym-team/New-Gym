@@ -1242,6 +1242,19 @@ body::before {
 .vol-f { text-align: right; font-size: 12px; font-weight: 600; color: var(--warn); white-space: nowrap; }
 .vol-fila.ok .vol-f { color: var(--ok); }
 .vol-fila:active { opacity: .7; }
+.vol-editar { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 6px 2px; min-height: 32px; }
+.vol-editar svg { width: 15px; height: 15px; }
+.metas-sheet .meta-grupo { display: flex; flex-direction: column; margin-top: 10px; }
+.metas-sheet .meta-grupo h3 { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+.meta-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; }
+.meta-fila + .meta-fila { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.meta-fila.sin .meta-n { color: var(--muted); }
+.meta-ctl { display: grid; grid-template-columns: 40px 44px 40px; align-items: center; }
+.meta-ctl button { height: 36px; border: none; border-radius: 10px; background: var(--surface-2); color: var(--ink); font-size: 20px; font-weight: 600; }
+.meta-ctl button:disabled { opacity: .35; }
+.meta-ctl b { text-align: center; font-family: var(--display); font-size: 20px; }
+.meta-fila.sin .meta-ctl b { color: var(--muted); font-weight: 500; }
+.metas-pie { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .inicio-musculos h2 {
   font-family: var(--display);
   font-size: 23px;
@@ -1634,6 +1647,21 @@ const BASE_RUT = CAT.BASE || [];
 // Metas semanales de partida por músculo [mínimo, máximo] de series duras. Se guardan en ajustes.
 const META_BASE = { espalda:[14,16], pecho:[12,14], cuad:[10,12], isq:[10,12], lat:[8,10], post:[8,10], tri:[8,10], bi:[8,10], pant:[6,8] };
 let META = { ...META_BASE };
+// Metas propias de la cuenta (Italo 2026-12-16): ajustes.datos.metas guarda solo lo que cambió respecto a META_BASE;
+// [mínimo, máximo] o null para "sin meta". Lo que no está en META no tiene meta y no cuenta en el cumplimiento.
+function metasDe(propias) {
+  const m = { ...META_BASE, ...(propias || {}) };
+  Object.keys(m).forEach(k => { const r = m[k]; if (!MUS[k] || !Array.isArray(r) || !(+r[0] > 0)) delete m[k]; else m[k] = [+r[0], Math.max(+r[0], +r[1] || +r[0])]; });
+  return m;
+}
+function metasPropias() {
+  const o = {};
+  Object.keys(MUS).forEach(k => {
+    const a = META[k] || null, b = META_BASE[k] || null;
+    if (JSON.stringify(a) !== JSON.stringify(b)) o[k] = a;
+  });
+  return o;
+}
 // Series duras por músculo de esta semana, sin contar la sesión de hoy (se calcula del registro)
 let BASE = {};
 // EX: ejercicios del catálogo. last = la vez anterior (sale del registro), sugW = peso sugerido la primera vez
@@ -2106,7 +2134,7 @@ async function cargarRutinas() {
 // cambiar el conector de IA y sigue a la persona en otro celular) y se copia al dispositivo.
 async function cargarAjustes() {
   const a = await DB.ajustes.leer();
-  META = { ...META_BASE, ...(a.metas || {}) };
+  META = metasDe(a.metas);
   S.perfil = a.perfil || {};
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin;
   S.diseno = a.diseno || {}; usarDiseno();
@@ -3172,6 +3200,22 @@ function act(a, v) {
       else S.pausedAt = Date.now();
       break;
     case 'bodyClose': S.bodySheet = false; break;
+    case 'metasAbrir': S.metasVer = true; S.metasAntes = JSON.stringify(metasPropias()); break;
+    // − / +: de 1 en 1; bajo 1 queda sin meta. El máximo sigue al mínimo con la misma holgura (2 si no tenía)
+    case 'metaPaso': {
+      const [m, d] = String(v).split(','), r = META[m], n = (r ? r[0] : 0) + +d;
+      if (!MUS[m] || n > 40) break;
+      if (n < 1) delete META[m];
+      else META[m] = [n, n + (r ? Math.max(0, r[1] - r[0]) : 2)];
+      break;
+    }
+    case 'metasPartida': META = { ...META_BASE }; break;
+    case 'metasCerrar': {
+      S.metasVer = false;
+      const propias = metasPropias();
+      if (JSON.stringify(propias) !== S.metasAntes) enCola(() => DB.ajustes.guardar({ metas: propias }));
+      break;
+    }
     case 'bodyMode': S.bodyMode = v; break;
     case 'altSheet': { S.ed = si; S.altSheet = true; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; break; }
     // Cancelar deja las opciones como estaban al abrir la hoja
@@ -4669,7 +4713,7 @@ function bodyLevels(mode) {
   if (mode === 'semana') {
     const w = weekly(false);
     Object.keys(META).forEach(m => lv[m] = { v: Math.min(1, w[m] / META[m][0]), a: w[m], b: META[m][0] });
-    lv.front = lv.lat ? { ...lv.lat, v: lv.pecho.v } : null;
+    if (!lv.front) lv.front = lv.lat && lv.pecho ? { ...lv.lat, v: lv.pecho.v } : null;
     return lv;
   }
   const plan = {}, done = {};
@@ -4761,7 +4805,7 @@ function volumenSemana() {
   const resumen = falta <= 0 ? 'Llegaste a la meta de todos los grupos esta semana.'
     : `Faltan <b>${fmt(falta)} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
   return `<div class="vol">
-    <div class="vol-cab"><h3>Volumen de la semana</h3><span class="small muted">Series hechas / meta</span></div>
+    <div class="vol-cab"><h3>Volumen de la semana</h3><button class="vol-editar" data-a="metasAbrir" aria-label="Editar las metas de series por semana">Metas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
     <p class="small vol-res">${resumen}</p>
     ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="bodyOpen" data-v="semana" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
       <span class="vol-g">${f.g}</span>
@@ -4771,9 +4815,30 @@ function volumenSemana() {
     </button>`).join('')}
   </div>`;
 }
+// Editar las metas de series por semana de cada músculo (Italo 2026-12-16). Se guardan en la cuenta al cerrar.
+function metasSheet() {
+  const total = Object.values(META).reduce((t, r) => t + r[0], 0);
+  const fila = m => { const r = META[m]; return `<div class="meta-fila${r ? '' : ' sin'}">
+      <span class="meta-n">${MUS[m]}</span>
+      <span class="meta-ctl"><button data-a="metaPaso" data-v="${m},-1" aria-label="Menos series de ${MUS[m]}" ${r ? '' : 'disabled'}>−</button>
+      <b class="num">${r ? r[0] : '—'}</b>
+      <button data-a="metaPaso" data-v="${m},1" aria-label="Más series de ${MUS[m]}">+</button></span>
+    </div>`; };
+  const grupos = GRUPOS_MUS.map(([g, ms]) => `<div class="meta-grupo"><h3>${g}</h3>${ms.filter(m => MUS[m]).map(fila).join('')}</div>`).join('');
+  const iguales = !Object.keys(metasPropias()).length;
+  return `<div class="sheet-bg" data-a="metasCerrar"><div class="sheet metas-sheet" data-a="noop">
+    <span class="eyebrow">Volumen</span><h2>Series por semana</h2>
+    <p class="small muted">Mínimo de series duras por músculo · <b class="num">${fmt(total)}</b> en total</p>
+    ${grupos}
+    <div class="metas-pie">
+      <button class="btn block" data-a="metasPartida" ${iguales ? 'disabled' : ''}>Volver a las de partida</button>
+      <button class="btn primary block" data-a="metasCerrar">Listo</button>
+    </div>
+  </div></div>`;
+}
 function bodySheet() {
   const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
-  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front')).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
+  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front' && !META.front)).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
   return `<div class="sheet-bg" data-a="bodyClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">Músculos</span><h2>${mode === 'hoy' ? 'Lo que llevas hoy' : 'Lo que llevas en la semana'}</h2>
     <div class="seg"><button class="${mode==='hoy'?'on':''}" data-a="bodyMode" data-v="hoy">Hoy</button><button class="${mode==='semana'?'on':''}" data-a="bodyMode" data-v="semana">Semana</button></div>
@@ -5096,6 +5161,7 @@ function render() {
     ${[['inicio','Inicio'],['hoy','Entrenamiento'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
   </div></nav>
   ${S.edSheet ? edSheet() : ''}
+  ${S.metasVer ? metasSheet() : ''}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.pctInfo != null && DAY[S.pctInfo] ? pctInfoSheet(S.pctInfo) : ''}
   ${S.exZona ? exZonaSheet() : ''}

@@ -29,6 +29,30 @@ const EX = catalogo.EX as Record<string, Ej>
 const META_BASE: Record<string, [number, number]> = {
   espalda: [14, 16], pecho: [12, 14], cuad: [10, 12], isq: [10, 12], lat: [8, 10], post: [8, 10], tri: [8, 10], bi: [8, 10], pant: [6, 8],
 }
+// Igual que metasDe() en la app: ajustes.datos.metas guarda solo lo que cambió respecto a META_BASE,
+// con null para "sin meta". Devuelve solo los músculos que tienen meta.
+type Metas = Record<string, [number, number] | null>
+function metasDe(propias?: Metas | null): Record<string, [number, number]> {
+  const m: Metas = { ...META_BASE, ...(propias || {}) }
+  const out: Record<string, [number, number]> = {}
+  for (const [k, r] of Object.entries(m)) {
+    if (!MUS[k] || !Array.isArray(r) || !(+r[0] > 0)) continue
+    out[k] = [+r[0], Math.max(+r[0], +r[1] || +r[0])]
+  }
+  return out
+}
+function metasPropias(metas: Record<string, [number, number]>): Metas {
+  const o: Metas = {}
+  for (const k of Object.keys(MUS)) {
+    const a = metas[k] || null, b = META_BASE[k] || null
+    if (JSON.stringify(a) !== JSON.stringify(b)) o[k] = a
+  }
+  return o
+}
+const sinTildes = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+const musculoId = (t: string) => (MUS[t] ? t : Object.keys(MUS).find((k) => sinTildes(MUS[k]) === sinTildes(t)))
+const listaMetas = (metas: Record<string, [number, number]>) =>
+  Object.keys(MUS).map((m) => ({ id: m, musculo: MUS[m], minimo: metas[m]?.[0] ?? null, maximo: metas[m]?.[1] ?? null }))
 
 const INSTRUCCIONES = `Woodgym es una app de registro de gimnasio en español de Chile.
 Conceptos: una rutina tiene slots; cada slot es un hueco por patrón de movimiento con hasta 3 alternativas equivalentes (A/B/C) por si la máquina está ocupada.
@@ -246,7 +270,7 @@ Deno.serve(
                 supabase.from('ajustes').select('datos').eq('borrado', false).limit(1).maybeSingle(),
               ])
               if (!series.length) return texto(`No hay series registradas en las últimas ${semanas} semanas.`)
-              const metas = { ...META_BASE, ...((aj.data?.datos as { metas?: Record<string, [number, number]> })?.metas || {}) }
+              const metas = metasDe((aj.data?.datos as { metas?: Metas })?.metas)
               const dias = new Map<string, Set<string>>()
               for (const x of sesiones) {
                 const w = lunes(x.inicio)
@@ -345,6 +369,66 @@ Deno.serve(
                 : await supabase.from('ajustes').insert({ id: userClaims!.id, datos, actualizado_en: ahora })
               if (error) throw new Error(error.message)
               return json({ listo: true, aviso: 'Se ve en Woodgym al abrir la app (o al sincronizar) con señal.', diseno: describirDiseno(d) })
+            },
+          )
+
+          server.registerTool(
+            'ver_metas',
+            {
+              title: 'Ver las metas de series por semana',
+              description: 'Muestra la meta de series duras por semana de cada músculo (mínimo y máximo, series ponderadas: principal 1, secundario 0,5). minimo null = ese músculo no tiene meta y no cuenta en el cumplimiento. También dice si son las de partida de la app.',
+              inputSchema: z.object({}),
+              annotations: SOLO_LECTURA,
+            },
+            async () => {
+              if (!(await esPro())) return SIN_PRO
+              const a = await leerAjustes()
+              const propias = (a?.datos as { metas?: Metas } | undefined)?.metas
+              const metas = metasDe(propias)
+              return json({ de_partida: !Object.keys(metasPropias(metas)).length, metas: listaMetas(metas) })
+            },
+          )
+
+          server.registerTool(
+            'cambiar_metas',
+            {
+              title: 'Cambiar las metas de series por semana',
+              description: 'Cambia la meta de series duras por semana de uno o más músculos (el mínimo es lo que cuenta para el cumplimiento, Series pendientes y el volumen de Inicio). Músculo por id o nombre (ver_metas los lista). minimo 0 = sin meta. Si no das maximo, queda el mínimo + la misma holgura que tenía (2 si no tenía meta). volver_a_las_de_partida = true deja todas como vienen en la app antes de aplicar los cambios. Rango sensato: 4 a 20 por músculo; si piden algo fuera de eso, pregunta antes. Se ve en Woodgym al abrir la app con señal.',
+              inputSchema: z.object({
+                cambios: z.array(z.object({
+                  musculo: z.string().describe('id (p. ej. pecho, cuad, lat) o nombre (p. ej. "Hombro lateral")'),
+                  minimo: z.number().int().min(0).max(40).describe('Series duras mínimas por semana; 0 = sin meta'),
+                  maximo: z.number().int().min(1).max(50).optional(),
+                })).optional(),
+                volver_a_las_de_partida: z.boolean().optional(),
+              }),
+              annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+            },
+            async ({ cambios, volver_a_las_de_partida }) => {
+              if (!(await esPro())) return SIN_PRO
+              if (!cambios?.length && !volver_a_las_de_partida) return texto('No pediste ningún cambio: indica cambios o volver_a_las_de_partida.')
+              const desconocidos = (cambios || []).filter((c) => !musculoId(c.musculo)).map((c) => c.musculo)
+              if (desconocidos.length) {
+                return texto(`No reconozco: ${desconocidos.join(', ')}. Músculos posibles: ${Object.entries(MUS).map(([k, v]) => `${k} (${v})`).join(', ')}. No se guardó nada.`)
+              }
+              const a = await leerAjustes()
+              const datos = { ...(a?.datos ?? {}) }
+              const metas = volver_a_las_de_partida ? metasDe() : metasDe((datos as { metas?: Metas }).metas)
+              for (const c of cambios || []) {
+                const m = musculoId(c.musculo)!
+                if (c.minimo < 1) { delete metas[m]; continue }
+                const antes = metas[m]
+                const max = c.maximo ?? c.minimo + (antes ? Math.max(0, antes[1] - antes[0]) : 2)
+                metas[m] = [c.minimo, Math.max(c.minimo, max)]
+              }
+              datos.metas = metasPropias(metas)
+              // actualizado_en = ahora: así gana sobre la copia del celular al sincronizar
+              const ahora = new Date().toISOString()
+              const { error } = a
+                ? await supabase.from('ajustes').update({ datos, actualizado_en: ahora }).eq('id', a.id)
+                : await supabase.from('ajustes').insert({ id: userClaims!.id, datos, actualizado_en: ahora })
+              if (error) throw new Error(error.message)
+              return json({ listo: true, aviso: 'Se ve en Woodgym al abrir la app (o al sincronizar) con señal.', metas: listaMetas(metas) })
             },
           )
 
