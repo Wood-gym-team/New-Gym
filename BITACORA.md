@@ -51,6 +51,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Arreglos de paso: el muñeco de la semana ya no se cae si se le quita la meta a pecho u hombro lateral (`lv.front`); `armar-rutina.js` deja que la meta de abdomen de la persona gane sobre su 4-6 fijo.
 - Conector de IA: `ver_metas` y `cambiar_metas` (por id o nombre del músculo; 0 = sin meta; `volver_a_las_de_partida`). `ver_progreso` usa la misma limpieza. `deno check` OK.
 - Probado con Chromium (Pixel 7, sin cuenta): subir pecho, quitar bíceps y poner trapecio cambia el volumen de Inicio y sobrevive a recargar; volver a las de partida deja `META_BASE`. Sin errores en consola.
+- Revisión de Codex: una sincronización con la ventana abierta pisaba lo editado (ahora `cargarAjustes` no toca `META` mientras está abierta); sin ninguna meta el cumplimiento daba NaN (ahora 0%); Series pendientes se rearma al cerrar con metas nuevas (`armarComodin()`).
 - Pendiente: que Italo lo pruebe en Versiones de prueba. Al fusionar, el workflow publica el conector; puede que Claude tenga que reconectarlo para ver las herramientas nuevas.
 
 ## 2026-12-16 · Claude (hilo "Permitir editar rutinas desde el conector") · Editar rutinas desde la IA
