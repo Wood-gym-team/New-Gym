@@ -22,7 +22,7 @@ Es una función **Pro**: sin Woodgym Pro (tabla `suscripciones`, función `es_pr
 | `ver_progreso` | por semana: días, series duras por músculo contra su meta y fuerza estimada por ejercicio |
 | `crear_rutina` | guarda una rutina nueva (solo ids del catálogo; si el nombre existe le suma un número) |
 | `editar_rutina` | por id o nombre (si el nombre se repite pide el id), cambia el nombre y/o la lista de ejercicios de una rutina que ya existe (la lista nueva reemplaza a la anterior; cada ejercicio que sigue conserva su slot, así lo anotado sigue unido a él) |
-| `revisar_volumen` | series duras por músculo que suma su semana de rutinas (cada rutina por los días que tiene en la semana, o una vez si no tiene días; solo la opción A) contra sus metas; acepta un borrador de rutina nueva o editada para ver cómo quedaría sin guardar |
+| `revisar_volumen` | series duras por músculo que suma su semana de rutinas (cada rutina por los días que tiene en la semana sin contar el día comodín, o una vez si no tiene días; solo la opción A) contra sus metas; acepta un borrador de rutina nueva o editada para ver cómo quedaría sin guardar |
 | `ver_diseno` | el tema (color del fondo) y los colores del muñeco a 0% y 100% |
 | `ver_metas` | meta de series duras por semana de cada músculo (mínimo y máximo; null = sin meta) y si son las de partida |
 | `cambiar_metas` | cambia el mínimo (y opcionalmente el máximo) de uno o más músculos, 0 = sin meta, o vuelve a las de partida; queda en `ajustes.datos.metas` (solo lo distinto de `META_BASE`) |

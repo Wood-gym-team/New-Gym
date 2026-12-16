@@ -49,6 +49,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Hecho en `app/index.html`: si el día de Series pendientes tiene rutinas propias, la tarjeta aparte se oculta ese día; cada rutina del día muestra "+ N series pendientes" y la lista de lo que se suma; al entrenarla ese día se agregan las series de más (lo de siempre) y al final los ejercicios pendientes que no tiene (`pendCom`, solo por hoy, en ámbar). Se decide al tocar ▶/Iniciar (`S.comDia`).
 - Pendiente: que Italo lo pruebe en la versión de prueba del PR. Commit: el de este PR.
 
+
+## 2026-12-16 · Claude (hilo "Hacer del Comodín un día de rutina") · El día comodín no cuenta al planificar
+
+- Italo: las metas se tienen que cumplir con los días normales; el día comodín es un extra. `revisar_volumen` (conector) ya no cuenta las rutinas puestas en el día comodín (`ajustes.datos.semanaComodin`, domingo si no hay) y lo dice en `nota` y `dia_comodin`. Lo entrenado ese día sigue sumando al cumplimiento real. La app no tenía otro cálculo de plan semanal.
+- Pendiente: que Italo apruebe el PR; la función se publica al fusionar en main.
+
 ---
 
 ## 2026-12-16 · Claude (hilo "Que la IA ajuste rutinas a tus metas") · La IA revisa la rutina contra las metas
