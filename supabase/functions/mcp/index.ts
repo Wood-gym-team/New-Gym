@@ -61,7 +61,8 @@ Regla de progresión: cada serie a 1-2 RIR dentro del rango de reps; es normal q
 Las rutinas no tienen días numerados ni orden: la persona elige qué rutina hace cada día.
 Fuerza estimada (1RM estimado) = peso × (1 + (reps + RIR) / 30).
 Usa solo ejercicios del catálogo (ver_ejercicios) y sus ids. Habla simple, sin jerga, en español de Chile.
-No inventes datos de entrenamiento: si no hay registros, dilo. No das consejo médico.`
+No inventes datos de entrenamiento: si no hay registros, dilo. No das consejo médico.
+Rutinas y metas: la persona tiene una meta de series duras por semana para cada músculo (ver_metas). Cada vez que armes, crees o edites una rutina, antes de guardarla revisa con revisar_volumen cómo queda la semana completa (todas sus rutinas, con la nueva o la editada en vez de la anterior) contra esas metas. Si algún músculo queda bajo su mínimo, o claramente sobre su máximo, díselo en simple (músculo, series que quedarían y su meta) y pregúntale qué prefiere: ajustar la rutina (propón cambios concretos: más o menos series, o un ejercicio para ese músculo), ajustar sus metas (con cambiar_metas) o dejarlo así. No decidas por la persona ni cambies sus metas sin que lo pida. Si todo calza, dilo en una línea y sigue.`
 
 const texto = (t: string) => ({ content: [{ type: 'text' as const, text: t }] })
 const json = (d: unknown) => texto(JSON.stringify(d))
@@ -104,6 +105,37 @@ const describirDiseno = (d: Diseno) => ({
   color_cien: d.coral || `${COLOR_CIEN_ORIGINAL} (original)`,
   color_cero: d.cero || 'original (la madera natural)',
 })
+
+// Volumen planeado de la semana: series de cada rutina (solo la opción A) por las veces que va en la semana,
+// ponderado como en la app (principal 1, secundario 0,5), contra las metas.
+type RutinaPlan = { id: string; nombre: string; slots: Array<{ sets?: number; alts?: string[] }>; veces: number }
+function volumenPlan(rutinas: RutinaPlan[], metas: Record<string, [number, number]>) {
+  const v: Record<string, number> = {}
+  for (const r of rutinas) {
+    for (const d of r.slots || []) {
+      const e = EX[(d.alts || [])[0]]
+      if (!e || !r.veces) continue
+      const n = (+(d.sets ?? 0) || 0) * r.veces
+      for (const m of e.p) v[m] = (v[m] || 0) + n
+      for (const m of e.s) v[m] = (v[m] || 0) + n * 0.5
+    }
+  }
+  const musculos = [...new Set([...Object.keys(metas), ...Object.keys(v)])].filter((m) => MUS[m])
+  const filas = musculos.map((m) => {
+    const series = v[m] || 0, meta = metas[m] || null
+    const estado = !meta ? 'sin meta' : series < meta[0] ? 'bajo la meta' : series > meta[1] ? 'sobre la meta' : 'en meta'
+    return {
+      id: m, musculo: MUS[m], series, meta_minimo: meta?.[0] ?? null, meta_maximo: meta?.[1] ?? null, estado,
+      ...(meta && series < meta[0] ? { faltan: meta[0] - series } : {}),
+      ...(meta && series > meta[1] ? { sobran: series - meta[1] } : {}),
+    }
+  })
+  return {
+    bajo_la_meta: filas.filter((x) => x.estado === 'bajo la meta'),
+    sobre_la_meta: filas.filter((x) => x.estado === 'sobre la meta'),
+    por_musculo: filas,
+  }
+}
 
 const SOLO_LECTURA = { readOnlyHint: true, destructiveHint: false, openWorldHint: false }
 
@@ -432,11 +464,77 @@ Deno.serve(
             },
           )
 
+          // Rutinas actuales con cuántas veces va cada una en la semana (ajustes.datos.semana: 7 listas de ids,
+          // lunes primero). Si la persona no ha repartido ninguna rutina en días, se supone una vez por semana cada una.
+          async function rutinasDeLaSemana() {
+            const [{ data, error }, a] = await Promise.all([
+              supabase.from('rutinas').select('id, nombre, orden, slots').eq('borrado', false).order('orden'),
+              leerAjustes(),
+            ])
+            if (error) throw new Error(error.message)
+            const datos = (a?.datos ?? {}) as { semana?: unknown; metas?: Metas }
+            const semana = Array.isArray(datos.semana) ? (datos.semana as unknown[]).map((d) => (Array.isArray(d) ? d as string[] : [])) : []
+            const conDias = semana.some((d) => d.length)
+            const rutinas: RutinaPlan[] = ((data ?? []) as Array<{ id: string; nombre: string; slots: RutinaPlan['slots'] }>).map((r) => ({
+              ...r, veces: conDias ? semana.filter((d) => d.includes(r.id)).length : 1,
+            }))
+            return { rutinas, conDias, metas: metasDe(datos.metas) }
+          }
+
+          server.registerTool(
+            'revisar_volumen',
+            {
+              title: 'Revisar la semana contra las metas',
+              description: 'Calcula las series duras por músculo que suma la semana con las rutinas de la persona (cada rutina por las veces que va en su semana; solo cuenta la opción A de cada ejercicio; principal 1, secundario 0,5) y las compara con sus metas semanales. Úsala ANTES de crear_rutina o editar_rutina, pasando la rutina propuesta en borrador: así ves cómo quedaría la semana sin guardar nada. Si algo queda bajo o sobre la meta, pregúntale a la persona si ajusta la rutina o sus metas.',
+              inputSchema: z.object({
+                borrador: z.object({
+                  reemplaza: z.string().trim().optional().describe('id o nombre de la rutina que se está editando. Omítelo si es una rutina nueva.'),
+                  ejercicios: EJERCICIOS.describe('La lista completa de ejercicios propuesta, igual que en crear_rutina o editar_rutina'),
+                  veces_por_semana: z.number().int().min(0).max(7).optional().describe('Cuántas veces por semana la hará. Por defecto: si edita, las mismas de antes; si es nueva, 1.'),
+                }).optional(),
+              }),
+              annotations: SOLO_LECTURA,
+            },
+            async ({ borrador }) => {
+              if (!(await esPro())) return SIN_PRO
+              if (borrador) {
+                const malos = idsMalos(borrador.ejercicios)
+                if (malos) return malos
+              }
+              const { rutinas, conDias, metas } = await rutinasDeLaSemana()
+              let lista = rutinas
+              if (borrador) {
+                const slots = borrador.ejercicios.map((x) => ({ sets: x.series, alts: x.alternativas }))
+                let previa: RutinaPlan | undefined
+                if (borrador.reemplaza) {
+                  const b = sinTilde(borrador.reemplaza)
+                  const c = rutinas.filter((r) => r.id === borrador.reemplaza)
+                  const porNombre = c.length ? c : rutinas.filter((r) => sinTilde(r.nombre) === b)
+                  if (porNombre.length > 1) return texto(`Hay ${porNombre.length} rutinas llamadas "${borrador.reemplaza}". Indica cuál con su id: ${porNombre.map((r) => r.id).join(', ')}.`)
+                  previa = porNombre[0]
+                  if (!previa) return texto(`No encontré la rutina "${borrador.reemplaza}". Sus rutinas: ${rutinas.map((r) => `"${r.nombre}"`).join(', ') || 'ninguna'}.`)
+                }
+                // una rutina nueva todavía no tiene día: cuenta una vez, salvo que se diga otra cosa
+                const veces = borrador.veces_por_semana ?? (previa ? previa.veces : 1)
+                const nueva: RutinaPlan = { id: previa?.id ?? 'borrador', nombre: previa?.nombre ?? 'Rutina nueva (borrador)', slots, veces }
+                lista = previa ? rutinas.map((r) => (r.id === previa!.id ? nueva : r)) : [...rutinas, nueva]
+              }
+              if (!lista.length) return texto('Todavía no tiene rutinas: no hay semana que revisar.')
+              return json({
+                nota: conDias
+                  ? 'Cada rutina cuenta tantas veces como días tiene en su semana (Entrenamiento → Rutinas). Una rutina sin día no suma. No incluye Series pendientes.'
+                  : 'La persona no ha puesto sus rutinas en días de la semana: se supone que hace cada rutina una vez por semana. Pregúntale si no es así.',
+                rutinas: lista.map((r) => ({ nombre: r.nombre, veces_por_semana: r.veces })),
+                ...volumenPlan(lista, metas),
+              })
+            },
+          )
+
           server.registerTool(
             'crear_rutina',
             {
               title: 'Crear una rutina',
-              description: 'Guarda una rutina nueva en Woodgym. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (mismo patrón y músculo), en orden A, B, C. Usa solo ids de ver_ejercicios. La persona la ve en la app y la puede editar. Confirma con la persona antes de crearla.',
+              description: 'Guarda una rutina nueva en Woodgym. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (mismo patrón y músculo), en orden A, B, C. Usa solo ids de ver_ejercicios. La persona la ve en la app y la puede editar. Antes de crearla revisa con revisar_volumen cómo queda la semana contra sus metas y, si no calza, pregúntale si ajusta la rutina o sus metas. Confirma con la persona antes de crearla.',
               inputSchema: z.object({
                 nombre: z.string().trim().min(1).max(60).describe('Nombre corto, por ejemplo "Torso" (sin "Día 1")'),
                 ejercicios: EJERCICIOS,
@@ -465,7 +563,7 @@ Deno.serve(
             'editar_rutina',
             {
               title: 'Editar una rutina',
-              description: 'Cambia una rutina que ya existe: su nombre y/o su lista de ejercicios. La lista nueva reemplaza entera a la anterior, así que primero léela con ver_rutinas y manda todos los ejercicios que deben quedar (los que no cambian también), en el orden en que se hacen. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (A, B, C), solo ids de ver_ejercicios. Lo ya anotado no se toca. Muéstrale a la persona cómo queda y confirma antes de guardar.',
+              description: 'Cambia una rutina que ya existe: su nombre y/o su lista de ejercicios. La lista nueva reemplaza entera a la anterior, así que primero léela con ver_rutinas y manda todos los ejercicios que deben quedar (los que no cambian también), en el orden en que se hacen. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (A, B, C), solo ids de ver_ejercicios. Lo ya anotado no se toca. Antes de guardar revisa con revisar_volumen (reemplaza = esta rutina) cómo queda la semana contra sus metas y, si no calza, pregúntale si ajusta la rutina o sus metas. Muéstrale a la persona cómo queda y confirma antes de guardar.',
               inputSchema: z.object({
                 rutina: z.string().trim().min(1).describe('id de la rutina (de ver_rutinas) o su nombre actual. Usa el id si hay dos rutinas con el mismo nombre.'),
                 nuevo_nombre: z.string().trim().min(1).max(60).optional().describe('Nombre nuevo, si hay que cambiarlo'),
