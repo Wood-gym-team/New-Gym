@@ -44,6 +44,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-16 · Claude (hilo "Que la IA ajuste rutinas a tus metas") · La IA revisa la rutina contra las metas
+
+- Italo: cuando le pida una rutina a la IA, que pregunte si ajusta la rutina o las metas cuando no se llega al objetivo. (La otra parte del mensaje, el día Comodín como día de rutina, la hace otro hilo.)
+- Conector (`supabase/functions/mcp/index.ts`): herramienta nueva `revisar_volumen` (solo lectura). Suma las series de la opción A de cada slot, ponderadas (principal 1, secundario 0,5), por las veces que cada rutina va en `ajustes.datos.semana` (si no hay ninguna rutina en días, una vez cada una) y compara con `metasDe()`. Acepta un `borrador` (rutina nueva, o `reemplaza` = la que se edita) para ver la semana antes de guardar. Devuelve `bajo_la_meta`, `sobre_la_meta` y `por_musculo`.
+- Instrucciones del servidor y descripciones de `crear_rutina` / `editar_rutina`: revisar con `revisar_volumen` antes de guardar y, si no calza, preguntar: ajustar la rutina (con cambios concretos), ajustar las metas (`cambiar_metas`) o dejarlo así. Nunca cambiar metas sin que la persona lo pida.
+- `deno check` OK; `volumenPlan` probado aparte con el catálogo.
+- Pendiente: al fusionar se publica solo; puede que Claude tenga que reconectar el conector para leer las instrucciones y la herramienta nueva.
+
 ## 2026-12-16 · Claude (hilo "Definir volumen semanal de series") · Editar las metas de series por semana
 
 - Italo: "Necesito poder editar y definir el volumen de series semanales". Las metas existían (`META`, en `ajustes.datos.metas`) pero nada permitía cambiarlas: era un faltante anotado desde el 2026-11-26.
