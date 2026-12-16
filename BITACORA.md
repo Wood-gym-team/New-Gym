@@ -42,6 +42,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-16 · Claude (hilo "Hacer del Comodín un día de rutina") · Día comodín como día de rutina
+
+- Italo pidió que el día comodín sea un día de rutina más: elegir cualquier día como comodín, ponerle su rutina (ej. abdominales) y que ese día se le sumen las series que quedaron atrás en la semana.
+- Hecho en `app/index.html`: si el día de Series pendientes tiene rutinas propias, la tarjeta aparte se oculta ese día; cada rutina del día muestra "+ N series pendientes" y la lista de lo que se suma; al entrenarla ese día se agregan las series de más (lo de siempre) y al final los ejercicios pendientes que no tiene (`pendCom`, solo por hoy, en ámbar). Se decide al tocar ▶/Iniciar (`S.comDia`).
+- Pendiente: que Italo lo pruebe en la versión de prueba del PR. Commit: el de este PR.
+
 ---
 
 ## 2026-12-16 · Claude (hilo "Definir volumen semanal de series") · Editar las metas de series por semana
