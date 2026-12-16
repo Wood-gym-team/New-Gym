@@ -44,6 +44,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ---
 
+## 2026-12-16 · Claude (hilo "Actualizar artefacto") · Entrenamientos anteriores en Entrenamiento
+
+- Comentario de Italo en el artefacto: "Sesiones anteriores" sale de Cuenta y va al final de Entrenamiento como «Entrenamientos anteriores», discreto (título chico tipo sección, plegado, sin tarjeta). Al abrirlo es la misma lista y la misma hoja para corregir o borrar.
+- Pendiente: nada.
+
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Cancelar sin preguntar si la rutina nueva está vacía
 
 - Italo: si la rutina que está creando no tiene nada, Cancelar no debe pedir confirmación. `rutCancelar` pregunta solo si ya tiene ejercicios; sin ejercicios la saca al tiro.
