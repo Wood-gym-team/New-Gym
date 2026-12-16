@@ -1257,6 +1257,9 @@ body::before {
 .meta-ctl button:disabled { opacity: .35; }
 .meta-ctl b { text-align: center; font-family: var(--display); font-size: 20px; }
 .meta-fila.sin .meta-ctl b { color: var(--muted); font-weight: 500; }
+.meta-com { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.meta-com input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+.meta-com b { display: block; font-weight: 600; }
 .metas-pie { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .inicio-musculos h2 {
   font-family: var(--display);
@@ -2143,7 +2146,7 @@ async function cargarAjustes() {
   // con «Series por semana» abierta no se pisa lo que se está editando: se guarda al cerrar
   if (!S.metasVer) META = metasDe(a.metas);
   S.perfil = a.perfil || {};
-  S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin;
+  S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
@@ -3219,6 +3222,8 @@ function act(a, v) {
       break;
     }
     case 'metasPartida': META = { ...META_BASE }; break;
+    // opcional por persona (Italo 2026-12-16): el día comodín es un extra y las metas se planifican sin él
+    case 'comodinAparte': { S.comodinAparte = !S.comodinAparte; const v = S.comodinAparte; enCola(() => DB.ajustes.guardar({ comodinAparte: v })); break; }
     case 'metasCerrar': {
       S.metasVer = false;
       const propias = metasPropias();
@@ -4859,6 +4864,7 @@ function metasSheet() {
   return `<div class="sheet-bg" data-a="metasCerrar"><div class="sheet metas-sheet" data-a="noop">
     <span class="eyebrow">Volumen</span><h2>Series por semana</h2>
     <p class="small muted">Mínimo de series duras por músculo · <b class="num">${fmt(total)}</b> en total</p>
+    <label class="meta-com"><input type="checkbox" data-a="comodinAparte" ${S.comodinAparte ? 'checked' : ''}><span><b>Cumplir sin el día comodín</b><span class="small muted">Tu IA arma la semana para llegar a las metas sin contar lo que pones el día de Series pendientes</span></span></label>
     ${grupos}
     <div class="metas-pie">
       <button class="btn block" data-a="metasPartida" ${iguales ? 'disabled' : ''}>Volver a las de partida</button>

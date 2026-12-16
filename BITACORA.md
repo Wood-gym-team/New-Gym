@@ -52,7 +52,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## 2026-12-16 · Claude (hilo "Hacer del Comodín un día de rutina") · El día comodín no cuenta al planificar
 
-- Italo: las metas se tienen que cumplir con los días normales; el día comodín es un extra. `revisar_volumen` (conector) ya no cuenta las rutinas puestas en el día comodín (`ajustes.datos.semanaComodin`, domingo si no hay) y lo dice en `nota` y `dia_comodin`. Lo entrenado ese día sigue sumando al cumplimiento real. La app no tenía otro cálculo de plan semanal.
+- Italo: las metas se tienen que cumplir con los días normales y el día comodín es un extra, pero solo para quien lo elija. En Metas, casilla «Cumplir sin el día comodín» (`ajustes.datos.comodinAparte`, apagada por defecto). Si está marcada, `revisar_volumen` (conector) no cuenta las rutinas del día comodín (`ajustes.datos.semanaComodin`, domingo si no hay) y lo dice en `nota` y `dia_comodin`. Lo entrenado ese día sigue sumando al cumplimiento real. La app no tenía otro cálculo de plan semanal.
 - Pendiente: que Italo apruebe el PR; la función se publica al fusionar en main.
 
 ---
