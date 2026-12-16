@@ -83,6 +83,33 @@ const describirDiseno = (d: Diseno) => ({
 
 const SOLO_LECTURA = { readOnlyHint: true, destructiveHint: false, openWorldHint: false }
 
+// Ejercicios de una rutina, igual para crear_rutina y editar_rutina: cada uno es un slot.
+const EJERCICIOS = z.array(z.object({
+  alternativas: z.array(z.string()).min(1).max(3).describe('ids del catálogo: la primera es la opción A'),
+  series: z.number().int().min(1).max(8),
+  reps_min: z.number().int().min(1).max(50),
+  reps_max: z.number().int().min(1).max(50),
+})).min(1).max(15)
+type EjRutina = z.infer<typeof EJERCICIOS>[number]
+type Slot = { id: string; name: string; sets: number; reps: [number, number]; prio: string; type: string; alts: string[]; [k: string]: unknown }
+
+const idsMalos = (ejercicios: EjRutina[]) => {
+  const malos = ejercicios.flatMap((x) => x.alternativas).filter((id) => !EX[id])
+  return malos.length ? texto(`Estos ids no están en el catálogo: ${[...new Set(malos)].join(', ')}. Búscalos con ver_ejercicios.`) : null
+}
+
+// Mismo formato de slot que nuevoSlot() en app/index.html. Si viene un slot anterior,
+// conserva su id y lo demás que la app le haya puesto: las series ya anotadas apuntan a ese id.
+function armarSlot(x: EjRutina, antes?: Slot): Slot {
+  const alts = [...new Set(x.alternativas)], e = EX[alts[0]]
+  return {
+    ...(antes ?? {}),
+    id: antes?.id ?? crypto.randomUUID(), name: e.n, sets: x.series,
+    reps: [Math.min(x.reps_min, x.reps_max), Math.max(x.reps_min, x.reps_max)],
+    prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts,
+  }
+}
+
 Deno.serve(
   pipeline(
     [withOAuthProtectedResource(), withSupabase({ auth: 'user' })],
@@ -134,16 +161,16 @@ Deno.serve(
             'ver_rutinas',
             {
               title: 'Ver mis rutinas',
-              description: 'Muestra las rutinas de la persona: cada slot con sus alternativas A/B/C, series y rango de reps.',
+              description: 'Muestra las rutinas de la persona (id y nombre): cada slot con sus alternativas A/B/C, series y rango de reps.',
               inputSchema: z.object({}),
               annotations: SOLO_LECTURA,
             },
             async () => {
               if (!(await esPro())) return SIN_PRO
-              const { data, error } = await supabase.from('rutinas').select('nombre, orden, slots').eq('borrado', false).order('orden')
+              const { data, error } = await supabase.from('rutinas').select('id, nombre, orden, slots').eq('borrado', false).order('orden')
               if (error) throw new Error(error.message)
-              const rutinas = (data ?? []).map((r: { nombre: string; slots: Array<Record<string, unknown>> }) => ({
-                nombre: r.nombre,
+              const rutinas = (data ?? []).map((r: { id: string; nombre: string; slots: Array<Record<string, unknown>> }) => ({
+                id: r.id, nombre: r.nombre,
                 ejercicios: (r.slots || []).map((d) => ({
                   series: d.sets, reps: d.reps,
                   alternativas: ((d.alts as string[]) || []).map((id, k) => ({ opcion: 'ABC'[k] || '', id, nombre: nombreEj(id) })),
@@ -328,19 +355,14 @@ Deno.serve(
               description: 'Guarda una rutina nueva en Woodgym. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (mismo patrón y músculo), en orden A, B, C. Usa solo ids de ver_ejercicios. La persona la ve en la app y la puede editar. Confirma con la persona antes de crearla.',
               inputSchema: z.object({
                 nombre: z.string().trim().min(1).max(60).describe('Nombre corto, por ejemplo "Torso" (sin "Día 1")'),
-                ejercicios: z.array(z.object({
-                  alternativas: z.array(z.string()).min(1).max(3).describe('ids del catálogo: la primera es la opción A'),
-                  series: z.number().int().min(1).max(8),
-                  reps_min: z.number().int().min(1).max(50),
-                  reps_max: z.number().int().min(1).max(50),
-                })).min(1).max(15),
+                ejercicios: EJERCICIOS,
               }),
               annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
             },
             async ({ nombre, ejercicios }) => {
               if (!(await esPro())) return SIN_PRO
-              const malos = ejercicios.flatMap((x) => x.alternativas).filter((id) => !EX[id])
-              if (malos.length) return texto(`Estos ids no están en el catálogo: ${[...new Set(malos)].join(', ')}. Búscalos con ver_ejercicios.`)
+              const malos = idsMalos(ejercicios)
+              if (malos) return malos
               const { data: actuales, error: e1 } = await supabase.from('rutinas').select('nombre, orden').eq('borrado', false)
               if (e1) throw new Error(e1.message)
               // si el nombre ya existe se le suma un número, como con las rutinas base
@@ -348,18 +370,64 @@ Deno.serve(
               let final = nombre, k = 2
               while (usados.has(final)) final = `${nombre} ${k++}`
               const orden = Math.max(-1, ...(actuales ?? []).map((r: { orden: number }) => r.orden)) + 1
-              // mismo formato de slot que nuevoSlot() en app/index.html
-              const slots = ejercicios.map((x) => {
-                const alts = [...new Set(x.alternativas)], e = EX[alts[0]]
-                return {
-                  id: crypto.randomUUID(), name: e.n, sets: x.series,
-                  reps: [Math.min(x.reps_min, x.reps_max), Math.max(x.reps_min, x.reps_max)],
-                  prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts,
-                }
-              })
+              const slots = ejercicios.map((x) => armarSlot(x))
               const { error } = await supabase.from('rutinas').insert({ id: crypto.randomUUID(), nombre: final, orden, slots })
               if (error) throw new Error(error.message)
               return texto(`Listo: la rutina "${final}" quedó guardada con ${slots.length} ${slots.length === 1 ? "ejercicio" : "ejercicios"}. Aparece en Woodgym → Entrenamiento al abrir la app con señal.`)
+            },
+          )
+
+          server.registerTool(
+            'editar_rutina',
+            {
+              title: 'Editar una rutina',
+              description: 'Cambia una rutina que ya existe: su nombre y/o su lista de ejercicios. La lista nueva reemplaza entera a la anterior, así que primero léela con ver_rutinas y manda todos los ejercicios que deben quedar (los que no cambian también), en el orden en que se hacen. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (A, B, C), solo ids de ver_ejercicios. Lo ya anotado no se toca. Muéstrale a la persona cómo queda y confirma antes de guardar.',
+              inputSchema: z.object({
+                rutina: z.string().trim().min(1).describe('id de la rutina (de ver_rutinas) o su nombre actual. Usa el id si hay dos rutinas con el mismo nombre.'),
+                nuevo_nombre: z.string().trim().min(1).max(60).optional().describe('Nombre nuevo, si hay que cambiarlo'),
+                ejercicios: EJERCICIOS.optional().describe('La lista completa de ejercicios como debe quedar. Omítela si solo cambia el nombre.'),
+              }),
+              annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+            },
+            async ({ rutina, nuevo_nombre, ejercicios }) => {
+              if (!(await esPro())) return SIN_PRO
+              if (!nuevo_nombre && !ejercicios) return texto('No pediste ningún cambio: indica nuevo_nombre y/o ejercicios.')
+              if (ejercicios) {
+                const malos = idsMalos(ejercicios)
+                if (malos) return malos
+              }
+              const { data: actuales, error: e1 } = await supabase.from('rutinas').select('id, nombre, slots').eq('borrado', false).order('orden')
+              if (e1) throw new Error(e1.message)
+              const lista = (actuales ?? []) as Array<{ id: string; nombre: string; slots: Slot[] }>
+              // por id; si no, por nombre, y solo si un nombre apunta a una sola rutina
+              const b = sinTilde(rutina)
+              const porNombre = (f: (x: { nombre: string }) => boolean) => lista.filter(f)
+              let candidatas = lista.filter((x) => x.id === rutina)
+              if (!candidatas.length) candidatas = porNombre((x) => x.nombre === rutina)
+              if (!candidatas.length) candidatas = porNombre((x) => sinTilde(x.nombre) === b)
+              if (candidatas.length > 1)
+                return texto(`Hay ${candidatas.length} rutinas llamadas "${rutina}". Indica cuál con su id: ${candidatas.map((x) => x.id).join(', ')} (los muestra ver_rutinas).`)
+              const r = candidatas[0]
+              if (!r) return texto(`No encontré la rutina "${rutina}". Sus rutinas: ${lista.map((x) => `"${x.nombre}"`).join(', ') || 'ninguna'}.`)
+              const nombre = nuevo_nombre ?? r.nombre
+              if (lista.some((x) => x.id !== r.id && sinTilde(x.nombre) === sinTilde(nombre)))
+                return texto(`Ya hay otra rutina llamada "${nombre}". Elige otro nombre.`)
+              let slots = r.slots || []
+              if (ejercicios) {
+                // cada ejercicio nuevo hereda el slot anterior que tenía la misma opción A (o, si no, alguna alternativa en común)
+                const libres = [...slots]
+                const tomar = (f: (d: Slot) => boolean) => {
+                  const k = libres.findIndex(f)
+                  return k < 0 ? undefined : libres.splice(k, 1)[0]
+                }
+                const previos = ejercicios.map((x) => tomar((d) => (d.alts || [])[0] === x.alternativas[0]))
+                slots = ejercicios.map((x, k) => armarSlot(x, previos[k] ?? tomar((d) => (d.alts || []).some((a) => x.alternativas.includes(a)))))
+              }
+              // actualizado_en = ahora: así gana sobre la copia del celular al sincronizar
+              const { error } = await supabase.from('rutinas').update({ nombre, slots, actualizado_en: new Date().toISOString() }).eq('id', r.id)
+              if (error) throw new Error(error.message)
+              const cambios = [nombre !== r.nombre ? `ahora se llama "${nombre}"` : '', ejercicios ? `quedó con ${slots.length} ${slots.length === 1 ? 'ejercicio' : 'ejercicios'}` : ''].filter(Boolean).join(' y ')
+              return texto(`Listo: la rutina "${r.nombre}" ${cambios}. Se ve en Woodgym → Entrenamiento al abrir la app con señal.`)
             },
           )
 

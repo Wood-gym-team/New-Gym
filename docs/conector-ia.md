@@ -17,14 +17,15 @@ Es una función **Pro**: sin Woodgym Pro (tabla `suscripciones`, función `es_pr
 | Herramienta | Qué hace |
 |---|---|
 | `ver_ejercicios` | catálogo (ids, músculos, equipo), filtrado por músculo o texto |
-| `ver_rutinas` | sus rutinas, con alternativas A/B/C, series y reps |
+| `ver_rutinas` | sus rutinas (id y nombre), con alternativas A/B/C, series y reps |
 | `ver_historial` | sesiones y series de las últimas semanas (peso, reps, RIR) |
 | `ver_progreso` | por semana: días, series duras por músculo contra su meta y fuerza estimada por ejercicio |
 | `crear_rutina` | guarda una rutina nueva (solo ids del catálogo; si el nombre existe le suma un número) |
+| `editar_rutina` | por id o nombre (si el nombre se repite pide el id), cambia el nombre y/o la lista de ejercicios de una rutina que ya existe (la lista nueva reemplaza a la anterior; cada ejercicio que sigue conserva su slot, así lo anotado sigue unido a él) |
 | `ver_diseno` | el tema (color del fondo) y los colores del muñeco a 0% y 100% |
 | `cambiar_diseno` | cambia el tema y/o los colores del muñeco (#RRGGBB u "original"); queda en `ajustes.datos.diseno` y la app lo aplica al sincronizar |
 
-No hay herramientas para borrar ni para cambiar lo ya anotado, ni para inventar series.
+No hay herramientas para borrar (ni rutinas ni lo anotado), para cambiar lo ya anotado, ni para inventar series.
 
 Código: `supabase/functions/mcp/index.ts` (Edge Function). `catalogo.json` lo genera `scripts/armar_catalogo.py`. Se publica solo con `.github/workflows/desplegar-conector.yml` cuando cambia en `main`.
 
