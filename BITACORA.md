@@ -48,6 +48,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - Italo: "El conector no deja editar rutinas, necesito que sí se pueda". El conector solo tenía `crear_rutina`.
 - Nueva herramienta `editar_rutina` en `supabase/functions/mcp/index.ts`: busca la rutina por nombre y cambia su nombre y/o su lista de ejercicios (la lista nueva reemplaza entera a la anterior). Cada ejercicio que sigue en la rutina hereda el slot de antes (mismo id), para que lo anotado siga unido a él. Guarda con `actualizado_en` = ahora, así gana sobre la copia del celular al sincronizar. No borra rutinas.
+- Revisión de Codex: dos rutinas pueden llamarse igual. `ver_rutinas` ahora muestra el id de cada rutina y `editar_rutina` acepta el id o el nombre; si el nombre apunta a más de una, no guarda y pide el id.
 - `crear_rutina` y `editar_rutina` comparten el formato de ejercicios y el armado del slot. Revisado con `deno check`.
 - Pendiente: al fusionar, el workflow "Publicar conector de IA" lo publica solo. Puede que Claude tenga que reconectar el conector (o abrir un chat nuevo) para ver la herramienta nueva.
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Cancelar sin preguntar si la rutina nueva está vacía

@@ -161,16 +161,16 @@ Deno.serve(
             'ver_rutinas',
             {
               title: 'Ver mis rutinas',
-              description: 'Muestra las rutinas de la persona: cada slot con sus alternativas A/B/C, series y rango de reps.',
+              description: 'Muestra las rutinas de la persona (id y nombre): cada slot con sus alternativas A/B/C, series y rango de reps.',
               inputSchema: z.object({}),
               annotations: SOLO_LECTURA,
             },
             async () => {
               if (!(await esPro())) return SIN_PRO
-              const { data, error } = await supabase.from('rutinas').select('nombre, orden, slots').eq('borrado', false).order('orden')
+              const { data, error } = await supabase.from('rutinas').select('id, nombre, orden, slots').eq('borrado', false).order('orden')
               if (error) throw new Error(error.message)
-              const rutinas = (data ?? []).map((r: { nombre: string; slots: Array<Record<string, unknown>> }) => ({
-                nombre: r.nombre,
+              const rutinas = (data ?? []).map((r: { id: string; nombre: string; slots: Array<Record<string, unknown>> }) => ({
+                id: r.id, nombre: r.nombre,
                 ejercicios: (r.slots || []).map((d) => ({
                   series: d.sets, reps: d.reps,
                   alternativas: ((d.alts as string[]) || []).map((id, k) => ({ opcion: 'ABC'[k] || '', id, nombre: nombreEj(id) })),
@@ -383,7 +383,7 @@ Deno.serve(
               title: 'Editar una rutina',
               description: 'Cambia una rutina que ya existe: su nombre y/o su lista de ejercicios. La lista nueva reemplaza entera a la anterior, así que primero léela con ver_rutinas y manda todos los ejercicios que deben quedar (los que no cambian también), en el orden en que se hacen. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (A, B, C), solo ids de ver_ejercicios. Lo ya anotado no se toca. Muéstrale a la persona cómo queda y confirma antes de guardar.',
               inputSchema: z.object({
-                rutina: z.string().trim().min(1).describe('Nombre actual de la rutina, tal como sale en ver_rutinas'),
+                rutina: z.string().trim().min(1).describe('id de la rutina (de ver_rutinas) o su nombre actual. Usa el id si hay dos rutinas con el mismo nombre.'),
                 nuevo_nombre: z.string().trim().min(1).max(60).optional().describe('Nombre nuevo, si hay que cambiarlo'),
                 ejercicios: EJERCICIOS.optional().describe('La lista completa de ejercicios como debe quedar. Omítela si solo cambia el nombre.'),
               }),
@@ -399,8 +399,15 @@ Deno.serve(
               const { data: actuales, error: e1 } = await supabase.from('rutinas').select('id, nombre, slots').eq('borrado', false).order('orden')
               if (e1) throw new Error(e1.message)
               const lista = (actuales ?? []) as Array<{ id: string; nombre: string; slots: Slot[] }>
+              // por id; si no, por nombre, y solo si un nombre apunta a una sola rutina
               const b = sinTilde(rutina)
-              const r = lista.find((x) => x.nombre === rutina) ?? lista.find((x) => sinTilde(x.nombre) === b)
+              const porNombre = (f: (x: { nombre: string }) => boolean) => lista.filter(f)
+              let candidatas = lista.filter((x) => x.id === rutina)
+              if (!candidatas.length) candidatas = porNombre((x) => x.nombre === rutina)
+              if (!candidatas.length) candidatas = porNombre((x) => sinTilde(x.nombre) === b)
+              if (candidatas.length > 1)
+                return texto(`Hay ${candidatas.length} rutinas llamadas "${rutina}". Indica cuál con su id: ${candidatas.map((x) => x.id).join(', ')} (los muestra ver_rutinas).`)
+              const r = candidatas[0]
               if (!r) return texto(`No encontré la rutina "${rutina}". Sus rutinas: ${lista.map((x) => `"${x.nombre}"`).join(', ') || 'ninguna'}.`)
               const nombre = nuevo_nombre ?? r.nombre
               if (lista.some((x) => x.id !== r.id && sinTilde(x.nombre) === sinTilde(nombre)))
