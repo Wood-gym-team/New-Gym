@@ -2228,7 +2228,14 @@ async function arrancar(crearDatos) {
   try {
     DB = await crearDatos(CONFIG || {});
     const u = DB.cuenta.usuario(), real = window.crearDatosDemo && !(CONFIG && CONFIG.revision);
-    PRUEBAS = PRUEBAS && real && !!u && localStorage.getItem('gym-pruebas') === u.id;
+    PRUEBAS = PRUEBAS && !(CONFIG && CONFIG.revision) && !!u && localStorage.getItem('gym-pruebas') === u.id;
+    // pidió pruebas pero no cargó datos-demo.js (sin señal y sin copia): no se sigue con los datos reales sin avisar
+    if (PRUEBAS && !window.crearDatosDemo) {
+      document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el modo pruebas (¿sin señal?). Tus datos reales no se tocaron.</p>
+        <p style="padding:0 24px"><button class="btn primary block" onclick="location.reload()">Reintentar</button>
+        <button class="btn ghost block" onclick="localStorage.removeItem('gym-pruebas');location.reload()">Volver a mis datos reales</button></p>`;
+      return;
+    }
     if (PRUEBAS) await usarPruebas(u);
     // con el modo pruebas no se suman los ejemplos: la copia de pruebas ya trae los suyos
     EJEMPLO = EJEMPLO && !PRUEBAS && real && !!u && localStorage.getItem('gym-ejemplo') === u.id;
