@@ -25,7 +25,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
-- [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina. (El aviso de versión nueva quedó hecho el 2026-12-11.)
+- [ ] **App v1, faltantes conocidos** (2026-11-26): validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina. (El aviso de versión nueva quedó hecho el 2026-12-11.)
 
 - [x] **Día 4 de rescate** (2026-11-26): Italo lo pidió el 2026-12-05 como rutina automática **Comodín** en Entrenamiento (PR del hilo "Recuperar series pendientes automáticamente").
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
@@ -43,6 +43,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 ---
+
+## 2026-12-16 · Claude (hilo "Definir volumen semanal de series") · Editar las metas de series por semana
+
+- Italo: "Necesito poder editar y definir el volumen de series semanales". Las metas existían (`META`, en `ajustes.datos.metas`) pero nada permitía cambiarlas: era un faltante anotado desde el 2026-11-26.
+- App: botón «Metas» en el encabezado de Volumen de la semana (Inicio) → ventana «Series por semana» con − / + por músculo, agrupados (Pierna, Espalda, Pecho, Hombros, Bíceps, Tríceps, Abdomen). Bajo 1 = sin meta. «Volver a las de partida». Se guarda al cerrar. `metasDe()` limpia lo guardado (null o 0 = sin meta) y `metasPropias()` guarda solo lo distinto de `META_BASE`.
+- Arreglos de paso: el muñeco de la semana ya no se cae si se le quita la meta a pecho u hombro lateral (`lv.front`); `armar-rutina.js` deja que la meta de abdomen de la persona gane sobre su 4-6 fijo.
+- Conector de IA: `ver_metas` y `cambiar_metas` (por id o nombre del músculo; 0 = sin meta; `volver_a_las_de_partida`). `ver_progreso` usa la misma limpieza. `deno check` OK.
+- Probado con Chromium (Pixel 7, sin cuenta): subir pecho, quitar bíceps y poner trapecio cambia el volumen de Inicio y sobrevive a recargar; volver a las de partida deja `META_BASE`. Sin errores en consola.
+- Revisión de Codex: una sincronización con la ventana abierta pisaba lo editado (ahora `cargarAjustes` no toca `META` mientras está abierta); sin ninguna meta el cumplimiento daba NaN (ahora 0%); Series pendientes se rearma al cerrar con metas nuevas (`armarComodin()`).
+- Pendiente: que Italo lo pruebe en Versiones de prueba. Al fusionar, el workflow publica el conector; puede que Claude tenga que reconectarlo para ver las herramientas nuevas.
 
 ## 2026-12-16 · Claude (hilo "Permitir editar rutinas desde el conector") · Editar rutinas desde la IA
 

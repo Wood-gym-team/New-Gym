@@ -99,14 +99,14 @@
 
     // lo que la semana debería sumar por músculo (series ponderadas)
     const falta = {};
-    Object.entries({ ...META, ...EXTRA }).forEach(([m, r]) => {
+    Object.entries({ ...EXTRA, ...META }).forEach(([m, r]) => {
       if (!r) return;
       let f = obj.vol;
       if (foco.length) f *= foco.includes(m) ? 1.35 : 0.9;
       falta[m] = r[0] * f;
     });
     // Normaliza contra la meta sin foco. Así el peso del foco no se cancela al comparar candidatos.
-    const objetivo = Object.fromEntries(Object.entries({ ...META, ...EXTRA }).filter(([, r]) => r)
+    const objetivo = Object.fromEntries(Object.entries({ ...EXTRA, ...META }).filter(([, r]) => r)
       .map(([m, r]) => [m, r[0] * obj.vol]));
 
     const clases = REPARTO[dias];
