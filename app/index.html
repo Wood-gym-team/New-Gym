@@ -2066,12 +2066,15 @@ function cambiarDrop(si, dp) {
   if (!dp.id) return; const u = unidadDe(si);
   enCola(() => DB.series.cambiar(dp.id, { peso: enUnidad(dp.w, u), unidad: u, reps: dp.r }));
 }
+// los ejercicios agregados solo por hoy (Pendiente de la semana, día comodín) salen de la rutina al dejarla,
+// también si se deja sin haber anotado series
+function sacarRecup() { const sl = RUT[S.rut] && RUT[S.rut].slots; if (sl) for (let i = sl.length - 1; i >= 0; i--) if (sl[i].recup) sl.splice(i, 1); }
 function terminarSesion() {
   const sid = S.sesionId, hubo = S.logs.length > 0;
   const salida = S.salidaAt;
   if (sid) enCola(() => salida ? DB.sesiones.cambiar(sid, { fin: new Date(salida).toISOString() }) : DB.sesiones.terminar(sid));
   if (hubo) { S.lastDone = S.rut; if (RUT[S.rut]) RUT[S.rut].last = fechaTxt(new Date()); }
-  const sl = RUT[S.rut] && RUT[S.rut].slots; if (sl) for (let i = sl.length - 1; i >= 0; i--) if (sl[i].recup) sl.splice(i, 1);
+  sacarRecup();
   try { localStorage.removeItem(claveSes()); } catch {}
   enCola(async () => { await recargarRegistro(); render(); });
 }
@@ -2909,7 +2912,7 @@ function act(a, v) {
     case 'semTog': { const [d, id] = v.split(','); if (semDiasDe(id).includes(+d)) semQuitar(id, +d); else semPoner(id, +d); semGuardar(); break; }
     case 'rutGo': S.hoyVacio = false; {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
-      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
+      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup(); S.rut = k; useDay(k); resetSession(true); }
       if (!S.pendListo) S.comDia = comDia(RUT[k], semVista());
       // el cronómetro parte al entrar al entrenamiento, no con la primera serie (Italo 2026-12-05)
       if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
@@ -2960,14 +2963,14 @@ function act(a, v) {
     case 'empCerrar': S.empVer = false; break;
     case 'empGo': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; window.scrollTo(0, 0); {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
-      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
+      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup(); S.rut = k; useDay(k); resetSession(true); }
       if (!S.pendListo) S.comDia = comDia(RUT[k], hoyDia());
       if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
       S.rutVer = null; S.irRutina = true; break;
     }
     // entrenamiento libre, sin rutina: parte vacío y se agregan ejercicios sobre la marcha (Italo 2026-12-04)
     case 'empLibre': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; window.scrollTo(0, 0); {
-      if (S.logs.length || S.sesionId) terminarSesion();
+      if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup();
       for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].libre) RUT.splice(i, 1);
       RUT.push({ id: nuevoId(), name: 'Sin rutina', libre: true, last: null, slots: [] });
       S.rut = RUT.length - 1; useDay(S.rut); resetSession(true);
