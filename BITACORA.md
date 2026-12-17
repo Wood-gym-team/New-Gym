@@ -43,13 +43,6 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
-## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Capas fijas en Editar rutina
-
-- Italo probó la versión sin desenfoque y siguió el problema. Entonces no era el desenfoque, o no era solo eso.
-- Nueva hipótesis: los blancos caen justo cuando termina un movimiento (la ventana termina de subir, o se suelta algo arrastrado). En ese momento Chrome en Android junta capas y vuelve a dibujar la ventana con todas sus fotos (850 × 567 cada una).
-- Hecho: la ventana de Editar, cada slot y cada opción van siempre en su propia capa (`will-change: transform`). Las fotos de las opciones llevan `decoding="async"`, así el texto se dibuja aunque la foto no esté lista. El fondo lleno del commit anterior se mantiene.
-- Pendiente: que Italo lo pruebe en Android. Si sigue, lo próximo es achicar las fotos (miniaturas propias en vez de las de 850 px).
-
 ## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina sin vidrio, por los blancos en Android
 
 - Italo mandó dos grabaciones de su Android con el PR 159 ya publicado. Medí el brillo de cada cuadro: al abrir Editar, justo al terminar de subir (~330 ms) salía un cuadro casi negro; al soltar una opción A/B/C, todo lo de abajo quedaba en blanco ~1,8 s; al levantar o arrastrar algo también había cuadros en blanco.
