@@ -5818,7 +5818,8 @@ function aoSoltar() {
   const d = DAY[si];
   if (d && t !== k) {
     // si esta rutina está en curso, la opción que elegiste hoy sigue elegida aunque cambie de letra
-    const enCursoAqui = S.edRut === S.rut && S.alt && S.alt[si] != null, sel = enCursoAqui ? d.alts[S.alt[si]] : null;
+    // (sin elección explícita, la de hoy es la A)
+    const sel = S.edRut === S.rut ? d.alts[altIdx(si)] : null;
     const [x] = d.alts.splice(k, 1); d.alts.splice(t, 0, x);
     if (sel != null) S.alt[si] = Math.max(0, d.alts.indexOf(sel));
     guardarTodo();
