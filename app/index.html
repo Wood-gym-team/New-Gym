@@ -1381,7 +1381,14 @@ body::before {
 }
 .sheet-arriba > .sheet { border-radius: 0 0 var(--r-ventana) var(--r-ventana); border-bottom: 1px solid var(--vidrio-borde); }
 .sheet.ex-sheet { border-radius: 0; }
-.sheet.ed-sheet { background: var(--vidrio-hoja); }
+.sheet-bg > .sheet.ed-sheet { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ed-head > .ed-move { display: flex; align-items: center; gap: 4px; }
+.ed-move .ed-agarre { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; color: var(--muted); border: 0; background: transparent; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ed-move .ed-agarre:active { cursor: grabbing; }
+.ed-agarre svg { width: 19px; height: 19px; fill: currentColor; }
+.ed-arrastre-guia, .ed-arrastre-linea { position: fixed; top: 0; left: 0; z-index: 60; pointer-events: none; }
+.ed-arrastre-guia { padding: 6px 12px; border-radius: 12px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); max-width: min(64vw, 300px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
+.ed-arrastre-linea { height: 3px; border-radius: 2px; background: var(--accent); }
 .sheet-bg > .sheet.entrando { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 /* las fotos de los ejercicios esperan sobre un fondo apagado, no blanco: al redibujar no destellan */
 .opt-pic:has(img) { background: var(--surface-2); }
@@ -3035,7 +3042,11 @@ function act(a, v) {
       }
       Object.assign(S.draft, { w: kg, r: reps, rir: +esfuerzo.v }); act('log'); return;
     }
-    case 'rutEdit': S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; break;
+    case 'rutEdit':
+      if (!RUT[+v]) return;
+      S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true;
+      if (edAbrirHojaLocal()) return;
+      break;
     // botón de Inicio: elegir una rutina o crear una y entrar a la sesión (Italo 2026-12-04)
     case 'empAbrir': if (enCurso(S.rut) && RUT[S.rut]) { S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0); break; } S.empVer = true; break;
     case 'empCerrar': S.empVer = false; break;
@@ -5102,7 +5113,7 @@ function viewRutina() {
     const open = S.ed === i;
     const head = `<div class="ed-head">
         <button class="ed-title" data-a="edOpen" data-v="${i}"><span class="num ed-n">${i+1}</span><span style="min-width:0"><b>${d.name}</b><br><span class="small muted">${d.sets} series × ${d.reps[0]}-${d.reps[1]} reps</span></span></button>
-        <span class="ed-move"><button class="ed-more" data-a="edMenu" data-v="${i}" aria-label="Más opciones de ${d.name}" aria-expanded="${S.slotMenu === i}"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></button>${S.slotMenu === i ? `<span class="ed-menu" role="menu">${S.edNo === i ? `<span class="ed-menu-no" role="status">${ED_NO}</span>` : `<button role="menuitem" class="bad" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Sí, eliminar slot' : 'Eliminar slot'}</button>`}</span>` : ''}</span>
+        <span class="ed-move">${DAY.length > 1 ? `<button type="button" class="ed-agarre" aria-label="Mover ${esc(d.name)}" aria-keyshortcuts="ArrowUp ArrowDown" title="Arrastra para cambiar el orden"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="4" r="1.5"/><circle cx="14" cy="4" r="1.5"/><circle cx="6" cy="10" r="1.5"/><circle cx="14" cy="10" r="1.5"/><circle cx="6" cy="16" r="1.5"/><circle cx="14" cy="16" r="1.5"/></svg></button>` : ''}<button class="ed-more" data-a="edMenu" data-v="${i}" aria-label="Más opciones de ${d.name}" aria-expanded="${S.slotMenu === i}"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></button>${S.slotMenu === i ? `<span class="ed-menu" role="menu">${S.edNo === i ? `<span class="ed-menu-no" role="status">${ED_NO}</span>` : `<button role="menuitem" class="bad" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Sí, eliminar slot' : 'Eliminar slot'}</button>`}</span>` : ''}</span>
       </div>`;
     const tiles = edTiles(d, i);
     if (!open) return `<section class="card ed" data-ed="${i}" data-id="${d.id}">${head}${tiles}</section>`;
@@ -5193,6 +5204,7 @@ function entrarVista(r) {
 function hojasQueEntran(r, antes) {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.querySelectorAll('.sheet-bg > .sheet').forEach(h => {
+    if (h.classList.contains('ed-sheet')) return;
     const sigue = antes.get(h.className);
     if ((antes.has(h.className) && sigue == null) || !h.animate) return;
     const arriba = h.parentElement.classList.contains('sheet-arriba');
@@ -5222,7 +5234,27 @@ function ponerCerrar(r) {
   });
 }
 
+// Al abrir con el lápiz, monta solo el editor; la pantalla y sus imágenes no se reemplazan.
+function edAbrirHojaLocal() {
+  const raiz = document.getElementById('root');
+  if (!raiz?.querySelector('main.app') || raiz.querySelector('.sheet-bg') || S.pantalla) return false;
+  S.pkGrupo = null; S.pkMus = null;
+  useDay(S.edRut);
+  raiz.insertAdjacentHTML('beforeend', edSheet());
+  ponerCerrar(raiz);
+  guardarVista();
+  armarAtras();
+  fbRender();
+  const hoja = raiz.querySelector('.ed-sheet');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hoja?.animate?.([{transform:'translateY(12px)'}, {transform:'none'}], {duration:170, easing:'ease-out'});
+  }
+  return true;
+}
+
 function render() {
+  // Otro evento (p. ej. sincronizar o volver atrás) invalida el gesto, nunca lo confirma.
+  edTerminarGesto(false);
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   const views = { inicio: viewInicioApp, hoy: viewHoy, progreso: viewProgreso, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
@@ -5544,32 +5576,26 @@ document.addEventListener('pointerup', lpDrop);
 document.addEventListener('pointercancel', lpDrop);
 
 // mantener apretada una rutina de la lista para cambiarla de lugar en la rotación (Italo 2026-11-30)
-// mantener apretado para mover: rutinas en la lista (tipo 'rut') y slots en el editor (tipo 'ed') (Italo 2026-11-30)
-const rp = { timer: null, active: false, el: null, k: null, y0: 0, x0: 0, target: null, tipo: null, caja: null, s0: 0 };
-const RP_SEL = { rut: '.rut-item[data-rut]:not(.auto)', ed: '.ed-sheet .card.ed[data-ed]' };
-const rpKey = x => +(rp.tipo === 'rut' ? x.dataset.rut : x.dataset.ed);
+const rp = { timer: null, active: false, el: null, k: null, y0: 0, x0: 0, target: null };
+const RP_SEL = '.rut-item[data-rut]:not(.auto)';
+const ED_SEL = '.card.ed[data-ed]';
+const rpKey = x => +x.dataset.rut;
 function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
 document.addEventListener('pointerdown', ev => {
-  let c = ev.target.closest(RP_SEL.rut), tipo = 'rut';
-  if (c && ev.target.closest('.rut-acts, .rut-det')) return;
-  if (!c) { c = ev.target.closest(RP_SEL.ed); tipo = 'ed'; if (!c || ev.target.closest('input, .ed-move, .opt-info, .sug-act, .ed.open .ed-field, .ed.open .btn, .ed.open .steppers')) return; }
-  if (!c) return;
-  const caja = tipo === 'ed' ? c.closest('.ed-sheet') : null;
-  Object.assign(rp, { el: c, tipo, caja, s0: caja ? caja.scrollTop : 0, k: tipo === 'rut' ? +c.dataset.rut : +c.dataset.ed, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
+  const c = ev.target.closest(RP_SEL);
+  if (!c || ev.target.closest('.rut-acts, .rut-det')) return;
+  Object.assign(rp, { el: c, k: +c.dataset.rut, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
   rp.timer = setTimeout(() => { rp.active = true; c.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
 });
 document.addEventListener('pointermove', ev => {
   if (!rp.el) return;
   if (!rp.active) { if (Math.hypot(ev.clientX - rp.x0, ev.clientY - rp.y0) > 8) { rpLimpiar(); rp.el = null; } return; }
   ev.preventDefault();
-  if (rp.caja) { const r = rp.caja.getBoundingClientRect(); if (ev.clientY < r.top + 90) rp.caja.scrollTop -= 12; else if (ev.clientY > r.bottom - 70) rp.caja.scrollTop += 12; }
-  rp.el.style.transform = `translate(${rp.tipo === 'rut' ? ev.clientX - rp.x0 : 0}px, ${ev.clientY - rp.y0 + (rp.caja ? rp.caja.scrollTop - rp.s0 : 0)}px)`;
-  const items = [...document.querySelectorAll(RP_SEL[rp.tipo])].filter(x => x !== rp.el);
+  rp.el.style.transform = `translate(${ev.clientX - rp.x0}px, ${ev.clientY - rp.y0}px)`;
+  const items = [...document.querySelectorAll(RP_SEL)].filter(x => x !== rp.el);
   document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
-  // rutina sobre un día de la semana: se suelta ahí (Italo 2026-12-10)
-  const dia = rp.tipo === 'rut' ? semBajo(ev.clientX, ev.clientY) : null;
-  if (rp.tipo === 'rut') rp.el.classList.toggle('hacia-dia', dia != null);
-  // sobre los días, la tarjeta se achica a una etiqueta con el nombre que sigue al dedo
+  const dia = semBajo(ev.clientX, ev.clientY);
+  rp.el.classList.toggle('hacia-dia', dia != null);
   if (dia != null && !rp.fant) { const r = RUT[rp.k]; rp.fant = document.createElement('div'); rp.fant.className = 'sem-fant'; rp.fant.textContent = r ? r.name : ''; document.body.appendChild(rp.fant); }
   if (dia == null && rp.fant) { rp.fant.remove(); rp.fant = null; }
   if (rp.fant) { rp.fant.style.left = ev.clientX + 'px'; rp.fant.style.top = ev.clientY + 'px'; }
@@ -5579,13 +5605,13 @@ document.addEventListener('pointermove', ev => {
   else if (items.length) { const l = items[items.length - 1]; l.classList.add('drop-after'); rp.target = { k: rpKey(l), after: true }; }
 }, { passive: false });
 document.addEventListener('touchmove', ev => { if (rp.active) ev.preventDefault(); }, { passive: false });
-document.addEventListener('contextmenu', ev => { if (ev.target.closest('.rut-item, .card.ed')) ev.preventDefault(); });
+document.addEventListener('contextmenu', ev => { if (ev.target.closest('.rut-item, .ed-agarre')) ev.preventDefault(); });
 // Al soltar un bloque del editor, conserva la hoja y las tarjetas (incluidas sus fotos).
 // Si la vista cambió por otro motivo, no se confirma un arrastre sobre nodos obsoletos.
-function edMoverAlSoltar(el, tg, k, altoAlSoltar) {
+function edMoverAlSoltar(el, tg, k) {
   if (!S.edSheet || !el?.isConnected || !tg || tg.dia != null) return;
   const hoja = el.closest('.ed-sheet');
-  const tarjetas = hoja ? [...hoja.querySelectorAll('.card.ed[data-ed]')] : [];
+  const tarjetas = hoja ? [...hoja.querySelectorAll(ED_SEL)] : [];
   if (tarjetas[k] !== el || tarjetas.length !== DAY.length ||
       tarjetas.some((c, i) => c.parentNode !== el.parentNode || c.dataset.id !== DAY[i].id)) return;
   if (!tarjetas[tg.k] || tg.k === k) return;
@@ -5594,9 +5620,6 @@ function edMoverAlSoltar(el, tg, k, altoAlSoltar) {
   if (S.edRut === S.rut && S.logs.length) {
     S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; render(); return;
   }
-  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const movidas = tarjetas.slice(Math.min(k, at), Math.max(k, at) + 1);
-  const antes = reducir ? [] : movidas.map(c => c === el ? altoAlSoltar : c.getBoundingClientRect().top);
   const campos = ['ed', 'slotMenu', 'edNo', 'edDelConf'];
   const ids = campos.map(c => S[c] == null ? null : DAY[S[c]]?.id);
   const [d] = DAY.splice(k, 1); DAY.splice(at, 0, d);
@@ -5619,26 +5642,94 @@ function edMoverAlSoltar(el, tg, k, altoAlSoltar) {
   });
   if (foco && document.activeElement !== foco) foco.focus({preventScroll: true});
   if (hoja.scrollTop !== scroll) hoja.scrollTop = scroll;
-  if (!reducir) {
-    const desplazamientos = movidas.map((c, i) => antes[i] - c.getBoundingClientRect().top);
-    movidas.forEach((c, i) => {
-      const dy = desplazamientos[i];
-      if (Math.abs(dy) >= 1) c.animate?.([{transform: `translateY(${dy}px)`}, {transform: 'none'}], {duration: 240, easing: 'ease-out'});
-    });
-  }
   guardarTodo();
 }
-function rpSoltar(ev) {
-  const was = rp.active, el = rp.el, tg = rp.target, k = rp.k, tipo = rp.tipo; rpLimpiar(); rp.el = null; rp.active = false;
-  if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
-  if (tipo === 'ed') {
-    const altoAlSoltar = el?.isConnected ? el.getBoundingClientRect().top : 0;
-    if (el) { el.classList.remove('dragging'); el.style.transform = ''; }
-    if (ev?.type !== 'pointercancel') edMoverAlSoltar(el, tg, k, altoAlSoltar);
-    return;
+// Solo una etiqueta y una línea se mueven, nunca una tarjeta con sus fotos.
+let edGesto = null;
+function edDestino(g, y, scroll) {
+  if (y < g.rect.top - 20 || y > g.rect.bottom + 20) return null;
+  const local = y + scroll;
+  const fila = g.filas.find(f => local < f.medio);
+  if (fila) return { k: fila.k, after: false, borde: fila.top - 6 };
+  const ultima = g.filas.at(-1);
+  return ultima ? { k: ultima.k, after: true, borde: ultima.bottom + 6 } : null;
+}
+function edPintarGesto() {
+  const g = edGesto; if (!g) return;
+  g.raf = 0;
+  if (!g.el.isConnected) { edTerminarGesto(false); return; }
+  const { y, rect, hoja } = g;
+  let scroll = hoja.scrollTop;
+  if (y >= rect.top - 20 && y <= rect.bottom + 20) {
+    if (y < rect.top + 64) hoja.scrollTop -= 10;
+    else if (y > rect.bottom - 64) hoja.scrollTop += 10;
   }
+  const antes = scroll; scroll = hoja.scrollTop;
+  const destino = edDestino(g, y, scroll);
+  g.etiqueta.style.transform = `translate3d(${rect.left + 17}px,${Math.max(rect.top + 8, Math.min(y - 26, rect.bottom - 37))}px,0)`;
+  const borde = destino ? destino.borde - scroll : -20;
+  g.linea.style.visibility = destino && borde >= rect.top && borde <= rect.bottom ? 'visible' : 'hidden';
+  g.linea.style.transform = `translate3d(${rect.left + 15}px,${borde}px,0)`;
+  if (antes !== scroll) g.raf = requestAnimationFrame(edPintarGesto);
+}
+function edTerminarGesto(aplicar, ev) {
+  const g = edGesto;
+  if (!g || (ev && ev.pointerId !== g.pointer)) return;
+  edGesto = null;
+  cancelAnimationFrame(g.raf);
+  if (g.agarre.hasPointerCapture?.(g.pointer)) g.agarre.releasePointerCapture(g.pointer);
+  const y = ev?.clientY ?? g.y, x = ev?.clientX ?? g.x;
+  if (aplicar && g.etiqueta && x >= g.rect.left - 32 && x <= g.rect.right + 32) {
+    edMoverAlSoltar(g.el, edDestino(g, y, g.hoja.scrollTop), g.k);
+  }
+  g.etiqueta?.remove(); g.linea?.remove();
+}
+document.addEventListener('pointerdown', ev => {
+  const agarre = ev.target.closest('.ed-agarre');
+  if (!agarre || ev.button !== 0 || !ev.isPrimary || edGesto) return;
+  const el = agarre.closest(ED_SEL), hoja = el?.closest('.ed-sheet');
+  if (!hoja) return;
+  const k = +el.dataset.ed;
+  const g = { agarre, el, hoja, k, pointer: ev.pointerId, x: ev.clientX, y: ev.clientY, y0: ev.clientY, raf: 0 };
+  try { agarre.setPointerCapture(ev.pointerId); } catch { return; }
+  edGesto = g;
+});
+document.addEventListener('pointermove', ev => {
+  const g = edGesto; if (!g || ev.pointerId !== g.pointer) return;
+  g.y = ev.clientY; g.x = ev.clientX;
+  if (!g.etiqueta) {
+    if (Math.abs(g.y - g.y0) < 5) return;
+    g.rect = g.hoja.getBoundingClientRect();
+    const scroll = g.hoja.scrollTop;
+    g.filas = [...g.hoja.querySelectorAll(ED_SEL)].filter(c => c !== g.el).map(c => {
+      const r = c.getBoundingClientRect();
+      return { k: +c.dataset.ed, top: r.top + scroll, medio: r.top + r.height / 2 + scroll, bottom: r.bottom + scroll };
+    });
+    g.etiqueta = document.createElement('div'); g.etiqueta.className = 'ed-arrastre-guia';
+    g.etiqueta.textContent = DAY[g.k]?.name || 'Ejercicio';
+    g.linea = document.createElement('div'); g.linea.className = 'ed-arrastre-linea';
+    g.linea.style.width = Math.max(0, g.rect.width - 30) + 'px';
+    g.etiqueta.setAttribute('aria-hidden', 'true'); g.linea.setAttribute('aria-hidden', 'true');
+    document.body.append(g.etiqueta, g.linea);
+  }
+  if (!g.raf) g.raf = requestAnimationFrame(edPintarGesto);
+});
+document.addEventListener('pointerup', ev => edTerminarGesto(true, ev));
+document.addEventListener('pointercancel', ev => edTerminarGesto(false, ev));
+document.addEventListener('lostpointercapture', ev => edTerminarGesto(false, ev));
+document.addEventListener('keydown', ev => {
+  const el = ev.target.closest?.('.ed-agarre')?.closest(ED_SEL);
+  if (!el || !['ArrowUp', 'ArrowDown'].includes(ev.key)) return;
+  ev.preventDefault();
+  const k = +el.dataset.ed, after = ev.key === 'ArrowDown';
+  edMoverAlSoltar(el, { k: k + (after ? 1 : -1), after }, k);
+});
+window.addEventListener('blur', () => edTerminarGesto(false));
+function rpSoltar() {
+  const was = rp.active, el = rp.el, tg = rp.target, k = rp.k; rpLimpiar(); rp.el = null; rp.active = false;
+  if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
   // posición de cada una antes de soltar, para que el cambio de orden se vea deslizándose
-  const sel = RP_SEL[tipo], antes = {}; document.querySelectorAll(sel).forEach(x => { antes[x.dataset.id] = x.getBoundingClientRect().top; });
+  const sel = RP_SEL, antes = {}; document.querySelectorAll(sel).forEach(x => { antes[x.dataset.id] = x.getBoundingClientRect().top; });
   if (el) { el.classList.remove('dragging'); el.style.transform = ''; }
   semMarcar(null); if (el) el.classList.remove('hacia-dia'); if (rp.fant) { rp.fant.remove(); rp.fant = null; }
   if (!tg) { render(); deslizar(antes, sel); return; }

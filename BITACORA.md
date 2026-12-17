@@ -46,6 +46,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-17 · Codex · Arrastre liviano y apertura aislada del editor
+
+- Prueba nueva (sin fusionar). En Android el #162 todavía deja destellos al abrir y levantar y se queda en blanco unos dos segundos al mover. #161 y #162 quedan intactos para comparar.
+- El lápiz monta solo la hoja del editor; el fondo es opaco desde el inicio, sin cambiar a vidrio al terminar. Dentro del editor el nuevo agarre de seis puntos mueve una etiqueta y marca el destino con una línea, sin arrastrar las fotos ni recalcular el tamaño de las tarjetas en cada cuadro. La tarjeta solo cambia de lugar al soltar; cancelar no guarda.
+- Probar en el mismo Android y en Modo pruebas: abrir, arrastrar arriba y abajo (también cerca de un borde), soltar y reabrir. No dar por resuelto sin confirmar ausencia de blancos, negros y saltos.
+
 ## 2026-12-17 · Codex · Soltar un bloque sin volver a dibujar la app
 
 - Primera prueba de fluidez sobre el editor anterior del #161. Al soltar se mueve la misma tarjeta en la hoja y se actualizan números y botones, sin reconstruir toda la app ni volver a montar sus fotos. Se mantiene el gesto anterior.
