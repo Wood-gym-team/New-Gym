@@ -46,6 +46,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-17 · Codex · Soltar un bloque sin volver a dibujar la app
+
+- Primera prueba de fluidez sobre el editor anterior del #161. Al soltar se mueve la misma tarjeta en la hoja y se actualizan números y botones, sin reconstruir toda la app ni volver a montar sus fotos. Se mantiene el gesto anterior.
+- No cambia el aspecto, las fotos, el arrastre de alternativas ni las rutinas guardadas fuera de la acción normal de reordenar. Si Android corta el gesto, se cancela sin guardar.
+- Comparar con #161 en la misma rutina y en Modo pruebas. No fusionar sin prueba en el teléfono.
+
 ## 2026-12-17 · Codex · Editor anterior para comparar en Android
 
 - Ítalo pidió recuperar en una versión de prueba el editor previo al #159 antes de intentar otra optimización.

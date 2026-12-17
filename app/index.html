@@ -5568,7 +5568,7 @@ document.addEventListener('pointermove', ev => {
   document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
   // rutina sobre un día de la semana: se suelta ahí (Italo 2026-12-10)
   const dia = rp.tipo === 'rut' ? semBajo(ev.clientX, ev.clientY) : null;
-  rp.el.classList.toggle('hacia-dia', dia != null);
+  if (rp.tipo === 'rut') rp.el.classList.toggle('hacia-dia', dia != null);
   // sobre los días, la tarjeta se achica a una etiqueta con el nombre que sigue al dedo
   if (dia != null && !rp.fant) { const r = RUT[rp.k]; rp.fant = document.createElement('div'); rp.fant.className = 'sem-fant'; rp.fant.textContent = r ? r.name : ''; document.body.appendChild(rp.fant); }
   if (dia == null && rp.fant) { rp.fant.remove(); rp.fant = null; }
@@ -5580,9 +5580,63 @@ document.addEventListener('pointermove', ev => {
 }, { passive: false });
 document.addEventListener('touchmove', ev => { if (rp.active) ev.preventDefault(); }, { passive: false });
 document.addEventListener('contextmenu', ev => { if (ev.target.closest('.rut-item, .card.ed')) ev.preventDefault(); });
-function rpSoltar() {
+// Al soltar un bloque del editor, conserva la hoja y las tarjetas (incluidas sus fotos).
+// Si la vista cambió por otro motivo, no se confirma un arrastre sobre nodos obsoletos.
+function edMoverAlSoltar(el, tg, k, altoAlSoltar) {
+  if (!S.edSheet || !el?.isConnected || !tg || tg.dia != null) return;
+  const hoja = el.closest('.ed-sheet');
+  const tarjetas = hoja ? [...hoja.querySelectorAll('.card.ed[data-ed]')] : [];
+  if (tarjetas[k] !== el || tarjetas.length !== DAY.length ||
+      tarjetas.some((c, i) => c.parentNode !== el.parentNode || c.dataset.id !== DAY[i].id)) return;
+  if (!tarjetas[tg.k] || tg.k === k) return;
+  const at = (tg.k > k ? tg.k - 1 : tg.k) + (tg.after ? 1 : 0);
+  if (at === k) return;
+  if (S.edRut === S.rut && S.logs.length) {
+    S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; render(); return;
+  }
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const movidas = tarjetas.slice(Math.min(k, at), Math.max(k, at) + 1);
+  const antes = reducir ? [] : movidas.map(c => c === el ? altoAlSoltar : c.getBoundingClientRect().top);
+  const campos = ['ed', 'slotMenu', 'edNo', 'edDelConf'];
+  const ids = campos.map(c => S[c] == null ? null : DAY[S[c]]?.id);
+  const [d] = DAY.splice(k, 1); DAY.splice(at, 0, d);
+  campos.forEach((c, i) => { const n = ids[i] == null ? -1 : DAY.findIndex(x => x.id === ids[i]); S[c] = n < 0 ? null : n; });
+  resetSession();
+
+  const foco = el.contains(document.activeElement) ? document.activeElement : null;
+  const scroll = hoja.scrollTop;
+  const destino = tarjetas[tg.k];
+  el.parentNode.insertBefore(el, tg.after ? destino.nextSibling : destino);
+  const [tarjeta] = tarjetas.splice(k, 1); tarjetas.splice(at, 0, tarjeta);
+  tarjetas.forEach((c, i) => {
+    if (+c.dataset.ed === i) return;
+    c.dataset.ed = i;
+    c.querySelector('.ed-n').textContent = i + 1;
+    c.querySelectorAll('[data-a="edOpen"], [data-a="edMenu"], [data-a="edDel"]').forEach(b => { b.dataset.v = i; });
+    c.querySelectorAll('[data-a="altQuitar"], [data-a="altCambiar"], [data-a="sugNo"], [data-a="sugOk"]').forEach(b => {
+      b.dataset.v = i + b.dataset.v.slice(b.dataset.v.indexOf(','));
+    });
+  });
+  if (foco && document.activeElement !== foco) foco.focus({preventScroll: true});
+  if (hoja.scrollTop !== scroll) hoja.scrollTop = scroll;
+  if (!reducir) {
+    const desplazamientos = movidas.map((c, i) => antes[i] - c.getBoundingClientRect().top);
+    movidas.forEach((c, i) => {
+      const dy = desplazamientos[i];
+      if (Math.abs(dy) >= 1) c.animate?.([{transform: `translateY(${dy}px)`}, {transform: 'none'}], {duration: 240, easing: 'ease-out'});
+    });
+  }
+  guardarTodo();
+}
+function rpSoltar(ev) {
   const was = rp.active, el = rp.el, tg = rp.target, k = rp.k, tipo = rp.tipo; rpLimpiar(); rp.el = null; rp.active = false;
   if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
+  if (tipo === 'ed') {
+    const altoAlSoltar = el?.isConnected ? el.getBoundingClientRect().top : 0;
+    if (el) { el.classList.remove('dragging'); el.style.transform = ''; }
+    if (ev?.type !== 'pointercancel') edMoverAlSoltar(el, tg, k, altoAlSoltar);
+    return;
+  }
   // posición de cada una antes de soltar, para que el cambio de orden se vea deslizándose
   const sel = RP_SEL[tipo], antes = {}; document.querySelectorAll(sel).forEach(x => { antes[x.dataset.id] = x.getBoundingClientRect().top; });
   if (el) { el.classList.remove('dragging'); el.style.transform = ''; }
@@ -5590,13 +5644,6 @@ function rpSoltar() {
   if (!tg) { render(); deslizar(antes, sel); return; }
   if (tg.dia != null) { semSoltar(RUT[k] && RUT[k].id, semVista(), tg.dia); return; }
   const at = (tg.k > k ? tg.k - 1 : tg.k) + (tg.after ? 1 : 0);
-  if (tipo === 'ed') {
-    if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; render(); deslizar(antes, sel); return; }
-    const idEd = S.ed != null && DAY[S.ed] ? DAY[S.ed].id : null;
-    const d = DAY.splice(k, 1)[0]; DAY.splice(at, 0, d);
-    S.ed = idEd ? DAY.findIndex(x => x.id === idEd) : null; resetSession();
-    guardarTodo(); render(); deslizar(antes, sel); return;
-  }
   const idRut = RUT[S.rut] && RUT[S.rut].id, idEd = RUT[S.edRut] && RUT[S.edRut].id, idUlt = RUT[S.lastDone] && RUT[S.lastDone].id;
   const r = RUT.splice(k, 1)[0]; RUT.splice(at, 0, r);
   const en = id => Math.max(0, RUT.findIndex(x => x.id === id));
