@@ -43,6 +43,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina sin vidrio, por los blancos en Android
+
+- Italo mandó dos grabaciones de su Android con el PR 159 ya publicado. Medí el brillo de cada cuadro: al abrir Editar, justo al terminar de subir (~330 ms) salía un cuadro casi negro; al soltar una opción A/B/C, todo lo de abajo quedaba en blanco ~1,8 s; al levantar o arrastrar algo también había cuadros en blanco.
+- Causa probable: el desenfoque (`backdrop-filter`) en una ventana que tapa casi toda la pantalla. Prenderlo al terminar de subir, o cambiar capas al arrastrar (`will-change`), obligaba al celular a redibujar toda la ventana y mostraba partes vacías mientras tanto.
+- Hecho: Editar rutina va siempre con fondo lleno, sin desenfoque. Cualquier otra ventana que pase del 60 % del alto se queda igual al terminar de subir (clase `sin-vidrio`). Se sacó `will-change` de lo que se arrastra.
+- Pendiente: que Italo lo pruebe en su Android con la versión de prueba del PR. No pude reproducir el blanco en el navegador del computador.
+
 ## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina sin parpadeo y A/B/C arrastrables
 
 - Italo: al tocar el lápiz de una rutina había un parpadeo leve, y al mover un slot sobre otro "se sale, aparece de nuevo y de repente se arregla". Pidió que sea fluido y poder mover A/B/C dentro de un slot manteniendo apretado.

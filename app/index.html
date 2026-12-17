@@ -1381,16 +1381,19 @@ body::before {
 }
 .sheet-arriba > .sheet { border-radius: 0 0 var(--r-ventana) var(--r-ventana); border-bottom: 1px solid var(--vidrio-borde); }
 .sheet.ex-sheet { border-radius: 0; }
-.sheet.ed-sheet { background: var(--vidrio-hoja); }
+/* Editar rutina va con fondo lleno y sin desenfoque (Italo 2026-12-17, grabaciones en Android): tapa casi toda la
+   pantalla, y con el desenfoque el celular tardaba en redibujarla y dejaba partes en blanco al abrir y al arrastrar */
+.sheet.ed-sheet, .sheet-bg > .sheet.ed-sheet { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 /* arrastrar en Editar rutina: lo que llevas se levanta y los demás se corren suave para hacerle lugar */
 .arr-lugar { transition: transform 200ms cubic-bezier(0.2, 0.8, 0.3, 1); }
-.card.ed.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 0 0 10px var(--surface), 0 16px 36px rgba(10, 20, 40, .32); border-radius: 2px; transition: none; will-change: transform; }
-.ed-opts .opt.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 12px 28px rgba(10, 20, 40, .35); transition: none; will-change: transform; }
+.card.ed.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 0 0 10px var(--surface), 0 16px 36px rgba(10, 20, 40, .32); border-radius: 2px; transition: none; }
+.ed-opts .opt.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 12px 28px rgba(10, 20, 40, .35); transition: none; }
 .ed-opts .opt[data-k^="op:"] { -webkit-touch-callout: none; }
 .sheet-bg > .sheet.entrando { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 /* al terminar de subir: el fondo lleno pasa a vidrio de a poco, sin salto */
 .sheet-bg > .sheet.asentando { background: var(--bg); }
-.sheet-bg > .sheet:not(.entrando):not(.asentando) { transition: background-color 260ms ease-out; }
+.sheet-bg > .sheet.sin-vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
+.sheet-bg > .sheet:not(.entrando):not(.asentando):not(.sin-vidrio) { transition: background-color 260ms ease-out; }
 /* las fotos de los ejercicios esperan sobre un fondo apagado, no blanco: al redibujar no destellan */
 .opt-pic:has(img) { background: var(--surface-2); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -5202,7 +5205,7 @@ function hojasQueEntran(r, antes, viejas) {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.querySelectorAll('.sheet-bg > .sheet').forEach(h => {
     // la misma ventana que ya estaba (ahora no se rehace): su animación, si va subiendo, sigue sola
-    if (viejas && viejas.has(h) && antes.has(h.className.replace(/ (entrando|asentando)/g, ''))) return;
+    if (viejas && viejas.has(h) && antes.has(h.className.replace(/ (entrando|asentando|sin-vidrio)/g, ''))) return;
     const sigue = antes.get(h.className);
     if ((antes.has(h.className) && sigue == null) || !h.animate) return;
     const arriba = h.parentElement.classList.contains('sheet-arriba');
@@ -5217,6 +5220,10 @@ function hojasQueEntran(r, antes, viejas) {
     // primero se prende el desenfoque con el fondo todavía lleno, que no se nota, y después el fondo se aclara suave
     const listo = () => {
       if (!h.isConnected) return;
+      // una ventana alta (Editar rutina, buscador) se queda con fondo lleno: en Android prender el desenfoque en una
+      // capa tan grande dejaba un cuadro en blanco justo al terminar de subir (Italo 2026-12-17, grabación de pantalla).
+      // Casi no deja ver nada atrás, así que el vidrio no se nota.
+      if (h.offsetHeight > innerHeight * 0.6) { h.classList.add('sin-vidrio'); h.classList.remove('entrando'); return; }
       h.classList.add('asentando'); h.classList.remove('entrando');
       requestAnimationFrame(() => requestAnimationFrame(() => h.classList.remove('asentando')));
     };
@@ -5243,7 +5250,7 @@ function ponerCerrar(r) {
 // ya está en pantalla y cambia solo lo distinto. Así las fotos no se vuelven a cargar, el vidrio no se rehace y lo que
 // no cambió ni se toca: abrir Editar, mover un slot o tocar un botón ya no hace parpadear la pantalla.
 // Los nodos con id, data-id o data-k se emparejan por esa clave aunque cambien de lugar (al reordenar se mueven, no se rehacen).
-const MORF_CLASES_VIVAS = ['entrando', 'asentando']; // clases que pone el código mientras una ventana sube
+const MORF_CLASES_VIVAS = ['entrando', 'asentando', 'sin-vidrio']; // clases que pone el código mientras una ventana sube
 const morfClave = n => n.nodeType !== 1 ? null : n.id ? '#' + n.id : n.dataset.id ? 'i' + n.tagName + n.dataset.id : n.dataset.k ? 'k' + n.dataset.k : null;
 const morfAgregado = n => n.nodeType === 1 && n.classList.contains('cerrar-x'); // el ✕ que pone ponerCerrar()
 function morfIgual(a, b, estricto) {
@@ -5332,7 +5339,7 @@ function render() {
   } : null;
   // si una ventana se redibuja mientras sube, la nueva sigue la animación desde el mismo punto (Italo 2026-12-14:
   // al crear una rutina se guardaba y redibujaba al tiro, y la ventana aparecía de golpe)
-  const hojasAntes = new Map([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => [h.className.replace(/ (entrando|asentando)/g, ''),
+  const hojasAntes = new Map([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => [h.className.replace(/ (entrando|asentando|sin-vidrio)/g, ''),
     (h.getAnimations ? h.getAnimations() : []).map(a => a.playState === 'running' && !(window.CSSAnimation && a instanceof CSSAnimation) ? a.currentTime : null).find(t => t != null) ?? null]));
   // Entrar a una sesión (rutina, sin rutina, seguir): la lista solo pasa por el historial sin verse, y la sesión
   // aparece subiendo suave en vez de cambiar de golpe (Italo 2026-12-14)
