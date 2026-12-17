@@ -43,6 +43,30 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Fotos chicas en tarjetas y listas
+
+- Para ir a la causa probable de los blancos en Android (falta de memoria para dibujar), las tarjetas A/B/C (editor y sesión), las listas y el buscador usan copias de 320 px de las fotos (`app/fotos/`, 596 archivos, ~7 MB, armadas por `scripts/armar_miniaturas.py`). El detalle del ejercicio sigue con las de 850 px. El service worker las guarda la primera vez (`guardadoPrimero`).
+- Pendiente: que Italo lo pruebe en su Android (versión de prueba del PR 160).
+
+## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Se sacan las capas fijas
+
+- Italo lo probó en su Android y quedó peor: la ventana dejaba ver la pantalla de atrás y las opciones A/C quedaban sueltas encima, hasta sobre la barra de abajo. Se sacaron `will-change` y `decoding="async"` (commit "Saca las capas fijas…"). Queda el fondo lleno sin desenfoque.
+- Lo que muestran las dos pruebas: el celular se queda sin memoria para dibujar. Con más capas, peor. La sospecha principal son las fotos de 850 × 567 (cada una ocupa ~2 MB ya abierta, y Editar muestra decenas).
+
+## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Capas fijas en Editar rutina
+
+- Italo probó la versión sin desenfoque y siguió el problema. Entonces no era el desenfoque, o no era solo eso.
+- Nueva hipótesis: los blancos caen justo cuando termina un movimiento (la ventana termina de subir, o se suelta algo arrastrado). En ese momento Chrome en Android junta capas y vuelve a dibujar la ventana con todas sus fotos (850 × 567 cada una).
+- Hecho: la ventana de Editar, cada slot y cada opción van siempre en su propia capa (`will-change: transform`). Las fotos de las opciones llevan `decoding="async"`, así el texto se dibuja aunque la foto no esté lista. El fondo lleno del commit anterior se mantiene.
+- Pendiente: que Italo lo pruebe en Android. Si sigue, lo próximo es achicar las fotos (miniaturas propias en vez de las de 850 px).
+
+## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina sin vidrio, por los blancos en Android
+
+- Italo mandó dos grabaciones de su Android con el PR 159 ya publicado. Medí el brillo de cada cuadro: al abrir Editar, justo al terminar de subir (~330 ms) salía un cuadro casi negro; al soltar una opción A/B/C, todo lo de abajo quedaba en blanco ~1,8 s; al levantar o arrastrar algo también había cuadros en blanco.
+- Causa probable: el desenfoque (`backdrop-filter`) en una ventana que tapa casi toda la pantalla. Prenderlo al terminar de subir, o cambiar capas al arrastrar (`will-change`), obligaba al celular a redibujar toda la ventana y mostraba partes vacías mientras tanto.
+- Hecho: Editar rutina va siempre con fondo lleno, sin desenfoque. Cualquier otra ventana que pase del 60 % del alto se queda igual al terminar de subir (clase `sin-vidrio`). Se sacó `will-change` de lo que se arrastra.
+- Pendiente: que Italo lo pruebe en su Android con la versión de prueba del PR. No pude reproducir el blanco en el navegador del computador.
+
 ## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina sin parpadeo y A/B/C arrastrables
 
 - Italo: al tocar el lápiz de una rutina había un parpadeo leve, y al mover un slot sobre otro "se sale, aparece de nuevo y de repente se arregla". Pidió que sea fluido y poder mover A/B/C dentro de un slot manteniendo apretado.

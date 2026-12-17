@@ -1381,16 +1381,19 @@ body::before {
 }
 .sheet-arriba > .sheet { border-radius: 0 0 var(--r-ventana) var(--r-ventana); border-bottom: 1px solid var(--vidrio-borde); }
 .sheet.ex-sheet { border-radius: 0; }
-.sheet.ed-sheet { background: var(--vidrio-hoja); }
+/* Editar rutina va con fondo lleno y sin desenfoque (Italo 2026-12-17, grabaciones en Android): tapa casi toda la
+   pantalla, y con el desenfoque el celular tardaba en redibujarla y dejaba partes en blanco al abrir y al arrastrar */
+.sheet.ed-sheet, .sheet-bg > .sheet.ed-sheet { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 /* arrastrar en Editar rutina: lo que llevas se levanta y los demás se corren suave para hacerle lugar */
 .arr-lugar { transition: transform 200ms cubic-bezier(0.2, 0.8, 0.3, 1); }
-.card.ed.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 0 0 10px var(--surface), 0 16px 36px rgba(10, 20, 40, .32); border-radius: 2px; transition: none; will-change: transform; }
-.ed-opts .opt.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 12px 28px rgba(10, 20, 40, .35); transition: none; will-change: transform; }
+.card.ed.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 0 0 10px var(--surface), 0 16px 36px rgba(10, 20, 40, .32); border-radius: 2px; transition: none; }
+.ed-opts .opt.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 12px 28px rgba(10, 20, 40, .35); transition: none; }
 .ed-opts .opt[data-k^="op:"] { -webkit-touch-callout: none; }
 .sheet-bg > .sheet.entrando { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 /* al terminar de subir: el fondo lleno pasa a vidrio de a poco, sin salto */
 .sheet-bg > .sheet.asentando { background: var(--bg); }
-.sheet-bg > .sheet:not(.entrando):not(.asentando) { transition: background-color 260ms ease-out; }
+.sheet-bg > .sheet.sin-vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
+.sheet-bg > .sheet:not(.entrando):not(.asentando):not(.sin-vidrio) { transition: background-color 260ms ease-out; }
 /* las fotos de los ejercicios esperan sobre un fondo apagado, no blanco: al redibujar no destellan */
 .opt-pic:has(img) { background: var(--surface-2); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -1690,6 +1693,13 @@ Object.entries(CAT.EX).forEach(([id, e]) => { TEC[id] = { como: e.como, ojo: e.c
 // fotos: free-exercise-db (dominio público), 2 cuadros por ejercicio; el service worker las guarda para usarlas sin señal
 const IMG = {};
 Object.entries(CAT.EX).forEach(([id, e]) => { if (e.img && e.img.length === 2) IMG[id] = e.img; });
+// Fotos chicas (320 px, app/fotos/, las arma scripts/armar_miniaturas.py) para tarjetas y listas: las grandes miden
+// 850 px y, con decenas en Editar rutina, Chrome en Android se quedaba sin memoria y dibujaba en blanco (Italo 2026-12-17).
+// Las grandes quedan para el detalle del ejercicio.
+const FOTOS_GH = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+const fotoChica = src => src.startsWith(FOTOS_GH) ? 'fotos/' + src.slice(FOTOS_GH.length).replace('/', '_') : src;
+const IMGM = {};
+Object.entries(IMG).forEach(([id, l]) => { IMGM[id] = l.map(fotoChica); });
 const SHORT = {};
 let DAY = [];
 // Rutinas del usuario, en el orden de la rotación ({ id, name, last, slots }). Se leen y guardan con app/datos/.
@@ -2137,7 +2147,7 @@ async function recargarRegistro() {
   const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
   S.lastDone = ult ? ult.k : RUT.length - 1;
   // fotos de las rutinas: se piden para que el service worker las guarde y se vean sin señal
-  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMG[a] || []).forEach(src => { const im = new Image(); im.src = src; }))));
+  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMGM[a] || []).forEach(src => { const im = new Image(); im.src = src; }))));
 }
 
 async function cargarRutinas() {
@@ -4277,7 +4287,7 @@ const EXC_GRUPOS = [
 ];
 // el foco de Armar rutina sigue con Brazos junto: así lo entiende ArmarRutina (ZONAS en armar-rutina.js)
 const FOCO_GRUPOS = [...EXC_GRUPOS.filter(g => !['Bíceps', 'Tríceps'].includes(g.n)).slice(0, 4), { n: 'Brazos', m: ['bi', 'tri', 'ante'], v: '137,200,542,360' }, EXC_GRUPOS.find(g => g.n === 'Abdomen')];
-const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMG[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
+const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMGM[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
 // Filtro por zonas (Italo y Franco 2026-12-11): arriba van 3 zonas genéricas y «Ver todos». Al tocar una zona se abre
 // la hoja con sus músculos (tarjetas con el muñeco chico) y de ahí la lista de ejercicios. El tren superior se separa
 // en Empuje y Tirón (Italo 2026-12-13) para que se entienda qué mueve cada músculo.
@@ -4651,7 +4661,7 @@ function slotCard(si) {
   const alts = d.alts.map((id, k) => {
     const x = EX[id], on = k === altIdx(si), b = !!S.busy[id];
     return `<button class="opt ${on?'on':''} ${b?'busy':''}" data-k="op:${id}" data-a="pick" data-v="${k}" aria-pressed="${on}" aria-label="${LET[k]}: ${x.n}">
-      <span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt=""><img class="f2" src="${IMG[id][1]}" alt="">` : `<span class="opt-n">${SHORT[id] || x.n}</span>`}<span class="opt-l">${LET[k]}</span><span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${x.n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>
+      <span class="opt-pic">${IMG[id] ? `<img src="${IMGM[id][0]}" alt=""><img class="f2" src="${IMGM[id][1]}" alt="">` : `<span class="opt-n">${SHORT[id] || x.n}</span>`}<span class="opt-l">${LET[k]}</span><span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${x.n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>
       <span class="opt-s">${x.last ? `${fmt(x.last.w)} kg` : 'Nuevo'}</span>
       ${b ? '<span class="opt-b">Ocupado</span>' : ''}</button>`;
   }).join('');
@@ -4794,7 +4804,7 @@ function pickerHtml() {
   const used = fresh ? [] : DAY[S.ed].alts;
   const ref = fresh ? null : EX[DAY[S.ed].alts[0]];
   const q = (S.q || '').trim();
-  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`; };
+  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMGM[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`; };
   // con una zona elegida arriba (Italo 2026-12-14): la misma lista que el filtro de Entrenamiento, completa y en orden
   if (EXZ.some(x => x.n === S.pkGrupo)) {
     const { prin, apoyo } = exzOrden(S.pkGrupo, S.pkMus, id => !used.includes(id) && (!q || exCoincide(EX[id], q)));
@@ -4807,7 +4817,7 @@ function pickerHtml() {
   let sug = '';
   if (ref && !q && S.cambiarK == null) {
     const ids = altOtros(DAY[S.ed]).slice(0, 3).map(([id]) => id);
-    sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span><span class="state free">Agregar</span></button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
+    sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMGM[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span><span class="state free">Agregar</span></button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
     list = list.filter(([id]) => !ids.includes(id));
   }
   return sug + list.slice(0, 12).map(([id]) => fila(id)).join('') || '<p class="small muted">No hay coincidencias.</p>';
@@ -5087,7 +5097,7 @@ function sugAlts(d) {
 }
 // Las opciones del slot como se ven en Sesión (fotos A/B/C), más las sugeridas por confirmar.
 function edTiles(d, i) {
-  const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt="">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
+  const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMGM[id][0]}" alt="">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
   const mine = d.alts.map((id, k) => `<div class="opt" data-k="op:${id}">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
   const sug = sugAlts(d).map(id => `<div class="opt sug" data-k="sug:${id}">${pic(id, '')}<span class="opt-s">${EX[id].n}</span>
       <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Elegir otro en vez de ${EX[id].n}">Otro</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
@@ -5202,7 +5212,7 @@ function hojasQueEntran(r, antes, viejas) {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.querySelectorAll('.sheet-bg > .sheet').forEach(h => {
     // la misma ventana que ya estaba (ahora no se rehace): su animación, si va subiendo, sigue sola
-    if (viejas && viejas.has(h) && antes.has(h.className.replace(/ (entrando|asentando)/g, ''))) return;
+    if (viejas && viejas.has(h) && antes.has(h.className.replace(/ (entrando|asentando|sin-vidrio)/g, ''))) return;
     const sigue = antes.get(h.className);
     if ((antes.has(h.className) && sigue == null) || !h.animate) return;
     const arriba = h.parentElement.classList.contains('sheet-arriba');
@@ -5217,6 +5227,10 @@ function hojasQueEntran(r, antes, viejas) {
     // primero se prende el desenfoque con el fondo todavía lleno, que no se nota, y después el fondo se aclara suave
     const listo = () => {
       if (!h.isConnected) return;
+      // una ventana alta (Editar rutina, buscador) se queda con fondo lleno: en Android prender el desenfoque en una
+      // capa tan grande dejaba un cuadro en blanco justo al terminar de subir (Italo 2026-12-17, grabación de pantalla).
+      // Casi no deja ver nada atrás, así que el vidrio no se nota.
+      if (h.offsetHeight > innerHeight * 0.6) { h.classList.add('sin-vidrio'); h.classList.remove('entrando'); return; }
       h.classList.add('asentando'); h.classList.remove('entrando');
       requestAnimationFrame(() => requestAnimationFrame(() => h.classList.remove('asentando')));
     };
@@ -5243,7 +5257,7 @@ function ponerCerrar(r) {
 // ya está en pantalla y cambia solo lo distinto. Así las fotos no se vuelven a cargar, el vidrio no se rehace y lo que
 // no cambió ni se toca: abrir Editar, mover un slot o tocar un botón ya no hace parpadear la pantalla.
 // Los nodos con id, data-id o data-k se emparejan por esa clave aunque cambien de lugar (al reordenar se mueven, no se rehacen).
-const MORF_CLASES_VIVAS = ['entrando', 'asentando']; // clases que pone el código mientras una ventana sube
+const MORF_CLASES_VIVAS = ['entrando', 'asentando', 'sin-vidrio']; // clases que pone el código mientras una ventana sube
 const morfClave = n => n.nodeType !== 1 ? null : n.id ? '#' + n.id : n.dataset.id ? 'i' + n.tagName + n.dataset.id : n.dataset.k ? 'k' + n.dataset.k : null;
 const morfAgregado = n => n.nodeType === 1 && n.classList.contains('cerrar-x'); // el ✕ que pone ponerCerrar()
 function morfIgual(a, b, estricto) {
@@ -5332,7 +5346,7 @@ function render() {
   } : null;
   // si una ventana se redibuja mientras sube, la nueva sigue la animación desde el mismo punto (Italo 2026-12-14:
   // al crear una rutina se guardaba y redibujaba al tiro, y la ventana aparecía de golpe)
-  const hojasAntes = new Map([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => [h.className.replace(/ (entrando|asentando)/g, ''),
+  const hojasAntes = new Map([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => [h.className.replace(/ (entrando|asentando|sin-vidrio)/g, ''),
     (h.getAnimations ? h.getAnimations() : []).map(a => a.playState === 'running' && !(window.CSSAnimation && a instanceof CSSAnimation) ? a.currentTime : null).find(t => t != null) ?? null]));
   // Entrar a una sesión (rutina, sin rutina, seguir): la lista solo pasa por el historial sin verse, y la sesión
   // aparece subiendo suave en vez de cambiar de golpe (Italo 2026-12-14)
