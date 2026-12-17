@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Fotos chicas en tarjetas y listas
+
+- Para ir a la causa probable de los blancos en Android (falta de memoria para dibujar), las tarjetas A/B/C (editor y sesión), las listas y el buscador usan copias de 320 px de las fotos (`app/fotos/`, 596 archivos, ~7 MB, armadas por `scripts/armar_miniaturas.py`). El detalle del ejercicio sigue con las de 850 px. El service worker las guarda la primera vez (`guardadoPrimero`).
+- Pendiente: que Italo lo pruebe en su Android (versión de prueba del PR 160).
+
 ## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Se sacan las capas fijas
 
 - Italo lo probó en su Android y quedó peor: la ventana dejaba ver la pantalla de atrás y las opciones A/C quedaban sueltas encima, hasta sobre la barra de abajo. Se sacaron `will-change` y `decoding="async"` (commit "Saca las capas fijas…"). Queda el fondo lleno sin desenfoque.

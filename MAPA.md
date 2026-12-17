@@ -30,6 +30,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        versiones de prueba de los PR: prCargar, prLimpiar, prCard, prItems (2 recientes + búsqueda) (en la tarjeta de administrador), EN_PRUEBA
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
+  fotos/               fotos chicas (320 px) de free-exercise-db para tarjetas y listas (IMGM); las arma scripts/armar_miniaturas.py
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
   datos-demo.js        datos de ejemplo en memoria (12 semanas): los usa el artefacto, las sesiones de ejemplo y el modo pruebas de Ajustes de administrador
   iconos/poses/        poses transparentes de la mascota para encabezados y secciones
@@ -74,6 +75,7 @@ scripts/
   probar_armar_rutina.cjs  regresión del foco y duración estimada (node)
   verificar.sh         datos + sintaxis del prototipo y de app/ + secretos → "TODO OK"
   validar_datos.py     coherencia de data/
+  armar_miniaturas.py  baja y achica a 320 px las fotos del catálogo que falten en app/fotos/
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
   publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html

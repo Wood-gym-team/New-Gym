@@ -46,6 +46,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 | Hay una versión publicada de la app (artifact de Claude "Woodgym", antes "Slot · App de gimnasio") | Desde el 2026-11-30 muestra la app de `app/`, no el prototipo. Se arma con `python3 scripts/artefacto/armar.py` (fotos dentro, datos de ejemplo, sin Supabase). Lee la versión publicada antes de republicar: Italo puede haberla comentado o cambiado. |
 | Textos de cómo se hace cada ejercicio | Son propios (`pasos` en `data/ejercicios.json`). No copies ni parafrasees textos de otras apps o bases (openGym es AGPL, se sacó el 2026-12-09). Fotos solo de free-exercise-db. |
 | `render()` no usa `innerHTML` (desde el 2026-12-17) | Compara con lo que hay y cambia solo lo distinto (`pintarRaiz`). Lo que agregues con JS dentro de `#root` se borra en el siguiente render (salvo `.cerrar-x`). En listas que se reordenan pon `data-id` o `data-k` único por elemento, así se mueven en vez de rehacerse. |
+| Fotos chicas en `app/fotos/` (desde el 2026-12-17) | Tarjetas y listas usan `IMGM` (320 px); el detalle usa `IMG` (850 px). Si agregas ejercicios con fotos, corre `python3 scripts/armar_miniaturas.py` (baja solo las que faltan). |
 | `lista-150-ejercicios.csv` lleva BOM | Consérvalo, si no Excel muestra mal los acentos. |
 | El repo es público | Nada personal ni secreto. |
 
