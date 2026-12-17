@@ -1382,7 +1382,15 @@ body::before {
 .sheet-arriba > .sheet { border-radius: 0 0 var(--r-ventana) var(--r-ventana); border-bottom: 1px solid var(--vidrio-borde); }
 .sheet.ex-sheet { border-radius: 0; }
 .sheet.ed-sheet { background: var(--vidrio-hoja); }
+/* arrastrar en Editar rutina: lo que llevas se levanta y los demás se corren suave para hacerle lugar */
+.arr-lugar { transition: transform 200ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+.card.ed.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 0 0 10px var(--surface), 0 16px 36px rgba(10, 20, 40, .32); border-radius: 2px; transition: none; will-change: transform; }
+.ed-opts .opt.arr-alzado { position: relative; z-index: 5; background: var(--surface); box-shadow: 0 12px 28px rgba(10, 20, 40, .35); transition: none; will-change: transform; }
+.ed-opts .opt[data-k^="op:"] { -webkit-touch-callout: none; }
 .sheet-bg > .sheet.entrando { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
+/* al terminar de subir: el fondo lleno pasa a vidrio de a poco, sin salto */
+.sheet-bg > .sheet.asentando { background: var(--bg); }
+.sheet-bg > .sheet:not(.entrando):not(.asentando) { transition: background-color 260ms ease-out; }
 /* las fotos de los ejercicios esperan sobre un fondo apagado, no blanco: al redibujar no destellan */
 .opt-pic:has(img) { background: var(--surface-2); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -4642,7 +4650,7 @@ function slotCard(si) {
 
   const alts = d.alts.map((id, k) => {
     const x = EX[id], on = k === altIdx(si), b = !!S.busy[id];
-    return `<button class="opt ${on?'on':''} ${b?'busy':''}" data-a="pick" data-v="${k}" aria-pressed="${on}" aria-label="${LET[k]}: ${x.n}">
+    return `<button class="opt ${on?'on':''} ${b?'busy':''}" data-k="op:${id}" data-a="pick" data-v="${k}" aria-pressed="${on}" aria-label="${LET[k]}: ${x.n}">
       <span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt=""><img class="f2" src="${IMG[id][1]}" alt="">` : `<span class="opt-n">${SHORT[id] || x.n}</span>`}<span class="opt-l">${LET[k]}</span><span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${x.n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>
       <span class="opt-s">${x.last ? `${fmt(x.last.w)} kg` : 'Nuevo'}</span>
       ${b ? '<span class="opt-b">Ocupado</span>' : ''}</button>`;
@@ -5080,8 +5088,8 @@ function sugAlts(d) {
 // Las opciones del slot como se ven en Sesión (fotos A/B/C), más las sugeridas por confirmar.
 function edTiles(d, i) {
   const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt="">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
-  const mine = d.alts.map((id, k) => `<div class="opt">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
-  const sug = sugAlts(d).map(id => `<div class="opt sug">${pic(id, '')}<span class="opt-s">${EX[id].n}</span>
+  const mine = d.alts.map((id, k) => `<div class="opt" data-k="op:${id}">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
+  const sug = sugAlts(d).map(id => `<div class="opt sug" data-k="sug:${id}">${pic(id, '')}<span class="opt-s">${EX[id].n}</span>
       <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Elegir otro en vez de ${EX[id].n}">Otro</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
   const all = mine.concat(sug);
   return `<div class="opts ed-opts">${all.join('')}</div>`;
@@ -5190,9 +5198,11 @@ function entrarVista(r) {
   if (!quieto) [...m.children].filter(e => !e.classList.contains('top')).forEach(e =>
     e.animate([{ transform: 'translateY(28px)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' }));
 }
-function hojasQueEntran(r, antes) {
+function hojasQueEntran(r, antes, viejas) {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.querySelectorAll('.sheet-bg > .sheet').forEach(h => {
+    // la misma ventana que ya estaba (ahora no se rehace): su animación, si va subiendo, sigue sola
+    if (viejas && viejas.has(h) && antes.has(h.className.replace(/ (entrando|asentando)/g, ''))) return;
     const sigue = antes.get(h.className);
     if ((antes.has(h.className) && sigue == null) || !h.animate) return;
     const arriba = h.parentElement.classList.contains('sheet-arriba');
@@ -5203,7 +5213,13 @@ function hojasQueEntran(r, antes) {
       : [{ transform: `translateY(${arriba ? '-' : ''}100%)` }, { transform: 'none' }],
       { duration: quieto ? 160 : 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
     if (sigue != null) { an.currentTime = sigue; fondo.currentTime = Math.min(sigue, 199); }
-    const listo = () => h.classList.remove('entrando');
+    // al llegar arriba vuelve el vidrio sin salto (Italo 2026-12-17: se notaba un parpadeo al terminar de abrir):
+    // primero se prende el desenfoque con el fondo todavía lleno, que no se nota, y después el fondo se aclara suave
+    const listo = () => {
+      if (!h.isConnected) return;
+      h.classList.add('asentando'); h.classList.remove('entrando');
+      requestAnimationFrame(() => requestAnimationFrame(() => h.classList.remove('asentando')));
+    };
     an.finished.then(listo, listo);
   });
 }
@@ -5222,8 +5238,70 @@ function ponerCerrar(r) {
   });
 }
 
+// ---------- Redibujar sin parpadeo (Italo 2026-12-17) ----------
+// render() arma todo el HTML de nuevo, pero en vez de reemplazar la página entera (innerHTML) la compara con lo que
+// ya está en pantalla y cambia solo lo distinto. Así las fotos no se vuelven a cargar, el vidrio no se rehace y lo que
+// no cambió ni se toca: abrir Editar, mover un slot o tocar un botón ya no hace parpadear la pantalla.
+// Los nodos con id, data-id o data-k se emparejan por esa clave aunque cambien de lugar (al reordenar se mueven, no se rehacen).
+const MORF_CLASES_VIVAS = ['entrando', 'asentando']; // clases que pone el código mientras una ventana sube
+const morfClave = n => n.nodeType !== 1 ? null : n.id ? '#' + n.id : n.dataset.id ? 'i' + n.tagName + n.dataset.id : n.dataset.k ? 'k' + n.dataset.k : null;
+const morfAgregado = n => n.nodeType === 1 && n.classList.contains('cerrar-x'); // el ✕ que pone ponerCerrar()
+function morfIgual(a, b, estricto) {
+  if (a.nodeType !== b.nodeType) return false;
+  if (a.nodeType !== 1) return true;
+  if (a.tagName !== b.tagName || a.getAttribute('data-a') !== b.getAttribute('data-a')) return false;
+  return !estricto || a.getAttribute('class') === b.getAttribute('class');
+}
+function morfar(viejo, nuevo) {
+  if (viejo.nodeType !== 1) { if (viejo.nodeValue !== nuevo.nodeValue) viejo.nodeValue = nuevo.nodeValue; return; }
+  for (const at of [...viejo.attributes]) if (!nuevo.hasAttribute(at.name)) {
+    if (at.name === 'class') { const vivas = MORF_CLASES_VIVAS.filter(c => viejo.classList.contains(c)); if (vivas.length) { viejo.setAttribute('class', vivas.join(' ')); continue; } }
+    viejo.removeAttribute(at.name);
+  }
+  for (const at of nuevo.attributes) {
+    let v = at.value;
+    if (at.name === 'class') { const vivas = MORF_CLASES_VIVAS.filter(c => viejo.classList.contains(c) && !nuevo.classList.contains(c)); if (vivas.length) v += ' ' + vivas.join(' '); }
+    if (viejo.getAttribute(at.name) !== v) viejo.setAttribute(at.name, v);
+  }
+  const tag = viejo.tagName;
+  if (tag === 'TEXTAREA') { if (viejo.value !== nuevo.value) viejo.value = nuevo.value; return; }
+  morfarHijos(viejo, tag === 'TEMPLATE' ? nuevo.content : nuevo);
+  if (tag === 'INPUT') { if (viejo.value !== nuevo.value) viejo.value = nuevo.value; if (viejo.checked !== nuevo.checked) viejo.checked = nuevo.checked; }
+  else if (tag === 'SELECT') { const o = nuevo.querySelector('option[selected]'); const v = o ? o.value : (nuevo.options[0] || {}).value; if (v != null && viejo.value !== v) viejo.value = v; }
+}
+function morfarHijos(viejo, nuevo) {
+  const claves = new Map();
+  for (let c = viejo.firstChild; c; c = c.nextSibling) { const k = morfClave(c); if (k && !claves.has(k)) claves.set(k, c); }
+  const usados = new Set();
+  let ref = viejo.firstChild;
+  const avanzar = () => { while (ref && (usados.has(ref) || morfAgregado(ref))) { if (morfAgregado(ref)) usados.add(ref); ref = ref.nextSibling; } };
+  for (let b = nuevo.firstChild, sig; b; b = sig) {
+    sig = b.nextSibling; avanzar();
+    const k = morfClave(b); let a = null;
+    if (k) { const c = claves.get(k); if (c && !usados.has(c) && morfIgual(c, b)) a = c; }
+    else for (let c = ref, n = 0; c && n < 6; c = c.nextSibling) {
+      if (usados.has(c) || morfClave(c) || morfAgregado(c)) continue;
+      if (morfIgual(c, b, n > 0)) { a = c; break; }
+      n++;
+    }
+    if (a) { usados.add(a); morfar(a, b); if (a === ref) ref = ref.nextSibling; else viejo.insertBefore(a, ref); }
+    else { viejo.insertBefore(b, ref); usados.add(b); }
+  }
+  for (let c = viejo.firstChild, sig; c; c = sig) { sig = c.nextSibling; if (!usados.has(c) && !morfAgregado(c)) c.remove(); }
+}
+// Pone html dentro de raiz cambiando solo lo que hace falta.
+function pintarRaiz(raiz, html) {
+  const t = document.createElement('template'); t.innerHTML = html;
+  morfarHijos(raiz, t.content);
+}
+// Mientras se arrastra algo no se redibuja (una sincronización a mitad de camino soltaba la tarjeta y la hacía saltar);
+// se redibuja al soltar.
+function arrastrando() { try { return !!(rp.active || lp.active || op.active || sc.active || ap.el || es.active || ao.active); } catch (e) { return false; } }
+
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
+  if (arrastrando()) { render.trasArrastre = true; return; }
+  render.trasArrastre = false;
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   const views = { inicio: viewInicioApp, hoy: viewHoy, progreso: viewProgreso, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
@@ -5254,12 +5332,13 @@ function render() {
   } : null;
   // si una ventana se redibuja mientras sube, la nueva sigue la animación desde el mismo punto (Italo 2026-12-14:
   // al crear una rutina se guardaba y redibujaba al tiro, y la ventana aparecía de golpe)
-  const hojasAntes = new Map([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => [h.className.replace(' entrando', ''),
+  const hojasAntes = new Map([...r.querySelectorAll('.sheet-bg > .sheet')].map(h => [h.className.replace(/ (entrando|asentando)/g, ''),
     (h.getAnimations ? h.getAnimations() : []).map(a => a.playState === 'running' && !(window.CSSAnimation && a instanceof CSSAnimation) ? a.currentTime : null).find(t => t != null) ?? null]));
   // Entrar a una sesión (rutina, sin rutina, seguir): la lista solo pasa por el historial sin verse, y la sesión
   // aparece subiendo suave en vez de cambiar de golpe (Italo 2026-12-14)
   const vista = S.tab === 'hoy' && !S.home ? 'sesion' : S.tab, pasando = !!(S.irRutina && !S.pantalla && S.tab === 'hoy');
-  r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}">
+  const hojasViejas = new Set(r.querySelectorAll('.sheet-bg > .sheet'));
+  pintarRaiz(r, `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}">
     ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
@@ -5318,7 +5397,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     <span class="eyebrow">Ojo con el orden</span><h2>${S.sheet.title}</h2><p>${S.sheet.body}</p><p class="small muted">${S.sheet.foot}</p>
     ${tag('cambiar el orden sin saber que afecta el rendimiento')}
     <div class="btn-row"><button class="btn ghost" data-a="sheetClose">Mantener orden</button><button class="btn primary" data-a="sheetGo">Hacerlo igual</button></div>
-  </div></div>` : ''}`;
+  </div></div>` : ''}`);
   usarIconosFijos(r);
   window.MUNECO.actualizar(r);
   if (focoCasilla && focoCasilla.sel) {
@@ -5352,7 +5431,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.recFiesta) { const k = S.recFiesta; S.recFiesta = null; fiestaRecord(k); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   ponerCerrar(r);
-  hojasQueEntran(r, hojasAntes);
+  hojasQueEntran(r, hojasAntes, hojasViejas);
   if (vista === 'sesion' && render.vista !== 'sesion' && !pasando) entrarVista(r);
   render.vista = pasando ? render.vista : vista;
   armarAtras();
@@ -5546,13 +5625,13 @@ document.addEventListener('pointercancel', lpDrop);
 // mantener apretada una rutina de la lista para cambiarla de lugar en la rotación (Italo 2026-11-30)
 // mantener apretado para mover: rutinas en la lista (tipo 'rut') y slots en el editor (tipo 'ed') (Italo 2026-11-30)
 const rp = { timer: null, active: false, el: null, k: null, y0: 0, x0: 0, target: null, tipo: null, caja: null, s0: 0 };
-const RP_SEL = { rut: '.rut-item[data-rut]:not(.auto)', ed: '.ed-sheet .card.ed[data-ed]' };
+const RP_SEL = { rut: '.rut-item[data-rut]:not(.auto)' };
 const rpKey = x => +(rp.tipo === 'rut' ? x.dataset.rut : x.dataset.ed);
 function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
 document.addEventListener('pointerdown', ev => {
-  let c = ev.target.closest(RP_SEL.rut), tipo = 'rut';
+  // los slots de Editar rutina se mueven con su propio arrastre (es, más abajo)
+  const c = ev.target.closest(RP_SEL.rut), tipo = 'rut';
   if (c && ev.target.closest('.rut-acts, .rut-det')) return;
-  if (!c) { c = ev.target.closest(RP_SEL.ed); tipo = 'ed'; if (!c || ev.target.closest('input, .ed-move, .opt-info, .sug-act, .ed.open .ed-field, .ed.open .btn, .ed.open .steppers')) return; }
   if (!c) return;
   const caja = tipo === 'ed' ? c.closest('.ed-sheet') : null;
   Object.assign(rp, { el: c, tipo, caja, s0: caja ? caja.scrollTop : 0, k: tipo === 'rut' ? +c.dataset.rut : +c.dataset.ed, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
@@ -5590,13 +5669,6 @@ function rpSoltar() {
   if (!tg) { render(); deslizar(antes, sel); return; }
   if (tg.dia != null) { semSoltar(RUT[k] && RUT[k].id, semVista(), tg.dia); return; }
   const at = (tg.k > k ? tg.k - 1 : tg.k) + (tg.after ? 1 : 0);
-  if (tipo === 'ed') {
-    if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; render(); deslizar(antes, sel); return; }
-    const idEd = S.ed != null && DAY[S.ed] ? DAY[S.ed].id : null;
-    const d = DAY.splice(k, 1)[0]; DAY.splice(at, 0, d);
-    S.ed = idEd ? DAY.findIndex(x => x.id === idEd) : null; resetSession();
-    guardarTodo(); render(); deslizar(antes, sel); return;
-  }
   const idRut = RUT[S.rut] && RUT[S.rut].id, idEd = RUT[S.edRut] && RUT[S.edRut].id, idUlt = RUT[S.lastDone] && RUT[S.lastDone].id;
   const r = RUT.splice(k, 1)[0]; RUT.splice(at, 0, r);
   const en = id => Math.max(0, RUT.findIndex(x => x.id === id));
@@ -5604,6 +5676,160 @@ function rpSoltar() {
   useDay(S.rut); guardarTodo(); render(); deslizar(antes, sel);
   enCola(async () => { await recargarRegistro(); setTimeout(render, 350); });
 }
+// ---------- Editar rutina: arrastrar slots y opciones A/B/C (Italo 2026-12-17) ----------
+// Mantener apretado un slot lo levanta; mientras lo mueves los demás se corren para hacerle lugar, y al soltar
+// todos se deslizan a su sitio. Mantener apretada una opción A/B/C hace lo mismo dentro del slot: la A puede
+// pasar a ser B, etc. Nada se redibuja mientras arrastras.
+const ARR_ESPERA = 380;
+const arrVibrar = ms => { if (navigator.vibrate) navigator.vibrate(ms); };
+// Desliza cada elemento desde donde estaba (antes: clave → {left, top}) hasta donde quedó después de redibujar.
+function arrAsentar(els, antes, clave) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  els.forEach(x => {
+    const a = antes.get(clave(x)); if (!a || quieto || !x.animate) return;
+    const r = x.getBoundingClientRect(), dx = a.left - r.left, dy = a.top - r.top;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    x.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
+  });
+}
+const arrPos = (els, clave) => new Map(els.map(x => { const r = x.getBoundingClientRect(); return [clave(x), { left: r.left, top: r.top }]; }));
+function arrSoltarEstilos(els) { els.forEach(x => { x.style.transform = ''; x.style.transition = ''; x.classList.remove('arr-lugar', 'arr-alzado'); }); }
+
+// --- slots ---
+const es = { timer: null, active: false, el: null, k: 0, x0: 0, y0: 0, s0: 0, caja: null, cards: [], tops: [], alto: 0, t: 0, raf: 0, yUlt: 0 };
+const ES_NO_ARRASTRA = 'input, textarea, .ed-move, .opt-info, .sug-act, .ed.open .ed-field, .ed.open .steppers, .ed.open .alts, .ed.open .btn';
+function esCancelar() { clearTimeout(es.timer); es.timer = null; es.el = null; }
+document.addEventListener('pointerdown', ev => {
+  const c = ev.target.closest('.ed-sheet .card.ed[data-ed]'); if (!c || ev.button > 0) return;
+  if (ev.target.closest(ES_NO_ARRASTRA)) return;
+  // una opción A/B/C (con más de una) se arrastra sola dentro del slot
+  if (ev.target.closest('.ed-opts .opt[data-k^="op:"]') && c.querySelectorAll('.ed-opts .opt[data-k^="op:"]').length > 1) return;
+  const caja = c.closest('.ed-sheet');
+  Object.assign(es, { el: c, k: +c.dataset.ed, x0: ev.clientX, y0: ev.clientY, yUlt: ev.clientY, caja, s0: caja.scrollTop, active: false });
+  es.timer = setTimeout(() => {
+    if (!es.el) return;
+    es.cards = [...caja.querySelectorAll('.card.ed[data-ed]')];
+    const st = caja.scrollTop;
+    es.tops = es.cards.map(x => x.getBoundingClientRect().top + st);
+    const r = c.getBoundingClientRect(), i = es.cards.indexOf(c);
+    const sig = es.cards[i + 1] || es.cards[i - 1];
+    // cuánto se corre cada vecino: el alto del slot que llevas más el espacio entre tarjetas
+    const hueco = sig ? (i + 1 < es.cards.length ? es.tops[i + 1] - es.tops[i] - r.height : es.tops[i] - es.tops[i - 1] - es.cards[i - 1].getBoundingClientRect().height) : 0;
+    es.alto = r.height + Math.max(0, hueco);
+    es.k = i; es.t = i; es.s0 = st; es.active = true;
+    es.cards.forEach(x => { if (x !== c) x.classList.add('arr-lugar'); });
+    c.classList.add('arr-alzado');
+    lp.suppress = true; arrVibrar(15);
+  }, ARR_ESPERA);
+});
+function esMover() {
+  es.raf = 0; if (!es.active) return;
+  const caja = es.caja, r = caja.getBoundingClientRect();
+  if (es.yUlt < r.top + 80) caja.scrollTop -= 10; else if (es.yUlt > r.bottom - 70) caja.scrollTop += 10;
+  const dy = es.yUlt - es.y0 + (caja.scrollTop - es.s0);
+  es.el.style.transform = `translateY(${dy}px) scale(1.02)`;
+  // a dónde iría: cuántos de los otros slots quedan con su mitad sobre el centro del que llevas
+  const alto = es.el.offsetHeight, centro = es.tops[es.k] + dy + alto / 2;
+  let t = 0; es.cards.forEach((x, j) => { if (j !== es.k && es.tops[j] + x.offsetHeight / 2 < centro) t++; });
+  if (t !== es.t) { es.t = t; arrVibrar(6); }
+  es.cards.forEach((x, j) => {
+    if (j === es.k) return;
+    const d = j > es.k && j <= t ? -es.alto : j < es.k && j >= t ? es.alto : 0;
+    x.style.transform = d ? `translateY(${d}px)` : '';
+  });
+  if (es.yUlt < r.top + 80 || es.yUlt > r.bottom - 70) es.raf = requestAnimationFrame(esMover);
+}
+document.addEventListener('pointermove', ev => {
+  if (!es.el) return;
+  if (!es.active) { if (Math.hypot(ev.clientX - es.x0, ev.clientY - es.y0) > 8) esCancelar(); return; }
+  ev.preventDefault(); es.yUlt = ev.clientY;
+  if (!es.raf) es.raf = requestAnimationFrame(esMover);
+}, { passive: false });
+document.addEventListener('touchmove', ev => { if (es.active) ev.preventDefault(); }, { passive: false });
+function esSoltar() {
+  if (!es.el) return;
+  const was = es.active, k = es.k, t = es.t, cards = es.cards, el = es.el;
+  esCancelar(); es.active = false; cancelAnimationFrame(es.raf); es.raf = 0;
+  if (!was) return;
+  setTimeout(() => { lp.suppress = false; }, 350);
+  const clave = x => x.dataset.id, antes = arrPos(cards, clave);
+  arrSoltarEstilos(cards);
+  const enSesion = t !== k && S.edRut === S.rut && S.logs.length;
+  if (t !== k && !enSesion) {
+    const idEd = S.ed != null && DAY[S.ed] ? DAY[S.ed].id : null;
+    const d = DAY.splice(k, 1)[0]; DAY.splice(t, 0, d);
+    S.ed = idEd ? DAY.findIndex(x => x.id === idEd) : null; resetSession();
+    guardarTodo();
+  } else if (enSesion) S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.';
+  render();
+  arrAsentar([...document.querySelectorAll('.ed-sheet .card.ed[data-ed]')], antes, clave);
+  if (el.isConnected) el.animate && el.animate([{ boxShadow: '0 14px 34px rgba(10, 20, 40, .28)' }, { boxShadow: '0 0 0 rgba(0,0,0,0)' }], { duration: 240, easing: 'ease-out' });
+}
+document.addEventListener('pointerup', esSoltar);
+document.addEventListener('pointercancel', esSoltar);
+document.addEventListener('contextmenu', ev => { if (ev.target.closest('.ed-sheet .card.ed')) ev.preventDefault(); });
+
+// --- opciones A/B/C dentro de un slot ---
+const ao = { timer: null, active: false, el: null, si: 0, k: 0, x0: 0, y0: 0, ops: [], pos: [], t: 0, xUlt: 0, yUlt: 0 };
+function aoCancelar() { clearTimeout(ao.timer); ao.timer = null; ao.el = null; }
+document.addEventListener('pointerdown', ev => {
+  const o = ev.target.closest('.ed-sheet .ed-opts .opt[data-k^="op:"]'); if (!o || ev.button > 0) return;
+  if (ev.target.closest('button, .opt-info, .sug-act')) return;
+  const card = o.closest('.card.ed[data-ed]'); if (!card) return;
+  const ops = [...card.querySelectorAll('.ed-opts .opt[data-k^="op:"]')]; if (ops.length < 2) return;
+  Object.assign(ao, { el: o, si: +card.dataset.ed, ops, x0: ev.clientX, y0: ev.clientY, xUlt: ev.clientX, yUlt: ev.clientY, active: false });
+  ao.timer = setTimeout(() => {
+    if (!ao.el) return;
+    ao.pos = ao.ops.map(x => { const r = x.getBoundingClientRect(); return { left: r.left, top: r.top, w: r.width, h: r.height }; });
+    ao.k = ao.ops.indexOf(o); ao.t = ao.k; ao.active = true;
+    ao.ops.forEach(x => { if (x !== o) x.classList.add('arr-lugar'); });
+    o.classList.add('arr-alzado');
+    lp.suppress = true; arrVibrar(15);
+  }, ARR_ESPERA);
+});
+document.addEventListener('pointermove', ev => {
+  if (!ao.el) return;
+  if (!ao.active) { if (Math.hypot(ev.clientX - ao.x0, ev.clientY - ao.y0) > 8) aoCancelar(); return; }
+  ev.preventDefault();
+  const dx = ev.clientX - ao.x0, dy = ev.clientY - ao.y0, p = ao.pos;
+  ao.el.style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`;
+  // la posición más cercana al centro de la opción que llevas
+  const cx = p[ao.k].left + p[ao.k].w / 2 + dx, cy = p[ao.k].top + p[ao.k].h / 2 + dy;
+  let t = 0, mejor = Infinity;
+  p.forEach((q, j) => { const d = Math.hypot(q.left + q.w / 2 - cx, q.top + q.h / 2 - cy); if (d < mejor) { mejor = d; t = j; } });
+  if (t !== ao.t) { ao.t = t; arrVibrar(6); }
+  // cada una se corre al lugar que le tocaría si soltaras ahora
+  const orden = ao.ops.map((_, j) => j); orden.splice(ao.k, 1); orden.splice(t, 0, ao.k);
+  orden.forEach((j, lugar) => {
+    if (j === ao.k) return;
+    const de = p[j], a = p[lugar];
+    ao.ops[j].style.transform = lugar === j ? '' : `translate(${a.left - de.left}px, ${a.top - de.top}px)`;
+  });
+}, { passive: false });
+document.addEventListener('touchmove', ev => { if (ao.active) ev.preventDefault(); }, { passive: false });
+function aoSoltar() {
+  if (!ao.el) return;
+  const was = ao.active, k = ao.k, t = ao.t, si = ao.si, ops = ao.ops;
+  aoCancelar(); ao.active = false;
+  if (!was) return;
+  setTimeout(() => { lp.suppress = false; }, 350);
+  const clave = x => x.dataset.k, antes = arrPos(ops, clave);
+  arrSoltarEstilos(ops);
+  const d = DAY[si];
+  if (d && t !== k) {
+    // si esta rutina está en curso, la opción que elegiste hoy sigue elegida aunque cambie de letra
+    const enCursoAqui = S.edRut === S.rut && S.alt && S.alt[si] != null, sel = enCursoAqui ? d.alts[S.alt[si]] : null;
+    const [x] = d.alts.splice(k, 1); d.alts.splice(t, 0, x);
+    if (sel != null) S.alt[si] = Math.max(0, d.alts.indexOf(sel));
+    guardarTodo();
+  }
+  render();
+  const card = document.querySelector(`.ed-sheet .card.ed[data-ed="${si}"]`);
+  if (card) arrAsentar([...card.querySelectorAll('.ed-opts .opt[data-k^="op:"]')], antes, clave);
+}
+document.addEventListener('pointerup', aoSoltar);
+document.addEventListener('pointercancel', aoSoltar);
+
 // Semana: qué día está bajo el dedo y qué pasa al soltar ahí.
 function semBajo(x, y) {
   const t = [...document.querySelectorAll('.sem-dia[data-sem]')].find(e => { const r = e.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top - 8 && y <= r.bottom; });
