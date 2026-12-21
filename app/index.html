@@ -1077,6 +1077,8 @@ main.app.pasando { opacity: 0; }
 .ed-pagina .ed-alzado { position: relative; z-index: 6; background: var(--surface); box-shadow: 0 14px 32px rgba(10, 20, 40, .35); }
 .ed-pagina .card.ed.ed-alzado { box-shadow: 0 0 0 10px var(--surface), 0 16px 36px rgba(10, 20, 40, .35); border-radius: 2px; }
 body.ed-arrastrando { -webkit-user-select: none; user-select: none; }
+/* el encabezado del editor también va sin vidrio: fondo lleno, sin desenfoque */
+header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--bg) !important; }
 .ed-listo { margin-top: 8px; }
 .ed-quitar { margin-top: 28px; }
 .btn:disabled { opacity: .4; cursor: default; }
