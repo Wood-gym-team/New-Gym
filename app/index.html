@@ -2202,12 +2202,14 @@ function restaurarSesion() {
 // Al recargar (deslizar hacia abajo) la app vuelve a la misma pantalla, no a Inicio (Italo 2026-12-02).
 // Se guarda en sessionStorage: dura mientras la pestaña o la app sigue abierta; al abrirla de cero parte en Inicio.
 function guardarVista() {
-  try { sessionStorage.setItem('gym-vista', JSON.stringify({ tab: S.tab, home: S.home, atras: S.atrasLista, rutId: RUT[S.rut] && RUT[S.rut].id })); } catch {}
+  try { sessionStorage.setItem('gym-vista', JSON.stringify({ tab: S.tab, home: S.home, atras: S.atrasLista, rutId: RUT[S.rut] && RUT[S.rut].id, pag: S.pag || null })); } catch {}
 }
 function restaurarVista(conSesion) {
   let v = null; try { v = JSON.parse(sessionStorage.getItem('gym-vista')); } catch { v = null; }
   if (!v || !['inicio', 'hoy', 'progreso', 'cuenta'].includes(v.tab)) return;
   S.tab = v.tab; S.home = v.home; S.atrasLista = v.atras; S.irRutina = false;
+  // al recargar con una página de Inicio abierta se vuelve a esa página (Metas no: se guarda al cerrar)
+  if (v.tab === 'inicio' && ['fza', 'cump', 'mus'].includes(v.pag)) S.pag = v.pag;
   if (!conSesion) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) S.rut = k; }
 }
 
