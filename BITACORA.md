@@ -43,6 +43,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina rehecho como página propia
+
+- Italo (2026-12-21): los intentos del 17 (PR 159 en main, PR 160 sin fusionar) y los de ChatGPT (PR 161-163, sin fusionar) no arreglaron Editar rutina en su Android: parpadeo al abrir, blancos al arrastrar y, con capas fijas, todo desordenado. Pidió volver a como estaba antes del 17 y rehacer la sección, quizás como página aparte con volver atrás.
+- Hecho: se revirtió el PR 159 entero (vuelve `render()` con `innerHTML`). Editar rutina ya no es una ventana encima de Entrenamiento: es una página con ‹ arriba (sin pestañas abajo); el botón o gesto atrás del celular vuelve a la lista en el mismo lugar. Sin vidrio ni animaciones.
+- Arrastre nuevo (`ea` en `app/index.html`): mantener apretado un slot o una opción A/B/C la levanta; los demás se corren al tiro (sin animación) y al soltar se guarda y se redibuja una sola vez, reusando las mismas fotos (no se recargan). No se redibuja durante el arrastre. Las fotos no reciben el dedo (sin menú de imagen ni arrastre del navegador), y si el navegador corta el gesto se suelta donde iba.
+- Fotos chicas (320 px, `app/fotos/`, de `scripts/armar_miniaturas.py`) en tarjetas y listas, traídas del PR 160.
+- Probado con Playwright en 390 × 844 con toques simulados: mover slots y A/B/C, desplazar sin arrastrar, atrás y volver al mismo lugar, ventanas encima del editor, sin errores. Falta la prueba de Italo en Android.
+
 ## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina sin parpadeo y A/B/C arrastrables
 
 - Italo: al tocar el lápiz de una rutina había un parpadeo leve, y al mover un slot sobre otro "se sale, aparece de nuevo y de repente se arregla". Pidió que sea fluido y poder mover A/B/C dentro de un slot manteniendo apretado.
