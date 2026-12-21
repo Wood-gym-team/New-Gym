@@ -43,6 +43,22 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina rehecho como página propia
+
+- Italo (2026-12-21): los intentos del 17 (PR 159 en main, PR 160 sin fusionar) y los de ChatGPT (PR 161-163, sin fusionar) no arreglaron Editar rutina en su Android: parpadeo al abrir, blancos al arrastrar y, con capas fijas, todo desordenado. Pidió volver a como estaba antes del 17 y rehacer la sección, quizás como página aparte con volver atrás.
+- Hecho: se revirtió el PR 159 entero (vuelve `render()` con `innerHTML`). Editar rutina ya no es una ventana encima de Entrenamiento: es una página con ‹ arriba (sin pestañas abajo); el botón o gesto atrás del celular vuelve a la lista en el mismo lugar. Sin vidrio ni animaciones.
+- Arrastre nuevo (`ea` en `app/index.html`): mantener apretado un slot o una opción A/B/C la levanta; los demás se corren al tiro (sin animación) y al soltar se guarda y se redibuja una sola vez, reusando las mismas fotos (no se recargan). No se redibuja durante el arrastre. Las fotos no reciben el dedo (sin menú de imagen ni arrastre del navegador), y si el navegador corta el gesto se suelta donde iba.
+- Fotos chicas (320 px, `app/fotos/`, de `scripts/armar_miniaturas.py`) en tarjetas y listas, traídas del PR 160.
+- Probado con Playwright en 390 × 844 con toques simulados: mover slots y A/B/C, desplazar sin arrastrar, atrás y volver al mismo lugar, ventanas encima del editor, sin errores. Falta la prueba de Italo en Android.
+
+## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina sin parpadeo y A/B/C arrastrables
+
+- Italo: al tocar el lápiz de una rutina había un parpadeo leve, y al mover un slot sobre otro "se sale, aparece de nuevo y de repente se arregla". Pidió que sea fluido y poder mover A/B/C dentro de un slot manteniendo apretado.
+- Causa: `render()` rehacía toda la pantalla con `innerHTML` en cada toque (fotos que se vuelven a cargar, vidrio que se rehace) y una sincronización a mitad de un arrastre soltaba la tarjeta. Además, al terminar de subir, la ventana pasaba de golpe de fondo lleno a vidrio.
+- Hecho: `render()` ahora compara el HTML nuevo con el que está en pantalla y cambia solo lo distinto (`pintarRaiz`, `morfar`); los nodos con `id`, `data-id` o `data-k` se emparejan por clave. No se redibuja mientras se arrastra (`arrastrando()`). La ventana pasa a vidrio suave (clase `asentando`). En Editar rutina, slots (`es`) y opciones A/B/C (`ao`) se arrastran con los demás corriéndose para hacer lugar y se asientan deslizándose al soltar.
+- Probado con Playwright (390 × 844): 25 redibujos seguidos dan el mismo DOM que con `innerHTML`, sin errores; fondo y fotos no se rehacen al abrir Editar ni al mover; arrastres de sesión, lista de rutinas y calendario siguen igual que en `main`.
+- Pendiente: que Italo lo pruebe en su Android con la versión de prueba del PR. Commit: el de este PR.
+
 ## 2026-12-16 · Claude (hilo "Separar mis datos reales de los de prueba") · Modo pruebas para administradores
 
 - Italo empieza a usar la app en serio esta semana y no quiere que sus pruebas de administrador (crear, mover, borrar rutinas, sesiones de ejemplo) le pisen las rutinas reales.

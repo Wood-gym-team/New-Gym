@@ -1068,9 +1068,15 @@ main.app.pasando { opacity: 0; }
 .base-sheet .arm-res .rut-fig .bodyfig, .base-sheet .arm-res .rut-fig svg { height: 60px; }
 .rut-exs li > .arm-alts { display: block; float: none; clear: both; font-size: 12px; margin-top: 1px; }
 .emp-libre svg { width: 12px; height: 12px; fill: currentColor; }
-.sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
-.ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
-.ed-sheet-top .btn { padding: 8px 16px; }
+/* Editar rutina como página (Italo 2026-12-21) */
+.ed-pagina { display: flex; flex-direction: column; gap: 12px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+/* las fotos no reciben el dedo: así mantener apretado no abre el menú de la imagen ni la arrastra el navegador */
+.ed-pagina img { pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.ed-pagina .card.ed, .ed-pagina .ed-opts .opt { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* lo que llevas con el dedo va encima, con sombra; los demás se corren al tiro, sin animación */
+.ed-pagina .ed-alzado { position: relative; z-index: 6; background: var(--surface); box-shadow: 0 14px 32px rgba(10, 20, 40, .35); }
+.ed-pagina .card.ed.ed-alzado { box-shadow: 0 0 0 10px var(--surface), 0 16px 36px rgba(10, 20, 40, .35); border-radius: 2px; }
+body.ed-arrastrando { -webkit-user-select: none; user-select: none; }
 .ed-listo { margin-top: 8px; }
 .ed-quitar { margin-top: 28px; }
 .btn:disabled { opacity: .4; cursor: default; }
@@ -1381,14 +1387,13 @@ body::before {
 }
 .sheet-arriba > .sheet { border-radius: 0 0 var(--r-ventana) var(--r-ventana); border-bottom: 1px solid var(--vidrio-borde); }
 .sheet.ex-sheet { border-radius: 0; }
-.sheet.ed-sheet { background: var(--vidrio-hoja); }
 .sheet-bg > .sheet.entrando { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 /* las fotos de los ejercicios esperan sobre un fondo apagado, no blanco: al redibujar no destellan */
 .opt-pic:has(img) { background: var(--surface-2); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .top { background: var(--roble-cromo, var(--bg)); }
   .tabs { background: var(--surface); }
-  .sheet, .sheet.ed-sheet { background: var(--bg); }
+  .sheet { background: var(--bg); }
 }
 /* cerrar: rápido y sin ease-in */
 .sheet-bg.saliendo { animation: fondoFuera 200ms var(--ease-out) forwards; }
@@ -1682,6 +1687,13 @@ Object.entries(CAT.EX).forEach(([id, e]) => { TEC[id] = { como: e.como, ojo: e.c
 // fotos: free-exercise-db (dominio público), 2 cuadros por ejercicio; el service worker las guarda para usarlas sin señal
 const IMG = {};
 Object.entries(CAT.EX).forEach(([id, e]) => { if (e.img && e.img.length === 2) IMG[id] = e.img; });
+// Fotos chicas (320 px, app/fotos/, las arma scripts/armar_miniaturas.py) para tarjetas y listas: las grandes miden
+// 850 px y, con decenas en Editar rutina, Chrome en Android se quedaba sin memoria y dibujaba en blanco (Italo 2026-12-17).
+// Las grandes quedan para el detalle del ejercicio.
+const FOTOS_GH = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+const fotoChica = src => src.startsWith(FOTOS_GH) ? 'fotos/' + src.slice(FOTOS_GH.length).replace('/', '_') : src;
+const IMGM = {};
+Object.entries(IMG).forEach(([id, l]) => { IMGM[id] = l.map(fotoChica); });
 const SHORT = {};
 let DAY = [];
 // Rutinas del usuario, en el orden de la rotación ({ id, name, last, slots }). Se leen y guardan con app/datos/.
@@ -2129,7 +2141,7 @@ async function recargarRegistro() {
   const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
   S.lastDone = ult ? ult.k : RUT.length - 1;
   // fotos de las rutinas: se piden para que el service worker las guarde y se vean sin señal
-  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMG[a] || []).forEach(src => { const im = new Image(); im.src = src; }))));
+  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMGM[a] || []).forEach(src => { const im = new Image(); im.src = src; }))));
 }
 
 async function cargarRutinas() {
@@ -4269,7 +4281,7 @@ const EXC_GRUPOS = [
 ];
 // el foco de Armar rutina sigue con Brazos junto: así lo entiende ArmarRutina (ZONAS en armar-rutina.js)
 const FOCO_GRUPOS = [...EXC_GRUPOS.filter(g => !['Bíceps', 'Tríceps'].includes(g.n)).slice(0, 4), { n: 'Brazos', m: ['bi', 'tri', 'ante'], v: '137,200,542,360' }, EXC_GRUPOS.find(g => g.n === 'Abdomen')];
-const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMG[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
+const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMGM[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
 // Filtro por zonas (Italo y Franco 2026-12-11): arriba van 3 zonas genéricas y «Ver todos». Al tocar una zona se abre
 // la hoja con sus músculos (tarjetas con el muñeco chico) y de ahí la lista de ejercicios. El tren superior se separa
 // en Empuje y Tirón (Italo 2026-12-13) para que se entienda qué mueve cada músculo.
@@ -4643,7 +4655,7 @@ function slotCard(si) {
   const alts = d.alts.map((id, k) => {
     const x = EX[id], on = k === altIdx(si), b = !!S.busy[id];
     return `<button class="opt ${on?'on':''} ${b?'busy':''}" data-a="pick" data-v="${k}" aria-pressed="${on}" aria-label="${LET[k]}: ${x.n}">
-      <span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt=""><img class="f2" src="${IMG[id][1]}" alt="">` : `<span class="opt-n">${SHORT[id] || x.n}</span>`}<span class="opt-l">${LET[k]}</span><span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${x.n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>
+      <span class="opt-pic">${IMG[id] ? `<img src="${IMGM[id][0]}" alt=""><img class="f2" src="${IMGM[id][1]}" alt="">` : `<span class="opt-n">${SHORT[id] || x.n}</span>`}<span class="opt-l">${LET[k]}</span><span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${x.n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>
       <span class="opt-s">${x.last ? `${fmt(x.last.w)} kg` : 'Nuevo'}</span>
       ${b ? '<span class="opt-b">Ocupado</span>' : ''}</button>`;
   }).join('');
@@ -4786,7 +4798,7 @@ function pickerHtml() {
   const used = fresh ? [] : DAY[S.ed].alts;
   const ref = fresh ? null : EX[DAY[S.ed].alts[0]];
   const q = (S.q || '').trim();
-  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`; };
+  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMGM[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`; };
   // con una zona elegida arriba (Italo 2026-12-14): la misma lista que el filtro de Entrenamiento, completa y en orden
   if (EXZ.some(x => x.n === S.pkGrupo)) {
     const { prin, apoyo } = exzOrden(S.pkGrupo, S.pkMus, id => !used.includes(id) && (!q || exCoincide(EX[id], q)));
@@ -4799,7 +4811,7 @@ function pickerHtml() {
   let sug = '';
   if (ref && !q && S.cambiarK == null) {
     const ids = altOtros(DAY[S.ed]).slice(0, 3).map(([id]) => id);
-    sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span><span class="state free">Agregar</span></button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
+    sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMGM[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span><span class="state free">Agregar</span></button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
     list = list.filter(([id]) => !ids.includes(id));
   }
   return sug + list.slice(0, 12).map(([id]) => fila(id)).join('') || '<p class="small muted">No hay coincidencias.</p>';
@@ -4967,12 +4979,16 @@ const prioIcon = lvl => `<button class="pico ${lvl}" data-a="prioSheet" aria-lab
 const LET = 'ABCD', MAXALT = 4;
 const altRows = d => d.alts.map((a, k) => `<div class="alt"><span class="letter">${LET[k]}</span><span style="min-width:0"><span class="name">${EX[a].n}</span><br><span class="sub">${EX[a].eq} · ${EX[a].p.map(m=>MUS[m]).join(', ')}</span></span>
         <span class="ed-move"><button data-a="altMove" data-v="${k},-1" aria-label="Subir" ${k===0?'disabled':''}>↑</button><button data-a="altMove" data-v="${k},1" aria-label="Bajar" ${k===d.alts.length-1?'disabled':''}>↓</button><button data-a="altDel" data-v="${k}" aria-label="Quitar" ${d.alts.length===1?'disabled':''}>✕</button></span></div>`).join('');
-// Editar rutina: ventana que se abre encima de Sesión (Italo 2026-11-30), no una pestaña aparte.
-function edSheet() {
-  return `<div class="sheet-bg" data-a="edClose"><div class="sheet pick ed-sheet" data-a="noop">
-    <div class="ed-sheet-top"><h2>${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? 'Nueva rutina' : 'Editar rutina'}</h2></div>
-    ${viewRutina()}
-  </div></div>`;
+// Editar rutina: página propia con ‹ para volver (Italo 2026-12-21; antes una ventana encima de Entrenamiento).
+// Sin la pantalla de atrás, sin vidrio y sin animaciones al abrir: en Android la ventana superpuesta parpadeaba
+// y dejaba partes en blanco al arrastrar.
+function edPagina() {
+  const nueva = S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva;
+  return `<header class="top top-sesion ed-cab">
+      <button class="top-atras" data-a="edClose" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
+      <div class="top-l"><h1>${nueva ? 'Nueva rutina' : 'Editar rutina'}</h1></div>
+    </header>
+    <section class="ed-pagina">${viewRutina()}</section>`;
 }
 // ---------- Ordena tus opciones (Italo 2026-12-10) ----------
 // Arriba las opciones del slot, que se ordenan arrastrando por las tres líneas. Abajo el resto de los ejercicios,
@@ -5079,8 +5095,8 @@ function sugAlts(d) {
 }
 // Las opciones del slot como se ven en Sesión (fotos A/B/C), más las sugeridas por confirmar.
 function edTiles(d, i) {
-  const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt="">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
-  const mine = d.alts.map((id, k) => `<div class="opt">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
+  const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMGM[id][0]}" alt="" draggable="false">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
+  const mine = d.alts.map((id, k) => `<div class="opt" data-k="${id}">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
   const sug = sugAlts(d).map(id => `<div class="opt sug">${pic(id, '')}<span class="opt-s">${EX[id].n}</span>
       <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Elegir otro en vez de ${EX[id].n}">Otro</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
   const all = mine.concat(sug);
@@ -5222,8 +5238,12 @@ function ponerCerrar(r) {
   });
 }
 
+// arrastre en Editar rutina (ver «Editar rutina: arrastrar» más abajo)
+const ea = { modo: null, timer: null, activo: false, pendiente: false, el: null, els: [], tops: [], altos: [], rects: [], k: 0, t: 0, si: 0, x0: 0, y0: 0, sy0: 0, xUlt: 0, yUlt: 0, raf: 0 };
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
+  // mientras arrastras en Editar rutina no se redibuja (una sincronización a mitad de camino soltaba la tarjeta)
+  if (ea.activo) { ea.pendiente = true; return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   const views = { inicio: viewInicioApp, hoy: viewHoy, progreso: viewProgreso, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
@@ -5236,14 +5256,19 @@ function render() {
   const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'inicio' || sinTop ? '' : clockTxt();
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
-  const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
+  const editando = !!(S.edSheet && RUT[S.edRut]), yaEditando = !!r.querySelector('.ed-pagina');
   // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
   const pgAnterior = r.querySelector('.pg-hoja'), pgScroll = pgAnterior?.scrollTop;
   const baseScroll = r.querySelector('.base-sheet')?.scrollTop;
   const pesoScroll = r.querySelector('.peso-inicial')?.scrollTop;
   const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
-  const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
+  const anc = S.edAncla && yaEditando ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
+  // al volver de Editar, la lista queda donde estaba; el navegador no la mueve por su cuenta mientras tanto
+  if (editando && !yaEditando) { S.edVolverY = scrollY; try { history.scrollRestoration = 'manual'; } catch (e) {} }
+  // las fotos del editor ya abiertas se vuelven a usar tal cual: no se recargan ni destellan al redibujar
+  const fotosEd = new Map();
+  if (editando) r.querySelectorAll('.ed-pagina img').forEach(i => { const k = i.getAttribute('src'); fotosEd.set(k, [...(fotosEd.get(k) || []), i]); });
   // Las imágenes fijas de los encabezados no se recrean: usarIconosFijos() pone el nodo ya decodificado
   // (antes parpadeaban, Italo 2026-12-09, y aparecían tarde al cambiar de pestaña, 2026-12-11).
   renderPendiente = false;
@@ -5259,19 +5284,18 @@ function render() {
   // Entrar a una sesión (rutina, sin rutina, seguir): la lista solo pasa por el historial sin verse, y la sesión
   // aparece subiendo suave en vez de cambiar de golpe (Italo 2026-12-14)
   const vista = S.tab === 'hoy' && !S.home ? 'sesion' : S.tab, pasando = !!(S.irRutina && !S.pantalla && S.tab === 'hoy');
-  r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}">
-    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
+  r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}${editando ? ' editando' : ''}">
+    ${editando ? edPagina() : `    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
       <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="marca-wood" aria-hidden="true"></i><i class="marca-gym" aria-hidden="true"></i>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${S.tab === 'inicio' ? empBoton(true) : fab}
     </header>`}
-    ${(views[S.tab] || views.inicio)()}
+    ${(views[S.tab] || views.inicio)()}`}
   </main>
-  <nav class="tabs"><div class="tabs-in">
+  ${editando ? '' : `<nav class="tabs"><div class="tabs-in">
     ${[['inicio','Inicio'],['hoy','Entrenamiento'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
-  </div></nav>
-  ${S.edSheet ? edSheet() : ''}
+  </div></nav>`}
   ${S.metasVer ? metasSheet() : ''}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.pctInfo != null && DAY[S.pctInfo] ? pctInfoSheet(S.pctInfo) : ''}
@@ -5328,9 +5352,15 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   excFlip();
   llamarEntrenar();
   S.pulse = false; S.restIn = false;
-  { const sh = r.querySelector('.ed-sheet'); if (sh && shTop != null) { sh.scrollTop = shTop;
-      const a2 = ancY != null ? sh.querySelector(`[data-id="${S.edAncla}"]`) : null; if (a2) sh.scrollTop += a2.getBoundingClientRect().top - ancY; }
-    S.edAncla = null; }
+  if (editando) {
+    r.querySelectorAll('.ed-pagina img').forEach(n => { const v = (fotosEd.get(n.getAttribute('src')) || []).shift(); if (v) { v.className = n.className; n.replaceWith(v); } });
+    if (!yaEditando) window.scrollTo(0, 0);
+    const a2 = ancY != null ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null; if (a2) window.scrollBy(0, a2.getBoundingClientRect().top - ancY);
+  } else if (yaEditando && S.edVolverY != null) {
+    const y = S.edVolverY; S.edVolverY = null; window.scrollTo(0, y);
+    setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch (e) {} }, 500);
+  }
+  S.edAncla = null;
   { const sh = r.querySelector('.fza-sheet'); if (sh && fzTop != null) sh.scrollTop = fzTop; }
   for (const [sel, pos] of [['.base-sheet', baseScroll], ['.peso-inicial', pesoScroll]]) {
     const sh = r.querySelector(sel);
@@ -5380,7 +5410,7 @@ const VENTANAS_SIN_HISTORIAL = !!VIGIAS && /Android/i.test(navigator.userAgent);
 // el segundo paso de «Ordena tus opciones» reemplaza la hoja, pero cuenta como un nivel más para que atrás vuelva al primero
 function nVentanas() { return document.querySelectorAll('#root .sheet-bg[data-a]').length + (S.altSheet && S.altElige ? 1 : 0); }
 function nivelAtras() {
-  return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
+  return (S.edSheet ? 1 : 0) + (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
 }
 function armarVigias() {
   if (!VIGIAS) return;
@@ -5421,6 +5451,7 @@ function armarAtras() {
 function atras() {
   const bg = [...document.querySelectorAll('#root .sheet-bg[data-a]')].pop();
   if (bg) { act(bg.dataset.a, bg.dataset.v); return; }
+  if (S.edSheet) { act('edClose'); return; }
   if (S.tab === 'hoy' && !S.home && S.atrasLista) { S.home = true; window.scrollTo(0, 0); guardarTodo(); render(); return; }
   if (S.tab !== 'inicio') { act('tab', 'inicio'); return; }
 }
@@ -5543,6 +5574,95 @@ const lpDrop = () => {
 document.addEventListener('pointerup', lpDrop);
 document.addEventListener('pointercancel', lpDrop);
 
+// ---------- Editar rutina: arrastrar slots y opciones A/B/C (Italo 2026-12-21, rehecho) ----------
+// Mantener apretado un slot (o una opción A/B/C, si el slot tiene dos o más) lo levanta. Mientras lo mueves, los
+// demás se corren al lugar que les tocaría, sin animaciones (en Android cada animación obligaba a redibujar y
+// destellaba). Al soltar, todo ya está donde va: se guarda el orden y se redibuja una vez, reusando las fotos.
+// No se redibuja mientras arrastras.
+const ED_ESPERA = 380;
+const ED_NO_ARRASTRA = 'input, textarea, select, .ed-move, .opt-info, .sug-act, .ed.open .ed-field, .ed.open .steppers, .ed.open .alts, .ed.open .btn';
+function eaLimpiar() { clearTimeout(ea.timer); ea.timer = null; cancelAnimationFrame(ea.raf); ea.raf = 0; }
+document.addEventListener('pointerdown', ev => {
+  if (!S.edSheet || ea.el || (ev.pointerType === 'mouse' && ev.button > 0)) return;
+  const card = ev.target.closest('.ed-pagina .card.ed[data-ed]'); if (!card || ev.target.closest(ED_NO_ARRASTRA)) return;
+  const op = ev.target.closest('.ed-opts .opt[data-k]');
+  const modo = op && card.querySelectorAll('.ed-opts .opt[data-k]').length > 1 ? 'op' : 'slot';
+  Object.assign(ea, { modo, el: modo === 'op' ? op : card, si: +card.dataset.ed, x0: ev.clientX, y0: ev.clientY, xUlt: ev.clientX, yUlt: ev.clientY, activo: false, pendiente: false });
+  ea.timer = setTimeout(eaLevantar, ED_ESPERA);
+});
+function eaLevantar() {
+  if (!ea.el || !ea.el.isConnected) { ea.el = null; return; }
+  ea.els = ea.modo === 'op' ? [...ea.el.parentNode.querySelectorAll('.opt[data-k]')] : [...document.querySelectorAll('.ed-pagina .card.ed[data-ed]')];
+  ea.rects = ea.els.map(x => x.getBoundingClientRect());
+  ea.sy0 = scrollY; ea.tops = ea.rects.map(r => r.top + scrollY); ea.altos = ea.rects.map(r => r.height);
+  ea.k = ea.els.indexOf(ea.el); ea.t = ea.k; ea.activo = true;
+  ea.el.classList.add('ed-alzado'); document.body.classList.add('ed-arrastrando');
+  lp.suppress = true; if (navigator.vibrate) navigator.vibrate(15);
+  eaMover();
+}
+// orden que quedaría si sueltas en t: índices originales en su nuevo lugar
+const eaOrden = t => { const o = ea.els.map((_, j) => j); o.splice(ea.k, 1); o.splice(t, 0, ea.k); return o; };
+function eaMover() {
+  ea.raf = 0; if (!ea.activo) return;
+  let sigue = false;
+  if (ea.modo === 'slot') {
+    if (ea.yUlt < 100) { scrollBy(0, -12); sigue = true; } else if (ea.yUlt > innerHeight - 80) { scrollBy(0, 12); sigue = true; }
+    const dy = ea.yUlt - ea.y0 + (scrollY - ea.sy0), k = ea.k, centro = ea.tops[k] + dy + ea.altos[k] / 2;
+    let t = 0; ea.els.forEach((_, j) => { if (j !== k && ea.tops[j] + ea.altos[j] / 2 < centro) t++; });
+    if (t !== ea.t && navigator.vibrate) navigator.vibrate(6);
+    ea.t = t;
+    // dónde queda cada uno: se apilan en el nuevo orden con el mismo espacio entre tarjetas
+    const n = ea.els.length, hueco = n > 1 ? ea.tops[1] - ea.tops[0] - ea.altos[0] : 0;
+    let y = ea.tops[0];
+    eaOrden(t).forEach(j => { if (j !== k) ea.els[j].style.transform = y === ea.tops[j] ? '' : `translateY(${y - ea.tops[j]}px)`; y += ea.altos[j] + hueco; });
+    ea.el.style.transform = `translateY(${dy}px)`;
+  } else {
+    const dx = ea.xUlt - ea.x0, dy = ea.yUlt - ea.y0, R = ea.rects, k = ea.k;
+    const cx = R[k].left + R[k].width / 2 + dx, cy = R[k].top + R[k].height / 2 + dy;
+    let t = k, mejor = Infinity;
+    R.forEach((q, j) => { const d = Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy); if (d < mejor) { mejor = d; t = j; } });
+    if (t !== ea.t && navigator.vibrate) navigator.vibrate(6);
+    ea.t = t;
+    eaOrden(t).forEach((j, lugar) => { if (j !== k) ea.els[j].style.transform = lugar === j ? '' : `translate(${R[lugar].left - R[j].left}px, ${R[lugar].top - R[j].top}px)`; });
+    ea.el.style.transform = `translate(${dx}px, ${dy}px)`;
+  }
+  if (sigue) ea.raf = requestAnimationFrame(eaMover);
+}
+document.addEventListener('pointermove', ev => {
+  if (!ea.el) return;
+  if (!ea.activo) { if (Math.hypot(ev.clientX - ea.x0, ev.clientY - ea.y0) > 8) { eaLimpiar(); ea.el = null; } return; }
+  ev.preventDefault(); ea.xUlt = ev.clientX; ea.yUlt = ev.clientY;
+  if (!ea.raf) ea.raf = requestAnimationFrame(eaMover);
+}, { passive: false });
+document.addEventListener('touchmove', ev => { if (ea.activo) ev.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('.ed-pagina')) ev.preventDefault(); });
+document.addEventListener('dragstart', ev => { if (ev.target.closest && ev.target.closest('.ed-pagina')) ev.preventDefault(); });
+function eaSoltar() {
+  if (!ea.el) return;
+  const { activo, modo, k, t, si, els } = ea;
+  eaLimpiar(); ea.el = null; ea.activo = false; document.body.classList.remove('ed-arrastrando');
+  if (!activo) return;
+  setTimeout(() => { lp.suppress = false; }, 350);
+  const d = DAY[si];
+  if (t !== k && modo === 'slot' && S.edRut === S.rut && S.logs.length) S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.';
+  else if (t !== k && modo === 'slot') {
+    const idEd = S.ed != null && DAY[S.ed] ? DAY[S.ed].id : null;
+    const [x] = DAY.splice(k, 1); DAY.splice(t, 0, x);
+    S.ed = idEd ? DAY.findIndex(z => z.id === idEd) : null; resetSession(); guardarTodo();
+  } else if (t !== k && d) {
+    // si la rutina está en curso, la opción de hoy sigue elegida aunque cambie de letra (sin elegir, es la A)
+    const sel = S.edRut === S.rut ? d.alts[altIdx(si)] : null;
+    const [x] = d.alts.splice(k, 1); d.alts.splice(t, 0, x);
+    if (sel != null) S.alt[si] = Math.max(0, d.alts.indexOf(sel));
+    guardarTodo();
+  }
+  els.forEach(x => { x.style.transform = ''; x.classList.remove('ed-alzado'); });
+  ea.pendiente = false; render();
+}
+document.addEventListener('pointerup', eaSoltar);
+// si el navegador corta el gesto (pasa en Android), se suelta donde iba, sin saltar de vuelta
+document.addEventListener('pointercancel', eaSoltar);
+
 // mantener apretada una rutina de la lista para cambiarla de lugar en la rotación (Italo 2026-11-30)
 // mantener apretado para mover: rutinas en la lista (tipo 'rut') y slots en el editor (tipo 'ed') (Italo 2026-11-30)
 const rp = { timer: null, active: false, el: null, k: null, y0: 0, x0: 0, target: null, tipo: null, caja: null, s0: 0 };
@@ -5552,8 +5672,7 @@ function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySe
 document.addEventListener('pointerdown', ev => {
   let c = ev.target.closest(RP_SEL.rut), tipo = 'rut';
   if (c && ev.target.closest('.rut-acts, .rut-det')) return;
-  if (!c) { c = ev.target.closest(RP_SEL.ed); tipo = 'ed'; if (!c || ev.target.closest('input, .ed-move, .opt-info, .sug-act, .ed.open .ed-field, .ed.open .btn, .ed.open .steppers')) return; }
-  if (!c) return;
+  if (!c) return; // los slots de Editar rutina tienen su propio arrastre (ea)
   const caja = tipo === 'ed' ? c.closest('.ed-sheet') : null;
   Object.assign(rp, { el: c, tipo, caja, s0: caja ? caja.scrollTop : 0, k: tipo === 'rut' ? +c.dataset.rut : +c.dataset.ed, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
   rp.timer = setTimeout(() => { rp.active = true; c.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
