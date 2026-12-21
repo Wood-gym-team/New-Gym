@@ -43,6 +43,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Recuadros de Inicio en su propia página
+
+- Italo, tras probar Editar rutina como página ("Quedó perfecto"): que los recuadros de Inicio funcionen igual, sin ventana encima ni salto a Progreso.
+- `S.pag` (`fza`, `cump`, `mus`, `metas`) y `pagInicio()`: encabezado con ‹ sin vidrio, sin pestañas, atrás del celular cierra (`nivelAtras`/`atras`), vuelve a Inicio en el mismo lugar (`S.pagVolverY`, antes `S.edVolverY`, sirve también para Editar rutina). `pgTitulo`/`pgPlegada` muestran el detalle abierto y sin plegar en su página. `bodyContenido()` y `metasContenido()` salen de sus ventanas; la ventana de músculos sigue en Entrenamiento, la de metas ya no existe (es página). "Ver punto" de comentarios reabre la página.
+- Las hojas internas (Ver todos los músculos, Por ejercicio, la i) siguen siendo ventanas sobre la página.
+- Pendiente: que Italo lo pruebe en su Android. Rama sale de la del PR #164 (Editar rutina como página), que aún no se fusiona.
+
 ## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina rehecho como página propia
 
 - Italo (2026-12-21): los intentos del 17 (PR 159 en main, PR 160 sin fusionar) y los de ChatGPT (PR 161-163, sin fusionar) no arreglaron Editar rutina en su Android: parpadeo al abrir, blancos al arrastrar y, con capas fijas, todo desordenado. Pidió volver a como estaba antes del 17 y rehacer la sección, quizás como página aparte con volver atrás.

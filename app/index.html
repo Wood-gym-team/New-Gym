@@ -1078,6 +1078,9 @@ main.app.pasando { opacity: 0; }
 .ed-pagina .card.ed.ed-alzado { box-shadow: 0 0 0 10px var(--surface), 0 16px 36px rgba(10, 20, 40, .35); border-radius: 2px; }
 body.ed-arrastrando { -webkit-user-select: none; user-select: none; }
 /* el encabezado del editor también va sin vidrio: fondo lleno, sin desenfoque */
+.pagina { display: flex; flex-direction: column; gap: 12px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+.pg-resumen.pg-fijo { cursor: default; }
+/* encabezado de las páginas propias (Editar rutina y las de Inicio): sin vidrio */
 header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--bg) !important; }
 .ed-listo { margin-top: 8px; }
 .ed-quitar { margin-top: 28px; }
@@ -2199,12 +2202,14 @@ function restaurarSesion() {
 // Al recargar (deslizar hacia abajo) la app vuelve a la misma pantalla, no a Inicio (Italo 2026-12-02).
 // Se guarda en sessionStorage: dura mientras la pestaña o la app sigue abierta; al abrirla de cero parte en Inicio.
 function guardarVista() {
-  try { sessionStorage.setItem('gym-vista', JSON.stringify({ tab: S.tab, home: S.home, atras: S.atrasLista, rutId: RUT[S.rut] && RUT[S.rut].id })); } catch {}
+  try { sessionStorage.setItem('gym-vista', JSON.stringify({ tab: S.tab, home: S.home, atras: S.atrasLista, rutId: RUT[S.rut] && RUT[S.rut].id, pag: S.pag || null })); } catch {}
 }
 function restaurarVista(conSesion) {
   let v = null; try { v = JSON.parse(sessionStorage.getItem('gym-vista')); } catch { v = null; }
   if (!v || !['inicio', 'hoy', 'progreso', 'cuenta'].includes(v.tab)) return;
   S.tab = v.tab; S.home = v.home; S.atrasLista = v.atras; S.irRutina = false;
+  // al recargar con una página de Inicio abierta se vuelve a esa página (Metas no: se guarda al cerrar)
+  if (v.tab === 'inicio' && ['fza', 'cump', 'mus'].includes(v.pag)) S.pag = v.pag;
   if (!conSesion) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) S.rut = k; }
 }
 
@@ -2950,7 +2955,7 @@ function act(a, v) {
     case 'finSi': S.finConf = false; act('finish'); return;
     case 'cambioSi': { const c = S.cambio; S.cambio = null; if (!c) break; S.cambioOk = true; act(c.a, c.v); return; }
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.pag = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -2960,6 +2965,9 @@ function act(a, v) {
     case 'cumpVer': S.cumpVer = !S.cumpVer; break;
     // ir a una parte de Progreso (desde los resúmenes de Inicio o el índice de arriba)
     case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; S.pgFold = S.pgFold || {}; S.pgFold[{ 'pg-cump': 'cump', 'pg-const': 'const', 'pg-fza': 'fza', 'pg-rec': 'rec' }[v]] = false; break;
+    // páginas de Inicio (Italo 2026-12-21): se abren como Editar rutina, sin ventana encima ni cambio de pestaña
+    case 'pag': S.pag = v; if (v === 'mus') S.bodyMode = 'semana'; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; break;
+    case 'pagCerrar': if (S.pag === 'metas') { act('metasCerrar'); return; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; break;
     case 'pgDetalle':
       S.pgDetalle = v || null;
       if (v === 'cumpMusculo') S.cumpGrupo = {};
@@ -3301,7 +3309,7 @@ function act(a, v) {
       else S.pausedAt = Date.now();
       break;
     case 'bodyClose': S.bodySheet = false; break;
-    case 'metasAbrir': S.metasVer = true; S.metasAntes = JSON.stringify(metasPropias()); break;
+    case 'metasAbrir': S.metasVer = true; S.pag = 'metas'; S.metasAntes = JSON.stringify(metasPropias()); break;
     // − / +: de 1 en 1; bajo 1 queda sin meta. El máximo sigue al mínimo con la misma holgura (2 si no tenía)
     case 'metaPaso': {
       const [m, d] = String(v).split(','), r = META[m], n = (r ? r[0] : 0) + +d;
@@ -3314,7 +3322,7 @@ function act(a, v) {
     // opcional por persona (Italo 2026-12-16): el día comodín es un extra y las metas se planifican sin él
     case 'comodinAparte': { S.comodinAparte = !S.comodinAparte; const v = S.comodinAparte; enCola(() => DB.ajustes.guardar({ comodinAparte: v })); break; }
     case 'metasCerrar': {
-      S.metasVer = false;
+      S.metasVer = false; if (S.pag === 'metas') S.pag = null;
       const propias = metasPropias();
       // Series pendientes se rearma con las metas nuevas al tiro, sin esperar la próxima sincronización
       if (JSON.stringify(propias) !== S.metasAntes) { enCola(() => DB.ajustes.guardar({ metas: propias })); armarComodin(); }
@@ -3682,7 +3690,7 @@ function porEjercicioFuerza() {
 function fuerzaMini() {
   const r = fuerzaResumen(), n = FZA.sem.length;
   return `<section class="inicio-seccion">
-    <button class="cump-mini" data-a="irProgreso" data-v="pg-fza" aria-label="Ver el avance de fuerza">
+    <button class="cump-mini" data-a="pag" data-v="fza" aria-label="Ver el avance de fuerza">
       ${fuerzaCabeza(r, n)}
       <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
     </button>
@@ -3837,11 +3845,12 @@ function cumpInfoSheet({ R, ws, W }) {
 }
 function viewInicioApp() {
   const d = cumpDatos(), { R, W, musR, col } = d;
-  // Inicio muestra solo los resúmenes; al tocarlos se va al detalle en la pestaña Progreso (Italo 2026-12-04)
+  // Inicio muestra solo los resúmenes; cada recuadro abre su propia página con ‹ para volver (Italo 2026-12-21;
+  // antes llevaba a la pestaña Progreso o abría una ventana encima)
   return `
     ${fuerzaMini()}
     <section class="inicio-seccion">
-      <button class="cump-mini" data-a="irProgreso" data-v="pg-cump" aria-label="Ver el detalle de cumplimiento">
+      <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
         <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
         <span class="cump-mini-t"><h2>Cumplimiento</h2>
           <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
@@ -4145,9 +4154,13 @@ function constanciaHtml({ sems }) {
 // Pestaña Progreso: gráficos de fuerza, cumplimiento y constancia (Italo 2026-12-05)
 // Cada parte se pliega tocando su título; plegada muestra solo su número principal (Italo 2026-12-04)
 // parten cerradas; se abren al tocar el título o al llegar desde Inicio (Italo 2026-12-04)
-const pgPlegada = k => !(S.pgFold && S.pgFold[k] === false);
+const pgPlegada = k => S.pag !== k && !(S.pgFold && S.pgFold[k] === false);
 // Cada bloque muestra un resumen: valor grande, una línea corta y un mini gráfico de 12 semanas (Italo 2026-12-05)
 const pgTitulo = (k, titulo, r, extra = '') => {
+  // en su propia página (desde Inicio) va siempre abierto y el título no se pliega
+  if (S.pag === k) return `<div class="pg-resumen pg-abierto pg-fijo"><span class="pg-resumen-texto">
+      <span class="pg-resumen-valor ${r.cls || ''}">${r.valor}${r.unidad ? `<small>${r.unidad}</small>` : ''}</span>
+      <span class="pg-resumen-sub">${r.sub}</span></span></div>${extra ? `<div class="pg-ctl">${extra}</div>` : ''}`;
   const ampliado = k !== 'rec' && !pgPlegada(k);
   return `<h2><button class="pg-resumen${ampliado ? ' pg-abierto' : ''}" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}" aria-labelledby="pg-titulo-${k}" aria-describedby="pg-valor-${k} pg-sub-${k}">
     <span class="pg-resumen-texto">
@@ -4907,7 +4920,7 @@ function bodyFab(mode) {
 function musculosInicio() {
   return `<section class="inicio-seccion inicio-musculos">
     <div class="slot-head"><h2>Músculos de la semana</h2></div>
-    <button class="body-card" data-a="bodyOpen" data-v="semana" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
+    <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
     ${volumenSemana()}
   </section>`;
@@ -4931,7 +4944,7 @@ function volumenSemana() {
   return `<div class="vol">
     <div class="vol-cab"><h3>Volumen de la semana</h3><button class="vol-editar" data-a="metasAbrir" aria-label="Editar las metas de series por semana">Metas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
     <p class="small vol-res">${resumen}</p>
-    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="bodyOpen" data-v="semana" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
+    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="pag" data-v="mus" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
       <span class="vol-g">${f.g}</span>
       <span class="vol-barra" aria-hidden="true"><i style="width:${f.p}%"></i></span>
       <span class="vol-n num">${fmt(f.llevas)}<small>/${fmt(f.meta)}</small></span>
@@ -4940,7 +4953,7 @@ function volumenSemana() {
   </div>`;
 }
 // Editar las metas de series por semana de cada músculo (Italo 2026-12-16). Se guardan en la cuenta al cerrar.
-function metasSheet() {
+function metasContenido() {
   const total = Object.values(META).reduce((t, r) => t + r[0], 0);
   const fila = m => { const r = META[m]; return `<div class="meta-fila${r ? '' : ' sin'}">
       <span class="meta-n">${MUS[m]}</span>
@@ -4950,29 +4963,30 @@ function metasSheet() {
     </div>`; };
   const grupos = GRUPOS_MUS.map(([g, ms]) => `<div class="meta-grupo"><h3>${g}</h3>${ms.filter(m => MUS[m]).map(fila).join('')}</div>`).join('');
   const iguales = !Object.keys(metasPropias()).length;
-  return `<div class="sheet-bg" data-a="metasCerrar"><div class="sheet metas-sheet" data-a="noop">
-    <span class="eyebrow">Volumen</span><h2>Series por semana</h2>
-    <p class="small muted">Mínimo de series duras por músculo · <b class="num">${fmt(total)}</b> en total</p>
+  return `<p class="small muted">Mínimo de series duras por músculo · <b class="num">${fmt(total)}</b> en total</p>
     <label class="meta-com"><input type="checkbox" data-a="comodinAparte" ${S.comodinAparte ? 'checked' : ''}><span><b>Cumplir sin el día comodín</b><span class="small muted">Tu IA arma la semana para llegar a las metas sin contar lo que pones el día de Series pendientes</span></span></label>
     ${grupos}
     <div class="metas-pie">
       <button class="btn block" data-a="metasPartida" ${iguales ? 'disabled' : ''}>Volver a las de partida</button>
       <button class="btn primary block" data-a="metasCerrar">Listo</button>
-    </div>
-  </div></div>`;
+    </div>`;
 }
 function bodySheet() {
-  const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
-  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front' && !META.front)).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
+  const mode = S.bodyMode || 'hoy';
   return `<div class="sheet-bg" data-a="bodyClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">Músculos</span><h2>${mode === 'hoy' ? 'Lo que llevas hoy' : 'Lo que llevas en la semana'}</h2>
-    <div class="seg"><button class="${mode==='hoy'?'on':''}" data-a="bodyMode" data-v="hoy">Hoy</button><button class="${mode==='semana'?'on':''}" data-a="bodyMode" data-v="semana">Semana</button></div>
+    ${bodyContenido()}
+    <button class="btn primary block" data-a="bodyClose">Cerrar</button>
+  </div></div>`;
+}
+function bodyContenido() {
+  const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
+  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front' && !META.front)).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
+  return `<div class="seg"><button class="${mode==='hoy'?'on':''}" data-a="bodyMode" data-v="hoy">Hoy</button><button class="${mode==='semana'?'on':''}" data-a="bodyMode" data-v="semana">Semana</button></div>
     <div class="body-big">${window.MUNECO.html(lv)}</div>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
     <div class="mus-list">${rows || '<span class="muted">Nada planificado.</span>'}</div>
-    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy, cada una según su fuerza estimada frente a tu mejor marca (una serie a tu mejor marca cuenta 1; sin peso, 0). Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo semanal de cada músculo.'}</p>
-    <button class="btn primary block" data-a="bodyClose">Cerrar</button>
-  </div></div>`;
+    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy, cada una según su fuerza estimada frente a tu mejor marca (una serie a tu mejor marca cuenta 1; sin peso, 0). Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo semanal de cada músculo.'}</p>`;
 }
 
 const PRIO_TXT = { alta: 'Compuesto pesado. Se protege: nunca se recorta si falta tiempo.', media: 'Compuesto liviano. Se recorta solo si no alcanza con sacar los de prioridad baja.', baja: 'Aislado. Es lo primero que se recorta si falta tiempo; los compuestos ya lo trabajan de forma indirecta.' };
@@ -4990,7 +5004,25 @@ function edPagina() {
       <button class="top-atras" data-a="edClose" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
       <div class="top-l"><h1>${nueva ? 'Nueva rutina' : 'Editar rutina'}</h1></div>
     </header>
-    <section class="ed-pagina">${viewRutina()}</section>`;
+    <section class="ed-pagina" data-pag="ed">${viewRutina()}</section>`;
+}
+// Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
+// Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana' };
+function pagInicio() {
+  const k = S.pag, d = cumpDatos();
+  const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
+    : k === 'cump' ? `<section class="inicio-seccion">${cumpDetalle(d)}</section>`
+    : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
+    : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
+  return `<header class="top top-sesion ed-cab">
+      <button class="top-atras" data-a="pagCerrar" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
+      <div class="top-l"><h1>${PAGINAS[k]}</h1></div>
+    </header>
+    <div class="pagina" data-pag="${k}">${cont}</div>
+    ${k === 'fza' || k === 'cump' ? detalleProgreso(d) : ''}
+    ${k === 'cump' && S.cumpInfo ? cumpInfoSheet(d) : ''}
+    ${k === 'fza' && S.fzaInfo ? fzaInfoSheet() : ''}`;
 }
 // ---------- Ordena tus opciones (Italo 2026-12-10) ----------
 // Arriba las opciones del slot, que se ordenan arrastrando por las tres líneas. Abajo el resto de los ejercicios,
@@ -5259,6 +5291,9 @@ function render() {
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const editando = !!(S.edSheet && RUT[S.edRut]), yaEditando = !!r.querySelector('.ed-pagina');
+  // página propia abierta (Editar rutina o un recuadro de Inicio) y la que había antes de redibujar
+  if (S.pag && (S.tab !== 'inicio' || !PAGINAS[S.pag])) S.pag = null;
+  const pagina = editando ? 'ed' : S.pag || null, pagAntes = r.querySelector('main [data-pag]')?.dataset.pag || null;
   // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
   const pgAnterior = r.querySelector('.pg-hoja'), pgScroll = pgAnterior?.scrollTop;
@@ -5267,7 +5302,7 @@ function render() {
   const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
   const anc = S.edAncla && yaEditando ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
   // al volver de Editar, la lista queda donde estaba; el navegador no la mueve por su cuenta mientras tanto
-  if (editando && !yaEditando) { S.edVolverY = scrollY; try { history.scrollRestoration = 'manual'; } catch (e) {} }
+  if (pagina && !pagAntes) { S.pagVolverY = scrollY; try { history.scrollRestoration = 'manual'; } catch (e) {} }
   // las fotos del editor ya abiertas se vuelven a usar tal cual: no se recargan ni destellan al redibujar
   const fotosEd = new Map();
   if (editando) r.querySelectorAll('.ed-pagina img').forEach(i => { const k = i.getAttribute('src'); fotosEd.set(k, [...(fotosEd.get(k) || []), i]); });
@@ -5287,7 +5322,7 @@ function render() {
   // aparece subiendo suave en vez de cambiar de golpe (Italo 2026-12-14)
   const vista = S.tab === 'hoy' && !S.home ? 'sesion' : S.tab, pasando = !!(S.irRutina && !S.pantalla && S.tab === 'hoy');
   r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}${editando ? ' editando' : ''}">
-    ${editando ? edPagina() : `    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
+    ${editando ? edPagina() : pagina ? pagInicio() : `    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
       <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="marca-wood" aria-hidden="true"></i><i class="marca-gym" aria-hidden="true"></i>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
@@ -5295,10 +5330,9 @@ function render() {
     </header>`}
     ${(views[S.tab] || views.inicio)()}`}
   </main>
-  ${editando ? '' : `<nav class="tabs"><div class="tabs-in">
+  ${pagina ? '' : `<nav class="tabs"><div class="tabs-in">
     ${[['inicio','Inicio'],['hoy','Entrenamiento'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
   </div></nav>`}
-  ${S.metasVer ? metasSheet() : ''}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.pctInfo != null && DAY[S.pctInfo] ? pctInfoSheet(S.pctInfo) : ''}
   ${S.exZona ? exZonaSheet() : ''}
@@ -5356,10 +5390,11 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   S.pulse = false; S.restIn = false;
   if (editando) {
     r.querySelectorAll('.ed-pagina img').forEach(n => { const v = (fotosEd.get(n.getAttribute('src')) || []).shift(); if (v) { v.className = n.className; n.replaceWith(v); } });
-    if (!yaEditando) window.scrollTo(0, 0);
     const a2 = ancY != null ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null; if (a2) window.scrollBy(0, a2.getBoundingClientRect().top - ancY);
-  } else if (yaEditando && S.edVolverY != null) {
-    const y = S.edVolverY; S.edVolverY = null; window.scrollTo(0, y);
+  }
+  if (pagina && pagina !== pagAntes) window.scrollTo(0, 0);
+  else if (!pagina && pagAntes && S.pagVolverY != null) {
+    const y = S.pagVolverY; S.pagVolverY = null; window.scrollTo(0, y);
     setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch (e) {} }, 500);
   }
   S.edAncla = null;
@@ -5412,7 +5447,7 @@ const VENTANAS_SIN_HISTORIAL = !!VIGIAS && /Android/i.test(navigator.userAgent);
 // el segundo paso de «Ordena tus opciones» reemplaza la hoja, pero cuenta como un nivel más para que atrás vuelva al primero
 function nVentanas() { return document.querySelectorAll('#root .sheet-bg[data-a]').length + (S.altSheet && S.altElige ? 1 : 0); }
 function nivelAtras() {
-  return (S.edSheet ? 1 : 0) + (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
+  return (S.edSheet ? 1 : 0) + (S.pag ? 1 : 0) + (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
 }
 function armarVigias() {
   if (!VIGIAS) return;
@@ -5454,6 +5489,7 @@ function atras() {
   const bg = [...document.querySelectorAll('#root .sheet-bg[data-a]')].pop();
   if (bg) { act(bg.dataset.a, bg.dataset.v); return; }
   if (S.edSheet) { act('edClose'); return; }
+  if (S.pag) { act('pagCerrar'); return; }
   if (S.tab === 'hoy' && !S.home && S.atrasLista) { S.home = true; window.scrollTo(0, 0); guardarTodo(); render(); return; }
   if (S.tab !== 'inicio') { act('tab', 'inicio'); return; }
 }
@@ -5929,7 +5965,7 @@ function fbVista() {
   const rut = S.tab === 'hoy' && !S.home && RUT[S.rut] ? RUT[S.rut].name : null;
   const pantalla = [tab, S.tab === 'hoy' && S.home ? 'lista de rutinas' : rut, ventana ? `ventana "${ventana}"` : null].filter(Boolean).join(' · ');
   // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno
-  const abierta = S.cumpVer ? 'cumplimiento' : S.fzaVer ? 'fuerza' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
+  const abierta = S.pag ? `pagina:${S.pag}` : S.cumpVer ? 'cumplimiento' : S.fzaVer ? 'fuerza' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
   const ventanaScroll = sh && sh.querySelector('.sheet') ? Math.round(sh.querySelector('.sheet').scrollTop) : 0;
   return { pantalla, vista: { tab: S.tab, home: !!S.home, rutina: rut, rutId: rut ? RUT[S.rut].id : null, ventana, abierta, ventanaScroll, scroll: Math.round(scrollY), ancho: innerWidth, alto: innerHeight } };
 }
@@ -6118,6 +6154,7 @@ const COM_ACC = {
       if (v.tab === 'hoy' && v.rutId) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) { S.rut = k; S.home = false; } else S.home = true; }
     }
     if (v.abierta === 'cumplimiento' || v.abierta === 'fuerza') { S.tab = 'progreso'; S.irA = v.abierta === 'fuerza' ? 'pg-fza' : 'pg-cump'; }
+    else if (v.abierta && v.abierta.startsWith('pagina:')) { S.tab = 'inicio'; S.pag = v.abierta.slice(7); if (S.pag === 'metas') { S.metasVer = true; S.metasAntes = JSON.stringify(metasPropias()); } }
     else if (v.abierta && v.abierta.startsWith('musculos:')) { S.bodySheet = true; const m = v.abierta.slice(9); if (m) S.bodyMode = m; }
     render();
     window.scrollTo(0, v.scroll || 0);
