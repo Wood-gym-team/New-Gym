@@ -43,6 +43,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Colores en los mini gráficos de Progreso
+
+- Italo pidió que los mini gráficos de Cumplimiento y Constancia (resumen plegado en Progreso) tengan los colores del gráfico de Inicio. `miniBarras` recibe la clase por nivel (`nivel(pts) || 'ok'`); en Constancia se usa el cumplimiento de la misma semana. El CSS `.pg-resumen-grafico rect.ok/mid/low` ya existía.
+
 ## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Gráfico de fuerza en Inicio
 
 - Italo pidió que el gráfico de línea de Avance de fuerza se vea en Inicio, igual que Cumplimiento muestra sus barras. `fuerzaMini()` agrega `pgGraficoFuerza` en un botón `.fza-inicio` que abre la página (ojo: `.fza-graf` ya existe para otra cosa).
