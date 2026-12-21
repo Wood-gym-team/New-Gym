@@ -3827,7 +3827,7 @@ function cumpDetalle(d) {
   const tit = pgTitulo('cump', 'Cumplimiento', {
     valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja' }[nivel(W.pts)],
     sub: pgPlegada('cump') ? `${enMeta} de ${musR.length} músculos en meta` : periodoCumplimiento(d),
-    graf: miniBarras(sems.map(x => x.pts), () => '', 100),
+    graf: miniBarras(sems.map(x => x.pts), v => nivel(v) || 'ok', 100), // colores del gráfico de Inicio (Italo 2026-12-21)
   });
   if (pgPlegada('cump')) return tit;
   const pendientes = musR.filter(x => x.a < x.b).sort((a, b) => a.a / a.b - b.a / b.b);
@@ -4133,7 +4133,8 @@ function constanciaHtml({ sems }) {
   const semana = S.pgConstSemana ?? semanas.length - 1, sel = semanas[semana];
   const tit = pgTitulo('const', 'Constancia', {
     valor: mostrar(promedio(cerradas)), unidad: ` ${unidad} por semana`, sub: 'Promedio de semanas completas',
-    graf: miniBarras(semanas.map(x => x[modo])),
+    // cada semana con el color de su cumplimiento, como el gráfico de Inicio (Italo 2026-12-21)
+    graf: miniBarras(semanas.map(x => x[modo]), (v, i) => nivel(sems[i].pts) || 'ok'),
   });
   if (pgPlegada('const')) return tit;
   const max = dias ? 7 : Math.max(10, Math.ceil(Math.max(...semanas.map(x => x.series)) / 10) * 10);
