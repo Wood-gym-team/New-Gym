@@ -744,6 +744,7 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-tono-sube { color: var(--ok); }
 .pg-tono-baja { color: var(--bad); }
 .pg-datos { display: flex; flex-direction: column; gap: 12px; }
+.fza-inicio { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .pg-grafico { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px 8px; padding-block: 8px 4px; }
 .pg-y { position: relative; text-align: right; }
 .pg-y span { position: absolute; right: 0; bottom: var(--nivel); transform: translateY(50%); white-space: nowrap; }
@@ -3687,6 +3688,7 @@ function porEjercicioFuerza() {
   }).join('');
 }
 // Avance de fuerza: en Inicio va el resumen; el detalle está en la pestaña Progreso (Italo 2026-12-04)
+// en Inicio, bajo el resumen, el mismo gráfico de línea de su página, como Cumplimiento con sus barras (Italo 2026-12-21)
 function fuerzaMini() {
   const r = fuerzaResumen(), n = FZA.sem.length;
   return `<section class="inicio-seccion">
@@ -3694,6 +3696,7 @@ function fuerzaMini() {
       ${fuerzaCabeza(r, n)}
       <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
     </button>
+    ${r.n ? `<button class="fza-inicio" data-a="pag" data-v="fza" aria-label="Ver el avance de fuerza">${pgGraficoFuerza(curvaFuerza(Object.entries(FZA.ex).filter(([, x]) => x.pct != null)), FZA.sem)}</button>` : ''}
   </section>`;
 }
 const fuerzaCabeza = (r, n) => `<span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctTxt(r.pct)}</b><span>fuerza</span></span>

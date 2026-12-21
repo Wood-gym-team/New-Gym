@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Gráfico de fuerza en Inicio
+
+- Italo pidió que el gráfico de línea de Avance de fuerza se vea en Inicio, igual que Cumplimiento muestra sus barras. `fuerzaMini()` agrega `pgGraficoFuerza` en un botón `.fza-inicio` que abre la página (ojo: `.fza-graf` ya existe para otra cosa).
+- Pendiente: que Italo lo vea en su Android.
+
 ## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Recuadros de Inicio en su propia página
 
 - Italo, tras probar Editar rutina como página ("Quedó perfecto"): que los recuadros de Inicio funcionen igual, sin ventana encima ni salto a Progreso.
