@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo "Ordenar rutinas por día de la semana") · Días de la semana pintados según cumplimiento
+
+- Italo (comentario en el artefacto): "cuando se cumple con el día, que se pinte verde o naranjo (colores del gráfico de cumplimiento) según el cumplimiento del día". Cada día de esta semana ya entrenado se pinta: verde si las series hechas ese día llegan al 80% de las series de sus rutinas, naranjo si no. Sin rojo, porque Italo nombró solo verde y naranjo. En un día sin rutinas asignadas se usa lo completo de cada sesión hecha. Función `semCump(d)`, clases `.cump-ok` y `.cump-mid`.
+- Pendiente: que Italo lo pruebe y apruebe el PR.
+- Commit: el de este PR.
+
 ## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Colores en los mini gráficos de Progreso
 
 - Italo pidió que los mini gráficos de Cumplimiento y Constancia (resumen plegado en Progreso) tengan los colores del gráfico de Inicio. `miniBarras` recibe la clase por nivel (`nivel(pts) || 'ok'`); en Constancia se usa el cumplimiento de la misma semana. El CSS `.pg-resumen-grafico rect.ok/mid/low` ya existía.
