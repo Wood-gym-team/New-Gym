@@ -532,7 +532,9 @@ a.hs-row { text-decoration: none; }
 .rest > * { position: relative; z-index: 1; }
 .rest-l { color: var(--muted); font-weight: 500; }
 .rest .t { font-family: var(--display); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 38px; }
-.rest.done .t { color: var(--ok); }
+.rest-meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.rest.over::before { background: var(--bad-soft); }
+.rest.over .t { color: var(--bad); }
 .rest-adj { display: inline-flex; gap: 4px; margin-left: auto; }
 .rest-adj button { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 3px 7px; font-size: 11.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .rest-skip { border: 0; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; padding: 3px 4px; }
@@ -888,6 +890,10 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-meta > .rut-com { color: var(--warn); font-weight: 600; }
 .rut-pend-t { display: block; margin-top: 10px; color: var(--warn); }
 .rut-exs.rut-pend li span:last-child { color: var(--warn); }
+/* series que faltaron en rutinas ya hechas (Italo 2026-12-22) */
+.rut-pend-rojo, .rut-pend-t.rut-pend-rojo, .rut-exs.rut-pend.rut-pend-rojo li span:last-child { color: var(--bad); }
+.rut-meta .rut-pend-rojo { font-weight: 600; }
+.rut-det > .rut-pend-t:first-of-type { margin-top: 4px; }
 .rut-list { display: flex; flex-direction: column; gap: 0; }
 .nw { white-space: nowrap; }
 .rut-item.recien, .rut-list.rut-vacia { display: none; }
@@ -1151,6 +1157,19 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
 .cuenta-grupo .cuenta-fila:last-child { border-bottom: 0; }
 .cuenta-peligro .cuenta-titulo { color: var(--bad); }
 .cuenta-eyebrow { margin: 8px 4px -6px; }
+/* resumen al terminar (Italo 2026-12-22) */
+.res-pag { display: flex; flex-direction: column; gap: 10px; }
+.res-cab h2 { margin: 2px 0 10px; }
+.res-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 8px; }
+.res-dato { display: flex; flex-direction: column; gap: 2px; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+.res-dato b { font: 700 20px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.res-dato b small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.res-lista { padding-top: 4px; padding-bottom: 4px; }
+.res-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.res-fila:last-child { border-bottom: 0; }
+.res-fila > span:first-child { display: flex; flex-direction: column; gap: 2px; }
+.res-rec { color: var(--accent); }
+.res-rec .small { color: var(--ink); text-align: right; }
 .cuenta-pie { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
 .hs-ex { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--surface-2); }
 .hs-set { display: grid; grid-template-columns: 22px 1fr 1fr 1fr 32px; gap: 6px; align-items: center; }
@@ -1743,6 +1762,7 @@ function exInfoSheet(id) {
     <div class="exi-fig">${exFoco(x)}</div>
     <h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
     ${t.ojo.length ? `<h3 class="exi-h">Cosas que cuidar</h3><ul class="exi-l ojo">${t.ojo.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
+    ${S.tab === 'hoy' && S.exInfoSlot != null && DAY[S.exInfoSlot] && DAY[S.exInfoSlot].alts.length > 1 && exIdOf(S.exInfoSlot) === id ? '<button class="btn ghost block" data-a="exInfoOcupada">Está ocupada: usar otra opción</button>' : ''}
     <button class="btn primary block" data-a="exInfoClose">Entendido</button>
   </div></div>`;
 }
@@ -1790,7 +1810,7 @@ function sacarSlotDeSesion(j) {
   S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null;
   S.draft = makeDraft(S.si);
 }
-const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
+const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -1893,10 +1913,43 @@ function fiestaRecord(k) {
 }
 const share = (a, b) => muscles(a).filter(m => muscles(b).includes(m));
 const restSecs = si => (S.restPref && S.restPref[si]) || (DAY[si].type === 'comp' ? 150 : 75);
-// descanso: barra discreta con el tiempo, ajustable de a 15 s (se recuerda por slot)
-function restHtml(left) {
-  const p = S.restLen ? Math.min(1, left / S.restLen) : 0;
-  return `<div class="rest ${S.restIn ? 'enter' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-l">Descanso</span><span class="t" id="restT">${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</span><span class="rest-adj"><button data-a="restAdj" data-v="-15" aria-label="Quitar 15 segundos">−15</button><button data-a="restAdj" data-v="15" aria-label="Sumar 15 segundos">+15</button></span><button class="rest-skip" data-a="skipRest">Saltar</button></div>`;
+// Descanso como cronómetro (Italo 2026-12-22): cuenta hacia arriba desde que marcas la serie, con una meta
+// (2:30 compuesto, 1:15 aislado, ajustable de a 15 s y recordada por slot). Al llegar a la meta suena un aviso
+// suave y vibra; el tiempo sigue corriendo en rojo. Sigue a la vista al terminar el ejercicio y al pasar a otro.
+// «Listo» lo cierra; si no lo tocas, se cierra al marcar la serie siguiente.
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const restIni = () => S.restAt || (S.restEnd ? S.restEnd - S.restLen * 1000 : null);
+const restPasado = () => { const a = restIni(); return a ? Math.max(0, Math.round((Date.now() - a) / 1000)) : 0; };
+function restHtml() {
+  const t = restPasado(), sobre = S.restLen && t >= S.restLen, p = S.restLen ? Math.min(1, t / S.restLen) : 0;
+  return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-l">Descanso</span><span class="t" id="restT">${mmss(t)}</span><span class="rest-meta" aria-label="Meta ${mmss(S.restLen)}">/ ${mmss(S.restLen)}</span><span class="rest-adj"><button data-a="restAdj" data-v="-15" aria-label="Bajar la meta 15 segundos">−15</button><button data-a="restAdj" data-v="15" aria-label="Subir la meta 15 segundos">+15</button></span><button class="rest-skip" data-a="skipRest">Listo</button></div>`;
+}
+// aviso al cumplir el descanso: dos notas cortas y suaves, y una vibración
+let AUDIO = null;
+const audioListo = () => { try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state === 'suspended') AUDIO.resume(); } catch {} };
+function avisoDescanso() {
+  try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch {}
+  if (!AUDIO) return;
+  try {
+    const t0 = AUDIO.currentTime;
+    [[0, 784], [.22, 988]].forEach(([d, f]) => {
+      const o = AUDIO.createOscillator(), g = AUDIO.createGain(); o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t0 + d); g.gain.linearRampToValueAtTime(.16, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + d + .35);
+      o.connect(g); g.connect(AUDIO.destination); o.start(t0 + d); o.stop(t0 + d + .4);
+    });
+  } catch {}
+}
+// Descansos registrados (Italo 2026-12-22): al marcar una serie se guarda cuánto descansaste antes de ella, entre
+// series del mismo ejercicio o entre ejercicios. Si tocaste «Listo», hasta ahí; si no, hasta la marca menos lo que
+// dura una serie (estimado, se muestra con ≈). Van en el resumen y, al terminar, en las notas de la sesión.
+const SERIE_SEG = 40;
+function anotarDescanso(si, nl) {
+  const a = restIni(); if (!a) return;
+  const fin = S.restFin || Date.now() - SERIE_SEG * 1000, s = Math.round((fin - a) / 1000);
+  if (s > 0 && s < 3600) (S.descansos = S.descansos || []).push({ log: nl.id, de: S.restEx, a: nl.ex, s, tipo: S.restSlot === si || biPartner(si) === S.restSlot ? 'serie' : 'ejercicio', ...(S.restFin ? {} : { aprox: true }) });
+}
+function empezarDescanso(si) {
+  S.restLen = restSecs(si); S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restIn = true; S.restSlot = si; S.restEx = exIdOf(si); S.restFin = null; S.restAviso = false;
 }
 const slotMins = (si, setsLeft) => (setsLeft ?? nS(si)) * (45 + restSecs(si)) / 60 + 2;
 
@@ -2060,7 +2113,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo','comDia'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','descansos'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 // el modo pruebas también: su sesión en curso no pisa la real
 const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
@@ -2124,10 +2177,44 @@ function cambiarDrop(si, dp) {
 // los ejercicios agregados solo por hoy (Pendiente de la semana, día comodín) salen de la rutina al dejarla,
 // también si se deja sin haber anotado series
 function sacarRecup() { const sl = RUT[S.rut] && RUT[S.rut].slots; if (sl) for (let i = sl.length - 1; i >= 0; i--) if (sl[i].recup) sl.splice(i, 1); }
+// ---------- Resumen al terminar (Italo 2026-12-22) ----------
+// Al terminar una sesión con series se abre una página con lo que hiciste: duración, series, volumen, récords,
+// avance frente a la última vez, descansos y músculos trabajados. Se arma antes de cerrar la sesión.
+function resumenSesion() {
+  const r = RUT[S.rut] || {}, orden = viewOrder().filter(j => !cutSet().has(j) || logsFor(j).length);
+  const plan = orden.reduce((t, j) => t + nS(j), 0), ejs = [], mus = {};
+  let vol = 0;
+  S.logs.forEach(l => {
+    if (l.w > 0 && l.r) vol += l.w * l.r; (l.drops || []).forEach(dp => { if (dp.w > 0 && dp.r) vol += dp.w * dp.r; });
+    const e = EX[l.ex]; if (!e) return; e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5);
+  });
+  orden.forEach(j => { const ls = logsFor(j); if (ls.length) ejs.push({ n: exOf(j).n, series: ls.length, de: nS(j), pct: pctSlot(j), sets: ls.map(l => `${fmt(toU(l.w))}×${l.r}`).join(' · ') }); });
+  const recs = S.logs.map(l => { const t = recDeLog(l); return t.length ? { n: (EX[l.ex] || {}).n, t: recTexto({ si: l.si, t, w: l.w, r: l.r, ex: l.ex }) } : null; }).filter(Boolean);
+  const ds = S.descansos || [], prom = t => { const x = ds.filter(d => d.tipo === t); return x.length ? Math.round(x.reduce((a, d) => a + d.s, 0) / x.length) : null; };
+  return { nombre: r.name || 'Entrenamiento', fecha: fechaTxt(new Date(S.startAt || Date.now())), dur: swElapsed(), hechas: S.logs.length, plan, ejs, vol, unidad: S.unit, recs,
+    desc: { serie: prom('serie'), ejercicio: prom('ejercicio'), total: ds.reduce((a, d) => a + d.s, 0), aprox: ds.some(d => d.aprox), n: ds.length },
+    mus: Object.entries(mus).sort((a, b) => b[1] - a[1]).slice(0, 6) };
+}
+function resumenHtml(R) {
+  if (!R) return '';
+  const h = R.dur >= 3600 ? `${Math.floor(R.dur / 3600)} h ${Math.round(R.dur % 3600 / 60)} min` : `${Math.round(R.dur / 60)} min`;
+  const dato = (v, l) => `<div class="res-dato"><b>${v}</b><span class="small muted">${l}</span></div>`;
+  const ax = R.desc.aprox ? '≈' : '';
+  return `<div class="card res-cab"><span class="eyebrow">${esc(R.fecha)}</span><h2>${esc(R.nombre)}</h2>
+      <div class="res-datos">${dato(h, 'Duración')}${dato(`${R.hechas}<small>/${R.plan}</small>`, 'Series')}${dato(R.ejs.length, 'Ejercicios')}${R.vol ? dato(`${Math.round(toU(R.vol)).toLocaleString('es-CL')}<small> ${S.unit}</small>`, 'Peso movido') : ''}</div></div>
+    ${R.recs.length ? `<span class="eyebrow cuenta-eyebrow">Récords</span><section class="card res-lista">${R.recs.map(x => `<div class="res-fila res-rec"><span>★ <b>${esc(x.n)}</b></span><span class="small">${esc(x.t)}</span></div>`).join('')}</section>` : ''}
+    <span class="eyebrow cuenta-eyebrow">Ejercicios</span><section class="card res-lista">${R.ejs.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${x.series}/${x.de} series · ${esc(x.sets)}</span></span>${x.pct == null ? '<span class="small muted">Nuevo</span>' : pctHtml(x.pct)}</div>`).join('')}</section>
+    ${R.desc.n ? `<span class="eyebrow cuenta-eyebrow">Descansos</span><section class="card"><div class="res-datos">${dato(R.desc.serie == null ? '–' : ax + mmss(R.desc.serie), 'Entre series')}${dato(R.desc.ejercicio == null ? '–' : ax + mmss(R.desc.ejercicio), 'Entre ejercicios')}${dato(ax + mmss(R.desc.total), 'En total')}</div></section>` : ''}
+    ${R.mus.length ? `<span class="eyebrow cuenta-eyebrow">Músculos trabajados</span><section class="card res-lista">${R.mus.map(([m, n]) => `<div class="res-fila"><span>${MUS[m]}</span><span class="small muted">${fmt(n)} serie${n === 1 ? '' : 's'}</span></div>`).join('')}</section>` : ''}
+    <button class="btn primary block" data-a="pagCerrar">Listo</button>`;
+}
+// los descansos van como JSON en sesiones.notas (sin cambiar la base): {"descansos":[{de, a, s, tipo, aprox}]}
+const notasDescansos = ds => ds && ds.length ? JSON.stringify({ descansos: ds.map(({ de, a, s, tipo, aprox }) => ({ de, a, s, tipo, ...(aprox ? { aprox } : {}) })) }) : null;
 function terminarSesion() {
   const sid = S.sesionId, hubo = S.logs.length > 0;
   const salida = S.salidaAt;
-  if (sid) enCola(() => salida ? DB.sesiones.cambiar(sid, { fin: new Date(salida).toISOString() }) : DB.sesiones.terminar(sid));
+  const des = notasDescansos(S.descansos), notas = des ? { notas: des } : {};
+  if (sid) enCola(() => salida ? DB.sesiones.cambiar(sid, { fin: new Date(salida).toISOString(), ...notas }) : DB.sesiones.terminar(sid, notas));
   if (hubo) { S.lastDone = S.rut; if (RUT[S.rut]) RUT[S.rut].last = fechaTxt(new Date()); }
   sacarRecup();
   try { localStorage.removeItem(claveSes()); } catch {}
@@ -2214,7 +2301,7 @@ function restaurarSesion() {
   const k = RUT.findIndex(r => r.id === o.rutId), ult = o.lastAct || o.startAt || 0;
   // una sesión sin movimiento hace más de 12 horas se da por terminada
   if (k < 0 || Date.now() - ult > 12 * 3600e3) {
-    if (o.sesionId) { const fin = o.salidaAt || (o.lastAct && o.lastAct + SALIDA_EXTRA); enCola(() => fin ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(fin).toISOString() }) : DB.sesiones.terminar(o.sesionId)); }
+    if (o.sesionId) { const fin = o.salidaAt || (o.lastAct && o.lastAct + SALIDA_EXTRA), des = notasDescansos(o.descansos), notas = des ? { notas: des } : {}; enCola(() => fin ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(fin).toISOString(), ...notas }) : DB.sesiones.terminar(o.sesionId, notas)); }
     try { localStorage.removeItem(claveSes()); } catch {}
     return;
   }
@@ -3215,7 +3302,8 @@ function act(a, v) {
     case 'tags': S.tags = !S.tags; break;
     case 'pick': {
       const k = +v, id = DAY[si].alts[k];
-      if (k === altIdx(si) && !S.busy[id]) { act('busy'); return; }   // tocar la elegida otra vez = está ocupada
+      // tocar la foto de la opción elegida abre cómo se hace (Italo 2026-12-22; antes la marcaba ocupada y saltaba a otra)
+      if (k === altIdx(si) && !S.busy[id]) { S.exInfo = id; S.exInfoSlot = si; break; }
       S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[id]; S.alt[si] = k; S.draft = makeDraft(si); S.swap = null; S.showWhy = false; break;
     }
     case 'whyToggle': S.showWhy = !S.showWhy; break;
@@ -3255,38 +3343,41 @@ function act(a, v) {
         }
       }
       if (!S.order.includes(si)) S.order.push(si);
+      audioListo(); anotarDescanso(si, nl);
       S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
       S.msg = feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
       const pn = progressionNote(si); if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
-      S.restLen = restSecs(si); S.restEnd = Date.now() + S.restLen * 1000; S.restIn = true; S.restSlot = si;
+      empezarDescanso(si);
       S.draft = makeDraft(si); S.swap = null;
       const pb = biPartner(si);
       if (pb != null && !isDone(pb) && !cutSet().has(pb)) {
         const fb = S.msg;
-        if (biFirst(si)) { S.restEnd = null; S.msg = { cls:'info', t:`Biserie: pasa directo a ${DAY[pb].name.toLowerCase()}.`, s:`Sin descanso entre los dos.${fb ? ' ' + fb.t : ''}` }; }
+        if (biFirst(si)) { S.restEnd = null; S.restAt = null; S.msg = { cls:'info', t:`Biserie: pasa directo a ${DAY[pb].name.toLowerCase()}.`, s:`Sin descanso entre los dos.${fb ? ' ' + fb.t : ''}` }; }
         else S.msg = { cls:'info', t:`Vuelta lista. Descansa y vuelve a ${DAY[pb].name.toLowerCase()}.`, s: fb ? `${DAY[si].name}: ${fb.t}` : '' };
         S.si = pb; S.fold[pb] = false; S.draft = makeDraft(pb); S.scrollCur = true;
       }
       break;
     }
     case 'next': {
-      S.msg = null; S.restEnd = null;
+      S.msg = null; // el descanso sigue corriendo al cambiar de ejercicio (Italo 2026-12-22)
       if (S.returnTo != null) { act('back'); return; }
       const nx = viewOrder().find(j => !isDone(j) && !cutSet().has(j));
       if (nx != null) { S.si = nx; S.fold[nx] = false; S.draft = makeDraft(nx); S.showWhy = false; S.scrollCur = true; }
       break;
     }
-    case 'undo': { let ix = -1; S.logs.forEach((x, k) => { if (x.si === si) ix = k; }); const l = ix >= 0 ? S.logs.splice(ix, 1)[0] : null; if (l) borrarSerie(l); if (l && !logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si); S.msg = null; S.restEnd = null; S.draft = makeDraft(si); break; }
-    case 'skipRest': S.restEnd = null; break;
-    case 'restAdj': { if (!S.restEnd) break; const d = +v, left = (S.restEnd - Date.now()) / 1000; if (left + d < 5) break; S.restEnd += d * 1000; S.restLen = Math.max(15, S.restLen + d); const k = S.restSlot ?? si; S.restPref = S.restPref || {}; S.restPref[k] = Math.max(15, restSecs(k) + d); break; }
+    case 'undo': { let ix = -1; S.logs.forEach((x, k) => { if (x.si === si) ix = k; }); const l = ix >= 0 ? S.logs.splice(ix, 1)[0] : null; if (l) borrarSerie(l); if (l && !logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si); if (l) S.descansos = (S.descansos || []).filter(x => x.log !== l.id); S.msg = null; S.restEnd = null; S.restAt = null; S.draft = makeDraft(si); break; }
+    case 'skipRest': S.restAt = restIni(); S.restFin = Date.now(); S.restEnd = null; break;
+    case 'restAdj': { if (!S.restEnd) break; const d = +v; if (S.restLen + d < 15) break; S.restAt = restIni(); S.restEnd += d * 1000; S.restLen += d; S.restAviso = restPasado() >= S.restLen; const k = S.restSlot ?? si; S.restPref = S.restPref || {}; S.restPref[k] = Math.max(15, restSecs(k) + d); break; }
     case 'unit': S.unit = S.unit === 'kg' ? 'lb' : 'kg'; break;
     case 'min': S.minutes = S.minutes === +v ? null : +v; break;
     case 'reset': resetSession(); break;
     case 'finish': {
       // al terminar una sesión sin rutina se ofrece guardarla como rutina; la sesión queda guardada igual (Italo 2026-12-05)
       const r = RUT[S.rut], ofrecer = r && r.libre && S.logs.length && r.slots.length;
+      const res = S.logs.length ? resumenSesion() : null;
       terminarSesion(); resetSession(true); S.home = true; window.scrollTo(0, 0);
       if (ofrecer) S.libGuardar = { id: r.id, nombre: nombreSugerido(r.slots) };
+      if (res) { S.finRes = res; S.pag = 'resumen'; }
       break;
     }
     case 'recupNo': S.recupNo = true; break;
@@ -3381,7 +3472,7 @@ function act(a, v) {
     case 'altOtro': S.altElige = { id: v }; S.altAbre = null; break;
     case 'altEligeNo': S.altElige = null; break;
     case 'altPone': { const i = v.lastIndexOf(','), id = v.slice(0, i), k = +v.slice(i + 1); const d = DAY[S.ed]; if (d && EX[id]) { altPoner(d, id, k); afterAltEdit(); } S.altElige = null; break; }
-    case 'exInfo': S.exInfo = v; break;
+    case 'exInfo': S.exInfo = v; S.exInfoSlot = null; break;
     case 'pesoGuia':
       if (puedeGuiarPeso(si)) S.guiaPeso = { si, id: exIdOf(si), paso: 'elegir' };
       break;
@@ -3421,10 +3512,11 @@ function act(a, v) {
     case 'hoyVacioA': S.pick = 'today'; S.q = ''; break;
     case 'hoyVacioNo': S.hoyVacio = false; S.insAfter = null; break;
     case 'insBi': S.insBi = v === '1'; break;
-    case 'dropAdd': { const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) break; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: esDominada(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd) S.restEnd = Date.now() + S.restLen * 1000; break; }
+    case 'dropAdd': { const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) break; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: esDominada(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd) { S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restAviso = false; } break; }
     case 'dropNow': { if (isDone(si)) break; const n = logsFor(si).length; act('log'); if (logsFor(si).length === n) return; if (S.si !== si) { S.si = si; S.draft = makeDraft(si); S.msg = null; S.scrollCur = false; } act('dropAdd'); return; }
     case 'dropDel': { const [i, k] = v.split(',').map(Number), l = logsFor(si)[i]; if (l && l.drops && l.drops[k]) { const dp = l.drops.splice(k, 1)[0]; if (dp.id) enCola(() => DB.series.borrar(dp.id)); } break; }
-    case 'exInfoClose': S.exInfo = null; break;
+    case 'exInfoClose': S.exInfo = null; S.exInfoSlot = null; break;
+    case 'exInfoOcupada': { const j = S.exInfoSlot; S.exInfo = null; S.exInfoSlot = null; if (j != null && DAY[j]) { S.si = j; act('busy'); return; } break; }
     case 'pickOpen': S.pick = v; S.q = ''; break;
     // filtro por zonas al elegir un ejercicio (Italo 2026-12-14): misma fila que en Entrenamiento, filtra la lista
     case 'pkZona': S.pkGrupo = S.pkGrupo === v ? null : v; S.pkMus = null; break;
@@ -3953,6 +4045,10 @@ function planComodin(falta, o = COMODIN) {
 // PEND: por músculo, las series que quedaron sin hacer esta semana en los slots de tus rutinas, menos las que ya
 // recuperaste con series de más (de más en un slot, ejercicios fuera de la rutina, Comodín o Sin rutina).
 let PEND = {}, PEND_LISTO = false;
+// PEND_EX (Italo 2026-12-22): por ejercicio, las series que faltaron en las rutinas ya hechas esta semana
+// (menos las que ya se recuperaron de más en ese mismo ejercicio). Se muestran en rojo en Series pendientes.
+let PEND_EX = {};
+const pendExTotal = () => Object.values(PEND_EX).reduce((t, n) => t + n, 0);
 // Series del Comodín dentro de la tabla del ejercicio (Italo 2026-12-09): al abrir una rutina que tiene un ejercicio
 // que también está en el Comodín (Por recuperar), sus series pendientes se agregan solas al final de ese ejercicio,
 // con otro color. Se pueden borrar como cualquier serie; si no se hacen, siguen en el Comodín para otro día.
@@ -3987,7 +4083,7 @@ function comDiaSuma(r) {
 const comDiaN = () => { const com = RUT.find(x => x.auto); return com ? com.slots.reduce((t, c) => t + c.sets, 0) : 0; };
 const nPend = si => DAY[si] && DAY[si].pendCom ? nS(si) : Math.min((S.pend || {})[si] || 0, Math.max(0, (S.extra || {})[si] || 0));
 function pendientesSemana(ses, ser, lunes, sid) {
-  const t = {}, add = (id, k) => { const e = EX[id]; if (!e) return; e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * .5); };
+  const t = {}, porEx = {}, add = (id, k) => { const e = EX[id]; if (!e) return; porEx[id] = (porEx[id] || 0) + k; e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * .5); };
   ses.forEach(s => {
     if (s.id === sid || new Date(s.inicio) < lunes) return;
     const xs = ser.filter(x => x.sesion_id === s.id && !x.drop_de); if (!xs.length) return;
@@ -3997,6 +4093,7 @@ function pendientesSemana(ses, ser, lunes, sid) {
     Object.entries(porSlot).forEach(([sl, h]) => { const d = r && r.slots.find(x => x.id === sl); h.slice(d ? d.sets : 0).forEach(x => add(x.ejercicio_id, -1)); });
   });
   Object.keys(t).forEach(m => { if (t[m] < 1) delete t[m]; });
+  PEND_EX = {}; Object.entries(porEx).forEach(([id, n]) => { if (n >= 1) PEND_EX[id] = Math.round(n); });
   return t;
 }
 // Qué proponer hoy: primero sumar series a un ejercicio de la rutina que trabaje ese músculo; si ninguno lo trabaja,
@@ -4567,10 +4664,11 @@ function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
   const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}${x.id === S.edNueva ? ' recien' : ''}" data-rut="${k}" data-id="${x.id}">
-      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}${comDia(x, sel) && !enCurso(k) ? `<span class="rut-com">+ ${comDiaN()} series pendientes</span>` : ''}</span></span></button>
+      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted">${x.auto && pendExTotal() ? `<span class="rut-pend-rojo">${pendExTotal()} serie${pendExTotal() > 1 ? 's' : ''} sin hacer</span>` : ''}<span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}${comDia(x, sel) && !enCurso(k) ? `<span class="rut-com">+ ${comDiaN()} series pendientes</span>` : ''}</span></span></button>
       <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
         ${x.auto ? `<div class="rut-dias" role="group" aria-label="Día de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semRecup" data-v="${d}" aria-pressed="${semRecup() === d}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>` : x.libre ? '' : `<div class="rut-dias" role="group" aria-label="Días de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semTog" data-v="${d},${x.id}" aria-pressed="${semDiasDe(x.id).includes(d)}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>`}
+        ${x.auto && pendExTotal() ? `<span class="eyebrow rut-pend-t rut-pend-rojo">Sin hacer en tus rutinas</span><ol class="rut-exs rut-pend rut-pend-rojo">${Object.entries(PEND_EX).map(([id, n]) => `<li><span>${esc((EX[id] || {}).n || id)}</span><span class="small nw">${n} serie${n > 1 ? 's' : ''}</span></li>`).join('')}</ol><span class="eyebrow rut-pend-t">Para recuperarlas</span>` : ''}
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
         ${comDia(x, sel) && !enCurso(k) ? `<span class="eyebrow rut-pend-t">Día comodín · Series pendientes</span><ol class="rut-exs rut-pend">${comDiaSuma(x).map(([n, t]) => `<li><span>${esc(n)}</span><span class="small nw">${t}</span></li>`).join('')}</ol>` : ''}
         <button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>
@@ -4612,7 +4710,7 @@ function sesionGuiadaHtml() {
       <div class="sesion-guia-cab">${exFoto(id, 'sesion-guia-foto')}<div>
         <span class="small muted">${esc(e.eq)}</span><h2 id="sesionGuiaNombre">${esc(e.n)}</h2>
       </div></div>
-      ${left != null ? restHtml(left) : ''}
+      ${left != null ? restHtml() : ''}
       ${mensaje}
       ${done ? `
         <p><b>Ejercicio listo.</b> Registraste ${i} de ${total} series.</p>
@@ -4755,8 +4853,8 @@ function slotCard(si) {
   const msgH = S.msg ? `<div class="note ${S.msg.cls} flash"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : '';
   const actions = isDone(si)
     // sin botón "Siguiente ejercicio" (Italo 2026-12-01): se pasa tocando el siguiente; "Volver a…" sí queda
-    ? `${msgH}${S.returnTo != null ? `<div><button class="btn primary block" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button></div>` : ''}`
-    : `${restL != null ? restHtml(restL) : ''}${msgH}
+    ? `${restL != null ? restHtml() : ''}${msgH}${S.returnTo != null ? `<div><button class="btn primary block" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button></div>` : ''}`
+    : `${restL != null ? restHtml() : ''}${msgH}
 `;
   const cf = !done && !ls.length && !S.conflictOk[si] ? conflictFor(si) : null;
   const conflictWarn = cf != null ? (() => { const m = share(si, cf).filter(x => x !== 'front').map(x => MUS[x].toLowerCase()); return `<div class="note warn ord-note"><div><b>Ojo: ${d.name.toLowerCase()} antes de ${DAY[cf].name.toLowerCase()}.</b><span>Cansa ${m.join(' y ') || 'los mismos músculos'}, que necesitas en ${DAY[cf].name.toLowerCase()} (prioridad alta). Puedes rendir menos ahí.</span></div><button class="ok-btn" data-a="conflictOk">OK</button></div>`; })() : '';
@@ -4771,7 +4869,7 @@ function slotCard(si) {
       ${S.msg ? `<div class="note ${S.msg.cls}"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : ''}
       <div class="btn-row"><button class="btn ghost" data-a="undo">Deshacer serie</button>${S.returnTo != null ? `<button class="btn primary" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button>` : ''}</div>`
     : `${ls.length ? `<div class="sets-done">${ls.map((l,i)=>`<span class="set-pill ${l.rir===0?'f':''}">${i+1}: ${fmt(l.w)}×${l.r} · ${l.rir===3?'3+':l.rir} RIR</span>`).join('')}</div>` : ''}
-      ${restLeft != null ? restHtml(restLeft) : ''}
+      ${restLeft != null ? restHtml() : ''}
       ${S.msg ? `<div class="note ${S.msg.cls} flash"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : ''}
       <div class="guide ${g.cls}"><span class="g1">${g.g1}</span><span class="g2">${g.g2}</span></div>
       ${tag(d.type==='comp' ? 'llegar al fallo en todo y necesitar descansos eternos' : 'no saber cuándo sí conviene llegar al fallo')}
@@ -5072,9 +5170,9 @@ function edPagina() {
 }
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
 // Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales' };
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', resumen: 'Resumen del entrenamiento' };
 // páginas que no son de Inicio: en qué pestaña viven
-const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta' };
+const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta', resumen: 'hoy' };
 function pagInicio() {
   const k = S.pag, d = cumpDatos();
   const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
@@ -5082,6 +5180,7 @@ function pagInicio() {
     : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
     : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`
     : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
+    : k === 'resumen' ? `<section class="res-pag">${resumenHtml(S.finRes)}</section>`
     : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
   return `<header class="top top-sesion ed-cab">
       <button class="top-atras" data-a="pagCerrar" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
@@ -5958,12 +6057,30 @@ document.addEventListener('change', ev => {
   const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : n;
   const guiada = !!t.closest('.sesion-guia');
   if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
+  const antes = f === 'w' ? pesoFila(si, i) : null;
   if (l) { l[f] = v; cambiarSerie(si, l); }
   else if (i === logsFor(si).length) { S.draft[f] = v; const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
   else { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
+  if (f === 'w' && antes !== v) bajarPeso(si, i, antes, v);
   guardarTodo();
   if (!guiada) renderTrasCasilla();
 });
+// Cambiar el peso de una serie lo copia a las de abajo que aún no marcas (Italo 2026-12-22), salvo las que ya
+// cambiaste a mano (tienen otro peso que el que tenía esta). Así no hay que corregirlas una por una.
+function pesoFila(si, i) {
+  const l = logsFor(si)[i]; if (l) return l.w;
+  if (i === logsFor(si).length) return S.draft ? S.draft.w : null;
+  const pre = S.pre[`${si}-${i}`]; return pre && pre.w != null ? pre.w : target(si, i).w;
+}
+function bajarPeso(si, i, antes, v) {
+  const n = logsFor(si).length;
+  for (let j = Math.max(i + 1, n); j < nS(si); j++) {
+    if (pesoFila(si, j) !== antes) break;
+    const k = `${si}-${j}`; S.pre[k] = { ...(S.pre[k] || {}), w: v };
+    if (j === n && S.si === si && S.draft) S.draft.w = v;
+    const c = document.querySelector(`[data-slot="${si}"] input.cell[data-set="${j}"][data-f="w"]`); if (c && c !== document.activeElement) c.value = toU(v);
+  }
+}
 // Al pasar de una casilla de la serie (peso, reps, RIR) a otra, no se redibuja: redibujar borra la casilla
 // donde ibas y el celular cierra el teclado (Italo, 2026-12-10). El valor ya quedó guardado; se dibuja
 // cuando el foco sale de las casillas o al tocar un botón.
@@ -6007,10 +6124,11 @@ setInterval(() => {
   if (revisarSalida()) render();
   const ck = document.getElementById('swT'); if (ck && S.startAt && !S.pausedAt) { const e = swElapsed(); ck.textContent = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; }
   if (!S.restEnd) return;
+  const t = restPasado(), sobre = S.restLen && t >= S.restLen;
+  if (sobre && !S.restAviso) { S.restAviso = true; avisoDescanso(); }
   const el = document.getElementById('restT'); if (!el) return;
-  const left = Math.max(0, Math.round((S.restEnd - Date.now())/1000));
-  el.textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
-  const bx = document.getElementById('restBox'); if (bx && S.restLen) { bx.style.setProperty('--p', Math.min(1, left / S.restLen).toFixed(3)); bx.classList.toggle('done', left === 0); }
+  el.textContent = mmss(t);
+  const bx = document.getElementById('restBox'); if (bx && S.restLen) { bx.style.setProperty('--p', Math.min(1, t / S.restLen).toFixed(3)); bx.classList.toggle('over', !!sobre); }
 }, 1000);
 // ---------- Burbuja de comentarios (Italo 2026-12-03) ----------
 // Se activa en Cuenta. Flota sobre toda la app (vive fuera de #root, así render() no la borra), se arrastra
