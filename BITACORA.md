@@ -45,7 +45,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Prueba de ícono de Cuenta con más relieve
 
-- Italo quiere probar otra versión del ícono de Cuenta: las mismas vigas, pero con bordes biselados más marcados. Se mantiene el tamaño chico (~78 % del cuadro). Está en el artefacto y en un PR nuevo, a la espera de que confirme.
+- Italo quiere probar otra versión del ícono de Cuenta: las mismas vigas, pero con bordes biselados más marcados. Se mantiene el tamaño chico (~78 % del cuadro). Sus colores se igualaron a los íconos de Entrenamiento y Progreso: se ajustaron el brillo y el tono promedio, y también su variación (color en Lab). Está en el artefacto y en un PR nuevo, a la espera de que confirme.
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono de Cuenta más chico
 
