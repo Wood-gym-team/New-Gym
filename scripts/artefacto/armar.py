@@ -37,7 +37,7 @@ for ruta, tipo in (
     ('iconos/logo.png', 'png'),
     ('iconos/marca-wood.png', 'png'),
     ('iconos/marca-gym.png', 'png'),
-    ('iconos/poses/chicas/pecho-lateral.webp', 'webp'),
+    ('iconos/paginas/progreso.webp', 'webp'),
     ('iconos/paginas/entrenamiento.webp', 'webp'),
     ('iconos/poses/chicas/entrenamiento.webp', 'webp'),
 ):
