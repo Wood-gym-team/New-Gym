@@ -165,6 +165,7 @@ p { margin: 0; }
 .marca-gym { aspect-ratio: 310 / 96; background: var(--marca-ambar); -webkit-mask-image: url(iconos/marca-gym.png); mask-image: url(iconos/marca-gym.png); }
 .top.cab-pestana { justify-content: flex-start; gap: 10px; min-height: 57px; }
 .cab-pestana img { width: calc(32px - 6px * var(--hp)); height: calc(32px - 6px * var(--hp)); flex: none; object-fit: contain; }
+.cab-pestana .emp-btn { margin-left: auto; }
 .top.cab-pestana h1 { font-size: calc(22px - 4px * var(--hp)); line-height: 1.05; }
 .clock { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .clock { display: flex; align-items: center; gap: 6px; }
@@ -4525,13 +4526,12 @@ function viewInicio() {
   // sin tarjetas a la vista (la que se está creando no aparece hasta aceptarla): "Sin rutinas" en Todas o "Libre" en un día
   const vacia = !lista.some((t, k) => t && RUT[k].id !== S.edNueva);
   return `
-    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
+    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp', empBoton(true))}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
     ${semHtml()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
-    ${empLibreBoton()}
     <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>`;
 }
 
@@ -5210,12 +5210,12 @@ const LEMA_ENTRENAMIENTO = 'Fuerza, cumplimiento y constancia';
 function ruedita(texto = 'Cargando…', grande = false) {
   return `<div class="carga${grande ? ' pantalla' : ''}" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">${texto}</span></div>`;
 }
-function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
+function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png', extra = '') {
   // Encabezado compacto como el de Inicio (Franco 2026-12-11): barra fija de vidrio, pose chica y título, sin bajada
   // (la bajada repetía "Fuerza, cumplimiento y constancia" en cada pestaña y metía ruido). El parámetro queda por si vuelve.
   return `<header class="top cab-pestana">
     <img src="${icono}" width="32" height="32" alt="" data-fija>
-    <h1>${titulo}</h1>
+    <h1>${titulo}</h1>${extra}
   </header>`;
 }
 // casillas de las series (peso, reps, RIR); ver renderTrasCasilla
