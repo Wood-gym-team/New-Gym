@@ -45,7 +45,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono nuevo de Entrenamiento
 
-- Italo mandó un ícono propio (mancuernas de madera) para el encabezado de Entrenamiento. Se le sacó el fondo oscuro y quedó en `app/iconos/paginas/entrenamiento.webp` (132 × 132, transparente). Reemplaza a la pose `espalda-brazo-arriba.webp` (el archivo viejo queda).
+- Italo mandó un ícono propio (mancuernas de madera) para el encabezado de Entrenamiento. Italo lo mandó después sin fondo (PNG transparente) y quedó en `app/iconos/paginas/entrenamiento.webp` (132 × 132, transparente). Reemplaza a la pose `espalda-brazo-arriba.webp` (el archivo viejo queda).
 - Los íconos de página que vengan van en `app/iconos/paginas/`: PNG transparente, cuadrado, ≥ 512 px; se pasan a WebP de 132 px.
 - Pendiente: que Italo lo pruebe en el artefacto y confirme para fusionar.
 
