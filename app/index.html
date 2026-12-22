@@ -1859,10 +1859,13 @@ const muscles = si => { const e = exOf(si); return [...e.p, ...e.s]; };
 const fuerzaSerie = (w, r, rir) => w > 0 && r > 0 ? w * (1 + (r + (rir ?? 2)) / 30) : null;
 function pctSerie(si, i, w, r, rir, corporal = pesoDelPerfil()) {
   const L = exOf(si).last; if (!L || L.r[i] == null) return null;
-  const w0 = L.ws ? L.ws[i] : L.w, r0 = L.r[i], rir0 = L.rir ? L.rir[i] : 2;
-  if (esDominada(exIdOf(si))) {
-    const anterior = cargaEfectiva(exIdOf(si), w0, L.corporal?.[i]);
-    const actual = cargaEfectiva(exIdOf(si), w, corporal);
+  return pctEntre(exIdOf(si), L.ws ? L.ws[i] : L.w, L.r[i], L.rir ? L.rir[i] : 2, L.corporal?.[i], w, r, rir, corporal);
+}
+// % de una serie frente a la misma serie de la vez anterior (también lo usa el informe de un entrenamiento anterior)
+function pctEntre(id, w0, r0, rir0, cor0, w, r, rir, corporal) {
+  if (esDominada(id)) {
+    const anterior = cargaEfectiva(id, w0, cor0);
+    const actual = cargaEfectiva(id, w, corporal);
     if (anterior != null && actual != null) {
       const a = fuerzaSerie(anterior, r0, rir0), b = fuerzaSerie(actual, r, rir);
       return a && b ? Math.round((b / a - 1) * 100) : null;
@@ -2220,17 +2223,25 @@ function informeSesion(V) {
     const e = EX[x.ejercicio_id]; if (e) { e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5); }
   });
   const antes = HISTORIA.filter(x => !x.drop_de && x.sesion_id !== V.id && new Date(x.hecha_en) < V.f);
-  const mejor = (ls, f) => ls.reduce((a, x) => Math.max(a, f(x) || 0), 0), fz = x => fuerzaSerie(kg(x), x.reps, x.rir);
+  // mismo cálculo que al entrenar: % por serie frente a la misma serie de la vez anterior (pctEntre), promediado,
+  // y récords con recTipos sobre toda la historia de antes de esa sesión
+  const enOrden = ls => [...ls].sort((a, b) => a.hecha_en < b.hecha_en ? -1 : a.hecha_en > b.hecha_en ? 1 : (a.numero || 0) - (b.numero || 0));
   const recs = [], ejs = grupos.map(g => {
-    const e = EX[g.ex] || { n: g.ex }, prev = antes.filter(x => x.ejercicio_id === g.ex);
-    const ult = prev.length ? prev.reduce((a, x) => new Date(x.hecha_en) > new Date(a.hecha_en) ? x : a).sesion_id : null;
-    const fUlt = mejor(prev.filter(x => x.sesion_id === ult), fz), fHoy = mejor(g.filas, fz);
+    const e = EX[g.ex] || { n: g.ex }, prev = enOrden(antes.filter(x => x.ejercicio_id === g.ex));
+    const ult = prev.length ? prev[prev.length - 1].sesion_id : null, pu = prev.filter(x => x.sesion_id === ult);
+    const ps = g.filas.map((x, i) => pu[i] ? pctEntre(g.ex, kg(pu[i]), pu[i].reps ?? 0, pu[i].rir ?? 2, pu[i].peso_corporal_kg, kg(x), x.reps ?? 0, x.rir, x.peso_corporal_kg) : null).filter(p => p != null);
     if (prev.length) {
-      const wHoy = mejor(g.filas, kg), wAntes = mejor(prev, kg);
-      if (wHoy > 0 && wHoy > wAntes) recs.push({ n: e.n, t: `Récord de peso · ${fmt(toU(wHoy))} ${S.unit}` });
-      else if (fHoy && fHoy > mejor(prev, fz)) recs.push({ n: e.n, t: 'Récord de fuerza' });
+      const st = recNuevo(); prev.forEach(x => { if (x.reps) recAplicar(st, kg(x), x.reps, x.rir, null, cargaEfectiva(g.ex, kg(x), x.peso_corporal_kg)); });
+      let rec = null;
+      enOrden(g.filas).forEach(x => {
+        if (!x.reps) return; const w = kg(x), c = cargaEfectiva(g.ex, w, x.peso_corporal_kg), t = recTipos(st, w, x.reps, x.rir, c);
+        if (t.length && (!rec || (t.includes('peso') && !rec.t.includes('peso')) || (t.includes('fuerza') && !rec.t.includes('peso') && !rec.t.includes('fuerza')))) rec = { t, w, r: x.reps };
+        recAplicar(st, w, x.reps, x.rir, null, c);
+      });
+      if (rec) { const p = esDominada(g.ex) ? pesoDominadaTxt(toU(rec.w), S.unit).toLowerCase() : rec.w > 0 ? `${fmt(toU(rec.w))} ${S.unit}` : 'sin peso';
+        recs.push({ n: e.n, t: rec.t.includes('peso') ? `Récord de peso · ${p}` : rec.t.includes('fuerza') ? 'Récord de fuerza' : `Récord · ${rec.r} reps con ${p}` }); }
     }
-    return { n: e.n, nuevo: !prev.length, series: g.filas.length, pct: fUlt && fHoy ? Math.round((fHoy / fUlt - 1) * 100) : null, sets: g.filas.map(x => `${fmt(x.peso ?? 0)}×${x.reps ?? 0}`).join(' · ') };
+    return { n: e.n, nuevo: !prev.length, series: g.filas.length, pct: ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, sets: g.filas.map(x => `${fmt(x.peso ?? 0)}×${x.reps ?? 0}`).join(' · ') };
   });
   let ds = [];
   try { ds = (JSON.parse(V.notas || '{}').descansos) || []; } catch {}
