@@ -74,9 +74,10 @@ async function copiaPrimero(req) {
   const c = await caches.open(APP), g = await c.match(req, { ignoreSearch: true });
   if (!g) return redPrimero(req);
   // Si la página se mudó de dirección, la copia la dejaría congelada (pasó el 2026-12-07): se mira por detrás y, si
-  // hay redirección, la copia se borra y la próxima apertura sigue a la dirección nueva.
+  // hay redirección, se borra la copia de la página (no la de
+  // sus archivos, que la apertura en curso todavía usa) y la próxima apertura sigue a la dirección nueva.
   if (req.mode === 'navigate') {
-    fetch(req.url, { cache: 'no-cache', redirect: 'manual' }).then((r) => { if (r.type === 'opaqueredirect') return caches.delete(APP); }).catch(() => {});
+    fetch(req.url, { cache: 'no-cache', redirect: 'manual' }).then((r) => { if (r.type === 'opaqueredirect') return Promise.all(['./', 'index.html'].map((x) => c.delete(x))); }).catch(() => {});
   }
   return g;
 }

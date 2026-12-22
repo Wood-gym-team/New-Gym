@@ -114,7 +114,10 @@ const PRUEBAS = {
   }, { sw: true }),
   'si la app se muda de dirección, la sigue': Object.assign(async ({ pg, s }) => {
     await conCopia(pg); s.ctl.mudada = true;
-    await pg.reload(); await espera(800); await pg.reload();
+    await pg.reload(); await espera(800);
+    // la apertura en curso sigue teniendo sus archivos
+    igual(await pg.evaluate(async () => (await (await fetch('catalogo.js')).text()).startsWith('<')), false, 'el código sigue en la copia');
+    await pg.reload();
     await hasta(() => pg.evaluate(() => !!document.getElementById('nueva')).catch(() => false), 'la dirección nueva');
   }, { sw: true }),
 };
