@@ -6,6 +6,7 @@
 
 // Versión de la política de privacidad y términos (app/privacidad.html) que acepta quien crea cuenta.
 const PRIVACIDAD = '2026-12-05';
+const ESPERA_MAX_MS = 30000; // con mala señal un pedido puede quedar colgado: se corta y se reintenta después
 const MARGEN_RENOVAR = 60; // segundos antes de que venza el pase para renovarlo
 
 // El campo peso de la nube acepta solo valores no negativos. La extensión
@@ -42,17 +43,19 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     const h = { apikey: clave, ...cabeceras };
     if (pase) h.Authorization = `Bearer ${pase.access_token}`;
     if (cuerpo !== undefined) h['Content-Type'] = 'application/json';
-    let r;
+    let r, texto;
+    const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), ESPERA_MAX_MS);
     try {
       r = await fetch(base + ruta, {
         method: metodo,
         headers: h,
         body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+        signal: corte.signal,
       });
+      texto = await r.text();
     } catch (e) {
       throw new ErrorRemoto('Sin conexión con Supabase', 0, e);
-    }
-    const texto = await r.text();
+    } finally { clearTimeout(reloj); }
     let datos = null;
     if (texto) { try { datos = JSON.parse(texto); } catch { datos = texto; } }
     if (!r.ok) {
@@ -172,7 +175,13 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
           return nuevo;
         } catch (e) {
           // Pase rechazado (no es falta de señal): hay que volver a entrar.
-          if (e.estado >= 400 && e.estado < 500) await guardarPase(null);
+          // 408 y 429 (muchos pedidos) son pasajeros: no cierran la sesión.
+          if ([400, 401, 403, 404, 422].includes(e.estado)) {
+            // otra pestaña pudo renovarlo recién: entonces sirve ese
+            const otro = await leerPase();
+            if (otro && otro.refresh_token !== pase.refresh_token) return otro;
+            await guardarPase(null);
+          }
           throw e;
         } finally {
           renovando = null;

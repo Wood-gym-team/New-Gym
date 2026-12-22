@@ -32,7 +32,7 @@ window.MUNECO = (() => {
   let naranja = NARANJA, coral = [222, 43, 43], cero = null;
   const imagen = new Image();
   const pinturas = new Map();
-  let base, madera, zonas, resto, relieve;
+  let base, madera, zonas, resto, relieve, taller = null, salida = null, enTaller = null;
 
   function plano() {
     const lienzo = document.createElement('canvas');
@@ -143,12 +143,13 @@ window.MUNECO = (() => {
   }
 
   function pintar(clave) {
-    if (pinturas.has(clave)) return pinturas.get(clave);
+    // Un solo lienzo grande de trabajo; lo que se guarda son los recortes ya chicos (ver actualizar)
+    if (enTaller === clave) return taller;
     const niveles = clave.split(',').map(Number);
-    const lienzo = plano();
-    const ctx = lienzo.getContext('2d');
-    const salida = ctx.createImageData(ancho, alto);
-    salida.data.set(madera.data);
+    if (!taller) { taller = plano(); salida = new ImageData(ancho, alto); }
+    const ctx = taller.getContext('2d', { willReadFrequently: true });
+    const S = salida.data, B = base.data, M = madera.data;
+    S.set(M);
     zonas.forEach(({ pixeles, brillo }, zona) => {
       const carga = (niveles[zona] || 0) / 100;
       if (!carga && !cero) return;
@@ -157,27 +158,39 @@ window.MUNECO = (() => {
       const tono = cero && carga < .5
         ? cero.map((canal, c) => canal + (naranja[c] - canal) * carga * 2)
         : naranja.map((canal, c) => canal + (coral[c] - canal) * mezclaCoral);
-      for (const pixel of pixeles) {
-        const i = pixel * 4;
+      const [t0, t1, t2] = tono, m0 = 1 - mezclaMadera, fuerza = .8 + 1.15 * mezclaCoral;
+      for (let n = 0; n < pixeles.length; n++) {
+        const pixel = pixeles[n], i = pixel * 4;
         // La veta se marca más a medida que sube el rojo, para que se vea madera roja y no un maniquí pintado (Italo 2026-12-03).
         // Desde el 2026-12-13 (Italo) parte un poco más marcada y suma el relieve (ver relieve): los tonos intermedios se veían planos.
-        const veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - brillo) * (.8 + 1.15 * mezclaCoral);
-        for (let c = 0; c < 3; c++) {
-          salida.data[i + c] = madera.data[i + c] * (1 - mezclaMadera) + (tono[c] * relieve[pixel] + veta) * mezclaMadera;
-        }
+        const veta = (Math.max(B[i], B[i + 1], B[i + 2]) - brillo) * fuerza, rel = relieve[pixel];
+        S[i] = M[i] * m0 + (t0 * rel + veta) * mezclaMadera;
+        S[i + 1] = M[i + 1] * m0 + (t1 * rel + veta) * mezclaMadera;
+        S[i + 2] = M[i + 2] * m0 + (t2 * rel + veta) * mezclaMadera;
       }
     });
     if (cero) {
       for (const pixel of resto.pixeles) {
         const i = pixel * 4, veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - resto.brillo) * .55;
-        for (let c = 0; c < 3; c++) salida.data[i + c] = cero[c] + veta;
+        for (let c = 0; c < 3; c++) S[i + c] = cero[c] + veta;
       }
     }
     ctx.putImageData(salida, 0, 0);
-    // Guarda la base y hasta once combinaciones recientes (encabezado, detalle y el muñeco de cada ejercicio).
-    if (pinturas.size >= 12) pinturas.delete([...pinturas.keys()].find(k => k !== ''));
-    pinturas.set(clave, lienzo);
-    return lienzo;
+    enTaller = clave;
+    return taller;
+  }
+
+  // Recorte ya pintado y al tamaño en que se muestra. Antes se guardaban 12 figuras completas (6 MB cada una);
+  // ahora hasta 40 recortes chicos (~0,8 MB los más grandes), así que casi nunca hay que volver a pintar.
+  function figura(clave, vista, w, h) {
+    const id = `${clave}|${vista}`;
+    let f = pinturas.get(id);
+    if (f) { pinturas.delete(id); pinturas.set(id, f); return f; } // al final de la fila: es la más reciente
+    f = document.createElement('canvas'); f.width = w; f.height = h;
+    f.getContext('2d').drawImage(pintar(clave), ...recorte(vista), 0, 0, w, h);
+    if (pinturas.size >= 40) pinturas.delete(pinturas.keys().next().value);
+    pinturas.set(id, f);
+    return f;
   }
 
   // vista: 'frente', 'espalda', 'ambas' o un recorte propio "x,y,ancho,alto" en píxeles del WebP (carrusel por músculo)
@@ -195,10 +208,9 @@ window.MUNECO = (() => {
   function actualizar(raiz) {
     if (!zonas) return;
     for (const lienzo of raiz.querySelectorAll('[data-muneco]')) {
-      const vista = recorte(lienzo.dataset.vista);
       const ctx = lienzo.getContext('2d');
       ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-      ctx.drawImage(pintar(lienzo.dataset.muneco), ...vista, 0, 0, lienzo.width, lienzo.height);
+      ctx.drawImage(figura(lienzo.dataset.muneco, lienzo.dataset.vista, lienzo.width, lienzo.height), 0, 0);
     }
   }
 
@@ -207,10 +219,12 @@ window.MUNECO = (() => {
   // Cambia los colores ({ coral: [r, g, b], cero: [r, g, b] o null }) y vuelve a pintar los muñecos visibles.
   // Con color a 0%, el color de media carga queda entre los dos; sin él, el naranja de siempre.
   function colores({ coral: c, cero: z } = {}) {
+    const antes = JSON.stringify([coral, cero]);
     if (c) coral = c;
     if (z !== undefined) cero = z;
+    if (JSON.stringify([coral, cero]) === antes) return; // mismos colores: no se repinta
     naranja = cero ? cero.map((canal, i) => Math.round((canal + coral[i]) / 2)) : NARANJA;
-    pinturas.clear();
+    pinturas.clear(); enTaller = null;
     actualizar(document);
   }
 

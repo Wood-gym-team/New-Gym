@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-22 | Claude (sesión "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | `app/index.html` (render, recarga del registro), `app/datos/`, `app/muneco.js`, `app/sw.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -43,6 +42,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Auditoría de fluidez y robustez
+
+- Franco notó errores y retrasos al abrir pestañas y al hacer acciones. Se midió la app con un año de datos (208 sesiones, 3.072 series), CPU 4 veces más lenta y una nube simulada.
+- **Toques perdidos y saltos:** cada guardado y cada sincronización rehacían toda la pantalla; si caía con el dedo puesto, el toque se perdía (10 de 10 en la prueba; ahora 0) y la ventana abierta volvía arriba. Ahora esos redibujos van por `renderFondo()`.
+- **Recargas de más:** cada sincronización releía todo el registro aunque no hubiera nada nuevo. Ahora solo si la nube trae algo distinto (`estado.novedades`) o cambió el día, y con una sola lectura de las series.
+- **Muñeco:** se pinta más rápido, guarda recortes chicos en vez de 12 figuras de 6 MB y las zonas se preparan en ratos libres. Se ve idéntico (comparado píxel a píxel). Primera vez en Entrenamiento: de ~660 a ~190 ms.
+- **Señal mala:** abrir la app con la señal colgada tomaba ~13 s; ahora ~3,4 s (`app/sw.js`: el primer archivo que no llega avisa a los demás).
+- **Datos:** una fila rechazada ya no frena toda la sincronización; marcar una serie y terminar al tiro ya no deja la sesión abierta ni pega las series siguientes a la anterior; dos cambios seguidos a los ajustes ya no se pisan; si el celular corta la base local, se reabre sola; un pedido colgado se corta a los 30 s; un 429 al renovar el pase ya no cierra la sesión.
+- Pendiente: probarlo en el Android de Italo y el iPhone de Franco antes de fusionar. Por decidir: que la app abra siempre desde la copia guardada y se actualice por detrás (hoy pregunta primero a la red).
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono de Cuenta más chico
 

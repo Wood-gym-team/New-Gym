@@ -47,6 +47,9 @@ Todo devuelve al tiro (lee y escribe en el celular). Las fechas van como texto I
 ## Cómo sincroniza
 
 - Cada cambio queda en el celular marcado "pendiente". A los 2 s, al volver la señal, al abrir la app y cada 5 min, se **sube** lo pendiente y se **baja** lo que llegó de otros aparatos.
+- `estado.novedades` sube solo cuando la nube trae algo distinto; la app relee sus datos solo en ese caso.
+- Si la nube rechaza una fila por su contenido, esa queda pendiente y las demás suben igual (`estado.error` lo avisa).
+- Un pedido sin respuesta se corta a los 30 s. Si el celular cierra la copia local, se vuelve a abrir sola.
 - Los id los crea el celular, así que subir dos veces la misma serie no la duplica.
 - Si dos aparatos editan lo mismo, **gana el cambio más reciente** (lo decide la base con `actualizado_en`).
 - Borrar es marcar `borrado = true`; así el borrado también llega a los otros aparatos.

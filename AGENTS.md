@@ -48,6 +48,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 | Fotos chicas en `app/fotos/` (desde el 2026-12-21) | Tarjetas y listas usan `IMGM` (320 px); el detalle usa `IMG` (850 px). Si agregas ejercicios con fotos, corre `python3 scripts/armar_miniaturas.py` (baja solo las que faltan). |
 | Recuadros de Inicio en su página (`S.pag`, `pagInicio`, 2026-12-21) | Fuerza, Cumplimiento, Músculos y Metas abren una página como Editar rutina, sin vidrio ni animación. Página nueva: agrégala a `PAGINAS`. |
 | Editar rutina es una página (`edPagina`, 2026-12-21) | No hay animaciones ni vidrio ahí a propósito: en el Android de Italo cada capa nueva hacía destellar o dejar blancos. Pruébalo en Android antes de agregarle efectos. |
+| `render()` y `renderFondo()` (2026-12-22) | `render()` rehace toda la pantalla: úsalo para lo que toca la persona. Lo que llega solo (sincronización, cargas de la nube) usa `renderFondo()`: espera a que no haya un dedo en la pantalla, no toca nada si quedaría igual y conserva el desplazamiento. |
 | `app/privacidad.html` copia los colores de los temas (2026-12-22) | Si cambias o agregas un tema en `app/index.html`, copia sus colores también ahí. |
 | `lista-150-ejercicios.csv` lleva BOM | Consérvalo, si no Excel muestra mal los acentos. |
 | El repo es público | Nada personal ni secreto. |

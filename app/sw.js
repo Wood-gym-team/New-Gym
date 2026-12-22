@@ -34,9 +34,15 @@ self.addEventListener('activate', (e) => {
 
 const conTiempo = (p, ms) => new Promise((ok, mal) => { const t = setTimeout(() => mal(new Error('lento')), ms); p.then((r) => { clearTimeout(t); ok(r); }, (e) => { clearTimeout(t); mal(e); }); });
 
+// Con señal mala, el primer archivo que no llega a tiempo basta para saberlo: los demás salen al tiro de la copia guardada.
+// Antes cada tanda (página, código, datos) esperaba sus propios 3 s y abrir la app tomaba unos 13 s. Además así
+// no se mezclan archivos de dos versiones.
+let malaHasta = 0;
+const senalMala = () => { malaHasta = Date.now() + 15000; };
 async function redPrimero(req) {
   const c = await caches.open(APP);
   const guardada = async () => await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await c.match('index.html') : null);
+  if (req.mode !== 'navigate' && Date.now() < malaHasta) { const g = await guardada(); if (g) return g; }
   // cache: 'no-cache' (Franco 2026-12-11): GitHub Pages manda max-age=600 y sin esto el navegador entregaba
   // su copia de hasta 10 minutos aunque hubiera versión nueva. Así pregunta siempre (si no cambió, responde 304 y es liviano).
   const red = fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
@@ -50,7 +56,7 @@ async function redPrimero(req) {
     return await guardada() || r; // el servidor respondió con error: mejor la copia, si hay
   } catch {
     const g = await guardada();
-    if (g) return g;
+    if (g) { senalMala(); red.catch(() => {}); return g; }
     return red; // no hay copia: que espere a la red
   }
 }
