@@ -888,6 +888,10 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-meta > .rut-com { color: var(--warn); font-weight: 600; }
 .rut-pend-t { display: block; margin-top: 10px; color: var(--warn); }
 .rut-exs.rut-pend li span:last-child { color: var(--warn); }
+/* series que faltaron en rutinas ya hechas (Italo 2026-12-22) */
+.rut-pend-rojo, .rut-pend-t.rut-pend-rojo, .rut-exs.rut-pend.rut-pend-rojo li span:last-child { color: var(--bad); }
+.rut-meta .rut-pend-rojo { font-weight: 600; }
+.rut-det > .rut-pend-t:first-of-type { margin-top: 4px; }
 .rut-list { display: flex; flex-direction: column; gap: 0; }
 .nw { white-space: nowrap; }
 .rut-item.recien, .rut-list.rut-vacia { display: none; }
@@ -3953,6 +3957,10 @@ function planComodin(falta, o = COMODIN) {
 // PEND: por músculo, las series que quedaron sin hacer esta semana en los slots de tus rutinas, menos las que ya
 // recuperaste con series de más (de más en un slot, ejercicios fuera de la rutina, Comodín o Sin rutina).
 let PEND = {}, PEND_LISTO = false;
+// PEND_EX (Italo 2026-12-22): por ejercicio, las series que faltaron en las rutinas ya hechas esta semana
+// (menos las que ya se recuperaron de más en ese mismo ejercicio). Se muestran en rojo en Series pendientes.
+let PEND_EX = {};
+const pendExTotal = () => Object.values(PEND_EX).reduce((t, n) => t + n, 0);
 // Series del Comodín dentro de la tabla del ejercicio (Italo 2026-12-09): al abrir una rutina que tiene un ejercicio
 // que también está en el Comodín (Por recuperar), sus series pendientes se agregan solas al final de ese ejercicio,
 // con otro color. Se pueden borrar como cualquier serie; si no se hacen, siguen en el Comodín para otro día.
@@ -3987,7 +3995,7 @@ function comDiaSuma(r) {
 const comDiaN = () => { const com = RUT.find(x => x.auto); return com ? com.slots.reduce((t, c) => t + c.sets, 0) : 0; };
 const nPend = si => DAY[si] && DAY[si].pendCom ? nS(si) : Math.min((S.pend || {})[si] || 0, Math.max(0, (S.extra || {})[si] || 0));
 function pendientesSemana(ses, ser, lunes, sid) {
-  const t = {}, add = (id, k) => { const e = EX[id]; if (!e) return; e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * .5); };
+  const t = {}, porEx = {}, add = (id, k) => { const e = EX[id]; if (!e) return; porEx[id] = (porEx[id] || 0) + k; e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * .5); };
   ses.forEach(s => {
     if (s.id === sid || new Date(s.inicio) < lunes) return;
     const xs = ser.filter(x => x.sesion_id === s.id && !x.drop_de); if (!xs.length) return;
@@ -3997,6 +4005,7 @@ function pendientesSemana(ses, ser, lunes, sid) {
     Object.entries(porSlot).forEach(([sl, h]) => { const d = r && r.slots.find(x => x.id === sl); h.slice(d ? d.sets : 0).forEach(x => add(x.ejercicio_id, -1)); });
   });
   Object.keys(t).forEach(m => { if (t[m] < 1) delete t[m]; });
+  PEND_EX = {}; Object.entries(porEx).forEach(([id, n]) => { if (n >= 1) PEND_EX[id] = Math.round(n); });
   return t;
 }
 // Qué proponer hoy: primero sumar series a un ejercicio de la rutina que trabaje ese músculo; si ninguno lo trabaja,
@@ -4567,10 +4576,11 @@ function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
   const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}${x.id === S.edNueva ? ' recien' : ''}" data-rut="${k}" data-id="${x.id}">
-      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}${comDia(x, sel) && !enCurso(k) ? `<span class="rut-com">+ ${comDiaN()} series pendientes</span>` : ''}</span></span></button>
+      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted">${x.auto && pendExTotal() ? `<span class="rut-pend-rojo">${pendExTotal()} serie${pendExTotal() > 1 ? 's' : ''} sin hacer</span>` : ''}<span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}${comDia(x, sel) && !enCurso(k) ? `<span class="rut-com">+ ${comDiaN()} series pendientes</span>` : ''}</span></span></button>
       <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
         ${x.auto ? `<div class="rut-dias" role="group" aria-label="Día de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semRecup" data-v="${d}" aria-pressed="${semRecup() === d}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>` : x.libre ? '' : `<div class="rut-dias" role="group" aria-label="Días de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semTog" data-v="${d},${x.id}" aria-pressed="${semDiasDe(x.id).includes(d)}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>`}
+        ${x.auto && pendExTotal() ? `<span class="eyebrow rut-pend-t rut-pend-rojo">Sin hacer en tus rutinas</span><ol class="rut-exs rut-pend rut-pend-rojo">${Object.entries(PEND_EX).map(([id, n]) => `<li><span>${esc((EX[id] || {}).n || id)}</span><span class="small nw">${n} serie${n > 1 ? 's' : ''}</span></li>`).join('')}</ol><span class="eyebrow rut-pend-t">Para recuperarlas</span>` : ''}
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
         ${comDia(x, sel) && !enCurso(k) ? `<span class="eyebrow rut-pend-t">Día comodín · Series pendientes</span><ol class="rut-exs rut-pend">${comDiaSuma(x).map(([n, t]) => `<li><span>${esc(n)}</span><span class="small nw">${t}</span></li>`).join('')}</ol>` : ''}
         <button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>

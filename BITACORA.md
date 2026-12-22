@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Series pendientes muestra lo que faltó en rojo
+- Pedido de Italo: en la tarjeta de Series pendientes, bajo el título, el total de series que quedaron sin hacer en rojo, contando solo las rutinas ya realizadas esta semana; y en el detalle, primero esos ejercicios y series en rojo.
+- `pendientesSemana()` ahora deja también `PEND_EX` (series sin hacer por ejercicio, menos las recuperadas de más en ese mismo ejercicio). La tarjeta muestra «N series sin hacer» y el detalle una lista «Sin hacer en tus rutinas» antes de «Para recuperarlas» (lo que propone el Comodín).
+- Pendiente: que Italo lo pruebe en el artefacto. Va en el PR 173.
+
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Prueba de ícono de Cuenta con más relieve
 
 - Italo quiere probar otra versión del ícono de Cuenta: las mismas vigas, pero con bordes biselados más marcados. Se mantiene el tamaño chico (~78 % del cuadro). Sus colores se igualaron a los íconos de Entrenamiento y Progreso: se ajustaron el brillo y el tono promedio, y también su variación (color en Lab). Está en el artefacto y en un PR nuevo, a la espera de que confirme.
