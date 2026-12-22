@@ -1338,6 +1338,7 @@ body::before {
 .com-acc { display: flex; gap: 8px; flex-wrap: wrap; }
 .com-acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; }
 /* alto fijo: no cambia al pasar entre Pendientes, Resueltos y Todos (Italo 2026-12-22); la lista se desplaza adentro */
+.perfil-pag { display: flex; flex-direction: column; gap: 10px; }
 .com-sheet { height: 80vh; height: 80dvh; max-height: 90vh; }
 .com-sheet .com-list { flex: 1 1 0; min-height: 0; max-height: none; }
 .com-sheet > p.small.muted:last-of-type { flex: 1 1 0; }
@@ -2632,12 +2633,12 @@ const cuentaFila = (a, titulo, bajada, { href, clase = '', v } = {}) => {
 const cuentaGrupo = (titulo, filas) => { filas = filas.filter(Boolean); return filas.length ? `<span class="eyebrow cuenta-eyebrow">${titulo}</span><section class="card cuenta-grupo">${filas.join('')}</section>` : ''; };
 function perfilFila() {
   const { pesoKg, alturaCm } = S.perfil || {};
-  return cuentaFila('perfilAbrir', 'Datos personales', `${pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar'} · ${alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar'}`);
+  // desde Cuenta abre su propia página (Italo 2026-12-22); desde otras partes sigue siendo ventana
+  return cuentaFila('perfilAbrir', 'Datos personales', `${pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar'} · ${alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar'}`, { v: 'pagina' });
 }
-function perfilSheet() {
+function perfilForm() {
   const F = S.perfilF;
-  return `<div class="sheet-bg sheet-arriba" data-a="perfilCerrar"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo">
-    <h2 id="perfilTitulo">Datos personales</h2>
+  return `${F.pagina ? '' : '<h2 id="perfilTitulo">Datos personales</h2>'}
     <p class="small muted">Tu peso corporal se usa para calcular la carga de las dominadas.</p>
     <label class="small" for="perfilPeso">Peso corporal (kg)</label>
     <input class="txt" id="perfilPeso" inputmode="decimal" value="${esc(F.peso)}" ${F.guardando ? 'disabled' : ''}>
@@ -2645,7 +2646,11 @@ function perfilSheet() {
     <input class="txt" id="perfilAltura" inputmode="decimal" value="${esc(F.altura)}" ${F.guardando ? 'disabled' : ''}>
     ${F.error ? `<p class="small" role="alert">${esc(F.error)}</p>` : ''}
     <button class="btn primary block" data-a="perfilGuardar" ${F.guardando ? 'disabled' : ''}>${F.guardando ? 'Guardando…' : 'Guardar'}</button>
-    <button class="btn ghost block" data-a="perfilCerrar" ${F.guardando ? 'disabled' : ''}>${F.nuevo ? 'Ahora no' : 'Cancelar'}</button>
+    ${F.pagina ? '' : `<button class="btn ghost block" data-a="perfilCerrar" ${F.guardando ? 'disabled' : ''}>${F.nuevo ? 'Ahora no' : 'Cancelar'}</button>`}`;
+}
+function perfilSheet() {
+  return `<div class="sheet-bg sheet-arriba" data-a="perfilCerrar"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo">
+    ${perfilForm()}
   </div></div>`;
 }
 // Tus datos (2026-12-05): política, descargar todo y borrar la cuenta (lo piden la ley y las tiendas)
@@ -2827,12 +2832,14 @@ const CUENTA_ACC = {
   lgModo() { const L = S.loginF; L.modo = L.modo === 'crear' ? 'entrar' : 'crear'; L.error = null; L.sinConfirmar = false; L.email = document.getElementById('lgMail')?.value || L.email; render(); },
   perfilAbrir(modo) {
     const { pesoKg, alturaCm } = S.perfil || {};
-    S.perfilF = { peso: pesoKg ?? '', altura: alturaCm ?? '', nuevo: modo === 'nuevo' };
+    S.perfilF = { peso: pesoKg ?? '', altura: alturaCm ?? '', nuevo: modo === 'nuevo', pagina: modo === 'pagina' };
+    if (modo === 'pagina') { S.pag = 'perfil'; window.scrollTo(0, 0); render(); return; }
     render();
     document.getElementById('perfilPeso')?.focus({ preventScroll: true });
   },
   perfilCerrar() {
     if (S.perfilF?.guardando) return;
+    if (S.perfilF?.pagina) S.pag = null;
     S.perfilF = null;
     render();
   },
@@ -2851,6 +2858,7 @@ const CUENTA_ACC = {
       const perfil = { pesoKg, alturaCm };
       await DB.ajustes.guardar({ perfil });
       S.perfil = perfil;
+      if (F.pagina) S.pag = null;
       S.perfilF = null;
       // fuera de Cuenta, un aviso breve de dónde se cambian después (Italo 2026-12-10)
       if (S.tab !== 'cuenta') avisoBreve('Puedes cambiarlos cuando quieras en Cuenta → Datos personales.');
@@ -2993,7 +3001,7 @@ function act(a, v) {
     case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; S.pgFold = S.pgFold || {}; S.pgFold[{ 'pg-cump': 'cump', 'pg-const': 'const', 'pg-fza': 'fza', 'pg-rec': 'rec' }[v]] = false; break;
     // páginas de Inicio (Italo 2026-12-21): se abren como Editar rutina, sin ventana encima ni cambio de pestaña
     case 'pag': S.pag = v; if (v === 'mus') S.bodyMode = 'semana'; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; break;
-    case 'pagCerrar': if (S.pag === 'metas') { act('metasCerrar'); return; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; break;
+    case 'pagCerrar': if (S.pag === 'metas') { act('metasCerrar'); return; } if (S.pag === 'perfil') { CUENTA_ACC.perfilCerrar(); return; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; break;
     case 'pgDetalle':
       S.pgDetalle = v || null;
       if (v === 'cumpMusculo') S.cumpGrupo = {};
@@ -5064,15 +5072,16 @@ function edPagina() {
 }
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
 // Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador' };
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales' };
 // páginas que no son de Inicio: en qué pestaña viven
-const PAG_TAB = { admin: 'cuenta' };
+const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta' };
 function pagInicio() {
   const k = S.pag, d = cumpDatos();
   const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
     : k === 'cump' ? `<section class="inicio-seccion">${cumpDetalle(d)}</section>`
     : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
     : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`
+    : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
     : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
   return `<header class="top top-sesion ed-cab">
       <button class="top-atras" data-a="pagCerrar" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
@@ -5352,6 +5361,7 @@ function render() {
   const editando = !!(S.edSheet && RUT[S.edRut]), yaEditando = !!r.querySelector('.ed-pagina');
   // página propia abierta (Editar rutina o un recuadro de Inicio) y la que había antes de redibujar
   if (S.pag && (!PAGINAS[S.pag] || S.tab !== (PAG_TAB[S.pag] || 'inicio'))) S.pag = null;
+  if (S.perfilF?.pagina && S.pag !== 'perfil') S.perfilF = null;
   const pagina = editando ? 'ed' : S.pag || null, pagAntes = r.querySelector('main [data-pag]')?.dataset.pag || null;
   // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
@@ -5400,7 +5410,7 @@ function render() {
   ${S.exInfo ? exInfoSheet(S.exInfo) : ''}
   ${S.guiaPeso ? pesoInicialSheet() : ''}
   ${S.hsVer ? hsSheet() : ''}
-  ${S.perfilF ? perfilSheet() : ''}
+  ${S.perfilF && !S.perfilF.pagina ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.crearVer ? crearSheet() : ''}

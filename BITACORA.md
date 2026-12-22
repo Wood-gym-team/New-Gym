@@ -46,6 +46,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ajustes de administrador como página y Comentarios de alto fijo
 
 - Ajustes de administrador deja de ser ventana encima (parpadeaba y se quedaba pegada en Android) y pasa a página propia con ‹ Volver, igual que las páginas de Inicio (`PAGINAS.admin`, `PAG_TAB`).
+- Datos personales, abierto desde Cuenta, también es página propia (`perfilForm()` sirve para la página y para la ventana que sigue saliendo desde Entrenamiento o al crear cuenta con Google).
 - La ventana de Comentarios queda de alto fijo (80 % de la pantalla): ya no cambia de tamaño al pasar entre Pendientes, Resueltos y Todos.
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Privacidad con el tema elegido
