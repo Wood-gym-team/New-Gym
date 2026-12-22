@@ -45,7 +45,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono de Cuenta facetado
 
-- Italo cambió el ícono de Cuenta por una silueta de madera facetada con filo metálico (`app/iconos/paginas/cuenta.webp`). Va en un PR nuevo porque el PR 170 ya se fusionó.
+- Italo cambió el ícono de Cuenta por una silueta de madera maciza con remaches, del mismo estilo que la flecha de Progreso (`app/iconos/paginas/cuenta.webp`). Va en un PR nuevo porque el PR 170 ya se fusionó.
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Cuenta ordenada
 
