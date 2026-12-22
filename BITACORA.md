@@ -25,7 +25,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29): las 5 ya están enteras en `main`. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
-- [ ] **App v1, faltantes conocidos** (2026-11-26): metas semanales editables (hoy parten con las del prototipo, en ajustes), validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina. (El aviso de versión nueva quedó hecho el 2026-12-11.)
+- [ ] **App v1, faltantes conocidos** (2026-11-26): validación del salto de peso ("jump") en la progresión, "Agregar ejercicio a hoy" queda guardado en la rutina. (El aviso de versión nueva quedó hecho el 2026-12-11.)
 
 - [x] **Día 4 de rescate** (2026-11-26): Italo lo pidió el 2026-12-05 como rutina automática **Comodín** en Entrenamiento (PR del hilo "Recuperar series pendientes automáticamente").
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
@@ -42,6 +42,46 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Colores en los mini gráficos de Progreso
+
+- Italo pidió que los mini gráficos de Cumplimiento y Constancia (resumen plegado en Progreso) tengan los colores del gráfico de Inicio. `miniBarras` recibe la clase por nivel (`nivel(pts) || 'ok'`); en Constancia se usa el cumplimiento de la misma semana. El CSS `.pg-resumen-grafico rect.ok/mid/low` ya existía.
+
+## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Gráfico de fuerza en Inicio
+
+- Italo pidió que el gráfico de línea de Avance de fuerza se vea en Inicio, igual que Cumplimiento muestra sus barras. `fuerzaMini()` agrega `pgGraficoFuerza` en un botón `.fza-inicio` que abre la página (ojo: `.fza-graf` ya existe para otra cosa).
+- Pendiente: que Italo lo vea en su Android.
+
+## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Recuadros de Inicio en su propia página
+
+- Italo, tras probar Editar rutina como página ("Quedó perfecto"): que los recuadros de Inicio funcionen igual, sin ventana encima ni salto a Progreso.
+- `S.pag` (`fza`, `cump`, `mus`, `metas`) y `pagInicio()`: encabezado con ‹ sin vidrio, sin pestañas, atrás del celular cierra (`nivelAtras`/`atras`), vuelve a Inicio en el mismo lugar (`S.pagVolverY`, antes `S.edVolverY`, sirve también para Editar rutina). `pgTitulo`/`pgPlegada` muestran el detalle abierto y sin plegar en su página. `bodyContenido()` y `metasContenido()` salen de sus ventanas; la ventana de músculos sigue en Entrenamiento, la de metas ya no existe (es página). "Ver punto" de comentarios reabre la página.
+- Las hojas internas (Ver todos los músculos, Por ejercicio, la i) siguen siendo ventanas sobre la página.
+- Pendiente: que Italo lo pruebe en su Android. Rama sale de la del PR #164 (Editar rutina como página), que aún no se fusiona.
+
+## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina rehecho como página propia
+
+- Italo (2026-12-21): los intentos del 17 (PR 159 en main, PR 160 sin fusionar) y los de ChatGPT (PR 161-163, sin fusionar) no arreglaron Editar rutina en su Android: parpadeo al abrir, blancos al arrastrar y, con capas fijas, todo desordenado. Pidió volver a como estaba antes del 17 y rehacer la sección, quizás como página aparte con volver atrás.
+- Hecho: se revirtió el PR 159 entero (vuelve `render()` con `innerHTML`). Editar rutina ya no es una ventana encima de Entrenamiento: es una página con ‹ arriba (sin pestañas abajo); el botón o gesto atrás del celular vuelve a la lista en el mismo lugar. Sin vidrio ni animaciones.
+- Arrastre nuevo (`ea` en `app/index.html`): mantener apretado un slot o una opción A/B/C la levanta; los demás se corren al tiro (sin animación) y al soltar se guarda y se redibuja una sola vez, reusando las mismas fotos (no se recargan). No se redibuja durante el arrastre. Las fotos no reciben el dedo (sin menú de imagen ni arrastre del navegador), y si el navegador corta el gesto se suelta donde iba.
+- Fotos chicas (320 px, `app/fotos/`, de `scripts/armar_miniaturas.py`) en tarjetas y listas, traídas del PR 160.
+- Probado con Playwright en 390 × 844 con toques simulados: mover slots y A/B/C, desplazar sin arrastrar, atrás y volver al mismo lugar, ventanas encima del editor, sin errores. Falta la prueba de Italo en Android.
+
+## 2026-12-17 · Claude (hilo "Hacer fluido el editor de rutinas") · Editar rutina sin parpadeo y A/B/C arrastrables
+
+- Italo: al tocar el lápiz de una rutina había un parpadeo leve, y al mover un slot sobre otro "se sale, aparece de nuevo y de repente se arregla". Pidió que sea fluido y poder mover A/B/C dentro de un slot manteniendo apretado.
+- Causa: `render()` rehacía toda la pantalla con `innerHTML` en cada toque (fotos que se vuelven a cargar, vidrio que se rehace) y una sincronización a mitad de un arrastre soltaba la tarjeta. Además, al terminar de subir, la ventana pasaba de golpe de fondo lleno a vidrio.
+- Hecho: `render()` ahora compara el HTML nuevo con el que está en pantalla y cambia solo lo distinto (`pintarRaiz`, `morfar`); los nodos con `id`, `data-id` o `data-k` se emparejan por clave. No se redibuja mientras se arrastra (`arrastrando()`). La ventana pasa a vidrio suave (clase `asentando`). En Editar rutina, slots (`es`) y opciones A/B/C (`ao`) se arrastran con los demás corriéndose para hacer lugar y se asientan deslizándose al soltar.
+- Probado con Playwright (390 × 844): 25 redibujos seguidos dan el mismo DOM que con `innerHTML`, sin errores; fondo y fotos no se rehacen al abrir Editar ni al mover; arrastres de sesión, lista de rutinas y calendario siguen igual que en `main`.
+- Pendiente: que Italo lo pruebe en su Android con la versión de prueba del PR. Commit: el de este PR.
+
+## 2026-12-16 · Claude (hilo "Separar mis datos reales de los de prueba") · Modo pruebas para administradores
+
+- Italo empieza a usar la app en serio esta semana y no quiere que sus pruebas de administrador (crear, mover, borrar rutinas, sesiones de ejemplo) le pisen las rutinas reales.
+- Hecho: Cuenta → Ajustes de administrador → **Modo pruebas** (`usarPruebas`, `pruebasAdmin`, `CUENTA_ACC.pruebas*` en `app/index.html`). Usa `crearDatosDemo({ claveLocal })` (`app/datos-demo.js` acepta otra clave de guardado) como copia aparte en el navegador para rutinas, sesiones, series y ajustes; el resto de `DB` sigue real. Aviso fijo «Modo pruebas · Salir» sobre las pestañas. La sesión en curso de pruebas va en `gym-sesion-pruebas-<cuenta>`. Con pruebas activo no se suman las sesiones de ejemplo (la copia ya trae las suyas).
+- Probado con Playwright y un Supabase falso: una rutina real no aparece en pruebas, copiarla y borrarla en pruebas no la toca, y al salir vuelve intacta.
+- Pendiente: que Italo lo pruebe en la versión de prueba del PR; después ordenar su cuenta real (borrar lo de prueba que ya esté ahí). Commit: el de este PR.
+
 ---
 
 ## 2026-12-16 · Claude (hilo "Actualizar artefacto") · Entrenamientos anteriores en Entrenamiento
@@ -50,6 +90,46 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Después (Italo): que sea una sección, no plegada. Título «Entrenamientos anteriores» como «Rutinas», muestra los 3 últimos y «Ver todos (N)» a la derecha del título.
 - Pendiente: nada.
 
+
+## 2026-12-16 · Claude (hilo "Hacer del Comodín un día de rutina") · Día comodín como día de rutina
+
+- Italo pidió que el día comodín sea un día de rutina más: elegir cualquier día como comodín, ponerle su rutina (ej. abdominales) y que ese día se le sumen las series que quedaron atrás en la semana.
+- Hecho en `app/index.html`: si el día de Series pendientes tiene rutinas propias, la tarjeta aparte se oculta ese día; cada rutina del día muestra "+ N series pendientes" y la lista de lo que se suma; al entrenarla ese día se agregan las series de más (lo de siempre) y al final los ejercicios pendientes que no tiene (`pendCom`, solo por hoy, en ámbar). Se decide al tocar ▶/Iniciar (`S.comDia`).
+- Pendiente: que Italo lo pruebe en la versión de prueba del PR. Commit: el de este PR.
+
+
+## 2026-12-16 · Claude (hilo "Hacer del Comodín un día de rutina") · El día comodín no cuenta al planificar
+
+- Italo: las metas se tienen que cumplir con los días normales y el día comodín es un extra, pero solo para quien lo elija. En Metas, casilla «Cumplir sin el día comodín» (`ajustes.datos.comodinAparte`, apagada por defecto). Si está marcada, `revisar_volumen` (conector) no cuenta las rutinas del día comodín (`ajustes.datos.semanaComodin`, domingo si no hay) y lo dice en `nota` y `dia_comodin`. Lo entrenado ese día sigue sumando al cumplimiento real. La app no tenía otro cálculo de plan semanal.
+- Pendiente: que Italo apruebe el PR; la función se publica al fusionar en main.
+
+---
+
+## 2026-12-16 · Claude (hilo "Que la IA ajuste rutinas a tus metas") · La IA revisa la rutina contra las metas
+
+- Italo: cuando le pida una rutina a la IA, que pregunte si ajusta la rutina o las metas cuando no se llega al objetivo. (La otra parte del mensaje, el día Comodín como día de rutina, la hace otro hilo.)
+- Conector (`supabase/functions/mcp/index.ts`): herramienta nueva `revisar_volumen` (solo lectura). Suma las series de la opción A de cada slot, ponderadas (principal 1, secundario 0,5), por las veces que cada rutina va en `ajustes.datos.semana` (si no hay ninguna rutina en días, una vez cada una) y compara con `metasDe()`. Acepta un `borrador` (rutina nueva, o `reemplaza` = la que se edita) para ver la semana antes de guardar. Devuelve `bajo_la_meta`, `sobre_la_meta` y `por_musculo`.
+- Instrucciones del servidor y descripciones de `crear_rutina` / `editar_rutina`: revisar con `revisar_volumen` antes de guardar y, si no calza, preguntar: ajustar la rutina (con cambios concretos), ajustar las metas (`cambiar_metas`) o dejarlo así. Nunca cambiar metas sin que la persona lo pida.
+- `deno check` OK; `volumenPlan` probado aparte con el catálogo.
+- Pendiente: al fusionar se publica solo; puede que Claude tenga que reconectar el conector para leer las instrucciones y la herramienta nueva.
+
+## 2026-12-16 · Claude (hilo "Definir volumen semanal de series") · Editar las metas de series por semana
+
+- Italo: "Necesito poder editar y definir el volumen de series semanales". Las metas existían (`META`, en `ajustes.datos.metas`) pero nada permitía cambiarlas: era un faltante anotado desde el 2026-11-26.
+- App: botón «Metas» en el encabezado de Volumen de la semana (Inicio) → ventana «Series por semana» con − / + por músculo, agrupados (Pierna, Espalda, Pecho, Hombros, Bíceps, Tríceps, Abdomen). Bajo 1 = sin meta. «Volver a las de partida». Se guarda al cerrar. `metasDe()` limpia lo guardado (null o 0 = sin meta) y `metasPropias()` guarda solo lo distinto de `META_BASE`.
+- Arreglos de paso: el muñeco de la semana ya no se cae si se le quita la meta a pecho u hombro lateral (`lv.front`); `armar-rutina.js` deja que la meta de abdomen de la persona gane sobre su 4-6 fijo.
+- Conector de IA: `ver_metas` y `cambiar_metas` (por id o nombre del músculo; 0 = sin meta; `volver_a_las_de_partida`). `ver_progreso` usa la misma limpieza. `deno check` OK.
+- Probado con Chromium (Pixel 7, sin cuenta): subir pecho, quitar bíceps y poner trapecio cambia el volumen de Inicio y sobrevive a recargar; volver a las de partida deja `META_BASE`. Sin errores en consola.
+- Revisión de Codex: una sincronización con la ventana abierta pisaba lo editado (ahora `cargarAjustes` no toca `META` mientras está abierta); sin ninguna meta el cumplimiento daba NaN (ahora 0%); Series pendientes se rearma al cerrar con metas nuevas (`armarComodin()`).
+- Pendiente: que Italo lo pruebe en Versiones de prueba. Al fusionar, el workflow publica el conector; puede que Claude tenga que reconectarlo para ver las herramientas nuevas.
+
+## 2026-12-16 · Claude (hilo "Permitir editar rutinas desde el conector") · Editar rutinas desde la IA
+
+- Italo: "El conector no deja editar rutinas, necesito que sí se pueda". El conector solo tenía `crear_rutina`.
+- Nueva herramienta `editar_rutina` en `supabase/functions/mcp/index.ts`: busca la rutina por nombre y cambia su nombre y/o su lista de ejercicios (la lista nueva reemplaza entera a la anterior). Cada ejercicio que sigue en la rutina hereda el slot de antes (mismo id), para que lo anotado siga unido a él. Guarda con `actualizado_en` = ahora, así gana sobre la copia del celular al sincronizar. No borra rutinas.
+- Revisión de Codex: dos rutinas pueden llamarse igual. `ver_rutinas` ahora muestra el id de cada rutina y `editar_rutina` acepta el id o el nombre; si el nombre apunta a más de una, no guarda y pide el id.
+- `crear_rutina` y `editar_rutina` comparten el formato de ejercicios y el armado del slot. Revisado con `deno check`.
+- Pendiente: al fusionar, el workflow "Publicar conector de IA" lo publica solo. Puede que Claude tenga que reconectar el conector (o abrir un chat nuevo) para ver la herramienta nueva.
 ## 2026-12-14 · Claude (hilo "Arreglar eliminar ejercicios en rutina") · Cancelar sin preguntar si la rutina nueva está vacía
 
 - Italo: si la rutina que está creando no tiene nada, Cancelar no debe pedir confirmación. `rutCancelar` pregunta solo si ya tiene ejercicios; sin ejercicios la saca al tiro.

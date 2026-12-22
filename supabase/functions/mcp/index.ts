@@ -29,6 +29,30 @@ const EX = catalogo.EX as Record<string, Ej>
 const META_BASE: Record<string, [number, number]> = {
   espalda: [14, 16], pecho: [12, 14], cuad: [10, 12], isq: [10, 12], lat: [8, 10], post: [8, 10], tri: [8, 10], bi: [8, 10], pant: [6, 8],
 }
+// Igual que metasDe() en la app: ajustes.datos.metas guarda solo lo que cambió respecto a META_BASE,
+// con null para "sin meta". Devuelve solo los músculos que tienen meta.
+type Metas = Record<string, [number, number] | null>
+function metasDe(propias?: Metas | null): Record<string, [number, number]> {
+  const m: Metas = { ...META_BASE, ...(propias || {}) }
+  const out: Record<string, [number, number]> = {}
+  for (const [k, r] of Object.entries(m)) {
+    if (!MUS[k] || !Array.isArray(r) || !(+r[0] > 0)) continue
+    out[k] = [+r[0], Math.max(+r[0], +r[1] || +r[0])]
+  }
+  return out
+}
+function metasPropias(metas: Record<string, [number, number]>): Metas {
+  const o: Metas = {}
+  for (const k of Object.keys(MUS)) {
+    const a = metas[k] || null, b = META_BASE[k] || null
+    if (JSON.stringify(a) !== JSON.stringify(b)) o[k] = a
+  }
+  return o
+}
+const sinTildes = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+const musculoId = (t: string) => (MUS[t] ? t : Object.keys(MUS).find((k) => sinTildes(MUS[k]) === sinTildes(t)))
+const listaMetas = (metas: Record<string, [number, number]>) =>
+  Object.keys(MUS).map((m) => ({ id: m, musculo: MUS[m], minimo: metas[m]?.[0] ?? null, maximo: metas[m]?.[1] ?? null }))
 
 const INSTRUCCIONES = `Woodgym es una app de registro de gimnasio en español de Chile.
 Conceptos: una rutina tiene slots; cada slot es un hueco por patrón de movimiento con hasta 3 alternativas equivalentes (A/B/C) por si la máquina está ocupada.
@@ -37,7 +61,8 @@ Regla de progresión: cada serie a 1-2 RIR dentro del rango de reps; es normal q
 Las rutinas no tienen días numerados ni orden: la persona elige qué rutina hace cada día.
 Fuerza estimada (1RM estimado) = peso × (1 + (reps + RIR) / 30).
 Usa solo ejercicios del catálogo (ver_ejercicios) y sus ids. Habla simple, sin jerga, en español de Chile.
-No inventes datos de entrenamiento: si no hay registros, dilo. No das consejo médico.`
+No inventes datos de entrenamiento: si no hay registros, dilo. No das consejo médico.
+Rutinas y metas: la persona tiene una meta de series duras por semana para cada músculo (ver_metas). Cada vez que armes, crees o edites una rutina, antes de guardarla revisa con revisar_volumen cómo queda la semana completa (todas sus rutinas, con la nueva o la editada en vez de la anterior) contra esas metas. Si la persona eligió cumplir sus metas sin su día comodín (revisar_volumen lo indica), lo que va ese día no cuenta y las metas se tienen que cumplir con los otros días. Si algún músculo queda bajo su mínimo, o claramente sobre su máximo, díselo en simple (músculo, series que quedarían y su meta) y pregúntale qué prefiere: ajustar la rutina (propón cambios concretos: más o menos series, o un ejercicio para ese músculo), ajustar sus metas (con cambiar_metas) o dejarlo así. No decidas por la persona ni cambies sus metas sin que lo pida. Si todo calza, dilo en una línea y sigue.`
 
 const texto = (t: string) => ({ content: [{ type: 'text' as const, text: t }] })
 const json = (d: unknown) => texto(JSON.stringify(d))
@@ -81,7 +106,65 @@ const describirDiseno = (d: Diseno) => ({
   color_cero: d.cero || 'original (la madera natural)',
 })
 
+// Volumen planeado de la semana: series de cada rutina (solo la opción A) por las veces que va en la semana,
+// ponderado como en la app (principal 1, secundario 0,5), contra las metas.
+type RutinaPlan = { id: string; nombre: string; slots: Array<{ sets?: number; alts?: string[] }>; veces: number }
+function volumenPlan(rutinas: RutinaPlan[], metas: Record<string, [number, number]>) {
+  const v: Record<string, number> = {}
+  for (const r of rutinas) {
+    for (const d of r.slots || []) {
+      const e = EX[(d.alts || [])[0]]
+      if (!e || !r.veces) continue
+      const n = (+(d.sets ?? 0) || 0) * r.veces
+      for (const m of e.p) v[m] = (v[m] || 0) + n
+      for (const m of e.s) v[m] = (v[m] || 0) + n * 0.5
+    }
+  }
+  const musculos = [...new Set([...Object.keys(metas), ...Object.keys(v)])].filter((m) => MUS[m])
+  const filas = musculos.map((m) => {
+    const series = v[m] || 0, meta = metas[m] || null
+    const estado = !meta ? 'sin meta' : series < meta[0] ? 'bajo la meta' : series > meta[1] ? 'sobre la meta' : 'en meta'
+    return {
+      id: m, musculo: MUS[m], series, meta_minimo: meta?.[0] ?? null, meta_maximo: meta?.[1] ?? null, estado,
+      ...(meta && series < meta[0] ? { faltan: meta[0] - series } : {}),
+      ...(meta && series > meta[1] ? { sobran: series - meta[1] } : {}),
+    }
+  })
+  return {
+    bajo_la_meta: filas.filter((x) => x.estado === 'bajo la meta'),
+    sobre_la_meta: filas.filter((x) => x.estado === 'sobre la meta'),
+    por_musculo: filas,
+  }
+}
+
 const SOLO_LECTURA = { readOnlyHint: true, destructiveHint: false, openWorldHint: false }
+
+// Ejercicios de una rutina, igual para crear_rutina y editar_rutina: cada uno es un slot.
+const EJERCICIOS = z.array(z.object({
+  alternativas: z.array(z.string()).min(1).max(3).describe('ids del catálogo: la primera es la opción A'),
+  series: z.number().int().min(1).max(8),
+  reps_min: z.number().int().min(1).max(50),
+  reps_max: z.number().int().min(1).max(50),
+})).min(1).max(15)
+type EjRutina = z.infer<typeof EJERCICIOS>[number]
+type Slot = { id: string; name: string; sets: number; reps: [number, number]; prio: string; type: string; alts: string[]; [k: string]: unknown }
+
+const idsMalos = (ejercicios: EjRutina[]) => {
+  const malos = ejercicios.flatMap((x) => x.alternativas).filter((id) => !EX[id])
+  return malos.length ? texto(`Estos ids no están en el catálogo: ${[...new Set(malos)].join(', ')}. Búscalos con ver_ejercicios.`) : null
+}
+
+// Mismo formato de slot que nuevoSlot() en app/index.html. Si viene un slot anterior,
+// conserva su id y lo demás que la app le haya puesto: las series ya anotadas apuntan a ese id.
+function armarSlot(x: EjRutina, antes?: Slot): Slot {
+  const alts = [...new Set(x.alternativas)], e = EX[alts[0]]
+  return {
+    ...(antes ?? {}),
+    id: antes?.id ?? crypto.randomUUID(), name: e.n, sets: x.series,
+    reps: [Math.min(x.reps_min, x.reps_max), Math.max(x.reps_min, x.reps_max)],
+    prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts,
+  }
+}
 
 Deno.serve(
   pipeline(
@@ -134,16 +217,16 @@ Deno.serve(
             'ver_rutinas',
             {
               title: 'Ver mis rutinas',
-              description: 'Muestra las rutinas de la persona: cada slot con sus alternativas A/B/C, series y rango de reps.',
+              description: 'Muestra las rutinas de la persona (id y nombre): cada slot con sus alternativas A/B/C, series y rango de reps.',
               inputSchema: z.object({}),
               annotations: SOLO_LECTURA,
             },
             async () => {
               if (!(await esPro())) return SIN_PRO
-              const { data, error } = await supabase.from('rutinas').select('nombre, orden, slots').eq('borrado', false).order('orden')
+              const { data, error } = await supabase.from('rutinas').select('id, nombre, orden, slots').eq('borrado', false).order('orden')
               if (error) throw new Error(error.message)
-              const rutinas = (data ?? []).map((r: { nombre: string; slots: Array<Record<string, unknown>> }) => ({
-                nombre: r.nombre,
+              const rutinas = (data ?? []).map((r: { id: string; nombre: string; slots: Array<Record<string, unknown>> }) => ({
+                id: r.id, nombre: r.nombre,
                 ejercicios: (r.slots || []).map((d) => ({
                   series: d.sets, reps: d.reps,
                   alternativas: ((d.alts as string[]) || []).map((id, k) => ({ opcion: 'ABC'[k] || '', id, nombre: nombreEj(id) })),
@@ -219,7 +302,7 @@ Deno.serve(
                 supabase.from('ajustes').select('datos').eq('borrado', false).limit(1).maybeSingle(),
               ])
               if (!series.length) return texto(`No hay series registradas en las últimas ${semanas} semanas.`)
-              const metas = { ...META_BASE, ...((aj.data?.datos as { metas?: Record<string, [number, number]> })?.metas || {}) }
+              const metas = metasDe((aj.data?.datos as { metas?: Metas })?.metas)
               const dias = new Map<string, Set<string>>()
               for (const x of sesiones) {
                 const w = lunes(x.inicio)
@@ -322,25 +405,154 @@ Deno.serve(
           )
 
           server.registerTool(
+            'ver_metas',
+            {
+              title: 'Ver las metas de series por semana',
+              description: 'Muestra la meta de series duras por semana de cada músculo (mínimo y máximo, series ponderadas: principal 1, secundario 0,5). minimo null = ese músculo no tiene meta y no cuenta en el cumplimiento. También dice si son las de partida de la app.',
+              inputSchema: z.object({}),
+              annotations: SOLO_LECTURA,
+            },
+            async () => {
+              if (!(await esPro())) return SIN_PRO
+              const a = await leerAjustes()
+              const propias = (a?.datos as { metas?: Metas } | undefined)?.metas
+              const metas = metasDe(propias)
+              return json({ de_partida: !Object.keys(metasPropias(metas)).length, metas: listaMetas(metas) })
+            },
+          )
+
+          server.registerTool(
+            'cambiar_metas',
+            {
+              title: 'Cambiar las metas de series por semana',
+              description: 'Cambia la meta de series duras por semana de uno o más músculos (el mínimo es lo que cuenta para el cumplimiento, Series pendientes y el volumen de Inicio). Músculo por id o nombre (ver_metas los lista). minimo 0 = sin meta. Si no das maximo, queda el mínimo + la misma holgura que tenía (2 si no tenía meta). volver_a_las_de_partida = true deja todas como vienen en la app antes de aplicar los cambios. Rango sensato: 4 a 20 por músculo; si piden algo fuera de eso, pregunta antes. Se ve en Woodgym al abrir la app con señal.',
+              inputSchema: z.object({
+                cambios: z.array(z.object({
+                  musculo: z.string().describe('id (p. ej. pecho, cuad, lat) o nombre (p. ej. "Hombro lateral")'),
+                  minimo: z.number().int().min(0).max(40).describe('Series duras mínimas por semana; 0 = sin meta'),
+                  maximo: z.number().int().min(1).max(50).optional(),
+                })).optional(),
+                volver_a_las_de_partida: z.boolean().optional(),
+              }),
+              annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+            },
+            async ({ cambios, volver_a_las_de_partida }) => {
+              if (!(await esPro())) return SIN_PRO
+              if (!cambios?.length && !volver_a_las_de_partida) return texto('No pediste ningún cambio: indica cambios o volver_a_las_de_partida.')
+              const desconocidos = (cambios || []).filter((c) => !musculoId(c.musculo)).map((c) => c.musculo)
+              if (desconocidos.length) {
+                return texto(`No reconozco: ${desconocidos.join(', ')}. Músculos posibles: ${Object.entries(MUS).map(([k, v]) => `${k} (${v})`).join(', ')}. No se guardó nada.`)
+              }
+              const a = await leerAjustes()
+              const datos = { ...(a?.datos ?? {}) }
+              const metas = volver_a_las_de_partida ? metasDe() : metasDe((datos as { metas?: Metas }).metas)
+              for (const c of cambios || []) {
+                const m = musculoId(c.musculo)!
+                if (c.minimo < 1) { delete metas[m]; continue }
+                const antes = metas[m]
+                const max = c.maximo ?? c.minimo + (antes ? Math.max(0, antes[1] - antes[0]) : 2)
+                metas[m] = [c.minimo, Math.max(c.minimo, max)]
+              }
+              datos.metas = metasPropias(metas)
+              // actualizado_en = ahora: así gana sobre la copia del celular al sincronizar
+              const ahora = new Date().toISOString()
+              const { error } = a
+                ? await supabase.from('ajustes').update({ datos, actualizado_en: ahora }).eq('id', a.id)
+                : await supabase.from('ajustes').insert({ id: userClaims!.id, datos, actualizado_en: ahora })
+              if (error) throw new Error(error.message)
+              return json({ listo: true, aviso: 'Se ve en Woodgym al abrir la app (o al sincronizar) con señal.', metas: listaMetas(metas) })
+            },
+          )
+
+          // Rutinas actuales con cuántas veces va cada una en la semana (ajustes.datos.semana: 7 listas de ids,
+          // lunes primero). Si la persona no ha repartido ninguna rutina en días, se supone una vez por semana cada una.
+          const DIAS_SEMANA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+          async function rutinasDeLaSemana() {
+            const [{ data, error }, a] = await Promise.all([
+              supabase.from('rutinas').select('id, nombre, orden, slots').eq('borrado', false).order('orden'),
+              leerAjustes(),
+            ])
+            if (error) throw new Error(error.message)
+            const datos = (a?.datos ?? {}) as { semana?: unknown; metas?: Metas; semanaComodin?: unknown; comodinAparte?: unknown }
+            const semana = Array.isArray(datos.semana) ? (datos.semana as unknown[]).map((d) => (Array.isArray(d) ? d as string[] : [])) : []
+            const conDias = semana.some((d) => d.length)
+            // día comodín (Italo 2026-12-16): si la persona lo marcó en Metas («Cumplir sin el día comodín»), es un día
+            // extra para recuperar lo que faltó y las metas se cumplen con los otros días: lo que va ese día no suma al
+            // plan (sí suma lo que entrene de verdad). Es opcional; por defecto cuentan todos los días.
+            const c = datos.semanaComodin
+            const comodin = datos.comodinAparte === true ? (typeof c === 'number' && Number.isInteger(c) && c >= 0 && c < 7 ? c : 6) : -1
+            const rutinas: RutinaPlan[] = ((data ?? []) as Array<{ id: string; nombre: string; slots: RutinaPlan['slots'] }>).map((r) => ({
+              ...r, veces: conDias ? semana.filter((d, i) => i !== comodin && d.includes(r.id)).length : 1,
+            }))
+            const delComodin = comodin < 0 ? [] : rutinas.filter((r) => (semana[comodin] ?? []).includes(r.id)).map((r) => r.nombre)
+            return { rutinas, conDias, metas: metasDe(datos.metas), comodin, delComodin }
+          }
+
+          server.registerTool(
+            'revisar_volumen',
+            {
+              title: 'Revisar la semana contra las metas',
+              description: 'Calcula las series duras por músculo que suma la semana con las rutinas de la persona (cada rutina por las veces que va en su semana, sin su día comodín si la persona eligió cumplir sin él; solo cuenta la opción A de cada ejercicio; principal 1, secundario 0,5) y las compara con sus metas semanales. Úsala ANTES de crear_rutina o editar_rutina, pasando la rutina propuesta en borrador: así ves cómo quedaría la semana sin guardar nada. Si algo queda bajo o sobre la meta, pregúntale a la persona si ajusta la rutina o sus metas.',
+              inputSchema: z.object({
+                borrador: z.object({
+                  reemplaza: z.string().trim().optional().describe('id o nombre de la rutina que se está editando. Omítelo si es una rutina nueva.'),
+                  ejercicios: EJERCICIOS.describe('La lista completa de ejercicios propuesta, igual que en crear_rutina o editar_rutina'),
+                  veces_por_semana: z.number().int().min(0).max(7).optional().describe('Cuántas veces por semana la hará (sin el día comodín, si la persona eligió cumplir sin él). Por defecto: si edita, las mismas de antes; si es nueva, 1.'),
+                }).optional(),
+              }),
+              annotations: SOLO_LECTURA,
+            },
+            async ({ borrador }) => {
+              if (!(await esPro())) return SIN_PRO
+              if (borrador) {
+                const malos = idsMalos(borrador.ejercicios)
+                if (malos) return malos
+              }
+              const { rutinas, conDias, metas, comodin, delComodin } = await rutinasDeLaSemana()
+              let lista = rutinas
+              if (borrador) {
+                const slots = borrador.ejercicios.map((x) => ({ sets: x.series, alts: x.alternativas }))
+                let previa: RutinaPlan | undefined
+                if (borrador.reemplaza) {
+                  const b = sinTilde(borrador.reemplaza)
+                  const c = rutinas.filter((r) => r.id === borrador.reemplaza)
+                  const porNombre = c.length ? c : rutinas.filter((r) => sinTilde(r.nombre) === b)
+                  if (porNombre.length > 1) return texto(`Hay ${porNombre.length} rutinas llamadas "${borrador.reemplaza}". Indica cuál con su id: ${porNombre.map((r) => r.id).join(', ')}.`)
+                  previa = porNombre[0]
+                  if (!previa) return texto(`No encontré la rutina "${borrador.reemplaza}". Sus rutinas: ${rutinas.map((r) => `"${r.nombre}"`).join(', ') || 'ninguna'}.`)
+                }
+                // una rutina nueva todavía no tiene día: cuenta una vez, salvo que se diga otra cosa
+                const veces = borrador.veces_por_semana ?? (previa ? previa.veces : 1)
+                const nueva: RutinaPlan = { id: previa?.id ?? 'borrador', nombre: previa?.nombre ?? 'Rutina nueva (borrador)', slots, veces }
+                lista = previa ? rutinas.map((r) => (r.id === previa!.id ? nueva : r)) : [...rutinas, nueva]
+              }
+              if (!lista.length) return texto('Todavía no tiene rutinas: no hay semana que revisar.')
+              return json({
+                nota: conDias
+                  ? `Cada rutina cuenta tantas veces como días tiene en su semana (Entrenamiento → Rutinas). Una rutina sin día no suma.${comodin >= 0 ? ` La persona eligió cumplir sus metas sin su día comodín (el ${DIAS_SEMANA[comodin]}, día extra para recuperar lo que faltó): lo que va ese día no cuenta.` : ''} No incluye Series pendientes.`
+                  : 'La persona no ha puesto sus rutinas en días de la semana: se supone que hace cada rutina una vez por semana. Pregúntale si no es así.',
+                rutinas: lista.map((r) => ({ nombre: r.nombre, veces_por_semana: r.veces })),
+                ...(conDias && comodin >= 0 ? { dia_comodin: { dia: DIAS_SEMANA[comodin], rutinas_que_no_cuentan: delComodin } } : {}),
+                ...volumenPlan(lista, metas),
+              })
+            },
+          )
+
+          server.registerTool(
             'crear_rutina',
             {
               title: 'Crear una rutina',
-              description: 'Guarda una rutina nueva en Woodgym. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (mismo patrón y músculo), en orden A, B, C. Usa solo ids de ver_ejercicios. La persona la ve en la app y la puede editar. Confirma con la persona antes de crearla.',
+              description: 'Guarda una rutina nueva en Woodgym. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (mismo patrón y músculo), en orden A, B, C. Usa solo ids de ver_ejercicios. La persona la ve en la app y la puede editar. Antes de crearla revisa con revisar_volumen cómo queda la semana contra sus metas y, si no calza, pregúntale si ajusta la rutina o sus metas. Confirma con la persona antes de crearla.',
               inputSchema: z.object({
                 nombre: z.string().trim().min(1).max(60).describe('Nombre corto, por ejemplo "Torso" (sin "Día 1")'),
-                ejercicios: z.array(z.object({
-                  alternativas: z.array(z.string()).min(1).max(3).describe('ids del catálogo: la primera es la opción A'),
-                  series: z.number().int().min(1).max(8),
-                  reps_min: z.number().int().min(1).max(50),
-                  reps_max: z.number().int().min(1).max(50),
-                })).min(1).max(15),
+                ejercicios: EJERCICIOS,
               }),
               annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
             },
             async ({ nombre, ejercicios }) => {
               if (!(await esPro())) return SIN_PRO
-              const malos = ejercicios.flatMap((x) => x.alternativas).filter((id) => !EX[id])
-              if (malos.length) return texto(`Estos ids no están en el catálogo: ${[...new Set(malos)].join(', ')}. Búscalos con ver_ejercicios.`)
+              const malos = idsMalos(ejercicios)
+              if (malos) return malos
               const { data: actuales, error: e1 } = await supabase.from('rutinas').select('nombre, orden').eq('borrado', false)
               if (e1) throw new Error(e1.message)
               // si el nombre ya existe se le suma un número, como con las rutinas base
@@ -348,18 +560,64 @@ Deno.serve(
               let final = nombre, k = 2
               while (usados.has(final)) final = `${nombre} ${k++}`
               const orden = Math.max(-1, ...(actuales ?? []).map((r: { orden: number }) => r.orden)) + 1
-              // mismo formato de slot que nuevoSlot() en app/index.html
-              const slots = ejercicios.map((x) => {
-                const alts = [...new Set(x.alternativas)], e = EX[alts[0]]
-                return {
-                  id: crypto.randomUUID(), name: e.n, sets: x.series,
-                  reps: [Math.min(x.reps_min, x.reps_max), Math.max(x.reps_min, x.reps_max)],
-                  prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts,
-                }
-              })
+              const slots = ejercicios.map((x) => armarSlot(x))
               const { error } = await supabase.from('rutinas').insert({ id: crypto.randomUUID(), nombre: final, orden, slots })
               if (error) throw new Error(error.message)
               return texto(`Listo: la rutina "${final}" quedó guardada con ${slots.length} ${slots.length === 1 ? "ejercicio" : "ejercicios"}. Aparece en Woodgym → Entrenamiento al abrir la app con señal.`)
+            },
+          )
+
+          server.registerTool(
+            'editar_rutina',
+            {
+              title: 'Editar una rutina',
+              description: 'Cambia una rutina que ya existe: su nombre y/o su lista de ejercicios. La lista nueva reemplaza entera a la anterior, así que primero léela con ver_rutinas y manda todos los ejercicios que deben quedar (los que no cambian también), en el orden en que se hacen. Cada ejercicio es un slot con 1 a 3 alternativas equivalentes (A, B, C), solo ids de ver_ejercicios. Lo ya anotado no se toca. Antes de guardar revisa con revisar_volumen (reemplaza = esta rutina) cómo queda la semana contra sus metas y, si no calza, pregúntale si ajusta la rutina o sus metas. Muéstrale a la persona cómo queda y confirma antes de guardar.',
+              inputSchema: z.object({
+                rutina: z.string().trim().min(1).describe('id de la rutina (de ver_rutinas) o su nombre actual. Usa el id si hay dos rutinas con el mismo nombre.'),
+                nuevo_nombre: z.string().trim().min(1).max(60).optional().describe('Nombre nuevo, si hay que cambiarlo'),
+                ejercicios: EJERCICIOS.optional().describe('La lista completa de ejercicios como debe quedar. Omítela si solo cambia el nombre.'),
+              }),
+              annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+            },
+            async ({ rutina, nuevo_nombre, ejercicios }) => {
+              if (!(await esPro())) return SIN_PRO
+              if (!nuevo_nombre && !ejercicios) return texto('No pediste ningún cambio: indica nuevo_nombre y/o ejercicios.')
+              if (ejercicios) {
+                const malos = idsMalos(ejercicios)
+                if (malos) return malos
+              }
+              const { data: actuales, error: e1 } = await supabase.from('rutinas').select('id, nombre, slots').eq('borrado', false).order('orden')
+              if (e1) throw new Error(e1.message)
+              const lista = (actuales ?? []) as Array<{ id: string; nombre: string; slots: Slot[] }>
+              // por id; si no, por nombre, y solo si un nombre apunta a una sola rutina
+              const b = sinTilde(rutina)
+              const porNombre = (f: (x: { nombre: string }) => boolean) => lista.filter(f)
+              let candidatas = lista.filter((x) => x.id === rutina)
+              if (!candidatas.length) candidatas = porNombre((x) => x.nombre === rutina)
+              if (!candidatas.length) candidatas = porNombre((x) => sinTilde(x.nombre) === b)
+              if (candidatas.length > 1)
+                return texto(`Hay ${candidatas.length} rutinas llamadas "${rutina}". Indica cuál con su id: ${candidatas.map((x) => x.id).join(', ')} (los muestra ver_rutinas).`)
+              const r = candidatas[0]
+              if (!r) return texto(`No encontré la rutina "${rutina}". Sus rutinas: ${lista.map((x) => `"${x.nombre}"`).join(', ') || 'ninguna'}.`)
+              const nombre = nuevo_nombre ?? r.nombre
+              if (lista.some((x) => x.id !== r.id && sinTilde(x.nombre) === sinTilde(nombre)))
+                return texto(`Ya hay otra rutina llamada "${nombre}". Elige otro nombre.`)
+              let slots = r.slots || []
+              if (ejercicios) {
+                // cada ejercicio nuevo hereda el slot anterior que tenía la misma opción A (o, si no, alguna alternativa en común)
+                const libres = [...slots]
+                const tomar = (f: (d: Slot) => boolean) => {
+                  const k = libres.findIndex(f)
+                  return k < 0 ? undefined : libres.splice(k, 1)[0]
+                }
+                const previos = ejercicios.map((x) => tomar((d) => (d.alts || [])[0] === x.alternativas[0]))
+                slots = ejercicios.map((x, k) => armarSlot(x, previos[k] ?? tomar((d) => (d.alts || []).some((a) => x.alternativas.includes(a)))))
+              }
+              // actualizado_en = ahora: así gana sobre la copia del celular al sincronizar
+              const { error } = await supabase.from('rutinas').update({ nombre, slots, actualizado_en: new Date().toISOString() }).eq('id', r.id)
+              if (error) throw new Error(error.message)
+              const cambios = [nombre !== r.nombre ? `ahora se llama "${nombre}"` : '', ejercicios ? `quedó con ${slots.length} ${slots.length === 1 ? 'ejercicio' : 'ejercicios'}` : ''].filter(Boolean).join(' y ')
+              return texto(`Listo: la rutina "${r.nombre}" ${cambios}. Se ve en Woodgym → Entrenamiento al abrir la app con señal.`)
             },
           )
 

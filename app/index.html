@@ -602,6 +602,9 @@ details[open] summary { margin-bottom: 6px; }
 .mus-list > div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); padding: 3px 0; }
 .mus-list .muted { font-variant-numeric: tabular-nums; }
 .mus-scale { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); justify-content: center; }
+/* Modo pruebas: aviso fijo al centro, justo sobre la barra de pestañas (arriba tapaba el logo y el aviso de los PR) */
+#avisoPruebas { position: fixed; z-index: 2147482000; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); display: flex; align-items: center; gap: 6px; padding: 3px 3px 3px 10px; border-radius: 999px; background: var(--warn-soft); color: var(--ink); border: 1px solid var(--warn); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); font: 600 12px/1.2 system-ui, sans-serif; white-space: nowrap; }
+#avisoPruebas button { border: 0; font: inherit; cursor: pointer; border-radius: 999px; padding: 4px 10px; background: var(--warn); color: var(--accent-ink); }
 /* Ajustes de administrador: color del muñeco (el degradado de Tono es el círculo de colores, no un color del tema) */
 .admin-color { display: flex; align-items: center; gap: 12px; margin: 6px 0 10px; }
 .admin-fig .bodyfig { height: 150px; width: auto; display: block; }
@@ -741,6 +744,9 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-tono-sube { color: var(--ok); }
 .pg-tono-baja { color: var(--bad); }
 .pg-datos { display: flex; flex-direction: column; gap: 12px; }
+.fza-inicio { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fza-inicio .pg-grafico { padding-block: 0; gap: 2px 8px; }
+.fza-inicio .pg-trazado { height: 56px; }
 .pg-grafico { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px 8px; padding-block: 8px 4px; }
 .pg-y { position: relative; text-align: right; }
 .pg-y span { position: absolute; right: 0; bottom: var(--nivel); transform: translateY(50%); white-space: nowrap; }
@@ -878,6 +884,9 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-exs { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .rut-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; margin-left: 4px; }
 .rut-tag.ok { background: var(--ok-soft); color: var(--ok); }
+.rut-meta > .rut-com { color: var(--warn); font-weight: 600; }
+.rut-pend-t { display: block; margin-top: 10px; color: var(--warn); }
+.rut-exs.rut-pend li span:last-child { color: var(--warn); }
 .rut-list { display: flex; flex-direction: column; gap: 0; }
 .nw { white-space: nowrap; }
 .rut-item.recien, .rut-list.rut-vacia { display: none; }
@@ -1062,9 +1071,20 @@ main.app.pasando { opacity: 0; }
 .base-sheet .arm-res .rut-fig .bodyfig, .base-sheet .arm-res .rut-fig svg { height: 60px; }
 .rut-exs li > .arm-alts { display: block; float: none; clear: both; font-size: 12px; margin-top: 1px; }
 .emp-libre svg { width: 12px; height: 12px; fill: currentColor; }
-.sheet.ed-sheet { max-height: 92vh; background: var(--bg); }
-.ed-sheet-top { position: sticky; top: -18px; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -18px -16px 0; padding: 14px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
-.ed-sheet-top .btn { padding: 8px 16px; }
+/* Editar rutina como página (Italo 2026-12-21) */
+.ed-pagina { display: flex; flex-direction: column; gap: 12px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+/* las fotos no reciben el dedo: así mantener apretado no abre el menú de la imagen ni la arrastra el navegador */
+.ed-pagina img { pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.ed-pagina .card.ed, .ed-pagina .ed-opts .opt { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* lo que llevas con el dedo va encima, con sombra; los demás se corren al tiro, sin animación */
+.ed-pagina .ed-alzado { position: relative; z-index: 6; background: var(--surface); box-shadow: 0 14px 32px rgba(10, 20, 40, .35); }
+.ed-pagina .card.ed.ed-alzado { box-shadow: 0 0 0 10px var(--surface), 0 16px 36px rgba(10, 20, 40, .35); border-radius: 2px; }
+body.ed-arrastrando { -webkit-user-select: none; user-select: none; }
+/* el encabezado del editor también va sin vidrio: fondo lleno, sin desenfoque */
+.pagina { display: flex; flex-direction: column; gap: 12px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+.pg-resumen.pg-fijo { cursor: default; }
+/* encabezado de las páginas propias (Editar rutina y las de Inicio): sin vidrio */
+header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--bg) !important; }
 .ed-listo { margin-top: 8px; }
 .ed-quitar { margin-top: 28px; }
 .btn:disabled { opacity: .4; cursor: default; }
@@ -1244,6 +1264,22 @@ body::before {
 .vol-f { text-align: right; font-size: 12px; font-weight: 600; color: var(--warn); white-space: nowrap; }
 .vol-fila.ok .vol-f { color: var(--ok); }
 .vol-fila:active { opacity: .7; }
+.vol-editar { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 6px 2px; min-height: 32px; }
+.vol-editar svg { width: 15px; height: 15px; }
+.metas-sheet .meta-grupo { display: flex; flex-direction: column; margin-top: 10px; }
+.metas-sheet .meta-grupo h3 { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+.meta-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; }
+.meta-fila + .meta-fila { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.meta-fila.sin .meta-n { color: var(--muted); }
+.meta-ctl { display: grid; grid-template-columns: 40px 44px 40px; align-items: center; }
+.meta-ctl button { height: 36px; border: none; border-radius: 10px; background: var(--surface-2); color: var(--ink); font-size: 20px; font-weight: 600; }
+.meta-ctl button:disabled { opacity: .35; }
+.meta-ctl b { text-align: center; font-family: var(--display); font-size: 20px; }
+.meta-fila.sin .meta-ctl b { color: var(--muted); font-weight: 500; }
+.meta-com { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.meta-com input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+.meta-com b { display: block; font-weight: 600; }
+.metas-pie { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .inicio-musculos h2 {
   font-family: var(--display);
   font-size: 23px;
@@ -1361,14 +1397,13 @@ body::before {
 }
 .sheet-arriba > .sheet { border-radius: 0 0 var(--r-ventana) var(--r-ventana); border-bottom: 1px solid var(--vidrio-borde); }
 .sheet.ex-sheet { border-radius: 0; }
-.sheet.ed-sheet { background: var(--vidrio-hoja); }
 .sheet-bg > .sheet.entrando { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 /* las fotos de los ejercicios esperan sobre un fondo apagado, no blanco: al redibujar no destellan */
 .opt-pic:has(img) { background: var(--surface-2); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .top { background: var(--roble-cromo, var(--bg)); }
   .tabs { background: var(--surface); }
-  .sheet, .sheet.ed-sheet { background: var(--bg); }
+  .sheet { background: var(--bg); }
 }
 /* cerrar: rápido y sin ease-in */
 .sheet-bg.saliendo { animation: fondoFuera 200ms var(--ease-out) forwards; }
@@ -1636,6 +1671,21 @@ const BASE_RUT = CAT.BASE || [];
 // Metas semanales de partida por músculo [mínimo, máximo] de series duras. Se guardan en ajustes.
 const META_BASE = { espalda:[14,16], pecho:[12,14], cuad:[10,12], isq:[10,12], lat:[8,10], post:[8,10], tri:[8,10], bi:[8,10], pant:[6,8] };
 let META = { ...META_BASE };
+// Metas propias de la cuenta (Italo 2026-12-16): ajustes.datos.metas guarda solo lo que cambió respecto a META_BASE;
+// [mínimo, máximo] o null para "sin meta". Lo que no está en META no tiene meta y no cuenta en el cumplimiento.
+function metasDe(propias) {
+  const m = { ...META_BASE, ...(propias || {}) };
+  Object.keys(m).forEach(k => { const r = m[k]; if (!MUS[k] || !Array.isArray(r) || !(+r[0] > 0)) delete m[k]; else m[k] = [+r[0], Math.max(+r[0], +r[1] || +r[0])]; });
+  return m;
+}
+function metasPropias() {
+  const o = {};
+  Object.keys(MUS).forEach(k => {
+    const a = META[k] || null, b = META_BASE[k] || null;
+    if (JSON.stringify(a) !== JSON.stringify(b)) o[k] = a;
+  });
+  return o;
+}
 // Series duras por músculo de esta semana, sin contar la sesión de hoy (se calcula del registro)
 let BASE = {};
 // EX: ejercicios del catálogo. last = la vez anterior (sale del registro), sugW = peso sugerido la primera vez
@@ -1647,6 +1697,13 @@ Object.entries(CAT.EX).forEach(([id, e]) => { TEC[id] = { como: e.como, ojo: e.c
 // fotos: free-exercise-db (dominio público), 2 cuadros por ejercicio; el service worker las guarda para usarlas sin señal
 const IMG = {};
 Object.entries(CAT.EX).forEach(([id, e]) => { if (e.img && e.img.length === 2) IMG[id] = e.img; });
+// Fotos chicas (320 px, app/fotos/, las arma scripts/armar_miniaturas.py) para tarjetas y listas: las grandes miden
+// 850 px y, con decenas en Editar rutina, Chrome en Android se quedaba sin memoria y dibujaba en blanco (Italo 2026-12-17).
+// Las grandes quedan para el detalle del ejercicio.
+const FOTOS_GH = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+const fotoChica = src => src.startsWith(FOTOS_GH) ? 'fotos/' + src.slice(FOTOS_GH.length).replace('/', '_') : src;
+const IMGM = {};
+Object.entries(IMG).forEach(([id, l]) => { IMGM[id] = l.map(fotoChica); });
 const SHORT = {};
 let DAY = [];
 // Rutinas del usuario, en el orden de la rotación ({ id, name, last, slots }). Se leen y guardan con app/datos/.
@@ -1713,7 +1770,7 @@ function sacarSlotDeSesion(j) {
   S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null;
   S.draft = makeDraft(S.si);
 }
-const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
+const resetBase = () => { Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -1957,6 +2014,12 @@ let CONFIG = window.GYM_CONFIG;
 // de ejemplo del artefacto (datos-demo.js, guardadas aparte en este navegador, gym-demo-v4). Nada de eso va a la cuenta.
 // gym-ejemplo guarda el id de la cuenta que los activó: otra cuenta o un invitado en este celular no los ve
 let EJEMPLO = false; try { EJEMPLO = !!localStorage.getItem('gym-ejemplo'); } catch {}
+// Modo pruebas (Italo 2026-12-16, solo administradores): rutinas, sesiones, series y ajustes van a una copia aparte
+// en este navegador (datos-demo.js con la clave gym-pruebas-<cuenta>), para probar y corregir sin tocar los datos reales.
+// La cuenta, los ajustes de administrador, los comentarios y el conector de IA siguen siendo los reales.
+// gym-pruebas guarda el id de la cuenta que lo activó: otra cuenta o un invitado en este celular no lo ve.
+let PRUEBAS = false; try { PRUEBAS = !!localStorage.getItem('gym-pruebas'); } catch {}
+let DB_REAL = null;
 if (!CONFIG) { try { CONFIG = JSON.parse(localStorage.getItem('gym-config')); } catch { CONFIG = null; } }
 let DB = null;
 let HIST = [];
@@ -1977,9 +2040,10 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo','comDia'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
-const claveSes = () => `gym-sesion-${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
+// el modo pruebas también: su sesión en curso no pisa la real
+const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
 function guardarTodo() {
   if (!DB || S.pantalla) return;
   RUT.forEach((r, k) => {
@@ -2037,12 +2101,15 @@ function cambiarDrop(si, dp) {
   if (!dp.id) return; const u = unidadDe(si);
   enCola(() => DB.series.cambiar(dp.id, { peso: enUnidad(dp.w, u), unidad: u, reps: dp.r }));
 }
+// los ejercicios agregados solo por hoy (Pendiente de la semana, día comodín) salen de la rutina al dejarla,
+// también si se deja sin haber anotado series
+function sacarRecup() { const sl = RUT[S.rut] && RUT[S.rut].slots; if (sl) for (let i = sl.length - 1; i >= 0; i--) if (sl[i].recup) sl.splice(i, 1); }
 function terminarSesion() {
   const sid = S.sesionId, hubo = S.logs.length > 0;
   const salida = S.salidaAt;
   if (sid) enCola(() => salida ? DB.sesiones.cambiar(sid, { fin: new Date(salida).toISOString() }) : DB.sesiones.terminar(sid));
   if (hubo) { S.lastDone = S.rut; if (RUT[S.rut]) RUT[S.rut].last = fechaTxt(new Date()); }
-  const sl = RUT[S.rut] && RUT[S.rut].slots; if (sl) for (let i = sl.length - 1; i >= 0; i--) if (sl[i].recup) sl.splice(i, 1);
+  sacarRecup();
   try { localStorage.removeItem(claveSes()); } catch {}
   enCola(async () => { await recargarRegistro(); render(); });
 }
@@ -2084,7 +2151,7 @@ async function recargarRegistro() {
   const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
   S.lastDone = ult ? ult.k : RUT.length - 1;
   // fotos de las rutinas: se piden para que el service worker las guarde y se vean sin señal
-  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMG[a] || []).forEach(src => { const im = new Image(); im.src = src; }))));
+  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMGM[a] || []).forEach(src => { const im = new Image(); im.src = src; }))));
 }
 
 async function cargarRutinas() {
@@ -2108,9 +2175,10 @@ async function cargarRutinas() {
 // cambiar el conector de IA y sigue a la persona en otro celular) y se copia al dispositivo.
 async function cargarAjustes() {
   const a = await DB.ajustes.leer();
-  META = { ...META_BASE, ...(a.metas || {}) };
+  // con «Series por semana» abierta no se pisa lo que se está editando: se guarda al cerrar
+  if (!S.metasVer) META = metasDe(a.metas);
   S.perfil = a.perfil || {};
-  S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin;
+  S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
@@ -2139,12 +2207,14 @@ function restaurarSesion() {
 // Al recargar (deslizar hacia abajo) la app vuelve a la misma pantalla, no a Inicio (Italo 2026-12-02).
 // Se guarda en sessionStorage: dura mientras la pestaña o la app sigue abierta; al abrirla de cero parte en Inicio.
 function guardarVista() {
-  try { sessionStorage.setItem('gym-vista', JSON.stringify({ tab: S.tab, home: S.home, atras: S.atrasLista, rutId: RUT[S.rut] && RUT[S.rut].id })); } catch {}
+  try { sessionStorage.setItem('gym-vista', JSON.stringify({ tab: S.tab, home: S.home, atras: S.atrasLista, rutId: RUT[S.rut] && RUT[S.rut].id, pag: S.pag || null })); } catch {}
 }
 function restaurarVista(conSesion) {
   let v = null; try { v = JSON.parse(sessionStorage.getItem('gym-vista')); } catch { v = null; }
   if (!v || !['inicio', 'hoy', 'progreso', 'cuenta'].includes(v.tab)) return;
   S.tab = v.tab; S.home = v.home; S.atrasLista = v.atras; S.irRutina = false;
+  // al recargar con una página de Inicio abierta se vuelve a esa página (Metas no: se guarda al cerrar)
+  if (v.tab === 'inicio' && ['fza', 'cump', 'mus'].includes(v.pag)) S.pag = v.pag;
   if (!conSesion) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) S.rut = k; }
 }
 
@@ -2182,7 +2252,22 @@ async function alCambiarDatos(e) {
   if (!S.perfilF && !(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) { useDay(S.edSheet ? S.edRut : S.rut); render(); }
 }
 async function arrancar(crearDatos) {
-  try { DB = await crearDatos(CONFIG || {}); if (EJEMPLO && window.crearDatosDemo && !(CONFIG && CONFIG.revision)) { const u = DB.cuenta.usuario(); EJEMPLO = !!u && localStorage.getItem('gym-ejemplo') === u.id; if (EJEMPLO) await sumarEjemplos(); } }
+  try {
+    DB = await crearDatos(CONFIG || {});
+    const u = DB.cuenta.usuario(), real = window.crearDatosDemo && !(CONFIG && CONFIG.revision);
+    PRUEBAS = PRUEBAS && !(CONFIG && CONFIG.revision) && !!u && localStorage.getItem('gym-pruebas') === u.id;
+    // pidió pruebas pero no cargó datos-demo.js (sin señal y sin copia): no se sigue con los datos reales sin avisar
+    if (PRUEBAS && !window.crearDatosDemo) {
+      document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el modo pruebas (¿sin señal?). Tus datos reales no se tocaron.</p>
+        <p style="padding:0 24px"><button class="btn primary block" onclick="location.reload()">Reintentar</button>
+        <button class="btn ghost block" onclick="localStorage.removeItem('gym-pruebas');location.reload()">Volver a mis datos reales</button></p>`;
+      return;
+    }
+    if (PRUEBAS) await usarPruebas(u);
+    // con el modo pruebas no se suman los ejemplos: la copia de pruebas ya trae los suyos
+    EJEMPLO = EJEMPLO && !PRUEBAS && real && !!u && localStorage.getItem('gym-ejemplo') === u.id;
+    if (EJEMPLO) await sumarEjemplos();
+  }
   catch (e) { document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el registro del celular: ${esc(e.message || e)}</p>`; return; }
   DB.alCambiar(alCambiarDatos);
   // volviendo de Google con el código: termina de entrar (o muestra por qué no se pudo)
@@ -2402,7 +2487,7 @@ function adminCard() {
   if (!S.esAdmin) return '';
   return `<section class="card">
     <h2><button class="hs-row cuenta-fila" data-a="cuentaAdmin" aria-expanded="${Boolean(S.cuentaAdmin)}"><span class="cuenta-titulo">Ajustes de administrador</span><span class="fold-chev ${S.cuentaAdmin ? 'open' : ''}" aria-hidden="true">›</span></button></h2>
-    ${S.cuentaAdmin ? usoCard() + prCard() + ejemploAdmin() : ''}
+    ${S.cuentaAdmin ? pruebasAdmin() + usoCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin()) : ''}
   </section>`;
 }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
@@ -2577,6 +2662,35 @@ function iaSheet() {
     <button class="btn ghost block" data-a="iaCerrar">Listo</button>
   </div></div>`;
 }
+// ---------- Modo pruebas ----------
+const clavePruebas = u => `gym-pruebas-${u.id}`;
+// Cambia rutinas, sesiones, series y ajustes por la copia de pruebas. La primera vez parte con las rutinas y
+// sesiones de ejemplo y con los ajustes reales (diseño, metas, perfil), salvo la semana, que apunta a rutinas reales.
+async function usarPruebas(u) {
+  let nueva = true; try { nueva = !localStorage.getItem(clavePruebas(u)); } catch {}
+  const p = await window.crearDatosDemo({ claveLocal: clavePruebas(u) });
+  if (nueva) { const { semana, ...resto } = (await DB.ajustes.leer()) || {}; await p.ajustes.guardar(resto); }
+  DB_REAL = DB;
+  DB = { ...DB, rutinas: p.rutinas, sesiones: p.sesiones, series: p.series, ajustes: p.ajustes };
+  pruebasAviso();
+}
+// Aviso fijo mientras se está en pruebas, para no confundirse con los datos reales.
+function pruebasAviso() {
+  const a = document.createElement('div');
+  a.id = 'avisoPruebas';
+  a.innerHTML = '<span>Modo pruebas</span><button type="button">Salir</button>';
+  a.querySelector('button').onclick = () => CUENTA_ACC.pruebasSalir();
+  document.body.append(a);
+}
+function pruebasAdmin() {
+  const P = S.pruebasF || {};
+  return `<h3>Modo pruebas</h3>
+    <p class="small muted">Rutinas, sesiones y ajustes aparte, solo en este celular, para probar sin tocar tus datos reales. Parte con rutinas y sesiones de ejemplo.</p>
+    ${PRUEBAS ? `<button class="btn primary block" data-a="pruebasSalir">Volver a mis datos reales</button>
+      <button class="btn ghost block" data-a="pruebasTraer" ${P.ocupado ? 'disabled' : ''}>${P.traidas ? `Copiada${P.traidas === 1 ? '' : 's'} ${P.traidas} rutina${P.traidas === 1 ? '' : 's'} ✓` : 'Copiar acá mis rutinas reales'}</button>
+      <button class="btn ghost block" data-a="pruebasBorrar">${P.borrar ? 'Toca otra vez para borrar todo lo de pruebas' : 'Empezar las pruebas de cero'}</button>`
+      : `<button class="btn ghost block" data-a="pruebasEntrar">Entrar al modo pruebas</button>`}`;
+}
 function ejemploAdmin() {
   return `<h3>Sesiones de ejemplo</h3>
     <p class="small muted">Suma 12 semanas de sesiones inventadas a las tuyas, solo en este celular. No se suben a tu cuenta.</p>
@@ -2605,6 +2719,27 @@ async function sumarEjemplos() {
 const CUENTA_ACC = {
   ejEntrar() { const u = DB.cuenta.usuario(); if (!u) return; try { localStorage.setItem('gym-ejemplo', u.id); } catch {} location.reload(); },
   ejSalir() { try { localStorage.removeItem('gym-ejemplo'); } catch {} location.reload(); },
+  // al entrar o salir se guarda lo pendiente y se recarga: cada lado retoma su propia sesión en curso
+  async pruebasEntrar() { const u = DB.cuenta.usuario(); if (!u) return; guardarTodo(); await cola; try { localStorage.setItem('gym-pruebas', u.id); } catch {} location.reload(); },
+  async pruebasSalir() { guardarTodo(); await cola; try { localStorage.removeItem('gym-pruebas'); } catch {} location.reload(); },
+  async pruebasTraer() {
+    if (!PRUEBAS || !DB_REAL) return;
+    const P = S.pruebasF = { ocupado: true }; render();
+    guardarTodo(); await cola;
+    const reales = await DB_REAL.rutinas.listar(), ya = await DB.rutinas.listar();
+    let orden = ya.reduce((m, r) => Math.max(m, r.orden ?? 0), -1);
+    // id nuevos (rutina y slots): la copia es independiente de la real
+    for (const r of reales) await DB.rutinas.guardar({ nombre: r.nombre, orden: ++orden, slots: (r.slots || []).map(d => ({ ...d, id: nuevoId() })) });
+    P.ocupado = false; P.traidas = reales.length;
+    await cargarRutinas(); await recargarRegistro(); render();
+  },
+  pruebasBorrar() {
+    const P = S.pruebasF = S.pruebasF || {};
+    if (!P.borrar) { P.borrar = true; render(); return; }
+    const u = DB.cuenta.usuario(); if (!u) return;
+    try { localStorage.removeItem(clavePruebas(u)); localStorage.removeItem(claveSes()); } catch {}
+    location.reload();
+  },
   iaAbrir() { S.iaVer = {}; render(); },
   iaCerrar() { S.iaVer = null; render(); },
   async iaCopiar() {
@@ -2820,7 +2955,7 @@ function act(a, v) {
     case 'finSi': S.finConf = false; act('finish'); return;
     case 'cambioSi': { const c = S.cambio; S.cambio = null; if (!c) break; S.cambioOk = true; act(c.a, c.v); return; }
     // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-    case 'tab': S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
+    case 'tab': S.pag = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); break;
     // --- inicio de Rutina ---
     case 'calDay': S.calDay = S.calDay === v ? null : v; break;
     case 'calWeek': S.calWeek = +v; break;
@@ -2830,6 +2965,9 @@ function act(a, v) {
     case 'cumpVer': S.cumpVer = !S.cumpVer; break;
     // ir a una parte de Progreso (desde los resúmenes de Inicio o el índice de arriba)
     case 'irProgreso': if (S.tab !== 'progreso') { S.tab = 'progreso'; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; } S.irA = v; S.pgFold = S.pgFold || {}; S.pgFold[{ 'pg-cump': 'cump', 'pg-const': 'const', 'pg-fza': 'fza', 'pg-rec': 'rec' }[v]] = false; break;
+    // páginas de Inicio (Italo 2026-12-21): se abren como Editar rutina, sin ventana encima ni cambio de pestaña
+    case 'pag': S.pag = v; if (v === 'mus') S.bodyMode = 'semana'; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; break;
+    case 'pagCerrar': if (S.pag === 'metas') { act('metasCerrar'); return; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; break;
     case 'pgDetalle':
       S.pgDetalle = v || null;
       if (v === 'cumpMusculo') S.cumpGrupo = {};
@@ -2874,7 +3012,8 @@ function act(a, v) {
     case 'semTog': { const [d, id] = v.split(','); if (semDiasDe(id).includes(+d)) semQuitar(id, +d); else semPoner(id, +d); semGuardar(); break; }
     case 'rutGo': S.hoyVacio = false; {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
-      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
+      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup(); S.rut = k; useDay(k); resetSession(true); }
+      if (!S.pendListo) S.comDia = comDia(RUT[k], semVista());
       // el cronómetro parte al entrar al entrenamiento, no con la primera serie (Italo 2026-12-05)
       if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
       S.home = false; S.rutVer = null; S.atrasLista = true; window.scrollTo(0, 0); break;
@@ -2924,13 +3063,14 @@ function act(a, v) {
     case 'empCerrar': S.empVer = false; break;
     case 'empGo': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; window.scrollTo(0, 0); {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) break;
-      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); S.rut = k; useDay(k); resetSession(true); }
+      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup(); S.rut = k; useDay(k); resetSession(true); }
+      if (!S.pendListo) S.comDia = comDia(RUT[k], hoyDia());
       if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
       S.rutVer = null; S.irRutina = true; break;
     }
     // entrenamiento libre, sin rutina: parte vacío y se agregan ejercicios sobre la marcha (Italo 2026-12-04)
     case 'empLibre': S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; window.scrollTo(0, 0); {
-      if (S.logs.length || S.sesionId) terminarSesion();
+      if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup();
       for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].libre) RUT.splice(i, 1);
       RUT.push({ id: nuevoId(), name: 'Sin rutina', libre: true, last: null, slots: [] });
       S.rut = RUT.length - 1; useDay(S.rut); resetSession(true);
@@ -3169,6 +3309,25 @@ function act(a, v) {
       else S.pausedAt = Date.now();
       break;
     case 'bodyClose': S.bodySheet = false; break;
+    case 'metasAbrir': S.metasVer = true; S.pag = 'metas'; S.metasAntes = JSON.stringify(metasPropias()); break;
+    // − / +: de 1 en 1; bajo 1 queda sin meta. El máximo sigue al mínimo con la misma holgura (2 si no tenía)
+    case 'metaPaso': {
+      const [m, d] = String(v).split(','), r = META[m], n = (r ? r[0] : 0) + +d;
+      if (!MUS[m] || n > 40) break;
+      if (n < 1) delete META[m];
+      else META[m] = [n, n + (r ? Math.max(0, r[1] - r[0]) : 2)];
+      break;
+    }
+    case 'metasPartida': META = { ...META_BASE }; break;
+    // opcional por persona (Italo 2026-12-16): el día comodín es un extra y las metas se planifican sin él
+    case 'comodinAparte': { S.comodinAparte = !S.comodinAparte; const v = S.comodinAparte; enCola(() => DB.ajustes.guardar({ comodinAparte: v })); break; }
+    case 'metasCerrar': {
+      S.metasVer = false; if (S.pag === 'metas') S.pag = null;
+      const propias = metasPropias();
+      // Series pendientes se rearma con las metas nuevas al tiro, sin esperar la próxima sincronización
+      if (JSON.stringify(propias) !== S.metasAntes) { enCola(() => DB.ajustes.guardar({ metas: propias })); armarComodin(); }
+      break;
+    }
     case 'bodyMode': S.bodyMode = v; break;
     case 'altSheet': { S.ed = si; S.altSheet = true; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; break; }
     // Cancelar deja las opciones como estaban al abrir la hoja
@@ -3327,7 +3486,7 @@ function cumpSemana(l) {
   const hechas = Math.round(ss.reduce((a, h) => a + h.sd * setsRut(h.k), 0));
   const dias = Math.min(1, ss.length / CUMP.dias), series = Math.min(1, hechas / plan);
   const esf = ss.length ? ss.reduce((a, h) => a + h.ri * h.sd * setsRut(h.k), 0) / Math.max(1, hechas) : 0;
-  const mm = musSemana(l), mus = mm.reduce((a, x) => a + Math.min(1, x.a / x.b), 0) / mm.length;
+  const mm = musSemana(l), mus = mm.reduce((a, x) => a + Math.min(1, x.a / x.b), 0) / (mm.length || 1); // sin metas: 0, no NaN
   return { n: ss.length, hechas, plan, dias, series, mus, esf: Math.min(1, esf), pts: Math.round(mus * 100), cur: fin > HOY };
 }
 // series duras por músculo en la semana (principal 1, secundario 0,5) sobre el mínimo semanal (META)
@@ -3528,13 +3687,15 @@ function porEjercicioFuerza() {
   }).join('');
 }
 // Avance de fuerza: en Inicio va el resumen; el detalle está en la pestaña Progreso (Italo 2026-12-04)
+// en Inicio, bajo el resumen, el mismo gráfico de línea de su página, como Cumplimiento con sus barras (Italo 2026-12-21)
 function fuerzaMini() {
   const r = fuerzaResumen(), n = FZA.sem.length;
   return `<section class="inicio-seccion">
-    <button class="cump-mini" data-a="irProgreso" data-v="pg-fza" aria-label="Ver el avance de fuerza">
+    <button class="cump-mini" data-a="pag" data-v="fza" aria-label="Ver el avance de fuerza">
       ${fuerzaCabeza(r, n)}
       <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
     </button>
+    ${r.n ? `<button class="fza-inicio" data-a="pag" data-v="fza" aria-label="Ver el avance de fuerza">${pgGraficoFuerza(curvaFuerza(Object.entries(FZA.ex).filter(([, x]) => x.pct != null)), FZA.sem)}</button>` : ''}
   </section>`;
 }
 const fuerzaCabeza = (r, n) => `<span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctTxt(r.pct)}</b><span>fuerza</span></span>
@@ -3663,7 +3824,7 @@ function cumpDetalle(d) {
   const tit = pgTitulo('cump', 'Cumplimiento', {
     valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja' }[nivel(W.pts)],
     sub: pgPlegada('cump') ? `${enMeta} de ${musR.length} músculos en meta` : periodoCumplimiento(d),
-    graf: miniBarras(sems.map(x => x.pts), () => '', 100),
+    graf: miniBarras(sems.map(x => x.pts), v => nivel(v) || 'ok', 100), // colores del gráfico de Inicio (Italo 2026-12-21)
   });
   if (pgPlegada('cump')) return tit;
   const pendientes = musR.filter(x => x.a < x.b).sort((a, b) => a.a / a.b - b.a / b.b);
@@ -3686,11 +3847,12 @@ function cumpInfoSheet({ R, ws, W }) {
 }
 function viewInicioApp() {
   const d = cumpDatos(), { R, W, musR, col } = d;
-  // Inicio muestra solo los resúmenes; al tocarlos se va al detalle en la pestaña Progreso (Italo 2026-12-04)
+  // Inicio muestra solo los resúmenes; cada recuadro abre su propia página con ‹ para volver (Italo 2026-12-21;
+  // antes llevaba a la pestaña Progreso o abría una ventana encima)
   return `
     ${fuerzaMini()}
     <section class="inicio-seccion">
-      <button class="cump-mini" data-a="irProgreso" data-v="pg-cump" aria-label="Ver el detalle de cumplimiento">
+      <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
         <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
         <span class="cump-mini-t"><h2>Cumplimiento</h2>
           <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
@@ -3762,9 +3924,27 @@ function aplicarPend() {
     const c = com.slots.find(x => x.alts[0] === exIdOf(si)); if (!c) return;
     S.extra[si] = (S.extra[si] || 0) + c.sets; S.pend[si] = c.sets;
   });
+  // en el día comodín, los ejercicios pendientes que la rutina no tiene se suman al final, solo por hoy (como «+ Agregar ejercicio a hoy»)
+  if (S.comDia) {
+    const hay = new Set(DAY.map((d, si) => exIdOf(si)));
+    com.slots.forEach(c => { if (hay.has(c.alts[0])) return; DAY.push({ ...c, id: nuevoId(), alts: [...c.alts], recup: true, pendCom: true }); });
+  }
   S.draft = makeDraft(S.si);
 }
-const nPend = si => Math.min((S.pend || {})[si] || 0, Math.max(0, (S.extra || {})[si] || 0));
+// Día comodín (Italo 2026-12-16): el día de Series pendientes puede tener sus propias rutinas (ej. abdominales).
+// Al entrenar una de ellas ese día, se le suma todo lo pendiente de la semana: series de más en los ejercicios que ya
+// tiene y, al final, los de Series pendientes que no tiene. Así el día comodín es un día de rutina más.
+const comDia = (r, d) => !!(r && !interna(r) && r.slots.length && RUT.some(x => x.auto) && d === semRecup() && semIds(d).includes(r.id));
+// el día comodín tiene rutinas propias: Series pendientes va dentro de ellas y no como tarjeta aparte
+const comDiaConRut = () => semIds(semRecup()).some(id => { const r = RUT.find(x => x.id === id); return r && r.slots.length; });
+// qué se le suma a r en el día comodín: [nombre, texto] por ejercicio
+function comDiaSuma(r) {
+  const com = RUT.find(x => x.auto); if (!com) return [];
+  const tiene = new Set(r.slots.map(d => d.alts[0]));
+  return com.slots.map(c => [(EX[c.alts[0]] || {}).n || c.name, tiene.has(c.alts[0]) ? `+${c.sets} serie${c.sets > 1 ? 's' : ''}` : `${c.sets} × ${c.reps[0]}-${c.reps[1]}`]);
+}
+const comDiaN = () => { const com = RUT.find(x => x.auto); return com ? com.slots.reduce((t, c) => t + c.sets, 0) : 0; };
+const nPend = si => DAY[si] && DAY[si].pendCom ? nS(si) : Math.min((S.pend || {})[si] || 0, Math.max(0, (S.extra || {})[si] || 0));
 function pendientesSemana(ses, ser, lunes, sid) {
   const t = {}, add = (id, k) => { const e = EX[id]; if (!e) return; e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * .5); };
   ses.forEach(s => {
@@ -3851,16 +4031,16 @@ function empSheet() {
   // agrupadas por día de la semana desde hoy, con el día como título (Italo 2026-12-13: puede haber más de una rutina por día);
   // una rutina de varios días sale en cada uno; las que no tienen día van al final, en «Sin día»
   const hoy = hoyDia(), dias = x => x.auto ? [semRecup()] : semDiasDe(x.id).filter(d => semIds(d).includes(x.id));
-  const conEx = RUT.map((x, k) => [x, k]).filter(([x]) => x.slots.length && !x.libre);
-  const grupos = [...Array.from({ length: 7 }, (_, i) => (hoy + i) % 7).map(d => [d === hoy ? `Hoy · ${SEM_L[d]}` : SEM_L[d], conEx.filter(([x]) => dias(x).includes(d))]),
+  const conEx = RUT.map((x, k) => [x, k]).filter(([x, k]) => x.slots.length && !x.libre && !(x.auto && comDiaConRut() && !enCurso(k)));
+  const grupos = [...Array.from({ length: 7 }, (_, i) => (hoy + i) % 7).map(d => [d === hoy ? `Hoy · ${SEM_L[d]}` : SEM_L[d], conEx.filter(([x]) => dias(x).includes(d)), d]),
     ['Sin día', conEx.filter(([x]) => !dias(x).length)]].filter(([, xs]) => xs.length);
-  const item = ([x, k]) => `<div class="rut-item" data-a="empGo" data-v="${k}">
-      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span></span></span></button>
+  const item = ([x, k], d) => `<div class="rut-item" data-a="empGo" data-v="${k}">
+      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span>${d === hoy && comDia(x, hoy) ? `<span class="rut-com">+ ${comDiaN()} series pendientes</span>` : ''}</span></span></button>
       <span class="rut-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
     </div>`;
   return `<div class="sheet-bg" data-a="empCerrar"><div class="sheet emp-sheet" data-a="noop">
     <span class="eyebrow">Empezar entrenamiento</span><h2>¿Qué entrenas hoy?</h2>
-    ${conEx.length ? `<div class="rut-list emp-list">${grupos.map(([t, xs]) => `<span class="eyebrow emp-dia">${t}</span>${xs.map(item).join('')}`).join('')}</div>` : ''}
+    ${conEx.length ? `<div class="rut-list emp-list">${grupos.map(([t, xs, d]) => `<span class="eyebrow emp-dia">${t}</span>${xs.map(x => item(x, d)).join('')}`).join('')}</div>` : ''}
     ${empLibreBoton()}
     <div class="btn-row"><button class="btn ${conEx.length ? 'ghost' : 'primary'}" data-a="empNueva">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>
   </div></div>`;
@@ -3950,7 +4130,8 @@ function constanciaHtml({ sems }) {
   const semana = S.pgConstSemana ?? semanas.length - 1, sel = semanas[semana];
   const tit = pgTitulo('const', 'Constancia', {
     valor: mostrar(promedio(cerradas)), unidad: ` ${unidad} por semana`, sub: 'Promedio de semanas completas',
-    graf: miniBarras(semanas.map(x => x[modo])),
+    // cada semana con el color de su cumplimiento, como el gráfico de Inicio (Italo 2026-12-21)
+    graf: miniBarras(semanas.map(x => x[modo]), (v, i) => nivel(sems[i].pts) || 'ok'),
   });
   if (pgPlegada('const')) return tit;
   const max = dias ? 7 : Math.max(10, Math.ceil(Math.max(...semanas.map(x => x.series)) / 10) * 10);
@@ -3976,9 +4157,13 @@ function constanciaHtml({ sems }) {
 // Pestaña Progreso: gráficos de fuerza, cumplimiento y constancia (Italo 2026-12-05)
 // Cada parte se pliega tocando su título; plegada muestra solo su número principal (Italo 2026-12-04)
 // parten cerradas; se abren al tocar el título o al llegar desde Inicio (Italo 2026-12-04)
-const pgPlegada = k => !(S.pgFold && S.pgFold[k] === false);
+const pgPlegada = k => S.pag !== k && !(S.pgFold && S.pgFold[k] === false);
 // Cada bloque muestra un resumen: valor grande, una línea corta y un mini gráfico de 12 semanas (Italo 2026-12-05)
 const pgTitulo = (k, titulo, r, extra = '') => {
+  // en su propia página (desde Inicio) va siempre abierto y el título no se pliega
+  if (S.pag === k) return `<div class="pg-resumen pg-abierto pg-fijo"><span class="pg-resumen-texto">
+      <span class="pg-resumen-valor ${r.cls || ''}">${r.valor}${r.unidad ? `<small>${r.unidad}</small>` : ''}</span>
+      <span class="pg-resumen-sub">${r.sub}</span></span></div>${extra ? `<div class="pg-ctl">${extra}</div>` : ''}`;
   const ampliado = k !== 'rec' && !pgPlegada(k);
   return `<h2><button class="pg-resumen${ampliado ? ' pg-abierto' : ''}" data-a="pgFold" data-v="${k}" aria-expanded="${!pgPlegada(k)}" aria-labelledby="pg-titulo-${k}" aria-describedby="pg-valor-${k} pg-sub-${k}">
     <span class="pg-resumen-texto">
@@ -4114,7 +4299,7 @@ const EXC_GRUPOS = [
 ];
 // el foco de Armar rutina sigue con Brazos junto: así lo entiende ArmarRutina (ZONAS en armar-rutina.js)
 const FOCO_GRUPOS = [...EXC_GRUPOS.filter(g => !['Bíceps', 'Tríceps'].includes(g.n)).slice(0, 4), { n: 'Brazos', m: ['bi', 'tri', 'ante'], v: '137,200,542,360' }, EXC_GRUPOS.find(g => g.n === 'Abdomen')];
-const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMG[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
+const exFoto = (id, cls) => IMG[id] ? `<img class="${cls}" src="${IMGM[id][0]}" alt="" loading="lazy">` : `<span class="${cls} sin-foto" aria-hidden="true"></span>`;
 // Filtro por zonas (Italo y Franco 2026-12-11): arriba van 3 zonas genéricas y «Ver todos». Al tocar una zona se abre
 // la hoja con sus músculos (tarjetas con el muñeco chico) y de ahí la lista de ejercicios. El tren superior se separa
 // en Empuje y Tirón (Italo 2026-12-13) para que se entienda qué mueve cada músculo.
@@ -4320,18 +4505,20 @@ function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
   const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}${x.id === S.edNueva ? ' recien' : ''}" data-rut="${k}" data-id="${x.id}">
-      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}</span></span></button>
+      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios` : 'Sin ejercicios'}${todas && semDiasDe(x.id).length ? ` · ${semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ')}` : ''}</span>${x.slots.length ? `<span>~${rutMins(x.slots)} min${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}${comDia(x, sel) && !enCurso(k) ? `<span class="rut-com">+ ${comDiaN()} series pendientes</span>` : ''}</span></span></button>
       <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
         ${x.auto ? `<div class="rut-dias" role="group" aria-label="Día de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semRecup" data-v="${d}" aria-pressed="${semRecup() === d}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>` : x.libre ? '' : `<div class="rut-dias" role="group" aria-label="Días de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semTog" data-v="${d},${x.id}" aria-pressed="${semDiasDe(x.id).includes(d)}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>`}
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>
+        ${comDia(x, sel) && !enCurso(k) ? `<span class="eyebrow rut-pend-t">Día comodín · Series pendientes</span><ol class="rut-exs rut-pend">${comDiaSuma(x).map(([n, t]) => `<li><span>${esc(n)}</span><span class="small nw">${t}</span></li>`).join('')}</ol>` : ''}
         <button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>
       </div>` : ''}
     </div>`;
   const sel = semVista(), todas = sel === 7, delDia = todas ? null : new Set(semIds(sel));
   // en un día: sus rutinas, más la que está en curso aunque no sea de ese día
   // el Comodín va en el domingo (o donde sea, si está en curso); no está entre "Todas" porque no es una rutina guardada
-  const lista = RUT.map((x, k) => x.auto ? (sel === semRecup() || enCurso(k) ? item(x, k) : '') : (delDia && !delDia.has(x.id) && !enCurso(k)) ? '' : item(x, k));
+  // si el día comodín tiene rutinas propias, Series pendientes va dentro de ellas (Italo 2026-12-16)
+  const lista = RUT.map((x, k) => x.auto ? ((sel === semRecup() && !comDiaConRut()) || enCurso(k) ? item(x, k) : '') : (delDia && !delDia.has(x.id) && !enCurso(k)) ? '' : item(x, k));
   // sin tarjetas a la vista (la que se está creando no aparece hasta aceptarla): "Sin rutinas" en Todas o "Libre" en un día
   const vacia = !lista.some((t, k) => t && RUT[k].id !== S.edNueva);
   return `
@@ -4487,7 +4674,7 @@ function slotCard(si) {
   const alts = d.alts.map((id, k) => {
     const x = EX[id], on = k === altIdx(si), b = !!S.busy[id];
     return `<button class="opt ${on?'on':''} ${b?'busy':''}" data-a="pick" data-v="${k}" aria-pressed="${on}" aria-label="${LET[k]}: ${x.n}">
-      <span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt=""><img class="f2" src="${IMG[id][1]}" alt="">` : `<span class="opt-n">${SHORT[id] || x.n}</span>`}<span class="opt-l">${LET[k]}</span><span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${x.n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>
+      <span class="opt-pic">${IMG[id] ? `<img src="${IMGM[id][0]}" alt=""><img class="f2" src="${IMGM[id][1]}" alt="">` : `<span class="opt-n">${SHORT[id] || x.n}</span>`}<span class="opt-l">${LET[k]}</span><span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${x.n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>
       <span class="opt-s">${x.last ? `${fmt(x.last.w)} kg` : 'Nuevo'}</span>
       ${b ? '<span class="opt-b">Ocupado</span>' : ''}</button>`;
   }).join('');
@@ -4630,7 +4817,7 @@ function pickerHtml() {
   const used = fresh ? [] : DAY[S.ed].alts;
   const ref = fresh ? null : EX[DAY[S.ed].alts[0]];
   const q = (S.q || '').trim();
-  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`; };
+  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMGM[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`; };
   // con una zona elegida arriba (Italo 2026-12-14): la misma lista que el filtro de Entrenamiento, completa y en orden
   if (EXZ.some(x => x.n === S.pkGrupo)) {
     const { prin, apoyo } = exzOrden(S.pkGrupo, S.pkMus, id => !used.includes(id) && (!q || exCoincide(EX[id], q)));
@@ -4643,7 +4830,7 @@ function pickerHtml() {
   let sug = '';
   if (ref && !q && S.cambiarK == null) {
     const ids = altOtros(DAY[S.ed]).slice(0, 3).map(([id]) => id);
-    sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span><span class="state free">Agregar</span></button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
+    sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMGM[id][0]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span><span class="state free">Agregar</span></button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
     list = list.filter(([id]) => !ids.includes(id));
   }
   return sug + list.slice(0, 12).map(([id]) => fila(id)).join('') || '<p class="small muted">No hay coincidencias.</p>';
@@ -4667,7 +4854,7 @@ function bodyLevels(mode) {
   if (mode === 'semana') {
     const w = weekly(false);
     Object.keys(META).forEach(m => lv[m] = { v: Math.min(1, w[m] / META[m][0]), a: w[m], b: META[m][0] });
-    lv.front = lv.lat ? { ...lv.lat, v: lv.pecho.v } : null;
+    if (!lv.front) lv.front = lv.lat && lv.pecho ? { ...lv.lat, v: lv.pecho.v } : null;
     return lv;
   }
   const plan = {}, done = {};
@@ -4737,7 +4924,7 @@ function bodyFab(mode) {
 function musculosInicio() {
   return `<section class="inicio-seccion inicio-musculos">
     <div class="slot-head"><h2>Músculos de la semana</h2></div>
-    <button class="body-card" data-a="bodyOpen" data-v="semana" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
+    <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
     ${volumenSemana()}
   </section>`;
@@ -4759,9 +4946,9 @@ function volumenSemana() {
   const resumen = falta <= 0 ? 'Llegaste a la meta de todos los grupos esta semana.'
     : `Faltan <b>${fmt(falta)} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
   return `<div class="vol">
-    <div class="vol-cab"><h3>Volumen de la semana</h3><span class="small muted">Series hechas / meta</span></div>
+    <div class="vol-cab"><h3>Volumen de la semana</h3><button class="vol-editar" data-a="metasAbrir" aria-label="Editar las metas de series por semana">Metas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
     <p class="small vol-res">${resumen}</p>
-    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="bodyOpen" data-v="semana" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
+    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="pag" data-v="mus" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
       <span class="vol-g">${f.g}</span>
       <span class="vol-barra" aria-hidden="true"><i style="width:${f.p}%"></i></span>
       <span class="vol-n num">${fmt(f.llevas)}<small>/${fmt(f.meta)}</small></span>
@@ -4769,18 +4956,41 @@ function volumenSemana() {
     </button>`).join('')}
   </div>`;
 }
+// Editar las metas de series por semana de cada músculo (Italo 2026-12-16). Se guardan en la cuenta al cerrar.
+function metasContenido() {
+  const total = Object.values(META).reduce((t, r) => t + r[0], 0);
+  const fila = m => { const r = META[m]; return `<div class="meta-fila${r ? '' : ' sin'}">
+      <span class="meta-n">${MUS[m]}</span>
+      <span class="meta-ctl"><button data-a="metaPaso" data-v="${m},-1" aria-label="Menos series de ${MUS[m]}" ${r ? '' : 'disabled'}>−</button>
+      <b class="num">${r ? r[0] : '—'}</b>
+      <button data-a="metaPaso" data-v="${m},1" aria-label="Más series de ${MUS[m]}">+</button></span>
+    </div>`; };
+  const grupos = GRUPOS_MUS.map(([g, ms]) => `<div class="meta-grupo"><h3>${g}</h3>${ms.filter(m => MUS[m]).map(fila).join('')}</div>`).join('');
+  const iguales = !Object.keys(metasPropias()).length;
+  return `<p class="small muted">Mínimo de series duras por músculo · <b class="num">${fmt(total)}</b> en total</p>
+    <label class="meta-com"><input type="checkbox" data-a="comodinAparte" ${S.comodinAparte ? 'checked' : ''}><span><b>Cumplir sin el día comodín</b><span class="small muted">Tu IA arma la semana para llegar a las metas sin contar lo que pones el día de Series pendientes</span></span></label>
+    ${grupos}
+    <div class="metas-pie">
+      <button class="btn block" data-a="metasPartida" ${iguales ? 'disabled' : ''}>Volver a las de partida</button>
+      <button class="btn primary block" data-a="metasCerrar">Listo</button>
+    </div>`;
+}
 function bodySheet() {
-  const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
-  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front')).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
+  const mode = S.bodyMode || 'hoy';
   return `<div class="sheet-bg" data-a="bodyClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">Músculos</span><h2>${mode === 'hoy' ? 'Lo que llevas hoy' : 'Lo que llevas en la semana'}</h2>
-    <div class="seg"><button class="${mode==='hoy'?'on':''}" data-a="bodyMode" data-v="hoy">Hoy</button><button class="${mode==='semana'?'on':''}" data-a="bodyMode" data-v="semana">Semana</button></div>
+    ${bodyContenido()}
+    <button class="btn primary block" data-a="bodyClose">Cerrar</button>
+  </div></div>`;
+}
+function bodyContenido() {
+  const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
+  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front' && !META.front)).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
+  return `<div class="seg"><button class="${mode==='hoy'?'on':''}" data-a="bodyMode" data-v="hoy">Hoy</button><button class="${mode==='semana'?'on':''}" data-a="bodyMode" data-v="semana">Semana</button></div>
     <div class="body-big">${window.MUNECO.html(lv)}</div>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
     <div class="mus-list">${rows || '<span class="muted">Nada planificado.</span>'}</div>
-    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy, cada una según su fuerza estimada frente a tu mejor marca (una serie a tu mejor marca cuenta 1; sin peso, 0). Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo semanal de cada músculo.'}</p>
-    <button class="btn primary block" data-a="bodyClose">Cerrar</button>
-  </div></div>`;
+    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy, cada una según su fuerza estimada frente a tu mejor marca (una serie a tu mejor marca cuenta 1; sin peso, 0). Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo semanal de cada músculo.'}</p>`;
 }
 
 const PRIO_TXT = { alta: 'Compuesto pesado. Se protege: nunca se recorta si falta tiempo.', media: 'Compuesto liviano. Se recorta solo si no alcanza con sacar los de prioridad baja.', baja: 'Aislado. Es lo primero que se recorta si falta tiempo; los compuestos ya lo trabajan de forma indirecta.' };
@@ -4789,12 +4999,34 @@ const prioIcon = lvl => `<button class="pico ${lvl}" data-a="prioSheet" aria-lab
 const LET = 'ABCD', MAXALT = 4;
 const altRows = d => d.alts.map((a, k) => `<div class="alt"><span class="letter">${LET[k]}</span><span style="min-width:0"><span class="name">${EX[a].n}</span><br><span class="sub">${EX[a].eq} · ${EX[a].p.map(m=>MUS[m]).join(', ')}</span></span>
         <span class="ed-move"><button data-a="altMove" data-v="${k},-1" aria-label="Subir" ${k===0?'disabled':''}>↑</button><button data-a="altMove" data-v="${k},1" aria-label="Bajar" ${k===d.alts.length-1?'disabled':''}>↓</button><button data-a="altDel" data-v="${k}" aria-label="Quitar" ${d.alts.length===1?'disabled':''}>✕</button></span></div>`).join('');
-// Editar rutina: ventana que se abre encima de Sesión (Italo 2026-11-30), no una pestaña aparte.
-function edSheet() {
-  return `<div class="sheet-bg" data-a="edClose"><div class="sheet pick ed-sheet" data-a="noop">
-    <div class="ed-sheet-top"><h2>${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? 'Nueva rutina' : 'Editar rutina'}</h2></div>
-    ${viewRutina()}
-  </div></div>`;
+// Editar rutina: página propia con ‹ para volver (Italo 2026-12-21; antes una ventana encima de Entrenamiento).
+// Sin la pantalla de atrás, sin vidrio y sin animaciones al abrir: en Android la ventana superpuesta parpadeaba
+// y dejaba partes en blanco al arrastrar.
+function edPagina() {
+  const nueva = S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva;
+  return `<header class="top top-sesion ed-cab">
+      <button class="top-atras" data-a="edClose" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
+      <div class="top-l"><h1>${nueva ? 'Nueva rutina' : 'Editar rutina'}</h1></div>
+    </header>
+    <section class="ed-pagina" data-pag="ed">${viewRutina()}</section>`;
+}
+// Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
+// Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana' };
+function pagInicio() {
+  const k = S.pag, d = cumpDatos();
+  const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
+    : k === 'cump' ? `<section class="inicio-seccion">${cumpDetalle(d)}</section>`
+    : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
+    : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
+  return `<header class="top top-sesion ed-cab">
+      <button class="top-atras" data-a="pagCerrar" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
+      <div class="top-l"><h1>${PAGINAS[k]}</h1></div>
+    </header>
+    <div class="pagina" data-pag="${k}">${cont}</div>
+    ${k === 'fza' || k === 'cump' ? detalleProgreso(d) : ''}
+    ${k === 'cump' && S.cumpInfo ? cumpInfoSheet(d) : ''}
+    ${k === 'fza' && S.fzaInfo ? fzaInfoSheet() : ''}`;
 }
 // ---------- Ordena tus opciones (Italo 2026-12-10) ----------
 // Arriba las opciones del slot, que se ordenan arrastrando por las tres líneas. Abajo el resto de los ejercicios,
@@ -4901,8 +5133,8 @@ function sugAlts(d) {
 }
 // Las opciones del slot como se ven en Sesión (fotos A/B/C), más las sugeridas por confirmar.
 function edTiles(d, i) {
-  const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMG[id][0]}" alt="">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
-  const mine = d.alts.map((id, k) => `<div class="opt">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
+  const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMGM[id][0]}" alt="" draggable="false">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
+  const mine = d.alts.map((id, k) => `<div class="opt" data-k="${id}">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
   const sug = sugAlts(d).map(id => `<div class="opt sug">${pic(id, '')}<span class="opt-s">${EX[id].n}</span>
       <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Elegir otro en vez de ${EX[id].n}">Otro</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
   const all = mine.concat(sug);
@@ -5044,8 +5276,12 @@ function ponerCerrar(r) {
   });
 }
 
+// arrastre en Editar rutina (ver «Editar rutina: arrastrar» más abajo)
+const ea = { modo: null, timer: null, activo: false, pendiente: false, el: null, els: [], tops: [], altos: [], rects: [], k: 0, t: 0, si: 0, x0: 0, y0: 0, sy0: 0, xUlt: 0, yUlt: 0, raf: 0 };
 function render() {
   if (S.pantalla) { document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
+  // mientras arrastras en Editar rutina no se redibuja (una sincronización a mitad de camino soltaba la tarjeta)
+  if (ea.activo) { ea.pendiente = true; return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   const views = { inicio: viewInicioApp, hoy: viewHoy, progreso: viewProgreso, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');
@@ -5058,14 +5294,22 @@ function render() {
   const fab = S.tab !== 'hoy' || home ? '' : bodyFab(), clk = S.tab === 'inicio' || sinTop ? '' : clockTxt();
   useDay(S.edSheet ? S.edRut : S.rut);
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
-  const shA = r.querySelector('.ed-sheet'), shTop = shA ? shA.scrollTop : null;
+  const editando = !!(S.edSheet && RUT[S.edRut]), yaEditando = !!r.querySelector('.ed-pagina');
+  // página propia abierta (Editar rutina o un recuadro de Inicio) y la que había antes de redibujar
+  if (S.pag && (S.tab !== 'inicio' || !PAGINAS[S.pag])) S.pag = null;
+  const pagina = editando ? 'ed' : S.pag || null, pagAntes = r.querySelector('main [data-pag]')?.dataset.pag || null;
   // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
   const pgAnterior = r.querySelector('.pg-hoja'), pgScroll = pgAnterior?.scrollTop;
   const baseScroll = r.querySelector('.base-sheet')?.scrollTop;
   const pesoScroll = r.querySelector('.peso-inicial')?.scrollTop;
   const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
-  const anc = S.edAncla && shA ? shA.querySelector(`[data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
+  const anc = S.edAncla && yaEditando ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
+  // al volver de Editar, la lista queda donde estaba; el navegador no la mueve por su cuenta mientras tanto
+  if (pagina && !pagAntes) { S.pagVolverY = scrollY; try { history.scrollRestoration = 'manual'; } catch (e) {} }
+  // las fotos del editor ya abiertas se vuelven a usar tal cual: no se recargan ni destellan al redibujar
+  const fotosEd = new Map();
+  if (editando) r.querySelectorAll('.ed-pagina img').forEach(i => { const k = i.getAttribute('src'); fotosEd.set(k, [...(fotosEd.get(k) || []), i]); });
   // Las imágenes fijas de los encabezados no se recrean: usarIconosFijos() pone el nodo ya decodificado
   // (antes parpadeaban, Italo 2026-12-09, y aparecían tarde al cambiar de pestaña, 2026-12-11).
   renderPendiente = false;
@@ -5081,19 +5325,18 @@ function render() {
   // Entrar a una sesión (rutina, sin rutina, seguir): la lista solo pasa por el historial sin verse, y la sesión
   // aparece subiendo suave en vez de cambiar de golpe (Italo 2026-12-14)
   const vista = S.tab === 'hoy' && !S.home ? 'sesion' : S.tab, pasando = !!(S.irRutina && !S.pantalla && S.tab === 'hoy');
-  r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}">
-    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
+  r.innerHTML = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}${editando ? ' editando' : ''}">
+    ${editando ? edPagina() : pagina ? pagInicio() : `    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
       <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="marca-wood" aria-hidden="true"></i><i class="marca-gym" aria-hidden="true"></i>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${S.tab === 'inicio' ? empBoton(true) : fab}
     </header>`}
-    ${(views[S.tab] || views.inicio)()}
+    ${(views[S.tab] || views.inicio)()}`}
   </main>
-  <nav class="tabs"><div class="tabs-in">
+  ${pagina ? '' : `<nav class="tabs"><div class="tabs-in">
     ${[['inicio','Inicio'],['hoy','Entrenamiento'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
-  </div></nav>
-  ${S.edSheet ? edSheet() : ''}
+  </div></nav>`}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.pctInfo != null && DAY[S.pctInfo] ? pctInfoSheet(S.pctInfo) : ''}
   ${S.exZona ? exZonaSheet() : ''}
@@ -5149,9 +5392,16 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   excFlip();
   llamarEntrenar();
   S.pulse = false; S.restIn = false;
-  { const sh = r.querySelector('.ed-sheet'); if (sh && shTop != null) { sh.scrollTop = shTop;
-      const a2 = ancY != null ? sh.querySelector(`[data-id="${S.edAncla}"]`) : null; if (a2) sh.scrollTop += a2.getBoundingClientRect().top - ancY; }
-    S.edAncla = null; }
+  if (editando) {
+    r.querySelectorAll('.ed-pagina img').forEach(n => { const v = (fotosEd.get(n.getAttribute('src')) || []).shift(); if (v) { v.className = n.className; n.replaceWith(v); } });
+    const a2 = ancY != null ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null; if (a2) window.scrollBy(0, a2.getBoundingClientRect().top - ancY);
+  }
+  if (pagina && pagina !== pagAntes) window.scrollTo(0, 0);
+  else if (!pagina && pagAntes && S.pagVolverY != null) {
+    const y = S.pagVolverY; S.pagVolverY = null; window.scrollTo(0, y);
+    setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch (e) {} }, 500);
+  }
+  S.edAncla = null;
   { const sh = r.querySelector('.fza-sheet'); if (sh && fzTop != null) sh.scrollTop = fzTop; }
   for (const [sel, pos] of [['.base-sheet', baseScroll], ['.peso-inicial', pesoScroll]]) {
     const sh = r.querySelector(sel);
@@ -5201,7 +5451,7 @@ const VENTANAS_SIN_HISTORIAL = !!VIGIAS && /Android/i.test(navigator.userAgent);
 // el segundo paso de «Ordena tus opciones» reemplaza la hoja, pero cuenta como un nivel más para que atrás vuelva al primero
 function nVentanas() { return document.querySelectorAll('#root .sheet-bg[data-a]').length + (S.altSheet && S.altElige ? 1 : 0); }
 function nivelAtras() {
-  return (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
+  return (S.edSheet ? 1 : 0) + (S.pag ? 1 : 0) + (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
 }
 function armarVigias() {
   if (!VIGIAS) return;
@@ -5242,6 +5492,8 @@ function armarAtras() {
 function atras() {
   const bg = [...document.querySelectorAll('#root .sheet-bg[data-a]')].pop();
   if (bg) { act(bg.dataset.a, bg.dataset.v); return; }
+  if (S.edSheet) { act('edClose'); return; }
+  if (S.pag) { act('pagCerrar'); return; }
   if (S.tab === 'hoy' && !S.home && S.atrasLista) { S.home = true; window.scrollTo(0, 0); guardarTodo(); render(); return; }
   if (S.tab !== 'inicio') { act('tab', 'inicio'); return; }
 }
@@ -5364,6 +5616,95 @@ const lpDrop = () => {
 document.addEventListener('pointerup', lpDrop);
 document.addEventListener('pointercancel', lpDrop);
 
+// ---------- Editar rutina: arrastrar slots y opciones A/B/C (Italo 2026-12-21, rehecho) ----------
+// Mantener apretado un slot (o una opción A/B/C, si el slot tiene dos o más) lo levanta. Mientras lo mueves, los
+// demás se corren al lugar que les tocaría, sin animaciones (en Android cada animación obligaba a redibujar y
+// destellaba). Al soltar, todo ya está donde va: se guarda el orden y se redibuja una vez, reusando las fotos.
+// No se redibuja mientras arrastras.
+const ED_ESPERA = 380;
+const ED_NO_ARRASTRA = 'input, textarea, select, .ed-move, .opt-info, .sug-act, .ed.open .ed-field, .ed.open .steppers, .ed.open .alts, .ed.open .btn';
+function eaLimpiar() { clearTimeout(ea.timer); ea.timer = null; cancelAnimationFrame(ea.raf); ea.raf = 0; }
+document.addEventListener('pointerdown', ev => {
+  if (!S.edSheet || ea.el || (ev.pointerType === 'mouse' && ev.button > 0)) return;
+  const card = ev.target.closest('.ed-pagina .card.ed[data-ed]'); if (!card || ev.target.closest(ED_NO_ARRASTRA)) return;
+  const op = ev.target.closest('.ed-opts .opt[data-k]');
+  const modo = op && card.querySelectorAll('.ed-opts .opt[data-k]').length > 1 ? 'op' : 'slot';
+  Object.assign(ea, { modo, el: modo === 'op' ? op : card, si: +card.dataset.ed, x0: ev.clientX, y0: ev.clientY, xUlt: ev.clientX, yUlt: ev.clientY, activo: false, pendiente: false });
+  ea.timer = setTimeout(eaLevantar, ED_ESPERA);
+});
+function eaLevantar() {
+  if (!ea.el || !ea.el.isConnected) { ea.el = null; return; }
+  ea.els = ea.modo === 'op' ? [...ea.el.parentNode.querySelectorAll('.opt[data-k]')] : [...document.querySelectorAll('.ed-pagina .card.ed[data-ed]')];
+  ea.rects = ea.els.map(x => x.getBoundingClientRect());
+  ea.sy0 = scrollY; ea.tops = ea.rects.map(r => r.top + scrollY); ea.altos = ea.rects.map(r => r.height);
+  ea.k = ea.els.indexOf(ea.el); ea.t = ea.k; ea.activo = true;
+  ea.el.classList.add('ed-alzado'); document.body.classList.add('ed-arrastrando');
+  lp.suppress = true; if (navigator.vibrate) navigator.vibrate(15);
+  eaMover();
+}
+// orden que quedaría si sueltas en t: índices originales en su nuevo lugar
+const eaOrden = t => { const o = ea.els.map((_, j) => j); o.splice(ea.k, 1); o.splice(t, 0, ea.k); return o; };
+function eaMover() {
+  ea.raf = 0; if (!ea.activo) return;
+  let sigue = false;
+  if (ea.modo === 'slot') {
+    if (ea.yUlt < 100) { scrollBy(0, -12); sigue = true; } else if (ea.yUlt > innerHeight - 80) { scrollBy(0, 12); sigue = true; }
+    const dy = ea.yUlt - ea.y0 + (scrollY - ea.sy0), k = ea.k, centro = ea.tops[k] + dy + ea.altos[k] / 2;
+    let t = 0; ea.els.forEach((_, j) => { if (j !== k && ea.tops[j] + ea.altos[j] / 2 < centro) t++; });
+    if (t !== ea.t && navigator.vibrate) navigator.vibrate(6);
+    ea.t = t;
+    // dónde queda cada uno: se apilan en el nuevo orden con el mismo espacio entre tarjetas
+    const n = ea.els.length, hueco = n > 1 ? ea.tops[1] - ea.tops[0] - ea.altos[0] : 0;
+    let y = ea.tops[0];
+    eaOrden(t).forEach(j => { if (j !== k) ea.els[j].style.transform = y === ea.tops[j] ? '' : `translateY(${y - ea.tops[j]}px)`; y += ea.altos[j] + hueco; });
+    ea.el.style.transform = `translateY(${dy}px)`;
+  } else {
+    const dx = ea.xUlt - ea.x0, dy = ea.yUlt - ea.y0, R = ea.rects, k = ea.k;
+    const cx = R[k].left + R[k].width / 2 + dx, cy = R[k].top + R[k].height / 2 + dy;
+    let t = k, mejor = Infinity;
+    R.forEach((q, j) => { const d = Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy); if (d < mejor) { mejor = d; t = j; } });
+    if (t !== ea.t && navigator.vibrate) navigator.vibrate(6);
+    ea.t = t;
+    eaOrden(t).forEach((j, lugar) => { if (j !== k) ea.els[j].style.transform = lugar === j ? '' : `translate(${R[lugar].left - R[j].left}px, ${R[lugar].top - R[j].top}px)`; });
+    ea.el.style.transform = `translate(${dx}px, ${dy}px)`;
+  }
+  if (sigue) ea.raf = requestAnimationFrame(eaMover);
+}
+document.addEventListener('pointermove', ev => {
+  if (!ea.el) return;
+  if (!ea.activo) { if (Math.hypot(ev.clientX - ea.x0, ev.clientY - ea.y0) > 8) { eaLimpiar(); ea.el = null; } return; }
+  ev.preventDefault(); ea.xUlt = ev.clientX; ea.yUlt = ev.clientY;
+  if (!ea.raf) ea.raf = requestAnimationFrame(eaMover);
+}, { passive: false });
+document.addEventListener('touchmove', ev => { if (ea.activo) ev.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('.ed-pagina')) ev.preventDefault(); });
+document.addEventListener('dragstart', ev => { if (ev.target.closest && ev.target.closest('.ed-pagina')) ev.preventDefault(); });
+function eaSoltar() {
+  if (!ea.el) return;
+  const { activo, modo, k, t, si, els } = ea;
+  eaLimpiar(); ea.el = null; ea.activo = false; document.body.classList.remove('ed-arrastrando');
+  if (!activo) return;
+  setTimeout(() => { lp.suppress = false; }, 350);
+  const d = DAY[si];
+  if (t !== k && modo === 'slot' && S.edRut === S.rut && S.logs.length) S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.';
+  else if (t !== k && modo === 'slot') {
+    const idEd = S.ed != null && DAY[S.ed] ? DAY[S.ed].id : null;
+    const [x] = DAY.splice(k, 1); DAY.splice(t, 0, x);
+    S.ed = idEd ? DAY.findIndex(z => z.id === idEd) : null; resetSession(); guardarTodo();
+  } else if (t !== k && d) {
+    // si la rutina está en curso, la opción de hoy sigue elegida aunque cambie de letra (sin elegir, es la A)
+    const sel = S.edRut === S.rut ? d.alts[altIdx(si)] : null;
+    const [x] = d.alts.splice(k, 1); d.alts.splice(t, 0, x);
+    if (sel != null) S.alt[si] = Math.max(0, d.alts.indexOf(sel));
+    guardarTodo();
+  }
+  els.forEach(x => { x.style.transform = ''; x.classList.remove('ed-alzado'); });
+  ea.pendiente = false; render();
+}
+document.addEventListener('pointerup', eaSoltar);
+// si el navegador corta el gesto (pasa en Android), se suelta donde iba, sin saltar de vuelta
+document.addEventListener('pointercancel', eaSoltar);
+
 // mantener apretada una rutina de la lista para cambiarla de lugar en la rotación (Italo 2026-11-30)
 // mantener apretado para mover: rutinas en la lista (tipo 'rut') y slots en el editor (tipo 'ed') (Italo 2026-11-30)
 const rp = { timer: null, active: false, el: null, k: null, y0: 0, x0: 0, target: null, tipo: null, caja: null, s0: 0 };
@@ -5373,8 +5714,7 @@ function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySe
 document.addEventListener('pointerdown', ev => {
   let c = ev.target.closest(RP_SEL.rut), tipo = 'rut';
   if (c && ev.target.closest('.rut-acts, .rut-det')) return;
-  if (!c) { c = ev.target.closest(RP_SEL.ed); tipo = 'ed'; if (!c || ev.target.closest('input, .ed-move, .opt-info, .sug-act, .ed.open .ed-field, .ed.open .btn, .ed.open .steppers')) return; }
-  if (!c) return;
+  if (!c) return; // los slots de Editar rutina tienen su propio arrastre (ea)
   const caja = tipo === 'ed' ? c.closest('.ed-sheet') : null;
   Object.assign(rp, { el: c, tipo, caja, s0: caja ? caja.scrollTop : 0, k: tipo === 'rut' ? +c.dataset.rut : +c.dataset.ed, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
   rp.timer = setTimeout(() => { rp.active = true; c.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
@@ -5629,7 +5969,7 @@ function fbVista() {
   const rut = S.tab === 'hoy' && !S.home && RUT[S.rut] ? RUT[S.rut].name : null;
   const pantalla = [tab, S.tab === 'hoy' && S.home ? 'lista de rutinas' : rut, ventana ? `ventana "${ventana}"` : null].filter(Boolean).join(' · ');
   // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno
-  const abierta = S.cumpVer ? 'cumplimiento' : S.fzaVer ? 'fuerza' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
+  const abierta = S.pag ? `pagina:${S.pag}` : S.cumpVer ? 'cumplimiento' : S.fzaVer ? 'fuerza' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
   const ventanaScroll = sh && sh.querySelector('.sheet') ? Math.round(sh.querySelector('.sheet').scrollTop) : 0;
   return { pantalla, vista: { tab: S.tab, home: !!S.home, rutina: rut, rutId: rut ? RUT[S.rut].id : null, ventana, abierta, ventanaScroll, scroll: Math.round(scrollY), ancho: innerWidth, alto: innerHeight } };
 }
@@ -5818,6 +6158,7 @@ const COM_ACC = {
       if (v.tab === 'hoy' && v.rutId) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) { S.rut = k; S.home = false; } else S.home = true; }
     }
     if (v.abierta === 'cumplimiento' || v.abierta === 'fuerza') { S.tab = 'progreso'; S.irA = v.abierta === 'fuerza' ? 'pg-fza' : 'pg-cump'; }
+    else if (v.abierta && v.abierta.startsWith('pagina:')) { S.tab = 'inicio'; S.pag = v.abierta.slice(7); if (S.pag === 'metas') { S.metasVer = true; S.metasAntes = JSON.stringify(metasPropias()); } }
     else if (v.abierta && v.abierta.startsWith('musculos:')) { S.bodySheet = true; const m = v.abierta.slice(9); if (m) S.bodyMode = m; }
     render();
     window.scrollTo(0, v.scroll || 0);
@@ -5832,8 +6173,8 @@ window.arrancarApp = arrancar;
 </script>
 <script type="module">
 import { crearDatos } from './datos/index.js';
-if (EJEMPLO) {
-  // sesiones de ejemplo: se carga la capa del artefacto y se suma a la real
+if (EJEMPLO || PRUEBAS) {
+  // sesiones de ejemplo o modo pruebas: se carga la capa del artefacto (se suma a la real o la reemplaza)
   const s = document.createElement('script');
   s.src = 'datos-demo.js';
   s.onload = s.onerror = () => window.arrancarApp(crearDatos);

@@ -82,6 +82,8 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(req.url);
   if (u.origin === self.location.origin && u.pathname.startsWith(PRUEBAS)) return;
   if (u.origin === self.location.origin && ICONOS.includes(u.pathname)) { e.respondWith(iconoAlTiro(req)); return; }
+  // fotos chicas de los ejercicios (app/fotos/): no cambian, se guardan la primera vez (Italo 2026-12-17)
+  if (u.origin === self.location.origin && /\/fotos\/[^/]+\.jpg$/.test(u.pathname)) { e.respondWith(guardadoPrimero(req)); return; }
   if (u.origin === self.location.origin) { e.respondWith(redPrimero(req)); return; }
   if (u.hostname === 'raw.githubusercontent.com' || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
     e.respondWith(guardadoPrimero(req));
