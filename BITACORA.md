@@ -51,6 +51,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Pendiente: que Italo lo pruebe y apruebe el PR.
 - Commit: el de este PR.
 
+## 2026-12-22 · Claude (hilo "Agregar botón para empezar entrenamiento") · Botón Entrenar en el encabezado de Entrenamiento
+
+- Comentario de Italo en el artefacto: el encabezado de Entrenamiento lleva el mismo botón «Entrenar»/«Seguir» de Inicio, y se quita el botón «Entrenar sin rutina» de debajo de la lista (sigue dentro de la ventana que abre Entrenar).
+- Pendiente: ok de Italo para fusionar. Choca en una línea vecina con el PR 152 (Sesiones anteriores al final de Entrenamiento); quien fusione segundo trae main.
+
 ## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Colores en los mini gráficos de Progreso
 
 - Italo pidió que los mini gráficos de Cumplimiento y Constancia (resumen plegado en Progreso) tengan los colores del gráfico de Inicio. `miniBarras` recibe la clase por nivel (`nivel(pts) || 'ok'`); en Constancia se usa el cumplimiento de la misma semana. El CSS `.pg-resumen-grafico rect.ok/mid/low` ya existía.
