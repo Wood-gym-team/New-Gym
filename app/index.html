@@ -1337,7 +1337,10 @@ body::before {
 .com-resp b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; white-space: normal; }
 .com-acc { display: flex; gap: 8px; flex-wrap: wrap; }
 .com-acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; }
-.com-sheet { max-height: 90vh; }
+/* alto fijo: no cambia al pasar entre Pendientes, Resueltos y Todos (Italo 2026-12-22); la lista se desplaza adentro */
+.com-sheet { height: 80vh; height: 80dvh; max-height: 90vh; }
+.com-sheet .com-list { flex: 1 1 0; min-height: 0; max-height: none; }
+.com-sheet > p.small.muted:last-of-type { flex: 1 1 0; }
 /* aviso de versión nueva (solo si se estaba escribiendo cuando llegó) */
 .aviso-version { position: fixed; z-index: 80; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 16px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); animation: avisoSube .3s ease-out; }
 .aviso-version button { flex: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; }
@@ -2518,13 +2521,7 @@ function usoCard() {
 }
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
 function adminFila() { return S.esAdmin ? cuentaFila('cuentaAdmin', 'Ajustes', PRUEBAS ? 'Estás en modo pruebas' : 'Modo pruebas, uso y versiones') : ''; }
-function adminSheet() {
-  return `<div class="sheet-bg" data-a="cuentaAdmin"><div class="sheet admin-sheet" data-a="noop" role="dialog" aria-modal="true">
-    <span class="eyebrow">Administrador</span><h2>Ajustes de administrador</h2>
-    ${pruebasAdmin() + usoCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin())}
-    <button class="btn primary block" data-a="cuentaAdmin">Listo</button>
-  </div></div>`;
-}
+function adminContenido() { return pruebasAdmin() + usoCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin()); }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
 const DIS = {
   cero: { titulo: 'Sin carga (0%)', orig: CERO_ORIGINAL, lMin: 15, lMax: 85 },
@@ -2925,7 +2922,8 @@ const CUENTA_ACC = {
     await cola; await DB.cuenta.salir(); location.reload();
   },
   syncAhora() { DB.sincronizar(); render(); },
-  cuentaAdmin() { S.cuentaAdmin = !S.cuentaAdmin; if (S.cuentaAdmin && !S.uso) usoCargar(); render(); },
+  // Italo 2026-12-22: página propia, como Editar rutina (la ventana encima parpadeaba en Android)
+  cuentaAdmin() { S.pag = 'admin'; if (!S.uso) usoCargar(); window.scrollTo(0, 0); render(); },
   usoActualizar() { usoCargar(); render(); },
   prActualizar() { prCargar(); render(); },
   prAbrir(n) {
@@ -5066,12 +5064,15 @@ function edPagina() {
 }
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
 // Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana' };
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador' };
+// páginas que no son de Inicio: en qué pestaña viven
+const PAG_TAB = { admin: 'cuenta' };
 function pagInicio() {
   const k = S.pag, d = cumpDatos();
   const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
     : k === 'cump' ? `<section class="inicio-seccion">${cumpDetalle(d)}</section>`
     : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
+    : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`
     : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
   return `<header class="top top-sesion ed-cab">
       <button class="top-atras" data-a="pagCerrar" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
@@ -5350,7 +5351,7 @@ function render() {
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const editando = !!(S.edSheet && RUT[S.edRut]), yaEditando = !!r.querySelector('.ed-pagina');
   // página propia abierta (Editar rutina o un recuadro de Inicio) y la que había antes de redibujar
-  if (S.pag && (S.tab !== 'inicio' || !PAGINAS[S.pag])) S.pag = null;
+  if (S.pag && (!PAGINAS[S.pag] || S.tab !== (PAG_TAB[S.pag] || 'inicio'))) S.pag = null;
   const pagina = editando ? 'ed' : S.pag || null, pagAntes = r.querySelector('main [data-pag]')?.dataset.pag || null;
   // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
@@ -5419,7 +5420,6 @@ function render() {
   ${S.comVer ? comSheet() : ''}
   ${S.iaVer && S.tab === 'cuenta' ? iaSheet() : ''}
   ${S.borrarF && S.tab === 'cuenta' ? borrarSheet() : ''}
-  ${S.cuentaAdmin && S.tab === 'cuenta' ? adminSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">${DAY[S.si].name}</span><h2>Prioridad ${DAY[S.si].prio}</h2>
     <div class="plegend">${['alta','media','baja'].map(k => `<div class="${k === DAY[S.si].prio ? 'cur' : ''}"><span class="pico ${k}">${prioSvg(k)}</span><span><b>${k[0].toUpperCase() + k.slice(1)}.</b> ${PRIO_TXT[k]}</span></div>`).join('')}</div>
