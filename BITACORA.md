@@ -47,6 +47,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - Italo pidió volver al flujo de antes: todos sus comentarios del artefacto van en un solo PR (el 152), él prueba en el artefacto y se fusiona todo junto. Se juntaron ahí los PR 168 y 169 (cerrados).
 - Comentario: «+ Crear rutina» destaca menos, con el mismo vidrio del recuadro de ejercicios y texto apagado.
+- Italo: en las fichas de Core, «Oblicuos» pintaba el abdomen del medio. En el WebP los oblicuos se unen con el abdomen abajo; `muneco.js` los separa con una línea (`ladoOblicuo`) y suma la región `obl`. Fuera de las fichas se pinta igual que el abdomen, salvo que se pida `obl` aparte; el volumen sigue contando oblicuos como abdomen.
 - Pendiente: que Italo pruebe y confirme para fusionar.
 
 ## 2026-12-22 · Claude (hilo "Ordenar rutinas por día de la semana") · Días de la semana pintados según cumplimiento

@@ -4345,8 +4345,8 @@ const EXZ_MUS = {
   'Aductores': { m: ['adu'], v: '240,470,340,300' },
   'Pantorrillas': { m: ['pant'], v: '845,720,350,330' },
   'Abdomen': { m: ['abs'], v: '270,250,280,280', sinEnf: 'oblicuos' },
-  // el muñeco no tiene oblicuos aparte (cuentan como abdomen): se filtra por el campo enfoque de data/ejercicios.json
-  'Oblicuos': { m: ['abs'], v: '250,300,200,200', enf: 'oblicuos' },
+  // los oblicuos cuentan como abdomen (se filtra por el campo enfoque de data/ejercicios.json), pero el muñeco los pinta aparte (fig)
+  'Oblicuos': { m: ['abs'], fig: ['obl'], v: '250,300,200,200', enf: 'oblicuos' },
   'Lumbar': { m: ['lumbar'], v: '850,330,340,250' },
 };
 const EXZ = [
@@ -4356,8 +4356,9 @@ const EXZ = [
   { n: 'Core', v: '137,30,542,540', secs: [['', ['Abdomen', 'Oblicuos', 'Lumbar']]] },
   { n: 'Tren inferior', v: '262,470,296,610', secs: [['', ['Cuádriceps', 'Isquios y glúteos', 'Aductores', 'Pantorrillas']]] },
 ];
-EXZ.forEach(z => { z.mus = z.secs.flatMap(([, ns]) => ns); z.m = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].m))]; });
-const exzLv = ms => { const o = {}; ms.forEach(m => o[m] = { v: 1 }); return o; };
+EXZ.forEach(z => { z.mus = z.secs.flatMap(([, ns]) => ns); z.m = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].m))]; z.fig = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].fig || EXZ_MUS[n].m))]; });
+// obl va siempre explícito: así «Abdomen» pinta solo el centro y «Oblicuos» solo los costados
+const exzLv = ms => { const o = { obl: { v: 0 } }; ms.forEach(m => o[m] = { v: 1 }); return o; };
 const exzFig = (ms, v) => window.MUNECO.html(exzLv(ms), v);
 const exzTodosIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>';
 // ejercicios de una zona o de un músculo: los que lo trabajan como principal (y aparte, los que lo trabajan de secundario)
@@ -4372,7 +4373,7 @@ const exzIds = (g, sec) => Object.keys(EX).filter(id => {
 function excFila(enHoja, a = 'ex', grupo = S.exGrupo) {
   const on = n => enHoja && (grupo || 'Todos') === n ? ' on' : '';
   return `<div class="exc exz" role="list" aria-label="Ejercicios por zona">
-    ${EXZ.map(z => `<button class="exc-it${on(z.n)}" role="listitem" data-a="${a}Zona" data-v="${z.n}" aria-pressed="${!!on(z.n)}"><span class="exc-fig">${exzFig(z.m, z.v)}</span><span class="exc-n">${z.n}</span></button>`).join('')}
+    ${EXZ.map(z => `<button class="exc-it${on(z.n)}" role="listitem" data-a="${a}Zona" data-v="${z.n}" aria-pressed="${!!on(z.n)}"><span class="exc-fig">${exzFig(z.fig, z.v)}</span><span class="exc-n">${z.n}</span></button>`).join('')}
     <button class="exc-it exz-todos${on('Todos')}" role="listitem" data-a="${a}Todos" aria-pressed="${!!on('Todos')}"><span class="exc-fig"><span class="exz-ico">${exzTodosIco}</span></span><span class="exc-n">Ver todos</span></button>
   </div>`;
 }
@@ -4393,7 +4394,7 @@ function exZonaSheet() {
   // «Ver todos» muestra todas las zonas con sus músculos en una sola hoja (Italo 2026-12-11)
   const todas = S.exZona === 'Todos', z = todas ? null : EXZ.find(x => x.n === S.exZona); if (!todas && !z) return '';
   const n = todas ? Object.keys(EX).length : exzIds(z).length;
-  const card = nm => { const g = EXZ_MUS[nm]; return `<button class="exz-card" data-a="exMus" data-v="${nm}"><span class="exz-circ">${exzFig(g.m, g.v)}</span><span class="exz-cn">${nm}</span></button>`; };
+  const card = nm => { const g = EXZ_MUS[nm]; return `<button class="exz-card" data-a="exMus" data-v="${nm}"><span class="exz-circ">${exzFig(g.fig || g.m, g.v)}</span><span class="exz-cn">${nm}</span></button>`; };
   return `<div class="sheet-bg" data-a="exZonaCerrar"><div class="sheet pick exz-sheet" data-a="noop">
     <div class="ex-cab"><button class="ex-volver" data-a="exZonaCerrar"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button><span class="ex-cab-t">${todas ? 'Músculos' : z.n}</span></div>
     ${(todas ? EXZ : [z]).map(zz => `${todas ? `<h3 class="exz-zona">${zz.n}</h3>` : ''}${zz.secs.map(([t, ns]) => `${t ? `<span class="eyebrow exz-sec">${t}</span>` : ''}<div class="exz-grid">${ns.map(card).join('')}</div>`).join('')}`).join('')}

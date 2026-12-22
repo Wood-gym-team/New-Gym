@@ -14,7 +14,9 @@ window.MUNECO = (() => {
     { grupos: ['tri'], puntos: [[873, 343], [1161, 343], [223, 342], [593, 342], [834, 343], [1200, 343]] },
     { grupos: ['ante'], puntos: [[226, 455], [591, 456], [857, 425], [1176, 426], [818, 471], [1216, 471]] },
     { grupos: ['ante'], puntos: [[190, 468], [628, 468], [803, 468], [1232, 468]], hasta: 525 },
-    { grupos: ['abs'], puntos: [[408, 335], [437, 375], [381, 375], [385, 415], [434, 415], [407, 464]] },
+    // En el WebP los oblicuos se unen con el abdomen abajo: una línea (la que sigue el borde entre ambos) los separa (Italo 2026-12-22)
+    { grupos: ['abs'], puntos: [[408, 335], [437, 375], [381, 375], [385, 415], [434, 415], [407, 464]], admite: (x, y) => ladoOblicuo(x, y) !== true },
+    { grupos: ['obl'], puntos: [[340, 440], [478, 440]], admite: (x, y) => ladoOblicuo(x, y) !== false },
     { grupos: ['trap', 'espalda'], puntos: [[350, 190], [468, 190], [1053, 198], [982, 198], [1003, 274], [1033, 274]], desde: 160, admite: fueraDelCuello },
     { grupos: ['espalda'], puntos: [[959, 274], [1076, 274], [1067, 352], [967, 352]] },
     { grupos: ['lumbar'], puntos: [[948, 443], [1087, 442], [1018, 463]] },
@@ -37,6 +39,13 @@ window.MUNECO = (() => {
     lienzo.width = ancho;
     lienzo.height = alto;
     return lienzo;
+  }
+
+  // Bajo y = 486 el abdomen y los oblicuos se tocan: lo que queda por fuera de la línea es oblicuo (null: arriba, decide la silueta)
+  function ladoOblicuo(x, y) {
+    if (y < 486) return null;
+    const d = 381 + .29 * (y - 495);
+    return x < d || x > 818 - d;
   }
 
   function fueraDelCuello(x, y) {
@@ -174,8 +183,10 @@ window.MUNECO = (() => {
   // vista: 'frente', 'espalda', 'ambas' o un recorte propio "x,y,ancho,alto" en píxeles del WebP (carrusel por músculo)
   const recorte = v => vistas[v] || String(v).split(',').map(Number);
   function html(niveles, vista = 'ambas') {
+    // Los oblicuos se pintan como el abdomen salvo que se pidan aparte (niveles.obl), como en las fichas de Core
+    const nivel = grupo => grupo === 'obl' && niveles.obl === undefined ? niveles.abs : niveles[grupo];
     const cargas = regiones.map(({ grupos }) => Math.round(100 * Math.max(0,
-      ...grupos.map(grupo => Math.min(1, Number(niveles[grupo]?.v) || 0)))));
+      ...grupos.map(grupo => Math.min(1, Number(nivel(grupo)?.v) || 0)))));
     const clave = cargas.some(Boolean) ? cargas.join(',') : '';
     const [, , anchoVista, altoVista] = recorte(vista);
     return `<canvas class="bodyfig" aria-hidden="true" data-muneco="${clave}" data-vista="${vista}" width="${Math.round(anchoVista * .6)}" height="${Math.round(altoVista * .6)}"></canvas>`;
