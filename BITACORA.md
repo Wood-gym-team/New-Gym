@@ -41,6 +41,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Conectar `woodgym.fit`** (2026-12-06): conectado con HTTPS, Supabase al día (2026-12-07). Pasos en `docs/dominio.md`.
 - [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
+- [ ] **Plan de calidad** (aprobado por Franco, 2026-12-22; un PR por etapa, todo gratis, en este orden):
+  - [ ] 0. Probar el PR 174 en iPhone y Android, fusionarlo, activar el respaldo y restaurar una copia de prueba.
+  - [ ] 1. Proteger: registro de errores de la app sin datos personales y pruebas automáticas de permisos de la base.
+  - [ ] 2. Sentirse mejor: medir y bajar la demora al marcar una serie (meta: de ~120 a menos de 50 ms con CPU 4 veces más lenta) y zona de toque de 44 px o más.
+  - [ ] 3. No perder cambios: ajustes guardados por partes, cambios de la base en archivos numerados y datos de prueba separados de los reales (si cabe en el plan gratis).
+  - [ ] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve.
 - [ ] **Activar el respaldo diario** (2026-12-22): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
