@@ -1,0 +1,127 @@
+// Pruebas de lo esencial de la app en un navegador de verdad: abrir, marcar series, terminar y sincronizar.
+// Uso: node scripts/pruebas/probar_app.cjs [parte del nombre]   (necesita playwright con chromium)
+const path = require('path');
+const { chromium } = require('playwright');
+const { crear, USUARIO } = require('./servidor.cjs');
+const APP = path.resolve(process.env.APP || path.join(__dirname, '../../app'));
+const igual = (a, b, que) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${que}: se esperaba ${JSON.stringify(b)} y dio ${JSON.stringify(a)}`); };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const hasta = async (f, que) => { for (let i = 0; i < 80; i++) { if (await f()) return; await espera(100); } throw new Error(`No pasó a tiempo: ${que}`); };
+const entrenar = pg => pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); });
+const marcar = (pg, x = {}) => pg.evaluate(x => { Object.assign(S.draft, { rir: 2 }, x); act('log'); }, x);
+const nuevas = (s, antes) => [...s.T.series.values()].filter(f => !antes.has(f.id));
+
+const PRUEBAS = {
+  async 'las cuatro pestañas abren'({ pg }) {
+    for (const t of ['hoy', 'progreso', 'cuenta', 'inicio']) {
+      await pg.click(`nav.tabs [data-v="${t}"]`);
+      igual(await pg.evaluate(() => [S.tab, document.querySelector('main').innerText.length > 50]), [t, true], t);
+    }
+  },
+  async 'marcar una serie la sube a la nube'({ pg, s }) {
+    const antes = new Set(s.T.series.keys());
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg);
+    await hasta(() => nuevas(s, antes).length === 1, 'la serie llega');
+  },
+  async 'marcar y terminar al tiro cierra la sesión'({ pg, s }) {
+    const antes = new Set(s.T.sesiones.keys());
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    await marcar(pg); await pg.evaluate(() => act('finish'));
+    await hasta(() => [...s.T.sesiones.values()].some(f => !antes.has(f.id) && f.fin), 'la sesión sube cerrada');
+    igual(await pg.evaluate(() => S.sesionId), null, 'no queda sesión en curso');
+  },
+  async 'recargar conserva la sesión en curso'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await espera(400);
+    await pg.reload(); await pg.waitForSelector('nav.tabs');
+    igual(await pg.evaluate(() => [S.tab, S.logs.length]), ['hoy', 1], 'sesión');
+  },
+  async 'reps con decimales o RIR alto igual suben'({ pg, s }) {
+    const antes = new Set(s.T.series.keys());
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    await marcar(pg, { r: 8.5, rir: 12 });
+    await hasta(() => nuevas(s, antes).length === 1, 'la serie llega');
+    igual(nuevas(s, antes).map(f => [f.reps, f.rir]), [[9, 10]], 'valores');
+  },
+  async 'una rutina rechazada no frena las series'({ pg, s }) {
+    s.ctl.fallar['POST rutinas'] = 400; const antes = new Set(s.T.series.keys());
+    await pg.evaluate(async () => {
+      await DB.rutinas.guardar({ nombre: 'mala', slots: [] }); const x = await DB.sesiones.iniciar({});
+      await DB.series.agregar({ sesion_id: x.id, ejercicio_id: 'sentadilla', numero: 1, peso: 10, reps: 5 }); await DB.sincronizar();
+    });
+    await hasta(() => nuevas(s, antes).length === 1, 'la serie llega');
+    igual(await pg.evaluate(() => DB.estado().pendientes), 1, 'la rutina queda pendiente');
+  },
+  async 'lo que cambia en otro aparato aparece'({ pg, s }) {
+    await pg.click('nav.tabs [data-v="hoy"]');
+    const r = [...s.T.rutinas.values()][0];
+    s.T.rutinas.set(r.id, { ...r, nombre: 'Cambiada afuera', actualizado_en: new Date().toISOString(), servidor_en: new Date().toISOString() });
+    await pg.evaluate(() => DB.sincronizar());
+    await hasta(() => pg.evaluate(() => document.body.innerText.includes('Cambiada')), 'el nombre nuevo');
+  },
+  // la primera lectura del registro se demora: la nube termina de bajar mientras la app todavía está cargando
+  'los datos que llegan mientras abre aparecen': Object.assign(async ({ pg }) => {
+    igual(await pg.evaluate(() => HIST.length > 10), true, 'historial');
+  }, { antes: () => {
+    let v; Object.defineProperty(window, 'arrancarApp', { get: () => v, set(f) {
+      const leer = window.recargarRegistro; let primera = true;
+      window.recargarRegistro = async () => { if (primera) { primera = false; await new Promise(r => setTimeout(r, 1500)); } return leer(); };
+      v = f;
+    } });
+  } }),
+  async 'sincronizar no quita el botón bajo el dedo'({ pg }) {
+    await pg.click('nav.tabs [data-v="cuenta"]');
+    igual(await pg.evaluate(async () => {
+      const b = document.querySelector('nav.tabs [data-v=cuenta]'); b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      await DB.sincronizar(); await new Promise(r => setTimeout(r, 500)); const sigue = b.isConnected;
+      b.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); return sigue;
+    }), true, 'sigue ahí');
+  },
+  async 'dos ajustes a la vez no se pisan'({ pg }) {
+    igual(await pg.evaluate(async () => {
+      await Promise.all([DB.ajustes.guardar({ perfil: { pesoKg: 80 } }), DB.ajustes.guardar({ comodinAparte: true })]);
+      const a = await DB.ajustes.leer(); return [a.perfil?.pesoKg, a.comodinAparte];
+    }), [80, true], 'ajustes');
+  },
+  async 'guarda aunque el celular corte la base local'({ pg }) {
+    igual(await pg.evaluate(async () => { window.baseLocal.close(); await DB.ajustes.guardar({ prueba: 1 }); return (await DB.ajustes.leer()).prueba; }), 1, 'dato guardado');
+  },
+  async 'muchos pedidos (429) no cierran la sesión de la cuenta'({ pg, s }) {
+    s.ctl.fallar['POST token'] = 429;
+    igual(await pg.evaluate(async () => {
+      const p = JSON.parse(localStorage['gym-pase']); p.expires_at = 1; localStorage['gym-pase'] = JSON.stringify(p);
+      await DB.sincronizar(); return !!localStorage['gym-pase'];
+    }), true, 'el pase sigue');
+  },
+  'abre con la señal colgada': Object.assign(async ({ pg, s }) => {
+    await pg.waitForFunction(async () => { for (const k of await caches.keys()) if (k.startsWith('gym-app-') && await (await caches.open(k)).match('datos/remoto.js') && navigator.serviceWorker.controller) return true; return false; }, null, { polling: 200 });
+    s.ctl.colgarApp = true; const t = Date.now();
+    await pg.reload({ waitUntil: 'commit' }); await pg.waitForSelector('nav.tabs', { timeout: 20000 });
+    if (Date.now() - t > 6000) throw new Error(`tardó ${Date.now() - t} ms`);
+  }, { sw: true }),
+};
+
+async function correr(br, nombre, f) {
+  const s = await crear(APP), cx = await br.newContext({ viewport: { width: 393, height: 800 }, isMobile: true, hasTouch: true, serviceWorkers: f.sw ? 'allow' : 'block' });
+  const errores = [];
+  try {
+    await cx.route(/googleapis|gstatic|raw\.github/, r => r.abort());
+    await cx.addInitScript(id => {
+      if (!localStorage['gym-pase']) localStorage['gym-pase'] = JSON.stringify({ access_token: 'x', refresh_token: 'y', expires_at: Date.now() / 1000 + 3600, usuario: { id, email: 'prueba@ejemplo.cl', nombre: 'Prueba' } });
+      const o = IDBDatabase.prototype.transaction; IDBDatabase.prototype.transaction = function (...a) { window.baseLocal = this; return o.apply(this, a); };
+    }, USUARIO);
+    if (f.antes) await cx.addInitScript(f.antes);
+    const pg = await cx.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', e => errores.push(e.message));
+    await pg.goto(s.url); await pg.waitForSelector('nav.tabs');
+    await hasta(() => pg.evaluate(() => RUT.filter(r => !r.auto).length === 3 && !DB.estado().sincronizando), 'bajar los datos');
+    await f({ pg, s });
+    if (errores.length) throw new Error(`errores en la página: ${errores.join(' | ')}`);
+    console.log(`   ok     ${nombre}`); return true;
+  } catch (e) { console.log(`   FALLA  ${nombre}: ${e.message.split('\n')[0]}`); return false; }
+  finally { await cx.close(); s.cerrar(); }
+}
+(async () => {
+  const lista = Object.entries(PRUEBAS).filter(([n]) => n.includes(process.argv[2] || '')), br = await chromium.launch();
+  let malas = 0; const uno = async () => { while (lista.length) if (!await correr(br, ...lista.shift())) malas++; };
+  await Promise.all([uno(), uno(), uno()]);
+  await br.close(); console.log(malas ? `${malas} FALLA(S)` : 'PRUEBAS OK'); process.exit(malas ? 1 : 0);
+})();

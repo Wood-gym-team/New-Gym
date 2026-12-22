@@ -6,25 +6,46 @@ window.MUNECO = (() => {
     espalda: [747, 15, 541, 1058],
     ambas: [137, 15, 1151, 1058],
   };
-  const regiones = [
-    { grupos: ['pecho'], puntos: [[350, 265], [470, 265]] },
-    { grupos: ['front', 'lat'], puntos: [[268, 253], [549, 253]] },
-    { grupos: ['post'], puntos: [[890, 253], [1145, 253]] },
-    { grupos: ['bi'], puntos: [[261, 345], [555, 345]] },
-    { grupos: ['tri'], puntos: [[873, 343], [1161, 343], [223, 342], [593, 342], [834, 343], [1200, 343]] },
-    { grupos: ['ante'], puntos: [[226, 455], [591, 456], [857, 425], [1176, 426], [818, 471], [1216, 471]] },
-    { grupos: ['ante'], puntos: [[190, 468], [628, 468], [803, 468], [1232, 468]], hasta: 525 },
-    // En el WebP los oblicuos se unen con el abdomen abajo: una línea (la que sigue el borde entre ambos) los separa (Italo 2026-12-22)
-    { grupos: ['abs'], puntos: [[408, 335], [437, 375], [381, 375], [385, 415], [434, 415], [407, 464]], admite: (x, y) => ladoOblicuo(x, y) !== true },
-    { grupos: ['obl'], puntos: [[340, 440], [478, 440]], admite: (x, y) => ladoOblicuo(x, y) !== false },
-    { grupos: ['trap', 'espalda'], puntos: [[350, 190], [468, 190], [1053, 198], [982, 198], [1003, 274], [1033, 274]], desde: 160, admite: fueraDelCuello },
-    { grupos: ['espalda'], puntos: [[959, 274], [1076, 274], [1067, 352], [967, 352]] },
-    { grupos: ['lumbar'], puntos: [[948, 443], [1087, 442], [1018, 463]] },
-    { grupos: ['cuad'], puntos: [[345, 577], [475, 577], [306, 660], [513, 662], [449, 675], [370, 675], [495, 505], [324, 506]] },
-    { grupos: ['adu'], puntos: [[396, 582], [423, 582]] },
-    { grupos: ['isq'], puntos: [[974, 542], [1062, 542], [912, 570], [1123, 570], [1002, 614], [1032, 614], [919, 672], [1117, 671], [965, 664], [1070, 664], [1094, 761], [942, 761], [1058, 755], [976, 755]] },
-    { grupos: ['pant'], puntos: [[469, 869], [349, 868], [914, 844], [1120, 843], [1075, 854], [960, 854]] },
-  ];
+  // Regiones y cálculo van en funciones que no usan nada de afuera: también corren en un hilo aparte (ver preparar)
+  function definirRegiones() {
+    // Bajo y = 486 el abdomen y los oblicuos se tocan: lo que queda por fuera de la línea es oblicuo (null: arriba, decide la silueta)
+    function ladoOblicuo(x, y) {
+      if (y < 486) return null;
+      const d = 381 + .29 * (y - 495);
+      return x < d || x > 818 - d;
+    }
+
+    function fueraDelCuello(x, y) {
+      if (x < 747 /* donde parte la espalda */) {
+        // De frente, las líneas a los lados del cuello se abren hacia las clavículas.
+        const apertura = Math.max(0, y - 180) * .5;
+        return x < 367 - apertura || x > 451 + apertura;
+      }
+      // En la espalda, el límite baja hacia el centro de la nuca.
+      return y >= 160 + Math.max(0, 24 - Math.abs(x - 1018) * .5);
+    }
+
+    return [
+      { grupos: ['pecho'], puntos: [[350, 265], [470, 265]] },
+      { grupos: ['front', 'lat'], puntos: [[268, 253], [549, 253]] },
+      { grupos: ['post'], puntos: [[890, 253], [1145, 253]] },
+      { grupos: ['bi'], puntos: [[261, 345], [555, 345]] },
+      { grupos: ['tri'], puntos: [[873, 343], [1161, 343], [223, 342], [593, 342], [834, 343], [1200, 343]] },
+      { grupos: ['ante'], puntos: [[226, 455], [591, 456], [857, 425], [1176, 426], [818, 471], [1216, 471]] },
+      { grupos: ['ante'], puntos: [[190, 468], [628, 468], [803, 468], [1232, 468]], hasta: 525 },
+      // En el WebP los oblicuos se unen con el abdomen abajo: una línea (la que sigue el borde entre ambos) los separa (Italo 2026-12-22)
+      { grupos: ['abs'], puntos: [[408, 335], [437, 375], [381, 375], [385, 415], [434, 415], [407, 464]], admite: (x, y) => ladoOblicuo(x, y) !== true },
+      { grupos: ['obl'], puntos: [[340, 440], [478, 440]], admite: (x, y) => ladoOblicuo(x, y) !== false },
+      { grupos: ['trap', 'espalda'], puntos: [[350, 190], [468, 190], [1053, 198], [982, 198], [1003, 274], [1033, 274]], desde: 160, admite: fueraDelCuello },
+      { grupos: ['espalda'], puntos: [[959, 274], [1076, 274], [1067, 352], [967, 352]] },
+      { grupos: ['lumbar'], puntos: [[948, 443], [1087, 442], [1018, 463]] },
+      { grupos: ['cuad'], puntos: [[345, 577], [475, 577], [306, 660], [513, 662], [449, 675], [370, 675], [495, 505], [324, 506]] },
+      { grupos: ['adu'], puntos: [[396, 582], [423, 582]] },
+      { grupos: ['isq'], puntos: [[974, 542], [1062, 542], [912, 570], [1123, 570], [1002, 614], [1032, 614], [919, 672], [1117, 671], [965, 664], [1070, 664], [1094, 761], [942, 761], [1058, 755], [976, 755]] },
+      { grupos: ['pant'], puntos: [[469, 869], [349, 868], [914, 844], [1120, 843], [1075, 854], [960, 854]] },
+    ];
+  }
+  const regiones = definirRegiones();
   // Naranja a media carga y rojo a carga máxima (rojo elegido por Italo en el artefacto, #de2b2b, 2026-12-03).
   // Cada persona puede cambiar el color a 0% y a 100% desde Cuenta (ver colores()). Sin color a 0%
   // (cero = null) los músculos sin carga quedan en la madera natural, como siempre.
@@ -41,72 +62,50 @@ window.MUNECO = (() => {
     return lienzo;
   }
 
-  // Bajo y = 486 el abdomen y los oblicuos se tocan: lo que queda por fuera de la línea es oblicuo (null: arriba, decide la silueta)
-  function ladoOblicuo(x, y) {
-    if (y < 486) return null;
-    const d = 381 + .29 * (y - 495);
-    return x < d || x > 818 - d;
-  }
-
-  function fueraDelCuello(x, y) {
-    if (x < vistas.espalda[0]) {
-      // De frente, las líneas a los lados del cuello se abren hacia las clavículas.
-      const apertura = Math.max(0, y - 180) * .5;
-      return x < 367 - apertura || x > 451 + apertura;
+  // De la imagen salen la madera base, los píxeles de cada zona y su relieve
+  function calcular(base, regiones, ancho, alto) {
+    function separarZonas(pixeles) {
+      const ocupados = new Uint8Array(ancho * alto);
+      const cola = new Int32Array(ocupados.length);
+      return regiones.map(({ grupos, puntos, desde = 0, hasta = alto, admite }) => {
+        let frente = 0, fin = 0, brillo = 0;
+        function agregar(pixel) {
+          if (ocupados[pixel] || pixeles[pixel * 4 + 3] < 128) return;
+          if (admite && !admite(pixel % ancho, Math.floor(pixel / ancho))) return;
+          ocupados[pixel] = 1;
+          cola[fin++] = pixel;
+        }
+        for (const [x, y] of puntos) {
+          if (y >= desde && y < hasta) agregar(y * ancho + x);
+        }
+        while (frente < fin) {
+          const pixel = cola[frente++];
+          const x = pixel % ancho, y = Math.floor(pixel / ancho);
+          const i = pixel * 4;
+          brillo += Math.max(pixeles[i], pixeles[i + 1], pixeles[i + 2]);
+          if (x > 0) agregar(pixel - 1);
+          if (x < ancho - 1) agregar(pixel + 1);
+          if (y > desde) agregar(pixel - ancho);
+          if (y + 1 < hasta) agregar(pixel + ancho);
+        }
+        return { grupos, pixeles: cola.slice(0, fin), brillo: brillo / Math.max(1, fin) };
+      });
     }
-    // En la espalda, el límite baja hacia el centro de la nuca.
-    return y >= 160 + Math.max(0, 24 - Math.abs(x - 1018) * .5);
-  }
-
-  function separarZonas(pixeles) {
-    const ocupados = new Uint8Array(ancho * alto);
-    const cola = new Int32Array(ocupados.length);
-    return regiones.map(({ grupos, puntos, desde = 0, hasta = alto, admite }) => {
-      let frente = 0, fin = 0, brillo = 0;
-      function agregar(pixel) {
-        if (ocupados[pixel] || pixeles[pixel * 4 + 3] < 128) return;
-        if (admite && !admite(pixel % ancho, Math.floor(pixel / ancho))) return;
-        ocupados[pixel] = 1;
-        cola[fin++] = pixel;
-      }
-      for (const [x, y] of puntos) {
-        if (y >= desde && y < hasta) agregar(y * ancho + x);
-      }
-      while (frente < fin) {
-        const pixel = cola[frente++];
-        const x = pixel % ancho, y = Math.floor(pixel / ancho);
-        const i = pixel * 4;
-        brillo += Math.max(pixeles[i], pixeles[i + 1], pixeles[i + 2]);
-        if (x > 0) agregar(pixel - 1);
-        if (x < ancho - 1) agregar(pixel + 1);
-        if (y > desde) agregar(pixel - ancho);
-        if (y + 1 < hasta) agregar(pixel + ancho);
-      }
-      return { grupos, pixeles: cola.slice(0, fin), brillo: brillo / Math.max(1, fin) };
-    });
-  }
-
-  function preparar() {
-    const lienzo = plano();
-    const ctx = lienzo.getContext('2d');
-    ctx.drawImage(imagen, 0, 0);
-    base = ctx.getImageData(0, 0, ancho, alto);
     // Limpia el ruido casi invisible de la transparencia, igual que el visor aprobado.
-    for (let i = 0; i < base.data.length; i += 4) {
-      if (base.data[i + 3] <= 8) base.data.fill(0, i, i + 4);
+    for (let i = 0; i < base.length; i += 4) {
+      if (base[i + 3] <= 8) base.fill(0, i, i + 4);
     }
     // Acerca la madera base al ámbar del logo usando las vetas que ya trae el WebP.
     // La imagen original sigue dando el relieve de los músculos pintados.
-    madera = ctx.createImageData(ancho, alto);
-    madera.data.set(base.data);
-    for (let i = 0; i < madera.data.length; i += 4) {
-      if (!madera.data[i + 3]) continue;
-      const veta = base.data[i + 1] - 140;
-      madera.data[i] = base.data[i] - 2 + veta * (veta < 0 ? 2.5 : .65);
-      madera.data[i + 1] = 129 + veta * 2;
-      madera.data[i + 2] = base.data[i + 2] + veta + 2;
+    const madera = new Uint8ClampedArray(base);
+    for (let i = 0; i < madera.length; i += 4) {
+      if (!madera[i + 3]) continue;
+      const veta = base[i + 1] - 140;
+      madera[i] = base[i] - 2 + veta * (veta < 0 ? 2.5 : .65);
+      madera[i + 1] = 129 + veta * 2;
+      madera[i + 2] = base[i + 2] + veta + 2;
     }
-    zonas = separarZonas(base.data);
+    const zonas = separarZonas(base);
     // Relieve (Italo 2026-12-13: los tonos intermedios «pierden volumen»): cada músculo se oscurece un poco hacia sus bordes
     // y se aclara al centro, según la distancia al borde de su zona. Sutil, para que se vea redondeado sin exagerar.
     const zonaDe = new Int16Array(ancho * alto).fill(-1);
@@ -126,7 +125,7 @@ window.MUNECO = (() => {
         dist[n] = d + 1; cola[fin++] = n;
       }
     }
-    relieve = new Float32Array(ancho * alto);
+    const relieve = new Float32Array(ancho * alto);
     zonas.forEach(({ pixeles }) => { for (const q of pixeles) { const t = Math.min(1, (dist[q] || MAX) / MAX); relieve[q] = .84 + .26 * Math.sqrt(t); } });
     // El resto del cuerpo (cabeza, cuello, manos, pies, articulaciones): sin músculo propio.
     // Con color a 0% también se pinta, para que todo el muñeco tome ese color (Italo 2026-12-08).
@@ -135,11 +134,50 @@ window.MUNECO = (() => {
     const pixRes = []; let brilloRes = 0;
     for (let p = 0; p < ancho * alto; p++) {
       const i = p * 4;
-      if (enZona[p] || !base.data[i + 3]) continue;
-      pixRes.push(p); brilloRes += Math.max(base.data[i], base.data[i + 1], base.data[i + 2]);
+      if (enZona[p] || !base[i + 3]) continue;
+      pixRes.push(p); brilloRes += Math.max(base[i], base[i + 1], base[i + 2]);
     }
-    resto = { pixeles: pixRes, brillo: brilloRes / Math.max(1, pixRes.length) };
+    const resto = { pixeles: Int32Array.from(pixRes), brillo: brilloRes / Math.max(1, pixRes.length) };
+    return { base, madera, zonas, resto, relieve };
+  }
+
+  function listo(r) {
+    ({ base, madera, zonas, resto, relieve } = r);
     actualizar(document);
+  }
+  function prepararAca() {
+    const lienzo = plano(), ctx = lienzo.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(imagen, 0, 0);
+    listo(calcular(ctx.getImageData(0, 0, ancho, alto).data, regiones, ancho, alto));
+  }
+  // Este cálculo ocupaba la mitad del tiempo de abrir la app (2026-12-22): se hace en un hilo aparte para no trabarla.
+  // Si el navegador no puede (o el hilo falla), se hace acá como siempre.
+  async function preparar() {
+    let hilo = null, url = null, hecho = false;
+    const terminar = (r) => {
+      if (hecho) return;
+      hecho = true; clearTimeout(reloj); if (hilo) hilo.terminate(); if (url) URL.revokeObjectURL(url);
+      if (r) listo(r); else prepararAca();
+    };
+    const reloj = setTimeout(() => terminar(null), 8000);
+    try {
+      if (!window.Worker || !window.OffscreenCanvas || !window.createImageBitmap) return terminar(null);
+      const mapa = await createImageBitmap(imagen);
+      const codigo = `const definirRegiones = ${definirRegiones}; const calcular = ${calcular};
+        onmessage = ({ data: { mapa, ancho, alto } }) => {
+          try {
+            const ctx = new OffscreenCanvas(ancho, alto).getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(mapa, 0, 0);
+            const r = calcular(ctx.getImageData(0, 0, ancho, alto).data, definirRegiones(), ancho, alto);
+            postMessage(r, [r.base.buffer, r.madera.buffer, r.relieve.buffer, r.resto.pixeles.buffer, ...r.zonas.map(z => z.pixeles.buffer)]);
+          } catch (e) { postMessage(null); }
+        };`;
+      url = URL.createObjectURL(new Blob([codigo], { type: 'text/javascript' }));
+      hilo = new Worker(url);
+      hilo.onmessage = (e) => terminar(e.data);
+      hilo.onerror = () => terminar(null);
+      hilo.postMessage({ mapa, ancho, alto }, [mapa]);
+    } catch (e) { terminar(null); }
   }
 
   function pintar(clave) {
@@ -148,7 +186,7 @@ window.MUNECO = (() => {
     const niveles = clave.split(',').map(Number);
     if (!taller) { taller = plano(); salida = new ImageData(ancho, alto); }
     const ctx = taller.getContext('2d', { willReadFrequently: true });
-    const S = salida.data, B = base.data, M = madera.data;
+    const S = salida.data, B = base, M = madera;
     S.set(M);
     zonas.forEach(({ pixeles, brillo }, zona) => {
       const carga = (niveles[zona] || 0) / 100;
@@ -171,7 +209,7 @@ window.MUNECO = (() => {
     });
     if (cero) {
       for (const pixel of resto.pixeles) {
-        const i = pixel * 4, veta = (Math.max(base.data[i], base.data[i + 1], base.data[i + 2]) - resto.brillo) * .55;
+        const i = pixel * 4, veta = (Math.max(base[i], base[i + 1], base[i + 2]) - resto.brillo) * .55;
         for (let c = 0; c < 3; c++) S[i + c] = cero[c] + veta;
       }
     }

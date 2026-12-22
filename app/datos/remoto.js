@@ -14,7 +14,15 @@ const MARGEN_RENOVAR = 60; // segundos antes de que venza el pase para renovarlo
 // fila usando el campo de texto existente. IndexedDB y las exportaciones ven
 // los valores originales, y un aviso de orden previo se conserva.
 const SERIE_DOM_V1 = 'woodgym:dominadas:v1:';
-function serieParaNube(fila) {
+// Lo que la base acepta: reps enteras, RIR de 0 a 10 y peso bajo 10.000. Una serie anotada con «8,5» reps la rechazaba
+// y se quedaba sin subir para siempre; acá se ajusta, también para las que ya estaban esperando en el celular.
+const entre = (v, a, b) => (Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : null);
+const ajustarSerie = (f) => ({ ...f,
+  ...('reps' in f ? { reps: f.reps == null ? null : entre(Math.round(f.reps), 0, 9999) } : {}),
+  ...('rir' in f ? { rir: f.rir == null ? null : entre(Math.round(f.rir), 0, 10) } : {}),
+  ...('peso' in f ? { peso: f.peso == null ? null : entre(+f.peso, -9999, 9999) } : {}) });
+function serieParaNube(original) {
+  const fila = ajustarSerie(original);
   if (fila.ejercicio_id !== 'dominadas' || (!Object.hasOwn(fila, 'peso_corporal_kg') && !(fila.peso < 0))) return fila;
   const { peso_corporal_kg, ...f } = fila;
   const ext = { corporal: peso_corporal_kg ?? null, asistencia: f.peso < 0 ? f.peso : null, aviso: f.aviso_orden ?? null };

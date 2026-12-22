@@ -79,6 +79,7 @@ scripts/
   armar_miniaturas.py  baja y achica a 320 px las fotos del catálogo que falten en app/fotos/
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
+  pruebas/             probar_app.cjs: abre la app en un navegador y prueba lo esencial (marcar, terminar, sincronizar) contra una nube simulada (servidor.cjs); corre en cada PR (.github/workflows/probar-app.yml)
   publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html
   artefacto/           armar.py: app/ → un HTML con datos de ejemplo (app/datos-demo.js) para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)

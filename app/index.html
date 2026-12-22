@@ -2283,6 +2283,8 @@ async function entrarApp() {
   guardarTodo(); render();
   cargarConfigApp();
   prepararMunecos();
+  // si la nube terminó de bajar mientras se cargaba, ese aviso se ignoró: se revisa ahora
+  alCambiarDatos(DB.estado());
 }
 // Los muñecos de las zonas (Entrenamiento) se pintan de a uno en ratos libres: hacerlo al abrir la pestaña la trababa.
 function prepararMunecos() {
@@ -2299,12 +2301,12 @@ function prepararMunecos() {
 // Redibujos que no pidió la persona (sincronización, datos que llegan): esperan a que no haya un dedo en la pantalla ni
 // se esté deslizando, no tocan nada si la pantalla quedaría igual y conservan el desplazamiento. Antes cada sincronización
 // rehacía toda la pantalla: se perdían toques, las ventanas saltaban arriba y las fotos parpadeaban (2026-12-22).
-const fondo = { dedo: 0, scroll: 0, timer: null, activo: false };
+const fondo = { dedo: 0, scroll: 0, timer: null, suelta: null, activo: false };
 const tocando = () => Date.now() - fondo.dedo < 10e3 || Date.now() - fondo.scroll < 200;
 const quieto = async () => { while (tocando()) await new Promise(r => setTimeout(r, 100)); };
-document.addEventListener('pointerdown', () => { fondo.dedo = Date.now(); }, true);
+document.addEventListener('pointerdown', () => { clearTimeout(fondo.suelta); fondo.dedo = Date.now(); }, true);
 // el click llega justo después de soltar: se espera un poco. Al deslizar, el navegador manda pointercancel con el dedo aún puesto
-const soltarDedo = () => setTimeout(() => { fondo.dedo = 0; }, 80);
+const soltarDedo = () => { clearTimeout(fondo.suelta); fondo.suelta = setTimeout(() => { fondo.dedo = 0; }, 80); }; // un segundo toque rápido anula esta espera
 document.addEventListener('pointerup', soltarDedo, true);
 document.addEventListener('pointercancel', ev => { if (ev.pointerType !== 'touch') soltarDedo(); }, true);
 ['touchend', 'touchcancel'].forEach(t => document.addEventListener(t, ev => { if (!ev.touches.length) soltarDedo(); }, { capture: true, passive: true }));
@@ -6022,7 +6024,7 @@ document.addEventListener('change', ev => {
     const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = t.value.trim();
     const v = raw === '' ? null : numeroIngresado(raw);
     if (!x || (v != null && (!Number.isFinite(v) || (v < 0 && (f !== 'peso' || !esDominada(x.ejercicio_id)))))) { render(); return; }
-    x[f] = f === 'peso' || v == null ? v : Math.round(v); S.hsVer.cambio = true;
+    x[f] = f === 'peso' || v == null ? v : f === 'rir' ? Math.min(10, Math.round(v)) : Math.round(v); S.hsVer.cambio = true;
     enCola(() => DB.series.cambiar(x.id, { [f]: x[f] }));
     return;
   }
@@ -6031,14 +6033,14 @@ document.addEventListener('change', ev => {
     const [i, k] = t.dataset.drop.split(',').map(Number), f = t.dataset.f, raw = t.value.trim(), v = numeroIngresado(raw);
     const l = logsFor(S.si)[i], dp = l?.drops?.[k];
     if (raw && Number.isFinite(v) && dp && (v >= 0 || (f === 'w' && esDominada(l.ex)))) {
-      dp[f] = f === 'w' ? fromU(v) : v; cambiarDrop(S.si, dp);
+      dp[f] = f === 'w' ? fromU(v) : Math.round(v); cambiarDrop(S.si, dp);
     }
     guardarTodo(); renderTrasCasilla(); return;
   }
   if (!t.dataset || t.dataset.set == null) return;
   selSlot(ev);
   const i = +t.dataset.set, f = t.dataset.f, raw = t.value.trim(), n = numeroIngresado(raw);
-  const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : n;
+  const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : f === 'rir' ? Math.min(10, Math.round(n)) : Math.round(n); // la nube solo acepta reps enteras y RIR de 0 a 10
   const guiada = !!t.closest('.sesion-guia');
   if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
   if (l) { l[f] = v; cambiarSerie(si, l); }

@@ -1,0 +1,30 @@
+# Prueba lo esencial de la app en un navegador (abrir, marcar series, terminar, sincronizar) en cada PR que toca app/.
+# Usa una nube simulada: no necesita secretos ni toca datos reales. Ver scripts/pruebas/probar_app.cjs.
+name: Probar la app
+on:
+  pull_request:
+    paths: ['app/**', 'scripts/pruebas/**', '.github/workflows/probar-app.yml']
+permissions:
+  contents: read
+concurrency:
+  group: probar-app-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar el navegador
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Revisar
+        run: bash scripts/verificar.sh
+      - name: Probar
+        run: node scripts/pruebas/probar_app.cjs

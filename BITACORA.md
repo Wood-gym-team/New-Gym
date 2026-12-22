@@ -44,6 +44,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Apertura más rápida y pruebas automáticas
+
+- **Apertura:** el muñeco se calcula en un hilo aparte (si el navegador no puede, como antes). Con CPU 4 veces más lenta la app se ve en ~1.170 ms en vez de ~1.850; dibujo idéntico píxel a píxel.
+- **Series que no subían:** reps con decimales (8,5) o RIR sobre 10 los rechaza la base y frenaban la sincronización. Ahora se ajustan al anotar (redondeo, RIR hasta 10) y al subir, también las que ya esperaban en el celular.
+- **Datos que no aparecían:** si la nube terminaba de bajar mientras la app cargaba, no se veían hasta la siguiente sincronización.
+- **Pruebas:** `scripts/pruebas/probar_app.cjs`, 13 pruebas en navegador con nube simulada, en cada PR que toca `app/`. `main` de hoy falla 9.
+- Pendiente: probar en celulares reales; decidir si la app abre desde la copia guardada.
+
 ## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · El trabajo de infraestructura sigue en el PR 174
 
 - Franco pidió seguir mejorando infraestructura y fluidez en el PR 174, sin tocar la versión actual hasta que esté probado.
