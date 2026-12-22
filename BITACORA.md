@@ -46,12 +46,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Cuenta ordenada
 
 - Italo veía Cuenta desordenada: recuadros de distinto tamaño, unos con botones y otros con flecha, unos con resumen y otros sin, unos desplegaban y otros abrían ventana. Ahora va en grupos (Tú, La app, Tus datos, Administrador) con filas iguales (título, resumen, ›) y cada fila abre una ventana: Comentarios (con «Dejar un comentario» adentro), Borrar mi cuenta (confirmación en ventana) y Ajustes de administrador (antes se desplegaba). Ver DECISIONES «Cuenta ordenada».
+- Uso de la app (ajustes de administrador): en vez de la tabla entera, gráfico de barras por semana (Activos, Sesiones o Nuevas; tocar una barra muestra esa semana) y «Ver tabla» la muestra solo si se pide. `datos-demo.js` trae números inventados para verlo en el artefacto.
 - Pendiente: que Italo lo pruebe en el artefacto y confirme para fusionar (PR 170).
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono nuevo de Entrenamiento
 
 - Italo mandó un ícono propio (mancuernas de madera) para el encabezado de Entrenamiento. Italo lo mandó después sin fondo (PNG transparente) y quedó en `app/iconos/paginas/entrenamiento.webp` (132 × 132, transparente). Reemplaza a la pose `espalda-brazo-arriba.webp` (el archivo viejo queda).
 - Progreso: ícono propio de Italo (flecha gruesa de madera con remaches que sube, tipo gráfico de progreso; antes se probaron barras de madera) en `app/iconos/paginas/progreso.webp`; reemplaza a `pecho-lateral.webp`.
+- Cuenta: ícono propio de Italo (silueta de persona en madera) en `app/iconos/paginas/cuenta.webp`; reemplaza a la pose `entrenamiento.webp`.
 - Los íconos de página que vengan van en `app/iconos/paginas/`: PNG transparente, cuadrado, ≥ 512 px; se pasan a WebP de 132 px.
 - Pendiente: que Italo lo pruebe en el artefacto y confirme para fusionar.
 

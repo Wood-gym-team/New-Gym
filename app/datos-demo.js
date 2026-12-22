@@ -84,6 +84,12 @@ window.crearDatosDemo = async function ({ claveLocal } = {}) {
     copia() { try { return JSON.parse(localStorage.getItem(CLAVE_APP)) || {}; } catch { return {}; } },
     leer: async () => app.copia(),
     esAdmin: async () => true,
+    // números inventados para ver el gráfico de Uso en la versión de revisión (de la semana más nueva a la más vieja)
+    metricas: async (n = 12) => Array.from({ length: n }, (_, i) => {
+      const f = new Date(); f.setDate(f.getDate() - ((f.getDay() + 6) % 7) - 7 * i);
+      const nuevas = [2, 3, 1, 4, 2, 5, 3, 1, 2, 3, 1, 2][i % 12], activos = [5, 7, 6, 8, 6, 7, 5, 4, 5, 4, 3, 2][i % 12];
+      return { semana: f.toISOString().slice(0, 10), cuentas_nuevas: nuevas, activos, sesiones: activos * 3, siguen_4_semanas: i < 4 ? null : Math.round(nuevas / 3) };
+    }),
     async guardar(c) { const d = { ...app.copia(), ...c }; try { localStorage.setItem(CLAVE_APP, JSON.stringify(d)); } catch {} return d; },
   };
   // Comentarios de la burbuja: en la versión de revisión quedan solo en este navegador.
