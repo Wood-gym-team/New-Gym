@@ -43,6 +43,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Privacidad con el tema elegido
+
+- Privacidad y términos (`app/privacidad.html`) siempre salía en Roble oscuro. Ahora lee `gym-tema` del navegador y usa los colores de ese tema (copiados de `app/index.html`). Si se cambia o agrega un tema, hay que copiarlo también ahí (anotado en AGENTS «Trampas»).
+
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono de Cuenta facetado
 
 - Italo cambió el ícono de Cuenta por una silueta de madera maciza con remaches, del mismo estilo que la flecha de Progreso (`app/iconos/paginas/cuenta.webp`). Va en un PR nuevo porque el PR 170 ya se fusionó.
