@@ -29,6 +29,7 @@ h = re.sub(r'<link rel="preload" as="image" href="[^"]+">\n', '', h)  # las imá
 rep('<link rel="icon" href="iconos/favicon.ico" sizes="any">\n', '')
 rep('<link rel="icon" href="iconos/icono-192.png" type="image/png">\n', '')
 rep('<link rel="apple-touch-icon" href="iconos/icono-180.png">\n', '')
+rep('<script src="errores.js"></script>\n', '')  # el artefacto no manda errores a la nube
 rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<script>window.GYM_CONFIG = { revision: true };</script>')  # para que se vea el formulario de cuenta (la capa demo no usa la nube)
 rep('<script src="instalar.js"></script>\n', '')  # el aviso de instalar no aplica dentro del artefacto
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')

@@ -8,7 +8,7 @@ const serieValida = f => entero(f.reps, 0, 32767) && entero(f.rir, 0, 10) && (f.
 
 async function crear(app) {
   const T = { rutinas: new Map(), sesiones: new Map(), series: new Map(), ajustes: new Map() };
-  const ctl = { fallar: {}, colgarApp: false, pedidos: [], version: 'prueba-1', falta: null, mudada: false };
+  const ctl = { fallar: {}, colgarApp: false, pedidos: [], errores: [], version: 'prueba-1', falta: null, mudada: false };
   // 12 semanas de ejemplo, las mismas del artefacto
   const guardado = {}, w = {};
   vm.runInNewContext(fs.readFileSync(path.join(app, 'datos-demo.js'), 'utf8'), { window: w, crypto: crypto.webcrypto, setTimeout, console,
@@ -24,6 +24,7 @@ async function crear(app) {
       ctl.pedidos.push(`${q.method} ${t}`);
       const dar = (s, o) => { r.writeHead(s, cab); r.end(o == null ? '' : JSON.stringify(o)); };
       if (ctl.fallar[`${q.method} ${t}`]) return dar(ctl.fallar[`${q.method} ${t}`], { message: 'fallo simulado' });
+      if (t === 'anotar_error') { ctl.errores.push(JSON.parse(b)); return dar(204); }
       if (!T[t]) return dar(200, []);
       if (q.method === 'POST') {
         const filas = JSON.parse(b);

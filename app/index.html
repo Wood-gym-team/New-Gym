@@ -1672,6 +1672,7 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 <body>
 <div id="root"><div class="carga pantalla" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">Cargando…</span></div></div>
 
+<script src="errores.js"></script>
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
 <script src="catalogo.js"></script>
 <script src="muneco.js"></script>
@@ -2087,6 +2088,8 @@ function progressionNote(si) {
 // ---------- Registro real (todo pasa por app/datos/) ----------
 // Versión publicada: la reemplaza el paso de publicación por el commit. Sirve para reportar bugs.
 const VERSION = '__VERSION__';
+window.GYM_VERSION = VERSION.startsWith('__') ? 'local' : VERSION;
+window.GYM_PANTALLA = () => (S.pantalla || S.pag || S.tab || '') + (S.sesionId ? ' · entrenando' : ''); // para errores.js
 let CONFIG = window.GYM_CONFIG;
 // Sesiones de ejemplo (Italo 2026-12-09, solo administradores): a los datos reales se le suman las 12 semanas
 // de ejemplo del artefacto (datos-demo.js, guardadas aparte en este navegador, gym-demo-v4). Nada de eso va a la cuenta.
@@ -2737,7 +2740,22 @@ function usoCard() {
 }
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
 function adminFila() { return S.esAdmin ? cuentaFila('cuentaAdmin', 'Ajustes', PRUEBAS ? 'Estás en modo pruebas' : 'Modo pruebas, uso y versiones') : ''; }
-function adminContenido() { return pruebasAdmin() + usoCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin()); }
+// Errores de la app (Franco 2026-12-22): lo que falló en los celulares, sin decir de quién (tabla errores)
+async function errCargar() {
+  S.err = { cargando: true };
+  try { S.err = { filas: await DB.app.errores() }; }
+  catch (e) { S.err = { error: e.estado === 0 ? 'Sin conexión.' : e.estado === 404 ? 'Falta volver a correr supabase/esquema.sql.' : String(e.message || e) }; }
+  if (S.tab === 'cuenta') render();
+}
+function errCard() {
+  const E = S.err || { cargando: true };
+  return `<h3>Errores de la app</h3>
+    <p class="small muted">Lo que falló en los celulares en los últimos 90 días. No dice de quién.</p>
+    ${E.cargando ? ruedita('Cargando…') : E.error ? `<p class="small muted">${esc(E.error)}</p>` : !E.filas.length ? '<p class="small muted">Sin errores.</p>'
+      : E.filas.map(x => `<div><p><b>${esc(x.mensaje)}</b></p><p class="small muted">${x.veces} ${x.veces === 1 ? 'vez' : 'veces'} · última el ${fechaTxt(new Date(x.ultimo_en))} · ${esc(x.pantalla)} · ${esc(x.aparato)} · ${esc(x.version)}</p>${x.lugar ? `<p class="small muted" style="overflow-wrap:anywhere">${esc(x.lugar)}</p>` : ''}</div>`).join('')}
+    <div class="btn-row"><button class="btn ghost" data-a="errActualizar" ${E.cargando ? 'disabled' : ''}>Actualizar</button></div>`;
+}
+function adminContenido() { return pruebasAdmin() + usoCard() + errCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin()); }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
 const DIS = {
   cero: { titulo: 'Sin carga (0%)', orig: CERO_ORIGINAL, lMin: 15, lMax: 85 },
@@ -3150,8 +3168,9 @@ const CUENTA_ACC = {
   },
   syncAhora() { DB.sincronizar(); render(); },
   // Italo 2026-12-22: página propia, como Editar rutina (la ventana encima parpadeaba en Android)
-  cuentaAdmin() { S.pag = 'admin'; if (!S.uso) usoCargar(); window.scrollTo(0, 0); render(); },
+  cuentaAdmin() { S.pag = 'admin'; if (!S.uso) usoCargar(); if (!S.err) errCargar(); window.scrollTo(0, 0); render(); },
   usoActualizar() { usoCargar(); render(); },
+  errActualizar() { errCargar(); render(); },
   prActualizar() { prCargar(); render(); },
   prAbrir(n) {
     const p = (S.prs && S.prs.lista || []).find(x => x.numero === +n);

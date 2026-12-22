@@ -1,15 +1,25 @@
-# Prueba lo esencial de la app en un navegador (abrir, marcar series, terminar, sincronizar) en cada PR que toca app/.
-# Usa una nube simulada: no necesita secretos ni toca datos reales. Ver scripts/pruebas/probar_app.cjs.
+# En cada PR que toca app/ o la base: prueba lo esencial de la app en un navegador (scripts/pruebas/probar_app.cjs)
+# y que nadie pueda ver ni cambiar datos de otra persona (scripts/pruebas/probar_permisos.sh).
+# Usa una nube simulada y un Postgres temporal: no necesita secretos ni toca datos reales.
 name: Probar la app
 on:
   pull_request:
-    paths: ['app/**', 'scripts/pruebas/**', '.github/workflows/probar-app.yml']
+    paths: ['app/**', 'supabase/**', 'scripts/pruebas/**', '.github/workflows/probar-app.yml']
 permissions:
   contents: read
 concurrency:
   group: probar-app-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  permisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar los permisos de la base # Postgres ya viene en ubuntu-latest
+        run: bash scripts/pruebas/probar_permisos.sh
   probar:
     runs-on: ubuntu-latest
     timeout-minutes: 10

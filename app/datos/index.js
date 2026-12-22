@@ -102,12 +102,14 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     try { await remoto.subir(t, lote.map(limpiar)); await local.marcarSubidas(t, lote); return null; }
     catch (e) {
       if (!porContenido(e)) throw e;
-      if (lote.length === 1) { console.error(`No se pudo subir ${t} ${lote[0].id}`, e); return e; }
+      if (lote.length === 1) { anotarFalla(e, `La nube rechazó ${t} (${e.estado}${e.detalle && e.detalle.code ? ` ${e.detalle.code}` : ''})`); console.error(`No se pudo subir ${t} ${lote[0].id}`, e); return e; }
     }
     let malo = null; const medio = Math.ceil(lote.length / 2);
     for (const parte of [lote.slice(0, medio), lote.slice(medio)]) malo = await subirLote(t, parte) || malo;
     return malo;
   }
+
+  const anotarFalla = (e, donde) => { if (globalThis.GYM_ERRORES) globalThis.GYM_ERRORES.anotar(e, donde); };
 
   let enCurso = null;
   function sincronizar() {
@@ -140,7 +142,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
             }
             if (maximo !== cursor) await local.guardarMeta(`cursor-${t}`, maximo);
           }
-          comentarios.subir();
+          comentarios.subir(); subirErrores();
           estado.ultimaSync = ahora();
           await local.guardarMeta('ultimaSync', estado.ultimaSync);
           if (rechazo) estado.error = `Hay algo que la nube no aceptó: ${rechazo.message}`;
@@ -371,6 +373,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
       try { return await remoto.esAdmin(); } catch { return false; }
     },
     // Uso de la app por semana, solo números (administradores). Lanza error 404 si falta la función en Supabase.
+    errores() { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.listarErrores(); },
     metricas(semanas = 12) { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.metricasUso(semanas); },
     async guardar(cambios) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
@@ -429,6 +432,18 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     listar: () => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.listarComentarios(); },
     marcar: (id, resuelto) => { if (!remoto) throw new Error('Falta configurar Supabase (config.js)'); return remoto.marcarComentario(id, resuelto); },
   };
+
+  // ---- Errores de la app (ver errores.js) -------------------------------
+  let enviandoErr = false;
+  async function subirErrores() {
+    const E = globalThis.GYM_ERRORES;
+    if (!E || !remoto || !usuario || enviandoErr) return;
+    enviandoErr = true;
+    const cola = E.sacar();
+    try { while (cola.length) { await remoto.anotarError(cola[0]); cola.shift(); } }
+    catch { E.devolver(cola); } // sin señal, o la base todavía no tiene la función: se reintenta después
+    finally { enviandoErr = false; }
+  }
 
   // Todo lo de la cuenta (o de este celular, sin cuenta), para descargarlo.
   async function exportar() {

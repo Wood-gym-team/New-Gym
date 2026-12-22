@@ -75,6 +75,22 @@ const PRUEBAS = {
     await pg.evaluate(() => DB.sincronizar());
     await hasta(() => pg.evaluate(() => document.body.innerText.includes('Cambiada')), 'el nombre nuevo');
   },
+  'un error llega al registro sin datos personales': Object.assign(async ({ pg, s }) => {
+    await pg.click('nav.tabs [data-v="hoy"]'); s.ctl.fallar['POST anotar_error'] = 404;
+    await pg.evaluate(async () => {
+      for (let i = 0; i < 2; i++) setTimeout(() => { null.pecho; }, 0);
+      Promise.reject(new Error('No existe "Mi rutina secreta" de ana@correo.cl, peso 83.5 en https://x.cl/?token=abc'));
+      setTimeout(() => { const e = new Error('Failed to fetch'); throw e; }, 0);
+      await new Promise(r => setTimeout(r, 200)); await DB.sincronizar(); await new Promise(r => setTimeout(r, 300));
+    });
+    igual([s.ctl.errores.length, await pg.evaluate(() => GYM_ERRORES.leer().length)], [0, 2], 'espera si la base no lo recibe');
+    s.ctl.fallar = {}; await pg.evaluate(() => DB.sincronizar());
+    await hasta(() => s.ctl.errores.length === 2, 'los errores llegan');
+    const t = JSON.stringify(s.ctl.errores), a = s.ctl.errores.find(e => e.mensaje.includes('pecho'));
+    igual([a.veces, a.pantalla, a.version], [2, 'hoy', 'prueba-1'], 'datos del error');
+    igual(/secreta|ana@|83|token|11111111/.test(t), false, `sin datos personales ${t}`);
+    igual(await pg.evaluate(() => GYM_ERRORES.leer().length), 0, 'cola vacía');
+  }, { conErrores: true }),
   // la primera lectura del registro se demora: la nube termina de bajar mientras la app todavía está cargando
   'los datos que llegan mientras abre aparecen': Object.assign(async ({ pg }) => {
     igual(await pg.evaluate(() => HIST.length > 10), true, 'historial');
@@ -148,7 +164,7 @@ async function correr(br, nombre, f) {
     await pg.goto(s.url); await pg.waitForSelector('nav.tabs');
     await hasta(() => pg.evaluate(() => RUT.filter(r => !r.auto).length === 3 && !DB.estado().sincronizando), 'bajar los datos');
     await f({ pg, s });
-    if (errores.length) throw new Error(`errores en la página: ${errores.join(' | ')}`);
+    if (errores.length && !f.conErrores) throw new Error(`errores en la página: ${errores.join(' | ')}`);
     console.log(`   ok     ${nombre}`); return true;
   } catch (e) { console.log(`   FALLA  ${nombre}: ${e.message.split('\n')[0]}`); return false; }
   finally { await cx.close(); s.cerrar(); }
