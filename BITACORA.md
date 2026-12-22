@@ -43,6 +43,20 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ajustes de administrador como página y Comentarios de alto fijo
+
+- Ajustes de administrador deja de ser ventana encima (parpadeaba y se quedaba pegada en Android) y pasa a página propia con ‹ Volver, igual que las páginas de Inicio (`PAGINAS.admin`, `PAG_TAB`).
+- Datos personales, abierto desde Cuenta, también es página propia (`perfilForm()` sirve para la página y para la ventana que sigue saliendo desde Entrenamiento o al crear cuenta con Google).
+- La ventana de Comentarios queda de alto fijo (80 % de la pantalla): ya no cambia de tamaño al pasar entre Pendientes, Resueltos y Todos.
+
+## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Privacidad con el tema elegido
+
+- Privacidad y términos (`app/privacidad.html`) siempre salía en Roble oscuro. Ahora lee `gym-tema` del navegador y usa los colores de ese tema (copiados de `app/index.html`). Si se cambia o agrega un tema, hay que copiarlo también ahí (anotado en AGENTS «Trampas»).
+
+## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono de Cuenta facetado
+
+- Italo cambió el ícono de Cuenta por una silueta hueca de vigas de madera biseladas (cabeza octogonal y busto), sin remaches (`app/iconos/paginas/cuenta.webp`). Va en un PR nuevo porque el PR 170 ya se fusionó.
+
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Cuenta ordenada
 
 - Italo veía Cuenta desordenada: recuadros de distinto tamaño, unos con botones y otros con flecha, unos con resumen y otros sin, unos desplegaban y otros abrían ventana. Ahora va en grupos (Tú, La app, Tus datos, Administrador) con filas iguales (título, resumen, ›) y cada fila abre una ventana: Comentarios (con «Dejar un comentario» adentro), Borrar mi cuenta (confirmación en ventana) y Ajustes de administrador (antes se desplegaba). Ver DECISIONES «Cuenta ordenada».

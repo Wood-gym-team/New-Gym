@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Woodgym · Privacidad y términos</title>
 <link rel="icon" href="iconos/favicon.ico">
+<script>try { const t = localStorage.getItem('gym-tema'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
   :root { color-scheme: dark; --bg: #211711; --surface: #2D2119; --ink: #F4E8D6; --muted: #CBB7A0; --line: #735641; --accent: #E5A94B; }
+  /* mismo tema que eligió la persona en la app (gym-tema; colores copiados de app/index.html, Italo 2026-12-22) */
+  :root[data-theme="light"] { color-scheme: light; --bg: #F3E4D0; --surface: #FFFAF3; --ink: #16243A; --muted: #4E5867; --line: #B8AA98; --accent: #192E49; }
+  :root[data-theme="ash"] { color-scheme: light; --bg: #E9E6DB; --surface: #FAF8F0; --ink: #292D25; --muted: #52594D; --line: #A9AA98; --accent: #435842; }
+  :root[data-theme="forest"] { --bg: #15251D; --surface: #203229; --ink: #EEF1E7; --muted: #B6C5B8; --line: #597263; --accent: #BFD197; }
+  :root[data-theme="charcoal"] { --bg: #191C22; --surface: #232831; --ink: #EDF0F4; --muted: #BAC2CD; --line: #606B7A; --accent: #B5CAEA; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 680px; margin: 0 auto; padding: 24px 18px 48px; }
