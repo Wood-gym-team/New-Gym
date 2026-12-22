@@ -45,7 +45,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono de Cuenta más chico
 
-- Italo pidió el ícono de Cuenta (silueta hueca de vigas) más pequeño: la figura ocupa ~78 % del cuadro de `app/iconos/paginas/cuenta.webp` en vez de llenarlo.
+- Italo cambió el ícono de Cuenta por la versión de vigas más gruesas (huecos chicos) y lo pidió más pequeño: la figura ocupa ~78 % del cuadro de `app/iconos/paginas/cuenta.webp` en vez de llenarlo.
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ajustes de administrador como página y Comentarios de alto fijo
 
