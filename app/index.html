@@ -8,9 +8,9 @@
 <link rel="preload" as="image" href="iconos/logo.png">
 <link rel="preload" as="image" href="iconos/marca-wood.png">
 <link rel="preload" as="image" href="iconos/marca-gym.png">
-<link rel="preload" as="image" href="iconos/poses/chicas/espalda-brazo-arriba.webp">
-<link rel="preload" as="image" href="iconos/poses/chicas/pecho-lateral.webp">
-<link rel="preload" as="image" href="iconos/poses/chicas/entrenamiento.webp">
+<link rel="preload" as="image" href="iconos/paginas/entrenamiento.webp">
+<link rel="preload" as="image" href="iconos/paginas/progreso.webp">
+<link rel="preload" as="image" href="iconos/paginas/cuenta.webp">
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
@@ -1145,11 +1145,12 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
 .cuenta .cuenta-fila { width: 100%; min-height: 44px; align-items: center; }
 .cuenta-fila > span:first-child { display: flex; flex-direction: column; gap: 2px; }
 .cuenta-fila .fold-chev { margin-left: 0; }
-.cuenta-titulo, .cuenta .cuenta-comentarios h2 { font: 700 20px/1.1 var(--display); }
+.cuenta-titulo { font: 600 16px/1.2 var(--body); }
 .cuenta-fila .small { font: 400 13px/1.35 var(--body); }
-.cuenta .cuenta-comentarios .slot-head { min-height: 30px; }
-.cuenta .com-acciones { margin-top: 8px; }
-.cuenta .com-acciones .btn { min-height: 38px; padding: 6px 10px; font-size: 14px; }
+.cuenta .cuenta-fila { min-height: 60px; padding: 10px 0; text-decoration: none; color: inherit; }
+.cuenta-grupo .cuenta-fila:last-child { border-bottom: 0; }
+.cuenta-peligro .cuenta-titulo { color: var(--bad); }
+.cuenta-eyebrow { margin: 8px 4px -6px; }
 .cuenta-pie { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
 .hs-ex { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--surface-2); }
 .hs-set { display: grid; grid-template-columns: 22px 1fr 1fr 1fr 32px; gap: 6px; align-items: center; }
@@ -1658,7 +1659,7 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 // Italo (2026-12-11): al cambiar de pestaña la pose del encabezado aparecía un rato después, sobre todo
 // la primera vez (el <img> nuevo esperaba la red y después se decodificaba). Ahora todas se cargan y
 // decodifican al abrir la app, y render() pone siempre el mismo nodo ya listo (ver usarIconosFijos).
-const ICONOS_FIJOS = ['iconos/logo.png', 'iconos/poses/chicas/espalda-brazo-arriba.webp', 'iconos/poses/chicas/pecho-lateral.webp', 'iconos/poses/chicas/entrenamiento.webp'];
+const ICONOS_FIJOS = ['iconos/logo.png', 'iconos/paginas/entrenamiento.webp', 'iconos/paginas/progreso.webp', 'iconos/paginas/cuenta.webp'];
 const iconoListo = new Map(); // src → <img> ya decodificada
 for (const src of [...ICONOS_FIJOS, 'iconos/marca-wood.png', 'iconos/marca-gym.png']) {
   const im = new Image();
@@ -2487,23 +2488,42 @@ async function usoCargar() {
   catch (e) { S.uso = { error: e.estado === 0 ? 'Sin conexión.' : e.estado === 404 ? 'Falta volver a correr supabase/esquema.sql.' : String(e.message || e) }; }
   if (S.tab === 'cuenta') render();
 }
+// Uso con gráfico (Italo 2026-12-22): la tabla entera era mucho; ahora gráfico por semana y la tabla solo al pedirla.
+const USO_MODOS = { activos: ['Activos', 'Cuentas que entrenaron'], sesiones: ['Sesiones', 'Entrenamientos registrados'], cuentas_nuevas: ['Nuevas', 'Cuentas creadas'] };
 function usoCard() {
   const U = S.uso || { cargando: true };
   const sem = d => { const f = new Date(d + 'T12:00:00'); return `${f.getDate()}/${f.getMonth() + 1}`; };
-  const fila = r => `<tr><td>${sem(r.semana)}</td><td>${r.cuentas_nuevas}</td><td>${r.activos}</td><td>${r.sesiones}</td><td>${r.siguen_4_semanas == null ? '–' : r.cuentas_nuevas ? `${r.siguen_4_semanas} (${Math.round(100 * r.siguen_4_semanas / r.cuentas_nuevas)}%)` : '–'}</td></tr>`;
+  const fila = r => `<tr><td>${sem(r.semana)}</td><td>${r.cuentas_nuevas}</td><td>${r.activos}</td><td>${r.sesiones}</td><td>${r.siguen_4_semanas == null ? '–' : r.cuentas_nuevas ? `${r.siguen_4_semanas} (${Math.round(r.siguen_4_semanas / r.cuentas_nuevas * 100)}%)` : r.siguen_4_semanas}</td></tr>`;
+  const pie = `<div class="btn-row">${U.filas && U.filas.length ? `<button class="btn ghost" data-a="usoTabla">${S.usoTabla ? 'Ocultar tabla' : 'Ver tabla'}</button>` : ''}<button class="btn ghost" data-a="usoActualizar" ${U.cargando ? 'disabled' : ''}>Actualizar</button></div>`;
+  if (U.cargando || U.error || !U.filas.length) return `<h3>Uso de la app</h3>${U.cargando ? ruedita('Cargando…') : `<p class="small muted">${U.error ? esc(U.error) : 'Todavía no hay datos.'}</p>`}${pie}`;
+  // vienen de la más nueva a la más vieja
+  const semanas = [...U.filas].reverse().map((r, i, xs) => ({ ...r, f0: new Date(r.semana + 'T12:00:00'), cur: i === xs.length - 1 }));
+  const modo = USO_MODOS[S.usoModo] ? S.usoModo : 'activos';
+  const tope = Math.max(2, ...semanas.map(x => +x[modo] || 0)), max = Math.ceil(tope / 2) * 2;
+  const i = Math.min(S.usoSem ?? semanas.length - 1, semanas.length - 1), x = semanas[i];
+  const siguen = x.siguen_4_semanas == null ? '' : x.cuentas_nuevas ? ` · siguen ${Math.round(x.siguen_4_semanas / x.cuentas_nuevas * 100)}%` : '';
   return `<h3>Uso de la app</h3>
-    <p class="small muted">Por semana, desde el lunes. «Siguen» son las cuentas nuevas de esa semana que entrenaron 4 semanas después: la meta de la beta es 25-30%.</p>
-    ${U.cargando ? ruedita('Cargando…') : U.error ? `<p class="small muted">${esc(U.error)}</p>`
-      : `<table class="uso-tabla"><thead><tr><th>Semana</th><th>Nuevas</th><th>Activos</th><th>Sesiones</th><th>Siguen</th></tr></thead><tbody>${U.filas.map(fila).join('')}</tbody></table>`}
-    <div class="btn-row"><button class="btn ghost" data-a="usoActualizar" ${U.cargando ? 'disabled' : ''}>Actualizar</button></div>`;
+    <div class="pg-opciones">
+      <div class="pg-rango" role="group" aria-label="Mostrar uso por">${Object.entries(USO_MODOS).map(([k, [t]]) => `<button data-a="usoModo" data-v="${k}" aria-pressed="${k === modo}">${t}</button>`).join('')}</div>
+      <span class="small muted">Por semana</span>
+    </div>
+    ${pgGraficoBarras(semanas, modo, [0, max / 2, max], i, 'usoSem', USO_MODOS[modo][1] + ' por semana', '', r => `${r.activos} activos, ${r.sesiones} sesiones, ${r.cuentas_nuevas} nuevas`)}
+    <div>
+      <p class="small muted">${x.cur ? 'Esta semana · en curso' : `Semana del ${fechaTxt(x.f0)}`}</p>
+      <p><b>${x.activos} activos · ${x.sesiones} sesiones · ${x.cuentas_nuevas} nuevas</b><span class="small muted">${siguen}</span></p>
+    </div>
+    ${S.usoTabla ? `<p class="small muted">«Siguen» son las cuentas nuevas de esa semana que entrenaron 4 semanas después: la meta de la beta es 25-30%.</p>
+      <table class="uso-tabla"><thead><tr><th>Semana</th><th>Nuevas</th><th>Activos</th><th>Sesiones</th><th>Siguen</th></tr></thead><tbody>${U.filas.map(fila).join('')}</tbody></table>` : ''}
+    ${pie}`;
 }
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
-function adminCard() {
-  if (!S.esAdmin) return '';
-  return `<section class="card">
-    <h2><button class="hs-row cuenta-fila" data-a="cuentaAdmin" aria-expanded="${Boolean(S.cuentaAdmin)}"><span class="cuenta-titulo">Ajustes de administrador</span><span class="fold-chev ${S.cuentaAdmin ? 'open' : ''}" aria-hidden="true">›</span></button></h2>
-    ${S.cuentaAdmin ? pruebasAdmin() + usoCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin()) : ''}
-  </section>`;
+function adminFila() { return S.esAdmin ? cuentaFila('cuentaAdmin', 'Ajustes', PRUEBAS ? 'Estás en modo pruebas' : 'Modo pruebas, uso y versiones') : ''; }
+function adminSheet() {
+  return `<div class="sheet-bg" data-a="cuentaAdmin"><div class="sheet admin-sheet" data-a="noop" role="dialog" aria-modal="true">
+    <span class="eyebrow">Administrador</span><h2>Ajustes de administrador</h2>
+    ${pruebasAdmin() + usoCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin())}
+    <button class="btn primary block" data-a="cuentaAdmin">Listo</button>
+  </div></div>`;
 }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
 const DIS = {
@@ -2535,11 +2555,7 @@ function instalarMini() {
   return `<button class="inst-mini" data-a="instalarApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico}</svg>${e === 'abrir' ? 'Abrir aplicación' : 'Instalar app'}</button>`;
 }
 window.addEventListener('wg-instalar', () => { if (S.tab === 'inicio') render(); });
-function disenoCard() {
-  return `<section class="card">
-    <h2><button class="hs-row cuenta-fila" data-a="disAbrir" data-v="menu"><span><span class="cuenta-titulo">Opciones de diseño</span><span class="small muted">Color del fondo y del muñeco</span></span><span class="fold-chev" aria-hidden="true">›</span></button></h2>
-  </section>`;
-}
+function disenoFila() { return cuentaFila('disAbrir', 'Opciones de diseño', 'Color del fondo y del muñeco', { v: 'menu' }); }
 function disSheet() {
   if (S.disVer === 'muneco') return `<div class="sheet-bg" data-a="disCancelar"><div class="sheet" data-a="noop">
     <span class="eyebrow">Opciones de diseño</span><h2>Color del muñeco</h2>
@@ -2591,7 +2607,7 @@ function viewCuenta() {
     : e.pendientes && e.error && e.error !== 'Sin conexión' ? `No se ${e.pendientes > 1 ? 'pudieron' : 'pudo'} subir ${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''}. Quedan guardados en el celular.`
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
-  return `${cabeceraPestana('Cuenta', 'Tus datos y la nube', 'iconos/poses/chicas/entrenamiento.webp')}
+  return `${cabeceraPestana('Cuenta', 'Tus datos y la nube', 'iconos/paginas/cuenta.webp')}
   <div class="cuenta">
     <section class="card cuenta-perfil">
       <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
@@ -2600,28 +2616,26 @@ function viewCuenta() {
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>
-    ${perfilCard()}
-    ${iaCard()}
-    ${disenoCard()}
-    ${comentariosCard()}
-    ${datosCard()}
-    ${adminCard()}
+    ${cuentaGrupo('Tú', [perfilFila(), iaFila()])}
+    ${cuentaGrupo('La app', [disenoFila(), comentariosFila()])}
+    ${cuentaGrupo('Tus datos', datosFilas())}
+    ${cuentaGrupo('Administrador', [adminFila()])}
     <footer class="cuenta-pie">
       ${u ? '<button class="btn ghost" data-a="lgSalir">Cerrar sesión</button>' : ''}
       <p class="small muted">Versión ${VERSION.startsWith('__') ? 'local' : VERSION}</p>
     </footer>
   </div>`;
 }
-function perfilCard() {
+// Cuenta ordenada (Italo 2026-12-22): grupos con título chico y filas iguales (título, una línea de resumen y ›).
+// Cada fila abre una ventana; nada se despliega dentro de la página.
+const cuentaFila = (a, titulo, bajada, { href, clase = '', v } = {}) => {
+  const dentro = `<span><b class="cuenta-titulo">${titulo}</b><span class="small muted">${bajada}</span></span><span class="fold-chev" aria-hidden="true">›</span>`;
+  return href ? `<a class="hs-row cuenta-fila ${clase}" href="${href}">${dentro}</a>` : `<button class="hs-row cuenta-fila ${clase}" data-a="${a}"${v ? ` data-v="${v}"` : ''}>${dentro}</button>`;
+};
+const cuentaGrupo = (titulo, filas) => { filas = filas.filter(Boolean); return filas.length ? `<span class="eyebrow cuenta-eyebrow">${titulo}</span><section class="card cuenta-grupo">${filas.join('')}</section>` : ''; };
+function perfilFila() {
   const { pesoKg, alturaCm } = S.perfil || {};
-  const peso = pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar';
-  const altura = alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar';
-  return `<section class="card">
-    <button class="hs-row cuenta-fila" data-a="perfilAbrir">
-      <span><b class="cuenta-titulo">Datos personales</b><span class="small muted">${peso} · ${altura}</span></span>
-      <span class="fold-chev" aria-hidden="true">›</span>
-    </button>
-  </section>`;
+  return cuentaFila('perfilAbrir', 'Datos personales', `${pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar'} · ${alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar'}`);
 }
 function perfilSheet() {
   const F = S.perfilF;
@@ -2638,30 +2652,29 @@ function perfilSheet() {
   </div></div>`;
 }
 // Tus datos (2026-12-05): política, descargar todo y borrar la cuenta (lo piden la ley y las tiendas)
-function datosCard() {
+function datosFilas() {
+  const u = DB && DB.estado().usuario;
+  return [cuentaFila('', 'Privacidad y términos', 'Qué guardamos y para qué', { href: 'privacidad.html' }),
+    DB && DB.exportar ? cuentaFila('datosBajar', 'Descargar mis datos', 'Un archivo con todo lo tuyo') : '',
+    DB && DB.cuenta.borrar ? cuentaFila('datosBorrar', u ? 'Borrar mi cuenta' : 'Borrar los datos de este celular', 'Para siempre, no se puede deshacer', { clase: 'cuenta-peligro' }) : ''];
+}
+function borrarSheet() {
   const u = DB && DB.estado().usuario, B = S.borrarF;
-  return `<section class="card cuenta-datos">
-    <div class="slot-head"><h2>Tus datos</h2></div>
-    <a class="hs-row cuenta-fila" href="privacidad.html"><span>Privacidad y términos</span><span class="fold-chev" aria-hidden="true">›</span></a>
-    ${DB && DB.exportar ? `<button class="hs-row cuenta-fila" data-a="datosBajar"><span>Descargar mis datos</span><span class="fold-chev" aria-hidden="true">›</span></button>` : ''}
-    ${DB && DB.cuenta.borrar ? `<button class="hs-row cuenta-fila" data-a="datosBorrar"><span>${u ? 'Borrar mi cuenta' : 'Borrar los datos de este celular'}</span><span class="fold-chev" aria-hidden="true">›</span></button>` : ''}
-    ${B ? `<div class="note bad"><b>${u ? '¿Borrar tu cuenta?' : '¿Borrar los datos de este celular?'}</b>
-      <span>${u ? 'Se borran para siempre tu cuenta, tus rutinas, sesiones, series, ajustes y comentarios, en la nube y en este celular. No se puede deshacer.' : 'Se borran tus rutinas, sesiones y series guardadas en este celular. No se puede deshacer.'} Si quieres, primero descarga tus datos.</span></div>
-      ${B.error ? `<div class="note bad"><b>${esc(B.error)}</b></div>` : ''}
-      <button class="btn danger block" data-a="datosBorrarSi" ${B.ocupado ? 'disabled' : ''}>${B.ocupado ? 'Borrando…' : 'Sí, borrar todo'}</button>
-      <button class="btn ghost block" data-a="datosBorrarNo">Cancelar</button>` : ''}
-  </section>`;
+  return `<div class="sheet-bg" data-a="datosBorrarNo"><div class="sheet" data-a="noop" role="dialog" aria-modal="true">
+    <span class="eyebrow">Tus datos</span><h2>${u ? '¿Borrar tu cuenta?' : '¿Borrar los datos de este celular?'}</h2>
+    <p class="small muted">${u ? 'Se borran para siempre tu cuenta, tus rutinas, sesiones, series, ajustes y comentarios, en la nube y en este celular. No se puede deshacer.' : 'Se borran tus rutinas, sesiones y series guardadas en este celular. No se puede deshacer.'} Si quieres guardar una copia, descarga tus datos antes.</p>
+    ${B.error ? `<div class="note bad"><b>${esc(B.error)}</b></div>` : ''}
+    <button class="btn danger block" data-a="datosBorrarSi" ${B.ocupado ? 'disabled' : ''}>${B.ocupado ? 'Borrando…' : 'Sí, borrar todo'}</button>
+    <button class="btn ghost block" data-a="datosBorrarNo" ${B.ocupado ? 'disabled' : ''}>Cancelar</button>
+  </div></div>`;
 }
 // Conectar con tu IA (Italo 2026-12-07): solo Pro. Copia la dirección del conector (supabase/functions/mcp,
 // docs/conector-ia.md) y abre los conectores de Claude. El botón de un toque llega cuando el conector esté en el directorio de Claude.
 const urlConector = () => CONFIG && CONFIG.url ? CONFIG.url.replace(/\/+$/, '') + '/functions/v1/mcp' : null;
-function iaCard() {
+function iaFila() {
   const u = DB && DB.estado().usuario;
   if (!u || !S.plan || !S.plan.pro || !urlConector()) return '';
-  return `<section class="card cuenta-ia">
-    <div class="slot-head"><h2>Tu IA</h2></div>
-    <button class="hs-row cuenta-fila" data-a="iaAbrir"><span>Conectar con tu IA</span><span class="fold-chev" aria-hidden="true">›</span></button>
-  </section>`;
+  return cuentaFila('iaAbrir', 'Conectar con tu IA', 'Pregúntale a Claude por tus rutinas y tu progreso');
 }
 function iaSheet() {
   const V = S.iaVer;
@@ -2990,6 +3003,9 @@ function act(a, v) {
       break;
     case 'pgConstModo': S.pgConstModo = v; break;
     case 'pgConstSemana': S.pgConstSemana = +v; break;
+    case 'usoModo': S.usoModo = v; break;
+    case 'usoSem': S.usoSem = +v; break;
+    case 'usoTabla': S.usoTabla = !S.usoTabla; break;
     case 'pgFold': S.pgFold = { ...(S.pgFold || {}), [v]: !pgPlegada(v) }; break;
     case 'fzaVer': S.fzaVer = !S.fzaVer; if (!S.fzaVer) { S.fzaEx = null; S.fzaPt = null; } break;
     case 'fzaInfo': S.fzaInfo = !S.fzaInfo; break;
@@ -4285,7 +4301,7 @@ function detalleProgreso(d) {
 function viewProgreso() {
   const d = cumpDatos();
   return `
-    ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/pecho-lateral.webp')}
+    ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/paginas/progreso.webp')}
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
     <section class="inicio-seccion" id="pg-rec">${recordsDetalle()}</section>
     <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
@@ -4562,7 +4578,7 @@ function viewInicio() {
   // sin tarjetas a la vista (la que se está creando no aparece hasta aceptarla): "Sin rutinas" en Todas o "Libre" en un día
   const vacia = !lista.some((t, k) => t && RUT[k].id !== S.edNueva);
   return `
-    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp', empBoton(true))}
+    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/paginas/entrenamiento.webp', empBoton(true))}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span><button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></div>
     ${semHtml()}
@@ -5402,6 +5418,8 @@ function render() {
   </div></div>` : ''}
   ${S.comVer ? comSheet() : ''}
   ${S.iaVer && S.tab === 'cuenta' ? iaSheet() : ''}
+  ${S.borrarF && S.tab === 'cuenta' ? borrarSheet() : ''}
+  ${S.cuentaAdmin && S.tab === 'cuenta' ? adminSheet() : ''}
   ${S.prioSheet ? `<div class="sheet-bg" data-a="prioClose"><div class="sheet" data-a="noop">
     <span class="eyebrow">${DAY[S.si].name}</span><h2>Prioridad ${DAY[S.si].prio}</h2>
     <div class="plegend">${['alta','media','baja'].map(k => `<div class="${k === DAY[S.si].prio ? 'cur' : ''}"><span class="pico ${k}">${prioSvg(k)}</span><span><b>${k[0].toUpperCase() + k.slice(1)}.</b> ${PRIO_TXT[k]}</span></div>`).join('')}</div>
@@ -6144,15 +6162,9 @@ document.addEventListener('click', ev => {
 addEventListener('resize', () => { if (FB.on) fbRender(); });
 
 // Cuenta: activar la burbuja, ver los propios (con su respuesta) y, para un administrador, ver todos
-function comentariosCard() {
+function comentariosFila() {
   const pend = DB && DB.comentarios ? DB.comentarios.pendientes() : 0;
-  return `<section class="card cuenta-comentarios">
-    <div class="slot-head"><h2>Comentarios</h2>${pend ? `<span class="small muted">${pend} esperando envío</span>` : ''}</div>
-    <div class="btn-row com-acciones">
-      <button class="btn" data-a="fbBoton">${FB.on ? 'Quitar burbuja' : 'Dejar comentario'}</button>
-      <button class="btn" data-a="comAbrir">${S.esAdmin ? 'Ver comentarios' : 'Mis comentarios'}</button>
-    </div>
-  </section>`;
+  return cuentaFila('comAbrir', 'Comentarios', pend ? `${pend} esperando envío` : FB.on ? 'Burbuja activa para comentar' : 'Deja uno o mira las respuestas');
 }
 function comSheet() {
   const V = S.comVer; if (!V) return '';
@@ -6168,6 +6180,7 @@ function comSheet() {
       ${c.respuesta ? `<div class="com-resp"><b>Respuesta${c.respondido_en ? ` · ${fecha(c.respondido_en)}` : ''}</b>${esc(c.respuesta)}</div>` : ''}
       ${V.mios ? '' : `<span class="com-acc">${c.x != null ? `<button data-a="comPunto" data-v="${c.id}">Ver punto</button>` : ''}<button data-a="comMarcar" data-v="${c.id}">${c.resuelto ? 'Reabrir' : 'Resuelto ✓'}</button></span>`}
     </div>`).join('')}</div>` : '<p class="small muted">No hay comentarios aquí.</p>'}
+    <button class="btn ghost block" data-a="fbBoton">${FB.on ? 'Quitar la burbuja de comentar' : 'Dejar un comentario'}</button>
     <button class="btn primary block" data-a="comCerrar">Listo</button>
   </div></div>`;
 }

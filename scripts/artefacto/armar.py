@@ -37,9 +37,9 @@ for ruta, tipo in (
     ('iconos/logo.png', 'png'),
     ('iconos/marca-wood.png', 'png'),
     ('iconos/marca-gym.png', 'png'),
-    ('iconos/poses/chicas/pecho-lateral.webp', 'webp'),
-    ('iconos/poses/chicas/espalda-brazo-arriba.webp', 'webp'),
-    ('iconos/poses/chicas/entrenamiento.webp', 'webp'),
+    ('iconos/paginas/progreso.webp', 'webp'),
+    ('iconos/paginas/entrenamiento.webp', 'webp'),
+    ('iconos/paginas/cuenta.webp', 'webp'),
 ):
     with open(f'{APP}/{ruta}', 'rb') as archivo:
         url = f'data:image/{tipo};base64,' + base64.b64encode(archivo.read()).decode()
