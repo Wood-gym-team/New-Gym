@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-22 | Claude (sesión "Fluidez e infraestructura", con Franco) | `claude/focused-brown-d7mbsg` (PR 174) | Infraestructura y fluidez: `app/index.html` (render, arranque, recarga del registro), `app/datos/`, `app/muneco.js`, `app/sw.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -42,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · El trabajo de infraestructura sigue en el PR 174
+
+- Franco pidió seguir mejorando infraestructura y fluidez en el PR 174, sin tocar la versión actual hasta que esté probado.
+- Medido al abrir la app (CPU 4 veces más lenta): preparar el muñeco (`preparar()` en `app/muneco.js`) ocupa ~950 ms de los ~1.850 que tarda en verse. Es lo siguiente que más conviene atacar.
 
 ## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Auditoría de fluidez y robustez
 
