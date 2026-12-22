@@ -13,7 +13,7 @@ const BASE = [
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/woodgym-regular.woff', 'fuentes/woodgym-semibold.woff',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/marca-wood.png', 'iconos/marca-gym.png', 'iconos/poses/chicas/pecho-lateral.webp',
-  'iconos/poses/chicas/espalda-brazo-arriba.webp', 'iconos/poses/chicas/entrenamiento.webp',
+  'iconos/paginas/entrenamiento.webp', 'iconos/poses/chicas/entrenamiento.webp',
 ];
 
 self.addEventListener('install', (e) => {

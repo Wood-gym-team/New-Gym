@@ -38,7 +38,7 @@ for ruta, tipo in (
     ('iconos/marca-wood.png', 'png'),
     ('iconos/marca-gym.png', 'png'),
     ('iconos/poses/chicas/pecho-lateral.webp', 'webp'),
-    ('iconos/poses/chicas/espalda-brazo-arriba.webp', 'webp'),
+    ('iconos/paginas/entrenamiento.webp', 'webp'),
     ('iconos/poses/chicas/entrenamiento.webp', 'webp'),
 ):
     with open(f'{APP}/{ruta}', 'rb') as archivo:

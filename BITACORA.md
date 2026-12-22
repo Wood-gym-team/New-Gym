@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono nuevo de Entrenamiento
+
+- Italo mandó un ícono propio (mancuernas de madera) para el encabezado de Entrenamiento. Se le sacó el fondo oscuro y quedó en `app/iconos/paginas/entrenamiento.webp` (132 × 132, transparente). Reemplaza a la pose `espalda-brazo-arriba.webp` (el archivo viejo queda).
+- Los íconos de página que vengan van en `app/iconos/paginas/`: PNG transparente, cuadrado, ≥ 512 px; se pasan a WebP de 132 px.
+- Pendiente: que Italo lo pruebe en el artefacto y confirme para fusionar.
+
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · PR único de comentarios y «+ Crear rutina» más suave
 
 - Italo pidió volver al flujo de antes: todos sus comentarios del artefacto van en un solo PR (el 152), él prueba en el artefacto y se fusiona todo junto. Se juntaron ahí los PR 168 y 169 (cerrados).
