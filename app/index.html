@@ -950,6 +950,12 @@ main.app.pasando { opacity: 0; }
 /* carrusel de ejercicios en Entrenamiento (Italo 2026-12-05) */
 .sec-recup { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
 .sec-t { display: flex; align-items: center; justify-content: space-between; min-height: 0; margin: 6px 2px -8px; }
+/* "+ Crear rutina" chico, a la derecha del título Rutinas (Italo 2026-12-22) */
+.crear-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; }
+.crear-op { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+.crear-op svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+.crear-op:active { transform: scale(.97); }
+.sec-t .sec-btn { padding: 5px 10px; min-height: 0; font-size: 12.5px; margin-right: -2px; }
 /* Semana de rutinas (Italo 2026-12-10): 7 días como hojas de calendario + "Todas". Se arrastra de un día a otro. */
 /* 2 columnas como la imagen de Italo: LUN–JUE a la izquierda, VIE–DOM y Todas a la derecha (Italo 2026-12-10) */
 .sem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 14px 10px; margin: 14px 0 4px; }
@@ -1474,6 +1480,12 @@ body::before {
 .sem-dia { background: var(--vidrio-panel); border-color: var(--vidrio-borde); border-radius: 12px; box-shadow: var(--vidrio-brillo); transition: transform 160ms var(--ease-out); }
 .sem-dia.hoy { border-color: var(--accent); }
 .sem-dia.sel { background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 10%, transparent)); }
+/* día ya entrenado: verde si cumplió (80% o más de sus series), naranjo si quedó a medias, como el gráfico de cumplimiento */
+.sem-dia.cump-ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 24%, transparent); }
+.sem-dia.cump-mid { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 24%, transparent); }
+.sem-dia.cump-ok.sel { background: color-mix(in srgb, var(--ok) 38%, transparent); }
+.sem-dia.cump-mid.sel { background: color-mix(in srgb, var(--warn) 38%, transparent); }
+.sem-dia.cump-ok .sem-n { color: var(--ok); } .sem-dia.cump-mid .sem-n { color: var(--warn); }
 /* las hojas de la semana no se achican: se arrastran rutinas sobre ellas */
 /* lista de rutinas del día */
 .rut-list { padding: 4px 12px; }
@@ -3151,7 +3163,11 @@ function act(a, v) {
       S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === nuevas[0].id); window.scrollTo(0, 0);
       setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${nuevas[0].id}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); break;
     }
-    case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
+    // «+ Crear rutina» pregunta cómo: a mano o según el objetivo (Italo 2026-12-22: lo de «Rutinas guiadas» va aquí dentro)
+    case 'rutNew': S.crearVer = S.empVer ? 'emp' : 'sem'; S.empVer = false; break;
+    case 'crearCerrar': S.crearVer = null; break;
+    case 'crearObjetivo': S.crearVer = null; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; break;
+    case 'crearManual': if (S.crearVer === 'emp') { S.crearVer = null; return act('empNueva'); } S.crearVer = null; RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
       // creada mirando un día: queda en ese día (al aceptarla)
       { const d = semVista(); S.edNuevaDia = d < 7 ? d : null; }
       S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; S.edNueva = RUT[S.edRut].id; break;
@@ -4042,7 +4058,7 @@ function empSheet() {
     <span class="eyebrow">Empezar entrenamiento</span><h2>¿Qué entrenas hoy?</h2>
     ${conEx.length ? `<div class="rut-list emp-list">${grupos.map(([t, xs, d]) => `<span class="eyebrow emp-dia">${t}</span>${xs.map(x => item(x, d)).join('')}`).join('')}</div>` : ''}
     ${empLibreBoton()}
-    <div class="btn-row"><button class="btn ${conEx.length ? 'ghost' : 'primary'}" data-a="empNueva">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>
+    <button class="btn ${conEx.length ? 'ghost' : 'primary'} block" data-a="rutNew">+ Crear rutina</button>
   </div></div>`;
 }
 // Rutinas base (Italo 2026-12-05): planes listos para quien parte. Tocar uno muestra sus rutinas; se copian y quedan como propias.
@@ -4068,6 +4084,15 @@ function baseRutinas(p, clave) {
     </div>`;
   }).join('');
 }
+function crearSheet() {
+  return `<div class="sheet-bg" data-a="crearCerrar"><div class="sheet crear-sheet" data-a="noop">
+    <span class="eyebrow">Crear rutina</span><h2>¿Cómo la armas?</h2>
+    <div class="crear-ops">
+      <button class="crear-op" data-a="crearManual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Personalizada</b><span class="small muted">Eliges cada ejercicio</span></button>
+      <button class="crear-op" data-a="crearObjetivo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><b>Según mi objetivo</b><span class="small muted">Días, tiempo y meta</span></button>
+    </div>
+  </div></div>`;
+}
 function baseSheet() {
   const B = S.base, p = !B.listos && B.preview ? baseArmado() : null;
   const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
@@ -4089,7 +4114,7 @@ function baseSheet() {
       </div>` : ''}
     </div>`;
   return `<div class="sheet-bg" data-a="baseCerrar"><div class="sheet emp-sheet base-sheet" data-a="noop">
-    <span class="eyebrow">Rutinas guiadas</span><h2>${B.listos ? 'Planes listos' : 'Arma tu plan'}</h2>
+    <span class="eyebrow">Según mi objetivo</span><h2>${B.listos ? 'Planes listos' : 'Arma tu plan'}</h2>
     ${B.listos ? `
       <p class="small muted arm-ayuda">Elige un plan para ver qué incluye antes de guardarlo.</p>
       <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
@@ -4480,6 +4505,16 @@ function semPoner(id, d) { S.semana = semNorm(S.semana); if (!S.semana[d].includ
 function semQuitar(id, d) { S.semana = semNorm(S.semana); S.semana[d] = S.semana[d].filter(x => x !== id); }
 // día que se ve abajo: el que tocaste; si no, hoy; y si la semana está vacía, todas (así quien parte ve sus rutinas)
 const semVista = () => S.semDia != null ? S.semDia : (S.semana || []).some((_, d) => semIds(d).length) ? hoyDia() : 7;
+// cumplimiento de un día de esta semana ya entrenado: series hechas sobre las de sus rutinas (tope 100%);
+// en un día sin rutinas, lo completo de lo que se hizo. 'ok' desde 80%, si no 'mid' (Italo 2026-12-22: verde o naranjo)
+function semCump(d) {
+  const f = lunesDe(new Date()); f.setDate(f.getDate() + d);
+  if (f > new Date()) return null;
+  const k = diaKey(f), ses = HIST.filter(h => diaKey(h.f) === k); if (!ses.length) return null;
+  const plan = semIds(d).reduce((a, id) => a + setsRut(RUT.findIndex(r => r.id === id)), 0);
+  const pct = plan ? Math.min(1, ses.reduce((a, h) => a + (h.n || 0), 0) / plan) : ses.reduce((a, h) => a + h.sd, 0) / ses.length;
+  return pct >= .8 ? 'ok' : 'mid';
+}
 function semHtml() {
   const sel = semVista(), hoy = hoyDia(), nom = id => { const r = RUT.find(x => x.id === id); return r ? r.name : ''; };
   // el Comodín (lo que falta de la semana) va siempre en el último día, el domingo (Italo 2026-12-10); no se arrastra
@@ -4490,7 +4525,8 @@ function semHtml() {
     const ids = semIds(d), rec = d === semRecup() && auto ? auto : null, max = 3, propias = ids.slice(0, rec ? max - 1 : max);
     const total = ids.length + (rec ? 1 : 0), vistas = propias.length + (rec ? 1 : 0);
     const nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])];
-    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${vistas ? '' : ' vacio'}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
+    const cump = semCump(d);
+    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${vistas ? '' : ' vacio'}${cump ? ` cump-${cump}` : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}${cump ? (cump === 'ok' ? ', cumplido' : ', cumplido en parte') : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
       <span class="sem-n">${SEM_L[d].toUpperCase()}</span>
       ${vistas ? `<span class="sem-cuerpo"><span class="sem-arr" data-chip="${d},${SEM_TODO}" data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])])}</span><span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
     </button>`;
@@ -4524,12 +4560,11 @@ function viewInicio() {
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
-    <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
+    <div class="sec-t"><span class="eyebrow">Rutinas</span><button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></div>
     ${semHtml()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
     ${empLibreBoton()}
-    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>
     ${sesionesAnteriores()}`;
 }
 
@@ -5348,6 +5383,7 @@ function render() {
   ${S.perfilF ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
+  ${S.crearVer ? crearSheet() : ''}
   ${S.base ? baseSheet() : ''}
   ${S.horaVer && S.startAt ? horaSheet() : ''}
   ${S.salidaProp && S.startAt && !S.horaVer && !S.finConf ? salidaSheet() : ''}
