@@ -43,6 +43,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Rutina en ejecución: descanso, resumen y peso
+- Pedido de Italo (6 puntos sobre la sesión en curso):
+  1. El descanso sigue a la vista al terminar un ejercicio y al pasar a otro (antes desaparecía).
+  2. El descanso es cronómetro: cuenta hacia arriba con una meta (la de antes, ajustable ±15 s). Al llegar suena un aviso suave (dos notas, WebAudio) y vibra; sigue corriendo en rojo. «Saltar» pasó a «Listo».
+  3. Se registra cada descanso (entre series o entre ejercicios) en `S.descansos`; al terminar va como JSON en `sesiones.notas` (`{"descansos":[{de,a,s,tipo,aprox}]}`), sin cambiar la base. Sin «Listo», se estima: hasta la marca siguiente menos 40 s (≈).
+  4. Al terminar una sesión con series se abre la página «Resumen del entrenamiento»: duración, series, ejercicios, peso movido, récords, avance por ejercicio frente a la última vez, descansos y músculos trabajados.
+  5. Tocar la foto de la opción elegida abre cómo se hace el ejercicio (antes la marcaba ocupada y saltaba a otra, por eso «a veces se abría y otras no»). «Está ocupada: usar otra opción» quedó dentro de esa ventana.
+  6. Cambiar el peso de una serie lo copia a las de abajo que aún no marcas, salvo las que ya cambiaste a mano.
+- Pendiente: que Italo lo pruebe en el artefacto y en su Android (sonido y vibración). Va en el PR 173.
+
 ## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Series pendientes muestra lo que faltó en rojo
 - Pedido de Italo: en la tarjeta de Series pendientes, bajo el título, el total de series que quedaron sin hacer en rojo, contando solo las rutinas ya realizadas esta semana; y en el detalle, primero esos ejercicios y series en rojo.
 - `pendientesSemana()` ahora deja también `PEND_EX` (series sin hacer por ejercicio, menos las recuperadas de más en ese mismo ejercicio). La tarjeta muestra «N series sin hacer» y el detalle una lista «Sin hacer en tus rutinas» antes de «Para recuperarlas» (lo que propone el Comodín).
