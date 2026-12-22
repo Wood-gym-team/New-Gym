@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo "Actualizar artefacto") · PR único de comentarios y «+ Crear rutina» más suave
+
+- Italo pidió volver al flujo de antes: todos sus comentarios del artefacto van en un solo PR (el 152), él prueba en el artefacto y se fusiona todo junto. Se juntaron ahí los PR 168 y 169 (cerrados).
+- Comentario: «+ Crear rutina» destaca menos, con el mismo vidrio del recuadro de ejercicios y texto apagado.
+- Pendiente: que Italo pruebe y confirme para fusionar.
+
 ## 2026-12-22 · Claude (hilo "Ordenar rutinas por día de la semana") · Días de la semana pintados según cumplimiento
 
 - Italo (comentario en el artefacto): "cuando se cumple con el día, que se pinte verde o naranjo (colores del gráfico de cumplimiento) según el cumplimiento del día". Cada día de esta semana ya entrenado se pinta: verde si las series hechas ese día llegan al 80% de las series de sus rutinas, naranjo si no. Sin rojo, porque Italo nombró solo verde y naranjo. En un día sin rutinas asignadas se usa lo completo de cada sesión hecha. Función `semCump(d)`, clases `.cump-ok` y `.cump-mid`.

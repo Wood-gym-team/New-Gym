@@ -957,6 +957,8 @@ main.app.pasando { opacity: 0; }
 .crear-op svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
 .crear-op:active { transform: scale(.97); }
 .sec-t .sec-btn { padding: 5px 10px; min-height: 0; font-size: 12.5px; margin-right: -2px; }
+/* «+ Crear rutina» con el mismo vidrio suave del recuadro de ejercicios, para que no destaque (Italo 2026-12-22) */
+.sec-t .btn.sec-btn { background: var(--vidrio-panel); border-color: var(--vidrio-borde); box-shadow: var(--vidrio-brillo); color: var(--muted); font-weight: 600; }
 /* Semana de rutinas (Italo 2026-12-10): 7 días como hojas de calendario + "Todas". Se arrastra de un día a otro. */
 /* 2 columnas como la imagen de Italo: LUN–JUE a la izquierda, VIE–DOM y Todas a la derecha (Italo 2026-12-10) */
 .sem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 14px 10px; margin: 14px 0 4px; }
