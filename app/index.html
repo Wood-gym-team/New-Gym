@@ -950,6 +950,8 @@ main.app.pasando { opacity: 0; }
 /* carrusel de ejercicios en Entrenamiento (Italo 2026-12-05) */
 .sec-recup { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
 .sec-t { display: flex; align-items: center; justify-content: space-between; min-height: 0; margin: 6px 2px -8px; }
+/* "+ Crear rutina" chico, a la derecha del título Rutinas (Italo 2026-12-22) */
+.sec-t .sec-btn { padding: 5px 10px; min-height: 0; font-size: 12.5px; margin-right: -2px; }
 /* Semana de rutinas (Italo 2026-12-10): 7 días como hojas de calendario + "Todas". Se arrastra de un día a otro. */
 /* 2 columnas como la imagen de Italo: LUN–JUE a la izquierda, VIE–DOM y Todas a la derecha (Italo 2026-12-10) */
 .sem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 14px 10px; margin: 14px 0 4px; }
@@ -4544,12 +4546,12 @@ function viewInicio() {
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
     ${exCarrusel()}
-    <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
+    <div class="sec-t"><span class="eyebrow">Rutinas</span><button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></div>
     ${semHtml()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
     ${empLibreBoton()}
-    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>`;
+    <button class="btn ghost block" data-a="baseAbrir">Rutinas guiadas</button>`;
 }
 
 function sesionGuiadaHtml() {
