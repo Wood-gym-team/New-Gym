@@ -47,6 +47,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - Italo (comentario en el artefacto): "cuando se cumple con el día, que se pinte verde o naranjo (colores del gráfico de cumplimiento) según el cumplimiento del día". Cada día de esta semana ya entrenado se pinta: verde si las series hechas ese día llegan al 80% de las series de sus rutinas, naranjo si no. Sin rojo, porque Italo nombró solo verde y naranjo. En un día sin rutinas asignadas se usa lo completo de cada sesión hecha. Función `semCump(d)`, clases `.cump-ok` y `.cump-mid`.
 - Italo (otro comentario): el botón "+ Crear rutina" arriba, más chico, a la derecha de "Rutinas". Ahora va ahí (clase `.sec-btn`); abajo queda solo "Rutinas guiadas".
+- Italo (otro comentario, en «Rutinas guiadas»): que vaya dentro de «Crear rutina», con una opción a mano y otra según el objetivo, sin llamarla «automática» ni «Rutinas guiadas». «+ Crear rutina» (arriba y en «¿Qué entrenas hoy?») abre ahora la ventana «¿Cómo la armas?» con **Personalizada** y **Según mi objetivo** (`crearSheet`, `S.crearVer`). Se sacó el botón «Rutinas guiadas».
 - Pendiente: que Italo lo pruebe y apruebe el PR.
 - Commit: el de este PR.
 

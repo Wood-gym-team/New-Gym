@@ -951,6 +951,10 @@ main.app.pasando { opacity: 0; }
 .sec-recup { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
 .sec-t { display: flex; align-items: center; justify-content: space-between; min-height: 0; margin: 6px 2px -8px; }
 /* "+ Crear rutina" chico, a la derecha del título Rutinas (Italo 2026-12-22) */
+.crear-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; }
+.crear-op { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+.crear-op svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+.crear-op:active { transform: scale(.97); }
 .sec-t .sec-btn { padding: 5px 10px; min-height: 0; font-size: 12.5px; margin-right: -2px; }
 /* Semana de rutinas (Italo 2026-12-10): 7 días como hojas de calendario + "Todas". Se arrastra de un día a otro. */
 /* 2 columnas como la imagen de Italo: LUN–JUE a la izquierda, VIE–DOM y Todas a la derecha (Italo 2026-12-10) */
@@ -3162,7 +3166,11 @@ function act(a, v) {
       S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === nuevas[0].id); window.scrollTo(0, 0);
       setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${nuevas[0].id}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); break;
     }
-    case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
+    // «+ Crear rutina» pregunta cómo: a mano o según el objetivo (Italo 2026-12-22: lo de «Rutinas guiadas» va aquí dentro)
+    case 'rutNew': S.crearVer = S.empVer ? 'emp' : 'sem'; S.empVer = false; break;
+    case 'crearCerrar': S.crearVer = null; break;
+    case 'crearObjetivo': S.crearVer = null; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; break;
+    case 'crearManual': if (S.crearVer === 'emp') { S.crearVer = null; return act('empNueva'); } S.crearVer = null; RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
       // creada mirando un día: queda en ese día (al aceptarla)
       { const d = semVista(); S.edNuevaDia = d < 7 ? d : null; }
       S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; S.edNueva = RUT[S.edRut].id; break;
@@ -4053,7 +4061,7 @@ function empSheet() {
     <span class="eyebrow">Empezar entrenamiento</span><h2>¿Qué entrenas hoy?</h2>
     ${conEx.length ? `<div class="rut-list emp-list">${grupos.map(([t, xs, d]) => `<span class="eyebrow emp-dia">${t}</span>${xs.map(x => item(x, d)).join('')}`).join('')}</div>` : ''}
     ${empLibreBoton()}
-    <div class="btn-row"><button class="btn ${conEx.length ? 'ghost' : 'primary'}" data-a="empNueva">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>
+    <button class="btn ${conEx.length ? 'ghost' : 'primary'} block" data-a="rutNew">+ Crear rutina</button>
   </div></div>`;
 }
 // Rutinas base (Italo 2026-12-05): planes listos para quien parte. Tocar uno muestra sus rutinas; se copian y quedan como propias.
@@ -4079,6 +4087,15 @@ function baseRutinas(p, clave) {
     </div>`;
   }).join('');
 }
+function crearSheet() {
+  return `<div class="sheet-bg" data-a="crearCerrar"><div class="sheet crear-sheet" data-a="noop">
+    <span class="eyebrow">Crear rutina</span><h2>¿Cómo la armas?</h2>
+    <div class="crear-ops">
+      <button class="crear-op" data-a="crearManual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Personalizada</b><span class="small muted">Eliges cada ejercicio</span></button>
+      <button class="crear-op" data-a="crearObjetivo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><b>Según mi objetivo</b><span class="small muted">Días, tiempo y meta</span></button>
+    </div>
+  </div></div>`;
+}
 function baseSheet() {
   const B = S.base, p = !B.listos && B.preview ? baseArmado() : null;
   const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
@@ -4100,7 +4117,7 @@ function baseSheet() {
       </div>` : ''}
     </div>`;
   return `<div class="sheet-bg" data-a="baseCerrar"><div class="sheet emp-sheet base-sheet" data-a="noop">
-    <span class="eyebrow">Rutinas guiadas</span><h2>${B.listos ? 'Planes listos' : 'Arma tu plan'}</h2>
+    <span class="eyebrow">Según mi objetivo</span><h2>${B.listos ? 'Planes listos' : 'Arma tu plan'}</h2>
     ${B.listos ? `
       <p class="small muted arm-ayuda">Elige un plan para ver qué incluye antes de guardarlo.</p>
       <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
@@ -4551,7 +4568,7 @@ function viewInicio() {
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
     ${empLibreBoton()}
-    <button class="btn ghost block" data-a="baseAbrir">Rutinas guiadas</button>`;
+`;
 }
 
 function sesionGuiadaHtml() {
@@ -5369,6 +5386,7 @@ function render() {
   ${S.perfilF ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
+  ${S.crearVer ? crearSheet() : ''}
   ${S.base ? baseSheet() : ''}
   ${S.horaVer && S.startAt ? horaSheet() : ''}
   ${S.salidaProp && S.startAt && !S.horaVer && !S.finConf ? salidaSheet() : ''}
