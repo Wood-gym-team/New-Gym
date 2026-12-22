@@ -43,6 +43,26 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo "Actualizar artefacto") · PR único de comentarios y «+ Crear rutina» más suave
+
+- Italo pidió volver al flujo de antes: todos sus comentarios del artefacto van en un solo PR (el 152), él prueba en el artefacto y se fusiona todo junto. Se juntaron ahí los PR 168 y 169 (cerrados).
+- Comentario: «+ Crear rutina» destaca menos, con el mismo vidrio del recuadro de ejercicios y texto apagado.
+- Italo: en las fichas de Core, «Oblicuos» pintaba el abdomen del medio. En el WebP los oblicuos se unen con el abdomen abajo; `muneco.js` los separa con una línea (`ladoOblicuo`) y suma la región `obl`. Fuera de las fichas se pinta igual que el abdomen, salvo que se pida `obl` aparte; el volumen sigue contando oblicuos como abdomen.
+- Pendiente: que Italo pruebe y confirme para fusionar.
+
+## 2026-12-22 · Claude (hilo "Ordenar rutinas por día de la semana") · Días de la semana pintados según cumplimiento
+
+- Italo (comentario en el artefacto): "cuando se cumple con el día, que se pinte verde o naranjo (colores del gráfico de cumplimiento) según el cumplimiento del día". Cada día de esta semana ya entrenado se pinta: verde si las series hechas ese día llegan al 80% de las series de sus rutinas, naranjo si no. Sin rojo, porque Italo nombró solo verde y naranjo. En un día sin rutinas asignadas se usa lo completo de cada sesión hecha. Función `semCump(d)`, clases `.cump-ok` y `.cump-mid`.
+- Italo (otro comentario): el botón "+ Crear rutina" arriba, más chico, a la derecha de "Rutinas". Ahora va ahí (clase `.sec-btn`); abajo queda solo "Rutinas guiadas".
+- Italo (otro comentario, en «Rutinas guiadas»): que vaya dentro de «Crear rutina», con una opción a mano y otra según el objetivo, sin llamarla «automática» ni «Rutinas guiadas». «+ Crear rutina» (arriba y en «¿Qué entrenas hoy?») abre ahora la ventana «¿Cómo la armas?» con **Personalizada** y **Según mi objetivo** (`crearSheet`, `S.crearVer`). Se sacó el botón «Rutinas guiadas».
+- Pendiente: que Italo lo pruebe y apruebe el PR.
+- Commit: el de este PR.
+
+## 2026-12-22 · Claude (hilo "Agregar botón para empezar entrenamiento") · Botón Entrenar en el encabezado de Entrenamiento
+
+- Comentario de Italo en el artefacto: el encabezado de Entrenamiento lleva el mismo botón «Entrenar»/«Seguir» de Inicio, y se quita el botón «Entrenar sin rutina» de debajo de la lista (sigue dentro de la ventana que abre Entrenar).
+- Pendiente: ok de Italo para fusionar. Choca en una línea vecina con el PR 152 (Sesiones anteriores al final de Entrenamiento); quien fusione segundo trae main.
+
 ## 2026-12-21 · Claude (hilo "Hacer fluido el editor de rutinas") · Colores en los mini gráficos de Progreso
 
 - Italo pidió que los mini gráficos de Cumplimiento y Constancia (resumen plegado en Progreso) tengan los colores del gráfico de Inicio. `miniBarras` recibe la clase por nivel (`nivel(pts) || 'ok'`); en Constancia se usa el cumplimiento de la misma semana. El CSS `.pg-resumen-grafico rect.ok/mid/low` ya existía.
@@ -83,6 +103,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Pendiente: que Italo lo pruebe en la versión de prueba del PR; después ordenar su cuenta real (borrar lo de prueba que ya esté ahí). Commit: el de este PR.
 
 ---
+
+## 2026-12-16 · Claude (hilo "Actualizar artefacto") · Entrenamientos anteriores en Entrenamiento
+
+- Comentario de Italo en el artefacto: "Sesiones anteriores" sale de Cuenta y va al final de Entrenamiento como «Entrenamientos anteriores», discreto (título chico tipo sección, plegado, sin tarjeta). Al abrirlo es la misma lista y la misma hoja para corregir o borrar.
+- Después (Italo): que sea una sección, no plegada. Título «Entrenamientos anteriores» como «Rutinas», muestra los 3 últimos y «Ver todos (N)» a la derecha del título.
+- Pendiente: nada.
+
 
 ## 2026-12-16 · Claude (hilo "Hacer del Comodín un día de rutina") · Día comodín como día de rutina
 

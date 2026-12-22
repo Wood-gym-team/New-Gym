@@ -165,6 +165,7 @@ p { margin: 0; }
 .marca-gym { aspect-ratio: 310 / 96; background: var(--marca-ambar); -webkit-mask-image: url(iconos/marca-gym.png); mask-image: url(iconos/marca-gym.png); }
 .top.cab-pestana { justify-content: flex-start; gap: 10px; min-height: 57px; }
 .cab-pestana img { width: calc(32px - 6px * var(--hp)); height: calc(32px - 6px * var(--hp)); flex: none; object-fit: contain; }
+.cab-pestana .emp-btn { margin-left: auto; }
 .top.cab-pestana h1 { font-size: calc(22px - 4px * var(--hp)); line-height: 1.05; }
 .clock { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .clock { display: flex; align-items: center; gap: 6px; }
@@ -950,6 +951,14 @@ main.app.pasando { opacity: 0; }
 /* carrusel de ejercicios en Entrenamiento (Italo 2026-12-05) */
 .sec-recup { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
 .sec-t { display: flex; align-items: center; justify-content: space-between; min-height: 0; margin: 6px 2px -8px; }
+/* "+ Crear rutina" chico, a la derecha del título Rutinas (Italo 2026-12-22) */
+.crear-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; }
+.crear-op { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+.crear-op svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+.crear-op:active { transform: scale(.97); }
+.sec-t .sec-btn { padding: 5px 10px; min-height: 0; font-size: 12.5px; margin-right: -2px; }
+/* «+ Crear rutina» con el mismo vidrio suave del recuadro de ejercicios, para que no destaque (Italo 2026-12-22) */
+.sec-t .btn.sec-btn { background: var(--vidrio-panel); border-color: var(--vidrio-borde); box-shadow: var(--vidrio-brillo); color: var(--muted); font-weight: 600; }
 /* Semana de rutinas (Italo 2026-12-10): 7 días como hojas de calendario + "Todas". Se arrastra de un día a otro. */
 /* 2 columnas como la imagen de Italo: LUN–JUE a la izquierda, VIE–DOM y Todas a la derecha (Italo 2026-12-10) */
 .sem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 14px 10px; margin: 14px 0 4px; }
@@ -1124,6 +1133,8 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
   @keyframes pop { from { transform: translateY(4px); opacity: .4; } to { transform: none; opacity: 1; } }
 }
 .hs-list { display: flex; flex-direction: column; }
+.hs-bajo { margin-top: 2px; }
+.sec-link { border: 0; background: none; padding: 6px 0; font: 500 13px/1.2 var(--body); color: var(--accent); cursor: pointer; }
 .hs-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 2px; border: 0; border-bottom: 1px solid var(--surface-2); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
 .hs-row:last-child { border-bottom: 0; }
 /* Cuenta: un perfil arriba, accesos en filas y acciones de cuenta al pie. */
@@ -1472,6 +1483,12 @@ body::before {
 .sem-dia { background: var(--vidrio-panel); border-color: var(--vidrio-borde); border-radius: 12px; box-shadow: var(--vidrio-brillo); transition: transform 160ms var(--ease-out); }
 .sem-dia.hoy { border-color: var(--accent); }
 .sem-dia.sel { background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 10%, transparent)); }
+/* día ya entrenado: verde si cumplió (80% o más de sus series), naranjo si quedó a medias, como el gráfico de cumplimiento */
+.sem-dia.cump-ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 24%, transparent); }
+.sem-dia.cump-mid { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 24%, transparent); }
+.sem-dia.cump-ok.sel { background: color-mix(in srgb, var(--ok) 38%, transparent); }
+.sem-dia.cump-mid.sel { background: color-mix(in srgb, var(--warn) 38%, transparent); }
+.sem-dia.cump-ok .sem-n { color: var(--ok); } .sem-dia.cump-mid .sem-n { color: var(--warn); }
 /* las hojas de la semana no se achican: se arrastran rutinas sobre ellas */
 /* lista de rutinas del día */
 .rut-list { padding: 4px 12px; }
@@ -2335,16 +2352,12 @@ function viewLogin() {
     <button class="btn ghost block" data-a="lgInvitado">Usar sin cuenta (queda solo en este celular)</button>
   </main>`;
 }
-// Sesiones anteriores: van en Cuenta desde el 2026-12-03 (Italo las sacó de Inicio)
-function sesionesCuenta() {
-  const lista = [...HIST].reverse().filter(h => h.id !== S.sesionId).slice(0, S.histTodas ? 200 : 3);
-  const total = HIST.filter(h => h.id !== S.sesionId).length;
-  return `<section class="card">
-    <h2><button class="hs-row cuenta-fila" data-a="hsFold" aria-expanded="${!S.hsFold}"><span><span class="cuenta-titulo">Sesiones anteriores</span>${total ? `<span class="small muted">${total} en 12 semanas</span>` : ''}</span><span class="fold-chev ${S.hsFold ? '' : 'open'}" aria-hidden="true">›</span></button></h2>
-    ${S.hsFold ? '' : lista.length ? `<div class="hs-list">${lista.map(h => `<button class="hs-row" data-a="hsAbrir" data-v="${h.id}"><span><b>${fechaTxt(h.f)}</b> · ${esc(h.nombre)}</span><span class="small muted">${h.n} serie${h.n === 1 ? '' : 's'} ›</span></button>`).join('')}</div>
-    ${total > lista.length ? `<button class="btn ghost block" data-a="hsTodas">Ver todas</button>` : ''}`
-    : '<p class="small muted">Todavía no hay sesiones. Las que termines aparecen aquí y las puedes revisar, corregir o borrar.</p>'}
-  </section>`;
+// Entrenamientos anteriores: abajo y discretos en Entrenamiento (Italo 2026-12-16; antes en Cuenta desde el 2026-12-03)
+function sesionesAnteriores() {
+  const todas = HIST.filter(h => h.id !== S.sesionId).reverse(), lista = todas.slice(0, S.histTodas ? 200 : 3);
+  return `<div class="sec-t"><span class="eyebrow">Entrenamientos anteriores</span>${todas.length > lista.length ? `<button class="sec-link small" data-a="hsTodas">Ver todos (${todas.length})</button>` : ''}</div>
+  <section class="hs-bajo">${lista.length ? `<div class="hs-list">${lista.map(h => `<button class="hs-row" data-a="hsAbrir" data-v="${h.id}"><span><b>${fechaTxt(h.f)}</b> · ${esc(h.nombre)}</span><span class="small muted">${h.n} serie${h.n === 1 ? '' : 's'} ›</span></button>`).join('')}</div>`
+    : '<p class="small muted">Todavía no hay entrenamientos. Los que termines aparecen aquí y los puedes revisar, corregir o borrar.</p>'}</section>`;
 }
 function hsSheet() {
   const V = S.hsVer; if (!V) return '';
@@ -2589,7 +2602,6 @@ function viewCuenta() {
     </section>
     ${perfilCard()}
     ${iaCard()}
-    ${sesionesCuenta()}
     ${disenoCard()}
     ${comentariosCard()}
     ${datosCard()}
@@ -3154,7 +3166,11 @@ function act(a, v) {
       S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === nuevas[0].id); window.scrollTo(0, 0);
       setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${nuevas[0].id}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); break;
     }
-    case 'rutNew': RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
+    // «+ Crear rutina» pregunta cómo: a mano o según el objetivo (Italo 2026-12-22: lo de «Rutinas guiadas» va aquí dentro)
+    case 'rutNew': S.crearVer = S.empVer ? 'emp' : 'sem'; S.empVer = false; break;
+    case 'crearCerrar': S.crearVer = null; break;
+    case 'crearObjetivo': S.crearVer = null; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; break;
+    case 'crearManual': if (S.crearVer === 'emp') { S.crearVer = null; return act('empNueva'); } S.crearVer = null; RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
       // creada mirando un día: queda en ese día (al aceptarla)
       { const d = semVista(); S.edNuevaDia = d < 7 ? d : null; }
       S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; S.edNueva = RUT[S.edRut].id; break;
@@ -4045,7 +4061,7 @@ function empSheet() {
     <span class="eyebrow">Empezar entrenamiento</span><h2>¿Qué entrenas hoy?</h2>
     ${conEx.length ? `<div class="rut-list emp-list">${grupos.map(([t, xs, d]) => `<span class="eyebrow emp-dia">${t}</span>${xs.map(x => item(x, d)).join('')}`).join('')}</div>` : ''}
     ${empLibreBoton()}
-    <div class="btn-row"><button class="btn ${conEx.length ? 'ghost' : 'primary'}" data-a="empNueva">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>
+    <button class="btn ${conEx.length ? 'ghost' : 'primary'} block" data-a="rutNew">+ Crear rutina</button>
   </div></div>`;
 }
 // Rutinas base (Italo 2026-12-05): planes listos para quien parte. Tocar uno muestra sus rutinas; se copian y quedan como propias.
@@ -4071,6 +4087,15 @@ function baseRutinas(p, clave) {
     </div>`;
   }).join('');
 }
+function crearSheet() {
+  return `<div class="sheet-bg" data-a="crearCerrar"><div class="sheet crear-sheet" data-a="noop">
+    <span class="eyebrow">Crear rutina</span><h2>¿Cómo la armas?</h2>
+    <div class="crear-ops">
+      <button class="crear-op" data-a="crearManual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Personalizada</b><span class="small muted">Eliges cada ejercicio</span></button>
+      <button class="crear-op" data-a="crearObjetivo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><b>Según mi objetivo</b><span class="small muted">Días, tiempo y meta</span></button>
+    </div>
+  </div></div>`;
+}
 function baseSheet() {
   const B = S.base, p = !B.listos && B.preview ? baseArmado() : null;
   const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
@@ -4092,7 +4117,7 @@ function baseSheet() {
       </div>` : ''}
     </div>`;
   return `<div class="sheet-bg" data-a="baseCerrar"><div class="sheet emp-sheet base-sheet" data-a="noop">
-    <span class="eyebrow">Rutinas guiadas</span><h2>${B.listos ? 'Planes listos' : 'Arma tu plan'}</h2>
+    <span class="eyebrow">Según mi objetivo</span><h2>${B.listos ? 'Planes listos' : 'Arma tu plan'}</h2>
     ${B.listos ? `
       <p class="small muted arm-ayuda">Elige un plan para ver qué incluye antes de guardarlo.</p>
       <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
@@ -4320,8 +4345,8 @@ const EXZ_MUS = {
   'Aductores': { m: ['adu'], v: '240,470,340,300' },
   'Pantorrillas': { m: ['pant'], v: '845,720,350,330' },
   'Abdomen': { m: ['abs'], v: '270,250,280,280', sinEnf: 'oblicuos' },
-  // el muñeco no tiene oblicuos aparte (cuentan como abdomen): se filtra por el campo enfoque de data/ejercicios.json
-  'Oblicuos': { m: ['abs'], v: '250,300,200,200', enf: 'oblicuos' },
+  // los oblicuos cuentan como abdomen (se filtra por el campo enfoque de data/ejercicios.json), pero el muñeco los pinta aparte (fig)
+  'Oblicuos': { m: ['abs'], fig: ['obl'], v: '250,300,200,200', enf: 'oblicuos' },
   'Lumbar': { m: ['lumbar'], v: '850,330,340,250' },
 };
 const EXZ = [
@@ -4331,8 +4356,9 @@ const EXZ = [
   { n: 'Core', v: '137,30,542,540', secs: [['', ['Abdomen', 'Oblicuos', 'Lumbar']]] },
   { n: 'Tren inferior', v: '262,470,296,610', secs: [['', ['Cuádriceps', 'Isquios y glúteos', 'Aductores', 'Pantorrillas']]] },
 ];
-EXZ.forEach(z => { z.mus = z.secs.flatMap(([, ns]) => ns); z.m = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].m))]; });
-const exzLv = ms => { const o = {}; ms.forEach(m => o[m] = { v: 1 }); return o; };
+EXZ.forEach(z => { z.mus = z.secs.flatMap(([, ns]) => ns); z.m = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].m))]; z.fig = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].fig || EXZ_MUS[n].m))]; });
+// obl va siempre explícito: así «Abdomen» pinta solo el centro y «Oblicuos» solo los costados
+const exzLv = ms => { const o = { obl: { v: 0 } }; ms.forEach(m => o[m] = { v: 1 }); return o; };
 const exzFig = (ms, v) => window.MUNECO.html(exzLv(ms), v);
 const exzTodosIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>';
 // ejercicios de una zona o de un músculo: los que lo trabajan como principal (y aparte, los que lo trabajan de secundario)
@@ -4347,7 +4373,7 @@ const exzIds = (g, sec) => Object.keys(EX).filter(id => {
 function excFila(enHoja, a = 'ex', grupo = S.exGrupo) {
   const on = n => enHoja && (grupo || 'Todos') === n ? ' on' : '';
   return `<div class="exc exz" role="list" aria-label="Ejercicios por zona">
-    ${EXZ.map(z => `<button class="exc-it${on(z.n)}" role="listitem" data-a="${a}Zona" data-v="${z.n}" aria-pressed="${!!on(z.n)}"><span class="exc-fig">${exzFig(z.m, z.v)}</span><span class="exc-n">${z.n}</span></button>`).join('')}
+    ${EXZ.map(z => `<button class="exc-it${on(z.n)}" role="listitem" data-a="${a}Zona" data-v="${z.n}" aria-pressed="${!!on(z.n)}"><span class="exc-fig">${exzFig(z.fig, z.v)}</span><span class="exc-n">${z.n}</span></button>`).join('')}
     <button class="exc-it exz-todos${on('Todos')}" role="listitem" data-a="${a}Todos" aria-pressed="${!!on('Todos')}"><span class="exc-fig"><span class="exz-ico">${exzTodosIco}</span></span><span class="exc-n">Ver todos</span></button>
   </div>`;
 }
@@ -4368,7 +4394,7 @@ function exZonaSheet() {
   // «Ver todos» muestra todas las zonas con sus músculos en una sola hoja (Italo 2026-12-11)
   const todas = S.exZona === 'Todos', z = todas ? null : EXZ.find(x => x.n === S.exZona); if (!todas && !z) return '';
   const n = todas ? Object.keys(EX).length : exzIds(z).length;
-  const card = nm => { const g = EXZ_MUS[nm]; return `<button class="exz-card" data-a="exMus" data-v="${nm}"><span class="exz-circ">${exzFig(g.m, g.v)}</span><span class="exz-cn">${nm}</span></button>`; };
+  const card = nm => { const g = EXZ_MUS[nm]; return `<button class="exz-card" data-a="exMus" data-v="${nm}"><span class="exz-circ">${exzFig(g.fig || g.m, g.v)}</span><span class="exz-cn">${nm}</span></button>`; };
   return `<div class="sheet-bg" data-a="exZonaCerrar"><div class="sheet pick exz-sheet" data-a="noop">
     <div class="ex-cab"><button class="ex-volver" data-a="exZonaCerrar"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button><span class="ex-cab-t">${todas ? 'Músculos' : z.n}</span></div>
     ${(todas ? EXZ : [z]).map(zz => `${todas ? `<h3 class="exz-zona">${zz.n}</h3>` : ''}${zz.secs.map(([t, ns]) => `${t ? `<span class="eyebrow exz-sec">${t}</span>` : ''}<div class="exz-grid">${ns.map(card).join('')}</div>`).join('')}`).join('')}
@@ -4483,6 +4509,16 @@ function semPoner(id, d) { S.semana = semNorm(S.semana); if (!S.semana[d].includ
 function semQuitar(id, d) { S.semana = semNorm(S.semana); S.semana[d] = S.semana[d].filter(x => x !== id); }
 // día que se ve abajo: el que tocaste; si no, hoy; y si la semana está vacía, todas (así quien parte ve sus rutinas)
 const semVista = () => S.semDia != null ? S.semDia : (S.semana || []).some((_, d) => semIds(d).length) ? hoyDia() : 7;
+// cumplimiento de un día de esta semana ya entrenado: series hechas sobre las de sus rutinas (tope 100%);
+// en un día sin rutinas, lo completo de lo que se hizo. 'ok' desde 80%, si no 'mid' (Italo 2026-12-22: verde o naranjo)
+function semCump(d) {
+  const f = lunesDe(new Date()); f.setDate(f.getDate() + d);
+  if (f > new Date()) return null;
+  const k = diaKey(f), ses = HIST.filter(h => diaKey(h.f) === k); if (!ses.length) return null;
+  const plan = semIds(d).reduce((a, id) => a + setsRut(RUT.findIndex(r => r.id === id)), 0);
+  const pct = plan ? Math.min(1, ses.reduce((a, h) => a + (h.n || 0), 0) / plan) : ses.reduce((a, h) => a + h.sd, 0) / ses.length;
+  return pct >= .8 ? 'ok' : 'mid';
+}
 function semHtml() {
   const sel = semVista(), hoy = hoyDia(), nom = id => { const r = RUT.find(x => x.id === id); return r ? r.name : ''; };
   // el Comodín (lo que falta de la semana) va siempre en el último día, el domingo (Italo 2026-12-10); no se arrastra
@@ -4493,7 +4529,8 @@ function semHtml() {
     const ids = semIds(d), rec = d === semRecup() && auto ? auto : null, max = 3, propias = ids.slice(0, rec ? max - 1 : max);
     const total = ids.length + (rec ? 1 : 0), vistas = propias.length + (rec ? 1 : 0);
     const nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])];
-    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${vistas ? '' : ' vacio'}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
+    const cump = semCump(d);
+    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${vistas ? '' : ' vacio'}${cump ? ` cump-${cump}` : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}${cump ? (cump === 'ok' ? ', cumplido' : ', cumplido en parte') : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
       <span class="sem-n">${SEM_L[d].toUpperCase()}</span>
       ${vistas ? `<span class="sem-cuerpo"><span class="sem-arr" data-chip="${d},${SEM_TODO}" data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])])}</span><span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
     </button>`;
@@ -4525,14 +4562,13 @@ function viewInicio() {
   // sin tarjetas a la vista (la que se está creando no aparece hasta aceptarla): "Sin rutinas" en Todas o "Libre" en un día
   const vacia = !lista.some((t, k) => t && RUT[k].id !== S.edNueva);
   return `
-    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp')}
+    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/poses/chicas/espalda-brazo-arriba.webp', empBoton(true))}
     ${exCarrusel()}
-    <div class="sec-t"><span class="eyebrow">Rutinas</span></div>
+    <div class="sec-t"><span class="eyebrow">Rutinas</span><button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></div>
     ${semHtml()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
-    ${empLibreBoton()}
-    <div class="btn-row"><button class="btn ghost" data-a="rutNew">+ Crear rutina</button><button class="btn ghost" data-a="baseAbrir">Rutinas guiadas</button></div>`;
+    ${sesionesAnteriores()}`;
 }
 
 function sesionGuiadaHtml() {
@@ -5210,12 +5246,12 @@ const LEMA_ENTRENAMIENTO = 'Fuerza, cumplimiento y constancia';
 function ruedita(texto = 'Cargando…', grande = false) {
   return `<div class="carga${grande ? ' pantalla' : ''}" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">${texto}</span></div>`;
 }
-function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png') {
+function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png', extra = '') {
   // Encabezado compacto como el de Inicio (Franco 2026-12-11): barra fija de vidrio, pose chica y título, sin bajada
   // (la bajada repetía "Fuerza, cumplimiento y constancia" en cada pestaña y metía ruido). El parámetro queda por si vuelve.
   return `<header class="top cab-pestana">
     <img src="${icono}" width="32" height="32" alt="" data-fija>
-    <h1>${titulo}</h1>
+    <h1>${titulo}</h1>${extra}
   </header>`;
 }
 // casillas de las series (peso, reps, RIR); ver renderTrasCasilla
@@ -5350,6 +5386,7 @@ function render() {
   ${S.perfilF ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
+  ${S.crearVer ? crearSheet() : ''}
   ${S.base ? baseSheet() : ''}
   ${S.horaVer && S.startAt ? horaSheet() : ''}
   ${S.salidaProp && S.startAt && !S.horaVer && !S.finConf ? salidaSheet() : ''}
