@@ -8,7 +8,7 @@ const serieValida = f => entero(f.reps, 0, 32767) && entero(f.rir, 0, 10) && (f.
 
 async function crear(app) {
   const T = { rutinas: new Map(), sesiones: new Map(), series: new Map(), ajustes: new Map() };
-  const ctl = { fallar: {}, colgarApp: false, pedidos: [] };
+  const ctl = { fallar: {}, colgarApp: false, pedidos: [], version: 'prueba-1', falta: null, mudada: false };
   // 12 semanas de ejemplo, las mismas del artefacto
   const guardado = {}, w = {};
   vm.runInNewContext(fs.readFileSync(path.join(app, 'datos-demo.js'), 'utf8'), { window: w, crypto: crypto.webcrypto, setTimeout, console,
@@ -40,8 +40,11 @@ async function crear(app) {
     if (ctl.colgarApp) return; // señal con barras pero sin datos: nunca responde
     const ruta = decodeURIComponent(new URL(q.url, 'http://x').pathname), f = path.join(app, ruta === '/' ? 'index.html' : ruta);
     if (ruta === '/config.js') { r.writeHead(200, { 'Content-Type': 'text/javascript' }); return r.end(`window.GYM_CONFIG = { url: 'http://localhost:${nube.address().port}', clave: 'prueba' };`); }
+    if (ctl.mudada && !ruta.startsWith('/nueva')) { r.writeHead(301, { Location: '/nueva/' }); return r.end(); }
+    if (ruta === '/nueva/') { r.writeHead(200, { 'Content-Type': 'text/html' }); return r.end('<h1 id=nueva>Dirección nueva</h1>'); }
+    if (ruta === `/${ctl.falta}`) { r.writeHead(503); return r.end(); }
     if (!f.startsWith(app) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
-    r.writeHead(200, { 'Content-Type': TIPOS[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f));
+    r.writeHead(200, { 'Content-Type': TIPOS[path.extname(f)] || 'application/octet-stream' }); r.end(/(index\.html|sw\.js)$/.test(f) ? fs.readFileSync(f, 'utf8').replaceAll('__VERSION__', ctl.version) : fs.readFileSync(f));
   });
   await new Promise(ok => sitio.listen(0, '127.0.0.1', ok));
   return { T, ctl, url: `http://localhost:${sitio.address().port}/`, cerrar() { for (const s of [nube, sitio]) { s.closeAllConnections(); s.close(); } } };

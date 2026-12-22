@@ -11,6 +11,11 @@ const entrenar = pg => pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0');
 const marcar = (pg, x = {}) => pg.evaluate(x => { Object.assign(S.draft, { rir: 2 }, x); act('log'); }, x);
 const nuevas = (s, antes) => [...s.T.series.values()].filter(f => !antes.has(f.id));
 
+const conCopia = pg => pg.waitForFunction(async () => {
+  for (const k of await caches.keys()) if (k.startsWith('gym-app-') && await (await caches.open(k)).match('datos/remoto.js')) return !!navigator.serviceWorker.controller;
+  return false;
+}, null, { polling: 200 });
+
 const PRUEBAS = {
   async 'las cuatro pestañas abren'({ pg }) {
     for (const t of ['hoy', 'progreso', 'cuenta', 'inicio']) {
@@ -92,11 +97,25 @@ const PRUEBAS = {
       await DB.sincronizar(); return !!localStorage['gym-pase'];
     }), true, 'el pase sigue');
   },
-  'abre con la señal colgada': Object.assign(async ({ pg, s }) => {
-    await pg.waitForFunction(async () => { for (const k of await caches.keys()) if (k.startsWith('gym-app-') && await (await caches.open(k)).match('datos/remoto.js') && navigator.serviceWorker.controller) return true; return false; }, null, { polling: 200 });
-    s.ctl.colgarApp = true; const t = Date.now();
+  'abre al tiro con la señal colgada': Object.assign(async ({ pg, s }) => {
+    await conCopia(pg); s.ctl.colgarApp = true; const t = Date.now();
     await pg.reload({ waitUntil: 'commit' }); await pg.waitForSelector('nav.tabs', { timeout: 20000 });
-    if (Date.now() - t > 6000) throw new Error(`tardó ${Date.now() - t} ms`);
+    if (Date.now() - t > 2500) throw new Error(`tardó ${Date.now() - t} ms`);
+  }, { sw: true }),
+  'una versión nueva llega sola': Object.assign(async ({ pg, s }) => {
+    await conCopia(pg); s.ctl.version = 'prueba-2'; await pg.reload();
+    await hasta(async () => await pg.evaluate(() => VERSION).catch(() => null) === 'prueba-2', 'la versión nueva');
+  }, { sw: true }),
+  'una versión a medio bajar no rompe la que hay': Object.assign(async ({ pg, s }) => {
+    await conCopia(pg); s.ctl.version = 'prueba-2'; s.ctl.falta = 'catalogo.js'; await pg.reload(); await pg.waitForSelector('nav.tabs'); await espera(1500);
+    igual(await pg.evaluate(async () => [VERSION, (await caches.keys()).filter(k => k.startsWith('gym-app-'))]), ['prueba-1', ['gym-app-prueba-1']], 'sigue la anterior');
+    s.ctl.falta = null; await pg.reload();
+    await hasta(async () => await pg.evaluate(() => VERSION).catch(() => null) === 'prueba-2', 'reintenta y llega');
+  }, { sw: true }),
+  'si la app se muda de dirección, la sigue': Object.assign(async ({ pg, s }) => {
+    await conCopia(pg); s.ctl.mudada = true;
+    await pg.reload(); await espera(800); await pg.reload();
+    await hasta(() => pg.evaluate(() => !!document.getElementById('nueva')).catch(() => false), 'la dirección nueva');
   }, { sw: true }),
 };
 

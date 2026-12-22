@@ -138,6 +138,7 @@ Para quitarle el acceso: `delete from public.lectores_comentarios;` o borra el u
 
 ## Ojo con el plan gratis
 
+- **No trae respaldos.** La copia diaria gratis se activa siguiendo `respaldo/LEEME.md`.
 - **Se pausa solo tras 7 días sin uso** (sin ninguna consulta). Los datos no se pierden: entras a supabase.com y tocas **Restore project** (tarda unos minutos). Mientras está pausado, la app sigue anotando en el celular y sube todo cuando vuelve.
 - Si entrenas al menos una vez por semana, no se pausa. Si quieres evitarlo del todo, se puede agregar un aviso automático semanal (pendiente en `BITACORA.md`).
 - Límites gratis: 500 MB de base de datos y 50.000 usuarios al mes. Un registro de gimnasio usa muy poco (años de series caben en unos pocos MB).

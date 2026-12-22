@@ -1,6 +1,8 @@
 // Service worker: deja la app usable sin señal en el gimnasio.
-// - Archivos de la app: primero la red (para recibir arreglos al tiro) y, si no hay señal,
-//   tarda más de 3 s o el servidor responde con error (404, 500…), la copia guardada.
+// - Archivos de la app: la copia guardada primero (Franco 2026-12-22), así abre al tiro aun con mala señal. Las versiones
+//   nuevas llegan por detrás: al publicar cambia este archivo, el navegador baja la versión entera aparte y, recién
+//   cuando está completa, reemplaza a la anterior y la app se recarga (ver el final de index.html).
+// - Lo demás del sitio: primero la red y, si no hay señal, tarda más de 3 s o responde con error, la copia guardada.
 // - Fotos de ejercicios y fuentes: la copia guardada primero (no cambian).
 // - Supabase no pasa por acá: la capa de datos ya guarda todo en el celular.
 // - Las versiones de prueba de los PR (pr/N/) tampoco: tienen su propio service worker.
@@ -16,11 +18,23 @@ const BASE = [
   'iconos/paginas/entrenamiento.webp', 'iconos/paginas/cuenta.webp',
 ];
 
+// En el computador (sin publicar) no hay versión: se pide siempre a la red para ver los cambios.
+const PUBLICADA = !VERSION.startsWith('__');
+const OPCIONALES = ['config.js']; // no está si la app se publica sin Supabase
+
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(APP);
-    // uno por uno: si falta config.js (copia local sin Supabase) no se cae todo
-    await Promise.all(BASE.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
+    // Todo o nada: si falta un archivo o llega de otra versión, la instalación falla, se sigue con la anterior y el
+    // navegador reintenta después. ?v= evita copias viejas a medio camino.
+    try {
+      await Promise.all(BASE.map(async (u) => {
+        const r = await fetch(new Request(PUBLICADA ? `${u}?v=${VERSION}` : u, { cache: 'reload' }));
+        if (!r.ok) { if (OPCIONALES.includes(u)) return; throw new Error(`${u}: ${r.status}`); }
+        if (u === 'index.html' && !(await r.clone().text()).includes(VERSION)) throw new Error('index.html de otra versión');
+        await c.put(u, r);
+      }));
+    } catch (err) { await caches.delete(APP); throw err; }
     await self.skipWaiting();
   })());
 });
@@ -34,15 +48,9 @@ self.addEventListener('activate', (e) => {
 
 const conTiempo = (p, ms) => new Promise((ok, mal) => { const t = setTimeout(() => mal(new Error('lento')), ms); p.then((r) => { clearTimeout(t); ok(r); }, (e) => { clearTimeout(t); mal(e); }); });
 
-// Con señal mala, el primer archivo que no llega a tiempo basta para saberlo: los demás salen al tiro de la copia guardada.
-// Antes cada tanda (página, código, datos) esperaba sus propios 3 s y abrir la app tomaba unos 13 s. Además así
-// no se mezclan archivos de dos versiones.
-let malaHasta = 0;
-const senalMala = () => { malaHasta = Date.now() + 15000; };
 async function redPrimero(req) {
   const c = await caches.open(APP);
   const guardada = async () => await c.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await c.match('index.html') : null);
-  if (req.mode !== 'navigate' && Date.now() < malaHasta) { const g = await guardada(); if (g) return g; }
   // cache: 'no-cache' (Franco 2026-12-11): GitHub Pages manda max-age=600 y sin esto el navegador entregaba
   // su copia de hasta 10 minutos aunque hubiera versión nueva. Así pregunta siempre (si no cambió, responde 304 y es liviano).
   const red = fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
@@ -56,20 +64,21 @@ async function redPrimero(req) {
     return await guardada() || r; // el servidor respondió con error: mejor la copia, si hay
   } catch {
     const g = await guardada();
-    if (g) { senalMala(); red.catch(() => {}); return g; }
+    if (g) { red.catch(() => {}); return g; }
     return red; // no hay copia: que espere a la red
   }
 }
 
-// Íconos de los encabezados (Italo 2026-12-11): se entregan al tiro desde la copia guardada y se
-// actualizan por detrás, así la pose no espera a la red al cambiar de pestaña.
-const ICONOS = BASE.filter((u) => u.startsWith('iconos/')).map((u) => new URL(u, self.registration.scope).pathname);
-async function iconoAlTiro(req) {
-  const c = await caches.open(APP);
-  const g = await c.match(req, { ignoreSearch: true });
-  const red = fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
-  if (g) { red.catch(() => {}); return g; }
-  return red;
+const PROPIOS = new Set(BASE.map((u) => new URL(u, self.registration.scope).pathname));
+async function copiaPrimero(req) {
+  const c = await caches.open(APP), g = await c.match(req, { ignoreSearch: true });
+  if (!g) return redPrimero(req);
+  // Si la página se mudó de dirección, la copia la dejaría congelada (pasó el 2026-12-07): se mira por detrás y, si
+  // hay redirección, la copia se borra y la próxima apertura sigue a la dirección nueva.
+  if (req.mode === 'navigate') {
+    fetch(req.url, { cache: 'no-cache', redirect: 'manual' }).then((r) => { if (r.type === 'opaqueredirect') return caches.delete(APP); }).catch(() => {});
+  }
+  return g;
 }
 
 async function guardadoPrimero(req) {
@@ -87,7 +96,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === self.location.origin && u.pathname.startsWith(PRUEBAS)) return;
-  if (u.origin === self.location.origin && ICONOS.includes(u.pathname)) { e.respondWith(iconoAlTiro(req)); return; }
+  if (u.origin === self.location.origin && PUBLICADA && PROPIOS.has(u.pathname)) { e.respondWith(copiaPrimero(req)); return; }
   // fotos chicas de los ejercicios (app/fotos/): no cambian, se guardan la primera vez (Italo 2026-12-17)
   if (u.origin === self.location.origin && /\/fotos\/[^/]+\.jpg$/.test(u.pathname)) { e.respondWith(guardadoPrimero(req)); return; }
   if (u.origin === self.location.origin) { e.respondWith(redPrimero(req)); return; }

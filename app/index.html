@@ -6347,7 +6347,9 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!habiaVersion) return; // primera instalación: no es una actualización
     nueva = true;
-    if (document.hidden || !escribiendo()) recargar(); else aviso();
+    if (document.hidden) { recargar(); return; }
+    // que no se recargue bajo el dedo: ahora casi todas las versiones nuevas llegan con la app recién abierta
+    quieto().then(() => { if (!escribiendo()) recargar(); else aviso(); });
   });
   navigator.serviceWorker.register('sw.js').then(reg => {
     const revisar = () => reg.update().catch(() => {});

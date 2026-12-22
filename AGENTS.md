@@ -51,6 +51,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 | `render()` y `renderFondo()` (2026-12-22) | `render()` rehace toda la pantalla: úsalo para lo que toca la persona. Lo que llega solo (sincronización, cargas de la nube) usa `renderFondo()`: espera a que no haya un dedo en la pantalla, no toca nada si quedaría igual y conserva el desplazamiento. |
 | Pruebas de la app (2026-12-22) | Si tocas `app/`, corre `node scripts/pruebas/probar_app.cjs` (necesita Playwright; un texto al final filtra por nombre). Si corriges un error de uso, agrega ahí su prueba. |
 | `app/muneco.js` calcula en un hilo aparte | `definirRegiones` y `calcular` se copian como texto al hilo: no pueden usar nada de afuera de ellas. |
+| `app/sw.js` entrega la copia guardada (2026-12-22) | Un archivo nuevo que la app necesita para abrir va en `BASE`. Los de `BASE` solo cambian en el celular al publicar una versión nueva, y si falta uno la versión no se instala. |
 | `app/privacidad.html` copia los colores de los temas (2026-12-22) | Si cambias o agregas un tema en `app/index.html`, copia sus colores también ahí. |
 | `lista-150-ejercicios.csv` lleva BOM | Consérvalo, si no Excel muestra mal los acentos. |
 | El repo es público | Nada personal ni secreto. |

@@ -51,6 +51,7 @@ multimedia/            galería de todas las imágenes del proyecto (capturas, m
 supabase/
   esquema.sql          tablas rutinas/sesiones/series/ajustes, admins/config_app y comentarios; triggers y permisos (RLS)
   LEEME.md             cómo crear el proyecto Supabase, activar Google y publicar
+  respaldo/            respaldar.sh y respaldo.yml: copia diaria cifrada de la base; se activan en un repo PRIVADO aparte (ver su LEEME.md)
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/

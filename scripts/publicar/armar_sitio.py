@@ -11,7 +11,6 @@ Lo corre .github/workflows/publicar.yml. Sin dependencias. Variables:
 
 Nunca ejecuta código de un PR: solo copia los archivos de su carpeta app/.
 """
-import datetime
 import io
 import json
 import os
@@ -79,9 +78,11 @@ def main():
     destino = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "_sitio")
     shutil.rmtree(destino, ignore_errors=True)
     shutil.copytree(os.path.join(RAIZ, "app"), destino, ignore=shutil.ignore_patterns("config.js"))
-    hoy = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
-    sha = os.environ.get("GITHUB_SHA") or git("rev-parse", "HEAD").decode().strip()
-    preparar(destino, f"{hoy}-{sha[:7]}")
+    # la fecha es la del commit y no la de hoy: al volver a publicar por un PR, la app de main no cambió
+    # y no tiene que bajarse ni recargarse de nuevo en los celulares
+    sha = git("rev-parse", "HEAD").decode().strip()
+    fecha = git("show", "-s", "--format=%cs", "HEAD").decode().strip()
+    preparar(destino, f"{fecha}-{sha[:7]}")
     datos_main = version_datos(open(os.path.join(RAIZ, "app", "datos", "local.js"), encoding="utf-8").read())
 
     lista = []

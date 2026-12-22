@@ -41,8 +41,17 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Conectar `woodgym.fit`** (2026-12-06): conectado con HTTPS, Supabase al día (2026-12-07). Pasos en `docs/dominio.md`.
 - [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
-- [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
+- [ ] **Activar el respaldo diario** (2026-12-22): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
+- [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Abre desde la copia guardada y respaldo gratis
+
+- Franco aprobó que la app abra desde la copia guardada y se actualice por detrás. Antes preguntaba primero a la red (2026-12-11). `app/sw.js`: la versión nueva se instala entera o no se instala; si el sitio se muda de dirección, la copia se borra y la app sigue a la nueva.
+- Franco puso como regla que toda la infraestructura sea gratis. El respaldo queda como copia diaria cifrada (`supabase/respaldo/`), probada guardando y restaurando en un Postgres local con `esquema.sql`. No corre todavía: hay que activarla en un repo privado.
+- La versión publicada lleva la fecha del commit y no la del día: publicar por un PR ya no hace que todos bajen la app de nuevo.
+- 3 pruebas más en `scripts/pruebas/` (16 en total): versión nueva, versión a medio bajar y mudanza de dirección.
+- Pendiente: probar en celulares reales; activar el respaldo.
 
 ## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Apertura más rápida y pruebas automáticas
 

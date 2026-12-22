@@ -1,0 +1,33 @@
+# OJO: este archivo NO corre desde acá. Va en un repo PRIVADO, en .github/workflows/respaldo.yml, junto a respaldar.sh.
+# Este repo es público y los archivos que guarda Actions en un repo público los puede bajar cualquiera. Ver LEEME.md.
+name: Respaldo de la base
+on:
+  schedule:
+    - cron: '23 8 * * *' # todos los días, de madrugada en Chile
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  respaldar:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: postgres:17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Instalar el cifrado
+        run: apt-get update -qq && apt-get install -y -qq gnupg
+      - name: Respaldar
+        shell: bash
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+          CLAVE_RESPALDO: ${{ secrets.CLAVE_RESPALDO }}
+        run: bash respaldar.sh salida
+      - uses: actions/upload-artifact@v4
+        with:
+          name: respaldo
+          path: salida/
+          retention-days: 7 # app/privacidad.html promete que las copias se borran solas "en unos días"
+          if-no-files-found: error
