@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-23 | Claude (hilo de Franco "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | Etapa 4, lo último: marcar, corregir y guardar series salen de `app/index.html` a `app/guardar.js` y `app/marcar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -51,6 +52,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Lo que se guarda de la sesión en sus propios archivos
+
+- Etapa 4, última parte: salen de `app/index.html` guardar y leer el registro (`app/guardar.js`) y marcar, corregir, borrar y mover en la sesión (`app/marcar.js`, que va después del código principal). El código es el mismo; solo cinco botones (marcar, deshacer, eliminar serie, agregar y quitar drop) pasaron de `act()` a funciones con nombre. `index.html` queda en ~3.290 líneas (eran ~6.700 antes de la etapa 4).
+- Se comparó antes y después lo que queda en el celular y lo que llega a la nube: corrigiendo, borrando, sin señal, con la nube caída, recargando a la mitad, con la sesión olvidada y editando entrenamientos anteriores. Igual en todo.
+- 4 pruebas nuevas: corregir, deslizar para borrar y drops; un entrenamiento entero sin señal; nube caída y recarga; sesión olvidada más de 12 horas.
+- Pendiente antes de fusionar: un entrenamiento real completo, con un rato sin señal. No cambia la base ni los datos.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 183
 
