@@ -39,6 +39,9 @@ self.addEventListener('install', (e) => {
   })());
 });
 
+// A veces Chrome deja la versión nueva bajada pero sin activar, aunque ya se pidió arriba: la app lo pide de nuevo (2026-12-23).
+self.addEventListener('message', (e) => { if (e.data === 'activar') e.waitUntil(self.skipWaiting()); });
+
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if (k.startsWith('gym-app-') && k !== APP) await caches.delete(k);

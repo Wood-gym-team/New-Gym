@@ -53,6 +53,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 180
 
 - Franco autorizó fusionar el PR 180 (Inicio y la burbuja en sus propios archivos).
+- Al fusionar falló una prueba de versiones. Causa: a veces Chrome deja la versión nueva bajada pero sin activar (más de 40 s, hasta que algo despierta al service worker anterior). Ahora la app se lo pide de nuevo (mensaje `activar` en `app/sw.js`). Antes fallaba 2 de 15; con el arreglo, 0 de 36.
 - Pendiente: Entrenamiento y la sesión.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Inicio y la burbuja en sus propios archivos

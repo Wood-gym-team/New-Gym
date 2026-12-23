@@ -5154,6 +5154,10 @@ if ('serviceWorker' in navigator) {
   });
   navigator.serviceWorker.register('sw.js').then(reg => {
     const revisar = () => reg.update().catch(() => {});
+    // la versión nueva se activa sola; si quedó bajada y esperando, se le pide de nuevo (ver 'activar' en sw.js)
+    const empujar = (n = 0) => setTimeout(() => { if (!reg.waiting || n > 4) return; reg.waiting.postMessage('activar'); empujar(n + 1); }, 1500);
+    if (reg.waiting) empujar();
+    reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') empujar(); }); });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible') return;
       if (nueva) { recargar(); return; }
