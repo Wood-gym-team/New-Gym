@@ -21,6 +21,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        rutinas guiadas: BASE_RUT, baseSheet, acciones baseAbrir/basePrev/baseVer/baseUsar
                        carga inicial en sesión: pesoInicialSheet, acciones pesoGuia/pesoPaso/pesoAjuste/pesoAplicar, borrador por ejercicio en pesosIniciales
                        sesión guiada opcional: sesionGuiadaHtml, acciones sesionVistaGuiada/Normal y sesionGuiaRegistrar (mismo registro y descanso)
+                       aviso de descanso: avisoDescanso, tonoDescanso, avisoCfg; su página en Cuenta: avisoContenido, acciones avisoAbrir/avisoSw/avisoDur/avisoProbar
                        experiencia y ayudas (Cuenta): NIVELES, AYUDAS, conAyuda(k), guiaContenido, acciones guiaAbrir/guiaNivel/guiaAyuda
                        botón Empezar entrenamiento (Inicio): empBoton, empSheet, acciones empAbrir/empGo/empNueva/empLibre (rutina interna libre: true, no se guarda)
                        Comodín (rutina interna auto: true): planComodin (qué falta por músculo → ejercicios), armarComodin (en recargarRegistro), interna()

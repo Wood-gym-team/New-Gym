@@ -43,6 +43,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo «Elegir experiencia y apagar guías») · Ajustes del aviso de descanso
+- Italo: que en Cuenta se pueda apagar el aviso y ajustar volumen y tiempo. Se leyó «tiempo» como la duración del sonido. Página «Aviso de descanso»: sonido, vibración, volumen, duración y Probar.
+- Pendiente: que Italo lo pruebe en su Android, con la versión de prueba del PR 176.
+- Commit: el del PR 176.
+
 ## 2026-12-22 · Claude (hilo «Elegir experiencia y apagar guías») · Aviso de descanso más largo y fuerte
 - Italo: el sonido al cumplir el descanso era muy sutil; lo quiere más largo y más fuerte, sin molestar. Pasó de dos notas cortas a tres notas que suben, repetidas dos veces, con vibración al mismo ritmo.
 - Pendiente: que Italo confirme el volumen en su Android, con la versión de prueba del PR 176.
