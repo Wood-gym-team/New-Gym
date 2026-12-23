@@ -47,6 +47,27 @@ const PRUEBAS = {
     await pg.evaluate(id => act('hsAbrir', id), nueva().id);
     await hasta(() => pg.evaluate(() => S.pag === 'informe' && document.body.innerText.includes('Ejercicios')), 'el informe');
   },
+  async 'marcar por partes deja lo mismo que redibujar todo'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    await pg.evaluate(() => { window.porPartes = 0; const f = cambiarPartes; cambiarPartes = (...a) => { const x = f(...a); if (x) porPartes++; return x; }; });
+    for (let i = 0; i < 5; i++) {
+      await marcar(pg); await espera(350);
+      const [a, b] = await pg.evaluate(() => {
+        const ver = () => sinReloj(document.getElementById('root').innerHTML).replace(/ style="[^"]*"/g, '').replace(/ (pulse|enter|kaching|on-rec)\b/g, '') + [...document.querySelectorAll('.bodyfab canvas')].map(c => c.toDataURL()).join();
+        const x = ver(); render(); return [x, ver()];
+      });
+      igual(a === b, true, `serie ${i + 1} igual`);
+    }
+    igual(await pg.evaluate(() => porPartes >= 4), true, 'se usó el cambio por partes');
+  },
+  async 'lo que se toca entrenando tiene una zona cómoda'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const chicos = await pg.evaluate(() => [...document.querySelectorAll('.chk.cur, .cell, [data-a="addSet"]')].filter(b => {
+      b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return ![-20, 20].every(d => { const e = document.elementFromPoint(x, y + d); return e === b || b.contains(e); });
+    }).map(b => b.className + b.dataset.a));
+    igual(chicos, [], 'botones chicos');
+  },
   async 'recargar conserva la sesión en curso'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await espera(400);
     await pg.reload(); await pg.waitForSelector('nav.tabs');
