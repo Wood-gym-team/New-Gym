@@ -101,7 +101,7 @@ const COLOR_CIEN_ORIGINAL = '#de2b2b'
 const color = z.string().trim().regex(/^(#[0-9a-fA-F]{6}|original)$/, 'Usa un color #RRGGBB (por ejemplo #2b6cde) o "original"')
 type Diseno = { tema?: string; coral?: string; cero?: string }
 const describirDiseno = (d: Diseno) => ({
-  tema: d.tema && TEMAS[d.tema] ? { id: d.tema, nombre: TEMAS[d.tema] } : { id: null, nombre: 'el de cada dispositivo (Roble oscuro si nunca se eligió)' },
+  tema: d.tema && TEMAS[d.tema] ? { id: d.tema, nombre: TEMAS[d.tema] } : { id: null, nombre: 'el de cada dispositivo (Carbón si nunca se eligió)' },
   color_cien: d.coral || `${COLOR_CIEN_ORIGINAL} (original)`,
   color_cero: d.cero || 'original (la madera natural)',
 })

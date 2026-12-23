@@ -1,4 +1,4 @@
-// Resumen al terminar (resumenSesion, resumenHtml), informe de un entrenamiento anterior (informeSesion) y la lista de
+// Resumen al terminar (resumenSesion, resumenHtml) y volver a esa sesión (paraRetomar, retomarSesion), informe de un entrenamiento anterior (informeSesion) y la lista de
 // entrenamientos anteriores (sesionesAnteriores, hsSheet).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
@@ -14,23 +14,59 @@ function resumenSesion() {
     const e = EX[l.ex]; if (!e) return; e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5);
   });
   orden.forEach(j => { const ls = logsFor(j); if (ls.length) ejs.push({ n: exOf(j).n, nuevo: !exOf(j).last, series: ls.length, de: nS(j), pct: pctSlot(j), sets: ls.map(l => `${fmt(toU(l.w))}×${l.r}`).join(' · ') }); });
+  // lo que quedó sin hacer, en el orden de hoy: cada fila lleva su botón para volver a ese ejercicio (Italo 2026-12-23)
+  const faltan = orden.map(j => ({ j, n: exOf(j).n, series: logsFor(j).length, de: nS(j) })).filter(x => x.series < x.de);
   const recs = S.logs.map(l => { const t = recDeLog(l); return t.length ? { n: (EX[l.ex] || {}).n, t: recTexto({ si: l.si, t, w: l.w, r: l.r, ex: l.ex }) } : null; }).filter(Boolean);
   const ds = S.descansos || [], prom = t => { const x = ds.filter(d => d.tipo === t); return x.length ? Math.round(x.reduce((a, d) => a + d.s, 0) / x.length) : null; };
-  return { nombre: r.name || 'Entrenamiento', fecha: fechaTxt(new Date(S.startAt || Date.now())), dur: swElapsed(), hechas: S.logs.length, plan, ejs, vol, unidad: S.unit, recs,
+  return { nombre: r.name || 'Entrenamiento', fecha: fechaTxt(new Date(S.startAt || Date.now())), dur: swElapsed(), hechas: S.logs.length, plan, ejs, faltan, vol, unidad: S.unit, recs,
     desc: { serie: prom('serie'), ejercicio: prom('ejercicio'), total: ds.reduce((a, d) => a + d.s, 0), aprox: ds.some(d => d.aprox), n: ds.length },
     mus: Object.entries(mus).sort((a, b) => b[1] - a[1]).slice(0, 6) };
+}
+// Copia de la sesión justo antes de terminarla, para poder retomarla desde el resumen. Lleva sus ejercicios enteros
+// (los de solo por hoy salen de la rutina al terminar) y la vez anterior de cada uno, que después pasa a ser la de hoy.
+function paraRetomar() {
+  const r = RUT[S.rut] || {}, o = {}, last = {}; SNAP.forEach(k => o[k] = S[k]);
+  DAY.forEach(d => d.alts.forEach(a => { last[a] = EX[a].last || null; }));
+  S.logs.forEach(l => { if (EX[l.ex]) last[l.ex] = EX[l.ex].last || null; });
+  return { h: hilo, sesion: JSON.stringify(o), rut: JSON.stringify({ id: r.id, name: r.name, slots: r.slots, libre: r.libre, auto: r.auto }), last };
+}
+// Vuelve a abrir la sesión recién terminada en el ejercicio si: es la misma sesión, no una nueva. El rato que pasó
+// en el resumen no cuenta en el cronómetro.
+function retomarSesion(si) {
+  const R = S.finRes && S.finRes.retomar; if (!R || S.pag !== 'resumen' || enCurso(S.rut)) return;
+  const o = JSON.parse(R.sesion), g = JSON.parse(R.rut), ahora = Date.now();
+  let k = RUT.findIndex(r => r.id === g.id);
+  if (k < 0) k = RUT.push({ ...g, libre: !g.auto, last: null }) - 1;
+  // los mismos ejercicios y en el mismo lugar: la sesión los guarda por número
+  const sl = RUT[k].slots, hoy = g.slots.map(d => (!g.auto && sl.find(x => x.id === d.id)) || (g.auto || g.libre ? d : { ...d, recup: true }));
+  if (!g.auto) sl.forEach(d => { if (!hoy.includes(d)) hoy.push(d); });
+  sl.splice(0, sl.length, ...hoy);
+  Object.entries(R.last).forEach(([id, x]) => { if (EX[id]) EX[id].last = x; });
+  resetSession(true); Object.assign(S, o);
+  hilo = R.h; S.sesionId = hilo.id || o.sesionId || null;
+  S.pausedTotal = (o.pausedTotal || 0) + Math.max(0, ahora - (o.pausedAt || R.t));
+  Object.assign(S, { pausedAt: null, salidaAt: null, salidaNo: null, lastAct: ahora, restEnd: null, restAt: null, restFin: null, restAviso: false, restLog: null, restF: null, returnTo: null, msg: null });
+  S.rut = k; useDay(k); S.si = DAY[si] ? si : 0; S.fold[S.si] = false; S.draft = makeDraft(S.si);
+  Object.assign(S, { finRes: null, pag: null, libGuardar: null, tab: 'hoy', home: false, atrasLista: true, scrollCur: true });
+  const h = hilo;
+  // en la fila: si la sesión todavía se estaba creando o cerrando, esto va después
+  enCola(async () => { if (h === hilo && !S.sesionId) S.sesionId = h.id; if (h.id) await DB.sesiones.cambiar(h.id, { fin: null }); });
+  enCola(async () => { await recargarRegistro(); renderFondo(); });
 }
 function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerrar">Listo</button>') {
   if (!R) return '';
   const h = R.dur == null ? '–' : R.dur >= 3600 ? `${Math.floor(R.dur / 3600)} h ${Math.round(R.dur % 3600 / 60)} min` : `${Math.round(R.dur / 60)} min`;
-  const dato = (v, l) => `<div class="res-dato"><b>${v}</b><span class="small muted">${l}</span></div>`;
+  const dato = (v, l, c = '') => `<div class="res-dato ${c}"><b>${v}</b><span class="small muted">${l}</span></div>`;
   const ax = R.desc.aprox ? '≈' : '';
+  const max = R.mus.length ? R.mus[0][1] : 1, faltan = R.faltan || [], nFalta = faltan.reduce((t, x) => t + x.de - x.series, 0);
+  const deSer = n => `${n} serie${n === 1 ? '' : 's'}`;
   return `<div class="card res-cab"><span class="eyebrow">${esc(R.fecha)}</span><h2>${esc(R.nombre)}</h2>
-      <div class="res-datos">${dato(h, 'Duración')}${dato(R.plan ? `${R.hechas}<small>/${R.plan}</small>` : R.hechas, 'Series')}${dato(R.ejs.length, 'Ejercicios')}${R.vol ? dato(`${Math.round(toU(R.vol)).toLocaleString('es-CL')}<small> ${S.unit}</small>`, 'Peso movido') : ''}</div></div>
-    ${R.recs.length ? `<span class="eyebrow cuenta-eyebrow">Récords</span><section class="card res-lista">${R.recs.map(x => `<div class="res-fila res-rec"><b>★ ${esc(x.n)}</b><span class="small">${esc(x.t)}</span></div>`).join('')}</section>` : ''}
-    <span class="eyebrow cuenta-eyebrow">Ejercicios</span><section class="card res-lista">${R.ejs.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${x.de ? `${x.series}/${x.de}` : x.series} serie${!x.de && x.series === 1 ? '' : 's'} · ${esc(x.sets)}</span></span>${x.pct != null ? pctHtml(x.pct) : x.nuevo !== false ? '<span class="small muted">Nuevo</span>' : ''}</div>`).join('')}</section>
+      <div class="res-datos">${dato(h, 'Duración')}${dato(R.plan ? `${R.hechas}<small>/${R.plan}</small>` : R.hechas, 'Series', nFalta ? 'mal' : '')}${dato(R.ejs.length, 'Ejercicios')}${R.vol ? dato(`${Math.round(toU(R.vol)).toLocaleString('es-CL')}<small> ${S.unit}</small>`, 'Peso movido') : ''}</div></div>
+    ${nFalta ? `<span class="eyebrow cuenta-eyebrow">Series pendientes · ${nFalta}</span><section class="card res-lista res-falta">${faltan.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small">${x.series ? `Falta${x.de - x.series === 1 ? '' : 'n'} ${deSer(x.de - x.series)}` : `Sin hacer · ${deSer(x.de)}`}</span></span><button class="btn" data-a="resRetomar" data-v="${x.j}" aria-label="Retomar ${esc(x.n)}">Retomar</button></div>`).join('')}</section>` : ''}
+    ${R.recs.length ? `<span class="eyebrow cuenta-eyebrow">Récords</span><section class="card res-lista res-recs">${R.recs.map(x => `<div class="res-fila res-rec"><b>★ ${esc(x.n)}</b><span class="small">${esc(x.t)}</span></div>`).join('')}</section>` : ''}
+    <span class="eyebrow cuenta-eyebrow">Ejercicios</span><section class="card res-lista">${R.ejs.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${x.de ? `<em class="res-n ${x.series < x.de ? 'mal' : ''}">${x.series < x.de ? '' : '✓ '}${x.series}/${x.de}</em>` : x.series} serie${!x.de && x.series === 1 ? '' : 's'} · ${esc(x.sets)}</span></span>${x.pct != null ? pctHtml(x.pct) : x.nuevo !== false ? '<span class="small muted">Nuevo</span>' : ''}</div>`).join('')}</section>
     ${R.desc.n ? `<span class="eyebrow cuenta-eyebrow">Descansos</span><section class="card"><div class="res-datos">${dato(R.desc.serie == null ? '–' : ax + mmss(R.desc.serie), 'Entre series')}${dato(R.desc.ejercicio == null ? '–' : ax + mmss(R.desc.ejercicio), 'Entre ejercicios')}${dato(ax + mmss(R.desc.total), 'En total')}</div></section>` : ''}
-    ${R.mus.length ? `<span class="eyebrow cuenta-eyebrow">Músculos trabajados</span><section class="card res-lista">${R.mus.map(([m, n]) => `<div class="res-fila"><span>${MUS[m]}</span><span class="small muted">${fmt(n)} serie${n === 1 ? '' : 's'}</span></div>`).join('')}</section>` : ''}
+    ${R.mus.length ? `<span class="eyebrow cuenta-eyebrow">Músculos trabajados</span><section class="card res-lista">${R.mus.map(([m, n]) => `<div class="res-fila res-mus"><span>${MUS[m]}</span><i><b style="width:${Math.round(n / max * 100)}%"></b></i><span class="small muted">${fmt(n)} serie${n === 1 ? '' : 's'}</span></div>`).join('')}</section>` : ''}
     ${pie}`;
 }
 // Informe de un entrenamiento anterior (Italo 2026-12-22): el mismo resumen del final, armado con lo guardado.

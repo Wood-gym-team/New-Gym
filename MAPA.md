@@ -11,6 +11,7 @@ BITACORA.md            en curso, pendientes abiertos y registro de sesiones
 AGENTS.md              cómo se trabaja acá (CLAUDE.md apunta a este)
 MAPA.md                este archivo
 ROADMAP.md             plan por etapas
+.github/pull_request_template.md   plantilla de PR: qué cambia, para qué y qué no se puede perder (REGLAS.md 16)
 README.md              presentación para humanos
 prototipo/
   index.html           prototipo interactivo, un solo archivo (HTML+CSS+JS)
@@ -27,7 +28,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   editar-rutina.js     Editar rutina (edPagina, viewRutina, edTiles, sugAlts) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
   sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
   reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), llegada y salida (revisarSalida, horaGuardar)
-  resumen.js           resumenSesion, resumenHtml, informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
+  resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
   arrastrar.js         los arrastres de esas dos pantallas: opciones (ap), slots (ea), lista de rutinas (rp) y semana (sc)
                        (se carga DESPUÉS de index.html y antes que burbuja.js; los gestos de la sesión siguen en index.html)
   burbuja.js           burbuja de comentarios y la ventana de comentarios (se carga DESPUÉS de index.html: registra toques)

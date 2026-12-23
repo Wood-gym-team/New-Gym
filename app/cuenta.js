@@ -55,7 +55,7 @@ function viewLogin() {
   </main>`;
 }
 // ---------- Opciones de diseño (Italo 2026-12-04) ----------
-// Cada persona elige el fondo (tema Roble oscuro o claro, queda en este celular) y el color del muñeco
+// Cada persona elige el fondo (el tema; parte en Carbón y se guarda en este celular y en su cuenta) y el color del muñeco
 // a carga máxima (en sus propios ajustes, DB.ajustes, se sincroniza con su cuenta). No cambia nada para los demás.
 // Antes el color del muñeco era un ajuste de administrador para todos (2026-12-03).
 const CORAL_ORIGINAL = '#de2b2b', CERO_ORIGINAL = '#e98111'; // 0%: la madera natural (--fig-base)

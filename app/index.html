@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
-<meta name="theme-color" content="#281C14">
+<meta name="theme-color" content="#22262D">
 <link rel="preload" as="image" href="iconos/logo.png">
 <link rel="preload" as="image" href="iconos/marca-wood.png">
 <link rel="preload" as="image" href="iconos/marca-gym.png">
@@ -14,14 +14,14 @@
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
+  charcoal: { nombre: 'Carbón', barra: '#22262D' },
   dark: { nombre: 'Roble oscuro', barra: '#281C14' },
   light: { nombre: 'Roble claro', barra: '#FBF3E8' },
   ash: { nombre: 'Fresno claro', barra: '#F0EFE8' },
   forest: { nombre: 'Verde bosque', barra: '#1B2D25' },
-  charcoal: { nombre: 'Carbón', barra: '#22262D' },
 };
 function aplicarTema(tema) {
-  const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'dark';
+  const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'charcoal';
   document.documentElement.dataset.theme = elegido;
   document.querySelector('meta[name="theme-color"]').content = TEMAS[elegido].barra;
 }
@@ -79,7 +79,7 @@ aplicarTema(temaInicial);
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-/* Roble oscuro por defecto. El selector de Cuenta aplica data-theme. */
+/* Roble oscuro, y base de los otros temas oscuros. El tema por defecto es Carbón (aplicarTema); el selector de Cuenta aplica data-theme. */
 :root:not([data-theme="light"], [data-theme="ash"]) {
   color-scheme: dark;
   --bg: #211711;
@@ -1172,8 +1172,21 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
 .res-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .res-fila:last-child { border-bottom: 0; }
 .res-fila > span:first-child { display: flex; flex-direction: column; gap: 2px; }
-.res-rec { color: var(--accent); }
+.res-rec { color: var(--ok); }
 .res-rec .small { color: var(--ink); text-align: right; }
+/* color del resumen (Italo 2026-12-23): rojo lo que faltó, verde los récords; lo completo va sin color */
+.res-dato.mal { background: var(--bad-soft); } .res-dato.mal b, .res-dato.mal b small, .res-n.mal { color: var(--bad); }
+.res-n { font-style: normal; font-weight: 700; }
+.res-pag > .card.res-falta { background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); }
+.res-pag > .card.res-recs { background: var(--ok-soft); border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); }
+.res-pag > .card:is(.res-falta, .res-recs) { padding: 4px 12px; border-radius: var(--r-tarjeta); }
+.res-pag > :is(.res-falta, .res-recs) .res-fila { border-bottom-color: color-mix(in srgb, var(--ink) 14%, transparent); }
+.res-falta .small { color: var(--bad); font-weight: 600; }
+.res-falta .btn { flex: none; --boton-tinte: var(--bad); --boton-intensidad: 15%; }
+.res-mus { display: grid; grid-template-columns: minmax(0, 1fr) 34% 68px; }
+.res-mus i { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.res-mus i b { display: block; height: 100%; border-radius: 99px; background: var(--mus); }
+.res-mus .small { text-align: right; }
 .cuenta-pie { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
 .hs-ex { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--surface-2); }
 .hs-set { display: grid; grid-template-columns: 22px 1fr 1fr 1fr 32px; gap: 6px; align-items: center; }
@@ -2750,12 +2763,13 @@ function act(a, v) {
     case 'finish': {
       // al terminar una sesión sin rutina se ofrece guardarla como rutina; la sesión queda guardada igual (Italo 2026-12-05)
       const r = RUT[S.rut], ofrecer = r && r.libre && S.logs.length && r.slots.length;
-      const res = S.logs.length ? resumenSesion() : null;
+      const res = S.logs.length ? { ...resumenSesion(), retomar: { ...paraRetomar(), t: S.salidaAt || Date.now() } } : null;
       terminarSesion(); resetSession(true); S.home = true; window.scrollTo(0, 0);
       if (ofrecer) S.libGuardar = { id: r.id, nombre: nombreSugerido(r.slots) };
-      if (res) { S.finRes = res; S.pag = 'resumen'; }
+      if (res) { S.finRes = res; S.pag = 'resumen'; S.resAbre = Date.now(); }
       break;
     }
+    case 'resRetomar': retomarSesion(+v); break; // volver a la sesión recién terminada (Italo 2026-12-23)
     case 'recupNo': S.recupNo = true; break;
     case 'recupSet': { const [j, n] = v.split(',').map(Number); if (!DAY[j]) break; S.extra = S.extra || {}; S.extra[j] = (S.extra[j] || 0) + n; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j); break; }
     case 'recupEj': {
@@ -3277,7 +3291,8 @@ function render() {
   ${S.finConf && RUT[S.rut] ? `<div class="sheet-bg" data-a="finNo"><div class="sheet" data-a="noop">
     <span class="eyebrow">Entrenamiento en curso</span><h2>¿Terminar ${esc(RUT[S.rut].name)}?</h2>
     ${S.startAt ? `<button class="hs-row cuenta-fila" data-a="horaAbrir"><span><span>Llegada ${hhmm(S.startAt)} · salida ${hhmm(S.salidaAt || Date.now())}</span></span><span class="small muted">Cambiar</span></button>` : ''}
-    <div class="btn-row"><button class="btn ghost" data-a="finNo">Seguir entrenando</button><button class="btn primary" data-a="finSi">Terminar</button></div>
+    <button class="btn primary block" data-a="finSi">${S.logs.length ? 'Terminar y ver resumen' : 'Terminar'}</button>
+    <button class="btn ghost block" data-a="finNo">Continuar entrenamiento</button>
   </div></div>` : ''}
   ${S.cambio && RUT[S.rut] ? `<div class="sheet-bg" data-a="cambioNo"><div class="sheet" data-a="noop">
     <span class="eyebrow">Entrenamiento en curso</span><h2>¿Terminar ${esc(RUT[S.rut].name)}?</h2>
@@ -3432,7 +3447,12 @@ function atras() {
 }
 window.addEventListener('popstate', ev => {
   const meta = ev.state && ev.state.gymIdx != null ? ev.state.gymIdx : 0;
-  if (ATRAS.ignorar > 0) { ATRAS.ignorar--; ATRAS.idx = meta; return; }
+  if (ATRAS.ignorar > 0) {
+    ATRAS.ignorar--; ATRAS.idx = meta;
+    // al cerrarse la pregunta de terminar, el navegador devolvía el desplazamiento de la sesión y el resumen abría a la mitad
+    if (S.pag === 'resumen' && Date.now() - S.resAbre < 1000) requestAnimationFrame(() => { window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); });
+    return;
+  }
   ATRAS.idx = meta;
   for (let k = 0; k < 6 && nivelAtras() > meta; k++) atras();
 });

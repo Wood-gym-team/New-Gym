@@ -19,6 +19,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 ## 2. Cómo se entregan los cambios
 
 - Rama propia desde `main` → `bash scripts/verificar.sh` en `TODO OK` → PR a `main` → fusionar (GitHub borra la rama solo). `main` está protegida: no acepta push directo.
+- El PR dice su intención (plantilla en `.github/pull_request_template.md`), y antes de juntar trabajos se lee la de ambos: `REGLAS.md` 16 a 19.
 - Commits en español, cortos ("Agrega…", "Corrige…"). Si no eres Claude, prefijo con tu nombre (`codex:`, `chatgpt:`).
 - Si eres un hilo de Claude en el proyecto "App GYM": tu rama de trabajo es la que te asignó la sesión; igual sale de `main` y vuelve a `main`.
 - **Si eres Codex en la web**: tu clon no se actualiza solo. Corre `bash scripts/sincronizar.sh` al empezar **cada turno**.
@@ -27,7 +28,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 
 - **Todo en español**: UI, comentarios, commits, docs. Lenguaje simple, sin jerga, pensando también en principiantes.
 - **Celular primero**: una columna de máx. 480 px, operable con el pulgar.
-- **Roble oscuro por defecto**. La paleta se elige en Cuenta → Opciones de diseño. La preferencia queda en el dispositivo.
+- **Carbón por defecto** (Italo, 2026-12-23). La paleta se elige en Cuenta → Opciones de diseño. La preferencia queda en el dispositivo.
 - **El prototipo es un archivo único a propósito** (se publica tal cual como página). Todo inline, sin dependencias externas salvo Google Fonts.
 - Colores como variables CSS en `:root` (`--accent`, `--ok`, `--bad`, `--heat-0/1`…). No metas colores sueltos.
 - Después de tocar `data/`, `python3 scripts/validar_datos.py`.
