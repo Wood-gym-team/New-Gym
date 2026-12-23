@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-23 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | PR 185, en espera de Italo: `app/reloj.js`, descanso en `app/sesion.js` y pocas líneas de `app/index.html` (deshacer y drop se cruzan con el PR 184) |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -52,9 +53,9 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
-## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · Cierre del PR 185
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · El PR 185 al día con main
 
-- Italo autorizó fusionar el PR 185 (descanso sobre la serie que viene). No consta si lo probó en un entrenamiento real.
+- El PR 185 (descanso sobre la serie que viene) sigue abierto: Italo pidió no fusionarlo todavía.
 - Al juntar con el PR 189: retomar una sesión limpia también `restLog` y `restF`, y conserva el tiempo de descanso elegido para ese entrenamiento.
 - Pendiente: el PR 184 tiene que traer `main` y conservar `descansoSinSerie(l)` al deshacer y `S.restSlot === si` al agregar un drop.
 
