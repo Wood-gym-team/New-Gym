@@ -108,6 +108,23 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Datos:** una fila rechazada ya no frena toda la sincronización; marcar una serie y terminar al tiro ya no deja la sesión abierta ni pega las series siguientes a la anterior; dos cambios seguidos a los ajustes ya no se pisan; si el celular corta la base local, se reabre sola; un pedido colgado se corta a los 30 s; un 429 al renovar el pase ya no cierra la sesión.
 - Pendiente: probarlo en el Android de Italo y el iPhone de Franco antes de fusionar. Por decidir: que la app abra siempre desde la copia guardada y se actualice por detrás (hoy pregunta primero a la red).
 
+## 2026-12-22 · Claude (hilo «Elegir experiencia y apagar guías») · Ajustes del aviso de descanso
+- Italo: que en Cuenta se pueda apagar el aviso y ajustar volumen y tiempo. Se leyó «tiempo» como la duración del sonido. Página «Aviso de descanso»: sonido, vibración, volumen, duración y Probar.
+- Pendiente: que Italo lo pruebe en su Android, con la versión de prueba del PR 176.
+- Commit: el del PR 176.
+
+## 2026-12-22 · Claude (hilo «Elegir experiencia y apagar guías») · Aviso de descanso más largo y fuerte
+- Italo: el sonido al cumplir el descanso era muy sutil; lo quiere más largo y más fuerte, sin molestar. Pasó de dos notas cortas a tres notas que suben, repetidas dos veces, con vibración al mismo ritmo.
+- Pendiente: que Italo confirme el volumen en su Android, con la versión de prueba del PR 176.
+- Commit: el del PR 176.
+
+## 2026-12-22 · Claude (hilo «Elegir experiencia y apagar guías») · Experiencia y ayudas en Cuenta
+- Pedido de Italo: elegir la experiencia en el perfil y prender o apagar los mensajes de guía y las ayudas para entrenar.
+- Cuenta → Tú → «Experiencia y ayudas» (página propia): Principiante / Intermedio / Avanzado y tres interruptores (Mensajes de guía, Elegir peso inicial, Sesión guiada). Se guarda al tocar, en `ajustes.datos.guia`; sin cambios en la base. Quien no elige nada sigue viendo todo como antes.
+- Los avisos de datos que faltan (RIR, peso, repeticiones) y los de biserie salen siempre.
+- Probado en Chromium a 393 y 320 px con los datos de ejemplo. Falta que Italo lo pruebe en su Android.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Informe en entrenamientos anteriores
 - Pedido de Italo: al abrir un entrenamiento anterior, que salga el informe y un botón al detalle para editar.
 - Tocar un entrenamiento anterior abre la página «Informe del entrenamiento» (`S.pag = 'informe'`, vive en la pestaña desde donde se abrió, `S.hsTab`). Mismo formato que el resumen al terminar (`resumenHtml`), armado por `informeSesion()` con lo guardado: avance y récords contra las sesiones de antes de esa (`HISTORIA`, todas las series), descansos de `sesiones.notas` o estimados con la hora de cada serie (≈) en las sesiones antiguas.

@@ -1358,6 +1358,18 @@ body::before {
 .com-acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; }
 /* alto fijo: no cambia al pasar entre Pendientes, Resueltos y Todos (Italo 2026-12-22); la lista se desplaza adentro */
 .perfil-pag { display: flex; flex-direction: column; gap: 10px; }
+/* Experiencia y ayudas: interruptores a la derecha */
+.guia-sub { margin-top: 10px; }
+.guia-fila { justify-content: space-between; align-items: center; margin: 0; min-height: 60px; cursor: pointer; }
+.guia-fila:last-child { border-bottom: 0; }
+.guia-fila input { appearance: none; -webkit-appearance: none; position: relative; width: 46px; height: 28px; margin: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); cursor: pointer; transition: background .15s; }
+.guia-fila input::before { content: ''; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform .15s; }
+.guia-fila input:checked { background: var(--accent); border-color: var(--accent); }
+.guia-fila input:checked::before { background: var(--accent-ink); transform: translateX(18px); }
+.aviso-vol label { display: flex; justify-content: space-between; }
+.aviso-vol input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); touch-action: pan-y; }
+.aviso-vol.apagado { opacity: .45; }
+.guia-fila input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .com-sheet { height: 80vh; height: 80dvh; max-height: 90vh; }
 .com-sheet .com-list { flex: 1 1 0; min-height: 0; max-height: none; }
 .com-sheet > p.small.muted:last-of-type { flex: 1 1 0; }
@@ -1937,7 +1949,7 @@ const share = (a, b) => muscles(a).filter(m => muscles(b).includes(m));
 const restSecs = si => (S.restPref && S.restPref[si]) || (DAY[si].type === 'comp' ? 150 : 75);
 // Descanso como cronómetro (Italo 2026-12-22): cuenta hacia arriba desde que marcas la serie, con una meta
 // (2:30 compuesto, 1:15 aislado, ajustable de a 15 s y recordada por slot). Al llegar a la meta suena un aviso
-// suave y vibra; el tiempo sigue corriendo en rojo. Sigue a la vista al terminar el ejercicio y al pasar a otro.
+// y vibra; el tiempo sigue corriendo en rojo. Sigue a la vista al terminar el ejercicio y al pasar a otro.
 // «Listo» lo cierra; si no lo tocas, se cierra al marcar la serie siguiente.
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const restIni = () => S.restAt || (S.restEnd ? S.restEnd - S.restLen * 1000 : null);
@@ -1946,20 +1958,36 @@ function restHtml() {
   const t = restPasado(), sobre = S.restLen && t >= S.restLen, p = S.restLen ? Math.min(1, t / S.restLen) : 0;
   return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-l">Descanso</span><span class="t" id="restT">${mmss(t)}</span><span class="rest-meta" aria-label="Meta ${mmss(S.restLen)}">/ ${mmss(S.restLen)}</span><span class="rest-adj"><button data-a="restAdj" data-v="-15" aria-label="Bajar la meta 15 segundos">−15</button><button data-a="restAdj" data-v="15" aria-label="Subir la meta 15 segundos">+15</button></span><button class="rest-skip" data-a="skipRest">Listo</button></div>`;
 }
-// aviso al cumplir el descanso: dos notas cortas y suaves, y una vibración
-let AUDIO = null;
-const audioListo = () => { try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state === 'suspended') AUDIO.resume(); } catch {} };
+// aviso al cumplir el descanso: tres notas que suben, repetidas según la duración elegida, y vibración al mismo ritmo
+// (Italo 2026-12-22: el primero, dos notas cortas, era muy sutil para el gimnasio)
+// Cada cuenta lo ajusta en Cuenta → Aviso de descanso: ajustes.datos.aviso = { sonido, vibra, volumen (10-100), veces }.
+let AUDIO = null, AVISO_SAL = null;
+const AVISO_BASE = { sonido: true, vibra: true, volumen: 50, veces: 2 };
+const AVISO_DUR = [[1, '1 s'], [2, '2 s'], [3, '4 s'], [5, '6 s']]; // cada repetición dura 1,25 s
+const avisoCfg = () => ({ ...AVISO_BASE, ...(S.aviso || {}) });
+const audioListo = () => { try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state !== 'running') AUDIO.resume(); } catch {} };
+function tonoDescanso(ac, volumen, veces) {
+  const t0 = ac.currentTime + .03, sal = ac.createGain();
+  sal.gain.value = volumen / 50; sal.connect(ac.destination); // 100 queda justo bajo el máximo, sin saturar
+  const nota = (d, f, largo) => [[1, .42], [2, .12], [3, .05]].forEach(([k, v]) => { // los armónicos la hacen oírse en un parlante chico
+    const o = ac.createOscillator(), g = ac.createGain(), t = t0 + d; o.type = 'sine'; o.frequency.value = f * k;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(v * .6, t + largo * .5); g.gain.exponentialRampToValueAtTime(.001, t + largo);
+    o.connect(g); g.connect(sal); o.start(t); o.stop(t + largo + .02);
+  });
+  for (let i = 0; i < veces; i++) { const d = i * 1.25; nota(d, 784, .22); nota(d + .24, 988, .22); nota(d + .48, 1175, .7); }
+  return sal;
+}
+function avisoCallar() {
+  if (AVISO_SAL) { AVISO_SAL.disconnect(); AVISO_SAL = null; }
+  try { navigator.vibrate && navigator.vibrate(0); } catch {}
+}
 function avisoDescanso() {
-  try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch {}
-  if (!AUDIO) return;
-  try {
-    const t0 = AUDIO.currentTime;
-    [[0, 784], [.22, 988]].forEach(([d, f]) => {
-      const o = AUDIO.createOscillator(), g = AUDIO.createGain(); o.type = 'sine'; o.frequency.value = f;
-      g.gain.setValueAtTime(0, t0 + d); g.gain.linearRampToValueAtTime(.16, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + d + .35);
-      o.connect(g); g.connect(AUDIO.destination); o.start(t0 + d); o.stop(t0 + d + .4);
-    });
-  } catch {}
+  const A = avisoCfg();
+  avisoCallar();
+  if (A.vibra) try { navigator.vibrate && navigator.vibrate(Array.from({ length: A.veces }, () => [200, 60, 200, 60, 450, 280]).flat()); } catch {}
+  if (!A.sonido || !AUDIO) return;
+  audioListo();
+  try { AVISO_SAL = tonoDescanso(AUDIO, A.volumen, A.veces); } catch {}
 }
 // Descansos registrados (Italo 2026-12-22): al marcar una serie se guarda cuánto descansaste antes de ella, entre
 // series del mismo ejercicio o entre ejercicios. Si tocaste «Listo», hasta ahí; si no, hasta la marca menos lo que
@@ -2068,6 +2096,20 @@ function guideFor(si) {
   return { cls:'fail', g1:`Última serie: puedes llegar al fallo`, g2:`Aislado. Dalo todo, hasta que no salga una repetición más con buena técnica.` };
 }
 
+// Experiencia y guía (Italo 2026-12-22): cada cuenta elige su nivel y qué ayudas ve al entrenar.
+// En ajustes.datos.guia queda { experiencia, mensajes, peso, sesion }; lo que falta cuenta como prendido.
+// Elegir la experiencia deja los interruptores como `trae`; después cada uno se cambia por separado.
+const NIVELES = {
+  principiante: { nombre: 'Principiante', trae: { mensajes: true, peso: true, sesion: true } },
+  intermedio: { nombre: 'Intermedio', trae: { mensajes: true, peso: true, sesion: false } },
+  avanzado: { nombre: 'Avanzado', trae: { mensajes: false, peso: false, sesion: false } },
+};
+const AYUDAS = {
+  mensajes: ['Mensajes de guía', 'Consejos de esfuerzo y cuándo subir el peso'],
+  peso: ['Elegir peso inicial', 'En ejercicios que haces por primera vez'],
+  sesion: ['Sesión guiada', 'El botón «Guíame en esta sesión»'],
+};
+const conAyuda = k => (S.guia || {})[k] !== false;
 function feedback(si, rir) {
   const d = DAY[si], n = logsFor(si).length, last = n === nS(si), e = exOf(si), lg = logsFor(si)[n - 1];
   if (e.last && lg && lg.w > e.last.w) {
@@ -2378,7 +2420,7 @@ async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   // con «Series por semana» abierta no se pisa lo que se está editando: se guarda al cerrar
   if (!S.metasVer) META = metasDe(a.metas);
-  S.perfil = a.perfil || {};
+  S.perfil = a.perfil || {}; S.guia = a.guia || {}; S.aviso = a.aviso || {};
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
@@ -2863,8 +2905,8 @@ function viewCuenta() {
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>
-    ${cuentaGrupo('Tú', [perfilFila(), iaFila()])}
-    ${cuentaGrupo('La app', [disenoFila(), comentariosFila()])}
+    ${cuentaGrupo('Tú', [perfilFila(), guiaFila(), iaFila()])}
+    ${cuentaGrupo('La app', [avisoFila(), disenoFila(), comentariosFila()])}
     ${cuentaGrupo('Tus datos', datosFilas())}
     ${cuentaGrupo('Administrador', [adminFila()])}
     <footer class="cuenta-pie">
@@ -2884,6 +2926,44 @@ function perfilFila() {
   const { pesoKg, alturaCm } = S.perfil || {};
   // desde Cuenta abre su propia página (Italo 2026-12-22); desde otras partes sigue siendo ventana
   return cuentaFila('perfilAbrir', 'Datos personales', `${pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar'} · ${alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar'}`, { v: 'pagina' });
+}
+function guiaFila() {
+  const n = Object.keys(AYUDAS).filter(conAyuda).length, nivel = NIVELES[S.guia?.experiencia];
+  const ayudas = n === 3 ? 'todas las ayudas' : n ? `${n} de 3 ayudas` : 'sin ayudas';
+  return cuentaFila('guiaAbrir', 'Experiencia y ayudas', `${nivel ? nivel.nombre : 'Experiencia por elegir'} · ${ayudas}`);
+}
+function guiaContenido() {
+  const cur = S.guia?.experiencia;
+  return `<span class="eyebrow" id="guiaNivel">Tu experiencia</span>
+    <div class="seg" role="group" aria-labelledby="guiaNivel">${Object.entries(NIVELES).map(([k, { nombre }]) => `<button class="${cur === k ? 'on' : ''}" data-a="guiaNivel" data-v="${k}" aria-pressed="${cur === k}">${nombre}</button>`).join('')}</div>
+    <span class="eyebrow guia-sub">Ayudas al entrenar</span>
+    <div>${Object.entries(AYUDAS).map(([k, [t, b]]) => `<label class="meta-com guia-fila"><span><b>${t}</b><span class="small muted">${b}</span></span><input type="checkbox" role="switch" data-a="guiaAyuda" data-v="${k}" ${conAyuda(k) ? 'checked' : ''}></label>`).join('')}</div>`;
+}
+// Aviso de descanso (Italo 2026-12-22): apagarlo, volumen y duración
+function avisoFila() {
+  const A = avisoCfg(), dur = (AVISO_DUR.find(([n]) => n === A.veces) || AVISO_DUR[1])[1];
+  return cuentaFila('avisoAbrir', 'Aviso de descanso', A.sonido ? `Volumen ${A.volumen} % · ${dur}` : A.vibra && navigator.vibrate ? 'Solo vibración' : 'Apagado');
+}
+function avisoContenido() {
+  const A = avisoCfg(), vibra = !!navigator.vibrate;
+  const sw = (k, t) => `<label class="meta-com guia-fila"><span><b>${t}</b></span><input type="checkbox" role="switch" data-a="avisoSw" data-v="${k}" ${A[k] ? 'checked' : ''}></label>`;
+  return `<div>${sw('sonido', 'Sonido')}${vibra ? sw('vibra', 'Vibración') : ''}</div>
+    <div class="aviso-vol${A.sonido ? '' : ' apagado'}"><label for="avisoVol"><b>Volumen</b><span class="num" id="avisoVolN">${A.volumen} %</span></label>
+      <input type="range" id="avisoVol" data-in="avisoVol" min="10" max="100" step="10" value="${A.volumen}" ${A.sonido ? '' : 'disabled'}></div>
+    <b id="avisoDurT">Duración</b>
+    <div class="seg" role="group" aria-labelledby="avisoDurT">${AVISO_DUR.map(([n, l]) => `<button class="${A.veces === n ? 'on' : ''}" data-a="avisoDur" data-v="${n}" aria-pressed="${A.veces === n}">${l}</button>`).join('')}</div>
+    <button class="btn primary block" data-a="avisoProbar" ${A.sonido || (vibra && A.vibra) ? '' : 'disabled'}>Probar</button>`;
+}
+function avisoGuardar(cambio) {
+  S.aviso = { ...(S.aviso || {}), ...cambio };
+  const aviso = { ...S.aviso };
+  enCola(() => DB.ajustes.guardar({ aviso }));
+}
+function guiaGuardar(cambio) {
+  S.guia = { ...(S.guia || {}), ...cambio };
+  if (!conAyuda('sesion')) S.guiaSesion = false;
+  const guia = { ...S.guia };
+  enCola(() => DB.ajustes.guardar({ guia }));
 }
 function perfilForm() {
   const F = S.perfilF;
@@ -3512,8 +3592,8 @@ function act(a, v) {
       if (!S.order.includes(si)) S.order.push(si);
       audioListo(); anotarDescanso(si, nl); render.parcial = true;
       S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
-      S.msg = feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
-      const pn = progressionNote(si); if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
+      S.msg = conAyuda('mensajes') ? feedback(si, S.draft.rir) : null; if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
+      const pn = conAyuda('mensajes') ? progressionNote(si) : null; if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
       empezarDescanso(si);
       S.draft = makeDraft(si); S.swap = null;
       const pb = biPartner(si);
@@ -3619,6 +3699,13 @@ function act(a, v) {
     }
     case 'metasPartida': META = { ...META_BASE }; break;
     // opcional por persona (Italo 2026-12-16): el día comodín es un extra y las metas se planifican sin él
+    case 'avisoAbrir': S.pag = 'aviso'; window.scrollTo(0, 0); break;
+    case 'avisoSw': if (v === 'sonido' || v === 'vibra') { avisoGuardar({ [v]: !avisoCfg()[v] }); avisoCallar(); } break;
+    case 'avisoDur': avisoGuardar({ veces: +v }); audioListo(); avisoDescanso(); break;
+    case 'avisoProbar': audioListo(); avisoDescanso(); break;
+    case 'guiaAbrir': S.pag = 'guia'; window.scrollTo(0, 0); break;
+    case 'guiaNivel': if (NIVELES[v]) guiaGuardar({ experiencia: v, ...NIVELES[v].trae }); break;
+    case 'guiaAyuda': if (AYUDAS[v]) guiaGuardar({ [v]: !conAyuda(v) }); break;
     case 'comodinAparte': { S.comodinAparte = !S.comodinAparte; const v = S.comodinAparte; enCola(() => DB.ajustes.guardar({ comodinAparte: v })); break; }
     case 'metasCerrar': {
       S.metasVer = false; if (S.pag === 'metas') S.pag = null;
@@ -4408,7 +4495,7 @@ function baseSheet() {
       <p class="small muted arm-ayuda">Elige un plan para ver qué incluye antes de guardarlo.</p>
       <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
       <button class="btn ghost block" data-a="baseListos">Volver a mi plan</button>` : `
-    <p class="small muted arm-ayuda">Cuéntanos cómo quieres entrenar y revisa el plan antes de guardarlo. Si no sabes qué peso usar, te guiamos al abrir el ejercicio.</p>
+    <p class="small muted arm-ayuda">Cuéntanos cómo quieres entrenar y revisa el plan antes de guardarlo.${conAyuda('peso') ? ' Si no sabes qué peso usar, te guiamos al abrir el ejercicio.' : ''}</p>
     <div class="arm">
       <div class="arm-q"><span class="eyebrow">¿Cuántos días por semana?</span>${seg('baseDias', B.dias, [2, 3, 4, 5, 6].map(n => [n, n]))}</div>
       <div class="arm-q"><span class="eyebrow">¿Cuánto dura cada sesión?</span>${seg('baseMin', B.min, [45, 60, 75].map(n => [n, n + ' min']))}</div>
@@ -4911,9 +4998,9 @@ function sesionGuiadaHtml() {
 function viewHoy() {
   if (S.home) return viewInicio();
   aplicarPend();
-  if (S.guiaSesion) return sesionGuiadaHtml();
+  if (S.guiaSesion && conAyuda('sesion')) return sesionGuiadaHtml();
   return `
-    ${DAY.length && !interna(RUT[S.rut]) ? '<button class="btn ghost block" data-a="sesionVistaGuiada">Guíame en esta sesión</button>' : ''}
+    ${conAyuda('sesion') && DAY.length && !interna(RUT[S.rut]) ? '<button class="btn ghost block" data-a="sesionVistaGuiada">Guíame en esta sesión</button>' : ''}
     <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
@@ -4923,7 +5010,7 @@ function viewHoy() {
 }
 
 function puedeGuiarPeso(si) {
-  if (!DAY[si] || !exOf(si) || exOf(si).last) return false;
+  if (!conAyuda('peso') || !DAY[si] || !exOf(si) || exOf(si).last) return false;
   const id = exIdOf(si);
   return !logsFor(si).length && !S.logs.some(l => l.ex === id);
 }
@@ -5337,9 +5424,9 @@ function edPagina() {
 }
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
 // Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento' };
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento' };
 // páginas que no son de Inicio: en qué pestaña viven
-const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta', resumen: 'hoy' };
+const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta', guia: 'cuenta', aviso: 'cuenta', resumen: 'hoy' };
 function pagInicio() {
   const k = S.pag, d = cumpDatos();
   const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
@@ -5347,6 +5434,8 @@ function pagInicio() {
     : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
     : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`
     : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
+    : k === 'aviso' ? `<section class="inicio-seccion perfil-pag">${avisoContenido()}</section>`
+    : k === 'guia' ? `<section class="inicio-seccion perfil-pag">${guiaContenido()}</section>`
     : k === 'resumen' ? `<section class="res-pag">${resumenHtml(S.finRes)}</section>`
     : k === 'informe' ? `<section class="res-pag">${S.hsVer ? resumenHtml(informeSesion(S.hsVer), '<button class="btn primary block" data-a="hsEditar">Ver detalle y editar</button>') : ''}</section>`
     : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
@@ -6213,6 +6302,7 @@ document.addEventListener('change', ev => {
     S.guiaEsfuerzo = { si: S.si, i: logsFor(S.si).length, v: t.value };
     return;
   }
+  if (t.id === 'avisoVol') { avisoGuardar({ volumen: +t.value }); audioListo(); avisoDescanso(); return; }
   if (t.id === 'temaCuenta') {
     aplicarTema(t.value);
     try { localStorage.setItem(CLAVE_TEMA, t.value); } catch {}
@@ -6307,6 +6397,7 @@ document.addEventListener('input', ev => {
   if (k === 'edName') { DAY[S.ed].name = ev.target.value; }
   if (k === 'rutName') { RUT[S.edRut].name = ev.target.value; }
   if (k === 'edName' || k === 'rutName') guardarLuego();
+  if (k === 'avisoVol') { document.getElementById('avisoVolN').textContent = `${ev.target.value} %`; return; }
   if (k === 'dis') { disMover(ev.target.dataset.k); return; }
   if (k === 'prQ') { S.prQ = ev.target.value; const l = document.getElementById('prLista'); if (l) l.innerHTML = prItems(); return; }
   if (k === 'exQ') { S.exQ = ev.target.value; const l = document.getElementById('exLista'); if (l) l.innerHTML = exTodosItems(); return; }
