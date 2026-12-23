@@ -1927,7 +1927,7 @@ const share = (a, b) => muscles(a).filter(m => muscles(b).includes(m));
 const restSecs = si => (S.restPref && S.restPref[si]) || (DAY[si].type === 'comp' ? 150 : 75);
 // Descanso como cronómetro (Italo 2026-12-22): cuenta hacia arriba desde que marcas la serie, con una meta
 // (2:30 compuesto, 1:15 aislado, ajustable de a 15 s y recordada por slot). Al llegar a la meta suena un aviso
-// suave y vibra; el tiempo sigue corriendo en rojo. Sigue a la vista al terminar el ejercicio y al pasar a otro.
+// y vibra; el tiempo sigue corriendo en rojo. Sigue a la vista al terminar el ejercicio y al pasar a otro.
 // «Listo» lo cierra; si no lo tocas, se cierra al marcar la serie siguiente.
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const restIni = () => S.restAt || (S.restEnd ? S.restEnd - S.restLen * 1000 : null);
@@ -1936,20 +1936,24 @@ function restHtml() {
   const t = restPasado(), sobre = S.restLen && t >= S.restLen, p = S.restLen ? Math.min(1, t / S.restLen) : 0;
   return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-l">Descanso</span><span class="t" id="restT">${mmss(t)}</span><span class="rest-meta" aria-label="Meta ${mmss(S.restLen)}">/ ${mmss(S.restLen)}</span><span class="rest-adj"><button data-a="restAdj" data-v="-15" aria-label="Bajar la meta 15 segundos">−15</button><button data-a="restAdj" data-v="15" aria-label="Subir la meta 15 segundos">+15</button></span><button class="rest-skip" data-a="skipRest">Listo</button></div>`;
 }
-// aviso al cumplir el descanso: dos notas cortas y suaves, y una vibración
+// aviso al cumplir el descanso: tres notas que suben, dos veces (~2,5 s), y vibración al mismo ritmo
+// (Italo 2026-12-22: el primero, dos notas cortas, era muy sutil para el gimnasio)
 let AUDIO = null;
-const audioListo = () => { try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state === 'suspended') AUDIO.resume(); } catch {} };
+const audioListo = () => { try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state !== 'running') AUDIO.resume(); } catch {} };
+function tonoDescanso(ac) {
+  const t0 = ac.currentTime + .03;
+  const nota = (d, f, largo) => [[1, .42], [2, .12], [3, .05]].forEach(([k, v]) => { // los armónicos la hacen oírse en un parlante chico
+    const o = ac.createOscillator(), g = ac.createGain(), t = t0 + d; o.type = 'sine'; o.frequency.value = f * k;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(v * .6, t + largo * .5); g.gain.exponentialRampToValueAtTime(.001, t + largo);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + largo + .02);
+  });
+  [0, 1.25].forEach(d => { nota(d, 784, .22); nota(d + .24, 988, .22); nota(d + .48, 1175, .7); });
+}
 function avisoDescanso() {
-  try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch {}
+  try { navigator.vibrate && navigator.vibrate([200, 60, 200, 60, 450, 280, 200, 60, 200, 60, 450]); } catch {}
   if (!AUDIO) return;
-  try {
-    const t0 = AUDIO.currentTime;
-    [[0, 784], [.22, 988]].forEach(([d, f]) => {
-      const o = AUDIO.createOscillator(), g = AUDIO.createGain(); o.type = 'sine'; o.frequency.value = f;
-      g.gain.setValueAtTime(0, t0 + d); g.gain.linearRampToValueAtTime(.16, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + d + .35);
-      o.connect(g); g.connect(AUDIO.destination); o.start(t0 + d); o.stop(t0 + d + .4);
-    });
-  } catch {}
+  audioListo();
+  try { tonoDescanso(AUDIO); } catch {}
 }
 // Descansos registrados (Italo 2026-12-22): al marcar una serie se guarda cuánto descansaste antes de ella, entre
 // series del mismo ejercicio o entre ejercicios. Si tocaste «Listo», hasta ahí; si no, hasta la marca menos lo que
