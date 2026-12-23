@@ -55,6 +55,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-23 · Claude (hilo "Corregir series pendientes que no corresponden") · El día comodín aprovecha lo que ya trae
 
 - Pedido de Italo, después de fusionar el PR 190: si la rutina del día comodín ya cubre lo que falta (también como secundario), no pedir otro ejercicio; antes de agregar uno nuevo, sumar series a los que ya están, sin alargar mucho el día.
+- También a pedido suyo, las series propias de ese día que hacen falta salen como «Pendiente», con la cuenta junto al nombre del ejercicio (`S.pendDia`, `esPend`).
 - `planDia` en `app/comodin.js`, con prueba nueva. Orden y topes en «Día comodín como día de rutina» de `DECISIONES.md`.
 - Pendiente: que Italo lo pruebe en su día comodín.
 - Commit: el del PR de esta entrada.

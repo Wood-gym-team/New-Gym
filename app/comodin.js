@@ -58,11 +58,11 @@ function aplicarPend() {
   if (S.pendListo || !PEND_LISTO) return;
   S.pendListo = true;
   const r = RUT[S.rut]; if (!r || interna(r) || S.logs.length) return;
-  S.extra = S.extra || {}; S.pend = {};
+  S.extra = S.extra || {}; S.pend = {}; S.pendDia = {};
   const sumar = (si, n) => { S.extra[si] = (S.extra[si] || 0) + n; S.pend[si] = n; };
   if (S.comDia) {
     // en el día comodín, los ejercicios que hagan falta se suman al final, solo por hoy (como «+ Agregar ejercicio a hoy»)
-    const p = planDia(r); Object.entries(p.mas).forEach(([si, n]) => sumar(+si, n));
+    const p = planDia(r); S.pendDia = p.cubre; Object.entries(p.mas).forEach(([si, n]) => sumar(+si, n));
     p.nuevos.forEach(c => DAY.push({ ...c, id: nuevoId(), alts: [...c.alts], recup: true, pendCom: true }));
   } else {
     // la diferencia entre las rutinas y la meta es solo del día comodín: en los otros días se suma nada más lo que quedó sin hacer
@@ -76,35 +76,43 @@ function aplicarPend() {
 const comDia = (r, d) => !!(r && !interna(r) && r.slots.length && d === semRecup() && semIds(d).includes(r.id)); // aunque no haya nada que sumarle (comDiaN 0)
 // el día comodín tiene rutinas propias: Series pendientes va dentro de ellas y no como tarjeta aparte
 const comDiaConRut = () => semIds(semRecup()).some(id => { const r = RUT.find(x => x.id === id); return r && r.slots.length; });
-// qué se le suma a r en el día comodín: [nombre, texto] por ejercicio
+// las series de r que hacen falta para la semana en el día comodín, propias (3 series) y sumadas (+2): [nombre, texto] por ejercicio
 function comDiaSuma(r) {
-  const p = planDia(r), n = id => (EX[id] || {}).n || id;
-  return [...Object.entries(p.mas).map(([i, k]) => [n(r.slots[i].alts[0]), `+${k} serie${k > 1 ? 's' : ''}`]), ...p.nuevos.map(c => [n(c.alts[0]), `${c.sets} × ${c.reps[0]}-${c.reps[1]}`])];
+  const p = planDia(r), n = id => (EX[id] || {}).n || id, ser = k => `${k} serie${k > 1 ? 's' : ''}`;
+  return [...r.slots.flatMap((d, i) => { const c = p.cubre[i] || 0, k = p.mas[i] || 0; return c || k ? [[n(d.alts[0]), c && k ? `${ser(c)} +${k}` : k ? `+${ser(k)}` : ser(c)]] : []; }), ...p.nuevos.map(c => [n(c.alts[0]), `${c.sets} × ${c.reps[0]}-${c.reps[1]}`])];
 }
-const comDiaN = r => { const p = planDia(r); return [...Object.values(p.mas), ...p.nuevos.map(c => c.sets)].reduce((t, n) => t + n, 0); };
+const comDiaN = r => { const p = planDia(r); return [...Object.values(p.cubre), ...Object.values(p.mas), ...p.nuevos.map(c => c.sets)].reduce((t, n) => t + n, 0); };
 // lo pendiente sin contar a r si se saltó: lo suyo se recupera al hacerla
 const pendDe = r => rutSaltadas().some(x => x.r === r) ? calcPend(r.id).t : PEND;
 // Qué se le suma a r en el día comodín (Italo 2026-12-23), en este orden: lo que sus ejercicios ya cubren no se pide
 // (principal 1, secundario 0,5); más series del ejercicio que ya trabaja ese músculo; si solo lo trabaja como secundario,
 // hasta 2 series más si con eso alcanza; y al final, ejercicios nuevos. mas: { posición en r.slots: series }.
+// cubre: igual, pero las series propias de r que hacen falta. También van como «Pendiente»: si no, parece que se pueden saltar.
 function planDia(r) {
-  const mas = {}, slots = r.slots.map((d, i) => ({ i, d, e: EX[d.alts[0]] })).filter(x => x.e && !x.d.recup);
+  const mas = {}, cubre = {}, slots = r.slots.map((d, i) => ({ i, d, e: EX[d.alts[0]] })).filter(x => x.e && !x.d.recup);
   const hechas = PEND_DATOS ? PEND_DATOS.ses.filter(s => s.id !== PEND_DATOS.sid).map(s => s.rutina_id) : [];
   const delDia = semIds(semRecup()).map(id => RUT.find(x => x.id === id)).filter(x => x === r || !hechas.includes(x.id));
   const f = faltaDe(pendDe(r), planSemana(delDia));
   const baja = (e, n) => { e.p.forEach(m => { if (f[m]) f[m] -= n; }); e.s.forEach(m => { if (f[m]) f[m] -= n * .5; }); };
-  delDia.forEach(x => x.slots.forEach(d => { if (EX[d.alts[0]] && !d.recup) baja(EX[d.alts[0]], d.sets); }));
+  delDia.filter(x => x !== r).forEach(x => x.slots.forEach(d => { if (EX[d.alts[0]] && !d.recup) baja(EX[d.alts[0]], d.sets); }));
+  const pide = () => Object.keys(f).filter(m => f[m] >= 1).sort((a, b) => f[b] - f[a]);
+  ['p', 's'].forEach(k => pide().forEach(m => { if (f[m] >= 1) slots.forEach(x => {
+    while (x.e[k].includes(m) && f[m] > 0 && (cubre[x.i] || 0) < x.d.sets) { cubre[x.i] = (cubre[x.i] || 0) + 1; baja(x.e, 1); }
+  }); }));
   let total = 0; const suma = (x, n) => { mas[x.i] = (mas[x.i] || 0) + n; total += n; baja(x.e, n); };
-  const faltan = () => Object.keys(f).filter(m => f[m] >= 1).sort((a, b) => f[b] - f[a]), menos = xs => xs.sort((a, b) => (mas[a.i] || 0) - (mas[b.i] || 0))[0];
-  faltan().forEach(m => { if (f[m] < 1) return; while (f[m] > 0 && total < COMODIN.maxSeries) {
+  const menos = xs => xs.sort((a, b) => (mas[a.i] || 0) - (mas[b.i] || 0))[0];
+  pide().forEach(m => { if (f[m] < 1) return; while (f[m] > 0 && total < COMODIN.maxSeries) {
     const x = menos(slots.filter(x => x.e.p.includes(m) && (mas[x.i] || 0) < COMODIN.maxSets)); if (!x) break; suma(x, 1);
   } });
-  faltan().forEach(m => {
+  pide().forEach(m => {
     const n = Math.ceil(f[m] / .5), x = menos(slots.filter(x => x.e.s.includes(m) && !mas[x.i])); if (f[m] >= 1 && x && n <= 2 && total + n <= COMODIN.maxSeries) suma(x, n);
   });
-  const queda = {}; faltan().forEach(m => { queda[m] = f[m]; });
-  return { mas, nuevos: planComodin(queda, { ...COMODIN, maxSeries: COMODIN.maxSeries - total, fuera: new Set(slots.map(x => x.d.alts[0])) }) };
+  const queda = {}; pide().forEach(m => { queda[m] = f[m]; });
+  return { cubre, mas, nuevos: planComodin(queda, { ...COMODIN, maxSeries: COMODIN.maxSeries - total, fuera: new Set(slots.map(x => x.d.alts[0])) }) };
 }
+// ¿la serie i del ejercicio es de las que hacen falta? Las propias del día comodín van primero; las sumadas, al final
+const esPend = (si, i) => i < ((S.pendDia || {})[si] || 0) || i >= nS(si) - nPend(si);
+const faltanPend = si => Array.from({ length: nS(si) }, (_, i) => i).filter(i => i >= logsFor(si).length && esPend(si, i)).length;
 const nPend = si => DAY[si] && DAY[si].pendCom ? nS(si) : Math.min((S.pend || {})[si] || 0, Math.max(0, (S.extra || {})[si] || 0));
 let PEND_DATOS = null; // sesiones y series con que se calcula, para rehacerlo si cambia la semana sin leer todo de nuevo
 function pendientesSemana(ses, ser, lunes, sid) {

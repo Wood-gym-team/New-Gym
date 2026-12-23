@@ -286,16 +286,17 @@ const PRUEBAS = {
       r.slots = trae.map(([id, n]) => ({ ...nuevoSlot(id), sets: n }));
       RUT[0].slots = Object.entries(falta).map(([m, n]) => ({ ...nuevoSlot({ lat: 'lateral_mancuernas', abs: 'crunch_polea' }[m]), sets: n })).concat(nuevoSlot('gemelos_de_pie'));
       const ser = RUT[0].slots.at(-1); PEND = pendientesSemana([{ id: 'a', inicio: lunes.toISOString(), rutina_id: otra }], [1, 2, 3].map(() => ({ sesion_id: 'a', slot_id: ser.id, ejercicio_id: 'gemelos_de_pie' })), lunes, null); armarComodin();
-      const p = planDia(r); return [p.mas, p.nuevos.map(d => [EX[d.alts[0]].p[0], d.sets])];
+      const p = planDia(r); return [p.cubre, p.mas, p.nuevos.map(d => [EX[d.alts[0]].p[0], d.sets])];
     }, [falta, trae]);
-    igual(await dia({ lat: 3 }, [['lateral_polea', 3]]), [{}, []], 'el lateral que ya trae alcanza');
-    igual(await dia({ lat: 3 }, [['press_hombro_mancuernas', 6]]), [{}, []], '6 de press cuentan 3 de lateral');
-    igual(await dia({ lat: 2 }, [['press_hombro_mancuernas', 2]]), [{ 0: 2 }, []], 'faltando una, 2 series más de press');
-    igual(await dia({ lat: 4 }, [['press_hombro_mancuernas', 2]]), [{}, [['lat', 3]]], 'si serían muchas de press, un ejercicio de lateral');
-    igual(await dia({ lat: 5, abs: 3 }, [['lateral_polea', 3]]), [{ 0: 2 }, [['abs', 3]]], 'más series del mismo y solo lo que no trae');
-    const abrir = () => pg.evaluate(() => { S.pendListo = false; act('tab', 'hoy'); act('semVer', String(hoyDia())); const dice = !!document.querySelector('.rut-com'); act('rutGo', '2'); return [dice, DAY.map((d, i) => nS(i)), document.querySelectorAll('.recup').length]; });
-    igual(await abrir(), [true, [5, 3], 0], 'y así se abre la sesión'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
-    await dia({ lat: 3 }, [['lateral_mancuernas', 3]]); igual(await abrir(), [false, [3], 0], 'si ya alcanza, se abre tal cual');
+    igual(await dia({ lat: 3 }, [['lateral_polea', 3]]), [{ 0: 3 }, {}, []], 'el lateral que ya trae alcanza');
+    igual(await dia({ lat: 3 }, [['press_hombro_mancuernas', 6]]), [{ 0: 6 }, {}, []], '6 de press cuentan 3 de lateral');
+    igual(await dia({ lat: 2 }, [['press_hombro_mancuernas', 2]]), [{ 0: 2 }, { 0: 2 }, []], 'faltando una, 2 series más de press');
+    igual(await dia({ lat: 4 }, [['press_hombro_mancuernas', 2]]), [{ 0: 2 }, {}, [['lat', 3]]], 'si serían muchas de press, un ejercicio de lateral');
+    igual(await dia({ lat: 5, abs: 3 }, [['lateral_polea', 3]]), [{ 0: 3 }, { 0: 2 }, [['abs', 3]]], 'más series del mismo y solo lo que no trae');
+    const abrir = () => pg.evaluate(() => { S.pendListo = false; act('tab', 'hoy'); act('semVer', String(hoyDia())); const dice = !!document.querySelector('.rut-com'); act('rutGo', '2'); return [dice, DAY.map((d, i) => nS(i)), document.querySelectorAll('.recup').length, DAY.map((d, i) => faltanPend(i))]; });
+    igual(await abrir(), [true, [5, 3], 0, [5, 3]], 'y así se abre la sesión'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
+    await dia({ lat: 3 }, [['lateral_mancuernas', 4], ['curl_polea', 2]]); igual(await abrir(), [true, [4, 2], 0, [3, 0]], 'si ya alcanza no suma, y marca solo las que hacen falta');
+    await marcar(pg, { w: 5, r: 10 }); igual(await pg.evaluate(() => faltanPend(0)), 2, 'al marcar una queda una menos');
   },
   async 'el Comodín cubre lo que falta sin pasarse'({ pg }) {
     const r = await pg.evaluate(() => [{ pecho: 4 }, { tri: 3, pecho: 2 }, { espalda: 9, cuad: 6, isq: 5, lat: 4 }].map(f => {
