@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-22 | Claude (sesión "Fluidez e infraestructura", con Franco) | `claude/focused-brown-d7mbsg` (PR 174) | Infraestructura y fluidez: `app/index.html` (render, arranque, recarga del registro), `app/datos/`, `app/muneco.js`, `app/sw.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -42,7 +41,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Plan de calidad** (aprobado por Franco, 2026-12-22; un PR por etapa, todo gratis, en este orden):
-  - [ ] 0. Probar el PR 174 en iPhone y Android, fusionarlo, activar el respaldo y restaurar una copia de prueba.
+  - [ ] 0. PR 174 probado y aprobado por Franco (2026-12-23). Falta activar el respaldo y restaurar una copia de prueba.
   - [ ] 1. Proteger: registro de errores de la app sin datos personales y pruebas automáticas de permisos de la base.
   - [ ] 2. Sentirse mejor: medir y bajar la demora al marcar una serie (meta: de ~120 a menos de 50 ms con CPU 4 veces más lenta) y zona de toque de 44 px o más.
   - [ ] 3. No perder cambios: ajustes guardados por partes, cambios de la base en archivos numerados y datos de prueba separados de los reales (si cabe en el plan gratis).
@@ -50,6 +49,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · PR 174 aprobado y al día con main
+
+- Franco lo probó y lo aprobó. Se juntó con los cambios de los PR 173 y 175 (descansos, resumen e informe), que tocaban el cierre de la sesión y la lectura del registro: quedan las dos cosas.
+- Prueba nueva: al terminar se guardan los descansos y abren el resumen y el informe (17 en total). Se corrigió la espera de las pruebas de versiones, que a veces recargaban antes de tiempo.
+- Pendiente: activar el respaldo.
 
 ## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Abre desde la copia guardada y respaldo gratis
 
@@ -81,6 +86,31 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Señal mala:** abrir la app con la señal colgada tomaba ~13 s; ahora ~3,4 s (`app/sw.js`: el primer archivo que no llega avisa a los demás).
 - **Datos:** una fila rechazada ya no frena toda la sincronización; marcar una serie y terminar al tiro ya no deja la sesión abierta ni pega las series siguientes a la anterior; dos cambios seguidos a los ajustes ya no se pisan; si el celular corta la base local, se reabre sola; un pedido colgado se corta a los 30 s; un 429 al renovar el pase ya no cierra la sesión.
 - Pendiente: probarlo en el Android de Italo y el iPhone de Franco antes de fusionar. Por decidir: que la app abra siempre desde la copia guardada y se actualice por detrás (hoy pregunta primero a la red).
+
+## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Informe en entrenamientos anteriores
+- Pedido de Italo: al abrir un entrenamiento anterior, que salga el informe y un botón al detalle para editar.
+- Tocar un entrenamiento anterior abre la página «Informe del entrenamiento» (`S.pag = 'informe'`, vive en la pestaña desde donde se abrió, `S.hsTab`). Mismo formato que el resumen al terminar (`resumenHtml`), armado por `informeSesion()` con lo guardado: avance y récords contra las sesiones de antes de esa (`HISTORIA`, todas las series), descansos de `sesiones.notas` o estimados con la hora de cada serie (≈) en las sesiones antiguas.
+- «Ver detalle y editar» abre la ventana de antes (horas, series, borrar); al cerrarla vuelve al informe ya corregido.
+- Pendiente: que Italo lo pruebe.
+
+## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Rutina en ejecución: descanso, resumen y peso
+- Pedido de Italo (6 puntos sobre la sesión en curso):
+  1. El descanso sigue a la vista al terminar un ejercicio y al pasar a otro (antes desaparecía).
+  2. El descanso es cronómetro: cuenta hacia arriba con una meta (la de antes, ajustable ±15 s). Al llegar suena un aviso suave (dos notas, WebAudio) y vibra; sigue corriendo en rojo. «Saltar» pasó a «Listo».
+  3. Se registra cada descanso (entre series o entre ejercicios) en `S.descansos`; al terminar va como JSON en `sesiones.notas` (`{"descansos":[{de,a,s,tipo,aprox}]}`), sin cambiar la base. Sin «Listo», se estima: hasta la marca siguiente menos 40 s (≈).
+  4. Al terminar una sesión con series se abre la página «Resumen del entrenamiento»: duración, series, ejercicios, peso movido, récords, avance por ejercicio frente a la última vez, descansos y músculos trabajados.
+  5. Tocar la foto de la opción elegida abre cómo se hace el ejercicio (antes la marcaba ocupada y saltaba a otra, por eso «a veces se abría y otras no»). «Está ocupada: usar otra opción» quedó dentro de esa ventana.
+  6. Cambiar el peso de una serie lo copia a las de abajo que aún no marcas, salvo las que ya cambiaste a mano.
+- Pendiente: que Italo lo pruebe en el artefacto y en su Android (sonido y vibración). Va en el PR 173.
+
+## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Series pendientes muestra lo que faltó en rojo
+- Pedido de Italo: en la tarjeta de Series pendientes, bajo el título, el total de series que quedaron sin hacer en rojo, contando solo las rutinas ya realizadas esta semana; y en el detalle, primero esos ejercicios y series en rojo.
+- `pendientesSemana()` ahora deja también `PEND_EX` (series sin hacer por ejercicio, menos las recuperadas de más en ese mismo ejercicio). La tarjeta muestra «N series sin hacer» y el detalle una lista «Sin hacer en tus rutinas» antes de «Para recuperarlas» (lo que propone el Comodín).
+- Pendiente: que Italo lo pruebe en el artefacto. Va en el PR 173.
+
+## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Prueba de ícono de Cuenta con más relieve
+
+- Italo quiere probar otra versión del ícono de Cuenta: las mismas vigas, pero con bordes biselados más marcados. Se mantiene el tamaño chico (~78 % del cuadro). Sus colores se igualaron a los íconos de Entrenamiento y Progreso: se ajustaron el brillo y el tono promedio, y también su variación (color en Lab). Está en el artefacto y en un PR nuevo, a la espera de que confirme.
 
 ## 2026-12-22 · Claude (hilo "Actualizar artefacto") · Ícono de Cuenta más chico
 

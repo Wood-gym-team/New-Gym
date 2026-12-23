@@ -11,10 +11,10 @@ const entrenar = pg => pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0');
 const marcar = (pg, x = {}) => pg.evaluate(x => { Object.assign(S.draft, { rir: 2 }, x); act('log'); }, x);
 const nuevas = (s, antes) => [...s.T.series.values()].filter(f => !antes.has(f.id));
 
-const conCopia = pg => pg.waitForFunction(async () => {
-  for (const k of await caches.keys()) if (k.startsWith('gym-app-') && await (await caches.open(k)).match('datos/remoto.js')) return !!navigator.serviceWorker.controller;
-  return false;
-}, null, { polling: 200 });
+// Espera a que la primera copia esté completa (waitForFunction no sirve: no espera a una función async).
+const conCopia = pg => hasta(() => pg.evaluate(async () => {
+  const r = await navigator.serviceWorker.getRegistration(); return !!(r && r.active && r.active.state === 'activated' && navigator.serviceWorker.controller);
+}), 'la primera copia');
 
 const PRUEBAS = {
   async 'las cuatro pestañas abren'({ pg }) {
@@ -34,6 +34,18 @@ const PRUEBAS = {
     await marcar(pg); await pg.evaluate(() => act('finish'));
     await hasta(() => [...s.T.sesiones.values()].some(f => !antes.has(f.id) && f.fin), 'la sesión sube cerrada');
     igual(await pg.evaluate(() => S.sesionId), null, 'no queda sesión en curso');
+  },
+  async 'terminar guarda los descansos y abre el resumen y el informe'({ pg, s }) {
+    const antes = new Set(s.T.sesiones.keys());
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    await marcar(pg); await espera(1500); await pg.evaluate(() => act('skipRest')); await marcar(pg); await pg.evaluate(() => act('finish'));
+    await hasta(() => pg.evaluate(() => S.pag === 'resumen' && document.querySelectorAll('.res-dato').length > 2), 'el resumen');
+    const nueva = () => [...s.T.sesiones.values()].find(f => !antes.has(f.id) && f.fin);
+    await hasta(nueva, 'la sesión sube cerrada');
+    igual(JSON.parse(nueva().notas || '{}').descansos?.length >= 1, true, 'descansos en la sesión');
+    await pg.evaluate(() => act('pagCerrar')); await espera(300);
+    await pg.evaluate(id => act('hsAbrir', id), nueva().id);
+    await hasta(() => pg.evaluate(() => S.pag === 'informe' && document.body.innerText.includes('Ejercicios')), 'el informe');
   },
   async 'recargar conserva la sesión en curso'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await espera(400);
@@ -110,7 +122,7 @@ const PRUEBAS = {
     await conCopia(pg); s.ctl.version = 'prueba-2'; s.ctl.falta = 'catalogo.js'; await pg.reload(); await pg.waitForSelector('nav.tabs'); await espera(1500);
     igual(await pg.evaluate(async () => [VERSION, (await caches.keys()).filter(k => k.startsWith('gym-app-'))]), ['prueba-1', ['gym-app-prueba-1']], 'sigue la anterior');
     s.ctl.falta = null; await pg.reload();
-    await hasta(async () => await pg.evaluate(() => VERSION).catch(() => null) === 'prueba-2', 'reintenta y llega');
+    await hasta(async () => await pg.evaluate(() => VERSION).catch(() => null) === 'prueba-2', 'reintenta y llega').catch(async e => { throw new Error(e.message + ' ' + JSON.stringify(await pg.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return [VERSION, await caches.keys(), !!r.installing, !!r.waiting, r.active && r.active.state]; }))); });
   }, { sw: true }),
   'si la app se muda de dirección, la sigue': Object.assign(async ({ pg, s }) => {
     await conCopia(pg); s.ctl.mudada = true;
