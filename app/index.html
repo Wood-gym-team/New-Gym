@@ -528,16 +528,17 @@ a.hs-row { text-decoration: none; }
 .set-pill.f { background: var(--bad-soft); color: var(--bad); }
 
 /* descanso: una línea fina sobre la serie que viene (Italo 2026-12-23) */
-.rest { display: flex; align-items: center; gap: 10px; padding: 0 2px 0 10px; color: var(--muted); font-size: 12px; }
+.rest { display: flex; align-items: center; gap: 8px; height: 18px; padding: 0 4px 0 10px; color: var(--muted); font-size: 11px; line-height: 1; position: relative; z-index: 2; }
 .setlist .rest { border-top: 1px solid var(--line); }
-.rest-barra { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: var(--surface-2); }
+.rest-barra { flex: 1; height: 2px; border-radius: 1px; overflow: hidden; background: var(--surface-2); }
 .rest-barra::before { content: ""; display: block; height: 100%; width: calc(100% * var(--p, 0)); border-radius: inherit; background: var(--accent); transition: width 1s linear; }
 .rest-t { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.rest-t b { color: var(--ink); font-size: 14px; font-weight: 600; }
+.rest-t b { color: var(--ink); font-size: 12px; font-weight: 600; }
 .rest.over .rest-barra::before { background: var(--bad); }
 .rest.over .rest-t b { color: var(--bad); }
-.rest-mas { flex: none; display: grid; place-items: center; width: 44px; height: 40px; border: 0; background: none; color: var(--muted); }
-.rest-mas svg { width: 16px; height: 16px; fill: currentColor; }
+.rest-mas { flex: none; display: grid; place-items: center; width: 28px; height: 18px; padding: 0; border: 0; background: none; color: var(--muted); position: relative; }
+.rest-mas::after { content: ""; position: absolute; inset: -13px -4px -13px -12px; } /* se toca fácil aunque se vea chico */
+.rest-mas svg { width: 13px; height: 13px; fill: currentColor; }
 .rest-ctl { display: grid; grid-template-columns: 56px 110px 56px; align-items: center; justify-content: center; margin: 14px 0; }
 .rest-ctl button { height: 48px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 24px; font-weight: 600; }
 .rest-ctl button:disabled { opacity: .35; }
