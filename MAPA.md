@@ -23,6 +23,10 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   ejercicios.js        ejercicios: zonas (EXZ, EXZ_MUS), lista con búsqueda y equipo (exTodosSheet), ficha (exInfoSheet), qué hacer con uno (exAccSheet) y elegir uno para un slot (pickerHtml)
   comodin.js           Comodín (planComodin, armarComodin) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, aplicarPend, recupSug, recupHtml)
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
+  semana.js            pantalla de Entrenamiento (viewInicio): calendario de la semana (semHtml, semCump) y lista de rutinas
+  editar-rutina.js     Editar rutina (edPagina, viewRutina, edTiles, sugAlts) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
+  arrastrar.js         los arrastres de esas dos pantallas: opciones (ap), slots (ea), lista de rutinas (rp) y semana (sc)
+                       (se carga DESPUÉS de index.html y antes que burbuja.js; los gestos de la sesión siguen en index.html)
   burbuja.js           burbuja de comentarios y la ventana de comentarios (se carga DESPUÉS de index.html: registra toques)
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso), fuerzaHoy + progresoGlobal (al lado del muñeco en la sesión abierta)
                        récords: calcRecords (en recargarRegistro, toda la historia) → REC_BASE / REC; recDeLog (récords de una serie de hoy), fiestaRecord (placa al marcar), recordsDetalle (Progreso)

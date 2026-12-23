@@ -9,6 +9,14 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
 const hasta = async (f, que) => { for (let i = 0; i < 80; i++) { if (await f()) return; await espera(100); } throw new Error(`No pasó a tiempo: ${que}`); };
 const entrenar = pg => pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); });
 const marcar = (pg, x = {}) => pg.evaluate(x => { Object.assign(S.draft, { rir: 2 }, x); act('log'); }, x);
+// Mantener apretado y arrastrar con el dedo, como en el celular. de y hasta: [x, y]; fin 'touchCancel' = lo cortó el navegador
+const arrastrar = async (pg, de, hasta, fin = 'touchEnd') => {
+  const c = await pg.context().newCDPSession(pg), t = (type, ...p) => c.send('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y]) => ({ x, y })) });
+  await t('touchStart', de); await espera(600);
+  for (let i = 1; i <= 8; i++) { await t('touchMove', [0, 1].map(k => de[k] + (hasta[k] - de[k]) * i / 8)); await espera(18); }
+  await espera(60); await t(fin); await espera(450);
+};
+const centro = (pg, sel, i = 0) => pg.evaluate(([sel, i]) => { const r = document.querySelectorAll(sel)[i].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [sel, i]);
 const nuevas = (s, antes) => [...s.T.series.values()].filter(f => !antes.has(f.id));
 
 // Espera a que la primera copia esté completa (waitForFunction no sirve: no espera a una función async).
@@ -87,6 +95,30 @@ const PRUEBAS = {
     await pg.mouse.click(x - 120, y - 200); await pg.click('[data-fb=marcar]'); await pg.mouse.click(150, 170);
     await pg.fill('#fbTexto', 'prueba'); await pg.click('[data-fb=enviar]');
     await hasta(() => pg.evaluate(() => !FB.card), 'enviar'); igual(await pg.evaluate(() => /Guardado|Gracias/.test(FB.toast)), true, 'aviso');
+  },
+  async 'arrastrar un slot en Editar rutina cambia el orden y lo sube'({ pg, s }) {
+    await pg.evaluate(() => { act('tab', 'hoy'); act('rutEdit', '0'); }); await espera(200);
+    const orden = () => pg.evaluate(() => RUT[0].slots.map(d => d.id)), [a, b, ...resto] = await orden(), card = i => `.ed-pagina .card.ed[data-ed="${i}"]`;
+    const de = await centro(pg, card(0) + ' .ed-title'), q = await centro(pg, card(1)); await arrastrar(pg, de, [de[0], q[1] + 60]);
+    igual(await orden(), [b, a, ...resto], 'el primero baja un lugar');
+    igual(await pg.evaluate(() => [document.querySelectorAll('.ed-alzado').length, document.body.classList.contains('ed-arrastrando')]), [0, false], 'nada queda levantado');
+    const id = await pg.evaluate(() => RUT[0].id); await hasta(() => JSON.stringify((s.T.rutinas.get(id).slots || []).map(d => d.id)) === JSON.stringify([b, a, ...resto]), 'sube a la nube');
+  },
+  async 'la semana: arrastrar una rutina la pone, la cambia de día y la saca'({ pg }) {
+    await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes');
+    const id = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '7'); return RUT[1].id; }), dia = d => `.sem-dia[data-sem="${d}"]`;
+    const dias = () => pg.evaluate(id => semDiasDe(id), id), bajar = sel => pg.evaluate(sel => { const r = document.querySelector(sel).getBoundingClientRect(); if (r.bottom > innerHeight - 110) scrollBy(0, r.bottom - innerHeight + 140); }, sel);
+    await bajar('.rut-item[data-rut="1"]'); await arrastrar(pg, await centro(pg, '.rut-item[data-rut="1"] .rut-go'), await centro(pg, dia(1))); igual(await dias(), [1], 'de la lista al martes');
+    await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="1,${id}"]`), await centro(pg, dia(3))); igual(await dias(), [3], 'del martes al jueves');
+    await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="3,${id}"]`), await centro(pg, dia(0)), 'touchCancel'); igual(await dias(), [3], 'si el navegador corta el gesto no cambia');
+    const p = await centro(pg, `.sem-chip[data-chip="3,${id}"]`); await arrastrar(pg, p, [p[0], (await pg.evaluate(() => document.querySelector('.sem').getBoundingClientRect().bottom)) + 40]); igual(await dias(), [], 'fuera del calendario se saca');
+    igual(await pg.evaluate(() => document.querySelectorAll('.sem-fant, .sem-drop').length), 0, 'no quedan restos');
+  },
+  async 'ordena tus opciones se arrastra'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const [a, b, ...resto] = await pg.evaluate(() => { S.si = DAY.findIndex(d => d.alts.length > 1); act('altSheet'); return DAY[S.ed].alts; }); await espera(400);
+    const p = await centro(pg, '#altMias .alt-asa'), q = await centro(pg, '#altMias > *', 1); await arrastrar(pg, p, [p[0], q[1] + 15]);
+    igual(await pg.evaluate(() => [DAY[S.ed].alts, document.querySelectorAll('.alt-fant').length]), [[b, a, ...resto], 0], 'A y B cambian de lugar');
   },
   async 'los ejercicios se filtran, se buscan y se agregan a una rutina'({ pg }) {
     await pg.click('nav.tabs [data-v="hoy"]');
