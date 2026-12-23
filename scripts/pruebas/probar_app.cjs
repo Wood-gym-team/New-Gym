@@ -68,6 +68,24 @@ const PRUEBAS = {
     }).map(b => b.className + b.dataset.a));
     igual(chicos, [], 'botones chicos');
   },
+  async 'cada página de Cuenta abre y vuelve'({ pg }) {
+    const fallas = []; pg.on('pageerror', e => fallas.push(e.message));
+    await pg.evaluate(() => { S.esAdmin = true; act('tab', 'cuenta'); });
+    const filas = await pg.evaluate(() => [...document.querySelectorAll('.cuenta button.cuenta-fila')].map(b => [b.dataset.a, b.dataset.v]));
+    igual(filas.length >= 6, true, 'filas de Cuenta');
+    for (const [a, v] of filas.filter(f => f[0] !== 'datosBajar')) {
+      igual(await pg.evaluate(([a, v]) => { const r = document.getElementById('root'), x = r.innerHTML; act(a, v); return r.innerHTML !== x; }, [a, v]), true, `abre ${a}`);
+      await pg.reload(); await pg.waitForSelector('nav.tabs'); await pg.evaluate(() => { S.esAdmin = true; act('tab', 'cuenta'); });
+    }
+    igual(fallas, [], 'errores');
+  },
+  async 'experiencia y aviso de descanso se guardan y se conservan'({ pg, s }) {
+    await pg.evaluate(() => { act('guiaNivel', 'avanzado'); avisoGuardar({ volumen: 80 }); });
+    await hasta(() => s.T.ajustes.get(USUARIO)?.datos.guia && s.T.ajustes.get(USUARIO)?.datos.aviso, 'subir a la nube');
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => S.aviso?.volumen === 80), 'volver a leer');
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    igual(await pg.evaluate(() => [S.guia.experiencia, document.getElementById('root').textContent.includes('Guíame en esta sesión')]), ['avanzado', false], 'sin sesión guiada');
+  },
   async 'recargar conserva la sesión en curso'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await espera(400);
     await pg.reload(); await pg.waitForSelector('nav.tabs');
