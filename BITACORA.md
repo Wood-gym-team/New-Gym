@@ -52,6 +52,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo «Agregar notas para el próximo entrenamiento») · Notas por ejercicio
+
+- Pedido de Italo: anotar cómo se sintió un ejercicio y verlo la próxima vez, sin que sea invasivo.
+- `app/notas.js` nuevo: ícono en cada ejercicio, línea con la última nota y ventana para escribir. Detalle en `DECISIONES.md`.
+- Se guarda en los ajustes de la cuenta (`ajustes.datos.notas`), sin cambiar la base. No se usó `sesiones.notas` porque ahí van los descansos y se escribe entero al terminar.
+- Prueba nueva en `probar_app.cjs`. Pendiente: que Italo lo pruebe entrenando, sobre todo el teclado en su Android.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-23 · Claude (hilo «Registrar la intención de cada cambio») · La intención de cada cambio va en su PR
 
 - Pedido de Italo: que se sepa para qué es cada cambio, porque él y Franco trabajan cada uno con su IA, y que al fusionar no se pierda la intención de ninguno.

@@ -236,6 +236,19 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .slot-r { display: flex; align-items: center; gap: 6px; flex: none; }
 .slot-r .pct { margin-top: 0; font-size: 12.5px; }
 .pct-btn { border: 0; background: none; padding: 4px 0; display: flex; }
+/* nota del ejercicio (Italo 2026-12-23): ícono apagado sin nota, del color del tema con nota */
+.nota-btn { display: grid; place-items: center; width: 40px; height: 40px; margin: -10px -6px; border: 0; background: none; color: var(--muted); opacity: .7; }
+.nota-btn.hay { color: var(--accent); opacity: 1; }
+.nota-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nota-linea { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 4px 0; border: 0; background: none; color: var(--ink); font-size: 13px; line-height: 1.35; text-align: left; }
+.nota-linea b { flex: none; color: var(--accent); font-size: 12px; font-weight: 600; }
+.nota-linea span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.nota-sheet textarea { width: 100%; min-height: 92px; resize: none; font: inherit; font-size: 16px; }
+.nota-antes > div { display: flex; align-items: flex-start; gap: 8px; border-top: 1px solid var(--line); }
+.nota-antes p { flex: 1; margin: 0; padding: 10px 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nota-antes b { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+.nota-antes button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); }
+.nota-antes svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .pi-list { display: flex; flex-direction: column; margin: 6px 0 10px; }
 .pi-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
 .pi-n { font-family: var(--display); font-weight: 700; color: var(--muted); text-align: center; }
@@ -337,7 +350,7 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .btn.peso-inicial-entrada, .btn.peso-corporal-entrada { align-self: center; width: calc(100% - 40px); min-height: 34px; padding: 5px 12px; margin-block: 6px; font-size: 14px; }
 .sesion-guia, .sesion-guia-serie, .sesion-guia-alts { display: grid; gap: 10px; min-width: 0; }
 .sesion-guia p, .sesion-guia h2, .sesion-guia h3 { margin: 0; }
-.sesion-guia-cab { display: grid; grid-template-columns: 64px minmax(0,1fr); align-items: center; gap: 10px; }
+.sesion-guia-cab { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; align-items: center; gap: 10px; }
 .sesion-guia-foto { display: block; width: 64px; height: 56px; object-fit: contain; background: var(--surface-2); }
 .sesion-guia-serie { border-top: 1px solid var(--line); padding-top: 12px; }
 .sesion-guia-serie label { display: grid; gap: 4px; font-size: 13px; }
@@ -1718,6 +1731,7 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 <script src="sesion.js?v=__VERSION__"></script>
 <script src="reloj.js?v=__VERSION__"></script>
 <script src="resumen.js?v=__VERSION__"></script>
+<script src="notas.js?v=__VERSION__"></script>
 <script>
 // ---------- Íconos fijos de los encabezados ----------
 // Italo (2026-12-11): al cambiar de pestaña la pose del encabezado aparecía un rato después, sobre todo
@@ -2252,7 +2266,7 @@ async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   // con «Series por semana» abierta no se pisa lo que se está editando: se guarda al cerrar
   if (!S.metasVer) META = metasDe(a.metas);
-  S.perfil = a.perfil || {}; S.guia = a.guia || {}; S.aviso = a.aviso || {};
+  S.perfil = a.perfil || {}; S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {};
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
@@ -2428,6 +2442,7 @@ function act(a, v) {
   if (a !== 'edDel') S.edNo = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
   if (COM_ACC[a]) { COM_ACC[a](v); return; }
+  if (NOTAS_ACC[a]) { NOTAS_ACC[a](v); return; }
   // empezar otro entrenamiento con uno en curso pide confirmar (Italo 2026-12-05)
   if ((a === 'rutGo' || a === 'empGo' || a === 'empLibre') && !S.cambioOk && enCurso(S.rut) && RUT[S.rut] && (a === 'empLibre' || +v !== S.rut)) {
     S.cambio = { a, v }; S.empVer = false; S.exAcc = null; S.exTodos = false; S.exZona = null; guardarTodo(); render(); return;
@@ -3258,6 +3273,7 @@ function render() {
   </div></nav>`}
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.pctInfo != null && DAY[S.pctInfo] ? pctInfoSheet(S.pctInfo) : ''}
+  ${S.notaF ? notaSheet() : ''}
   ${S.exZona ? exZonaSheet() : ''}
   ${S.exTodos ? exTodosSheet() : ''}
   ${S.exAcc && EX[S.exAcc] ? exAccSheet() : ''}

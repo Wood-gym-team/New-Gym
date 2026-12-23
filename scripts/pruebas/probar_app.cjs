@@ -194,6 +194,23 @@ const PRUEBAS = {
     }, d), true, `detalle ${d}`);
     igual(fallas, [], 'errores');
   },
+  async 'la nota de un ejercicio se guarda y aparece la próxima vez'({ pg, s }) {
+    const nube = () => [...s.T.ajustes.values()][0]?.datos?.notas || {}, linea = () => pg.evaluate(() => document.querySelector('.nota-linea')?.innerText.replace(/\s+/g, ' ') || null);
+    const t = Date.now(); await pg.clock.setFixedTime(t);
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const ex = await pg.evaluate(() => exIdOf(0)); igual(await linea(), null, 'sin nota no se ve nada');
+    await marcar(pg); await pg.click('[data-slot="0"] .nota-btn'); igual(await pg.evaluate(() => document.activeElement.id), 'notaTexto', 'listo para escribir');
+    await pg.keyboard.type('Muy <b>pesado</b>'); await pg.evaluate(() => atras());
+    igual(await linea(), 'Hoy Muy <b>pesado</b>', 'se guarda al cerrar con atrás y sale tal cual');
+    await hasta(() => Object.values(nube()[ex] || {})[0] === 'Muy <b>pesado</b>', 'sube a la nube');
+    await pg.evaluate(() => { act('finish'); const p = JSON.parse(localStorage['gym-pase']); p.expires_at += 30 * 86400; localStorage['gym-pase'] = JSON.stringify(p); }); await pg.clock.setFixedTime(t + 7 * 864e5); await pg.reload(); await pg.waitForSelector('nav.tabs');
+    await hasta(() => pg.evaluate(() => !S.pantalla && !DB.estado().sincronizando), 'volver a abrir'); await pg.evaluate(() => { S.pag = null; }); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar otra vez');
+    igual(/^(?!Hoy).+ Muy <b>pesado<\/b>$/.test(await linea()), true, 'aparece con su fecha');
+    await pg.click('.nota-linea'); igual(await pg.evaluate(() => [document.getElementById('notaTexto').value, document.querySelectorAll('.nota-antes > div').length]), ['', 1], 'la de hoy parte vacía');
+    await pg.fill('#notaTexto', 'Mejor'); await pg.click('.nota-sheet .btn.primary'); igual(await linea(), 'Hoy Mejor', 'manda la nueva');
+    await pg.click('.nota-linea'); await pg.click('[data-a="notaBorrar"]'); await pg.fill('#notaTexto', ''); await pg.click('.nota-sheet .btn.primary'); igual(await linea(), null, 'se pueden borrar');
+    await hasta(() => !nube()[ex], 'se borra en la nube');
+  },
   async 'una marca más alta que nunca cuenta como récord'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     await marcar(pg, { w: '400', reps: 12 });
