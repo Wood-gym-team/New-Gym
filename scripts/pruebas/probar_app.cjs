@@ -68,6 +68,26 @@ const PRUEBAS = {
     }).map(b => b.className + b.dataset.a));
     igual(chicos, [], 'botones chicos');
   },
+  async 'cada recuadro de Inicio abre su página y vuelve'({ pg }) {
+    const fallas = []; pg.on('pageerror', e => fallas.push(e.message));
+    await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
+    for (const k of ['fza', 'cump', 'mus']) igual(await pg.evaluate(k => {
+      act('tab', 'inicio'); const b = document.querySelector(`#root [data-a="pag"][data-v="${k}"]`); if (!b) return 'sin botón';
+      b.click(); const p = document.querySelector(`.pagina[data-pag="${k}"]`), ok = !!p && p.textContent.length > 60; act('pagCerrar'); return ok && !document.querySelector('.pagina');
+    }, k), true, `página ${k}`);
+    await pg.evaluate(() => { act('metasAbrir'); window.metaAntes = META.pecho[0]; act('metaPaso', 'pecho,1'); act('metasCerrar'); });
+    igual(await pg.evaluate(() => META.pecho[0] - metaAntes), 1, 'cambiar una meta');
+    igual(fallas, [], 'errores');
+  },
+  async 'la burbuja se arrastra, marca un punto y guarda el comentario'({ pg }) {
+    await pg.evaluate(() => { act('tab', 'inicio'); FB.on = true; fbRender(); });
+    const b = await pg.locator('.fb-burbuja').boundingBox(), x = b.x + 20, y = b.y + 20;
+    await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x - 120, y - 200, { steps: 4 }); await pg.mouse.up();
+    igual(await pg.evaluate(() => [FB.menu, JSON.parse(localStorage['gym-burbuja']).x === FB.x]), [false, true], 'arrastrar no abre el menú y guarda el lugar');
+    await pg.mouse.click(x - 120, y - 200); await pg.click('[data-fb=marcar]'); await pg.mouse.click(150, 170);
+    await pg.fill('#fbTexto', 'prueba'); await pg.click('[data-fb=enviar]');
+    await hasta(() => pg.evaluate(() => !FB.card), 'enviar'); igual(await pg.evaluate(() => /Guardado|Gracias/.test(FB.toast)), true, 'aviso');
+  },
   async 'Progreso abre cada bloque y cada detalle'({ pg }) {
     const fallas = []; pg.on('pageerror', e => fallas.push(e.message));
     await hasta(() => pg.evaluate(() => HIST.length > 10 && Object.keys(FZA.ex).length > 0), 'cargar el registro');

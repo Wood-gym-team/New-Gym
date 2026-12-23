@@ -1,0 +1,123 @@
+// Pantalla de Inicio: resúmenes de fuerza y cumplimiento, músculos y volumen de la semana, y las páginas que se abren
+// encima con ‹ para volver (PAGINAS / pagInicio, que también arma las de Cuenta, el resumen y el informe).
+// Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
+// (S, META, HOY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
+function viewInicioApp() {
+  const d = cumpDatos(), { R, W, musR, col } = d;
+  // Inicio muestra solo los resúmenes; cada recuadro abre su propia página con ‹ para volver (Italo 2026-12-21;
+  // antes llevaba a la pestaña Progreso o abría una ventana encima)
+  return `
+    ${fuerzaMini()}
+    <section class="inicio-seccion">
+      <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
+        <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
+        <span class="cump-mini-t"><h2>Cumplimiento</h2>
+          <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
+</span>
+        <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
+      </button>
+      ${cumpBarras(d)}
+    </section>
+    ${musculosInicio()}
+    ${S.empVer ? empSheet() : ''}`;
+}
+
+// Inicio: el muñeco grande con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
+function musculosInicio() {
+  return `<section class="inicio-seccion inicio-musculos">
+    <div class="slot-head"><h2>Músculos de la semana</h2></div>
+    <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
+    <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
+    ${volumenSemana()}
+  </section>`;
+}
+// Volumen de la semana por grupo (Franco 2026-12-11): series que llevas contra la meta mínima de cada músculo
+// (META, principal 1 y secundario 0,5) y cuántas faltan. Lo que sobra en un músculo no tapa lo que falta en otro
+// del mismo grupo: "faltan" suma lo que le falta a cada músculo. Arriba, cuánto toca por día en lo que queda de semana.
+function volumenSemana() {
+  const lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7);
+  const por = Object.fromEntries(musSemana(lunes).map(x => [x.m, x]));
+  const filas = GRUPOS_MUS.map(([g, ms]) => {
+    const xs = ms.map(m => por[m]).filter(x => x && x.b > 0);
+    if (!xs.length) return null;
+    const sum = f => xs.reduce((t, x) => t + f(x), 0);
+    const meta = sum(x => x.b), hecho = sum(x => Math.min(x.a, x.b)), falta = sum(x => Math.max(0, x.b - x.a));
+    return { g, meta, llevas: sum(x => x.a), falta, p: Math.round(hecho / meta * 100) };
+  }).filter(Boolean).sort((a, b) => b.falta - a.falta);
+  const falta = filas.reduce((t, f) => t + f.falta, 0), dias = 7 - (HOY.getDay() + 6) % 7;
+  const resumen = falta <= 0 ? 'Llegaste a la meta de todos los grupos esta semana.'
+    : `Faltan <b>${fmt(falta)} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
+  return `<div class="vol">
+    <div class="vol-cab"><h3>Volumen de la semana</h3><button class="vol-editar" data-a="metasAbrir" aria-label="Editar las metas de series por semana">Metas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
+    <p class="small vol-res">${resumen}</p>
+    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="pag" data-v="mus" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
+      <span class="vol-g">${f.g}</span>
+      <span class="vol-barra" aria-hidden="true"><i style="width:${f.p}%"></i></span>
+      <span class="vol-n num">${fmt(f.llevas)}<small>/${fmt(f.meta)}</small></span>
+      <span class="vol-f">${f.falta > 0 ? `faltan ${fmt(f.falta)}` : '✓ meta'}</span>
+    </button>`).join('')}
+  </div>`;
+}
+// Editar las metas de series por semana de cada músculo (Italo 2026-12-16). Se guardan en la cuenta al cerrar.
+function metasContenido() {
+  const total = Object.values(META).reduce((t, r) => t + r[0], 0);
+  const fila = m => { const r = META[m]; return `<div class="meta-fila${r ? '' : ' sin'}">
+      <span class="meta-n">${MUS[m]}</span>
+      <span class="meta-ctl"><button data-a="metaPaso" data-v="${m},-1" aria-label="Menos series de ${MUS[m]}" ${r ? '' : 'disabled'}>−</button>
+      <b class="num">${r ? r[0] : '—'}</b>
+      <button data-a="metaPaso" data-v="${m},1" aria-label="Más series de ${MUS[m]}">+</button></span>
+    </div>`; };
+  const grupos = GRUPOS_MUS.map(([g, ms]) => `<div class="meta-grupo"><h3>${g}</h3>${ms.filter(m => MUS[m]).map(fila).join('')}</div>`).join('');
+  const iguales = !Object.keys(metasPropias()).length;
+  return `<p class="small muted">Mínimo de series duras por músculo · <b class="num">${fmt(total)}</b> en total</p>
+    <label class="meta-com"><input type="checkbox" data-a="comodinAparte" ${S.comodinAparte ? 'checked' : ''}><span><b>Cumplir sin el día comodín</b><span class="small muted">Tu IA arma la semana para llegar a las metas sin contar lo que pones el día de Series pendientes</span></span></label>
+    ${grupos}
+    <div class="metas-pie">
+      <button class="btn block" data-a="metasPartida" ${iguales ? 'disabled' : ''}>Volver a las de partida</button>
+      <button class="btn primary block" data-a="metasCerrar">Listo</button>
+    </div>`;
+}
+function bodySheet() {
+  const mode = S.bodyMode || 'hoy';
+  return `<div class="sheet-bg" data-a="bodyClose"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Músculos</span><h2>${mode === 'hoy' ? 'Lo que llevas hoy' : 'Lo que llevas en la semana'}</h2>
+    ${bodyContenido()}
+    <button class="btn primary block" data-a="bodyClose">Cerrar</button>
+  </div></div>`;
+}
+function bodyContenido() {
+  const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
+  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front' && !META.front)).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
+  return `<div class="seg"><button class="${mode==='hoy'?'on':''}" data-a="bodyMode" data-v="hoy">Hoy</button><button class="${mode==='semana'?'on':''}" data-a="bodyMode" data-v="semana">Semana</button></div>
+    <div class="body-big">${window.MUNECO.html(lv)}</div>
+    <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
+    <div class="mus-list">${rows || '<span class="muted">Nada planificado.</span>'}</div>
+    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy, cada una según su fuerza estimada frente a tu mejor marca (una serie a tu mejor marca cuenta 1; sin peso, 0). Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo semanal de cada músculo.'}</p>`;
+}
+
+// Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
+// Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento' };
+// páginas que no son de Inicio: en qué pestaña viven
+const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta', guia: 'cuenta', aviso: 'cuenta', resumen: 'hoy' };
+function pagInicio() {
+  const k = S.pag, d = cumpDatos();
+  const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
+    : k === 'cump' ? `<section class="inicio-seccion">${cumpDetalle(d)}</section>`
+    : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
+    : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`
+    : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
+    : k === 'aviso' ? `<section class="inicio-seccion perfil-pag">${avisoContenido()}</section>`
+    : k === 'guia' ? `<section class="inicio-seccion perfil-pag">${guiaContenido()}</section>`
+    : k === 'resumen' ? `<section class="res-pag">${resumenHtml(S.finRes)}</section>`
+    : k === 'informe' ? `<section class="res-pag">${S.hsVer ? resumenHtml(informeSesion(S.hsVer), '<button class="btn primary block" data-a="hsEditar">Ver detalle y editar</button>') : ''}</section>`
+    : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
+  return `<header class="top top-sesion ed-cab">
+      <button class="top-atras" data-a="pagCerrar" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
+      <div class="top-l"><h1>${PAGINAS[k]}</h1></div>
+    </header>
+    <div class="pagina" data-pag="${k}">${cont}</div>
+    ${k === 'fza' || k === 'cump' ? detalleProgreso(d) : ''}
+    ${k === 'cump' && S.cumpInfo ? cumpInfoSheet(d) : ''}
+    ${k === 'fza' && S.fzaInfo ? fzaInfoSheet() : ''}`;
+}
