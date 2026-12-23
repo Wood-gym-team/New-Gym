@@ -50,6 +50,17 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 181
+
+- Franco autorizó fusionar el PR 181 (ejercicios, Comodín y planes en sus propios archivos).
+- Pendiente: la semana y Editar rutina (Italo tiene que probarlo en su Android antes de fusionar), y después la sesión.
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Ejercicios, Comodín y planes en sus propios archivos
+
+- Etapa 4: salen de `app/index.html`, sin cambiar el código, los ejercicios (`app/ejercicios.js`), el Comodín y lo pendiente de la semana (`app/comodin.js`) y crear rutina con sus planes (`app/rutinas-base.js`). `index.html` queda en ~4.770 líneas.
+- 100 pantallas y pasos comparados antes y después: iguales. 3 pruebas nuevas (filtrar, buscar y agregar un ejercicio; armar un plan y que suba a la nube; el Comodín).
+- Pendiente: probar en celulares; siguen la semana y Editar rutina (todo lo que se arrastra), y después la sesión.
+
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 180
 
 - Franco autorizó fusionar el PR 180 (Inicio y la burbuja en sus propios archivos).
