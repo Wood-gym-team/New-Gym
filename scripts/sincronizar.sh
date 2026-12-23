@@ -18,6 +18,9 @@ else
     echo "Llegó desde $BASE:"
     echo "$nuevos"
     echo
+    echo "Si algo de esto toca lo mismo que tu rama, lee para qué se hizo en su PR (el número va entre paréntesis)"
+    echo "y conserva las dos intenciones. Si chocan, pregúntale al usuario (REGLAS.md 17 y 18)."
+    echo
     if [ "$rama" = "$BASE" ]; then
         git merge --ff-only FETCH_HEAD
     else

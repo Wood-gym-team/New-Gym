@@ -33,6 +33,15 @@
 14. **Actualiza `DECISIONES.md`** si se decidió algo nuevo, y **`MAPA.md`** si cambió la estructura o una función importante.
 15. **Commitea, pushea tu rama y abre (o actualiza) el PR.** Un cambio que queda solo en tu sesión no existe para los demás.
 
+## La intención de cada cambio
+
+Italo y Franco trabajan cada uno con su IA. El código muestra qué cambió, pero no para qué. Eso se escribe en el PR, para que nadie lo deshaga sin querer al juntar trabajos.
+
+16. **Todo PR dice su intención**, con las secciones de `.github/pull_request_template.md`: qué cambia, para qué (y quién lo pidió), **qué no se puede perder al fusionar**, y cruces con otros PR. Si lo abres por API o con `gh`, GitHub no pone la plantilla sola: cópiala. Si el cambio se transforma en el camino, actualiza la descripción.
+17. **Antes de juntar trabajos, lee la intención de ambos.** Vale al fusionar un PR y al traer `main` a tu rama. Revisa los PR abiertos y los recién fusionados que tocan los mismos archivos o la misma función (el número sale en el commit, `(#123)`). Hazlo aunque Git no marque conflicto: dos cambios pueden juntarse sin error y aun así anularse, por ejemplo si uno mueve de archivo lo que el otro corrige.
+18. **Se conservan las dos intenciones.** Si no se puede, o no está claro, **no elijas tú**: dile al usuario, en simple, qué quería cada cambio, qué se perdería y qué propones. Si uno de los cambios es de la otra persona, tienen que acordarlo entre los dos. Si un PR no dice su intención, búscala en sus commits y en `BITACORA.md`; si no aparece, pregunta, no la inventes.
+19. **Después de juntar, comprueba** cada punto de "Qué no se puede perder" de los dos PR, y anota en "Cruces con otros PR" qué chocaba y cómo quedó.
+
 ## La bitácora es de solo agregar
 
 Nunca se edita ni se borra una entrada vieja, ni siquiera la propia. Si algo quedó mal, se agrega una entrada nueva que lo corrige. Las únicas secciones que sí se editan son **"En curso"** y **"Pendientes abiertos"**, porque son estado actual, no historia.

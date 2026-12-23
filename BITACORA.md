@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-23 | Hilo Claude "Registrar la intención de cada cambio" | `claude/project-thread-wgrpo2` | `REGLAS.md`, `AGENTS.md`, `scripts/sincronizar.sh` y la plantilla de PR |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -52,6 +51,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (hilo «Registrar la intención de cada cambio») · La intención de cada cambio va en su PR
+
+- Pedido de Italo: que se sepa para qué es cada cambio, porque él y Franco trabajan cada uno con su IA, y que al fusionar no se pierda la intención de ninguno.
+- `REGLAS.md` 16 a 19 (los números anteriores no cambian), plantilla de PR nueva y un recordatorio en `scripts/sincronizar.sh` cuando llega algo de `main`.
+- Se deja en el PR y no en un archivo aparte: queda junto al código que cambia y se llega a él desde el commit.
+- Pendiente: que Franco la vea antes de fusionar. Es una regla escrita: GitHub no bloquea un PR que no la cumpla.
+- Commit: el del PR de esta entrada.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 183
 
