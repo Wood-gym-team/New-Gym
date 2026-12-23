@@ -52,6 +52,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo "Quitar el logo de Cuenta") · Cuenta sin ícono en el encabezado
+
+- Pedido de Italo: sacar el logo de la página de Cuenta, sin reemplazo. `cabeceraPestana()` acepta `icono = ''` y no dibuja la imagen; la app ya no carga `iconos/paginas/cuenta.webp` (el archivo queda en el repo por si vuelve).
+- Pendiente: nada.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-23 · Claude (hilo "Aclarar cómo cuenta el peso con mancuernas") · Peso con mancuernas y al cambiar de ejercicio
 
 - Italo preguntó si puede anotar el peso de una sola mancuerna y aprobó tres arreglos: el peso movido cuenta las dos (`kilosMovidos`); al cambiar de opción a mitad del slot ya no se copia el peso del ejercicio anterior, ni el escrito a mano (`makeDraft`, `preDe`, `preGuardar`); y sin historial se sugiere un peso entre barra y mancuernas (`pesoParecido`).

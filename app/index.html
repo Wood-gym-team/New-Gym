@@ -10,7 +10,6 @@
 <link rel="preload" as="image" href="iconos/marca-gym.png">
 <link rel="preload" as="image" href="iconos/paginas/entrenamiento.webp">
 <link rel="preload" as="image" href="iconos/paginas/progreso.webp">
-<link rel="preload" as="image" href="iconos/paginas/cuenta.webp">
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
@@ -1755,7 +1754,7 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 // Italo (2026-12-11): al cambiar de pestaña la pose del encabezado aparecía un rato después, sobre todo
 // la primera vez (el <img> nuevo esperaba la red y después se decodificaba). Ahora todas se cargan y
 // decodifican al abrir la app, y render() pone siempre el mismo nodo ya listo (ver usarIconosFijos).
-const ICONOS_FIJOS = ['iconos/logo.png', 'iconos/paginas/entrenamiento.webp', 'iconos/paginas/progreso.webp', 'iconos/paginas/cuenta.webp'];
+const ICONOS_FIJOS = ['iconos/logo.png', 'iconos/paginas/entrenamiento.webp', 'iconos/paginas/progreso.webp'];
 const iconoListo = new Map(); // src → <img> ya decodificada
 for (const src of [...ICONOS_FIJOS, 'iconos/marca-wood.png', 'iconos/marca-gym.png']) {
   const im = new Image();
@@ -3168,8 +3167,9 @@ function ruedita(texto = 'Cargando…', grande = false) {
 function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png', extra = '') {
   // Encabezado compacto como el de Inicio (Franco 2026-12-11): barra fija de vidrio, pose chica y título, sin bajada
   // (la bajada repetía "Fuerza, cumplimiento y constancia" en cada pestaña y metía ruido). El parámetro queda por si vuelve.
+  // Cuenta va sin ícono (Italo 2026-12-23): pasa icono = ''.
   return `<header class="top cab-pestana">
-    <img src="${icono}" width="32" height="32" alt="" data-fija>
+    ${icono ? `<img src="${icono}" width="32" height="32" alt="" data-fija>` : ''}
     <h1>${titulo}</h1>${extra}
   </header>`;
 }
