@@ -52,6 +52,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo «Retomar series pendientes al terminar») · Terminar pregunta, y el resumen deja retomar lo que faltó
+
+- Pedido de Italo: confirmar antes de terminar, ver en el resumen las series que quedaron pendientes con un botón para volver, y más color en el resumen.
+- `app/resumen.js`: `paraRetomar` guarda una copia de la sesión justo antes de cerrarla y `retomarSesion` la reabre (misma sesión en la nube, `fin` vuelve a vacío). Antes, «Terminar sesión» de abajo cerraba sin preguntar.
+- 2 pruebas nuevas (retomar con ejercicios de solo por hoy; sin rutina y en Series pendientes).
+- Pendiente: que Italo lo pruebe entrenando en su Android.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-23 · Claude (hilo «Registrar la intención de cada cambio») · La intención de cada cambio va en su PR
 
 - Pedido de Italo: que se sepa para qué es cada cambio, porque él y Franco trabajan cada uno con su IA, y que al fusionar no se pierda la intención de ninguno.
