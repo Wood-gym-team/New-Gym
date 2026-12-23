@@ -73,7 +73,7 @@ function aplicarPend() {
 }
 // Día comodín (Italo 2026-12-16): el día de Series pendientes puede tener sus propias rutinas (ej. abdominales).
 // Al entrenar una de ellas ese día, se le suma lo que falte de la semana (planDia). Así el día comodín es un día de rutina más.
-const comDia = (r, d) => !!(r && !interna(r) && r.slots.length && d === semRecup() && semIds(d).includes(r.id) && comDiaN(r));
+const comDia = (r, d) => !!(r && !interna(r) && r.slots.length && d === semRecup() && semIds(d).includes(r.id)); // aunque no haya nada que sumarle (comDiaN 0)
 // el día comodín tiene rutinas propias: Series pendientes va dentro de ellas y no como tarjeta aparte
 const comDiaConRut = () => semIds(semRecup()).some(id => { const r = RUT.find(x => x.id === id); return r && r.slots.length; });
 // qué se le suma a r en el día comodín: [nombre, texto] por ejercicio

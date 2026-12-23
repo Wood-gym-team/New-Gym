@@ -293,7 +293,9 @@ const PRUEBAS = {
     igual(await dia({ lat: 2 }, [['press_hombro_mancuernas', 2]]), [{ 0: 2 }, []], 'faltando una, 2 series más de press');
     igual(await dia({ lat: 4 }, [['press_hombro_mancuernas', 2]]), [{}, [['lat', 3]]], 'si serían muchas de press, un ejercicio de lateral');
     igual(await dia({ lat: 5, abs: 3 }, [['lateral_polea', 3]]), [{ 0: 2 }, [['abs', 3]]], 'más series del mismo y solo lo que no trae');
-    igual(await pg.evaluate(() => { S.pendListo = false; act('tab', 'hoy'); act('semVer', String(hoyDia())); act('rutGo', '2'); return [S.comDia, DAY.map((d, i) => nS(i))]; }), [true, [5, 3]], 'y así se abre la sesión');
+    const abrir = () => pg.evaluate(() => { S.pendListo = false; act('tab', 'hoy'); act('semVer', String(hoyDia())); const dice = !!document.querySelector('.rut-com'); act('rutGo', '2'); return [dice, DAY.map((d, i) => nS(i)), document.querySelectorAll('.recup').length]; });
+    igual(await abrir(), [true, [5, 3], 0], 'y así se abre la sesión'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
+    await dia({ lat: 3 }, [['lateral_mancuernas', 3]]); igual(await abrir(), [false, [3], 0], 'si ya alcanza, se abre tal cual');
   },
   async 'el Comodín cubre lo que falta sin pasarse'({ pg }) {
     const r = await pg.evaluate(() => [{ pecho: 4 }, { tri: 3, pecho: 2 }, { espalda: 9, cuad: 6, isq: 5, lat: 4 }].map(f => {
