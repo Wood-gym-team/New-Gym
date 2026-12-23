@@ -52,6 +52,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo "Corregir series pendientes que no corresponden") · El día comodín aprovecha lo que ya trae
+
+- Pedido de Italo, después de fusionar el PR 190: si la rutina del día comodín ya cubre lo que falta (también como secundario), no pedir otro ejercicio; antes de agregar uno nuevo, sumar series a los que ya están, sin alargar mucho el día.
+- `planDia` en `app/comodin.js`, con prueba nueva. Orden y topes en «Día comodín como día de rutina» de `DECISIONES.md`.
+- Pendiente: que Italo lo pruebe en su día comodín.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-23 · Claude (hilo "Corregir series pendientes que no corresponden") · Pendiente es solo lo que quedó sin hacer
 
 - Italo hizo completa la rutina del lunes y el martes la app le sumó series pendientes a laterales. Causa: Series pendientes contaba todo lo que faltaba para el mínimo semanal, incluidas las rutinas que venían después.

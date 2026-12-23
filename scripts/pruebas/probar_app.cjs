@@ -277,6 +277,24 @@ const PRUEBAS = {
     await poner(22, [[0, 0, 99], [1, 1, 99], [2, 1, 99]], { meta: { lat: 1 } }); igual(await lat(), [[true, 1]], 'con todo hecho queda la serie de la meta');
     await poner(23, [[0, 0, 99]], { recup: 1, aparte: true }); igual((await hay())[1], 0, 'el día comodín opcional no se debe');
   },
+  async 'el día comodín aprovecha los ejercicios que ya trae'({ pg }) {
+    await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo), 'la primera lectura'); await pg.evaluate(() => { recargarRegistro = cargarRutinas = cargarAjustes = async () => {}; }); await espera(300);
+    // falta: series que quedaron sin hacer por músculo; trae: ejercicios de la rutina del día comodín (hoy)
+    const dia = (falta, trae) => pg.evaluate(([falta, trae]) => {
+      const lunes = lunesDe(new Date()), r = RUT[2], otra = RUT[0].id; S.comodinAparte = true; S.semRecup = hoyDia(); S.semana = semNorm([]); S.semana[S.semRecup] = [r.id];
+      META = { lat: [6, 8], abs: [6, 8] }; BASE = { lat: 6 - (falta.lat || 0), abs: 6 - (falta.abs || 0) };
+      r.slots = trae.map(([id, n]) => ({ ...nuevoSlot(id), sets: n }));
+      RUT[0].slots = Object.entries(falta).map(([m, n]) => ({ ...nuevoSlot({ lat: 'lateral_mancuernas', abs: 'crunch_polea' }[m]), sets: n })).concat(nuevoSlot('gemelos_de_pie'));
+      const ser = RUT[0].slots.at(-1); PEND = pendientesSemana([{ id: 'a', inicio: lunes.toISOString(), rutina_id: otra }], [1, 2, 3].map(() => ({ sesion_id: 'a', slot_id: ser.id, ejercicio_id: 'gemelos_de_pie' })), lunes, null); armarComodin();
+      const p = planDia(r); return [p.mas, p.nuevos.map(d => [EX[d.alts[0]].p[0], d.sets])];
+    }, [falta, trae]);
+    igual(await dia({ lat: 3 }, [['lateral_polea', 3]]), [{}, []], 'el lateral que ya trae alcanza');
+    igual(await dia({ lat: 3 }, [['press_hombro_mancuernas', 6]]), [{}, []], '6 de press cuentan 3 de lateral');
+    igual(await dia({ lat: 2 }, [['press_hombro_mancuernas', 2]]), [{ 0: 2 }, []], 'faltando una, 2 series más de press');
+    igual(await dia({ lat: 4 }, [['press_hombro_mancuernas', 2]]), [{}, [['lat', 3]]], 'si serían muchas de press, un ejercicio de lateral');
+    igual(await dia({ lat: 5, abs: 3 }, [['lateral_polea', 3]]), [{ 0: 2 }, [['abs', 3]]], 'más series del mismo y solo lo que no trae');
+    igual(await pg.evaluate(() => { S.pendListo = false; act('tab', 'hoy'); act('semVer', String(hoyDia())); act('rutGo', '2'); return [S.comDia, DAY.map((d, i) => nS(i))]; }), [true, [5, 3]], 'y así se abre la sesión');
+  },
   async 'el Comodín cubre lo que falta sin pasarse'({ pg }) {
     const r = await pg.evaluate(() => [{ pecho: 4 }, { tri: 3, pecho: 2 }, { espalda: 9, cuad: 6, isq: 5, lat: 4 }].map(f => {
       const p = planComodin(f); return [p.length > 0 && p.length <= COMODIN.maxEj, p.reduce((t, d) => t + d.sets, 0) <= COMODIN.maxSeries, p.every(d => EX[d.alts[0]].p.some(m => f[m]))];
