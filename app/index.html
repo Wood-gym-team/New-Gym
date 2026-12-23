@@ -1709,6 +1709,7 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 <script src="instalar.js"></script>
 <script src="cuenta.js?v=__VERSION__"></script>
 <script src="progreso.js?v=__VERSION__"></script>
+<script src="inicio.js?v=__VERSION__"></script>
 <script>
 // ---------- Íconos fijos de los encabezados ----------
 // Italo (2026-12-11): al cambiar de pestaña la pose del encabezado aparecía un rato después, sobre todo
@@ -3189,25 +3190,7 @@ const HIST_EJEMPLO = [[8,4],[8,6],[8,8],[8,11],[8,13],[8,15],[8,18],[8,20],[8,25
     return { f: new Date(2023, m, d), k: ((2 - (a.length - 1 - i)) % 3 + 3) % 3, sd: Math.min(1, .62 + z(12.9) * .5), ri: Math.min(1, .55 + z(78.2) * .5) };
   });
 // Cumplimiento, fuerza estimada, récords y los gráficos de Progreso están en progreso.js (2026-12-23)
-function viewInicioApp() {
-  const d = cumpDatos(), { R, W, musR, col } = d;
-  // Inicio muestra solo los resúmenes; cada recuadro abre su propia página con ‹ para volver (Italo 2026-12-21;
-  // antes llevaba a la pestaña Progreso o abría una ventana encima)
-  return `
-    ${fuerzaMini()}
-    <section class="inicio-seccion">
-      <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
-        <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
-        <span class="cump-mini-t"><h2>Cumplimiento</h2>
-          <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
-</span>
-        <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
-      </button>
-      ${cumpBarras(d)}
-    </section>
-    ${musculosInicio()}
-    ${S.empVer ? empSheet() : ''}`;
-}
+// La pantalla de Inicio y sus páginas (músculos, metas) están en inicio.js (2026-12-23)
 // nombre sugerido para guardar una sesión sin rutina: las zonas que trabaja como principal, en orden (Italo 2026-12-05)
 function nombreSugerido(slots) {
   const z = [];
@@ -4137,79 +4120,6 @@ function bodyFab(mode) {
   const total = DAY.reduce((a, d, si) => a + (cutSet().has(si) && !logsFor(si).length ? 0 : Math.max(nS(si), logsFor(si).length)), 0);
   return `<button class="bodyfab ${S.pulse ? 'pulse' : ''}" data-a="bodyOpen" aria-label="Ver músculos trabajados">${(() => { const lv = bodyLevels('hoy'); return `<span class="bf-figs"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span>`; })()}<span class="bf-lado"><span class="bf-t">${S.logs.length}/${total}</span></span></button>`;
 }
-// Inicio: el muñeco grande con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
-function musculosInicio() {
-  return `<section class="inicio-seccion inicio-musculos">
-    <div class="slot-head"><h2>Músculos de la semana</h2></div>
-    <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
-    <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
-    ${volumenSemana()}
-  </section>`;
-}
-// Volumen de la semana por grupo (Franco 2026-12-11): series que llevas contra la meta mínima de cada músculo
-// (META, principal 1 y secundario 0,5) y cuántas faltan. Lo que sobra en un músculo no tapa lo que falta en otro
-// del mismo grupo: "faltan" suma lo que le falta a cada músculo. Arriba, cuánto toca por día en lo que queda de semana.
-function volumenSemana() {
-  const lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7);
-  const por = Object.fromEntries(musSemana(lunes).map(x => [x.m, x]));
-  const filas = GRUPOS_MUS.map(([g, ms]) => {
-    const xs = ms.map(m => por[m]).filter(x => x && x.b > 0);
-    if (!xs.length) return null;
-    const sum = f => xs.reduce((t, x) => t + f(x), 0);
-    const meta = sum(x => x.b), hecho = sum(x => Math.min(x.a, x.b)), falta = sum(x => Math.max(0, x.b - x.a));
-    return { g, meta, llevas: sum(x => x.a), falta, p: Math.round(hecho / meta * 100) };
-  }).filter(Boolean).sort((a, b) => b.falta - a.falta);
-  const falta = filas.reduce((t, f) => t + f.falta, 0), dias = 7 - (HOY.getDay() + 6) % 7;
-  const resumen = falta <= 0 ? 'Llegaste a la meta de todos los grupos esta semana.'
-    : `Faltan <b>${fmt(falta)} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
-  return `<div class="vol">
-    <div class="vol-cab"><h3>Volumen de la semana</h3><button class="vol-editar" data-a="metasAbrir" aria-label="Editar las metas de series por semana">Metas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
-    <p class="small vol-res">${resumen}</p>
-    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="pag" data-v="mus" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
-      <span class="vol-g">${f.g}</span>
-      <span class="vol-barra" aria-hidden="true"><i style="width:${f.p}%"></i></span>
-      <span class="vol-n num">${fmt(f.llevas)}<small>/${fmt(f.meta)}</small></span>
-      <span class="vol-f">${f.falta > 0 ? `faltan ${fmt(f.falta)}` : '✓ meta'}</span>
-    </button>`).join('')}
-  </div>`;
-}
-// Editar las metas de series por semana de cada músculo (Italo 2026-12-16). Se guardan en la cuenta al cerrar.
-function metasContenido() {
-  const total = Object.values(META).reduce((t, r) => t + r[0], 0);
-  const fila = m => { const r = META[m]; return `<div class="meta-fila${r ? '' : ' sin'}">
-      <span class="meta-n">${MUS[m]}</span>
-      <span class="meta-ctl"><button data-a="metaPaso" data-v="${m},-1" aria-label="Menos series de ${MUS[m]}" ${r ? '' : 'disabled'}>−</button>
-      <b class="num">${r ? r[0] : '—'}</b>
-      <button data-a="metaPaso" data-v="${m},1" aria-label="Más series de ${MUS[m]}">+</button></span>
-    </div>`; };
-  const grupos = GRUPOS_MUS.map(([g, ms]) => `<div class="meta-grupo"><h3>${g}</h3>${ms.filter(m => MUS[m]).map(fila).join('')}</div>`).join('');
-  const iguales = !Object.keys(metasPropias()).length;
-  return `<p class="small muted">Mínimo de series duras por músculo · <b class="num">${fmt(total)}</b> en total</p>
-    <label class="meta-com"><input type="checkbox" data-a="comodinAparte" ${S.comodinAparte ? 'checked' : ''}><span><b>Cumplir sin el día comodín</b><span class="small muted">Tu IA arma la semana para llegar a las metas sin contar lo que pones el día de Series pendientes</span></span></label>
-    ${grupos}
-    <div class="metas-pie">
-      <button class="btn block" data-a="metasPartida" ${iguales ? 'disabled' : ''}>Volver a las de partida</button>
-      <button class="btn primary block" data-a="metasCerrar">Listo</button>
-    </div>`;
-}
-function bodySheet() {
-  const mode = S.bodyMode || 'hoy';
-  return `<div class="sheet-bg" data-a="bodyClose"><div class="sheet" data-a="noop">
-    <span class="eyebrow">Músculos</span><h2>${mode === 'hoy' ? 'Lo que llevas hoy' : 'Lo que llevas en la semana'}</h2>
-    ${bodyContenido()}
-    <button class="btn primary block" data-a="bodyClose">Cerrar</button>
-  </div></div>`;
-}
-function bodyContenido() {
-  const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
-  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front' && !META.front)).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
-  return `<div class="seg"><button class="${mode==='hoy'?'on':''}" data-a="bodyMode" data-v="hoy">Hoy</button><button class="${mode==='semana'?'on':''}" data-a="bodyMode" data-v="semana">Semana</button></div>
-    <div class="body-big">${window.MUNECO.html(lv)}</div>
-    <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
-    <div class="mus-list">${rows || '<span class="muted">Nada planificado.</span>'}</div>
-    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy, cada una según su fuerza estimada frente a tu mejor marca (una serie a tu mejor marca cuenta 1; sin peso, 0). Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo semanal de cada músculo.'}</p>`;
-}
-
 const PRIO_TXT = { alta: 'Compuesto pesado. Se protege: nunca se recorta si falta tiempo.', media: 'Compuesto liviano. Se recorta solo si no alcanza con sacar los de prioridad baja.', baja: 'Aislado. Es lo primero que se recorta si falta tiempo; los compuestos ya lo trabajan de forma indirecta.' };
 const prioSvg = lvl => { const n = { alta: 3, media: 2, baja: 1 }[lvl]; return `<svg viewBox="0 0 18 16" aria-hidden="true">${[0,1,2].map(i => `<rect x="${i*6+1}" y="${12 - i*5}" width="4" height="${4 + i*5}" rx="1" fill="currentColor" opacity="${i < n ? 1 : .25}"/>`).join('')}</svg>`; };
 const prioIcon = lvl => `<button class="pico ${lvl}" data-a="prioSheet" aria-label="Prioridad ${lvl}">${prioSvg(lvl)}</button>`;
@@ -4226,32 +4136,6 @@ function edPagina() {
       <div class="top-l"><h1>${nueva ? 'Nueva rutina' : 'Editar rutina'}</h1></div>
     </header>
     <section class="ed-pagina" data-pag="ed">${viewRutina()}</section>`;
-}
-// Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
-// Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento' };
-// páginas que no son de Inicio: en qué pestaña viven
-const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta', guia: 'cuenta', aviso: 'cuenta', resumen: 'hoy' };
-function pagInicio() {
-  const k = S.pag, d = cumpDatos();
-  const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
-    : k === 'cump' ? `<section class="inicio-seccion">${cumpDetalle(d)}</section>`
-    : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
-    : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`
-    : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
-    : k === 'aviso' ? `<section class="inicio-seccion perfil-pag">${avisoContenido()}</section>`
-    : k === 'guia' ? `<section class="inicio-seccion perfil-pag">${guiaContenido()}</section>`
-    : k === 'resumen' ? `<section class="res-pag">${resumenHtml(S.finRes)}</section>`
-    : k === 'informe' ? `<section class="res-pag">${S.hsVer ? resumenHtml(informeSesion(S.hsVer), '<button class="btn primary block" data-a="hsEditar">Ver detalle y editar</button>') : ''}</section>`
-    : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
-  return `<header class="top top-sesion ed-cab">
-      <button class="top-atras" data-a="pagCerrar" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
-      <div class="top-l"><h1>${PAGINAS[k]}</h1></div>
-    </header>
-    <div class="pagina" data-pag="${k}">${cont}</div>
-    ${k === 'fza' || k === 'cump' ? detalleProgreso(d) : ''}
-    ${k === 'cump' && S.cumpInfo ? cumpInfoSheet(d) : ''}
-    ${k === 'fza' && S.fzaInfo ? fzaInfoSheet() : ''}`;
 }
 // ---------- Ordena tus opciones (Italo 2026-12-10) ----------
 // Arriba las opciones del slot, que se ordenan arrastrando por las tres líneas. Abajo el resto de los ejercicios,
@@ -5224,94 +5108,6 @@ setInterval(() => {
   el.textContent = mmss(t);
   const bx = document.getElementById('restBox'); if (bx && S.restLen) { bx.style.setProperty('--p', Math.min(1, t / S.restLen).toFixed(3)); bx.classList.toggle('over', !!sobre); }
 }, 1000);
-// ---------- Burbuja de comentarios (Italo 2026-12-03) ----------
-// Se activa en Cuenta. Flota sobre toda la app (vive fuera de #root, así render() no la borra), se arrastra
-// con el dedo y al tocarla deja comentar en general o marcar un punto de la pantalla y comentar ahí.
-// Los comentarios van a Supabase (tabla comentarios) por DB.comentarios; si no hay señal, esperan en el celular.
-const FB_ICONO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4h0.5"/><path d="M8 9h8M8 12h5"/></svg>';
-const FB = { on: false, x: null, y: null, menu: false, card: null, marcando: false, ver: null, toast: null };
-try { Object.assign(FB, JSON.parse(localStorage.getItem('gym-burbuja')) || {}); } catch {}
-FB.menu = false; FB.card = null; FB.marcando = false; FB.ver = null;
-const fbGuardar = () => { try { localStorage.setItem('gym-burbuja', JSON.stringify({ on: FB.on, x: FB.x, y: FB.y })); } catch {} };
-const FB_TAM = 52;
-function fbPos() {
-  const w = innerWidth, h = innerHeight;
-  if (FB.x == null) { FB.x = w - FB_TAM - 14; FB.y = h - FB_TAM - 96; }
-  FB.x = Math.min(Math.max(6, FB.x), w - FB_TAM - 6); FB.y = Math.min(Math.max(6, FB.y), h - FB_TAM - 6);
-  return { x: FB.x, y: FB.y };
-}
-// Dónde está el usuario: pestaña, rutina y ventana abierta (para saber de qué habla el comentario)
-function fbVista() {
-  const bgs = [...document.querySelectorAll('#root .sheet-bg')], sh = bgs.pop();
-  const ventana = sh ? ((sh.querySelector('h2') || sh.querySelector('.eyebrow') || {}).textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) : null;
-  const tab = { inicio: 'Inicio', hoy: 'Entrenamiento', progreso: 'Progreso', cuenta: 'Cuenta' }[S.tab] || S.tab;
-  const rut = S.tab === 'hoy' && !S.home && RUT[S.rut] ? RUT[S.rut].name : null;
-  const pantalla = [tab, S.tab === 'hoy' && S.home ? 'lista de rutinas' : rut, ventana ? `ventana "${ventana}"` : null].filter(Boolean).join(' · ');
-  // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno
-  const abierta = S.pag ? `pagina:${S.pag}` : S.cumpVer ? 'cumplimiento' : S.fzaVer ? 'fuerza' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
-  const ventanaScroll = sh && sh.querySelector('.sheet') ? Math.round(sh.querySelector('.sheet').scrollTop) : 0;
-  return { pantalla, vista: { tab: S.tab, home: !!S.home, rutina: rut, rutId: rut ? RUT[S.rut].id : null, ventana, abierta, ventanaScroll, scroll: Math.round(scrollY), ancho: innerWidth, alto: innerHeight } };
-}
-// Qué hay bajo el punto marcado, en palabras (botón, título o texto corto)
-function fbElemento(x, y) {
-  const el = document.elementFromPoint(x, y); if (!el || el.closest('#fb')) return null;
-  const c = el.closest('[aria-label]') || el.closest('button, a, input, h1, h2, h3, label, [data-a]') || el;
-  const t = (c.getAttribute && c.getAttribute('aria-label')) || c.value || c.textContent || '';
-  const txt = t.trim().replace(/\s+/g, ' ').slice(0, 80);
-  return txt || c.tagName.toLowerCase();
-}
-function fbHTML() {
-  if (!FB.on && !FB.ver || S.pantalla) return '';
-  const p = fbPos(), pend = DB && DB.comentarios ? DB.comentarios.pendientes() : 0;
-  let h = '';
-  if (FB.on && !FB.marcando) h += `<button class="fb-burbuja" data-fb="burbuja" style="left:${p.x}px;top:${p.y}px" aria-label="Dejar un comentario" aria-expanded="${FB.menu}">${FB_ICONO}${pend ? `<i>${pend}</i>` : ''}</button>`;
-  if (FB.menu) {
-    const der = p.x + FB_TAM / 2 > innerWidth / 2, abajo = p.y + FB_TAM / 2 > innerHeight / 2;
-    const st = `${der ? `right:${Math.max(8, innerWidth - p.x - FB_TAM)}px` : `left:${Math.max(8, p.x)}px`};${abajo ? `bottom:${innerHeight - p.y + 8}px` : `top:${p.y + FB_TAM + 8}px`}`;
-    h += `<div class="fb-menu" style="${st}" role="menu">
-      <button data-fb="escribir" role="menuitem">✎ Escribir comentario</button>
-      <button data-fb="marcar" role="menuitem">⌖ Marcar un punto</button>
-      <button class="fb-ocultar" data-fb="ocultar" role="menuitem">Quitar burbuja</button>
-    </div>`;
-  }
-  if (FB.marcando) h += `<div class="fb-capa" data-fb="capa"></div><div class="fb-aviso">Toca donde quieres comentar <button data-fb="cancelar">Cancelar</button></div>`;
-  const C = FB.card;
-  if (C) {
-    if (C.px != null) h += `<span class="fb-pin" style="left:${C.px}px;top:${C.py}px"><b>!</b></span>`;
-    const arriba = C.px == null || C.py > innerHeight * .5;
-    const st = arriba ? 'top:calc(12px + env(safe-area-inset-top, 0px))' : `top:${Math.min(C.py + 14, innerHeight - 260)}px`;
-    h += `<div class="fb-card" style="${st}" role="dialog" aria-label="Comentario">
-      <span class="eyebrow">${C.px != null ? 'Comentario en el punto marcado' : 'Comentario'}</span>
-      <span class="fb-donde">${esc(C.pantalla)}${C.elemento ? ` · ${esc(C.elemento)}` : ''}</span>
-      <textarea id="fbTexto" maxlength="2000" placeholder="¿Qué mejorarías o qué no funcionó?">${esc(C.texto || '')}</textarea>
-      <div class="btn-row"><button class="btn ghost" data-fb="cerrar">Cancelar</button><button class="btn primary" data-fb="enviar" ${C.ocupado ? 'disabled' : ''}>${C.ocupado ? 'Enviando…' : 'Enviar'}</button></div>
-    </div>`;
-  }
-  // un administrador revisando el punto de un comentario
-  const V = FB.ver;
-  if (V) {
-    if (V.px != null) h += `<span class="fb-pin" style="left:${V.px}px;top:${V.py}px"><b>!</b></span>`;
-    const arriba = V.px == null || V.py > innerHeight * .5;
-    h += `<div class="fb-card" style="${arriba ? 'top:calc(12px + env(safe-area-inset-top, 0px))' : `top:${Math.min(V.py + 14, innerHeight - 220)}px`}" role="dialog" aria-label="Comentario">
-      <span class="fb-donde">${esc(V.c.email || '')} · ${esc(V.c.pantalla || '')}${V.c.elemento ? ` · ${esc(V.c.elemento)}` : ''}</span>
-      <p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(V.c.texto)}</p>
-      <div class="btn-row"><button class="btn ghost" data-fb="verVolver">Volver a la lista</button><button class="btn primary" data-fb="verListo">Listo</button></div>
-    </div>`;
-  }
-  if (FB.toast) h += `<div class="fb-toast" role="status">${esc(FB.toast)}</div>`;
-  return h;
-}
-function fbRender() {
-  let r = document.getElementById('fb');
-  if (!r) { r = document.createElement('div'); r.id = 'fb'; document.body.appendChild(r); }
-  // render() de la app llama acá seguido: si nada cambió no se toca (así no se pierde lo que se está escribiendo)
-  if (fbHTML() === fbRender.ult) return;
-  const t = document.getElementById('fbTexto');
-  if (FB.card && t) FB.card.texto = t.value;
-  r.innerHTML = fbRender.ult = fbHTML();
-  const t2 = document.getElementById('fbTexto');
-  if (t2 && FB.card && FB.card.foco) { FB.card.foco = false; t2.focus(); }
-}
 // Aviso breve abajo, sobre las pestañas; no depende de render() (Italo 2026-12-10)
 function avisoBreve(txt) {
   document.getElementById('avisoBreve')?.remove();
@@ -5320,131 +5116,9 @@ function avisoBreve(txt) {
   document.body.appendChild(d);
   setTimeout(() => d.remove(), 3500);
 }
-function fbAviso(txt) { FB.toast = txt; fbRender(); clearTimeout(fbAviso.t); fbAviso.t = setTimeout(() => { FB.toast = null; fbRender(); }, 2800); }
-function fbAbrir(extra = {}) { FB.menu = false; FB.marcando = false; FB.card = { ...fbVista(), ...extra, foco: true }; fbRender(); }
-async function fbEnviar() {
-  const C = FB.card; if (!C || C.ocupado) return;
-  const texto = (document.getElementById('fbTexto')?.value || '').trim();
-  if (!texto) { document.getElementById('fbTexto')?.focus(); return; }
-  C.texto = texto; C.ocupado = true; fbRender();
-  const fila = { texto, pantalla: C.pantalla, vista: C.vista, x: C.x ?? null, y: C.y ?? null, elemento: C.elemento || null, version: VERSION.startsWith('__') ? 'local' : VERSION };
-  let r;
-  try { r = await DB.comentarios.enviar(fila); }
-  catch (e) { console.warn('comentario', e); C.ocupado = false; fbRender(); fbAviso('No se pudo guardar el comentario. Inténtalo de nuevo.'); return; }
-  FB.card = null;
-  const u = DB.estado().usuario;
-  fbAviso(r.enviado ? '¡Gracias! Comentario enviado.' : !u && DB.estado().nube ? 'Guardado. Se envía cuando entres a tu cuenta.' : 'Guardado. Se envía cuando haya señal.');
-  if (S.tab === 'cuenta') render();
-}
-function fbAccion(a, ev) {
-  if (a === 'escribir') fbAbrir();
-  else if (a === 'marcar') { FB.menu = false; FB.marcando = true; fbRender(); }
-  else if (a === 'cancelar') { FB.marcando = false; fbRender(); }
-  else if (a === 'capa') {
-    const x = ev.clientX, y = ev.clientY;
-    FB.marcando = false; fbRender(); // se quita la capa para ver qué hay debajo
-    const v = fbVista();
-    v.vista.centroX = Math.round(x - innerWidth / 2); v.vista.paginaY = Math.round(y + scrollY);
-    fbAbrir({ ...v, px: x, py: y, x: +(x / innerWidth).toFixed(4), y: +(y / innerHeight).toFixed(4), elemento: fbElemento(x, y) });
-  }
-  else if (a === 'ocultar') { FB.on = false; FB.menu = false; fbGuardar(); fbRender(); if (S.tab === 'cuenta') render(); }
-  else if (a === 'cerrar') { FB.card = null; fbRender(); }
-  else if (a === 'enviar') fbEnviar();
-  else if (a === 'verListo') { FB.ver = null; fbRender(); }
-  else if (a === 'verVolver') { FB.ver = null; fbRender(); S.tab = 'cuenta'; render(); COM_ACC.comAbrir(); }
-}
-// arrastrar la burbuja: si el dedo se mueve más de 6 px es arrastre; si no, es un toque y abre el menú
-const fbDrag = { id: null, x0: 0, y0: 0, bx: 0, by: 0, mov: false };
-document.addEventListener('pointerdown', ev => {
-  const b = ev.target.closest('.fb-burbuja'); if (!b) return;
-  const p = fbPos(); Object.assign(fbDrag, { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, bx: p.x, by: p.y, mov: false });
-  try { b.setPointerCapture(ev.pointerId); } catch {}
-});
-document.addEventListener('pointermove', ev => {
-  if (fbDrag.id !== ev.pointerId) return;
-  const dx = ev.clientX - fbDrag.x0, dy = ev.clientY - fbDrag.y0;
-  if (!fbDrag.mov && Math.hypot(dx, dy) < 6) return;
-  if (!fbDrag.mov) { fbDrag.mov = true; FB.menu = false; fbRender(); }
-  FB.x = fbDrag.bx + dx; FB.y = fbDrag.by + dy; const p = fbPos();
-  const b = document.querySelector('.fb-burbuja'); if (b) { b.style.left = p.x + 'px'; b.style.top = p.y + 'px'; b.classList.add('arrastrando'); }
-});
-document.addEventListener('pointerup', ev => {
-  if (fbDrag.id !== ev.pointerId) return;
-  fbDrag.id = null;
-  if (fbDrag.mov) { fbGuardar(); fbRender(); return; }
-  FB.menu = !FB.menu; FB.card = null; fbRender();
-});
-document.addEventListener('pointercancel', ev => { if (fbDrag.id === ev.pointerId) { fbDrag.id = null; fbGuardar(); fbRender(); } });
-document.addEventListener('click', ev => {
-  const t = ev.target.closest('[data-fb]');
-  if (!t) { if (FB.menu && !ev.target.closest('.fb-menu')) { FB.menu = false; fbRender(); } return; }
-  if (t.dataset.fb === 'burbuja') return; // lo maneja pointerup
-  ev.stopPropagation(); fbAccion(t.dataset.fb, ev);
-}, true);
-addEventListener('resize', () => { if (FB.on) fbRender(); });
-
-// Cuenta: activar la burbuja, ver los propios (con su respuesta) y, para un administrador, ver todos
-function comentariosFila() {
-  const pend = DB && DB.comentarios ? DB.comentarios.pendientes() : 0;
-  return cuentaFila('comAbrir', 'Comentarios', pend ? `${pend} esperando envío` : FB.on ? 'Burbuja activa para comentar' : 'Deja uno o mira las respuestas');
-}
-function comSheet() {
-  const V = S.comVer; if (!V) return '';
-  const lista = (V.filas || []).filter(c => V.filtro === 'todos' || (V.filtro === 'hechos' ? c.resuelto : !c.resuelto));
-  const n = k => (V.filas || []).filter(c => k === 'todos' || (k === 'hechos' ? c.resuelto : !c.resuelto)).length;
-  const fecha = iso => { const f = new Date(iso); return `${fechaTxt(f)} · ${horaTxt(iso)}`; };
-  return `<div class="sheet-bg" data-a="comCerrar"><div class="sheet com-sheet" data-a="noop">
-    ${V.mios ? '<h2>Mis comentarios</h2><p class="small muted">Aquí ves si ya se resolvió y la respuesta, si hay.</p>' : '<span class="eyebrow">Administrador</span><h2>Comentarios</h2>'}
-    <div class="seg">${[['pend', 'Pendientes'], ['hechos', 'Resueltos'], ['todos', 'Todos']].map(([k, l]) => `<button class="${V.filtro === k ? 'on' : ''}" data-a="comFiltro" data-v="${k}">${l}${V.filas ? ` ${n(k)}` : ''}</button>`).join('')}</div>
-    ${V.cargando ? ruedita('Cargando…') : V.error ? `<div class="note bad"><b>${esc(V.error)}</b></div>` : lista.length ? `<div class="com-list">${lista.map(c => `<div class="com-it ${c.resuelto && !V.mios ? 'hecho' : ''}">
-      <p>${esc(c.texto)}</p>
-      <span class="com-meta">${V.mios ? `${fecha(c.hecho_en || c.creado_en)} · ${c.resuelto ? 'Resuelto ✓' : 'Pendiente'}` : `${esc(c.email || 'sin correo')} · ${fecha(c.hecho_en || c.creado_en)}`}<br>${esc(c.pantalla || '')}${c.elemento ? ` · «${esc(c.elemento)}»` : ''}</span>
-      ${c.respuesta ? `<div class="com-resp"><b>Respuesta${c.respondido_en ? ` · ${fecha(c.respondido_en)}` : ''}</b>${esc(c.respuesta)}</div>` : ''}
-      ${V.mios ? '' : `<span class="com-acc">${c.x != null ? `<button data-a="comPunto" data-v="${c.id}">Ver punto</button>` : ''}<button data-a="comMarcar" data-v="${c.id}">${c.resuelto ? 'Reabrir' : 'Resuelto ✓'}</button></span>`}
-    </div>`).join('')}</div>` : '<p class="small muted">No hay comentarios aquí.</p>'}
-    <button class="btn ghost block" data-a="fbBoton">${FB.on ? 'Quitar la burbuja de comentar' : 'Dejar un comentario'}</button>
-    <button class="btn primary block" data-a="comCerrar">Listo</button>
-  </div></div>`;
-}
-const COM_ACC = {
-  fbBoton() { FB.on = !FB.on; FB.menu = FB.on; FB.card = null; fbGuardar(); fbRender(); render(); },
-  async comAbrir() {
-    S.comVer = { filtro: S.esAdmin ? 'pend' : 'todos', mios: !S.esAdmin, cargando: true }; render();
-    try { S.comVer.filas = await DB.comentarios.listar(); }
-    catch (e) { S.comVer.error = e.estado === 0 ? 'Sin conexión.' : e.estado === 401 ? 'Entra a tu cuenta para ver tus comentarios.' : e.estado === 404 ? 'Falta crear la tabla de comentarios en Supabase.' : `No se pudieron leer: ${e.message || e}`; }
-    if (S.comVer) { S.comVer.cargando = false; render(); }
-  },
-  comCerrar() { S.comVer = null; render(); },
-  comFiltro(v) { if (S.comVer) { S.comVer.filtro = v; render(); } },
-  async comMarcar(id) {
-    const c = S.comVer && (S.comVer.filas || []).find(x => x.id === id); if (!c) return;
-    c.resuelto = !c.resuelto; render();
-    try { await DB.comentarios.marcar(id, c.resuelto); }
-    catch (e) { c.resuelto = !c.resuelto; S.comVer.error = `No se pudo guardar: ${e.message || e}`; render(); }
-  },
-  // lleva a la pantalla donde se dejó el comentario y muestra el punto (aproximado si la pantalla es de otro tamaño)
-  comPunto(id) {
-    const c = S.comVer && (S.comVer.filas || []).find(x => x.id === id); if (!c) return;
-    const v = c.vista || {};
-    S.comVer = null;
-    if (['inicio', 'hoy', 'progreso', 'cuenta'].includes(v.tab)) {
-      S.tab = v.tab; S.home = v.tab === 'hoy' ? (v.home || !v.rutId) : S.home;
-      if (v.tab === 'hoy' && v.rutId) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) { S.rut = k; S.home = false; } else S.home = true; }
-    }
-    if (v.abierta === 'cumplimiento' || v.abierta === 'fuerza') { S.tab = 'progreso'; S.irA = v.abierta === 'fuerza' ? 'pg-fza' : 'pg-cump'; }
-    else if (v.abierta && v.abierta.startsWith('pagina:')) { S.tab = 'inicio'; S.pag = v.abierta.slice(7); if (S.pag === 'metas') { S.metasVer = true; S.metasAntes = JSON.stringify(metasPropias()); } }
-    else if (v.abierta && v.abierta.startsWith('musculos:')) { S.bodySheet = true; const m = v.abierta.slice(9); if (m) S.bodyMode = m; }
-    render();
-    window.scrollTo(0, v.scroll || 0);
-    if (v.abierta && v.ventanaScroll) { const sh = [...document.querySelectorAll('#root .sheet-bg .sheet')].pop(); if (sh) sh.scrollTop = v.ventanaScroll; }
-    const px = v.centroX != null ? innerWidth / 2 + v.centroX : c.x * innerWidth;
-    const py = v.paginaY != null ? v.paginaY - scrollY : c.y * innerHeight;
-    FB.ver = { c, px: Math.min(Math.max(14, px), innerWidth - 14), py: Math.min(Math.max(30, py), innerHeight - 10) };
-    fbRender();
-  },
-};
 window.arrancarApp = arrancar;
 </script>
+<script src="burbuja.js?v=__VERSION__"></script>
 <script type="module">
 import { crearDatos } from './datos/index.js';
 if (EJEMPLO || PRUEBAS) {
@@ -5480,6 +5154,10 @@ if ('serviceWorker' in navigator) {
   });
   navigator.serviceWorker.register('sw.js').then(reg => {
     const revisar = () => reg.update().catch(() => {});
+    // la versión nueva se activa sola; si quedó bajada y esperando, se le pide de nuevo (ver 'activar' en sw.js)
+    const empujar = (n = 0) => setTimeout(() => { if (!reg.waiting || n > 4) return; reg.waiting.postMessage('activar'); empujar(n + 1); }, 1500);
+    if (reg.waiting) empujar();
+    reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') empujar(); }); });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible') return;
       if (nueva) { recargar(); return; }
