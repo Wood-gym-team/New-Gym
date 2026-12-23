@@ -52,12 +52,58 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo «Agregar notas para el próximo entrenamiento») · Cierre del PR 187
+
+- Italo autorizó fusionar las notas por ejercicio. Juntado con los PR 185, 188 y 189 conservando los cuatro.
+- Pendiente: el PR 184 tiene que traer `main` y llevarse a `app/guardar.js` el `S.notas = a.notas || {}` de `cargarAjustes`. No consta una prueba del teclado en Android.
+- Commit: el del PR 187.
+
 ## 2026-12-23 · Claude (hilo «Agregar notas para el próximo entrenamiento») · Notas por ejercicio
 
 - Pedido de Italo: anotar cómo se sintió un ejercicio y verlo la próxima vez, sin que sea invasivo.
 - `app/notas.js` nuevo: ícono en cada ejercicio, línea con la última nota y ventana para escribir. Detalle en `DECISIONES.md`.
 - Se guarda en los ajustes de la cuenta (`ajustes.datos.notas`), sin cambiar la base. No se usó `sesiones.notas` porque ahí van los descansos y se escribe entero al terminar.
 - Prueba nueva en `probar_app.cjs`. Pendiente: que Italo lo pruebe entrenando, sobre todo el teclado en su Android.
+- Commit: el del PR de esta entrada.
+
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · Cierre del PR 185
+
+- Italo pidió la barrita mucho más delgada (fila de 18 px, antes 40) y después autorizó fusionar.
+- Pendiente: el PR 184 tiene que traer `main` y conservar `descansoSinSerie(l)` al deshacer y `S.restSlot === si` al agregar un drop.
+
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · El PR 185 al día con main
+
+- El PR 185 (descanso sobre la serie que viene) sigue abierto: Italo pidió no fusionarlo todavía.
+- Al juntar con el PR 189: retomar una sesión limpia también `restLog` y `restF`, y conserva el tiempo de descanso elegido para ese entrenamiento.
+- Pendiente: el PR 184 tiene que traer `main` y conservar `descansoSinSerie(l)` al deshacer y `S.restSlot === si` al agregar un drop.
+
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · Descanso sobre la serie que viene
+
+- Pedido de Italo. El descanso queda como una barrita arriba de la serie que viene y ya no salta al ejercicio que tocas. Deshacer una serie o agregar un drop en otro ejercicio tampoco lo corta ni lo reinicia (antes sí).
+- Los tres puntos abren «Tiempo de descanso»: − / + de 15 s, por este entrenamiento o siempre, y «Terminar descanso». Corregido de paso: el ajuste de un entrenamiento quedaba puesto en el siguiente.
+- «Siempre» va en `slot.descanso` de la rutina; no cambia la base. 2 pruebas nuevas.
+- Pendiente: que Italo lo pruebe entrenando. El PR 184 mueve a `app/marcar.js` las líneas de deshacer y drop que cambian acá: el segundo en fusionarse conserva `descansoSinSerie(l)` y `S.restSlot === si`.
+
+## 2026-12-23 · Claude (hilo «Retomar series pendientes al terminar») · Récords en verde en el resumen
+
+- Italo prefiere lo positivo en verde: los récords pasan de dorado a verde y lo completado queda sin color, solo con ✓. El rojo de lo que faltó y las barras por músculo siguen igual.
+- Pendiente: que Italo lo pruebe entrenando en su Android.
+- Commit: el del PR 189.
+
+## 2026-12-23 · Claude (hilo «Retomar series pendientes al terminar») · Terminar pregunta, y el resumen deja retomar lo que faltó
+
+- Pedido de Italo: confirmar antes de terminar, ver en el resumen las series que quedaron pendientes con un botón para volver, y más color en el resumen.
+- `app/resumen.js`: `paraRetomar` guarda una copia de la sesión justo antes de cerrarla y `retomarSesion` la reabre (misma sesión en la nube, `fin` vuelve a vacío). Antes, «Terminar sesión» de abajo cerraba sin preguntar.
+- 2 pruebas nuevas (retomar con ejercicios de solo por hoy; sin rutina y en Series pendientes).
+- Pendiente: que Italo lo pruebe entrenando en su Android.
+- Commit: el del PR de esta entrada.
+
+## 2026-12-23 · Claude (hilo «Dejar carbón como tema base») · Carbón es el tema por defecto
+
+- Pedido de Italo. Antes la app partía en Roble oscuro; ahora parte en Carbón y va primero en la lista de Opciones de diseño. Quien ya eligió un tema lo conserva (celular o cuenta); quien nunca eligió pasa a Carbón.
+- También parten en Carbón la política de privacidad, la pantalla para conectar la IA, el fondo al abrir la app instalada (manifiesto) y el texto del conector.
+- Prueba nueva en `probar_app.cjs`: parte en Carbón y respeta el tema ya elegido.
+- Pendiente: que Italo lo vea y fusionar. El artefacto Woodgym toma el cambio la próxima vez que se publique.
 - Commit: el del PR de esta entrada.
 
 ## 2026-12-23 · Claude (hilo «Registrar la intención de cada cambio») · La intención de cada cambio va en su PR

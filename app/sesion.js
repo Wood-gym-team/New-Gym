@@ -11,7 +11,6 @@ function sesionGuiadaHtml() {
   const e = exOf(si), id = exIdOf(si), ls = logsFor(si), i = ls.length;
   const total = nS(si), done = isDone(si), dom = esDominada(id), u = unidadDe(si);
   const [lo, hi] = DAY[si].reps;
-  const left = S.restEnd == null ? null : Math.max(0, Math.round((S.restEnd - Date.now()) / 1000));
   const esfuerzo = S.guiaEsfuerzo?.si === si && S.guiaEsfuerzo?.i === i ? S.guiaEsfuerzo.v : '';
   const exAlts = DAY[si].alts.flatMap((a, k) => k === altIdx(si) ? [] : [[EX[a], k]]);
   const ajuste = TEC[id]?.como?.[0], verAlts = S.guiaVerAlts === si;
@@ -22,7 +21,7 @@ function sesionGuiadaHtml() {
         <span class="small muted">${esc(e.eq)}</span><h2 id="sesionGuiaNombre">${esc(e.n)}</h2>
       </div>${notaBoton(si)}</div>
       ${notaLinea(si)}
-      ${left != null ? restHtml() : ''}
+      ${done && S.restEnd ? restHtml() : ''}
       ${mensaje}
       ${done ? `
         <p><b>Ejercicio listo.</b> Registraste ${i} de ${total} series.</p>
@@ -35,6 +34,7 @@ function sesionGuiadaHtml() {
         ${!i && exAlts.length ? `<button class="btn ghost block" data-a="sesionGuiaVerAlts" aria-expanded="${verAlts}">¿Está ocupado el equipo?</button>
           ${verAlts ? `<div class="sesion-guia-alts">${exAlts.map(([x, k]) => `<button class="btn ghost block" data-a="sesionGuiaAlternativa" data-v="${k}">${esc(x.n)} · ${esc(x.eq)}</button>`).join('')}</div>` : ''}` : ''}
         <div class="sesion-guia-serie">
+          ${S.restEnd ? restHtml() : ''}
           <h3>Serie ${i + 1} de ${total}</h3>
           <p class="small muted">Meta: ${target(si, i).r} repeticiones${lo === hi ? '' : ` · Rango: ${lo}–${hi}`}</p>
           ${puedeGuiarPeso(si) ? `<button class="btn ghost block" data-a="pesoGuia">${S.pesosIniciales[id] == null ? 'Ayúdame a elegir el peso' : 'Cambiar peso inicial'}</button>` : ''}
@@ -64,7 +64,7 @@ function viewHoy() {
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
     ${recupHtml()}
     ${S.hoyVacio && S.insAfter == null ? slotVacioCard(true) : `<button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio a hoy</button>`}
-    ${S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finish">Terminar sesión</button>` : ''}`;
+    ${S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finPedir">Terminar sesión</button>` : ''}`;
 }
 
 function puedeGuiarPeso(si) {
@@ -161,13 +161,12 @@ function slotCard(si) {
   }
 
   const chosen = true; // opciones siempre compactas, la A elegida y las series a la vista
-  const restL = S.restEnd ? Math.max(0, Math.round((S.restEnd - Date.now())/1000)) : null;
+  const descansa = restDonde() === si; // el descanso va arriba de la serie que viene (Italo 2026-12-23)
   const msgH = S.msg ? `<div class="note ${S.msg.cls} flash"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : '';
   const actions = isDone(si)
     // sin botón "Siguiente ejercicio" (Italo 2026-12-01): se pasa tocando el siguiente; "Volver a…" sí queda
-    ? `${restL != null ? restHtml() : ''}${msgH}${S.returnTo != null ? `<div><button class="btn primary block" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button></div>` : ''}`
-    : `${restL != null ? restHtml() : ''}${msgH}
-`;
+    ? `${msgH}${S.returnTo != null ? `<div><button class="btn primary block" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button></div>` : ''}`
+    : msgH;
   const cf = !done && !ls.length && !S.conflictOk[si] ? conflictFor(si) : null;
   const conflictWarn = cf != null ? (() => { const m = share(si, cf).filter(x => x !== 'front').map(x => MUS[x].toLowerCase()); return `<div class="note warn ord-note"><div><b>Ojo: ${d.name.toLowerCase()} antes de ${DAY[cf].name.toLowerCase()}.</b><span>Cansa ${m.join(' y ') || 'los mismos músculos'}, que necesitas en ${DAY[cf].name.toLowerCase()} (prioridad alta). Puedes rendir menos ahí.</span></div><button class="ok-btn" data-a="conflictOk">OK</button></div>`; })() : '';
   const ordChanged = e.last && e.last.pos != null && e.last.pos !== p;
@@ -175,13 +174,11 @@ function slotCard(si) {
 
 
   const g = guideFor(si);
-  const restLeft = S.restEnd ? Math.max(0, Math.round((S.restEnd - Date.now())/1000)) : null;
 
   const logPanel = done ? `<div class="note ok"><b>${d.name}: listo.</b><span>${ls.map(l=>`${fmt(l.w)}×${l.r}`).join(' · ')}</span></div>
       ${S.msg ? `<div class="note ${S.msg.cls}"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : ''}
       <div class="btn-row"><button class="btn ghost" data-a="undo">Deshacer serie</button>${S.returnTo != null ? `<button class="btn primary" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button>` : ''}</div>`
     : `${ls.length ? `<div class="sets-done">${ls.map((l,i)=>`<span class="set-pill ${l.rir===0?'f':''}">${i+1}: ${fmt(l.w)}×${l.r} · ${l.rir===3?'3+':l.rir} RIR</span>`).join('')}</div>` : ''}
-      ${restLeft != null ? restHtml() : ''}
       ${S.msg ? `<div class="note ${S.msg.cls} flash"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : ''}
       <div class="guide ${g.cls}"><span class="g1">${g.g1}</span><span class="g2">${g.g2}</span></div>
       ${tag(d.type==='comp' ? 'llegar al fallo en todo y necesitar descansos eternos' : 'no saber cuándo sí conviene llegar al fallo')}
@@ -229,13 +226,13 @@ function slotCard(si) {
           const l = ls[i], prev = e.last && e.last.r[i] != null ? `<b>${fmt(toU(e.last.ws ? e.last.ws[i] : e.last.w))}×${e.last.r[i]}</b>${e.last.rir ? `${e.last.rir[i] === 3 ? '3+' : e.last.rir[i]} RIR` : ''}` : '–';
           const cur = i === ls.length;
           const lastIso = d.type === 'iso' && i === nS(si) - 1, pend = i >= nS(si) - nPend(si);
-          return `<div class="sl-swipe ${S.swiped === `${si}-${i}` ? 'open' : ''}" data-row="${i}"><div class="sl-row ${l ? 'done' : ''} ${cur ? 'cur' : ''} ${pend ? 'pend' : ''}"><button class="chk ${l ? 'on' : ''} ${cur ? 'cur' : ''}" data-a="${l ? (i === ls.length - 1 ? 'undo' : 'noop') : cur ? 'log' : 'noop'}" ${!l && !cur ? 'disabled' : ''} aria-label="Serie ${i+1} completa" aria-pressed="${!!l}">${l ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>' : i + 1}</button><span class="cells">${(() => {
+          return `${cur && descansa ? restHtml() : ''}<div class="sl-swipe ${S.swiped === `${si}-${i}` ? 'open' : ''}" data-row="${i}"><div class="sl-row ${l ? 'done' : ''} ${cur ? 'cur' : ''} ${pend ? 'pend' : ''}"><button class="chk ${l ? 'on' : ''} ${cur ? 'cur' : ''}" data-a="${l ? (i === ls.length - 1 ? 'undo' : 'noop') : cur ? 'log' : 'noop'}" ${!l && !cur ? 'disabled' : ''} aria-label="Serie ${i+1} completa" aria-pressed="${!!l}">${l ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>' : i + 1}</button><span class="cells">${(() => {
             const pre = S.pre[`${si}-${i}`] || {};
             const w = l ? l.w : cur ? DR.w : pre.w ?? target(si, i).w, r = l ? l.r : cur ? DR.r : pre.r ?? target(si, i).r;
             const tg = target(si, i), ph = [toU(tg.w), tg.r];
             return `<label class="cellw"><input class="cell" inputmode="${pesoModo}" aria-label="Peso serie ${i+1}" data-set="${i}" data-f="w" value="${toU(w) ?? ''}" placeholder="${ph[0]}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones serie ${i+1}" data-set="${i}" data-f="r" value="${r ?? ''}" placeholder="${ph[1]}"><span class="u">reps</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones en reserva serie ${i+1}" data-set="${i}" data-f="rir" value="${(l ? l.rir : cur ? DR.rir : pre.rir ?? defRir(si, i)) ?? ''}" placeholder="${d.type === 'iso' && i === nS(si) - 1 ? '0' : '1-2'}"><span class="u">RIR</span></label>`;
           })()}</span><span class="antes">${pend && !l ? '<span class="sl-pend">Pendiente</span>' : ''}${pend && !l && prev === '–' ? '' : prev}${l && recDeLog(l).length ? `<span class="rec-m" title="${esc(recTexto({ si, t: recDeLog(l), w: l.w, r: l.r, ex: l.ex }))}" aria-label="Récord personal">★</span>` : ''}${cur ? `<span class="pct-box">${pctHtml(pctSerie(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="${esDominada(l.ex) ? 'text' : 'decimal'}" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" value="${toU(dp.w)}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" value="${dp.r ?? ''}" placeholder="–"><span class="u">reps</span></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>`).join('') + (i === ls.length - 1 && act0 ? `<div class="sl-dropadd"><button data-a="dropAdd">↓ Bajar peso y seguir (drop set)</button></div>` : '') : ''}`;
-        }).join('')}
+        }).join('')}${done && descansa ? restHtml() : ''}
         <div class="sl-add"><button data-a="addSet">+ Agregar serie</button>${act0 && !isDone(si) ? `<button class="drop-now" data-a="dropNow">↓ Drop set en la serie ${ls.length + 1}</button>` : ''}</div>
       </div>
       ${act0 ? actions : ''}` : ''}`}
@@ -252,6 +249,7 @@ function foldedCard(j) {
         <span class="slot-r">${notaBoton(j)}${prioIcon(x.prio)}</span>
       </div>
       <button class="fold-sub" data-a="fold"><span>${ex.n}</span><span class="muted"> · ${st}</span></button>
+      ${restDonde() === j ? restHtml() : ''}
     </section>`;
 }
 

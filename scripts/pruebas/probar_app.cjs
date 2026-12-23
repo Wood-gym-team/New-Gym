@@ -46,7 +46,7 @@ const PRUEBAS = {
   async 'terminar guarda los descansos y abre el resumen y el informe'({ pg, s }) {
     const antes = new Set(s.T.sesiones.keys());
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
-    await marcar(pg); await espera(1500); await pg.evaluate(() => act('skipRest')); await marcar(pg); await pg.evaluate(() => act('finish'));
+    await marcar(pg); await espera(1500); await pg.evaluate(() => act('restFin')); await marcar(pg); await pg.evaluate(() => act('finish'));
     await hasta(() => pg.evaluate(() => S.pag === 'resumen' && document.querySelectorAll('.res-dato').length > 2), 'el resumen');
     const nueva = () => [...s.T.sesiones.values()].find(f => !antes.has(f.id) && f.fin);
     await hasta(nueva, 'la sesión sube cerrada');
@@ -55,16 +55,78 @@ const PRUEBAS = {
     await pg.evaluate(id => act('hsAbrir', id), nueva().id);
     await hasta(() => pg.evaluate(() => S.pag === 'informe' && document.body.innerText.includes('Ejercicios')), 'el informe');
   },
+  async 'terminar pregunta, y el resumen deja retomar lo que faltó en la misma sesión'({ pg, s }) {
+    const antes = new Set(s.T.sesiones.keys()), series = new Set(s.T.series.keys()), t = Date.now(); await pg.clock.setFixedTime(t);
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    // un ejercicio agregado solo por hoy y otro que queda en la rutina después de él: cada serie sigue en su lugar
+    const [hoy, enRutina] = await pg.evaluate(() => { const id = Object.keys(EX).find(e => !DAY.some(d => d.alts.includes(e))); act('recupEj', `${id},2`); DAY.push(nuevoSlot(Object.keys(EX).reverse().find(e => !DAY.some(d => d.alts.includes(e))))); render(); return [id, DAY.length - 1]; });
+    await marcar(pg); await pg.evaluate(j => { S.si = j; S.draft = makeDraft(j); }, enRutina); await marcar(pg, { w: 10, r: 10 });
+    const foto = () => pg.evaluate(() => [DAY.map(d => d.alts[0]), S.logs.map(l => [l.si, l.ex]), S.logs.map(l => EX[l.ex].last && EX[l.ex].last.r)]), una = await foto(), semana = await pg.evaluate(() => weekly(false)[EX[S.logs[0].ex].p[0]]);
+    await pg.click('main [data-a="finPedir"]'); igual(await pg.evaluate(() => [!!S.startAt, S.pag || null]), [true, null], 'pregunta antes de terminar');
+    await pg.click('.sheet [data-a="finNo"]'); igual(await pg.evaluate(() => S.logs.length), 2, 'continuar sigue igual');
+    await pg.clock.setFixedTime(t + 60e3); await pg.evaluate(() => act('finPedir')); await pg.evaluate(() => window.scrollTo(0, 900)); await espera(200); await pg.click('.sheet [data-a="finSi"]');
+    const nueva = () => [...s.T.sesiones.values()].filter(f => !antes.has(f.id));
+    await hasta(() => nueva()[0]?.fin, 'la sesión sube cerrada'); await espera(600); igual(await pg.evaluate(() => scrollY), 0, 'el resumen abre arriba');
+    igual(await pg.evaluate(id => [...document.querySelectorAll('.res-falta b')].some(b => b.textContent === EX[id].n), hoy), true, 'lo de hoy sin hacer sale pendiente');
+    await pg.clock.setFixedTime(t + 360e3); const ir = una[0].indexOf(hoy);
+    await pg.click(`[data-a="resRetomar"][data-v="${ir}"]`);
+    igual(await foto(), una, 'vuelve igual'); igual(await pg.evaluate(() => [S.si, S.home, S.pag, swElapsed()]), [ir, false, null, 60], 'en ese ejercicio y sin contar el resumen');
+    await hasta(() => nueva()[0].fin === null, 'la nube la ve abierta de nuevo'); await espera(600);
+    igual(await foto(), una, 'sigue igual al releer el registro'); igual(await pg.evaluate(() => S.logs.length && weekly(false)[EX[S.logs[0].ex].p[0]]), semana, 'la semana no la cuenta dos veces');
+    await marcar(pg, { w: 10, r: 10 }); await pg.evaluate(() => act('finish'));
+    await hasta(() => nueva()[0].fin && nuevas(s, series).length === 3, 'se cierra con la serie nueva');
+    igual([nueva().length, new Set(nuevas(s, series).map(f => f.sesion_id)).size], [1, 1], 'una sola sesión');
+  },
+  async 'retomar funciona sin rutina y en Series pendientes'({ pg, s }) {
+    const antes = new Set(s.T.sesiones.keys());
+    await pg.evaluate(() => { act('empLibre', Object.keys(EX)[0]); }); await espera(500); await marcar(pg, { w: 10, r: 10 }); await pg.evaluate(() => act('finish')); await espera(500);
+    await pg.evaluate(() => act('resRetomar', '0')); igual(await pg.evaluate(() => [S.logs.length, !!RUT[S.rut].libre, !!S.libGuardar]), [1, true, false], 'sin rutina'); await pg.evaluate(() => act('finish')); await espera(800);
+    await pg.evaluate(() => { act('pagCerrar'); S.libGuardar = null; act('rutGo', String(RUT.findIndex(r => r.auto))); }); await espera(500);
+    const a = await pg.evaluate(() => DAY.map(d => d.id)); await marcar(pg, { w: 10, r: 10 }); await pg.evaluate(() => act('finish')); await espera(900);
+    await pg.evaluate(() => act('resRetomar', '1')); await espera(700);
+    igual(await pg.evaluate(() => [DAY.map(d => d.id), S.logs.length, RUT.filter(r => r.auto).length]), [a, 1, 1], 'Series pendientes con los mismos ejercicios');
+    igual([...s.T.sesiones.values()].filter(f => !antes.has(f.id)).length <= 2, true, 'sin sesiones de más');
+  },
   async 'el descanso cuenta, se ajusta y avisa una sola vez'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     await pg.evaluate(() => { window.avisos = 0; Object.defineProperty(navigator, 'vibrate', { value: x => { if (Array.isArray(x) && x.length > 3) avisos++; return true; } }); });
     const t = Date.now(); await pg.clock.setFixedTime(t); await marcar(pg);
-    const largo = await pg.evaluate(() => S.restLen); await pg.evaluate(() => act('restAdj', '15')); igual(await pg.evaluate(() => S.restLen), largo + 15, 'sumar 15 segundos');
+    const largo = await pg.evaluate(() => S.restLen); await pg.evaluate(() => { act('restAbrir'); act('restPaso', '15'); act('restOk'); }); igual(await pg.evaluate(() => S.restLen), largo + 15, 'sumar 15 segundos');
     await pg.clock.setFixedTime(t + 40e3); await hasta(() => pg.evaluate(() => document.getElementById('restT').textContent === '0:40'), 'el tiempo corre');
     igual(await pg.evaluate(() => avisos), 0, 'todavía no avisa');
     await pg.clock.setFixedTime(t + (largo + 16) * 1e3); await hasta(() => pg.evaluate(() => document.getElementById('restBox').classList.contains('over')), 'pasa a rojo');
     await espera(2200); igual(await pg.evaluate(() => avisos), 1, 'avisa una vez');
-    await pg.evaluate(() => act('skipRest')); igual(await pg.evaluate(() => !!S.restEnd), false, '«Listo» lo cierra');
+    await pg.evaluate(() => act('restFin')); igual(await pg.evaluate(() => !!S.restEnd), false, 'terminar descanso lo cierra');
+  },
+  async 'el descanso va sobre la serie que viene y no cambia al tocar otro ejercicio'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const donde = () => pg.evaluate(() => { const b = document.getElementById('restBox'); return b && [+b.closest('[data-slot]').dataset.slot, b.nextElementSibling?.dataset.row ?? null]; });
+    const reloj = () => pg.evaluate(() => [S.restAt, S.restLen, S.restSlot]);
+    await marcar(pg); const r0 = await reloj(); igual(await donde(), [0, '1'], 'arriba de la segunda serie');
+    // editar, abrir y desarmar otro ejercicio con el dedo: ni el tiempo ni su lugar cambian
+    const otro = '[data-slot="1"] input.cell[data-set="0"][data-f="w"]';
+    await pg.fill(otro, '33'); await pg.press(otro, 'Tab'); await pg.click('[data-slot="1"] .sl-add [data-a="addSet"]'); await espera(200);
+    igual([await pg.evaluate(() => S.si), await reloj(), await donde()], [1, r0, [0, '1']], 'al editar otro ejercicio');
+    // una serie marcada en otro ejercicio sí parte de cero; deshacer una de antes no corta ese descanso
+    await pg.evaluate(() => { S.draft.rir = 2; act('log'); }); const r1 = await reloj(); igual([r1[2], await donde()], [1, [1, '1']], 'al marcar en otro');
+    await pg.click('[data-slot="0"] .chk.on'); igual([await pg.evaluate(() => logsFor(0).length), await reloj()], [0, r1], 'deshacer en otro ejercicio');
+    // al terminar el ejercicio pasa al siguiente que falta
+    await pg.evaluate(() => { S.si = 0; S.draft = makeDraft(0); while (!isDone(0)) { S.draft.rir = 2; act('log'); } }); igual((await donde())[0], 1, 'ejercicio terminado');
+    await pg.click('[data-slot="1"] [data-a="fold"]'); igual((await donde())[0], 1, 'también con la tarjeta plegada');
+  },
+  async 'el tiempo de descanso se cambia solo por hoy o para siempre'({ pg, s }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg);
+    const rut = await pg.evaluate(() => RUT[S.rut].id), base = await pg.evaluate(() => S.restLen), nube = () => s.T.rutinas.get(rut)?.slots[0].descanso;
+    await pg.click('.rest-mas'); await pg.click('.rest-ctl [data-v="15"]'); await pg.click('.rest-sheet [data-a="restOk"]');
+    igual(await pg.evaluate(() => [S.restLen, restSecs(0), DAY[0].descanso ?? null, !!document.querySelector('.rest-sheet')]), [base + 15, base + 15, null, false], 'solo hoy');
+    await pg.evaluate(() => act('finish')); await hasta(() => pg.evaluate(() => S.pag === 'resumen'), 'el resumen'); await pg.evaluate(() => act('resRetomar', '0'));
+    igual(await pg.evaluate(() => [S.logs.length, restSecs(0), S.restEnd, S.restLog, !!document.getElementById('restBox')]), [1, base + 15, null, null, false], 'retomar conserva el tiempo de hoy, sin descanso corriendo');
+    await pg.evaluate(() => { act('finish'); act('pagCerrar'); }); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home && !S.logs.length), 'otra sesión');
+    igual(await pg.evaluate(() => restSecs(0)), base, 'el próximo entrenamiento vuelve al de siempre');
+    await marcar(pg); await pg.click('.rest-mas'); await pg.click('.rest-ctl [data-v="15"]'); await pg.click('.rest-ctl [data-v="15"]'); await pg.click('.rest-sheet .seg [data-v="1"]'); await pg.click('.rest-sheet [data-a="restOk"]');
+    await hasta(() => nube() === base + 30, 'queda en la rutina de la nube');
+    await pg.evaluate(() => { act('finish'); act('pagCerrar'); }); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home && !S.logs.length), 'otra sesión');
+    igual(await pg.evaluate(() => restSecs(0)), base + 30, 'para siempre');
   },
   async 'si olvidas terminar, pregunta la hora de salida y guarda con esa'({ pg, s }) {
     const antes = new Set(s.T.sesiones.keys()), t = Date.now(); await pg.clock.setFixedTime(t);
@@ -323,6 +385,12 @@ const PRUEBAS = {
         await pg.evaluate(async () => { await DB.ajustes.guardar({ metas: { pecho: [9, 9] }, diseno: { tema: 'nogal', coral: '#111111' } }); await DB.sincronizar(); });
       }
     }
+  },
+  async 'parte en Carbón y respeta el tema ya elegido'({ pg }) {
+    const tema = () => pg.evaluate(() => document.documentElement.dataset.theme);
+    igual(await tema(), 'charcoal', 'sin elegir nada');
+    await pg.evaluate(() => localStorage.setItem('gym-tema', 'dark')); await pg.reload(); await pg.waitForSelector('nav.tabs');
+    igual(await tema(), 'dark', 'quien eligió Roble oscuro lo conserva');
   },
   async 'guarda aunque el celular corte la base local'({ pg }) {
     igual(await pg.evaluate(async () => { window.baseLocal.close(); await DB.ajustes.guardar({ prueba: 1 }); return (await DB.ajustes.leer()).prueba; }), 1, 'dato guardado');
