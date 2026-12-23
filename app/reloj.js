@@ -1,0 +1,112 @@
+// Tiempo de la sesión: descanso y su aviso (sonido y vibración), cronómetro, llegada y salida. Lo mueve cada segundo el
+// setInterval del final de index.html.
+// Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
+// (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
+const restSecs = si => (S.restPref && S.restPref[si]) || (DAY[si].type === 'comp' ? 150 : 75);
+
+// Descanso como cronómetro (Italo 2026-12-22): cuenta hacia arriba desde que marcas la serie, con una meta
+// (2:30 compuesto, 1:15 aislado, ajustable de a 15 s y recordada por slot). Al llegar a la meta suena un aviso
+// y vibra; el tiempo sigue corriendo en rojo. Sigue a la vista al terminar el ejercicio y al pasar a otro.
+// «Listo» lo cierra; si no lo tocas, se cierra al marcar la serie siguiente.
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const restIni = () => S.restAt || (S.restEnd ? S.restEnd - S.restLen * 1000 : null);
+const restPasado = () => { const a = restIni(); return a ? Math.max(0, Math.round((Date.now() - a) / 1000)) : 0; };
+function restHtml() {
+  const t = restPasado(), sobre = S.restLen && t >= S.restLen, p = S.restLen ? Math.min(1, t / S.restLen) : 0;
+  return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-l">Descanso</span><span class="t" id="restT">${mmss(t)}</span><span class="rest-meta" aria-label="Meta ${mmss(S.restLen)}">/ ${mmss(S.restLen)}</span><span class="rest-adj"><button data-a="restAdj" data-v="-15" aria-label="Bajar la meta 15 segundos">−15</button><button data-a="restAdj" data-v="15" aria-label="Subir la meta 15 segundos">+15</button></span><button class="rest-skip" data-a="skipRest">Listo</button></div>`;
+}
+// aviso al cumplir el descanso: tres notas que suben, repetidas según la duración elegida, y vibración al mismo ritmo
+// (Italo 2026-12-22: el primero, dos notas cortas, era muy sutil para el gimnasio)
+// Cada cuenta lo ajusta en Cuenta → Aviso de descanso: ajustes.datos.aviso = { sonido, vibra, volumen (10-100), veces }.
+let AUDIO = null, AVISO_SAL = null;
+const AVISO_BASE = { sonido: true, vibra: true, volumen: 50, veces: 2 };
+const AVISO_DUR = [[1, '1 s'], [2, '2 s'], [3, '4 s'], [5, '6 s']]; // cada repetición dura 1,25 s
+const avisoCfg = () => ({ ...AVISO_BASE, ...(S.aviso || {}) });
+const audioListo = () => { try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state !== 'running') AUDIO.resume(); } catch {} };
+function tonoDescanso(ac, volumen, veces) {
+  const t0 = ac.currentTime + .03, sal = ac.createGain();
+  sal.gain.value = volumen / 50; sal.connect(ac.destination); // 100 queda justo bajo el máximo, sin saturar
+  const nota = (d, f, largo) => [[1, .42], [2, .12], [3, .05]].forEach(([k, v]) => { // los armónicos la hacen oírse en un parlante chico
+    const o = ac.createOscillator(), g = ac.createGain(), t = t0 + d; o.type = 'sine'; o.frequency.value = f * k;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(v * .6, t + largo * .5); g.gain.exponentialRampToValueAtTime(.001, t + largo);
+    o.connect(g); g.connect(sal); o.start(t); o.stop(t + largo + .02);
+  });
+  for (let i = 0; i < veces; i++) { const d = i * 1.25; nota(d, 784, .22); nota(d + .24, 988, .22); nota(d + .48, 1175, .7); }
+  return sal;
+}
+function avisoCallar() {
+  if (AVISO_SAL) { AVISO_SAL.disconnect(); AVISO_SAL = null; }
+  try { navigator.vibrate && navigator.vibrate(0); } catch {}
+}
+function avisoDescanso() {
+  const A = avisoCfg();
+  avisoCallar();
+  if (A.vibra) try { navigator.vibrate && navigator.vibrate(Array.from({ length: A.veces }, () => [200, 60, 200, 60, 450, 280]).flat()); } catch {}
+  if (!A.sonido || !AUDIO) return;
+  audioListo();
+  try { AVISO_SAL = tonoDescanso(AUDIO, A.volumen, A.veces); } catch {}
+}
+// Descansos registrados (Italo 2026-12-22): al marcar una serie se guarda cuánto descansaste antes de ella, entre
+// series del mismo ejercicio o entre ejercicios. Si tocaste «Listo», hasta ahí; si no, hasta la marca menos lo que
+// dura una serie (estimado, se muestra con ≈). Van en el resumen y, al terminar, en las notas de la sesión.
+const SERIE_SEG = 40;
+function anotarDescanso(si, nl) {
+  const a = restIni(); if (!a) return;
+  const fin = S.restFin || Date.now() - SERIE_SEG * 1000, s = Math.round((fin - a) / 1000);
+  if (s > 0 && s < 3600) (S.descansos = S.descansos || []).push({ log: nl.id, de: S.restEx, a: nl.ex, s, tipo: S.restSlot === si || biPartner(si) === S.restSlot ? 'serie' : 'ejercicio', ...(S.restFin ? {} : { aprox: true }) });
+}
+function empezarDescanso(si) {
+  S.restLen = restSecs(si); S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restIn = true; S.restSlot = si; S.restEx = exIdOf(si); S.restFin = null; S.restAviso = false;
+}
+const slotMins = (si, setsLeft) => (setsLeft ?? nS(si)) * (45 + restSecs(si)) / 60 + 2;
+
+function clockTxt() {
+  const fm = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  const cut = cutSet();
+  const left = Math.round(DAY.reduce((a, d, si) => a + (isDone(si) || cut.has(si) ? 0 : slotMins(si, nS(si) - logsFor(si).length)), 0));
+  const run = S.startAt && !S.pausedAt;
+  const btn = `<button class="sw ${run ? 'on' : S.startAt ? 'pausa' : ''}" data-a="sw" aria-label="${run ? 'Pausar cronómetro' : 'Iniciar cronómetro'}">${run ? '<svg viewBox="0 0 10 10"><rect x="2" y="1.5" width="2" height="7" rx=".5"/><rect x="6" y="1.5" width="2" height="7" rx=".5"/></svg>' : '<svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z"/></svg>'}</button>`;
+  // stop junto al cronómetro: termina el entrenamiento después de preguntar (Italo 2026-12-05)
+  const stop = S.startAt ? `<button class="sw sw-stop" data-a="finPedir" aria-label="Terminar entrenamiento"><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : '';
+  return `${btn}${stop}${S.startAt ? `<button class="sw-t" id="swT" data-a="horaAbrir" aria-label="Cambiar hora de llegada y salida">${fm(swElapsed())}</button>` : `<b class="sw-t" id="swT">${fm(swElapsed())}</b>`}<span> · ${!S.startAt ? `rutina de ~${left} min` : left ? `faltan ~${left} min` : 'terminada'}</span>`;
+}
+const durTxt = ms => { const m = Math.round(ms / 60e3); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`; };
+const hhmm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+// la hora HH:MM más reciente que no pase de "hasta" (si ya pasó hoy es de hoy; si no, de ayer)
+const horaAntes = (txt, hasta) => { const [h, m] = txt.split(':').map(Number), d = new Date(hasta); d.setHours(h, m, 0, 0); if (d.getTime() > hasta) d.setDate(d.getDate() - 1); return d.getTime(); };
+// Si pasan 30 min sin registrar series con el cronómetro corriendo, se pregunta si ya saliste del gimnasio.
+const SALIDA_PAUSA = 30 * 60e3, SALIDA_EXTRA = 5 * 60e3;
+function revisarSalida() {
+  if (S.salidaProp || !S.startAt || S.pausedAt || !S.lastAct || !S.logs.length || S.salidaNo === S.lastAct) return false;
+  if (Date.now() - S.lastAct < SALIDA_PAUSA) return false;
+  S.salidaProp = S.lastAct + SALIDA_EXTRA; return true;
+}
+function salidaSheet() {
+  return `<div class="sheet-bg" data-a="salidaNo"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Cronómetro</span><h2>¿Saliste a las ${hhmm(S.salidaProp)}?</h2>
+    <p class="small muted">Tu última serie fue a las ${hhmm(S.lastAct)}.</p>
+    <button class="btn primary block" data-a="salidaSi">Sí, terminar a esa hora</button>
+    <div class="btn-row"><button class="btn ghost" data-a="salidaCambiar">Otra hora</button><button class="btn ghost" data-a="salidaNo">Sigo entrenando</button></div>
+  </div></div>`;
+}
+function horaSheet() {
+  return `<div class="sheet-bg" data-a="horaNo"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Cronómetro</span><h2>Llegada y salida</h2>
+    <div class="hora-fila"><label>Llegada<input id="horaIni" class="txt" type="time" value="${hhmm(S.startAt)}"></label>
+    <label>Salida<input id="horaFin" class="txt" type="time" value="${S.salidaAt || S.horaFinProp ? hhmm(S.salidaAt || S.horaFinProp) : ''}"></label></div>
+    <div class="btn-row"><button class="btn ghost" data-a="horaNo">Cancelar</button><button class="btn primary" data-a="horaOk">Guardar</button></div>
+  </div></div>`;
+}
+// Con salida, el cronómetro queda detenido en esa hora y la sesión se guarda con ella al terminar.
+function horaGuardar() {
+  const ini = (document.getElementById('horaIni') || {}).value, fin = (document.getElementById('horaFin') || {}).value, ahora = Date.now();
+  const sal = fin ? horaAntes(fin, ahora) : null;
+  if (ini) {
+    const t = horaAntes(ini, sal || ahora);
+    S.startAt = t; S.pausedTotal = 0; if (!sal && S.pausedAt) S.pausedAt = ahora;
+    if (S.sesionId) { const sid = S.sesionId; enCola(() => DB.sesiones.cambiar(sid, { inicio: new Date(t).toISOString() })); }
+  }
+  if (sal) { S.pausedAt = Math.max(sal, S.startAt); S.salidaAt = S.pausedAt; }
+  else if (S.salidaAt) { S.salidaAt = null; }
+}
+const swElapsed = () => !S.startAt ? 0 : Math.max(0, Math.round(((S.pausedAt || Date.now()) - S.startAt - (S.pausedTotal || 0)) / 1000));

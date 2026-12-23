@@ -55,6 +55,34 @@ const PRUEBAS = {
     await pg.evaluate(id => act('hsAbrir', id), nueva().id);
     await hasta(() => pg.evaluate(() => S.pag === 'informe' && document.body.innerText.includes('Ejercicios')), 'el informe');
   },
+  async 'el descanso cuenta, se ajusta y avisa una sola vez'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    await pg.evaluate(() => { window.avisos = 0; Object.defineProperty(navigator, 'vibrate', { value: x => { if (Array.isArray(x) && x.length > 3) avisos++; return true; } }); });
+    const t = Date.now(); await pg.clock.setFixedTime(t); await marcar(pg);
+    const largo = await pg.evaluate(() => S.restLen); await pg.evaluate(() => act('restAdj', '15')); igual(await pg.evaluate(() => S.restLen), largo + 15, 'sumar 15 segundos');
+    await pg.clock.setFixedTime(t + 40e3); await hasta(() => pg.evaluate(() => document.getElementById('restT').textContent === '0:40'), 'el tiempo corre');
+    igual(await pg.evaluate(() => avisos), 0, 'todavía no avisa');
+    await pg.clock.setFixedTime(t + (largo + 16) * 1e3); await hasta(() => pg.evaluate(() => document.getElementById('restBox').classList.contains('over')), 'pasa a rojo');
+    await espera(2200); igual(await pg.evaluate(() => avisos), 1, 'avisa una vez');
+    await pg.evaluate(() => act('skipRest')); igual(await pg.evaluate(() => !!S.restEnd), false, '«Listo» lo cierra');
+  },
+  async 'si olvidas terminar, pregunta la hora de salida y guarda con esa'({ pg, s }) {
+    const antes = new Set(s.T.sesiones.keys()), t = Date.now(); await pg.clock.setFixedTime(t);
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg);
+    await pg.clock.setFixedTime(t + 31 * 60e3); await hasta(() => pg.evaluate(() => !!S.salidaProp && document.body.innerText.includes('¿Saliste a las')), 'la pregunta');
+    await pg.evaluate(() => act('salidaSi')); await pg.evaluate(() => act('finSi')); await pg.clock.setFixedTime(t + 32 * 60e3);
+    const f = () => [...s.T.sesiones.values()].find(x => !antes.has(x.id) && x.fin); await hasta(f, 'la sesión sube cerrada');
+    igual(Math.round((Date.parse(f().fin) - t) / 60e3), 5, 'minutos hasta la salida');
+  },
+  async 'la sesión guiada y el peso inicial llegan a la serie'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    await pg.evaluate(() => { EX[exIdOf(S.si)].last = null; S.draft = makeDraft(S.si); render(); act('pesoGuia'); act('pesoPaso', 'manual'); });
+    await pg.fill('#pesoInicialValor', 'abc'); await pg.click('[data-a="pesoAplicar"]'); igual(await pg.evaluate(() => !!S.guiaPeso.error), true, 'un peso mal escrito avisa');
+    await pg.fill('#pesoInicialValor', '22,5'); await pg.click('[data-a="pesoAplicar"]'); igual(await pg.evaluate(() => [S.guiaPeso, S.draft.w]), [null, 22.5], 'queda en la serie');
+    await pg.evaluate(() => act('sesionVistaGuiada')); await pg.click('[data-a="sesionGuiaRegistrar"]');
+    igual(await pg.evaluate(() => S.logs.length), 0, 'sin el esfuerzo no registra'); await pg.selectOption('#guiaReserva', '2'); await pg.click('[data-a="sesionGuiaRegistrar"]');
+    igual(await pg.evaluate(() => [S.logs.length, S.logs[0].w]), [1, 22.5], 'la guiada la registra');
+  },
   async 'marcar por partes deja lo mismo que redibujar todo'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     await pg.evaluate(() => { window.porPartes = 0; const f = cambiarPartes; cambiarPartes = (...a) => { const x = f(...a); if (x) porPartes++; return x; }; });

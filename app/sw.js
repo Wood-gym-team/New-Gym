@@ -14,6 +14,7 @@ const BASE = [
   './', 'index.html', 'catalogo.js', 'muneco.js', 'armar-rutina.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'errores.js', 'manifest.webmanifest', 'instalar.js', 'cuenta.js', 'progreso.js', 'inicio.js', 'burbuja.js',
   'ejercicios.js', 'comodin.js', 'rutinas-base.js',
   'semana.js', 'editar-rutina.js', 'arrastrar.js',
+  'sesion.js', 'reloj.js', 'resumen.js',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/woodgym-regular.woff', 'fuentes/woodgym-semibold.woff',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/marca-wood.png', 'iconos/marca-gym.png', 'iconos/paginas/progreso.webp',
