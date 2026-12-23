@@ -88,6 +88,40 @@ const PRUEBAS = {
     await pg.fill('#fbTexto', 'prueba'); await pg.click('[data-fb=enviar]');
     await hasta(() => pg.evaluate(() => !FB.card), 'enviar'); igual(await pg.evaluate(() => /Guardado|Gracias/.test(FB.toast)), true, 'aviso');
   },
+  async 'los ejercicios se filtran, se buscan y se agregan a una rutina'({ pg }) {
+    await pg.click('nav.tabs [data-v="hoy"]');
+    await pg.click('[data-a="exZona"][data-v="Empuje"]'); await pg.click('.exz-card[data-v="Pecho"]');
+    const lista = () => pg.evaluate(() => [...document.querySelectorAll('#exLista [data-a="exVer"]')].map(b => b.dataset.v));
+    const pecho = await lista();
+    igual(await pg.evaluate(ids => ids.length > 3 && ids.every(id => [...EX[id].p, ...EX[id].s].includes('pecho')), pecho), true, 'solo pecho');
+    await pg.click('[data-a="exEqVer"]'); await pg.click('[data-a="exEq"][data-v="Barra"]');
+    const barra = await lista(); igual(await pg.evaluate(ids => ids.length > 0 && ids.every(id => EX[id].eq === 'Barra'), barra), true, 'filtro por equipo');
+    await pg.fill('[data-in="exQ"]', 'zzzz'); igual((await lista()).length, 0, 'búsqueda sin resultados');
+    await pg.fill('[data-in="exQ"]', 'press'); igual(await pg.evaluate(ids => ids.length > 0 && ids.every(id => exCoincide(EX[id], 'press')), await lista()), true, 'búsqueda');
+    const id = (await lista())[0]; await pg.click(`#exLista [data-v="${id}"]`);
+    await pg.click('[data-a="exInfo"]'); igual(await pg.evaluate(() => document.querySelectorAll('.exi ol li').length > 0), true, 'cómo se hace'); await pg.click('.exi .btn.primary');
+    const antes = await pg.evaluate(() => RUT[0].slots.length);
+    await pg.click('[data-a="exAccRut"]'); await pg.click('[data-a="exAccRutGo"][data-v="0"]');
+    igual(await pg.evaluate(() => [RUT[0].slots.length, RUT[0].slots.at(-1).alts[0], S.edSheet]), [antes + 1, id, true], 'queda en la rutina');
+  },
+  async 'armar un plan lo deja en mis rutinas y en la nube'({ pg, s }) {
+    const antes = new Set(s.T.rutinas.keys()), n = await pg.evaluate(() => { act('tab', 'hoy'); act('crearObjetivo'); return RUT.filter(r => !interna(r)).length; }); // sin el Comodín: aparece cuando termina de cargar el registro
+    await pg.click('[data-a="baseDias"][data-v="4"]'); await pg.click('[data-a="baseFoco"][data-v="Pecho"]'); await pg.click('[data-a="basePrev"]');
+    const plan = await pg.evaluate(() => baseArmado().rutinas.map(r => r.slots.length)); igual(plan.length > 0 && plan.every(x => x > 0), true, 'el plan trae ejercicios');
+    await pg.click('[data-a="baseUsar"][data-v="armado"]');
+    igual(await pg.evaluate(() => RUT.filter(r => !interna(r)).length), n + plan.length, 'quedan en la app');
+    await hasta(() => [...s.T.rutinas.keys()].filter(k => !antes.has(k)).length === plan.length, 'suben a la nube');
+  },
+  async 'el Comodín cubre lo que falta sin pasarse'({ pg }) {
+    const r = await pg.evaluate(() => [{ pecho: 4 }, { tri: 3, pecho: 2 }, { espalda: 9, cuad: 6, isq: 5, lat: 4 }].map(f => {
+      const p = planComodin(f); return [p.length > 0 && p.length <= COMODIN.maxEj, p.reduce((t, d) => t + d.sets, 0) <= COMODIN.maxSeries, p.every(d => EX[d.alts[0]].p.some(m => f[m]))];
+    })); igual(r, Array(3).fill([true, true, true]), 'planes');
+    igual(await pg.evaluate(() => planComodin({}).length), 0, 'sin faltas no propone nada');
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const [antes, v] = await pg.evaluate(() => { PEND = { pecho: 4, bi: 3, cuad: 2, tri: 3 }; S.recupNo = false; const x = recupSug(); return [DAY.length, x && x.ex[0] && `${x.ex[0].alts[0]},${x.ex[0].sets}`]; });
+    igual(!!v, true, 'propone un ejercicio'); await pg.evaluate(v => act('recupEj', v), v);
+    igual(await pg.evaluate(() => [DAY.length, DAY.some(d => d.recup)]), [antes + 1, true], 'se suma solo por hoy');
+  },
   async 'Progreso abre cada bloque y cada detalle'({ pg }) {
     const fallas = []; pg.on('pageerror', e => fallas.push(e.message));
     await hasta(() => pg.evaluate(() => HIST.length > 10 && Object.keys(FZA.ex).length > 0), 'cargar el registro');
