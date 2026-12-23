@@ -14,13 +14,13 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-23 | Claude (hilo de Franco "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | Etapa 4: sacar lo que se ve de la sesión (tarjetas, reloj, resumen) de `app/index.html` a sus archivos |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
+- [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, fusionado el 2026-12-23 sin que conste esa prueba): marcar series, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo ese PR.
 - [x] **Italo: probar los arrastres en su Android** (PR 182; Franco avisó el 2026-12-23 que Italo lo probó y lo aprobó): mover ejercicios en Editar rutina hasta el borde, cambiar A y B, llevar rutinas entre días y «Ordena tus opciones». Avisar si destella o queda en blanco.
 - [ ] **Vidrio: probar en Android** (Franco, 2026-12-11): el PR #132 está en producción desde el 2026-12-11 y Franco lo confirmó en su iPhone (la app instalada se actualizó). Falta que Italo abra la app una vez en su Android con señal; desde ahí se actualiza sola.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
@@ -51,6 +51,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 183
+
+- Franco autorizó fusionar el PR 183 (tarjetas, reloj y resumen de la sesión en sus propios archivos). No consta todavía una prueba en un entrenamiento real: queda en «Pendientes abiertos».
+- Queda lo último de la etapa 4: marcar, corregir y guardar series.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Lo que se ve de la sesión en sus propios archivos
 
