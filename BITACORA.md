@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-23 | Claude (sesión "Fluidez e infraestructura", con Franco) | `claude/focused-brown-d7mbsg` | Cuenta: junta el PR 176 de Italo y mueve la pantalla a `app/cuenta.js`. No sigas en la rama del 176 sin mirar esto. |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -46,10 +45,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
   - [ ] 1. Proteger: código en `main` (PR 177). Falta correr `supabase/cambios/0001-errores.sql` en Supabase y los pasos de «Seguridad, pasos de Italo».
   - [x] 2. Sentirse mejor: en `main` (PR 177; marcar una serie: de ~113 a ~51 ms). Franco autorizó fusionar el 2026-12-23; falta que Italo lo confirme en su Android.
   - [x] 3. No perder cambios: en `main` (PR 177). Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
-  - [ ] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve.
+  - [ ] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve. Lista: Cuenta (PR 178). Faltan Progreso, Inicio, Entrenamiento y la sesión.
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 178
+
+- Franco lo probó y autorizó fusionar el PR 178 y cerrar el PR 176, que queda reemplazado (sus commits están incluidos).
+- Pendiente: que Italo lo confirme en su Android; la siguiente pantalla de la etapa 4.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cuenta en su propio archivo, junto con el PR 176
 
