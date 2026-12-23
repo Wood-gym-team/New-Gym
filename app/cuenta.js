@@ -287,7 +287,7 @@ function viewCuenta() {
     : e.pendientes && e.error && e.error !== 'Sin conexión' ? `No se ${e.pendientes > 1 ? 'pudieron' : 'pudo'} subir ${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''}. Quedan guardados en el celular.`
     : e.pendientes ? `${e.pendientes} cambio${e.pendientes > 1 ? 's' : ''} esperando señal.`
     : `Todo guardado en la nube${e.ultimaSync ? ` · ${horaTxt(e.ultimaSync)}` : ''}.`;
-  return `${cabeceraPestana('Cuenta', 'Tus datos y la nube', 'iconos/paginas/cuenta.webp')}
+  return `${cabeceraPestana('Cuenta', 'Tus datos y la nube', '')}
   <div class="cuenta">
     <section class="card cuenta-perfil">
       <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>

@@ -42,7 +42,6 @@ for ruta, tipo in (
     ('iconos/marca-gym.png', 'png'),
     ('iconos/paginas/progreso.webp', 'webp'),
     ('iconos/paginas/entrenamiento.webp', 'webp'),
-    ('iconos/paginas/cuenta.webp', 'webp'),
 ):
     with open(f'{APP}/{ruta}', 'rb') as archivo:
         url = f'data:image/{tipo};base64,' + base64.b64encode(archivo.read()).decode()
