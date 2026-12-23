@@ -21,6 +21,8 @@
 ## Stack
 
 - HTML + JS **sin framework**, como **PWA**. Sin bundlers ni npm salvo que el usuario lo apruebe. (Italo delegó, 2026-11-23)
+- **Ajustes desde dos aparatos o desde la IA** (Franco, 2026-12-23): se conserva lo que cambió cada uno; si los dos cambiaron lo mismo, gana el último.
+- **Registro de errores sin datos personales** (Franco, 2026-12-22): si la app falla en un celular, se guarda qué falló, dónde, la versión, la pantalla y el tipo de aparato, nunca de quién es. Solo lo ven los administradores (Cuenta → Ajustes de administrador). Se borra a los 90 días.
 - **Toda la infraestructura es gratis, como regla** (Franco, 2026-12-22): no se propone ni contrata infraestructura de pago. Los respaldos van con una copia diaria cifrada desde un repo privado (`supabase/respaldo/`), en vez de Supabase Pro.
 - Datos (registro de sesiones y series, rutinas y ajustes) en **Supabase, plan gratis**. Reemplaza a Google Sheets + Apps Script, que no se llegó a construir. (Italo, 2026-11-26)
   - **Primero en el celular** (IndexedDB) y se sincroniza solo cuando hay señal; la app funciona entera sin internet.

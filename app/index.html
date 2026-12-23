@@ -1564,6 +1564,22 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 .info-i, .opt-info, .pico { position: relative; }
 .info-i::after, .pico::after { content: ""; position: absolute; inset: -10px; }
 .opt-info::after { content: ""; position: absolute; inset: -6px -3px -8px -8px; }
+/* Zona de toque más grande sin cambiar cómo se ven (Franco 2026-12-23): lo que se toca entrenando, con el pulgar y en movimiento */
+.chk, .fold-btn, .unit-sw, .sl-add button, .bi-link button, .rut-ed, .recup-add, .vol-editar, .sec-t .sec-btn, .sec-link, button.sw-t { position: relative; }
+.chk::after { content: ""; position: absolute; inset: -11px -7px -11px -13px; }
+.fold-btn::after { content: ""; position: absolute; inset: -11px 0 -8px -10px; }
+.unit-sw::after { content: ""; position: absolute; inset: -7px -6px; }
+.sl-add button::after, .bi-link button::after { content: ""; position: absolute; inset: -4px 0; }
+.rut-ed::after { content: ""; position: absolute; inset: -4px -3px -4px -4px; }
+.recup-add::after { content: ""; position: absolute; inset: -5px; }
+.vol-editar::after, .sec-t .sec-btn::after, .sec-link::after { content: ""; position: absolute; inset: -8px 0; }
+button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0; }
+.rut-play:not(.curso) { position: relative; }
+.rut-play:not(.curso)::after { content: ""; position: absolute; inset: -4px -4px -4px -3px; }
+.cal-sc { position: relative; }
+.cal-sc::after { content: ""; position: absolute; inset: min(0px, calc(100% - 48px)) -2px 0; }
+.hs-row { min-height: 44px; }
+.cell { min-height: 44px; }
 /* pausa y detener del cronómetro: 24 px a la vista, 36 px al dedo (están pegados, no da para 44) */
 .clock .sw { box-sizing: content-box; padding: 6px; margin: -6px; background-clip: content-box; }
 .clock .sw.pausa::before, .clock .sw.pausa::after { inset: 6px; }
@@ -1672,6 +1688,7 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 <body>
 <div id="root"><div class="carga pantalla" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">Cargando…</span></div></div>
 
+<script src="errores.js"></script>
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
 <script src="catalogo.js"></script>
 <script src="muneco.js"></script>
@@ -2087,6 +2104,8 @@ function progressionNote(si) {
 // ---------- Registro real (todo pasa por app/datos/) ----------
 // Versión publicada: la reemplaza el paso de publicación por el commit. Sirve para reportar bugs.
 const VERSION = '__VERSION__';
+window.GYM_VERSION = VERSION.startsWith('__') ? 'local' : VERSION;
+window.GYM_PANTALLA = () => (S.pantalla || S.pag || S.tab || '') + (S.sesionId ? ' · entrenando' : ''); // para errores.js
 let CONFIG = window.GYM_CONFIG;
 // Sesiones de ejemplo (Italo 2026-12-09, solo administradores): a los datos reales se le suman las 12 semanas
 // de ejemplo del artefacto (datos-demo.js, guardadas aparte en este navegador, gym-demo-v4). Nada de eso va a la cuenta.
@@ -2737,7 +2756,22 @@ function usoCard() {
 }
 const ADMIN_FIG = { pecho: { v: 1 }, front: { v: .75 }, lat: { v: .75 }, bi: { v: .5 }, abs: { v: .25 }, cuad: { v: 1 }, adu: { v: .5 }, espalda: { v: .5 }, trap: { v: .75 }, tri: { v: .75 }, isq: { v: .25 }, post: { v: 1 }, pant: { v: .5 } };
 function adminFila() { return S.esAdmin ? cuentaFila('cuentaAdmin', 'Ajustes', PRUEBAS ? 'Estás en modo pruebas' : 'Modo pruebas, uso y versiones') : ''; }
-function adminContenido() { return pruebasAdmin() + usoCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin()); }
+// Errores de la app (Franco 2026-12-22): lo que falló en los celulares, sin decir de quién (tabla errores)
+async function errCargar() {
+  S.err = { cargando: true };
+  try { S.err = { filas: await DB.app.errores() }; }
+  catch (e) { S.err = { error: e.estado === 0 ? 'Sin conexión.' : e.estado === 404 ? 'Falta correr supabase/cambios/0001-errores.sql en Supabase.' : String(e.message || e) }; }
+  if (S.tab === 'cuenta') render();
+}
+function errCard() {
+  const E = S.err || { cargando: true };
+  return `<h3>Errores de la app</h3>
+    <p class="small muted">Lo que falló en los celulares en los últimos 90 días. No dice de quién.</p>
+    ${E.cargando ? ruedita('Cargando…') : E.error ? `<p class="small muted">${esc(E.error)}</p>` : !E.filas.length ? '<p class="small muted">Sin errores.</p>'
+      : E.filas.map(x => `<div><p><b>${esc(x.mensaje)}</b></p><p class="small muted">${x.veces} ${x.veces === 1 ? 'vez' : 'veces'} · última el ${fechaTxt(new Date(x.ultimo_en))} · ${esc(x.pantalla)} · ${esc(x.aparato)} · ${esc(x.version)}</p>${x.lugar ? `<p class="small muted" style="overflow-wrap:anywhere">${esc(x.lugar)}</p>` : ''}</div>`).join('')}
+    <div class="btn-row"><button class="btn ghost" data-a="errActualizar" ${E.cargando ? 'disabled' : ''}>Actualizar</button></div>`;
+}
+function adminContenido() { return pruebasAdmin() + usoCard() + errCard() + prCard() + (PRUEBAS ? '' : ejemploAdmin()); }
 // Un control de color: muestra, tres barras (tono, intensidad, luz) y "Volver al original"
 const DIS = {
   cero: { titulo: 'Sin carga (0%)', orig: CERO_ORIGINAL, lMin: 15, lMax: 85 },
@@ -3150,8 +3184,9 @@ const CUENTA_ACC = {
   },
   syncAhora() { DB.sincronizar(); render(); },
   // Italo 2026-12-22: página propia, como Editar rutina (la ventana encima parpadeaba en Android)
-  cuentaAdmin() { S.pag = 'admin'; if (!S.uso) usoCargar(); window.scrollTo(0, 0); render(); },
+  cuentaAdmin() { S.pag = 'admin'; if (!S.uso) usoCargar(); if (!S.err) errCargar(); window.scrollTo(0, 0); render(); },
   usoActualizar() { usoCargar(); render(); },
+  errActualizar() { errCargar(); render(); },
   prActualizar() { prCargar(); render(); },
   prAbrir(n) {
     const p = (S.prs && S.prs.lista || []).find(x => x.numero === +n);
@@ -3475,7 +3510,7 @@ function act(a, v) {
         }
       }
       if (!S.order.includes(si)) S.order.push(si);
-      audioListo(); anotarDescanso(si, nl);
+      audioListo(); anotarDescanso(si, nl); render.parcial = true;
       S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
       S.msg = feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
       const pn = progressionNote(si); if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
@@ -5574,8 +5609,28 @@ function ponerCerrar(r) {
 
 // arrastre en Editar rutina (ver «Editar rutina: arrastrar» más abajo)
 const ea = { modo: null, timer: null, activo: false, pendiente: false, el: null, els: [], tops: [], altos: [], rects: [], k: 0, t: 0, si: 0, x0: 0, y0: 0, sy0: 0, xUlt: 0, yUlt: 0, raf: 0 };
+// Cambia solo las partes de la pantalla que quedaron distintas (al marcar una serie: el encabezado y ese ejercicio).
+// Rehacerla entera obligaba al celular a medir y dibujar todo de nuevo. Solo la usa quien pone render.parcial = true:
+// lo demás sigue rehaciendo todo, porque hay gestos (arrastrar, deslizar) que cuentan con eso para volver a su lugar.
+const partes = h => { const t = document.createElement('template'); t.innerHTML = h; return [...t.content.children]; };
+let partesAntes = { html: null, xs: null }; // lo que hay en pantalla, ya separado en un rato libre para que marcar sea más rápido
+function prepararPartes(html) {
+  const f = () => { if (render.html === html && partesAntes.html !== html) partesAntes = { html, xs: partes(html) }; };
+  setTimeout(() => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2000 }) : f(), 150);
+}
+function cambiarPartes(r, antes, ahora) {
+  if (!antes) return false;
+  const a = partesAntes.html === antes ? partesAntes.xs : partes(antes), b = partes(ahora), vivos = [...r.children];
+  // con una ventana abierta, o si se agregó o quitó algo, se rehace todo
+  if ([a, b, vivos].some(x => x.length !== 2 || x[0].tagName !== 'MAIN') || a[0].className !== b[0].className) return false;
+  const [ma, mb, mv] = [a, b, vivos].map(x => [...x[0].children]);
+  if (ma.length !== mb.length || ma.length !== mv.length) return false;
+  mb.forEach((n, i) => { if (!n.isEqualNode(ma[i])) mv[i].replaceWith(n); });
+  if (!b[1].isEqualNode(a[1])) vivos[1].replaceWith(b[1]);
+  return true;
+}
 function render() {
-  if (S.pantalla) { render.ult = null; document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
+  if (S.pantalla) { render.ult = render.html = null; document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   // mientras arrastras en Editar rutina no se redibuja (una sincronización a mitad de camino soltaba la tarjeta)
   if (ea.activo) { ea.pendiente = true; return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
@@ -5686,9 +5741,13 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   const marca = sinReloj(html);
   if (fondo.activo && marca === render.ult && !S.irRutina) { fbRender(); return; }
   const scrolls = fondo.activo ? leerScroll(r) : null;
-  r.innerHTML = html; render.ult = marca;
+  const figAntes = {};
+  r.querySelectorAll('.top .bodyfab [data-muneco]').forEach(c => { figAntes[c.dataset.vista] = c.dataset.muneco; });
+  if (!(render.parcial && render.vista === vista && cambiarPartes(r, render.html, html))) r.innerHTML = html;
+  render.parcial = false; render.ult = marca; render.html = html;
+  if (vista === 'sesion') prepararPartes(html); else partesAntes = { html: null, xs: null };
   usarIconosFijos(r);
-  window.MUNECO.actualizar(r);
+  window.MUNECO.actualizar(r, vista === 'sesion' && render.vista === vista ? figAntes : null);
   if (focoCasilla && focoCasilla.sel) {
     const caja = focoCasilla.slot != null ? r.querySelector(`[data-slot="${focoCasilla.slot}"]`) : r, el = caja && caja.querySelector(focoCasilla.sel);
     if (el) { if (el.value !== focoCasilla.valor) el.value = focoCasilla.valor; el.focus({ preventScroll: true }); try { el.setSelectionRange(focoCasilla.ini, focoCasilla.fin); } catch {} }

@@ -40,21 +40,42 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Conectar `woodgym.fit`** (2026-12-06): conectado con HTTPS, Supabase al día (2026-12-07). Pasos en `docs/dominio.md`.
 - [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
-- [ ] **Plan de calidad** (aprobado por Franco, 2026-12-22; un PR por etapa, todo gratis, en este orden):
+- [ ] **Plan de calidad** (aprobado por Franco, 2026-12-22; todo gratis; el 2026-12-23 Franco pidió juntar las etapas 1, 2 y 3 en un solo PR y dejar la 4 aparte):
   - [ ] 0. PR 174 probado y aprobado por Franco (2026-12-23). Falta activar el respaldo y restaurar una copia de prueba.
-  - [ ] 1. Proteger: registro de errores de la app sin datos personales y pruebas automáticas de permisos de la base.
-  - [ ] 2. Sentirse mejor: medir y bajar la demora al marcar una serie (meta: de ~120 a menos de 50 ms con CPU 4 veces más lenta) y zona de toque de 44 px o más.
-  - [ ] 3. No perder cambios: ajustes guardados por partes, cambios de la base en archivos numerados y datos de prueba separados de los reales (si cabe en el plan gratis).
+  - [ ] 1. Proteger: código en `main` (PR 177). Falta correr `supabase/cambios/0001-errores.sql` en Supabase y los pasos de «Seguridad, pasos de Italo».
+  - [x] 2. Sentirse mejor: en `main` (PR 177; marcar una serie: de ~113 a ~51 ms). Franco autorizó fusionar el 2026-12-23; falta que Italo lo confirme en su Android.
+  - [x] 3. No perder cambios: en `main` (PR 177). Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
   - [ ] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve.
-- [ ] **Activar el respaldo diario** (2026-12-22): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
+- [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre de las etapas 1, 2 y 3 (PR 177)
+
+- Franco autorizó fusionar el PR 177.
+- Franco decidió seguir sin respaldo por ahora y activarlo cuando tenga PC, en una semana más.
+- Pendiente: respaldo, correr `supabase/cambios/0001-errores.sql` y la etapa 4 (dividir `app/index.html`).
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Marcar más rápido, zonas de toque, ajustes y cambios de la base (PR 177)
+
+- **Marcar una serie** (1 año de datos, CPU 4 veces más lenta): de ~113 a ~51 ms hasta verla. Lo lento no era armar la pantalla: era pintar el muñeco (~45 ms) y medir todo de nuevo (~23 ms). Ahora el muñeco se pinta apenas después y solo se cambian el encabezado y ese ejercicio.
+- **Zonas de toque** más grandes sin cambiar el dibujo. El botón de marcar una serie pasó de 26×26 a 39×44 px. Las casillas crecieron de 40 a 44 px de alto.
+- **Ajustes:** cambios hechos en dos aparatos, o desde la IA, ya no se pisan (`juntarAjustes`). No cambia la base ni el conector.
+- **Base:** cambios numerados en `supabase/cambios/`; una prueba revisa que `esquema.sql` los incluya.
+- Pendiente: correr `0001-errores.sql` y probar en celulares reales.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · PR 174 aprobado y al día con main
 
 - Franco lo probó y lo aprobó. Se juntó con los cambios de los PR 173 y 175 (descansos, resumen e informe), que tocaban el cierre de la sesión y la lectura del registro: quedan las dos cosas.
 - Prueba nueva: al terminar se guardan los descansos y abren el resumen y el informe (17 en total). Se corrigió la espera de las pruebas de versiones, que a veces recargaban antes de tiempo.
 - Pendiente: activar el respaldo.
+
+## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Registro de errores y pruebas de permisos
+
+- Etapa 1 del plan de calidad. `app/errores.js` anota lo que falla (también lo que la nube rechaza), sin datos personales; espera en el celular y sube al sincronizar. Los administradores lo ven en Cuenta → Ajustes de administrador → Errores de la app. Política de privacidad al día.
+- Base: tabla `errores` y función `anotar_error` en `esquema.sql`. Mientras no se corra, la app sigue igual y los errores esperan en el celular.
+- `scripts/pruebas/probar_permisos.sh`: comprobaciones de que nadie ve ni cambia datos de otro, en un Postgres temporal y en cada PR que toca `app/` o `supabase/`. Los permisos de hoy pasan todas. Se probó rompiéndolos a propósito: los detecta.
+- Pendiente: correr el cambio de la base en Supabase.
 
 ## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Abre desde la copia guardada y respaldo gratis
 

@@ -243,13 +243,21 @@ window.MUNECO = (() => {
     return `<canvas class="bodyfig" aria-hidden="true" data-muneco="${clave}" data-vista="${vista}" width="${Math.round(anchoVista * .6)}" height="${Math.round(altoVista * .6)}"></canvas>`;
   }
 
-  function actualizar(raiz) {
+  // antes: { vista: niveles } de lo que se veía recién. Si la figura nueva todavía no está pintada (toma ~45 ms en un
+  // celular lento), se deja la anterior y la nueva se pinta apenas la pantalla ya mostró el cambio (2026-12-23).
+  function actualizar(raiz, antes) {
     if (!zonas) return;
+    let falta = false;
     for (const lienzo of raiz.querySelectorAll('[data-muneco]')) {
+      const { muneco, vista } = lienzo.dataset, previo = antes && antes[vista];
+      if (previo !== undefined && previo !== muneco && !pinturas.has(`${muneco}|${vista}`) && pinturas.has(`${previo}|${vista}`)) {
+        lienzo.getContext('2d').drawImage(pinturas.get(`${previo}|${vista}`), 0, 0); falta = true; continue;
+      }
       const ctx = lienzo.getContext('2d');
       ctx.clearRect(0, 0, lienzo.width, lienzo.height);
       ctx.drawImage(figura(lienzo.dataset.muneco, lienzo.dataset.vista, lienzo.width, lienzo.height), 0, 0);
     }
+    if (falta) requestAnimationFrame(() => setTimeout(() => actualizar(raiz), 50));
   }
 
   imagen.addEventListener('load', preparar, { once: true });

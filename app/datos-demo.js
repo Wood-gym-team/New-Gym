@@ -85,6 +85,7 @@ window.crearDatosDemo = async function ({ claveLocal } = {}) {
     leer: async () => app.copia(),
     esAdmin: async () => true,
     // números inventados para ver el gráfico de Uso en la versión de revisión (de la semana más nueva a la más vieja)
+    errores: async () => [],
     metricas: async (n = 12) => Array.from({ length: n }, (_, i) => {
       const f = new Date(); f.setDate(f.getDate() - ((f.getDay() + 6) % 7) - 7 * i);
       const nuevas = [2, 3, 1, 4, 2, 5, 3, 1, 2, 3, 1, 2][i % 12], activos = [5, 7, 6, 8, 6, 7, 5, 4, 5, 4, 3, 2][i % 12];

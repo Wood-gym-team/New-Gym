@@ -24,7 +24,7 @@ function fin(tx) {
 }
 
 // ¿Dicen lo mismo? Sin contar lo que es de la sincronización ni el orden de los campos (la nube reordena los JSON).
-const PROPIOS = ['_pendiente', 'user_id', 'servidor_en', 'actualizado_en', 'creado_en'];
+const PROPIOS = ['_pendiente', 'user_id', 'servidor_en', 'actualizado_en', 'creado_en', '_base'];
 const parejo = (v) => Array.isArray(v) ? v.map(parejo)
   : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().filter((k) => v[k] != null).map((k) => [k, parejo(v[k])])) : v;
 const contenido = (f) => { const r = { ...f }; for (const k of PROPIOS) delete r[k]; return JSON.stringify(parejo(r)); };

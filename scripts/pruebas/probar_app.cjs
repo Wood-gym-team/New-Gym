@@ -47,6 +47,27 @@ const PRUEBAS = {
     await pg.evaluate(id => act('hsAbrir', id), nueva().id);
     await hasta(() => pg.evaluate(() => S.pag === 'informe' && document.body.innerText.includes('Ejercicios')), 'el informe');
   },
+  async 'marcar por partes deja lo mismo que redibujar todo'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    await pg.evaluate(() => { window.porPartes = 0; const f = cambiarPartes; cambiarPartes = (...a) => { const x = f(...a); if (x) porPartes++; return x; }; });
+    for (let i = 0; i < 5; i++) {
+      await marcar(pg); await espera(350);
+      const [a, b] = await pg.evaluate(() => {
+        const ver = () => sinReloj(document.getElementById('root').innerHTML).replace(/ style="[^"]*"/g, '').replace(/ (pulse|enter|kaching|on-rec)\b/g, '') + [...document.querySelectorAll('.bodyfab canvas')].map(c => c.toDataURL()).join();
+        const x = ver(); render(); return [x, ver()];
+      });
+      igual(a === b, true, `serie ${i + 1} igual`);
+    }
+    igual(await pg.evaluate(() => porPartes >= 4), true, 'se usó el cambio por partes');
+  },
+  async 'lo que se toca entrenando tiene una zona cómoda'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const chicos = await pg.evaluate(() => [...document.querySelectorAll('.chk.cur, .cell, [data-a="addSet"]')].filter(b => {
+      b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return ![-20, 20].every(d => { const e = document.elementFromPoint(x, y + d); return e === b || b.contains(e); });
+    }).map(b => b.className + b.dataset.a));
+    igual(chicos, [], 'botones chicos');
+  },
   async 'recargar conserva la sesión en curso'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await espera(400);
     await pg.reload(); await pg.waitForSelector('nav.tabs');
@@ -75,6 +96,22 @@ const PRUEBAS = {
     await pg.evaluate(() => DB.sincronizar());
     await hasta(() => pg.evaluate(() => document.body.innerText.includes('Cambiada')), 'el nombre nuevo');
   },
+  'un error llega al registro sin datos personales': Object.assign(async ({ pg, s }) => {
+    await pg.click('nav.tabs [data-v="hoy"]'); s.ctl.fallar['POST anotar_error'] = 404;
+    await pg.evaluate(async () => {
+      for (let i = 0; i < 2; i++) setTimeout(() => { null.pecho; }, 0);
+      Promise.reject(new Error('No existe "Mi rutina secreta" de ana@correo.cl, peso 83.5 en https://x.cl/?token=abc'));
+      setTimeout(() => { const e = new Error('Failed to fetch'); throw e; }, 0);
+      await new Promise(r => setTimeout(r, 200)); await DB.sincronizar(); await new Promise(r => setTimeout(r, 300));
+    });
+    igual([s.ctl.errores.length, await pg.evaluate(() => GYM_ERRORES.leer().length)], [0, 2], 'espera si la base no lo recibe');
+    s.ctl.fallar = {}; await pg.evaluate(() => DB.sincronizar());
+    await hasta(() => s.ctl.errores.length === 2, 'los errores llegan');
+    const t = JSON.stringify(s.ctl.errores), a = s.ctl.errores.find(e => e.mensaje.includes('pecho'));
+    igual([a.veces, a.pantalla, a.version], [2, 'hoy', 'prueba-1'], 'datos del error');
+    igual(/secreta|ana@|83|token|11111111/.test(t), false, `sin datos personales ${t}`);
+    igual(await pg.evaluate(() => GYM_ERRORES.leer().length), 0, 'cola vacía');
+  }, { conErrores: true }),
   // la primera lectura del registro se demora: la nube termina de bajar mientras la app todavía está cargando
   'los datos que llegan mientras abre aparecen': Object.assign(async ({ pg }) => {
     igual(await pg.evaluate(() => HIST.length > 10), true, 'historial');
@@ -98,6 +135,28 @@ const PRUEBAS = {
       await Promise.all([DB.ajustes.guardar({ perfil: { pesoKg: 80 } }), DB.ajustes.guardar({ comodinAparte: true })]);
       const a = await DB.ajustes.leer(); return [a.perfil?.pesoKg, a.comodinAparte];
     }), [80, true], 'ajustes');
+  },
+  async 'los ajustes cambiados en dos aparatos se conservan'({ pg, s }) {
+    const nube = (datos, ms) => { const t = new Date(Date.now() + ms).toISOString(); s.T.ajustes.set(USUARIO, { id: USUARIO, user_id: USUARIO, borrado: false, datos, actualizado_en: t, servidor_en: new Date().toISOString() }); };
+    nube({ metas: { pecho: [1, 2] }, diseno: { tema: 'carbon', coral: '#111111' }, semana: ['a'] }, 0);
+    await pg.evaluate(() => DB.sincronizar());
+    igual(await pg.evaluate(async () => (await DB.ajustes.leer()).semana), ['a'], 'baja');
+    // sin señal acá: cambia la meta y el tema. Mientras, afuera: cambia el color, borra la semana y agrega otra cosa
+    s.ctl.fallar['GET ajustes'] = 503; s.ctl.fallar['POST ajustes'] = 503;
+    await pg.evaluate(async () => { await DB.ajustes.guardar({ metas: { pecho: [9, 9] } }); await DB.ajustes.guardar({ diseno: { tema: 'nogal', coral: '#111111' } }); await DB.sincronizar(); });
+    for (const ms of [5000, -5000]) { // la nube quedó más nueva o más vieja que lo de acá: da lo mismo
+      nube({ metas: { pecho: [1, 2] }, diseno: { tema: 'carbon', coral: '#222222' }, comodinAparte: true }, ms);
+      s.ctl.fallar = {}; await pg.evaluate(() => DB.sincronizar());
+      const bien = { metas: { pecho: [9, 9] }, diseno: { tema: 'nogal', coral: '#222222' }, comodinAparte: true };
+      const ver = o => [o.metas, o.diseno.tema, o.diseno.coral, o.comodinAparte, o.semana ?? null], q = ver(bien);
+      igual(ver(s.T.ajustes.get(USUARIO).datos), q, 'en la nube'); igual(ver(await pg.evaluate(() => DB.ajustes.leer())), q, 'en el celular');
+      igual(Object.keys(s.T.ajustes.get(USUARIO)).includes('_base'), false, 'no sube datos internos');
+      if (ms > 0) { // otra vuelta desde el mismo punto
+        nube({ metas: { pecho: [1, 2] }, diseno: { tema: 'carbon', coral: '#111111' }, semana: ['a'] }, 9000); await pg.evaluate(() => DB.sincronizar());
+        s.ctl.fallar['GET ajustes'] = 503;
+        await pg.evaluate(async () => { await DB.ajustes.guardar({ metas: { pecho: [9, 9] }, diseno: { tema: 'nogal', coral: '#111111' } }); await DB.sincronizar(); });
+      }
+    }
   },
   async 'guarda aunque el celular corte la base local'({ pg }) {
     igual(await pg.evaluate(async () => { window.baseLocal.close(); await DB.ajustes.guardar({ prueba: 1 }); return (await DB.ajustes.leer()).prueba; }), 1, 'dato guardado');
@@ -148,7 +207,7 @@ async function correr(br, nombre, f) {
     await pg.goto(s.url); await pg.waitForSelector('nav.tabs');
     await hasta(() => pg.evaluate(() => RUT.filter(r => !r.auto).length === 3 && !DB.estado().sincronizando), 'bajar los datos');
     await f({ pg, s });
-    if (errores.length) throw new Error(`errores en la página: ${errores.join(' | ')}`);
+    if (errores.length && !f.conErrores) throw new Error(`errores en la página: ${errores.join(' | ')}`);
     console.log(`   ok     ${nombre}`); return true;
   } catch (e) { console.log(`   FALLA  ${nombre}: ${e.message.split('\n')[0]}`); return false; }
   finally { await cx.close(); s.cerrar(); }
