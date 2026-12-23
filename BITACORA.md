@@ -52,6 +52,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo «Retomar series pendientes al terminar») · Récords en verde en el resumen
+
+- Italo prefiere lo positivo en verde: los récords pasan de dorado a verde y lo completado queda sin color, solo con ✓. El rojo de lo que faltó y las barras por músculo siguen igual.
+- Pendiente: que Italo lo pruebe entrenando en su Android.
+- Commit: el del PR 189.
+
 ## 2026-12-23 · Claude (hilo «Retomar series pendientes al terminar») · Terminar pregunta, y el resumen deja retomar lo que faltó
 
 - Pedido de Italo: confirmar antes de terminar, ver en el resumen las series que quedaron pendientes con un botón para volver, y más color en el resumen.

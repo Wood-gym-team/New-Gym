@@ -1168,14 +1168,13 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
 .res-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .res-fila:last-child { border-bottom: 0; }
 .res-fila > span:first-child { display: flex; flex-direction: column; gap: 2px; }
-.res-rec { color: var(--warn); }
+.res-rec { color: var(--ok); }
 .res-rec .small { color: var(--ink); text-align: right; }
-/* color del resumen (Italo 2026-12-23): rojo lo que faltó, verde lo completo, dorado los récords */
-.res-dato.bien { background: var(--ok-soft); } .res-dato.bien b, .res-dato.bien b small, .res-n.bien { color: var(--ok); }
+/* color del resumen (Italo 2026-12-23): rojo lo que faltó, verde los récords; lo completo va sin color */
 .res-dato.mal { background: var(--bad-soft); } .res-dato.mal b, .res-dato.mal b small, .res-n.mal { color: var(--bad); }
 .res-n { font-style: normal; font-weight: 700; }
 .res-pag > .card.res-falta { background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); }
-.res-pag > .card.res-recs { background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); }
+.res-pag > .card.res-recs { background: var(--ok-soft); border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); }
 .res-pag > .card:is(.res-falta, .res-recs) { padding: 4px 12px; border-radius: var(--r-tarjeta); }
 .res-pag > :is(.res-falta, .res-recs) .res-fila { border-bottom-color: color-mix(in srgb, var(--ink) 14%, transparent); }
 .res-falta .small { color: var(--bad); font-weight: 600; }
