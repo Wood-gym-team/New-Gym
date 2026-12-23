@@ -5,11 +5,12 @@
 // ---------- Comodín (Italo 2026-12-05) ----------
 // Rutina automática con lo que quedó sin hacer esta semana (PEND), sin pasar del mínimo de series de cada músculo (META).
 // Lo que todavía viene en la semana no es pendiente (Italo 2026-12-23): antes contaba todo lo que faltaba para el mínimo.
+// Además, si las rutinas de la semana no alcanzan la meta de un músculo, esa diferencia va al Comodín (meta 6, rutina de 5 → 1).
 // No repite el ejercicio que quedó pendiente: elige los que más cubren lo que falta (principal 1, secundario 0,5),
 // así una serie de laterales y una de press militar pendientes pueden volverse 2 de press. Prefiere ejercicios
 // que ya hiciste (tienen vez anterior y meta para progresar) y los de tus rutinas. Se rearma sola con cada sesión
 // terminada o al cambiar la semana, y se va cuando no falta nada.
-const COMODIN = { maxSeries: 18, maxEj: 6, minSets: 2, maxSets: 3 };
+const COMODIN = { maxSeries: 18, maxEj: 6, minSets: 1, maxSets: 3 };
 // falta: series que faltan por músculo; o: topes (los del Comodín o más chicos para sumar a otra rutina)
 function planComodin(falta, o = COMODIN) {
   falta = { ...falta }; const peso = {};
@@ -57,7 +58,8 @@ function aplicarPend() {
   if (S.pendListo || !PEND_LISTO) return;
   S.pendListo = true;
   const r = RUT[S.rut]; if (!r || interna(r) || S.logs.length) return;
-  const com = comPara(r); if (!com.length) return;
+  // la diferencia entre las rutinas y la meta es solo del día comodín: en los otros días se suma nada más lo que quedó sin hacer
+  const com = S.comDia ? comPara(r) : planComodin(faltaDe(pendDe(r))); if (!com.length) return;
   S.extra = S.extra || {}; S.pend = {};
   DAY.forEach((d, si) => {
     const c = com.find(x => x.alts[0] === exIdOf(si)); if (!c) return;
@@ -83,8 +85,9 @@ function comDiaSuma(r) {
 }
 const comDiaN = r => comPara(r).reduce((t, c) => t + c.sets, 0);
 // Series pendientes que se le suman a r. Si r es una rutina que se saltó, lo suyo no se le suma: se recupera al hacerla.
+const seSalto = r => rutSaltadas().some(x => x.r === r), pendDe = r => seSalto(r) ? calcPend(r.id).t : PEND;
 function comPara(r) {
-  if (rutSaltadas().some(x => x.r === r)) return planComodin(faltaDe(calcPend(r.id).t));
+  if (seSalto(r)) return planComodin(faltaDe(pendDe(r), planSemana(r)));
   const com = RUT.find(x => x.auto); return com ? com.slots : [];
 }
 const nPend = si => DAY[si] && DAY[si].pendCom ? nS(si) : Math.min((S.pend || {})[si] || 0, Math.max(0, (S.extra || {})[si] || 0));
@@ -98,20 +101,34 @@ function rehacerPend() {
   if (!PEND_LISTO) return;
   const { t, ex } = calcPend(); PEND = t; PEND_EX = ex; armarComodin();
 }
-// Rutinas con día asignado que ya pasó esta semana y que no se hicieron ningún día (n: veces que faltaron). No cuentan
-// los días anteriores a crear la rutina ni, si la persona cumple sin el día comodín, los de ese día.
-function rutSaltadas() {
+// Cada rutina propia en esta semana. saltadas: veces que tenía día, ese día ya pasó y no se hizo; vienen: las que faltan
+// de hoy en adelante. Los días anteriores a crear la rutina no se deben (van como si vinieran, para no pedirlos por la
+// meta) y, si la persona cumple sin el día comodín, los de ese día no cuentan. Sin ninguna rutina con día, cada una va una vez en la semana (igual que revisar_volumen del conector).
+function rutSemana() {
   if (!PEND_DATOS) return [];
-  const { ses, ser, lunes } = PEND_DATOS, conSeries = new Set(ser.map(x => x.sesion_id));
-  return RUT.filter(r => !interna(r) && r.creado).map(r => {
-    const dias = semDiasDe(r.id).filter(d => {
+  const { ses, ser, lunes, sid } = PEND_DATOS, conSeries = new Set(ser.map(x => x.sesion_id)), conDias = [0, 1, 2, 3, 4, 5, 6].some(d => semIds(d).length);
+  return RUT.filter(r => !interna(r)).map(r => {
+    const suyas = ses.filter(s => s.rutina_id === r.id && conSeries.has(s.id));
+    if (!conDias) return { r, saltadas: 0, vienen: suyas.some(s => s.id !== sid) ? 0 : 1 };
+    let pasados = 0, total = 0;
+    semDiasDe(r.id).forEach(d => {
       const fin = new Date(lunes); fin.setDate(fin.getDate() + d + 1);
-      return fin <= new Date() && new Date(r.creado) < fin && !(S.comodinAparte && d === semRecup());
-    }).length;
-    return { r, n: dias - ses.filter(s => s.rutina_id === r.id && conSeries.has(s.id)).length };
-  }).filter(x => x.n > 0);
+      if (S.comodinAparte && d === semRecup()) return;
+      total++; if (fin <= new Date() && r.creado && new Date(r.creado) < fin) pasados++;
+    });
+    return { r, saltadas: Math.max(0, pasados - suyas.length), vienen: Math.max(0, total - Math.max(pasados, suyas.filter(s => s.id !== sid).length)) };
+  });
 }
-// t: series pendientes por músculo; ex: por ejercicio. sinRut: rutina saltada que no se cuenta (la que se va a hacer)
+const rutSaltadas = () => rutSemana().filter(x => x.saltadas > 0).map(x => ({ r: x.r, n: x.saltadas }));
+// series por músculo de las rutinas que todavía vienen esta semana; ahora: rutina saltada que se está por hacer
+function planSemana(ahora) {
+  const t = {};
+  rutSemana().forEach(({ r, vienen }) => { const n = vienen + (r === ahora ? 1 : 0); if (n) r.slots.forEach(d => {
+    const e = EX[d.alts[0]]; if (!e || d.recup) return; e.p.forEach(m => t[m] = (t[m] || 0) + d.sets * n); e.s.forEach(m => t[m] = (t[m] || 0) + d.sets * n * .5);
+  }); });
+  return t;
+}
+// t: series pendientes por músculo; ex: por ejercicio. sinRut: rutina saltada que se va a hacer ahora, se descuenta una vez
 function calcPend(sinRut) {
   const t = {}, porEx = {}, { ses, ser, sid } = PEND_DATOS;
   const add = (id, k) => { const e = EX[id]; if (!e) return; porEx[id] = (porEx[id] || 0) + k; e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * .5); };
@@ -123,22 +140,26 @@ function calcPend(sinRut) {
     if (r) r.slots.forEach(d => { const h = porSlot[d.id] || [], f = d.sets - h.length; if (f > 0) add(h.length ? h[0].ejercicio_id : d.alts[0], f); });
     Object.entries(porSlot).forEach(([sl, h]) => { const d = r && r.slots.find(x => x.id === sl); h.slice(d ? d.sets : 0).forEach(x => add(x.ejercicio_id, -1)); });
   });
-  rutSaltadas().forEach(({ r, n }) => { if (r.id !== sinRut) r.slots.forEach(d => add(d.alts[0], d.sets * n)); });
+  rutSaltadas().forEach(({ r, n }) => { const k = r.id === sinRut ? n - 1 : n; if (k) r.slots.forEach(d => add(d.alts[0], d.sets * k)); });
   Object.keys(t).forEach(m => { if (t[m] < 1) delete t[m]; });
   const ex = {}; Object.entries(porEx).forEach(([id, n]) => { if (n >= 1 && EX[id].p.some(m => t[m])) ex[id] = Math.round(n); });
   return { t, ex };
 }
-// de lo pendiente, lo que todavía hace falta para el mínimo de la semana de cada músculo
-function faltaDe(pend) {
+// Lo que falta por músculo, sin pasar del mínimo de la semana: lo pendiente y, con plan (lo que viene en la semana),
+// también lo que las rutinas no alcanzan a cubrir de la meta
+function faltaDe(pend, plan) {
   const hecho = weekly(false), falta = {};
-  Object.keys(META).forEach(m => { const f = Math.min(pend[m] || 0, META[m] ? META[m][0] - (hecho[m] || 0) : 0); if (f >= 1) falta[m] = f; });
+  Object.keys(META).forEach(m => {
+    if (!META[m]) return;
+    const f = META[m][0] - (hecho[m] || 0), n = Math.min(f, Math.max(pend[m] || 0, plan ? f - (plan[m] || 0) : 0)); if (n >= 1) falta[m] = n;
+  });
   return falta;
 }
 // Qué proponer hoy: primero sumar series a un ejercicio de la rutina que trabaje ese músculo; si ninguno lo trabaja,
 // agregar un ejercicio que cubra lo que falta (falta tríceps y pecho → un press). Nunca pasa del mínimo de la semana.
 function recupSug() {
   const r = RUT[S.rut]; if (!r || interna(r) || S.recupNo) return null;
-  const pend = rutSaltadas().some(x => x.r === r) ? calcPend(r.id).t : PEND; // la rutina que se saltó no se debe a sí misma
+  const pend = pendDe(r); // la rutina que se saltó no se debe a sí misma
   const proj = weekly(true), hoy = {}, rem = {};
   const add = (e, k) => { e.p.forEach(m => hoy[m] = (hoy[m] || 0) + k); e.s.forEach(m => hoy[m] = (hoy[m] || 0) + k * .5); };
   DAY.forEach((d, si) => { const x = d.recup ? Math.max(nS(si), logsFor(si).length) : ((S.extra || {})[si] || 0); if (x > 0) add(exOf(si), x); });
@@ -175,7 +196,9 @@ function armarComodin() {
   const ids = ['rut', 'edRut', 'lastDone'].map(x => [x, RUT[S[x]] && RUT[S[x]].id]);
   const ver = S.rutVer != null && RUT[S.rutVer] ? RUT[S.rutVer].id : null;
   const antes = k >= 0 ? RUT.splice(k, 1)[0] : null;
-  const slots = planComodin(faltaDe(PEND));
+  // quien no tiene rutinas ni ha entrenado esta semana todavía no tiene nada que completar
+  const hay = PEND_LISTO && (RUT.some(r => !interna(r) && r.slots.length) || Object.values(BASE).some(v => v > 0));
+  const slots = hay ? planComodin(faltaDe(PEND, planSemana())) : [];
   if (slots.length) RUT.push({ id: antes ? antes.id : comodinId(), name: 'Series pendientes', auto: true, last: antes ? antes.last : null, slots });
   ids.forEach(([x, id]) => { const i = RUT.findIndex(r => r.id === id); S[x] = i >= 0 ? i : Math.min(S[x], RUT.length - 1); });
   if (ver) { const i = RUT.findIndex(r => r.id === ver); S.rutVer = i >= 0 ? i : null; }

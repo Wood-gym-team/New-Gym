@@ -56,6 +56,7 @@ const PRUEBAS = {
     await hasta(() => pg.evaluate(() => S.pag === 'informe' && document.body.innerText.includes('Ejercicios')), 'el informe');
   },
   async 'terminar pregunta, y el resumen deja retomar lo que faltó en la misma sesión'({ pg, s }) {
+    await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo), 'la primera lectura'); // si no, compara la semana a medio leer
     const antes = new Set(s.T.sesiones.keys()), series = new Set(s.T.series.keys()), t = Date.now(); await pg.clock.setFixedTime(t);
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     // un ejercicio agregado solo por hoy y otro que queda en la rutina después de él: cada serie sigue en su lugar
@@ -241,6 +242,8 @@ const PRUEBAS = {
     const poner = (dia, hechas, x = {}) => pg.clock.setFixedTime(new Date(2026, 11, dia, 18)).then(() => pg.evaluate(([hechas, x]) => {
       const lunes = lunesDe(new Date()), ses = [], ser = [];
       RUT.filter(r => !interna(r)).forEach((r, i) => { r.creado = x.creado || '2026-12-01T12:00:00Z'; });
+      META = {}; RUT.filter(r => !interna(r)).forEach(r => r.slots.forEach(d => [['p', 1], ['s', .5]].forEach(([k, f]) => EX[d.alts[0]][k].forEach(m => { META[m] = [(META[m] ? META[m][0] : 0) + d.sets * f, 99]; })))); // justo lo que suman las rutinas
+      Object.entries(x.meta || {}).forEach(([m, n]) => { META[m][0] += n; });
       S.semana = semNorm([[RUT[0].id], [RUT[1].id], [], [RUT[2].id]]); S.semRecup = x.recup; S.comodinAparte = !!x.aparte;
       hechas.forEach(([k, dia, slots]) => {
         const f = new Date(lunes); f.setDate(f.getDate() + dia); f.setHours(12); const id = `s${k}${dia}`; ses.push({ id, inicio: f.toISOString(), rutina_id: RUT[k].id });
@@ -260,11 +263,19 @@ const PRUEBAS = {
     // la rutina del martes no se hizo: el miércoles queda pendiente entera
     await poner(23, [[0, 0, 99]]); igual(await hay(), [true, await series(1)], 'el día pasó y no se entrenó');
     igual(await abrir(1), [0, 0, 0], 'al hacerla atrasada no se suma a sí misma'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
+    // saltada dos veces: al abrirla se descuenta solo la que se va a hacer
+    await poner(24, [[0, 0, 99]]); await pg.evaluate(() => act('semTog', `2,${RUT[1].id}`));
+    igual(await pg.evaluate(() => [rutSaltadas()[0].n, calcPend(RUT[1].id).ex, comDiaN(RUT[1]) > 0]), [2, await pg.evaluate(() => Object.fromEntries(RUT[1].slots.map(d => [d.alts[0], d.sets]))), true], 'queda la otra vez pendiente');
     await poner(23, [[0, 0, 99], [1, 2, 99]]); igual(await hay(), [false, 0], 'hecha otro día ya no se debe');
     await poner(23, [[0, 0, 99]]); await pg.evaluate(() => act('semTog', `1,${RUT[1].id}`)); await pg.evaluate(() => act('semTog', `4,${RUT[1].id}`));
     igual(await hay(), [false, 0], 'al pasarla al viernes deja de estar pendiente');
     await poner(23, [], { creado: '2026-12-23T12:00:00Z' }); igual(await hay(), [false, 0], 'una rutina creada hoy no debe los días de antes');
-    await poner(23, [[0, 0, 99]], { recup: 1, aparte: true }); igual(await hay(), [false, 0], 'el día comodín opcional no se debe');
+    // la meta es 1 serie más alta que las rutinas: esa serie va al día comodín y no a las rutinas de los otros días
+    const lat = () => pg.evaluate(() => RUT.filter(r => r.auto).flatMap(r => r.slots.map(d => [EX[d.alts[0]].p.includes('lat'), d.sets])));
+    for (const h of [[], [[0, 0, 99]], [[0, 0, 99], [1, 1, 99]]]) { await poner(21 + (h.length > 0), h, { meta: { lat: 1 } }); igual([await lat(), await pg.evaluate(() => pendExTotal())], [[[true, 1]], 0], `una serie para la meta, con ${h.length} rutinas hechas`); }
+    await poner(21, [], { meta: { lat: 1 } }); igual(await abrir(0), [0, 0, 0], 'el lunes la rutina sale igual'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
+    await poner(22, [[0, 0, 99], [1, 1, 99], [2, 1, 99]], { meta: { lat: 1 } }); igual(await lat(), [[true, 1]], 'con todo hecho queda la serie de la meta');
+    await poner(23, [[0, 0, 99]], { recup: 1, aparte: true }); igual((await hay())[1], 0, 'el día comodín opcional no se debe');
   },
   async 'el Comodín cubre lo que falta sin pasarse'({ pg }) {
     const r = await pg.evaluate(() => [{ pecho: 4 }, { tri: 3, pecho: 2 }, { espalda: 9, cuad: 6, isq: 5, lat: 4 }].map(f => {

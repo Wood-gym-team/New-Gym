@@ -57,6 +57,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo hizo completa la rutina del lunes y el martes la app le sumó series pendientes a laterales. Causa: Series pendientes contaba todo lo que faltaba para el mínimo semanal, incluidas las rutinas que venían después.
 - Ahora cuenta solo lo que faltó en rutinas ya hechas y las rutinas cuyo día pasó sin hacerlas (Italo lo aprobó). Cambia la decisión del 2026-12-05; ver «Comodín» en `DECISIONES.md`.
 - Los datos de ejemplo, si hoy es lunes, parten con la rutina a medias: con una completa ya no hay Series pendientes que mostrar.
+- Italo aclaró que el día comodín también completa la meta: si las rutinas no la alcanzan, la diferencia va ahí (meta 6, rutina de 5 → 1 serie), sin sumarse a las rutinas de los otros días. Por eso Series pendientes ahora puede pedir 1 serie (antes mínimo 2).
+- «ordena tus opciones se arrastra» falla a ratos en `probar_app.cjs`, también con `main` (3 de 16); no se corrigió acá.
 - Pendiente: que Italo lo pruebe en un entrenamiento real. El PR 184 mueve `cargarRutinas`: tiene que conservar `creado: f.creado_en`.
 - Commit: el del PR de este hilo.
 
