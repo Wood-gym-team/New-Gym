@@ -1,0 +1,153 @@
+// Editar rutina (edPagina, viewRutina), sus opciones A/B/C (edTiles) y «Ordena tus opciones» (altSheetHtml).
+// Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
+// (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
+// Sus botones siguen en act(), en index.html; lo que se arrastra está en arrastrar.js.
+// Editar rutina: página propia con ‹ para volver (Italo 2026-12-21; antes una ventana encima de Entrenamiento).
+// Sin la pantalla de atrás, sin vidrio y sin animaciones al abrir: en Android la ventana superpuesta parpadeaba
+// y dejaba partes en blanco al arrastrar.
+function edPagina() {
+  const nueva = S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva;
+  return `<header class="top top-sesion ed-cab">
+      <button class="top-atras" data-a="edClose" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
+      <div class="top-l"><h1>${nueva ? 'Nueva rutina' : 'Editar rutina'}</h1></div>
+    </header>
+    <section class="ed-pagina" data-pag="ed">${viewRutina()}</section>`;
+}
+// ---------- Ordena tus opciones (Italo 2026-12-10) ----------
+// Arriba las opciones del slot, que se ordenan arrastrando por las tres líneas. Abajo el resto de los ejercicios,
+// primero los que se parecen a la opción A. Uno de abajo se puede arrastrar hacia arriba (entra en esa posición y
+// saca la última) o tocar para elegir cuál reemplaza. Tocar una de arriba ofrece con cuál cambiarla: si es otra
+// opción, se intercambian; si no, la reemplaza.
+const ASA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg>';
+function altOtros(d, sin) {
+  const a = EX[d.alts[0]] || {}, p = a.p || [], pt = x => (x.p[0] === p[0] ? 2 : 0) + (x.pat === a.pat ? 2 : 0) + (x.p.some(m => p.includes(m)) || x.s.some(m => p.includes(m)) ? 1 : 0);
+  return Object.entries(EX).filter(([id]) => !(sin || d.alts).includes(id))
+    .sort((x, y) => pt(y[1]) - pt(x[1]) || x[1].n.localeCompare(y[1].n, 'es'));
+}
+const altFila = (id, l, a, v, asa, extra, det) => `<div class="alt alt-f${det ? ' abierta' : ''}" data-a="${a}" data-v="${v}" role="button" tabindex="0" aria-expanded="${det ? 'true' : 'false'}"${asa ? ` data-arr="${asa}"` : ''}>${l != null ? `<span class="alt-pic-l">${exFoto(id, 'alt-pic')}<span class="alt-l">${l}</span></span>` : `${exFoto(id, 'alt-pic')}`}<span style="min-width:0"><span class="name">${esc(EX[id].n)}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m => MUS[m]).join(', ')}</span></span>${extra || ''}${asa ? `<span class="alt-asa" aria-label="Arrastrar">${ASA}</span>` : '<span></span>'}${det || ''}</div>`;
+// Detalle compacto al tocar una fila: fotos, músculos, el consejo clave y el botón para cambiarla o agregarla.
+function altDet(id, btn, a, v) {
+  const e = EX[id], tip = (TEC[id] && (TEC[id].ojo[0] || TEC[id].como[0])) || '';
+  return `<div class="alt-det">${IMG[id] ? `<div class="alt-det-fotos"><img src="${IMG[id][0]}" alt=""><img src="${IMG[id][1]}" alt=""></div>` : ''}
+    <span class="sub">${e.p.map(m => MUS[m]).join(', ')}${e.s.length ? ` · también ${e.s.map(m => MUS[m]).join(', ')}` : ''}</span>
+    ${tip ? `<span class="alt-det-tip">${esc(tip)}</span>` : ''}
+    <button class="btn primary block" data-a="${a}" data-v="${v}">${btn}</button></div>`;
+}
+function altSheetHtml() {
+  const d = DAY[S.ed], x = S.altElige;
+  if (x) {
+    // segundo paso: con qué cambiar una opción (x.k) o cuál opción reemplaza un ejercicio de abajo (x.id)
+    if (x.id) return `<div class="sheet-bg" data-a="altEligeNo"><div class="sheet pick alt-sheet" data-a="noop">
+      <span class="eyebrow">${esc(EX[x.id].n)}</span><h2>¿Cuál reemplaza?</h2>
+      <div class="alts">${d.alts.map((id, k) => altFila(id, LET[k], 'altPone', `${x.id},${k}`)).join('')}
+      ${d.alts.length < MAXALT ? `<button class="alt alt-nueva" data-a="altPone" data-v="${x.id},${d.alts.length}"><span class="letter">${LET[d.alts.length]}</span><span>Agregar como opción ${LET[d.alts.length]}</span><span></span></button>` : ''}</div>
+      <button class="btn ghost block" data-a="altEligeNo">Volver</button></div></div>`;
+    const id = d.alts[x.k];
+    return `<div class="sheet-bg" data-a="altEligeNo"><div class="sheet pick alt-sheet" data-a="noop">
+      <span class="eyebrow">Opción ${LET[x.k]} · ${esc(EX[id].n)}</span><h2>Cambiar por…</h2>
+      ${d.alts.length > 1 ? `<span class="eyebrow alt-sec">Tus opciones</span><div class="alts">${d.alts.map((o, k) => k === x.k ? '' : altFila(o, LET[k], 'altPone', `${o},${x.k}`)).join('')}</div>` : ''}
+      <span class="eyebrow alt-sec">Otros ejercicios</span>
+      <div class="alts">${altOtros(d).map(([o]) => altFila(o, null, 'altPone', `${o},${x.k}`)).join('')}</div>
+      <button class="btn ghost block" data-a="altEligeNo">Volver</button></div></div>`;
+  }
+  return `<div class="sheet-bg" data-a="altSheetClose"><div class="sheet pick alt-sheet" data-a="noop">
+    <div class="alt-top">
+      <div class="alt-cab"><span style="min-width:0"><span class="eyebrow">${esc(d.name)}</span><h2>Ordena tus opciones</h2></span><span class="alt-cab-b"><button class="btn ghost" data-a="altCancela">Cancelar</button><button class="btn primary" data-a="altSheetClose">Listo</button></span></div>
+      <div class="alts" id="altMias">${d.alts.map((id, k) => altFila(id, LET[k], 'altAbre', `k:${k}`, `k:${k}`, '', S.altAbre === `k:${k}` ? altDet(id, 'Cambiar ejercicio', 'altToca', k) : '')).join('')}</div>
+    </div>
+    <span class="eyebrow alt-sec">Otros ejercicios</span>
+    <div class="alts">${altOtros(d).map(([id]) => altFila(id, null, 'altAbre', id, `id:${id}`, '', S.altAbre === id ? altDet(id, 'Agregar', 'altOtro', id) : '')).join('')}</div>
+  </div></div>`;
+}
+// Pone el ejercicio id en la posición k: si ya es opción, se intercambian; si no, reemplaza (o se agrega si k es nueva).
+function altPoner(d, id, k) {
+  const a = d.alts, j = a.indexOf(id);
+  if (j >= 0) { [a[j], a[k]] = [a[k], a[j]]; return; }
+  if (k < a.length) d.noSug = [...(d.noSug || []), a[k]];
+  a[k] = id;
+}
+// Soltar al arrastrar: src 'k:2' (una opción) o 'id:press_banca' (uno de abajo); t = posición de llegada.
+function altSoltar(d, src, t) {
+  const a = d.alts;
+  if (src.startsWith('k:')) { const k = +src.slice(2), [x] = a.splice(k, 1); a.splice(Math.min(t, a.length), 0, x); return; }
+  const id = src.slice(3); if (a.includes(id)) return;
+  a.splice(Math.min(t, a.length), 0, id);
+  if (a.length > Math.max(3, MAXALT - 1)) d.noSug = [...(d.noSug || []), a.pop()];
+}
+
+// Alternativas sugeridas para un slot: mismo patrón y músculo principal que la opción A,
+// primero las de otro equipo. Se muestran aparte y hay que confirmarlas (Italo 2026-11-30).
+function sugAlts(d) {
+  const a = EX[d.alts[0]]; if (!a) return [];
+  const no = d.noSug || [], falta = Math.max(0, 3 - d.alts.length); if (!falta) return [];
+  const eqs = d.alts.map(x => EX[x] && EX[x].eq);
+  return Object.entries(EX)
+    .filter(([id, e]) => !d.alts.includes(id) && !no.includes(id) && e.p[0] === a.p[0] && e.pat === a.pat)
+    .sort((x, y) => eqs.includes(x[1].eq) - eqs.includes(y[1].eq))
+    .slice(0, falta).map(([id]) => id);
+}
+// Las opciones del slot como se ven en Sesión (fotos A/B/C), más las sugeridas por confirmar.
+function edTiles(d, i) {
+  const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMGM[id][0]}" alt="" draggable="false">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
+  const mine = d.alts.map((id, k) => `<div class="opt" data-k="${id}">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
+  const sug = sugAlts(d).map(id => `<div class="opt sug">${pic(id, '')}<span class="opt-s">${EX[id].n}</span>
+      <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Elegir otro en vez de ${EX[id].n}">Otro</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
+  const all = mine.concat(sug);
+  return `<div class="opts ed-opts">${all.join('')}</div>`;
+}
+// Slot recién agregado, todavía sin ejercicios: A lleva "Agregar ejercicio"; B y C esperan a que elijas A
+function slotVacioCard(hoy) {
+  const accA = hoy ? 'data-a="hoyVacioA"' : 'data-a="pickOpen" data-v="new"', n = hoy ? (S.insAfter != null ? viewOrder().indexOf(S.insAfter) + 2 : DAY.length + 1) : DAY.length + 1;
+  const quitar = hoy ? 'hoyVacioNo' : DAY.length ? 'slotVacioNo' : '';
+  const hueco = (l, a) => `<div class="opt vacio${a ? ' a' : ''}"${a ? ` role="button" tabindex="0" ${accA}` : ''}><span class="opt-pic"><span class="opt-l">${l}</span>${a ? '<span class="vacio-mas" aria-hidden="true">+</span>' : ''}</span><span class="opt-s">${a ? 'Agregar ejercicio' : hoy ? 'Opcional, con + después' : 'Se sugiere al elegir A'}</span></div>`;
+  return `<section class="card ed vacio-card" id="slotVacio">
+    <div class="ed-head"><span class="ed-title"><span class="num ed-n">${n}</span><span style="min-width:0"><b>${hoy ? 'Ejercicio nuevo' : 'Slot nuevo'}</b><br><span class="small muted">Elige la opción A</span></span></span>${quitar ? `<span class="ed-move"><button class="ed-more" data-a="${quitar}" aria-label="Quitar slot nuevo">✕</button></span>` : ''}</div>
+    <div class="opts ed-opts">${hueco('A', true)}${hueco('B')}${hueco('C')}</div>
+  </section>`;
+}
+const ED_NO = 'Ya registraste series de este slot hoy. Bórralas en la sesión o termina el entrenamiento para eliminarlo.';
+function viewRutina() {
+  const slots = DAY.map((d, i) => {
+    const open = S.ed === i;
+    const head = `<div class="ed-head">
+        <button class="ed-title" data-a="edOpen" data-v="${i}"><span class="num ed-n">${i+1}</span><span style="min-width:0"><b>${d.name}</b><br><span class="small muted">${d.sets} series × ${d.reps[0]}-${d.reps[1]} reps</span></span></button>
+        <span class="ed-move"><button class="ed-more" data-a="edMenu" data-v="${i}" aria-label="Más opciones de ${d.name}" aria-expanded="${S.slotMenu === i}"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></button>${S.slotMenu === i ? `<span class="ed-menu" role="menu">${S.edNo === i ? `<span class="ed-menu-no" role="status">${ED_NO}</span>` : `<button role="menuitem" class="bad" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Sí, eliminar slot' : 'Eliminar slot'}</button>`}</span>` : ''}</span>
+      </div>`;
+    const tiles = edTiles(d, i);
+    if (!open) return `<section class="card ed" data-ed="${i}" data-id="${d.id}">${head}${tiles}</section>`;
+    const alts = altRows(d);
+    const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v,l]) => `<button class="${cur===v?'on':''}" data-a="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
+    const step = (lab, act, val) => `<div class="stepper"><span class="lab">${lab}</span><div class="ctl"><button data-a="${act}" data-v="-1">−</button><span class="v">${val}</span><button data-a="${act}" data-v="1">+</button></div></div>`;
+    return `<section class="card ed open" data-ed="${i}" data-id="${d.id}">${head}${tiles}
+      <label class="small muted" for="edName">Nombre del slot</label>
+      <input id="edName" class="txt" data-in="edName" value="${d.name.replace(/"/g,'&quot;')}">
+      <div class="steppers ed3">${step('Series','edSets',d.sets)}${step('Reps mín.','edLo',d.reps[0])}${step('Reps máx.','edHi',d.reps[1])}</div>
+      <div class="ed-field"><span class="small muted">Prioridad (qué se recorta primero si falta tiempo)</span>${seg('edPrio', d.prio, [['alta','Alta'],['media','Media'],['baja','Baja']])}</div>
+      <div class="ed-field"><span class="small muted">Tipo (define qué tan cerca del fallo ir)</span>${seg('edType', d.type, [['comp','Compuesto'],['iso','Aislado']])}</div>
+      <div class="ed-field"><span class="small muted">Alternativas, en orden de preferencia</span><div class="alts">${alts}</div>
+      ${d.alts.length < MAXALT ? `<button class="btn ghost block" data-a="pickOpen" data-v="alt">+ Agregar alternativa ${LET[d.alts.length]}</button>` : ''}</div>
+      ${tag('armar tu rutina a tu manera, con plan B y C listos antes de llegar al gimnasio')}
+      ${S.edNo === i ? `<div class="note warn" role="status">${ED_NO}</div>` : `<button class="btn danger block" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Toca de nuevo para eliminar el slot' : 'Eliminar slot'}</button>`}
+    </section>`;
+  }).join('');
+  return `
+    <!-- sin la fila de días "Día 1 · Día 2 · + Nueva" (Italo 2026-12-02): se cambia de rutina y se crea una desde la lista de Sesión -->
+    <label class="small muted" for="rutName">Nombre de la rutina</label>
+    <input id="rutName" class="txt" data-in="rutName" value="${RUT[S.edRut].name.replace(/"/g,'&quot;')}">
+    <p class="small muted">${DAY.length ? 'Los cambios se guardan solos.' : 'Rutina vacía. Agrega el primer ejercicio; después puedes cambiar el orden manteniendo apretado un ejercicio.'}</p>
+    ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
+    ${slots}
+    ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'slot' : 'el primer ejercicio'}</button>`}
+    <!-- Listo va abajo, donde queda el dedo al terminar, y lejos de Eliminar (Italo 2026-12-14) -->
+    <button class="btn primary block ed-listo" data-a="edClose">Listo</button>
+    ${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? (S.rutCancConf ? `<div class="note warn ed-quitar"><b>¿Seguro que quieres cancelar?</b> Se borra esta rutina nueva con lo que le agregaste.</div>
+    <div class="btn-row"><button class="btn ghost" data-a="rutCancNo">Seguir creando</button><button class="btn danger" data-a="rutCancelar">Sí, cancelar</button></div>`
+      : `<button class="btn ghost block ed-quitar" data-a="rutCancelar">Cancelar</button>`)
+      : rutBorrable(S.edRut) ? (S.rutDelNo ? `<div class="note warn" role="status">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>` : S.rutDelConf ? `<div class="note warn"><b>¿Eliminar "${esc(RUT[S.edRut].name)}"?</b> Se borra la rutina con sus ejercicios. Tus sesiones anteriores se mantienen.</div>
+    <div class="btn-row"><button class="btn ghost" data-a="rutDelNo">Cancelar</button><button class="btn danger" data-a="rutDel">Sí, eliminar</button></div>`
+      : `<button class="btn danger block ed-quitar" data-a="rutDel">Eliminar rutina</button>`) : ''}
+`;
+}
+
+// arrastre en Editar rutina (los gestos están en arrastrar.js; render() lo mira para no redibujar mientras se arrastra)
+const ea = { modo: null, timer: null, activo: false, pendiente: false, el: null, els: [], tops: [], altos: [], rects: [], k: 0, t: 0, si: 0, x0: 0, y0: 0, sy0: 0, xUlt: 0, yUlt: 0, raf: 0 };
