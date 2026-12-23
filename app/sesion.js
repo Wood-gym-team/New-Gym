@@ -63,7 +63,7 @@ function viewHoy() {
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
     ${recupHtml()}
     ${S.hoyVacio && S.insAfter == null ? slotVacioCard(true) : `<button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio a hoy</button>`}
-    ${S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finish">Terminar sesión</button>` : ''}`;
+    ${S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finPedir">Terminar sesión</button>` : ''}`;
 }
 
 function puedeGuiarPeso(si) {

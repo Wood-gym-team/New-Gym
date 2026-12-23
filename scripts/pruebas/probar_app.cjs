@@ -55,6 +55,38 @@ const PRUEBAS = {
     await pg.evaluate(id => act('hsAbrir', id), nueva().id);
     await hasta(() => pg.evaluate(() => S.pag === 'informe' && document.body.innerText.includes('Ejercicios')), 'el informe');
   },
+  async 'terminar pregunta, y el resumen deja retomar lo que faltó en la misma sesión'({ pg, s }) {
+    const antes = new Set(s.T.sesiones.keys()), series = new Set(s.T.series.keys()), t = Date.now(); await pg.clock.setFixedTime(t);
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    // un ejercicio agregado solo por hoy y otro que queda en la rutina después de él: cada serie sigue en su lugar
+    const [hoy, enRutina] = await pg.evaluate(() => { const id = Object.keys(EX).find(e => !DAY.some(d => d.alts.includes(e))); act('recupEj', `${id},2`); DAY.push(nuevoSlot(Object.keys(EX).reverse().find(e => !DAY.some(d => d.alts.includes(e))))); render(); return [id, DAY.length - 1]; });
+    await marcar(pg); await pg.evaluate(j => { S.si = j; S.draft = makeDraft(j); }, enRutina); await marcar(pg, { w: 10, r: 10 });
+    const foto = () => pg.evaluate(() => [DAY.map(d => d.alts[0]), S.logs.map(l => [l.si, l.ex]), S.logs.map(l => EX[l.ex].last && EX[l.ex].last.r)]), una = await foto(), semana = await pg.evaluate(() => weekly(false)[EX[S.logs[0].ex].p[0]]);
+    await pg.click('main [data-a="finPedir"]'); igual(await pg.evaluate(() => [!!S.startAt, S.pag || null]), [true, null], 'pregunta antes de terminar');
+    await pg.click('.sheet [data-a="finNo"]'); igual(await pg.evaluate(() => S.logs.length), 2, 'continuar sigue igual');
+    await pg.clock.setFixedTime(t + 60e3); await pg.evaluate(() => act('finPedir')); await pg.evaluate(() => window.scrollTo(0, 900)); await espera(200); await pg.click('.sheet [data-a="finSi"]');
+    const nueva = () => [...s.T.sesiones.values()].filter(f => !antes.has(f.id));
+    await hasta(() => nueva()[0]?.fin, 'la sesión sube cerrada'); await espera(600); igual(await pg.evaluate(() => scrollY), 0, 'el resumen abre arriba');
+    igual(await pg.evaluate(id => [...document.querySelectorAll('.res-falta b')].some(b => b.textContent === EX[id].n), hoy), true, 'lo de hoy sin hacer sale pendiente');
+    await pg.clock.setFixedTime(t + 360e3); const ir = una[0].indexOf(hoy);
+    await pg.click(`[data-a="resRetomar"][data-v="${ir}"]`);
+    igual(await foto(), una, 'vuelve igual'); igual(await pg.evaluate(() => [S.si, S.home, S.pag, swElapsed()]), [ir, false, null, 60], 'en ese ejercicio y sin contar el resumen');
+    await hasta(() => nueva()[0].fin === null, 'la nube la ve abierta de nuevo'); await espera(600);
+    igual(await foto(), una, 'sigue igual al releer el registro'); igual(await pg.evaluate(() => S.logs.length && weekly(false)[EX[S.logs[0].ex].p[0]]), semana, 'la semana no la cuenta dos veces');
+    await marcar(pg, { w: 10, r: 10 }); await pg.evaluate(() => act('finish'));
+    await hasta(() => nueva()[0].fin && nuevas(s, series).length === 3, 'se cierra con la serie nueva');
+    igual([nueva().length, new Set(nuevas(s, series).map(f => f.sesion_id)).size], [1, 1], 'una sola sesión');
+  },
+  async 'retomar funciona sin rutina y en Series pendientes'({ pg, s }) {
+    const antes = new Set(s.T.sesiones.keys());
+    await pg.evaluate(() => { act('empLibre', Object.keys(EX)[0]); }); await espera(500); await marcar(pg, { w: 10, r: 10 }); await pg.evaluate(() => act('finish')); await espera(500);
+    await pg.evaluate(() => act('resRetomar', '0')); igual(await pg.evaluate(() => [S.logs.length, !!RUT[S.rut].libre, !!S.libGuardar]), [1, true, false], 'sin rutina'); await pg.evaluate(() => act('finish')); await espera(800);
+    await pg.evaluate(() => { act('pagCerrar'); S.libGuardar = null; act('rutGo', String(RUT.findIndex(r => r.auto))); }); await espera(500);
+    const a = await pg.evaluate(() => DAY.map(d => d.id)); await marcar(pg, { w: 10, r: 10 }); await pg.evaluate(() => act('finish')); await espera(900);
+    await pg.evaluate(() => act('resRetomar', '1')); await espera(700);
+    igual(await pg.evaluate(() => [DAY.map(d => d.id), S.logs.length, RUT.filter(r => r.auto).length]), [a, 1, 1], 'Series pendientes con los mismos ejercicios');
+    igual([...s.T.sesiones.values()].filter(f => !antes.has(f.id)).length <= 2, true, 'sin sesiones de más');
+  },
   async 'el descanso cuenta, se ajusta y avisa una sola vez'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     await pg.evaluate(() => { window.avisos = 0; Object.defineProperty(navigator, 'vibrate', { value: x => { if (Array.isArray(x) && x.length > 3) avisos++; return true; } }); });
