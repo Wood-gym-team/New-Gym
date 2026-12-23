@@ -52,6 +52,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo "Corregir series pendientes que no corresponden") · Pendiente es solo lo que quedó sin hacer
+
+- Italo hizo completa la rutina del lunes y el martes la app le sumó series pendientes a laterales. Causa: Series pendientes contaba todo lo que faltaba para el mínimo semanal, incluidas las rutinas que venían después.
+- Ahora cuenta solo lo que faltó en rutinas ya hechas y las rutinas cuyo día pasó sin hacerlas (Italo lo aprobó). Cambia la decisión del 2026-12-05; ver «Comodín» en `DECISIONES.md`.
+- Los datos de ejemplo, si hoy es lunes, parten con la rutina a medias: con una completa ya no hay Series pendientes que mostrar.
+- Italo aclaró que el día comodín también completa la meta: si las rutinas no la alcanzan, la diferencia va ahí (meta 6, rutina de 5 → 1 serie), sin sumarse a las rutinas de los otros días. Por eso Series pendientes ahora puede pedir 1 serie (antes mínimo 2).
+- «ordena tus opciones se arrastra» falla a ratos en `probar_app.cjs`, también con `main` (3 de 16); no se corrigió acá.
+- Pendiente: que Italo lo pruebe en un entrenamiento real. El PR 184 mueve `cargarRutinas`: tiene que conservar `creado: f.creado_en`.
+- Commit: el del PR de este hilo.
+
 ## 2026-12-23 · Claude (hilo «Agregar notas para el próximo entrenamiento») · Cierre del PR 187
 
 - Italo autorizó fusionar las notas por ejercicio. Juntado con los PR 185, 188 y 189 conservando los cuatro.
