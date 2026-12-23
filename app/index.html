@@ -527,17 +527,21 @@ a.hs-row { text-decoration: none; }
 .set-pill { font-family: var(--display); font-size: 15px; font-weight: 600; background: var(--surface-2); border-radius: 8px; padding: 3px 8px; }
 .set-pill.f { background: var(--bad-soft); color: var(--bad); }
 
-.rest { position: relative; overflow: hidden; display: flex; align-items: center; gap: 8px; background: var(--surface-2); color: var(--ink); border-radius: 10px; padding: 6px 8px 6px 12px; font-size: 12.5px; }
-.rest::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(100% * var(--p, 0)); background: var(--accent-soft); transition: width 1s linear; z-index: 0; }
-.rest > * { position: relative; z-index: 1; }
-.rest-l { color: var(--muted); font-weight: 500; }
-.rest .t { font-family: var(--display); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 38px; }
-.rest-meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.rest.over::before { background: var(--bad-soft); }
-.rest.over .t { color: var(--bad); }
-.rest-adj { display: inline-flex; gap: 4px; margin-left: auto; }
-.rest-adj button { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 3px 7px; font-size: 11.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-.rest-skip { border: 0; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; padding: 3px 4px; }
+/* descanso: una línea fina sobre la serie que viene (Italo 2026-12-23) */
+.rest { display: flex; align-items: center; gap: 10px; padding: 0 2px 0 10px; color: var(--muted); font-size: 12px; }
+.setlist .rest { border-top: 1px solid var(--line); }
+.rest-barra { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: var(--surface-2); }
+.rest-barra::before { content: ""; display: block; height: 100%; width: calc(100% * var(--p, 0)); border-radius: inherit; background: var(--accent); transition: width 1s linear; }
+.rest-t { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rest-t b { color: var(--ink); font-size: 14px; font-weight: 600; }
+.rest.over .rest-barra::before { background: var(--bad); }
+.rest.over .rest-t b { color: var(--bad); }
+.rest-mas { flex: none; display: grid; place-items: center; width: 44px; height: 40px; border: 0; background: none; color: var(--muted); }
+.rest-mas svg { width: 16px; height: 16px; fill: currentColor; }
+.rest-ctl { display: grid; grid-template-columns: 56px 110px 56px; align-items: center; justify-content: center; margin: 14px 0; }
+.rest-ctl button { height: 48px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 24px; font-weight: 600; }
+.rest-ctl button:disabled { opacity: .35; }
+.rest-ctl b { text-align: center; font-family: var(--display); font-size: 38px; font-variant-numeric: tabular-nums; }
 .rest.enter { animation: restIn .45s ease-out; }
 @keyframes restIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
@@ -1559,7 +1563,7 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 /* ===== Vidrio, fase 4 (Fran 2026-12-11): letra legible y zonas de toque =====
    Texto que se lee o se toca: mínimo 12 px. Etiquetas en mayúsculas: 11 px. Rótulos de gráficos: 10 px.
    Zonas de toque: lo más cerca de 44 px sin pisar al vecino; el dibujo queda igual y crece el área invisible. */
-.sl-add button, .sl-dropadd button, .bi-link button, .rest-adj button, .sl-foot, .tabs button,
+.sl-add button, .sl-dropadd button, .bi-link button, .sl-foot, .tabs button,
 .inst-mini, .ed-opts .sug-act button, .alt-l, .opt-s, .stepper .lab, .target small, .pct, .cal-stats span, .fza-ab em { font-size: 12px; }
 .sem-chip, .sem-mas, .sem-todas .sem-c, .rut-tag, .prio, .opt-b, .chip-slot .l, .cellw .u, .drop-t, .bodyfab .bf-t, .fza-n span, .rir button .tiny, .sl-row small, .antes { font-size: 11px; }
 .sem.c4 .sem-chip, .sem.c4 .sem-mas { font-size: 11px; }
@@ -1568,7 +1572,6 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 /* botones de texto dentro de la tabla y entre ejercicios: más alto para el pulgar */
 .sl-add button, .sl-dropadd button { min-height: 40px; padding-inline: 6px; }
 .bi-link button { min-height: 36px; }
-.rest-adj button { min-height: 34px; padding-inline: 10px; border-radius: 9px; }
 .hs-del { height: 40px; }
 .recup-x { min-width: 44px; min-height: 44px; }
 .unit-sw span { padding: 5px 10px; }
@@ -1833,7 +1836,7 @@ function sacarSlotDeSesion(j) {
 }
 // Hilo de la sesión en curso: las series que esperan en la fila saben a qué sesión pertenecen aunque ya se haya terminado
 let hilo = { id: null };
-const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
+const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -2086,7 +2089,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','descansos'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','descansos'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 // el modo pruebas también: su sesión en curso no pisa la real
 const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
@@ -2428,6 +2431,7 @@ function act(a, v) {
   if (a !== 'edDel') S.edNo = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
   if (COM_ACC[a]) { COM_ACC[a](v); return; }
+  if (RELOJ_ACC[a]) { RELOJ_ACC[a](v); guardarTodo(); render(); return; }
   // empezar otro entrenamiento con uno en curso pide confirmar (Italo 2026-12-05)
   if ((a === 'rutGo' || a === 'empGo' || a === 'empLibre') && !S.cambioOk && enCurso(S.rut) && RUT[S.rut] && (a === 'empLibre' || +v !== S.rut)) {
     S.cambio = { a, v }; S.empVer = false; S.exAcc = null; S.exTodos = false; S.exZona = null; guardarTodo(); render(); return;
@@ -2739,9 +2743,7 @@ function act(a, v) {
       if (nx != null) { S.si = nx; S.fold[nx] = false; S.draft = makeDraft(nx); S.showWhy = false; S.scrollCur = true; }
       break;
     }
-    case 'undo': { let ix = -1; S.logs.forEach((x, k) => { if (x.si === si) ix = k; }); const l = ix >= 0 ? S.logs.splice(ix, 1)[0] : null; if (l) borrarSerie(l); if (l && !logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si); if (l) S.descansos = (S.descansos || []).filter(x => x.log !== l.id); S.msg = null; S.restEnd = null; S.restAt = null; S.draft = makeDraft(si); break; }
-    case 'skipRest': S.restAt = restIni(); S.restFin = Date.now(); S.restEnd = null; break;
-    case 'restAdj': { if (!S.restEnd) break; const d = +v; if (S.restLen + d < 15) break; S.restAt = restIni(); S.restEnd += d * 1000; S.restLen += d; S.restAviso = restPasado() >= S.restLen; const k = S.restSlot ?? si; S.restPref = S.restPref || {}; S.restPref[k] = Math.max(15, restSecs(k) + d); break; }
+    case 'undo': { let ix = -1; S.logs.forEach((x, k) => { if (x.si === si) ix = k; }); const l = ix >= 0 ? S.logs.splice(ix, 1)[0] : null; if (l) borrarSerie(l); if (l && !logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si); if (l) S.descansos = (S.descansos || []).filter(x => x.log !== l.id); S.msg = null; descansoSinSerie(l); S.draft = makeDraft(si); break; }
     case 'unit': S.unit = S.unit === 'kg' ? 'lb' : 'kg'; break;
     case 'min': S.minutes = S.minutes === +v ? null : +v; break;
     case 'reset': resetSession(); break;
@@ -2893,7 +2895,7 @@ function act(a, v) {
     case 'hoyVacioA': S.pick = 'today'; S.q = ''; break;
     case 'hoyVacioNo': S.hoyVacio = false; S.insAfter = null; break;
     case 'insBi': S.insBi = v === '1'; break;
-    case 'dropAdd': { const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) break; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: esDominada(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd) { S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restAviso = false; } break; }
+    case 'dropAdd': { const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) break; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: esDominada(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd && S.restSlot === si) { S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restAviso = false; } break; }
     case 'dropNow': { if (isDone(si)) break; const n = logsFor(si).length; act('log'); if (logsFor(si).length === n) return; if (S.si !== si) { S.si = si; S.draft = makeDraft(si); S.msg = null; S.scrollCur = false; } act('dropAdd'); return; }
     case 'dropDel': { const [i, k] = v.split(',').map(Number), l = logsFor(si)[i]; if (l && l.drops && l.drops[k]) { const dp = l.drops.splice(k, 1)[0]; if (dp.id) enCola(() => DB.series.borrar(dp.id)); } break; }
     case 'exInfoClose': S.exInfo = null; S.exInfoSlot = null; break;
@@ -3269,6 +3271,7 @@ function render() {
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.crearVer ? crearSheet() : ''}
   ${S.base ? baseSheet() : ''}
+  ${S.restF && S.restEnd && vista === 'sesion' && !editando ? restSheet() : ''}
   ${S.horaVer && S.startAt ? horaSheet() : ''}
   ${S.salidaProp && S.startAt && !S.horaVer && !S.finConf ? salidaSheet() : ''}
   ${S.finConf && RUT[S.rut] ? `<div class="sheet-bg" data-a="finNo"><div class="sheet" data-a="noop">

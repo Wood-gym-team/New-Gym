@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-23 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | `app/reloj.js`, descanso en `app/sesion.js` y pocas líneas de `app/index.html` (deshacer y drop se cruzan con el PR 184) |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -51,6 +52,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · Descanso sobre la serie que viene
+
+- Pedido de Italo. El descanso queda como una barrita arriba de la serie que viene y ya no salta al ejercicio que tocas. Deshacer una serie o agregar un drop en otro ejercicio tampoco lo corta ni lo reinicia (antes sí).
+- Los tres puntos abren «Tiempo de descanso»: − / + de 15 s, por este entrenamiento o siempre, y «Terminar descanso». Corregido de paso: el ajuste de un entrenamiento quedaba puesto en el siguiente.
+- «Siempre» va en `slot.descanso` de la rutina; no cambia la base. 2 pruebas nuevas.
+- Pendiente: que Italo lo pruebe entrenando. El PR 184 mueve a `app/marcar.js` las líneas de deshacer y drop que cambian acá: el segundo en fusionarse conserva `descansoSinSerie(l)` y `S.restSlot === si`.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 183
 

@@ -46,7 +46,7 @@ const PRUEBAS = {
   async 'terminar guarda los descansos y abre el resumen y el informe'({ pg, s }) {
     const antes = new Set(s.T.sesiones.keys());
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
-    await marcar(pg); await espera(1500); await pg.evaluate(() => act('skipRest')); await marcar(pg); await pg.evaluate(() => act('finish'));
+    await marcar(pg); await espera(1500); await pg.evaluate(() => act('restFin')); await marcar(pg); await pg.evaluate(() => act('finish'));
     await hasta(() => pg.evaluate(() => S.pag === 'resumen' && document.querySelectorAll('.res-dato').length > 2), 'el resumen');
     const nueva = () => [...s.T.sesiones.values()].find(f => !antes.has(f.id) && f.fin);
     await hasta(nueva, 'la sesión sube cerrada');
@@ -59,12 +59,40 @@ const PRUEBAS = {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     await pg.evaluate(() => { window.avisos = 0; Object.defineProperty(navigator, 'vibrate', { value: x => { if (Array.isArray(x) && x.length > 3) avisos++; return true; } }); });
     const t = Date.now(); await pg.clock.setFixedTime(t); await marcar(pg);
-    const largo = await pg.evaluate(() => S.restLen); await pg.evaluate(() => act('restAdj', '15')); igual(await pg.evaluate(() => S.restLen), largo + 15, 'sumar 15 segundos');
+    const largo = await pg.evaluate(() => S.restLen); await pg.evaluate(() => { act('restAbrir'); act('restPaso', '15'); act('restOk'); }); igual(await pg.evaluate(() => S.restLen), largo + 15, 'sumar 15 segundos');
     await pg.clock.setFixedTime(t + 40e3); await hasta(() => pg.evaluate(() => document.getElementById('restT').textContent === '0:40'), 'el tiempo corre');
     igual(await pg.evaluate(() => avisos), 0, 'todavía no avisa');
     await pg.clock.setFixedTime(t + (largo + 16) * 1e3); await hasta(() => pg.evaluate(() => document.getElementById('restBox').classList.contains('over')), 'pasa a rojo');
     await espera(2200); igual(await pg.evaluate(() => avisos), 1, 'avisa una vez');
-    await pg.evaluate(() => act('skipRest')); igual(await pg.evaluate(() => !!S.restEnd), false, '«Listo» lo cierra');
+    await pg.evaluate(() => act('restFin')); igual(await pg.evaluate(() => !!S.restEnd), false, 'terminar descanso lo cierra');
+  },
+  async 'el descanso va sobre la serie que viene y no cambia al tocar otro ejercicio'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const donde = () => pg.evaluate(() => { const b = document.getElementById('restBox'); return b && [+b.closest('[data-slot]').dataset.slot, b.nextElementSibling?.dataset.row ?? null]; });
+    const reloj = () => pg.evaluate(() => [S.restAt, S.restLen, S.restSlot]);
+    await marcar(pg); const r0 = await reloj(); igual(await donde(), [0, '1'], 'arriba de la segunda serie');
+    // editar, abrir y desarmar otro ejercicio con el dedo: ni el tiempo ni su lugar cambian
+    const otro = '[data-slot="1"] input.cell[data-set="0"][data-f="w"]';
+    await pg.fill(otro, '33'); await pg.press(otro, 'Tab'); await pg.click('[data-slot="1"] .sl-add [data-a="addSet"]'); await espera(200);
+    igual([await pg.evaluate(() => S.si), await reloj(), await donde()], [1, r0, [0, '1']], 'al editar otro ejercicio');
+    // una serie marcada en otro ejercicio sí parte de cero; deshacer una de antes no corta ese descanso
+    await pg.evaluate(() => { S.draft.rir = 2; act('log'); }); const r1 = await reloj(); igual([r1[2], await donde()], [1, [1, '1']], 'al marcar en otro');
+    await pg.click('[data-slot="0"] .chk.on'); igual([await pg.evaluate(() => logsFor(0).length), await reloj()], [0, r1], 'deshacer en otro ejercicio');
+    // al terminar el ejercicio pasa al siguiente que falta
+    await pg.evaluate(() => { S.si = 0; S.draft = makeDraft(0); while (!isDone(0)) { S.draft.rir = 2; act('log'); } }); igual((await donde())[0], 1, 'ejercicio terminado');
+    await pg.click('[data-slot="1"] [data-a="fold"]'); igual((await donde())[0], 1, 'también con la tarjeta plegada');
+  },
+  async 'el tiempo de descanso se cambia solo por hoy o para siempre'({ pg, s }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg);
+    const rut = await pg.evaluate(() => RUT[S.rut].id), base = await pg.evaluate(() => S.restLen), nube = () => s.T.rutinas.get(rut)?.slots[0].descanso;
+    await pg.click('.rest-mas'); await pg.click('.rest-ctl [data-v="15"]'); await pg.click('.rest-sheet [data-a="restOk"]');
+    igual(await pg.evaluate(() => [S.restLen, restSecs(0), DAY[0].descanso ?? null, !!document.querySelector('.rest-sheet')]), [base + 15, base + 15, null, false], 'solo hoy');
+    await pg.evaluate(() => { act('finish'); act('pagCerrar'); }); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home && !S.logs.length), 'otra sesión');
+    igual(await pg.evaluate(() => restSecs(0)), base, 'el próximo entrenamiento vuelve al de siempre');
+    await marcar(pg); await pg.click('.rest-mas'); await pg.click('.rest-ctl [data-v="15"]'); await pg.click('.rest-ctl [data-v="15"]'); await pg.click('.rest-sheet .seg [data-v="1"]'); await pg.click('.rest-sheet [data-a="restOk"]');
+    await hasta(() => nube() === base + 30, 'queda en la rutina de la nube');
+    await pg.evaluate(() => { act('finish'); act('pagCerrar'); }); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home && !S.logs.length), 'otra sesión');
+    igual(await pg.evaluate(() => restSecs(0)), base + 30, 'para siempre');
   },
   async 'si olvidas terminar, pregunta la hora de salida y guarda con esa'({ pg, s }) {
     const antes = new Set(s.T.sesiones.keys()), t = Date.now(); await pg.clock.setFixedTime(t);
