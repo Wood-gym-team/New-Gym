@@ -2250,7 +2250,7 @@ async function cargarRutinas() {
   RUT.length = 0; Object.keys(guardados).forEach(k => delete guardados[k]);
   filas.forEach(f => {
     const slots = (f.slots || []).map(d => ({ ...d, alts: (d.alts || []).filter(a => EX[a]) })).filter(d => d.alts.length);
-    const r = { id: f.id, name: f.nombre, last: null, slots };
+    const r = { id: f.id, name: f.nombre, last: null, slots, creado: f.creado_en };
     RUT.push(r); guardados[r.id] = JSON.stringify(filaRut(r, RUT.length - 1));
   });
   // sin rutinas también vale: si la persona las borró todas, no se crea una de relleno (Italo 2026-12-14)
@@ -2850,7 +2850,7 @@ function act(a, v) {
     case 'guiaAbrir': S.pag = 'guia'; window.scrollTo(0, 0); break;
     case 'guiaNivel': if (NIVELES[v]) guiaGuardar({ experiencia: v, ...NIVELES[v].trae }); break;
     case 'guiaAyuda': if (AYUDAS[v]) guiaGuardar({ [v]: !conAyuda(v) }); break;
-    case 'comodinAparte': { S.comodinAparte = !S.comodinAparte; const v = S.comodinAparte; enCola(() => DB.ajustes.guardar({ comodinAparte: v })); break; }
+    case 'comodinAparte': { S.comodinAparte = !S.comodinAparte; rehacerPend(); const v = S.comodinAparte; enCola(() => DB.ajustes.guardar({ comodinAparte: v })); break; }
     case 'metasCerrar': {
       S.metasVer = false; if (S.pag === 'metas') S.pag = null;
       const propias = metasPropias();
@@ -3026,7 +3026,7 @@ function empSheet() {
   const grupos = [...Array.from({ length: 7 }, (_, i) => (hoy + i) % 7).map(d => [d === hoy ? `Hoy · ${SEM_L[d]}` : SEM_L[d], conEx.filter(([x]) => dias(x).includes(d)), d]),
     ['Sin día', conEx.filter(([x]) => !dias(x).length)]].filter(([, xs]) => xs.length);
   const item = ([x, k], d) => `<div class="rut-item" data-a="empGo" data-v="${k}">
-      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span>${d === hoy && comDia(x, hoy) ? `<span class="rut-com">+ ${comDiaN()} series pendientes</span>` : ''}</span></span></button>
+      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span>${d === hoy && comDia(x, hoy) ? `<span class="rut-com">+ ${comDiaN(x)} series pendientes</span>` : ''}</span></span></button>
       <span class="rut-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
     </div>`;
   return `<div class="sheet-bg" data-a="empCerrar"><div class="sheet emp-sheet" data-a="noop">

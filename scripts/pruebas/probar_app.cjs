@@ -234,6 +234,38 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => RUT.filter(r => !interna(r)).length), n + plan.length, 'quedan en la app');
     await hasta(() => [...s.T.rutinas.keys()].filter(k => !antes.has(k)).length === plan.length, 'suben a la nube');
   },
+  async 'pendiente es solo lo que quedó sin hacer, no lo que viene en la semana'({ pg }) {
+    // los datos los pone la prueba: que no los pise una lectura de fondo
+    await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo), 'la primera lectura'); await pg.evaluate(() => { recargarRegistro = cargarRutinas = cargarAjustes = async () => {}; }); await espera(300);
+    // martes 22: el lunes se hizo completa la primera rutina; las otras dos van el martes y el jueves
+    const poner = (dia, hechas, x = {}) => pg.clock.setFixedTime(new Date(2026, 11, dia, 18)).then(() => pg.evaluate(([hechas, x]) => {
+      const lunes = lunesDe(new Date()), ses = [], ser = [];
+      RUT.filter(r => !interna(r)).forEach((r, i) => { r.creado = x.creado || '2026-12-01T12:00:00Z'; });
+      S.semana = semNorm([[RUT[0].id], [RUT[1].id], [], [RUT[2].id]]); S.semRecup = x.recup; S.comodinAparte = !!x.aparte;
+      hechas.forEach(([k, dia, slots]) => {
+        const f = new Date(lunes); f.setDate(f.getDate() + dia); f.setHours(12); const id = `s${k}${dia}`; ses.push({ id, inicio: f.toISOString(), rutina_id: RUT[k].id });
+        RUT[k].slots.slice(0, slots).forEach(d => { for (let n = 0; n < d.sets; n++) ser.push({ id: `${id}${d.id}${n}`, sesion_id: id, slot_id: d.id, ejercicio_id: d.alts[0], hecha_en: f.toISOString() }); });
+      });
+      BASE = {}; ser.forEach(q => { const e = EX[q.ejercicio_id]; e.p.forEach(m => BASE[m] = (BASE[m] || 0) + 1); e.s.forEach(m => BASE[m] = (BASE[m] || 0) + .5); });
+      PEND = pendientesSemana(ses, ser, lunes, null); PEND_LISTO = true; armarComodin(); render();
+    }, [hechas, x]));
+    const hay = () => pg.evaluate(() => [RUT.some(r => r.auto), pendExTotal()]);
+    const abrir = k => pg.evaluate(k => { S.pendListo = false; act('tab', 'hoy'); act('rutGo', String(k)); return [Object.keys(S.pend || {}).length, document.querySelectorAll('.sl-pend').length, document.querySelectorAll('.recup').length]; }, k);
+    const series = k => pg.evaluate(k => setsRut(k), k);
+    await poner(22, [[0, 0, 99]]); igual(await hay(), [false, 0], 'el lunes completo no deja pendientes');
+    igual(await abrir(1), [0, 0, 0], 'la rutina del martes sale sin series de más'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
+    const ult = await pg.evaluate(() => { const d = RUT[1].slots.at(-1); return [d.alts[0], d.sets]; });
+    await poner(23, [[0, 0, 99], [1, 1, await pg.evaluate(() => RUT[1].slots.length - 1)]]);
+    igual(await pg.evaluate(() => Object.entries(PEND_EX)), [ult], 'lo que faltó el martes sí queda pendiente');
+    // la rutina del martes no se hizo: el miércoles queda pendiente entera
+    await poner(23, [[0, 0, 99]]); igual(await hay(), [true, await series(1)], 'el día pasó y no se entrenó');
+    igual(await abrir(1), [0, 0, 0], 'al hacerla atrasada no se suma a sí misma'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
+    await poner(23, [[0, 0, 99], [1, 2, 99]]); igual(await hay(), [false, 0], 'hecha otro día ya no se debe');
+    await poner(23, [[0, 0, 99]]); await pg.evaluate(() => act('semTog', `1,${RUT[1].id}`)); await pg.evaluate(() => act('semTog', `4,${RUT[1].id}`));
+    igual(await hay(), [false, 0], 'al pasarla al viernes deja de estar pendiente');
+    await poner(23, [], { creado: '2026-12-23T12:00:00Z' }); igual(await hay(), [false, 0], 'una rutina creada hoy no debe los días de antes');
+    await poner(23, [[0, 0, 99]], { recup: 1, aparte: true }); igual(await hay(), [false, 0], 'el día comodín opcional no se debe');
+  },
   async 'el Comodín cubre lo que falta sin pasarse'({ pg }) {
     const r = await pg.evaluate(() => [{ pecho: 4 }, { tri: 3, pecho: 2 }, { espalda: 9, cuad: 6, isq: 5, lat: 4 }].map(f => {
       const p = planComodin(f); return [p.length > 0 && p.length <= COMODIN.maxEj, p.reduce((t, d) => t + d.sets, 0) <= COMODIN.maxSeries, p.every(d => EX[d.alts[0]].p.some(m => f[m]))];
