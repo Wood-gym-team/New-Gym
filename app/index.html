@@ -1358,6 +1358,15 @@ body::before {
 .com-acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; }
 /* alto fijo: no cambia al pasar entre Pendientes, Resueltos y Todos (Italo 2026-12-22); la lista se desplaza adentro */
 .perfil-pag { display: flex; flex-direction: column; gap: 10px; }
+/* Experiencia y ayudas: interruptores a la derecha */
+.guia-sub { margin-top: 10px; }
+.guia-fila { justify-content: space-between; align-items: center; margin: 0; min-height: 60px; cursor: pointer; }
+.guia-fila:last-child { border-bottom: 0; }
+.guia-fila input { appearance: none; -webkit-appearance: none; position: relative; width: 46px; height: 28px; margin: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); cursor: pointer; transition: background .15s; }
+.guia-fila input::before { content: ''; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform .15s; }
+.guia-fila input:checked { background: var(--accent); border-color: var(--accent); }
+.guia-fila input:checked::before { background: var(--accent-ink); transform: translateX(18px); }
+.guia-fila input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .com-sheet { height: 80vh; height: 80dvh; max-height: 90vh; }
 .com-sheet .com-list { flex: 1 1 0; min-height: 0; max-height: none; }
 .com-sheet > p.small.muted:last-of-type { flex: 1 1 0; }
@@ -2049,6 +2058,20 @@ function guideFor(si) {
   return { cls:'fail', g1:`Última serie: puedes llegar al fallo`, g2:`Aislado. Dalo todo, hasta que no salga una repetición más con buena técnica.` };
 }
 
+// Experiencia y guía (Italo 2026-12-22): cada cuenta elige su nivel y qué ayudas ve al entrenar.
+// En ajustes.datos.guia queda { experiencia, mensajes, peso, sesion }; lo que falta cuenta como prendido.
+// Elegir la experiencia deja los interruptores como `trae`; después cada uno se cambia por separado.
+const NIVELES = {
+  principiante: { nombre: 'Principiante', trae: { mensajes: true, peso: true, sesion: true } },
+  intermedio: { nombre: 'Intermedio', trae: { mensajes: true, peso: true, sesion: false } },
+  avanzado: { nombre: 'Avanzado', trae: { mensajes: false, peso: false, sesion: false } },
+};
+const AYUDAS = {
+  mensajes: ['Mensajes de guía', 'Consejos de esfuerzo y cuándo subir el peso'],
+  peso: ['Elegir peso inicial', 'En ejercicios que haces por primera vez'],
+  sesion: ['Sesión guiada', 'El botón «Guíame en esta sesión»'],
+};
+const conAyuda = k => (S.guia || {})[k] !== false;
 function feedback(si, rir) {
   const d = DAY[si], n = logsFor(si).length, last = n === nS(si), e = exOf(si), lg = logsFor(si)[n - 1];
   if (e.last && lg && lg.w > e.last.w) {
@@ -2332,7 +2355,7 @@ async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   // con «Series por semana» abierta no se pisa lo que se está editando: se guarda al cerrar
   if (!S.metasVer) META = metasDe(a.metas);
-  S.perfil = a.perfil || {};
+  S.perfil = a.perfil || {}; S.guia = a.guia || {};
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
@@ -2749,7 +2772,7 @@ function viewCuenta() {
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>
-    ${cuentaGrupo('Tú', [perfilFila(), iaFila()])}
+    ${cuentaGrupo('Tú', [perfilFila(), guiaFila(), iaFila()])}
     ${cuentaGrupo('La app', [disenoFila(), comentariosFila()])}
     ${cuentaGrupo('Tus datos', datosFilas())}
     ${cuentaGrupo('Administrador', [adminFila()])}
@@ -2770,6 +2793,24 @@ function perfilFila() {
   const { pesoKg, alturaCm } = S.perfil || {};
   // desde Cuenta abre su propia página (Italo 2026-12-22); desde otras partes sigue siendo ventana
   return cuentaFila('perfilAbrir', 'Datos personales', `${pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar'} · ${alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar'}`, { v: 'pagina' });
+}
+function guiaFila() {
+  const n = Object.keys(AYUDAS).filter(conAyuda).length, nivel = NIVELES[S.guia?.experiencia];
+  const ayudas = n === 3 ? 'todas las ayudas' : n ? `${n} de 3 ayudas` : 'sin ayudas';
+  return cuentaFila('guiaAbrir', 'Experiencia y ayudas', `${nivel ? nivel.nombre : 'Experiencia por elegir'} · ${ayudas}`);
+}
+function guiaContenido() {
+  const cur = S.guia?.experiencia;
+  return `<span class="eyebrow" id="guiaNivel">Tu experiencia</span>
+    <div class="seg" role="group" aria-labelledby="guiaNivel">${Object.entries(NIVELES).map(([k, { nombre }]) => `<button class="${cur === k ? 'on' : ''}" data-a="guiaNivel" data-v="${k}" aria-pressed="${cur === k}">${nombre}</button>`).join('')}</div>
+    <span class="eyebrow guia-sub">Ayudas al entrenar</span>
+    <div>${Object.entries(AYUDAS).map(([k, [t, b]]) => `<label class="meta-com guia-fila"><span><b>${t}</b><span class="small muted">${b}</span></span><input type="checkbox" role="switch" data-a="guiaAyuda" data-v="${k}" ${conAyuda(k) ? 'checked' : ''}></label>`).join('')}</div>`;
+}
+function guiaGuardar(cambio) {
+  S.guia = { ...(S.guia || {}), ...cambio };
+  if (!conAyuda('sesion')) S.guiaSesion = false;
+  const guia = { ...S.guia };
+  enCola(() => DB.ajustes.guardar({ guia }));
 }
 function perfilForm() {
   const F = S.perfilF;
@@ -3397,8 +3438,8 @@ function act(a, v) {
       if (!S.order.includes(si)) S.order.push(si);
       audioListo(); anotarDescanso(si, nl);
       S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
-      S.msg = feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
-      const pn = progressionNote(si); if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
+      S.msg = conAyuda('mensajes') ? feedback(si, S.draft.rir) : null; if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
+      const pn = conAyuda('mensajes') ? progressionNote(si) : null; if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
       empezarDescanso(si);
       S.draft = makeDraft(si); S.swap = null;
       const pb = biPartner(si);
@@ -3504,6 +3545,9 @@ function act(a, v) {
     }
     case 'metasPartida': META = { ...META_BASE }; break;
     // opcional por persona (Italo 2026-12-16): el día comodín es un extra y las metas se planifican sin él
+    case 'guiaAbrir': S.pag = 'guia'; window.scrollTo(0, 0); break;
+    case 'guiaNivel': if (NIVELES[v]) guiaGuardar({ experiencia: v, ...NIVELES[v].trae }); break;
+    case 'guiaAyuda': if (AYUDAS[v]) guiaGuardar({ [v]: !conAyuda(v) }); break;
     case 'comodinAparte': { S.comodinAparte = !S.comodinAparte; const v = S.comodinAparte; enCola(() => DB.ajustes.guardar({ comodinAparte: v })); break; }
     case 'metasCerrar': {
       S.metasVer = false; if (S.pag === 'metas') S.pag = null;
@@ -4293,7 +4337,7 @@ function baseSheet() {
       <p class="small muted arm-ayuda">Elige un plan para ver qué incluye antes de guardarlo.</p>
       <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
       <button class="btn ghost block" data-a="baseListos">Volver a mi plan</button>` : `
-    <p class="small muted arm-ayuda">Cuéntanos cómo quieres entrenar y revisa el plan antes de guardarlo. Si no sabes qué peso usar, te guiamos al abrir el ejercicio.</p>
+    <p class="small muted arm-ayuda">Cuéntanos cómo quieres entrenar y revisa el plan antes de guardarlo.${conAyuda('peso') ? ' Si no sabes qué peso usar, te guiamos al abrir el ejercicio.' : ''}</p>
     <div class="arm">
       <div class="arm-q"><span class="eyebrow">¿Cuántos días por semana?</span>${seg('baseDias', B.dias, [2, 3, 4, 5, 6].map(n => [n, n]))}</div>
       <div class="arm-q"><span class="eyebrow">¿Cuánto dura cada sesión?</span>${seg('baseMin', B.min, [45, 60, 75].map(n => [n, n + ' min']))}</div>
@@ -4796,9 +4840,9 @@ function sesionGuiadaHtml() {
 function viewHoy() {
   if (S.home) return viewInicio();
   aplicarPend();
-  if (S.guiaSesion) return sesionGuiadaHtml();
+  if (S.guiaSesion && conAyuda('sesion')) return sesionGuiadaHtml();
   return `
-    ${DAY.length && !interna(RUT[S.rut]) ? '<button class="btn ghost block" data-a="sesionVistaGuiada">Guíame en esta sesión</button>' : ''}
+    ${conAyuda('sesion') && DAY.length && !interna(RUT[S.rut]) ? '<button class="btn ghost block" data-a="sesionVistaGuiada">Guíame en esta sesión</button>' : ''}
     <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
@@ -4808,7 +4852,7 @@ function viewHoy() {
 }
 
 function puedeGuiarPeso(si) {
-  if (!DAY[si] || !exOf(si) || exOf(si).last) return false;
+  if (!conAyuda('peso') || !DAY[si] || !exOf(si) || exOf(si).last) return false;
   const id = exIdOf(si);
   return !logsFor(si).length && !S.logs.some(l => l.ex === id);
 }
@@ -5222,9 +5266,9 @@ function edPagina() {
 }
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
 // Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento' };
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', guia: 'Experiencia y ayudas', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento' };
 // páginas que no son de Inicio: en qué pestaña viven
-const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta', resumen: 'hoy' };
+const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta', guia: 'cuenta', resumen: 'hoy' };
 function pagInicio() {
   const k = S.pag, d = cumpDatos();
   const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
@@ -5232,6 +5276,7 @@ function pagInicio() {
     : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
     : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`
     : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
+    : k === 'guia' ? `<section class="inicio-seccion perfil-pag">${guiaContenido()}</section>`
     : k === 'resumen' ? `<section class="res-pag">${resumenHtml(S.finRes)}</section>`
     : k === 'informe' ? `<section class="res-pag">${S.hsVer ? resumenHtml(informeSesion(S.hsVer), '<button class="btn primary block" data-a="hsEditar">Ver detalle y editar</button>') : ''}</section>`
     : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;

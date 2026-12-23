@@ -43,6 +43,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo «Elegir experiencia y apagar guías») · Experiencia y ayudas en Cuenta
+- Pedido de Italo: elegir la experiencia en el perfil y prender o apagar los mensajes de guía y las ayudas para entrenar.
+- Cuenta → Tú → «Experiencia y ayudas» (página propia): Principiante / Intermedio / Avanzado y tres interruptores (Mensajes de guía, Elegir peso inicial, Sesión guiada). Se guarda al tocar, en `ajustes.datos.guia`; sin cambios en la base. Quien no elige nada sigue viendo todo como antes.
+- Los avisos de datos que faltan (RIR, peso, repeticiones) y los de biserie salen siempre.
+- Probado en Chromium a 393 y 320 px con los datos de ejemplo. Falta que Italo lo pruebe en su Android.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Informe en entrenamientos anteriores
 - Pedido de Italo: al abrir un entrenamiento anterior, que salga el informe y un botón al detalle para editar.
 - Tocar un entrenamiento anterior abre la página «Informe del entrenamiento» (`S.pag = 'informe'`, vive en la pestaña desde donde se abrió, `S.hsTab`). Mismo formato que el resumen al terminar (`resumenHtml`), armado por `informeSesion()` con lo guardado: avance y récords contra las sesiones de antes de esa (`HISTORIA`, todas las series), descansos de `sesiones.notas` o estimados con la hora de cada serie (≈) en las sesiones antiguas.
