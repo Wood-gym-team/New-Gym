@@ -66,6 +66,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Pendiente: que Italo lo pruebe entrenando en su Android.
 - Commit: el del PR de esta entrada.
 
+## 2026-12-23 · Claude (hilo «Dejar carbón como tema base») · Carbón es el tema por defecto
+
+- Pedido de Italo. Antes la app partía en Roble oscuro; ahora parte en Carbón y va primero en la lista de Opciones de diseño. Quien ya eligió un tema lo conserva (celular o cuenta); quien nunca eligió pasa a Carbón.
+- También parten en Carbón la política de privacidad, la pantalla para conectar la IA, el fondo al abrir la app instalada (manifiesto) y el texto del conector.
+- Prueba nueva en `probar_app.cjs`: parte en Carbón y respeta el tema ya elegido.
+- Pendiente: que Italo lo vea y fusionar. El artefacto Woodgym toma el cambio la próxima vez que se publique.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-23 · Claude (hilo «Registrar la intención de cada cambio») · La intención de cada cambio va en su PR
 
 - Pedido de Italo: que se sepa para qué es cada cambio, porque él y Franco trabajan cada uno con su IA, y que al fusionar no se pierda la intención de ninguno.

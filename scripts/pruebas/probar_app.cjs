@@ -339,6 +339,12 @@ const PRUEBAS = {
       }
     }
   },
+  async 'parte en Carbón y respeta el tema ya elegido'({ pg }) {
+    const tema = () => pg.evaluate(() => document.documentElement.dataset.theme);
+    igual(await tema(), 'charcoal', 'sin elegir nada');
+    await pg.evaluate(() => localStorage.setItem('gym-tema', 'dark')); await pg.reload(); await pg.waitForSelector('nav.tabs');
+    igual(await tema(), 'dark', 'quien eligió Roble oscuro lo conserva');
+  },
   async 'guarda aunque el celular corte la base local'({ pg }) {
     igual(await pg.evaluate(async () => { window.baseLocal.close(); await DB.ajustes.guardar({ prueba: 1 }); return (await DB.ajustes.leer()).prueba; }), 1, 'dato guardado');
   },

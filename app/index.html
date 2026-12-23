@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
-<meta name="theme-color" content="#281C14">
+<meta name="theme-color" content="#22262D">
 <link rel="preload" as="image" href="iconos/logo.png">
 <link rel="preload" as="image" href="iconos/marca-wood.png">
 <link rel="preload" as="image" href="iconos/marca-gym.png">
@@ -14,14 +14,14 @@
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
+  charcoal: { nombre: 'Carbón', barra: '#22262D' },
   dark: { nombre: 'Roble oscuro', barra: '#281C14' },
   light: { nombre: 'Roble claro', barra: '#FBF3E8' },
   ash: { nombre: 'Fresno claro', barra: '#F0EFE8' },
   forest: { nombre: 'Verde bosque', barra: '#1B2D25' },
-  charcoal: { nombre: 'Carbón', barra: '#22262D' },
 };
 function aplicarTema(tema) {
-  const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'dark';
+  const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'charcoal';
   document.documentElement.dataset.theme = elegido;
   document.querySelector('meta[name="theme-color"]').content = TEMAS[elegido].barra;
 }
@@ -79,7 +79,7 @@ aplicarTema(temaInicial);
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-/* Roble oscuro por defecto. El selector de Cuenta aplica data-theme. */
+/* Roble oscuro, y base de los otros temas oscuros. El tema por defecto es Carbón (aplicarTema); el selector de Cuenta aplica data-theme. */
 :root:not([data-theme="light"], [data-theme="ash"]) {
   color-scheme: dark;
   --bg: #211711;
