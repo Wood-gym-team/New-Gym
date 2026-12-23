@@ -43,6 +43,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Informe en entrenamientos anteriores
+- Pedido de Italo: al abrir un entrenamiento anterior, que salga el informe y un botón al detalle para editar.
+- Tocar un entrenamiento anterior abre la página «Informe del entrenamiento» (`S.pag = 'informe'`, vive en la pestaña desde donde se abrió, `S.hsTab`). Mismo formato que el resumen al terminar (`resumenHtml`), armado por `informeSesion()` con lo guardado: avance y récords contra las sesiones de antes de esa (`HISTORIA`, todas las series), descansos de `sesiones.notas` o estimados con la hora de cada serie (≈) en las sesiones antiguas.
+- «Ver detalle y editar» abre la ventana de antes (horas, series, borrar); al cerrarla vuelve al informe ya corregido.
+- Pendiente: que Italo lo pruebe.
+
 ## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Rutina en ejecución: descanso, resumen y peso
 - Pedido de Italo (6 puntos sobre la sesión en curso):
   1. El descanso sigue a la vista al terminar un ejercicio y al pasar a otro (antes desaparecía).
