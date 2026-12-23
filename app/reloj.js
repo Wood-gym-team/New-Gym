@@ -2,19 +2,63 @@
 // setInterval del final de index.html.
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
-const restSecs = si => (S.restPref && S.restPref[si]) || (DAY[si].type === 'comp' ? 150 : 75);
+// Meta de descanso de un ejercicio: la de este entrenamiento, la que guardó para siempre en su rutina, o la de partida
+const restBase = si => DAY[si].type === 'comp' ? 150 : 75;
+const restSecs = si => (S.restPref && S.restPref[si]) || DAY[si].descanso || restBase(si);
 
-// Descanso como cronómetro (Italo 2026-12-22): cuenta hacia arriba desde que marcas la serie, con una meta
-// (2:30 compuesto, 1:15 aislado, ajustable de a 15 s y recordada por slot). Al llegar a la meta suena un aviso
-// y vibra; el tiempo sigue corriendo en rojo. Sigue a la vista al terminar el ejercicio y al pasar a otro.
-// «Listo» lo cierra; si no lo tocas, se cierra al marcar la serie siguiente.
+// Descanso como cronómetro (Italo 2026-12-22): cuenta hacia arriba desde que marcas la serie, con una meta (2:30
+// compuesto, 1:15 aislado). Al llegar a la meta suena un aviso y vibra; el tiempo sigue corriendo en rojo.
+// Va como una barrita arriba de la serie que viene y no se mueve al tocar otro ejercicio (Italo 2026-12-23). Los tres
+// puntos abren la ventana para cambiar la meta o terminarlo; si no, se cierra al marcar la serie siguiente.
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const restIni = () => S.restAt || (S.restEnd ? S.restEnd - S.restLen * 1000 : null);
 const restPasado = () => { const a = restIni(); return a ? Math.max(0, Math.round((Date.now() - a) / 1000)) : 0; };
+// Ejercicio donde está la serie que viene: el mismo; si ya terminó, el siguiente que falte. No depende del que estés tocando.
+function restDonde() {
+  if (!S.restEnd) return null;
+  const r = S.restSlot; if (r == null || !DAY[r]) return S.si;
+  const cortados = cutSet(), falta = j => !isDone(j) && !cortados.has(j), pb = biPartner(r);
+  if (pb != null && falta(pb)) return pb;
+  if (!isDone(r)) return r;
+  const v = viewOrder(), i = v.indexOf(r);
+  return [...v.slice(i + 1), ...v.slice(0, i)].find(falta) ?? r;
+}
 function restHtml() {
   const t = restPasado(), sobre = S.restLen && t >= S.restLen, p = S.restLen ? Math.min(1, t / S.restLen) : 0;
-  return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-l">Descanso</span><span class="t" id="restT">${mmss(t)}</span><span class="rest-meta" aria-label="Meta ${mmss(S.restLen)}">/ ${mmss(S.restLen)}</span><span class="rest-adj"><button data-a="restAdj" data-v="-15" aria-label="Bajar la meta 15 segundos">−15</button><button data-a="restAdj" data-v="15" aria-label="Subir la meta 15 segundos">+15</button></span><button class="rest-skip" data-a="skipRest">Listo</button></div>`;
+  return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-barra" aria-hidden="true"></span><span class="rest-t"><span class="solo-lector">Descanso </span><b id="restT">${mmss(t)}</b> / ${mmss(S.restLen)}</span><button class="rest-mas" data-a="restAbrir" aria-label="Cambiar el tiempo de descanso"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.2"/><circle cx="6" cy="6" r="1.2"/><circle cx="10" cy="6" r="1.2"/></svg></button></div>`;
 }
+// Ventana de los tres puntos: S.restF = { s: meta en segundos, siempre }. «Siempre» queda en el ejercicio de la rutina
+// (slot.descanso); en Sin rutina, Comodín y lo agregado solo por hoy no hay dónde guardarlo y no se ofrece.
+const REST_MIN = 15, REST_MAX = 600;
+const restFijable = si => !!DAY[si] && !DAY[si].recup && !interna(RUT[S.rut]);
+function restSheet() {
+  const F = S.restF, si = S.restSlot ?? S.si;
+  return `<div class="sheet-bg" data-a="restNo"><div class="sheet rest-sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="restTitulo">
+    <span class="eyebrow">${esc(DAY[si].name)}</span><h2 id="restTitulo">Tiempo de descanso</h2>
+    <div class="rest-ctl"><button data-a="restPaso" data-v="-15" aria-label="15 segundos menos" ${F.s <= REST_MIN ? 'disabled' : ''}>−</button><b id="restMeta" aria-live="polite">${mmss(F.s)}</b><button data-a="restPaso" data-v="15" aria-label="15 segundos más" ${F.s >= REST_MAX ? 'disabled' : ''}>+</button></div>
+    ${restFijable(si) ? `<div class="seg" role="group" aria-label="Cuánto dura el cambio">${[['', 'Este entrenamiento'], ['1', 'Siempre']].map(([v, l]) => `<button class="${F.siempre === !!v ? 'on' : ''}" data-a="restModo" data-v="${v}" aria-pressed="${F.siempre === !!v}">${l}</button>`).join('')}</div>` : ''}
+    <div class="btn-row"><button class="btn ghost" data-a="restFin">Terminar descanso</button><button class="btn primary" data-a="restOk">Guardar</button></div>
+  </div></div>`;
+}
+function restGuardar() {
+  const F = S.restF, si = S.restSlot ?? S.si;
+  S.restPref = { ...(S.restPref || {}) };
+  if (F.siempre && restFijable(si)) {
+    delete S.restPref[si];
+    if (F.s === restBase(si)) delete DAY[si].descanso; else DAY[si].descanso = F.s;
+  } else S.restPref[si] = F.s;
+  S.restAt = restIni(); S.restLen = F.s; S.restEnd = S.restAt + F.s * 1000; S.restAviso = restPasado() >= F.s; S.restF = null;
+}
+const RELOJ_ACC = {
+  restAbrir: () => { if (S.restEnd) S.restF = { s: S.restLen, siempre: false }; },
+  restNo: () => { S.restF = null; },
+  restPaso: v => { if (S.restF) S.restF.s = Math.min(REST_MAX, Math.max(REST_MIN, S.restF.s + +v)); },
+  restModo: v => { if (S.restF) S.restF.siempre = !!v; },
+  restOk: () => { if (S.restF && S.restEnd) restGuardar(); S.restF = null; },
+  restFin: () => { S.restF = null; if (!S.restEnd) return; S.restAt = restIni(); S.restFin = Date.now(); S.restEnd = null; },
+};
+// Deshacer una serie solo corta el descanso que partió con ella, no el de otro ejercicio (Italo 2026-12-23)
+function descansoSinSerie(l) { if (l && (!S.restLog || S.restLog === l.id)) { S.restEnd = null; S.restAt = null; } }
 // aviso al cumplir el descanso: tres notas que suben, repetidas según la duración elegida, y vibración al mismo ritmo
 // (Italo 2026-12-22: el primero, dos notas cortas, era muy sutil para el gimnasio)
 // Cada cuenta lo ajusta en Cuenta → Aviso de descanso: ajustes.datos.aviso = { sonido, vibra, volumen (10-100), veces }.
@@ -56,7 +100,8 @@ function anotarDescanso(si, nl) {
   if (s > 0 && s < 3600) (S.descansos = S.descansos || []).push({ log: nl.id, de: S.restEx, a: nl.ex, s, tipo: S.restSlot === si || biPartner(si) === S.restSlot ? 'serie' : 'ejercicio', ...(S.restFin ? {} : { aprox: true }) });
 }
 function empezarDescanso(si) {
-  S.restLen = restSecs(si); S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restIn = true; S.restSlot = si; S.restEx = exIdOf(si); S.restFin = null; S.restAviso = false;
+  S.restLen = restSecs(si); S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restIn = true; S.restSlot = si; S.restEx = exIdOf(si); S.restFin = null; S.restAviso = false; S.restF = null;
+  S.restLog = S.logs.length ? S.logs[S.logs.length - 1].id : null;
 }
 const slotMins = (si, setsLeft) => (setsLeft ?? nS(si)) * (45 + restSecs(si)) / 60 + 2;
 

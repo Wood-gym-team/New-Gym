@@ -52,6 +52,24 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · Cierre del PR 185
+
+- Italo pidió la barrita mucho más delgada (fila de 18 px, antes 40) y después autorizó fusionar.
+- Pendiente: el PR 184 tiene que traer `main` y conservar `descansoSinSerie(l)` al deshacer y `S.restSlot === si` al agregar un drop.
+
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · El PR 185 al día con main
+
+- El PR 185 (descanso sobre la serie que viene) sigue abierto: Italo pidió no fusionarlo todavía.
+- Al juntar con el PR 189: retomar una sesión limpia también `restLog` y `restF`, y conserva el tiempo de descanso elegido para ese entrenamiento.
+- Pendiente: el PR 184 tiene que traer `main` y conservar `descansoSinSerie(l)` al deshacer y `S.restSlot === si` al agregar un drop.
+
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · Descanso sobre la serie que viene
+
+- Pedido de Italo. El descanso queda como una barrita arriba de la serie que viene y ya no salta al ejercicio que tocas. Deshacer una serie o agregar un drop en otro ejercicio tampoco lo corta ni lo reinicia (antes sí).
+- Los tres puntos abren «Tiempo de descanso»: − / + de 15 s, por este entrenamiento o siempre, y «Terminar descanso». Corregido de paso: el ajuste de un entrenamiento quedaba puesto en el siguiente.
+- «Siempre» va en `slot.descanso` de la rutina; no cambia la base. 2 pruebas nuevas.
+- Pendiente: que Italo lo pruebe entrenando. El PR 184 mueve a `app/marcar.js` las líneas de deshacer y drop que cambian acá: el segundo en fusionarse conserva `descansoSinSerie(l)` y `S.restSlot === si`.
+
 ## 2026-12-23 · Claude (hilo «Retomar series pendientes al terminar») · Récords en verde en el resumen
 
 - Italo prefiere lo positivo en verde: los récords pasan de dorado a verde y lo completado queda sin color, solo con ✓. El rojo de lo que faltó y las barras por músculo siguen igual.

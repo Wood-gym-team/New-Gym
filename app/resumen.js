@@ -45,7 +45,7 @@ function retomarSesion(si) {
   resetSession(true); Object.assign(S, o);
   hilo = R.h; S.sesionId = hilo.id || o.sesionId || null;
   S.pausedTotal = (o.pausedTotal || 0) + Math.max(0, ahora - (o.pausedAt || R.t));
-  Object.assign(S, { pausedAt: null, salidaAt: null, salidaNo: null, lastAct: ahora, restEnd: null, restAt: null, restFin: null, restAviso: false, returnTo: null, msg: null });
+  Object.assign(S, { pausedAt: null, salidaAt: null, salidaNo: null, lastAct: ahora, restEnd: null, restAt: null, restFin: null, restAviso: false, restLog: null, restF: null, returnTo: null, msg: null });
   S.rut = k; useDay(k); S.si = DAY[si] ? si : 0; S.fold[S.si] = false; S.draft = makeDraft(S.si);
   Object.assign(S, { finRes: null, pag: null, libGuardar: null, tab: 'hoy', home: false, atrasLista: true, scrollCur: true });
   const h = hilo;
