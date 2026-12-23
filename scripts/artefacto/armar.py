@@ -32,7 +32,7 @@ rep('<link rel="apple-touch-icon" href="iconos/icono-180.png">\n', '')
 rep('<script src="errores.js"></script>\n', '')  # el artefacto no manda errores a la nube
 rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<script>window.GYM_CONFIG = { revision: true };</script>')  # para que se vea el formulario de cuenta (la capa demo no usa la nube)
 rep('<script src="instalar.js"></script>\n', '')  # el aviso de instalar no aplica dentro del artefacto
-for nombre in ('cuenta.js', 'progreso.js', 'inicio.js', 'burbuja.js', 'ejercicios.js', 'comodin.js', 'rutinas-base.js', 'semana.js', 'editar-rutina.js', 'arrastrar.js', 'sesion.js', 'reloj.js', 'resumen.js', 'guardar.js', 'marcar.js'):
+for nombre in ('cuenta.js', 'progreso.js', 'inicio.js', 'burbuja.js', 'ejercicios.js', 'comodin.js', 'rutinas-base.js', 'semana.js', 'editar-rutina.js', 'arrastrar.js', 'sesion.js', 'reloj.js', 'resumen.js', 'notas.js', 'guardar.js', 'marcar.js'):
     rep(f'<script src="{nombre}?v=__VERSION__"></script>', '<script>\n' + open(f'{APP}/{nombre}', encoding='utf8').read() + '\n</script>')
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
 rep('<script src="armar-rutina.js"></script>', '<script>\n' + open(f'{APP}/armar-rutina.js', encoding='utf8').read() + '\n</script>')

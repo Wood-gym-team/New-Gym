@@ -19,6 +19,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 ## 2. Cómo se entregan los cambios
 
 - Rama propia desde `main` → `bash scripts/verificar.sh` en `TODO OK` → PR a `main` → fusionar (GitHub borra la rama solo). `main` está protegida: no acepta push directo.
+- El PR dice su intención (plantilla en `.github/pull_request_template.md`), y antes de juntar trabajos se lee la de ambos: `REGLAS.md` 16 a 19.
 - Commits en español, cortos ("Agrega…", "Corrige…"). Si no eres Claude, prefijo con tu nombre (`codex:`, `chatgpt:`).
 - Si eres un hilo de Claude en el proyecto "App GYM": tu rama de trabajo es la que te asignó la sesión; igual sale de `main` y vuelve a `main`.
 - **Si eres Codex en la web**: tu clon no se actualiza solo. Corre `bash scripts/sincronizar.sh` al empezar **cada turno**.
@@ -27,7 +28,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 
 - **Todo en español**: UI, comentarios, commits, docs. Lenguaje simple, sin jerga, pensando también en principiantes.
 - **Celular primero**: una columna de máx. 480 px, operable con el pulgar.
-- **Roble oscuro por defecto**. La paleta se elige en Cuenta → Opciones de diseño. La preferencia queda en el dispositivo.
+- **Carbón por defecto** (Italo, 2026-12-23). La paleta se elige en Cuenta → Opciones de diseño. La preferencia queda en el dispositivo.
 - **El prototipo es un archivo único a propósito** (se publica tal cual como página). Todo inline, sin dependencias externas salvo Google Fonts.
 - Colores como variables CSS en `:root` (`--accent`, `--ok`, `--bad`, `--heat-0/1`…). No metas colores sueltos.
 - Después de tocar `data/`, `python3 scripts/validar_datos.py`.
@@ -52,7 +53,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 | Pruebas de la app (2026-12-22) | Si tocas `app/`, corre `node scripts/pruebas/probar_app.cjs` (necesita Playwright; un texto al final filtra por nombre). Si corriges un error de uso, agrega ahí su prueba. |
 | Permisos de la base (2026-12-22) | Un cambio de la base va en `supabase/cambios/NNNN-nombre.sql` y también en `supabase/esquema.sql` (ver `supabase/cambios/LEEME.md`). Después corre `bash scripts/pruebas/probar_permisos.sh` y agrega en `permisos.sql` lo que la tabla nueva no debe dejar hacer. En Supabase toda tabla nueva nace abierta: hay que cerrarla. |
 | `app/errores.js` (2026-12-22) | Anota solo fallas, sin datos personales: `limpiar` quita lo que va entre comillas, correos, direcciones y números. No le agregues el usuario ni lo que anotó. |
-| `app/cuenta.js`, `progreso.js`, `inicio.js`, `ejercicios.js`, `comodin.js`, `rutinas-base.js`, `semana.js`, `editar-rutina.js`, `sesion.js`, `reloj.js`, `resumen.js`, `guardar.js`, `marcar.js`, `arrastrar.js` y `burbuja.js` (2026-12-23, partes fuera de `index.html`) | Comparten nombres con `index.html`, pero se cargan antes (salvo `marcar.js`, `arrastrar.js` y `burbuja.js`, que van después y en ese orden porque registran toques): usa `S`, `DB`, etc. solo dentro de funciones. Un archivo nuevo va también en `BASE` de `app/sw.js` y en `scripts/artefacto/armar.py`, y se enlaza con `?v=__VERSION__`. |
+| `app/cuenta.js`, `progreso.js`, `inicio.js`, `ejercicios.js`, `comodin.js`, `rutinas-base.js`, `semana.js`, `editar-rutina.js`, `sesion.js`, `reloj.js`, `resumen.js`, `notas.js`, `guardar.js`, `marcar.js`, `arrastrar.js` y `burbuja.js` (2026-12-23, partes fuera de `index.html`) | Comparten nombres con `index.html`, pero se cargan antes (salvo `marcar.js`, `arrastrar.js` y `burbuja.js`, que van después y en ese orden porque registran toques): usa `S`, `DB`, etc. solo dentro de funciones. Un archivo nuevo va también en `BASE` de `app/sw.js` y en `scripts/artefacto/armar.py`, y se enlaza con `?v=__VERSION__`. |
 | Marcar una serie cambia solo partes de la pantalla (`cambiarPartes`, 2026-12-23) | Solo al marcar (`render.parcial`). El resto rehace todo a propósito: arrastrar y deslizar cuentan con eso para volver a su lugar. |
 | Ajustes de la persona (`juntarAjustes`, 2026-12-23) | Es una sola fila, pero se junta dato por dato con la nube antes de subir. Guarda solo lo que cambió: `DB.ajustes.guardar({ clave: valor })`. |
 | `app/muneco.js` calcula en un hilo aparte | `definirRegiones` y `calcular` se copian como texto al hilo: no pueden usar nada de afuera de ellas. |

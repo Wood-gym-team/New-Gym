@@ -141,11 +141,11 @@ window.crearDatosDemo = async function ({ claveLocal } = {}) {
     const ids = R.map(([nombre, slots], k) => { const id = nuevoId(); const n = ahora(); t.rutinas[id] = { id, nombre, orden: k, slots, creado_en: n, actualizado_en: n, borrado: false }; return id; });
     const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
     // días hacia atrás en que se entrenó (más o menos 3 por semana, con una semana floja)
-    // y en la semana actual: el lunes (o hoy, si es lunes) completa y hoy a la mañana una a medias,
+    // y en la semana actual: el lunes completa y hoy a la mañana una a medias (si hoy es lunes, solo la de hoy),
     // para que el muñeco "Semana" salga pintado con distintos niveles
     const lun = (hoy.getDay() + 6) % 7; // días desde el lunes
     const viejas = [27, 25, 23, 20, 18, 13, 11, 9, 6, 4, 2].filter(d => d > lun).map((d, i) => [d, i % 3, 99, 19]);
-    const actuales = lun >= 1 ? [[lun, 0, 99, 19], [0, 1, 3, 8]] : [[0, 0, 99, 8]];
+    const actuales = lun >= 1 ? [[lun, 0, 99, 19], [0, 1, 3, 8]] : [[0, 0, 3, 8]];
     // semanas más antiguas con buen cumplimiento, para ver cómo se ve (Italo 2026-12-03):
     // cada rutina dos veces (lun a sáb), algunas con menos días para que haya de todo
     const dias = { 2: 6, 5: 6, 6: 6, 7: 4, 8: 6, 9: 5, 10: 6, 11: 3 };

@@ -11,6 +11,7 @@ BITACORA.md            en curso, pendientes abiertos y registro de sesiones
 AGENTS.md              cómo se trabaja acá (CLAUDE.md apunta a este)
 MAPA.md                este archivo
 ROADMAP.md             plan por etapas
+.github/pull_request_template.md   plantilla de PR: qué cambia, para qué y qué no se puede perder (REGLAS.md 16)
 README.md              presentación para humanos
 prototipo/
   index.html           prototipo interactivo, un solo archivo (HTML+CSS+JS)
@@ -21,13 +22,14 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   progreso.js          pantalla de Progreso y sus cálculos: cumplimiento, fuerza estimada, récords, constancia y gráficos (igual que cuenta.js)
   inicio.js            pantalla de Inicio, músculos y volumen de la semana, metas, y las páginas con ‹ (PAGINAS, pagInicio)
   ejercicios.js        ejercicios: zonas (EXZ, EXZ_MUS), lista con búsqueda y equipo (exTodosSheet), ficha (exInfoSheet), qué hacer con uno (exAccSheet) y elegir uno para un slot (pickerHtml)
-  comodin.js           Comodín (planComodin, armarComodin) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, aplicarPend, recupSug, recupHtml)
+  comodin.js           Comodín (planComodin, armarComodin) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, calcPend, rutSemana = qué rutinas se saltaron y cuáles vienen, rehacerPend al cambiar la semana, planDia = qué se suma a la rutina del día comodín, aplicarPend, recupSug, recupHtml)
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
   semana.js            pantalla de Entrenamiento (viewInicio): calendario de la semana (semHtml, semCump) y lista de rutinas
   editar-rutina.js     Editar rutina (edPagina, viewRutina, edTiles, sugAlts) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
   sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
-  reloj.js             descanso y su aviso (restHtml, avisoDescanso), cronómetro (clockTxt, swElapsed), llegada y salida (revisarSalida, horaGuardar)
-  resumen.js           resumenSesion, resumenHtml, informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
+  notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
+  reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), llegada y salida (revisarSalida, horaGuardar)
+  resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
   guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), registrarSerie/cambiarSerie/borrarSerie
                        y drops, terminarSesion, recargarRegistro/leerRegistro, cargarRutinas, cargarAjustes. Todo pasa por DB (datos/)
   marcar.js            lo que se toca en la sesión: marcarSerie, deshacerSerie, quitarSerie, drops, casillas, deslizar para eliminar, mover opción (op) o slot (lp),
@@ -43,7 +45,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        aviso de descanso: avisoDescanso, tonoDescanso, avisoCfg; su página en Cuenta: avisoContenido, acciones avisoAbrir/avisoSw/avisoDur/avisoProbar
                        experiencia y ayudas (Cuenta): NIVELES, AYUDAS, conAyuda(k), guiaContenido, acciones guiaAbrir/guiaNivel/guiaAyuda
                        botón Empezar entrenamiento (Inicio): empBoton, empSheet, acciones empAbrir/empGo/empNueva/empLibre (rutina interna libre: true, no se guarda)
-                       Comodín (rutina interna auto: true): planComodin (qué falta por músculo → ejercicios), armarComodin (en recargarRegistro), interna()
+                       Comodín (rutina interna auto: true): faltaDe (lo pendiente más lo que las rutinas no alcanzan de la meta) → planComodin (ejercicios), armarComodin (en recargarRegistro), interna()
                        Pendiente de la semana en la sesión: pendientesSemana → PEND, recupSug, recupHtml, acciones recupSet/recupEj/recupNo (slots recup: true no se guardan)
                        pestaña Progreso: viewProgreso = fuerzaDetalle + cumpDetalle + constanciaHtml; cumpDatos calcula las 12 semanas
                        Uso de la app (Ajustes de administrador): usoCard, usoCargar (DB.app.metricas); plan Pro: S.plan (DB.cuenta.plan)

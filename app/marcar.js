@@ -28,7 +28,7 @@ function marcarSerie(si) {
   }
 }
 function deshacerSerie(si) {
-  let ix = -1; S.logs.forEach((x, k) => { if (x.si === si) ix = k; }); const l = ix >= 0 ? S.logs.splice(ix, 1)[0] : null; if (l) borrarSerie(l); if (l && !logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si); if (l) S.descansos = (S.descansos || []).filter(x => x.log !== l.id); S.msg = null; S.restEnd = null; S.restAt = null; S.draft = makeDraft(si);
+  let ix = -1; S.logs.forEach((x, k) => { if (x.si === si) ix = k; }); const l = ix >= 0 ? S.logs.splice(ix, 1)[0] : null; if (l) borrarSerie(l); if (l && !logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si); if (l) S.descansos = (S.descansos || []).filter(x => x.log !== l.id); S.msg = null; descansoSinSerie(l); S.draft = makeDraft(si);
 }
 function quitarSerie(si, v) {
   const i = +v, l = logsFor(si)[i];
@@ -37,7 +37,7 @@ function quitarSerie(si, v) {
   S.swiped = null; S.msg = null; S.draft = makeDraft(si);
 }
 function agregarDrop(si) {
-  const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) return; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: esDominada(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd) { S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restAviso = false; }
+  const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) return; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: esDominada(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd && S.restSlot === si) { S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restAviso = false; }
 }
 function quitarDrop(si, v) {
   const [i, k] = v.split(',').map(Number), l = logsFor(si)[i]; if (l && l.drops && l.drops[k]) { const dp = l.drops.splice(k, 1)[0]; if (dp.id) enCola(() => DB.series.borrar(dp.id)); }

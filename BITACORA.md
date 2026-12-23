@@ -53,6 +53,93 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · El PR 184 al día con lo de Italo
+
+- Juntado con los PR 185 a 191, siguiendo `REGLAS.md` 16 a 19. No había intenciones encontradas: lo de Italo queda tal cual y lo que cambió dentro del código movido va ahora en su archivo nuevo.
+- En `app/guardar.js`: `S.notas` (187), `creado: f.creado_en` (190), y `restLog` (185) y `pendDia` (191) en `SNAP`. En `app/marcar.js`: `descansoSinSerie(l)` al deshacer y `S.restSlot === si` al agregar un drop (185).
+- Comparado con `main`: pantallas, lo guardado en el celular y lo que llega a la nube, iguales, también con notas, descanso para siempre, «Retomar» y una semana después.
+- Pendiente antes de fusionar: el entrenamiento real completo, con un rato sin señal. Sirve también para probar lo de Italo.
+
+## 2026-12-23 · Claude (hilo "Corregir series pendientes que no corresponden") · El día comodín aprovecha lo que ya trae
+
+- Pedido de Italo, después de fusionar el PR 190: si la rutina del día comodín ya cubre lo que falta (también como secundario), no pedir otro ejercicio; antes de agregar uno nuevo, sumar series a los que ya están, sin alargar mucho el día.
+- También a pedido suyo, las series propias de ese día que hacen falta salen como «Pendiente», con la cuenta junto al nombre del ejercicio (`S.pendDia`, `esPend`).
+- `planDia` en `app/comodin.js`, con prueba nueva. Orden y topes en «Día comodín como día de rutina» de `DECISIONES.md`.
+- Pendiente: que Italo lo pruebe en su día comodín.
+- Commit: el del PR de esta entrada.
+
+## 2026-12-23 · Claude (hilo "Corregir series pendientes que no corresponden") · Pendiente es solo lo que quedó sin hacer
+
+- Italo hizo completa la rutina del lunes y el martes la app le sumó series pendientes a laterales. Causa: Series pendientes contaba todo lo que faltaba para el mínimo semanal, incluidas las rutinas que venían después.
+- Ahora cuenta solo lo que faltó en rutinas ya hechas y las rutinas cuyo día pasó sin hacerlas (Italo lo aprobó). Cambia la decisión del 2026-12-05; ver «Comodín» en `DECISIONES.md`.
+- Los datos de ejemplo, si hoy es lunes, parten con la rutina a medias: con una completa ya no hay Series pendientes que mostrar.
+- Italo aclaró que el día comodín también completa la meta: si las rutinas no la alcanzan, la diferencia va ahí (meta 6, rutina de 5 → 1 serie), sin sumarse a las rutinas de los otros días. Por eso Series pendientes ahora puede pedir 1 serie (antes mínimo 2).
+- «ordena tus opciones se arrastra» falla a ratos en `probar_app.cjs`, también con `main` (3 de 16); no se corrigió acá.
+- Pendiente: que Italo lo pruebe en un entrenamiento real. El PR 184 mueve `cargarRutinas`: tiene que conservar `creado: f.creado_en`.
+- Commit: el del PR de este hilo.
+
+## 2026-12-23 · Claude (hilo «Agregar notas para el próximo entrenamiento») · Cierre del PR 187
+
+- Italo autorizó fusionar las notas por ejercicio. Juntado con los PR 185, 188 y 189 conservando los cuatro.
+- Pendiente: el PR 184 tiene que traer `main` y llevarse a `app/guardar.js` el `S.notas = a.notas || {}` de `cargarAjustes`. No consta una prueba del teclado en Android.
+- Commit: el del PR 187.
+
+## 2026-12-23 · Claude (hilo «Agregar notas para el próximo entrenamiento») · Notas por ejercicio
+
+- Pedido de Italo: anotar cómo se sintió un ejercicio y verlo la próxima vez, sin que sea invasivo.
+- `app/notas.js` nuevo: ícono en cada ejercicio, línea con la última nota y ventana para escribir. Detalle en `DECISIONES.md`.
+- Se guarda en los ajustes de la cuenta (`ajustes.datos.notas`), sin cambiar la base. No se usó `sesiones.notas` porque ahí van los descansos y se escribe entero al terminar.
+- Prueba nueva en `probar_app.cjs`. Pendiente: que Italo lo pruebe entrenando, sobre todo el teclado en su Android.
+- Commit: el del PR de esta entrada.
+
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · Cierre del PR 185
+
+- Italo pidió la barrita mucho más delgada (fila de 18 px, antes 40) y después autorizó fusionar.
+- Pendiente: el PR 184 tiene que traer `main` y conservar `descansoSinSerie(l)` al deshacer y `S.restSlot === si` al agregar un drop.
+
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · El PR 185 al día con main
+
+- El PR 185 (descanso sobre la serie que viene) sigue abierto: Italo pidió no fusionarlo todavía.
+- Al juntar con el PR 189: retomar una sesión limpia también `restLog` y `restF`, y conserva el tiempo de descanso elegido para ese entrenamiento.
+- Pendiente: el PR 184 tiene que traer `main` y conservar `descansoSinSerie(l)` al deshacer y `S.restSlot === si` al agregar un drop.
+
+## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · Descanso sobre la serie que viene
+
+- Pedido de Italo. El descanso queda como una barrita arriba de la serie que viene y ya no salta al ejercicio que tocas. Deshacer una serie o agregar un drop en otro ejercicio tampoco lo corta ni lo reinicia (antes sí).
+- Los tres puntos abren «Tiempo de descanso»: − / + de 15 s, por este entrenamiento o siempre, y «Terminar descanso». Corregido de paso: el ajuste de un entrenamiento quedaba puesto en el siguiente.
+- «Siempre» va en `slot.descanso` de la rutina; no cambia la base. 2 pruebas nuevas.
+- Pendiente: que Italo lo pruebe entrenando. El PR 184 mueve a `app/marcar.js` las líneas de deshacer y drop que cambian acá: el segundo en fusionarse conserva `descansoSinSerie(l)` y `S.restSlot === si`.
+
+## 2026-12-23 · Claude (hilo «Retomar series pendientes al terminar») · Récords en verde en el resumen
+
+- Italo prefiere lo positivo en verde: los récords pasan de dorado a verde y lo completado queda sin color, solo con ✓. El rojo de lo que faltó y las barras por músculo siguen igual.
+- Pendiente: que Italo lo pruebe entrenando en su Android.
+- Commit: el del PR 189.
+
+## 2026-12-23 · Claude (hilo «Retomar series pendientes al terminar») · Terminar pregunta, y el resumen deja retomar lo que faltó
+
+- Pedido de Italo: confirmar antes de terminar, ver en el resumen las series que quedaron pendientes con un botón para volver, y más color en el resumen.
+- `app/resumen.js`: `paraRetomar` guarda una copia de la sesión justo antes de cerrarla y `retomarSesion` la reabre (misma sesión en la nube, `fin` vuelve a vacío). Antes, «Terminar sesión» de abajo cerraba sin preguntar.
+- 2 pruebas nuevas (retomar con ejercicios de solo por hoy; sin rutina y en Series pendientes).
+- Pendiente: que Italo lo pruebe entrenando en su Android.
+- Commit: el del PR de esta entrada.
+
+## 2026-12-23 · Claude (hilo «Dejar carbón como tema base») · Carbón es el tema por defecto
+
+- Pedido de Italo. Antes la app partía en Roble oscuro; ahora parte en Carbón y va primero en la lista de Opciones de diseño. Quien ya eligió un tema lo conserva (celular o cuenta); quien nunca eligió pasa a Carbón.
+- También parten en Carbón la política de privacidad, la pantalla para conectar la IA, el fondo al abrir la app instalada (manifiesto) y el texto del conector.
+- Prueba nueva en `probar_app.cjs`: parte en Carbón y respeta el tema ya elegido.
+- Pendiente: que Italo lo vea y fusionar. El artefacto Woodgym toma el cambio la próxima vez que se publique.
+- Commit: el del PR de esta entrada.
+
+## 2026-12-23 · Claude (hilo «Registrar la intención de cada cambio») · La intención de cada cambio va en su PR
+
+- Pedido de Italo: que se sepa para qué es cada cambio, porque él y Franco trabajan cada uno con su IA, y que al fusionar no se pierda la intención de ninguno.
+- `REGLAS.md` 16 a 19 (los números anteriores no cambian), plantilla de PR nueva y un recordatorio en `scripts/sincronizar.sh` cuando llega algo de `main`.
+- Se deja en el PR y no en un archivo aparte: queda junto al código que cambia y se llega a él desde el commit.
+- Italo autorizó fusionar sin esperar a Franco. Pendiente: contársela a Franco. Es una regla escrita: GitHub no bloquea un PR que no la cumpla.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Lo que se guarda de la sesión en sus propios archivos
 
 - Etapa 4, última parte: salen de `app/index.html` guardar y leer el registro (`app/guardar.js`) y marcar, corregir, borrar y mover en la sesión (`app/marcar.js`, que va después del código principal). El código es el mismo; solo cinco botones (marcar, deshacer, eliminar serie, agregar y quitar drop) pasaron de `act()` a funciones con nombre. `index.html` queda en ~3.290 líneas (eran ~6.700 antes de la etapa 4).
