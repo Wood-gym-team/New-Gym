@@ -22,7 +22,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   progreso.js          pantalla de Progreso y sus cálculos: cumplimiento, fuerza estimada, récords, constancia y gráficos (igual que cuenta.js)
   inicio.js            pantalla de Inicio, músculos y volumen de la semana, metas, y las páginas con ‹ (PAGINAS, pagInicio)
   ejercicios.js        ejercicios: zonas (EXZ, EXZ_MUS), lista con búsqueda y equipo (exTodosSheet), ficha (exInfoSheet), qué hacer con uno (exAccSheet) y elegir uno para un slot (pickerHtml)
-  comodin.js           Comodín (planComodin, armarComodin) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, calcPend, rutSemana = qué rutinas se saltaron y cuáles vienen, rehacerPend al cambiar la semana, aplicarPend, recupSug, recupHtml)
+  comodin.js           Comodín (planComodin, armarComodin) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, calcPend, rutSemana = qué rutinas se saltaron y cuáles vienen, rehacerPend al cambiar la semana, planDia = qué se suma a la rutina del día comodín, aplicarPend, recupSug, recupHtml)
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
   semana.js            pantalla de Entrenamiento (viewInicio): calendario de la semana (semHtml, semCump) y lista de rutinas
   editar-rutina.js     Editar rutina (edPagina, viewRutina, edTiles, sugAlts) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
