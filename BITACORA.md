@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-23 | Claude (sesión "Fluidez e infraestructura", con Franco) | `claude/focused-brown-d7mbsg` | Etapas 1, 2 y 3 del plan de calidad: `app/errores.js`, `app/datos/`, marcar serie y tamaño de botones en `app/index.html`, `supabase/` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -43,13 +42,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Plan de calidad** (aprobado por Franco, 2026-12-22; todo gratis; el 2026-12-23 Franco pidió juntar las etapas 1, 2 y 3 en un solo PR y dejar la 4 aparte):
   - [ ] 0. PR 174 probado y aprobado por Franco (2026-12-23). Falta activar el respaldo y restaurar una copia de prueba.
-  - [ ] 1. Proteger: código listo en el PR 177. Falta correr `supabase/cambios/0001-errores.sql` en Supabase y los pasos de «Seguridad, pasos de Italo».
-  - [ ] 2. Sentirse mejor: código listo en el PR 177 (marcar una serie: de ~113 a ~51 ms). Falta probarlo en los celulares.
-  - [ ] 3. No perder cambios: código listo en el PR 177. Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
+  - [ ] 1. Proteger: código en `main` (PR 177). Falta correr `supabase/cambios/0001-errores.sql` en Supabase y los pasos de «Seguridad, pasos de Italo».
+  - [x] 2. Sentirse mejor: en `main` (PR 177; marcar una serie: de ~113 a ~51 ms). Franco autorizó fusionar el 2026-12-23; falta que Italo lo confirme en su Android.
+  - [x] 3. No perder cambios: en `main` (PR 177). Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
   - [ ] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve.
-- [ ] **Activar el respaldo diario** (2026-12-22): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
+- [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre de las etapas 1, 2 y 3 (PR 177)
+
+- Franco autorizó fusionar el PR 177.
+- Franco decidió seguir sin respaldo por ahora y activarlo cuando tenga PC, en una semana más.
+- Pendiente: respaldo, correr `supabase/cambios/0001-errores.sql` y la etapa 4 (dividir `app/index.html`).
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Marcar más rápido, zonas de toque, ajustes y cambios de la base (PR 177)
 
