@@ -15,12 +15,16 @@ README.md              presentación para humanos
 prototipo/
   index.html           prototipo interactivo, un solo archivo (HTML+CSS+JS)
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
-  index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/) + "Cuenta" (login)
+  index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/)
+  cuenta.js            pantalla de Cuenta: login, perfil, experiencia, aviso, diseño, tus datos, conector, administrador y modo pruebas
+                       (se carga antes que index.html; parte de sus botones siguen en act())
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso), fuerzaHoy + progresoGlobal (al lado del muñeco en la sesión abierta)
                        récords: calcRecords (en recargarRegistro, toda la historia) → REC_BASE / REC; recDeLog (récords de una serie de hoy), fiestaRecord (placa al marcar), recordsDetalle (Progreso)
                        rutinas guiadas: BASE_RUT, baseSheet, acciones baseAbrir/basePrev/baseVer/baseUsar
                        carga inicial en sesión: pesoInicialSheet, acciones pesoGuia/pesoPaso/pesoAjuste/pesoAplicar, borrador por ejercicio en pesosIniciales
                        sesión guiada opcional: sesionGuiadaHtml, acciones sesionVistaGuiada/Normal y sesionGuiaRegistrar (mismo registro y descanso)
+                       aviso de descanso: avisoDescanso, tonoDescanso, avisoCfg; su página en Cuenta: avisoContenido, acciones avisoAbrir/avisoSw/avisoDur/avisoProbar
+                       experiencia y ayudas (Cuenta): NIVELES, AYUDAS, conAyuda(k), guiaContenido, acciones guiaAbrir/guiaNivel/guiaAyuda
                        botón Empezar entrenamiento (Inicio): empBoton, empSheet, acciones empAbrir/empGo/empNueva/empLibre (rutina interna libre: true, no se guarda)
                        Comodín (rutina interna auto: true): planComodin (qué falta por músculo → ejercicios), armarComodin (en recargarRegistro), interna()
                        Pendiente de la semana en la sesión: pendientesSemana → PEND, recupSug, recupHtml, acciones recupSet/recupEj/recupNo (slots recup: true no se guardan)

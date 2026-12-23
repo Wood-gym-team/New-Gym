@@ -32,6 +32,7 @@ rep('<link rel="apple-touch-icon" href="iconos/icono-180.png">\n', '')
 rep('<script src="errores.js"></script>\n', '')  # el artefacto no manda errores a la nube
 rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<script>window.GYM_CONFIG = { revision: true };</script>')  # para que se vea el formulario de cuenta (la capa demo no usa la nube)
 rep('<script src="instalar.js"></script>\n', '')  # el aviso de instalar no aplica dentro del artefacto
+rep('<script src="cuenta.js?v=__VERSION__"></script>', '<script>\n' + open(f'{APP}/cuenta.js', encoding='utf8').read() + '\n</script>')
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
 rep('<script src="armar-rutina.js"></script>', '<script>\n' + open(f'{APP}/armar-rutina.js', encoding='utf8').read() + '\n</script>')
 for ruta, tipo in (

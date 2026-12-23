@@ -45,10 +45,22 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
   - [ ] 1. Proteger: código en `main` (PR 177). Falta correr `supabase/cambios/0001-errores.sql` en Supabase y los pasos de «Seguridad, pasos de Italo».
   - [x] 2. Sentirse mejor: en `main` (PR 177; marcar una serie: de ~113 a ~51 ms). Franco autorizó fusionar el 2026-12-23; falta que Italo lo confirme en su Android.
   - [x] 3. No perder cambios: en `main` (PR 177). Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
-  - [ ] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve.
+  - [ ] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve. Lista: Cuenta (PR 178). Faltan Progreso, Inicio, Entrenamiento y la sesión.
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 178
+
+- Franco lo probó y autorizó fusionar el PR 178 y cerrar el PR 176, que queda reemplazado (sus commits están incluidos).
+- Pendiente: que Italo lo confirme en su Android; la siguiente pantalla de la etapa 4.
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cuenta en su propio archivo, junto con el PR 176
+
+- Franco pidió combinar en un solo PR el trabajo del PR 176 de Italo (experiencia y ayudas, aviso de descanso) y la etapa 4 en Cuenta, porque tocaban la misma pantalla.
+- `app/cuenta.js`: ~680 líneas que salieron de `index.html` sin cambiar el código. Las 10 pantallas de Cuenta quedaron idénticas antes y después (HTML comparado).
+- Los selectores (experiencia, duración) tienen más zona de toque. 2 pruebas nuevas de Cuenta.
+- Pendiente: probar en celulares; mover los botones de Cuenta que siguen en `act()`; la siguiente pantalla.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre de las etapas 1, 2 y 3 (PR 177)
 
@@ -107,6 +119,23 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Señal mala:** abrir la app con la señal colgada tomaba ~13 s; ahora ~3,4 s (`app/sw.js`: el primer archivo que no llega avisa a los demás).
 - **Datos:** una fila rechazada ya no frena toda la sincronización; marcar una serie y terminar al tiro ya no deja la sesión abierta ni pega las series siguientes a la anterior; dos cambios seguidos a los ajustes ya no se pisan; si el celular corta la base local, se reabre sola; un pedido colgado se corta a los 30 s; un 429 al renovar el pase ya no cierra la sesión.
 - Pendiente: probarlo en el Android de Italo y el iPhone de Franco antes de fusionar. Por decidir: que la app abra siempre desde la copia guardada y se actualice por detrás (hoy pregunta primero a la red).
+
+## 2026-12-22 · Claude (hilo «Elegir experiencia y apagar guías») · Ajustes del aviso de descanso
+- Italo: que en Cuenta se pueda apagar el aviso y ajustar volumen y tiempo. Se leyó «tiempo» como la duración del sonido. Página «Aviso de descanso»: sonido, vibración, volumen, duración y Probar.
+- Pendiente: que Italo lo pruebe en su Android, con la versión de prueba del PR 176.
+- Commit: el del PR 176.
+
+## 2026-12-22 · Claude (hilo «Elegir experiencia y apagar guías») · Aviso de descanso más largo y fuerte
+- Italo: el sonido al cumplir el descanso era muy sutil; lo quiere más largo y más fuerte, sin molestar. Pasó de dos notas cortas a tres notas que suben, repetidas dos veces, con vibración al mismo ritmo.
+- Pendiente: que Italo confirme el volumen en su Android, con la versión de prueba del PR 176.
+- Commit: el del PR 176.
+
+## 2026-12-22 · Claude (hilo «Elegir experiencia y apagar guías») · Experiencia y ayudas en Cuenta
+- Pedido de Italo: elegir la experiencia en el perfil y prender o apagar los mensajes de guía y las ayudas para entrenar.
+- Cuenta → Tú → «Experiencia y ayudas» (página propia): Principiante / Intermedio / Avanzado y tres interruptores (Mensajes de guía, Elegir peso inicial, Sesión guiada). Se guarda al tocar, en `ajustes.datos.guia`; sin cambios en la base. Quien no elige nada sigue viendo todo como antes.
+- Los avisos de datos que faltan (RIR, peso, repeticiones) y los de biserie salen siempre.
+- Probado en Chromium a 393 y 320 px con los datos de ejemplo. Falta que Italo lo pruebe en su Android.
+- Commit: el del PR de esta entrada.
 
 ## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Informe en entrenamientos anteriores
 - Pedido de Italo: al abrir un entrenamiento anterior, que salga el informe y un botón al detalle para editar.
