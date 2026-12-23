@@ -19,7 +19,8 @@ function sesionGuiadaHtml() {
       <span class="eyebrow">Sesión guiada · ${hechas} de ${orden.length} ejercicios listos</span>
       <div class="sesion-guia-cab">${exFoto(id, 'sesion-guia-foto')}<div>
         <span class="small muted">${esc(e.eq)}</span><h2 id="sesionGuiaNombre">${esc(e.n)}</h2>
-      </div></div>
+      </div>${notaBoton(si)}</div>
+      ${notaLinea(si)}
       ${done && S.restEnd ? restHtml() : ''}
       ${mensaje}
       ${done ? `
@@ -208,11 +209,12 @@ function slotCard(si) {
     <section data-slot="${si}" class="card ${act0 ? 'cur-card' : ''} ${S.fold[si]?'folded':''} ${biPartner(si) != null ? (biFirst(si) ? 'bi-a' : 'bi-b') : ''}">
       <div class="slot-head">
         <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">Slot ${si+1}: ${d.name} <span class="muted slot-type">· ${d.type==='comp'?'Compuesto':'Aislado'}</span></h2></button>
-        <span class="slot-r">${pctSlot(si) == null ? '' : `<button class="pct-btn" data-a="pctInfo" data-v="${si}" aria-label="De dónde sale este porcentaje">${pctHtml(pctSlot(si))}</button>`}${prioIcon(d.prio)}</span>
+        <span class="slot-r">${pctSlot(si) == null ? '' : `<button class="pct-btn" data-a="pctInfo" data-v="${si}" aria-label="De dónde sale este porcentaje">${pctHtml(pctSlot(si))}</button>`}${notaBoton(si)}${prioIcon(d.prio)}</span>
       </div>
       ${S.fold[si] ? `<button class="fold-sub" data-a="fold"><span>${e.n}</span><span class="muted"> · ${ls.length}/${nS(si)} series${ls.length ? ' · ' + ls.map(l=>`${fmt(toU(l.w))}×${l.r}`).join(', ') : ''}</span></button>` : `
       <div class="opts ${chosen ? 'mini' : ''}" style="grid-template-columns: repeat(${Math.max(3, d.alts.length)}, minmax(0,1fr)) 30px">${alts}${[...LET.slice(d.alts.length, 3)].map(l => `<button class="opt opt-add" data-a="altAddHoy" data-v="${si}" aria-label="Agregar opción ${l}"><span class="opt-pic"><span class="opt-l">${l}</span><span class="vacio-mas" aria-hidden="true">+</span></span></button>`).join('')}<button class="opt opt-more" data-a="altSheet" aria-label="Editar opciones">⋯</button></div>
       <p class="opt-cap"><b>${LET[altIdx(si)]}</b> · ${e.n}</p>
+      ${notaLinea(si)}
       ${act0 ? swapHtml : ''}
       ${puedeGuiarPeso(si) ? `<button class="btn ghost peso-inicial-entrada" data-a="pesoGuia">${S.pesosIniciales[exIdOf(si)] == null ? 'Elegir peso inicial' : 'Cambiar peso inicial'}</button>` : ''}
       ${chosen ? `<div class="setlist">
@@ -244,7 +246,7 @@ function foldedCard(j) {
   return `<section class="card fold-card ${dn?'done':''} ${ct?'cut':''} ${biPartner(j) != null ? (biFirst(j) ? 'bi-a' : 'bi-b') : ''}" data-slot="${j}" data-a="fold">
       <div class="slot-head">
         <button class="fold-btn" data-a="fold" aria-expanded="false"><span class="fold-chev" aria-hidden="true">›</span><h2 class="slot-line">Slot ${j+1}: ${x.name} <span class="muted slot-type">· ${x.type==='comp'?'Compuesto':'Aislado'}</span></h2></button>
-        ${prioIcon(x.prio)}
+        <span class="slot-r">${notaBoton(j)}${prioIcon(x.prio)}</span>
       </div>
       <button class="fold-sub" data-a="fold"><span>${ex.n}</span><span class="muted"> · ${st}</span></button>
       ${restDonde() === j ? restHtml() : ''}

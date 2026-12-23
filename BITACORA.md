@@ -60,6 +60,20 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Pendiente: que Italo lo pruebe en un entrenamiento real. El PR 184 mueve `cargarRutinas`: tiene que conservar `creado: f.creado_en`.
 - Commit: el del PR de este hilo.
 
+## 2026-12-23 · Claude (hilo «Agregar notas para el próximo entrenamiento») · Cierre del PR 187
+
+- Italo autorizó fusionar las notas por ejercicio. Juntado con los PR 185, 188 y 189 conservando los cuatro.
+- Pendiente: el PR 184 tiene que traer `main` y llevarse a `app/guardar.js` el `S.notas = a.notas || {}` de `cargarAjustes`. No consta una prueba del teclado en Android.
+- Commit: el del PR 187.
+
+## 2026-12-23 · Claude (hilo «Agregar notas para el próximo entrenamiento») · Notas por ejercicio
+
+- Pedido de Italo: anotar cómo se sintió un ejercicio y verlo la próxima vez, sin que sea invasivo.
+- `app/notas.js` nuevo: ícono en cada ejercicio, línea con la última nota y ventana para escribir. Detalle en `DECISIONES.md`.
+- Se guarda en los ajustes de la cuenta (`ajustes.datos.notas`), sin cambiar la base. No se usó `sesiones.notas` porque ahí van los descansos y se escribe entero al terminar.
+- Prueba nueva en `probar_app.cjs`. Pendiente: que Italo lo pruebe entrenando, sobre todo el teclado en su Android.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-23 · Claude (hilo "Mejorar el tiempo de descanso") · Cierre del PR 185
 
 - Italo pidió la barrita mucho más delgada (fila de 18 px, antes 40) y después autorizó fusionar.
