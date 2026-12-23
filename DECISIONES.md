@@ -53,6 +53,7 @@
 - Scripts de datos en Python 3 sin dependencias. (2026-11-23)
 - Rama oficial: **`main`**. (Italo, 2026-11-25)
 - **`main` protegida** en GitHub (regla "Proteger main"): solo entra por PR, sin aprobación obligatoria; sin push directo, force-push ni borrado, también para los admins. Al fusionar un PR la rama se borra sola. (Franco, 2026-11-29)
+- **Cada cambio lleva su intención** (Italo, 2026-12-23; rige desde que se fusione el PR que la trae): cada PR dice qué cambia, para qué y qué no se puede perder al fusionar. Antes de juntar trabajos, la IA lee la intención de ambos y, si chocan, pregunta en vez de elegir. Reglas en `REGLAS.md` 16 a 19.
 
 ## Datos e imágenes
 

@@ -52,6 +52,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo «Registrar la intención de cada cambio») · La intención de cada cambio va en su PR
+
+- Pedido de Italo: que se sepa para qué es cada cambio, porque él y Franco trabajan cada uno con su IA, y que al fusionar no se pierda la intención de ninguno.
+- `REGLAS.md` 16 a 19 (los números anteriores no cambian), plantilla de PR nueva y un recordatorio en `scripts/sincronizar.sh` cuando llega algo de `main`.
+- Se deja en el PR y no en un archivo aparte: queda junto al código que cambia y se llega a él desde el commit.
+- Italo autorizó fusionar sin esperar a Franco. Pendiente: contársela a Franco. Es una regla escrita: GitHub no bloquea un PR que no la cumpla.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 183
 
 - Franco autorizó fusionar el PR 183 (tarjetas, reloj y resumen de la sesión en sus propios archivos). No consta todavía una prueba en un entrenamiento real: queda en «Pendientes abiertos».
