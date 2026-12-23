@@ -23,45 +23,67 @@ function fin(tx) {
   });
 }
 
+// ¿Dicen lo mismo? Sin contar lo que es de la sincronización ni el orden de los campos (la nube reordena los JSON).
+const PROPIOS = ['_pendiente', 'user_id', 'servidor_en', 'actualizado_en', 'creado_en'];
+const parejo = (v) => Array.isArray(v) ? v.map(parejo)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().filter((k) => v[k] != null).map((k) => [k, parejo(v[k])])) : v;
+const contenido = (f) => { const r = { ...f }; for (const k of PROPIOS) delete r[k]; return JSON.stringify(parejo(r)); };
+
 export async function abrirLocal(nombre, idb = globalThis.indexedDB) {
-  const req = idb.open(nombre, VERSION);
-  req.onupgradeneeded = () => {
-    const db = req.result;
-    for (const t of TABLAS) {
-      if (!db.objectStoreNames.contains(t)) {
-        const s = db.createObjectStore(t, { keyPath: 'id' });
-        s.createIndex('pendiente', '_pendiente');
-        if (t === 'series') {
-          s.createIndex('sesion', 'sesion_id');
-          s.createIndex('ejercicio', ['ejercicio_id', 'hecha_en']);
+  let db = null, cerrada = false;
+  async function conectar() {
+    const req = idb.open(nombre, VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      for (const t of TABLAS) {
+        if (!db.objectStoreNames.contains(t)) {
+          const s = db.createObjectStore(t, { keyPath: 'id' });
+          s.createIndex('pendiente', '_pendiente');
+          if (t === 'series') {
+            s.createIndex('sesion', 'sesion_id');
+            s.createIndex('ejercicio', ['ejercicio_id', 'hecha_en']);
+          }
+          if (t === 'sesiones') s.createIndex('inicio', 'inicio');
         }
-        if (t === 'sesiones') s.createIndex('inicio', 'inicio');
       }
+      if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+    };
+    const d = await promesa(req);
+    // El celular puede cortar la conexión (el iPhone lo hace tras un rato en segundo plano): se vuelve a abrir sola al usarla.
+    d.onclose = () => { if (db === d) db = null; };
+    d.onversionchange = () => { d.close(); if (db === d) db = null; };
+    return d;
+  }
+  db = await conectar();
+  async function transaccion(...a) {
+    if (cerrada) throw new Error('La copia local está cerrada');
+    if (db) {
+      try { return db.transaction(...a); } catch (e) { if (e.name !== 'InvalidStateError') throw e; db = null; }
     }
-    if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
-  };
-  const db = await promesa(req);
+    db = await conectar();
+    return db.transaction(...a);
+  }
 
   const api = {
     nombre,
 
     async todas(tabla) {
-      const tx = db.transaction(tabla);
+      const tx = await transaccion(tabla);
       return promesa(tx.objectStore(tabla).getAll());
     },
 
     async una(tabla, id) {
-      const tx = db.transaction(tabla);
+      const tx = await transaccion(tabla);
       return (await promesa(tx.objectStore(tabla).get(id))) || null;
     },
 
     async porIndice(tabla, indice, rango) {
-      const tx = db.transaction(tabla);
+      const tx = await transaccion(tabla);
       return promesa(tx.objectStore(tabla).index(indice).getAll(rango));
     },
 
     async poner(tabla, filas) {
-      const tx = db.transaction(tabla, 'readwrite');
+      const tx = await transaccion(tabla, 'readwrite');
       const s = tx.objectStore(tabla);
       for (const f of [].concat(filas)) s.put(f);
       await fin(tx);
@@ -74,7 +96,7 @@ export async function abrirLocal(nombre, idb = globalThis.indexedDB) {
     async contarPendientes() {
       let n = 0;
       for (const t of TABLAS) {
-        const tx = db.transaction(t);
+        const tx = await transaccion(t);
         n += await promesa(tx.objectStore(t).index('pendiente').count(1));
       }
       return n;
@@ -82,7 +104,7 @@ export async function abrirLocal(nombre, idb = globalThis.indexedDB) {
 
     // Marca como subidas solo las filas que no cambiaron mientras se subían.
     async marcarSubidas(tabla, filas) {
-      const tx = db.transaction(tabla, 'readwrite');
+      const tx = await transaccion(tabla, 'readwrite');
       const s = tx.objectStore(tabla);
       for (const f of filas) {
         const r = s.get(f.id);
@@ -99,7 +121,7 @@ export async function abrirLocal(nombre, idb = globalThis.indexedDB) {
 
     // Guarda lo que bajó de Supabase, salvo que acá haya una versión más nueva sin subir.
     async mezclarBajadas(tabla, filas) {
-      const tx = db.transaction(tabla, 'readwrite');
+      const tx = await transaccion(tabla, 'readwrite');
       const s = tx.objectStore(tabla);
       let cambios = 0;
       for (const remota of filas) {
@@ -107,8 +129,8 @@ export async function abrirLocal(nombre, idb = globalThis.indexedDB) {
         r.onsuccess = () => {
           const local = r.result;
           if (local && local._pendiente && Date.parse(local.actualizado_en) > Date.parse(remota.actualizado_en)) return;
+          if (!local || contenido(local) !== contenido(remota)) cambios++;
           s.put({ ...remota, _pendiente: 0 });
-          cambios++;
         };
       }
       await fin(tx);
@@ -116,17 +138,17 @@ export async function abrirLocal(nombre, idb = globalThis.indexedDB) {
     },
 
     async leerMeta(clave) {
-      const tx = db.transaction('meta');
+      const tx = await transaccion('meta');
       return (await promesa(tx.objectStore('meta').get(clave))) ?? null;
     },
 
     async guardarMeta(clave, valor) {
-      const tx = db.transaction('meta', 'readwrite');
+      const tx = await transaccion('meta', 'readwrite');
       tx.objectStore('meta').put(valor, clave);
       await fin(tx);
     },
 
-    cerrar() { db.close(); },
+    cerrar() { cerrada = true; if (db) db.close(); db = null; },
   };
   return api;
 }

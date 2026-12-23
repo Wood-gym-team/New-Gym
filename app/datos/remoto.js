@@ -6,6 +6,7 @@
 
 // Versión de la política de privacidad y términos (app/privacidad.html) que acepta quien crea cuenta.
 const PRIVACIDAD = '2026-12-05';
+const ESPERA_MAX_MS = 30000; // con mala señal un pedido puede quedar colgado: se corta y se reintenta después
 const MARGEN_RENOVAR = 60; // segundos antes de que venza el pase para renovarlo
 
 // El campo peso de la nube acepta solo valores no negativos. La extensión
@@ -13,7 +14,15 @@ const MARGEN_RENOVAR = 60; // segundos antes de que venza el pase para renovarlo
 // fila usando el campo de texto existente. IndexedDB y las exportaciones ven
 // los valores originales, y un aviso de orden previo se conserva.
 const SERIE_DOM_V1 = 'woodgym:dominadas:v1:';
-function serieParaNube(fila) {
+// Lo que la base acepta: reps enteras, RIR de 0 a 10 y peso bajo 10.000. Una serie anotada con «8,5» reps la rechazaba
+// y se quedaba sin subir para siempre; acá se ajusta, también para las que ya estaban esperando en el celular.
+const entre = (v, a, b) => (Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : null);
+const ajustarSerie = (f) => ({ ...f,
+  ...('reps' in f ? { reps: f.reps == null ? null : entre(Math.round(f.reps), 0, 9999) } : {}),
+  ...('rir' in f ? { rir: f.rir == null ? null : entre(Math.round(f.rir), 0, 10) } : {}),
+  ...('peso' in f ? { peso: f.peso == null ? null : entre(+f.peso, -9999, 9999) } : {}) });
+function serieParaNube(original) {
+  const fila = ajustarSerie(original);
   if (fila.ejercicio_id !== 'dominadas' || (!Object.hasOwn(fila, 'peso_corporal_kg') && !(fila.peso < 0))) return fila;
   const { peso_corporal_kg, ...f } = fila;
   const ext = { corporal: peso_corporal_kg ?? null, asistencia: f.peso < 0 ? f.peso : null, aviso: f.aviso_orden ?? null };
@@ -42,17 +51,19 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     const h = { apikey: clave, ...cabeceras };
     if (pase) h.Authorization = `Bearer ${pase.access_token}`;
     if (cuerpo !== undefined) h['Content-Type'] = 'application/json';
-    let r;
+    let r, texto;
+    const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), ESPERA_MAX_MS);
     try {
       r = await fetch(base + ruta, {
         method: metodo,
         headers: h,
         body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+        signal: corte.signal,
       });
+      texto = await r.text();
     } catch (e) {
       throw new ErrorRemoto('Sin conexión con Supabase', 0, e);
-    }
-    const texto = await r.text();
+    } finally { clearTimeout(reloj); }
     let datos = null;
     if (texto) { try { datos = JSON.parse(texto); } catch { datos = texto; } }
     if (!r.ok) {
@@ -172,7 +183,13 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
           return nuevo;
         } catch (e) {
           // Pase rechazado (no es falta de señal): hay que volver a entrar.
-          if (e.estado >= 400 && e.estado < 500) await guardarPase(null);
+          // 408 y 429 (muchos pedidos) son pasajeros: no cierran la sesión.
+          if ([400, 401, 403, 404, 422].includes(e.estado)) {
+            // otra pestaña pudo renovarlo recién: entonces sirve ese
+            const otro = await leerPase();
+            if (otro && otro.refresh_token !== pase.refresh_token) return otro;
+            await guardarPase(null);
+          }
           throw e;
         } finally {
           renovando = null;

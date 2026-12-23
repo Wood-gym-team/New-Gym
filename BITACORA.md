@@ -40,8 +40,52 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **Conectar `woodgym.fit`** (2026-12-06): conectado con HTTPS, Supabase al día (2026-12-07). Pasos en `docs/dominio.md`.
 - [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
-- [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, Supabase Pro (respaldos), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
+- [ ] **Plan de calidad** (aprobado por Franco, 2026-12-22; un PR por etapa, todo gratis, en este orden):
+  - [ ] 0. PR 174 probado y aprobado por Franco (2026-12-23). Falta activar el respaldo y restaurar una copia de prueba.
+  - [ ] 1. Proteger: registro de errores de la app sin datos personales y pruebas automáticas de permisos de la base.
+  - [ ] 2. Sentirse mejor: medir y bajar la demora al marcar una serie (meta: de ~120 a menos de 50 ms con CPU 4 veces más lenta) y zona de toque de 44 px o más.
+  - [ ] 3. No perder cambios: ajustes guardados por partes, cambios de la base en archivos numerados y datos de prueba separados de los reales (si cabe en el plan gratis).
+  - [ ] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve.
+- [ ] **Activar el respaldo diario** (2026-12-22): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
+- [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · PR 174 aprobado y al día con main
+
+- Franco lo probó y lo aprobó. Se juntó con los cambios de los PR 173 y 175 (descansos, resumen e informe), que tocaban el cierre de la sesión y la lectura del registro: quedan las dos cosas.
+- Prueba nueva: al terminar se guardan los descansos y abren el resumen y el informe (17 en total). Se corrigió la espera de las pruebas de versiones, que a veces recargaban antes de tiempo.
+- Pendiente: activar el respaldo.
+
+## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Abre desde la copia guardada y respaldo gratis
+
+- Franco aprobó que la app abra desde la copia guardada y se actualice por detrás. Antes preguntaba primero a la red (2026-12-11). `app/sw.js`: la versión nueva se instala entera o no se instala; si el sitio se muda de dirección, la copia se borra y la app sigue a la nueva.
+- Franco puso como regla que toda la infraestructura sea gratis. El respaldo queda como copia diaria cifrada (`supabase/respaldo/`), probada guardando y restaurando en un Postgres local con `esquema.sql`. No corre todavía: hay que activarla en un repo privado.
+- La versión publicada lleva la fecha del commit y no la del día: publicar por un PR ya no hace que todos bajen la app de nuevo.
+- 3 pruebas más en `scripts/pruebas/` (16 en total): versión nueva, versión a medio bajar y mudanza de dirección.
+- Pendiente: probar en celulares reales; activar el respaldo.
+
+## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Apertura más rápida y pruebas automáticas
+
+- **Apertura:** el muñeco se calcula en un hilo aparte (si el navegador no puede, como antes). Con CPU 4 veces más lenta la app se ve en ~1.170 ms en vez de ~1.850; dibujo idéntico píxel a píxel.
+- **Series que no subían:** reps con decimales (8,5) o RIR sobre 10 los rechaza la base y frenaban la sincronización. Ahora se ajustan al anotar (redondeo, RIR hasta 10) y al subir, también las que ya esperaban en el celular.
+- **Datos que no aparecían:** si la nube terminaba de bajar mientras la app cargaba, no se veían hasta la siguiente sincronización.
+- **Pruebas:** `scripts/pruebas/probar_app.cjs`, 13 pruebas en navegador con nube simulada, en cada PR que toca `app/`. `main` de hoy falla 9.
+- Pendiente: probar en celulares reales; decidir si la app abre desde la copia guardada.
+
+## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · El trabajo de infraestructura sigue en el PR 174
+
+- Franco pidió seguir mejorando infraestructura y fluidez en el PR 174, sin tocar la versión actual hasta que esté probado.
+- Medido al abrir la app (CPU 4 veces más lenta): preparar el muñeco (`preparar()` en `app/muneco.js`) ocupa ~950 ms de los ~1.850 que tarda en verse. Es lo siguiente que más conviene atacar.
+
+## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Auditoría de fluidez y robustez
+
+- Franco notó errores y retrasos al abrir pestañas y al hacer acciones. Se midió la app con un año de datos (208 sesiones, 3.072 series), CPU 4 veces más lenta y una nube simulada.
+- **Toques perdidos y saltos:** cada guardado y cada sincronización rehacían toda la pantalla; si caía con el dedo puesto, el toque se perdía (10 de 10 en la prueba; ahora 0) y la ventana abierta volvía arriba. Ahora esos redibujos van por `renderFondo()`.
+- **Recargas de más:** cada sincronización releía todo el registro aunque no hubiera nada nuevo. Ahora solo si la nube trae algo distinto (`estado.novedades`) o cambió el día, y con una sola lectura de las series.
+- **Muñeco:** se pinta más rápido, guarda recortes chicos en vez de 12 figuras de 6 MB y las zonas se preparan en ratos libres. Se ve idéntico (comparado píxel a píxel). Primera vez en Entrenamiento: de ~660 a ~190 ms.
+- **Señal mala:** abrir la app con la señal colgada tomaba ~13 s; ahora ~3,4 s (`app/sw.js`: el primer archivo que no llega avisa a los demás).
+- **Datos:** una fila rechazada ya no frena toda la sincronización; marcar una serie y terminar al tiro ya no deja la sesión abierta ni pega las series siguientes a la anterior; dos cambios seguidos a los ajustes ya no se pisan; si el celular corta la base local, se reabre sola; un pedido colgado se corta a los 30 s; un 429 al renovar el pase ya no cierra la sesión.
+- Pendiente: probarlo en el Android de Italo y el iPhone de Franco antes de fusionar. Por decidir: que la app abra siempre desde la copia guardada y se actualice por detrás (hoy pregunta primero a la red).
 
 ## 2026-12-22 · Claude (hilo «Actualizar artefacto con la app actual») · Informe en entrenamientos anteriores
 - Pedido de Italo: al abrir un entrenamiento anterior, que salga el informe y un botón al detalle para editar.

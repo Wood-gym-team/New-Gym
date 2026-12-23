@@ -46,7 +46,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
   let local = null;
   let usuario = null;
   const oyentes = new Set();
-  const estado = { nube: conNube, sincronizando: false, ultimaSync: null, error: null, pendientes: 0, debeEntrar: false };
+  const estado = { nube: conNube, sincronizando: false, ultimaSync: null, error: null, pendientes: 0, debeEntrar: false, novedades: 0 }; // novedades: sube cuando la nube trae algo distinto
 
   async function avisar() {
     estado.pendientes = local ? await local.contarPendientes() : 0;
@@ -81,15 +81,33 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     return limpiar(f);
   }
 
-  async function cambiar(tabla, id, cambios) {
+  // Leer y volver a guardar va de a uno: dos cambios seguidos a la misma fila se pisaban (se perdía el primero).
+  let turno = Promise.resolve();
+  const enTurno = (f) => { const p = turno.then(f); turno = p.catch(() => {}); return p; };
+
+  const cambiar = (tabla, id, cambios) => enTurno(async () => {
     const actual = await local.una(tabla, id);
     if (!actual) throw new Error(`No existe ${tabla} ${id}`);
     return guardar(tabla, { ...actual, ...cambios, id });
-  }
+  });
 
   const borrar = (tabla, id) => cambiar(tabla, id, { borrado: true });
 
   // ---- Sincronización ---------------------------------------------------
+
+  // Un envío rechazado por su contenido (no por señal, sesión ni servidor caído) se reintenta fila por fila: la fila
+  // mala queda pendiente y las demás suben. Antes una sola frenaba toda la sincronización para siempre.
+  const porContenido = (e) => [400, 403, 409, 413, 422].includes(e.estado);
+  async function subirLote(t, lote) {
+    try { await remoto.subir(t, lote.map(limpiar)); await local.marcarSubidas(t, lote); return null; }
+    catch (e) {
+      if (!porContenido(e)) throw e;
+      if (lote.length === 1) { console.error(`No se pudo subir ${t} ${lote[0].id}`, e); return e; }
+    }
+    let malo = null; const medio = Math.ceil(lote.length / 2);
+    for (const parte of [lote.slice(0, medio), lote.slice(medio)]) malo = await subirLote(t, parte) || malo;
+    return malo;
+  }
 
   let enCurso = null;
   function sincronizar() {
@@ -97,15 +115,15 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     if (globalThis.navigator && navigator.onLine === false) return Promise.resolve(false);
     if (!enCurso) {
       enCurso = (async () => {
-        estado.sincronizando = true; estado.error = null; await avisar();
+        let rechazo = null;
         try {
+          estado.sincronizando = true; estado.error = null; await avisar();
           for (const t of TABLAS) {
             // 1) Subir lo anotado acá.
             const pend = await local.pendientes(t);
             for (let i = 0; i < pend.length; i += LOTE) {
               const lote = pend.slice(i, i + LOTE);
-              await remoto.subir(t, lote.map(limpiar));
-              await local.marcarSubidas(t, lote);
+              rechazo = await subirLote(t, lote) || rechazo;
             }
             // 2) Bajar lo que llegó desde otros aparatos (por páginas).
             const cursor = await local.leerMeta(`cursor-${t}`);
@@ -114,7 +132,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
             for (let salto = 0; ; salto += PAGINA) {
               const filas = (await remoto.bajar(t, desde, PAGINA, salto)).map(normalizar);
               if (filas.length) {
-                await local.mezclarBajadas(t, filas);
+                estado.novedades += await local.mezclarBajadas(t, filas);
                 const ultimo = filas[filas.length - 1].servidor_en;
                 if (!maximo || ultimo > maximo) maximo = ultimo;
               }
@@ -125,6 +143,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
           comentarios.subir();
           estado.ultimaSync = ahora();
           await local.guardarMeta('ultimaSync', estado.ultimaSync);
+          if (rechazo) estado.error = `Hay algo que la nube no aceptó: ${rechazo.message}`;
           return true;
         } catch (e) {
           estado.error = e.estado === 0 ? 'Sin conexión' : e.message;
@@ -325,11 +344,11 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
       return Number.isFinite(inicial) && inicial > 0 && !Object.hasOwn(datos, 'perfil')
         ? { ...datos, perfil: { pesoKg: inicial } } : datos;
     },
-    async guardar(cambios) {
+    guardar: (cambios) => enTurno(async () => {
       const id = ID_AJUSTES();
       const a = await local.una('ajustes', id);
       return guardar('ajustes', { ...(a || {}), id, datos: { ...(a ? a.datos : {}), ...cambios } });
-    },
+    }),
   };
 
   // ---- Ajustes de la app (para todos) ------------------------------------
