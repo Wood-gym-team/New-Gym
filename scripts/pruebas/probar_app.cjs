@@ -68,6 +68,23 @@ const PRUEBAS = {
     }).map(b => b.className + b.dataset.a));
     igual(chicos, [], 'botones chicos');
   },
+  async 'Progreso abre cada bloque y cada detalle'({ pg }) {
+    const fallas = []; pg.on('pageerror', e => fallas.push(e.message));
+    await hasta(() => pg.evaluate(() => HIST.length > 10 && Object.keys(FZA.ex).length > 0), 'cargar el registro');
+    await pg.evaluate(() => act('tab', 'progreso'));
+    for (const k of ['fza', 'rec', 'cump', 'const']) igual(await pg.evaluate(k => {
+      const alto = () => document.getElementById('pg-' + k).innerHTML.length, antes = alto(); act('pgFold', k); return alto() > antes;
+    }, k), true, `abre ${k}`);
+    for (const d of ['fzaMusculo', 'fzaEjercicio', 'cumpMusculo']) igual(await pg.evaluate(d => {
+      act('pgDetalle', d); const h = document.querySelector('.pg-hoja'), ok = !!h && h.dataset.detalle === d && h.textContent.length > 80; act('pgDetalle', ''); return ok && !document.querySelector('.pg-hoja');
+    }, d), true, `detalle ${d}`);
+    igual(fallas, [], 'errores');
+  },
+  async 'una marca más alta que nunca cuenta como récord'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    await marcar(pg, { w: '400', reps: 12 });
+    igual(await pg.evaluate(() => (recDeLog(S.logs[0]) || []).includes('peso')), true, 'récord de peso');
+  },
   async 'cada página de Cuenta abre y vuelve'({ pg }) {
     const fallas = []; pg.on('pageerror', e => fallas.push(e.message));
     await pg.evaluate(() => { S.esAdmin = true; act('tab', 'cuenta'); });
