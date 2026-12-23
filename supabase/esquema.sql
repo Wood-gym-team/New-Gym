@@ -440,6 +440,19 @@ revoke all on function public.es_pro() from public, anon;
 grant execute on function public.es_pro() to authenticated;
 
 -- ---------------------------------------------------------------------------
+-- Qué cambios de supabase/cambios/ ya se corrieron en esta base (2026-12-23).
+-- Solo se mira desde el SQL Editor: select * from cambios_base order by numero;
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.cambios_base (
+  numero    integer primary key,
+  nombre    text not null,
+  corrido_en timestamptz not null default now()
+);
+alter table public.cambios_base enable row level security;
+revoke all on public.cambios_base from anon, authenticated;
+
+-- ---------------------------------------------------------------------------
 -- Errores de la app (Franco, 2026-12-22): para enterarse de lo que falla en
 -- los celulares. Sin dueño a propósito: no se guarda quién fue. Los iguales se
 -- juntan en una fila con cuántas veces pasó. Se escribe solo con la función
@@ -493,3 +506,6 @@ end;
 $$;
 revoke all on function public.anotar_error(text, text, text, text, text, integer) from public, anon;
 grant execute on function public.anotar_error(text, text, text, text, text, integer) to authenticated;
+
+-- Este archivo ya incluye los cambios numerados hasta acá
+insert into public.cambios_base (numero, nombre) values (1, 'errores') on conflict (numero) do nothing;

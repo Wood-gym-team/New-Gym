@@ -43,13 +43,21 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Conector en los directorios de Claude y ChatGPT** (2026-12-07): para el botón de un toque y para que ChatGPT funcione sin modo desarrollador. Después del lanzamiento.
 - [ ] **Plan de calidad** (aprobado por Franco, 2026-12-22; todo gratis; el 2026-12-23 Franco pidió juntar las etapas 1, 2 y 3 en un solo PR y dejar la 4 aparte):
   - [ ] 0. PR 174 probado y aprobado por Franco (2026-12-23). Falta activar el respaldo y restaurar una copia de prueba.
-  - [ ] 1. Proteger (código listo; falta que Italo vuelva a correr `supabase/esquema.sql` y los pasos de «Seguridad, pasos de Italo»): registro de errores de la app sin datos personales y pruebas automáticas de permisos de la base.
-  - [ ] 2. Sentirse mejor: medir y bajar la demora al marcar una serie (meta: de ~120 a menos de 50 ms con CPU 4 veces más lenta) y zona de toque de 44 px o más.
-  - [ ] 3. No perder cambios: ajustes guardados por partes, cambios de la base en archivos numerados y datos de prueba separados de los reales (si cabe en el plan gratis).
+  - [ ] 1. Proteger: código listo en el PR 177. Falta correr `supabase/cambios/0001-errores.sql` en Supabase y los pasos de «Seguridad, pasos de Italo».
+  - [ ] 2. Sentirse mejor: código listo en el PR 177 (marcar una serie: de ~113 a ~51 ms). Falta probarlo en los celulares.
+  - [ ] 3. No perder cambios: código listo en el PR 177. Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
   - [ ] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve.
 - [ ] **Activar el respaldo diario** (2026-12-22): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · Marcar más rápido, zonas de toque, ajustes y cambios de la base (PR 177)
+
+- **Marcar una serie** (1 año de datos, CPU 4 veces más lenta): de ~113 a ~51 ms hasta verla. Lo lento no era armar la pantalla: era pintar el muñeco (~45 ms) y medir todo de nuevo (~23 ms). Ahora el muñeco se pinta apenas después y solo se cambian el encabezado y ese ejercicio.
+- **Zonas de toque** más grandes sin cambiar el dibujo. El botón de marcar una serie pasó de 26×26 a 39×44 px. Las casillas crecieron de 40 a 44 px de alto.
+- **Ajustes:** cambios hechos en dos aparatos, o desde la IA, ya no se pisan (`juntarAjustes`). No cambia la base ni el conector.
+- **Base:** cambios numerados en `supabase/cambios/`; una prueba revisa que `esquema.sql` los incluya.
+- Pendiente: correr `0001-errores.sql` y probar en celulares reales.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · PR 174 aprobado y al día con main
 
@@ -62,7 +70,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Etapa 1 del plan de calidad. `app/errores.js` anota lo que falla (también lo que la nube rechaza), sin datos personales; espera en el celular y sube al sincronizar. Los administradores lo ven en Cuenta → Ajustes de administrador → Errores de la app. Política de privacidad al día.
 - Base: tabla `errores` y función `anotar_error` en `esquema.sql`. Mientras no se corra, la app sigue igual y los errores esperan en el celular.
 - `scripts/pruebas/probar_permisos.sh`: comprobaciones de que nadie ve ni cambia datos de otro, en un Postgres temporal y en cada PR que toca `app/` o `supabase/`. Los permisos de hoy pasan todas. Se probó rompiéndolos a propósito: los detecta.
-- Pendiente: correr `supabase/esquema.sql` en Supabase.
+- Pendiente: correr el cambio de la base en Supabase.
 
 ## 2026-12-22 · Claude (sesión "Fluidez e infraestructura") · Abre desde la copia guardada y respaldo gratis
 

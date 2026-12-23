@@ -49,7 +49,8 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
 disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
 multimedia/            galería de todas las imágenes del proyecto (capturas, mapa de calor, íconos de prueba) y muneco-3d/ para los prototipos de Blender; la app no usa nada de acá
 supabase/
-  esquema.sql          tablas rutinas/sesiones/series/ajustes, admins/config_app, comentarios y errores; triggers y permisos (RLS)
+  cambios/             cambios de la base numerados, cortos, para pegar solo lo nuevo en Supabase (ver su LEEME.md)
+  esquema.sql          la base completa: tablas rutinas/sesiones/series/ajustes, admins/config_app, comentarios y errores; triggers y permisos (RLS)
   LEEME.md             cómo crear el proyecto Supabase, activar Google y publicar
   respaldo/            respaldar.sh y respaldo.yml: copia diaria cifrada de la base; se activan en un repo PRIVADO aparte (ver su LEEME.md)
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)

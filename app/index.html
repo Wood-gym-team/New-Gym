@@ -2760,7 +2760,7 @@ function adminFila() { return S.esAdmin ? cuentaFila('cuentaAdmin', 'Ajustes', P
 async function errCargar() {
   S.err = { cargando: true };
   try { S.err = { filas: await DB.app.errores() }; }
-  catch (e) { S.err = { error: e.estado === 0 ? 'Sin conexión.' : e.estado === 404 ? 'Falta volver a correr supabase/esquema.sql.' : String(e.message || e) }; }
+  catch (e) { S.err = { error: e.estado === 0 ? 'Sin conexión.' : e.estado === 404 ? 'Falta correr supabase/cambios/0001-errores.sql en Supabase.' : String(e.message || e) }; }
   if (S.tab === 'cuenta') render();
 }
 function errCard() {

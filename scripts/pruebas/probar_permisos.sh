@@ -15,4 +15,11 @@ como "$BIN/initdb -D $D/d -U postgres -A trust >/dev/null && $BIN/pg_ctl -D $D/d
 sql() { PGOPTIONS='-c client_min_messages=warning' psql -X -q -v ON_ERROR_STOP=1 -h "$D" -U postgres -d postgres "$@"; }
 sql -f scripts/pruebas/supabase_minimo.sql
 sql -f "$ESQUEMA"; sql -f "$ESQUEMA"
+# esquema.sql ya tiene que incluir todos los cambios numerados: correrlos encima no puede cambiar nada
+foto() { "$BIN/pg_dump" -h "$D" -U postgres -d postgres -s -n public | grep -vE '^.(un)?restrict '; sql -At -c 'select numero, nombre from cambios_base order by 1'; }
+foto > "$D/antes"
+for c in supabase/cambios/[0-9]*.sql; do sql -f "$c"; done
+foto > "$D/despues"
+diff "$D/antes" "$D/despues" || { echo "   FALLA  esquema.sql no incluye algún cambio de supabase/cambios/"; exit 1; }
+echo "   ok     esquema.sql incluye los cambios numerados"
 sql -At -f scripts/pruebas/permisos.sql

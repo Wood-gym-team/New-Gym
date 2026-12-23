@@ -35,7 +35,24 @@ const normalizar = (f) => {
   for (const c of FECHAS) if (r[c]) r[c] = new Date(r[c]).toISOString();
   return r;
 };
-const limpiar = (f) => { const { _pendiente, user_id, ...resto } = f; return resto; };
+const limpiar = (f) => { const { _pendiente, _base, user_id, ...resto } = f; return resto; };
+
+// Junta los ajustes de este celular con los de la nube, dato por dato (Franco 2026-12-23). Los ajustes son una sola fila:
+// antes, si cambiabas la meta acá y el color desde la IA u otro celular, ganaba la fila más nueva y lo otro se perdía.
+// `base` es como estaban en la última sincronización: lo que cambió de un solo lado se conserva, y si los dos cambiaron
+// lo mismo gana el más nuevo (`gana`: true si es el de este celular).
+const igualA = (a, b) => orden(a) === orden(b);
+const orden = (x) => JSON.stringify(x, (k, v) => (esObjeto(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
+const esObjeto = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+export function juntarAjustes(base, mio, nube, gana) {
+  const r = {}, b = esObjeto(base) ? base : {};
+  for (const k of new Set([...Object.keys(nube), ...Object.keys(mio)])) {
+    const v = igualA(mio[k], b[k]) ? nube[k] : igualA(nube[k], b[k]) || igualA(mio[k], nube[k]) ? mio[k]
+      : esObjeto(mio[k]) && esObjeto(nube[k]) ? juntarAjustes(b[k], mio[k], nube[k], gana) : gana ? mio[k] : nube[k];
+    if (v !== undefined) r[k] = v;
+  }
+  return r;
+}
 
 export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almacen = globalThis.localStorage } = {}) {
   const conNube = Boolean(url && clave);
@@ -111,6 +128,19 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   const anotarFalla = (e, donde) => { if (globalThis.GYM_ERRORES) globalThis.GYM_ERRORES.anotar(e, donde); };
 
+  // Antes de subir los ajustes se juntan con los que hay en la nube.
+  const juntarConNube = () => enTurno(async () => {
+    const [mia] = await local.pendientes('ajustes');
+    if (!mia) return;
+    const nube = (await remoto.bajar('ajustes', null)).map(normalizar).find((f) => f.id === mia.id);
+    if (!nube) return;
+    const datos = juntarAjustes(mia._base, mia.datos, nube.datos || {}, mia.actualizado_en >= nube.actualizado_en);
+    if (!igualA(datos, mia.datos)) estado.novedades++;
+    // más nueva que las dos, aunque el reloj del celular esté atrasado: así la nube la acepta
+    const cuando = new Date(Math.max(Date.now(), Date.parse(nube.actualizado_en) + 1)).toISOString();
+    await local.poner('ajustes', { ...mia, datos, _base: nube.datos || {}, actualizado_en: cuando });
+  });
+
   let enCurso = null;
   function sincronizar() {
     if (!remoto || !usuario) return Promise.resolve(false);
@@ -122,6 +152,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
           estado.sincronizando = true; estado.error = null; await avisar();
           for (const t of TABLAS) {
             // 1) Subir lo anotado acá.
+            if (t === 'ajustes') await juntarConNube();
             const pend = await local.pendientes(t);
             for (let i = 0; i < pend.length; i += LOTE) {
               const lote = pend.slice(i, i + LOTE);
@@ -349,7 +380,9 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     guardar: (cambios) => enTurno(async () => {
       const id = ID_AJUSTES();
       const a = await local.una('ajustes', id);
-      return guardar('ajustes', { ...(a || {}), id, datos: { ...(a ? a.datos : {}), ...cambios } });
+      // _base: cómo estaban en la última sincronización (ver juntarAjustes); se mantiene mientras haya algo sin subir
+      const _base = a ? (a._pendiente ? a._base : a.datos) : {};
+      return guardar('ajustes', { ...(a || {}), _base, id, datos: { ...(a ? a.datos : {}), ...cambios } });
     }),
   };
 

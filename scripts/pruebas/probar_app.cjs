@@ -136,6 +136,28 @@ const PRUEBAS = {
       const a = await DB.ajustes.leer(); return [a.perfil?.pesoKg, a.comodinAparte];
     }), [80, true], 'ajustes');
   },
+  async 'los ajustes cambiados en dos aparatos se conservan'({ pg, s }) {
+    const nube = (datos, ms) => { const t = new Date(Date.now() + ms).toISOString(); s.T.ajustes.set(USUARIO, { id: USUARIO, user_id: USUARIO, borrado: false, datos, actualizado_en: t, servidor_en: new Date().toISOString() }); };
+    nube({ metas: { pecho: [1, 2] }, diseno: { tema: 'carbon', coral: '#111111' }, semana: ['a'] }, 0);
+    await pg.evaluate(() => DB.sincronizar());
+    igual(await pg.evaluate(async () => (await DB.ajustes.leer()).semana), ['a'], 'baja');
+    // sin señal acá: cambia la meta y el tema. Mientras, afuera: cambia el color, borra la semana y agrega otra cosa
+    s.ctl.fallar['GET ajustes'] = 503; s.ctl.fallar['POST ajustes'] = 503;
+    await pg.evaluate(async () => { await DB.ajustes.guardar({ metas: { pecho: [9, 9] } }); await DB.ajustes.guardar({ diseno: { tema: 'nogal', coral: '#111111' } }); await DB.sincronizar(); });
+    for (const ms of [5000, -5000]) { // la nube quedó más nueva o más vieja que lo de acá: da lo mismo
+      nube({ metas: { pecho: [1, 2] }, diseno: { tema: 'carbon', coral: '#222222' }, comodinAparte: true }, ms);
+      s.ctl.fallar = {}; await pg.evaluate(() => DB.sincronizar());
+      const bien = { metas: { pecho: [9, 9] }, diseno: { tema: 'nogal', coral: '#222222' }, comodinAparte: true };
+      const ver = o => [o.metas, o.diseno.tema, o.diseno.coral, o.comodinAparte, o.semana ?? null], q = ver(bien);
+      igual(ver(s.T.ajustes.get(USUARIO).datos), q, 'en la nube'); igual(ver(await pg.evaluate(() => DB.ajustes.leer())), q, 'en el celular');
+      igual(Object.keys(s.T.ajustes.get(USUARIO)).includes('_base'), false, 'no sube datos internos');
+      if (ms > 0) { // otra vuelta desde el mismo punto
+        nube({ metas: { pecho: [1, 2] }, diseno: { tema: 'carbon', coral: '#111111' }, semana: ['a'] }, 9000); await pg.evaluate(() => DB.sincronizar());
+        s.ctl.fallar['GET ajustes'] = 503;
+        await pg.evaluate(async () => { await DB.ajustes.guardar({ metas: { pecho: [9, 9] }, diseno: { tema: 'nogal', coral: '#111111' } }); await DB.sincronizar(); });
+      }
+    }
+  },
   async 'guarda aunque el celular corte la base local'({ pg }) {
     igual(await pg.evaluate(async () => { window.baseLocal.close(); await DB.ajustes.guardar({ prueba: 1 }); return (await DB.ajustes.leer()).prueba; }), 1, 'dato guardado');
   },
