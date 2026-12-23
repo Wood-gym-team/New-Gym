@@ -52,6 +52,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-23 · Claude (hilo "Aclarar cómo cuenta el peso con mancuernas") · Peso con mancuernas y al cambiar de ejercicio
+
+- Italo preguntó si puede anotar el peso de una sola mancuerna y aprobó tres arreglos: el peso movido cuenta las dos (`kilosMovidos`); al cambiar de opción a mitad del slot ya no se copia el peso del ejercicio anterior, ni el escrito a mano (`makeDraft`, `preDe`, `preGuardar`); y sin historial se sugiere un peso entre barra y mancuernas (`pesoParecido`).
+- El peso movido de los entrenamientos anteriores también cambia, porque se calcula al abrirlos. Los datos guardados no se tocan.
+- Datos nuevos en `data/ejercicios.json`: `una_mancuerna` y `par`. Prueba nueva en `probar_app.cjs`.
+- Pendiente: que Italo lo pruebe en un entrenamiento.
+
 ## 2026-12-23 · Claude (hilo "Corregir series pendientes que no corresponden") · El día comodín aprovecha lo que ya trae
 
 - Pedido de Italo, después de fusionar el PR 190: si la rutina del día comodín ya cubre lo que falta (también como secundario), no pedir otro ejercicio; antes de agregar uno nuevo, sumar series a los que ya están, sin alargar mucho el día.

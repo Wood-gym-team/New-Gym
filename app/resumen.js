@@ -10,7 +10,7 @@ function resumenSesion() {
   const plan = orden.reduce((t, j) => t + nS(j), 0), ejs = [], mus = {};
   let vol = 0;
   S.logs.forEach(l => {
-    if (l.w > 0 && l.r) vol += l.w * l.r; (l.drops || []).forEach(dp => { if (dp.w > 0 && dp.r) vol += dp.w * dp.r; });
+    vol += kilosMovidos(l.ex, l.w, l.r); (l.drops || []).forEach(dp => { vol += kilosMovidos(l.ex, dp.w, dp.r); });
     const e = EX[l.ex]; if (!e) return; e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5);
   });
   orden.forEach(j => { const ls = logsFor(j); if (ls.length) ejs.push({ n: exOf(j).n, nuevo: !exOf(j).last, series: ls.length, de: nS(j), pct: pctSlot(j), sets: ls.map(l => `${fmt(toU(l.w))}×${l.r}`).join(' · ') }); });
@@ -75,7 +75,7 @@ function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerr
 function informeSesion(V) {
   const xs = V.series.filter(x => !x.drop_de && !x.borrado), kg = x => kgDe(x.peso, x.unidad) ?? 0, mus = {}, grupos = [];
   let vol = 0;
-  V.series.forEach(x => { const w = kg(x); if (w > 0 && x.reps) vol += w * x.reps; });
+  V.series.forEach(x => { vol += kilosMovidos(x.ejercicio_id, kg(x), x.reps); });
   xs.forEach(x => {
     let g = grupos.find(g => g.ex === x.ejercicio_id && g.pos === x.posicion); if (!g) grupos.push(g = { ex: x.ejercicio_id, pos: x.posicion, filas: [] }); g.filas.push(x);
     const e = EX[x.ejercicio_id]; if (e) { e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5); }

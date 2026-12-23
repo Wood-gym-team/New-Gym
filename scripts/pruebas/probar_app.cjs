@@ -25,6 +25,30 @@ const conCopia = pg => hasta(() => pg.evaluate(async () => {
 }), 'la primera copia');
 
 const PRUEBAS = {
+  async 'con mancuernas se anota una: el resumen cuenta las dos y al cambiar de ejercicio no copia su peso'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const poner = (alts, barra) => pg.evaluate(([alts, barra]) => {
+      S.logs = []; S.pre = {}; DAY[S.si].alts = alts; DAY[S.si].sets = 3; DAY[S.si].reps = [8, 12]; S.alt[S.si] = 0;
+      Object.values(EX).forEach(e => { e.last = null; }); if (barra) EX.press_banca_barra.last = { w: 60, ws: [60, 60, 60], r: [8, 8, 8], rir: [2, 2, 2] };
+      S.draft = makeDraft(S.si); render();
+    }, [alts, barra]);
+    const peso = () => pg.evaluate(() => [S.draft.w, ...[...document.querySelectorAll(`[data-slot="${S.si}"] input.cell[data-f="w"]`)].map(c => +c.value)]);
+    const cambiar = k => pg.evaluate(k => act('pick', String(k)), k);
+    const escribir = async w => { const c = pg.locator('.cur-card .sl-row.cur input[data-f="w"]'); await c.fill(String(w)); await c.blur(); await espera(200); };
+    await poner(['press_banca_mancuernas', 'press_banca_barra'], true);
+    await escribir(24); await marcar(pg, { r: 10 }); await cambiar(1);
+    igual(await peso(), [60, 24, 60, 60], 'usa la última vez con barra');
+    await escribir(62.5); await cambiar(0); igual((await peso())[0], 24, 'vuelve al de la mancuerna');
+    await poner(['press_banca_mancuernas', 'press_banca_barra']);
+    await escribir(24); await marcar(pg, { r: 8 }); await cambiar(1);
+    igual(await peso(), [47.5, 24, 47.5, 47.5], 'sin historial, dos mancuernas');
+    igual(await pg.evaluate(() => document.querySelector('.cur-card').innerText.includes('24 kg por mano')), true, 'dice de dónde sale');
+    igual(await pg.evaluate(() => { const v = resumenSesion().vol; S.logs = [{ ex: 'pullover_mancuerna', si: S.si, w: 20, r: 10, rir: 2, drops: [{ w: 10, r: 5 }] }, { ex: 'press_banca_barra', si: S.si, w: 60, r: 10, rir: 2 }]; return [v, resumenSesion().vol]; }), [384, 850], 'peso movido');
+    await poner(['press_banca_barra', 'press_banca_mancuernas'], true); await cambiar(1);
+    igual((await peso())[0], 30, 'de barra a mancuernas, la mitad');
+    igual(await pg.evaluate(() => { EX.press_banca_barra.last = { w: 100, ws: [100], r: [3], rir: [2] }; return makeDraft(S.si).w; }), 42, 'a pocas reps, parte más liviano');
+    igual(await pg.evaluate(() => { DAY[S.si].alts = ['press_banca_mancuernas', 'press_banca_maquina']; return makeDraft(S.si).w; }), 0, 'en máquina no sugiere');
+  },
   async 'las cuatro pestañas abren'({ pg }) {
     for (const t of ['hoy', 'progreso', 'cuenta', 'inicio']) {
       await pg.click(`nav.tabs [data-v="${t}"]`);
