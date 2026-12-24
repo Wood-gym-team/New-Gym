@@ -17,18 +17,20 @@ function errorGoogle(err) {
 function viewLogin() {
   const L = S.loginF || {};
   const crear = L.modo === 'crear';
-  return `<main class="app">
-    <header class="top">${S.loginVolver ? '<button class="top-atras" data-a="lgVolver" aria-label="Volver a la app"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}<div class="top-l"><span class="eyebrow">Woodgym</span><h1>${crear ? 'Crear cuenta' : 'Entrar'}</h1></div></header>
-    ${!CONFIG ? `<section class="card"><h2>Conectar con la nube</h2>
+  const titulo = !CONFIG ? 'Conectar con la nube' : L.revisar ? 'Activa tu cuenta' : crear ? 'Crea tu cuenta' : 'Entra a tu cuenta';
+  // Portada (Franco 2026-12-24): la marca arriba, un solo botón que manda y lo demás como enlace
+  return `<main class="app lg">
+    ${S.loginVolver ? '<button class="top-atras lg-volver" data-a="lgVolver" aria-label="Volver a la app"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
+    <header class="lg-marca${crear || L.revisar ? ' chica' : ''}"><img src="iconos/logo.png" alt="" data-fija><span class="marca-nombre" role="img" aria-label="Woodgym"><i class="marca-wood"></i><i class="marca-gym"></i></span>
+      <h1>${titulo}</h1>${crear || L.revisar || !CONFIG ? '' : '<p class="muted">Registra tus series y sabe cuándo subir el peso.</p>'}</header>
+    ${!CONFIG ? `<section class="lg-form">
       <p class="small muted">Esta copia no trae los datos de Supabase. Pega la Project URL y la publishable key (la pública, empieza con sb_publishable_). Quedan solo en este celular.</p>
       <input class="txt" id="cfgUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
       <input class="txt" id="cfgKey" placeholder="sb_publishable_..." autocomplete="off">
       <button class="btn primary block" data-a="cfgGuardar">Guardar y seguir</button></section>` : `
-    <section class="card">
-      <p class="small muted">Lo que anotes se guarda primero en este celular y se sube a tu cuenta cuando hay señal. Cada cuenta ve solo sus datos.</p>
-      <button class="btn ghost block btn-google" data-a="lgGoogle" ${L.ocupado ? 'disabled' : ''}>${G_LOGO}Entrar con Google</button>
-      <p class="small muted lg-aviso">Al entrar aceptas la <a href="privacidad.html">política de privacidad y los términos</a>.</p>
-      <p class="lg-o small muted">o con correo y contraseña</p>
+    <section class="lg-form">
+      ${L.revisar ? '' : `<button class="btn block btn-google" data-a="lgGoogle" ${L.ocupado ? 'disabled' : ''}>${G_LOGO}${crear ? 'Seguir' : 'Entrar'} con Google</button>
+      <p class="lg-o small muted">o con tu correo</p>`}
       ${L.revisar ? `<div class="note ok"><b>Revisa tu correo</b><span>Te mandamos un enlace a ${esc(L.revisar)}. Tócalo para activar la cuenta y entrar.</span></div>
       ${L.error ? `<div class="note bad"><b>${esc(L.error)}</b></div>` : ''}
       <button class="btn ghost block" data-a="lgReenviar" ${L.ocupado ? 'disabled' : ''}>${L.reenviado ? 'Correo reenviado ✓' : 'Reenviar correo'}</button>
@@ -49,9 +51,11 @@ function viewLogin() {
       ${L.error ? `<div class="note bad"><b>${esc(L.error)}</b></div>` : ''}
       ${L.sinConfirmar ? `<button class="btn ghost block" data-a="lgReenviar" ${L.ocupado ? 'disabled' : ''}>${L.reenviado ? 'Correo reenviado ✓' : 'Reenviar correo de confirmación'}</button>` : ''}
       <button class="btn primary block" data-a="lgEntrar" ${L.ocupado ? 'disabled' : ''}>${L.ocupado ? 'Un momento…' : crear ? 'Crear cuenta' : 'Entrar'}</button>
-      <button class="btn ghost block" data-a="lgModo">${crear ? 'Ya tengo cuenta: entrar' : 'Soy nuevo: crear cuenta'}</button>
+      <p class="lg-cambio">${crear ? '¿Ya tienes cuenta?' : '¿Eres nuevo?'} <button data-a="lgModo">${crear ? 'Entrar' : 'Crear cuenta'}</button></p>
     </section>`}`}
-    <button class="btn ghost block" data-a="lgInvitado">Usar sin cuenta (queda solo en este celular)</button>
+    <footer class="lg-pie"><button data-a="lgInvitado">Usar sin cuenta</button>
+      <p class="small muted">Sin cuenta, tus datos quedan solo en este celular.</p>
+      <p class="small muted lg-aviso">Al entrar aceptas la <a href="privacidad.html">política de privacidad y los términos</a>.</p></footer>
   </main>`;
 }
 // ---------- Opciones de diseño (Italo 2026-12-04) ----------

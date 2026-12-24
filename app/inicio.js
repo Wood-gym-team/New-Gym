@@ -7,6 +7,7 @@ function viewInicioApp() {
   // Inicio muestra solo los resúmenes; cada recuadro abre su propia página con ‹ para volver (Italo 2026-12-21;
   // antes llevaba a la pestaña Progreso o abría una ventana encima)
   return `
+    ${hoyTarjeta()}
     ${fuerzaMini()}
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
@@ -22,6 +23,18 @@ function viewInicioApp() {
     ${S.empVer ? empSheet() : ''}`;
 }
 
+// Hoy (Franco 2026-12-24): lo primero de Inicio es entrenar. Muestra la rutina que pusiste en el día de hoy, sin obligar:
+// un día sin rutina es libre y el botón deja elegir cualquiera.
+function hoyTarjeta() {
+  const d = hoyDia(), curso = enCurso(S.rut) && RUT[S.rut], hecho = !curso && semCump(d);
+  const x = curso || (hecho ? null : RUT.find(r => r.id === semIds(d).find(id => RUT.some(q => q.id === id && q.slots.length))));
+  const k = RUT.indexOf(x), dato = x ? `${x.slots.length} ejercicios · ~${rutMins(x.slots)}&nbsp;min` : hecho ? 'Tu sesión ya quedó guardada.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Crea tu primera rutina para empezar.';
+  return `<section class="hoy-c"><div class="hoy-t"><span><span class="small muted">${curso ? 'Entrenamiento en curso' : `Hoy, ${SEM_L[d].toLowerCase()}`}</span>
+      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : hecho ? 'Ya entrenaste' : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}</div>
+    ${curso ? '<button class="btn primary curso block" data-a="empAbrir">Seguir entrenamiento</button>'
+      : x ? `<div class="hoy-b"><button class="btn primary block" data-a="empGo" data-v="${k}">Empezar</button><button class="btn block" data-a="empAbrir">Elegir otra</button></div>`
+      : `<button class="btn ${hecho ? '' : 'primary'} block" data-a="empAbrir">${hecho ? 'Entrenar de nuevo' : 'Elegir entrenamiento'}</button>`}</section>`;
+}
 // Inicio: el muñeco con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
 function musculosInicio() {
   const vol = volumenDatos();

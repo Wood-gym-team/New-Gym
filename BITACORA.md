@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-24 | Claude (Franco), rediseño visual como Hevy, Push, Calisteniapp y Arza | `claude/vibrant-wright-cjke0d` | Estilos de toda la app en `app/index.html`, pantalla Entrar (`app/cuenta.js`) y tarjeta «Hoy» en `app/inicio.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
