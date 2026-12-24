@@ -24,6 +24,26 @@ function altOtros(d, sin) {
   return Object.entries(EX).filter(([id]) => !(sin || d.alts).includes(id))
     .sort((x, y) => pt(y[1]) - pt(x[1]) || x[1].n.localeCompare(y[1].n, 'es'));
 }
+// La lista de abajo parte con S.altN ejercicios y crece al bajar: dibujar los 300 de una vez demoraba la ventana (2026-12-24)
+const ALT_TANDA = () => Math.max(24, Math.ceil(innerHeight / 35)); // en una pantalla muy alta, 24 no alcanzan para poder bajar
+const altOtroFila = id => S.altElige ? altFila(id, null, 'altPone', `${id},${S.altElige.k}`)
+  : altFila(id, null, 'altAbre', id, `id:${id}`, '', S.altAbre === id ? altDet(id, 'Agregar', 'altOtro', id) : '');
+const altTanda = (d, de, a) => altOtros(d).slice(de, a).map(([id]) => altOtroFila(id)).join('');
+document.addEventListener('scroll', ev => {
+  const h = ev.target; if (!h.classList || !h.classList.contains('alt-sheet') || h.scrollTop + 2 * h.clientHeight < h.scrollHeight) return;
+  const l = document.getElementById('altOtros'), d = DAY[S.ed]; if (!l || !d || S.altN >= Object.keys(EX).length) return;
+  l.insertAdjacentHTML('beforeend', altTanda(d, S.altN, S.altN + ALT_TANDA())); S.altN += ALT_TANDA();
+}, { capture: true, passive: true });
+// Al tocar un ejercicio cambian solo las filas distintas: la lista no se mueve ni se vuelven a cargar sus fotos
+const ALT_HOJA = '[data-a="altSheetClose"] > .alt-sheet';
+function altFilas(r, nuevo) {
+  const a = r.querySelector(ALT_HOJA), b = nuevo.querySelector(ALT_HOJA); if (!a || !b || r.querySelectorAll('.sheet-bg').length > 1 || nuevo.children.length > 1) return false;
+  for (const l of ['#altMias', '#altOtros']) {
+    const x = [...a.querySelector(l).children], y = [...b.querySelector(l).children];
+    if (x.length !== y.length) a.querySelector(l).replaceChildren(...y); else y.forEach((f, i) => { if (!f.isEqualNode(x[i])) x[i].replaceWith(f); });
+  }
+  return true;
+}
 const altFila = (id, l, a, v, asa, extra, det) => `<div class="alt alt-f${det ? ' abierta' : ''}" data-a="${a}" data-v="${v}" role="button" tabindex="0" aria-expanded="${det ? 'true' : 'false'}"${asa ? ` data-arr="${asa}"` : ''}>${l != null ? `<span class="alt-pic-l">${exFoto(id, 'alt-pic')}<span class="alt-l">${l}</span></span>` : `${exFoto(id, 'alt-pic')}`}<span style="min-width:0"><span class="name">${esc(EX[id].n)}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m => MUS[m]).join(', ')}</span></span>${extra || ''}${asa ? `<span class="alt-asa" aria-label="Arrastrar">${ASA}</span>` : '<span></span>'}${det || ''}</div>`;
 // Detalle compacto al tocar una fila: fotos, músculos, el consejo clave y el botón para cambiarla o agregarla.
 function altDet(id, btn, a, v) {
@@ -47,7 +67,7 @@ function altSheetHtml() {
       <span class="eyebrow">Opción ${LET[x.k]} · ${esc(EX[id].n)}</span><h2>Cambiar por…</h2>
       ${d.alts.length > 1 ? `<span class="eyebrow alt-sec">Tus opciones</span><div class="alts">${d.alts.map((o, k) => k === x.k ? '' : altFila(o, LET[k], 'altPone', `${o},${x.k}`)).join('')}</div>` : ''}
       <span class="eyebrow alt-sec">Otros ejercicios</span>
-      <div class="alts">${altOtros(d).map(([o]) => altFila(o, null, 'altPone', `${o},${x.k}`)).join('')}</div>
+      <div class="alts" id="altOtros">${altTanda(d, 0, S.altN)}</div>
       <button class="btn ghost block" data-a="altEligeNo">Volver</button></div></div>`;
   }
   return `<div class="sheet-bg" data-a="altSheetClose"><div class="sheet pick alt-sheet" data-a="noop">
@@ -56,7 +76,7 @@ function altSheetHtml() {
       <div class="alts" id="altMias">${d.alts.map((id, k) => altFila(id, LET[k], 'altAbre', `k:${k}`, `k:${k}`, '', S.altAbre === `k:${k}` ? altDet(id, 'Cambiar ejercicio', 'altToca', k) : '')).join('')}</div>
     </div>
     <span class="eyebrow alt-sec">Otros ejercicios</span>
-    <div class="alts">${altOtros(d).map(([id]) => altFila(id, null, 'altAbre', id, `id:${id}`, '', S.altAbre === id ? altDet(id, 'Agregar', 'altOtro', id) : '')).join('')}</div>
+    <div class="alts" id="altOtros">${altTanda(d, 0, S.altN)}</div>
   </div></div>`;
 }
 // Pone el ejercicio id en la posición k: si ya es opción, se intercambian; si no, reemplaza (o se agrega si k es nueva).
@@ -198,7 +218,7 @@ const EDITAR_ACC = {
   altQuitar(v) { const [i, k] = v.split(',').map(Number), d = DAY[i]; if (d && d.alts.length > 1) { const [x] = d.alts.splice(k, 1); d.noSug = [...(d.noSug || []), x]; resetSession(); } },
   altMove(v) { const [i, d] = v.split(',').map(Number); move(DAY[S.ed].alts, i, d); afterAltEdit(); },
   altDel(v) { const a = DAY[S.ed].alts; if (a.length > 1) { a.splice(+v, 1); afterAltEdit(); } },
-  altSheet(v, si) { S.ed = si; S.altSheet = true; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; },
+  altSheet(v, si) { S.ed = si; S.altSheet = true; S.altN = ALT_TANDA(); S.altY = 0; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; },
   // Cancelar deja las opciones como estaban al abrir la hoja
   altCancela() { const d = DAY[S.ed], c = S.altCopia; if (d && c) { d.alts = [...c.alts]; d.noSug = [...c.noSug]; afterAltEdit(); S.alt[S.ed] = c.alt || 0; S.draft = makeDraft(S.si); } S.altSheet = false; S.altElige = null; S.altAbre = null; S.altCopia = null; },
   altAbre(v) { S.altAbre = S.altAbre === v ? null : v; },

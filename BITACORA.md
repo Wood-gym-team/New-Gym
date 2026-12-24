@@ -52,6 +52,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Las ventanas abren más rápido
+
+- Abrir, cambiar o cerrar una ventana rehacía también toda la pantalla de atrás. Ahora, si lo de atrás queda igual, solo cambia la ventana (`cambiarVentanas`). Hasta el primer cuadro, en un celular lento simulado (procesador 6 veces más lento): nota de prioridad de 236 a unos 100 ms, ficha de un ejercicio de 255 a unos 125, elegir ejercicio de 271 a unos 150.
+- «Ordena tus opciones» dibujaba los 300 ejercicios de una vez. Ahora parte con 24 y agrega más al bajar: de 349 a unos 160 ms, y tocar un ejercicio de 569 a unos 160.
+- Error que apareció buscando esto: al tocar un ejercicio de más abajo, la lista saltaba al principio. Ahora se queda donde estaba, también al volver de «¿Cuál reemplaza?».
+- Comprobado: 2.400 toques al azar, comparando la pantalla con la que queda al rehacer todo (944 veces cambió solo la ventana, ninguna diferencia); 162 capturas de arrastres; dos pruebas nuevas que fallan con la versión anterior.
+- Pendiente: esos toques al azar mostraron cinco fallas que ya existían. Se revisan en el PR siguiente.
+- Commit: el de este PR.
+
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Borrar una serie se lleva su descanso
 
 - Al borrar una serie deslizándola, su descanso seguía contando en el promedio del resumen y el reloj de descanso seguía corriendo. Con «Deshacer» no pasaba. Ahora las dos usan `sacarSerie(l)` (`app/marcar.js`). Borrar una serie pendiente o una del medio no corta el descanso que corre.
