@@ -49,10 +49,20 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
   - [x] 3. No perder cambios: en `main` (PR 177). Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
   - [x] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve. Listas: Cuenta (PR 178), Progreso (PR 179), Inicio y la burbuja (PR 180), Entrenamiento (PR 181 y 182) y la sesión (PR 183, 184 y 195).
 - [x] **PR viejos abiertos: decidir si se cierran** (cerrados el 2026-12-24 con el visto bueno de Franco; sus ramas siguen, así que se pueden reabrir): 161, 162 y 163 fueron pruebas de Editar rutina que quedaron reemplazadas por el PR 164. El 131 (tiempo entre series) quedó cubierto en su mayor parte por el registro de descansos del 2026-12-22; solo traía de más corregir un tiempo a mano. El arreglo del 37 (burbuja) ya está en la app desde el 2026-12-24.
+- [ ] **Rediseño para el celular** (Franco, 2026-12-24): empezar por la etapa 1 de `docs/plan-diseno-movil.md` (casillas a 16 px y Google Sans dentro de la app), en una conversación nueva.
 - [ ] **Franco, cuando tenga PC** (2026-12-24, cerca del 2026-12-30), en este orden: 1) que Italo lo invite a la organización de Supabase (Team); 2) entrar una vez a la app con su cuenta principal de Google (Cuenta → Cerrar sesión → Entrar con Google); 3) conectar Supabase a Claude (gratis, en los conectores de claude.ai) y pedirle que deje esa cuenta como administrador y saque la otra, corra `supabase/cambios/0001-errores.sql` y revise el Security Advisor. Sin conectar nada también se puede: el SQL está en `supabase/LEEME.md` › Ajustes de administrador. Los correos no van al repo. 4) Activar el respaldo diario (punto siguiente).
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Plan del rediseño para el celular
+
+- Franco siente que la app tiene «mucho zoom» y que la letra se ve de novato; quiere Google Sans. Pidió dejar el plan escrito para hacerlo en otra conversación: `docs/plan-diseno-movil.md`.
+- Medido: las casillas de la sesión tienen letra de 15 px y el iPhone acerca la pantalla al tocar un campo de menos de 16; hay 3 letras y 26 tamaños distintos; un ejercicio de 3 series mide 434 px.
+- Google Sans es libre (SIL OFL) y un archivo de 36 KB reemplaza los 92 KB de hoy.
+- Nuevo `scripts/pruebas/medir_pantallas.cjs`: fotos y medidas de 8 pantallas, con o sin un CSS de prueba encima.
+- No cambia nada de la app. Pendiente: la etapa 1.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Lo de Supabase queda para cuando Franco tenga PC
 

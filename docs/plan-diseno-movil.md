@@ -1,0 +1,112 @@
+# Plan: que Woodgym se vea profesional y pensada para el celular
+
+> Pedido de Franco del 2026-12-24, para trabajarlo **en una conversación nueva**. Este archivo trae todo el contexto: no hace falta la conversación anterior. Antes, `REGLAS.md` y `AGENTS.md`, como siempre.
+
+## 1. Lo que pidió Franco
+
+> «Encuentro que las letras tienen mucho zoom o las cosas tienen mucho zoom. No encuentro que esté tan adaptada a mobile first. Y también la letra, yo quiero que sea Google Sans o algo así. (…) La letra también está muy de novato, muy de aplicación de novato. Necesito mejorar eso, el frontend y el UX.»
+
+En corto: **menos zoom, más celular, letra Google Sans, aspecto profesional.** No pidió funciones nuevas ni cambiar cómo se usa la app.
+
+## 2. Qué encontré (medido el 2026-12-24, en 390 × 844 con datos de ejemplo)
+
+| Qué | Hoy | Por qué molesta |
+|---|---|---|
+| Casillas de peso, reps y RIR | Letra de **15 px** en las 48 casillas de una sesión (`.cell`) | El iPhone **acerca la pantalla solo** al tocar un campo de menos de 16 px, y queda acercada. Es la causa más probable del «zoom». Los demás campos ya tienen 16. |
+| Letras | **3 a la vez**: Barlow Condensed (títulos y números), Inter (texto) y Open Sans (marca) | Los títulos angostos y muy gruesos son lo que más se ve «de novato». |
+| Tamaños de letra | **26 distintos** (8,5; 9,5; 10; 10,5; 11; 11,5; 12; 12,5…) | Nada se ve alineado ni parte del mismo sistema. |
+| Entrenar | Un ejercicio de 3 series mide **434 px**; la sesión, casi 4 pantallas | Se ve un ejercicio y un pedazo del otro. |
+| Inicio | El muñeco ocupa casi media pantalla; el total, 1,6 pantallas | Lo útil (qué falta esta semana) queda abajo. |
+| Carga de letras | 4 archivos, unos **92 KB**, desde Google, y la app espera esa hoja para dibujar | Frena la primera apertura con mala señal. |
+
+Lo que ya está bien: ninguna pantalla se sale de lado (probado en 320, 360 y 390), los bordes del iPhone están cuidados y las zonas de toque ya se agrandaron. **No hay que rehacer la app: hay que ordenar la letra, los tamaños y los espacios.**
+
+Sin comprobar en un iPhone de verdad: el acercamiento de las casillas. Es un comportamiento conocido de Safari, pero aquí solo hay Chrome.
+
+## 3. La letra: Google Sans
+
+- Se puede usar: es libre y gratis desde noviembre de 2025 (licencia SIL OFL, también para uso comercial). No confundir con Product Sans, que sigue siendo solo de Google.
+- Un solo archivo de **36 KB** trae todos los grosores de 400 a 700, contra los 92 KB de hoy. Tiene los acentos, la ñ y números del mismo ancho (`tabular-nums`).
+- Va **dentro de la app** (`app/fuentes/`), no desde Google: abre más rápido, funciona sin señal y no avisa a Google cada vez.
+- La marca WOODGYM es una imagen y no cambia.
+
+## 4. Prueba rápida
+
+Se inyectó `docs/plan-diseno-movil.css` sobre la app, sin tocarla. Es solo para ver la dirección; no es el diseño final ni código para copiar.
+
+| Entrenar | Inicio | Entrenamiento |
+|---|---|---|
+| ![Sesión, hoy y prueba](img/plan-diseno-sesion.jpg) | ![Inicio, hoy y prueba](img/plan-diseno-inicio.jpg) | ![Entrenamiento, hoy y prueba](img/plan-diseno-entrenamiento.jpg) |
+
+Trampas que ya mostró:
+
+- **Tildes cortadas**: «MIÉRCOLES» y «SÁBADO» quedan sin tilde en las hojas de la semana. `.sem-n` tiene `line-height: 1` con `overflow: hidden`, y Google Sans es más alta. Revisar todo lo que tenga las dos cosas.
+- **Textos más anchos**: Google Sans ocupa entre 30 y 40 % más que Barlow Condensed (y casi 5 % menos que Inter). Hay que revisar títulos largos, los días y casillas con `102,5`.
+- **Símbolos que no trae**: ▲ ▼ ✓ ✕ ★ ⇅. Usar dibujos (SVG) o dejar la letra del sistema, y mirarlos en iPhone y Android.
+- **Reglas repetidas**: la hoja de estilos tiene unas 1.700 líneas y la misma clase aparece en varios lugares (`.cell` en cinco). Cambiar solo la primera no basta.
+
+## 5. Etapas (un PR cada una)
+
+En cada una: fotos de antes y después para Franco, enlace `woodgym.fit/pr/N/` para probar en el celular, y se fusiona solo con su visto bueno.
+
+1. **Letra y zoom.** `.cell` a 16 px. Google Sans dentro de la app, con su licencia, en `--display` y `--body`; fuera Barlow, Inter y el enlace a Google. Actualizar la lista de `app/sw.js`, `scripts/artefacto/armar.py` si hace falta y las páginas `app/privacidad.html` y `app/autorizar.html`, que hoy usan la letra del sistema. Arreglar tildes y textos cortados.
+2. **Medidas.** Pasar de 26 tamaños a 7 (abajo) y a espacios de 4, 8, 12, 16 y 24, como variables en `:root`. Es la base de todo lo que sigue.
+3. **Entrenar** (la pantalla que más se usa). Meta: que se vean casi dos ejercicios. Ideas: `kg`, `reps` y `RIR` una sola vez en la cabecera y no en cada fila, «Última vez» en una línea, encabezado y «Guíame en esta sesión» más bajos. Mostrar dos propuestas en imagen antes de programar.
+4. **Inicio.** Muñeco más chico y lo que falta de la semana más arriba.
+5. **Entrenamiento, ejercicios, ficha y Editar rutina.**
+6. **Progreso, Cuenta, entrada y todas las ventanas.**
+7. **Repaso final** en celulares reales, con los cinco temas.
+
+Tamaños propuestos (para ajustar en la etapa 2 mirando el resultado):
+
+| Uso | Tamaño | Grosor |
+|---|---|---|
+| Número destacado | 24 | 600 |
+| Título de página | 18 | 600 |
+| Título de tarjeta · casillas | 16 | 600 · 500 |
+| Texto y botones | 14 | 400 · 600 |
+| Texto secundario, pestañas | 12 | 400 · 500 |
+| Etiquetas | 11 | 500 |
+| Rótulos de gráficos | 10 | 500 |
+
+## 6. Cómo saber que quedó bien
+
+- Ningún campo bajo 16 px. **No** arreglarlo con `maximum-scale` ni `user-scalable=no`: le quita el zoom a quien lo necesita.
+- Una sola letra (más la imagen de la marca) y 7 tamaños.
+- Un ejercicio de 3 series en 350 px o menos (hoy 434); la sesión de ejemplo en 3 pantallas o menos (hoy 3,9); Inicio en 1,3 (hoy 1,6).
+- Lo que se toca sigue en 44 px, aunque se vea más chico. El texto que se lee, 12 px o más (así quedó el 2026-12-11, ver la bitácora).
+- Nada cortado ni salido de lado en 320, 360, 390 y 430 px, con los cinco temas.
+- `probar_app.cjs` completo y `verificar.sh` en `TODO OK`. Abrir ventanas y arrastrar no puede quedar más lento.
+
+Para medir y sacar las fotos de todas las pantallas:
+
+```
+node scripts/pruebas/medir_pantallas.cjs /tmp/hoy                                   # la app como está
+node scripts/pruebas/medir_pantallas.cjs /tmp/prueba docs/plan-diseno-movil.css     # con la prueba encima
+node scripts/pruebas/medir_pantallas.cjs /tmp/chico "" 320 640                      # otro tamaño de pantalla
+```
+
+## 7. Lo que no se toca sin preguntar
+
+Está decidido en `DECISIONES.md`:
+
+- **El muñeco en grande en Inicio lo pidió Italo** (2026-12-01). Achicarlo (etapa 4) necesita su visto bueno.
+- Los íconos de los encabezados (Italo) y su alto de 57 px (Franco, 2026-12-11): la etapa 2 los bajaría a unos 48.
+- El vidrio y sus cuatro esquinas (10, 12, 16, 22), los cinco temas y los colores del muñeco.
+- Editar rutina sin vidrio ni animaciones: en el Android de Italo hacía destellos.
+- El descanso en una línea fina de 18 px arriba de la serie que viene.
+
+## 8. Preguntas para Franco al empezar
+
+Si no contesta, vale lo que va entre paréntesis.
+
+1. ¿Me mandas 2 o 3 capturas de tu celular donde veas el zoom, y el modelo? Sirve también saber si tienes «Zoom de pantalla» activado (Ajustes → Pantalla y brillo). (Parto por las casillas.)
+2. ¿Hay alguna app que te guste cómo se ve? (Tomo como guía las de Google: limpia, letra mediana, poco grosor.)
+3. ¿Italo está de acuerdo con el muñeco más chico en Inicio? (La etapa 4 espera; las otras siguen.)
+
+## 9. Skills
+
+- **`frontend-design`, de Anthropic**: la recomendada. Está en el directorio de plugins de Claude; si no aparece en la sesión, su texto está en `github.com/anthropics/skills`, carpeta `skills/frontend-design`. Empuja a diseños llamativos: aquí manda el pedido de Franco (limpio, profesional, compacto).
+- En la auditoría del vidrio (2026-12-11) se usaron las de Emil Kowalski (animaciones) y UI/UX Pro Max. Son de terceros: leerlas antes de instalarlas.
+
+Fuentes: [preguntas frecuentes de Google Fonts](https://developers.google.com/fonts/faq) · [licencia de Google Sans](https://github.com/google/fonts/tree/main/ofl/googlesans) · [zoom de los campos en iPhone](https://weblog.west-wind.com/posts/2023/Apr/17/Preventing-iOS-Textbox-Auto-Zooming-and-ViewPort-Sizing)
