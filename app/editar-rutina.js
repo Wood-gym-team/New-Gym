@@ -25,14 +25,14 @@ function altOtros(d, sin) {
     .sort((x, y) => pt(y[1]) - pt(x[1]) || x[1].n.localeCompare(y[1].n, 'es'));
 }
 // La lista de abajo parte con S.altN ejercicios y crece al bajar: dibujar los 300 de una vez demoraba la ventana (2026-12-24)
-const ALT_TANDA = 24;
+const ALT_TANDA = () => Math.max(24, Math.ceil(innerHeight / 35)); // en una pantalla muy alta, 24 no alcanzan para poder bajar
 const altOtroFila = id => S.altElige ? altFila(id, null, 'altPone', `${id},${S.altElige.k}`)
   : altFila(id, null, 'altAbre', id, `id:${id}`, '', S.altAbre === id ? altDet(id, 'Agregar', 'altOtro', id) : '');
 const altTanda = (d, de, a) => altOtros(d).slice(de, a).map(([id]) => altOtroFila(id)).join('');
 document.addEventListener('scroll', ev => {
   const h = ev.target; if (!h.classList || !h.classList.contains('alt-sheet') || h.scrollTop + 2 * h.clientHeight < h.scrollHeight) return;
   const l = document.getElementById('altOtros'), d = DAY[S.ed]; if (!l || !d || S.altN >= Object.keys(EX).length) return;
-  l.insertAdjacentHTML('beforeend', altTanda(d, S.altN, S.altN + ALT_TANDA)); S.altN += ALT_TANDA;
+  l.insertAdjacentHTML('beforeend', altTanda(d, S.altN, S.altN + ALT_TANDA())); S.altN += ALT_TANDA();
 }, { capture: true, passive: true });
 // Al tocar un ejercicio cambian solo las filas distintas: la lista no se mueve ni se vuelven a cargar sus fotos
 const ALT_HOJA = '[data-a="altSheetClose"] > .alt-sheet';
@@ -218,7 +218,7 @@ const EDITAR_ACC = {
   altQuitar(v) { const [i, k] = v.split(',').map(Number), d = DAY[i]; if (d && d.alts.length > 1) { const [x] = d.alts.splice(k, 1); d.noSug = [...(d.noSug || []), x]; resetSession(); } },
   altMove(v) { const [i, d] = v.split(',').map(Number); move(DAY[S.ed].alts, i, d); afterAltEdit(); },
   altDel(v) { const a = DAY[S.ed].alts; if (a.length > 1) { a.splice(+v, 1); afterAltEdit(); } },
-  altSheet(v, si) { S.ed = si; S.altSheet = true; S.altN = ALT_TANDA; S.altY = 0; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; },
+  altSheet(v, si) { S.ed = si; S.altSheet = true; S.altN = ALT_TANDA(); S.altY = 0; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; },
   // Cancelar deja las opciones como estaban al abrir la hoja
   altCancela() { const d = DAY[S.ed], c = S.altCopia; if (d && c) { d.alts = [...c.alts]; d.noSug = [...c.noSug]; afterAltEdit(); S.alt[S.ed] = c.alt || 0; S.draft = makeDraft(S.si); } S.altSheet = false; S.altElige = null; S.altAbre = null; S.altCopia = null; },
   altAbre(v) { S.altAbre = S.altAbre === v ? null : v; },

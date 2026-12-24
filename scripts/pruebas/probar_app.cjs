@@ -322,8 +322,9 @@ const PRUEBAS = {
   async 'abrir y cerrar ventanas no rehace lo de atrás y deja lo mismo'({ pg }) {
     // deja una marca en la pantalla de atrás: si se rehace, se pierde. Después compara con rehacer todo desde cero
     const toca = (...a) => pg.evaluate(a => {
-      const R = document.getElementById('root'), ver = () => sinReloj(R.innerHTML).replace(/ (entrando|pulse|enter)\b/g, '').replace(/ style="[^"]*"/g, '').replace(/>\s+/g, '>').replace(/\s+</g, '<');
-      R.querySelector('main').marca = true; act(...a); const igual = !!R.querySelector('main').marca, x = ver(); render(); return [igual, x === ver()];
+      // se parte recién dibujado, por si justo llegó algo de la nube; salvo con una casilla escrita a mano
+      const limpio = ![...document.querySelectorAll('main input.cell')].some(e => e.value !== e.defaultValue), R = document.getElementById('root'), ver = () => sinReloj(R.innerHTML).replace(/ (entrando|pulse|enter)\b/g, '').replace(/ style="[^"]*"/g, '').replace(/>\s+/g, '>').replace(/\s+</g, '<');
+      if (limpio) render(); R.querySelector('main').marca = true; act(...a); const igual = !!R.querySelector('main').marca, x = ver(); render(); return [igual, x === ver()];
     }, a);
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg);
     for (const a of [['prioSheet'], ['prioClose'], ['altSheet'], ['altAbre', 'k:0'], ['altToca', '0'], ['altEligeNo'], ['altSheetClose'], ['exInfo', 'press_banca_barra'], ['exInfoClose'], ['restAbrir'], ['restNo']]) igual(await toca(...a), [true, true], a.join(' '));
@@ -337,17 +338,18 @@ const PRUEBAS = {
   async 'ordena tus opciones: la lista crece al bajar y no salta al tocar un ejercicio'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const lista = () => pg.evaluate(() => [...document.querySelectorAll('#altOtros > .alt-f')].map(x => x.dataset.v)), todos = await pg.evaluate(() => { act('altSheet'); return altOtros(DAY[S.ed]).map(([id]) => id); });
-    await espera(400); const n = (await lista()).length; igual(n < 40 && todos.length > 200, true, 'parte con pocos');
-    const bajar = y => pg.evaluate(y => { const h = document.querySelector('.alt-sheet'); h.scrollTop = y === 'fin' ? h.scrollHeight : y; }, y);
+    await centro(pg, '#altOtros > .alt-f'); const n = (await lista()).length; igual(n < 40 && todos.length > 200, true, 'parte con pocos');
+    // baja hasta que haya al menos tantas filas
+    const bajar = (min, cuando) => hasta(async () => { await pg.evaluate(() => { const h = document.querySelector('.alt-sheet'); h.scrollTop = h.scrollHeight; }); return (await lista()).length >= min; }, cuando);
     const pos = id => pg.evaluate(id => { const f = document.querySelector(`#altOtros > [data-v="${id}"]`), y = f.getBoundingClientRect().top; return [Math.round(y), f.classList.contains('abierta')]; }, id);
-    for (const y of [1500, 3000, 4500]) { await bajar(y); await espera(120); }
-    const id = await pg.evaluate(() => [...document.querySelectorAll('#altOtros > .alt-f')].find(f => f.getBoundingClientRect().top > 420).dataset.v), [y0] = await pos(id);
+    await bajar(60, 'crece al bajar'); await pg.evaluate(() => { document.querySelector('.alt-sheet').scrollTop = 2500; });
+    const id = await pg.evaluate(() => [...document.querySelectorAll('#altOtros > .alt-f')].find(f => f.getBoundingClientRect().top > 420).dataset.v); await centro(pg, `#altOtros > [data-v="${id}"]`); const [y0] = await pos(id);
     await pg.touchscreen.tap(150, y0 + 30); await hasta(async () => (await pos(id))[1], 'se abre el detalle'); igual(Math.abs((await pos(id))[0] - y0) <= 12, true, 'el tocado sigue bajo el dedo');
-    await pg.evaluate(id => act('altOtro', id), id); await espera(100); igual(await pg.evaluate(() => document.querySelector('.alt-sheet').scrollTop), 0, 'elegir cuál reemplaza parte arriba');
-    await pg.evaluate(() => act('altEligeNo')); await espera(100); igual(Math.abs((await pos(id))[0] - y0) <= 12, true, 'volver deja la lista donde estaba');
-    for (let i = 0; i < 18; i++) { await bajar('fin'); await espera(60); } igual(await lista(), todos, 'al final están todos, en orden y sin repetir');
-    await pg.evaluate(() => { act('altSheetClose'); act('altSheet'); }); await espera(100); igual([(await lista()).length, await pg.evaluate(() => document.querySelector('.alt-sheet').scrollTop)], [n, 0], 'al abrir de nuevo parte arriba');
-    await pg.evaluate(() => act('altToca', '0')); for (let i = 0; i < 18; i++) { await bajar('fin'); await espera(60); }
+    await pg.evaluate(id => act('altOtro', id), id); igual(await pg.evaluate(() => document.querySelector('.alt-sheet').scrollTop), 0, 'elegir cuál reemplaza parte arriba');
+    await pg.evaluate(() => act('altEligeNo')); await centro(pg, `#altOtros > [data-v="${id}"]`); igual(Math.abs((await pos(id))[0] - y0) <= 12, true, 'volver deja la lista donde estaba');
+    await bajar(todos.length, 'llega al final'); igual(await lista(), todos, 'al final están todos, en orden y sin repetir');
+    await pg.evaluate(() => { act('altSheetClose'); act('altSheet'); }); igual([(await lista()).length, await pg.evaluate(() => document.querySelector('.alt-sheet').scrollTop)], [n, 0], 'al abrir de nuevo parte arriba');
+    await pg.evaluate(() => act('altToca', '0')); await bajar(todos.length, '«Cambiar por…» llega al final');
     igual((await lista()).map(v => v.split(',')[0]), todos, '«Cambiar por…» también crece'); await pg.click(`#altOtros > [data-v="${todos.at(-1)},0"]`); igual(await pg.evaluate(() => DAY[S.ed].alts[0]), todos.at(-1), 'y se puede elegir el último');
   },
   async 'ordena tus opciones se arrastra'({ pg }) {
