@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-24 | Claude (Franco), agregar un entrenamiento desde un día vacío | `claude/vibrant-wright-cjke0d` | `semVer` y `semAgregaSheet` en `app/semana.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -61,6 +62,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Agregar un entrenamiento desde un día vacío
+
+- Franco pidió que, al tocar un día vacío de la pizarra, se le pueda agregar un entrenamiento. Se abre una ventana con las rutinas; tocar una la deja en ese día. «+ Crear rutina» desde ahí también queda en ese día.
+- Al cerrar la ventana queda «Libre» y el botón «+ Agregar entrenamiento» bajo la pizarra. Un día ya entrenado sin rutina no abre la ventana: solo muestra el botón.
+- Prueba nueva en `probar_app.cjs` y pantalla `agregaDia` en `revisar_cortes.cjs`.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Pizarra de los días de la semana
 
