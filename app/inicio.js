@@ -24,12 +24,13 @@ function viewInicioApp() {
 
 // Inicio: el muñeco grande con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
 function musculosInicio() {
+  const vol = volumenDatos();
   return `<section class="inicio-seccion inicio-musculos">
     <div class="slot-head"><h2>Músculos de la semana</h2></div>
-    <p class="small vol-res">${volumenDatos().resumen}</p>
+    <p class="small vol-res">${vol.resumen}</p>
     <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
-    ${volumenSemana()}
+    ${volumenSemana(vol)}
   </section>`;
 }
 // Volumen de la semana por grupo (Franco 2026-12-11): series que llevas contra la meta mínima de cada músculo
@@ -51,10 +52,10 @@ function volumenDatos() {
     : `Faltan <b>${fmt(falta)} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
   return { filas, resumen };
 }
-function volumenSemana() {
+function volumenSemana({ filas }) {
   return `<div class="vol">
     <div class="vol-cab"><h3>Volumen de la semana</h3><button class="vol-editar" data-a="metasAbrir" aria-label="Editar las metas de series por semana">Metas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
-    ${volumenDatos().filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="pag" data-v="mus" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
+    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="pag" data-v="mus" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
       <span class="vol-g">${f.g}</span>
       <span class="vol-barra" aria-hidden="true"><i style="width:${f.p}%"></i></span>
       <span class="vol-n num">${fmt(f.llevas)}<small>/${fmt(f.meta)}</small></span>

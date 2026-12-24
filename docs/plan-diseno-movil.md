@@ -55,7 +55,7 @@ En cada una: fotos de antes y después para Franco. **Desde el 2026-12-24 Franco
 4. **Inicio.** (Hecha el 2026-12-24 sin achicar el muñeco; ver «Etapa 4» abajo.) Muñeco más chico y lo que falta de la semana más arriba.
 5. **Entrenamiento, ejercicios, ficha y Editar rutina.** (Hecha el 2026-12-24; ver «Etapa 5» abajo.)
 6. **Progreso, Cuenta, entrada y todas las ventanas.** (Hecha el 2026-12-24; ver «Etapa 6» abajo.)
-7. **Repaso final** en celulares reales, con los cinco temas.
+7. **Repaso final** en celulares reales, con los cinco temas. (Temas listos el 2026-12-24; ver «Etapa 7» abajo. Falta probar en celulares reales.)
 
 Tamaños propuestos (para ajustar en la etapa 2 mirando el resultado):
 
@@ -126,6 +126,25 @@ Tamaños propuestos (para ajustar en la etapa 2 mirando el resultado):
 - **«Ordena tus opciones»**: A, B y C usan todo el ancho; antes quedaban más angostas que el resto de la lista.
 - **Aviso para instalar la app** (`app/instalar.js`): usa las medidas de `:root`. `verificar.sh` ahora revisa también los `app/*.js`.
 - Progreso, la entrada y las demás ventanas se revisaron una por una y no cambian: Progreso ya cabe en una pantalla y el resto quedó con las medidas de la etapa 2.
+
+### Etapa 7: cómo quedó
+
+![Antes de todo el rediseño y después](img/diseno-final.jpg)
+
+Se comparó la app de antes del rediseño (`93fa007`) con la de ahora, en los cinco temas:
+
+| | Antes | Ahora | Meta |
+|---|---|---|---|
+| Ejercicio de 3 series | 434 px | ~345 px | 350 o menos |
+| Sesión de ejemplo | 3,9 pantallas | 3,1 | 3 o menos |
+| Inicio | 1,6 pantallas | 1,45 | 1,3 (necesita achicar el muñeco) |
+| Entrenamiento | 1.170 px | 1.030 px | |
+| Cuenta | 1.066 px | 937 px | |
+
+- **Contraste**: ningún texto lo pierde en las 8 pantallas principales. El único bajo es el nombre del día de hoy en el calendario, que ya venía así.
+- **Cortes**: ninguno en 320, 360, 390 y 430 px. En 320 px se corrigieron «Entrenamiento» y «Tren inferior», que se pasaban 1 o 2 px.
+- **Velocidad**: abrir pestañas y ventanas tarda lo mismo; dibujar la sesión, un poco menos (de ~104 a ~90 ms con el procesador 4 veces más lento).
+- **Falta**: probar en un iPhone y un Android de verdad, sobre todo que tocar una casilla ya no acerque la pantalla.
 
 ## 6. Cómo saber que quedó bien
 
