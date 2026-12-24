@@ -118,6 +118,7 @@ async function leerRegistro() {
     const u = EJEMPLO ? (await DB.series.ultimaVez(id, { sinSesion: sid }))?.series : ultimaDe(porEj.get(id), sid);
     const ss = (u || []).filter(x => !x.drop_de);
     EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? 2), corporal: esDominada(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
+    if (ss.length) EX[id].last.jump = esSalto(id, EX[id].last.w, porEj.get(id).filter(x => x.sesion_id !== ss[0].sesion_id && x.hecha_en < ss[0].hecha_en), sid);
   }));
   const lunes = lunesDe(new Date()), desde = new Date(lunes); desde.setDate(desde.getDate() - 7 * 12);
   const ses = await DB.sesiones.listar({ desde: desde.toISOString() });
@@ -147,6 +148,12 @@ async function leerRegistro() {
   RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMGM[a] || []).forEach(src => { const im = new Image(); im.src = src; }))));
 }
 
+// ¿La última vez se subió el peso? La sesión que sigue valida ese salto (plan, en index.html; regla de Italo 2026-11-24).
+// Solo un salto normal: una diferencia grande suele ser otra rutina con otro rango, no una subida.
+function esSalto(id, w, antes, sinSesion) {
+  const ss = ultimaDe(antes, sinSesion).filter(x => !x.drop_de), u = ss[ss.length - 1], de = u ? kgDe(u.peso, u.unidad) ?? 0 : 0;
+  return de > 0 && w - de > .6 && w - de <= Math.max(2 * stepOf(EX[id]), de * .15);
+}
 // Series de la última sesión en que se hizo un ejercicio, sin contar la de hoy (igual que DB.series.ultimaVez)
 function ultimaDe(filas, sinSesion) {
   let u = null;

@@ -20,14 +20,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184, 195, 196, 197, 198, 199 y 200, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
+- [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195 a 202, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
 - [x] **Italo: probar los arrastres en su Android** (PR 182; Franco avisó el 2026-12-23 que Italo lo probó y lo aprobó): mover ejercicios en Editar rutina hasta el borde, cambiar A y B, llevar rutinas entre días y «Ordena tus opciones». Avisar si destella o queda en blanco.
 - [ ] **Vidrio: probar en Android** (Franco, 2026-12-11): el PR #132 está en producción desde el 2026-12-11 y Franco lo confirmó en su iPhone (la app instalada se actualizó). Falta que Italo abra la app una vez en su Android con señal; desde ahí se actualiza sola.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
 - [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29; revisado el 2026-12-24): enteras en `main` están `7mdb5s`, `i23p8e`, `ly2hj8`, `qt1knu` y `t8ihge`. Las demás tienen algo sin fusionar de PR cerrados o abiertos: mirar antes de borrar. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
-- [ ] **App v1, faltantes conocidos** (2026-11-26): validación del salto de peso ("jump") en la progresión. (El aviso de versión nueva quedó hecho el 2026-12-11; «Agregar ejercicio a hoy» ya no queda en la rutina desde el 2026-12-24.)
+- [x] **App v1, faltantes conocidos** (2026-11-26; listos el 2026-12-24): validación del salto de peso ("jump") en la progresión. (El aviso de versión nueva quedó hecho el 2026-12-11; «Agregar ejercicio a hoy» ya no queda en la rutina desde el 2026-12-24.)
 
 - [x] **Día 4 de rescate** (2026-11-26): Italo lo pidió el 2026-12-05 como rutina automática **Comodín** en Entrenamiento (PR del hilo "Recuperar series pendientes automáticamente").
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
@@ -52,6 +52,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · La sesión que sigue a una subida de peso valida el salto
+
+- Era el último faltante de la v1. La regla de Italo del 2026-11-24 ya estaba en `plan()`, pero la app nunca le avisaba que la vez pasada se había subido el peso, así que no se aplicaba.
+- Ahora, si la vez pasada se subió el peso: alguna serie bajo el mínimo del rango sugiere bajar un poco; 3 o más en reserva en la última sugiere subir más. Una línea en el slot dice por qué, y se apaga con «Mensajes de guía».
+- `esSalto` (`app/guardar.js`) compara con la vez anterior a esa. Solo cuenta un salto normal (hasta dos saltos del equipo o 15 %): uno más grande suele ser otra rutina con otro rango.
+- Es solo una sugerencia: el peso se sigue escribiendo a mano. En las dominadas y otros de peso corporal no se aplica.
+- Una prueba nueva con cinco casos.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Lo agregado a hoy va solo por hoy
 

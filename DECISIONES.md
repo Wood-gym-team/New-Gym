@@ -71,7 +71,7 @@
 - Rango de repeticiones + **RIR 1-2 en cada serie**. Es normal que las reps bajen de serie en serie (10, 9, 8).
 - Se registra **peso, reps y RIR** de cada serie.
 - **Subir peso** cuando la **última serie** llega al tope del rango con RIR 1-2. Salto de **~5-8%** o el mínimo del equipo. Con el peso nuevo la última serie debería caer cerca del mínimo.
-- **Sesión siguiente al salto**: RIR ≥ 3 → el salto fue chico, subir más. Bajo el mínimo → fue grande, bajar un poco.
+- **Sesión siguiente al salto**: RIR ≥ 3 → el salto fue chico, subir más. Bajo el mínimo → fue grande, bajar un poco. (En la app desde el 2026-12-24, como sugerencia y con una línea que dice por qué.)
 - Descanso: **2-3 min en compuestos**, 60-90 s en aislados.
 - Al iniciar un ejercicio: mostrar peso/reps/RIR de **cada serie de la sesión anterior** y la **meta de reps por serie de hoy**.
 - Compuestos siempre a 1-2 RIR. Aislados a 1-2 RIR salvo la última serie, que puede ir al fallo. Explicar por qué (fallar en sentadilla cansa mucho y aporta poco). (Italo, 2026-11-23)

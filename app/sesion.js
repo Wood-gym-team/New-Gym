@@ -39,7 +39,7 @@ function sesionGuiadaHtml() {
           <p class="small muted">Meta: ${target(si, i).r} repeticiones${lo === hi ? '' : ` · Rango: ${lo}–${hi}`}</p>
           ${puedeGuiarPeso(si) ? `<button class="btn ghost block" data-a="pesoGuia">${S.pesosIniciales[id] == null ? 'Ayúdame a elegir el peso' : 'Cambiar peso inicial'}</button>` : ''}
           ${dom ? '<p class="small muted">0 = peso corporal · + lastre · − asistencia</p>' : ''}
-          ${parecidoTxt(si)}
+          ${parecidoTxt(si)}${saltoTxt(si)}
           <div class="sesion-guia-campos">
             <label>Peso (${u})<input class="txt cell" inputmode="${dom ? 'text' : 'decimal'}" data-set="${i}" data-f="w" value="${esc(enUnidad(S.draft.w, u))}"></label>
             <label>Repeticiones hechas<input class="txt cell" inputmode="numeric" data-set="${i}" data-f="r" value="${esc(S.draft.r)}"></label>
@@ -74,6 +74,13 @@ function puedeGuiarPeso(si) {
   return !logsFor(si).length && !S.logs.some(l => l.ex === id);
 }
 
+// La sesión que sigue a una subida de peso: por qué hoy se sugiere otro
+function saltoTxt(si) {
+  if (!conAyuda('mensajes') || logsFor(si).length || S.pesosIniciales[exIdOf(si)] != null) return '';
+  const p = plan(si), u = unidadDe(si), kg = w => `${fmt(enUnidad(w, u))} ${u}`;
+  return p.why === 'grande' ? `<p class="small muted">La vez pasada subiste a ${kg(p.from)} y no llegaste a ${DAY[si].reps[0]} repeticiones en todas las series. Hoy prueba con ${kg(p.w)}.</p>`
+    : p.why === 'chico' ? `<p class="small muted">La vez pasada subiste a ${kg(p.from)} y te sobraron 3 o más repeticiones. Hoy puedes subir a ${kg(p.w)}.</p>` : '';
+}
 // De dónde sale el peso sugerido la primera vez, para que se entienda que es aproximado (Italo 2026-12-23)
 function parecidoTxt(si) {
   const id = exIdOf(si), p = S.pesosIniciales[id] == null && !logsFor(si).some(l => l.ex === id) ? pesoParecido(si) : null;
@@ -226,7 +233,7 @@ function slotCard(si) {
       ${notaLinea(si)}
       ${act0 ? swapHtml : ''}
       ${puedeGuiarPeso(si) ? `<button class="btn ghost peso-inicial-entrada" data-a="pesoGuia">${S.pesosIniciales[exIdOf(si)] == null ? 'Elegir peso inicial' : 'Cambiar peso inicial'}</button>` : ''}
-      ${parecidoTxt(si)}
+      ${parecidoTxt(si)}${saltoTxt(si)}
       ${chosen ? `<div class="setlist">
         ${dom ? `<p class="small muted">0 = peso corporal · + lastre · − asistencia (elástico o máquina)</p>
         ${pesoDelPerfil() == null ? '<button class="btn ghost peso-corporal-entrada" data-a="perfilAbrir">Agregar peso corporal</button>'
