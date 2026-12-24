@@ -416,6 +416,12 @@ const PRUEBAS = {
     await pg.evaluate(() => { act('pagCerrar'); act('empLibre', 'curl_martillo'); S.exAcc = 'plancha'; act('exAccHoy'); S.si = 0; S.draft = makeDraft(0); Object.assign(S.draft, { w: 12, r: 10, rir: 2 }); act('log'); act('finSi'); });
     igual(await pg.evaluate(() => { const r = S.libGuardar && RUT.find(r => r.id === S.libGuardar.id); return r && r.slots.length; }), 2, 'sin rutina se conservan para guardarla');
   },
+  async 'entrar con Google pregunta con qué cuenta'({ pg }) {
+    let ida = null; await pg.route(/auth\/v1\/authorize/, r => { ida = new URL(r.request().url()).searchParams; return r.fulfill({ status: 204 }); });
+    await pg.evaluate(() => { S.pantalla = 'login'; S.loginF = {}; render(); }); await pg.click('[data-a="lgGoogle"]');
+    await hasta(() => ida, 'la ida a Google');
+    igual([ida.get('provider'), ida.get('prompt'), ida.get('code_challenge_method')], ['google', 'select_account', 's256'], 'siempre deja elegir la cuenta');
+  },
   async 'la burbuja anota solo texto que se ve'({ pg }) {
     const r = await pg.evaluate(() => {
       const b = document.querySelector('nav.tabs [data-v="hoy"]').getBoundingClientRect(), de = [fbElemento(b.left + b.width / 2, b.top + b.height / 2)];
