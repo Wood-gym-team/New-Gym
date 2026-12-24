@@ -374,6 +374,41 @@ const PRUEBAS = {
     await pg.evaluate(() => act('hsBorrarSes')); igual([await hoja('hsCerrar'), await pg.evaluate(() => S.hsVer.confirmar)], [y, true], 'el botón para confirmar sigue a la vista');
     await pg.evaluate(() => act('hsDel', S.hsVer.series.at(-1).id)); igual(await hoja('hsCerrar') > y - 120, true, 'borrar una serie no salta arriba');
   },
+  async 'si la rutina cambia desde otro dispositivo, la sesión en curso sigue con lo suyo'({ pg, s }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    // opción C en el primero, con dos series, y una serie en el último
+    const [rut, primero, segundo, ultimo] = await pg.evaluate(() => { act('pick', '2'); for (const i of [0, 0, DAY.length - 1]) { S.si = i; S.draft = makeDraft(i); Object.assign(S.draft, { w: 20 + i, r: 10, rir: 2 }); act('log'); } return [RUT[S.rut].id, DAY[0], DAY[1], DAY.at(-1)]; });
+    const c = primero.alts[2], z = ultimo.alts[0], otro = await pg.evaluate(() => cola.then(() => new Promise(r => setTimeout(r, 300)))).then(() => s.T.rutinas.get(rut));
+    let hora = Date.now(); const cambia = async x => {
+      const t = new Date(hora += 60000).toISOString(); s.T.rutinas.set(rut, { ...otro, ...x, actualizado_en: t, servidor_en: t });
+      for (let v = 0; v < 2; v++) { await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => !DB.estado().sincronizando && HIST.length > 10), 'abre y baja lo nuevo'); }
+    };
+    const hoy = () => pg.evaluate(() => { useDay(S.rut); render(); return [S.logs.map(l => [DAY[l.si].id, l.ex, l.w]), viewOrder().map(i => DAY[i].id)]; });
+    const series = [[primero.id, c, 20], [primero.id, c, 20], [ultimo.id, z, 20 + otro.slots.length - 1]], elegida = () => pg.evaluate(id => exIdOf(DAY.findIndex(d => d.id === id)), primero.id), orden = otro.slots.map(d => d.id);
+    await cambia({ slots: otro.slots.slice().reverse() });
+    igual([await hoy(), await elegida()], [[series, orden], c], 'otro orden: cada serie con su ejercicio, y el orden de hoy no cambia');
+    igual(await pg.evaluate(() => S.logs.length === 3 && RUT[S.rut].slots[0].id), ultimo.id, 'la rutina sí toma el orden nuevo');
+    await cambia({ slots: otro.slots.slice(1, 2) });
+    igual(await hoy(), [series, [primero.id, segundo.id, ultimo.id]], 'los que se quitaron siguen por hoy si tienen series');
+    igual(await pg.evaluate(() => { act('unit'); return cola.then(() => DB.rutinas.listar()).then(l => l.find(r => r.id === RUT[S.rut].id).slots.length); }), 1, 'sin volver a la rutina guardada');
+    await cambia({ slots: otro.slots.map(d => ({ ...d, alts: d.alts.slice(0, 1) })) });
+    igual([(await hoy())[0], await elegida()], [series, primero.alts[0]], 'sin la opción elegida: abre y queda la A');
+    await cambia({ borrado: true });
+    igual([(await hoy())[0], await pg.evaluate(() => RUT[S.rut].libre)], [series, true], 'rutina borrada: el entrenamiento sigue');
+  },
+  'una sesión en curso dañada no impide abrir la app': Object.assign(async ({ pg }) => {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg, { w: 20, r: 10 }); await espera(400);
+    const n = await pg.evaluate(async () => { await cola; S.pantalla = 'cargando'; /* que al salir no la guarde de nuevo */ for (const k of Object.keys(localStorage)) if (k.startsWith('gym-sesion-')) { const o = JSON.parse(localStorage[k]); o.order = 5; o.logs = [{ si: 0, ex: 'no-existe' }, null]; localStorage[k] = JSON.stringify(o); } return (await DB.series.entre('', '9999')).length; });
+    await pg.reload(); await pg.waitForSelector('nav.tabs');
+    igual(await pg.evaluate(async () => [S.logs.length, S.startAt, (await DB.series.entre('', '9999')).length, !!document.getElementById('avisoBreve')]), [0, null, n, true], 'abre sin la sesión, con las series guardadas y avisando');
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); igual(await pg.evaluate(() => !!document.getElementById('avisoBreve')), false, 'la próxima vez abre normal');
+  }, { conErrores: true }),
+  async 'quitar una opción en Editar conserva la elegida en la sesión'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const c = await pg.evaluate(() => { act('pick', '2'); Object.assign(S.draft, { w: 20, r: 10, rir: 2 }); act('log'); const c = exIdOf(0); act('rutEdit', S.rut); act('altQuitar', '0,0'); return c; });
+    igual(await pg.evaluate(() => { act('edClose'); useDay(S.rut); return [exIdOf(0), S.logs.length]; }), [c, 1], 'sale la A: sigue la que elegiste');
+    await pg.evaluate(() => { act('rutEdit', S.rut); act('altQuitar', '0,1'); act('edClose'); }); igual(await pg.evaluate(() => { useDay(S.rut); render(); return DAY[0].alts.indexOf(exIdOf(0)); }), 0, 'sale la elegida: queda la A');
+  },
   async 'ordena tus opciones se arrastra'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const [a, b, ...resto] = await pg.evaluate(() => { S.si = DAY.findIndex(d => d.alts.length > 1); act('altSheet'); return DAY[S.ed].alts; }); await espera(400);
