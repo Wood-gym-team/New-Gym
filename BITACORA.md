@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-24 | Claude (sesión "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | lo agregado a hoy (`app/ejercicios.js`) y qué anota la burbuja (`app/burbuja.js`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -53,6 +52,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Lo agregado a hoy va solo por hoy
+
+- «+ Agregar ejercicio a hoy» y «Agregar a … (en curso)» dejaban el ejercicio para siempre en la rutina. Era un faltante anotado desde la v1. Ahora sale al terminar, igual que lo de Series pendientes. En un entrenamiento sin rutina se conserva, para poder guardarlo como rutina.
+- Lo que ya se había agregado antes queda en la rutina: se saca desde Editar.
+- La burbuja de comentarios, al marcar una zona vacía, podía anotar los estilos de la página como si fueran texto. Es el arreglo del PR 37 de Italo (2026-12-03), llevado a `app/burbuja.js`.
+- «Pendientes abiertos» al día: la división de `app/index.html` está terminada, la rotación de rutinas ya no va, y quedan anotados los PR viejos y qué ramas están enteras en `main`.
+- Dos pruebas nuevas, que fallan con la versión anterior.
+- Pendiente: la sugerencia de peso en la sesión que sigue a una subida (PR siguiente).
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · El entrenamiento en curso aguanta cambios de la rutina
 
