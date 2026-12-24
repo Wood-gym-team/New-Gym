@@ -63,6 +63,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Acabado liso en toda la app, «Hoy» en Inicio y Entrar nueva
+
+- Franco pidió que la app se vea profesional, como Hevy, Push, Calisteniapp y Arza, y aprobó la propuesta del PR 215. Lo decidido está en `DECISIONES.md` (Acabado liso).
+- Todo va en un bloque al final de los estilos de `app/index.html` («Acabado liso»): cambia variables y pocas reglas, así que quitarlo devuelve el vidrio.
+- Inicio crece por la tarjeta «Hoy»: de 1,3 a 1,5 pantallas.
+- Prueba nueva en `probar_app.cjs` para «Hoy».
+- Pendiente: que Italo acepte los botones llenos y «Hoy» en vez de su botón Entrenar. Sin eso no se fusiona. Después, probar en un iPhone y un Android de verdad.
+- Commit: el de este PR.
+
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Muñeco de Inicio más chico
 
 - Franco avisó que Italo aceptó achicarlo. Baja de unos 300 a 200 px de alto, y la escala 0–100 % va al lado del título.

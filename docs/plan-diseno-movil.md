@@ -170,7 +170,7 @@ Está decidido en `DECISIONES.md`:
 
 - El muñeco de Inicio mide 200 px de alto: Italo lo había pedido en grande (2026-12-01) y aceptó achicarlo el 2026-12-24. Otro cambio de tamaño, con él.
 - Los íconos de los encabezados (Italo) y su alto de 57 px (Franco, 2026-12-11): la etapa 2 los bajaría a unos 48.
-- El vidrio y sus cuatro esquinas (10, 12, 16, 22), los cinco temas y los colores del muñeco.
+- Las cuatro esquinas (10, 12, 16, 22), los cinco temas y los colores del muñeco. El vidrio pasó a acabado liso (Franco, 2026-12-24).
 - Editar rutina sin vidrio ni animaciones: en el Android de Italo hacía destellos.
 - El descanso en una línea fina de 18 px arriba de la serie que viene.
 
