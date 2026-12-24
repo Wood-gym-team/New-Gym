@@ -1550,6 +1550,10 @@ body::before {
 .sem-dia { background: var(--vidrio-panel); border-color: var(--vidrio-borde); border-radius: 12px; box-shadow: var(--vidrio-brillo); transition: transform 160ms var(--ease-out); }
 .sem-dia.hoy { border-color: var(--accent); }
 .sem-dia.sel { background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 10%, transparent)); }
+/* día libre (sin rutina y sin entrenar): sin color, tampoco si es hoy o el elegido; el ámbar parecía "cumplido a medias" (Italo 2026-12-24) */
+.sem-dia.vacio.hoy:not(.cump-ok, .cump-mid, .sem-drop) { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.sem-dia.vacio.hoy:not(.cump-ok, .cump-mid) .sem-n { color: var(--ink); }
+.sem-dia.vacio.sel:not(.cump-ok, .cump-mid, .sem-drop) { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 /* día ya entrenado: verde si cumplió (80% o más de sus series), naranjo si quedó a medias, como el gráfico de cumplimiento */
 .sem-dia.cump-ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 24%, transparent); }
 .sem-dia.cump-mid { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 24%, transparent); }
