@@ -994,45 +994,39 @@ main.app.pasando { opacity: 0; }
 .sec-t .sec-btn { padding: var(--e1) var(--e2); min-height: 0; font-size: var(--t-chico); margin-right: -2px; }
 /* «+ Crear rutina» con el mismo vidrio suave del recuadro de ejercicios, para que no destaque (Italo 2026-12-22) */
 .sec-t .btn.sec-btn { background: var(--vidrio-panel); border-color: var(--vidrio-borde); box-shadow: var(--vidrio-brillo); color: var(--muted); font-weight: 600; }
-/* Semana de rutinas (Italo 2026-12-10): 7 días como hojas de calendario + "Todas". Se arrastra de un día a otro. */
-/* 2 columnas como la imagen de Italo: LUN–JUE a la izquierda, VIE–DOM y Todas a la derecha (Italo 2026-12-10) */
-.sem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: var(--e3) var(--e2); margin: var(--e3) 0 var(--e1); }
-/* 4 × 2 para probar (Italo 2026-12-10): LUN–JUE arriba, VIE–DOM y Todas abajo; nombres arriba y el muñeco apoyado abajo al centro */
-.sem.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-flow: row; gap: var(--e3) var(--e1); }
-.sem.c4 .sem-dia { min-height: 132px; padding-left: var(--e1); padding-right: var(--e1); }
-.sem.c4 .sem-dia::before { left: 14%; right: 14%; }
-.sem.c4 .sem-cuerpo { flex-direction: column-reverse; align-items: center; justify-content: space-between; gap: 2px; margin: 0 calc(-1 * var(--e1)) calc(-1 * var(--e2)); }
-.sem.c4 .sem-arr { align-self: center; }
-.sem.c4 .sem-fig { margin-left: 0; transform: translateY(10px); }
-.sem.c4 .sem-fig .bodyfig, .sem.c4 .sem-fig svg { height: 64px; }
-.sem.c4 .sem-lista { align-self: stretch; align-items: center; padding: 0 var(--e1); text-align: center; }
-.sem.c4 .sem-chip { font-size: var(--t-etiqueta); }
-.sem.c4 .sem-mas { font-size: var(--t-grafico); padding: 0; }
-.sem-dia { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: var(--e1); min-height: 92px; padding: var(--e2) var(--e2) var(--e2); border: 1.5px solid var(--line); border-top-width: 7px; border-radius: 7px; background: var(--surface); color: var(--ink); text-align: center; font: inherit; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; transition: border-color .15s, background .15s, transform .15s; }
-/* argollas del calendario */
-.sem-dia::before { content: ""; position: absolute; top: -12px; left: 22%; right: 22%; height: 10px; background: radial-gradient(circle at 50% 50%, var(--muted) 0 2.2px, transparent 2.7px) 0 0 / 20% 100% repeat-x; pointer-events: none; }
-.sem-dia .sem-n { font-family: var(--display); font-weight: 600; line-height: 1.3; color: var(--muted); margin-top: calc(-1 * var(--e1)); }
-.sem-dia.hoy { border-color: var(--accent); }
+/* Pizarra de la semana (Italo 2026-12-10; fichas lisas, Franco 2026-12-24): lunes a domingo y Todas, 4 × 2. Se arrastra de un día a otro.
+   El contorno va en un borde siempre presente: así la ficha elegida no mueve a las demás. */
+.sem { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e2); margin: var(--e2) 0 var(--e1); }
+.sem-dia { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; height: 128px; padding: var(--e2) 2px var(--e1); border: 2px solid transparent; border-radius: var(--r-tarjeta); background: var(--surface) border-box; box-shadow: var(--vidrio-panel-sombra); color: var(--ink); font: inherit; text-align: center; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; transition: transform 160ms var(--ease-out); }
+.sem-n { max-width: 100%; font-size: var(--t-chico); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; white-space: nowrap; }
+.sem-arr { flex: 1; min-height: 0; align-self: stretch; display: grid; place-items: center; }
+.sem-fig, .sem-fig .bodyfig, .sem-fig svg { display: block; width: auto; height: 54px; }
+.sem-pesa svg { display: block; width: 30px; height: 30px; color: var(--muted); }
+/* una rutina: hasta 2 líneas; dos: una línea cada una, para tomarlas por separado */
+.sem-lista { align-self: stretch; height: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: var(--t-etiqueta); }
+.sem-chip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; line-height: 1.3; overflow: hidden; overflow-wrap: anywhere; }
+.sem-lista.dos .sem-chip { display: block; line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
+.sem-rec, .sem-mas, .sem-nada { color: var(--muted); }
+.sem-nada { flex: 1; display: grid; place-items: center; padding-bottom: var(--e3); font-size: var(--t-etiqueta); }
+.sem-cal { display: grid; grid-template-columns: repeat(2, 13px); gap: var(--e1); }
+.sem-cal i { height: 13px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 26%, transparent); }
+.sem-cal i:first-child { background: var(--accent); }
+.sem-chk { position: absolute; top: 28px; right: 4px; width: 15px; height: 15px; border-radius: 50%; background: var(--ok); fill: none; stroke: var(--bg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cump-mid .sem-chk { background: var(--warn); }
+/* color: hoy con rutina, del tema; ya entrenado, verde (80% o más de sus series) o naranjo (Italo 2026-12-22) */
+.sem-dia.hoy { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), color-mix(in srgb, var(--accent) 9%, var(--surface))) border-box; }
 .sem-dia.hoy .sem-n { color: var(--accent); }
-.sem-dia.sel { background: var(--accent-soft); }
-/* días sin rutinas: borde punteado. Todas las hojas se atenúan un poco menos la elegida (Italo 2026-12-10) */
-.sem-dia.vacio { border-style: solid dashed dashed; }
-.sem-dia:not(.sel) { opacity: .72; }
-.sem-dia.sel { opacity: 1; }
-.sem-dia.sem-drop { border-color: var(--ok); background: var(--ok-soft); transform: scale(1.05); }
-/* dentro del día: un muñeco apoyado abajo a la izquierda y los nombres en lista (Italo 2026-12-10) */
-.sem-cuerpo { display: flex; align-items: flex-end; gap: var(--e1); flex: 1; margin: 0 calc(-1 * var(--e2)) calc(-1 * var(--e2)); overflow: hidden; border-radius: 0 0 6px 6px; }
-.sem-arr { flex: none; display: flex; align-items: flex-end; align-self: stretch; }
-.sem-fig { flex: none; display: block; margin-left: var(--e1); transform: translateY(12px); }
-.sem-fig .bodyfig, .sem-fig svg { height: 82px; width: auto; display: block; }
-.sem-lista { flex: 1; min-width: 0; align-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 0 var(--e2) var(--e2) 0; text-align: left; }
-.sem-lista .sem-chip { max-width: 100%; }
-.sem-chip.sem-rec { background: none; border: 1px dashed var(--muted); }
-.sem-mas { font-size: var(--t-etiqueta); color: var(--muted); padding-left: 3px; }
-.sem-chip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; padding: 2px 3px; border-radius: 4px; background: var(--surface-2); font-size: var(--t-etiqueta); line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; max-width: 100%; }
-.sem-todas .sem-cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; width: 30px; margin: 2px auto 0; }
-.sem-todas .sem-cal i { aspect-ratio: 1; border-radius: 1.5px; background: var(--ink); opacity: .75; }
-.sem-todas .sem-c { font-size: var(--t-etiqueta); color: var(--muted); line-height: 1; }
+.sem-dia.cump-ok { background: linear-gradient(180deg, color-mix(in srgb, var(--ok) 26%, var(--surface)), color-mix(in srgb, var(--ok) 8%, var(--surface))) border-box; }
+.sem-dia.cump-mid { background: linear-gradient(180deg, color-mix(in srgb, var(--warn) 26%, var(--surface)), color-mix(in srgb, var(--warn) 8%, var(--surface))) border-box; }
+:is(.cump-ok, .cump-mid) > .sem-nada { color: var(--ink); }
+.sem-dia.sel { border-color: var(--accent); }
+/* día libre (sin rutina y sin entrenar): apagado y sin color, tampoco si es hoy o el elegido; el ámbar parecía "cumplido a medias" (Italo 2026-12-24) */
+.sem-dia.vacio:not(.cump-ok, .cump-mid) { background: color-mix(in srgb, var(--surface) 50%, transparent) border-box; box-shadow: none; }
+.sem-dia.vacio:not(.cump-ok, .cump-mid) .sem-n { color: var(--muted); }
+.sem-dia.vacio.hoy:not(.cump-ok, .cump-mid) { border-color: color-mix(in srgb, var(--ink) 22%, transparent); }
+.sem-dia.vacio.sel:not(.cump-ok, .cump-mid) { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.sem-dia.vacio:is(.hoy, .sel):not(.cump-ok, .cump-mid) .sem-n { color: var(--ink); }
+.sem .sem-dia.sem-drop:is(*, #x) { border-color: var(--ok); background: var(--ok-soft); transform: scale(1.05); }
 .sem-fant { position: fixed; z-index: 60; pointer-events: none; padding: var(--e1) var(--e2); border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: var(--t-chico); font-weight: 600; box-shadow: 0 10px 26px rgba(10, 20, 40, .3); transform: translate(-50%, -130%); white-space: nowrap; }
 .sem-fant.fuera { background: var(--bad); color: var(--surface); opacity: .9; }
 .sem-fant.fuera::before { content: "✕ "; }
@@ -1554,21 +1548,7 @@ body::before {
 .exc { padding: var(--e1) var(--e1) var(--e2); }
 .exc-it { transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
 .exc-it:active { transform: scale(0.94); background: color-mix(in srgb, var(--ink) 8%, transparent); }
-/* hojas de la semana: vidrio, con el aro de calendario arriba */
-.sem-dia { background: var(--vidrio-panel); border-color: var(--vidrio-borde); border-radius: 12px; box-shadow: var(--vidrio-brillo); transition: transform 160ms var(--ease-out); }
-.sem-dia.hoy { border-color: var(--accent); }
-.sem-dia.sel { background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 10%, transparent)); }
-/* día libre (sin rutina y sin entrenar): sin color, tampoco si es hoy o el elegido; el ámbar parecía "cumplido a medias" (Italo 2026-12-24) */
-.sem-dia.vacio.hoy:not(.cump-ok, .cump-mid, .sem-drop) { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
-.sem-dia.vacio.hoy:not(.cump-ok, .cump-mid) .sem-n { color: var(--ink); }
-.sem-dia.vacio.sel:not(.cump-ok, .cump-mid, .sem-drop) { background: color-mix(in srgb, var(--ink) 10%, transparent); }
-/* día ya entrenado: verde si cumplió (80% o más de sus series), naranjo si quedó a medias, como el gráfico de cumplimiento */
-.sem-dia.cump-ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 24%, transparent); }
-.sem-dia.cump-mid { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 24%, transparent); }
-.sem-dia.cump-ok.sel { background: color-mix(in srgb, var(--ok) 38%, transparent); }
-.sem-dia.cump-mid.sel { background: color-mix(in srgb, var(--warn) 38%, transparent); }
-.sem-dia.cump-ok .sem-n { color: var(--ok); } .sem-dia.cump-mid .sem-n { color: var(--warn); }
-/* las hojas de la semana no se achican: se arrastran rutinas sobre ellas */
+/* las fichas de la semana no se achican: se arrastran rutinas sobre ellas */
 /* lista de rutinas del día */
 .rut-list { padding: var(--e1) var(--e3); }
 .rut-item { border-bottom-color: var(--vidrio-borde); }
@@ -1604,8 +1584,7 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
    Zonas de toque: lo más cerca de 44 px sin pisar al vecino; el dibujo queda igual y crece el área invisible. */
 .sl-add button, .sl-dropadd button, .bi-link button, .sl-foot, .tabs button,
 .inst-mini, .ed-opts .sug-act button, .alt-l, .opt-s, .stepper .lab, .target small, .pct, .cal-stats span, .fza-ab em { font-size: var(--t-chico); }
-.sem-chip, .sem-mas, .sem-todas .sem-c, .rut-tag, .prio, .opt-b, .chip-slot .l, .cellw .u, .drop-t, .bodyfab .bf-t, .fza-n span, .rir button .tiny, .sl-row small, .antes { font-size: var(--t-etiqueta); }
-.sem.c4 .sem-chip, .sem.c4 .sem-mas { font-size: var(--t-etiqueta); }
+.rut-tag, .prio, .opt-b, .chip-slot .l, .cellw .u, .drop-t, .bodyfab .bf-t, .fza-n span, .rir button .tiny, .sl-row small, .antes { font-size: var(--t-etiqueta); }
 .cal-mes, .cal-dl .eje i, .cump-n span, .fza-graf .eje text, .sl-h .antes, .info-i.sm { font-size: var(--t-grafico); }
 .sl-pend { font-size: var(--t-grafico); }
 /* botones de texto dentro de la tabla y entre ejercicios: más alto para el pulgar */
@@ -1676,8 +1655,6 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 /* Entrenamiento, ejercicios y Editar rutina (etapa 5 del rediseño, Franco 2026-12-24) */
 .rut-fig .bodyfig { height: 64px; }
 .rut-item { min-height: 72px; }
-.sem.c4 .sem-dia { min-height: 108px; }
-.sem.c4 .sem-fig .bodyfig, .sem.c4 .sem-fig svg { height: 54px; }
 .ed-pagina .ed-opts .opt-pic { aspect-ratio: 16 / 9; }
 .ed-pagina .card.ed { gap: var(--e2); }
 .exz-grid .exz-card { min-height: 56px; padding-block: var(--e1); }
@@ -1721,8 +1698,6 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
   .exz-grid .exz-circ .bodyfig { max-width: 36px; max-height: 36px; }
   .ed-opts .sug-act:not(.uno):has(.chg) { grid-template-columns: 26px minmax(0, 1fr); gap: 2px; }
   .ed-opts .sug-act .chg { padding-inline: 0; letter-spacing: -.03em; }
-  .sem-dia .sem-n { font-size: var(--t-grafico); }
-  .sem.c4 .sem-chip.sem-rec { padding-inline: 0; }
 }
 /* hasta 380 px: «Tren inferior» y el nombre de la rutina junto al cronómetro */
 @media (max-width: 380px) {
@@ -1818,9 +1793,6 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 
 .top .btn.emp-btn.curso svg.emp-play { fill: var(--bg); stroke: var(--bg); stroke-width: 1.5; padding: 6px 5px 6px 7px; }
 
-/* días de la semana con el nombre completo (Italo 2026-12-13): un poco más juntos para que MIÉRCOLES quepa en la hoja */
-.sem-dia .sem-n { font-size: var(--t-etiqueta); letter-spacing: -.01em; white-space: nowrap; margin-inline: -3px; overflow: hidden; text-overflow: clip; }
-
 /* ¿Qué entrenas hoy?: rutinas agrupadas bajo el día de la semana (Italo 2026-12-13) */
 .emp-dia { display: block; padding: var(--e3) var(--e1) 2px; color: var(--accent); }
 .emp-list > .emp-dia:first-child { padding-top: var(--e1); }
@@ -1898,9 +1870,6 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .sl-row.cur .cell { border-color: var(--accent); background: var(--bg); }
 .sl-row.done .cell { background: transparent; }
 .sl-row.done { background: color-mix(in srgb, var(--ok) 13%, transparent); }
-/* el nombre de un día ya entrenado se lee también en los temas claros */
-.sem-dia.cump-ok .sem-n { color: color-mix(in srgb, var(--ok) 35%, var(--ink)); }
-.sem-dia.cump-mid .sem-n { color: color-mix(in srgb, var(--warn) 35%, var(--ink)); }
 /* Hoy, arriba en Inicio */
 .hoy-c { display: flex; flex-direction: column; gap: var(--e3); padding: var(--e4); border-radius: var(--r-tarjeta); background: var(--liso-tarjeta); }
 .hoy-t { display: flex; align-items: center; gap: var(--e3); }

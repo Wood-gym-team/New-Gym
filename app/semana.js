@@ -1,4 +1,4 @@
-// Pantalla de Entrenamiento: el calendario de la semana (semHtml) y la lista de rutinas (viewInicio).
+// Pantalla de Entrenamiento: la pizarra de los días de la semana (semHtml) y la lista de rutinas (viewInicio).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
 // Sus botones están al final, en SEMANA_ACC; lo que se arrastra está en arrastrar.js.
@@ -43,26 +43,31 @@ function semCump(d) {
   const pct = plan ? Math.min(1, ses.reduce((a, h) => a + (h.n || 0), 0) / plan) : ses.reduce((a, h) => a + h.sd, 0) / ses.length;
   return pct >= .8 ? 'ok' : 'mid';
 }
+// La pizarra: una ficha por día, sin fechas (Franco 2026-12-24). El nombre arriba, un solo muñeco con los músculos de todas sus
+// rutinas (Italo 2026-12-10: con un muñeco por rutina "quedaba flotando") y los nombres abajo.
+const SEM_CHK = { ok: 'M3 6.3l2.1 2.1L9.2 4', mid: 'M3.4 6h5.2' };
 function semHtml() {
   const sel = semVista(), hoy = hoyDia(), nom = id => { const r = RUT.find(x => x.id === id); return r ? r.name : ''; };
-  // el Comodín (lo que falta de la semana) va siempre en el último día, el domingo (Italo 2026-12-10); no se arrastra
+  // el Comodín (lo que falta de la semana) va en su día, que parte en el domingo (Italo 2026-12-10)
   const auto = RUT.find(x => x.auto);
+  // caben dos líneas de nombres. El Comodín siempre se ve: desde ahí se arrastra a otro día
+  const lineas = (d, ids, rec) => {
+    const chip = id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`, mas = t => `<span class="sem-mas">${t}</span>`;
+    const l = rec ? [ids.length > 1 ? mas(`${ids.length} rutinas`) : ids.map(chip).join(''), `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>`]
+      : ids.length > 2 ? [chip(ids[0]), mas(`+${ids.length - 1} más`)] : ids.map(chip);
+    const con = l.filter(Boolean); return `<span class="sem-lista${con.length > 1 ? ' dos' : ''}">${con.join('')}</span>`;
+  };
   const dia = d => {
-    // un solo muñeco por día con los músculos de todas sus rutinas, apoyado en el borde de abajo de la hoja,
-    // y los nombres en lista al lado (Italo 2026-12-10: con un muñeco por rutina "quedaba flotando")
-    const ids = semIds(d), rec = d === semRecup() && auto ? auto : null, max = 3, propias = ids.slice(0, rec ? max - 1 : max);
-    const total = ids.length + (rec ? 1 : 0), vistas = propias.length + (rec ? 1 : 0);
-    const nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])];
-    const cump = semCump(d);
-    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${vistas ? '' : ' vacio'}${cump ? ` cump-${cump}` : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}${cump ? (cump === 'ok' ? ', cumplido' : ', cumplido en parte') : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
-      <span class="sem-n">${SEM_L[d].toUpperCase()}</span>
-      ${vistas ? `<span class="sem-cuerpo"><span class="sem-arr" data-chip="${d},${SEM_TODO}" data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])])}</span><span class="sem-lista">${propias.map(id => `<span class="sem-chip" data-chip="${d},${id}">${esc(nom(id))}</span>`).join('')}${rec ? `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>` : ''}${total > vistas ? `<span class="sem-mas">+${total - vistas} más</span>` : ''}</span></span>` : ''}
+    const ids = semIds(d), rec = d === semRecup() && auto ? auto : null, nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])], cump = semCump(d);
+    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${nombres.length ? '' : ' vacio'}${cump ? ` cump-${cump}` : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}${cump ? (cump === 'ok' ? ', cumplido' : ', cumplido en parte') : ''}: ${nombres.length ? nombres.map(esc).join(', ') : 'libre'}">
+      <span class="sem-n">${SEM_L[d]}</span>${cump ? `<svg class="sem-chk" viewBox="0 0 12 12" aria-hidden="true"><path d="${SEM_CHK[cump]}"/></svg>` : ''}
+      ${nombres.length ? `<span class="sem-arr" data-chip="${d},${SEM_TODO}" data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])]) || `<span class="sem-pesa" aria-hidden="true">${ICONS.hoy}</span>`}</span>${lineas(d, ids, rec)}` : `<span class="sem-nada">${cump ? 'Entrenado' : 'Libre'}</span>`}
     </button>`;
   };
   const n = RUT.filter(r => !interna(r) && r.id !== S.edNueva).length;
-  return `<div class="sem c4" role="group" aria-label="Rutinas de la semana">${[0, 1, 2, 3, 4, 5, 6].map(dia).join('')}
+  return `<div class="sem" role="group" aria-label="Rutinas de la semana">${[0, 1, 2, 3, 4, 5, 6].map(dia).join('')}
     <button class="sem-dia sem-todas${sel === 7 ? ' sel' : ''}" data-a="semVer" data-v="7" data-sem="7" aria-pressed="${sel === 7}" aria-label="Todas las rutinas">
-      <span class="sem-n">TODAS</span><span class="sem-cal" aria-hidden="true">${'<i></i>'.repeat(8)}</span><span class="sem-c">${n}</span>
+      <span class="sem-n">Todas</span><span class="sem-arr"><span class="sem-cal" aria-hidden="true">${'<i></i>'.repeat(4)}</span></span><span class="sem-lista">${n} ${n === 1 ? 'rutina' : 'rutinas'}</span>
     </button></div>`;
 }
 function viewInicio() {

@@ -291,6 +291,17 @@ const PRUEBAS = {
     const p = await centro(pg, `.sem-chip[data-chip="3,${id}"]`); await arrastrar(pg, p, [p[0], (await pg.evaluate(() => document.querySelector('.sem').getBoundingClientRect().bottom)) + 40]); igual(await dias(), [], 'fuera del calendario se saca');
     igual(await pg.evaluate(() => document.querySelectorAll('.sem-fant, .sem-drop').length), 0, 'no quedan restos');
   },
+  async 'la semana: cada ficha muestra sus rutinas en dos líneas y se puede arrastrar cada nombre'({ pg }) {
+    await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes');
+    const ficha = d => pg.evaluate(d => { const e = document.querySelector(`.sem-dia[data-sem="${d}"]`); return [...e.querySelectorAll('.sem-chip, .sem-mas, .sem-nada')].map(x => x.textContent); }, d);
+    const [a, b] = await pg.evaluate(() => { RUT.push({ id: 'vacia', name: 'Rutina nueva', last: null, slots: [] }); const r = RUT.filter(x => !interna(x)); semCump = d => d === 5 ? 'ok' : null;
+      S.semana = [[r[0].id, r[1].id], r.slice(0, 3).map(x => x.id), [], ['vacia'], [], [], [r[0].id, r[1].id]]; S.semRecup = 6; act('tab', 'hoy'); act('semVer', '7'); return r.map(x => x.name); });
+    igual([await ficha(0), await ficha(1), await ficha(2), await ficha(5), await ficha(6)], [[a, b], [a, '+2 más'], ['Libre'], ['Entrenado'], ['2 rutinas', 'Series pendientes']], 'nombres de cada ficha');
+    igual(await pg.evaluate(() => [0, 3].map(d => { const e = document.querySelector(`.sem-dia[data-sem="${d}"]`); return [!!e.querySelector('.sem-fig'), !!e.querySelector('.sem-pesa')]; })), [[true, false], [false, true]], 'una rutina sin ejercicios muestra la pesa');
+    const id = await pg.evaluate(() => semIds(0)[1]);
+    await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="0,${id}"]`), await centro(pg, '.sem-dia[data-sem="2"]')); igual([await ficha(0), await ficha(2)], [[a], [b]], 'se lleva solo la segunda');
+    await arrastrar(pg, await centro(pg, '.sem-rec'), await centro(pg, '.sem-dia[data-sem="4"]')); igual(await pg.evaluate(() => semRecup()), 4, 'Series pendientes cambia de día');
+  },
   async 'la semana: un día libre sin entrenar queda sin color, aunque sea hoy o el elegido'({ pg }) {
     await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo), 'la primera lectura'); await pg.evaluate(() => { recargarRegistro = cargarRutinas = cargarAjustes = async () => {}; }); await espera(300);
     await pg.clock.setFixedTime(new Date(2026, 11, 23, 18)); // miércoles
