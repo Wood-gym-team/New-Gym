@@ -121,3 +121,30 @@ function pagInicio() {
     ${k === 'cump' && S.cumpInfo ? cumpInfoSheet(d) : ''}
     ${k === 'fza' && S.fzaInfo ? fzaInfoSheet() : ''}`;
 }
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const INICIO_ACC = {
+  // páginas de Inicio (Italo 2026-12-21): se abren como Editar rutina, sin ventana encima ni cambio de pestaña
+  pag(v) { S.pag = v; if (v === 'mus') S.bodyMode = 'semana'; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
+  pagCerrar() { if (S.pag === 'informe') { CUENTA_ACC.hsSalir(); return true; } if (S.pag === 'metas') { act('metasCerrar'); return true; } if (S.pag === 'perfil') { CUENTA_ACC.perfilCerrar(); return true; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
+  bodyOpen(v) { S.bodySheet = true; if (v) S.bodyMode = v; },
+  bodyMode(v) { S.bodyMode = v; },
+  bodyClose() { S.bodySheet = false; },
+  metasAbrir() { S.metasVer = true; S.pag = 'metas'; S.metasAntes = JSON.stringify(metasPropias()); },
+  // − / +: de 1 en 1; bajo 1 queda sin meta. El máximo sigue al mínimo con la misma holgura (2 si no tenía)
+  metaPaso(v) {
+    const [m, d] = String(v).split(','), r = META[m], n = (r ? r[0] : 0) + +d;
+    if (!MUS[m] || n > 40) return;
+    if (n < 1) delete META[m];
+    else META[m] = [n, n + (r ? Math.max(0, r[1] - r[0]) : 2)];
+  },
+  metasPartida() { META = { ...META_BASE }; },
+  comodinAparte() { S.comodinAparte = !S.comodinAparte; rehacerPend(); const v = S.comodinAparte; enCola(() => DB.ajustes.guardar({ comodinAparte: v })); },
+  metasCerrar() {
+    S.metasVer = false; if (S.pag === 'metas') S.pag = null;
+    const propias = metasPropias();
+    // Series pendientes se rearma con las metas nuevas al tiro, sin esperar la próxima sincronización
+    if (JSON.stringify(propias) !== S.metasAntes) { enCola(() => DB.ajustes.guardar({ metas: propias })); armarComodin(); }
+  },
+};

@@ -1,7 +1,7 @@
 // Comodín (rutina automática con lo que falta en la semana) y lo pendiente dentro de otra rutina (PEND, PEND_EX, recupSug).
 // Salió de index.html el 2026-12-23. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
-// Sus botones siguen en act(), en index.html.
+// Sus botones están al final, en PEND_ACC.
 // ---------- Comodín (Italo 2026-12-05) ----------
 // Rutina automática con lo que quedó sin hacer esta semana (PEND), sin pasar del mínimo de series de cada músculo (META).
 // Lo que todavía viene en la semana no es pendiente (Italo 2026-12-23): antes contaba todo lo que faltaba para el mínimo.
@@ -230,3 +230,16 @@ function armarComodin() {
   if (S.edSheet && antes && RUT[S.edRut] && RUT[S.edRut].id === antes.id) S.edSheet = false;
   if (!S.logs.length && !S.startAt) useDay(S.rut);
 }
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const PEND_ACC = {
+  recupNo() { S.recupNo = true; },
+  recupSet(v) { const [j, n] = v.split(',').map(Number); if (!DAY[j]) return; S.extra = S.extra || {}; S.extra[j] = (S.extra[j] || 0) + n; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j); },
+  recupEj(v) {
+    // va solo en la sesión de hoy: no queda guardado en la rutina (se saca al terminar)
+    const [id, n] = v.split(','); if (!EX[id]) return;
+    const order = viewOrder(), d = nuevoSlot(id); d.sets = +n || 1; d.recup = true; d.alts = [id, ...sugAlts(d)].slice(0, 3);
+    DAY.push(d); const j = DAY.length - 1; order.push(j); S.view = order; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j);
+  },
+};

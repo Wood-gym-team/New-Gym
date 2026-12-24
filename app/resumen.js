@@ -142,3 +142,32 @@ function hsSheet() {
     <button class="btn primary block" data-a="hsCerrar">Listo</button>
   </div></div>`;
 }
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const RESUMEN_ACC = {
+  // el stop de la lista pregunta antes de terminar (Italo 2026-12-05)
+  finPedir() { S.finConf = true; },
+  finNo() { S.finConf = false; },
+  finSi() { S.finConf = false; act('finish'); return true; },
+  finish() {
+    // al terminar una sesión sin rutina se ofrece guardarla como rutina; la sesión queda guardada igual (Italo 2026-12-05)
+    const r = RUT[S.rut], ofrecer = r && r.libre && S.logs.length && r.slots.length;
+    const res = S.logs.length ? { ...resumenSesion(), retomar: { ...paraRetomar(), t: S.salidaAt || Date.now() } } : null;
+    terminarSesion(); resetSession(true); S.home = true; window.scrollTo(0, 0);
+    if (ofrecer) S.libGuardar = { id: r.id, nombre: nombreSugerido(r.slots) };
+    if (res) { S.finRes = res; S.pag = 'resumen'; S.resAbre = Date.now(); }
+  },
+  // volver a la sesión recién terminada (Italo 2026-12-23)
+  resRetomar(v) { retomarSesion(+v); },
+  libGuardarNo() { S.libGuardar = null; },
+  libGuardarSi() {
+    const g = S.libGuardar, k = g ? RUT.findIndex(r => r.id === g.id) : -1; S.libGuardar = null;
+    if (k < 0) return;
+    const el = document.getElementById('libNombre'), nom = ((el && el.value) || '').trim() || g.nombre;
+    // la misma rutina deja de ser interna: conserva su id y el de sus ejercicios, así la sesión ya hecha queda unida a ella
+    const r = RUT[k]; delete r.libre; r.name = nom;
+    RUT.splice(k, 1); const at = RUT.findIndex(interna); RUT.splice(at < 0 ? RUT.length : at, 0, r);
+    S.rut = RUT.indexOf(r); useDay(S.rut); S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
+  },
+};

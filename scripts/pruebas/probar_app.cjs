@@ -1,6 +1,7 @@
 // Pruebas de lo esencial de la app en un navegador de verdad: abrir, marcar series, terminar y sincronizar.
 // Uso: node scripts/pruebas/probar_app.cjs [parte del nombre]   (necesita playwright con chromium)
 const path = require('path');
+const fs = require('fs');
 const { chromium } = require('playwright');
 const { crear, USUARIO } = require('./servidor.cjs');
 const APP = path.resolve(process.env.APP || path.join(__dirname, '../../app'));
@@ -25,6 +26,16 @@ const conCopia = pg => hasta(() => pg.evaluate(async () => {
 }), 'la primera copia');
 
 const PRUEBAS = {
+  async 'cada botón tiene su función y ningún nombre se repite'({ pg }) {
+    const textos = fs.readdirSync(APP).filter(f => f === 'index.html' || /\.js$/.test(f) && !['sw.js', 'catalogo.js'].includes(f)).map(f => fs.readFileSync(path.join(APP, f), 'utf8'));
+    const todos = re => [...new Set(textos.flatMap(t => [...t.matchAll(re)].map(m => m[1])))];
+    const tablas = todos(/^const (\w+_ACC) = \{/gm), usados = [...todos(/data-a="(\w+)"/g), ...todos(/\bact\('(\w+)'/g)];
+    const t = await pg.evaluate(`Object.fromEntries(Object.entries({ ${tablas.join(', ')}, BOTONES }).map(([n, x]) => [n, Object.keys(x)]))`);
+    const junta = t.BOTONES; delete t.BOTONES; const nombres = Object.values(t).flat(), aparte = ['CUENTA_ACC', 'COM_ACC', 'NOTAS_ACC'];
+    const sinFuncion = usados.filter(a => a !== 'noop' && !nombres.includes(a)), repetidos = nombres.filter((a, i) => nombres.indexOf(a) !== i);
+    const sueltas = Object.keys(t).filter(n => !aparte.includes(n) && t[n].some(a => !junta.includes(a)));
+    igual([sinFuncion, repetidos, sueltas], [[], [], []], 'botones sin función, nombres repetidos, tablas fuera de BOTONES'); igual(usados.length > 200, true, 'encontró los botones');
+  },
   async 'con mancuernas se anota una: el resumen cuenta las dos y al cambiar de ejercicio no copia su peso'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const poner = (alts, barra) => pg.evaluate(([alts, barra]) => {

@@ -1,7 +1,7 @@
 // Pantalla de Entrenamiento: el calendario de la semana (semHtml) y la lista de rutinas (viewInicio).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
-// Sus botones siguen en act(), en index.html; lo que se arrastra está en arrastrar.js.
+// Sus botones están al final, en SEMANA_ACC; lo que se arrastra está en arrastrar.js.
 // Muñeco de un día de la semana (Italo 2026-12-10): suma las rutinas del día y muestra solo el lado que más trabajan.
 const MUS_ESPALDA = new Set(['espalda', 'trap', 'lumbar', 'post', 'tri', 'isq', 'pant']);
 function semFig(ids) {
@@ -95,3 +95,47 @@ function viewInicio() {
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
     ${sesionesAnteriores()}`;
 }
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const SEMANA_ACC = {
+  rutVer(v) { S.rutVer = S.rutVer === +v ? null : +v; },
+  semVer(v) { S.semDia = +v; S.rutVer = null; },
+  semRecup(v) { semRecupPoner(+v); },
+  semTog(v) { const [d, id] = v.split(','); if (semDiasDe(id).includes(+d)) semQuitar(id, +d); else semPoner(id, +d); semGuardar(); },
+  rutGo(v) {
+    S.hoyVacio = false; {
+      const k = +v; if (!RUT[k] || !RUT[k].slots.length) return;
+      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup(); S.rut = k; useDay(k); resetSession(true); }
+      if (!S.pendListo) S.comDia = comDia(RUT[k], semVista());
+      // el cronómetro parte al entrar al entrenamiento, no con la primera serie (Italo 2026-12-05)
+      if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
+      S.home = false; S.rutVer = null; S.atrasLista = true; window.scrollTo(0, 0);
+    }
+  },
+  // botón de Inicio: elegir una rutina o crear una y entrar a la sesión (Italo 2026-12-04)
+  empAbrir() { if (enCurso(S.rut) && RUT[S.rut]) { S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0); return; } S.empVer = true; },
+  empCerrar() { S.empVer = false; },
+  empGo(v) {
+    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; window.scrollTo(0, 0); {
+      const k = +v; if (!RUT[k] || !RUT[k].slots.length) return;
+      if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup(); S.rut = k; useDay(k); resetSession(true); }
+      if (!S.pendListo) S.comDia = comDia(RUT[k], hoyDia());
+      if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
+      S.rutVer = null; S.irRutina = true;
+    }
+  },
+  // entrenamiento libre, sin rutina: parte vacío y se agregan ejercicios sobre la marcha (Italo 2026-12-04)
+  empLibre(v) {
+    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; window.scrollTo(0, 0); {
+      if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup();
+      for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].libre) RUT.splice(i, 1);
+      RUT.push({ id: nuevoId(), name: 'Sin rutina', libre: true, last: null, slots: [] });
+      S.rut = RUT.length - 1; useDay(S.rut); resetSession(true);
+      S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = true; S.irRutina = true; S.startAt = Date.now(); S.lastAct = Date.now();
+      // desde el carrusel de ejercicios: parte con ese ejercicio ya puesto
+      if (v && EX[v]) { DAY.push(nuevoSlot(v)); S.draft = makeDraft(0); S.hoyVacio = false; S.exAcc = null; S.exTodos = false; S.exZona = null; }
+
+    }
+  },
+};

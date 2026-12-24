@@ -357,3 +357,127 @@ function fiestaRecord(k) {
   try { navigator.vibrate && navigator.vibrate([30, 50, 70]); } catch {}
   setTimeout(() => el.remove(), 3200);
 }
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const SESION_ACC = {
+  sesionVistaGuiada(v, si) {
+    const disponibles = viewOrder().filter(j => !cutSet().has(j));
+    const j = disponibles.includes(si) && !isDone(si) ? si : disponibles.find(k => !isDone(k)) ?? disponibles[0];
+    if (j == null) return;
+    S.guiaSesion = true; S.guiaEsfuerzo = null; S.guiaVerAlts = null;
+    if (j !== si) { S.si = j; S.draft = makeDraft(j); S.msg = null; }
+    S.fold[j] = false; window.scrollTo(0, 0);
+  },
+  sesionVistaNormal(v, si) {
+    S.guiaSesion = false; S.guiaEsfuerzo = null;
+    if (DAY[si]) S.fold[si] = false;
+  },
+  sesionGuiaVerAlts(v, si) { S.guiaVerAlts = S.guiaVerAlts === si ? null : si; },
+  sesionGuiaAlternativa(v, si) {
+    if (!S.guiaSesion || !DAY[si]?.alts[+v] || logsFor(si).length || +v === altIdx(si)) return;
+    // Una alternativa puede necesitar otra carga: no reutilizar la que se digitó para el ejercicio anterior.
+    for (const k of Object.keys(S.pre)) if (k.startsWith(`${si}-`)) delete S.pre[k];
+    S.guiaVerAlts = null; act('pick', v); return true;
+  },
+  sesionGuiaRegistrar(v, si) {
+    if (!S.guiaSesion || !DAY[si] || isDone(si)) return;
+    const esfuerzo = S.guiaEsfuerzo;
+    if (esfuerzo?.si !== si || esfuerzo.i !== logsFor(si).length || !['0', '1', '2', '3'].includes(esfuerzo.v)) {
+      S.msg = { cls: 'info', t: 'Falta indicar el esfuerzo.', s: 'Elige cuántas repeticiones más podías hacer con control.' };
+      return;
+    }
+    const valor = f => document.querySelector(`.sesion-guia [data-f="${f}"]`)?.value.trim() ?? '';
+    const reps = Number(valor('r')), kg = kgDe(numeroIngresado(valor('w')), unidadDe(si));
+    if (!/^\d+$/.test(valor('r')) || !Number.isSafeInteger(reps) || reps <= 0) {
+      S.msg = { cls: 'info', t: 'Revisa las repeticiones.', s: 'Anota cuántas repeticiones completas hiciste.' };
+      return;
+    }
+    if (!valor('w') || !Number.isFinite(kg) || (!esDominada(exIdOf(si)) && kg < 0)) {
+      S.msg = { cls: 'info', t: 'Revisa el peso.', s: 'Anota la carga que usaste.' };
+      return;
+    }
+    Object.assign(S.draft, { w: kg, r: reps, rir: +esfuerzo.v }); act('log'); return true;
+  },
+  pick(v, si) {
+    const k = +v, id = DAY[si].alts[k];
+    // tocar la foto de la opción elegida abre cómo se hace (Italo 2026-12-22; antes la marcaba ocupada y saltaba a otra)
+    if (k === altIdx(si) && !S.busy[id]) { S.exInfo = id; S.exInfoSlot = si; return; }
+    S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[id]; S.alt[si] = k; S.draft = makeDraft(si); S.swap = null; S.showWhy = false;
+  },
+  busy(v, si) {
+    const id = exIdOf(si); S.busy[id] = true;
+    const next = DAY[si].alts.findIndex(x => !S.busy[x]);
+    if (next >= 0) { const from = EX[id].n; S.alt[si] = next; S.draft = makeDraft(si); S.swap = { from, to: exOf(si).n }; S.showWhy = true; }
+    else S.swap = { none: true };
+  },
+  free(v, si) { DAY[si].alts.forEach(x => delete S.busy[x]); S.swap = null; },
+  filler(v, si) { const j = +v; S.returnTo = si; S.si = j; S.swap = null; S.draft = makeDraft(j); S.showWhy = false; S.fold[j] = false; S.scrollCur = true; },
+  back() {
+    const r = S.returnTo; S.returnTo = null; DAY[r].alts.forEach(x => delete S.busy[x]); S.alt[r] = 0;
+    S.si = r; S.draft = makeDraft(r); S.swap = null; S.fold[r] = false; S.scrollCur = true;
+  },
+  jump(v, si) {
+    const j = +v; if (j === si) { S.fold[j] = false; return; }
+    { S.si = j; S.fold[j] = false; S.draft = makeDraft(j); S.swap = null; S.showWhy = false; S.scrollCur = true; }
+  },
+  sheetGo() { if (S.sheet.reorder) { S.view = S.sheet.reorder; S.sheet = null; return; } const j = S.sheet.go; S.sheet = null; S.si = j; S.fold[j] = false; S.draft = makeDraft(j); S.swap = null; S.showWhy = false; S.scrollCur = true; },
+  sheetClose() { S.sheet = null; },
+  w(v, si) { S.draft.w = esDominada(exIdOf(si)) ? S.draft.w + Number(v) : Math.max(0, S.draft.w + Number(v)); },
+  r(v) { S.draft.r = Math.max(0, S.draft.r + (+v)); },
+  rir(v) { S.draft.rir = +v; },
+  log(v, si) { marcarSerie(si); },
+  next() {
+    S.msg = null; // el descanso sigue corriendo al cambiar de ejercicio (Italo 2026-12-22)
+    if (S.returnTo != null) { act('back'); return true; }
+    const nx = viewOrder().find(j => !isDone(j) && !cutSet().has(j));
+    if (nx != null) { S.si = nx; S.fold[nx] = false; S.draft = makeDraft(nx); S.showWhy = false; S.scrollCur = true; }
+  },
+  undo(v, si) { deshacerSerie(si); },
+  unit() { S.unit = S.unit === 'kg' ? 'lb' : 'kg'; },
+  addSet(v, si) { S.extra = S.extra || {}; S.extra[si] = (S.extra[si] || 0) + 1; S.draft = makeDraft(si); },
+  delSetAt(v, si) { quitarSerie(si, v); },
+  dropAdd(v, si) { agregarDrop(si); },
+  dropNow(v, si) { if (isDone(si)) return; const n = logsFor(si).length; act('log'); if (logsFor(si).length === n) return true; if (S.si !== si) { S.si = si; S.draft = makeDraft(si); S.msg = null; S.scrollCur = false; } act('dropAdd'); return true; },
+  dropDel(v, si) { quitarDrop(si, v); },
+  prioSheet() { S.prioSheet = true; },
+  prioClose() { S.prioSheet = false; },
+  pctInfo(v) { S.pctInfo = v == null || S.pctInfo != null ? null : +v; },
+  fold(v, si) { S.fold[si] = !S.fold[si]; },
+  orderOk(v, si) { S.orderOk[si] = true; },
+  conflictOk(v, si) { S.conflictOk[si] = true; },
+  biOn(v) { const [a, b] = v.split(',').map(Number); Object.keys(S.bi).forEach(k => { const [x, y] = k.split('-').map(Number); if ([x, y].some(z => z === a || z === b)) delete S.bi[k]; }); S.bi[biKey(a, b)] = true; S.fold[a] = false; S.fold[b] = false; },
+  biOff(v) { delete S.bi[v]; },
+  // agregar en la sesión: primero aparece el slot vacío A/B/C, igual que al editar (Italo 2026-12-03)
+  addToday(v) { S.insAfter = v === '' || v == null ? null : +v; S.insBi = false; S.hoyVacio = true; S.scrollVacio = true; },
+  hoyVacioA() { S.pick = 'today'; S.q = ''; },
+  hoyVacioNo() { S.hoyVacio = false; S.insAfter = null; },
+  insBi(v) { S.insBi = v === '1'; },
+  // cuadros vacíos con + en la tarjeta del slot: agregan la opción B o C ahí mismo (Italo 2026-12-03)
+  altAddHoy(v) { S.altHoyPrev = S.ed; S.ed = +v; S.altHoy = true; S.pick = 'alt'; S.q = ''; },
+  pesoGuia(v, si) { if (puedeGuiarPeso(si)) S.guiaPeso = { si, id: exIdOf(si), paso: 'elegir' }; },
+  pesoCerrar() { S.guiaPeso = null; },
+  pesoPaso(v) { if (S.guiaPeso) Object.assign(S.guiaPeso, { paso: v, ajuste: null, error: null }); },
+  pesoAjuste(v) { if (S.guiaPeso) Object.assign(S.guiaPeso, { ajuste: v, error: null }); },
+  pesoAplicar(v, si) {
+    const g = S.guiaPeso;
+    if (!g || !puedeGuiarPeso(g.si) || g.id !== exIdOf(g.si)) { S.guiaPeso = null; return; }
+    const valor = (document.getElementById('pesoInicialValor')?.value || '').trim();
+    const peso = kgDe(numeroIngresado(valor), unidadDe(g.si));
+    const dom = esDominada(g.id), corporal = pesoDelPerfil();
+    if (!/^[+−-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(valor) || !Number.isFinite(peso) || (!dom && peso < 0)) {
+      g.error = 'Escribe la carga que usaste.';
+      g.valor = valor;
+      return;
+    }
+    if (dom && peso < 0 && corporal != null && corporal + peso <= 0) {
+      g.error = 'La asistencia debe ser menor que tu peso corporal registrado.';
+      g.valor = valor;
+      return;
+    }
+    S.pesosIniciales[g.id] = peso;
+    if (S.pre[`${g.si}-0`]) delete S.pre[`${g.si}-0`].w;
+    if (g.si === S.si) S.draft = makeDraft(si);
+    S.guiaPeso = null;
+  },
+};

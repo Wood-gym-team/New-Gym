@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-24 | Claude (hilo de Franco "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | Los botones salen de `act()` (`app/index.html`) a una tabla al final del archivo de cada pantalla |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -51,6 +52,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Cada botón en el archivo de su pantalla
+
+- `act()` tenía 187 botones en 488 líneas. Ahora cada pantalla lleva los suyos en una tabla `…_ACC` al final de su archivo; `act()` solo llama al botón, guarda y dibuja. Cómo agregar uno: fila nueva en «Trampas conocidas» de `AGENTS.md`.
+- Se movió con un guion y se comparó el código de cada botón, antes y ahora: 173 idénticos. `sugOk` y `sugNo` compartían código y quedaron como dos funciones.
+- Salen 12 botones que ninguna pantalla mostraba: `cumpMode`, `cumpVer`, `irProgreso`, `fzaVer`, `goSesion`, `baseAbrir`, `tags`, `whyToggle`, `min`, `reset`, `edMove`, `delSet`.
+- Tocando 1.600 botones al azar, los mismos en `main` y en la rama: pantalla y estado iguales. Prueba nueva: cada botón tiene su función y ningún nombre se repite.
+- Pendiente: que Franco o Italo lo prueben y fusionar.
+- Commit: el del PR de esta entrada.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 184 y de la etapa 4
 

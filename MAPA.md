@@ -16,9 +16,9 @@ README.md              presentación para humanos
 prototipo/
   index.html           prototipo interactivo, un solo archivo (HTML+CSS+JS)
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
-  index.html           estilos, estado (S), progresión y meta (plan, target), act() con los botones, render(), arranque y sincronización
+  index.html           estilos, estado (S), progresión y meta (plan, target), act() (llama al botón, guarda y dibuja), NAV_ACC, render(), arranque y sincronización
   cuenta.js            pantalla de Cuenta: login, perfil, experiencia, aviso, diseño, tus datos, conector, administrador y modo pruebas
-                       (se carga antes que index.html; parte de sus botones siguen en act())
+                       (se carga antes que index.html). Cada pantalla lleva sus botones en su tabla …_ACC (ver `act(a, v)` más abajo)
   progreso.js          pantalla de Progreso y sus cálculos: cumplimiento, fuerza estimada, récords, constancia y gráficos (igual que cuenta.js)
   inicio.js            pantalla de Inicio, músculos y volumen de la semana, metas, y las páginas con ‹ (PAGINAS, pagInicio)
   ejercicios.js        ejercicios: zonas (EXZ, EXZ_MUS), lista con búsqueda y equipo (exTodosSheet), ficha (exInfoSheet), qué hacer con uno (exAccSheet) y elegir uno para un slot (pickerHtml)
@@ -39,7 +39,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   burbuja.js           burbuja de comentarios y la ventana de comentarios (se carga DESPUÉS de index.html: registra toques)
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso), fuerzaHoy + progresoGlobal (al lado del muñeco en la sesión abierta)
                        récords: calcRecords (en recargarRegistro, toda la historia) → REC_BASE / REC; recDeLog (récords de una serie de hoy), fiestaRecord (placa al marcar), recordsDetalle (Progreso)
-                       rutinas guiadas: BASE_RUT, baseSheet, acciones baseAbrir/basePrev/baseVer/baseUsar
+                       rutinas guiadas: BASE_RUT, baseSheet, acciones crearObjetivo/basePrev/baseVer/baseUsar
                        carga inicial en sesión: pesoInicialSheet, acciones pesoGuia/pesoPaso/pesoAjuste/pesoAplicar, borrador por ejercicio en pesosIniciales
                        sesión guiada opcional: sesionGuiadaHtml, acciones sesionVistaGuiada/Normal y sesionGuiaRegistrar (mismo registro y descanso)
                        aviso de descanso: avisoDescanso, tonoDescanso, avisoCfg; su página en Cuenta: avisoContenido, acciones avisoAbrir/avisoSw/avisoDur/avisoProbar
@@ -124,7 +124,7 @@ Un solo `<script>`. Usa **datos de ejemplo propios**, no lee `data/`.
 | `DAY` | slots de la rutina que se mira (`let`; `useDay(k)` lo apunta a `RUT[k].slots`): series, rango de reps, prioridad, `comp`/`iso`, alternativas A/B/C |
 | `IMG` | fotos de free-exercise-db **en base64, una línea de ~270 KB**. No la leas: búscala o sáltatela |
 | `S` | estado global de la app |
-| `act(a, v)` | único despachador de acciones (los botones llevan `data-a` / `data-v`) |
+| `act(a, v)` | único despachador de acciones (los botones llevan `data-a` / `data-v`). Busca el botón en `BOTONES`, que junta las tablas `…_ACC` de cada archivo (`SESION_ACC` en `sesion.js`, `SEMANA_ACC` en `semana.js`…), y después guarda y dibuja. `CUENTA_ACC`, `COM_ACC` y `NOTAS_ACC` van aparte: guardan y dibujan ellas |
 | `plan`, `target`, `feedback`, `progressionNote` | progresión y meta de hoy |
 | `weekly` | conteo semanal ponderado |
 | `timePlan`, `cutSet` | qué recortar si falta tiempo |

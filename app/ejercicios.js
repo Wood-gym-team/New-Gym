@@ -2,7 +2,7 @@
 // (exAccSheet) y elegir uno para un slot (pickerHtml).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
-// Sus botones siguen en act(), en index.html.
+// Sus botones están al final, en EJERCICIOS_ACC.
 // Carrusel por grupo muscular en Entrenamiento (Italo 2026-12-05): cada tarjeta muestra el muñeco recortado a su zona,
 // con sus músculos en rojo. Van primero los grupos que más entrenaste en las últimas 4 semanas.
 const EXC_GRUPOS = [
@@ -193,3 +193,85 @@ function exInfoSheet(id) {
 // búsqueda de ejercicios: sin tildes y con las palabras en cualquier orden (Italo 2026-12-09)
 const exSinTilde = x => String(x || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const exCoincide = (e, q) => { const t = exSinTilde([e.n, e.eq, ...e.p.map(m => MUS[m]), ...(e.alias || [])].join(' ').replace(/[-()]/g, ' ')); return exSinTilde(q).split(/\s+/).filter(Boolean).every(w => t.includes(w)); };
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const EJERCICIOS_ACC = {
+  // carrusel de ejercicios de Entrenamiento (Italo 2026-12-05): tocar uno ofrece qué hacer con él
+  exVer(v) { S.exAcc = v; S.exAccRut = false; },
+  exAccCerrar() { S.exAcc = null; S.exAccRut = false; },
+  exTodos() {
+    // desde Entrenamiento abre la hoja con todos los músculos; dentro de la ventana de ejercicios solo saca el filtro
+    if (!S.exTodos) { S.exZona = 'Todos'; return; }
+    S.exGrupo = null; S.exMus = null;
+  },
+  exZona(v) {
+    // desde Entrenamiento abre la hoja de músculos de la zona; dentro de la ventana de ejercicios filtra por la zona
+    if (S.exTodos) { S.exGrupo = v; S.exMus = null; return; }
+    S.exZona = v;
+  },
+  exZonaCerrar() { S.exZona = null; },
+  exMus(v) {
+    // desde la hoja de la zona abre la lista; dentro de la lista cambia el músculo
+    if (!S.exTodos) { S.exQ = ''; S.exEq = null; S.exEqVer = false; S.exGrupo = S.exZona === 'Todos' ? (v ? (EXZ.find(z => z.mus.includes(v)) || {}).n || null : null) : S.exZona; }
+    S.exTodos = true; S.exMus = v || null;
+  },
+  exEq(v) { S.exEq = v || null; S.exEqVer = false; },
+  exEqVer() { S.exEqVer = !S.exEqVer; },
+  // vuelve a la hoja de músculos de donde vino
+  exTodosCerrar() { S.exTodos = false; },
+  exAccRut() { S.exAccRut = !S.exAccRut; },
+  exAccHoy() {
+    const id = S.exAcc; S.exAcc = null; S.exTodos = false; S.exZona = null; if (!EX[id] || !RUT[S.rut]) return;
+    useDay(S.rut); const order = viewOrder(); DAY.push(nuevoSlot(id)); const j = DAY.length - 1;
+    order.push(j); S.view = order; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j);
+    S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0);
+  },
+  exAccRutGo(v) {
+    const id = S.exAcc, k = +v; S.exAcc = null; S.exAccRut = false; S.exTodos = false; S.exZona = null; if (!EX[id] || !RUT[k]) return;
+    RUT[k].slots.push(nuevoSlot(id)); S.edRut = k; S.ed = null; S.edSheet = true; S.edAncla = RUT[k].slots[RUT[k].slots.length - 1].id;
+  },
+  exAccNueva() {
+    const id = S.exAcc; S.exAcc = null; S.exTodos = false; S.exZona = null; if (!EX[id]) return;
+    const sl = nuevoSlot(id), at = RUT.findIndex(interna);
+    RUT.splice(at < 0 ? RUT.length : at, 0, { id: nuevoId(), name: nombreSugerido([sl]), last: null, slots: [sl] });
+    S.edRut = at < 0 ? RUT.length - 1 : at; if (at >= 0 && S.rut >= at) S.rut++;
+    S.ed = null; S.edSheet = true;
+  },
+  exInfo(v) { S.exInfo = v; S.exInfoSlot = null; },
+  exInfoClose() { S.exInfo = null; S.exInfoSlot = null; },
+  exInfoOcupada() { const j = S.exInfoSlot; S.exInfo = null; S.exInfoSlot = null; if (j != null && DAY[j]) { S.si = j; act('busy'); return true; } },
+  pickOpen(v) { S.pick = v; S.q = ''; },
+  // filtro por zonas al elegir un ejercicio (Italo 2026-12-14): misma fila que en Entrenamiento, filtra la lista
+  pkZona(v) { S.pkGrupo = S.pkGrupo === v ? null : v; S.pkMus = null; },
+  pkTodos() { S.pkGrupo = null; S.pkMus = null; },
+  pkMus(v) { S.pkMus = v || null; },
+  pickClose() { S.pick = null; if (S.altHoy) { S.altHoy = false; S.ed = S.altHoyPrev; } if (S.sugRep || S.cambiarK != null) { S.sugRep = null; S.cambiarK = null; S.ed = S.sugPrevEd; } },
+  pickEx(v) {
+    const e = EX[v];
+    if (S.pick === 'today') {
+      const order = viewOrder();
+      DAY.push({ id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts: [v] });
+      const j = DAY.length - 1, a = S.insAfter;
+      order.splice(a != null ? order.indexOf(a) + 1 : order.length, 0, j); S.view = order; S.fold[j] = false;
+      if (a != null && S.insBi) act('biOn', `${a},${j}`);
+      if (j === S.si) S.draft = makeDraft(j); // primer ejercicio de un entrenamiento libre: parte con su meta
+      S.pick = null; S.insBi = false; S.hoyVacio = false; return;
+    }
+    if (S.pick === 'new') {
+      DAY.push({ id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts: [v] });
+      S.ed = null; S.slotVacio = false;
+      S.pick = null; resetSession(); return;
+    } else if (S.cambiarK != null) {
+      const d = DAY[S.ed], k = S.cambiarK; S.cambiarK = null;
+      if (!d.alts.includes(v)) { d.noSug = [...(d.noSug || []), d.alts[k]]; d.alts[k] = v; }
+      S.pick = null; afterAltEdit(); S.ed = S.sugPrevEd; return;
+    } else if (DAY[S.ed].alts.length < MAXALT && !DAY[S.ed].alts.includes(v)) {
+      DAY[S.ed].alts.push(v);
+      if (S.sugRep) DAY[S.ed].noSug = [...(DAY[S.ed].noSug || []), S.sugRep];
+    }
+    if (S.sugRep) { S.sugRep = null; S.pick = null; afterAltEdit(); S.ed = S.sugPrevEd; return; }
+    if (S.altHoy) { S.altHoy = false; S.pick = null; afterAltEdit(); S.ed = S.altHoyPrev; return; }
+    S.pick = null; afterAltEdit();
+  },
+};
