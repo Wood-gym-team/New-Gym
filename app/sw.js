@@ -3,7 +3,7 @@
 //   nuevas llegan por detrás: al publicar cambia este archivo, el navegador baja la versión entera aparte y, recién
 //   cuando está completa, reemplaza a la anterior y la app se recarga (ver el final de index.html).
 // - Lo demás del sitio: primero la red y, si no hay señal, tarda más de 3 s o responde con error, la copia guardada.
-// - Fotos de ejercicios y fuentes: la copia guardada primero (no cambian).
+// - Fotos de ejercicios: la copia guardada primero (no cambian). La letra va con los archivos de la app.
 // - Supabase no pasa por acá: la capa de datos ya guarda todo en el celular.
 // - Las versiones de prueba de los PR (pr/N/) tampoco: tienen su propio service worker.
 const VERSION = '__VERSION__';
@@ -16,7 +16,7 @@ const BASE = [
   'semana.js', 'editar-rutina.js', 'arrastrar.js',
   'sesion.js', 'reloj.js', 'resumen.js', 'notas.js', 'guardar.js', 'marcar.js',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
-  'fuentes/woodgym-regular.woff', 'fuentes/woodgym-semibold.woff',
+  'fuentes/google-sans.woff2',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/marca-wood.png', 'iconos/marca-gym.png', 'iconos/paginas/progreso.webp',
   'iconos/paginas/entrenamiento.webp',
 ];
@@ -92,7 +92,7 @@ async function guardadoPrimero(req) {
   const c = await caches.open(FOTOS);
   const g = await c.match(req.url);
   if (g) return g;
-  // las fotos de GitHub y Google Fonts permiten CORS: se guardan como respuesta normal (no opaca)
+  // las fotos de GitHub permiten CORS: se guardan como respuesta normal (no opaca)
   const r = await fetch(req.url, { mode: 'cors', credentials: 'omit' }).catch(() => fetch(req));
   if (r.ok || r.type === 'opaque') c.put(req.url, r.clone());
   return r;
@@ -107,7 +107,7 @@ self.addEventListener('fetch', (e) => {
   // fotos chicas de los ejercicios (app/fotos/): no cambian, se guardan la primera vez (Italo 2026-12-17)
   if (u.origin === self.location.origin && /\/fotos\/[^/]+\.jpg$/.test(u.pathname)) { e.respondWith(guardadoPrimero(req)); return; }
   if (u.origin === self.location.origin) { e.respondWith(redPrimero(req)); return; }
-  if (u.hostname === 'raw.githubusercontent.com' || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
+  if (u.hostname === 'raw.githubusercontent.com') {
     e.respondWith(guardadoPrimero(req));
   }
 });

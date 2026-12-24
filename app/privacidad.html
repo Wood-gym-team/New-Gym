@@ -7,6 +7,7 @@
 <link rel="icon" href="iconos/favicon.ico">
 <script>try { const t = localStorage.getItem('gym-tema'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
+  @font-face { font-family: "Google Sans"; src: url("fuentes/google-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
   :root { color-scheme: dark; --bg: #191C22; --surface: #232831; --ink: #EDF0F4; --muted: #BAC2CD; --line: #606B7A; --accent: #B5CAEA; } /* Carbón, el tema por defecto */
   /* mismo tema que eligió la persona en la app (gym-tema; colores copiados de app/index.html, Italo 2026-12-22) */
   :root[data-theme="dark"] { --bg: #211711; --surface: #2D2119; --ink: #F4E8D6; --muted: #CBB7A0; --line: #735641; --accent: #E5A94B; }
@@ -14,7 +15,7 @@
   :root[data-theme="ash"] { color-scheme: light; --bg: #E9E6DB; --surface: #FAF8F0; --ink: #292D25; --muted: #52594D; --line: #A9AA98; --accent: #435842; }
   :root[data-theme="forest"] { --bg: #15251D; --surface: #203229; --ink: #EEF1E7; --muted: #B6C5B8; --line: #597263; --accent: #BFD197; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 680px; margin: 0 auto; padding: 24px 18px 48px; }
   h1 { font-size: 26px; margin: 8px 0 4px; }
   h2 { font-size: 19px; margin: 32px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -64,7 +65,7 @@
   <p>Primero en tu celular, y después en la nube cuando hay señal. Para eso usamos estos proveedores, que solo procesan los datos para prestarnos su servicio y pueden tener servidores fuera de Chile:</p>
   <ul>
     <li><b>Supabase:</b> base de datos y cuentas.</li>
-    <li><b>Google:</b> si eliges entrar con Google. Además, Google Fonts entrega las tipografías de la app, así que tu navegador se conecta a Google al abrirla.</li>
+    <li><b>Google:</b> si eliges entrar con Google.</li>
     <li><b>GitHub:</b> publica la página de la app.</li>
     <li><b>Servicio de correo</b> (por ejemplo Resend): para mandarte el correo de confirmación de la cuenta.</li>
     <li><b>Anthropic (Claude):</b> el equipo puede usar este asistente de inteligencia artificial para leer y ordenar los comentarios que nos dejas. No ve tus entrenamientos.</li>

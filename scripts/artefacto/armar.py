@@ -46,10 +46,9 @@ for ruta, tipo in (
     with open(f'{APP}/{ruta}', 'rb') as archivo:
         url = f'data:image/{tipo};base64,' + base64.b64encode(archivo.read()).decode()
     h = h.replace(ruta, url)  # La ruta puede aparecer en src o en el código.
-for peso in ('regular', 'semibold'):
-    ruta = f'fuentes/woodgym-{peso}.woff'
-    fuente = 'data:font/woff;base64,' + base64.b64encode(open(f'{APP}/{ruta}', 'rb').read()).decode()
-    rep(f'url("{ruta}")', f'url("{fuente}")')
+rep('<link rel="preload" as="font" type="font/woff2" href="fuentes/google-sans.woff2" crossorigin>\n', '')
+fuente = 'data:font/woff2;base64,' + base64.b64encode(open(f'{APP}/fuentes/google-sans.woff2', 'rb').read()).decode()
+rep('url("fuentes/google-sans.woff2")', f'url("{fuente}")')
 muneco = 'data:image/webp;base64,' + base64.b64encode(open(f'{APP}/mapa-muscular-madera-dorada.webp', 'rb').read()).decode()
 rep('<script src="muneco.js"></script>', '<script>\nwindow.MUNECO_IMAGEN = ' + json.dumps(muneco) + ';\n'
     + open(f'{APP}/muneco.js', encoding='utf8').read() + '\n</script>')
