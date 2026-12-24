@@ -194,6 +194,9 @@ function exInfoSheet(id) {
 const exSinTilde = x => String(x || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const exCoincide = (e, q) => { const t = exSinTilde([e.n, e.eq, ...e.p.map(m => MUS[m]), ...(e.alias || [])].join(' ').replace(/[-()]/g, ' ')); return exSinTilde(q).split(/\s+/).filter(Boolean).every(w => t.includes(w)); };
 
+// Lo que se agrega a una rutina tuya durante el entrenamiento va solo por hoy: sale al terminar (2026-12-24, pendiente desde la v1).
+// Para dejarlo fijo está «Agregar a una rutina» o Editar. Sin rutina y Series pendientes no son rutinas guardadas: ahí se queda.
+const soloHoy = d => interna(RUT[S.rut]) ? d : { ...d, recup: true };
 // Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const EJERCICIOS_ACC = {
@@ -223,7 +226,7 @@ const EJERCICIOS_ACC = {
   exAccRut() { S.exAccRut = !S.exAccRut; },
   exAccHoy() {
     const id = S.exAcc; S.exAcc = null; S.exTodos = false; S.exZona = null; if (!EX[id] || !RUT[S.rut]) return;
-    useDay(S.rut); const order = viewOrder(); DAY.push(nuevoSlot(id)); const j = DAY.length - 1;
+    useDay(S.rut); const order = viewOrder(); DAY.push(soloHoy(nuevoSlot(id))); const j = DAY.length - 1;
     order.push(j); S.view = order; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j);
     S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0);
   },
@@ -250,8 +253,7 @@ const EJERCICIOS_ACC = {
   pickEx(v) {
     const e = EX[v];
     if (S.pick === 'today') {
-      const order = viewOrder();
-      DAY.push({ id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts: [v] });
+      const order = viewOrder(); DAY.push(soloHoy(nuevoSlot(v)));
       const j = DAY.length - 1, a = S.insAfter;
       order.splice(a != null ? order.indexOf(a) + 1 : order.length, 0, j); S.view = order; S.fold[j] = false;
       if (a != null && S.insBi) act('biOn', `${a},${j}`);

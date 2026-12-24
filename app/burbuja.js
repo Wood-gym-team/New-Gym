@@ -31,10 +31,16 @@ function fbVista() {
 // Qué hay bajo el punto marcado, en palabras (botón, título o texto corto)
 function fbElemento(x, y) {
   const el = document.elementFromPoint(x, y); if (!el || el.closest('#fb')) return null;
-  const c = el.closest('[aria-label]') || el.closest('button, a, input, h1, h2, h3, label, [data-a]') || el;
-  const t = (c.getAttribute && c.getAttribute('aria-label')) || c.value || c.textContent || '';
-  const txt = t.trim().replace(/\s+/g, ' ').slice(0, 80);
-  return txt || c.tagName.toLowerCase();
+  // solo texto que se ve: textContent trae también los estilos de un contenedor grande (Italo 2026-12-03, PR 37)
+  const visible = n => (n.innerText || '').trim().replace(/\s+/g, ' ');
+  const c = el.closest('[aria-label]') || el.closest('button, a, input, h1, h2, h3, label, [data-a]');
+  let t = c ? c.getAttribute('aria-label') || c.value || visible(c) : '';
+  // en una zona vacía sube hasta el primer bloque chico con texto; si ya cubre un cuarto de la pantalla, no dice nada
+  for (let n = c ? null : el; n && n !== document.body; n = n.parentElement) {
+    const r = n.getBoundingClientRect(); if (r.width * r.height > innerWidth * innerHeight / 4) break;
+    if ((t = visible(n))) break;
+  }
+  return (t || '').trim().replace(/\s+/g, ' ').slice(0, 80) || null;
 }
 function fbHTML() {
   if (!FB.on && !FB.ver || S.pantalla) return '';
