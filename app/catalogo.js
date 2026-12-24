@@ -51,7 +51,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "press_plano"
 },
 "press_banca_mancuernas": {
 "n": "Press plano con mancuernas",
@@ -84,7 +85,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "press_plano"
 },
 "press_banca_maquina": {
 "n": "Press de pecho en máquina (o Smith)",
@@ -151,7 +153,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "press_inclinado"
 },
 "press_inclinado_smith": {
 "n": "Press inclinado en Smith o máquina",
@@ -438,7 +441,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "press_hombro"
 },
 "press_hombro_maquina": {
 "n": "Press de hombro en máquina",
@@ -601,7 +605,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Skullcrusher/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Skullcrusher/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "rompecraneos"
 },
 "dominadas": {
 "n": "Dominadas",
@@ -740,7 +745,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "remo"
 },
 "remo_mancuerna": {
 "n": "Remo con mancuerna a un brazo",
@@ -877,7 +883,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "remo_apoyado"
 },
 "remo_maquina": {
 "n": "Remo en máquina",
@@ -1000,7 +1007,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/1.jpg"
 ],
-"b": 1
+"b": 1,
+"una": 1
 },
 "face_pull": {
 "n": "Face pull",
@@ -1129,7 +1137,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Curl/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "curl"
 },
 "curl_polea": {
 "n": "Curl en polea",
@@ -1327,7 +1336,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Romanian_Deadlift/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "rumano"
 },
 "hip_thrust": {
 "n": "Hip thrust",
@@ -1458,7 +1468,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lunges/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "zancada"
 },
 "step_ups": {
 "n": "Step-ups con mancuernas",
@@ -1490,7 +1501,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "step_up"
 },
 "extension_cuadriceps": {
 "n": "Extensión de cuádriceps",
@@ -1674,7 +1686,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Dumbbell_Deadlift/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Dumbbell_Deadlift/1.jpg"
 ],
-"b": 1
+"b": 1,
+"par": "rumano"
 },
 "gemelos_de_pie": {
 "n": "Gemelos de pie",
@@ -2023,7 +2036,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug/1.jpg"
-]
+],
+"par": "encogimientos"
 },
 "encogimientos_mancuernas": {
 "n": "Encogimientos con mancuernas",
@@ -2054,7 +2068,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shrug/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shrug/1.jpg"
-]
+],
+"par": "encogimientos"
 },
 "encogimientos_polea": {
 "n": "Encogimientos en polea",
@@ -2305,7 +2320,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Barbell_Row/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Barbell_Row/1.jpg"
-]
+],
+"par": "remo_menton"
 },
 "remo_menton_mancuernas": {
 "n": "Remo al mentón con mancuernas",
@@ -2337,7 +2353,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Upright_Row/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Upright_Row/1.jpg"
-]
+],
+"par": "remo_menton"
 },
 "remo_menton_polea": {
 "n": "Remo al mentón en polea",
@@ -2431,7 +2448,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Barbell_Wrist_Curl_Over_A_Bench/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Barbell_Wrist_Curl_Over_A_Bench/1.jpg"
-]
+],
+"par": "curl_muneca"
 },
 "curl_muneca_mancuerna": {
 "n": "Curl de muñeca con mancuernas",
@@ -2460,7 +2478,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench/1.jpg"
-]
+],
+"par": "curl_muneca"
 },
 "curl_muneca_polea": {
 "n": "Curl de muñeca en polea",
@@ -2548,7 +2567,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Wrist_Curl_Over_A_Bench/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Wrist_Curl_Over_A_Bench/1.jpg"
-]
+],
+"par": "extension_muneca"
 },
 "extension_muneca_mancuerna": {
 "n": "Extensión de muñeca con mancuernas",
@@ -2577,7 +2597,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench/1.jpg"
-]
+],
+"par": "extension_muneca"
 },
 "curl_invertido_barra": {
 "n": "Curl invertido con barra",
@@ -2609,7 +2630,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/1.jpg"
-]
+],
+"par": "curl_invertido"
 },
 "curl_invertido_polea": {
 "n": "Curl invertido en polea",
@@ -2671,7 +2693,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Reverse_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Reverse_Curl/1.jpg"
-]
+],
+"par": "curl_invertido"
 },
 "rodillo_muneca": {
 "n": "Rodillo de muñeca",
@@ -3140,7 +3163,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/1.jpg"
-]
+],
+"una": 1
 },
 "zancada_lateral": {
 "n": "Zancada lateral con barra",
@@ -3364,7 +3388,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Barbell_Bench_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Barbell_Bench_Press/1.jpg"
-]
+],
+"par": "press_declinado"
 },
 "press_declinado_mancuernas": {
 "n": "Press declinado con mancuernas",
@@ -3396,7 +3421,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Bench_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Bench_Press/1.jpg"
-]
+],
+"par": "press_declinado"
 },
 "press_banca_neutro": {
 "n": "Press plano con mancuernas agarre neutro",
@@ -3429,7 +3455,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/1.jpg"
-]
+],
+"par": "press_plano"
 },
 "press_banca_ancho": {
 "n": "Press de banca agarre ancho",
@@ -3461,7 +3488,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Barbell_Bench_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Barbell_Bench_Press/1.jpg"
-]
+],
+"par": "press_plano"
 },
 "fondos_pecho": {
 "n": "Fondos para pecho",
@@ -3591,7 +3619,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Incline_Bench_Press_-_Medium_Grip/1.jpg"
-]
+],
+"par": "press_inclinado"
 },
 "press_inclinado_maquina": {
 "n": "Press inclinado en máquina",
@@ -3687,7 +3716,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Bench_With_Palms_Facing_In/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Bench_With_Palms_Facing_In/1.jpg"
-]
+],
+"par": "press_inclinado"
 },
 "aperturas_inclinadas": {
 "n": "Aperturas inclinadas con mancuernas",
@@ -3903,7 +3933,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Dumbbell_Pullover/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Dumbbell_Pullover/1.jpg"
-]
+],
+"una": 1
 },
 "press_suelo_mancuernas": {
 "n": "Press en el suelo con mancuernas",
@@ -3935,7 +3966,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/1.jpg"
-]
+],
+"par": "press_suelo"
 },
 "press_suelo_barra": {
 "n": "Press en el suelo con barra",
@@ -3967,7 +3999,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/1.jpg"
-]
+],
+"par": "press_suelo"
 },
 "press_militar_barra": {
 "n": "Press militar con barra de pie",
@@ -4000,7 +4033,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Military_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Military_Press/1.jpg"
-]
+],
+"par": "press_hombro"
 },
 "press_militar_sentado": {
 "n": "Press militar con barra sentado",
@@ -4032,7 +4066,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Barbell_Military_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Barbell_Military_Press/1.jpg"
-]
+],
+"par": "press_hombro"
 },
 "press_hombro_smith": {
 "n": "Press de hombro en Smith",
@@ -4161,7 +4196,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Press/1.jpg"
-]
+],
+"par": "press_hombro"
 },
 "press_hombro_un_brazo": {
 "n": "Press de hombro a un brazo con mancuerna",
@@ -4223,7 +4259,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Dumbbell_Raise/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Dumbbell_Raise/1.jpg"
-]
+],
+"par": "elevacion_frontal"
 },
 "elevacion_frontal_polea": {
 "n": "Elevación frontal en polea",
@@ -4310,7 +4347,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Front_Barbell_Raise_Over_Head/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Front_Barbell_Raise_Over_Head/1.jpg"
-]
+],
+"par": "elevacion_frontal"
 },
 "lateral_sentado": {
 "n": "Elevaciones laterales sentado",
@@ -4887,7 +4925,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/1.jpg"
-]
+],
+"una": 1
 },
 "triceps_sentado_mancuerna": {
 "n": "Extensión de tríceps sentado con mancuerna",
@@ -4916,7 +4955,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Triceps_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Triceps_Press/1.jpg"
-]
+],
+"una": 1
 },
 "triceps_polea_tras_nuca_un_brazo": {
 "n": "Extensión de tríceps tras nuca a un brazo",
@@ -5131,7 +5171,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
-]
+],
+"par": "press_cerrado"
 },
 "press_cerrado_smith": {
 "n": "Press cerrado en Smith",
@@ -5195,7 +5236,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Dumbbell_Press/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Dumbbell_Press/1.jpg"
-]
+],
+"par": "press_cerrado"
 },
 "rompecraneos_mancuernas": {
 "n": "Rompecráneos con mancuernas",
@@ -5224,7 +5266,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Dumbbell_Tricep_Extension/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Dumbbell_Tricep_Extension/1.jpg"
-]
+],
+"par": "rompecraneos"
 },
 "triceps_polea_tumbado": {
 "n": "Extensión de tríceps en polea acostado",
@@ -5571,7 +5614,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/1.jpg"
-]
+],
+"par": "remo"
 },
 "remo_barra_supino": {
 "n": "Remo con barra agarre supino",
@@ -5604,7 +5648,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Bent-Over_Rows/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Bent-Over_Rows/1.jpg"
-]
+],
+"par": "remo"
 },
 "remo_smith": {
 "n": "Remo en Smith",
@@ -5893,7 +5938,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row_With_Palms_In/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row_With_Palms_In/1.jpg"
-]
+],
+"par": "remo"
 },
 "remo_banco_barra": {
 "n": "Remo con barra en banco",
@@ -5925,7 +5971,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight_Bar_Bench_Mid_Rows/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight_Bar_Bench_Mid_Rows/1.jpg"
-]
+],
+"par": "remo_apoyado"
 },
 "curl_barra": {
 "n": "Curl con barra recta",
@@ -5956,7 +6003,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/1.jpg"
-]
+],
+"par": "curl"
 },
 "curl_mancuernas": {
 "n": "Curl con mancuernas",
@@ -5987,7 +6035,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/1.jpg"
-]
+],
+"par": "curl"
 },
 "curl_alterno": {
 "n": "Curl alterno con mancuernas",
@@ -6018,7 +6067,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Alternate_Bicep_Curl/1.jpg"
-]
+],
+"par": "curl"
 },
 "curl_inclinado": {
 "n": "Curl en banco inclinado",
@@ -6498,7 +6548,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/1.jpg"
-]
+],
+"una": 1
 },
 "sentadilla_mancuernas": {
 "n": "Sentadilla con mancuernas",
@@ -6841,7 +6892,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Lunge/1.jpg"
-]
+],
+"par": "zancada"
 },
 "zancada_caminando": {
 "n": "Zancadas caminando",
@@ -6934,7 +6986,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Step_Ups/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Step_Ups/1.jpg"
-]
+],
+"par": "step_up"
 },
 "sentadilla_pistola_smith": {
 "n": "Sentadilla a una pierna en Smith",
@@ -8894,7 +8947,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Curl/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Curl/1.jpg"
-]
+],
+"par": "curl"
 },
 "curl_arrastre": {
 "n": "Curl arrastrado con barra",

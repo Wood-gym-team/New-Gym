@@ -205,8 +205,8 @@ document.addEventListener('change', ev => {
   if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
   const antes = f === 'w' ? pesoFila(si, i) : null;
   if (l) { l[f] = v; cambiarSerie(si, l); }
-  else if (i === logsFor(si).length) { S.draft[f] = v; const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
-  else { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v }; }
+  else if (i === logsFor(si).length) { S.draft[f] = v; preGuardar(si, i, f, v); }
+  else preGuardar(si, i, f, v);
   if (f === 'w' && antes !== v) bajarPeso(si, i, antes, v);
   guardarTodo();
   if (!guiada) renderTrasCasilla();
@@ -216,13 +216,13 @@ document.addEventListener('change', ev => {
 function pesoFila(si, i) {
   const l = logsFor(si)[i]; if (l) return l.w;
   if (i === logsFor(si).length) return S.draft ? S.draft.w : null;
-  const pre = S.pre[`${si}-${i}`]; return pre && pre.w != null ? pre.w : target(si, i).w;
+  return preDe(si, i).w ?? target(si, i).w;
 }
 function bajarPeso(si, i, antes, v) {
   const n = logsFor(si).length;
   for (let j = Math.max(i + 1, n); j < nS(si); j++) {
     if (pesoFila(si, j) !== antes) break;
-    const k = `${si}-${j}`; S.pre[k] = { ...(S.pre[k] || {}), w: v };
+    preGuardar(si, j, 'w', v);
     if (j === n && S.si === si && S.draft) S.draft.w = v;
     const c = document.querySelector(`[data-slot="${si}"] input.cell[data-set="${j}"][data-f="w"]`); if (c && c !== document.activeElement) c.value = toU(v);
   }

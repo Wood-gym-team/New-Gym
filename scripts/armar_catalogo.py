@@ -79,6 +79,10 @@ def main():
             **({"enf": e["enfoque"]} if e.get("enfoque") else {}),
             # de los 61 de partida, los más comunes: el armador de rutinas y Series pendientes los prefieren
             **({"b": 1} if e.get("basico") else {}),
+            # peso con mancuernas (Italo 2026-12-23): se anota una. "una": se usa una sola con las dos manos;
+            # "par": mismo movimiento con barra y con dos mancuernas, para sugerir un peso al cambiar
+            **({"una": 1} if e.get("una_mancuerna") else {}),
+            **({"par": e["par"]} if e.get("par") else {}),
         }
     # rutinas base para quien parte (Italo 2026-12-05): plantillas que se copian a las rutinas propias
     base = json.loads((RAIZ / "data/rutinas-base.json").read_text(encoding="utf-8"))["planes"]

@@ -14,14 +14,13 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-23 | Claude (hilo de Franco "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | Etapa 4, lo último: marcar, corregir y guardar series salen de `app/index.html` a `app/guardar.js` y `app/marcar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
-- [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, fusionado el 2026-12-23 sin que conste esa prueba): marcar series, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo ese PR.
+- [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183 y 184, fusionados a pedido de Franco sin que conste esa prueba): marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo el PR 184 (guardar y marcar) o el 183 (lo que se ve).
 - [x] **Italo: probar los arrastres en su Android** (PR 182; Franco avisó el 2026-12-23 que Italo lo probó y lo aprobó): mover ejercicios en Editar rutina hasta el borde, cambiar A y B, llevar rutinas entre días y «Ordena tus opciones». Avisar si destella o queda en blanco.
 - [ ] **Vidrio: probar en Android** (Franco, 2026-12-11): el PR #132 está en producción desde el 2026-12-11 y Franco lo confirmó en su iPhone (la app instalada se actualizó). Falta que Italo abra la app una vez en su Android con señal; desde ahí se actualiza sola.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
@@ -52,6 +51,27 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 184 y de la etapa 4
+
+- Franco pidió fusionar. Antes se juntaron los PR 192 y 193 de Italo: `preDe` y `preGuardar` (192) quedan en las casillas, ahora en `app/marcar.js`; `cuenta.webp` (193) sigue fuera. No había intenciones encontradas.
+- Comparado otra vez con `main`: pantallas, lo guardado en el celular y lo que llega a la nube, iguales, también cambiando entre mancuernas y barra a mitad del ejercicio.
+- Con esto termina la etapa 4: `app/index.html` pasó de unas 6.700 a unas 3.360 líneas.
+- Pendiente: el entrenamiento real (ver «Pendientes abiertos»). Más adelante, los botones que siguen en `act()`.
+- Commit: el del PR 184.
+
+## 2026-12-23 · Claude (hilo "Quitar el logo de Cuenta") · Cuenta sin ícono en el encabezado
+
+- Pedido de Italo: sacar el logo de la página de Cuenta, sin reemplazo. `cabeceraPestana()` acepta `icono = ''` y no dibuja la imagen; la app ya no carga `iconos/paginas/cuenta.webp` (el archivo queda en el repo por si vuelve).
+- Pendiente: nada.
+- Commit: el del PR de esta entrada.
+
+## 2026-12-23 · Claude (hilo "Aclarar cómo cuenta el peso con mancuernas") · Peso con mancuernas y al cambiar de ejercicio
+
+- Italo preguntó si puede anotar el peso de una sola mancuerna y aprobó tres arreglos: el peso movido cuenta las dos (`kilosMovidos`); al cambiar de opción a mitad del slot ya no se copia el peso del ejercicio anterior, ni el escrito a mano (`makeDraft`, `preDe`, `preGuardar`); y sin historial se sugiere un peso entre barra y mancuernas (`pesoParecido`).
+- El peso movido de los entrenamientos anteriores también cambia, porque se calcula al abrirlos. Los datos guardados no se tocan.
+- Datos nuevos en `data/ejercicios.json`: `una_mancuerna` y `par`. Prueba nueva en `probar_app.cjs`.
+- Pendiente: que Italo lo pruebe en un entrenamiento.
 
 ## 2026-12-23 · Claude (sesión "Fluidez e infraestructura") · El PR 184 al día con lo de Italo
 

@@ -37,6 +37,13 @@ def main():
             errores.append(f"{e['id']}: fedb_id '{e['fedb_id']}' no existe")
         if not e.get("pasos") or not all(isinstance(x, str) and x.strip() for x in e["pasos"]):
             errores.append(f"{e['id']}: faltan los pasos de cómo se hace")
+        if e.get("una_mancuerna") and e["equipo"] != "mancuernas":
+            errores.append(f"{e['id']}: 'una_mancuerna' es solo para ejercicios con mancuernas")
+        if e.get("par") and e["equipo"] not in ("barra", "mancuernas"):
+            errores.append(f"{e['id']}: 'par' es solo para barra y mancuernas")
+    for par in {e["par"] for e in catalogo.values() if e.get("par")}:
+        if len({e["equipo"] for e in catalogo.values() if e.get("par") == par}) != 2:
+            errores.append(f"par '{par}': le falta la versión con barra o con mancuernas")
 
     ruta_base = DATA / "rutinas-base.json"
     if ruta_base.exists():

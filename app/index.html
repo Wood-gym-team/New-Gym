@@ -10,7 +10,6 @@
 <link rel="preload" as="image" href="iconos/marca-gym.png">
 <link rel="preload" as="image" href="iconos/paginas/entrenamiento.webp">
 <link rel="preload" as="image" href="iconos/paginas/progreso.webp">
-<link rel="preload" as="image" href="iconos/paginas/cuenta.webp">
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
@@ -1756,7 +1755,7 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 // Italo (2026-12-11): al cambiar de pestaña la pose del encabezado aparecía un rato después, sobre todo
 // la primera vez (el <img> nuevo esperaba la red y después se decodificaba). Ahora todas se cargan y
 // decodifican al abrir la app, y render() pone siempre el mismo nodo ya listo (ver usarIconosFijos).
-const ICONOS_FIJOS = ['iconos/logo.png', 'iconos/paginas/entrenamiento.webp', 'iconos/paginas/progreso.webp', 'iconos/paginas/cuenta.webp'];
+const ICONOS_FIJOS = ['iconos/logo.png', 'iconos/paginas/entrenamiento.webp', 'iconos/paginas/progreso.webp'];
 const iconoListo = new Map(); // src → <img> ya decodificada
 for (const src of [...ICONOS_FIJOS, 'iconos/marca-wood.png', 'iconos/marca-gym.png']) {
   const im = new Image();
@@ -1890,6 +1889,9 @@ function cargaEfectiva(id, peso, corporal) {
   if (!esDominada(id)) return peso;
   return corporal > 0 && peso != null && corporal + peso > 0 ? corporal + peso : null;
 }
+// Con mancuernas se anota el peso de una (Italo 2026-12-23): lo que mueves son dos (o una por lado),
+// salvo donde se toma una sola con las dos manos (`una` en el catálogo: pullover, goblet…).
+const kilosMovidos = (id, peso, reps) => peso > 0 && reps ? peso * reps * (EX[id]?.eq === 'Mancuernas' && !EX[id].una ? 2 : 1) : 0;
 function pesoDominadaTxt(peso, unidad) {
   if (peso === 0) return 'Peso corporal';
   return peso > 0 ? `+${fmt(peso)} ${unidad} de lastre` : `${fmt(Math.abs(peso))} ${unidad} de asistencia`;
@@ -1950,10 +1952,25 @@ const share = (a, b) => muscles(a).filter(m => muscles(b).includes(m));
 // - La sesión siguiente a un salto lo valida: 3+ en reserva = salto chico; bajo el mínimo = salto grande.
 const stepOf = e => e.eq === 'Mancuernas' ? 2 : (e.eq === 'Sin máquina' ? 5 : 2.5);
 const roundTo = (x, st) => Math.round(x / st) * st;
+// Primera vez con barra (o con mancuernas) de un movimiento que ya haces con el otro equipo (`par` en el catálogo):
+// sugiere un peso para partir (Italo 2026-12-23). La barra vale dos mancuernas y ya se cuenta entera.
+// Manda lo de hoy y las opciones del mismo slot. Si lo hiciste a menos reps que las de este slot, baja un poco; nunca sube.
+function pesoParecido(si) {
+  const id = exIdOf(si), e = EX[id]; if (!e.par || e.last) return null;
+  const otros = Object.keys(EX).filter(x => EX[x].par === e.par && EX[x].eq !== e.eq);
+  const orden = [...DAY[si].alts.filter(x => otros.includes(x)), ...otros];
+  const hoy = S.logs.filter(l => otros.includes(l.ex) && l.w > 0 && l.r).pop();
+  const de = hoy ? hoy.ex : orden.find(x => EX[x].last && EX[x].last.w > 0); if (!de) return null;
+  const L = EX[de].last, k = hoy ? 0 : L.r.length - 1, kg = hoy ? hoy.w : L.w;
+  const r = hoy ? hoy.r : L.r[k], rir = (hoy ? hoy.rir : L.rir?.[k]) ?? 2;
+  const baja = Math.min(1, (30 + r + rir) / (30 + DAY[si].reps[0] + 2)), st = stepOf(e);
+  const w = Math.floor(kg * (e.eq === 'Barra' ? 2 : .5) * baja / st + 1e-6) * st;
+  return w > 0 ? { w, de, kg } : null;
+}
 function plan(si) {
   const d = DAY[si], e = exOf(si), [lo, hi] = d.reps, n = nS(si);
   const id = exIdOf(si), dom = esDominada(id);
-  const inicio = S.pesosIniciales[id] ?? (dom ? 0 : e.sugW ?? 0);
+  const inicio = S.pesosIniciales[id] ?? (dom ? 0 : e.sugW ?? pesoParecido(si)?.w ?? 0);
   if (!e.last) return { why: 'nuevo', w: inicio, reps: Array.from({length: n}, () => lo) };
   const L = e.last, lr = L.r, rr = L.rir || lr.map(() => 2), k = lr.length - 1, st = stepOf(e);
   const descend = Array.from({length: n}, (_, i) => Math.min(hi, lo + (n - 1 - i)));
@@ -1981,12 +1998,19 @@ function plan(si) {
 }
 function target(si, i) { const p = plan(si); return { w: p.w, r: p.reps[i] ?? p.reps[p.reps.length - 1], why: p.why }; }
 const defRir = (si, i) => DAY[si].type === 'iso' && i === nS(si) - 1 ? 0 : 2;
+// Lo escrito en una serie que aún no marcas. El peso vale solo para el ejercicio en que se escribió.
+function preDe(si, i) {
+  const p = S.pre[`${si}-${i}`] || {};
+  return p.w != null && p.ex && p.ex !== exIdOf(si) ? { ...p, w: undefined } : p;
+}
+const preGuardar = (si, i, f, v) => { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v, ...(f === 'w' ? { ex: exIdOf(si) } : {}) }; };
 function makeDraft(si) {
   if (!DAY[si]) return { w: 0, r: 0, rir: 2 };
-  const n = logsFor(si).length, prev = logsFor(si).slice(-1)[0], t = target(si, n);
+  // el peso de la serie anterior solo sirve si fue del mismo ejercicio: 24 kg de mancuerna no son 24 de barra (Italo 2026-12-23)
+  const n = logsFor(si).length, prev = logsFor(si).filter(l => l.ex === exIdOf(si)).pop(), t = target(si, n);
   const w = prev ? prev.w : t.w;
   const r = t.r;
-  const pre = S.pre[`${si}-${n}`] || {};
+  const pre = preDe(si, n);
   return { w: pre.w ?? w, r: pre.r ?? r, rir: pre.rir ?? defRir(si, n) };
 }
 
@@ -2914,8 +2938,9 @@ function ruedita(texto = 'Cargando…', grande = false) {
 function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.png', extra = '') {
   // Encabezado compacto como el de Inicio (Franco 2026-12-11): barra fija de vidrio, pose chica y título, sin bajada
   // (la bajada repetía "Fuerza, cumplimiento y constancia" en cada pestaña y metía ruido). El parámetro queda por si vuelve.
+  // Cuenta va sin ícono (Italo 2026-12-23): pasa icono = ''.
   return `<header class="top cab-pestana">
-    <img src="${icono}" width="32" height="32" alt="" data-fija>
+    ${icono ? `<img src="${icono}" width="32" height="32" alt="" data-fija>` : ''}
     <h1>${titulo}</h1>${extra}
   </header>`;
 }

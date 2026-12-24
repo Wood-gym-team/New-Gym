@@ -57,7 +57,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
   datos-demo.js        datos de ejemplo en memoria (12 semanas): los usa el artefacto, las sesiones de ejemplo y el modo pruebas de Ajustes de administrador
   iconos/poses/        poses transparentes de la mascota para encabezados y secciones
-  iconos/paginas/      íconos propios de cada página para el encabezado (Italo, desde el 2026-12-22)
+  iconos/paginas/      íconos propios de cada página para el encabezado (Italo, desde el 2026-12-22; `cuenta.webp` ya no se usa desde el 2026-12-23)
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
   fuentes/             Open Sans para el nombre gráfico de Woodgym y su licencia
   autorizar.html       pantalla donde la persona da permiso a su Claude o ChatGPT (conector de IA)

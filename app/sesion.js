@@ -39,6 +39,7 @@ function sesionGuiadaHtml() {
           <p class="small muted">Meta: ${target(si, i).r} repeticiones${lo === hi ? '' : ` · Rango: ${lo}–${hi}`}</p>
           ${puedeGuiarPeso(si) ? `<button class="btn ghost block" data-a="pesoGuia">${S.pesosIniciales[id] == null ? 'Ayúdame a elegir el peso' : 'Cambiar peso inicial'}</button>` : ''}
           ${dom ? '<p class="small muted">0 = peso corporal · + lastre · − asistencia</p>' : ''}
+          ${parecidoTxt(si)}
           <div class="sesion-guia-campos">
             <label>Peso (${u})<input class="txt cell" inputmode="${dom ? 'text' : 'decimal'}" data-set="${i}" data-f="w" value="${esc(enUnidad(S.draft.w, u))}"></label>
             <label>Repeticiones hechas<input class="txt cell" inputmode="numeric" data-set="${i}" data-f="r" value="${esc(S.draft.r)}"></label>
@@ -71,6 +72,14 @@ function puedeGuiarPeso(si) {
   if (!conAyuda('peso') || !DAY[si] || !exOf(si) || exOf(si).last) return false;
   const id = exIdOf(si);
   return !logsFor(si).length && !S.logs.some(l => l.ex === id);
+}
+
+// De dónde sale el peso sugerido la primera vez, para que se entienda que es aproximado (Italo 2026-12-23)
+function parecidoTxt(si) {
+  const id = exIdOf(si), p = S.pesosIniciales[id] == null && !logsFor(si).some(l => l.ex === id) ? pesoParecido(si) : null;
+  if (!p) return '';
+  const u = unidadDe(si);
+  return `<p class="small muted">Peso aproximado: hiciste ${esc(EX[p.de].n.toLowerCase())} con ${fmt(enUnidad(p.kg, u))} ${u}${EX[p.de].eq === 'Mancuernas' ? ' por mano' : ''}.</p>`;
 }
 
 function pesoInicialSheet() {
@@ -217,6 +226,7 @@ function slotCard(si) {
       ${notaLinea(si)}
       ${act0 ? swapHtml : ''}
       ${puedeGuiarPeso(si) ? `<button class="btn ghost peso-inicial-entrada" data-a="pesoGuia">${S.pesosIniciales[exIdOf(si)] == null ? 'Elegir peso inicial' : 'Cambiar peso inicial'}</button>` : ''}
+      ${parecidoTxt(si)}
       ${chosen ? `<div class="setlist">
         ${dom ? `<p class="small muted">0 = peso corporal · + lastre · − asistencia (elástico o máquina)</p>
         ${pesoDelPerfil() == null ? '<button class="btn ghost peso-corporal-entrada" data-a="perfilAbrir">Agregar peso corporal</button>'
@@ -227,7 +237,7 @@ function slotCard(si) {
           const cur = i === ls.length;
           const lastIso = d.type === 'iso' && i === nS(si) - 1, pend = esPend(si, i);
           return `${cur && descansa ? restHtml() : ''}<div class="sl-swipe ${S.swiped === `${si}-${i}` ? 'open' : ''}" data-row="${i}"><div class="sl-row ${l ? 'done' : ''} ${cur ? 'cur' : ''} ${pend ? 'pend' : ''}"><button class="chk ${l ? 'on' : ''} ${cur ? 'cur' : ''}" data-a="${l ? (i === ls.length - 1 ? 'undo' : 'noop') : cur ? 'log' : 'noop'}" ${!l && !cur ? 'disabled' : ''} aria-label="Serie ${i+1} completa" aria-pressed="${!!l}">${l ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>' : i + 1}</button><span class="cells">${(() => {
-            const pre = S.pre[`${si}-${i}`] || {};
+            const pre = preDe(si, i);
             const w = l ? l.w : cur ? DR.w : pre.w ?? target(si, i).w, r = l ? l.r : cur ? DR.r : pre.r ?? target(si, i).r;
             const tg = target(si, i), ph = [toU(tg.w), tg.r];
             return `<label class="cellw"><input class="cell" inputmode="${pesoModo}" aria-label="Peso serie ${i+1}" data-set="${i}" data-f="w" value="${toU(w) ?? ''}" placeholder="${ph[0]}"><span class="u">${S.unit}</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones serie ${i+1}" data-set="${i}" data-f="r" value="${r ?? ''}" placeholder="${ph[1]}"><span class="u">reps</span></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones en reserva serie ${i+1}" data-set="${i}" data-f="rir" value="${(l ? l.rir : cur ? DR.rir : pre.rir ?? defRir(si, i)) ?? ''}" placeholder="${d.type === 'iso' && i === nS(si) - 1 ? '0' : '1-2'}"><span class="u">RIR</span></label>`;
