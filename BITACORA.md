@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-24 | Claude (sesión "Rediseño para el celular") | `claude/vibrant-wright-cjke0d` | Etapas 2 a 7 del rediseño, un PR por etapa: estilos de `app/index.html` y cómo se arma cada pantalla (`app/sesion.js`, `inicio.js`, `ejercicios.js`, `progreso.js`, `cuenta.js`…) |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).

@@ -47,7 +47,7 @@ Trampas que ya mostró:
 
 ## 5. Etapas (un PR cada una)
 
-En cada una: fotos de antes y después para Franco, enlace `woodgym.fit/pr/N/` para probar en el celular, y se fusiona solo con su visto bueno.
+En cada una: fotos de antes y después para Franco. **Desde el 2026-12-24 Franco pidió hacer todas las etapas fusionando cada una a `main` apenas esté lista**, sin esperar su visto bueno (antes sí se esperaba). Siguen pidiendo acuerdo las cosas de Italo del punto 7.
 
 1. **Letra y zoom.** (Hecha el 2026-12-24, PR 207; ver «Etapa 1» abajo.) `.cell` a 16 px. Google Sans dentro de la app, con su licencia, en `--display` y `--body`; fuera Barlow, Inter y el enlace a Google. Actualizar la lista de `app/sw.js`, `scripts/artefacto/armar.py` si hace falta y las páginas `app/privacidad.html` y `app/autorizar.html`, que hoy usan la letra del sistema. Arreglar tildes y textos cortados.
 2. **Medidas.** Pasar de 26 tamaños a 7 (abajo) y a espacios de 4, 8, 12, 16 y 24, como variables en `:root`. Es la base de todo lo que sigue.
@@ -93,6 +93,7 @@ Para medir y sacar las fotos de todas las pantallas:
 node scripts/pruebas/medir_pantallas.cjs /tmp/hoy                                   # la app como está
 node scripts/pruebas/medir_pantallas.cjs /tmp/prueba docs/plan-diseno-movil.css     # con la prueba encima
 node scripts/pruebas/medir_pantallas.cjs /tmp/chico "" 320 640                      # otro tamaño de pantalla
+node scripts/pruebas/revisar_cortes.cjs                                             # cortes nuevos contra main, en 4 anchos
 ```
 
 ## 7. Lo que no se toca sin preguntar
