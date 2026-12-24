@@ -10,14 +10,28 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
 const hasta = async (f, que) => { for (let i = 0; i < 80; i++) { if (await f()) return; await espera(100); } throw new Error(`No pasó a tiempo: ${que}`); };
 const entrenar = pg => pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); });
 const marcar = (pg, x = {}) => pg.evaluate(x => { Object.assign(S.draft, { rir: 2 }, x); act('log'); }, x);
-// Mantener apretado y arrastrar con el dedo, como en el celular. de y hasta: [x, y]; fin 'touchCancel' = lo cortó el navegador
-const arrastrar = async (pg, de, hasta, fin = 'touchEnd') => {
+// Mantener apretado y arrastrar con el dedo, como en el celular. de y hasta: [x, y]; fin 'touchCancel' = lo cortó el navegador;
+// medio: algo que pasa a mitad de camino
+const arrastrar = async (pg, de, hasta, fin = 'touchEnd', medio = null) => {
   const c = await pg.context().newCDPSession(pg), t = (type, ...p) => c.send('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y]) => ({ x, y })) });
-  await t('touchStart', de); await espera(600);
-  for (let i = 1; i <= 8; i++) { await t('touchMove', [0, 1].map(k => de[k] + (hasta[k] - de[k]) * i / 8)); await espera(18); }
+  // la pausa va con el reloj de la página: así siempre alcanza a levantarse, aunque la máquina esté cargada
+  await t('touchStart', de); await pg.evaluate(() => new Promise(r => setTimeout(r, 600)));
+  for (let i = 1; i <= 8; i++) { await t('touchMove', [0, 1].map(k => de[k] + (hasta[k] - de[k]) * i / 8)); await espera(18); if (medio && i === 5) await medio(); }
   await espera(60); await t(fin); await espera(450);
 };
-const centro = (pg, sel, i = 0) => pg.evaluate(([sel, i]) => { const r = document.querySelectorAll(sel)[i].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [sel, i]);
+// Dónde tocar. Espera a que deje de moverse (ventana que entra, pantalla que se desliza): con la máquina cargada tarda más
+// que una pausa fija, y el toque caía donde el elemento todavía no estaba.
+const centro = (pg, sel, i = 0) => pg.evaluate(async ([sel, i]) => {
+  const e = () => document.querySelectorAll(sel)[i], medir = () => { const r = e().getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const entra = () => document.getAnimations().some(a => a.playState === 'running' && a.effect.getTiming().iterations !== Infinity && a.effect.target?.contains(e()));
+  let antes = medir();
+  for (let k = 0; k < 80; k++) {
+    await new Promise(r => setTimeout(r, 60));
+    const ahora = medir(); if (!entra() && String(ahora) === String(antes)) break;
+    antes = ahora;
+  }
+  return antes;
+}, [sel, i]);
 const nuevas = (s, antes) => [...s.T.series.values()].filter(f => !antes.has(f.id));
 
 // Espera a que la primera copia esté completa (waitForFunction no sirve: no espera a una función async).
@@ -255,6 +269,41 @@ const PRUEBAS = {
     igual((await ver({ elegido: 0 })).slice(0, 3), [false, true, false], 'libre y hoy: sin color');
     igual((await ver({ elegido: 2, rutina: true })).slice(0, 3), [false, false, true], 'hoy con rutina sigue marcado');
     igual((await ver({ elegido: 2, entreno: true })).slice(0, 2), [true, false], 'libre pero entrenado sí se pinta');
+  },
+  async 'si la app se redibuja mientras arrastras, lo que sueltas queda donde va'({ pg }) {
+    const medio = () => pg.evaluate(() => render()), fantasmas = () => pg.evaluate(() => document.querySelectorAll('.dragging, .alt-fant, .sem-fant').length);
+    // rutinas de la lista
+    await pg.evaluate(() => { act('tab', 'hoy'); act('semVer', '7'); }); await espera(300);
+    const [r0, r1, ...rs] = await pg.evaluate(() => { document.querySelector('.rut-item[data-rut]').scrollIntoView({ block: 'center' }); return RUT.filter(r => !interna(r)).map(r => r.name); }); await espera(300);
+    let p = await centro(pg, '.rut-item[data-rut]'), q = await centro(pg, '.rut-item[data-rut]', 1); await arrastrar(pg, p, [p[0], q[1] + 15], 'touchEnd', medio);
+    igual(await pg.evaluate(() => RUT.filter(r => !interna(r)).map(r => r.name)), [r1, r0, ...rs], 'rutinas de la lista');
+    // opciones A/B/C, en la tarjeta de la sesión y en «Ordena tus opciones»
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await espera(500);
+    const si = await pg.evaluate(() => DAY.findIndex(d => d.alts.length > 2)), alts = () => pg.evaluate(si => DAY[si].alts, si), [a, b, ...resto] = await alts();
+    const opt = `[data-slot="${si}"] .opts .opt[data-a="pick"]`;
+    await pg.evaluate(([si, opt]) => { S.si = si; S.fold[si] = false; render(); document.querySelector(opt).scrollIntoView({ block: 'center' }); }, [si, opt]); await espera(300);
+    p = await centro(pg, opt); q = await centro(pg, opt, 1); await arrastrar(pg, p, [q[0] + 15, p[1]], 'touchEnd', medio); igual(await alts(), [b, a, ...resto], 'opciones en la sesión');
+    await pg.evaluate(() => act('altSheet')); await espera(100);
+    p = await centro(pg, '#altMias .alt-asa'); q = await centro(pg, '#altMias > *', 1); await arrastrar(pg, p, [p[0], q[1] + 15], 'touchEnd', medio); igual(await alts(), [a, b, ...resto], 'opciones en la ventana');
+    igual(await fantasmas(), 0, 'no queda nada colgado'); await pg.evaluate(() => act('altSheetClose')); igual(await pg.evaluate(() => !document.querySelector('#altMias')), true, 'después se sigue redibujando');
+  },
+  async 'un segundo dedo a mitad de un arrastre no deja la app congelada'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await espera(500);
+    const cdp = await pg.context().newCDPSession(pg), t = (type, ...ps) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: ps.map(([x, y], id) => ({ x, y, id })) });
+    const quedan = () => pg.evaluate(() => document.querySelectorAll('.dragging, .alt-fant, .sem-fant').length);
+    const dos = async (sel, cuando) => {
+      const p = await centro(pg, sel), q = await centro(pg, sel, 1);
+      await t('touchStart', p); await pg.evaluate(() => new Promise(r => setTimeout(r, 600))); await t('touchMove', [p[0] + 9, p[1]]); igual(await quedan(), 1, cuando + ': se levanta');
+      await t('touchStart', [p[0] + 9, p[1]], q); await t('touchMove', [p[0] + 11, p[1]], q); await t('touchEnd');
+      await hasta(async () => !await quedan(), cuando + ': no queda nada colgado');
+      await hasta(() => pg.evaluate(() => !lp.suppress), 'pasa la pausa que ignora el toque justo después de soltar');
+    };
+    const si = await pg.evaluate(() => DAY.findIndex(d => d.alts.length > 2)), opt = `[data-slot="${si}"] .opts .opt[data-a="pick"]`;
+    await pg.evaluate(([si, opt]) => { S.si = si; S.fold[si] = false; render(); document.querySelector(opt).scrollIntoView({ block: 'center' }); }, [si, opt]); await espera(300);
+    await dos(opt, 'opciones en la sesión');
+    await pg.evaluate(() => act('altSheet')); await espera(100); await dos('#altMias .alt-asa', 'opciones en la ventana');
+    await pg.evaluate(() => act('altSheetClose')); await pg.tap('nav.tabs [data-v="inicio"]');
+    await hasta(() => pg.evaluate(() => render.vista === 'inicio'), 'la app sigue respondiendo');
   },
   async 'ordena tus opciones se arrastra'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');

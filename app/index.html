@@ -2193,9 +2193,17 @@ function prepararMunecos() {
 const fondo = { dedo: 0, scroll: 0, timer: null, suelta: null, activo: false };
 const tocando = () => Date.now() - fondo.dedo < 10e3 || Date.now() - fondo.scroll < 200;
 const quieto = async () => { while (tocando()) await new Promise(r => setTimeout(r, 100)); };
-document.addEventListener('pointerdown', () => { clearTimeout(fondo.suelta); fondo.dedo = Date.now(); }, true);
+// Lo que se ve mientras se arrastra. Si el arrastre queda a medias (un segundo dedo, un gesto que nunca avisó que terminó)
+// se limpia sin dedos en la pantalla: mientras esté puesto render() espera, y la app quedaría congelada
+const ARRASTRANDO = '.dragging, .alt-fant, .sem-fant';
+function limpiarArrastre() {
+  const xs = document.querySelectorAll(ARRASTRANDO);
+  xs.forEach(x => { if (x.classList.contains('dragging')) { x.classList.remove('dragging'); x.style.transform = ''; } else x.remove(); });
+  return xs.length > 0;
+}
+document.addEventListener('pointerdown', ev => { if (ev.isPrimary) limpiarArrastre(); clearTimeout(fondo.suelta); fondo.dedo = Date.now(); }, true);
 // el click llega justo después de soltar: se espera un poco. Al deslizar, el navegador manda pointercancel con el dedo aún puesto
-const soltarDedo = () => { clearTimeout(fondo.suelta); fondo.suelta = setTimeout(() => { fondo.dedo = 0; }, 80); }; // un segundo toque rápido anula esta espera
+const soltarDedo = () => { clearTimeout(fondo.suelta); fondo.suelta = setTimeout(() => { fondo.dedo = 0; if (limpiarArrastre()) render(); }, 80); }; // un segundo toque rápido anula esta espera
 document.addEventListener('pointerup', soltarDedo, true);
 document.addEventListener('pointercancel', ev => { if (ev.pointerType !== 'touch') soltarDedo(); }, true);
 ['touchend', 'touchcancel'].forEach(t => document.addEventListener(t, ev => { if (!ev.touches.length) soltarDedo(); }, { capture: true, passive: true }));
@@ -2575,6 +2583,9 @@ function render() {
   if (S.pantalla) { render.ult = render.html = null; document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   // mientras arrastras en Editar rutina no se redibuja (una sincronización a mitad de camino soltaba la tarjeta)
   if (ea.activo) { ea.pendiente = true; return; }
+  // los otros arrastres (opciones, ejercicios de la sesión, rutinas y semana) siempre redibujan al soltar: hacerlo antes
+  // cambiaba las tarjetas bajo el dedo y lo que soltabas quedaba en otro lugar (2026-12-24)
+  if (document.querySelector(ARRASTRANDO)) { render.parcial = false; return; }
   HOY = new Date(); HOY.setHours(0, 0, 0, 0);
   const views = { inicio: viewInicioApp, hoy: viewHoy, progreso: viewProgreso, semana: viewSemana, cuenta: viewCuenta, rutina: viewRutina };
   const r = document.getElementById('root');

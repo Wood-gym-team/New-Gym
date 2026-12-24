@@ -20,7 +20,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195, fusionados a pedido de Franco sin que conste esa prueba): marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
+- [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184, 195 y 196, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
 - [x] **Italo: probar los arrastres en su Android** (PR 182; Franco avisó el 2026-12-23 que Italo lo probó y lo aprobó): mover ejercicios en Editar rutina hasta el borde, cambiar A y B, llevar rutinas entre días y «Ordena tus opciones». Avisar si destella o queda en blanco.
 - [ ] **Vidrio: probar en Android** (Franco, 2026-12-11): el PR #132 está en producción desde el 2026-12-11 y Franco lo confirmó en su iPhone (la app instalada se actualizó). Falta que Italo abra la app una vez en su Android con señal; desde ahí se actualiza sola.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
@@ -51,6 +51,21 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 196
+
+- Franco aprobó fusionar. Lo que arrastras queda donde lo sueltas, y un segundo dedo no deja nada colgado.
+- Pendiente: probar los arrastres en iPhone y Android, junto con el entrenamiento real (ver «Pendientes abiertos»).
+- Commit: el del PR 196.
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Lo que arrastras queda donde lo sueltas
+
+- Franco pidió buscar por qué la prueba «ordena tus opciones se arrastra» fallaba a ratos (5 de 40). Era la prueba: tocaba antes de que la ventana terminara de subir. Ahora `centro()` espera a que lo que va a tocar deje de moverse.
+- Buscándolo apareció un error de la app: si se redibujaba sola con algo levantado, las tarjetas cambiaban bajo el dedo y lo soltado quedaba en otro lugar (opciones A/B/C en la sesión y en «Ordena tus opciones») o no se movía (rutinas de la lista). Es raro: los redibujos de fondo ya esperan al dedo hasta 10 segundos, pero no, por ejemplo, el del aviso «¿Saliste a las…?». Ahora `render()` espera a que sueltes, como ya hacía Editar rutina.
+- Un segundo dedo a mitad del arrastre dejaba la tarjeta levantada, y en «Ordena tus opciones» una copia flotando. `limpiarArrastre()` lo limpia al levantar los dedos.
+- Dos pruebas nuevas; las dos fallan con la versión anterior.
+- Pendiente: probar los arrastres en iPhone y Android con este PR.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 195
 
