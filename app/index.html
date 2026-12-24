@@ -443,7 +443,8 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .sug-act button.ok { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .alt.pk { grid-template-columns: 72px minmax(0,1fr) auto; }
 /* listas largas (~300 ejercicios): el navegador no dibuja las filas que están fuera de la pantalla */
-.pick-list > .alt, .alt-sheet .alts > .alt-f:not(.abierta) { content-visibility: auto; contain-intrinsic-size: auto 66px; }
+/* «Ordena tus opciones» no la usa: dibuja pocas filas y necesita su alto real para no perder el lugar */
+.pick-list > .alt { content-visibility: auto; contain-intrinsic-size: auto 66px; }
 .alt.pk .letter { width: 72px; height: 48px; }
 .pk-pic { width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: #fff; display: block; }
 .alt .name { font-weight: 600; font-size: 14.5px; }
@@ -2317,7 +2318,7 @@ function act(a, v) {
   if (BOTONES[a] && BOTONES[a](v, si) === true) return;
   if (!S.pick) { S.pkGrupo = null; S.pkMus = null; } // cada vez que se elige un ejercicio, la lista parte sin filtro
   guardarTodo();
-  render();
+  render.toque = true; render();
 }
 
 // ---------- Vistas ----------
@@ -2568,6 +2569,19 @@ function prepararPartes(html) {
   const f = () => { if (render.html === html && partesAntes.html !== html) partesAntes = { html, xs: partes(html) }; };
   setTimeout(() => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2000 }) : f(), 150);
 }
+// Abrir, cambiar o cerrar una ventana deja quieto lo de atrás si quedaría igual: en un celular lento, rehacerlo era más de la
+// mitad de la espera. Solo al tocar un botón (render.toque, lo pone act): después de un gesto se rehace todo, como siempre.
+const escrito = e => e.tagName === 'SELECT' ? [...e.options].some(o => o.selected !== o.defaultSelected)
+  : /^(checkbox|radio)$/.test(e.type) ? e.checked !== e.defaultChecked : e.value !== e.defaultValue;
+function cambiarVentanas(r, ventanas) {
+  const main = r.querySelector(':scope > main'), fin = r.querySelector(':scope > nav.tabs') || main;
+  // una casilla con algo que no se guardó vuelve a su valor solo si se rehace; el detalle de Progreso bloquea lo de atrás
+  if (!main || [...main.querySelectorAll('input, select, textarea')].some(escrito) || main.inert || main.querySelector('[inert]') || ventanas.includes('pg-hoja')) return false;
+  const t = document.createElement('template'); t.innerHTML = ventanas;
+  if (!altFilas(r, t.content)) { while (fin.nextSibling) fin.nextSibling.remove(); fin.after(t.content); }
+  const a = document.activeElement; if (r.contains(a) && !esCasilla(a)) a.blur(); // al rehacer también se soltaba el foco
+  return true;
+}
 function cambiarPartes(r, antes, ahora) {
   if (!antes) return false;
   const a = partesAntes.html === antes ? partesAntes.xs : partes(antes), b = partes(ahora), vivos = [...r.children];
@@ -2580,7 +2594,8 @@ function cambiarPartes(r, antes, ahora) {
   return true;
 }
 function render() {
-  if (S.pantalla) { render.ult = render.html = null; document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
+  const toque = render.toque; render.toque = false;
+  if (S.pantalla) { render.ult = render.html = render.atras = null; document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
   // mientras arrastras en Editar rutina no se redibuja (una sincronización a mitad de camino soltaba la tarjeta)
   if (ea.activo) { ea.pendiente = true; return; }
   // los otros arrastres (opciones, ejercicios de la sesión, rutinas y semana) siempre redibujan al soltar: hacerlo antes
@@ -2608,6 +2623,8 @@ function render() {
   const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
   const pgAnterior = r.querySelector('.pg-hoja'), pgScroll = pgAnterior?.scrollTop;
   const baseScroll = r.querySelector('.base-sheet')?.scrollTop;
+  // «Ordena tus opciones» sigue donde estaba al tocar un ejercicio, y también al volver de elegir cuál reemplaza
+  const altAntes = r.querySelector(ALT_HOJA); if (altAntes) S.altY = altAntes.scrollTop;
   const pesoScroll = r.querySelector('.peso-inicial')?.scrollTop;
   const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
   const anc = S.edAncla && yaEditando ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
@@ -2631,7 +2648,8 @@ function render() {
   // Entrar a una sesión (rutina, sin rutina, seguir): la lista solo pasa por el historial sin verse, y la sesión
   // aparece subiendo suave en vez de cambiar de golpe (Italo 2026-12-14)
   const vista = S.tab === 'hoy' && !S.home ? 'sesion' : S.tab, pasando = !!(S.irRutina && !S.pantalla && S.tab === 'hoy');
-  const html = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}${editando ? ' editando' : ''}">
+  // lo de atrás (la pantalla y las pestañas) va aparte de las ventanas: ver cambiarVentanas
+  const atras = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}${editando ? ' editando' : ''}">
     ${editando ? edPagina() : pagina ? pagInicio() : `    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
@@ -2642,7 +2660,7 @@ function render() {
   </main>
   ${pagina ? '' : `<nav class="tabs"><div class="tabs-in">
     ${[['inicio','Inicio'],['hoy','Entrenamiento'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
-  </div></nav>`}
+  </div></nav>`}`, ventanas = `
   ${S.bodySheet ? (() => { useDay(S.rut); const h = bodySheet(); useDay(S.edSheet ? S.edRut : S.rut); return h; })() : ''}
   ${S.pctInfo != null && DAY[S.pctInfo] ? pctInfoSheet(S.pctInfo) : ''}
   ${S.notaF ? notaSheet() : ''}
@@ -2694,14 +2712,16 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     ${tag('cambiar el orden sin saber que afecta el rendimiento')}
     <div class="btn-row"><button class="btn ghost" data-a="sheetClose">Mantener orden</button><button class="btn primary" data-a="sheetGo">Hacerlo igual</button></div>
   </div></div>` : ''}`;
-  const marca = sinReloj(html);
+  const html = atras + ventanas, marca = sinReloj(html), marcaAtras = sinReloj(atras);
   if (fondo.activo && marca === render.ult && !S.irRutina) { fbRender(); return; }
   const scrolls = fondo.activo ? leerScroll(r) : null;
   const figAntes = {};
   r.querySelectorAll('.top .bodyfab [data-muneco]').forEach(c => { figAntes[c.dataset.vista] = c.dataset.muneco; });
-  if (!(render.parcial && render.vista === vista && cambiarPartes(r, render.html, html))) r.innerHTML = html;
-  render.parcial = false; render.ult = marca; render.html = html;
-  if (vista === 'sesion') prepararPartes(html); else partesAntes = { html: null, xs: null };
+  const misma = render.vista === vista;
+  if (!(render.parcial && misma && cambiarPartes(r, render.html, html)) && !(toque && misma && marcaAtras === render.atras && cambiarVentanas(r, ventanas))) r.innerHTML = html;
+  render.parcial = false; render.ult = marca; render.html = html; render.atras = marcaAtras;
+  // con una ventana abierta no se marca por partes, así que no se prepara
+  if (vista === 'sesion' && !ventanas.trim()) prepararPartes(html); else partesAntes = { html: null, xs: null };
   usarIconosFijos(r);
   window.MUNECO.actualizar(r, vista === 'sesion' && render.vista === vista ? figAntes : null);
   if (focoCasilla && focoCasilla.sel) {
@@ -2722,7 +2742,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   }
   S.edAncla = null;
   { const sh = r.querySelector('.fza-sheet'); if (sh && fzTop != null) sh.scrollTop = fzTop; }
-  for (const [sel, pos] of [['.base-sheet', baseScroll], ['.peso-inicial', pesoScroll]]) {
+  for (const [sel, pos] of [['.base-sheet', baseScroll], ['.peso-inicial', pesoScroll], [ALT_HOJA, S.altY]]) {
     const sh = r.querySelector(sel);
     if (sh && pos != null) sh.scrollTop = pos;
   }

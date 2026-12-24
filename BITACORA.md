@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-24 | Claude (sesión "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | abrir y cerrar ventanas (`render()` en `app/index.html`) y «Ordena tus opciones» (`app/editar-rutina.js`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
