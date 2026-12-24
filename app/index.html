@@ -2532,7 +2532,7 @@ function hojasQueEntran(r, antes) {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.querySelectorAll('.sheet-bg > .sheet').forEach(h => {
     const sigue = antes.get(h.className);
-    if ((antes.has(h.className) && sigue == null) || !h.animate) return;
+    if ((antes.has(h.className) && sigue == null) || h.classList.contains('entrando') || !h.animate) return;
     const arriba = h.parentElement.classList.contains('sheet-arriba');
     const fondo = h.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
     // mientras sube va sin desenfoque y con fondo lleno: en Android el vidrio en movimiento parpadeaba (Italo 2026-12-14)
@@ -2573,13 +2573,19 @@ function prepararPartes(html) {
 // mitad de la espera. Solo al tocar un botón (render.toque, lo pone act): después de un gesto se rehace todo, como siempre.
 const escrito = e => e.tagName === 'SELECT' ? [...e.options].some(o => o.selected !== o.defaultSelected)
   : /^(checkbox|radio)$/.test(e.type) ? e.checked !== e.defaultChecked : e.value !== e.defaultValue;
-function cambiarVentanas(r, ventanas) {
+const tieneEscrito = e => [...e.querySelectorAll('input, select, textarea')].some(escrito);
+const separarVentanas = v => (v || '').split(/(?=<div class="sheet-bg)/).map(x => x.trim()).filter(Boolean);
+function cambiarVentanas(r, antes, ventanas) {
   const main = r.querySelector(':scope > main'), fin = r.querySelector(':scope > nav.tabs') || main;
   // una casilla con algo que no se guardó vuelve a su valor solo si se rehace; el detalle de Progreso bloquea lo de atrás
-  if (!main || [...main.querySelectorAll('input, select, textarea')].some(escrito) || main.inert || main.querySelector('[inert]') || ventanas.includes('pg-hoja')) return false;
-  const t = document.createElement('template'); t.innerHTML = ventanas;
-  if (!altFilas(r, t.content)) { while (fin.nextSibling) fin.nextSibling.remove(); fin.after(t.content); }
-  const a = document.activeElement; if (r.contains(a) && !esCasilla(a)) a.blur(); // al rehacer también se soltaba el foco
+  if (!main || tieneEscrito(main) || main.inert || main.querySelector('[inert]') || ventanas.includes('pg-hoja')) return false;
+  // las ventanas de más abajo que no cambian también quedan quietas: así, al cerrar la de encima, la lista sigue donde estaba
+  const a = separarVentanas(antes), b = separarVentanas(ventanas), vivas = []; let i = 0;
+  for (let e = fin.nextElementSibling; e; e = e.nextElementSibling) vivas.push(e);
+  if (a.length === vivas.length) while (i < a.length && a[i] === b[i] && !tieneEscrito(vivas[i])) i++;
+  const t = document.createElement('template'); t.innerHTML = b.slice(i).join('');
+  if (i || !altFilas(r, t.content)) { const queda = i ? vivas[i - 1] : fin; while (queda.nextSibling) queda.nextSibling.remove(); queda.after(t.content); }
+  const foco = document.activeElement; if (r.contains(foco) && !esCasilla(foco)) foco.blur(); // al rehacer también se soltaba el foco
   return true;
 }
 function cambiarPartes(r, antes, ahora) {
@@ -2593,6 +2599,9 @@ function cambiarPartes(r, antes, ahora) {
   if (!b[1].isEqualNode(a[1])) vivos[1].replaceWith(b[1]);
   return true;
 }
+// Ventanas que siguen donde estaban al tocar algo adentro o al volver de otra que se abrió encima
+const EX_HOJA = '[data-a="exTodosCerrar"] > .sheet';
+const HOJAS_FIJAS = ['.fza-sheet', '.base-sheet', '.peso-inicial', '[data-a="hsCerrar"] > .sheet', '[data-a="exZonaCerrar"] > .sheet', EX_HOJA];
 function render() {
   const toque = render.toque; render.toque = false;
   if (S.pantalla) { render.ult = render.html = render.atras = null; document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
@@ -2619,13 +2628,10 @@ function render() {
   if (S.hsVer && S.pag !== 'informe') { S.hsVer = null; S.hsEditar = false; }
   if (S.perfilF?.pagina && S.pag !== 'perfil') S.perfilF = null;
   const pagina = editando ? 'ed' : S.pag || null, pagAntes = r.querySelector('main [data-pag]')?.dataset.pag || null;
-  // la ventana de fuerza también conserva el desplazamiento al abrir un gráfico o tocar un punto
-  const fzA = r.querySelector('.fza-sheet'), fzTop = fzA ? fzA.scrollTop : null;
+  const lugares = HOJAS_FIJAS.map(q => [q, r.querySelector(q)?.scrollTop]);
   const pgAnterior = r.querySelector('.pg-hoja'), pgScroll = pgAnterior?.scrollTop;
-  const baseScroll = r.querySelector('.base-sheet')?.scrollTop;
   // «Ordena tus opciones» sigue donde estaba al tocar un ejercicio, y también al volver de elegir cuál reemplaza
   const altAntes = r.querySelector(ALT_HOJA); if (altAntes) S.altY = altAntes.scrollTop;
-  const pesoScroll = r.querySelector('.peso-inicial')?.scrollTop;
   const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
   const anc = S.edAncla && yaEditando ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
   // al volver de Editar, la lista queda donde estaba; el navegador no la mueve por su cuenta mientras tanto
@@ -2718,8 +2724,8 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   const figAntes = {};
   r.querySelectorAll('.top .bodyfab [data-muneco]').forEach(c => { figAntes[c.dataset.vista] = c.dataset.muneco; });
   const misma = render.vista === vista;
-  if (!(render.parcial && misma && cambiarPartes(r, render.html, html)) && !(toque && misma && marcaAtras === render.atras && cambiarVentanas(r, ventanas))) r.innerHTML = html;
-  render.parcial = false; render.ult = marca; render.html = html; render.atras = marcaAtras;
+  if (!(render.parcial && misma && cambiarPartes(r, render.html, html)) && !(toque && misma && marcaAtras === render.atras && cambiarVentanas(r, render.ventanas, ventanas))) r.innerHTML = html;
+  render.parcial = false; render.ult = marca; render.html = html; render.atras = marcaAtras; render.ventanas = ventanas;
   // con una ventana abierta no se marca por partes, así que no se prepara
   if (vista === 'sesion' && !ventanas.trim()) prepararPartes(html); else partesAntes = { html: null, xs: null };
   usarIconosFijos(r);
@@ -2742,9 +2748,10 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   }
   S.edAncla = null;
   ponerCerrar(r); // antes de reponer las posiciones: la ✕ cambia el alto de la cabecera
-  { const sh = r.querySelector('.fza-sheet'); if (sh && fzTop != null) sh.scrollTop = fzTop; }
-  for (const [sel, pos] of [['.base-sheet', baseScroll], ['.peso-inicial', pesoScroll], [ALT_HOJA, S.altY]]) {
-    const sh = r.querySelector(sel);
+  // con otro filtro, la lista de ejercicios parte arriba
+  const filtro = [S.exGrupo, S.exMus, S.exEq].join('|'), otroFiltro = render.filtro !== filtro; render.filtro = filtro;
+  for (const [sel, pos] of [...lugares, [ALT_HOJA, S.altY]]) {
+    const sh = otroFiltro && sel === EX_HOJA ? null : r.querySelector(sel);
     if (sh && pos != null) sh.scrollTop = pos;
   }
   const pgHoja = r.querySelector('.pg-hoja');
