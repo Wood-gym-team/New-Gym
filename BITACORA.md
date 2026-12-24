@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-24 | Claude (Franco), pizarra de los días de la semana | `claude/vibrant-wright-cjke0d` | `semHtml` en `app/semana.js` y los estilos `.sem…` de `app/index.html`. Espera el sí de Italo |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -69,7 +68,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Tocar un día y arrastrar siguen igual. Con dos rutinas se arrastra cada nombre; con tres o más, las que no se ven se arrastran desde la lista de abajo.
 - Los estilos viejos de las fichas se reemplazaron, no se taparon: están juntos en «Pizarra de la semana».
 - Prueba nueva en `probar_app.cjs`. Antes y después en `docs/img/diseno-pizarra.jpg`.
-- Pendiente: el sí de Italo. Sin eso no se fusiona.
+- Italo aceptó el cambio (dicho por Franco el 2026-12-24).
+- Pendiente: probar en un iPhone y un Android de verdad, sobre todo arrastrar.
 - Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Acabado liso en toda la app, «Hoy» en Inicio y Entrar nueva
