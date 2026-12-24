@@ -240,6 +240,22 @@ const PRUEBAS = {
     const p = await centro(pg, `.sem-chip[data-chip="3,${id}"]`); await arrastrar(pg, p, [p[0], (await pg.evaluate(() => document.querySelector('.sem').getBoundingClientRect().bottom)) + 40]); igual(await dias(), [], 'fuera del calendario se saca');
     igual(await pg.evaluate(() => document.querySelectorAll('.sem-fant, .sem-drop').length), 0, 'no quedan restos');
   },
+  async 'la semana: un día libre sin entrenar queda sin color, aunque sea hoy o el elegido'({ pg }) {
+    await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo), 'la primera lectura'); await pg.evaluate(() => { recargarRegistro = cargarRutinas = cargarAjustes = async () => {}; }); await espera(300);
+    await pg.clock.setFixedTime(new Date(2026, 11, 23, 18)); // miércoles
+    // del miércoles: si se pinta a medias, si el borde es de la tinta del tema, si el nombre va en ámbar y si el fondo es un degradado
+    const ver = x => pg.evaluate(async x => {
+      const hoy = new Date(), id = RUT[0].id; S.semana = semNorm([[id], [id], x.rutina ? [id] : [], [id]]); S.semRecup = 6; S.semDia = x.elegido;
+      HIST = x.entreno ? [{ f: hoy, k: 0, id: 'x', n: 1, sd: .2, ser: [] }] : []; act('tab', 'hoy'); render(); await new Promise(r => setTimeout(r, 300));
+      const e = document.querySelector('.sem-dia[data-sem="2"]'), c = getComputedStyle(e), p = document.createElement('i'); document.body.append(p);
+      const col = v => { p.style.color = v; return getComputedStyle(p).color; }, base = v => (v.match(/[\d.]+/g) || []).slice(0, 3).map(Number).map(n => v.startsWith('color(') ? Math.round(n * 255) : n).join();
+      const tinta = base(col('var(--ink)')), r = [e.className.includes('cump-mid'), base(c.borderTopColor) === tinta, base(getComputedStyle(e.querySelector('.sem-n')).color) === base(col('var(--accent)')), c.backgroundImage.includes('gradient')]; p.remove(); return r;
+    }, x);
+    igual(await ver({ elegido: 2 }), [false, true, false, false], 'libre, hoy y elegido: sin color');
+    igual((await ver({ elegido: 0 })).slice(0, 3), [false, true, false], 'libre y hoy: sin color');
+    igual((await ver({ elegido: 2, rutina: true })).slice(0, 3), [false, false, true], 'hoy con rutina sigue marcado');
+    igual((await ver({ elegido: 2, entreno: true })).slice(0, 2), [true, false], 'libre pero entrenado sí se pinta');
+  },
   async 'ordena tus opciones se arrastra'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const [a, b, ...resto] = await pg.evaluate(() => { S.si = DAY.findIndex(d => d.alts.length > 1); act('altSheet'); return DAY[S.ed].alts; }); await espera(400);

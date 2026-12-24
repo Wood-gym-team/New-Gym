@@ -60,6 +60,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Salen 12 botones que ninguna pantalla mostraba: `cumpMode`, `cumpVer`, `irProgreso`, `fzaVer`, `goSesion`, `baseAbrir`, `tags`, `whyToggle`, `min`, `reset`, `edMove`, `delSet`.
 - Tocando 1.600 botones al azar, los mismos en `main` y en la rama: pantalla y estado iguales. Prueba nueva: cada botón tiene su función y ningún nombre se repite.
 - Pendiente: que Franco o Italo lo prueben y fusionar.
+
+## 2026-12-24 · Claude (hilo "Quitar color a días sin rutina") · Los días libres quedan sin color
+
+- Pedido de Italo: el miércoles, sin rutina y sin entrenar, se veía amarillo como si lo hubiera cumplido. No era el cumplimiento (`semCump` no lo pinta): era la marca ámbar de «hoy» y del día elegido, casi igual al naranjo de «a medias».
+- En un día libre sin entrenar esa marca ahora es gris. Los días con rutina y los entrenados no cambian. Solo CSS en `app/index.html`, con prueba nueva en `probar_app.cjs`.
+- Pendiente: que Italo lo confirme en su celular.
 - Commit: el del PR de esta entrada.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 184 y de la etapa 4
