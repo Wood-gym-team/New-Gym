@@ -1641,13 +1641,15 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .opts.mini .opt-pic .opt-n { padding: 0 2px; font-size: var(--t-grafico); line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; letter-spacing: -.02em; }
 .bi-link button { min-height: 30px; }
 .bi-link button::after { inset: -4px 0 -10px; } /* hacia arriba, solo 4: más taparía «+ Agregar serie» */
-/* Inicio (etapa 4 del rediseño, Franco 2026-12-24): recuadros más bajos. El muñeco grande lo pidió Italo: no se achica sin él. */
+/* Inicio (etapa 4 del rediseño, Franco 2026-12-24): recuadros más bajos. El muñeco baja a 200 px (era ~300) con el acuerdo de Italo. */
 .cump-mini .cump-n { width: 60px; height: 60px; }
 .cump-mini .cump-n::before { inset: 5px; }
 .cump-mini .cump-n b { font-size: var(--t-pagina); }
 .cump-mini .cump-n b small { font-size: var(--t-chico); }
 .cump-mini .fza-n { width: 60px; height: 60px; }
 .inicio-musculos { gap: var(--e2); }
+.inicio-musculos .body-card .bodyfig { width: auto; max-width: 100%; height: 200px; }
+.inicio-musculos .mus-scale i { width: 36px; }
 .inicio-musculos > .vol-res { margin: calc(-1 * var(--e1)) 0 0; }
 .vol-fila { min-height: 36px; }
 /* Entrenamiento, ejercicios y Editar rutina (etapa 5 del rediseño, Franco 2026-12-24) */
@@ -1684,6 +1686,10 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
   .cells:not(.setlist *) .cellw:first-child .u { display: none; }
   .tabs button { font-size: var(--t-etiqueta); letter-spacing: -.03em; }
   .exc.exz { gap: 1px; }
+  .inicio-musculos h2 { font-size: var(--t-tarjeta); }
+  .inicio-musculos .mus-scale i { width: 16px; }
+  .inicio-seccion .cal { grid-auto-columns: 14px; }
+  .inicio-seccion .cal-sc { width: 14px; }
   .exc.exz .exc-n { letter-spacing: -.035em; }
   .top h1.marca-nombre { height: calc(15px - 2px * var(--hp)); }
   .top .btn.emp-btn { padding-right: var(--e2); gap: var(--e1); }
