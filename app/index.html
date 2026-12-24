@@ -1613,7 +1613,7 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 /* iPhone chico o con el zoom de pantalla puesto (320 px): «102,5» y las reps no cabían con la letra de 16. El kg de cada
    fila sobra: ya está arriba, en el botón kg / lb. Y «Entrenamiento» se salía de su pastilla. */
 @media (max-width: 350px) {
-  .cells { grid-template-columns: 50px minmax(0, 1.35fr) minmax(0, 1fr); }
+  .cells { grid-template-columns: 54px minmax(0, 1.4fr) minmax(0, 1fr); }
   .cells .cellw:first-child .u { display: none; }
   .tabs button { font-size: 11px; }
   .sem.c4 .sem-chip.sem-rec { padding-inline: 0; }
@@ -1707,7 +1707,7 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 .top .btn.emp-btn.curso svg.emp-play { fill: var(--bg); stroke: var(--bg); stroke-width: 1.5; padding: 7px 6px 7px 8px; }
 
 /* días de la semana con el nombre completo (Italo 2026-12-13): un poco más juntos para que MIÉRCOLES quepa en la hoja */
-.sem-dia .sem-n { font-size: clamp(10px, 2.75vw, 11px); letter-spacing: -.01em; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: clip; }
+.sem-dia .sem-n { font-size: clamp(10px, 2.75vw, 11px); letter-spacing: -.01em; white-space: nowrap; margin-inline: -3px; overflow: hidden; text-overflow: clip; }
 
 /* ¿Qué entrenas hoy?: rutinas agrupadas bajo el día de la semana (Italo 2026-12-13) */
 .emp-dia { display: block; padding: 12px 4px 2px; color: var(--accent); }
