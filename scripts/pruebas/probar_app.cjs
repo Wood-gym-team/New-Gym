@@ -439,6 +439,20 @@ const PRUEBAS = {
     await pg.evaluate(() => { act('pagCerrar'); act('empLibre', 'curl_martillo'); S.exAcc = 'plancha'; act('exAccHoy'); S.si = 0; S.draft = makeDraft(0); Object.assign(S.draft, { w: 12, r: 10, rir: 2 }); act('log'); act('finSi'); });
     igual(await pg.evaluate(() => { const r = S.libGuardar && RUT.find(r => r.id === S.libGuardar.id); return r && r.slots.length; }), 2, 'sin rutina se conservan para guardarla');
   },
+  async '«Hoy» en Inicio ofrece la rutina del día, deja elegir otra y sigue la que está en curso'({ pg }) {
+    const hoy = () => pg.evaluate(() => { const c = document.querySelector('.hoy-c'); return [c.querySelector('h2').textContent.replace(/\u00a0/g, ' '), ...[...c.querySelectorAll('button')].map(b => b.textContent)]; });
+    // semCump dice si ya se entrenó ese día: se fija acá para no depender del historial de ejemplo
+    await pg.evaluate(() => { S.semana = Array.from({ length: 7 }, () => []); semCump = () => 'ok'; act('tab', 'inicio'); });
+    igual(await hoy(), ['Ya entrenaste', 'Entrenar de nuevo'], 'con el día ya entrenado');
+    await pg.evaluate(() => { semCump = () => null; render(); });
+    igual(await hoy(), ['¿Qué entrenas hoy?', 'Elegir entrenamiento'], 'un día sin rutina es libre');
+    await pg.click('.hoy-c .btn'); await pg.waitForSelector('.emp-sheet'); await pg.evaluate(() => act('empCerrar'));
+    const [k, nombre] = await pg.evaluate(() => { const k = RUT.findIndex(r => !interna(r) && r.slots.length); S.semana[hoyDia()] = [RUT[k].id]; render(); return [k, RUT[k].name]; });
+    igual(await hoy(), [nombre, 'Empezar', 'Elegir otra'], 'la rutina puesta en el día de hoy');
+    await pg.click('.hoy-c .btn.primary'); await pg.waitForSelector('.setlist');
+    igual(await pg.evaluate(() => S.rut), k, 'Empezar entra a esa rutina');
+    await pg.evaluate(() => act('tab', 'inicio')); igual(await hoy(), [nombre, 'Seguir entrenamiento'], 'con una sesión en curso, seguirla');
+  },
   async 'entrar con Google pregunta con qué cuenta'({ pg }) {
     let ida = null; await pg.route(/auth\/v1\/authorize/, r => { ida = new URL(r.request().url()).searchParams; return r.fulfill({ status: 204 }); });
     await pg.evaluate(() => { S.pantalla = 'login'; S.loginF = {}; render(); }); await pg.click('[data-a="lgGoogle"]');

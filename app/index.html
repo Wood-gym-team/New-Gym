@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
-<meta name="theme-color" content="#22262D">
+<meta name="theme-color" content="#191C22">
 <link rel="preload" as="image" href="iconos/logo.png">
 <link rel="preload" as="image" href="iconos/marca-wood.png">
 <link rel="preload" as="image" href="iconos/marca-gym.png">
@@ -13,11 +13,11 @@
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
-  charcoal: { nombre: 'Carbón', barra: '#22262D' },
-  dark: { nombre: 'Roble oscuro', barra: '#281C14' },
-  light: { nombre: 'Roble claro', barra: '#FBF3E8' },
-  ash: { nombre: 'Fresno claro', barra: '#F0EFE8' },
-  forest: { nombre: 'Verde bosque', barra: '#1B2D25' },
+  charcoal: { nombre: 'Carbón', barra: '#191C22' },
+  dark: { nombre: 'Roble oscuro', barra: '#211711' },
+  light: { nombre: 'Roble claro', barra: '#F3E4D0' },
+  ash: { nombre: 'Fresno claro', barra: '#E9E6DB' },
+  forest: { nombre: 'Verde bosque', barra: '#15251D' },
 };
 function aplicarTema(tema) {
   const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'charcoal';
@@ -480,8 +480,29 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
   box-shadow: inset 0 2px color-mix(in srgb, var(--boton-borde) 40%, transparent);
 }
 .btn.block { width: 100%; }
-.btn-google { margin-top: var(--e1); }
-.lg-o { text-align: center; margin: var(--e3) 0 var(--e1); }
+/* Entrar (Franco 2026-12-24): la marca al centro, sin tarjeta alrededor. Ocupa el alto del celular y el pie queda abajo. */
+.app.lg { min-height: 100vh; min-height: 100dvh; padding-top: calc(var(--e5) + env(safe-area-inset-top, 0px)); padding-bottom: calc(var(--e4) + env(safe-area-inset-bottom, 0px)); gap: var(--e5); }
+.lg-volver { position: absolute; }
+.lg-marca { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: auto; }
+.lg-marca img { height: 72px; width: auto; }
+.lg-marca .marca-nombre { display: flex; gap: 3px; height: 20px; margin-top: var(--e3); }
+.lg-marca h1 { margin-top: var(--e5); }
+.lg-marca p { margin-top: var(--e1); }
+.lg-marca.chica { margin-top: 0; }
+.lg-marca.chica img { height: 44px; }
+.lg-marca.chica h1 { margin-top: var(--e3); }
+.lg-form { display: flex; flex-direction: column; gap: var(--e2); }
+.lg-form .btn { min-height: 50px; font-size: var(--t-tarjeta); }
+.lg-form .txt { min-height: 50px; margin-bottom: var(--e1); }
+.lg-form [data-a="lgEntrar"] { margin-top: var(--e1); }
+.lg-form .lg-acepto { min-height: 44px; align-items: center; }
+.lg-pie .lg-aviso a { padding-block: var(--e4); }
+.lg-o { display: flex; align-items: center; gap: var(--e3); margin: var(--e2) 0 var(--e1); }
+.lg-o::before, .lg-o::after { content: ""; flex: 1; height: 1px; background: var(--vidrio-borde); }
+.lg-cambio { text-align: center; color: var(--muted); }
+.lg-cambio button, .lg-pie button { border: 0; background: none; min-height: 44px; padding: 0 var(--e1); font-weight: 600; color: var(--accent); }
+.lg-pie { margin-top: auto; text-align: center; }
+.lg-pie button { color: var(--ink); }
 .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); }
 
 .last { display: flex; justify-content: space-between; gap: var(--e2); align-items: baseline; flex-wrap: wrap; }
@@ -1812,6 +1833,82 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .pg-dot, .pg-marca { box-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
 :root:is([data-theme="light"], [data-theme="ash"]) :is(.cal-sc, .pg-b, .vol-barra i, .bar .fill) { box-shadow: 0 1px 4px rgba(70, 45, 20, .25); }
 :root:is([data-theme="light"], [data-theme="ash"]) :is(.pg-resumen-grafico svg, svg.pg-linea, .fza-graf .lin, .fza-graf .pt) { filter: drop-shadow(0 1px 2px rgba(70, 45, 20, .28)); }
+/* ===== Acabado liso (Franco 2026-12-24; guía: Hevy, Push, Calisteniapp y Arza) =====
+   Fondo y tarjetas lisas, sin contorno; un solo botón lleno por pantalla (.primary) y el resto plano. La veta queda en Entrar. */
+:root {
+  background: var(--bg);
+  --liso-tarjeta: var(--surface);
+  --vidrio-barra: color-mix(in srgb, var(--surface) 90%, transparent);
+  --liso-control: color-mix(in srgb, var(--ink) 8%, transparent);
+  --vidrio-panel: var(--liso-tarjeta);
+  --vidrio-panel-sombra: 0 0 #0000;
+  --vidrio-brillo: 0 0 #0000;
+  --vidrio-borde: color-mix(in srgb, var(--ink) 9%, transparent);
+  --vidrio-cromo: color-mix(in srgb, var(--bg) 82%, transparent);
+  --vidrio-hoja: var(--bg);
+}
+:root:is([data-theme="light"], [data-theme="ash"]) { --vidrio-panel: var(--liso-tarjeta); --vidrio-barra: color-mix(in srgb, var(--surface) 92%, transparent); --vidrio-panel-sombra: 0 1px 2px rgba(70, 45, 20, .07); --vidrio-brillo: 0 0 #0000; --vidrio-borde: color-mix(in srgb, var(--ink) 11%, transparent); --vidrio-cromo: color-mix(in srgb, var(--bg) 84%, transparent); --vidrio-hoja: var(--bg); }
+/* líneas divisorias suaves; lo que se escribe conserva un contorno que se ve */
+:root[data-theme] { --line: color-mix(in srgb, var(--ink) 14%, transparent); --linea-campo: color-mix(in srgb, var(--ink) 34%, transparent); }
+.txt, .sheet select, main select, textarea, .ex-filtro { border-color: var(--linea-campo); }
+.chk { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+:root:is([data-theme="forest"], [data-theme="charcoal"]) { --vidrio-panel: var(--liso-tarjeta); --vidrio-barra: color-mix(in srgb, var(--surface) 90%, transparent); }
+body:not(:has(.app.lg))::before { background: var(--bg); }
+.top { box-shadow: 0 0 0 100vmax var(--vidrio-cromo); }
+:is(.inicio-seccion, .exc, .rut-list, .recup, .pg-resumen, .cuenta-grupo):is(*, #x), main.app > .card { border-color: transparent; }
+main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, transparent); }
+/* botones */
+.btn, .sec-t .btn.sec-btn { border-color: transparent; background: var(--liso-control); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary.curso { background: var(--ok); color: var(--bg); }
+.btn.danger { background: var(--bad-soft); color: var(--bad); }
+.btn.block { min-height: 48px; font-size: var(--t-tarjeta); }
+.btn:not(:disabled):active { background: color-mix(in srgb, var(--ink) 14%, transparent); box-shadow: none; }
+.btn.primary:not(:disabled):active { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+.rut-play:not(.curso), .rut-ed { background: var(--liso-control); border-color: transparent; }
+/* la pestaña elegida se marca con color, sin relleno: el relleno queda para el botón que manda */
+.tabs button.on { background: var(--liso-control); color: var(--accent); }
+/* el botón de entrenar del encabezado, lleno como el principal */
+:root[data-theme] .top .btn.emp-btn { border-color: transparent; background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+:root[data-theme] .top .btn.emp-btn.curso { background: var(--ok); color: var(--bg); }
+.top .btn.emp-btn svg.emp-ico, .top .btn.emp-btn.curso svg.emp-ico { width: 20px; height: 20px; padding: 0; background: none; stroke: currentColor; }
+.top .btn.emp-btn.curso svg.emp-play { fill: currentColor; padding: 3px; }
+/* selectores: lo elegido se levanta un poco, sin el color del botón principal */
+.seg, .unit-sw { background: var(--liso-control); border-color: transparent; }
+.seg button.on, .unit-sw span.on { background: color-mix(in srgb, var(--ink) 20%, transparent); color: var(--ink); box-shadow: none; }
+:root:is([data-theme="light"], [data-theme="ash"]) :is(.seg button.on, .unit-sw span.on) { background: var(--surface); box-shadow: 0 1px 3px rgba(40, 30, 15, .22); }
+/* filas de ejercicios y zonas */
+.alt { border-color: transparent; border-radius: var(--r-boton); }
+.alt-nueva { border-color: var(--linea-campo); }
+.exz-grid .exz-card { background: var(--surface); border-color: transparent; }
+/* resumen: rojo lo que faltó y verde los récords (Italo 2026-12-23), sin contorno */
+.res-pag > .card:is(.res-falta, .res-recs) { border-color: transparent; }
+.res-cab { border-top: 0; }
+.res-cab .eyebrow { display: block; }
+.res-cab .eyebrow::first-letter { text-transform: uppercase; }
+/* rótulos de sección como título, no en mayúsculas */
+.eyebrow { font-size: var(--t-chico); letter-spacing: 0; text-transform: none; }
+.stepper .lab, .drop-t, .cump-n span, .explain .k, .rut-tag, .sl-pend, .opt-b, .metas-sheet .meta-grupo h3 { letter-spacing: 0; text-transform: none; }
+.sec-t .eyebrow, .cuenta-eyebrow { font-size: var(--t-tarjeta); letter-spacing: 0; text-transform: none; color: var(--ink); }
+@media (max-width: 350px) { .sec-t .eyebrow { font-size: var(--t-texto); } }
+/* tabla de series: solo la serie que toca lleva contorno */
+.setlist { border-color: transparent; background: transparent; }
+.sl-h { background: none; }
+.setlist .cell { background: var(--liso-control); border-color: transparent; }
+.sl-row.cur .cell { border-color: var(--accent); background: var(--bg); }
+.sl-row.done .cell { background: transparent; }
+.sl-row.done { background: color-mix(in srgb, var(--ok) 13%, transparent); }
+/* el nombre de un día ya entrenado se lee también en los temas claros */
+.sem-dia.cump-ok .sem-n { color: color-mix(in srgb, var(--ok) 35%, var(--ink)); }
+.sem-dia.cump-mid .sem-n { color: color-mix(in srgb, var(--warn) 35%, var(--ink)); }
+/* Hoy, arriba en Inicio */
+.hoy-c { display: flex; flex-direction: column; gap: var(--e3); padding: var(--e4); border-radius: var(--r-tarjeta); background: var(--liso-tarjeta); }
+.hoy-t { display: flex; align-items: center; gap: var(--e3); }
+.hoy-t > span:first-child { flex: 1; min-width: 0; }
+.hoy-c h2 { margin: 2px 0; font-size: var(--t-numero); line-height: 1.2; }
+.hoy-c .rut-fig .bodyfig { height: 104px; }
+.hoy-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e2); }
+.hoy-b .btn:last-child { padding-inline: var(--e4); font-size: var(--t-texto); }
 </style>
 </head>
 <body>
@@ -2505,20 +2602,20 @@ function rutFoco(x) {
   return `<span class="rut-fig" aria-hidden="true"><span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span></span>`;
 }
 // Los ejercicios (zonas, lista, ficha y elegir uno para un slot) están en ejercicios.js (2026-12-23)
-// Al abrir Inicio sin un entrenamiento en curso, el brazo del botón Entrenar palpita dos veces para invitar a entrenar,
+// Al abrir Inicio sin un entrenamiento en curso, el botón Empezar de «Hoy» (antes el brazo de Entrenar) palpita dos veces para invitar a entrenar,
 // solo al llegar a Inicio, no todo el rato (Italo 2026-12-12)
 let LLAMADO_TAB = null;
 function llamarEntrenar() {
   const antes = LLAMADO_TAB; LLAMADO_TAB = S.tab; if (S.tab !== 'inicio' || antes === 'inicio') return;
-  const ico = document.querySelector('#root .top .emp-btn:not(.curso) .emp-ico');
+  const ico = document.querySelector('#root .hoy-c .btn.primary:not(.curso)');
   if (!ico || !ico.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const brillo = 'color-mix(in srgb, var(--accent) 55%, transparent)';
   ico.animate([
     { transform: 'scale(1)', boxShadow: `0 0 0 0 ${brillo}` },
-    { transform: 'scale(1.2)', boxShadow: `0 0 0 5px transparent`, offset: .18 },
+    { transform: 'scale(1.03)', boxShadow: `0 0 0 5px transparent`, offset: .18 },
     { transform: 'scale(1)', boxShadow: `0 0 0 0 transparent`, offset: .36 },
     { transform: 'scale(1)', boxShadow: `0 0 0 0 ${brillo}`, offset: .5 },
-    { transform: 'scale(1.14)', boxShadow: `0 0 0 5px transparent`, offset: .66 },
+    { transform: 'scale(1.02)', boxShadow: `0 0 0 5px transparent`, offset: .66 },
     { transform: 'scale(1)', boxShadow: `0 0 0 0 transparent` },
   ], { duration: 1400, delay: 450, easing: 'ease-out' });
 }
@@ -2752,7 +2849,7 @@ function render() {
       ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.png" alt="" data-fija>' : ''}
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
       <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="marca-wood" aria-hidden="true"></i><i class="marca-gym" aria-hidden="true"></i>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
-      ${S.tab === 'inicio' ? empBoton(true) : fab}
+      ${S.tab === 'inicio' ? '' : fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}`}
   </main>
