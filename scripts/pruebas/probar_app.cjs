@@ -403,6 +403,27 @@ const PRUEBAS = {
     igual(await pg.evaluate(async () => [S.logs.length, S.startAt, (await DB.series.entre('', '9999')).length, !!document.getElementById('avisoBreve')]), [0, null, n, true], 'abre sin la sesión, con las series guardadas y avisando');
     await pg.reload(); await pg.waitForSelector('nav.tabs'); igual(await pg.evaluate(() => !!document.getElementById('avisoBreve')), false, 'la próxima vez abre normal');
   }, { conErrores: true }),
+  async 'lo que se agrega a hoy no queda en la rutina'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const n = await pg.evaluate(() => DAY.length); const hay = () => pg.evaluate(() => cola.then(() => DB.rutinas.listar()).then(l => [RUT[0].slots.length, l.find(r => r.id === RUT[0].id).slots.length]));
+    await pg.evaluate(() => { act('addToday', ''); S.pick = 'today'; act('pickEx', 'curl_martillo'); }); // «+ Agregar ejercicio a hoy»
+    await pg.evaluate(() => { S.exAcc = 'plancha'; act('exAccHoy'); }); // desde la ficha de un ejercicio
+    igual(await hay(), [n + 2, n], 'los dos están en la sesión y ninguno en la rutina guardada');
+    await pg.evaluate(n => { S.si = n; S.draft = makeDraft(n); Object.assign(S.draft, { w: 12, r: 10, rir: 2 }); act('log'); }, n); await pg.evaluate(() => cola);
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); igual(await pg.evaluate(() => [RUT[S.rut].slots.length, S.logs.length]), [n + 2, 1], 'al reabrir siguen por hoy');
+    await pg.evaluate(() => { act('finSi'); }); igual(await hay(), [n, n], 'al terminar, la rutina queda como estaba');
+    // sin rutina: el entrenamiento son esos ejercicios, y se ofrece guardarlo
+    await pg.evaluate(() => { act('pagCerrar'); act('empLibre', 'curl_martillo'); S.exAcc = 'plancha'; act('exAccHoy'); S.si = 0; S.draft = makeDraft(0); Object.assign(S.draft, { w: 12, r: 10, rir: 2 }); act('log'); act('finSi'); });
+    igual(await pg.evaluate(() => { const r = S.libGuardar && RUT.find(r => r.id === S.libGuardar.id); return r && r.slots.length; }), 2, 'sin rutina se conservan para guardarla');
+  },
+  async 'la burbuja anota solo texto que se ve'({ pg }) {
+    const r = await pg.evaluate(() => {
+      const b = document.querySelector('nav.tabs [data-v="hoy"]').getBoundingClientRect(), de = [fbElemento(b.left + b.width / 2, b.top + b.height / 2)];
+      // un punto vacío dentro de la pantalla, sin nada con texto chico alrededor
+      const d = document.createElement('div'); d.innerHTML = '<style>.x{color:red}</style><p style="height:100vh">Hola</p>'; d.style.cssText = 'position:fixed;inset:0;z-index:999;background:#000'; document.body.append(d); de.push(fbElemento(200, 500)); d.remove(); return de;
+    });
+    igual(r, ['Entrenamiento', null], 'el botón por su nombre; en lo vacío, nada');
+  },
   async 'quitar una opción en Editar conserva la elegida en la sesión'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const c = await pg.evaluate(() => { act('pick', '2'); Object.assign(S.draft, { w: 20, r: 10, rir: 2 }); act('log'); const c = exIdOf(0); act('rutEdit', S.rut); act('altQuitar', '0,0'); return c; });
