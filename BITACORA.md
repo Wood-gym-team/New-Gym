@@ -59,6 +59,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 1: cortes en 320 px que solo salían en GitHub
+
+- La prueba de la letra falló dos veces en GitHub y no aquí: primero por «MIÉRCOLES» y después por las reps de dos cifras, porque al darle ancho al peso se lo quité a ellas.
+- Causa: esa máquina redondea la letra a píxeles enteros y ocupa un poco más. Ahora `probar_app.cjs` la dibuja así en todas partes; con eso se repiten aquí las dos fallas.
+- En 320 px, peso, reps y RIR quedan con 5 px o más de margen.
+- Pendiente: lo mismo de la entrada de abajo.
+- Commit: el de este PR.
+
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 1: letra y zoom
 
 - Franco contestó las preguntas del plan: usa iPhone y Android, la guía es Hevy o Strong, y a Italo todavía no le pregunta por el muñeco de Inicio.

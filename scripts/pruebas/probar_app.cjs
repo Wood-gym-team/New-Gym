@@ -813,7 +813,8 @@ async function correr(br, nombre, f) {
   finally { await cx.close(); s.cerrar(); }
 }
 (async () => {
-  const lista = Object.entries(PRUEBAS).filter(([n]) => n.includes(process.argv[2] || '')), br = await chromium.launch();
+  // La letra, redondeada a píxeles enteros como la dibuja la máquina de GitHub: ocupa un poco más, y así un corte se ve igual en todas partes
+  const lista = Object.entries(PRUEBAS).filter(([n]) => n.includes(process.argv[2] || '')), br = await chromium.launch({ args: ['--font-render-hinting=full'] });
   let malas = 0; const uno = async () => { while (lista.length) if (!await correr(br, ...lista.shift())) malas++; };
   await Promise.all([uno(), uno(), uno()]);
   await br.close(); console.log(malas ? `${malas} FALLA(S)` : 'PRUEBAS OK'); process.exit(malas ? 1 : 0);

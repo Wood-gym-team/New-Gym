@@ -1613,7 +1613,9 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 /* iPhone chico o con el zoom de pantalla puesto (320 px): «102,5» y las reps no cabían con la letra de 16. El kg de cada
    fila sobra: ya está arriba, en el botón kg / lb. Y «Entrenamiento» se salía de su pastilla. */
 @media (max-width: 350px) {
-  .cells { grid-template-columns: 54px minmax(0, 1.4fr) minmax(0, 1fr); }
+  .sl-row { grid-template-columns: 26px minmax(0, 1fr) 60px; }
+  .cells { grid-template-columns: 53px minmax(0, 1.4fr) minmax(0, 1fr); gap: 2px; }
+  .cell, .sl-drop .cell { padding-inline: 0; }
   .cells .cellw:first-child .u { display: none; }
   .tabs button { font-size: 11px; }
   .sem.c4 .sem-chip.sem-rec { padding-inline: 0; }
