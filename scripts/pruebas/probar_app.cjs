@@ -63,6 +63,16 @@ const PRUEBAS = {
       await pg.evaluate(([a, v]) => act(a, v), [abrir, v]); igual(await malos(), [], `campos de ${abrir}`); await pg.evaluate(a => act(a), cerrar);
     }
   },
+  async 'la tabla de series: kg, reps y RIR una sola vez, y la casilla se abre tocando toda la fila'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    igual(await pg.evaluate(() => { const t = document.querySelector('.cur-card .setlist'); return [[...t.querySelectorAll('.sl-h .cells > *')].map(e => e.textContent), t.querySelectorAll('.cellw .u').length]; }), [['kglb', 'Reps', 'RIR'], 0], 'cabecera y unidades por fila');
+    // tocar el borde de la fila, fuera de lo que se ve de la casilla, abre esa casilla
+    await pg.evaluate(() => document.querySelector('.cur-card .sl-row.cur').scrollIntoView({ block: 'center' }));
+    for (const f of ['w', 'r', 'rir']) {
+      const [x, y] = await pg.evaluate(f => { const c = document.querySelector(`.cur-card .sl-row.cur .cell[data-f="${f}"]`), r = c.closest('.sl-row').getBoundingClientRect(), b = c.getBoundingClientRect(); return [b.left + b.width / 2, r.bottom - 2]; }, f);
+      await pg.touchscreen.tap(x, y); igual(await pg.evaluate(() => document.activeElement?.dataset.f), f, `tocar bajo la casilla ${f}`);
+    }
+  },
   async 'con mancuernas se anota una: el resumen cuenta las dos y al cambiar de ejercicio no copia su peso'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const poner = (alts, barra) => pg.evaluate(([alts, barra]) => {
@@ -239,7 +249,7 @@ const PRUEBAS = {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const chicos = await pg.evaluate(() => [...document.querySelectorAll('.chk.cur, .cell, [data-a="addSet"]')].filter(b => {
       b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-      return ![-20, 20].every(d => { const e = document.elementFromPoint(x, y + d); return e === b || b.contains(e); });
+      return ![-20, 20].every(d => { const e = document.elementFromPoint(x, y + d); return e === b || b.contains(e) || e?.closest('label')?.control === b; }); // tocar la etiqueta de una casilla la abre
     }).map(b => b.className + b.dataset.a));
     igual(chicos, [], 'botones chicos');
   },

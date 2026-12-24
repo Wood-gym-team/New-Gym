@@ -78,7 +78,8 @@ function comparar(A, B) {
     const antes = new Map(); A[k].out.forEach(o => { const c = `${o.t}|${o.c}`, v = antes.get(c); if (!v) antes.set(c, { ...o }); else for (const q of ['l', 'arriba', 'abajo', 'lado', 'sale', 'fuera']) if (o[q] > (v[q] || 0)) v[q] = o[q]; });
     for (const o of B[k].out) {
       const v = antes.get(`${o.t}|${o.c}`);
-      // la flecha «›» va girada y siempre parece salirse
+      // la flecha «›» va girada y siempre parece salirse; «· Compuesto» se esconde a propósito si el nombre es largo
+      if (/slot-type/.test(o.c)) continue;
       for (const q of ['arriba', 'abajo', 'lado', 'sale', 'fuera']) if (o.t !== '›' && o[q] && !(v && v[q] >= o[q] - 0.5)) nuevo(k, `CORTE ${q} ${o[q]} px «${o.t}» .${o.c}${o.en ? ` en .${o.en}` : ''}`);
       if (v && o.l > v.l) nuevo(k, `${v.l} → ${o.l} líneas «${o.t}» .${o.c} ${v.f} → ${o.f} px`);
     }
