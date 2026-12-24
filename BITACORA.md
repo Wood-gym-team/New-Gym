@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-24 | Claude (sesión "Rediseño para el celular") | `claude/vibrant-wright-cjke0d` | Etapas 2 a 7 del rediseño, un PR por etapa: estilos de `app/index.html` y cómo se arma cada pantalla (`app/sesion.js`, `inicio.js`, `ejercicios.js`, `progreso.js`, `cuenta.js`…) |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -51,12 +52,21 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [x] **PR viejos abiertos: decidir si se cierran** (cerrados el 2026-12-24 con el visto bueno de Franco; sus ramas siguen, así que se pueden reabrir): 161, 162 y 163 fueron pruebas de Editar rutina que quedaron reemplazadas por el PR 164. El 131 (tiempo entre series) quedó cubierto en su mayor parte por el registro de descansos del 2026-12-22; solo traía de más corregir un tiempo a mano. El arreglo del 37 (burbuja) ya está en la app desde el 2026-12-24.
 - [ ] **Rediseño para el celular** (Franco, 2026-12-24), por etapas con `docs/plan-diseno-movil.md`:
   - [x] 1. Letra y zoom (PR 207, fusionado con el visto bueno de Franco el 2026-12-24). No consta si se probó en un iPhone que tocar una casilla ya no acerca la pantalla, ni en Android: confirmarlo antes de la etapa 2.
-  - [ ] 2. Medidas, y después las etapas 3 y 5 a 7.
+  - [x] 2. Medidas (2026-12-24).
+  - [ ] Etapas 3 y 5 a 7.
   - [ ] 4. Inicio: Franco tiene que preguntarle a Italo si acepta el muñeco más chico.
 - [ ] **Franco, cuando tenga PC** (2026-12-24, cerca del 2026-12-30), en este orden: 1) que Italo lo invite a la organización de Supabase (Team); 2) entrar una vez a la app con su cuenta principal de Google (Cuenta → Cerrar sesión → Entrar con Google); 3) conectar Supabase a Claude (gratis, en los conectores de claude.ai) y pedirle que deje esa cuenta como administrador y saque la otra, corra `supabase/cambios/0001-errores.sql` y revise el Security Advisor. Sin conectar nada también se puede: el SQL está en `supabase/LEEME.md` › Ajustes de administrador. Los correos no van al repo. 4) Activar el respaldo diario (punto siguiente).
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 2: medidas
+
+- Franco pidió hacer todas las etapas y fusionar cada una a `main` apenas pase las pruebas, sin esperar su visto bueno.
+- De 26 tamaños de letra a 7, y espacios de 4, 8, 12, 16 y 24, todo como variables en `:root`. Encabezados de 57 a 48 px. `verificar.sh` avisa si se cuela un tamaño suelto.
+- `scripts/pruebas/revisar_cortes.cjs` (nuevo) compara unas 60 pantallas con `main` en 4 anchos: cortes, campos bajo 16 px y zonas de toque que se achican. Sin cortes nuevos; `probar_app.cjs` completo.
+- Pendiente: las etapas 3 a 7. El muñeco de Inicio no se achica sin el acuerdo de Italo.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 1 aprobada
 

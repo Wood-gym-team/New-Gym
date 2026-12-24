@@ -56,6 +56,15 @@ else
     echo "   (se omite: no hay node en este entorno)"
 fi
 
+echo "== Tamaños de letra de la app =="
+sueltos=$(python3 - <<'PY'
+import re
+css = re.search(r"<style>(.*?)</style>", open("app/index.html", encoding="utf-8").read(), re.S).group(1)
+print("\n".join(sorted({x.strip() for x in re.findall(r"font-size:\s*([^;}]+)", css) if "var(--t-" not in x})))
+PY
+)
+if [ -z "$sueltos" ]; then echo "   ok"; else echo "   FALLA: usa las medidas --t-… de :root, no $sueltos"; fallas=$((fallas + 1)); fi
+
 echo "== Sin secretos =="
 if git ls-files --error-unmatch app/config.js >/dev/null 2>&1; then
     echo "   FALLA: app/config.js está versionado; va solo en tu aparato y en Cloudflare"
