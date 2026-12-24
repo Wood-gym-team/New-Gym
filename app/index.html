@@ -1650,6 +1650,14 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .inicio-musculos { gap: var(--e2); }
 .inicio-musculos > .vol-res { margin: calc(-1 * var(--e1)) 0 0; }
 .vol-fila { min-height: 36px; }
+/* Entrenamiento, ejercicios y Editar rutina (etapa 5 del rediseño, Franco 2026-12-24) */
+.rut-fig .bodyfig { height: 64px; }
+.rut-item { min-height: 72px; }
+.sem.c4 .sem-dia { min-height: 108px; }
+.sem.c4 .sem-fig .bodyfig, .sem.c4 .sem-fig svg { height: 54px; }
+.ed-pagina .ed-opts .opt-pic { aspect-ratio: 16 / 9; }
+.ed-pagina .card.ed { gap: var(--e2); }
+.exz-grid .exz-card { min-height: 56px; padding-block: var(--e1); }
 .guia-entrada { align-self: center; position: relative; min-height: 28px; margin-block: calc(-1 * var(--e1)); padding: 0 var(--e3); border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--t-chico); font-weight: 600; }
 .guia-entrada::after { content: ""; position: absolute; inset: -8px 0; }
 .top-sesion .bf-fig .bodyfig { height: 52px; }
@@ -1666,6 +1674,12 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
   .top h1.marca-nombre { height: calc(15px - 2px * var(--hp)); }
   .top .btn.emp-btn { padding-right: var(--e2); gap: var(--e1); }
   .vol-fila { grid-template-columns: 62px minmax(0, 1fr) 54px 60px; }
+  .rut-meta > span { white-space: normal; }
+  .hs-row > :last-child { flex: none; }
+  .exz-grid .exz-circ { width: 38px; height: 38px; }
+  .exz-grid .exz-circ .bodyfig { max-width: 36px; max-height: 36px; }
+  .ed-opts .sug-act:not(.uno):has(.chg) { grid-template-columns: 26px minmax(0, 1fr); gap: 2px; }
+  .ed-opts .sug-act .chg { padding-inline: 0; letter-spacing: -.03em; }
   .sem-dia .sem-n { font-size: var(--t-grafico); }
   .sem.c4 .sem-chip.sem-rec { padding-inline: 0; }
 }
@@ -1704,7 +1718,7 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 /* botón Entrenar de Inicio (Franco 2026-12-11): píldora de vidrio, mínima. El brazo flexionado va en un círculo del color del tema
    (verde si hay una sesión en curso). Sin backdrop-filter: el encabezado ya desenfoca y no se puede anidar. */
 .top .btn.emp-btn {
-  min-height: 36px; padding: var(--e1) var(--e3) var(--e1) var(--e1); gap: var(--e2); border-radius: 999px;
+  min-height: 32px; padding: var(--e1) var(--e3) var(--e1) var(--e1); gap: var(--e2); border-radius: 999px;
   background: linear-gradient(180deg, rgba(255, 240, 222, .11), rgba(255, 240, 222, .03)), color-mix(in srgb, var(--surface) 35%, transparent);
   border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
   box-shadow: inset 0 1px 0 rgba(255, 244, 228, .14), 0 4px 14px rgba(0, 0, 0, .18);
@@ -1732,7 +1746,7 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .exz-sheet .ex-cab { margin: calc(-1 * var(--e1)) calc(-1 * var(--e1)) 2px; }
 .exz-sec { margin-top: var(--e1); }
 .exz-zona { margin: var(--e2) 0 0; font: 600 var(--t-tarjeta)/1.25 var(--display); }
-.exz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); }
+.exz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); }
 .exz-card { display: flex; align-items: center; gap: var(--e2); min-height: 64px; padding: var(--e2) var(--e2); border: 1px solid var(--vidrio-borde, var(--line)); border-radius: var(--r-tarjeta, 14px); background: var(--vidrio-panel, var(--surface)); box-shadow: var(--vidrio-brillo, none); color: inherit; text-align: left; transition: transform 160ms var(--ease-out, ease-out); -webkit-tap-highlight-color: transparent; }
 .exz-card:active { transform: scale(0.96); }
 .exz-circ { flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 7%, transparent); }
@@ -2451,7 +2465,7 @@ function empSheet() {
   const grupos = [...Array.from({ length: 7 }, (_, i) => (hoy + i) % 7).map(d => [d === hoy ? `Hoy · ${SEM_L[d]}` : SEM_L[d], conEx.filter(([x]) => dias(x).includes(d)), d]),
     ['Sin día', conEx.filter(([x]) => !dias(x).length)]].filter(([, xs]) => xs.length);
   const item = ([x, k], d) => `<div class="rut-item" data-a="empGo" data-v="${k}">
-      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios</span><span>~${rutMins(x.slots)} min</span>${d === hoy && comDia(x, hoy) && comDiaN(x) ? `<span class="rut-com">${comDiaN(x)} serie${comDiaN(x) > 1 ? 's' : ''} pendiente${comDiaN(x) > 1 ? 's' : ''}</span>` : ''}</span></span></button>
+      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios · ~${rutMins(x.slots)}&nbsp;min</span>${d === hoy && comDia(x, hoy) && comDiaN(x) ? `<span class="rut-com">${comDiaN(x)} serie${comDiaN(x) > 1 ? 's' : ''} pendiente${comDiaN(x) > 1 ? 's' : ''}</span>` : ''}</span></span></button>
       <span class="rut-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
     </div>`;
   return `<div class="sheet-bg" data-a="empCerrar"><div class="sheet emp-sheet" data-a="noop">
