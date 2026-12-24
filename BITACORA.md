@@ -68,7 +68,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Franco pidió que la app se vea profesional, como Hevy, Push, Calisteniapp y Arza, y aprobó la propuesta del PR 215. Lo decidido está en `DECISIONES.md` (Acabado liso).
 - Todo va en un bloque al final de los estilos de `app/index.html` («Acabado liso»): cambia variables y pocas reglas, así que quitarlo devuelve el vidrio.
 - Inicio crece por la tarjeta «Hoy»: de 1,3 a 1,5 pantallas.
-- Prueba nueva en `probar_app.cjs` para «Hoy».
+- Prueba nueva en `probar_app.cjs` para «Hoy». Antes y después en `docs/img/diseno-liso.jpg`.
 - Pendiente: que Italo acepte los botones llenos y «Hoy» en vez de su botón Entrenar. Sin eso no se fusiona. Después, probar en un iPhone y un Android de verdad.
 - Commit: el de este PR.
 
