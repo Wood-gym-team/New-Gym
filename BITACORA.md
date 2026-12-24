@@ -25,7 +25,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Vidrio: probar en Android** (Franco, 2026-12-11): el PR #132 está en producción desde el 2026-12-11 y Franco lo confirmó en su iPhone (la app instalada se actualizó). Falta que Italo abra la app una vez en su Android con señal; desde ahí se actualiza sola.
 - [ ] **Confirmar el correo al crear cuenta** (2026-12-03): Italo lo dejó pendiente. La app ya lo soporta; falta prender "Confirm email" en Supabase y, para que llegue a amigos, un SMTP propio (Resend/Brevo). Pasos en `supabase/LEEME.md` › Confirmar el correo.
 - [ ] **La app cambió de URL otra vez** (2026-12-07): ahora es `https://woodgym.fit/`; `wood-gym-team.github.io/New-Gym/` redirige allá. La app instalada desde la dirección vieja queda congelada en su última versión (su service worker entregaba la copia guardada en vez de seguir la redirección, y su `sw.js` ya no se puede actualizar) y no lee la lista de versiones de prueba ("Sin conexión"). Arreglado en `app/sw.js` para la próxima mudanza, pero la instalación vieja no lo recibe: Italo tiene que tocar "Sincronizar ahora" en la vieja, desinstalarla e instalar de nuevo desde `woodgym.fit` y entrar con su cuenta. (Antes, 2026-11-29: lo mismo de `italocarreran.github.io` a `wood-gym-team.github.io`.)
-- [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29; revisado el 2026-12-24): enteras en `main` están `7mdb5s`, `i23p8e`, `ly2hj8`, `qt1knu` y `t8ihge`. Las demás tienen algo sin fusionar de PR cerrados o abiertos: mirar antes de borrar. Desde ahora GitHub borra la rama sola al fusionar.
+- [ ] **Borrar las ramas `claude/project-thread-*`** (2026-11-29; revisado el 2026-12-24): enteras en `main` están `7mdb5s`, `i23p8e`, `ly2hj8`, `qt1knu` y `t8ihge`. Franco autorizó borrar esas 5 el 2026-12-24, pero desde la sesión de Claude GitHub no lo permite: se borran a mano en la página de ramas de GitHub. Las demás tienen algo sin fusionar de PR cerrados: mirar antes de borrar. Desde ahora GitHub borra la rama sola al fusionar.
 - [x] **Publicar la app** (2026-11-26): Italo fusiona el PR, activa Pages (Source: GitHub Actions) y agrega las variables `SUPABASE_URL` / `SUPABASE_CLAVE`. Pasos en `docs/instalar-en-el-celular.md`. Hecho (ver entrada del 2026-11-26).
 - [x] **App v1, faltantes conocidos** (2026-11-26; listos el 2026-12-24): validación del salto de peso ("jump") en la progresión. (El aviso de versión nueva quedó hecho el 2026-12-11; «Agregar ejercicio a hoy» ya no queda en la rutina desde el 2026-12-24.)
 
@@ -48,10 +48,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
   - [x] 2. Sentirse mejor: en `main` (PR 177; marcar una serie: de ~113 a ~51 ms). Franco autorizó fusionar el 2026-12-23; falta que Italo lo confirme en su Android.
   - [x] 3. No perder cambios: en `main` (PR 177). Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
   - [x] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve. Listas: Cuenta (PR 178), Progreso (PR 179), Inicio y la burbuja (PR 180), Entrenamiento (PR 181 y 182) y la sesión (PR 183, 184 y 195).
-- [ ] **PR viejos abiertos: decidir si se cierran** (revisados el 2026-12-24; son de Italo): 161, 162 y 163 fueron pruebas de Editar rutina que quedaron reemplazadas por el PR 164. El 131 (tiempo entre series) quedó cubierto en su mayor parte por el registro de descansos del 2026-12-22; solo traía de más corregir un tiempo a mano. El arreglo del 37 (burbuja) ya está en la app desde el 2026-12-24.
+- [x] **PR viejos abiertos: decidir si se cierran** (cerrados el 2026-12-24 con el visto bueno de Franco; sus ramas siguen, así que se pueden reabrir): 161, 162 y 163 fueron pruebas de Editar rutina que quedaron reemplazadas por el PR 164. El 131 (tiempo entre series) quedó cubierto en su mayor parte por el registro de descansos del 2026-12-22; solo traía de más corregir un tiempo a mano. El arreglo del 37 (burbuja) ya está en la app desde el 2026-12-24.
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Se cierran los PR viejos
+
+- Franco autorizó cerrar los PR 37, 131, 161, 162 y 163. Quedaron cerrados, sin borrar sus ramas.
+- Del 131 no está en la app corregir a mano el tiempo entre series. Si Italo lo quiere, se rehace sobre el registro de descansos de hoy.
+- Las 5 ramas `claude/project-thread-*` que ya están enteras en `main` siguen ahí: el acceso de la sesión no permite borrarlas. Van a mano desde GitHub.
+- Pendiente: lo de «Pendientes abiertos», que depende de Franco e Italo.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · La sesión que sigue a una subida de peso valida el salto
 
