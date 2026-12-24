@@ -1749,6 +1749,7 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 <script src="reloj.js?v=__VERSION__"></script>
 <script src="resumen.js?v=__VERSION__"></script>
 <script src="notas.js?v=__VERSION__"></script>
+<script src="guardar.js?v=__VERSION__"></script>
 <script>
 // ---------- Íconos fijos de los encabezados ----------
 // Italo (2026-12-11): al cambiar de pestaña la pose del encabezado aparecía un rato después, sobre todo
@@ -1862,8 +1863,6 @@ function sacarSlotDeSesion(j) {
   S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null;
   S.draft = makeDraft(S.si);
 }
-// Hilo de la sesión en curso: las series que esperan en la fila saben a qué sesión pertenecen aunque ya se haya terminado
-let hilo = { id: null };
 const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
@@ -2134,207 +2133,9 @@ const kgDe = (peso, u) => peso == null ? null : u === 'lb' ? Math.round(peso / 2
 const enUnidad = (kg, u) => kg == null ? null : u === 'lb' ? Math.round(kg * 2.20462 * 2) / 2 : kg;
 const unidadDe = si => S.units[si] || 'kg';
 
-// Las escrituras van en fila, en orden, para que una serie nunca llegue antes que su sesión.
-let cola = Promise.resolve();
-const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.errorGuardar = String(e.message || e); }); return cola; };
+// Guardar (fila de escrituras, sesión, series, rutinas), leer el registro y retomar la sesión están en guardar.js;
+// el resumen al terminar, el informe y los entrenamientos anteriores, en resumen.js (2026-12-23)
 
-// Rutinas: se guarda la que cambió (se compara con la última versión guardada).
-const guardados = {};
-const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
-// Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','descansos'];
-// el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
-// el modo pruebas también: su sesión en curso no pisa la real
-const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
-function guardarTodo() {
-  if (!DB || S.pantalla) return;
-  RUT.forEach((r, k) => {
-    if (r.libre || r.auto) return; // entrenamiento libre y comodín: no son rutinas guardadas, viajan con la sesión en curso
-    if (r.id === S.edNueva) return; // la que se está creando se guarda recién al aceptarla con Listo (Italo 2026-12-14)
-    const f = filaRut(r, k), j = JSON.stringify(f);
-    if (guardados[r.id] !== j) { guardados[r.id] = j; enCola(() => DB.rutinas.guardar(f).catch(e => { delete guardados[r.id]; throw e; })); } // si falló, se reintenta al próximo guardado
-  });
-  try {
-    if (S.sesionId || S.logs.length || S.startAt) {
-      const o = { rutId: RUT[S.rut] && RUT[S.rut].id }; SNAP.forEach(k => o[k] = S[k]);
-      if (RUT[S.rut] && RUT[S.rut].libre) o.libreRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots };
-      if (RUT[S.rut] && RUT[S.rut].slots.some(d => d.recup)) o.recupSlots = RUT[S.rut].slots.filter(d => d.recup);
-      if (RUT[S.rut] && RUT[S.rut].auto) o.autoRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots };
-      localStorage.setItem(claveSes(), JSON.stringify(o));
-    } else localStorage.removeItem(claveSes());
-  } catch (e) { console.warn(e); }
-}
-let guardarT = 0;
-const guardarLuego = () => { clearTimeout(guardarT); guardarT = setTimeout(guardarTodo, 600); };
-
-// Se toma al marcar la serie, no al guardarla: si se termina la sesión al tiro, la fila igual sabe cuál era
-const sesionDe = () => ({ h: hilo, r: RUT[S.rut] || {}, inicio: new Date(S.startAt || Date.now()).toISOString() });
-async function asegurarSesion({ h, r, inicio }) {
-  if (h === hilo && S.sesionId) return S.sesionId;
-  if (h.id) return h.id;
-  const ses = await DB.sesiones.iniciar({ rutina_id: r.id || null, rutina_nombre: r.name || null, inicio });
-  h.id = ses.id;
-  if (h === hilo) { S.sesionId = ses.id; guardarTodo(); }
-  return ses.id;
-}
-function filaSerie(si, l) {
-  const d = DAY[si], k = d.alts.indexOf(l.ex), pb = biPartner(si), u = unidadDe(si);
-  return { ejercicio_id: l.ex, slot_id: d.id || null, opcion: k >= 0 && k < 3 ? LET[k] : null, posicion: pos(si),
-    numero: logsFor(si).indexOf(l) + 1, peso: enUnidad(l.w, u), unidad: u, reps: l.r, rir: l.rir, biserie_con: pb != null ? (DAY[pb].id || null) : null };
-}
-function registrarSerie(si, l) {
-  const f = filaSerie(si, l), ses = sesionDe(); l.n = f.numero;
-  enCola(async () => { const sid = await asegurarSesion(ses); await DB.series.agregar({ ...f, id: l.id, sesion_id: sid, ...(esDominada(l.ex) ? { peso_corporal_kg: l.corporal } : {}) }); });
-}
-function cambiarSerie(si, l) {
-  if (!l.id) return; const f = filaSerie(si, l);
-  enCola(() => DB.series.cambiar(l.id, { peso: f.peso, unidad: f.unidad, reps: f.reps, rir: f.rir }));
-  (l.drops || []).forEach(dp => cambiarDrop(si, dp));
-}
-function borrarSerie(l) {
-  [l, ...(l.drops || [])].forEach(x => { if (x.id) enCola(() => DB.series.borrar(x.id)); });
-}
-function renumerar(si) {
-  logsFor(si).forEach((l, i) => { if (l.id && l.n !== i + 1) { l.n = i + 1; enCola(() => DB.series.cambiar(l.id, { numero: i + 1 })); } });
-}
-function registrarDrop(si, l, dp) {
-  const u = unidadDe(si), d = DAY[si], ses = sesionDe();
-  const f = { ejercicio_id: l.ex, slot_id: d.id || null, posicion: pos(si), numero: l.n || logsFor(si).indexOf(l) + 1, peso: enUnidad(dp.w, u), unidad: u, reps: dp.r, rir: 0, drop_de: l.id };
-  enCola(async () => { const sid = await asegurarSesion(ses); await DB.series.agregar({ ...f, id: dp.id, sesion_id: sid, ...(esDominada(l.ex) ? { peso_corporal_kg: l.corporal ?? null } : {}) }); });
-}
-function cambiarDrop(si, dp) {
-  if (!dp.id) return; const u = unidadDe(si);
-  enCola(() => DB.series.cambiar(dp.id, { peso: enUnidad(dp.w, u), unidad: u, reps: dp.r }));
-}
-// los ejercicios agregados solo por hoy (Pendiente de la semana, día comodín) salen de la rutina al dejarla,
-// también si se deja sin haber anotado series
-function sacarRecup() { const sl = RUT[S.rut] && RUT[S.rut].slots; if (sl) for (let i = sl.length - 1; i >= 0; i--) if (sl[i].recup) sl.splice(i, 1); }
-// El resumen al terminar, el informe y los entrenamientos anteriores están en resumen.js (2026-12-23)
-function terminarSesion() {
-  const h = hilo, hubo = S.logs.length > 0;
-  if (S.sesionId) h.id = S.sesionId;
-  hilo = { id: null };
-  const salida = S.salidaAt;
-  const des = notasDescansos(S.descansos), notas = des ? { notas: des } : {};
-  // el id se mira al llegar su turno: la primera serie puede estar creando la sesión todavía
-  enCola(() => !h.id ? null : salida ? DB.sesiones.cambiar(h.id, { fin: new Date(salida).toISOString(), ...notas }) : DB.sesiones.terminar(h.id, notas));
-  if (hubo) { S.lastDone = S.rut; if (RUT[S.rut]) RUT[S.rut].last = fechaTxt(new Date()); }
-  sacarRecup();
-  try { localStorage.removeItem(claveSes()); } catch {}
-  enCola(async () => { await recargarRegistro(); renderFondo(); });
-}
-
-// Lee del celular lo necesario para la progresión, el conteo semanal y el calendario.
-// todas las series guardadas (sin borrar), para comparar un entrenamiento anterior con los de antes
-let HISTORIA = [];
-// Una lectura a la vez: si llega otro pedido mientras lee, queda una sola lectura más para después (nunca dos mezcladas).
-let leyendo = null, leerOtra = null;
-function recargarRegistro() {
-  if (!leyendo) return leyendo = leerRegistro().finally(() => { leyendo = null; });
-  return leerOtra = leerOtra || leyendo.catch(() => {}).then(() => { leerOtra = null; return recargarRegistro(); });
-}
-let diaLeido = null; // el conteo de la semana depende del día: si cambió, se vuelve a leer aunque no haya novedades
-async function leerRegistro() {
-  diaLeido = new Date().toDateString();
-  const sid = S.sesionId;
-  // toda la historia, leída una sola vez: de ahí salen los récords, la vez anterior de cada ejercicio y las 12 semanas
-  const historia = await DB.series.entre('', '9999'), porEj = new Map(); HISTORIA = historia;
-  historia.forEach(x => { const l = porEj.get(x.ejercicio_id); if (l) l.push(x); else porEj.set(x.ejercicio_id, [x]); });
-  await Promise.all(Object.keys(EX).map(async id => {
-    if (!porEj.has(id)) { EX[id].last = null; return; }
-    // con las sesiones de ejemplo sumadas manda la regla de esa capa (lo real antes que lo de ejemplo)
-    const u = EJEMPLO ? (await DB.series.ultimaVez(id, { sinSesion: sid }))?.series : ultimaDe(porEj.get(id), sid);
-    const ss = (u || []).filter(x => !x.drop_de);
-    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? 2), corporal: esDominada(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
-  }));
-  const lunes = lunesDe(new Date()), desde = new Date(lunes); desde.setDate(desde.getDate() - 7 * 12);
-  const ses = await DB.sesiones.listar({ desde: desde.toISOString() });
-  const d0 = desde.toISOString(), d1 = new Date(Date.now() + 864e5).toISOString(), ser = historia.filter(x => x.hecha_en >= d0 && x.hecha_en < d1);
-  calcFuerza(ser, desde);
-  calcRecords(historia, sid); // récords: toda la historia
-  const porSes = {};
-  ser.forEach(x => { if (!x.drop_de) (porSes[x.sesion_id] = porSes[x.sesion_id] || []).push(x); });
-  BASE = {};
-  ser.forEach(x => {
-    if (x.drop_de || x.sesion_id === sid || new Date(x.hecha_en) < lunes) return;
-    const e = EX[x.ejercicio_id]; if (!e) return;
-    e.p.forEach(m => BASE[m] = (BASE[m] || 0) + 1); e.s.forEach(m => BASE[m] = (BASE[m] || 0) + .5);
-  });
-  PEND = pendientesSemana(ses, ser, lunes, sid); PEND_LISTO = true;
-  armarComodin();
-  RUT.forEach(r => { r.last = null; });
-  HIST = ses.filter(s => porSes[s.id]).map(s => {
-    const k = RUT.findIndex(r => r.id === s.rutina_id), xs = porSes[s.id], f = new Date(s.inicio);
-    if (k >= 0 && !RUT[k].last) RUT[k].last = fechaTxt(f);
-    const bien = xs.filter(x => x.rir === 1 || x.rir === 2 || (x.rir === 0 && EX[x.ejercicio_id] && !EX[x.ejercicio_id].comp)).length;
-    return { f, fin: s.fin ? new Date(s.fin) : null, notas: s.notas || null, k, id: s.id, nombre: s.rutina_nombre || (k >= 0 ? RUT[k].name : 'Sesión'), n: xs.length, sd: setsRut(k) ? Math.min(1, xs.length / setsRut(k)) : 1, ri: bien / xs.length, ser: xs.map(x => ({ ex: x.ejercicio_id, rir: x.rir })) };
-  }).sort((a, b) => a.f - b.f);
-  const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
-  S.lastDone = ult ? ult.k : RUT.length - 1;
-  // fotos de las rutinas: se piden para que el service worker las guarde y se vean sin señal
-  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMGM[a] || []).forEach(src => { const im = new Image(); im.src = src; }))));
-}
-
-// Series de la última sesión en que se hizo un ejercicio, sin contar la de hoy (igual que DB.series.ultimaVez)
-function ultimaDe(filas, sinSesion) {
-  let u = null;
-  for (const x of filas) if (x.sesion_id !== sinSesion && (!u || x.hecha_en > u.hecha_en)) u = x;
-  return u ? filas.filter(x => x.sesion_id === u.sesion_id).sort((a, b) => a.numero - b.numero) : [];
-}
-
-async function cargarRutinas() {
-  const filas = await DB.rutinas.listar();
-  const idRut = RUT[S.rut] && RUT[S.rut].id; // se mira después de leer: puede haber cambiado mientras tanto
-  const lib = RUT.find(r => r.libre), aut = RUT.find(r => r.auto), borr = S.edNueva && RUT.find(r => r.id === S.edNueva);
-  RUT.length = 0; Object.keys(guardados).forEach(k => delete guardados[k]);
-  filas.forEach(f => {
-    const slots = (f.slots || []).map(d => ({ ...d, alts: (d.alts || []).filter(a => EX[a]) })).filter(d => d.alts.length);
-    const r = { id: f.id, name: f.nombre, last: null, slots, creado: f.creado_en };
-    RUT.push(r); guardados[r.id] = JSON.stringify(filaRut(r, RUT.length - 1));
-  });
-  // sin rutinas también vale: si la persona las borró todas, no se crea una de relleno (Italo 2026-12-14)
-  // la rutina que se está creando todavía no está en la nube: se conserva y Editar sigue apuntando a ella
-  if (borr && !RUT.some(r => r.id === borr.id)) RUT.push(borr);
-  if (borr && S.edSheet) S.edRut = RUT.indexOf(borr);
-  if (lib) RUT.push(lib);
-  if (aut) RUT.push(aut);
-  if (idRut) S.rut = Math.max(0, RUT.findIndex(r => r.id === idRut));
-  useDay(S.edSheet ? S.edRut : S.rut);
-  await cargarAjustes();
-}
-// Metas y diseño de la cuenta. El tema también: se guarda en la cuenta (así lo puede
-// cambiar el conector de IA y sigue a la persona en otro celular) y se copia al dispositivo.
-async function cargarAjustes() {
-  const a = await DB.ajustes.leer();
-  // con «Series por semana» abierta no se pisa lo que se está editando: se guarda al cerrar
-  if (!S.metasVer) META = metasDe(a.metas);
-  S.perfil = a.perfil || {}; S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {};
-  S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true;
-  S.diseno = a.diseno || {}; usarDiseno();
-  const tema = S.diseno.tema;
-  if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
-    aplicarTema(tema);
-    try { localStorage.setItem(CLAVE_TEMA, tema); } catch {}
-  }
-}
-function restaurarSesion() {
-  let o = null; try { o = JSON.parse(localStorage.getItem(claveSes())); } catch { o = null; }
-  if (!o) return;
-  if (o.libreRut && !RUT.some(r => r.id === o.libreRut.id)) RUT.push({ ...o.libreRut, libre: true, last: null });
-  if (o.autoRut && !RUT.some(r => r.id === o.autoRut.id)) { for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].auto) RUT.splice(i, 1); RUT.push({ ...o.autoRut, auto: true, last: null }); }
-  const k = RUT.findIndex(r => r.id === o.rutId), ult = o.lastAct || o.startAt || 0;
-  // una sesión sin movimiento hace más de 12 horas se da por terminada
-  if (k < 0 || Date.now() - ult > 12 * 3600e3) {
-    if (o.sesionId) { const fin = o.salidaAt || (o.lastAct && o.lastAct + SALIDA_EXTRA), des = notasDescansos(o.descansos), notas = des ? { notas: des } : {}; enCola(() => fin ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(fin).toISOString(), ...notas }) : DB.sesiones.terminar(o.sesionId, notas)); }
-    try { localStorage.removeItem(claveSes()); } catch {}
-    return;
-  }
-  (o.recupSlots || []).forEach(d => { if (!RUT[k].slots.some(x => x.id === d.id)) RUT[k].slots.push(d); });
-  SNAP.forEach(x => { if (x in o && o[x] !== undefined) S[x] = o[x]; });
-  S.rut = k; S.tab = 'hoy';
-  if (!S.home) { S.home = true; S.irRutina = true; }
-  return true;
-}
 // Al recargar (deslizar hacia abajo) la app vuelve a la misma pantalla, no a Inicio (Italo 2026-12-02).
 // Se guarda en sessionStorage: dura mientras la pestaña o la app sigue abierta; al abrirla de cero parte en Inicio.
 function guardarVista() {
@@ -2764,32 +2565,7 @@ function act(a, v) {
     case 'w': S.draft.w = esDominada(exIdOf(si)) ? S.draft.w + Number(v) : Math.max(0, S.draft.w + Number(v)); break;
     case 'r': S.draft.r = Math.max(0, S.draft.r + (+v)); break;
     case 'rir': S.draft.rir = +v; break;
-    case 'log': {
-      if (S.draft.rir == null) { S.msg = { cls:'info', t:'Falta el RIR.', s:'Anota en la casilla RIR cuántas repeticiones más podías hacer.' }; break; }
-      const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir };
-      if (esDominada(nl.ex)) {
-        nl.corporal = pesoDelPerfil();
-        if (nl.corporal != null && nl.w < 0 && nl.corporal + nl.w <= 0) {
-          S.msg = { cls: 'info', t: 'Revisa la asistencia.', s: 'Debe ser menor que tu peso corporal registrado.' };
-          break;
-        }
-      }
-      if (!S.order.includes(si)) S.order.push(si);
-      audioListo(); anotarDescanso(si, nl); render.parcial = true;
-      S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
-      S.msg = conAyuda('mensajes') ? feedback(si, S.draft.rir) : null; if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
-      const pn = conAyuda('mensajes') ? progressionNote(si) : null; if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
-      empezarDescanso(si);
-      S.draft = makeDraft(si); S.swap = null;
-      const pb = biPartner(si);
-      if (pb != null && !isDone(pb) && !cutSet().has(pb)) {
-        const fb = S.msg;
-        if (biFirst(si)) { S.restEnd = null; S.restAt = null; S.msg = { cls:'info', t:`Biserie: pasa directo a ${DAY[pb].name.toLowerCase()}.`, s:`Sin descanso entre los dos.${fb ? ' ' + fb.t : ''}` }; }
-        else S.msg = { cls:'info', t:`Vuelta lista. Descansa y vuelve a ${DAY[pb].name.toLowerCase()}.`, s: fb ? `${DAY[si].name}: ${fb.t}` : '' };
-        S.si = pb; S.fold[pb] = false; S.draft = makeDraft(pb); S.scrollCur = true;
-      }
-      break;
-    }
+    case 'log': marcarSerie(si); break;
     case 'next': {
       S.msg = null; // el descanso sigue corriendo al cambiar de ejercicio (Italo 2026-12-22)
       if (S.returnTo != null) { act('back'); return; }
@@ -2797,7 +2573,7 @@ function act(a, v) {
       if (nx != null) { S.si = nx; S.fold[nx] = false; S.draft = makeDraft(nx); S.showWhy = false; S.scrollCur = true; }
       break;
     }
-    case 'undo': { let ix = -1; S.logs.forEach((x, k) => { if (x.si === si) ix = k; }); const l = ix >= 0 ? S.logs.splice(ix, 1)[0] : null; if (l) borrarSerie(l); if (l && !logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si); if (l) S.descansos = (S.descansos || []).filter(x => x.log !== l.id); S.msg = null; descansoSinSerie(l); S.draft = makeDraft(si); break; }
+    case 'undo': deshacerSerie(si); break;
     case 'unit': S.unit = S.unit === 'kg' ? 'lb' : 'kg'; break;
     case 'min': S.minutes = S.minutes === +v ? null : +v; break;
     case 'reset': resetSession(); break;
@@ -2853,12 +2629,7 @@ function act(a, v) {
     case 'altMove': { const [i, d] = v.split(',').map(Number); move(DAY[S.ed].alts, i, d); afterAltEdit(); break; }
     case 'altDel': { const a = DAY[S.ed].alts; if (a.length > 1) { a.splice(+v, 1); afterAltEdit(); } break; }
     case 'addSet': S.extra = S.extra || {}; S.extra[si] = (S.extra[si] || 0) + 1; S.draft = makeDraft(si); break;
-    case 'delSetAt': {
-      const i = +v, l = logsFor(si)[i];
-      if (l) { S.logs.splice(S.logs.indexOf(l), 1); borrarSerie(l); renumerar(si); if (!logsFor(si).length) S.order = S.order.filter(x => x !== si); }
-      if (nS(si) > 1) { if (i >= nS(si) - nPend(si)) S.pend[si] = nPend(si) - 1; S.extra = S.extra || {}; S.extra[si] = (S.extra[si] || 0) - 1; }
-      S.swiped = null; S.msg = null; S.draft = makeDraft(si); break;
-    }
+    case 'delSetAt': quitarSerie(si, v); break;
     case 'delSet': if (nS(si) > logsFor(si).length && nS(si) > 1) { S.extra = S.extra || {}; S.extra[si] = (S.extra[si] || 0) - 1; } break;
     case 'prioSheet': S.prioSheet = true; break;
     case 'prioClose': S.prioSheet = false; break;
@@ -2950,9 +2721,9 @@ function act(a, v) {
     case 'hoyVacioA': S.pick = 'today'; S.q = ''; break;
     case 'hoyVacioNo': S.hoyVacio = false; S.insAfter = null; break;
     case 'insBi': S.insBi = v === '1'; break;
-    case 'dropAdd': { const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) break; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: esDominada(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd && S.restSlot === si) { S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restAviso = false; } break; }
+    case 'dropAdd': agregarDrop(si); break;
     case 'dropNow': { if (isDone(si)) break; const n = logsFor(si).length; act('log'); if (logsFor(si).length === n) return; if (S.si !== si) { S.si = si; S.draft = makeDraft(si); S.msg = null; S.scrollCur = false; } act('dropAdd'); return; }
-    case 'dropDel': { const [i, k] = v.split(',').map(Number), l = logsFor(si)[i]; if (l && l.drops && l.drops[k]) { const dp = l.drops.splice(k, 1)[0]; if (dp.id) enCola(() => DB.series.borrar(dp.id)); } break; }
+    case 'dropDel': quitarDrop(si, v); break;
     case 'exInfoClose': S.exInfo = null; S.exInfoSlot = null; break;
     case 'exInfoOcupada': { const j = S.exInfoSlot; S.exInfo = null; S.exInfoSlot = null; if (j != null && DAY[j]) { S.si = j; act('busy'); return; } break; }
     case 'pickOpen': S.pick = v; S.q = ''; break;
@@ -3503,236 +3274,14 @@ window.addEventListener('popstate', ev => {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardarTodo(); else if (revisarSalida()) render(); });
 window.addEventListener('pagehide', () => guardarTodo());
 
-// deslizar una serie a la izquierda muestra "Eliminar": la fila sigue al dedo y al soltar se abre o se cierra
-const SW_W = 84;
-let swX = null, swY = 0, swRow = null, swEl = null, swBase = 0, swDrag = false;
-document.addEventListener('pointerdown', ev => {
-  const r = ev.target.closest('.sl-swipe'); swX = ev.clientX; swY = ev.clientY; swDrag = false;
-  swRow = r ? `${r.closest("[data-slot]").dataset.slot}-${r.dataset.row}` : null;
-  swEl = r ? r.querySelector('.sl-row') : null; swBase = r && r.classList.contains('open') ? -SW_W : 0;
-});
-document.addEventListener('pointermove', ev => {
-  if (swX == null || !swEl) return;
-  const dx = ev.clientX - swX, dy = ev.clientY - swY;
-  if (!swDrag) { if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return; swDrag = true; swEl.style.transition = 'none'; }
-  let x = swBase + dx;
-  if (x < -SW_W) x = -SW_W - (-SW_W - x) * 0.3; // resistencia más allá del botón
-  if (x > 0) x = 0;
-  swEl.style.transform = `translateX(${x}px)`;
-});
-document.addEventListener('pointerup', ev => {
-  if (swX == null) return; const dx = ev.clientX - swX; swX = null;
-  if (swDrag && swEl) {
-    const x = swBase + dx, open = x < -SW_W / 2;
-    swEl.style.transition = ''; swEl.style.transform = open ? `translateX(${-SW_W}px)` : '';
-    const was = S.swiped; S.swiped = open ? swRow : (S.swiped === swRow ? null : S.swiped);
-    swDrag = false; swEl = null; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
-    if (S.swiped !== was) setTimeout(render, 200);
-    return;
-  }
-  swEl = null;
-  if (S.swiped != null && Math.abs(dx) < 5 && !ev.target.closest('.sl-del')) { S.swiped = null; render(); }
-});
-document.addEventListener('pointercancel', () => { if (swEl) { swEl.style.transition = ''; swEl.style.transform = ''; } swX = null; swEl = null; swDrag = false; });
 // al bajar, el encabezado achica el texto y agranda el muñeco (frente y espalda por separado)
 let hpRaf = 0;
 const setHp = () => { hpRaf = 0; const t = document.querySelector('.top'); if (t) t.style.setProperty('--hp', Math.min(1, Math.max(0, scrollY / 140)).toFixed(3)); };
 addEventListener('scroll', () => { if (!hpRaf) hpRaf = requestAnimationFrame(setHp); }, { passive: true });
 
-// mantener apretada una opción A/B/C en la sesión para moverla a otra posición (Italo 2026-12-10)
-const op = { timer: null, active: false, el: null, si: null, k: null, x0: 0, y0: 0, t: null };
-function opFin() { clearTimeout(op.timer); op.timer = null; document.querySelectorAll('.opts .drop-before,.opts .drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
-const opHermanos = () => [...op.el.parentNode.querySelectorAll('.opt[data-a="pick"]')];
-document.addEventListener('pointerdown', ev => {
-  if (S.tab !== 'hoy' || ev.target.closest('.opt-info')) return;
-  const o = ev.target.closest('section[data-slot] .opts .opt[data-a="pick"]'); if (!o) return;
-  const sec = o.closest('[data-slot]'); if (DAY[+sec.dataset.slot].alts.length < 2) return;
-  Object.assign(op, { el: o, si: +sec.dataset.slot, k: +o.dataset.v, x0: ev.clientX, y0: ev.clientY, active: false, t: null });
-  op.timer = setTimeout(() => { op.active = true; o.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
-});
-document.addEventListener('pointermove', ev => {
-  if (!op.el) return;
-  if (!op.active) { if (Math.hypot(ev.clientX - op.x0, ev.clientY - op.y0) > 8) { opFin(); op.el = null; } return; }
-  ev.preventDefault();
-  op.el.style.transform = `translateX(${ev.clientX - op.x0}px)`;
-  const hs = opHermanos(), otros = hs.filter(x => x !== op.el);
-  otros.forEach(x => x.classList.remove('drop-before', 'drop-after'));
-  const i = otros.findIndex(x => { const r = x.getBoundingClientRect(); return ev.clientX < r.left + r.width / 2; });
-  if (i >= 0) { otros[i].classList.add('drop-before'); op.t = i; } else { otros[otros.length - 1].classList.add('drop-after'); op.t = otros.length; }
-}, { passive: false });
-document.addEventListener('touchmove', ev => { if (op.active) ev.preventDefault(); }, { passive: false });
-document.addEventListener('contextmenu', ev => { if (ev.target.closest('.opts .opt')) ev.preventDefault(); });
-const opSoltar = () => {
-  if (!op.el) return;
-  const was = op.active, el = op.el, si = op.si, k = op.k, t = op.t; opFin(); op.el = null; op.active = false;
-  if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
-  el.classList.remove('dragging'); el.style.transform = '';
-  if (t == null || t === k) { render(); return; }
-  const a = DAY[si].alts, sel = exIdOf(si), [x] = a.splice(k, 1); a.splice(t, 0, x);
-  S.alt[si] = a.indexOf(sel); guardarTodo(); render();
-};
-document.addEventListener('pointerup', opSoltar);
-document.addEventListener('pointercancel', opSoltar);
-
-// mantener apretado el encabezado de un slot para moverlo
-const lp = { timer: null, active: false, el: null, slot: null, y0: 0, x0: 0, target: null, suppress: false };
-function lpEnd() { clearTimeout(lp.timer); lp.timer = null; document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
-document.addEventListener('pointerdown', ev => {
-  const h = ev.target.closest('.slot-head'); const c = h && h.closest('[data-slot]'); if (!c || S.tab !== 'hoy') return;
-  Object.assign(lp, { el: c, slot: +c.dataset.slot, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
-  lp.timer = setTimeout(() => { lp.active = true; c.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
-});
-document.addEventListener('pointermove', ev => {
-  if (!lp.el) return;
-  if (!lp.active) { if (Math.hypot(ev.clientX - lp.x0, ev.clientY - lp.y0) > 8) { lpEnd(); lp.el = null; } return; }
-  ev.preventDefault();
-  lp.el.style.transform = `translateY(${ev.clientY - lp.y0}px)`;
-  if (ev.clientY < 110) scrollBy(0, -14); else if (ev.clientY > innerHeight - 90) scrollBy(0, 14);
-  const cards = [...document.querySelectorAll('main [data-slot]')].filter(x => x !== lp.el);
-  document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
-  let t = cards.find(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
-  if (t) { t.classList.add('drop-before'); lp.target = { slot: +t.dataset.slot, after: false }; }
-  else if (cards.length) { const l = cards[cards.length - 1]; l.classList.add('drop-after'); lp.target = { slot: +l.dataset.slot, after: true }; }
-}, { passive: false });
-document.addEventListener('touchmove', ev => { if (lp.active) ev.preventDefault(); }, { passive: false });
-document.addEventListener('contextmenu', ev => { if (ev.target.closest('.slot-head')) ev.preventDefault(); });
-const lpDrop = () => {
-  const was = lp.active, el = lp.el, tg = lp.target, j = lp.slot; lpEnd(); lp.el = null; lp.active = false;
-  if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
-  if (el) { el.classList.remove('dragging'); el.style.transform = ''; }
-  if (!tg) { render(); return; }
-  const oldV = viewOrder(), nv = oldV.filter(x => x !== j); let at = nv.indexOf(tg.slot) + (tg.after ? 1 : 0); nv.splice(at, 0, j);
-  const c = reorderCheck(oldV, nv, j);
-  if (c) {
-    const m = share(c.lo, c.hi).filter(x => x !== 'front').map(x => MUS[x].toLowerCase());
-    S.sheet = { title: `${DAY[c.lo].name} antes de ${DAY[c.hi].name}`, body: `${DAY[c.lo].name} cansa ${m.join(' y ') || 'los mismos músculos'}, que vas a necesitar en ${DAY[c.hi].name.toLowerCase()} (prioridad ${DAY[c.hi].prio}). Es posible que rindas menos ahí y no notes el progreso que esperas.`, foot: 'Si igual lo haces, la app guarda el orden y ajusta la comparación con la vez anterior.', reorder: nv };
-  } else S.view = nv;
-  render();
-};
-document.addEventListener('pointerup', lpDrop);
-document.addEventListener('pointercancel', lpDrop);
-
 // Los arrastres de Editar rutina, la lista de rutinas y la semana están en arrastrar.js (2026-12-23)
 
-// cada tarjeta abierta es su propio ejercicio: tocar dentro la vuelve la activa
-function selSlot(ev) {
-  const c = ev.target.closest && ev.target.closest('[data-slot]'); if (!c) return;
-  const j = +c.dataset.slot; if (j === S.si) return;
-  S.si = j; S.draft = makeDraft(j); S.swap = null; S.msg = null; S.showWhy = false;
-}
-document.addEventListener('change', ev => {
-  const t = ev.target;
-  if (t.id === 'guiaReserva') {
-    S.guiaEsfuerzo = { si: S.si, i: logsFor(S.si).length, v: t.value };
-    return;
-  }
-  if (t.id === 'avisoVol') { avisoGuardar({ volumen: +t.value }); audioListo(); avisoDescanso(); return; }
-  if (t.id === 'temaCuenta') {
-    aplicarTema(t.value);
-    try { localStorage.setItem(CLAVE_TEMA, t.value); } catch {}
-    S.diseno = { ...(S.diseno || {}), tema: t.value }; disGuardar();
-    return;
-  }
-  // llegada y salida de una sesión anterior (Italo 2026-12-10): la salida se toma después de la llegada
-  if (t.dataset && t.dataset.hsh && S.hsVer && t.value) {
-    const V = S.hsVer, [h, m] = t.value.split(':').map(Number), h0 = HIST.find(x => x.id === V.id);
-    if (t.dataset.hsh === 'inicio') {
-      const d = new Date(V.f); d.setHours(h, m, 0, 0); V.f = d; if (h0) h0.f = d;
-      if (V.fin) { const e = new Date(d); e.setHours(V.fin.getHours(), V.fin.getMinutes(), 0, 0); if (e <= d) e.setDate(e.getDate() + 1); V.fin = e; }
-      enCola(() => DB.sesiones.cambiar(V.id, { inicio: d.toISOString(), ...(V.fin ? { fin: V.fin.toISOString() } : {}) }));
-    } else {
-      const d = new Date(V.f); d.setHours(h, m, 0, 0); if (d <= V.f) d.setDate(d.getDate() + 1); V.fin = d;
-      enCola(() => DB.sesiones.cambiar(V.id, { fin: d.toISOString() }));
-    }
-    if (h0) h0.fin = V.fin; V.cambio = true; render(); return;
-  }
-  if (t.dataset && t.dataset.hs && S.hsVer) {
-    const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = t.value.trim();
-    const v = raw === '' ? null : numeroIngresado(raw);
-    if (!x || (v != null && (!Number.isFinite(v) || (v < 0 && (f !== 'peso' || !esDominada(x.ejercicio_id)))))) { render(); return; }
-    x[f] = f === 'peso' || v == null ? v : f === 'rir' ? Math.min(10, Math.round(v)) : Math.round(v); S.hsVer.cambio = true;
-    enCola(() => DB.series.cambiar(x.id, { [f]: x[f] }));
-    return;
-  }
-  if (t.dataset && t.dataset.drop != null) {
-    selSlot(ev);
-    const [i, k] = t.dataset.drop.split(',').map(Number), f = t.dataset.f, raw = t.value.trim(), v = numeroIngresado(raw);
-    const l = logsFor(S.si)[i], dp = l?.drops?.[k];
-    if (raw && Number.isFinite(v) && dp && (v >= 0 || (f === 'w' && esDominada(l.ex)))) {
-      dp[f] = f === 'w' ? fromU(v) : Math.round(v); cambiarDrop(S.si, dp);
-    }
-    guardarTodo(); renderTrasCasilla(); return;
-  }
-  if (!t.dataset || t.dataset.set == null) return;
-  selSlot(ev);
-  const i = +t.dataset.set, f = t.dataset.f, raw = t.value.trim(), n = numeroIngresado(raw);
-  const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : f === 'rir' ? Math.min(10, Math.round(n)) : Math.round(n); // la nube solo acepta reps enteras y RIR de 0 a 10
-  const guiada = !!t.closest('.sesion-guia');
-  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
-  const antes = f === 'w' ? pesoFila(si, i) : null;
-  if (l) { l[f] = v; cambiarSerie(si, l); }
-  else if (i === logsFor(si).length) { S.draft[f] = v; preGuardar(si, i, f, v); }
-  else preGuardar(si, i, f, v);
-  if (f === 'w' && antes !== v) bajarPeso(si, i, antes, v);
-  guardarTodo();
-  if (!guiada) renderTrasCasilla();
-});
-// Cambiar el peso de una serie lo copia a las de abajo que aún no marcas (Italo 2026-12-22), salvo las que ya
-// cambiaste a mano (tienen otro peso que el que tenía esta). Así no hay que corregirlas una por una.
-function pesoFila(si, i) {
-  const l = logsFor(si)[i]; if (l) return l.w;
-  if (i === logsFor(si).length) return S.draft ? S.draft.w : null;
-  return preDe(si, i).w ?? target(si, i).w;
-}
-function bajarPeso(si, i, antes, v) {
-  const n = logsFor(si).length;
-  for (let j = Math.max(i + 1, n); j < nS(si); j++) {
-    if (pesoFila(si, j) !== antes) break;
-    preGuardar(si, j, 'w', v);
-    if (j === n && S.si === si && S.draft) S.draft.w = v;
-    const c = document.querySelector(`[data-slot="${si}"] input.cell[data-set="${j}"][data-f="w"]`); if (c && c !== document.activeElement) c.value = toU(v);
-  }
-}
-// Al pasar de una casilla de la serie (peso, reps, RIR) a otra, no se redibuja: redibujar borra la casilla
-// donde ibas y el celular cierra el teclado (Italo, 2026-12-10). El valor ya quedó guardado; se dibuja
-// cuando el foco sale de las casillas o al tocar un botón.
-function renderTrasCasilla() {
-  renderPendiente = true;
-  // el cambio se avisa antes de que el foco llegue a la casilla nueva: se espera a que llegue
-  setTimeout(() => { if (renderPendiente && !esCasilla(document.activeElement)) { renderPendiente = false; render(); } }, 0);
-}
-document.addEventListener('focusout', ev => {
-  if (renderPendiente && !esCasilla(ev.relatedTarget)) setTimeout(() => { if (renderPendiente && !esCasilla(document.activeElement)) { renderPendiente = false; render(); } }, 0);
-});
-document.addEventListener('input', ev => {
-  const fila = ev.target.dataset && ev.target.dataset.set != null && ev.target.closest('.sl-row.cur');
-  if (fila) {
-    const box = fila.querySelector('.pct-box'), sc = ev.target.closest('[data-slot]'); if (!box || !sc) return;
-    const v = f => { const raw = fila.querySelector(`[data-f="${f}"]`)?.value.trim(), x = numeroIngresado(raw); return raw && Number.isFinite(x) ? x : null; };
-    const w = v('w');
-    box.innerHTML = pctHtml(pctSerie(+sc.dataset.slot, +ev.target.dataset.set, w == null ? null : fromU(w), v('r'), v('rir')));
-    return;
-  }
-  if (ev.target.id === 'pesoInicialValor' && S.guiaPeso) {
-    S.guiaPeso.valor = ev.target.value;
-    return;
-  }
-  const k = ev.target.dataset && ev.target.dataset.in; if (!k) return;
-  if (k === 'edName') { DAY[S.ed].name = ev.target.value; }
-  if (k === 'rutName') { RUT[S.edRut].name = ev.target.value; }
-  if (k === 'edName' || k === 'rutName') guardarLuego();
-  if (k === 'avisoVol') { document.getElementById('avisoVolN').textContent = `${ev.target.value} %`; return; }
-  if (k === 'dis') { disMover(ev.target.dataset.k); return; }
-  if (k === 'prQ') { S.prQ = ev.target.value; const l = document.getElementById('prLista'); if (l) l.innerHTML = prItems(); return; }
-  if (k === 'exQ') { S.exQ = ev.target.value; const l = document.getElementById('exLista'); if (l) l.innerHTML = exTodosItems(); return; }
-  if (k === 'q') { S.q = ev.target.value; const l = document.getElementById('pickList'); if (l) l.innerHTML = pickerHtml(); }
-});
-document.addEventListener('click', ev => {
-  if (lp.suppress) { lp.suppress = false; ev.preventDefault(); return; }
-  const b = ev.target.closest('[data-a]'); if (!b) return;
-  selSlot(ev);
-  act(b.dataset.a, b.dataset.v);
-});
+// Lo que se toca en la sesión (casillas, deslizar, mover) y los toques de los botones están en marcar.js (2026-12-23)
 setInterval(() => {
   if (revisarSalida()) render();
   const ck = document.getElementById('swT'); if (ck && S.startAt && !S.pausedAt) { const e = swElapsed(); ck.textContent = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; }
@@ -3753,6 +3302,7 @@ function avisoBreve(txt) {
 }
 window.arrancarApp = arrancar;
 </script>
+<script src="marcar.js?v=__VERSION__"></script>
 <script src="arrastrar.js?v=__VERSION__"></script>
 <script src="burbuja.js?v=__VERSION__"></script>
 <script type="module">

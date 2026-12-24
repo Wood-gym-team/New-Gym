@@ -384,6 +384,46 @@ const PRUEBAS = {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     igual(await pg.evaluate(() => [S.guia.experiencia, document.getElementById('root').textContent.includes('Guíame en esta sesión')]), ['avanzado', false], 'sin sesión guiada');
   },
+  async 'corregir, deslizar para borrar y los drops llegan a la nube'({ pg, s }) {
+    const antes = new Set(s.T.series.keys()), casilla = async (sel, v) => { await pg.fill(`[data-slot="0"] ${sel}`, v); await pg.evaluate(() => document.activeElement.blur()); await espera(60); };
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    for (const r of [12, 10, 8]) await marcar(pg, { w: 40, r });
+    await casilla('input.cell[data-set="0"][data-f="w"]', '42,5'); await casilla('input.cell[data-set="0"][data-f="r"]', '11'); await casilla('input.cell[data-set="2"][data-f="rir"]', '14');
+    await pg.evaluate(() => act('dropAdd')); await casilla('[data-drop="2,0"][data-f="r"]', '6'); await pg.evaluate(() => act('dropAdd')); await pg.evaluate(() => act('dropDel', '2,1'));
+    const [x, y] = await centro(pg, '[data-slot="0"] .sl-swipe[data-row="1"]'); await arrastrar(pg, [x, y], [x - 130, y]);
+    await pg.click('[data-slot="0"] .sl-swipe[data-row="1"] .sl-del');
+    const llegan = () => nuevas(s, antes).filter(f => !f.borrado).map(f => [f.numero, f.peso, f.reps, f.rir, !!f.drop_de]).sort((a, b) => a[4] - b[4] || a[0] - b[0]);
+    await hasta(() => nuevas(s, antes).filter(f => f.borrado).length === 2 && llegan().length === 3 && llegan()[1][0] === 2, 'llega lo corregido y lo borrado');
+    igual(llegan(), [[1, 42.5, 11, 2, false], [2, 40, 8, 10, false], [3, 32.5, 6, 0, true]], 'series en la nube');
+  },
+  async 'entrenar entero sin señal se sube completo al volver'({ pg, s }) {
+    const antes = new Set(s.T.series.keys()), ses = new Set(s.T.sesiones.keys()), sin = v => pg.context().setOffline(v);
+    await sin(true); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    for (const r of [10, 9, 8]) await marcar(pg, { w: 50, r });
+    await pg.evaluate(() => { act('undo'); act('next'); }); await marcar(pg, { w: 30, r: 12 }); await pg.evaluate(() => act('finish'));
+    await hasta(() => pg.evaluate(() => S.pag === 'resumen'), 'el resumen sin señal'); await espera(500);
+    igual([nuevas(s, antes).length, await pg.evaluate(() => DB.estado().pendientes > 0)], [0, true], 'espera en el celular');
+    await sin(false);
+    const nueva = () => [...s.T.sesiones.values()].filter(f => !ses.has(f.id) && f.fin), vivas = () => nuevas(s, antes).filter(f => !f.borrado);
+    await hasta(() => nueva().length === 1 && vivas().length >= 3, 'sube al volver la señal');
+    igual(vivas().map(f => [f.sesion_id === nueva()[0].id, f.peso, f.reps]).sort((a, b) => a[2] - b[2]), [[true, 50, 9], [true, 50, 10], [true, 30, 12]], 'series');
+  },
+  async 'con la nube caída y recargando a la mitad no se pierde nada'({ pg, s }) {
+    const antes = new Set(s.T.series.keys()); for (const t of ['sesiones', 'series']) s.ctl.fallar[`POST ${t}`] = 503;
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg, { w: 45, r: 10 }); await espera(400);
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); igual(await pg.evaluate(() => S.logs.map(l => [l.w, l.r])), [[45, 10]], 'la serie sigue');
+    await marcar(pg, { w: 45, r: 9 }); await pg.evaluate(() => act('finish')); igual(nuevas(s, antes).length, 0, 'nada llegó todavía');
+    s.ctl.fallar = {}; await pg.evaluate(() => DB.sincronizar());
+    await hasta(() => nuevas(s, antes).length === 2, 'suben las dos'); igual(new Set(nuevas(s, antes).map(f => f.sesion_id)).size, 1, 'en la misma sesión');
+  },
+  async 'una sesión olvidada más de 12 horas se cierra con la hora de su última serie'({ pg, s }) {
+    const ses = new Set(s.T.sesiones.keys()), t = Date.now(), nueva = () => [...s.T.sesiones.values()].find(f => !ses.has(f.id)); await pg.clock.setFixedTime(t);
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await hasta(nueva, 'la sesión sube'); await espera(400);
+    // la nube simulada no renueva el ingreso: se le da más plazo para que no venza en el salto de 13 horas
+    await pg.evaluate(() => { const p = JSON.parse(localStorage['gym-pase']); p.expires_at += 864e2; localStorage['gym-pase'] = JSON.stringify(p); });
+    await pg.clock.setFixedTime(t + 13 * 3600e3); await pg.reload(); await pg.waitForSelector('nav.tabs');
+    igual(await pg.evaluate(() => S.logs.length), 0, 'no sigue abierta'); await hasta(() => nueva().fin, 'sube cerrada'); igual(Math.round((Date.parse(nueva().fin) - t) / 60e3), 5, 'minutos hasta el cierre');
+  },
   async 'recargar conserva la sesión en curso'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await espera(400);
     await pg.reload(); await pg.waitForSelector('nav.tabs');

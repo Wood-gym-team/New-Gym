@@ -1,5 +1,5 @@
 // Sesión abierta, lo que se ve: las tarjetas (viewHoy, slotCard, foldedCard), la sesión guiada, el peso inicial, el detalle
-// del %, el muñeco de hoy y las celebraciones. Marcar, corregir y guardar series sigue en index.html.
+// del %, el muñeco de hoy y las celebraciones. Marcar y corregir series está en marcar.js; guardarlas, en guardar.js.
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
 function sesionGuiadaHtml() {
