@@ -353,6 +353,27 @@ const PRUEBAS = {
     await pg.evaluate(() => act('altToca', '0')); await bajar(todos.length, '«Cambiar por…» llega al final');
     igual((await lista()).map(v => v.split(',')[0]), todos, '«Cambiar por…» también crece'); await pg.click(`#altOtros > [data-v="${todos.at(-1)},0"]`); igual(await pg.evaluate(() => DAY[S.ed].alts[0]), todos.at(-1), 'y se puede elegir el último');
   },
+  async 'las ventanas largas no saltan al abrir otra encima ni al borrar una serie'({ pg }) {
+    const hoja = q => pg.evaluate(q => Math.round(document.querySelector(`[data-a="${q}"] > .sheet`).scrollTop), q), baja = (q, y) => pg.evaluate(([q, y]) => { document.querySelector(`[data-a="${q}"] > .sheet`).scrollTop = y; }, [q, y]);
+    await pg.click('nav.tabs [data-v="hoy"]'); await pg.evaluate(() => { act('exTodos'); act('exMus', ''); });
+    await centro(pg, '#exLista [data-a="exVer"]');
+    // baja de a poco, como un dedo: el navegador mide cada fila recién cuando se acerca a la pantalla. Después espera a que no cambie más
+    await pg.evaluate(async () => {
+      const h = document.querySelector('[data-a="exTodosCerrar"] > .sheet'), cuadro = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      while (h.scrollTop < 2600) { h.scrollTop += 200; await cuadro(); }
+      for (let igual = 0, alto = 0; igual < 6; await new Promise(r => setTimeout(r, 60))) { await cuadro(); igual = h.scrollHeight === alto ? igual + 1 : 0; alto = h.scrollHeight; }
+    });
+    const id = await pg.evaluate(() => { const f = [...document.querySelectorAll('#exLista [data-a="exVer"]')].find(f => f.getBoundingClientRect().top > 400); f.marca = true; return f.dataset.v; }), fila = `#exLista [data-v="${id}"]`, y0 = (await centro(pg, fila))[1];
+    const sigue = async cuando => igual(await pg.evaluate(([q, y]) => { const f = document.querySelector(q), r = f.getBoundingClientRect(); return [f.marca, Math.abs(r.top + r.height / 2 - y) <= 2]; }, [fila, y0]), [true, true], cuando);
+    await pg.touchscreen.tap(150, y0); await hasta(() => pg.evaluate(() => S.exAcc), 'se abre la ficha'); await sigue('con la ficha encima, la lista no se mueve ni se rehace');
+    await pg.evaluate(() => act('exInfo', S.exAcc)); await sigue('con otra más encima'); await pg.evaluate(() => { act('exInfoClose'); act('exAccCerrar'); }); await sigue('al volver');
+    await pg.evaluate(() => act('exZona', 'Tirón')); igual(await hoja('exTodosCerrar'), 0, 'otro filtro parte arriba');
+    // corregir un entrenamiento anterior
+    await pg.evaluate(() => { act('exTodosCerrar'); act('exZonaCerrar'); act('tab', 'progreso'); act('hsAbrir', HIST.slice().sort((a, b) => b.n - a.n)[0].id); }); await hasta(() => pg.evaluate(() => !!S.hsVer), 'abre el entrenamiento');
+    await pg.evaluate(() => act('hsEditar')); await baja('hsCerrar', 9e9); const y = await hoja('hsCerrar'); igual(y > 50, true, 'es más larga que la pantalla');
+    await pg.evaluate(() => act('hsBorrarSes')); igual([await hoja('hsCerrar'), await pg.evaluate(() => S.hsVer.confirmar)], [y, true], 'el botón para confirmar sigue a la vista');
+    await pg.evaluate(() => act('hsDel', S.hsVer.series.at(-1).id)); igual(await hoja('hsCerrar') > y - 120, true, 'borrar una serie no salta arriba');
+  },
   async 'ordena tus opciones se arrastra'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const [a, b, ...resto] = await pg.evaluate(() => { S.si = DAY.findIndex(d => d.alts.length > 1); act('altSheet'); return DAY[S.ed].alts; }); await espera(400);
