@@ -343,10 +343,11 @@ const PRUEBAS = {
     const bajar = (min, cuando) => hasta(async () => { await pg.evaluate(() => { const h = document.querySelector('.alt-sheet'); h.scrollTop = h.scrollHeight; }); return (await lista()).length >= min; }, cuando);
     const pos = id => pg.evaluate(id => { const f = document.querySelector(`#altOtros > [data-v="${id}"]`), y = f.getBoundingClientRect().top; return [Math.round(y), f.classList.contains('abierta')]; }, id);
     await bajar(60, 'crece al bajar'); await pg.evaluate(() => { document.querySelector('.alt-sheet').scrollTop = 2500; });
-    const id = await pg.evaluate(() => [...document.querySelectorAll('#altOtros > .alt-f')].find(f => f.getBoundingClientRect().top > 420).dataset.v); await centro(pg, `#altOtros > [data-v="${id}"]`); const [y0] = await pos(id);
-    await pg.touchscreen.tap(150, y0 + 30); await hasta(async () => (await pos(id))[1], 'se abre el detalle'); igual(Math.abs((await pos(id))[0] - y0) <= 12, true, 'el tocado sigue bajo el dedo');
+    // la primera que no tapa la cabecera fija, que mide distinto según la letra del computador
+    const id = await pg.evaluate(() => { const y = document.querySelector('.alt-top').getBoundingClientRect().bottom + 8; return [...document.querySelectorAll('#altOtros > .alt-f')].find(f => f.getBoundingClientRect().top > y).dataset.v; }); await centro(pg, `#altOtros > [data-v="${id}"]`); const [y0] = await pos(id);
+    await pg.touchscreen.tap(150, y0 + 30); await hasta(async () => (await pos(id))[1], 'se abre el detalle'); igual(Math.abs((await pos(id))[0] - y0) <= 2, true, 'el tocado sigue bajo el dedo');
     await pg.evaluate(id => act('altOtro', id), id); igual(await pg.evaluate(() => document.querySelector('.alt-sheet').scrollTop), 0, 'elegir cuál reemplaza parte arriba');
-    await pg.evaluate(() => act('altEligeNo')); await centro(pg, `#altOtros > [data-v="${id}"]`); igual(Math.abs((await pos(id))[0] - y0) <= 12, true, 'volver deja la lista donde estaba');
+    await pg.evaluate(() => act('altEligeNo')); await centro(pg, `#altOtros > [data-v="${id}"]`); igual(Math.abs((await pos(id))[0] - y0) <= 2, true, 'volver deja la lista donde estaba');
     await bajar(todos.length, 'llega al final'); igual(await lista(), todos, 'al final están todos, en orden y sin repetir');
     await pg.evaluate(() => { act('altSheetClose'); act('altSheet'); }); igual([(await lista()).length, await pg.evaluate(() => document.querySelector('.alt-sheet').scrollTop)], [n, 0], 'al abrir de nuevo parte arriba');
     await pg.evaluate(() => act('altToca', '0')); await bajar(todos.length, '«Cambiar por…» llega al final');

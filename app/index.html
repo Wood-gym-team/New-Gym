@@ -2741,6 +2741,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch (e) {} }, 500);
   }
   S.edAncla = null;
+  ponerCerrar(r); // antes de reponer las posiciones: la ✕ cambia el alto de la cabecera
   { const sh = r.querySelector('.fza-sheet'); if (sh && fzTop != null) sh.scrollTop = fzTop; }
   for (const [sel, pos] of [['.base-sheet', baseScroll], ['.peso-inicial', pesoScroll], [ALT_HOJA, S.altY]]) {
     const sh = r.querySelector(sel);
@@ -2761,7 +2762,6 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.kaching) { const k = S.kaching; S.kaching = null; kaching(k); }
   if (S.recFiesta) { const k = S.recFiesta; S.recFiesta = null; fiestaRecord(k); }
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
-  ponerCerrar(r);
   if (scrolls) ponerScroll(r, scrolls);
   hojasQueEntran(r, hojasAntes);
   if (vista === 'sesion' && render.vista !== 'sesion' && !pasando) entrarVista(r);
