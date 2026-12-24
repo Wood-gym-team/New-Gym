@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-24 | Claude (sesión "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | la sugerencia de peso después de una subida (`app/guardar.js`, `app/sesion.js`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -53,6 +52,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · La sesión que sigue a una subida de peso valida el salto
+
+- Era el último faltante de la v1. La regla de Italo del 2026-11-24 ya estaba en `plan()`, pero la app nunca le avisaba que la vez pasada se había subido el peso, así que no se aplicaba.
+- Ahora, si la vez pasada se subió el peso: alguna serie bajo el mínimo del rango sugiere bajar un poco; 3 o más en reserva en la última sugiere subir más. Una línea en el slot dice por qué, y se apaga con «Mensajes de guía».
+- `esSalto` (`app/guardar.js`) compara con la vez anterior a esa. Solo cuenta un salto normal (hasta dos saltos del equipo o 15 %): uno más grande suele ser otra rutina con otro rango.
+- Es solo una sugerencia: el peso se sigue escribiendo a mano. En las dominadas y otros de peso corporal no se aplica.
+- Una prueba nueva con cinco casos.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Lo agregado a hoy va solo por hoy
 
