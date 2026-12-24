@@ -49,7 +49,7 @@ Trampas que ya mostró:
 
 En cada una: fotos de antes y después para Franco, enlace `woodgym.fit/pr/N/` para probar en el celular, y se fusiona solo con su visto bueno.
 
-1. **Letra y zoom.** (Lista el 2026-12-24, espera el visto bueno de Franco; ver «Etapa 1» abajo.) `.cell` a 16 px. Google Sans dentro de la app, con su licencia, en `--display` y `--body`; fuera Barlow, Inter y el enlace a Google. Actualizar la lista de `app/sw.js`, `scripts/artefacto/armar.py` si hace falta y las páginas `app/privacidad.html` y `app/autorizar.html`, que hoy usan la letra del sistema. Arreglar tildes y textos cortados.
+1. **Letra y zoom.** (Hecha el 2026-12-24, PR 207; ver «Etapa 1» abajo.) `.cell` a 16 px. Google Sans dentro de la app, con su licencia, en `--display` y `--body`; fuera Barlow, Inter y el enlace a Google. Actualizar la lista de `app/sw.js`, `scripts/artefacto/armar.py` si hace falta y las páginas `app/privacidad.html` y `app/autorizar.html`, que hoy usan la letra del sistema. Arreglar tildes y textos cortados.
 2. **Medidas.** Pasar de 26 tamaños a 7 (abajo) y a espacios de 4, 8, 12, 16 y 24, como variables en `:root`. Es la base de todo lo que sigue.
 3. **Entrenar** (la pantalla que más se usa). Meta: que se vean casi dos ejercicios. Ideas: `kg`, `reps` y `RIR` una sola vez en la cabecera y no en cada fila, «Última vez» en una línea, encabezado y «Guíame en esta sesión» más bajos. Mostrar dos propuestas en imagen antes de programar.
 4. **Inicio.** Muñeco más chico y lo que falta de la semana más arriba.
