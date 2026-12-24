@@ -52,6 +52,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-24 · Claude (hilo "Quitar color a días sin rutina") · Los días libres quedan sin color
+
+- Pedido de Italo: el miércoles, sin rutina y sin entrenar, se veía amarillo como si lo hubiera cumplido. No era el cumplimiento (`semCump` no lo pinta): era la marca ámbar de «hoy» y del día elegido, casi igual al naranjo de «a medias».
+- En un día libre sin entrenar esa marca ahora es gris. Los días con rutina y los entrenados no cambian. Solo CSS en `app/index.html`, con prueba nueva en `probar_app.cjs`.
+- Pendiente: que Italo lo confirme en su celular.
+- Commit: el del PR de esta entrada.
+
 ## 2026-12-23 · Claude (hilo "Quitar el logo de Cuenta") · Cuenta sin ícono en el encabezado
 
 - Pedido de Italo: sacar el logo de la página de Cuenta, sin reemplazo. `cabeceraPestana()` acepta `icono = ''` y no dibuja la imagen; la app ya no carga `iconos/paginas/cuenta.webp` (el archivo queda en el repo por si vuelve).
