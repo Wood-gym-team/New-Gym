@@ -54,7 +54,7 @@ En cada una: fotos de antes y después para Franco. **Desde el 2026-12-24 Franco
 3. **Entrenar** (hecha el 2026-12-24; ver «Etapa 3» abajo; la pantalla que más se usa). Meta: que se vean casi dos ejercicios. Ideas: `kg`, `reps` y `RIR` una sola vez en la cabecera y no en cada fila, «Última vez» en una línea, encabezado y «Guíame en esta sesión» más bajos. Mostrar dos propuestas en imagen antes de programar.
 4. **Inicio.** (Hecha el 2026-12-24 sin achicar el muñeco; ver «Etapa 4» abajo.) Muñeco más chico y lo que falta de la semana más arriba.
 5. **Entrenamiento, ejercicios, ficha y Editar rutina.** (Hecha el 2026-12-24; ver «Etapa 5» abajo.)
-6. **Progreso, Cuenta, entrada y todas las ventanas.**
+6. **Progreso, Cuenta, entrada y todas las ventanas.** (Hecha el 2026-12-24; ver «Etapa 6» abajo.)
 7. **Repaso final** en celulares reales, con los cinco temas.
 
 Tamaños propuestos (para ajustar en la etapa 2 mirando el resultado):
@@ -115,6 +115,17 @@ Tamaños propuestos (para ajustar en la etapa 2 mirando el resultado):
 - **Editar rutina**: fotos 16/9, como en la sesión. Sigue sin vidrio ni animaciones.
 - **En 320 px** ya no se cortan «Cambiar», «Isquios y glúteos» ni «16 series ›», que se cortaban desde antes.
 - La lista de ejercicios y la ficha no cambian: ya quedaron con las medidas de la etapa 2.
+
+### Etapa 6: cómo quedó
+
+![Antes y después](img/diseno-etapa6.jpg)
+
+- **Páginas con ‹ para volver**: su encabezado mide 48 px, igual que las pestañas (medía 60).
+- **Cuenta**: filas y tarjeta de perfil más bajas; «Borrar mi cuenta» ya se ve sin desplazarse. De 1.029 a 937 px.
+- **Series por semana**: Pecho, Tríceps y Abdomen no repiten su nombre como título. De 1.374 a 1.269 px.
+- **«Ordena tus opciones»**: A, B y C usan todo el ancho; antes quedaban más angostas que el resto de la lista.
+- **Aviso para instalar la app** (`app/instalar.js`): usa las medidas de `:root`. `verificar.sh` ahora revisa también los `app/*.js`.
+- Progreso, la entrada y las demás ventanas se revisaron una por una y no cambian: Progreso ya cabe en una pantalla y el resto quedó con las medidas de la etapa 2.
 
 ## 6. Cómo saber que quedó bien
 

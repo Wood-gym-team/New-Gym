@@ -59,7 +59,9 @@ fi
 echo "== Tamaños de letra de la app =="
 sueltos=$(python3 - <<'PY'
 import re
+import glob
 css = re.search(r"<style>(.*?)</style>", open("app/index.html", encoding="utf-8").read(), re.S).group(1)
+css += "".join(open(f, encoding="utf-8").read() for f in glob.glob("app/*.js"))
 print("\n".join(sorted({x.strip() for x in re.findall(r"font-size:\s*([^;}]+)", css) if "var(--t-" not in x})))
 PY
 )
