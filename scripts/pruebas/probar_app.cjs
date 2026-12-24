@@ -424,6 +424,24 @@ const PRUEBAS = {
     });
     igual(r, ['Entrenamiento', null], 'el botón por su nombre; en lo vacío, nada');
   },
+  async 'después de subir el peso, la próxima sesión valida el salto'({ pg }) {
+    // dos sesiones de hoy, una antes que la otra: con `de` y después con `a` kilos
+    const caso = (de, a, reps, rir) => pg.evaluate(async ([de, a, reps, rir]) => {
+      useDay(0); const i = DAY.findIndex(d => EX[d.alts[0]].eq === 'Barra'), ex = DAY[i].alts[0], [lo, hi] = DAY[i].reps, viejas = [];
+      for (const [k, w, rs, ri] of [[3, de, [hi, hi, hi], 2], [2, a, reps.map(x => lo + x), rir]]) {
+        const t = m => new Date(Date.now() - k * 36e5 + m * 6e4).toISOString(), ses = await DB.sesiones.iniciar({ rutina_id: RUT[0].id, rutina_nombre: 'x', inicio: t(0) }); viejas.push(ses.id);
+        for (let n = 0; n < 3; n++) await DB.series.agregar({ sesion_id: ses.id, ejercicio_id: ex, numero: n + 1, peso: w, reps: rs[n], rir: ri, hecha_en: t(n) });
+        await DB.sesiones.terminar(ses.id);
+      }
+      await recargarRegistro(); useDay(0); S.alt = {}; const p = plan(i), txt = saltoTxt(i);
+      for (const id of viejas) { for (const x of HISTORIA.filter(x => x.sesion_id === id)) await DB.series.borrar(x.id); await DB.sesiones.borrar(id); } return [p.why, p.w, txt.replace(/<[^>]+>/g, '')];
+    }, [de, a, reps, rir]);
+    igual((await caso(40, 42.5, [1, 0, -1], 1)).slice(0, 2), ['grande', 40], 'bajo el mínimo: baja un poco');
+    const chico = await caso(40, 42.5, [1, 1, 1], 3); igual(chico.slice(0, 2), ['chico', 45], 'con 3 en reserva: sube más'); igual(/subiste a 42,5 kg .*subir a 45 kg/.test(chico[2]), true, 'y dice por qué');
+    igual((await caso(40, 42.5, [1, 1, 0], 1)).slice(0, 2), ['rep', 42.5], 'en el rango: sigue con ese peso');
+    igual((await caso(42.5, 42.5, [1, 0, -1], 1)).slice(0, 2), ['rep', 42.5], 'sin subida no hay nada que validar');
+    igual((await caso(40, 60, [-1, -2, -2], 1)).slice(0, 2), ['rep', 60], 'un cambio muy grande no es una subida');
+  },
   async 'quitar una opción en Editar conserva la elegida en la sesión'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const c = await pg.evaluate(() => { act('pick', '2'); Object.assign(S.draft, { w: 20, r: 10, rir: 2 }); act('log'); const c = exIdOf(0); act('rutEdit', S.rut); act('altQuitar', '0,0'); return c; });
