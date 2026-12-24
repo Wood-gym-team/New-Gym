@@ -2,7 +2,7 @@
 // los cálculos (cumpDatos, calcFuerza, avanceDe, calcRecords, recDeLog, fuerzaMini).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, HIST, META…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
-// Sus botones siguen en act(), en index.html.
+// Sus botones están al final, en PROGRESO_ACC.
 // Puntaje de cumplimiento (propuesta, pesos ajustables): músculos 55 + días 25 + esfuerzo 20
 // músculos = promedio de cada músculo de (series duras / mínimo semanal), con tope 1
 // El puntaje es solo el cumplimiento de series semanales: promedio, por músculo, de series duras sobre su mínimo (con tope). Antes sumaba días y esfuerzo (Italo 2026-12-03).
@@ -528,3 +528,28 @@ function viewProgreso() {
     ${S.fzaInfo ? fzaInfoSheet() : ''}
     ${S.recInfo ? recInfoSheet() : ''}`;
 }
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const PROGRESO_ACC = {
+  calDay(v) { S.calDay = S.calDay === v ? null : v; },
+  calWeek(v) { S.calWeek = +v; },
+  cumpRange(v) { S.cumpRange = +v; },
+  cumpInfo() { S.cumpInfo = !S.cumpInfo; },
+  cumpGrupo(v) { S.cumpGrupo = { ...(S.cumpGrupo || {}), [v]: !(S.cumpGrupo && S.cumpGrupo[v]) }; },
+  pgDetalle(v) {
+    S.pgDetalle = v || null;
+    if (v === 'cumpMusculo') S.cumpGrupo = {};
+    if (v === 'fzaMusculo') S.fzaGrupo = {};
+  },
+  pgConstModo(v) { S.pgConstModo = v; },
+  pgConstSemana(v) { S.pgConstSemana = +v; },
+  pgFold(v) { S.pgFold = { ...(S.pgFold || {}), [v]: !pgPlegada(v) }; },
+  fzaInfo() { S.fzaInfo = !S.fzaInfo; },
+  fzaEx(v) { S.fzaEx = S.fzaEx === v ? null : v; S.fzaPt = null; },
+  fzaPt(v) { S.fzaPt = +v; },
+  fzaZona(v) { S.fzaZona = { ...(S.fzaZona || {}), [v]: !(S.fzaZona && S.fzaZona[v]) }; S.fzaEx = null; S.fzaPt = null; },
+  fzaGrupo(v) { S.fzaGrupo = { ...(S.fzaGrupo || {}), [v]: !(S.fzaGrupo && S.fzaGrupo[v]) }; },
+  recInfo() { S.recInfo = !S.recInfo; },
+  recEx(v) { S.recEx = S.recEx === v ? null : v; },
+};

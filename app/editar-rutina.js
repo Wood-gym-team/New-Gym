@@ -1,7 +1,7 @@
 // Editar rutina (edPagina, viewRutina), sus opciones A/B/C (edTiles) y «Ordena tus opciones» (altSheetHtml).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
-// Sus botones siguen en act(), en index.html; lo que se arrastra está en arrastrar.js.
+// Sus botones están al final, en EDITAR_ACC; lo que se arrastra está en arrastrar.js.
 // Editar rutina: página propia con ‹ para volver (Italo 2026-12-21; antes una ventana encima de Entrenamiento).
 // Sin la pantalla de atrás, sin vidrio y sin animaciones al abrir: en Android la ventana superpuesta parpadeaba
 // y dejaba partes en blanco al arrastrar.
@@ -151,3 +151,80 @@ function viewRutina() {
 
 // arrastre en Editar rutina (los gestos están en arrastrar.js; render() lo mira para no redibujar mientras se arrastra)
 const ea = { modo: null, timer: null, activo: false, pendiente: false, el: null, els: [], tops: [], altos: [], rects: [], k: 0, t: 0, si: 0, x0: 0, y0: 0, sy0: 0, xUlt: 0, yUlt: 0, raf: 0 };
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const EDITAR_ACC = {
+  rutEdit(v) { S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; },
+  edClose() {
+    S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false;
+    // rutina recién creada que se cierra sin ejercicios (Listo, ✕ o atrás): no se guarda (Italo 2026-12-14)
+    if (S.edNueva) { const k = RUT.findIndex(r => r.id === S.edNueva); S.edNueva = null;
+      if (k >= 0 && !RUT[k].slots.length) { S.empNueva = null; quitarRutina(k); return; }
+      if (k >= 0 && S.edNuevaDia != null) { semPoner(RUT[k].id, S.edNuevaDia); semGuardar(); } S.edNuevaDia = null; }
+    // rutina creada desde "Empezar entrenamiento": al cerrar Editar se entra a la sesión si ya tiene ejercicios
+    if (S.empNueva) { const k = RUT.findIndex(r => r.id === S.empNueva); S.empNueva = null;
+      if (k >= 0 && RUT[k].slots.length) { guardarTodo(); act('empGo', k); return true; } }
+  },
+  edOpen(v) { S.edMsg = null; S.edAncla = DAY[+v] && DAY[+v].id; S.ed = S.ed === +v ? null : +v; S.pick = null; },
+  edMenu(v) { S.slotMenu = S.slotMenu === +v ? null : +v; S.edDelConf = null; },
+  edDel(v) {
+    // con un entrenamiento en curso se puede eliminar un slot que todavía no tiene series de hoy (Italo 2026-12-14);
+    // el aviso sale ahí mismo, no arriba de la ventana, donde no se veía y parecía que la app se pegaba
+    const j = +v, enSes = S.edRut === S.rut && S.logs.length;
+    if (enSes && logsFor(j).length) { S.edNo = j; return; }
+    if (S.edDelConf !== j) { S.edDelConf = j; return; }
+    DAY.splice(j, 1); S.ed = null; S.edDelConf = null; S.slotMenu = null;
+    if (enSes) sacarSlotDeSesion(j); else resetSession();
+  },
+  edSets(v) { const d = DAY[S.ed]; d.sets = Math.min(8, Math.max(1, d.sets + (+v))); resetSession(); },
+  edLo(v) { const d = DAY[S.ed]; d.reps[0] = Math.max(1, Math.min(d.reps[1], d.reps[0] + (+v))); },
+  edHi(v) { const d = DAY[S.ed]; d.reps[1] = Math.max(d.reps[0], Math.min(30, d.reps[1] + (+v))); },
+  edPrio(v) { DAY[S.ed].prio = v; },
+  edType(v) { DAY[S.ed].type = v; },
+  // slot nuevo: primero aparece vacío con A/B/C; al elegir la A se sugieren B y C (Italo 2026-12-02)
+  slotVacio() { S.slotVacio = true; S.ed = null; S.edAncla = null; S.scrollVacio = true; },
+  slotVacioNo() { S.slotVacio = false; },
+  sugOk(v) {
+    const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) return;
+    if (d.alts.length < MAXALT && !d.alts.includes(id)) d.alts.push(id); resetSession();
+  },
+  sugNo(v) {
+    const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) return;
+    // "Otro": abre la lista para que elijas tú; la sugerida se descarta solo si eliges otro
+    S.sugPrevEd = S.ed; S.ed = +i; S.sugRep = id; S.pick = 'alt'; S.q = '';
+  },
+  altCambiar(v) { const [i, k] = v.split(',').map(Number); if (!DAY[i]) return; S.sugPrevEd = S.ed; S.ed = i; S.cambiarK = k; S.pick = 'alt'; S.q = ''; },
+  altQuitar(v) { const [i, k] = v.split(',').map(Number), d = DAY[i]; if (d && d.alts.length > 1) { const [x] = d.alts.splice(k, 1); d.noSug = [...(d.noSug || []), x]; resetSession(); } },
+  altMove(v) { const [i, d] = v.split(',').map(Number); move(DAY[S.ed].alts, i, d); afterAltEdit(); },
+  altDel(v) { const a = DAY[S.ed].alts; if (a.length > 1) { a.splice(+v, 1); afterAltEdit(); } },
+  altSheet(v, si) { S.ed = si; S.altSheet = true; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; },
+  // Cancelar deja las opciones como estaban al abrir la hoja
+  altCancela() { const d = DAY[S.ed], c = S.altCopia; if (d && c) { d.alts = [...c.alts]; d.noSug = [...c.noSug]; afterAltEdit(); S.alt[S.ed] = c.alt || 0; S.draft = makeDraft(S.si); } S.altSheet = false; S.altElige = null; S.altAbre = null; S.altCopia = null; },
+  altAbre(v) { S.altAbre = S.altAbre === v ? null : v; },
+  altSheetClose() { S.altSheet = false; S.altElige = null; S.altAbre = null; S.altCopia = null; },
+  altToca(v) { S.altElige = { k: +v }; S.altAbre = null; },
+  altOtro(v) { S.altElige = { id: v }; S.altAbre = null; },
+  altEligeNo() { S.altElige = null; },
+  altPone(v) { const i = v.lastIndexOf(','), id = v.slice(0, i), k = +v.slice(i + 1); const d = DAY[S.ed]; if (d && EX[id]) { altPoner(d, id, k); afterAltEdit(); } S.altElige = null; },
+  rutDel() {
+    const k = S.edRut; if (!rutBorrable(k)) return;
+    if (k === S.rut && S.logs.length) { S.rutDelNo = true; return; }
+    // primer toque pide confirmar; al borrar se cierra la ventana y vuelves a la lista de rutinas (Italo 2026-12-01)
+    if (!S.rutDelConf) { S.rutDelConf = true; return; }
+    S.rutDelConf = false;
+    quitarRutina(k);
+    S.edSheet = false; S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
+  },
+  // la confirmación ya se limpió arriba
+  rutDelNo() {},
+  // Cancelar mientras se crea una rutina: pide confirmar y la borra como si no se hubiera creado (Italo 2026-12-14)
+  rutCancelar() {
+    if (!S.edNueva || !RUT[S.edRut] || RUT[S.edRut].id !== S.edNueva) return;
+    // sin ejercicios no hay nada que perder: se cancela sin preguntar (Italo 2026-12-14)
+    if (!S.rutCancConf && RUT[S.edRut].slots.length) { S.rutCancConf = true; return; }
+    S.rutCancConf = false; S.edNueva = null; S.empNueva = null; S.slotVacio = false; S.rutDelConf = true; act('rutDel'); return true;
+  },
+  // la confirmación ya se limpió arriba
+  rutCancNo() {},
+};

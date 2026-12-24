@@ -2,7 +2,7 @@
 // ajustes de administrador (uso, errores, versiones de prueba) y modo pruebas.
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, DB, render, enCola…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
-// Los botones van en CUENTA_ACC; algunos (lg…, perfil…, guia…, aviso…, datos…) siguen en act(), en index.html.
+// Los botones van en CUENTA_ACC (dibujan ellos mismos); uso…, aviso… y guia…, en AJUSTES_ACC, al final (dibuja act()).
 // ---------- Cuenta ----------
 // Logo de Google (sus colores oficiales van dentro del dibujo, no en el tema)
 const G_LOGO = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
@@ -678,4 +678,20 @@ const CUENTA_ACC = {
     try { localStorage.setItem('gym-config', JSON.stringify({ url, clave })); } catch {}
     location.reload();
   },
+};
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const AJUSTES_ACC = {
+  usoModo(v) { S.usoModo = v; },
+  usoSem(v) { S.usoSem = +v; },
+  usoTabla() { S.usoTabla = !S.usoTabla; },
+  // opcional por persona (Italo 2026-12-16): el día comodín es un extra y las metas se planifican sin él
+  avisoAbrir() { S.pag = 'aviso'; window.scrollTo(0, 0); },
+  avisoSw(v) { if (v === 'sonido' || v === 'vibra') { avisoGuardar({ [v]: !avisoCfg()[v] }); avisoCallar(); } },
+  avisoDur(v) { avisoGuardar({ veces: +v }); audioListo(); avisoDescanso(); },
+  avisoProbar() { audioListo(); avisoDescanso(); },
+  guiaAbrir() { S.pag = 'guia'; window.scrollTo(0, 0); },
+  guiaNivel(v) { if (NIVELES[v]) guiaGuardar({ experiencia: v, ...NIVELES[v].trae }); },
+  guiaAyuda(v) { if (AYUDAS[v]) guiaGuardar({ [v]: !conAyuda(v) }); },
 };

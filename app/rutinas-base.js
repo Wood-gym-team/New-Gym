@@ -1,7 +1,7 @@
 // Crear rutina: elegir cómo (crearSheet), armar un plan a la medida (con armar-rutina.js) y los planes listos (BASE_RUT).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
-// Sus botones siguen en act(), en index.html.
+// Sus botones están al final, en BASE_ACC.
 // Rutinas base (Italo 2026-12-05): planes listos para quien parte. Tocar uno muestra sus rutinas; se copian y quedan como propias.
 // Desde el 2026-12-09 (Italo) arriba se arma un plan a la medida con app/armar-rutina.js (la misma lógica podrá usarla la IA).
 const ARM_OBJ = [['musculo', 'Ganar músculo'], ['fuerza', 'Ganar fuerza'], ['forma', 'Ponerse en forma']];
@@ -81,3 +81,54 @@ function baseSheet() {
     <button class="btn ghost block" data-a="baseCerrar">Cerrar</button>
   </div></div>`;
 }
+
+// Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
+// Devuelven true si llamaron a otro botón, que ya lo hizo.
+const BASE_ACC = {
+  // «+ Crear rutina» pregunta cómo: a mano o según el objetivo (Italo 2026-12-22: lo de «Rutinas guiadas» va aquí dentro)
+  rutNew() { S.crearVer = S.empVer ? 'emp' : 'sem'; S.empVer = false; },
+  crearCerrar() { S.crearVer = null; },
+  crearObjetivo() { S.crearVer = null; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; },
+  crearManual() {
+    if (S.crearVer === 'emp') { S.crearVer = null; act('empNueva'); return true; } S.crearVer = null; RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
+    // creada mirando un día: queda en ese día (al aceptarla)
+    { const d = semVista(); S.edNuevaDia = d < 7 ? d : null; }
+    S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; S.edNueva = RUT[S.edRut].id;
+  },
+  empNueva() {
+    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
+    RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
+    S.empNueva = RUT[S.edRut].id; S.edNueva = S.empNueva; S.edNuevaDia = null;
+  },
+  baseCerrar() { S.base = null; },
+  baseVer(v) { if (S.base) S.base.ver = S.base.ver === v ? null : v; },
+  baseListos() { if (S.base) { S.base.listos = !S.base.listos; S.base.ver = null; } },
+  basePrev() { if (S.base) { S.base.preview = !S.base.preview; S.base.ver = null; } },
+  baseDias(v) { if (S.base) { S.base.dias = +v; S.base.ver = null; S.base.preview = false; } },
+  baseMin(v) { if (S.base) { S.base.min = +v; S.base.ver = null; S.base.preview = false; } },
+  baseObj(v) { if (S.base) { S.base.obj = v; S.base.ver = null; S.base.preview = false; } },
+  baseFoco(v) {
+    if (S.base) {
+      // hasta 2 zonas; sin ninguna, equilibrado
+      const f = S.base.foco, i = f.indexOf(v);
+      if (i >= 0) f.splice(i, 1); else if (f.length < 2) f.push(v);
+      S.base.ver = null; S.base.preview = false;
+    }
+  },
+  baseUsar(v) {
+    const p = v === 'armado' ? (S.base && baseArmado()) : BASE_RUT[+v]; if (!p) return;
+    const at = RUT.findIndex(interna), ins = at < 0 ? RUT.length : at, usados = RUT.map(r => r.name);
+    const libre = n => { let m = n, i = 2; while (usados.includes(m)) m = `${n} ${i++}`; usados.push(m); return m; };
+    const nuevas = p.rutinas.map(r => ({ id: nuevoId(), name: libre(r.n), last: null,
+      slots: r.slots.map(d => ({ ...nuevoSlot(d.alts[0]), sets: d.sets, reps: [...d.reps], alts: d.alts.filter(x => EX[x]) })) }));
+    // la "Rutina 1" vacía con que parte una cuenta nueva se reemplaza
+    const vacia = RUT.findIndex(r => !interna(r) && !r.slots.length && r.name === 'Rutina 1');
+    RUT.splice(ins, 0, ...nuevas); if (at >= 0 && S.rut >= at) S.rut += nuevas.length;
+    if (vacia >= 0 && RUT.filter(r => !interna(r)).length > nuevas.length && rutCanDel(vacia) && !enCurso(vacia)) {
+      const id = RUT[vacia].id;
+      enCola(() => DB.rutinas.borrar(id)); delete guardados[id]; RUT.splice(vacia, 1); if (S.rut > vacia) S.rut--;
+    }
+    S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === nuevas[0].id); window.scrollTo(0, 0);
+    setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${nuevas[0].id}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
+  },
+};

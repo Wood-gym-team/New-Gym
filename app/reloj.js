@@ -56,6 +56,19 @@ const RELOJ_ACC = {
   restModo: v => { if (S.restF) S.restF.siempre = !!v; },
   restOk: () => { if (S.restF && S.restEnd) restGuardar(); S.restF = null; },
   restFin: () => { S.restF = null; if (!S.restEnd) return; S.restAt = restIni(); S.restFin = Date.now(); S.restEnd = null; },
+  sw() {
+    if (!S.startAt) S.startAt = Date.now();
+    else if (S.pausedAt) { S.pausedTotal = (S.pausedTotal || 0) + Date.now() - S.pausedAt; S.pausedAt = null; S.salidaAt = null; }
+    else S.pausedAt = Date.now();
+  },
+  // corregir la hora de llegada y de salida cuando se olvidó parar el cronómetro (Italo 2026-12-10)
+  horaAbrir() { S.horaVer = true; S.horaFin = S.finConf; S.finConf = false; },
+  horaNo() { S.horaVer = false; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } },
+  horaOk() { horaGuardar(); S.horaVer = false; S.salidaProp = null; S.horaFinProp = null; if (S.horaFin) { S.finConf = true; S.horaFin = false; } },
+  // aviso de salida: se propone la hora de la última serie + 5 min (Italo 2026-12-10)
+  salidaSi() { if (S.salidaProp) { S.pausedAt = Math.max(S.salidaProp, S.startAt); S.salidaAt = S.pausedAt; } S.salidaProp = null; S.finConf = true; },
+  salidaCambiar() { S.horaFinProp = S.salidaProp; S.salidaProp = null; S.horaVer = true; },
+  salidaNo() { S.salidaNo = S.lastAct; S.salidaProp = null; },
 };
 // Deshacer una serie solo corta el descanso que partió con ella, no el de otro ejercicio (Italo 2026-12-23)
 function descansoSinSerie(l) { if (l && (!S.restLog || S.restLog === l.id)) { S.restEnd = null; S.restAt = null; } }
