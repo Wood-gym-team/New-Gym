@@ -143,10 +143,12 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
   // Entrar con Google (flujo PKCE de Supabase Auth): la app manda al usuario a
   // Google y Google lo devuelve a `volverA` con ?code=…; ese código se canjea
   // por el pase usando el `verificador` que solo conoce este celular.
+  // `prompt`: Google pregunta siempre con qué cuenta. Sin eso entra solo con la última
+  // y no hay forma de cambiar de cuenta (Franco, 2026-12-24).
   function urlGoogle(volverA, desafio) {
     const q = new URLSearchParams({
       provider: 'google', redirect_to: volverA,
-      code_challenge: desafio, code_challenge_method: 's256',
+      code_challenge: desafio, code_challenge_method: 's256', prompt: 'select_account',
     });
     return `${base}/auth/v1/authorize?${q}`;
   }

@@ -49,9 +49,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
   - [x] 3. No perder cambios: en `main` (PR 177). Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
   - [x] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve. Listas: Cuenta (PR 178), Progreso (PR 179), Inicio y la burbuja (PR 180), Entrenamiento (PR 181 y 182) y la sesión (PR 183, 184 y 195).
 - [x] **PR viejos abiertos: decidir si se cierran** (cerrados el 2026-12-24 con el visto bueno de Franco; sus ramas siguen, así que se pueden reabrir): 161, 162 y 163 fueron pruebas de Editar rutina que quedaron reemplazadas por el PR 164. El 131 (tiempo entre series) quedó cubierto en su mayor parte por el registro de descansos del 2026-12-22; solo traía de más corregir un tiempo a mano. El arreglo del 37 (burbuja) ya está en la app desde el 2026-12-24.
+- [ ] **Pasar el administrador a la cuenta principal de Franco** (2026-12-24): entrar una vez con esa cuenta y correr en Supabase el SQL de `supabase/LEEME.md` › Ajustes de administrador. Los correos no van al repo.
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Entrar con Google deja elegir la cuenta
+
+- Franco entró con otra cuenta de Google y no podía cambiarla: al cerrar sesión y tocar «Entrar con Google», Google entraba solo con la última.
+- `urlGoogle` (`app/datos/remoto.js`) ahora manda `prompt=select_account`: Google muestra siempre la lista de cuentas y «Usar otra cuenta».
+- Una prueba nueva, que falla con la versión anterior.
+- Pendiente: probarlo con Google de verdad en el celular (aquí se comprueba solo lo que la app le pide) y pasar el administrador a la cuenta principal de Franco.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Se cierran los PR viejos
 
