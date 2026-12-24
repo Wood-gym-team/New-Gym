@@ -94,11 +94,13 @@ docs/
   publicar-play-store.md         cómo llevar la PWA a Google Play (TWA) y qué falta
   seguridad.md                   qué protege la app, reglas de secretos y estado de la revisión de seguridad
   dominio.md                     conectar woodgym.fit (Namecheap, GitHub Pages, Supabase, Google) y qué abre
+  plan-diseno-movil.md           rediseño para el celular (Google Sans, medidas, etapas); plan-diseno-movil.css es solo la prueba
   fuentes-de-datos.md            evaluación de bases de ejercicios y respaldo científico
   img/                           capturas: mapa de calor, encabezado, muestra de íconos
 scripts/
   sincronizar.sh       trae main al día y muestra qué llegó
   probar_armar_rutina.cjs  regresión del foco y duración estimada (node)
+  pruebas/medir_pantallas.cjs  fotos y medidas de las pantallas principales en tamaño de celular (node)
   verificar.sh         datos + sintaxis del prototipo y de app/ + secretos → "TODO OK"
   validar_datos.py     coherencia de data/
   armar_miniaturas.py  baja y achica a 320 px las fotos del catálogo que falten en app/fotos/

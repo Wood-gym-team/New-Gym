@@ -1,0 +1,20 @@
+/* Prueba rápida del plan docs/plan-diseno-movil.md: NO es la app. Se inyecta con scripts/pruebas/medir_pantallas.cjs para comparar. */
+:root{--display:"Google Sans",system-ui,sans-serif!important;--body:"Google Sans",system-ui,sans-serif!important}
+body{font-size:14px;line-height:1.4;letter-spacing:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em}
+h2{font-size:16px;line-height:1.2}
+.top.cab-pestana{min-height:48px}.top.cab-pestana h1,.top h1:not(.marca-nombre){font-size:18px}
+.top.top-sesion h1{font-size:16px}
+.top.top-sesion .bodyfig{height:52px!important;width:auto}
+.app{gap:10px!important}
+.card,.inicio-seccion{padding:12px 14px!important;gap:8px!important;border-radius:14px!important}
+.small{font-size:12px}
+.btn{font-size:14px;min-height:42px;font-weight:600}
+.slot-line{font-size:15px}.slot-type{font-size:12px}
+.cell{font-size:16px!important;font-weight:500}
+.antes b{font-size:13px;font-weight:600}.chk{font-weight:600}
+.sl-row{padding-block:5px}
+.inicio-seccion .bodyfig{max-height:210px;width:auto;margin-inline:auto}
+.pg-resumen-titulo{font-size:14px;font-weight:600}.pg-resumen-valor{font-size:24px;font-weight:600}
+.cump-n b{font-size:22px;font-weight:600}
+.tabs button{font-size:11px;font-weight:500}
