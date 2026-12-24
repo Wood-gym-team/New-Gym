@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-24 | Claude (Franco), rediseño visual como Hevy, Push, Calisteniapp y Arza | `claude/vibrant-wright-cjke0d` | Estilos de toda la app en `app/index.html`, pantalla Entrar (`app/cuenta.js`) y tarjeta «Hoy» en `app/inicio.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -69,7 +68,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Todo va en un bloque al final de los estilos de `app/index.html` («Acabado liso»): cambia variables y pocas reglas, así que quitarlo devuelve el vidrio.
 - Inicio crece por la tarjeta «Hoy»: de 1,3 a 1,5 pantallas.
 - Prueba nueva en `probar_app.cjs` para «Hoy». Antes y después en `docs/img/diseno-liso.jpg`.
-- Pendiente: que Italo acepte los botones llenos y «Hoy» en vez de su botón Entrenar. Sin eso no se fusiona. Después, probar en un iPhone y un Android de verdad.
+- Italo aceptó los botones llenos y «Hoy» en vez de su botón Entrenar (dicho por Franco el 2026-12-24).
+- Pendiente: probar en un iPhone y un Android de verdad.
 - Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Muñeco de Inicio más chico
