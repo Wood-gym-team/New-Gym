@@ -71,7 +71,7 @@ function metasContenido() {
       <b class="num">${r ? r[0] : '—'}</b>
       <button data-a="metaPaso" data-v="${m},1" aria-label="Más series de ${MUS[m]}">+</button></span>
     </div>`; };
-  const grupos = GRUPOS_MUS.map(([g, ms]) => `<div class="meta-grupo"><h3>${g}</h3>${ms.filter(m => MUS[m]).map(fila).join('')}</div>`).join('');
+  const grupos = GRUPOS_MUS.map(([g, ms]) => ms.length === 1 && MUS[ms[0]] === g ? `<div class="meta-grupo solo">${fila(ms[0])}</div>` : `<div class="meta-grupo"><h3>${g}</h3>${ms.filter(m => MUS[m]).map(fila).join('')}</div>`).join('');
   const iguales = !Object.keys(metasPropias()).length;
   return `<p class="small muted">Mínimo de series duras por músculo · <b class="num">${fmt(total)}</b> en total</p>
     <label class="meta-com"><input type="checkbox" data-a="comodinAparte" ${S.comodinAparte ? 'checked' : ''}><span><b>Cumplir sin el día comodín</b><span class="small muted">Tu IA arma la semana para llegar a las metas sin contar lo que pones el día de Series pendientes</span></span></label>

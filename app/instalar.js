@@ -45,12 +45,12 @@
 .inst { position: fixed; z-index: 90; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, -140%); width: min(448px, calc(100% - 16px)); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 6px 8px 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.25); color: var(--ink); font-family: inherit; transition: transform .35s ease; }
 .inst.ver { transform: translate(-50%, 0); }
 .inst img { width: 34px; height: 34px; border-radius: 8px; flex: none; }
-.inst-t { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; line-height: 1.2; }
-.inst-b { border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 19%, var(--surface)); color: var(--ink); font: inherit; font-weight: 600; font-size: 14px; padding: 8px 12px; min-height: 36px; }
-.inst-x { border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; width: 36px; height: 36px; flex: none; }
-.inst-p { flex-basis: 100%; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-size: 14px; padding: 4px 0 2px; text-align: center; }
+.inst-t { flex: 1; min-width: 0; font-weight: 600; font-size: var(--t-texto); line-height: 1.2; }
+.inst-b { border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 19%, var(--surface)); color: var(--ink); font: inherit; font-weight: 600; font-size: var(--t-texto); padding: 8px 12px; min-height: 36px; }
+.inst-x { border: 0; background: none; color: var(--muted); font-size: var(--t-numero); line-height: 1; width: 36px; height: 36px; flex: none; }
+.inst-p { flex-basis: 100%; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-size: var(--t-texto); padding: 4px 0 2px; text-align: center; }
 .inst-p svg { width: 20px; height: 20px; flex: none; }
-.inst-n { order: 9; flex-basis: 100%; margin: 0; padding: 6px 4px 2px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.35; color: var(--muted); text-align: center; }`;
+.inst-n { order: 9; flex-basis: 100%; margin: 0; padding: 6px 4px 2px; border-top: 1px solid var(--line); font-size: var(--t-chico); line-height: 1.35; color: var(--muted); text-align: center; }`;
 
   // Íconos: Compartir de Safari y los tres puntos del menú de Chrome
   const compartir = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Compartir"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';

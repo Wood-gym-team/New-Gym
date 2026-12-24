@@ -1658,6 +1658,18 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .ed-pagina .ed-opts .opt-pic { aspect-ratio: 16 / 9; }
 .ed-pagina .card.ed { gap: var(--e2); }
 .exz-grid .exz-card { min-height: 56px; padding-block: var(--e1); }
+/* Cuenta, páginas con ‹ y metas (etapa 6 del rediseño, Franco 2026-12-24) */
+.top-atras { margin-block: -6px; }
+.cuenta { gap: var(--e2); }
+.cuenta > .cuenta-perfil { padding: var(--e3) var(--e4); }
+.cuenta-perfil .btn { min-height: 36px; padding-block: var(--e1); position: relative; }
+.cuenta-perfil .btn::after { content: ""; position: absolute; inset: -4px 0; }
+.cuenta .cuenta-fila { min-height: 54px; padding-block: var(--e1); }
+.metas-pag .meta-fila { min-height: 44px; }
+.meta-grupo.solo .meta-n { font-size: var(--t-tarjeta); font-weight: 600; } /* un grupo de un solo músculo (Pecho) no repite su nombre */
+/* «Ordena tus opciones»: solo el título le deja lugar a la ✕; antes también se angostaban las opciones A/B/C */
+.sheet > .cerrar-x + .alt-top { padding-right: 0; }
+.alt-top .alt-cab { padding-right: 40px; }
 .guia-entrada { align-self: center; position: relative; min-height: 28px; margin-block: calc(-1 * var(--e1)); padding: 0 var(--e3); border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--t-chico); font-weight: 600; }
 .guia-entrada::after { content: ""; position: absolute; inset: -8px 0; }
 .top-sesion .bf-fig .bodyfig { height: 52px; }
