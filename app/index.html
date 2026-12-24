@@ -1601,7 +1601,7 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 .chk, .fold-btn, .unit-sw, .sl-add button, .bi-link button, .rut-ed, .recup-add, .vol-editar, .sec-t .sec-btn, .sec-link, button.sw-t, .seg button { position: relative; }
 .seg button::after { content: ""; position: absolute; inset: -6px 0; }
 .chk::after { content: ""; position: absolute; inset: -11px -7px -11px -13px; }
-.fold-btn::after { content: ""; position: absolute; inset: -11px 0 -8px -10px; }
+.fold-btn::after { content: ""; position: absolute; inset: -11px 0 -13px -10px; }
 .unit-sw::after { content: ""; position: absolute; inset: -7px -6px; }
 .sl-add button::after, .bi-link button::after { content: ""; position: absolute; inset: -4px 0; }
 .rut-ed::after { content: ""; position: absolute; inset: -4px -3px -4px -4px; }
@@ -1682,7 +1682,9 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
   .cells:not(.setlist *) { grid-template-columns: 53px minmax(0, 1.4fr) minmax(0, 1fr); gap: 2px; }
   .cell, .sl-drop .cell { padding-inline: 0; }
   .cells:not(.setlist *) .cellw:first-child .u { display: none; }
-  .tabs button { font-size: var(--t-etiqueta); }
+  .tabs button { font-size: var(--t-etiqueta); letter-spacing: -.03em; }
+  .exc.exz { gap: 1px; }
+  .exc.exz .exc-n { letter-spacing: -.035em; }
   .top h1.marca-nombre { height: calc(15px - 2px * var(--hp)); }
   .top .btn.emp-btn { padding-right: var(--e2); gap: var(--e1); }
   .vol-fila { grid-template-columns: 62px minmax(0, 1fr) 54px 60px; }

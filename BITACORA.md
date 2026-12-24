@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-24 | Claude (sesión "Rediseño para el celular") | `claude/vibrant-wright-cjke0d` | Etapas 2 a 7 del rediseño, un PR por etapa: estilos de `app/index.html` y cómo se arma cada pantalla (`app/sesion.js`, `inicio.js`, `ejercicios.js`, `progreso.js`, `cuenta.js`…) |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -56,12 +55,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
   - [x] 3. Entrenar (2026-12-24).
   - [x] 5. Entrenamiento, ejercicios y Editar rutina (2026-12-24).
   - [x] 6. Progreso, Cuenta, entrada y ventanas (2026-12-24).
-  - [ ] 7. Repaso con los cinco temas y en celulares reales.
+  - [ ] 7. Repaso (2026-12-24, cinco temas listos). Falta probar en un iPhone y un Android de verdad: que tocar una casilla no acerque la pantalla, marcar series, arrastrar rutinas y Editar rutina.
   - [ ] 4. Inicio (2026-12-24, sin tocar el muñeco). Falta que Franco le pregunte a Italo si acepta el muñeco más chico.
 - [ ] **Franco, cuando tenga PC** (2026-12-24, cerca del 2026-12-30), en este orden: 1) que Italo lo invite a la organización de Supabase (Team); 2) entrar una vez a la app con su cuenta principal de Google (Cuenta → Cerrar sesión → Entrar con Google); 3) conectar Supabase a Claude (gratis, en los conectores de claude.ai) y pedirle que deje esa cuenta como administrador y saque la otra, corra `supabase/cambios/0001-errores.sql` y revise el Security Advisor. Sin conectar nada también se puede: el SQL está en `supabase/LEEME.md` › Ajustes de administrador. Los correos no van al repo. 4) Activar el respaldo diario (punto siguiente).
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 7: repaso y cierre
+
+- La app de antes del rediseño contra la de ahora, en los cinco temas y 4 anchos: sin cortes, sin perder contraste y sin quedar más lenta. Números en `docs/plan-diseno-movil.md`.
+- En 320 px se corrigen «Entrenamiento» y «Tren inferior», que se pasaban 1 o 2 px. La zona para abrir y cerrar un ejercicio vuelve a 44 px.
+- Pendiente: probar en un iPhone y un Android de verdad, y que Italo diga si acepta el muñeco de Inicio más chico.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 6: Cuenta, páginas y ventanas
 
