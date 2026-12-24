@@ -27,12 +27,19 @@ function marcarSerie(si) {
     S.si = pb; S.fold[pb] = false; S.draft = makeDraft(pb); S.scrollCur = true;
   }
 }
+// Lo que se va junto con una serie: su registro en la nube, el descanso anotado antes de ella y el que partió al marcarla
+function sacarSerie(l) {
+  S.logs.splice(S.logs.indexOf(l), 1); borrarSerie(l);
+  if (!logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si);
+  S.descansos = (S.descansos || []).filter(x => x.log !== l.id); descansoSinSerie(l);
+}
 function deshacerSerie(si) {
-  let ix = -1; S.logs.forEach((x, k) => { if (x.si === si) ix = k; }); const l = ix >= 0 ? S.logs.splice(ix, 1)[0] : null; if (l) borrarSerie(l); if (l && !logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si); if (l) S.descansos = (S.descansos || []).filter(x => x.log !== l.id); S.msg = null; descansoSinSerie(l); S.draft = makeDraft(si);
+  const l = logsFor(si).at(-1); if (l) sacarSerie(l);
+  S.msg = null; S.draft = makeDraft(si);
 }
 function quitarSerie(si, v) {
   const i = +v, l = logsFor(si)[i];
-  if (l) { S.logs.splice(S.logs.indexOf(l), 1); borrarSerie(l); renumerar(si); if (!logsFor(si).length) S.order = S.order.filter(x => x !== si); }
+  if (l) { sacarSerie(l); renumerar(si); }
   if (nS(si) > 1) { if (i >= nS(si) - nPend(si)) S.pend[si] = nPend(si) - 1; S.extra = S.extra || {}; S.extra[si] = (S.extra[si] || 0) - 1; }
   S.swiped = null; S.msg = null; S.draft = makeDraft(si);
 }

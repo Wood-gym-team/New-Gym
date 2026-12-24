@@ -164,6 +164,20 @@ const PRUEBAS = {
     await pg.evaluate(() => { S.si = 0; S.draft = makeDraft(0); while (!isDone(0)) { S.draft.rir = 2; act('log'); } }); igual((await donde())[0], 1, 'ejercicio terminado');
     await pg.click('[data-slot="1"] [data-a="fold"]'); igual((await donde())[0], 1, 'también con la tarjeta plegada');
   },
+  async 'borrar una serie se lleva su descanso, y borrar una pendiente no corta el que corre'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const lee = () => pg.evaluate(() => [logsFor(0).length, (S.descansos || []).map(d => d.s), !!S.restEnd, !!document.getElementById('restBox')]);
+    // el descanso anotado es lo que pasó menos los 40 s que dura la serie
+    const pasa = seg => pg.evaluate(seg => { S.restAt -= seg * 1000; S.restEnd -= seg * 1000; }, seg);
+    const borrar = async i => { await pg.evaluate(i => { S.swiped = '0:' + i; act('delSetAt', String(i), 0); }, i); };
+    await pg.evaluate(() => act('addSet', undefined, 0)); // una de más, para que quede una pendiente
+    await marcar(pg); await pasa(100); await marcar(pg); await pasa(130); await marcar(pg);
+    const cerca = (x, y) => x.length === y.length && x.every((v, i) => Math.abs(v - y[i]) <= 10), ve = async (n, ds, corre, cuando) => { const [a, b, c, d] = await lee(); igual([a, cerca(b, ds) ? ds : b, c, d], [n, ds, corre, corre], cuando); };
+    await ve(3, [60, 90], true, 'tres series');
+    await borrar(3); await ve(3, [60, 90], true, 'borrar la pendiente');
+    await borrar(1); await ve(2, [90], true, 'borrar la del medio');
+    await borrar(1); await ve(1, [], false, 'borrar la última');
+  },
   async 'el tiempo de descanso se cambia solo por hoy o para siempre'({ pg, s }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg);
     const rut = await pg.evaluate(() => RUT[S.rut].id), base = await pg.evaluate(() => S.restLen), nube = () => s.T.rutinas.get(rut)?.slots[0].descanso;
