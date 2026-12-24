@@ -26,6 +26,7 @@ function viewInicioApp() {
 function musculosInicio() {
   return `<section class="inicio-seccion inicio-musculos">
     <div class="slot-head"><h2>Músculos de la semana</h2></div>
+    <p class="small vol-res">${volumenDatos().resumen}</p>
     <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
     ${volumenSemana()}
@@ -33,8 +34,9 @@ function musculosInicio() {
 }
 // Volumen de la semana por grupo (Franco 2026-12-11): series que llevas contra la meta mínima de cada músculo
 // (META, principal 1 y secundario 0,5) y cuántas faltan. Lo que sobra en un músculo no tapa lo que falta en otro
-// del mismo grupo: "faltan" suma lo que le falta a cada músculo. Arriba, cuánto toca por día en lo que queda de semana.
-function volumenSemana() {
+// del mismo grupo: "faltan" suma lo que le falta a cada músculo. Cuánto toca por día en lo que queda de semana va arriba,
+// sobre el muñeco (etapa 4 del rediseño, Franco 2026-12-24): es lo primero que se busca.
+function volumenDatos() {
   const lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7);
   const por = Object.fromEntries(musSemana(lunes).map(x => [x.m, x]));
   const filas = GRUPOS_MUS.map(([g, ms]) => {
@@ -47,10 +49,12 @@ function volumenSemana() {
   const falta = filas.reduce((t, f) => t + f.falta, 0), dias = 7 - (HOY.getDay() + 6) % 7;
   const resumen = falta <= 0 ? 'Llegaste a la meta de todos los grupos esta semana.'
     : `Faltan <b>${fmt(falta)} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
+  return { filas, resumen };
+}
+function volumenSemana() {
   return `<div class="vol">
     <div class="vol-cab"><h3>Volumen de la semana</h3><button class="vol-editar" data-a="metasAbrir" aria-label="Editar las metas de series por semana">Metas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
-    <p class="small vol-res">${resumen}</p>
-    ${filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="pag" data-v="mus" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
+    ${volumenDatos().filas.map(f => `<button class="vol-fila${f.falta <= 0 ? ' ok' : ''}" data-a="pag" data-v="mus" aria-label="${f.g}: ${fmt(f.llevas)} de ${fmt(f.meta)} series${f.falta > 0 ? `, faltan ${fmt(f.falta)}` : ', meta cumplida'}">
       <span class="vol-g">${f.g}</span>
       <span class="vol-barra" aria-hidden="true"><i style="width:${f.p}%"></i></span>
       <span class="vol-n num">${fmt(f.llevas)}<small>/${fmt(f.meta)}</small></span>

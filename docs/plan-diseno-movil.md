@@ -52,7 +52,7 @@ En cada una: fotos de antes y después para Franco. **Desde el 2026-12-24 Franco
 1. **Letra y zoom.** (Hecha el 2026-12-24, PR 207; ver «Etapa 1» abajo.) `.cell` a 16 px. Google Sans dentro de la app, con su licencia, en `--display` y `--body`; fuera Barlow, Inter y el enlace a Google. Actualizar la lista de `app/sw.js`, `scripts/artefacto/armar.py` si hace falta y las páginas `app/privacidad.html` y `app/autorizar.html`, que hoy usan la letra del sistema. Arreglar tildes y textos cortados.
 2. **Medidas.** (Hecha el 2026-12-24; ver «Etapa 2» abajo.) Pasar de 26 tamaños a 7 (abajo) y a espacios de 4, 8, 12, 16 y 24, como variables en `:root`. Es la base de todo lo que sigue.
 3. **Entrenar** (hecha el 2026-12-24; ver «Etapa 3» abajo; la pantalla que más se usa). Meta: que se vean casi dos ejercicios. Ideas: `kg`, `reps` y `RIR` una sola vez en la cabecera y no en cada fila, «Última vez» en una línea, encabezado y «Guíame en esta sesión» más bajos. Mostrar dos propuestas en imagen antes de programar.
-4. **Inicio.** Muñeco más chico y lo que falta de la semana más arriba.
+4. **Inicio.** (Hecha el 2026-12-24 sin achicar el muñeco; ver «Etapa 4» abajo.) Muñeco más chico y lo que falta de la semana más arriba.
 5. **Entrenamiento, ejercicios, ficha y Editar rutina.**
 6. **Progreso, Cuenta, entrada y todas las ventanas.**
 7. **Repaso final** en celulares reales, con los cinco temas.
@@ -97,6 +97,14 @@ Tamaños propuestos (para ajustar en la etapa 2 mirando el resultado):
 - La casilla se ve de 36 px, pero se abre tocando toda la fila (44): la etiqueta la envuelve.
 - «Guíame en esta sesión» es un enlace y el muñeco del encabezado baja de 76 a 52 px.
 - No se hicieron las dos propuestas en imagen: Franco pidió ir directo a `main`.
+
+### Etapa 4: cómo quedó
+
+![Antes y después](img/diseno-etapa4.jpg)
+
+- «Faltan N series… unas N por día» sube sobre el muñeco; antes quedaba bajo él, fuera de la primera pantalla.
+- Avance de fuerza, Cumplimiento y las filas de Volumen son más bajos. Inicio pasa de 1,6 a 1,45 pantallas.
+- **El muñeco no se achicó**: lo pidió grande Italo y falta su acuerdo. Es lo que separa a Inicio de la meta de 1,3.
 
 ## 6. Cómo saber que quedó bien
 

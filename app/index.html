@@ -1641,6 +1641,15 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .opts.mini .opt-pic .opt-n { padding: 0 2px; font-size: var(--t-grafico); line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; letter-spacing: -.02em; }
 .bi-link button { min-height: 30px; }
 .bi-link button::after { inset: -4px 0 -10px; } /* hacia arriba, solo 4: más taparía «+ Agregar serie» */
+/* Inicio (etapa 4 del rediseño, Franco 2026-12-24): recuadros más bajos. El muñeco grande lo pidió Italo: no se achica sin él. */
+.cump-mini .cump-n { width: 60px; height: 60px; }
+.cump-mini .cump-n::before { inset: 5px; }
+.cump-mini .cump-n b { font-size: var(--t-pagina); }
+.cump-mini .cump-n b small { font-size: var(--t-chico); }
+.cump-mini .fza-n { width: 60px; height: 60px; }
+.inicio-musculos { gap: var(--e2); }
+.inicio-musculos > .vol-res { margin: calc(-1 * var(--e1)) 0 0; }
+.vol-fila { min-height: 36px; }
 .guia-entrada { align-self: center; position: relative; min-height: 28px; margin-block: calc(-1 * var(--e1)); padding: 0 var(--e3); border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--t-chico); font-weight: 600; }
 .guia-entrada::after { content: ""; position: absolute; inset: -8px 0; }
 .top-sesion .bf-fig .bodyfig { height: 52px; }
@@ -1654,6 +1663,9 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
   .cell, .sl-drop .cell { padding-inline: 0; }
   .cells:not(.setlist *) .cellw:first-child .u { display: none; }
   .tabs button { font-size: var(--t-etiqueta); }
+  .top h1.marca-nombre { height: calc(15px - 2px * var(--hp)); }
+  .top .btn.emp-btn { padding-right: var(--e2); gap: var(--e1); }
+  .vol-fila { grid-template-columns: 62px minmax(0, 1fr) 54px 60px; }
   .sem-dia .sem-n { font-size: var(--t-grafico); }
   .sem.c4 .sem-chip.sem-rec { padding-inline: 0; }
 }
