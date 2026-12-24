@@ -230,7 +230,7 @@ function fuerzaMini() {
 }
 const fuerzaCabeza = (r, n) => `<span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctTxt(r.pct)}</b><span>fuerza</span></span>
       <span class="cump-mini-t"><h2>Avance de fuerza</h2>
-        <span class="small muted">${r.n ? `Últimas ${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
+        <span class="small muted">${r.n ? `${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
 function curvaFuerza(comparables) {
   return FZA.sem.map((_, w) => {
     if (!comparables.some(([, x]) => x.pts.some(p => p.w === w))) return null;
