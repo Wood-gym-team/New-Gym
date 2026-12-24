@@ -1848,10 +1848,12 @@ const afterAltEdit = () => { if (S.edSheet) { resetSession(); return; } S.alt[S.
 const resetSession = force => { if (!force && S.edSheet && S.edRut !== S.rut) return; if (!force && S.logs.length) return;
   const reloj = !force && S.startAt ? { startAt: S.startAt, pausedAt: S.pausedAt, pausedTotal: S.pausedTotal, lastAct: S.lastAct } : null;
   resetBase(); if (reloj) Object.assign(S, reloj); };
-// Sacar el slot j de un entrenamiento en curso (sin series suyas): todo lo que la sesión guarda por número de slot
-// se corre un lugar para los que venían después. Las series de la nube van por slot_id, así que no cambian.
-function sacarSlotDeSesion(j) {
-  const m = x => x == null ? x : x < j ? x : x > j ? x - 1 : null;
+// Sacar el slot j de un entrenamiento en curso (sin series suyas): los que venían después se corren un lugar.
+function sacarSlotDeSesion(j) { correrSesion(x => x < j ? x : x > j ? x - 1 : null); S.draft = makeDraft(S.si); }
+// Todo lo que la sesión guarda por número de slot pasa a su número nuevo: lugar(número) da el nuevo, o null si ya no está.
+// Las series de la nube van por slot_id, así que no cambian.
+function correrSesion(lugar) {
+  const m = x => x == null ? x : lugar(x) ?? null;
   const obj = o => { const r = {}; for (const [k, v] of Object.entries(o || {})) { const n = m(+k); if (n != null) r[n] = v; } return r; };
   S.logs.forEach(l => { l.si = m(l.si); });
   for (const k of ['chosen', 'extra', 'fold', 'orderOk', 'conflictOk', 'alt', 'pend', 'pendDia', 'units', 'restPref']) S[k] = obj(S[k]);
@@ -1862,11 +1864,10 @@ function sacarSlotDeSesion(j) {
   S.order = (S.order || []).map(m).filter(x => x != null);
   S.returnTo = m(S.returnTo);
   S.guiaVerAlts = m(S.guiaVerAlts);
-  if (S.guiaPeso && S.guiaPeso.si === j) S.guiaPeso = null; else if (S.guiaPeso) S.guiaPeso.si = m(S.guiaPeso.si);
-  if (S.guiaEsfuerzo && S.guiaEsfuerzo.si === j) S.guiaEsfuerzo = null; else if (S.guiaEsfuerzo) S.guiaEsfuerzo.si = m(S.guiaEsfuerzo.si);
-  S.si = S.si === j ? viewOrder().find(x => logsFor(x).length < nS(x)) ?? 0 : m(S.si);
+  if (S.guiaPeso && m(S.guiaPeso.si) == null) S.guiaPeso = null; else if (S.guiaPeso) S.guiaPeso.si = m(S.guiaPeso.si);
+  if (S.guiaEsfuerzo && m(S.guiaEsfuerzo.si) == null) S.guiaEsfuerzo = null; else if (S.guiaEsfuerzo) S.guiaEsfuerzo.si = m(S.guiaEsfuerzo.si);
+  S.si = m(S.si) ?? viewOrder().find(x => logsFor(x).length < nS(x)) ?? 0;
   S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null;
-  S.draft = makeDraft(S.si);
 }
 const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, orderOk:{}, conflictOk:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
@@ -1907,7 +1908,7 @@ let unitSlot = null;
 Object.defineProperty(S, 'unit', { get() { return S.units[unitSlot ?? S.si] || 'kg'; }, set(v) { S.units[S.si] = v; } });
 const toU = kg => kg == null || kg === '' ? kg : S.unit === 'lb' ? Math.round(kg * 2.20462 * 2) / 2 : kg;
 const fromU = v => S.unit === 'lb' ? Math.round(v / 2.20462 * 100) / 100 : v;
-const altIdx = si => S.alt[si] ?? 0;
+const altIdx = si => { const k = S.alt[si] ?? 0; return DAY[si] && k >= DAY[si].alts.length ? 0 : k; }; // la opción de hoy pudo salir de la rutina
 const exOf = si => EX[DAY[si].alts[altIdx(si)]];
 const exIdOf = si => DAY[si].alts[altIdx(si)];
 const logsFor = si => S.logs.filter(l => l.si === si);
@@ -2155,7 +2156,17 @@ function restaurarVista(conSesion) {
   if (!conSesion) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) S.rut = k; }
 }
 
+// La app tiene que abrir siempre: si falla con un entrenamiento en curso, se aparta y se abre sin él. Las series ya están guardadas.
 async function entrarApp() {
+  try { await abrirApp(); }
+  catch (e) {
+    const volver = apartarSesion(); if (!volver) throw e;
+    try { await abrirApp(); } catch (otro) { volver(); throw otro; }
+    console.error(e); window.GYM_ERRORES?.anotar(e, 'sesión en curso');
+    avisoBreve('No se pudo seguir el entrenamiento anterior. Tus series están guardadas.');
+  }
+}
+async function abrirApp() {
   // venía de app/autorizar.html (conectar su IA) sin sesión: ya entró, vuelve a dar el permiso
   try {
     const a = JSON.parse(localStorage.getItem('gym-autorizar'));

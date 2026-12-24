@@ -30,7 +30,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
   reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), llegada y salida (revisarSalida, horaGuardar)
   resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
-  guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), registrarSerie/cambiarSerie/borrarSerie
+  guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), calzarSesion (si la rutina cambió desde otro dispositivo), apartarSesion (si no deja abrir la app), registrarSerie/cambiarSerie/borrarSerie
                        y drops, terminarSesion, recargarRegistro/leerRegistro, cargarRutinas, cargarAjustes. Todo pasa por DB (datos/)
   marcar.js            lo que se toca en la sesión: marcarSerie, deshacerSerie, quitarSerie, drops, casillas, deslizar para eliminar, mover opción (op) o slot (lp),
                        y el toque de todos los botones (se carga DESPUÉS de index.html y antes que arrastrar.js)

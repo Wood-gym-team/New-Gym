@@ -215,7 +215,10 @@ const EDITAR_ACC = {
     S.sugPrevEd = S.ed; S.ed = +i; S.sugRep = id; S.pick = 'alt'; S.q = '';
   },
   altCambiar(v) { const [i, k] = v.split(',').map(Number); if (!DAY[i]) return; S.sugPrevEd = S.ed; S.ed = i; S.cambiarK = k; S.pick = 'alt'; S.q = ''; },
-  altQuitar(v) { const [i, k] = v.split(',').map(Number), d = DAY[i]; if (d && d.alts.length > 1) { const [x] = d.alts.splice(k, 1); d.noSug = [...(d.noSug || []), x]; resetSession(); } },
+  altQuitar(v) { const [i, k] = v.split(',').map(Number), d = DAY[i]; if (!d || d.alts.length < 2) return;
+    // con la rutina en curso, la opción de hoy sigue elegida aunque cambie de letra
+    const sel = S.edRut === S.rut ? d.alts[altIdx(i)] : null, [x] = d.alts.splice(k, 1); d.noSug = [...(d.noSug || []), x];
+    if (sel != null) S.alt[i] = Math.max(0, d.alts.indexOf(sel)); resetSession(); if (sel != null) S.draft = makeDraft(S.si); },
   altMove(v) { const [i, d] = v.split(',').map(Number); move(DAY[S.ed].alts, i, d); afterAltEdit(); },
   altDel(v) { const a = DAY[S.ed].alts; if (a.length > 1) { a.splice(+v, 1); afterAltEdit(); } },
   altSheet(v, si) { S.ed = si; S.altSheet = true; S.altN = ALT_TANDA(); S.altY = 0; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; },

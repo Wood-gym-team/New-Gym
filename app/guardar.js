@@ -29,6 +29,7 @@ function guardarTodo() {
   try {
     if (S.sesionId || S.logs.length || S.startAt) {
       const o = { rutId: RUT[S.rut] && RUT[S.rut].id }; SNAP.forEach(k => o[k] = S[k]);
+      if (RUT[S.rut]) { o.slots = RUT[S.rut].slots; o.rutNombre = RUT[S.rut].name; }
       if (RUT[S.rut] && RUT[S.rut].libre) o.libreRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots };
       if (RUT[S.rut] && RUT[S.rut].slots.some(d => d.recup)) o.recupSlots = RUT[S.rut].slots.filter(d => d.recup);
       if (RUT[S.rut] && RUT[S.rut].auto) o.autoRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots };
@@ -156,6 +157,8 @@ function ultimaDe(filas, sinSesion) {
 async function cargarRutinas() {
   const filas = await DB.rutinas.listar();
   const idRut = RUT[S.rut] && RUT[S.rut].id; // se mira después de leer: puede haber cambiado mientras tanto
+  const enSesion = (S.startAt || S.logs.length) && RUT[S.rut] ? RUT[S.rut].slots : null;
+  const ed = S.edSheet && RUT[S.edRut], edId = ed && S.ed != null && ed.slots[S.ed] ? ed.slots[S.ed].id : null;
   const lib = RUT.find(r => r.libre), aut = RUT.find(r => r.auto), borr = S.edNueva && RUT.find(r => r.id === S.edNueva);
   RUT.length = 0; Object.keys(guardados).forEach(k => delete guardados[k]);
   filas.forEach(f => {
@@ -170,6 +173,18 @@ async function cargarRutinas() {
   if (lib) RUT.push(lib);
   if (aut) RUT.push(aut);
   if (idRut) S.rut = Math.max(0, RUT.findIndex(r => r.id === idRut));
+  if (enSesion) {
+    if (RUT[S.rut] && RUT[S.rut].id === idRut) {
+      const de = enSesion[S.si] && enSesion[S.si].alts[S.alt[S.si] ?? 0]; calzarSesion(S.rut, enSesion);
+      if (DAY[S.si] && exIdOf(S.si) !== de) S.draft = makeDraft(S.si);
+    } else if (!S.logs.length) { if (S.sesionId) terminarSesion(); resetSession(true); S.home = true; } // se borró desde otro dispositivo antes de marcar algo
+  }
+  // Editar sigue en la misma rutina y en el mismo ejercicio; si ya no están, se cierra
+  if (ed) {
+    S.edRut = RUT.findIndex(r => r.id === ed.id);
+    if (S.edRut < 0) { S.edSheet = false; S.edRut = S.rut; S.ed = null; S.pick = null; S.altSheet = false; }
+    else if (edId) { const j = RUT[S.edRut].slots.findIndex(d => d.id === edId); S.ed = j < 0 ? null : j; if (j < 0) { S.pick = null; S.altSheet = false; } }
+  }
   useDay(S.edSheet ? S.edRut : S.rut);
   await cargarAjustes();
 }
@@ -188,20 +203,55 @@ async function cargarAjustes() {
     try { localStorage.setItem(CLAVE_TEMA, tema); } catch {}
   }
 }
+// La sesión en curso guarda todo por número de ejercicio. Si la rutina cambió desde otro dispositivo (o con el conector de IA),
+// esos números ya no calzan: se buscan por su id y cada serie, opción y orden de hoy sigue con el suyo (2026-12-24).
+// antes: los ejercicios como estaban en la sesión. Uno que ya no está en la rutina se queda solo por hoy si tiene series.
+function calzarSesion(k, antes) {
+  useDay(k);
+  const sl = RUT[k].slots, usado = id => antes.some(d => d.id === id);
+  const lugar = antes.map((d, i) => {
+    const j = sl.findIndex(x => x.id === d.id); if (j >= 0) return j;
+    // el mismo ejercicio en el mismo lugar, creado de nuevo con otro id
+    if (sl[i] && !usado(sl[i].id) && String(sl[i].alts) === String(d.alts)) return i;
+    return d.recup || S.logs.some(l => l.si === i) ? sl.push({ ...d, recup: true }) - 1 : null;
+  });
+  antes.forEach((d, i) => {
+    if (lugar[i] == null || S.alt[i] == null && !S.chosen[i] && !S.logs.some(l => l.si === i)) return;
+    const de = S.alt[i] ?? 0, a = Math.max(0, sl[lugar[i]].alts.indexOf(d.alts[de])); if (a !== de) S.alt[i] = a;
+  });
+  if (!lugar.some((j, i) => j !== i)) return;
+  if (!S.edSheet && S.ed != null && lugar[S.ed] == null) { S.pick = null; S.altSheet = false; }
+  if (!S.edSheet && S.ed != null) S.ed = lugar[S.ed] ?? null;
+  S.view = S.view || antes.map((_, i) => i); // el orden de hoy no cambia
+  correrSesion(i => lugar[i]);
+}
+// Aparta la sesión en curso que no deja abrir la app y la da por terminada. Devuelve cómo dejarla de nuevo en su lugar.
+function apartarSesion() {
+  const clave = claveSes(); let t = null; try { t = localStorage.getItem(clave); } catch {}
+  if (!t) return null;
+  try { localStorage.removeItem(clave); } catch {}
+  let o = {}; try { o = JSON.parse(t) || {}; } catch {}
+  RUT.length = 0; S.rut = 0; resetSession(true); S.home = true; S.irRutina = false;
+  if (o.sesionId) enCola(() => DB.sesiones.terminar(o.sesionId));
+  return () => { try { localStorage.setItem(clave, t); } catch {} };
+}
 function restaurarSesion() {
   let o = null; try { o = JSON.parse(localStorage.getItem(claveSes())); } catch { o = null; }
   if (!o) return;
   if (o.libreRut && !RUT.some(r => r.id === o.libreRut.id)) RUT.push({ ...o.libreRut, libre: true, last: null });
   if (o.autoRut && !RUT.some(r => r.id === o.autoRut.id)) { for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].auto) RUT.splice(i, 1); RUT.push({ ...o.autoRut, auto: true, last: null }); }
-  const k = RUT.findIndex(r => r.id === o.rutId), ult = o.lastAct || o.startAt || 0;
+  const ult = o.lastAct || o.startAt || 0, vieja = Date.now() - ult > 12 * 3600e3; let k = RUT.findIndex(r => r.id === o.rutId);
+  // la rutina se borró desde otro dispositivo en pleno entrenamiento: con series marcadas se sigue, como un entrenamiento sin rutina
+  if (k < 0 && !vieja && o.slots && o.slots.length && (o.logs || []).length) k = RUT.push({ id: o.rutId, name: o.rutNombre, slots: o.slots, libre: true, last: null }) - 1;
   // una sesión sin movimiento hace más de 12 horas se da por terminada
-  if (k < 0 || Date.now() - ult > 12 * 3600e3) {
+  if (k < 0 || vieja) {
     if (o.sesionId) { const fin = o.salidaAt || (o.lastAct && o.lastAct + SALIDA_EXTRA), des = notasDescansos(o.descansos), notas = des ? { notas: des } : {}; enCola(() => fin ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(fin).toISOString(), ...notas }) : DB.sesiones.terminar(o.sesionId, notas)); }
     try { localStorage.removeItem(claveSes()); } catch {}
     return;
   }
   (o.recupSlots || []).forEach(d => { if (!RUT[k].slots.some(x => x.id === d.id)) RUT[k].slots.push(d); });
   SNAP.forEach(x => { if (x in o && o[x] !== undefined) S[x] = o[x]; });
+  if (o.slots) calzarSesion(k, o.slots);
   S.rut = k; S.tab = 'hoy';
   if (!S.home) { S.home = true; S.irRutina = true; }
   return true;

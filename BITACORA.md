@@ -52,6 +52,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · El entrenamiento en curso aguanta cambios de la rutina
+
+- La sesión en curso guarda todo por número de ejercicio. Si la rutina cambiaba desde otro dispositivo o con el conector de IA, al reabrir la app esos números apuntaban a otra cosa: las series aparecían bajo otro ejercicio y, si se había quitado la opción elegida, la app quedaba cargando y no abría más. Las series guardadas en la nube no se veían afectadas.
+- Ahora cada serie, la opción elegida y el orden de hoy siguen con su ejercicio. Uno que se quitó de la rutina sigue solo por hoy si ya tiene series, sin volver a la rutina guardada. Si la rutina se borró, el entrenamiento sigue como uno sin rutina.
+- También en el mismo celular: con el entrenamiento en curso, quitar en Editar una opción anterior a la elegida botaba la app. Arreglado.
+- Red de seguridad: si la sesión en curso está dañada y no deja abrir, se aparta, la app abre y avisa. Las series ya marcadas siguen guardadas.
+- Con esto ya no salen las cinco fallas de los toques al azar que quedaron anotadas en el PR 198.
+- Comprobado: 21 combinaciones de cambios con el entrenamiento en curso, 134 momentos comparando lo que se guarda con la versión anterior (igual, salvo los dos datos nuevos), 2.080 toques al azar sin errores y tres pruebas nuevas que fallan con la versión anterior.
+- Commit: el de este PR.
+
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Las ventanas largas no pierden su lugar
 
 - Ver la ficha de un ejercicio desde la lista completa hacía que la lista volviera al principio al cerrar la ficha. Ahora la ventana de abajo no se rehace y sigue en el mismo punto. En un celular lento simulado, abrir la ficha bajó de 398 a 157 ms y volver, de 340 a 124 ms.
