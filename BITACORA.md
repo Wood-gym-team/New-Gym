@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-24 | Claude (sesión "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | ventanas abiertas una sobre otra (`cambiarVentanas` y `render()` en `app/index.html`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -52,6 +51,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Las ventanas largas no pierden su lugar
+
+- Ver la ficha de un ejercicio desde la lista completa hacía que la lista volviera al principio al cerrar la ficha. Ahora la ventana de abajo no se rehace y sigue en el mismo punto. En un celular lento simulado, abrir la ficha bajó de 398 a 157 ms y volver, de 340 a 124 ms.
+- Al corregir un entrenamiento anterior, borrar una serie o tocar «Borrar sesión» subía la ventana al principio, y «Toca de nuevo para borrar» quedaba fuera de la vista. Ahora se queda donde estaba.
+- Con otro filtro, la lista de ejercicios sigue partiendo arriba.
+- Comprobado: 2.160 toques al azar comparando con rehacer todo (861 veces cambió solo la ventana, ninguna diferencia), 1.800 toques solo en lo que se ve en pantalla (ninguna ventana salta), 162 capturas de arrastres iguales y una prueba nueva que falla con la versión anterior.
+- El PR 198 también dejó «Ordena tus opciones» en el punto exacto al volver: la ✕ se agregaba tarde y corría la lista entre 8 y 52 px.
+- Pendiente: con un entrenamiento en curso, si la rutina se cambia desde otro dispositivo, al reabrir las series pueden aparecer bajo otro ejercicio, o la app no abrir. Es una falla anterior; va en el PR siguiente.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Las ventanas abren más rápido
 
