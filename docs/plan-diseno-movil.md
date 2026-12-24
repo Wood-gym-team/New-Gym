@@ -52,7 +52,7 @@ En cada una: fotos de antes y después para Franco. **Desde el 2026-12-24 Franco
 1. **Letra y zoom.** (Hecha el 2026-12-24, PR 207; ver «Etapa 1» abajo.) `.cell` a 16 px. Google Sans dentro de la app, con su licencia, en `--display` y `--body`; fuera Barlow, Inter y el enlace a Google. Actualizar la lista de `app/sw.js`, `scripts/artefacto/armar.py` si hace falta y las páginas `app/privacidad.html` y `app/autorizar.html`, que hoy usan la letra del sistema. Arreglar tildes y textos cortados.
 2. **Medidas.** (Hecha el 2026-12-24; ver «Etapa 2» abajo.) Pasar de 26 tamaños a 7 (abajo) y a espacios de 4, 8, 12, 16 y 24, como variables en `:root`. Es la base de todo lo que sigue.
 3. **Entrenar** (hecha el 2026-12-24; ver «Etapa 3» abajo; la pantalla que más se usa). Meta: que se vean casi dos ejercicios. Ideas: `kg`, `reps` y `RIR` una sola vez en la cabecera y no en cada fila, «Última vez» en una línea, encabezado y «Guíame en esta sesión» más bajos. Mostrar dos propuestas en imagen antes de programar.
-4. **Inicio.** (Hecha el 2026-12-24 sin achicar el muñeco; ver «Etapa 4» abajo.) Muñeco más chico y lo que falta de la semana más arriba.
+4. **Inicio.** (Hecha el 2026-12-24; ver «Etapa 4» abajo.) Muñeco más chico y lo que falta de la semana más arriba.
 5. **Entrenamiento, ejercicios, ficha y Editar rutina.** (Hecha el 2026-12-24; ver «Etapa 5» abajo.)
 6. **Progreso, Cuenta, entrada y todas las ventanas.** (Hecha el 2026-12-24; ver «Etapa 6» abajo.)
 7. **Repaso final** en celulares reales, con los cinco temas. (Temas listos el 2026-12-24; ver «Etapa 7» abajo. Falta probar en celulares reales.)
@@ -104,7 +104,7 @@ Tamaños propuestos (para ajustar en la etapa 2 mirando el resultado):
 
 - «Faltan N series… unas N por día» sube sobre el muñeco; antes quedaba bajo él, fuera de la primera pantalla.
 - Avance de fuerza, Cumplimiento y las filas de Volumen son más bajos. Inicio pasa de 1,6 a 1,45 pantallas.
-- **El muñeco no se achicó**: lo pidió grande Italo y falta su acuerdo. Es lo que separa a Inicio de la meta de 1,3.
+- **El muñeco** bajó de unos 300 a 200 px de alto en un PR aparte, cuando Italo lo aceptó (dicho por Franco el 2026-12-24). La escala 0–100 % pasó al lado del título. Con eso Inicio queda en 1,3 pantallas y «Volumen de la semana» se asoma en la primera (la foto de arriba es anterior).
 
 ### Etapa 5: cómo quedó
 
@@ -137,7 +137,7 @@ Se comparó la app de antes del rediseño (`93fa007`) con la de ahora, en los ci
 |---|---|---|---|
 | Ejercicio de 3 series | 434 px | ~345 px | 350 o menos |
 | Sesión de ejemplo | 3,9 pantallas | 3,1 | 3 o menos |
-| Inicio | 1,6 pantallas | 1,45 | 1,3 (necesita achicar el muñeco) |
+| Inicio | 1,6 pantallas | 1,3 | 1,3 |
 | Entrenamiento | 1.170 px | 1.030 px | |
 | Cuenta | 1.066 px | 937 px | |
 
@@ -168,7 +168,7 @@ node scripts/pruebas/revisar_cortes.cjs                                         
 
 Está decidido en `DECISIONES.md`:
 
-- **El muñeco en grande en Inicio lo pidió Italo** (2026-12-01). Achicarlo (etapa 4) necesita su visto bueno.
+- El muñeco de Inicio mide 200 px de alto: Italo lo había pedido en grande (2026-12-01) y aceptó achicarlo el 2026-12-24. Otro cambio de tamaño, con él.
 - Los íconos de los encabezados (Italo) y su alto de 57 px (Franco, 2026-12-11): la etapa 2 los bajaría a unos 48.
 - El vidrio y sus cuatro esquinas (10, 12, 16, 22), los cinco temas y los colores del muñeco.
 - Editar rutina sin vidrio ni animaciones: en el Android de Italo hacía destellos.
@@ -182,7 +182,7 @@ Si no contesta, vale lo que va entre paréntesis.
 
 1. ¿Me mandas 2 o 3 capturas de tu celular donde veas el zoom, y el modelo? Sirve también saber si tienes «Zoom de pantalla» activado (Ajustes → Pantalla y brillo). (Parto por las casillas.)
 2. ¿Hay alguna app que te guste cómo se ve? (Tomo como guía las de Google: limpia, letra mediana, poco grosor.)
-3. ¿Italo está de acuerdo con el muñeco más chico en Inicio? (La etapa 4 espera; las otras siguen.)
+3. ¿Italo está de acuerdo con el muñeco más chico en Inicio? (Sí, el 2026-12-24.)
 
 ## 9. Skills
 

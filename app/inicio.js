@@ -22,14 +22,13 @@ function viewInicioApp() {
     ${S.empVer ? empSheet() : ''}`;
 }
 
-// Inicio: el muñeco grande con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
+// Inicio: el muñeco con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
 function musculosInicio() {
   const vol = volumenDatos();
   return `<section class="inicio-seccion inicio-musculos">
-    <div class="slot-head"><h2>Músculos de la semana</h2></div>
+    <div class="slot-head"><h2>Músculos de la semana</h2><span class="mus-scale"><span>0%</span><i></i><span>100%</span></span></div>
     <p class="small vol-res">${vol.resumen}</p>
     <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
-    <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
     ${volumenSemana(vol)}
   </section>`;
 }
