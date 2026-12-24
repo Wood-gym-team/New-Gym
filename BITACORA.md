@@ -54,12 +54,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
   - [x] 1. Letra y zoom (PR 207, fusionado con el visto bueno de Franco el 2026-12-24). No consta si se probó en un iPhone que tocar una casilla ya no acerca la pantalla, ni en Android: confirmarlo antes de la etapa 2.
   - [x] 2. Medidas (2026-12-24).
   - [x] 3. Entrenar (2026-12-24).
-  - [ ] Etapas 5 a 7.
+  - [x] 5. Entrenamiento, ejercicios y Editar rutina (2026-12-24).
+  - [ ] Etapas 6 y 7.
   - [ ] 4. Inicio (2026-12-24, sin tocar el muñeco). Falta que Franco le pregunte a Italo si acepta el muñeco más chico.
 - [ ] **Franco, cuando tenga PC** (2026-12-24, cerca del 2026-12-30), en este orden: 1) que Italo lo invite a la organización de Supabase (Team); 2) entrar una vez a la app con su cuenta principal de Google (Cuenta → Cerrar sesión → Entrar con Google); 3) conectar Supabase a Claude (gratis, en los conectores de claude.ai) y pedirle que deje esa cuenta como administrador y saque la otra, corra `supabase/cambios/0001-errores.sql` y revise el Security Advisor. Sin conectar nada también se puede: el SQL está en `supabase/LEEME.md` › Ajustes de administrador. Los correos no van al repo. 4) Activar el respaldo diario (punto siguiente).
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 5: Entrenamiento y Editar rutina
+
+- Calendario y rutinas más bajos, «6 ejercicios · ~54 min» en una línea, fotos 16/9 en Editar rutina.
+- En 320 px se corrigen tres cortes que ya venían: «Cambiar», «Isquios y glúteos» y «16 series ›».
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 4: Inicio
 
