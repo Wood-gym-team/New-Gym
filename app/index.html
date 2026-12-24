@@ -1614,19 +1614,52 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 .cal-sc::after { content: ""; position: absolute; inset: min(0px, calc(100% - 48px)) -2px 0; }
 .hs-row { min-height: 44px; }
 .cell { min-height: 44px; }
-/* iPhone chico o con el zoom de pantalla puesto (320 px): «102,5» y las reps no cabían con la letra de 16. El kg de cada
-   fila sobra: ya está arriba, en el botón kg / lb. Y «Entrenamiento» se salía de su pastilla. */
+/* Tabla de series (etapa 3 del rediseño, Franco 2026-12-24; guía: Hevy y Strong): kg, reps y RIR una sola vez, en la cabecera;
+   «Última vez» en una línea; filas de 44 px. La casilla se ve de 36, pero su etiqueta ocupa la fila entera: se toca en 44. */
+.setlist .sl-row { grid-template-columns: 26px minmax(0, 1fr) 92px; gap: var(--e2); min-height: 44px; padding: 0 0 0 var(--e2); }
+.setlist .cells { grid-template-columns: 1.35fr 1fr .9fr; gap: var(--e1); }
+.setlist .cellw { padding-block: var(--e1); }
+.setlist .cell { min-height: 36px; padding-inline: 0; }
+.setlist .antes { margin: 0; padding: 2px var(--e1); }
+.ant-v { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: var(--e1); }
+.setlist .rec-m { line-height: 1; }
+.setlist .pct { margin-top: 0; font-size: var(--t-etiqueta); line-height: 1.35; }
+.setlist .sl-h { min-height: 32px; }
+.sl-h .cells { align-items: center; justify-items: center; letter-spacing: 0; text-transform: none; }
+.setlist .sl-h .antes { font-size: var(--t-etiqueta); letter-spacing: 0; text-transform: none; }
+.sl-h .unit-sw { justify-self: center; padding: 1px; }
+.sl-h .unit-sw span { padding: 2px var(--e2); }
+.sl-h .unit-sw::after { inset: -10px -6px; }
+.setlist .drop-t { font-size: var(--t-grafico); letter-spacing: 0; }
+.setlist .drop-x { justify-self: center; width: 44px; height: 44px; }
+main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-block: var(--e2) var(--e1); }
+/* una línea: si el nombre es largo, «Compuesto» baja a la segunda, que no se ve, en vez de cortar el nombre */
+.card[data-slot] > .opt-cap { display: flex; flex-wrap: wrap; column-gap: var(--e1); height: 18px; line-height: 18px; white-space: normal; margin: calc(-1 * var(--e2)) 0 0 14px; }
+.opt-cap > * { flex: none; white-space: nowrap; }
+.opt-cap > .cap-n { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.opts.mini .opt-pic { aspect-ratio: 16 / 9; }
+.opts.mini .opt-pic .opt-n { padding: 0 2px; font-size: var(--t-grafico); line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; letter-spacing: -.02em; }
+.bi-link button { min-height: 30px; }
+.bi-link button::after { inset: -4px 0 -10px; } /* hacia arriba, solo 4: más taparía «+ Agregar serie» */
+.guia-entrada { align-self: center; position: relative; min-height: 28px; margin-block: calc(-1 * var(--e1)); padding: 0 var(--e3); border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--t-chico); font-weight: 600; }
+.guia-entrada::after { content: ""; position: absolute; inset: -8px 0; }
+.top-sesion .bf-fig .bodyfig { height: 52px; }
+/* iPhone chico o con el zoom de pantalla puesto (320 px): que quepan «102,5» y las reps con letra de 16. Y «Entrenamiento» se
+   salía de su pastilla. */
 @media (max-width: 350px) {
-  .sl-row { grid-template-columns: 26px minmax(0, 1fr) 60px; }
-  .cells { grid-template-columns: 53px minmax(0, 1.4fr) minmax(0, 1fr); gap: 2px; }
+  .card[data-slot] > .opt-cap { margin-left: 0; }
+  .setlist .sl-row { grid-template-columns: 26px minmax(0, 1fr) 80px; gap: var(--e1); padding-left: var(--e1); }
+  .setlist .cells { grid-template-columns: 1.6fr 1fr .85fr; gap: 2px; }
+  .cells:not(.setlist *) { grid-template-columns: 53px minmax(0, 1.4fr) minmax(0, 1fr); gap: 2px; }
   .cell, .sl-drop .cell { padding-inline: 0; }
-  .cells .cellw:first-child .u { display: none; }
+  .cells:not(.setlist *) .cellw:first-child .u { display: none; }
   .tabs button { font-size: var(--t-etiqueta); }
   .sem-dia .sem-n { font-size: var(--t-grafico); }
   .sem.c4 .sem-chip.sem-rec { padding-inline: 0; }
 }
 /* hasta 380 px: «Tren inferior» y el nombre de la rutina junto al cronómetro */
 @media (max-width: 380px) {
+  .opts.mini .opt-pic { aspect-ratio: 3 / 2; }
   .exz .exc-it .exc-n { font-size: var(--t-grafico); }
   .top.top-sesion h1 { font-size: calc(var(--t-texto) - 1px * var(--hp)); }
 }
