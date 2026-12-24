@@ -49,7 +49,7 @@ Trampas que ya mostró:
 
 En cada una: fotos de antes y después para Franco, enlace `woodgym.fit/pr/N/` para probar en el celular, y se fusiona solo con su visto bueno.
 
-1. **Letra y zoom.** `.cell` a 16 px. Google Sans dentro de la app, con su licencia, en `--display` y `--body`; fuera Barlow, Inter y el enlace a Google. Actualizar la lista de `app/sw.js`, `scripts/artefacto/armar.py` si hace falta y las páginas `app/privacidad.html` y `app/autorizar.html`, que hoy usan la letra del sistema. Arreglar tildes y textos cortados.
+1. **Letra y zoom.** (Hecha el 2026-12-24, PR 207; ver «Etapa 1» abajo.) `.cell` a 16 px. Google Sans dentro de la app, con su licencia, en `--display` y `--body`; fuera Barlow, Inter y el enlace a Google. Actualizar la lista de `app/sw.js`, `scripts/artefacto/armar.py` si hace falta y las páginas `app/privacidad.html` y `app/autorizar.html`, que hoy usan la letra del sistema. Arreglar tildes y textos cortados.
 2. **Medidas.** Pasar de 26 tamaños a 7 (abajo) y a espacios de 4, 8, 12, 16 y 24, como variables en `:root`. Es la base de todo lo que sigue.
 3. **Entrenar** (la pantalla que más se usa). Meta: que se vean casi dos ejercicios. Ideas: `kg`, `reps` y `RIR` una sola vez en la cabecera y no en cada fila, «Última vez» en una línea, encabezado y «Guíame en esta sesión» más bajos. Mostrar dos propuestas en imagen antes de programar.
 4. **Inicio.** Muñeco más chico y lo que falta de la semana más arriba.
@@ -68,6 +68,15 @@ Tamaños propuestos (para ajustar en la etapa 2 mirando el resultado):
 | Texto secundario, pestañas | 12 | 400 · 500 |
 | Etiquetas | 11 | 500 |
 | Rótulos de gráficos | 10 | 500 |
+
+### Etapa 1: cómo quedó
+
+![Antes y después](img/diseno-etapa1.jpg)
+
+- 0 de 48 casillas bajo 16 px. También estaban en 14 las del drop set. Una sola letra, 36 KB, dentro de la app.
+- Como Google Sans es cerca de un tercio más ancha que Barlow, dejar los mismos tamaños habría agrandado todo. Las reglas que usaban Barlow pasaron de una vez a los tamaños de la tabla. Quedan para la etapa 2 los textos que usaban Inter, y dos números en 32 px: el de Progreso abierto (antes 44) y el de Tiempo de descanso (antes 38).
+- El alto casi no cambia todavía (el primer ejercicio sigue en 434 px): lo compacto llega con las etapas 2 y 3.
+- Existe una variante con un dibujo especial para letra chica (55 KB). Casi no se nota la diferencia: se dejó la de 36 KB.
 
 ## 6. Cómo saber que quedó bien
 
@@ -99,6 +108,8 @@ Está decidido en `DECISIONES.md`:
 ## 8. Preguntas para Franco al empezar
 
 Si no contesta, vale lo que va entre paréntesis.
+
+**Contestó el 2026-12-24:** usa iPhone y Android (sin modelo ni capturas todavía); la guía es Hevy o Strong; a Italo todavía no le pregunta por el muñeco, así que la etapa 4 espera.
 
 1. ¿Me mandas 2 o 3 capturas de tu celular donde veas el zoom, y el modelo? Sirve también saber si tienes «Zoom de pantalla» activado (Ajustes → Pantalla y brillo). (Parto por las casillas.)
 2. ¿Hay alguna app que te guste cómo se ve? (Tomo como guía las de Google: limpia, letra mediana, poco grosor.)

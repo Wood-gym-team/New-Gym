@@ -2,7 +2,7 @@
 // que pueden rechazar una serie. Nada sale a internet ni toca datos reales. Lo usa probar_app.cjs.
 const http = require('http'), fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const USUARIO = '11111111-1111-1111-1111-111111111111';
-const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff': 'font/woff', '.webmanifest': 'application/json' };
+const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/json' };
 const entero = (v, a, b) => v == null || (Number.isInteger(v) && v >= a && v <= b);
 const serieValida = f => entero(f.reps, 0, 32767) && entero(f.rir, 0, 10) && (f.peso == null || (f.peso >= 0 && f.peso < 10000));
 

@@ -59,7 +59,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   iconos/poses/        poses transparentes de la mascota para encabezados y secciones
   iconos/paginas/      íconos propios de cada página para el encabezado (Italo, desde el 2026-12-22; `cuenta.webp` ya no se usa desde el 2026-12-23)
   mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
-  fuentes/             Open Sans para el nombre gráfico de Woodgym y su licencia
+  fuentes/             Google Sans, la letra de toda la app, y su licencia (los woodgym-*.woff ya no se usan: el nombre es una imagen)
   autorizar.html       pantalla donde la persona da permiso a su Claude o ChatGPT (conector de IA)
   instalar.js          aviso "Instalar Woodgym" arriba (beforeinstallprompt en Chrome/Android; pasos de Compartir en iPhone)
   sw.js                service worker (sin señal; deja pasar pr/); manifest.webmanifest e iconos/ para instalar

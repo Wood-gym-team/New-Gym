@@ -49,11 +49,39 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
   - [x] 3. No perder cambios: en `main` (PR 177). Los datos de prueba separados ya existían (modo pruebas), así que no se crea una segunda base.
   - [x] 4. Ordenar: dividir `app/index.html`, una pantalla por PR, sin cambiar cómo se ve. Listas: Cuenta (PR 178), Progreso (PR 179), Inicio y la burbuja (PR 180), Entrenamiento (PR 181 y 182) y la sesión (PR 183, 184 y 195).
 - [x] **PR viejos abiertos: decidir si se cierran** (cerrados el 2026-12-24 con el visto bueno de Franco; sus ramas siguen, así que se pueden reabrir): 161, 162 y 163 fueron pruebas de Editar rutina que quedaron reemplazadas por el PR 164. El 131 (tiempo entre series) quedó cubierto en su mayor parte por el registro de descansos del 2026-12-22; solo traía de más corregir un tiempo a mano. El arreglo del 37 (burbuja) ya está en la app desde el 2026-12-24.
-- [ ] **Rediseño para el celular** (Franco, 2026-12-24): empezar por la etapa 1 de `docs/plan-diseno-movil.md` (casillas a 16 px y Google Sans dentro de la app), en una conversación nueva.
+- [ ] **Rediseño para el celular** (Franco, 2026-12-24), por etapas con `docs/plan-diseno-movil.md`:
+  - [x] 1. Letra y zoom (PR 207, fusionado con el visto bueno de Franco el 2026-12-24). No consta si se probó en un iPhone que tocar una casilla ya no acerca la pantalla, ni en Android: confirmarlo antes de la etapa 2.
+  - [ ] 2. Medidas, y después las etapas 3 y 5 a 7.
+  - [ ] 4. Inicio: Franco tiene que preguntarle a Italo si acepta el muñeco más chico.
 - [ ] **Franco, cuando tenga PC** (2026-12-24, cerca del 2026-12-30), en este orden: 1) que Italo lo invite a la organización de Supabase (Team); 2) entrar una vez a la app con su cuenta principal de Google (Cuenta → Cerrar sesión → Entrar con Google); 3) conectar Supabase a Claude (gratis, en los conectores de claude.ai) y pedirle que deje esa cuenta como administrador y saque la otra, corra `supabase/cambios/0001-errores.sql` y revise el Security Advisor. Sin conectar nada también se puede: el SQL está en `supabase/LEEME.md` › Ajustes de administrador. Los correos no van al repo. 4) Activar el respaldo diario (punto siguiente).
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 1 aprobada
+
+- Franco dio el visto bueno para fusionar la etapa 1 (PR 207).
+- Pendiente: confirmar en un iPhone que tocar una casilla ya no acerca la pantalla, y mirarla en Android; si Franco quiere, borrar los `woodgym-*.woff`. Sigue la etapa 2, tamaños y espacios.
+- Commit: el de este PR.
+
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 1: cortes en 320 px que solo salían en GitHub
+
+- La prueba de la letra falló dos veces en GitHub y no aquí: primero por «MIÉRCOLES» y después por las reps de dos cifras, porque al darle ancho al peso se lo quité a ellas.
+- Causa: esa máquina redondea la letra a píxeles enteros y ocupa un poco más. Ahora `probar_app.cjs` la dibuja así en todas partes; con eso se repiten aquí las dos fallas.
+- En 320 px, peso, reps y RIR quedan con 5 px o más de margen.
+- Pendiente: lo mismo de la entrada de abajo.
+- Commit: el de este PR.
+
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Etapa 1: letra y zoom
+
+- Franco contestó las preguntas del plan: usa iPhone y Android, la guía es Hevy o Strong, y a Italo todavía no le pregunta por el muñeco de Inicio.
+- Google Sans reemplaza a Barlow Condensed, Inter y Open Sans. Va dentro de la app: abre sin pedirle nada a Google y sin señal. También en `privacidad.html` y `autorizar.html`.
+- Las casillas pasan de 15 a 16 px, y las del drop set de 14 a 16: con menos, el iPhone acerca la pantalla solo. Títulos y números van más chicos y con menos grosor.
+- En 320 px no cabían «102,5» ni las reps: ahí cada fila deja de repetir «kg», que ya está arriba. «Entrenamiento» también se salía de su pastilla.
+- La política de privacidad ya no dice que Google entrega las letras, porque dejó de ser cierto. No se cambió la versión que la gente aceptó.
+- Comprobado: unas 60 pantallas y ventanas comparadas con la versión anterior en 320, 360, 390 y 430 px, sin cortes nuevos; los cinco temas en 390; y una prueba nueva que falla con la versión anterior.
+- Pendiente: probar en un iPhone de verdad que la pantalla ya no se acerca (aquí solo hay Chrome) y el visto bueno de Franco. Los `woodgym-*.woff` ya no se usan; quedan en `app/fuentes/` hasta que Franco diga si se borran.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Plan del rediseño para el celular
 

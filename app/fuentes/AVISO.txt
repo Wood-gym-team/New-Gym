@@ -1,3 +1,7 @@
-Open Sans · Datos digitalizados © 2010–2011 Google Corporation.
+Google Sans (google-sans.woff2) · Copyright 2025 The Google Sans Project Authors
+(https://github.com/googlefonts/googlesans). Licencia SIL Open Font License 1.1. Ver OFL-GoogleSans.txt.
+Es la letra de toda la app. Es el archivo tal cual lo entrega Google Fonts para español (alfabeto latino, grosores 400 a 700).
+
+Open Sans (woodgym-regular.woff, woodgym-semibold.woff) · Datos digitalizados © 2010–2011 Google Corporation.
 Licencia Apache 2.0. Ver APACHE-2.0.txt.
-Los archivos WOFF se redujeron a las letras del nombre gráfico de Woodgym.
+Los archivos WOFF se redujeron a las letras del nombre gráfico de Woodgym. La app ya no los usa: el nombre es una imagen.

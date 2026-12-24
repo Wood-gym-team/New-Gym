@@ -50,6 +50,19 @@ const PRUEBAS = {
     const sueltas = Object.keys(t).filter(n => !aparte.includes(n) && t[n].some(a => !junta.includes(a)));
     igual([sinFuncion, repetidos, sueltas], [[], [], []], 'botones sin función, nombres repetidos, tablas fuera de BOTONES'); igual(usados.length > 200, true, 'encontró los botones');
   },
+  // Con menos de 16 px el iPhone acerca la pantalla solo al tocar el campo, y queda acercada (Franco 2026-12-24)
+  async 'una sola letra, que viene en la app, y ningún campo bajo 16 px ni con el número cortado'({ pg }) {
+    igual(await pg.evaluate(async () => { await document.fonts.ready; return [[...document.fonts].map(f => `${f.family.replace(/"/g, '')} ${f.status}`), performance.getEntriesByType('resource').map(r => r.name).filter(n => /googleapis|gstatic/.test(n))]; }), [['Google Sans loaded'], []], 'letras cargadas y pedidos a Google');
+    await pg.setViewportSize({ width: 320, height: 640 }); await pg.evaluate(() => act('tab', 'hoy'));
+    igual(await pg.evaluate(() => [...document.querySelectorAll('.sem-n')].filter(e => e.clientHeight < parseFloat(getComputedStyle(e).fontSize) * 1.25 || e.scrollWidth > e.clientWidth).map(e => e.textContent)), [], 'días con la tilde o el nombre cortados');
+    const malos = () => pg.evaluate(() => [...document.querySelectorAll('input:not([type=checkbox], [type=range], [type=color]), select, textarea')].filter(e => e.offsetParent)
+      .filter(e => parseFloat(getComputedStyle(e).fontSize) < 16 || e.matches('.cell') && e.scrollWidth > e.clientWidth).map(e => `${e.className} ${e.dataset.f || e.id} ${e.value} ${getComputedStyle(e).fontSize}`));
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg, { w: 102.5, r: 12 });
+    await pg.evaluate(() => act('dropAdd', '0')); igual(await pg.evaluate(() => document.querySelectorAll('.sl-drop .cell').length), 2, 'casillas de la bajada'); igual(await malos(), [], 'campos de la sesión');
+    for (const [abrir, v, cerrar] of [['nota', 'press_banca_barra', 'notaCerrar'], ['horaAbrir', null, 'horaNo'], ['addToday', null, 'pickClose'], ['sesionVistaGuiada', null, 'sesionVistaNormal']]) {
+      await pg.evaluate(([a, v]) => act(a, v), [abrir, v]); igual(await malos(), [], `campos de ${abrir}`); await pg.evaluate(a => act(a), cerrar);
+    }
+  },
   async 'con mancuernas se anota una: el resumen cuenta las dos y al cambiar de ejercicio no copia su peso'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const poner = (alts, barra) => pg.evaluate(([alts, barra]) => {
@@ -800,7 +813,8 @@ async function correr(br, nombre, f) {
   finally { await cx.close(); s.cerrar(); }
 }
 (async () => {
-  const lista = Object.entries(PRUEBAS).filter(([n]) => n.includes(process.argv[2] || '')), br = await chromium.launch();
+  // La letra, redondeada a píxeles enteros como la dibuja la máquina de GitHub: ocupa un poco más, y así un corte se ve igual en todas partes
+  const lista = Object.entries(PRUEBAS).filter(([n]) => n.includes(process.argv[2] || '')), br = await chromium.launch({ args: ['--font-render-hinting=full'] });
   let malas = 0; const uno = async () => { while (lista.length) if (!await correr(br, ...lista.shift())) malas++; };
   await Promise.all([uno(), uno(), uno()]);
   await br.close(); console.log(malas ? `${malas} FALLA(S)` : 'PRUEBAS OK'); process.exit(malas ? 1 : 0);
