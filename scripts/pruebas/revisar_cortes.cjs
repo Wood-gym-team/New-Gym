@@ -51,7 +51,9 @@ const medir = () => {
    if(der>innerWidth+0.6&&!p.closest('.exc,.exz-chips,.pk-top,[class*=chips],[class*=carr]'))o.fuera=+(der-innerWidth).toFixed(1)}
   out.push(o)}
  const campos=[...caja.querySelectorAll('input,select,textarea')].filter(e=>e.offsetParent&&!/checkbox|range|radio|color/.test(e.type)).map(e=>({n:e.dataset.f||e.id||e.dataset.in||e.type,f:parseFloat(getComputedStyle(e).fontSize),v:e.value,no:e.scrollWidth>e.clientWidth+1}));
- return {out,campos,alto:document.documentElement.scrollHeight,ladoPag:document.documentElement.scrollWidth-innerWidth,hoja:hojas.length?Math.round(hojas[hojas.length-1].querySelector('.sheet')?.scrollHeight||0):0};
+ // Lo que se toca, con el borde invisible que agranda la zona (::after)
+ const toques=[...caja.querySelectorAll('button,a,summary,[role=button],label')].filter(e=>e.offsetParent||getComputedStyle(e).position==='fixed').map(e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e,'::after'),x=s.content!=='none'&&s.position==='absolute'&&s.pointerEvents!=='none'?['top','bottom'].reduce((n,l)=>n+Math.max(0,-parseFloat(s[l])||0),0):0;return {c:String(e.className||e.tagName).slice(0,40),a:e.dataset.a||'',h:Math.round(b.height+x)}}).filter(o=>o.h>0);
+ return {out,campos,toques,alto:document.documentElement.scrollHeight,ladoPag:document.documentElement.scrollWidth-innerWidth,hoja:hojas.length?Math.round(hojas[hojas.length-1].querySelector('.sheet')?.scrollHeight||0):0};
 };
 async function recorrer(br, app, ancho, fotos) {
   const s = await crear(app), R = {}, errores = [];
@@ -81,6 +83,8 @@ function comparar(A, B) {
       if (v && o.l > v.l) nuevo(k, `${v.l} → ${o.l} líneas «${o.t}» .${o.c} ${v.f} → ${o.f} px`);
     }
     for (const c of B[k].campos) { if (c.f < 16) nuevo(k, `CAMPO bajo 16 px: ${c.n} ${c.f}`); if (c.no && !A[k].campos.some(z => z.n === c.n && z.no)) nuevo(k, `CAMPO cortado: ${c.n} «${c.v}»`); }
+    const alto = new Map(); A[k].toques.forEach(o => { const c = `${o.c}|${o.a}`; alto.set(c, Math.min(alto.get(c) ?? 999, o.h)); });
+    for (const o of B[k].toques) { const v = alto.get(`${o.c}|${o.a}`); if (o.h < 44 && (v === undefined ? o.h < 36 : o.h < v - 1)) nuevo(k, `TOQUE ${v ?? 'nuevo'} → ${o.h} px .${o.c} [${o.a}]`); }
     if (B[k].ladoPag > 0) nuevo(k, `CORTE: la página se sale ${B[k].ladoPag} px de lado`);
   }
   return L;
@@ -88,7 +92,7 @@ function comparar(A, B) {
 (async () => {
   const vieja = fs.mkdtempSync(path.join(os.tmpdir(), 'woodgym-'));
   execSync(`git archive ${REF} app | tar -x -C ${vieja}`, { cwd: RAIZ });
-  const br = await chromium.launch({ args: ['--font-render-hinting=full'] }); let mal = 0;
+  const br = await chromium.launch({ args: FOTOS ? [] : ['--font-render-hinting=full'] }); let mal = 0;
   try {
     const anchos = ANCHOS.split(',').map(Number), cola = [], hecho = {};
     for (const a of anchos) for (const [n, app] of [['antes', path.join(vieja, 'app')], ['ahora', path.join(RAIZ, 'app')]]) cola.push(async () => { hecho[`${a}-${n}`] = await recorrer(br, app, a, FOTOS && path.join(FOTOS, `${n}-${a}`)); });

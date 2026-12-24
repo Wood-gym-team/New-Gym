@@ -50,7 +50,7 @@ Trampas que ya mostró:
 En cada una: fotos de antes y después para Franco. **Desde el 2026-12-24 Franco pidió hacer todas las etapas fusionando cada una a `main` apenas esté lista**, sin esperar su visto bueno (antes sí se esperaba). Siguen pidiendo acuerdo las cosas de Italo del punto 7.
 
 1. **Letra y zoom.** (Hecha el 2026-12-24, PR 207; ver «Etapa 1» abajo.) `.cell` a 16 px. Google Sans dentro de la app, con su licencia, en `--display` y `--body`; fuera Barlow, Inter y el enlace a Google. Actualizar la lista de `app/sw.js`, `scripts/artefacto/armar.py` si hace falta y las páginas `app/privacidad.html` y `app/autorizar.html`, que hoy usan la letra del sistema. Arreglar tildes y textos cortados.
-2. **Medidas.** Pasar de 26 tamaños a 7 (abajo) y a espacios de 4, 8, 12, 16 y 24, como variables en `:root`. Es la base de todo lo que sigue.
+2. **Medidas.** (Hecha el 2026-12-24; ver «Etapa 2» abajo.) Pasar de 26 tamaños a 7 (abajo) y a espacios de 4, 8, 12, 16 y 24, como variables en `:root`. Es la base de todo lo que sigue.
 3. **Entrenar** (la pantalla que más se usa). Meta: que se vean casi dos ejercicios. Ideas: `kg`, `reps` y `RIR` una sola vez en la cabecera y no en cada fila, «Última vez» en una línea, encabezado y «Guíame en esta sesión» más bajos. Mostrar dos propuestas en imagen antes de programar.
 4. **Inicio.** Muñeco más chico y lo que falta de la semana más arriba.
 5. **Entrenamiento, ejercicios, ficha y Editar rutina.**
@@ -77,6 +77,15 @@ Tamaños propuestos (para ajustar en la etapa 2 mirando el resultado):
 - Como Google Sans es cerca de un tercio más ancha que Barlow, dejar los mismos tamaños habría agrandado todo. Las reglas que usaban Barlow pasaron de una vez a los tamaños de la tabla. Quedan para la etapa 2 los textos que usaban Inter, y dos números en 32 px: el de Progreso abierto (antes 44) y el de Tiempo de descanso (antes 38).
 - El alto casi no cambia todavía (el primer ejercicio sigue en 434 px): lo compacto llega con las etapas 2 y 3.
 - Existe una variante con un dibujo especial para letra chica (55 KB). Casi no se nota la diferencia: se dejó la de 36 KB.
+
+### Etapa 2: cómo quedó
+
+![Antes y después](img/diseno-etapa2.jpg)
+
+- 7 tamaños de letra (`--t-numero`, `--t-pagina`, `--t-tarjeta`, `--t-texto`, `--t-chico`, `--t-etiqueta`, `--t-grafico`) y 5 espacios (`--e1` a `--e5`) en `:root`. `verificar.sh` falla si alguien mete un tamaño suelto. Los ajustes de 1 a 3 px quedaron a mano.
+- Grosores: 400, 500 y 600. Ya no hay 700.
+- Encabezados de 57 a 48 px, con los mismos íconos un poco más chicos.
+- Baja el alto de todas las pantallas entre 2 y 4 %. Ninguna zona de toque bajó de 44 px por este cambio.
 
 ## 6. Cómo saber que quedó bien
 

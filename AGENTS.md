@@ -31,6 +31,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 - **Carbón por defecto** (Italo, 2026-12-23). La paleta se elige en Cuenta → Opciones de diseño. La preferencia queda en el dispositivo.
 - **El prototipo es un archivo único a propósito** (se publica tal cual como página). Todo inline, sin dependencias externas salvo Google Fonts.
 - Colores como variables CSS en `:root` (`--accent`, `--ok`, `--bad`, `--heat-0/1`…). No metas colores sueltos.
+- Letra y espacios también son variables (`--t-…` y `--e1` a `--e5`, 2026-12-24): 7 tamaños y 5 espacios, nada suelto. Lo revisa `verificar.sh`.
 - Después de tocar `data/`, `python3 scripts/validar_datos.py`.
 - La PWA real va en una carpeta nueva `app/` (no reemplaza a `prototipo/`, que queda como referencia de UI).
 
