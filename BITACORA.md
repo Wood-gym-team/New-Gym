@@ -52,6 +52,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Borrar una serie se lleva su descanso
+
+- Al borrar una serie deslizándola, su descanso seguía contando en el promedio del resumen y el reloj de descanso seguía corriendo. Con «Deshacer» no pasaba. Ahora las dos usan `sacarSerie(l)` (`app/marcar.js`). Borrar una serie pendiente o una del medio no corta el descanso que corre.
+- Prueba nueva, que falla con la versión anterior. De 134 capturas de lo guardado cambian solo las 13 posteriores a borrar una serie, y solo en los descansos.
+- Franco pidió avanzar con todos los pendientes y fusionar cada tarea al terminarla. Pendiente: nada.
+- Commit: el de este PR.
+
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 196
 
 - Franco aprobó fusionar. Lo que arrastras queda donde lo sueltas, y un segundo dedo no deja nada colgado.
