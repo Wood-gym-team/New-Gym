@@ -16,7 +16,7 @@ README.md              presentación para humanos
 prototipo/
   index.html           prototipo interactivo, un solo archivo (HTML+CSS+JS)
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
-  index.html           pantallas (vienen del prototipo) + "Registro real" (guardar/leer con datos/)
+  index.html           estilos, estado (S), progresión y meta (plan, target), act() con los botones, render(), arranque y sincronización
   cuenta.js            pantalla de Cuenta: login, perfil, experiencia, aviso, diseño, tus datos, conector, administrador y modo pruebas
                        (se carga antes que index.html; parte de sus botones siguen en act())
   progreso.js          pantalla de Progreso y sus cálculos: cumplimiento, fuerza estimada, récords, constancia y gráficos (igual que cuenta.js)
@@ -30,8 +30,12 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
   reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), llegada y salida (revisarSalida, horaGuardar)
   resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
-  arrastrar.js         los arrastres de esas dos pantallas: opciones (ap), slots (ea), lista de rutinas (rp) y semana (sc)
-                       (se carga DESPUÉS de index.html y antes que burbuja.js; los gestos de la sesión siguen en index.html)
+  guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), registrarSerie/cambiarSerie/borrarSerie
+                       y drops, terminarSesion, recargarRegistro/leerRegistro, cargarRutinas, cargarAjustes. Todo pasa por DB (datos/)
+  marcar.js            lo que se toca en la sesión: marcarSerie, deshacerSerie, quitarSerie, drops, casillas, deslizar para eliminar, mover opción (op) o slot (lp),
+                       y el toque de todos los botones (se carga DESPUÉS de index.html y antes que arrastrar.js)
+  arrastrar.js         los arrastres de Entrenamiento y Editar rutina: opciones (ap), slots (ea), lista de rutinas (rp) y semana (sc)
+                       (se carga DESPUÉS de marcar.js y antes que burbuja.js)
   burbuja.js           burbuja de comentarios y la ventana de comentarios (se carga DESPUÉS de index.html: registra toques)
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso), fuerzaHoy + progresoGlobal (al lado del muñeco en la sesión abierta)
                        récords: calcRecords (en recargarRegistro, toda la historia) → REC_BASE / REC; recDeLog (récords de una serie de hoy), fiestaRecord (placa al marcar), recordsDetalle (Progreso)

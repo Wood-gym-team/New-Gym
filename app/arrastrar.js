@@ -1,5 +1,5 @@
 // Arrastres: «Ordena tus opciones» (ap), Editar rutina (ea), la lista de rutinas (rp) y la semana (sc).
-// Los de la sesión (mover un slot, una opción o deslizar una serie) siguen en index.html.
+// Los de la sesión (mover un slot, una opción o deslizar una serie) están en marcar.js.
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga DESPUÉS del código principal y antes que burbuja.js:
 // registra toques al cargar y el orden entre ellos importa. En Android, sin animaciones ni capas nuevas (ver AGENTS.md).
 const ap = { el: null, src: null, y0: 0, t: null, fant: null };
