@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-24 | Claude (sesión "Fluidez e infraestructura") | `claude/focused-brown-d7mbsg` | `render()` y el dedo en la pantalla (`app/index.html`), pruebas de arrastre |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -51,6 +52,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Lo que arrastras queda donde lo sueltas
+
+- Franco pidió buscar por qué la prueba «ordena tus opciones se arrastra» fallaba a ratos (5 de 40). Era la prueba: tocaba antes de que la ventana terminara de subir. Ahora `centro()` espera a que lo que va a tocar deje de moverse.
+- Buscándolo apareció un error de la app: si se redibujaba sola con algo levantado, las tarjetas cambiaban bajo el dedo y lo soltado quedaba en otro lugar (opciones A/B/C en la sesión y en «Ordena tus opciones») o no se movía (rutinas de la lista). Es raro: los redibujos de fondo ya esperan al dedo hasta 10 segundos, pero no, por ejemplo, el del aviso «¿Saliste a las…?». Ahora `render()` espera a que sueltes, como ya hacía Editar rutina.
+- Un segundo dedo a mitad del arrastre dejaba la tarjeta levantada, y en «Ordena tus opciones» una copia flotando. `limpiarArrastre()` lo limpia al levantar los dedos.
+- Dos pruebas nuevas; las dos fallan con la versión anterior.
+- Pendiente: probar los arrastres en iPhone y Android con este PR.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Fluidez e infraestructura") · Cierre del PR 195
 
