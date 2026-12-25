@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-25 | Claude (sesión "Imágenes propias de ejercicios") | `claude/modest-archimedes-21rn36` | auditoría general: textos en `data/ejercicios.json`, 10 animaciones, limpieza en `app/index.html` y `app/sesion.js`, `app/sw.js`, conector de IA, `docs/auditoria.md` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).

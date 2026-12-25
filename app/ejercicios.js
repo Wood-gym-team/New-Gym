@@ -126,7 +126,7 @@ function exTodosSheet() {
       ${excFila(true)}
       ${exzChips(S.exGrupo, S.exMus)}</div>
     <div class="ex-sheet-cuerpo">
-      <div class="ex-busca"><input class="txt" data-in="exQ" inputmode="search" placeholder="Busca un ejercicio" value="${esc(S.exQ || '')}"><button class="ex-filtro${S.exEq ? ' on' : ''}" data-a="exEqVer" aria-expanded="${!!S.exEqVer}" aria-label="Filtrar por equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></button></div>
+      <div class="ex-busca"><input class="txt" data-in="exQ" inputmode="search" placeholder="Busca un ejercicio" aria-label="Buscar un ejercicio" value="${esc(S.exQ || '')}"><button class="ex-filtro${S.exEq ? ' on' : ''}" data-a="exEqVer" aria-expanded="${!!S.exEqVer}" aria-label="Filtrar por equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></button></div>
       ${S.exEqVer ? `<div class="ex-eqs" role="group" aria-label="Equipo">${chip('Todo', null)}${EX_EQUIPOS.map(([n]) => chip(n, n)).join('')}</div>` : ''}
       <div class="alts pick-list" id="exLista">${exTodosItems()}</div>
     </div>

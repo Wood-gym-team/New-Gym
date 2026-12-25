@@ -91,6 +91,7 @@ data/
   iconos/
     lista-150-ejercicios.csv     150 ejercicios para dibujar íconos (UTF-8 con BOM)
 docs/
+  auditoria.md         todo lo que falta en la app y los ejercicios, con quién lo decide (2026-12-25)
   contexto-app-entrenamiento.md  requisitos originales (2026-11-23)
   conector-ia.md                 conector para usar Woodgym desde Claude o ChatGPT: cómo funciona y pasos para activarlo
   publicar-play-store.md         cómo llevar la PWA a Google Play (TWA) y qué falta

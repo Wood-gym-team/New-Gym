@@ -37,7 +37,7 @@ def remo_barra(k):
 def remo_mancuerna(k):
     E=equipo(); z=.45; cad=A3([0,.10,.885]); inc=78; b=-.115
     def pies(h,R): r=h('pelvis',J['thigh_r.head']); return dict(l=plano(.20,.16,'l',10,polo=(.35,-1,0)),r=pie(h,'r',(-.02,-.06,-1),(0,1,-.13),pf=52))
-    def m(h,R): u=va(A3([.06,-.03,-1]),tron(R,D(33,-74)),k); q=hombro_de(h,'r'); return dict(l=brazo(h,'l',u,(L(.02,.09,k),L(.0,-.02,k),-1),(L(-.10,.30,k),1,0)),r=((q[0]+.02,q[1]+.03,z+.004),(-1,0,0),(-.6,.9,0),(0,-1,0)))
+    def m(h,R): u=va(A3([.06,-.03,-1]),tron(R,D(40,-74)),k); q=hombro_de(h,'r'); return dict(l=brazo(h,'l',u,(L(.02,.09,k),L(.0,-.02,k),-1),(L(-.10,.30,k),1,0)),r=((q[0]+.02,q[1]+.03,z+.004),(-1,0,0),(-.6,.9,0),(0,-1,0)))
     V,h,R,M=posar(m,pies,cadera=cad,arriba=UP(inc),frente=(0,-1,0),cuello=(-8,-12),hombro=dict(l=L(.10,-.02,k),r=.04),abiertas='r'); viste('remo_mancuerna',V); mancuerna(M['l'][0],M['l'][1],E)
     caja((b,-.16,z-.035),(.28,1.12,.07),E['tapiz'],bis=.02); tubo((b,-.60,z-.08),(b,.28,z-.08),E['marco']); [(tubo((b,y,.05),(b,y,z-.1),E['marco']),tubo((b-.22,y,.025),(b+.22,y,.025),E['marco'])) for y in(-.60,.26)]; return dict(az=58,el=16)
 def remo_t(k):

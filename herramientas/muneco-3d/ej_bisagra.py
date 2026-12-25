@@ -64,7 +64,7 @@ def rumano_una_pierna(k):
     # la pierna libre y el tronco se mueven juntos, como una tabla que gira en la cadera
     E=equipo(); inc=L(3,74,k); rod=L(8,17,k); cy=L(.03,.135,k); x0=-.045; cad=(x0,cy,cadera_z(rod,cy-.03,.0)); a=rad(L(-6,70,k)); u=A3([0,math.sin(a),-math.cos(a)]); b_=a+.74*(1-min(1,k*1.6)); f=A3([0,math.sin(b_),-math.cos(b_)])
     P=lambda h,R:dict(l=plano(.06,.03,'l',6),r=pie(h,'r',u,nz(f+A3([0,.10,0])),(0,-math.cos(a),-math.sin(a)),pf=L(2,14,k)))
-    V,h,R,M=posar(lambda h,R:dict(r=brazo(h,'r',(L(.27,-.02,k),L(-.26,0,k),-1),(L(.08,.0,k),L(-.12,-.03,k),-1),(L(-.3,-1,k),L(1,.15,k),0)),l=(lambda q:(q[0],*[tuple(R['pelvis']@A3(x,float)) for x in q[1:]]))(en_cintura(h,'l'))),P,cadera=cad,arriba=UP(inc),frente=(0,-1,0),cuello=L((0,0),(-7,-9),k),hombro=dict(l=0,r=L(.02,.08,k)),abiertas='l'); viste('rumano_una_pierna',V); mancuerna(M['r'][0],M['r'][1],E); return dict(az=-66,el=9)
+    V,h,R,M=posar(lambda h,R:dict(r=brazo(h,'r',(L(.33,-.02,k*k),L(-.26,0,k),-1),(L(.12,.0,k*k),L(-.12,-.03,k),-1),(L(-.3,-1,k),L(1,.15,k),0)),l=(lambda q:(q[0],*[tuple(R['pelvis']@A3(x,float)) for x in q[1:]]))(en_cintura(h,'l'))),P,cadera=cad,arriba=UP(inc),frente=(0,-1,0),cuello=L((0,0),(-7,-9),k),hombro=dict(l=0,r=L(.02,.08,k)),abiertas='l'); viste('rumano_una_pierna',V); mancuerna(M['r'][0],M['r'][1],E); return dict(az=-66,el=9)
 def swing_pesa_rusa(k):
     # golpe de cadera: los brazos van sueltos y la pesa sube hasta el pecho
     E=equipo(); inc=L(62,-2,k); rod=L(46,5,k); a,P=agachado(rod,L(4,2,k),inc,x=.21,g=18); q=rad(L(28,-84,k)); d=A3([0,math.sin(q),-math.cos(q)]); e_=nz(d+A3([0,L(.35,-.0,k),0]))

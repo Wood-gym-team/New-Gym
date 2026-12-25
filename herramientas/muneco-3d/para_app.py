@@ -1,6 +1,6 @@
 # Pasa los cuadros ya dibujados a la app: app/mov/<id>.avif (movimiento) y <id>.webp (quieto).
 # Uso: python3 para_app.py carpeta_de_cuadros id1 [id2 ...]   (cuadros de ejercicios.py a 480 px, con los k de abajo)
-import math, os, sys
+import json, math, os, re, subprocess, sys
 from PIL import Image
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'app', 'mov')
 IDA = '0 0.017 0.067 0.1464 0.25 0.3706 0.5 0.6294 0.75 0.8536 0.933 0.983 1'.split()   # va y vuelve
@@ -18,7 +18,16 @@ def pasar(carpeta, n):
     seq[0].save(os.path.join(APP, n + '.avif'), save_all=True, append_images=seq[1:], duration=d, quality=56, speed=6)
     im[0].save(os.path.join(APP, n + '.webp'), quality=80, method=5)
 
+def anotar(n):
+    # Si la app ya muestra este ejercicio, sube su «dibujo» en data/ejercicios.json: el celular guarda cada archivo y sin eso no pide el nuevo
+    raiz = os.path.join(APP, '..', '..'); git = lambda a: subprocess.run(['git', '-C', raiz, 'show', f'origin/main:{a}'], capture_output=True)
+    if git(f'app/mov/{n}.avif').returncode: return
+    v = next(e for e in json.loads(git('data/ejercicios.json').stdout)['ejercicios'] if e['id'] == n).get('dibujo', 1) + 1
+    ruta = os.path.join(raiz, 'data', 'ejercicios.json'); t = open(ruta, encoding='utf8').read()
+    t = re.sub(r'(\{"id": "%s",)( "dibujo": \d+,)?' % n, r'\1 "dibujo": %d,' % v, t); open(ruta, 'w', encoding='utf8').write(t)
+
 if __name__ == '__main__':
     os.makedirs(APP, exist_ok=True)
     for n in sys.argv[2:]:
-        pasar(sys.argv[1], n); print(n)
+        pasar(sys.argv[1], n); anotar(n); print(n)
+    print('Ahora: python3 scripts/armar_catalogo.py')

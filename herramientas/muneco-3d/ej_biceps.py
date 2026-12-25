@@ -23,12 +23,12 @@ def curl_invertido_mancuernas(k): E,V,h,R,M=_bic(k,'curl_invertido_mancuernas',g
 def curl_mancuernas(k): E,V,h,R,M=_bic(k,'curl_mancuernas',g=(NEU_,SUP),ab=.13); mancuernas(M,E); return CAM.copy()
 def curl_alterno(k): E,V,h,R,M=_bic(k,'curl_alterno',g=(NEU_,SUP),ab=.13,otro=lambda k:1-k); mancuernas(M,E); return CAM.copy()
 def curl_martillo_alterno(k): E,V,h,R,M=_bic(k,'curl_martillo_alterno',g=(NEU_,NEU_),ab=.13,otro=lambda k:1-k); mancuernas(M,E); return CAM.copy()
-def curl_martillo_cruzado(k): E,V,h,R,M=_bic(k,'curl_martillo_cruzado',g=(NEU_,NEU_),ab=.20,codo=(8,122),otro=lambda k:0,hacia=(L(0,-.95,min(1,k*1.5)),-1,0)); mancuernas(M,E); return dict(az=16,el=10)
-def curl_sentado(k): z=.45; E,V,h,R,M=_bic(k,'curl_sentado',g=(NEU_,SUP),ab=.24,uy=(.02,.06),postura=(sentado(z,0),PIES_SENT)); mancuernas(M,E); banco(E,z,y0=-.16,y1=.80); return dict(az=34,el=12)
+def curl_martillo_cruzado(k): E,V,h,R,M=_bic(k,'curl_martillo_cruzado',g=(NEU_,NEU_),ab=.17,codo=(8,111),uy=(.20,.43),otro=lambda k:0,hacia=(L(0,-.55,k),-1,0)); mancuernas(M,E); return dict(az=16,el=10)
+def curl_sentado(k): z=.45; E,V,h,R,M=_bic(k,'curl_sentado',g=(NEU_,SUP),ab=.36,uy=(.0,.06),postura=(sentado(z,0),PIES_SENT)); mancuernas(M,E); banco(E,z,y0=-.16,y1=.80); return dict(az=34,el=12)
 def curl_zottman(k):
     # sube con las palmas arriba, gira arriba, baja con las palmas abajo y vuelve a girar abajo
-    S=lambda a,b:(lambda x:x*x*(3-2*x))(max(0,min(1,(k-a)/(b-a)))); co=8+122*(S(0,.40)-S(.52,.92)); g=180*(S(.40,.52)-S(.92,1)); a,P=de_pie(rod=8,x=.14,inc=0,y=.035)
-    V,h,R,M=posar(lambda h,R:lados(lambda s:_ante(h,s,(.13,-.20,-1),co,g)),P,cuello=(0,2),hombro=.02,**a); viste('curl_zottman',V); mancuernas(M,equipo()); return CAM.copy()
+    S=lambda a,b:(lambda x:x*x*(3-2*x))(max(0,min(1,(k-a)/(b-a)))); co=8+122*(S(0,.40)-S(.52,.92)); p=S(.40,.52)-S(.92,1); g=180*p; a,P=de_pie(rod=8,x=.14,inc=0,y=.035)
+    V,h,R,M=posar(lambda h,R:lados(lambda s:_ante(h,s,(.13+.10*p,-.20-.10*p,-1),co,g)),P,cuello=(0,2),hombro=.02,**a); viste('curl_zottman',V); mancuernas(M,equipo()); return CAM.copy()
 def curl_arrastre(k):
     # la barra sube rozando el cuerpo porque los codos van hacia atrás
     E=equipo(); a,P=de_pie(rod=8,x=.14,inc=0,y=.035); x=.215; f=lambda y,z:par(lambda s:((s*x,y,z),(-s,0,0),(s*.12,1,-.15))); V,h,R=posa(manos=f(-.2,.9),pies=P,cuello=(0,2),avisa=False,**a); q=hombro_de(h,'l')

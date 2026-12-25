@@ -48,7 +48,7 @@
 "tec": "Codos a unos 45° del cuerpo. Baja hasta sentir estiramiento en el pecho y sube juntando un poco las mancuernas."
 },
 "press_banca_maquina": {
-"n": "Press de pecho en máquina (o Smith)",
+"n": "Press de pecho en máquina",
 "eq": "Máquina",
 "p": [
 "pecho"
@@ -78,7 +78,7 @@
 "tec": "Banco a 30°, no más, para que trabaje pecho y no solo hombro. Baja controlado hasta la parte alta del pecho."
 },
 "press_inclinado_smith": {
-"n": "Press inclinado en Smith o máquina",
+"n": "Press inclinado en Smith",
 "eq": "Smith",
 "p": [
 "pecho"
@@ -261,7 +261,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "extension_codo",
-"tec": "Acostado, baja la barra hacia la frente o detrás de la cabeza moviendo solo los codos. Codos apuntando al techo."
+"tec": "Baja la barra hacia la frente o detrás de la cabeza moviendo solo los codos. Codos apuntando al techo."
 },
 "dominadas": {
 "n": "Dominadas",
@@ -275,7 +275,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "tiron_vertical",
-"tec": "Empieza colgado con brazos estirados. Tira de los codos hacia los costados hasta pasar el mentón. Si no salen, usa banda o máquina asistida."
+"tec": "Empieza colgado con brazos estirados. Tira de los codos hacia los costados hasta pasar el mentón. Si no salen, usa banda o máquina asistida.",
+"cuerpo": 1
 },
 "jalon_pecho": {
 "n": "Jalón al pecho",
@@ -434,7 +435,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "extension_hombro",
-"tec": "Acostado en el banco, baja la mancuerna por detrás de la cabeza y vuelve hasta encima del pecho."
+"tec": "Baja la mancuerna por detrás de la cabeza y vuelve hasta encima del pecho."
 },
 "face_pull": {
 "n": "Face pull",
@@ -472,7 +473,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "abduccion_horizontal",
-"tec": "Sentado e inclinado hacia adelante, abre los brazos hacia los lados. Peso liviano."
+"tec": "Con el torso inclinado hacia adelante, abre los brazos hacia los lados. Peso liviano."
 },
 "curl_barra_z": {
 "n": "Curl con barra Z",
@@ -548,7 +549,7 @@
 "tec": "Pies al ancho de cadera en el centro de la plataforma. Baja hasta donde la zona lumbar no se despegue del respaldo."
 },
 "hack_smith": {
-"n": "Sentadilla hack (o en Smith)",
+"n": "Sentadilla hack",
 "eq": "Máquina",
 "p": [
 "cuad"
@@ -615,7 +616,7 @@
 "comp": true,
 "fat": "media",
 "pat": "unilateral_pierna",
-"tec": "Pie trasero sobre un banco. Baja recto hasta que la rodilla trasera casi toque el suelo. La imagen de referencia es sin banco."
+"tec": "Pie trasero sobre un banco. Baja recto hasta que la rodilla trasera casi toque el suelo."
 },
 "zancadas": {
 "n": "Zancadas con mancuernas",
@@ -778,7 +779,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "flexion_tronco",
-"tec": "Colgado de la barra, sube las rodillas o piernas sin balancearte, enrollando la pelvis."
+"tec": "Sin soltar la barra, sube las rodillas o piernas sin balancearte, enrollando la pelvis."
 },
 "rueda_abdominal": {
 "n": "Rueda abdominal",
@@ -1260,7 +1261,7 @@
 "comp": true,
 "fat": "media",
 "pat": "extension_lumbar",
-"tec": "Sentado se aísla la espalda baja: usa poco peso y baja con control."
+"tec": "En el banco se aísla la espalda baja: usa poco peso y baja con control."
 },
 "rack_pull": {
 "n": "Peso muerto desde soportes",
@@ -1501,7 +1502,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "empuje_vertical_abajo",
-"tec": "Inclina el torso hacia adelante y abre un poco los codos para cargar el pecho."
+"tec": "Inclina el torso hacia adelante y abre un poco los codos para cargar el pecho.",
+"cuerpo": 1
 },
 "flexiones_pies_elevados": {
 "n": "Flexiones con pies elevados",
@@ -1884,7 +1886,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "abduccion_hombro",
-"tec": "Sentado no hay impulso de piernas. Sube hasta la altura de los hombros."
+"tec": "En el banco no hay impulso de piernas. Sube hasta la altura de los hombros."
 },
 "lateral_un_brazo": {
 "n": "Elevación lateral a un brazo",
@@ -1908,7 +1910,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "abduccion_hombro",
-"tec": "Acostado en un banco inclinado, la tensión empieza desde abajo."
+"tec": "Con el costado sobre un banco inclinado, la tensión empieza desde abajo."
 },
 "lateral_polea_baja": {
 "n": "Elevación lateral en polea baja de pie",
@@ -2132,7 +2134,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "extension_codo_arriba",
-"tec": "Sentado con respaldo, la espalda no se arquea."
+"tec": "Con respaldo, la espalda no se arquea."
 },
 "triceps_polea_tras_nuca_un_brazo": {
 "n": "Extensión de tríceps tras nuca a un brazo",
@@ -2213,7 +2215,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "empuje_vertical_abajo",
-"tec": "Cuerpo derecho y codos hacia atrás para cargar el tríceps."
+"tec": "Cuerpo derecho y codos hacia atrás para cargar el tríceps.",
+"cuerpo": 1
 },
 "press_cerrado_barra": {
 "n": "Press de banca agarre cerrado",
@@ -2326,7 +2329,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "tiron_vertical",
-"tec": "Palmas hacia ti: más bíceps que la dominada normal. Baja hasta estirar los brazos."
+"tec": "Palmas hacia ti: más bíceps que la dominada normal. Baja hasta estirar los brazos.",
+"cuerpo": 1
 },
 "dominadas_asistidas": {
 "n": "Dominadas asistidas en máquina",
@@ -2340,7 +2344,8 @@
 "comp": true,
 "fat": "media",
 "pat": "tiron_vertical",
-"tec": "Más peso en la máquina es más ayuda: anota cuántos kilos te ayuda."
+"tec": "Más peso en la máquina es más ayuda: anota cuántos kilos te ayuda.",
+"cuerpo": 1
 },
 "dominadas_lastre": {
 "n": "Dominadas con lastre",
@@ -2355,7 +2360,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "tiron_vertical",
-"tec": "Cinturón con disco o mancuerna entre los pies. Rango completo siempre."
+"tec": "Cinturón con disco o mancuerna entre los pies. Rango completo siempre.",
+"cuerpo": 1
 },
 "jalon_cerrado": {
 "n": "Jalón al pecho agarre cerrado",
@@ -2411,7 +2417,7 @@
 "comp": true,
 "fat": "media",
 "pat": "tiron_vertical",
-"tec": "Arrodillado frente a la polea alta: útil si la máquina de jalón está ocupada."
+"tec": "De rodillas frente a la polea alta: útil si la máquina de jalón está ocupada."
 },
 "remo_mancuernas_dos": {
 "n": "Remo con dos mancuernas",
@@ -2534,7 +2540,7 @@
 "tec": "Cuerpo recto como plancha. Más horizontal = más difícil."
 },
 "remo_polea_cuerda_alto": {
-"n": "Remo en polea alta sentado",
+"n": "Remo en polea baja con asiento alto",
 "eq": "Polea",
 "p": [
 "espalda"
@@ -3172,7 +3178,7 @@
 "comp": true,
 "fat": "alta",
 "pat": "bisagra_cadera",
-"tec": "Parado sobre un disco o plataforma para ganar recorrido."
+"tec": "De pie sobre un disco o plataforma para ganar recorrido."
 },
 "peso_muerto_polea": {
 "n": "Peso muerto en polea",
@@ -3402,7 +3408,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "flexion_plantar",
-"tec": "Sentado trabaja más el sóleo; sin máquina, la mancuerna sobre el muslo."
+"tec": "Con las rodillas dobladas trabaja más el sóleo; sin máquina, la mancuerna sobre el muslo."
 },
 "gemelos_prensa_maquina": {
 "n": "Gemelos en máquina de prensa de gemelos",
@@ -3649,7 +3655,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "flexion_tronco",
-"tec": "Sentado frente a la polea alta, enrolla el torso."
+"tec": "Desde el banco, enrolla el torso."
 },
 "abdominales_completos": {
 "n": "Abdominales completos",
@@ -3813,7 +3819,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "tiron_vertical",
-"tec": "Palmas enfrentadas: el agarre más cómodo para muchos hombros."
+"tec": "Palmas enfrentadas: el agarre más cómodo para muchos hombros.",
+"cuerpo": 1
 },
 "jalon_arrodillado_un_brazo": {
 "n": "Jalón arrodillado a un brazo",
@@ -3885,7 +3892,7 @@
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
-"tec": "Sentado cuesta más hacer trampa con el cuerpo."
+"tec": "En el banco cuesta más hacer trampa con el cuerpo."
 },
 "curl_arrastre": {
 "n": "Curl arrastrado con barra",
@@ -4470,7 +4477,8 @@
 "comp": true,
 "fat": "media",
 "pat": "tiron_vertical",
-"tec": "Mientras más gruesa la banda, más ayuda. Anota más o menos cuántos kilos te ayuda."
+"tec": "Mientras más gruesa la banda, más ayuda. Anota más o menos cuántos kilos te ayuda.",
+"cuerpo": 1
 },
 "dominadas_negativas": {
 "n": "Dominada negativa",
@@ -4484,7 +4492,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "tiron_vertical",
-"tec": "Solo se trabaja la bajada: que dure entre 3 y 5 segundos."
+"tec": "Solo se trabaja la bajada: que dure entre 3 y 5 segundos.",
+"cuerpo": 1
 },
 "remo_invertido_pies_elevados": {
 "n": "Remo invertido con pies elevados",
@@ -4513,7 +4522,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "tiron_vertical",
-"tec": "Abre el agarre solo un poco más que en la normal: muy ancho deja el hombro en mala posición."
+"tec": "Abre el agarre solo un poco más que en la normal: muy ancho deja el hombro en mala posición.",
+"cuerpo": 1
 },
 "flexion_pica": {
 "n": "Flexión en pica",
@@ -4543,7 +4553,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "empuje_vertical_abajo",
-"tec": "Las anillas se mueven: domina primero los fondos en paralelas. Mantenlas cerca del cuerpo."
+"tec": "Las anillas se mueven: domina primero los fondos en paralelas. Mantenlas cerca del cuerpo.",
+"cuerpo": 1
 },
 "pies_barra": {
 "n": "Pies a la barra",
@@ -4645,7 +4656,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "tiron_vertical",
-"tec": "Sirve de paso a la dominada a un brazo: el brazo estirado ayuda lo menos posible."
+"tec": "Sirve de paso a la dominada a un brazo: el brazo estirado ayuda lo menos posible.",
+"cuerpo": 1
 },
 "bandera_dragon": {
 "n": "Bandera dragón",
@@ -4675,7 +4687,8 @@
 "comp": true,
 "fat": "alta",
 "pat": "tiron_vertical",
-"tec": "Domina antes las dominadas al pecho y los fondos en barra. Sube con fuerza y pasa los codos por encima en un solo movimiento."
+"tec": "Domina antes las dominadas al pecho y los fondos en barra. Sube con fuerza y pasa los codos por encima en un solo movimiento.",
+"cuerpo": 1
 }
 }
 }

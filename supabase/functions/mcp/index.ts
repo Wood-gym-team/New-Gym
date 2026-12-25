@@ -20,7 +20,7 @@ import { z } from 'npm:zod@^4.3.6'
 
 import catalogo from './catalogo.json' with { type: 'json' }
 
-type Ej = { n: string; eq: string; p: string[]; s: string[]; comp: boolean; fat: string; pat: string; tec: string }
+type Ej = { n: string; eq: string; p: string[]; s: string[]; comp: boolean; fat: string; pat: string; tec: string; cuerpo?: number }
 const MUS = catalogo.MUS as Record<string, string>
 const EX = catalogo.EX as Record<string, Ej>
 
@@ -68,7 +68,23 @@ const texto = (t: string) => ({ content: [{ type: 'text' as const, text: t }] })
 const json = (d: unknown) => texto(JSON.stringify(d))
 const kg = (peso: number | null, unidad: string) => (peso == null ? null : unidad === 'lb' ? Math.round((peso / 2.20462) * 100) / 100 : +peso)
 const fuerza = (pesoKg: number | null, reps: number | null, rir: number | null) =>
-  pesoKg && reps ? Math.round(pesoKg * (1 + (reps + (rir ?? 0)) / 30) * 10) / 10 : null
+  pesoKg && pesoKg > 0 && reps ? Math.round(pesoKg * (1 + (reps + (rir ?? 2)) / 30) * 10) / 10 : null
+// Donde se mueve el cuerpo (dominadas, fondos, muscle-up), la app guarda aparte el peso corporal y la ayuda de una banda
+// (negativa): va en `aviso_orden`, igual que serieDesdeNube() en app/datos/remoto.js.
+const SERIE_CUERPO = 'woodgym:dominadas:v1:'
+function leerSerie(f: Serie & { aviso_orden: string | null }): Serie {
+  if (!f.aviso_orden?.startsWith(SERIE_CUERPO)) return f
+  try {
+    const { corporal, asistencia } = JSON.parse(f.aviso_orden.slice(SERIE_CUERPO.length))
+    return { ...f, peso: asistencia ?? f.peso, corporal: corporal ?? null }
+  } catch { return f }
+}
+// Lo que de verdad se movió, igual que cargaEfectiva() en la app
+const carga = (s: Serie) => {
+  const p = kg(s.peso, s.unidad)
+  if (!EX[s.ejercicio_id]?.cuerpo) return p
+  return s.corporal && p != null && s.corporal + p > 0 ? s.corporal + p : null
+}
 // semana que parte el lunes, como en la app (en UTC: basta para resumir)
 const lunes = (iso: string) => {
   const f = new Date(iso)
@@ -92,7 +108,7 @@ const MAX_FILAS = 20000 // tope de seguridad: 26 semanas de series sobran con es
 type Sesion = { id: string; rutina_nombre: string | null; inicio: string; fin: string | null }
 type Serie = {
   id: string; sesion_id: string; ejercicio_id: string; numero: number; peso: number | null; unidad: string
-  reps: number | null; rir: number | null; drop_de: string | null; hecha_en: string
+  reps: number | null; rir: number | null; drop_de: string | null; hecha_en: string; corporal?: number | null
 }
 
 // Opciones de diseño, iguales a TEMAS y a los colores originales de app/index.html.
@@ -253,16 +269,16 @@ Deno.serve(
             const desde = haceSemanas(semanas)
             const [sesiones, series] = await Promise.all([
               todas<Sesion>('sesiones', 'id, rutina_nombre, inicio, fin', 'inicio', desde),
-              todas<Serie>('series', 'id, sesion_id, ejercicio_id, numero, peso, unidad, reps, rir, drop_de, hecha_en', 'hecha_en', desde),
+              todas<Serie & { aviso_orden: string | null }>('series', 'id, sesion_id, ejercicio_id, numero, peso, unidad, reps, rir, drop_de, hecha_en, aviso_orden', 'hecha_en', desde),
             ])
-            return { sesiones, series }
+            return { sesiones, series: series.map(leerSerie) }
           }
 
           server.registerTool(
             'ver_historial',
             {
               title: 'Ver mi historial',
-              description: 'Entrenamientos de las últimas semanas: cada sesión con sus ejercicios y cada serie (peso, reps, RIR).',
+              description: 'Entrenamientos de las últimas semanas: cada sesión con sus ejercicios y cada serie (peso, reps, RIR). En dominadas, fondos y muscle-up, peso 0 es solo el cuerpo, positivo es lastre y negativo es ayuda de una banda; peso_corporal_kg es lo que pesaba la persona.',
               inputSchema: z.object({ semanas: z.number().int().min(1).max(26).default(4).describe('Cuántas semanas hacia atrás (1 a 26)') }),
               annotations: SOLO_LECTURA,
             },
@@ -273,9 +289,9 @@ Deno.serve(
               const porSesion = new Map<string, typeof series>()
               for (const s of series) porSesion.set(s.sesion_id, [...(porSesion.get(s.sesion_id) || []), s])
               const salida = sesiones.filter((x) => porSesion.has(x.id)).map((x) => {
-                const ej = new Map<string, Array<{ peso: number | null; unidad: string; reps: number | null; rir: number | null; bajada_drop_set?: true }>>()
+                const ej = new Map<string, Array<{ peso: number | null; unidad: string; reps: number | null; rir: number | null; peso_corporal_kg?: number; bajada_drop_set?: true }>>()
                 for (const s of porSesion.get(x.id)!) {
-                  const f = { peso: s.peso, unidad: s.unidad, reps: s.reps, rir: s.rir, ...(s.drop_de ? { bajada_drop_set: true as const } : {}) }
+                  const f = { peso: s.peso, unidad: s.unidad, reps: s.reps, rir: s.rir, ...(s.corporal ? { peso_corporal_kg: s.corporal } : {}), ...(s.drop_de ? { bajada_drop_set: true as const } : {}) }
                   ej.set(s.ejercicio_id, [...(ej.get(s.ejercicio_id) || []), f])
                 }
                 return {
@@ -321,7 +337,7 @@ Deno.serve(
                   for (const m of e.s) v[m] = (v[m] || 0) + 0.5
                   volumen.set(w, v)
                 }
-                const f = fuerza(kg(s.peso, s.unidad), s.reps, s.rir)
+                const f = fuerza(carga(s), s.reps, s.rir)
                 if (f) {
                   const b = mejor.get(s.ejercicio_id) || {}
                   b[w] = Math.max(b[w] || 0, f)

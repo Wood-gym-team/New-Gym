@@ -76,11 +76,11 @@ def bulgara(k):
 def zancadas(k):
     E=equipo(); inc=L(1,7,k); cy,cz=L((.035,cadera_z(5,.005,.0)),(-.08,.505),k); y=L(.03,-.44,k); al=.09*math.sin(math.pi*k); cz-=.02*math.sin(math.pi*k)
     P=dict(l=((.11,y,TOB+al),abierto(1,5),(.16,-1,0)),r=en_punta(-.11,L(-.085,.33,k),'r',5,L(0,62,k),polo=(-.12,-1,-.2)))
-    V,h,R,M=posar(_mancuernas_al_costado(0,.21),P,cadera=(0,cy,cz),arriba=UP(inc),frente=(0,-1,0)); viste('zancadas',V); mancuernas(M,E); return dict(az=64,el=9)
+    V,h,R,M=posar(_mancuernas_al_costado(0,.24),P,cadera=(0,cy,cz),arriba=UP(inc),frente=(0,-1,0)); viste('zancadas',V); mancuernas(M,E); return dict(az=64,el=9)
 def step_ups(k):
     E=equipo(); zc=.36; inc=L(18,2,k); cy,cz=L((-.02,.875),(-.40,zc+cadera_z(6,.03,.0)),k); s_=math.sin(math.pi*k); u=max(0,min(1,(k-.15)/.85)); u=u*u*(3-2*u)
     q=math.radians(38*math.sin(math.pi*u))
-    P=lambda h,R:dict(l=plano(.11,-.42,'l',5,z=zc,polo=(.16,-1,0)),r=al_alcance(h,'r',((-.11,L(.10,-.42,max(0,(u-.30)/.70)),L(TOB,zc+TOB,min(1,u*1.9))+.07*math.sin(math.pi*u)),(-.08,-math.cos(q),-math.sin(q)),(-.14,-1,0),(0,-math.sin(q),math.cos(q)))))
+    P=lambda h,R:dict(l=plano(.11,-.42,'l',5,z=zc,polo=(.16,-1,0)),r=al_alcance(h,'r',((-.11,L(.10,-.42,max(0,(u-.30)/.70)),L(TOB,zc+TOB,min(1,u*1.9))+.10*math.sin(math.pi*u)),(-.08,-math.cos(q),-math.sin(q)),(-.14,-1,0),(0,-math.sin(q),math.cos(q)))))
     V,h,R,M=posar(_mancuernas_al_costado(0,.25),P,cadera=(0,cy,cz),arriba=UP(inc),frente=(0,-1,0),cuello=(-2,-4)); viste('step_ups',V); mancuernas(M,E); caja((0,-.50,zc/2),(.62,.46,zc-.004),E['marco'],bis=.015); caja((0,-.50,zc-.014),(.60,.44,.022),E['goma'],bis=.006); return dict(az=66,el=10)
 def _maquina_sentada(k,ident,rod,rodillo,inc=-14,z=.56,otra=None):
     # extensión de cuádriceps y curl sentado: la rodilla queda justo frente al eje de la palanca
