@@ -60,9 +60,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Franco, cuando tenga PC** (2026-12-24, cerca del 2026-12-30), en este orden: 1) que Italo lo invite a la organización de Supabase (Team); 2) entrar una vez a la app con su cuenta principal de Google (Cuenta → Cerrar sesión → Entrar con Google); 3) conectar Supabase a Claude (gratis, en los conectores de claude.ai) y pedirle que deje esa cuenta como administrador y saque la otra, corra `supabase/cambios/0001-errores.sql` y revise el Security Advisor. Sin conectar nada también se puede: el SQL está en `supabase/LEEME.md` › Ajustes de administrador. Los correos no van al repo. 4) Activar el respaldo diario (punto siguiente).
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
 - [ ] **Fondos con imagen** (Franco, 2026-12-24): agregar fondos e imágenes en Opciones de diseño, que se combinen con el acabado. `scripts/dibujar_montanas.py` dibuja un primer paisaje (montañas y pinos, sin derechos de nadie); aún no está en la app.
-- [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo.
+- [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-25 · Claude (sesión "Rediseño para el celular") · Vidrio con listones para todos
+
+- La app abre con Vidrio y listones (antes, Liso). Se le preguntó a Franco si lo quería para todos y si Italo estaba de acuerdo; respondió "Si para todos". Quien ya eligió Liso lo conserva.
+- Donde no hay desenfoque (Entrar, la sesión, el informe, Editar rutina) el relleno va más firme y el dibujo más suave: las tablas se asomaban detrás del texto.
+- La semana en Vidrio: hoy se distingue también cuando está libre, y su nombre recupera el color.
+- La imagen de los listones en Carbón va en `BASE` de `app/sw.js`, porque es lo primero que ve la gente nueva.
+- Pendiente: probarlo en celulares de verdad (ver Pendientes abiertos). Si se pega en alguno, ahí mismo se puede volver a Liso.
+- Commit: el de este PR.
 
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Acabado Vidrio
 

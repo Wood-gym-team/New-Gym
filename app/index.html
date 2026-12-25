@@ -24,9 +24,9 @@ function aplicarTema(tema) {
   document.documentElement.dataset.theme = elegido;
   document.querySelector('meta[name="theme-color"]').content = TEMAS[elegido].barra;
 }
-// Acabado (Franco 2026-12-24): liso, el de siempre, o vidrio. Se combina con cualquier color del fondo.
+// Acabado (Franco 2026-12-24): vidrio, el que viene puesto (2026-12-25), o liso. Se combina con cualquier color del fondo.
 const CLAVE_ACABADO = 'gym-acabado';
-function aplicarAcabado(a) { document.documentElement.dataset.acabado = a === 'vidrio' ? 'vidrio' : 'liso'; }
+function aplicarAcabado(a) { document.documentElement.dataset.acabado = a === 'liso' ? 'liso' : 'vidrio'; }
 // Diseño del fondo con Vidrio (Franco 2026-12-25): listones de madera, el principal, ondas talladas o luz de estudio.
 const CLAVE_FONDO = 'gym-fondo';
 function aplicarFondo(f) { document.documentElement.dataset.fondo = f === 'ondas' || f === 'luz' ? f : 'listones'; }
@@ -1887,7 +1887,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .hoy-b .btn { min-height: 44px; padding: var(--e1) var(--e2); font-size: var(--t-texto); line-height: 1.2; }
 @media (max-width: 350px) { .hoy-c { gap: var(--e2); padding-left: var(--e3); } .hoy-c h2 { font-size: var(--t-tarjeta); } .hoy-c .rut-fig .bodyfig { height: 72px; } .hoy-b { width: 88px; } .hoy-b .btn { padding-inline: var(--e1); } }
 /* ===== Acabado Vidrio (Franco 2026-12-24) =====
-   Se elige en Opciones de diseño y vale para los cinco fondos; el liso sigue siendo el de siempre. Tarjetas translúcidas con
+   Es el que viene puesto (Franco 2026-12-25) y vale para los cinco fondos; el liso se elige en Opciones de diseño. Tarjetas translúcidas con
    desenfoque real y borde de luz. Detrás va un dibujo del mismo color, porque sobre un color plano el vidrio no se nota: listones de
    madera (el principal), ondas talladas o luz de estudio (Franco 2026-12-25). Los dos primeros son imágenes de app/fondos/.
    El desenfoque va en Inicio, Entrenamiento, Progreso y Cuenta; la sesión y Editar rutina (muchas filas, fotos y arrastres)
@@ -1952,7 +1952,15 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
   backdrop-filter: var(--vidrio-desenfoque);
 }
 :root[data-acabado="vidrio"] .sem-dia { --surface: var(--tinte); }
-:root[data-acabado="vidrio"] :is(.sem-dia.hoy .sem-n, .sec-t .btn.sec-btn, .guia-entrada, .app.lg a, .ed-n, .sug-act button.chg) { color: var(--ink); }
+:root[data-acabado="vidrio"] .sem-dia.sel { border-width: 1px; box-shadow: 0 0 0 1px var(--accent), var(--vidrio-panel-sombra); }
+:root[data-acabado="vidrio"] .sem-dia.vacio.sel:not(.cump-ok, .cump-mid) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 45%, transparent); }
+:root[data-acabado="vidrio"] .sem-dia.vacio.hoy:not(.sel, .cump-ok, .cump-mid, #x) { border-color: color-mix(in srgb, var(--ink) 55%, transparent); }
+/* sin desenfoque, las tablas del fondo se asoman nítidas detrás del texto: ahí el relleno va más firme y el dibujo, más suave */
+:root[data-acabado="vidrio"] main.app > .card { --liso-tarjeta: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02) 55%), color-mix(in srgb, var(--bg) 80%, transparent); --vidrio-panel: var(--liso-tarjeta); }
+:root[data-acabado="vidrio"]:is([data-theme="light"], [data-theme="ash"]) main.app > .card { --liso-tarjeta: color-mix(in srgb, var(--entero) 80%, transparent); }
+:root[data-acabado="vidrio"] :is(.res-dato:not(.mal), .sem-agregar, main.app > .btn.ghost, .app.lg .btn:not(.primary), .app.lg input:not([type="checkbox"]), #x) { background: linear-gradient(var(--liso-control), var(--liso-control)), color-mix(in srgb, var(--bg) 84%, transparent); }
+:root[data-acabado="vidrio"] body:has(main.app.editando, .res-datos)::before { background-image: linear-gradient(color-mix(in srgb, var(--bg) 60%, transparent) 0 0), var(--f-elegido); }
+:root[data-acabado="vidrio"] :is(.sec-t .btn.sec-btn, .guia-entrada, .app.lg a, .ed-n, .sug-act button.chg) { color: var(--ink); }
 :root[data-acabado="vidrio"] main.app .sug-act button { background: transparent; }
 /* un velo sobre otro aclara mucho: donde hay varios, cada uno va más suave */
 :root[data-acabado="vidrio"]:not([data-theme="light"], [data-theme="ash"]) main.app.editando { --surface: rgba(255, 255, 255, .05); --surface-2: rgba(255, 255, 255, .08); }

@@ -18,7 +18,7 @@ const BASE = [
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/google-sans.woff2',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.png', 'iconos/marca-wood.png', 'iconos/marca-gym.png', 'iconos/paginas/progreso.webp',
-  'iconos/paginas/entrenamiento.webp',
+  'iconos/paginas/entrenamiento.webp', 'fondos/listones-charcoal.webp', // el fondo que viene puesto
 ];
 
 // En el computador (sin publicar) no hay versión: se pide siempre a la red para ver los cambios.

@@ -240,7 +240,7 @@ function instalarMini() {
 }
 window.addEventListener('wg-instalar', () => { if (S.tab === 'inicio') render(); });
 function disenoFila() { return cuentaFila('disAbrir', 'Opciones de diseño', 'Fondo, acabado y color del muñeco', { v: 'menu' }); }
-const ACABADOS = { liso: 'Liso', vidrio: 'Vidrio' };
+const ACABADOS = { vidrio: 'Vidrio', liso: 'Liso' }; // el primero es el que viene puesto
 const FONDOS = { listones: 'Listones', ondas: 'Ondas talladas', luz: 'Luz de estudio' }; // solo con Vidrio; el primero es el principal
 function disSheet() {
   if (S.disVer === 'muneco') return `<div class="sheet-bg" data-a="disCancelar"><div class="sheet" data-a="noop">
