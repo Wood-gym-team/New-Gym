@@ -1,6 +1,6 @@
 # Muñeco 3D haciendo los ejercicios (prototipo)
 
-Genera imágenes y animaciones propias de ejercicios con **el cuerpo que modeló Italo**: madera tallada, short y zapatillas negras, y los músculos trabajados en rojo. Salen en PNG sin fondo. **La app todavía no usa nada de acá.** Están los 61 ejercicios básicos; lo que sigue está en [`PLAN.md`](PLAN.md).
+Genera imágenes y animaciones propias de ejercicios con **el cuerpo que modeló Italo**: madera tallada, short y zapatillas negras, y los músculos trabajados en rojo. Salen en PNG sin fondo. **La app todavía no usa nada de acá.** Están los 301 ejercicios del catálogo; lo que sigue está en [`PLAN.md`](PLAN.md).
 
 ## Preparar el cuerpo (una vez)
 
@@ -28,9 +28,9 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 
 | Archivo | Qué hace |
 |---|---|
-| `ej_empuje.py`, `ej_tiron.py`, `ej_pierna.py`, `ej_core.py` | una función por ejercicio, con el mismo nombre que su `id`: pose, equipo y cámara, para cualquier momento `k` entre 0 (inicio) y 1 (final). **Acá se agregan los nuevos** |
+| `ej_*.py` (empuje, tirón, hombro, tríceps, bíceps, bisagra, sentadilla, pierna, core y abdomen) | una función por ejercicio, con el mismo nombre que su `id`: pose, equipo y cámara, para cualquier momento `k` entre 0 (inicio) y 1 (final). **Acá se agregan los nuevos** |
 | `apoyo.py` | lo que comparten: bancos, respaldos, poleas, pilas de peso, manillas, direcciones de brazos y piernas. Los músculos en rojo salen de `data/ejercicios.json`; `PRECISO` los corrige donde el dato es muy general |
-| `ejercicios.py` | junta los cuatro y los dibuja |
+| `ejercicios.py` | junta todos y los dibuja. Los de `CICLO` (caminar, escaladores, bicicleta…) vuelven solos al inicio, sin rebobinar |
 | `biomecanica.py`, `rangos.py` | miden el esqueleto al inicio, a la mitad y al final. Revisan que ninguna articulación pase lo que puede moverse una persona sana, que el cuerpo no se meta en el equipo ni en el suelo, y los rangos propios de cada ejercicio, con su estudio o anotados como criterio sin estudio todavía. **Un ejercicio nuevo no se da por listo hasta que `python3 biomecanica.py <ejercicio>` termina en `BIOMECÁNICA OK`** |
 | `pose.py` | mueve el cuerpo (se dice dónde van manos y pies, y brazos y piernas llegan solos) y arma barras, mancuernas, cajas y tubos |
 | `escena.py` | madera, luces, cámara y encuadre 3:2 |
@@ -41,7 +41,7 @@ Para rehacer el de reserva: `pip download anny==0.6.2 --no-deps`, descomprimir e
 
 ## Licencia
 
-- Cuerpo de Italo: **por confirmar** antes de usar estas imágenes en la app. Se generó con Tripo, y [su página de ayuda](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) dice que el uso comercial depende del plan. Si no se puede, las poses, el equipo, las cámaras y las mediciones sirven igual con otro cuerpo parecido.
+- Cuerpo de Italo: **por confirmar** antes de usar estas imágenes en la app. Se generó con Tripo, y [su página de ayuda](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) dice que el uso comercial depende del plan y que con el gratis los derechos quedan para ellos. Franco dice que se usó el gratis. Si no se puede, las poses, el equipo, las cámaras y las mediciones sirven igual con otro cuerpo parecido.
 - Cuerpo de reserva: la malla, sus formas y sus pesos vienen de MakeHuman/MPFB2, en **CC0** (dominio público). De `anny` se toman solo esos datos, no su código.
 
 ## Por mejorar
