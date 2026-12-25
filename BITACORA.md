@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-25 | Hilo Claude "Muñeco 3D en los ejercicios" (Franco) | `claude/modest-archimedes-21rn36` | Banda, corporal o lastre en cada serie (`sesion.js`, `marcar.js`, `remoto.js`) y 40 ejercicios nuevos (`data/`, `app/mov/`, `herramientas/muneco-3d/`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -73,6 +72,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · 40 ejercicios nuevos de casa, banda y calistenia
+
+- La lista la aprobó Franco entera: 14 para la casa, 12 con banda elástica y 14 de calistenia. El catálogo queda en 341. Cada uno trae textos propios, músculos, postura medida (todos en `BIOMECÁNICA OK`) y su animación en `app/mov/`. Hay un filtro nuevo, «Banda».
+- Los que usan el peso del cuerpo (dominada con banda, negativa, ancha y arquera, fondos en anillas y muscle-up) también dejan elegir banda, corporal o lastre en cada serie.
+- La dominada negativa solo muestra la bajada, lenta. El muscle-up lleva más cuadros, porque pasa por tres partes.
+- **Se corrigió una falla en dos ya publicados:** en la sentadilla pistola en Smith y la sentadilla a una pierna al cajón, la pierna estirada tenía la punta del pie hacia abajo. Se dibujaron de nuevo. También la aducción con banda y la caminata con banda, para que la banda sea del mismo color en todos.
+- Se revisaron las citas nuevas de `rangos.py`: una tenía mal los autores (es Dill et al. 2014) y dos decían más de lo que encontró el estudio.
+- 10 de los nuevos no tienen ningún estudio propio y otros 7 solo en parte; están en «Falta ciencia» de `PLAN.md`.
+- Pendiente: que Italo vea la lista, y mirarlos en un iPhone y un Android de verdad. Commit: los de este PR (#224).
 
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · La app muestra los ejercicios en movimiento, con el modelo de Italo
 

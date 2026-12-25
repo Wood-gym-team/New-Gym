@@ -28,7 +28,7 @@ def pies_barra(k):
 def remo_invertido_pies_elevados(k):
     z=1.0; y=1.115; zc=.42; E,V,h,R,M=_colgado(k,'remo_invertido_pies_elevados',.39,y,z,RECTO,(.9,.2,-.8),17.0,sube=zc); cil((-.60,y,z),(.60,y,z),.0165,E['acero'],12); _cajon(E,-.02,zc,w=.60,f=.34)
     for s in(1,-1): tubo((s*.62,y,.03),(s*.62,y,1.45),E['marco'],.06); caja((s*.58,y,z),(.05,.08,.10),E['hierro']); tubo((s*.62,y-.40,.03),(s*.62,y+.45,.03),E['marco'],.06)
-    tubo((-.62,y,1.43),(.62,y,1.43),E['marco'],.06); return dict(az=58,el=12)
+    tubo((-.62,y,1.43),(.62,y,1.43),E['marco'],.06); return dict(az=40,el=12)
 # recorrido del muscle-up: k, hombros respecto de la barra (y, z), inclinación del tronco, adelanto de las piernas, hacia dónde apunta el codo
 _MU=A3([[0,.005,-.585,0,-.05,.5,.35,-1],[.25,.10,-.34,-12,-.22,.6,.10,-1],[.45,.21,-.13,-14,-.34,.7,.15,-1],[.58,.165,.115,12,-.30,.7,.7,-.55],[.68,-.04,.235,34,-.16,.6,1,.1],[.82,-.09,.37,24,-.06,.5,1,.2],[1,-.045,.60,8,-.02,.5,1,.1]])
 def muscle_up(k):

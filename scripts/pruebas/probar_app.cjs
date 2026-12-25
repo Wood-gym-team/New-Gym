@@ -786,13 +786,13 @@ const PRUEBAS = {
   },
   // La nube no tiene columna para el peso corporal ni acepta pesos negativos: van guardados aparte (2026-12-25)
   async 'lastre y ayuda suben en todas las variantes con el peso del cuerpo, y vuelven igual'({ pg, s }) {
-    const ids = await pg.evaluate(() => Object.keys(EX).filter(id => /^(dominadas|fondos_p)/.test(id))); igual(ids.length, 7, 'variantes');
+    const ids = await pg.evaluate(() => Object.keys(EX).filter(usaCuerpo)); igual(ids.length, 13, 'variantes');
     await pg.evaluate(async ids => {
       const sid = (await DB.sesiones.iniciar()).id;
       let n = 0; for (const id of ids) for (const w of [10, 0, -20]) await DB.series.agregar({ id: crypto.randomUUID(), sesion_id: sid, ejercicio_id: id, numero: ++n, peso: w, reps: 5, rir: 2, peso_corporal_kg: 80 });
     }, ids);
     const suben = () => [...s.T.series.values()].filter(f => ids.includes(f.ejercicio_id) && String(f.aviso_orden).includes('corporal'));
-    await hasta(() => suben().length === ids.length * 3, 'subir las 21 series');
+    await hasta(() => suben().length === ids.length * 3, 'subir las 39 series');
   },
   // Una serie con lastre, otra solo con el cuerpo y otra con banda, o al revés (Franco 2026-12-25)
   async 'en dominadas y fondos se elige la carga de cada serie, y la próxima vez viene igual'({ pg, s }) {
