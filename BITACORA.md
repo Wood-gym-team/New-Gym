@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-24 | Claude (Franco), agregar un entrenamiento desde un día vacío | `claude/vibrant-wright-cjke0d` | `semVer` y `semAgregaSheet` en `app/semana.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
