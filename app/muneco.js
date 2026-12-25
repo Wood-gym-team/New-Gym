@@ -180,6 +180,7 @@ window.MUNECO = (() => {
     } catch (e) { terminar(null); }
   }
 
+  const RAYA = 40; // ancho de cada raya con su espacio, en píxeles del WebP
   function pintar(clave) {
     // Un solo lienzo grande de trabajo; lo que se guarda son los recortes ya chicos (ver actualizar)
     if (enTaller === clave) return taller;
@@ -189,7 +190,11 @@ window.MUNECO = (() => {
     const S = salida.data, B = base, M = madera;
     S.set(M);
     zonas.forEach(({ pixeles, brillo }, zona) => {
-      const carga = (niveles[zona] || 0) / 100;
+      const rayado = niveles[zona] < 0;
+      if (rayado) pintarZona(pixeles, brillo, 1, p => (p % ancho + Math.floor(p / ancho)) % RAYA < RAYA / 2);
+      pintarZona(pixeles, brillo, rayado ? 0 : (niveles[zona] || 0) / 100, rayado && (p => (p % ancho + Math.floor(p / ancho)) % RAYA >= RAYA / 2));
+    });
+    function pintarZona(pixeles, brillo, carga, toca) {
       if (!carga && !cero) return;
       const mezclaMadera = cero ? 1 : Math.min(1, carga * 2);
       const mezclaCoral = Math.max(0, carga * 2 - 1);
@@ -199,6 +204,7 @@ window.MUNECO = (() => {
       const [t0, t1, t2] = tono, m0 = 1 - mezclaMadera, fuerza = .8 + 1.15 * mezclaCoral;
       for (let n = 0; n < pixeles.length; n++) {
         const pixel = pixeles[n], i = pixel * 4;
+        if (toca && !toca(pixel)) continue;
         // La veta se marca más a medida que sube el rojo, para que se vea madera roja y no un maniquí pintado (Italo 2026-12-03).
         // Desde el 2026-12-13 (Italo) parte un poco más marcada y suma el relieve (ver relieve): los tonos intermedios se veían planos.
         const veta = (Math.max(B[i], B[i + 1], B[i + 2]) - brillo) * fuerza, rel = relieve[pixel];
@@ -206,7 +212,7 @@ window.MUNECO = (() => {
         S[i + 1] = M[i + 1] * m0 + (t1 * rel + veta) * mezclaMadera;
         S[i + 2] = M[i + 2] * m0 + (t2 * rel + veta) * mezclaMadera;
       }
-    });
+    }
     if (cero) {
       for (const pixel of resto.pixeles) {
         const i = pixel * 4, veta = (Math.max(base[i], base[i + 1], base[i + 2]) - resto.brillo) * .55;
@@ -236,8 +242,13 @@ window.MUNECO = (() => {
   function html(niveles, vista = 'ambas') {
     // Los oblicuos se pintan como el abdomen salvo que se pidan aparte (niveles.obl), como en las fichas de Core
     const nivel = grupo => grupo === 'obl' && niveles.obl === undefined ? niveles.abs : niveles[grupo];
-    const cargas = regiones.map(({ grupos }) => Math.round(100 * Math.max(0,
-      ...grupos.map(grupo => Math.min(1, Number(nivel(grupo)?.v) || 0)))));
+    // Con raya: true el músculo va rayado (secundarios en la ficha del ejercicio): en la clave es un número negativo
+    // El trapecio se pinta también con la espalda, salvo que el ejercicio lo traiga como secundario: ahí va rayado
+    const cargas = regiones.map(({ grupos }) => {
+      if (grupos[0] === 'trap' && nivel('trap')?.raya) grupos = ['trap'];
+      const v = Math.round(100 * Math.max(0, ...grupos.map(grupo => Math.min(1, Number(nivel(grupo)?.v) || 0))));
+      return v < 100 && grupos.some(grupo => nivel(grupo)?.raya) ? -v : v;
+    });
     const clave = cargas.some(Boolean) ? cargas.join(',') : '';
     const [, , anchoVista, altoVista] = recorte(vista);
     return `<canvas class="bodyfig" aria-hidden="true" data-muneco="${clave}" data-vista="${vista}" width="${Math.round(anchoVista * .6)}" height="${Math.round(altoVista * .6)}"></canvas>`;

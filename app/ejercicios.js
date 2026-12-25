@@ -170,18 +170,19 @@ function pickerHtml() {
   return sug + list.slice(0, 12).map(([id]) => fila(id)).join('') || '<p class="small muted">No hay coincidencias.</p>';
 }
 
-// muñeco con el enfoque del ejercicio, en su ficha (los 3 puntitos): principal entero, secundario a la mitad (Italo 2026-12-01)
+// muñeco con el enfoque del ejercicio, en su ficha (los 3 puntitos): principal entero, secundario a la mitad (Italo 2026-12-01).
+// Esa mitad va rayada, para que se distinga sin sumar otro color (Franco 2026-12-25)
 function exFoco(e) {
-  const lv = {}; e.s.forEach(m => lv[m] = { v: .5 }); e.p.forEach(m => lv[m] = { v: 1 });
+  const lv = {}; e.s.forEach(m => lv[m] = { v: .5, raya: true }); e.p.forEach(m => lv[m] = { v: 1 });
   return `<span class="bf-fig">${window.MUNECO.html(lv, 'frente')}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda')}</span>`;
 }
 function exInfoSheet(id) {
   const x = EX[id], t = TEC[id] || { como: [x.tec], ojo: [] };
-  const mus = [...x.p.map(m => `<b>${MUS[m]}</b>`), ...x.s.map(m => MUS[m])].join(' · ');
+  const mus = (l, clase, t) => l.length ? `<p class="exi-mus ${clase}"><i aria-hidden="true"></i><span><b>${t}:</b> ${l.map(m => MUS[m]).join(', ')}</span></p>` : '';
   return `<div class="sheet-bg" data-a="exInfoClose"><div class="sheet exi" data-a="noop">
     <span class="eyebrow">${x.eq}</span><h2>${x.n}</h2>
     ${IMG[id] ? `<div class="exi-pics">${exMov(id)}</div>` : ''}
-    <p class="small muted">${mus}</p>
+    <div>${mus(x.p, '', 'Principal')}${mus(x.s, 'sec', 'También trabaja')}</div>
     <div class="exi-fig">${exFoco(x)}</div>
     <h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
     ${t.ojo.length ? `<h3 class="exi-h">Cosas que cuidar</h3><ul class="exi-l ojo">${t.ojo.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}

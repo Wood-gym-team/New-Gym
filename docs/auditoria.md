@@ -91,7 +91,7 @@ Unirlos ordena la lista, pero hay que pasar el historial de uno al otro para que
 
 ## Falta hacer en los ejercicios
 
-- [ ] **Colores del músculo:** el secundario se distingue poco del principal. Arreglarlo es volver a dibujar los 341.
+- [x] **Diferencia entre principal y secundarios:** en la ficha, el muñeco pinta lleno el principal y rayados los secundarios, con leyenda. En las animaciones se dejan los colores como están (Franco, 2026-12-25).
 - [ ] **Músculo casi tapado** por la postura: abductores en máquina, plancha, curl femoral sentado, rotación externa con mancuerna y hip thrust. Hay que probar otros ángulos de cámara; mientras, la ficha igual muestra el muñeco con los músculos.
 - [ ] **La muñeca en la sentadilla frontal** pasa por 1° el límite que nos pusimos (91° y el tope es 90°). A la vista no se nota.
 - [ ] **Versión mujer** de todos (Franco: después, en otra conversación).
