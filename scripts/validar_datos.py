@@ -63,6 +63,12 @@ def main():
                     if not (1 <= d["series"] <= 6 and 1 <= lo < hi):
                         errores.append(f"{donde}: series o reps fuera de rango")
 
+    # cada ejercicio tiene su cuadro quieto y su movimiento en la app (la carpeta se sube cuando se aprueben las animaciones)
+    for i in catalogo if (RAIZ / "app/mov").exists() else ():
+        for ext in ("webp", "avif"):
+            if not (RAIZ / f"app/mov/{i}.{ext}").exists():
+                errores.append(f"falta app/mov/{i}.{ext}")
+
     if errores:
         print("ERRORES:")
         for err in errores:

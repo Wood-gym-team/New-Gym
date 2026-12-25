@@ -48,7 +48,7 @@ const altFila = (id, l, a, v, asa, extra, det) => `<div class="alt alt-f${det ? 
 // Detalle compacto al tocar una fila: fotos, músculos, el consejo clave y el botón para cambiarla o agregarla.
 function altDet(id, btn, a, v) {
   const e = EX[id], tip = (TEC[id] && (TEC[id].ojo[0] || TEC[id].como[0])) || '';
-  return `<div class="alt-det">${IMG[id] ? `<div class="alt-det-fotos"><img src="${IMG[id][0]}" alt=""><img src="${IMG[id][1]}" alt=""></div>` : ''}
+  return `<div class="alt-det">${IMG[id] ? `<div class="alt-det-fotos">${exMov(id)}</div>` : ''}
     <span class="sub">${e.p.map(m => MUS[m]).join(', ')}${e.s.length ? ` · también ${e.s.map(m => MUS[m]).join(', ')}` : ''}</span>
     ${tip ? `<span class="alt-det-tip">${esc(tip)}</span>` : ''}
     <button class="btn primary block" data-a="${a}" data-v="${v}">${btn}</button></div>`;
@@ -108,7 +108,7 @@ function sugAlts(d) {
 }
 // Las opciones del slot como se ven en Sesión (fotos A/B/C), más las sugeridas por confirmar.
 function edTiles(d, i) {
-  const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMGM[id][0]}" alt="" draggable="false">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
+  const pic = (id, l) => `<span class="opt-pic">${IMG[id] ? `<img src="${IMG[id]}" alt="" draggable="false">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}${l ? `<span class="opt-l">${l}</span>` : ''}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
   const mine = d.alts.map((id, k) => `<div class="opt" data-k="${id}">${pic(id, LET[k])}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
   const sug = sugAlts(d).map(id => `<div class="opt sug">${pic(id, '')}<span class="opt-s">${EX[id].n}</span>
       <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Elegir otro en vez de ${EX[id].n}">Otro</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
