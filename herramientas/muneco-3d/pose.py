@@ -94,7 +94,11 @@ def mancuerna(c,eje,E,r=.062,g=.075):
 def muneco(V,prin,sec=(),suave=26):
     ms=[madera(),madera('rojo','#D92A22'),madera('medio','#E0561F'),mat('short','#26272B',.8),mat('pretina','#1B1C1F',.7),mat('zapa','#222327',.5),mat('suela','#17181A',.6),mat('cordon','#3A3C42',.7),mat('short_r','#7A1F1C',.8)]
     idx=[]
-    for x,z in zip(MUS.tolist(),PIEZA.tolist()): idx.append((1 if x in prin else 2 if x in sec else 0) if z==0 else (8 if z==1 and x in prin and x in('gluteo',) else 2+z))
+    c=V0[T0].mean(1); ax=np.abs(c[:,0]); z_=c[:,2]
+    # aductores y glúteo medio quedan casi enteros bajo el short: cuando son lo principal se marcan también encima, en su lugar
+    q=((z_>.60)&(z_<.745)&(ax<.078+.07*(z_-.60)))|((z_>=.737)&(z_<.885)&(ax<.092-.30*(z_-.737)))
+    MU=np.where(('aductor' in prin)&q&(PIEZA<2),'aductor',MUS); MU=np.where(('gluteo_medio' in prin)&(PIEZA==1)&(z_>.845)&(z_<.955)&(ax>.112)&(c[:,1]>-.085),'gluteo_medio',MU)
+    for x,z in zip(MU.tolist(),PIEZA.tolist()): idx.append((1 if x in prin else 2 if x in sec else 0) if z==0 else (8 if z==1 and x in prin and x in('gluteo','gluteo_medio','aductor') else 2+z))
     o=malla('m',V,T0,ms,idx=idx,reposo=V0); o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=math.radians(suave)); return o
 def sombra():
     o=caja((0,0,-.006),(9,9,.01),mat('piso','#808080',1),bis=0); o.is_shadow_catcher=True
