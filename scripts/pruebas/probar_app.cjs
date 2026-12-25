@@ -471,13 +471,16 @@ const PRUEBAS = {
     await pg.evaluate(() => { S.semana = Array.from({ length: 7 }, () => []); semCump = () => 'ok'; act('tab', 'inicio'); });
     igual(await hoy(), ['Ya entrenaste', 'Entrenar de nuevo'], 'con el día ya entrenado');
     await pg.evaluate(() => { semCump = () => null; render(); });
-    igual(await hoy(), ['¿Qué entrenas hoy?', 'Elegir entrenamiento'], 'un día sin rutina es libre');
+    igual(await hoy(), ['¿Qué entrenas hoy?', 'Elegir'], 'un día sin rutina es libre');
     await pg.click('.hoy-c .btn'); await pg.waitForSelector('.emp-sheet'); await pg.evaluate(() => act('empCerrar'));
     const [k, nombre] = await pg.evaluate(() => { const k = RUT.findIndex(r => !interna(r) && r.slots.length); S.semana[hoyDia()] = [RUT[k].id]; render(); return [k, RUT[k].name]; });
     igual(await hoy(), [nombre, 'Empezar', 'Elegir otra'], 'la rutina puesta en el día de hoy');
+    // los botones van a la derecha del muñeco, no abajo (Franco 2026-12-24)
+    for (const width of [320, 393]) { await pg.setViewportSize({ width, height: 800 }); await espera(200);
+      igual(await pg.evaluate(() => { const c = document.querySelector('.hoy-c'), q = s => c.querySelector(s).getBoundingClientRect(), f = q('.rut-fig'), b = q('.hoy-b'); return [f.right <= b.left, b.top < f.bottom, b.right <= c.getBoundingClientRect().right, [...c.querySelectorAll('.btn')].every(x => x.offsetHeight >= 44 && x.scrollWidth <= x.clientWidth)]; }), [true, true, true, true], `botones a la derecha del muñeco en ${width} px`); }
     await pg.click('.hoy-c .btn.primary'); await pg.waitForSelector('.setlist');
     igual(await pg.evaluate(() => S.rut), k, 'Empezar entra a esa rutina');
-    await pg.evaluate(() => act('tab', 'inicio')); igual(await hoy(), [nombre, 'Seguir entrenamiento'], 'con una sesión en curso, seguirla');
+    await pg.evaluate(() => act('tab', 'inicio')); igual(await hoy(), [nombre, 'Seguir'], 'con una sesión en curso, seguirla');
   },
   async 'entrar con Google pregunta con qué cuenta'({ pg }) {
     let ida = null; await pg.route(/auth\/v1\/authorize/, r => { ida = new URL(r.request().url()).searchParams; return r.fulfill({ status: 204 }); });

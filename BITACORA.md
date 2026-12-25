@@ -62,6 +62,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Tarjeta «Hoy» más baja
+
+- Franco pidió que los botones de «Hoy» vayan a la derecha del muñeco y no abajo, para que no ocupe tanto. La tarjeta baja de 196 a 120 px con un nombre corto y a 144 px con uno de tres líneas.
+- Para que quepan: «Seguir entrenamiento» pasa a «Seguir» y «Elegir entrenamiento» a «Elegir».
+- La prueba de «Hoy» comprueba que los botones queden a la derecha del muñeco en 320 y 393 px. Antes y después en `docs/img/hoy-fila.jpg`.
+- Commit: el de este PR.
+
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Agregar un entrenamiento desde un día vacío
 
 - Franco pidió que, al tocar un día vacío de la pizarra, se le pueda agregar un entrenamiento. Se abre una ventana con las rutinas; tocar una la deja en ese día. «+ Crear rutina» desde ahí también queda en ese día.

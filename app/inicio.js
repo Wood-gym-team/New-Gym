@@ -28,12 +28,13 @@ function viewInicioApp() {
 function hoyTarjeta() {
   const d = hoyDia(), curso = enCurso(S.rut) && RUT[S.rut], hecho = !curso && semCump(d);
   const x = curso || (hecho ? null : RUT.find(r => r.id === semIds(d).find(id => RUT.some(q => q.id === id && q.slots.length))));
-  const k = RUT.indexOf(x), dato = x ? `${x.slots.length} ejercicios · ~${rutMins(x.slots)}&nbsp;min` : hecho ? 'Tu sesión ya quedó guardada.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Crea tu primera rutina para empezar.';
-  return `<section class="hoy-c"><div class="hoy-t"><span><span class="small muted">${curso ? 'Entrenamiento en curso' : `Hoy, ${SEM_L[d].toLowerCase()}`}</span>
-      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : hecho ? 'Ya entrenaste' : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}</div>
-    ${curso ? '<button class="btn primary curso block" data-a="empAbrir">Seguir entrenamiento</button>'
-      : x ? `<div class="hoy-b"><button class="btn primary block" data-a="empGo" data-v="${k}">Empezar</button><button class="btn block" data-a="empAbrir">Elegir otra</button></div>`
-      : `<button class="btn ${hecho ? '' : 'primary'} block" data-a="empAbrir">${hecho ? 'Entrenar de nuevo' : 'Elegir entrenamiento'}</button>`}</section>`;
+  const k = RUT.indexOf(x), dato = x ? `${x.slots.length} ejercicio${x.slots.length > 1 ? 's' : ''}<br>~${rutMins(x.slots)}&nbsp;min` : hecho ? 'Tu sesión ya quedó guardada.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Crea tu primera rutina para empezar.';
+  // todo en una fila: texto, muñeco y los botones en columna a la derecha, para que no ocupe tanto (Franco 2026-12-24)
+  return `<section class="hoy-c"><span class="hoy-x"><span class="small muted">${curso ? 'En curso' : `Hoy, ${SEM_L[d].toLowerCase()}`}</span>
+      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : hecho ? 'Ya entrenaste' : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}
+    <span class="hoy-b">${curso ? '<button class="btn primary curso" data-a="empAbrir">Seguir</button>'
+      : x ? `<button class="btn primary" data-a="empGo" data-v="${k}">Empezar</button><button class="btn" data-a="empAbrir">Elegir otra</button>`
+      : `<button class="btn ${hecho ? '' : 'primary'}" data-a="empAbrir">${hecho ? 'Entrenar de nuevo' : 'Elegir'}</button>`}</span></section>`;
 }
 // Inicio: el muñeco con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
 function musculosInicio() {

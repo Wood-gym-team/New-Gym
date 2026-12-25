@@ -1872,13 +1872,14 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .sl-row.done .cell { background: transparent; }
 .sl-row.done { background: color-mix(in srgb, var(--ok) 13%, transparent); }
 /* Hoy, arriba en Inicio */
-.hoy-c { display: flex; flex-direction: column; gap: var(--e3); padding: var(--e4); border-radius: var(--r-tarjeta); background: var(--liso-tarjeta); }
-.hoy-t { display: flex; align-items: center; gap: var(--e3); }
-.hoy-t > span:first-child { flex: 1; min-width: 0; }
-.hoy-c h2 { margin: 2px 0; font-size: var(--t-numero); line-height: 1.2; }
-.hoy-c .rut-fig .bodyfig { height: 104px; }
-.hoy-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e2); }
-.hoy-b .btn:last-child { padding-inline: var(--e4); font-size: var(--t-texto); }
+.hoy-c { display: flex; align-items: center; gap: var(--e3); padding: var(--e3) var(--e3) var(--e3) var(--e4); border-radius: var(--r-tarjeta); background: var(--liso-tarjeta); }
+.hoy-x { flex: 1; min-width: 0; }
+.hoy-x .small { display: block; line-height: 1.35; }
+.hoy-c h2 { margin: 2px 0; font-size: var(--t-pagina); line-height: 1.25; overflow-wrap: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.hoy-c .rut-fig .bodyfig { height: 88px; }
+.hoy-b { flex: none; display: grid; gap: var(--e2); width: 100px; }
+.hoy-b .btn { min-height: 44px; padding: var(--e1) var(--e2); font-size: var(--t-texto); line-height: 1.2; }
+@media (max-width: 350px) { .hoy-c { gap: var(--e2); padding-left: var(--e3); } .hoy-c h2 { font-size: var(--t-tarjeta); } .hoy-c .rut-fig .bodyfig { height: 72px; } .hoy-b { width: 88px; } .hoy-b .btn { padding-inline: var(--e1); } }
 </style>
 </head>
 <body>
