@@ -8445,7 +8445,8 @@ window.CATALOGO = {
 "Acuéstate boca abajo con las piernas estiradas y la banda tensa.",
 "Dobla las rodillas llevando los talones hacia los glúteos.",
 "Vuelve lento hasta estirar las piernas y repite."
-]
+],
+"mv": 2
 },
 "dominadas_banda": {
 "n": "Dominada asistida con banda",

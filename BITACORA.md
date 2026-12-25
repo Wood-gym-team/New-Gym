@@ -79,6 +79,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Franco aprobó aplicar los músculos secundarios que tienen estudio: 62 ejercicios suman lo mismo que los demás de su movimiento (regla en `DECISIONES.md`, fuentes en `docs/auditoria.md`). Corrige lo de la entrada de abajo, que decía que los músculos no se tocaban.
 - Cambia las series por músculo de la semana y de las semanas pasadas: suben sobre todo antebrazo, trapecio, aductores y hombro posterior.
 - Sus 62 animaciones se dibujaron de nuevo, porque pintan los músculos. La postura no cambia.
+- Curl femoral sentado, tumbado, de pie y con banda pintan isquios y pantorrilla. Los dos últimos pintaban también el glúteo, que ahí casi no trabaja.
 - Franco dio el visto bueno para fusionar el 2026-12-25, al preguntarle también si Italo estaba de acuerdo. Commit: los de este PR (#225).
 
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los 341 ejercicios, uno por uno
