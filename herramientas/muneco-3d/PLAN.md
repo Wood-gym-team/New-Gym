@@ -16,10 +16,10 @@ Lo pidió Franco (2026-12-25): que ningún ejercicio de la app se muestre con fo
   - [x] Dibujados en movimiento (2026-12-25).
 - [x] 3. **Llevarlos a la app** (2026-12-25): en `app/mov/`, en AVIF.
   - [ ] Mirarlos en un iPhone y un Android de verdad.
-- [ ] 4. **40 ejercicios nuevos** de casa, banda y calistenia (lista aprobada por Franco el 2026-12-25; falta que la vea Italo). Cada uno con textos propios en `data/ejercicios.json`, postura, rangos y animación.
-  - [ ] Casa: flexiones, de rodillas y contra la pared; plancha tocando hombros; zancada atrás, búlgara, subida a la silla, sentadilla abierta y peso muerto a una pierna, sin peso; puente con pies elevados; gemelos de pie y a una pierna sin peso; pájaro-perro; toques de talón.
-  - [ ] Banda elástica: remo sentado, jalón, press de pecho, press de hombro, elevación lateral, apertura hacia atrás, curl de bíceps, extensión de tríceps, sentadilla, peso muerto, curl femoral acostado, dominada asistida.
-  - [ ] Calistenia: dominada negativa, ancha y arquera; remo invertido con pies elevados; flexión en pica, arquera, pseudoplancha y de pino en la pared; fondos en anillas; pies a la barra; sentadilla camarón y pistola; bandera dragón; muscle-up.
+- [x] 4. **40 ejercicios nuevos** de casa, banda y calistenia (lista aprobada por Franco el 2026-12-25; falta que la vea Italo). Cada uno con textos propios en `data/ejercicios.json`, postura, rangos y animación.
+  - [x] Casa: flexiones, de rodillas y contra la pared; plancha tocando hombros; zancada atrás, búlgara, subida a la silla, sentadilla abierta y peso muerto a una pierna, sin peso; puente con pies elevados; gemelos de pie y a una pierna sin peso; pájaro-perro; toques de talón.
+  - [x] Banda elástica: remo sentado, jalón, press de pecho, press de hombro, elevación lateral, apertura hacia atrás, curl de bíceps, extensión de tríceps, sentadilla, peso muerto, curl femoral acostado, dominada asistida.
+  - [x] Calistenia: dominada negativa, ancha y arquera; remo invertido con pies elevados; flexión en pica, arquera, pseudoplancha y de pino en la pared; fondos en anillas; pies a la barra; sentadilla camarón y pistola; bandera dragón; muscle-up.
   - [ ] Más adelante, cuando la app anote segundos: sentadilla en la pared, hollow, L-sit, pino en la pared, front lever y planche con rodillas recogidas.
 - [ ] 5. **Versión mujer** de todos, en otra conversación.
 
@@ -33,6 +33,9 @@ En estos 41 está comprobado que las articulaciones no pasan su límite normal, 
 - **Antebrazo:** los curls y extensiones de muñeca, curl de dedos, rodillo, pinza con discos, paseo del granjero.
 - **Pierna y espalda baja:** patada de glúteo en polea, sissy, swing con pesa rusa, extensión de espalda.
 - **Abdomen:** crunch en polea (de rodillas, sentado y de pie), crunch oblicuo, elevación de piernas en banco, navaja, escaladores, giro ruso, Pallof con y sin giro, leñador en los dos sentidos, giro con landmine e inclinaciones laterales.
+- **Nuevos de casa, banda y calistenia** (2026-12-25), además de los 41:
+  - Sin ningún estudio propio: flexión contra la pared, plancha tocando hombros, puente con pies elevados, toques de talón, dominada con banda, negativa y arquera, flexión arquera, sentadilla camarón, bandera dragón.
+  - Con estudio del músculo o de un ejercicio parecido, pero no de sus ángulos: flexión en pica y de pino, pseudoplancha, sentadilla pistola hasta el fondo, press de pecho y de hombro con banda, paso sobre la barra del muscle-up.
 
 ## Espera respuesta de Italo
 

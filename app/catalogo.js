@@ -206,10 +206,9 @@ window.CATALOGO = {
 "adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
 "tec": "Cuerpo recto como tabla. Para que se parezcan a la inclinada, pon los pies en un banco. Suma peso con un disco en la espalda.",
 "alias": [
-"lagartijas",
-"push ups",
-"pushups",
-"flexiones de brazos",
+"weighted push up",
+"lagartijas con peso",
+"flexiones lastradas",
 "Pushups"
 ],
 "como": [
@@ -3106,7 +3105,7 @@ window.CATALOGO = {
 },
 "aduccion_banda": {
 "n": "Aducción de cadera con banda",
-"eq": "Otro",
+"eq": "Banda elástica",
 "p": [
 "adu"
 ],
@@ -3233,7 +3232,7 @@ window.CATALOGO = {
 },
 "caminata_monstruo": {
 "n": "Caminata lateral con banda",
-"eq": "Otro",
+"eq": "Banda elástica",
 "p": [
 "isq"
 ],
@@ -5399,7 +5398,7 @@ window.CATALOGO = {
 "cuerpo": 1
 },
 "dominadas_asistidas": {
-"n": "Dominadas asistidas",
+"n": "Dominadas asistidas en máquina",
 "eq": "Máquina",
 "p": [
 "espalda"
@@ -5412,15 +5411,14 @@ window.CATALOGO = {
 "pat": "tiron_vertical",
 "why": "Patrón tirón vertical; principal espalda.",
 "adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
-"tec": "Con elástico o máquina asistida: anota la ayuda como peso negativo.",
+"tec": "Más peso en la máquina es más ayuda: anota cuántos kilos te ayuda.",
 "alias": [
 "assisted pull up",
-"dominadas con elástico",
 "máquina asistida",
 "Band Assisted Pull Up"
 ],
 "como": [
-"Pon el elástico en la barra (o la rodilla en la máquina asistida).",
+"Elige los kilos de ayuda y apoya las rodillas en la plataforma.",
 "Cuélgate con agarre un poco más ancho que los hombros.",
 "Tira hasta pasar el mentón por sobre la barra.",
 "Baja despacio hasta estirar los brazos."
@@ -9470,6 +9468,1145 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Crunch/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Crunch/1.jpg"
 ]
+},
+"flexiones": {
+"n": "Flexiones",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Cuerpo recto de la cabeza a los talones: que no se hunda la cadera.",
+"alias": [
+"lagartijas",
+"push ups",
+"pushups",
+"flexiones de brazos",
+"flexiones de pecho"
+],
+"como": [
+"Apoya las manos en el suelo, un poco más anchas que los hombros, con los brazos estirados.",
+"Estira las piernas atrás y aprieta abdomen y glúteos.",
+"Baja todo el cuerpo junto hasta que el pecho quede cerca del suelo.",
+"Empuja el suelo hasta estirar los brazos."
+],
+"img": []
+},
+"flexiones_rodillas": {
+"n": "Flexiones de rodillas",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "baja",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Recto de la cabeza a las rodillas: no dejes la cadera atrás.",
+"alias": [
+"knee push up",
+"lagartijas de rodillas",
+"flexiones con rodillas apoyadas"
+],
+"como": [
+"Apoya las rodillas y las manos en el suelo, las manos algo más anchas que los hombros.",
+"Adelanta la cadera hasta quedar en línea desde los hombros a las rodillas.",
+"Baja el pecho hacia el suelo sin perder esa línea.",
+"Empuja hasta estirar los brazos."
+],
+"img": []
+},
+"flexiones_pared": {
+"n": "Flexiones contra la pared",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "baja",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La más suave para empezar. Mientras más lejos los pies de la pared, más cuesta.",
+"alias": [
+"wall push up",
+"lagartijas en la pared",
+"flexiones de pie"
+],
+"como": [
+"Párate frente a una pared, a un paso largo, y apoya las manos a la altura del pecho.",
+"Inclínate con el cuerpo recto y los brazos estirados.",
+"Dobla los codos y acerca el pecho a la pared.",
+"Empuja hasta volver a estirar los brazos."
+],
+"img": []
+},
+"plancha_hombros": {
+"n": "Plancha tocando hombros",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [
+"front"
+],
+"comp": false,
+"fat": "baja",
+"pat": "anti_rotacion",
+"why": "Patrón resistir el giro; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La gracia es que la cadera no gire. Con los pies más separados es más fácil.",
+"alias": [
+"shoulder taps",
+"plank shoulder tap",
+"toques de hombro"
+],
+"como": [
+"Ponte en plancha con los brazos estirados y los pies al ancho de hombros o más.",
+"Aprieta el abdomen y los glúteos.",
+"Levanta una mano y toca el hombro contrario, sin mover la cadera.",
+"Apóyala y cambia de mano."
+],
+"img": []
+},
+"zancada_atras_sin_peso": {
+"n": "Zancada atrás sin peso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El peso queda en la pierna de adelante. Da el paso largo y baja recto.",
+"alias": [
+"reverse lunge",
+"estocada atrás",
+"zancada hacia atrás"
+],
+"como": [
+"Párate derecho con las manos en la cintura.",
+"Lleva un pie atrás con un paso largo y apoya la punta.",
+"Baja hasta que la rodilla de atrás quede cerca del suelo.",
+"Empuja con la pierna de adelante para volver y haz lo mismo con la otra."
+],
+"img": []
+},
+"bulgara_sin_peso": {
+"n": "Sentadilla búlgara sin peso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El pie de atrás solo ayuda al equilibrio: empuja con el de adelante.",
+"alias": [
+"bodyweight bulgarian split squat",
+"búlgara en casa",
+"búlgara con silla"
+],
+"como": [
+"Párate de espaldas a una silla firme o un sillón, a un paso largo.",
+"Apoya el empeine de un pie sobre el asiento.",
+"Baja doblando la rodilla de adelante hasta que la de atrás quede cerca del suelo.",
+"Sube empujando con el pie de adelante. Haz todas y cambia de pierna."
+],
+"img": []
+},
+"subida_silla": {
+"n": "Subida a la silla",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Usa una silla firme apoyada contra la pared. Sube con la pierna de arriba, sin impulsarte con la de abajo.",
+"alias": [
+"step up",
+"subidas al cajón sin peso",
+"subida al banco",
+"step ups sin peso"
+],
+"como": [
+"Párate frente a una silla firme, que no se mueva.",
+"Pon un pie completo sobre el asiento.",
+"Empuja con esa pierna hasta quedar de pie arriba.",
+"Baja lento con la otra. Haz todas y cambia de pierna."
+],
+"img": []
+},
+"sentadilla_abierta_sin_peso": {
+"n": "Sentadilla abierta sin peso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "baja",
+"pat": "sentadilla_sumo",
+"why": "Patrón sentadilla abierta; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Las rodillas van hacia donde apuntan los pies.",
+"alias": [
+"sumo squat",
+"sentadilla sumo sin peso",
+"plié"
+],
+"como": [
+"Separa los pies bastante más que los hombros, con las puntas hacia afuera.",
+"Junta las manos delante del pecho.",
+"Baja con la espalda derecha hasta que los muslos queden casi paralelos al suelo.",
+"Sube apretando los glúteos."
+],
+"img": []
+},
+"peso_muerto_una_pierna_sin_peso": {
+"n": "Peso muerto a una pierna sin peso",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La cadera mira al suelo todo el rato. Si pierdes el equilibrio, toca una pared con un dedo.",
+"alias": [
+"single leg deadlift",
+"bisagra a una pierna",
+"rumano a una pierna sin peso"
+],
+"como": [
+"Párate en una pierna con la rodilla apenas doblada.",
+"Inclina el tronco adelante mientras la otra pierna sube estirada atrás.",
+"Baja con la espalda recta hasta sentir que estira atrás del muslo.",
+"Vuelve a quedar derecho. Haz todas y cambia de pierna."
+],
+"img": []
+},
+"puente_pies_elevados": {
+"n": "Puente de glúteo con pies elevados",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube hasta quedar en línea de hombros a rodillas; no arquees la espalda para llegar más arriba.",
+"alias": [
+"feet elevated glute bridge",
+"puente con pies en silla",
+"elevación de cadera con pies en banco"
+],
+"como": [
+"Acuéstate boca arriba con los talones sobre una silla o un banco y las rodillas dobladas.",
+"Deja los brazos a los lados.",
+"Empuja con los talones y sube la cadera.",
+"Aprieta los glúteos un segundo y baja despacio."
+],
+"img": []
+},
+"gemelos_sin_peso": {
+"n": "Gemelos de pie sin peso",
+"eq": "Sin máquina",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Con la punta de los pies en un escalón, el talón baja más y el recorrido es completo.",
+"alias": [
+"bodyweight calf raise",
+"pantorrillas en escalón",
+"elevación de talones"
+],
+"como": [
+"Párate con la punta de los pies en el borde de un escalón y apoya una mano en la pared.",
+"Baja los talones hasta sentir que estira la pantorrilla.",
+"Sube en punta de pies lo más alto que puedas.",
+"Aguanta un segundo arriba y baja lento."
+],
+"img": []
+},
+"gemelos_una_pierna": {
+"n": "Gemelos a una pierna sin peso",
+"eq": "Sin máquina",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"why": "Patrón pantorrilla; principal pantorrillas.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Haz las mismas repeticiones con cada pierna y parte por la más débil.",
+"alias": [
+"single leg calf raise",
+"pantorrilla a una pierna"
+],
+"como": [
+"Párate con la punta de un pie en el borde de un escalón y dobla la otra rodilla.",
+"Apoya una mano en la pared para no perder el equilibrio.",
+"Baja el talón hasta sentir que estira.",
+"Sube en punta de pie lo más alto que puedas y repite."
+],
+"img": []
+},
+"pajaro_perro": {
+"n": "Pájaro-perro",
+"eq": "Sin máquina",
+"p": [
+"lumbar"
+],
+"s": [
+"isq",
+"post"
+],
+"comp": false,
+"fat": "baja",
+"pat": "extension_lumbar",
+"why": "Patrón extensión lumbar; principal lumbar.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Estira, no levantes de más: la espalda queda quieta como una mesa.",
+"alias": [
+"bird dog",
+"cuadrupedia brazo y pierna",
+"superman en cuatro apoyos"
+],
+"como": [
+"Ponte en cuatro apoyos, manos bajo los hombros y rodillas bajo la cadera.",
+"Estira un brazo adelante y la pierna contraria atrás, hasta quedar en línea con la espalda.",
+"Aguanta un par de segundos sin girar la cadera.",
+"Vuelve despacio y cambia de lado."
+],
+"img": []
+},
+"toques_talon": {
+"n": "Toques de talón",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_lateral",
+"why": "Patrón inclinación lateral; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Los hombros quedan despegados del suelo todo el rato y el tronco se dobla solo hacia el lado.",
+"alias": [
+"heel touches",
+"alternate heel touchers",
+"toques al talón"
+],
+"como": [
+"Acuéstate boca arriba con las rodillas dobladas y los pies apoyados.",
+"Despega un poco los hombros del suelo, con los brazos a los lados.",
+"Dóblate hacia un lado y toca el talón con la mano.",
+"Vuelve al centro y toca el otro."
+],
+"img": [],
+"enf": [
+"oblicuos"
+]
+},
+"remo_banda": {
+"n": "Remo sentado con banda",
+"eq": "Banda elástica",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "baja",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pasa los codos cerca del cuerpo y no te eches hacia atrás para tirar.",
+"alias": [
+"band row",
+"remo con elástico",
+"remo con liga",
+"seated band row"
+],
+"como": [
+"Siéntate en el suelo con las piernas casi estiradas y pasa la banda por la planta de los pies.",
+"Toma una punta en cada mano, con la espalda derecha.",
+"Lleva las manos a la cintura juntando las escápulas.",
+"Vuelve lento hasta estirar los brazos."
+],
+"img": []
+},
+"jalon_banda": {
+"n": "Jalón con banda",
+"eq": "Banda elástica",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "baja",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Engancha la banda bien arriba y revisa que esté firme antes de tirar.",
+"alias": [
+"band lat pulldown",
+"jalón con elástico",
+"jalón con liga"
+],
+"como": [
+"Engancha la banda arriba, en una barra o sobre una puerta cerrada.",
+"Arrodíllate debajo y toma una punta en cada mano con los brazos estirados hacia arriba.",
+"Tira llevando los codos hacia abajo, a los lados del cuerpo.",
+"Sube lento hasta estirar los brazos."
+],
+"img": []
+},
+"press_pecho_banda": {
+"n": "Press de pecho con banda",
+"eq": "Banda elástica",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "baja",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La banda pasa por detrás de la espalda, a la altura de las escápulas, sin quedar doblada.",
+"alias": [
+"band chest press",
+"press con elástico",
+"press con liga"
+],
+"como": [
+"Pasa la banda por detrás de la espalda y toma una punta en cada mano.",
+"Párate con un pie más adelante y las manos junto al pecho.",
+"Empuja al frente hasta estirar los brazos.",
+"Vuelve lento hasta que las manos queden al lado del pecho."
+],
+"img": []
+},
+"press_hombro_banda": {
+"n": "Press de hombro con banda",
+"eq": "Banda elástica",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "baja",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Aprieta el abdomen para no arquear la espalda al empujar.",
+"alias": [
+"band overhead press",
+"press militar con elástico",
+"press de hombros con liga"
+],
+"como": [
+"Pisa la banda con los dos pies y lleva las puntas a la altura de los hombros.",
+"Deja las palmas hacia adelante y los codos debajo de las manos.",
+"Empuja hacia arriba hasta estirar los brazos.",
+"Baja lento hasta los hombros."
+],
+"img": []
+},
+"lateral_banda": {
+"n": "Elevación lateral con banda",
+"eq": "Banda elástica",
+"p": [
+"lat"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"why": "Patrón elevación lateral; principal hombro lateral.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube hasta la altura de los hombros, no más, y baja frenando la banda.",
+"alias": [
+"band lateral raise",
+"laterales con elástico",
+"laterales con liga"
+],
+"como": [
+"Pisa la banda y toma una punta en cada mano, con los brazos a los lados.",
+"Dobla apenas los codos.",
+"Abre los brazos hacia los lados hasta la altura de los hombros.",
+"Baja lento sin soltar la tensión."
+],
+"img": []
+},
+"apertura_atras_banda": {
+"n": "Apertura hacia atrás con banda",
+"eq": "Banda elástica",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"why": "Patrón abrir los brazos atrás; principal hombro posterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Piensa en separar las manos, no en llevarlas atrás a la fuerza.",
+"alias": [
+"band pull apart",
+"pull apart",
+"separación de banda",
+"pájaros con elástico"
+],
+"como": [
+"Párate derecho y toma la banda al frente con los brazos estirados, a la altura del pecho.",
+"Deja las manos más o menos al ancho de hombros.",
+"Abre los brazos hasta que la banda quede cerca del pecho.",
+"Vuelve lento al frente."
+],
+"img": []
+},
+"curl_banda": {
+"n": "Curl de bíceps con banda",
+"eq": "Banda elástica",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"why": "Patrón flexión de codo; principal bíceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Los codos quedan pegados al cuerpo; si se van adelante, usa una banda más liviana.",
+"alias": [
+"band curl",
+"curl con elástico",
+"curl con liga",
+"bíceps con banda"
+],
+"como": [
+"Pisa la banda y toma una punta en cada mano con las palmas al frente.",
+"Parte con los brazos estirados a los lados.",
+"Dobla los codos y sube las manos hacia los hombros.",
+"Baja lento hasta estirar los brazos."
+],
+"img": []
+},
+"triceps_banda": {
+"n": "Extensión de tríceps con banda",
+"eq": "Banda elástica",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"why": "Patrón extensión de codo; principal tríceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Los codos no se mueven: solo se estira el antebrazo.",
+"alias": [
+"band triceps pushdown",
+"tríceps con elástico",
+"tríceps con liga"
+],
+"como": [
+"Engancha la banda arriba y toma una punta en cada mano.",
+"Pega los codos al cuerpo, doblados.",
+"Estira los codos llevando las manos hacia abajo.",
+"Vuelve lento hasta que las manos queden a la altura del pecho."
+],
+"img": []
+},
+"sentadilla_banda": {
+"n": "Sentadilla con banda",
+"eq": "Banda elástica",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "dominante_rodilla",
+"why": "Patrón dominante de rodilla; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La banda cuesta más arriba que abajo: baja lento para trabajar todo el recorrido.",
+"alias": [
+"band squat",
+"sentadilla con elástico",
+"sentadilla con liga"
+],
+"como": [
+"Pisa la banda con los pies al ancho de hombros y lleva las puntas a los hombros.",
+"Deja los codos adelante y el pecho en alto.",
+"Baja hasta que los muslos queden paralelos al suelo.",
+"Sube empujando con todo el pie."
+],
+"img": []
+},
+"peso_muerto_banda": {
+"n": "Peso muerto con banda",
+"eq": "Banda elástica",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"why": "Patrón bisagra de cadera; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La cadera va atrás y la espalda queda recta. Mientras más corta tomes la banda, más cuesta.",
+"alias": [
+"band deadlift",
+"peso muerto con elástico",
+"rumano con banda",
+"peso muerto con liga"
+],
+"como": [
+"Pisa la banda con los pies al ancho de cadera y toma una punta en cada mano.",
+"Lleva la cadera atrás e inclina el tronco, con las rodillas apenas dobladas.",
+"Empuja la cadera adelante hasta quedar derecho.",
+"Vuelve a bajar lento, con las manos cerca de las piernas."
+],
+"img": []
+},
+"curl_femoral_banda": {
+"n": "Curl femoral acostado con banda",
+"eq": "Banda elástica",
+"p": [
+"isq"
+],
+"s": [
+"pant"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_rodilla",
+"why": "Patrón flexión de rodilla; principal isquios y glúteos.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Deja la cadera pegada al suelo mientras doblas las rodillas.",
+"alias": [
+"band leg curl",
+"femoral con elástico",
+"isquios con banda"
+],
+"como": [
+"Engancha la banda abajo en algo firme y pásala por los tobillos.",
+"Acuéstate boca abajo con las piernas estiradas y la banda tensa.",
+"Dobla las rodillas llevando los talones hacia los glúteos.",
+"Vuelve lento hasta estirar las piernas."
+],
+"img": []
+},
+"dominadas_banda": {
+"n": "Dominada asistida con banda",
+"eq": "Banda elástica",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Mientras más gruesa la banda, más ayuda. Anota más o menos cuántos kilos te ayuda.",
+"alias": [
+"band assisted pull up",
+"dominadas con elástico",
+"dominadas con liga",
+"dominadas con goma"
+],
+"como": [
+"Cuelga la banda de la barra y pon un pie o una rodilla dentro.",
+"Cuélgate con las manos un poco más anchas que los hombros.",
+"Sube llevando los codos hacia abajo hasta pasar el mentón.",
+"Baja lento hasta estirar los brazos."
+],
+"img": [],
+"cuerpo": 1
+},
+"dominadas_negativas": {
+"n": "Dominada negativa",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Solo se trabaja la bajada: que dure entre 3 y 5 segundos.",
+"alias": [
+"negative pull up",
+"dominadas excéntricas",
+"bajada lenta en barra"
+],
+"como": [
+"Súbete a un cajón o silla hasta quedar con el mentón sobre la barra.",
+"Toma la barra, un poco más ancho que los hombros, y levanta los pies.",
+"Baja lo más lento que puedas hasta estirar los brazos.",
+"Vuelve a subirte al cajón y repite."
+],
+"img": [],
+"cuerpo": 1
+},
+"remo_invertido_pies_elevados": {
+"n": "Remo invertido con pies elevados",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"why": "Patrón tirón horizontal; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Con los pies arriba cuesta más que con los talones en el suelo. Mantén el cuerpo recto.",
+"alias": [
+"feet elevated inverted row",
+"remo australiano con pies elevados",
+"australian pull up elevado"
+],
+"como": [
+"Ponte bajo una barra baja y tómala un poco más ancho que los hombros.",
+"Apoya los talones sobre un banco o cajón y deja el cuerpo recto.",
+"Lleva el pecho hacia la barra juntando las escápulas.",
+"Baja lento hasta estirar los brazos."
+],
+"img": []
+},
+"dominadas_anchas": {
+"n": "Dominada con agarre ancho",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Abre el agarre solo un poco más que en la normal: muy ancho deja el hombro en mala posición.",
+"alias": [
+"wide grip pull up",
+"dominada abierta",
+"dominadas abiertas"
+],
+"como": [
+"Cuélgate con las palmas adelante y las manos más anchas que en la dominada normal.",
+"Baja los hombros, alejándolos de las orejas.",
+"Sube llevando los codos hacia los costados hasta pasar el mentón.",
+"Baja lento hasta estirar los brazos."
+],
+"img": [],
+"cuerpo": 1
+},
+"flexion_pica": {
+"n": "Flexión en pica",
+"eq": "Sin máquina",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "La cabeza baja un poco por delante de las manos, no entre ellas.",
+"alias": [
+"pike push up",
+"flexión pica",
+"flexiones de hombro"
+],
+"como": [
+"Apoya manos y pies en el suelo y sube la cadera hasta formar una V invertida.",
+"Mira hacia tus pies, con las piernas lo más estiradas que puedas.",
+"Dobla los codos y baja la cabeza hacia el suelo, por delante de las manos.",
+"Empuja hasta estirar los brazos."
+],
+"img": []
+},
+"fondos_anillas": {
+"n": "Fondos en anillas",
+"eq": "Otro",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical_abajo",
+"why": "Patrón empuje hacia abajo; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Las anillas se mueven: domina primero los fondos en paralelas. Mantenlas cerca del cuerpo.",
+"alias": [
+"ring dips",
+"fondos en argollas"
+],
+"como": [
+"Súbete a las anillas y estira los brazos, con las manos al lado de la cadera.",
+"Inclina apenas el tronco adelante.",
+"Baja doblando los codos hasta que los brazos queden casi paralelos al suelo.",
+"Empuja hasta estirar los brazos sin que las anillas se abran."
+],
+"img": [],
+"cuerpo": 1
+},
+"pies_barra": {
+"n": "Pies a la barra",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [
+"espalda",
+"ante"
+],
+"comp": true,
+"fat": "media",
+"pat": "flexion_tronco",
+"why": "Patrón flexión de tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sube enrollando la pelvis y sin balancearte. Si no llegas, dobla un poco las rodillas.",
+"alias": [
+"toes to bar",
+"t2b",
+"puntas a la barra"
+],
+"como": [
+"Cuélgate de la barra con los brazos estirados.",
+"Aprieta el abdomen y sube las piernas casi estiradas.",
+"Enrolla la cadera hasta tocar la barra con los pies.",
+"Baja lento hasta quedar colgado de nuevo."
+],
+"img": []
+},
+"flexion_arquera": {
+"n": "Flexión arquera",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El brazo estirado solo acompaña: el peso va casi todo al lado que se dobla.",
+"alias": [
+"archer push up",
+"flexiones de arquero"
+],
+"como": [
+"Ponte en posición de flexión con las manos bastante más anchas que los hombros.",
+"Baja llevando el cuerpo hacia una mano, mientras el otro brazo queda estirado.",
+"Acerca el pecho a la mano que trabaja.",
+"Empuja hasta el centro y haz lo mismo hacia el otro lado."
+],
+"img": []
+},
+"sentadilla_camaron": {
+"n": "Sentadilla camarón",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Baja lento y toca apenas con la rodilla: no caigas sobre ella. Pon algo blando debajo.",
+"alias": [
+"shrimp squat",
+"sentadilla shrimp"
+],
+"como": [
+"Párate en una pierna y toma el pie de la otra por detrás.",
+"Estira el otro brazo al frente para no perder el equilibrio.",
+"Baja hasta que la rodilla de atrás toque suave el suelo.",
+"Sube empujando con todo el pie. Haz todas y cambia de pierna."
+],
+"img": []
+},
+"sentadilla_pistola": {
+"n": "Sentadilla pistola",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "unilateral_pierna",
+"why": "Patrón pierna a una pierna; principal cuádriceps.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Pide buen tobillo: si el talón se levanta, practica primero bajando a una silla.",
+"alias": [
+"pistol squat",
+"pistol",
+"sentadilla a una pierna"
+],
+"como": [
+"Párate en una pierna con la otra estirada al frente.",
+"Estira los brazos adelante para equilibrarte.",
+"Baja con control hasta el fondo, con el talón apoyado.",
+"Sube sin que la otra pierna toque el suelo. Haz todas y cambia."
+],
+"img": []
+},
+"flexion_pseudoplancha": {
+"n": "Flexión pseudoplancha",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"why": "Patrón empuje horizontal; principal pecho.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Mientras más adelante queden los hombros de las manos, más cuesta. Avanza de a poco por las muñecas.",
+"alias": [
+"pseudo planche push up",
+"flexión planche",
+"flexiones inclinadas adelante"
+],
+"como": [
+"Ponte en posición de flexión con las manos a la altura de la cintura y las puntas de los dedos hacia los lados.",
+"Inclina el cuerpo adelante hasta que los hombros pasen las manos.",
+"Baja sin perder esa inclinación, con los codos cerca del cuerpo.",
+"Empuja hasta estirar los brazos."
+],
+"img": []
+},
+"flexion_pino": {
+"n": "Flexión de pino en la pared",
+"eq": "Sin máquina",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical",
+"why": "Patrón empuje vertical; principal hombro anterior.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Aprende antes a subir y bajar del pino con control. Pon algo blando bajo la cabeza.",
+"alias": [
+"handstand push up",
+"hspu",
+"flexión vertical",
+"flexiones en parada de manos"
+],
+"como": [
+"Haz un pino contra la pared, con los talones apoyados y las manos un poco más anchas que los hombros.",
+"Aprieta abdomen y glúteos para no arquear la espalda.",
+"Dobla los codos y baja hasta que la cabeza quede cerca del suelo.",
+"Empuja hasta estirar los brazos."
+],
+"img": []
+},
+"dominada_arquera": {
+"n": "Dominada arquera",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Sirve de paso a la dominada a un brazo: el brazo estirado ayuda lo menos posible.",
+"alias": [
+"archer pull up",
+"dominadas de arquero"
+],
+"como": [
+"Cuélgate con un agarre bastante más ancho que los hombros.",
+"Sube llevando el cuerpo hacia una mano, mientras el otro brazo se estira.",
+"Pasa el mentón junto a la mano que trabaja.",
+"Baja al centro y haz lo mismo hacia el otro lado."
+],
+"img": [],
+"cuerpo": 1
+},
+"bandera_dragon": {
+"n": "Bandera dragón",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [
+"espalda"
+],
+"comp": true,
+"fat": "alta",
+"pat": "anti_extension",
+"why": "Patrón estabilidad del tronco; principal abdomen.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "El cuerpo baja recto como una tabla. Si se quiebra la cadera, dobla las rodillas.",
+"alias": [
+"dragon flag",
+"bandera de dragón"
+],
+"como": [
+"Acuéstate en un banco y sujétate del borde, detrás de la cabeza.",
+"Sube las piernas y la cadera hasta quedar apoyado en la espalda alta.",
+"Baja lento con el cuerpo recto, sin que la cadera se doble.",
+"Para antes de tocar el banco y vuelve a subir."
+],
+"img": []
+},
+"muscle_up": {
+"n": "Muscle-up",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"tri",
+"bi",
+"pecho"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"why": "Patrón tirón vertical; principal espalda.",
+"adj": "Si es la primera vez, parte liviano y busca el mínimo del rango con 1-2 en reserva.",
+"tec": "Domina antes las dominadas al pecho y los fondos en barra. Sube con fuerza y pasa los codos por encima en un solo movimiento.",
+"alias": [
+"muscle up",
+"muscleup",
+"subida de fuerza",
+"dominada con fondo"
+],
+"como": [
+"Cuélgate de la barra con las manos al ancho de hombros.",
+"Tira fuerte hasta llevar la barra al pecho bajo.",
+"Inclina el tronco adelante y pasa los codos por encima de la barra.",
+"Empuja hasta estirar los brazos y baja con control."
+],
+"img": [],
+"cuerpo": 1
 }
 },
 "BASE": [

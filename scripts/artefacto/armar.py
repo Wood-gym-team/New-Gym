@@ -10,7 +10,7 @@ OUT = os.path.join(ROOT, 'salida-artefacto')
 cache = os.path.join(OUT, 'fotos'); os.makedirs(cache, exist_ok=True)
 src = open(f'{APP}/catalogo.js', encoding='utf8').read()
 cat = json.loads(src[src.index('{'):src.rindex('}') + 1])
-def quieto(id):  # el cuadro quieto, chico; el movimiento no va: con los 301 el archivo pesaría más de 25 MB
+def quieto(id):  # el cuadro quieto, chico; el movimiento no va: con todos el archivo pesaría más de 25 MB
     fn = os.path.join(cache, id + '.webp')
     if not os.path.exists(fn):
         im = Image.open(f'{APP}/mov/{id}.webp').convert('RGBA'); im.thumbnail((300, 300)); im.save(fn, 'WEBP', quality=60)

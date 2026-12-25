@@ -47,13 +47,14 @@ def press_landmine(k):
         return dict(l=(en(lo*k),(1,0,0),L((.35,.2,-1),(.8,.1,-.6),k)),r=(h('pelvis',A3([-.168,.005,1.035])),(0,.25,-1),(-1,.55,-.1),(.35,-1,-.35)))
     V,h,R,M=posar(m,P,hombro=dict(l=L(.02,.14,k),r=0),encoge=dict(l=L(0,.12,k),r=0),**a,abiertas='r'); viste('press_landmine',V); g=A3(M['l'][0]); d=nz(g-o); cil(o,g+d*.14,.0135,E['acero'],10); cil(g-d*.26,g+d*.12,.0245,E['acero'],12); [disco(g-d*(.30+i*.05),d,E,.17,.045) for i in range(2)]; caja((o[0],o[1],.045),(.30,.30,.09),E['marco']); cil(o-d*.03,o+d*.10,.03,E['hierro'],12); return dict(az=64,el=10)
 # ---------- fondos
-def _fondos(k,ident,inc,el,pl,co,zb=1.32,abre=.03,cruza=True):
+def _fondos(k,ident,inc,el,pl,co,zb=1.32,abre=.03,cruza=True,anillas=None):
     E=equipo(); inc=L(*inc,k); e_,p_=L(el,pl,k); up=A3(UP(inc)); cad=A3([0,.02,1.45])
     pat=lambda h,R:lados(lambda s:pie(h,s,(SG[s]*.0,-.02,-1),(-SG[s]*(.11 if cruza else 0),1,-.20 if s=='l' else -.02),pf=35))
     for i in range(7):
         def m(h,R): return lados(lambda s:brazo(h,s,esp(D(e_,p_),s)+A3([SG[s]*abre,0,0]),A3([SG[s]*.02,L(0,-.10,k),-1]),(0,1,0)))
         V,h,R,M=posar(m,pat,n=2,cadera=cad,arriba=up,frente=(0,-1,0),cuello=(4,6),hombro=0,encoge=L(-.06,.10,k)); cad=cad+A3([0,-M['l'][0][1],zb-M['l'][0][2]])
     viste(ident,V); X=abs(M['l'][0][0])
+    if anillas: return anillas(E,X,zb)
     for s in(1,-1): cil((s*X,-.14,zb),(s*X,.16,zb),.0165,E['goma'],12); tubo((s*X,-.14,zb),(s*X,-.55,zb),E['marco'],.045); tubo((s*X,-.55,.03),(s*X,-.55,zb+.02),E['marco'],.06); tubo((s*X,-.75,.03),(s*X,.40,.03),E['marco'],.06)
     tubo((-X,-.55,zb-.25),(X,-.55,zb-.25),E['marco'],.05); tubo((-X,-.55,.03),(X,-.55,.03),E['marco'],.06); return dict(az=52,el=10)
 def fondos_pecho(k): return _fondos(k,'fondos_pecho',(12,34),(4,66),(84,-58),None,abre=.10)

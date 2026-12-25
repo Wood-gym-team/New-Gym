@@ -89,11 +89,12 @@ def step_up_barra(k):
     E=equipo(); zc=.36; inc=L(18,2,k); cy,cz=L((-.02,.875),(-.40,zc+cadera_z(6,.03,.0)),k); u=max(0,min(1,(k-.15)/.85)); u=suave(u); q=rad(38*math.sin(math.pi*u))
     P=lambda h,R:dict(l=plano(.11,-.42,'l',5,z=zc,polo=(.16,-1,0)),r=al_alcance(h,'r',((-.11,L(.10,-.42,max(0,(u-.30)/.70)),L(TOB,zc+TOB,min(1,u*1.9))+.07*math.sin(math.pi*u)),(-.08,-math.cos(q),-math.sin(q)),(-.14,-1,0),(0,-math.sin(q),math.cos(q))))); V,h,R,M=_paso('step_up_barra',_mb,P,cadera=(0,cy,cz),arriba=UP(inc),cuello=(-2,-4)); barra(_espalda(h),(1,0,0),E,discos=((.18,.045),)); caja((0,-.50,zc/2),(.62,.46,zc-.004),E['marco'],bis=.015); caja((0,-.50,zc-.014),(.60,.44,.022),E['goma'],bis=.006); return dict(az=60,el=10)
 # ---------- a una pierna: el pie de apoyo queda bajo el centro del cuerpo
-def _una(k,ident,th,inc,manos,carga,ym,py=.03,tmax=39,libre=(-28,-84),solo=False,**kw):
+def _una(k,ident,th,inc,manos,carga,ym,py=.03,tmax=39,libre=(-28,-84),solo=False,dob=None,rod0=5,pf=12,**kw):
     ic,tib=L(*inc,k),L(2,18,k); xp=.045; a=rad(L(*libre,k)); u=A3([0,math.sin(a),-math.cos(a)])
-    P=lambda h,R:dict(l=plano(xp,py,'l',8,polo=(.12,-1,0)),r=pie(h,'r',u+A3([-.03,0,0]),nz(u+A3([0,.05,0])),(0,-math.cos(a),-math.sin(a)*-1),pf=12))
+    f=nz(u+A3([0,.05,0])) if dob is None else dobla(u,L(*dob,k),(0,math.cos(a),math.sin(a)))      # dob = cuánto dobla la rodilla de la pierna libre
+    P=lambda h,R:dict(l=plano(xp,py,'l',8,polo=(.12,-1,0)),r=pie(h,'r',u+A3([-.03,0,0]),f,(0,-math.cos(a),-math.sin(a)),pf=pf))
     for i in range(9):
-        rd=L(5,th+tib,k); t=rd-tib; dy=LT_*math.sin(rad(t))-LC_*math.sin(rad(tib)); cad=(xp-J['thigh_l.head'][0]+.005,py+dy,cadera_z(rd,dy,.0)); kk=dict(cadera=cad,arriba=UP(ic),frente=(0,-1,0),cuello=(-ic*.16,-ic*.2),hombro=.05,**kw); V,h,R,M=posar(manos,P,n=2,calla=True,**kk); e=carga(h)[1]-ym
+        rd=L(rod0,th+tib,k); t=rd-tib; dy=LT_*math.sin(rad(t))-LC_*math.sin(rad(tib)); cad=(xp-J['thigh_l.head'][0]+.005,py+dy,cadera_z(rd,dy,.0)); kk=dict(cadera=cad,arriba=UP(ic),frente=(0,-1,0),cuello=(-ic*.16,-ic*.2),hombro=.05,**kw); V,h,R,M=posar(manos,P,n=2,calla=True,**kk); e=carga(h)[1]-ym
         if abs(e)<.002: break
         tib=max(-5,min(tmax,tib+max(-6,min(6,e/.013))))
     V,h,R,M=posar(manos,P,**kk)

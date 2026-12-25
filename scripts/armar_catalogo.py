@@ -25,7 +25,7 @@ CORTO = {
 }
 EQUIPO = {
     "barra": "Barra", "mancuernas": "Mancuernas", "maquina": "Máquina", "polea": "Polea",
-    "peso_corporal": "Sin máquina", "smith": "Smith", "otro": "Otro",
+    "peso_corporal": "Sin máquina", "smith": "Smith", "banda": "Banda elástica", "otro": "Otro",
 }
 PATRON = {
     "empuje_horizontal": "empuje horizontal", "empuje_inclinado": "empuje inclinado",

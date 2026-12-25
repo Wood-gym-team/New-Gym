@@ -93,7 +93,7 @@ def _flexion(k,ident,x,y,ab,gira=0,z_mano=0,z_pie=0,az=62,el=16,hacia=(.75,.75,.
     """ab = ángulo del cuerpo con el suelo (inicio, final), positivo con la cabeza más arriba; manos en (x, y) a la altura z_mano"""
     E=equipo(); a=math.radians(L(*ab,k)); P=lados(lambda s:en_punta(SG[s]*n_[0],n_[1],s,0,L(90-ab[0],90-ab[1],k),z=z_pie,polo=(0,-.2,-1)))
     t=(A3(P['l'][0])+A3(P['r'][0]))/2; up=A3([0,-math.cos(a),math.sin(a)]); fr=A3([0,-math.sin(a),-math.cos(a)]); cad=t+up*math.sqrt(pierna(3)**2-.015**2); g=math.radians(gira)
-    V,h,R,M=posar(par(lambda s:((s*x,y,z_mano+.002),(s*math.cos(g),math.sin(g)*1.,0),(s*hacia[0],*hacia[1:]),(-s*math.sin(g),-math.cos(g),0))),P,cadera=cad,arriba=up,frente=fr,curva=(0,0,0),cuello=(4,6),hombro=L(.06,0,k),abiertas=True); viste(ident,V); return E,dict(az=az,el=el)
+    V,h,R,M=posar(par(lambda s:((s*x,y,z_mano+.002),(s*math.cos(g),math.sin(g)*1.,0),(s*hacia[0],*hacia[1:]),(s*math.sin(g),-math.cos(g),0))),P,cadera=cad,arriba=up,frente=fr,curva=(0,0,0),cuello=(4,6),hombro=L(.06,0,k),abiertas=True); viste(ident,V); return E,dict(az=az,el=el)
 def flexiones_abiertas(k): return _flexion(k,'flexiones_abiertas',.43,-.185,(13.8,.9))[1]
 def flexiones_diamante(k): return _flexion(k,'flexiones_diamante',.085,-.10,(14.4,2.4),gira=-42,hacia=(.55,1,.45))[1]
 def flexiones_inclinadas(k):
