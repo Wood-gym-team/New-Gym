@@ -20,24 +20,39 @@ Franco la pidió el 2026-12-25: «mejora primero todo lo que tenemos, audita tod
 - [x] **Documentos atrasados:** `README.md` decía que la app no estaba empezada, y `ROADMAP.md` tenía como pendientes cosas ya hechas.
 - [x] **`verificar.sh`** ahora también avisa si un script de Python quedó con un error de escritura.
 
+### Segunda vuelta: ejercicio por ejercicio (2026-12-25)
+
+- [x] **Textos completos en los 341:** cómo ponerse, cómo tomarlo, hasta dónde llegar y cómo volver. 233 se escribieron de nuevo y a casi todos los demás se les retocó algo.
+- [x] **Texto y animación dicen lo mismo:** vuelos con la frente apoyada (decía pecho), laterales en máquina (decía pecho y la espalda va apoyada), cruce de polea (las manos se juntan más abajo), pinza de discos, abductores (un consejo contradecía a un paso) y jalón arrodillado (se llamaba remo).
+- [x] **Consejos sin respaldo, fuera o corregidos:** que juntar los pies en la prensa o la hack trabaja más el cuádriceps ([no hay diferencia clara](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7369968/)), que inclinarse en gemelos tipo burro estira más la pantorrilla, que el remo supino trabaja más el dorsal bajo y que el jalón supino usa más el bíceps.
+- [x] **Banco inclinado a unos 30° en todos los press** (antes unos decían 30° y otros 45°): [es donde más trabaja el pecho de arriba](https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505).
+- [x] **Seguridad:** topes en la prensa en Smith y en el press JM, seguros en prensas y hack, y sacar el pie con cuidado de la banda en dominadas.
+- [x] **Tipo y cansancio iguales en ejercicios iguales:** press de hombro en máquina de palanca, rodillo con barra y leñador de abajo hacia arriba.
+- [x] **Buscador:** salen nombres que llevaban a otro ejercicio («péndulo», «chin ups» en la dominada normal) y entran los que faltaban.
+- [x] **`validar_datos.py`** avisa si un texto queda muy corto, sin punto, en masculino o repetido, o si dos ejercicios se llaman igual.
+
 ## Tienen que decidir Franco e Italo
 
 Cambian lo que la gente ve en sus números, o borran algo. No se tocó nada de esto.
 
 ### Músculos secundarios (cada uno suma media serie en la semana)
 
-Ejercicios casi iguales suman distinto. Propuesta: que los del mismo movimiento sumen lo mismo. Falta respaldar cada fila con un estudio antes de aplicarla, y va a cambiar un poco las series de las semanas pasadas.
+Ejercicios casi iguales suman distinto. Esta es la propuesta completa, con lo que dicen los estudios. **No está aplicada:** cambia las series por músculo de todos, también las de semanas pasadas, así que necesita el sí de los dos.
 
-| Grupo | Hoy | Propuesta |
-|---|---|---|
-| [ ] Remos | 12 suman hombro posterior; 8 no (`remo_barra_supino`, `remo_smith`, `remo_landmine`, `remo_t_barra`, `remo_mancuerna_neutro`, `remo_polea_un_brazo`, `remo_polea_cuerda_alto`, `remo_banco_barra`) | Todos bíceps y hombro posterior; lumbar solo si el torso va inclinado sin apoyo |
-| [ ] Trapecio en remos | Lo suman `remo_barra`, `remo_t`, `remo_pecho_apoyado` y `remo_polea_cuerda_alto` | O todos los remos, o ninguno |
-| [ ] Sentadillas y zancadas | Aductores solo en `sentadilla`, `sentadilla_caja`, `sentadilla_abierta`, `prensa`, `hack_smith`, `bulgara`, `bulgara_sin_peso` y `zancadas` | Todas las que bajan profundo, o ninguna |
-| [ ] Aperturas de pecho | `cruce_polea`, `pec_deck`, `aperturas_mancuernas` y `aperturas_declinadas` no suman hombro anterior; las otras 5 sí | Todas |
-| [ ] Vuelos posteriores | `vuelos_posteriores` y `pec_deck_inverso` no suman trapecio; los otros 7 sí | Todos |
-| [ ] Curls de bíceps | 15 suman antebrazo y 11 no, sin un criterio claro | Solo los de agarre neutro o palmas abajo |
-| [ ] Dominadas | Antebrazo solo en supinas, neutras y con lastre | Todas o ninguna |
-| [ ] Curl femoral | Pantorrilla en 3 de 8 | Todos o ninguno |
+| Grupo | Propuesta | A cuántos les cambia | Respaldo |
+|---|---|---|---|
+| [ ] Remos | Todos suman hombro posterior | 8 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/26422610/): en el remo invertido pasa de 60 % de su máximo. En el sentado trabaja [menos que en el pec deck inverso](https://pubmed.ncbi.nlm.nih.gov/24947920/), por eso va como secundario |
+| [ ] Trapecio en remos | Todos suman trapecio | 16 | [Con estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC449729): la mayor actividad del trapecio medio fue en el remo sentado |
+| [ ] Sentadillas y prensas | Todas suman aductores | 13 | [Con estudio](https://link.springer.com/article/10.1007/s00421-019-04181-y): el aductor creció más con sentadilla profunda que con media. [Otro](https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/) también lo vio crecer |
+| [ ] Zancadas, búlgaras y a una pierna | Todas suman aductores | 14 | **Sin estudio directo encontrado.** Sería por igualdad con la sentadilla |
+| [ ] Aperturas de pecho | Todas suman hombro anterior | 4 | [Con estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC7675616): trabaja, aunque menos que en el press |
+| [ ] Vuelos posteriores | Todos suman trapecio | 2 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/12774999/): abrir los brazos hacia atrás es de lo que más activa el trapecio medio |
+| [ ] Curls de bíceps | Todos suman antebrazo | 11 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/36976950/): el braquiorradial trabaja con los tres agarres, también con la palma hacia arriba. Cambia la propuesta anterior, que lo dejaba solo para agarre neutro |
+| [ ] Dominadas | Todas suman antebrazo | 7 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/28011412/): actividad parecida con todos los agarres. Los jalones quedan como están: no se encontró medición |
+| [ ] Curl femoral | Todos suman pantorrilla | 5 | [Con estudio](https://pure.psu.edu/en/publications/examining-the-role-of-the-gastrocnemius-during-the-leg-curl-exerc/): el gemelo ayuda a doblar la rodilla |
+| [ ] `push_press` y `press_hombro_un_brazo` | Suman hombro lateral, como los otros press de hombro | 2 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/23096062/) en press con barra y mancuernas; a un brazo, por igualdad |
+| [ ] Peso muerto sumo y hexagonal | Suman lo mismo que el peso muerto (espalda y antebrazo) | 2 | **Sin estudio directo encontrado.** Por igualdad |
+| [ ] Hip thrust y puentes | Dejarlos sin cuádriceps | 0 | [Con estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/): el cuádriceps creció bastante menos que con sentadilla |
 
 ### Ejercicios que parecen repetidos
 
@@ -74,8 +89,6 @@ Unirlos ordena la lista, pero hay que pasar el historial de uno al otro para que
 
 ## Falta hacer en los ejercicios
 
-- [ ] **Pasos más completos:** los 61 básicos explican bien cada paso; muchos de los otros 280 son muy cortos.
-- [ ] **Dificultad parecida, dato distinto:** `rueda_abdominal` es aislado y de fatiga baja, y `rueda_barra`, compuesto y media. `press_hombro_maquina` es media y `press_hombro_palanca`, alta. Cambia el descanso que se sugiere.
 - [ ] **Colores del músculo:** el secundario se distingue poco del principal. Arreglarlo es volver a dibujar los 341.
 - [ ] **Músculo casi tapado** por la postura: abductores en máquina, plancha, curl femoral sentado, rotación externa con mancuerna y hip thrust. Hay que probar otros ángulos de cámara; mientras, la ficha igual muestra el muñeco con los músculos.
 - [ ] **La muñeca en la sentadilla frontal** pasa por 1° el límite que nos pusimos (91° y el tope es 90°). A la vista no se nota.

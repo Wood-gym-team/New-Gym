@@ -74,6 +74,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los 341 ejercicios, uno por uno
+
+- Franco pidió no fusionar todavía y mejorar antes cada detalle de los ejercicios que ya hay, sin sumar nuevos.
+- Textos de 327 ejercicios al día (233 escritos de nuevo): cómo ponerse, cómo tomarlo, hasta dónde llegar y cómo volver, comparados con su animación. Salieron consejos sin respaldo (pies juntos en la prensa para el cuádriceps, inclinarse en gemelos tipo burro, el supino para el dorsal bajo) y todos los press inclinados dicen unos 30°.
+- Cambian 5 nombres: «Jalón arrodillado en polea» (decía remo), «Vuelos posteriores con la frente apoyada», «Vuelos posteriores con el pecho apoyado», «Elevación lateral de lado en banco inclinado» y «Elevación lateral en polea a un brazo». Los `id` no cambian, así que el historial sigue igual, y el nombre anterior sigue sirviendo en el buscador.
+- Tipo y cansancio iguales en ejercicios iguales: `press_hombro_palanca`, `rueda_barra` y `lenador_bajo_alto`.
+- `validar_datos.py` revisa ahora también los textos (4 pasos, largo, punto, sin masculino, sin nombres repetidos).
+- **No se tocaron los músculos** principales ni secundarios. La propuesta completa, con los estudios, está en `docs/auditoria.md`: cambia las series de la semana y tienen que aprobarla Franco e Italo.
+- Pendiente: esa decisión. Commit: los de este PR (#225).
+
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Auditoría general
 
 - Franco pidió mejorar primero lo que ya hay, auditar todo y anotar cada cosa que falte, antes de sumar más ejercicios. La lista completa, con quién decide cada punto, está en `docs/auditoria.md`.
