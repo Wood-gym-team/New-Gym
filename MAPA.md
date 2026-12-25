@@ -54,7 +54,8 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arma scripts/dibujar_fondos.py
-  fotos/               fotos chicas (320 px) de free-exercise-db para tarjetas y listas (IMGM); las arma scripts/armar_miniaturas.py
+  mov/                 cada ejercicio con el modelo 3D: <id>.webp quieto (IMG) y <id>.avif en movimiento (exMov)
+  fotos/               fotos chicas de free-exercise-db; ya no se usan (las reemplaza mov/)
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
   datos-demo.js        datos de ejemplo en memoria (12 semanas): los usa el artefacto, las sesiones de ejemplo y el modo pruebas de Ajustes de administrador
   iconos/poses/        poses transparentes de la mascota para encabezados y secciones
