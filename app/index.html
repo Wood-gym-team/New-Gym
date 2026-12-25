@@ -395,7 +395,7 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .opts.mini .opt-n { font-size: var(--t-etiqueta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .opt.busy .opt-n { text-decoration: line-through; }
 .opts.mini .opt:not(.opt-more) { padding: 3px; display: block; }
-.opt-pic { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: var(--foto-fondo); }
+.opt-pic { position: relative; display: grid; grid-template-rows: 100%; /* conserva el alto aunque falte la imagen */ place-items: center; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: var(--foto-fondo); }
 .opt-pic picture { display: contents; }
 .opt-pic img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; display: block; }
 .opt-pic .opt-l { position: absolute; left: 3px; top: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }

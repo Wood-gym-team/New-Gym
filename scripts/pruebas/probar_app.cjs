@@ -350,6 +350,13 @@ const PRUEBAS = {
     p = await centro(pg, '#altMias .alt-asa'); q = await centro(pg, '#altMias > *', 1); await arrastrar(pg, p, [p[0], q[1] + 15], 'touchEnd', medio); igual(await alts(), [a, b, ...resto], 'opciones en la ventana');
     igual(await fantasmas(), 0, 'no queda nada colgado'); await pg.evaluate(() => act('altSheetClose')); igual(await pg.evaluate(() => !document.querySelector('#altMias')), true, 'después se sigue redibujando');
   },
+  // Sin la imagen el recuadro se achicaba y el botón ⋯ quedaba bajo el dedo (2026-12-25)
+  async 'sin señal y sin la imagen guardada, la opción igual se arrastra'({ pg }) {
+    await pg.route(/\/mov\//, r => r.abort()); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await espera(500);
+    const si = await pg.evaluate(() => DAY.findIndex(d => d.alts.length > 2)), alts = () => pg.evaluate(si => DAY[si].alts, si), [a, b, ...resto] = await alts(), opt = `[data-slot="${si}"] .opts .opt[data-a="pick"]`;
+    await pg.evaluate(([si, opt]) => { S.si = si; S.fold[si] = false; render(); document.querySelector(opt).scrollIntoView({ block: 'center' }); }, [si, opt]); await espera(300);
+    const p = await centro(pg, opt), q = await centro(pg, opt, 1); await arrastrar(pg, p, [q[0] + 15, p[1]]); igual(await alts(), [b, a, ...resto], 'orden de las opciones');
+  },
   async 'un segundo dedo a mitad de un arrastre no deja la app congelada'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await espera(500);
     const cdp = await pg.context().newCDPSession(pg), t = (type, ...ps) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: ps.map(([x, y], id) => ({ x, y, id })) });
