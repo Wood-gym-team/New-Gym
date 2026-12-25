@@ -1031,6 +1031,7 @@ main.app.pasando { opacity: 0; }
 .sem-fant.fuera { background: var(--bad); color: var(--surface); opacity: .9; }
 .sem-fant.fuera::before { content: "✕ "; }
 .sem-libre { padding: var(--e3) 2px; border-bottom: 1px solid var(--line); }
+.sem-libre:has(~ .sem-agregar) { padding-block: 0 var(--e2); border-bottom: 0; }
 .rut-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--e1); margin: 2px 0 var(--e2); }
 .rut-dias button { height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: var(--t-chico); font-weight: 600; }
 .rut-dias button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -2450,7 +2451,7 @@ const confirmarSalida = () => confirm('Tienes una sesión en curso. Si sales, se
 // ejercicio activo, y al volver guarda y dibuja. Devuelven true si llamaron a otro botón, que ya lo hizo.
 const NAV_ACC = {
   // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-  tab(v) { S.pag = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
+  tab(v) { S.pag = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
   home() { S.home = true; window.scrollTo(0, 0); },
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
@@ -2837,6 +2838,7 @@ function render() {
   ${S.perfilF && !S.perfilF.pagina ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
+  ${S.semAgrega != null ? semAgregaSheet() : ''}
   ${S.crearVer ? crearSheet() : ''}
   ${S.base ? baseSheet() : ''}
   ${S.restF && S.restEnd && vista === 'sesion' && !editando ? restSheet() : ''}

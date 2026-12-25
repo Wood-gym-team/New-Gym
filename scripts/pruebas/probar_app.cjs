@@ -302,6 +302,21 @@ const PRUEBAS = {
     await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="0,${id}"]`), await centro(pg, '.sem-dia[data-sem="2"]')); igual([await ficha(0), await ficha(2)], [[a], [b]], 'se lleva solo la segunda');
     await arrastrar(pg, await centro(pg, '.sem-rec'), await centro(pg, '.sem-dia[data-sem="4"]')); igual(await pg.evaluate(() => semRecup()), 4, 'Series pendientes cambia de día');
   },
+  // Franco 2026-12-24: al tocar un día vacío se puede agregar un entrenamiento
+  async 'la semana: tocar un día vacío deja agregarle un entrenamiento'({ pg }) {
+    await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes');
+    const id = await pg.evaluate(() => { const id = RUT.filter(x => !interna(x))[1].id; semCump = d => d === 3 ? 'ok' : null; S.semana = [[id], [], [], [], [], [], []]; S.semRecup = 6; act('tab', 'hoy'); return id; });
+    const abierta = () => pg.evaluate(() => { const h = document.querySelector('.emp-sheet'); return h && h.querySelector('.eyebrow').textContent; }), tocar = d => pg.tap(`.sem-dia[data-sem="${d}"]`);
+    await tocar(0); igual(await abierta(), null, 'un día con rutina no abre nada');
+    await tocar(6); igual(await abierta(), null, 'el de Series pendientes tampoco');
+    await tocar(3); igual([await abierta(), await pg.evaluate(() => !!document.querySelector('.sem-agregar'))], [null, true], 'uno ya entrenado deja solo el botón');
+    await tocar(2); igual(await abierta(), 'Miércoles', 'el vacío abre la ventana');
+    await pg.evaluate(() => act('semAgregaNo')); igual(await pg.evaluate(() => [semIds(2).length, semVista()]), [0, 2], 'cerrar no agrega nada y el día queda elegido');
+    await pg.tap('.sem-agregar'); await pg.tap(`.emp-sheet [data-v="2,${id}"] .rut-play`);
+    igual([await pg.evaluate(() => semIds(2)), await abierta(), await pg.evaluate(() => !!document.querySelector('.sem-agregar'))], [[id], null, false], 'queda puesta y se cierra');
+    // «+ Crear rutina» desde ahí: la nueva queda en ese día
+    await tocar(4); await pg.tap('.emp-sheet [data-a="rutNew"]'); await pg.tap('[data-a="crearManual"]'); igual(await pg.evaluate(() => [S.edNuevaDia, S.semAgrega]), [4, null], 'la rutina nueva es para el viernes');
+  },
   async 'la semana: un día libre sin entrenar queda sin color, aunque sea hoy o el elegido'({ pg }) {
     await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo), 'la primera lectura'); await pg.evaluate(() => { recargarRegistro = cargarRutinas = cargarAjustes = async () => {}; }); await espera(300);
     await pg.clock.setFixedTime(new Date(2026, 11, 23, 18)); // miércoles

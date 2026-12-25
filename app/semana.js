@@ -70,6 +70,21 @@ function semHtml() {
       <span class="sem-n">Todas</span><span class="sem-arr"><span class="sem-cal" aria-hidden="true">${'<i></i>'.repeat(4)}</span></span><span class="sem-lista">${n} ${n === 1 ? 'rutina' : 'rutinas'}</span>
     </button></div>`;
 }
+// Día sin nada puesto: ni rutinas ni Series pendientes. Al tocarlo se ofrece agregar un entrenamiento (Franco 2026-12-24)
+const semVacio = d => d < 7 && !semIds(d).length && !(d === semRecup() && RUT.some(x => x.auto));
+function semAgregaSheet() {
+  const d = S.semAgrega, xs = RUT.filter(x => !interna(x) && x.id !== S.edNueva);
+  const item = x => { const dias = semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ');
+    return `<div class="rut-item" data-a="semAgregaPon" data-v="${d},${x.id}">
+      <button class="rut-go" data-a="semAgregaPon" data-v="${d},${x.id}" aria-label="Agregar ${esc(x.name)} al ${SEM_L[d].toLowerCase()}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length ? `${x.slots.length} ejercicios · ~${rutMins(x.slots)}&nbsp;min` : 'Sin ejercicios'}</span>${dias ? `<span>${dias}</span>` : ''}</span></span></button>
+      <span class="rut-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M4.3 1.2h1.4v3.1h3.1v1.4H5.7v3.1H4.3V5.7H1.2V4.3h3.1z"/></svg></span>
+    </div>`; };
+  return `<div class="sheet-bg" data-a="semAgregaNo"><div class="sheet emp-sheet" data-a="noop">
+    <span class="eyebrow">${SEM_L[d]}</span><h2>Agregar entrenamiento</h2>
+    ${xs.length ? `<div class="rut-list">${xs.map(item).join('')}</div>` : '<p class="small muted">Todavía no tienes rutinas. Crea la primera y queda puesta en este día.</p>'}
+    <button class="btn ${xs.length ? 'ghost' : 'primary'} block" data-a="rutNew">+ Crear rutina</button>
+  </div></div>`;
+}
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
@@ -98,6 +113,7 @@ function viewInicio() {
     ${semHtml()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
+    ${semVacio(sel) ? `<button class="btn ghost block sem-agregar" data-a="semAgrega" data-v="${sel}">+ Agregar entrenamiento</button>` : ''}
     ${sesionesAnteriores()}`;
 }
 
@@ -105,7 +121,11 @@ function viewInicio() {
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const SEMANA_ACC = {
   rutVer(v) { S.rutVer = S.rutVer === +v ? null : +v; },
-  semVer(v) { S.semDia = +v; S.rutVer = null; },
+  // tocar un día vacío abre altiro la ventana para agregarle algo; si ya se entrenó ese día, queda solo el botón de abajo
+  semVer(v) { S.semDia = +v; S.rutVer = null; if (semVacio(+v) && !semCump(+v)) S.semAgrega = +v; },
+  semAgrega(v) { S.semDia = +v; S.semAgrega = +v; },
+  semAgregaNo() { S.semAgrega = null; },
+  semAgregaPon(v) { const [d, id] = v.split(','); S.semAgrega = null; semPoner(id, +d); semGuardar(); },
   semRecup(v) { semRecupPoner(+v); },
   semTog(v) { const [d, id] = v.split(','); if (semDiasDe(id).includes(+d)) semQuitar(id, +d); else semPoner(id, +d); semGuardar(); },
   rutGo(v) {

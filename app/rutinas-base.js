@@ -86,7 +86,7 @@ function baseSheet() {
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const BASE_ACC = {
   // «+ Crear rutina» pregunta cómo: a mano o según el objetivo (Italo 2026-12-22: lo de «Rutinas guiadas» va aquí dentro)
-  rutNew() { S.crearVer = S.empVer ? 'emp' : 'sem'; S.empVer = false; },
+  rutNew() { S.crearVer = S.empVer ? 'emp' : 'sem'; S.empVer = false; S.semAgrega = null; },
   crearCerrar() { S.crearVer = null; },
   crearObjetivo() { S.crearVer = null; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; },
   crearManual() {
