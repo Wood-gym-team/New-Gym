@@ -29,6 +29,7 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 | Archivo | Qué hace |
 |---|---|
 | `ejercicios.py` | una función por ejercicio: pose, equipo, músculos y cámara, para cualquier momento `k` entre 0 y 1. **Acá se agregan los nuevos** |
+| `biomecanica.py`, `rangos.py` | miden los ángulos del esqueleto en cada ejercicio y los comparan con rangos, cada uno con su estudio o anotado como criterio sin estudio todavía. **Un ejercicio nuevo no se da por listo hasta que `python3 biomecanica.py <ejercicio>` termina en `BIOMECÁNICA OK`** |
 | `pose.py` | mueve el cuerpo (se dice dónde van manos y pies, y brazos y piernas llegan solos) y arma barras, mancuernas, cajas y tubos |
 | `escena.py` | madera, luces, cámara y encuadre 3:2 |
 | `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz` |

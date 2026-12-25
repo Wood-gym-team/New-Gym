@@ -7,10 +7,25 @@ def L(a,b,k):
     # punto intermedio entre inicio y final; sirve para números, puntos y listas anidadas
     return tuple(L(u,v,k) for u,v in zip(a,b)) if isinstance(a,(tuple,list)) else a+(b-a)*k
 TOB=.114   # altura del tobillo con zapatilla
+def pierna(rod,s='l'):
+    # distancia cadera-tobillo con la rodilla doblada `rod` grados
+    a=np.linalg.norm(J[f'calf_{s}.head']-J[f'thigh_{s}.head']); b=np.linalg.norm(J[f'foot_{s}.head']-J[f'calf_{s}.head']); return math.sqrt(a*a+b*b+2*a*b*math.cos(math.radians(rod)))
+def cadera_z(rod,dy,dx): return TOB+math.sqrt(pierna(rod)**2-dy*dy-dx*dx)      # altura de la cadera para esa rodilla; dy, dx = cuánto se aparta del tobillo
+def alcance(codo):
+    # distancia hombro-agarre con el codo doblado `codo` grados
+    a=np.linalg.norm(J['lowerarm_l.head']-J['upperarm_l.head']); m=J['hand_l.head']-J['lowerarm_l.head']; b=np.linalg.norm(m); v=A3(AG['l']['centro'])-J['hand_l.head']; lar=float(v@m/b); pal=math.sqrt(max(float(v@v)-lar*lar,0))
+    return math.hypot(math.sqrt(a*a+b*b+2*a*b*math.cos(math.radians(codo)))+lar,pal)-.004
+def colgando(h,x,y,codo=5):
+    # altura a la que quedan las manos si los brazos cuelgan casi estirados
+    q=h('clavicle_l',J['upperarm_l.head']); return q[2]-math.sqrt(alcance(codo)**2-(x-q[0])**2-(y-q[1])**2)
+PIERNAS=W0[:,[i for i,b in enumerate(B) if b.split('_')[0] in('thigh','calf')]].sum(1)>.6
+def pegada(V,z,x=.24):
+    # y de una barra que roza las piernas por delante a la altura z
+    q=V[PIERNAS&(np.abs(V[:,2]-z)<.035)&(np.abs(V[:,0])<x)]; return q[:,1].min()-.019
 def press_banca(k):
     E=equipo(); z=.45
-    g=L((.42,1.065),(.35,.785),k); bar=A3([0,g[0],g[1]])
-    V,h,_=posa((0,0,z+.125),(0,1,.02),(0,0,1),par(lambda s:((s*.38,*g),(s,0,0),(s*(.55),-.5,-.6))),par(lambda s:((s*.29,-.37,TOB),abierto(s,14),(s*.35,-.2,1))),curva=(-6,-6,2),cuello=(4,6),hombro=.10)
+    g=L((.47,1.075),(.36,.712),k); bar=A3([0,g[0],g[1]])
+    V,h,_=posa((0,0,z+.125),(0,1,.02),(0,0,1),par(lambda s:((s*.39,*g),(s,0,0),(s*.75,-.45,-.6))),par(lambda s:((s*.29,-.37,TOB),abierto(s,14),(s*.35,-.2,1))),curva=(-6,-6,2),cuello=(4,6),hombro=.10)
     muneco(V,{'pecho'},{'triceps','hombro_anterior'}); barra(bar,(1,0,0),E)
     caja((0,.36,z-.035),(.30,1.22,.07),E['tapiz'],bis=.02); tubo((0,-.16,z-.08),(0,.86,z-.08),E['marco'])
     for y in(-.10,.80): tubo((0,y,.052),(0,y,z-.107),E['marco'])
@@ -19,20 +34,20 @@ def press_banca(k):
     tubo((-.475,.80,.025),(.475,.80,.025),E['marco'])
     return dict(obj=(0,.16,.56),dist=4.5,az=152,el=38)
 def sentadilla(k):
-    E=equipo(); inc,hz,cur=L((4,.912,(0,0,2)),(36,.50,(-4,-4,-2)),k); y=0
+    E=equipo(); inc,hz,cur=L((3,.898,(0,0,0)),(35,.475,(0,0,0)),k); y=0
     for _ in range(6):
         up=(0,-math.sin(math.radians(inc)),math.cos(math.radians(inc)))
-        a=dict(cadera=(0,y,hz),arriba=up,frente=(0,-1,0),pies=par(lambda s:((s*.21,.03,TOB),abierto(s,26),(s*.70,-1,0))),curva=cur,cuello=(-inc*.25,-inc*.25))
+        a=dict(cadera=(0,y,hz),arriba=up,frente=(0,-1,0),pies=par(lambda s:((s*.21,.03,TOB),abierto(s,24),(s*.45,-1,0))),curva=cur,cuello=(-inc*.12,-inc*.18))
         V,h,_=posa(manos=par(lambda s:((s*.4,0,1.2),(s,0,0),(0,1,-1))),**a); b=h('spine_03',J['spine_03.tail']+A3([0,.092,.002])); y+=-.045-b[1]
     V,h,_=posa(manos=par(lambda s:((s*.42,b[1],b[2]),(s,0,0),(s*.25,.75,-1))),hombro=.05,**a)
     muneco(V,{'cuadriceps'},{'gluteo','aductor','isquios','lumbar'}); barra(b,(1,0,0),E); return dict(obj=(0,0,.80),dist=5.2,az=38,el=9)
 def jalon(k):
-    E=equipo(); g=L((-.12,1.66),(-.24,1.14),k); inc=L(-6,-16,k); up=(0,-math.sin(math.radians(inc)),math.cos(math.radians(inc)))
-    V,h,_=posa((0,0,.625),up,(0,-1,0),par(lambda s:((s*.43,*g),(s,0,L(-.12,-.05,k)),(s*.7,.25,-1))),par(lambda s:((s*.21,-.36,TOB),abierto(s,8),(s*.1,-1,1))),curva=(0,-2,-4),cuello=(-2,-4),hombro=L(.42,0,k),encoge=L(.12,-.06,k))
+    E=equipo(); g=L((-.065,1.703),(-.075,1.085),k); inc=L(-4,-10,k); up=(0,-math.sin(math.radians(inc)),math.cos(math.radians(inc)))
+    V,h,_=posa((0,0,.625),up,(0,-1,0),par(lambda s:((s*.43,*g),(s,0,L(-.12,-.05,k)),(s*.9,-.3,-1))),par(lambda s:((s*.21,-.36,TOB),abierto(s,8),(s*.1,-1,1))),curva=(0,-2,-4),cuello=(-2,-4),hombro=L(.42,0,k),encoge=L(.12,-.06,k))
     muneco(V,{'dorsal'},{'biceps'})
     c=A3([0,*g]); cil(c-A3([.40,0,0]),c+A3([.40,0,0]),.014,E['acero'],10)
     for s in(1,-1): cil(c+A3([s*.39,0,0]),c+A3([s*.56,0,-.06]),.017,E['goma'],10)
-    top=A3([0,-.17,2.12]); cil(c,c+A3([0,0,.07]),.02,E['acero'],8); cil(c+A3([0,0,.05]),top,.0055,E['acero'],6)
+    top=A3([0,-.11,2.12]); cil(c,c+A3([0,0,.07]),.02,E['acero'],8); cil(c+A3([0,0,.05]),top,.0055,E['acero'],6)
     cil(top+A3([-.018,0,.02]),top+A3([.018,0,.02]),.055,E['hierro'],18)
     tubo((0,-.10,2.19),(0,-.86,2.19),E['marco'],.06); tubo((0,-.80,.03),(0,-.80,2.19),E['marco'],.07); tubo((-.32,-.80,.03),(.32,-.80,.03),E['marco'],.06); tubo((0,-.80,.03),(0,.16,.03),E['marco'],.06)
     sub=L(0,.42,k)
@@ -42,15 +57,18 @@ def jalon(k):
     cil((-.29,-.25,.785),(.29,-.25,.785),.055,E['tapiz'],14); tubo((0,-.46,.03),(0,-.46,.79),E['marco'],.045); tubo((0,-.46,.785),(0,-.25,.785),E['marco'],.04)
     return dict(obj=(0,-.24,1.06),dist=6.1,az=142,el=9)
 def laterales(k):
-    E=equipo(); a=math.radians(L(14,91,k)); ra=L(.565,.555,k)   # la mancuerna sube en arco alrededor del hombro
-    f=lambda s:((s*(.222+ra*math.sin(a)),L(-.05,-.13,k),1.385-ra*math.cos(a)),(s*.11,1,L(0,.10,k)),(s*L(.5,.15,k),L(1,.8,k),L(0,-.55,k)))
-    V,h,_=posa((0,0,.915),(0,-.05,1),(0,-1,0),par(f),par(lambda s:((s*.15,.02,TOB),abierto(s,16),(s*.15,-1,0))),curva=(0,0,2),hombro=L(.05,.12,k),encoge=L(0,.10,k))
+    E=equipo(); el=math.radians(L(12,90,k)); pl=math.radians(L(30,41,k)); C=J['upperarm_l.head']; ra=alcance(12); u=A3([math.sin(el)*math.cos(pl),-math.sin(el)*math.sin(pl),-math.cos(el)]); q=C
+    for i in range(4):
+        # el brazo sube en el plano de la escápula (30 grados adelante) hasta la altura del hombro, con el codo apenas doblado
+        g=q+u*ra; f=lambda s:((s*g[0],g[1],g[2]),(s*math.sin(pl),math.cos(pl),0),(s*.3,1,-.2) if k<.5 else (s*.15,.9,-.45)); V,h,_r=posa((0,0,cadera_z(8,.03,.045)),(0,-.02,1),(0,-1,0),par(f),par(lambda s:((s*.15,.03,TOB),abierto(s,12),(s*.2,-1,0))),hombro=L(.03,.08,k),encoge=L(0,.05,k),avisa=i>2); q=h('clavicle_l',J['upperarm_l.head'])
     muneco(V,{'hombro_lateral'},set())
     for s in(1,-1): c,e,_=f(s); mancuerna(c,e,E)
     return dict(obj=(0,0,.88),dist=5.2,az=30,el=26)
 def rumano(k):
-    E=equipo(); inc,hz,cy,by,bz=L((3,.912,0,-.175,.845),(72,.83,.27,-.125,.49),k); bz+=.03*math.sin(math.pi*k); up=(0,-math.sin(math.radians(inc)),math.cos(math.radians(inc)))
-    V,h,_=posa((0,cy,hz),up,(0,-1,0),par(lambda s:((s*.33,by,bz),(s,0,0),L((s*.6,.8,0),(s*.8,.5,.2),k))),par(lambda s:((s*.14,.03,TOB),abierto(s,10),(s*.1,-1,0))),curva=L((0,0,2),(2,2,0),k),cuello=L((0,0),(-16,-14),k),hombro=L(.02,.2,k))
+    E=equipo(); inc,cy=L((2,.035),(68,.215),k); up=(0,-math.sin(math.radians(inc)),math.cos(math.radians(inc))); hz=cadera_z(16,cy-.03,.035); by,bz=L((-.13,.85),(-.05,.53),k)
+    for i in range(6):
+        # rodilla fija cerca de 15 grados, espalda neutra, brazos colgando y barra pegada a las piernas
+        V,h,_r=posa((0,cy,hz),up,(0,-1,0),par(lambda s:((s*.33,by,bz),(s,0,0),(s*.6,.8,0))),par(lambda s:((s*.14,.03,TOB),abierto(s,10),(s*.18,-1,0))),cuello=L((0,0),(-6,-8),k),hombro=L(.02,.10,k),avisa=i>4); by=pegada(V,bz); bz=colgando(h,.33,by)
     muneco(V,{'isquios','gluteo'},{'lumbar'}); barra((0,by,bz),(1,0,0),E); return dict(obj=(0,.02,.80),dist=5.2,az=118,el=9)
 TODOS=dict(press_banca=press_banca,sentadilla=sentadilla,jalon=jalon,laterales=laterales,rumano=rumano)
 def puntos():

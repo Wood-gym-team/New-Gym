@@ -9,7 +9,7 @@ def mezcla(R1,R2,t):
     a=Matrix(R1.tolist()).to_quaternion(); b=Matrix(R2.tolist()).to_quaternion(); return A3(a.slerp(b,t).to_matrix())
 def ik(a,b,l1,l2,polo):
     v=b-a; D=np.linalg.norm(v); D2=min(D,(l1+l2)*.9995); u=v/D; x=(l1*l1-l2*l2+D2*D2)/(2*D2); h=math.sqrt(max(l1*l1-x*x,0)); p=A3(polo,float); p=nz(p-u*(p@u)); return a+u*x+p*h, a+u*D2
-def posa(cadera,arriba,frente,manos,pies,curva=(0,0,0),cuello=(0,0),hombro=.0,encoge=0,munecas=0):
+def posa(cadera,arriba,frente,manos,pies,curva=(0,0,0),cuello=(0,0),hombro=.0,encoge=0,munecas=0,avisa=True):
     """manos/pies: dict l/r. mano=(centro del agarre, eje índice->meñique, polo del codo). pie=(tobillo, dirección, polo rodilla[, arriba])"""
     R={};T={}
     up=nz(arriba); fr=A3(frente,float); fr=nz(fr-up*(fr@up)); back=-fr; left=np.cross(back,up); Rp=np.stack([left,back,up],1)
@@ -39,12 +39,12 @@ def posa(cadera,arriba,frente,manos,pies,curva=(0,0,0),cuello=(0,0),hombro=.0,en
         pon(u,gira(b0-a0,p0,el-sh,pr),sh); Rf=gira(m0-b0,p0,wr-el,pr); Rf2=Rh@np.eye(3)
         tw=gira(m0-b0,R[u].T@pr*0+k0,wr-el,eje); pon(f,mezcla(Rf,tw,.55),el); pon(h,Rh,wr)
         falta=np.linalg.norm(wr+Rh@(ag-J[h+'.head'])-g)
-        if falta>.012: print('mano no llega',s,round(falta,3))
+        if avisa and falta>.012: print('mano no llega',s,round(falta,3))
         tb,df,pr=[A3(x,float) for x in pies[s][:3]]; au=A3(pies[s][3],float) if len(pies[s])>3 else A3([0,0,1.])
         t=f'thigh_{s}'; k=f'calf_{s}'; p=f'foot_{s}'; hi=hacia('pelvis',J[t+'.head']); l1=np.linalg.norm(J[k+'.head']-J[t+'.head']); l2=np.linalg.norm(J[p+'.head']-J[k+'.head'])
         kn,an=ik(hi,tb,l1,l2,pr); fr0=A3([0,-1.,0]); pon(t,gira(J[k+'.head']-J[t+'.head'],fr0,kn-hi,pr),hi); pon(k,gira(J[p+'.head']-J[k+'.head'],fr0,an-kn,pr),kn)
         d0=J[f'ball_{s}.head']-J[p+'.head']; d0[2]=0; pon(p,gira(A3([0,0,1.]),d0,au,df),an); R[f'ball_{s}']=R[p];T[f'ball_{s}']=T[p]
-        if np.linalg.norm(an-tb)>.012: print('pie no llega',s,round(float(np.linalg.norm(an-tb)),3))
+        if avisa and np.linalg.norm(an-tb)>.012: print('pie no llega',s,round(float(np.linalg.norm(an-tb)),3))
     V=np.zeros_like(V0)
     for b in R: V+=W0[:,[IX[b]]]*(V0@R[b].T+T[b])
     return V,hacia,R
