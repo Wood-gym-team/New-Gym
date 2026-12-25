@@ -27,9 +27,9 @@ def mezcla(R1,R2,t):
     a=Matrix(R1.tolist()).to_quaternion(); b=Matrix(R2.tolist()).to_quaternion(); return A3(a.slerp(b,t).to_matrix())
 def ik(a,b,l1,l2,polo):
     v=b-a; D=np.linalg.norm(v); D2=min(D,(l1+l2)*.9995); u=v/D; x=(l1*l1-l2*l2+D2*D2)/(2*D2); h=math.sqrt(max(l1*l1-x*x,0)); p=A3(polo,float); p=nz(p-u*(p@u)); return a+u*x+p*h, a+u*D2
-def posa(cadera,arriba,frente,manos,pies,curva=(0,0,0),cuello=(0,0),hombro=.0,encoge=0,munecas=0,avisa=True,abiertas=False):
+def posa(cadera,arriba,frente,manos,pies,curva=(0,0,0),cuello=(0,0),hombro=.0,encoge=0,munecas=0,avisa=True,abiertas=False,suelta=0):
     """manos/pies: dict l/r. mano=(centro del agarre, eje índice->meñique, polo del codo[, hacia dónde van los dedos]). pie=(tobillo, dirección, polo rodilla[, arriba[, dedos doblados]]).
-    hombro, encoge: número o dict l/r. abiertas: palmas apoyadas en vez de puños (True las dos; 'l' o 'r', una)"""
+    hombro, encoge: número o dict l/r. abiertas: palmas apoyadas en vez de puños (True las dos; 'l' o 'r', una). suelta: cuánto se abre el puño, de 0 a 1"""
     R={};T={}
     up=nz(arriba); fr=A3(frente,float); fr=nz(fr-up*(fr@up)); back=-fr; left=np.cross(back,up); Rp=np.stack([left,back,up],1)
     hip0=(J['thigh_l.head']+J['thigh_r.head'])/2
@@ -65,6 +65,7 @@ def posa(cadera,arriba,frente,manos,pies,curva=(0,0,0),cuello=(0,0),hombro=.0,en
         d0=J[f'ball_{s}.head']-J[p+'.head']; d0[2]=0; pon(p,gira(A3([0,0,1.]),d0,au,df),an); pon(f'ball_{s}',R[p]@Rx(-pies[s][4] if len(pies[s])>4 else 0),R[p]@J[f'ball_{s}.head']+T[p])
         if avisa and np.linalg.norm(an-tb)>.012: print('pie no llega',s,round(float(np.linalg.norm(an-tb)),3))
     V=np.zeros_like(V0); Vr=V0 if not abiertas else VAB if abiertas is True else np.where((V0[:,0]*(1 if abiertas=='l' else -1)>0)[:,None],VAB,V0)
+    if suelta: Vr=Vr+(VAB-Vr)*suelta
     for b in R: V+=W0[:,[IX[b]]]*(Vr@R[b].T+T[b])
     V=tela(V)
     REG.update(p=(V,hacia,R),manos=manos); return V,hacia,R

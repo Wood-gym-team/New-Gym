@@ -52,6 +52,10 @@ FUENTES={
  'rotacion_externa':('Siete ejercicios de rotación externa, entre ellos acostado de lado y de pie con el codo pegado al cuerpo','Reinold et al. 2004','https://pubmed.ncbi.nlm.nih.gov/15296366/'),
  'vuelos_agarre':('Apertura hacia atrás en máquina: con las palmas enfrentadas trabaja más el hombro posterior que con las palmas hacia abajo','Schoenfeld et al. 2013','https://pubmed.ncbi.nlm.nih.gov/23302754/'),
  'triceps_ejercicios':('Midió el tríceps en ocho ejercicios, entre ellos patada, polea con barra y con cuerda, extensión acostado y sobre la cabeza','Boehler, tesis de la Universidad de Wisconsin-La Crosse','https://minds.wisc.edu/items/4876923b-3a14-47c3-9a69-decf731bd027'),
+ 'curl_agarre':('Curl con la palma arriba, enfrentada y abajo: con la palma arriba el bíceps trabaja más','Coratella et al. 2023',pmc(10054060)),
+ 'curl_barras':('Curl con barra recta, barra Z y mancuernas: entre barra recta y barra Z casi no hay diferencia','Marcolin et al. 2018',pmc(6047503)),
+ 'curl_banco':('Curl inclinado, normal y en banco Scott: el inclinado y el normal mantienen el bíceps activo en todo el recorrido; el Scott, sobre todo con el brazo casi estirado','Oliveira et al. 2009','https://jssm.org/jssm-08-24.xml-abst'),
+ 'curl_inclinado_scott':('Nueve semanas de curl inclinado o en banco Scott: el inclinado hizo crecer más la parte alta y el Scott, la parte baja','ensayo de 2025 con 63 mujeres','https://pubmed.ncbi.nlm.nih.gov/39809454/'),
 }
 # media más una desviación de Moromizato 2016; el tobillo con carga usa Baumbach 2014 y el hombro hacia atrás se mira en cada ejercicio
 LIMITES={'codo':(-10,148),'rodilla':(-8,154),'cadera_flex':(-21,135),'tobillo':(-46,58),'muneca':(-99,90),'columna':(-37,45),'columna_lado':(-28,28),'columna_giro':(-59,59),'hombro_abre':(0,180)}
@@ -73,6 +77,10 @@ FRONT=junta(PIE,todo(codo=(0,30)),{0:{'hombro_abre':(8,35)},1:{'hombro_abre':(95
 LAT=junta(CODO_FIJO(3,25),{0:{'hombro_abre':(0,28)},.5:{'hombro_plano':(15,42)},1:{'hombro_abre':(80,100),'hombro_plano':(20,42)}}); LAT1={k:{(q if q[-2:]=='_l' else q+'_l'):v for q,v in d.items()} for k,d in LAT.items()}
 VUE=junta(CODO_FIJO(8,30),{1:{'hombro_abre':(70,95),'hombro_plano':(-20,10)}}); VUEL=['codo apenas doblado y sin cambiar','los brazos suben en línea con los hombros']
 CODO=lambda a,b,c,d:{0:{'codo':(a,b)},1:{'codo':(c,d)}}; QUI='el brazo no se mueve: solo trabaja el codo'
+CUR=junta(todo(hombro_abre=(0,25)),{0:{'codo':(0,20)},1:{'codo':(115,140)}}); CURV=['el codo no se adelanta','el cuerpo no se balancea']
+_uno=lambda d,s='l':{k:{(q if q[-2:]=='_'+s else q+'_'+s):v for q,v in e.items()} for k,e in d.items()}
+CUR_ALT=junta(todo(hombro_abre=(0,25)),{0:{'codo_l':(0,20),'codo_r':(115,140)},1:{'codo_l':(115,140),'codo_r':(0,20)}})
+SCOTT=junta(RECTA,todo(hombro_abre=(40,75),hombro_plano=(80,100)),{0:{'codo':(5,25)},1:{'codo':(115,140)}}); MUN='solo se mueve la muñeca: el antebrazo queda apoyado y quieto'; SIN='sin estudio propio: el recorrido es el normal de la muñeca'
 VERT='antebrazo casi vertical bajo el peso'; NEU='columna neutra'; ESCO='el tronco no se balancea'
 RANGOS={
  # empuje
@@ -230,6 +238,43 @@ RANGOS={
  'triceps_cuerda_sobre_cabeza':R_(junta(RECTA,todo(hombro_abre=(140,175),tronco=(20,40)),CODO(100,125,0,15)),['triceps_cabeza','triceps_ejercicios'],[QUI,'la espalda no se arquea']),
  'patada_triceps':R_(junta(RECTA,todo(tronco=(65,90),hombro_abre_l=(0,30)),{0:{'codo_l':(80,100),'antebrazo_vert_l':(160,180)},1:{'codo_l':(0,15)}}),['triceps_ejercicios'],['el brazo queda paralelo al tronco y quieto']),
  'patada_triceps_dos':R_(junta(RECTA,todo(tronco=(55,80),hombro_abre=(0,30),rodilla=(10,40)),{0:{'codo':(80,100),'antebrazo_vert':(155,180)},1:{'codo':(0,15)}}),['triceps_ejercicios'],['el brazo queda paralelo al tronco y quieto',NEU]),
+ # bíceps
+ 'curl_barra':R_(junta(PIE,CUR,todo(agarre_hombros=(.85,1.1))),['curl_recorrido','curl_barras','curl_agarre'],CURV),
+ 'curl_barra_ancho':R_(junta(PIE,CUR,todo(agarre_hombros=(1.3,1.6))),['curl_recorrido','curl_barras'],[*CURV,'manos más abiertas que los hombros']),
+ 'curl_barra_z_cerrado':R_(junta(PIE,CUR),['curl_recorrido','curl_barras'],[*CURV,'manos más juntas que los hombros']),
+ 'curl_invertido_barra':R_(junta(PIE,CUR,todo(agarre_hombros=(.85,1.1),muneca=(0,15))),['curl_recorrido','curl_agarre'],[*CURV,'palmas hacia abajo y muñeca derecha']),
+ 'curl_invertido_mancuernas':R_(junta(PIE,CUR,todo(muneca=(0,15))),['curl_recorrido','curl_agarre'],[*CURV,'palmas hacia abajo y muñeca derecha']),
+ 'curl_invertido_polea':R_(junta(PIE,CUR,todo(muneca=(0,15))),['curl_recorrido','curl_agarre'],[*CURV,'palmas hacia abajo y muñeca derecha']),
+ 'curl_mancuernas':R_(junta(PIE,CUR),['curl_recorrido','curl_banco'],[*CURV,'la palma gira hacia arriba mientras sube']),
+ 'curl_alterno':R_(junta(PIE,CUR_ALT),['curl_recorrido','curl_banco'],[*CURV,'un brazo baja mientras el otro sube']),
+ 'curl_martillo_alterno':R_(junta(PIE,CUR_ALT),['curl_recorrido','curl_agarre'],[*CURV,'palmas mirándose']),
+ 'curl_martillo_cruzado':R_(junta(PIE,todo(hombro_abre=(0,25),codo_r=(0,20)),{0:{'codo_l':(0,20)},1:{'codo_l':(110,140)}}),['curl_recorrido','curl_agarre'],[*CURV,'la mano va hacia el hombro contrario']),
+ 'curl_sentado':R_(junta(RECTA,CUR,todo(tronco=(0,8))),['curl_recorrido'],[*CURV,'la palma gira hacia arriba mientras sube']),
+ 'curl_zottman':R_(junta(PIE,todo(hombro_abre=(0,25)),{0:{'codo':(0,20)},.5:{'codo':(115,140)},1:{'codo':(0,20)}}),['curl_recorrido','curl_agarre'],[*CURV,'sube con las palmas arriba y baja con las palmas abajo']),
+ 'curl_arrastre':R_(junta(PIE,todo(barra_cuerpo=(0,4)),{0:{'codo':(5,25)},1:{'codo':(95,130),'hombro_plano':(-95,-60)}}),['curl_recorrido'],['los codos van hacia atrás','la barra sube rozando el cuerpo']),
+ 'curl_polea_un_brazo':R_(junta(PIE,_uno(CUR)),['curl_recorrido'],CURV),
+ 'curl_martillo_cuerda':R_(junta(PIE,CUR),['curl_recorrido','curl_agarre'],[*CURV,'palmas mirándose']),
+ 'curl_polea_alta':R_(junta(PIE,todo(hombro_abre=(80,95),hombro_plano=(-5,20)),{0:{'codo':(5,22)},1:{'codo':(110,140)}}),['curl_recorrido'],['los brazos quedan a la altura de los hombros']),
+ 'curl_inclinado':R_(junta(RECTA,todo(tronco=(35,55),hombro_plano=(-90,-55)),{0:{'codo':(0,15)},1:{'codo':(115,140)}}),['curl_banco','curl_inclinado_scott'],['los brazos cuelgan detrás del cuerpo y no se adelantan']),
+ 'curl_martillo_inclinado':R_(junta(RECTA,todo(tronco=(35,55),hombro_plano=(-90,-55)),{0:{'codo':(0,15)},1:{'codo':(115,140)}}),['curl_banco','curl_agarre'],['los brazos cuelgan detrás del cuerpo y no se adelantan','palmas mirándose']),
+ 'curl_arana':R_(junta(RECTA,todo(tronco=(40,60)),{0:{'codo':(0,15),'antebrazo_vert':(160,180)},1:{'codo':(110,140)}}),['curl_recorrido'],['el pecho no se despega del cojín','los brazos cuelgan rectos']),
+ 'curl_concentrado':R_({0:{'codo_l':(0,20)},1:{'codo_l':(115,140)}},['curl_recorrido'],['el codo queda apoyado en la cara interna del muslo','el tronco se inclina desde la cadera']),
+ 'curl_predicador_barra':R_(junta(SCOTT,todo(agarre_hombros=(.85,1.1))),['curl_banco','curl_inclinado_scott'],['los brazos no se despegan del cojín','abajo no se traba el codo']),
+ 'curl_predicador_mancuerna':R_(junta(RECTA,todo(hombro_abre_l=(40,75)),{0:{'codo_l':(5,25)},1:{'codo_l':(115,140)}}),['curl_banco','curl_inclinado_scott'],['el brazo no se despega del cojín','abajo no se traba el codo']),
+ 'curl_predicador_polea':R_(SCOTT,['curl_banco','curl_inclinado_scott'],['los brazos no se despegan del cojín','los estudios usaron peso libre, no polea']),
+ 'curl_predicador_maquina':R_(SCOTT,['curl_banco','curl_inclinado_scott'],['el codo queda alineado con el eje de la máquina','los estudios usaron peso libre, no máquina']),
+ 'curl_maquina':R_(junta(SCOTT,todo(tronco=(0,8))),['curl_recorrido'],['el codo queda alineado con el eje de la máquina','la espalda queda apoyada']),
+ # antebrazo
+ 'curl_muneca_barra':R_({0:{'muneca':(35,60)},.5:{'muneca':(0,15)},1:{'muneca':(35,65)}},[],[MUN,SIN]),
+ 'curl_muneca_mancuerna':R_({0:{'muneca':(35,60)},.5:{'muneca':(0,15)},1:{'muneca':(35,65)}},[],[MUN,SIN]),
+ 'curl_muneca_polea':R_({0:{'muneca':(30,60)},1:{'muneca':(35,65)}},[],[MUN,SIN]),
+ 'extension_muneca_barra':R_({0:{'muneca':(35,60)},.5:{'muneca':(0,15)},1:{'muneca':(35,65)}},[],[MUN,SIN,'palmas hacia abajo']),
+ 'extension_muneca_mancuerna':R_({0:{'muneca':(35,60)},.5:{'muneca':(0,15)},1:{'muneca':(35,65)}},[],[MUN,SIN,'palmas hacia abajo']),
+ 'curl_muneca_atras':R_(junta(PIE,todo(codo=(0,20)),{0:{'muneca':(0,15)},1:{'muneca':(35,65)}}),[],['los brazos quedan estirados y quietos',SIN]),
+ 'curl_dedos':R_({},[],['solo se abren y cierran los dedos: el antebrazo queda quieto','sin estudio propio']),
+ 'rodillo_muneca':R_(junta(PIE,todo(codo=(0,15),hombro_abre=(70,95),muneca=(0,35))),[],['los brazos quedan estirados al frente','una muñeca gira y después la otra',SIN]),
+ 'pinza_discos':R_(junta(RECTA,todo(codo=(0,15)),{0:{'tobillo':(-32,0),'tronco':(30,55)},1:{'tronco':(0,5),'rodilla':(0,15)}}),[],['los discos se levantan con las piernas y la espalda derecha','sin estudio propio']),
+ 'paseo_granjero':R_(junta(RECTA,todo(tronco=(0,8),codo=(0,15),columna_lado=(-3,3))),[],['tronco derecho y pasos cortos','los hombros no caen','sin estudio propio']),
  # pierna
  'sentadilla':R_(junta(RECTA,todo(barra_medio_pie=(-4,4),rodilla_punta=(0,12)),{0:{'rodilla':(0,12)},1:{'muslo_horiz':(-12,2),'rodilla':(100,125),'tibia':(15,40),'tronco':(20,45)}}),['paralela','sentadilla_partes','rodilla_recorrido','tobillo_carga'],['barra sobre el medio del pie, para que el peso quede sobre la base de apoyo','rodilla en la línea del pie',NEU]),
  'hack_smith':R_(junta(SENTADO,todo(tronco=(20,35)),{0:{'rodilla':(0,15)},1:{'rodilla':(90,120),'tobillo':(-30,15)}}),['rodilla_recorrido','sentadilla_partes'],['espalda y cadera pegadas al respaldo','no se traba la rodilla arriba']),

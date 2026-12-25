@@ -73,6 +73,10 @@ def posar(manos,pies,n=5,calla=False,**kw):
 def de_pie(rod=8,x=.15,g=12,inc=0,y=0):
     # de pie: cadera y pies para una rodilla apenas doblada
     return dict(cadera=(0,y,cadera_z(rod,y-.03,x-.105)),arriba=UP(inc),frente=(0,-1,0)),lados(lambda s:plano(SG[s]*x,.03,s,g))
+def agachado(rod,tib,inc,x=.15,g=12,y=.03,z=0):
+    # pies enteros en el suelo, rodilla doblada `rod` grados y canilla inclinada `tib` hacia adelante: la cadera queda donde corresponde
+    lt=np.linalg.norm(J['calf_l.head']-J['thigh_l.head']); lc=np.linalg.norm(J['foot_l.head']-J['calf_l.head']); dy=lt*math.sin(math.radians(rod-tib))-lc*math.sin(math.radians(tib))
+    return dict(cadera=(0,y+dy,z+cadera_z(rod,dy,x-J['thigh_l.head'][0])),arriba=UP(inc),frente=(0,-1,0)),lados(lambda s:plano(SG[s]*x,y,s,g,z=z))
 def sentado(z,inc=0,y=0): return dict(cadera=(0,y,z+.128),arriba=UP(inc),frente=(0,-1,0))      # z = altura del asiento
 def arco(o,p0,p1,k):
     # punto de una palanca que gira en `o` (y, z) entre p0 y p1: la palanca no cambia de largo
