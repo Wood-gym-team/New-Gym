@@ -3,11 +3,11 @@ from ej_empuje import *
 SUELO=dict(arriba=(0,1,.0),frente=(0,0,1),curva=(-3,-4,1),cuello=(3,5)); Z_SUELO=.150
 PIES_SUELO=lados(lambda s:plano(SG[s]*.17,-math.sqrt(pierna(95)**2-(Z_SUELO-TOB)**2),s,8,polo=(SG[s]*.1,-.3,1)))
 def DECL(g): c,n=math.cos(math.radians(g)),math.sin(math.radians(g)); return dict(arriba=(0,c,-n),frente=(0,n,c),curva=(-3,-4,1),cuello=(3,5))
-def smith(E,y,g,x=.60,alto=1.70):
+def smith(E,y,g,x=.60,alto=1.70,lado=1):
     # la barra solo sube y baja, guiada por dos rieles en la misma `y`
     barra((0,y,g),(1,0,0),E)
-    for s in(1,-1): cil((s*x,y,.05),(s*x,y,alto),.016,E['acero'],12); caja((s*x,y,g),(.06,.07,.13),E['marco']); tubo((s*x,y+.12,.03),(s*x,y+.12,alto+.02),E['marco'],.06); tubo((s*x,y-.35,.03),(s*x,y+.45,.03),E['marco'],.06); tubo((s*x,y-.03,alto+.02),(s*x,y+.15,alto+.02),E['marco'],.05)
-    tubo((-x,y+.12,alto+.02),(x,y+.12,alto+.02),E['marco'],.06)
+    for s in(1,-1): cil((s*x,y,.05),(s*x,y,alto),.016,E['acero'],12); caja((s*x,y,g),(.06,.07,.13),E['marco']); tubo((s*x,y+lado*.12,.03),(s*x,y+lado*.12,alto+.02),E['marco'],.06); tubo((s*x,y-lado*.35,.03),(s*x,y+lado*.45,.03),E['marco'],.06); tubo((s*x,y-lado*.03,alto+.02),(s*x,y+lado*.15,alto+.02),E['marco'],.05)
+    tubo((-x,y+lado*.12,alto+.02),(x,y+lado*.12,alto+.02),E['marco'],.06)
 def arriba_de(h,s,x,y,codo=5):
     # altura de la mano con el brazo casi estirado hacia arriba, si va en (x, y)
     q=hombro_de(h,s); return q[2]+math.sqrt(max(alcance(codo)**2-(x-abs(q[0]))**2-(y-q[1])**2,.01))

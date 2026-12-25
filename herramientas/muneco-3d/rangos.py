@@ -43,6 +43,10 @@ FUENTES={
  'press_hombro':('Press de hombro con barra y con mancuernas, sentado y de pie','Saeterbakken y Fimland 2013','https://pubmed.ncbi.nlm.nih.gov/23096062/'),
  'press_recorrido':('Press militar sentado con el codo hasta 90, 135 y 180 grados: con el recorrido completo trabajan más casi todos los músculos','Paoli et al. 2010','https://pubmed.ncbi.nlm.nih.gov/20508462/'),
  'envion':('En la bajada previa al envión, la rodilla se dobla 58±9 grados','Lake, Lauder y Dyson','https://ojs.ub.uni-konstanz.de/cpa/article/view/2597/2448'),
+ 'encogimiento':('Encogimiento con los brazos al costado y con los brazos abiertos 30 grados: en los dos trabaja el trapecio de arriba y con 30 grados algo más','Pizzari et al. 2014','https://pubmed.ncbi.nlm.nih.gov/24342452/'),
+ 'remo_menton':('Remo al mentón con agarre de 0,5, 1 y 2 veces el ancho de hombros: más ancho, más hombro y trapecio y menos bíceps','McAllister et al. 2013','https://pubmed.ncbi.nlm.nih.gov/22362088/'),
+ 'remo_invertido':('Remo invertido con cuatro variantes de agarre y pies: activa mucho dorsal, trapecio, hombro posterior y bíceps','Youdas et al. 2016','https://pubmed.ncbi.nlm.nih.gov/26422610/'),
+ 'pullover':('Pullover con barra y jalón con brazos rectos: el jalón activa más el dorsal','Muyor y López-Miñarro 2022','https://digitum.um.es/entities/publication/ef7df07d-cfcb-49eb-a134-843acdc608f4'),
 }
 # media más una desviación de Moromizato 2016; el tobillo con carga usa Baumbach 2014 y el hombro hacia atrás se mira en cada ejercicio
 LIMITES={'codo':(-10,148),'rodilla':(-8,154),'cadera_flex':(-21,135),'tobillo':(-46,58),'muneca':(-99,90),'columna':(-37,45),'columna_lado':(-28,28),'columna_giro':(-59,59),'hombro_abre':(0,180)}
@@ -56,6 +60,9 @@ RECTA=todo(columna=(-6,6)); PIE=todo(columna=(-6,6),tronco=(0,8)); BANCO=todo(co
 def R_(mide,fuentes=(),criterio=()): return dict(mide=mide,fuentes=['articulaciones',*fuentes],criterio=list(criterio))
 TOCA='la barra toca el pecho abajo y termina sobre los hombros'; JUNTAS='aquí el agarre se mide entre las articulaciones del hombro, que están un poco más juntas que el ancho de hombros de los estudios'; SMITH='la barra de la Smith solo sube y baja recta'; CARA='la barra pasa por delante de la cara y termina sobre los hombros'
 FLEX=junta(RECTA,todo(linea_cuerpo=(0,8),linea_cadera=(0,8)),{0:{'codo':(0,25)}}); HOMBRO_SENT=junta(todo(antebrazo_vert=(0,12),tronco=(5,20)),{0:{'hombro_abre':(55,90),'codo':(85,115)},.5:{'hombro_plano':(10,45)},1:{'hombro_abre':(155,180),'codo':(0,22)}})
+BRAZOS=['brazos estirados: solo suben los hombros, sin girarlos','los hombros recorren unos 10 cm']; MENT=['los codos paran a la altura de los hombros']; DOMI=['sube hasta pasar el mentón sobre la barra','parte con los brazos estirados']; COLGA=['cuerpo recto de cabeza a talones','el pecho va hacia las manos']
+ENCOGE=junta(PIE,todo(codo=(0,12),hombro_abre=(5,30))); MENTON=junta(PIE,{0:{'codo':(0,12)},1:{'hombro_abre':(75,90),'codo':(85,120)}}); DOMINA=junta(SENTADO,todo(tronco=(0,25),antebrazo_vert=(0,35)),{0:{'codo':(0,18),'hombro_abre':(140,175)},1:{'codo':(110,145)}})
+INCLINA=junta(RECTA,todo(tronco=(40,70),antebrazo_vert=(165,180),rodilla=(15,45)),{0:{'codo':(0,12)}}); COLGADO=junta(RECTA,todo(linea_cuerpo=(0,8),linea_cadera=(0,8)))
 VERT='antebrazo casi vertical bajo el peso'; NEU='columna neutra'; ESCO='el tronco no se balancea'
 RANGOS={
  # empuje
@@ -116,7 +123,7 @@ RANGOS={
  'jalon_pecho':R_(junta(SENTADO,{0:{'codo':(0,25),'hombro_abre':(125,165),'antebrazo_vert':(0,20)},1:{'hombro_abre':(20,50),'barra_cuerpo':(1.3,6),'antebrazo_vert':(0,36)}},todo(tronco=(0,30))),['jalon','jalon_agarres'],['la barra baja hasta la parte alta del pecho']),
  'jalon_neutro':R_(junta(SENTADO,{0:{'codo':(0,25),'hombro_abre':(140,175)},1:{'hombro_abre':(10,45),'barra_cuerpo':(1.3,8),'antebrazo_vert':(0,36)}},todo(tronco=(0,30))),['jalon'],['la manilla llega a la parte alta del pecho']),
  'dominadas':R_(junta(SENTADO,{0:{'codo':(0,15),'hombro_abre':(140,175)},1:{'codo':(110,140),'hombro_abre':(40,75)}},todo(tronco=(0,25),antebrazo_vert=(0,32))),['dominada'],['sube hasta pasar el mentón sobre la barra','parte con los brazos estirados']),
- 'jalon_brazos_rectos':R_(junta(RECTA,CODO_FIJO(5,20),todo(tronco=(5,25)),{0:{'hombro_abre':(110,150)},1:{'hombro_abre':(10,40)}}),[],['codo casi estirado y fijo: solo se mueve el hombro']),
+ 'jalon_brazos_rectos':R_(junta(RECTA,CODO_FIJO(5,20),todo(tronco=(5,25)),{0:{'hombro_abre':(110,150)},1:{'hombro_abre':(10,40)}}),['pullover'],['codo casi estirado y fijo: solo se mueve el hombro']),
  'pullover_polea':R_(junta(RECTA,CODO_FIJO(5,20),todo(tronco=(10,40)),{0:{'hombro_abre':(140,175)},1:{'hombro_abre':(20,55)}}),[],['codo casi estirado y fijo: solo se mueve el hombro']),
  'pullover_mancuerna':R_(junta(BANCO,CODO_FIJO(10,35),{0:{'hombro_abre':(75,100)},1:{'hombro_abre':(140,175)}}),['remo_apertura'],['codo apenas doblado','la revisión citada avisa que el pullover trabaja más el pecho que el dorsal']),
  'remo_barra':R_(junta(RECTA,todo(tronco=(40,70),antebrazo_vert=(165,180),rodilla=(15,45)),{0:{'codo':(0,12)},1:{'codo':(75,115),'hombro_abre':(20,60),'barra_cuerpo':(0,5)}}),['remo_apertura','remo_columna'],[NEU,ESCO]),
@@ -131,6 +138,44 @@ RANGOS={
  'curl_martillo':R_(junta(PIE,todo(hombro_abre=(0,25)),{0:{'codo':(0,20)},1:{'codo':(115,140)}}),['curl_recorrido'],['el codo no se adelanta','palmas mirándose']),
  'curl_barra_z':R_(junta(PIE,todo(hombro_abre=(0,25)),{0:{'codo':(0,20)},1:{'codo':(115,140)}}),['curl_recorrido'],['el codo no se adelanta']),
  'curl_polea':R_(junta(PIE,todo(hombro_abre=(0,25)),{0:{'codo':(0,20)},1:{'codo':(115,140)}}),['curl_recorrido'],['el codo no se adelanta']),
+ # tirón: variantes
+ 'encogimientos_barra':R_(junta(ENCOGE,{0:{'agarre_hombros':(1.1,1.5)}},todo(barra_cuerpo=(.8,5))),['encogimiento'],BRAZOS),
+ 'encogimientos_mancuernas':R_(ENCOGE,['encogimiento'],BRAZOS),
+ 'encogimientos_polea':R_(ENCOGE,['encogimiento'],BRAZOS),
+ 'encogimientos_maquina':R_(ENCOGE,['encogimiento'],BRAZOS),
+ 'encogimientos_smith_atras':R_(ENCOGE,['encogimiento'],[*BRAZOS,SMITH]),
+ 'encogimientos_barra_atras':R_(ENCOGE,['encogimiento'],BRAZOS),
+ 'encogimientos_gemelo':R_(junta(PIE,todo(rodilla=(5,20))),['encogimiento'],['el peso va en los cojines, sobre los hombros','rodillas apenas dobladas y quietas']),
+ 'encogimiento_escapular':R_(junta(RECTA,todo(codo=(0,10),hombro_abre=(145,175))),['dominada'],['codos estirados: solo bajan los hombros y el cuerpo sube unos centímetros']),
+ 'encogimiento_inclinado':R_(junta(RECTA,todo(codo=(0,10),antebrazo_vert=(165,180),tronco=(40,60))),[],['codos estirados: solo se juntan los omóplatos','el pecho no se despega del respaldo']),
+ 'remo_menton_barra':R_(junta(MENTON,todo(agarre_hombros=(1.2,1.6),barra_cuerpo=(1.3,9))),['remo_menton'],MENT),
+ 'remo_menton_mancuernas':R_(MENTON,['remo_menton'],MENT),
+ 'remo_menton_polea':R_(MENTON,['remo_menton'],MENT),
+ 'remo_menton_smith':R_(junta(MENTON,todo(agarre_hombros=(1.2,1.6),barra_cuerpo=(1.3,9))),['remo_menton'],[*MENT,SMITH]),
+ 'pullover_barra':R_(junta(BANCO,CODO_FIJO(25,60),{0:{'hombro_abre':(55,90)},1:{'hombro_abre':(125,175)}}),['pullover'],['codo doblado y fijo: solo se mueve el hombro']),
+ 'pullover_doblado':R_(junta(BANCO,CODO_FIJO(25,60),{0:{'hombro_abre':(65,95)},1:{'hombro_abre':(125,175)}}),['pullover'],['codo doblado y fijo: solo se mueve el hombro','el estudio usó barra; aquí es una mancuerna','la espalda alta apoyada a lo ancho del banco']),
+ 'dominadas_supinas':R_(junta(DOMINA,todo(antebrazo_vert=(0,40)),{1:{'hombro_abre':(20,60)}}),['dominada'],[*DOMI,'el estudio avisa que el agarre supino gira mucho el hombro: no conviene si molesta']),
+ 'dominadas_neutras':R_(junta(DOMINA,{1:{'hombro_abre':(30,70)}}),['dominada'],[*DOMI,'el estudio midió el agarre prono y el supino, no el neutro']),
+ 'dominadas_lastre':R_(junta(DOMINA,{1:{'hombro_abre':(40,75)}}),['dominada'],[*DOMI,'el disco cuelga del cinturón, entre las piernas']),
+ 'dominadas_asistidas':R_(junta(DOMINA,todo(rodilla=(80,100)),{1:{'hombro_abre':(40,75)}}),['dominada'],[*DOMI,'las rodillas van en el cojín, que ayuda a subir']),
+ 'jalon_cerrado':R_(junta(SENTADO,todo(tronco=(0,30)),{0:{'codo':(0,25),'hombro_abre':(140,175),'antebrazo_vert':(0,20)},1:{'hombro_abre':(10,45),'barra_cuerpo':(1.3,10),'antebrazo_vert':(0,42)}}),['jalon_agarres','jalon'],['la barra llega a la parte alta del pecho']),
+ 'jalon_supino':R_(junta(SENTADO,todo(tronco=(0,30)),{0:{'codo':(0,25),'hombro_abre':(140,175),'antebrazo_vert':(0,20)},1:{'hombro_abre':(5,45),'barra_cuerpo':(1.3,10),'antebrazo_vert':(0,42)}}),['jalon_agarres','jalon'],['la barra llega a la parte alta del pecho']),
+ 'jalon_un_brazo':R_(junta(SENTADO,todo(tronco=(0,30)),{0:{'codo_l':(0,25),'hombro_abre_l':(140,175)},1:{'hombro_abre_l':(10,45),'antebrazo_vert_l':(0,42)}}),['jalon'],['el codo baja hacia la cadera','el tronco no gira']),
+ 'jalon_arrodillado':R_(junta(RECTA,todo(tronco=(0,20)),{0:{'codo':(0,15),'hombro_abre':(110,150)},1:{'hombro_abre':(15,55),'codo':(110,145)}}),['jalon'],['el antebrazo sigue la línea del cable','la barra llega al pecho']),
+ 'jalon_arrodillado_un_brazo':R_(junta(RECTA,todo(tronco=(0,20),columna_giro=(-3,3)),{0:{'codo_l':(0,15),'hombro_abre_l':(110,150)},1:{'hombro_abre_l':(10,45),'codo_l':(110,145)}}),['jalon'],['el antebrazo sigue la línea del cable','el codo baja hacia la cadera y el tronco no gira']),
+ 'remo_alto_maquina':R_(junta(SENTADO,todo(tronco=(0,15)),{0:{'codo':(0,15),'hombro_abre':(105,140)},1:{'codo':(100,140),'hombro_abre':(20,60)}}),['remo_apertura'],['se tira desde arriba y adelante hasta el costado del pecho']),
+ 'remo_mancuernas_dos':R_(junta(INCLINA,{1:{'codo':(75,115),'hombro_abre':(20,60)}}),['remo_apertura','remo_columna'],[NEU,ESCO]),
+ 'remo_mancuerna_neutro':R_(junta(INCLINA,{1:{'codo':(75,115),'hombro_abre':(20,60)}}),['remo_apertura','remo_columna'],[NEU,ESCO,'codos rozando el cuerpo']),
+ 'remo_barra_supino':R_(junta(INCLINA,todo(agarre_hombros=(.9,1.2)),{1:{'codo':(75,115),'hombro_abre':(20,60),'barra_cuerpo':(0,5)}}),['remo_apertura','remo_columna'],[NEU,ESCO,'codos pegados al cuerpo']),
+ 'remo_smith':R_(junta(RECTA,todo(tronco=(40,70),rodilla=(15,45)),{0:{'codo':(0,20)},1:{'codo':(75,125),'hombro_abre':(20,70),'barra_cuerpo':(1.3,5)}}),['remo_apertura','remo_columna'],[NEU,ESCO,SMITH]),
+ 'remo_landmine':R_(junta(RECTA,todo(tronco=(40,70),rodilla=(15,45)),{0:{'codo_l':(0,20)},1:{'codo_l':(85,125),'hombro_abre_l':(15,60)}}),['remo_apertura','remo_columna'],[NEU,'la barra gira en su base: la mano sigue ese arco','la otra mano se apoya en el muslo']),
+ 'remo_t_barra':R_(junta(RECTA,todo(tronco=(40,70),rodilla=(15,45)),{0:{'codo':(0,20)},1:{'codo':(75,120),'hombro_abre':(0,50)}}),['remo_apertura','remo_columna'],[NEU,ESCO,'la barra gira en la esquina: las manos siguen ese arco']),
+ 'remo_t_pecho_apoyado':R_(junta(RECTA,{0:{'codo':(0,15)},1:{'codo':(75,115),'hombro_abre':(20,60)}}),['remo_apertura'],['el pecho no se despega del cojín']),
+ 'remo_banco_barra':R_(junta(SENTADO,todo(tronco=(80,95)),{0:{'codo':(0,15)},1:{'codo':(85,130),'hombro_abre':(30,80)}}),['remo_apertura'],['el pecho no se despega del banco','la barra sube hasta el banco']),
+ 'remo_polea_un_brazo':R_(junta(RECTA,todo(tronco=(0,15),rodilla=(10,40),columna_giro=(-15,15)),{0:{'codo_l':(0,15)},1:{'codo_l':(90,125),'hombro_abre_l':(10,45)}}),['remo_apertura'],[NEU,'el tronco gira apenas']),
+ 'remo_polea_cuerda_alto':R_(junta(RECTA,todo(tronco=(0,15)),{0:{'codo':(0,15)},1:{'codo':(90,125),'hombro_abre':(10,45)}}),['remo_apertura'],[NEU,'la manilla llega al abdomen']),
+ 'remo_invertido':R_(junta(COLGADO,{0:{'codo':(0,10)},1:{'codo':(110,145),'hombro_abre':(40,80),'barra_cuerpo':(1.3,10)}}),['remo_invertido'],COLGA),
+ 'remo_trx':R_(junta(COLGADO,{0:{'codo':(0,15)},1:{'codo':(100,140),'hombro_abre':(20,60)}}),['remo_invertido'],[*COLGA,'mientras más acostado, más difícil']),
  # pierna
  'sentadilla':R_(junta(RECTA,todo(barra_medio_pie=(-4,4),rodilla_punta=(0,12)),{0:{'rodilla':(0,12)},1:{'muslo_horiz':(-12,2),'rodilla':(100,125),'tibia':(15,40),'tronco':(20,45)}}),['paralela','sentadilla_partes','rodilla_recorrido','tobillo_carga'],['barra sobre el medio del pie, para que el peso quede sobre la base de apoyo','rodilla en la línea del pie',NEU]),
  'hack_smith':R_(junta(SENTADO,todo(tronco=(20,35)),{0:{'rodilla':(0,15)},1:{'rodilla':(90,120),'tobillo':(-30,15)}}),['rodilla_recorrido','sentadilla_partes'],['espalda y cadera pegadas al respaldo','no se traba la rodilla arriba']),
