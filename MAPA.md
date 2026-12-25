@@ -53,6 +53,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        versiones de prueba de los PR: prCargar, prLimpiar, prCard, prItems (2 recientes + búsqueda) (en la tarjeta de administrador), EN_PRUEBA
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
+  fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arma scripts/dibujar_fondos.py
   fotos/               fotos chicas (320 px) de free-exercise-db para tarjetas y listas (IMGM); las arma scripts/armar_miniaturas.py
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
   datos-demo.js        datos de ejemplo en memoria (12 semanas): los usa el artefacto, las sesiones de ejemplo y el modo pruebas de Ajustes de administrador
@@ -105,6 +106,8 @@ scripts/
   verificar.sh         datos + sintaxis del prototipo y de app/ + secretos → "TODO OK"
   validar_datos.py     coherencia de data/
   armar_miniaturas.py  baja y achica a 320 px las fotos del catálogo que falten en app/fotos/
+  dibujar_fondos.py    dibuja los listones y las ondas de app/fondos/ (acabado Vidrio)
+  dibujar_montanas.py  dibuja un paisaje para los fondos con imagen (todavía no está en la app)
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
   pruebas/             probar_app.cjs: abre la app en un navegador y prueba lo esencial (marcar, terminar, sincronizar) contra una nube simulada (servidor.cjs); corre en cada PR (.github/workflows/probar-app.yml); probar_permisos.sh + permisos.sql: nadie ve ni cambia datos de otro, en un Postgres temporal

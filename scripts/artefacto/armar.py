@@ -46,6 +46,8 @@ for ruta, tipo in (
     with open(f'{APP}/{ruta}', 'rb') as archivo:
         url = f'data:image/{tipo};base64,' + base64.b64encode(archivo.read()).decode()
     h = h.replace(ruta, url)  # La ruta puede aparecer en src o en el código.
+for f in sorted(os.listdir(f'{APP}/fondos')):  # los dibujos del fondo del acabado Vidrio
+    rep(f'url("fondos/{f}")', 'url("data:image/webp;base64,' + base64.b64encode(open(f'{APP}/fondos/{f}', 'rb').read()).decode() + '")')
 rep('<link rel="preload" as="font" type="font/woff2" href="fuentes/google-sans.woff2" crossorigin>\n', '')
 fuente = 'data:font/woff2;base64,' + base64.b64encode(open(f'{APP}/fuentes/google-sans.woff2', 'rb').read()).decode()
 rep('url("fuentes/google-sans.woff2")', f'url("{fuente}")')

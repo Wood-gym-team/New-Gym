@@ -209,6 +209,16 @@ async function cargarAjustes() {
     aplicarTema(tema);
     try { localStorage.setItem(CLAVE_TEMA, tema); } catch {}
   }
+  const acabado = S.diseno.acabado;
+  if (Object.hasOwn(ACABADOS, acabado || '') && document.documentElement.dataset.acabado !== acabado) {
+    aplicarAcabado(acabado);
+    try { localStorage.setItem(CLAVE_ACABADO, acabado); } catch {}
+  }
+  const fondo = S.diseno.fondo;
+  if (Object.hasOwn(FONDOS, fondo || '') && document.documentElement.dataset.fondo !== fondo) {
+    aplicarFondo(fondo);
+    try { localStorage.setItem(CLAVE_FONDO, fondo); } catch {}
+  }
 }
 // La sesión en curso guarda todo por número de ejercicio. Si la rutina cambió desde otro dispositivo (o con el conector de IA),
 // esos números ya no calzan: se buscan por su id y cada serie, opción y orden de hoy sigue con el suyo (2026-12-24).
