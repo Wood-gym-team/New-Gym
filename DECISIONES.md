@@ -182,6 +182,6 @@
 
 ## Íconos de ejercicios
 
-- **Cada ejercicio se muestra en movimiento con el modelo 3D de Italo**, en vez de las fotos de free-exercise-db (Franco, 2026-12-25; Italo está de acuerdo, según contó Franco ese día). Reemplaza los íconos planos y las opciones de más abajo. Movimiento en la opción en curso, la ficha y el detalle; quieto en las listas. **Falta para publicar**: aclarar los derechos del modelo, que se hizo con el plan gratis de Tripo.
+- **Cada ejercicio se muestra en movimiento con el modelo 3D de Italo**, en vez de las fotos de free-exercise-db (Franco, 2026-12-25; Italo está de acuerdo, según contó Franco ese día). Reemplaza los íconos planos y las opciones de más abajo. Movimiento en la opción en curso, la ficha y el detalle; quieto en las listas. Están en `app/mov/`, sin marca de agua. Franco decidió publicarlas sin esperar a que Tripo aclare los derechos del modelo (2026-12-25).
 - Decisión: **íconos propios**. Figura plana, vista lateral, músculos principales en rojo `#E5484D` (secundarios al 45%), equipo gris oscuro, 2 cuadros inicio/fin. (2026-11-25)
 - **Pendiente de Italo**: elegir entre pipeline propio (MediaPipe), íconos hechos con ChatGPT o comprar (Gymvisual si confirman por escrito que se pueden editar/usar con IA; exerciseimages.com como respaldo). Ver `BITACORA.md`.

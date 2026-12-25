@@ -15,13 +15,15 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-25 | Claude (sesión "Imágenes propias de ejercicios") | `claude/modest-archimedes-21rn36` | Animaciones del modelo de Italo en vez de las fotos (`IMG` y `exMov` en `app/index.html`, y donde se usan). **No fusionar** hasta que Italo apruebe el cambio y se aclaren los derechos del modelo |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
-- [ ] **Italo: mirar los ejercicios con tu modelo y responder dos cosas** (Franco pidió avisarte, 2026-12-25). Está todo el catálogo (PR 222); en la carpeta Base del Drive del equipo hay un video con los primeros cinco. Falta: 1) si se puede usar tu modelo en una app que se vende: Franco dice que fue con el plan gratis de Tripo, y su ayuda dice que con ese plan los derechos quedan para ellos; 2) si estás de acuerdo con cambiar las fotos de free-exercise-db por estas imágenes, que hoy son una decisión tuya. Hasta eso, la app sigue igual.
+- [ ] **Italo y Franco: mirar las animaciones en sus celulares** (2026-12-25; ya están en la app, PR 223), en iPhone y Android: que se muevan, que no se vean cortadas y que carguen rápido.
+- [ ] **Italo: preguntarle a Tripo por los derechos de tu modelo.** Franco dice que fue con el plan gratis, y su ayuda dice que con ese plan los derechos quedan para ellos. Franco decidió publicar sin esperar la respuesta (2026-12-25).
+- [ ] **Botón ⋯ de cada opción en la sesión: no se ve** (visto 2026-12-25). `.opt-info` quedó con `position: relative` desde el PR 171 y cae fuera del recuadro.
+- [ ] **Borrar `app/fotos/` y `scripts/armar_miniaturas.py`**, que ya no se usan, cuando las animaciones lleven unos días publicadas.
 - [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 301 del catálogo tienen postura y rangos medidos; falta dibujarlos todos en movimiento, un formato liviano para la app y los nuevos de casa y calistenia. Plan en `herramientas/muneco-3d/PLAN.md`. La versión mujer, después y en otra conversación.
 - [ ] **Fondo definitivo de la app** (Franco, 2026-12-25): lo deciden en una reunión. Mientras tanto viene puesta la luz de estudio (`aplicarFondo` y `FONDOS`).
 - [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195 a 202, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
@@ -67,6 +69,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · La app muestra los ejercicios en movimiento, con el modelo de Italo
+
+- Las fotos de free-exercise-db se cambian por las 301 animaciones (`app/mov/`, 27 MB): en movimiento en la opción en curso, la ficha y el detalle, y quietas en las listas (`exMov` e `IMG` en `app/index.html`). Italo está de acuerdo, según contó Franco.
+- Franco decidió publicarlas sin marca de agua y sin esperar a que Tripo aclare los derechos del modelo.
+- En 13 ejercicios casi no se veía el músculo que trabaja: se marcan los aductores y el glúteo medio sobre el short, o cambió la cámara. En las subidas al cajón, el pie de atrás ya no queda corrido.
+- Si falta la imagen de un ejercicio, el recuadro conserva su tamaño y la opción igual se arrastra (con prueba nueva).
+- El repo sigue público: privado no evita que copien las animaciones y GitHub Pages gratis dejaría de publicar.
+- Pendiente: verlas en un iPhone y un Android de verdad (ver Pendientes abiertos). Commit: los de este PR (#223).
 
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los 301 ejercicios del catálogo, con el modelo de Italo
 
