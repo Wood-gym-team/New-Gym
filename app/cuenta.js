@@ -241,6 +241,7 @@ function instalarMini() {
 window.addEventListener('wg-instalar', () => { if (S.tab === 'inicio') render(); });
 function disenoFila() { return cuentaFila('disAbrir', 'Opciones de diseño', 'Fondo, acabado y color del muñeco', { v: 'menu' }); }
 const ACABADOS = { liso: 'Liso', vidrio: 'Vidrio' };
+const FONDOS = { listones: 'Listones', ondas: 'Ondas talladas', luz: 'Luz de estudio' }; // solo con Vidrio; el primero es el principal
 function disSheet() {
   if (S.disVer === 'muneco') return `<div class="sheet-bg" data-a="disCancelar"><div class="sheet" data-a="noop">
     <span class="eyebrow">Opciones de diseño</span><h2>Color del muñeco</h2>
@@ -252,7 +253,7 @@ function disSheet() {
     ${disControl('coral')}
     <div class="btn-row dis-fin"><button class="btn ghost" data-a="disCancelar">Cancelar</button><button class="btn primary" data-a="disConfirmar">Confirmar</button></div>
   </div></div>`;
-  return `<div class="sheet-bg" data-a="disCerrar"><div class="sheet" data-a="noop">
+  return `<div class="sheet-bg" data-a="disCerrar"><div class="sheet dis-hoja" data-a="noop">
     <span class="eyebrow">Cuenta</span><h2>Opciones de diseño</h2>
     <p class="small muted">Solo cambian cómo ves tú la app.</p>
     <div class="dis-bloque">
@@ -265,6 +266,10 @@ function disSheet() {
       <span class="admin-cab" id="acabadoT">Acabado</span>
       <div class="seg" role="group" aria-labelledby="acabadoT">${Object.entries(ACABADOS).map(([id, nombre]) => { const si = document.documentElement.dataset.acabado === id; return `<button class="${si ? 'on' : ''}" aria-pressed="${si}" data-a="disAcabado" data-v="${id}">${nombre}</button>`; }).join('')}</div>
     </div>
+    ${document.documentElement.dataset.acabado === 'vidrio' ? `<div class="dis-bloque">
+      <span class="admin-cab" id="fondoT">Diseño del fondo</span>
+      <div class="dis-fondos" role="group" aria-labelledby="fondoT">${Object.entries(FONDOS).map(([id, nombre]) => { const si = document.documentElement.dataset.fondo === id; return `<button class="${si ? 'on' : ''}" aria-pressed="${si}" data-a="disFondo" data-v="${id}"><i style="background-image: var(--f-${id})"></i>${nombre}</button>`; }).join('')}</div>
+    </div>` : ''}
     <div class="dis-bloque">
       <span class="admin-cab">Color del muñeco</span>
       <button class="hs-row dis-muneco" data-a="disAbrir" data-v="muneco"><span class="admin-fig">${window.MUNECO.html(ADMIN_FIG, 'frente')}</span><span class="mus-scale small muted">0% <i></i> 100%</span><span class="muted">Cambiar ›</span></button>
@@ -680,6 +685,10 @@ const CUENTA_ACC = {
   disAcabado(v) {
     aplicarAcabado(v); try { localStorage.setItem(CLAVE_ACABADO, v); } catch {}
     S.diseno = { ...(S.diseno || {}), acabado: v }; disGuardar(); render();
+  },
+  disFondo(v) {
+    aplicarFondo(v); try { localStorage.setItem(CLAVE_FONDO, v); } catch {}
+    S.diseno = { ...(S.diseno || {}), fondo: v }; disGuardar(); render();
   },
   disCerrar() { S.disVer = null; render(); },
   disCancelar() { S.diseno = S.disAntes || S.diseno; usarDiseno(); S.disVer = 'menu'; render(); },

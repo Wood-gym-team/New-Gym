@@ -27,9 +27,12 @@ function aplicarTema(tema) {
 // Acabado (Franco 2026-12-24): liso, el de siempre, o vidrio. Se combina con cualquier color del fondo.
 const CLAVE_ACABADO = 'gym-acabado';
 function aplicarAcabado(a) { document.documentElement.dataset.acabado = a === 'vidrio' ? 'vidrio' : 'liso'; }
-let temaInicial, acabadoInicial;
-try { temaInicial = localStorage.getItem(CLAVE_TEMA); acabadoInicial = localStorage.getItem(CLAVE_ACABADO); } catch {}
-aplicarTema(temaInicial); aplicarAcabado(acabadoInicial);
+// Diseño del fondo con Vidrio (Franco 2026-12-25): listones de madera, el principal, ondas talladas o luz de estudio.
+const CLAVE_FONDO = 'gym-fondo';
+function aplicarFondo(f) { document.documentElement.dataset.fondo = f === 'ondas' || f === 'luz' ? f : 'listones'; }
+let temaInicial, acabadoInicial, fondoInicial;
+try { temaInicial = localStorage.getItem(CLAVE_TEMA); acabadoInicial = localStorage.getItem(CLAVE_ACABADO); fondoInicial = localStorage.getItem(CLAVE_FONDO); } catch {}
+aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInicial);
 </script>
 <meta name="description" content="Woodgym: registra tus series, sabe cuándo subir peso y encuentra una alternativa cuando la máquina está ocupada.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1885,14 +1888,19 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 @media (max-width: 350px) { .hoy-c { gap: var(--e2); padding-left: var(--e3); } .hoy-c h2 { font-size: var(--t-tarjeta); } .hoy-c .rut-fig .bodyfig { height: 72px; } .hoy-b { width: 88px; } .hoy-b .btn { padding-inline: var(--e1); } }
 /* ===== Acabado Vidrio (Franco 2026-12-24) =====
    Se elige en Opciones de diseño y vale para los cinco fondos; el liso sigue siendo el de siempre. Tarjetas translúcidas con
-   desenfoque real y borde de luz. El fondo conserva su color y recupera la veta, con luz detrás: sobre un color plano no se nota.
+   desenfoque real y borde de luz. Detrás va un dibujo del mismo color, porque sobre un color plano el vidrio no se nota: listones de
+   madera (el principal), ondas talladas o luz de estudio (Franco 2026-12-25). Los dos primeros son imágenes de app/fondos/.
    El desenfoque va en Inicio, Entrenamiento, Progreso y Cuenta; la sesión y Editar rutina (muchas filas, fotos y arrastres)
    llevan solo el relleno translúcido. */
 :root[data-acabado="vidrio"] {
   --entero: var(--surface); /* el color de siempre, para lo que tapa a otra cosa */
-  --luz-1: #415F85; --luz-2: #6E4F28; --luz-3: #385679;
+  --luz-1: #415F85; --luz-2: #6E4F28;
   --muted: color-mix(in srgb, var(--ink) 86%, var(--bg)); /* sobre vidrio, lo secundario va más firme */
-  --veta: color-mix(in srgb, var(--ink) 8%, transparent);
+  --f-listones: url("fondos/listones-charcoal.webp"); --f-ondas: url("fondos/ondas-charcoal.webp");
+  --f-luz:
+    radial-gradient(ellipse 125% 58% at 84% -4%, var(--luz-1), color-mix(in srgb, var(--luz-1) 42%, transparent) 40%, transparent 88%),
+    radial-gradient(ellipse 130% 40% at 14% 105%, var(--luz-2), color-mix(in srgb, var(--luz-2) 42%, transparent) 40%, transparent 88%);
+  --f-elegido: var(--f-listones);
   --tinte: color-mix(in srgb, var(--bg) 46%, transparent);
   --liso-tarjeta: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .03) 55%), var(--tinte);
   --vidrio-panel: var(--liso-tarjeta);
@@ -1906,10 +1914,11 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
   --vidrio-hoja: linear-gradient(170deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 40%), color-mix(in srgb, var(--bg) 74%, transparent);
   --vidrio-desenfoque: blur(20px) saturate(125%);
 }
-:root[data-acabado="vidrio"][data-theme="dark"] { --luz-1: #74491C; --luz-2: #63351C; --luz-3: #5F4420; }
-:root[data-acabado="vidrio"][data-theme="forest"] { --luz-1: #3A6145; --luz-2: #5D5225; --luz-3: #29594E; }
+:root[data-acabado="vidrio"][data-theme="dark"] { --luz-1: #74491C; --luz-2: #63351C; --f-listones: url("fondos/listones-dark.webp"); --f-ondas: url("fondos/ondas-dark.webp"); }
+:root[data-acabado="vidrio"][data-theme="forest"] { --luz-1: #3A6145; --luz-2: #5D5225; --f-listones: url("fondos/listones-forest.webp"); --f-ondas: url("fondos/ondas-forest.webp"); }
 :root[data-acabado="vidrio"]:is([data-theme="light"], [data-theme="ash"]) {
-  --luz-1: #E3AC6C; --luz-2: #D69A66; --luz-3: #F6CF97;
+  --luz-1: #E3AC6C; --luz-2: #D69A66;
+  --f-listones: url("fondos/listones-light.webp"); --f-ondas: url("fondos/ondas-light.webp");
   --tinte: rgba(255, 255, 255, .40);
   --liso-tarjeta: linear-gradient(160deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .15) 60%), var(--tinte);
   --liso-control: color-mix(in srgb, var(--ink) 9%, transparent);
@@ -1923,15 +1932,16 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
   --muted: color-mix(in srgb, var(--ink) 95%, var(--bg));
   --vidrio-hoja: linear-gradient(170deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 40%), color-mix(in srgb, var(--bg) 78%, transparent);
 }
-:root[data-acabado="vidrio"][data-theme="ash"] { --luz-1: #B4C59B; --luz-2: #D9C08C; --luz-3: #A5C0B4; }
-:root[data-acabado="vidrio"] body::before {
-  background:
-    repeating-radial-gradient(ellipse 68% 26% at 6% 82%, transparent 0 21px, var(--veta) 22px, transparent 24px 35px),
-    radial-gradient(ellipse 95% 38% at 92% 10%, var(--luz-1), transparent 78%),
-    radial-gradient(ellipse 85% 34% at 0% 52%, var(--luz-2), transparent 76%),
-    radial-gradient(ellipse 95% 34% at 88% 92%, var(--luz-3), transparent 78%),
-    var(--bg);
-}
+:root[data-acabado="vidrio"][data-theme="ash"] { --luz-1: #B4C59B; --luz-2: #D9C08C; --f-listones: url("fondos/listones-ash.webp"); --f-ondas: url("fondos/ondas-ash.webp"); }
+:root[data-acabado="vidrio"][data-fondo="ondas"] { --f-elegido: var(--f-ondas); }
+:root[data-acabado="vidrio"][data-fondo="luz"] { --f-elegido: var(--f-luz); }
+:root[data-acabado="vidrio"] body::before { background: var(--bg) center top / cover no-repeat; background-image: var(--f-elegido); }
+/* las muestras de Opciones de diseño son el fondo de verdad, en chico */
+.dis-fondos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e2); }
+.dis-fondos button { display: flex; flex-direction: column; gap: var(--e1); padding: 0; border: 0; background: none; color: var(--muted); font-size: var(--t-chico); font-weight: 600; text-align: center; }
+.dis-fondos i { display: block; height: 84px; border: 2px solid var(--vidrio-borde); border-radius: var(--r-boton); background: var(--bg) center top / cover no-repeat; }
+.dis-fondos .on { color: var(--ink); }
+.dis-fondos .on i { border-color: var(--accent); }
 /* adentro de la página, los controles y los tonos son un velo sobre el vidrio */
 :root[data-acabado="vidrio"] main.app { --surface: rgba(255, 255, 255, .10); --surface-2: rgba(255, 255, 255, .13); }
 :root[data-acabado="vidrio"]:is([data-theme="light"], [data-theme="ash"]) main.app { --surface: rgba(255, 255, 255, .50); --surface-2: color-mix(in srgb, var(--ink) 8%, transparent); }
@@ -2839,7 +2849,7 @@ function cambiarPartes(r, antes, ahora) {
 }
 // Ventanas que siguen donde estaban al tocar algo adentro o al volver de otra que se abrió encima
 const EX_HOJA = '[data-a="exTodosCerrar"] > .sheet';
-const HOJAS_FIJAS = ['.fza-sheet', '.base-sheet', '.peso-inicial', '[data-a="hsCerrar"] > .sheet', '[data-a="exZonaCerrar"] > .sheet', EX_HOJA];
+const HOJAS_FIJAS = ['.dis-hoja', '.fza-sheet', '.base-sheet', '.peso-inicial', '[data-a="hsCerrar"] > .sheet', '[data-a="exZonaCerrar"] > .sheet', EX_HOJA];
 function render() {
   const toque = render.toque; render.toque = false;
   if (S.pantalla) { render.ult = render.html = render.atras = null; document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }

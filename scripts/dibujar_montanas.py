@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dibuja un paisaje para los fondos con imagen: montañas nevadas al anochecer y un bosque de pinos (Franco 2026-12-24).
-Todavía no está en la app: queda listo para cuando se agreguen fondos con imagen (ver Pendientes en BITACORA.md).
+Todavía no está en la app: queda listo para cuando se agreguen fondos con imagen (ver Pendientes en BITACORA.md y dibujar_fondos.py, que dibuja los que ya se usan).
 
 Todo sale de este cálculo, sin fotos de nadie: no hay derechos ni licencias que cuidar.
 Uso: python3 scripts/dibujar_fondo.py [semilla=5] [lugar=1500]   (necesita numpy y Pillow; tarda unos 10 s)

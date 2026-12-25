@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-24 | Claude (Franco), acabado Vidrio | `claude/vibrant-wright-cjke0d` | bloque «Acabado Vidrio» al final de los estilos de `app/index.html`, `disSheet` en `app/cuenta.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -60,7 +59,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
   - [x] 4. Inicio (2026-12-24; el muñeco más chico, con el acuerdo de Italo).
 - [ ] **Franco, cuando tenga PC** (2026-12-24, cerca del 2026-12-30), en este orden: 1) que Italo lo invite a la organización de Supabase (Team); 2) entrar una vez a la app con su cuenta principal de Google (Cuenta → Cerrar sesión → Entrar con Google); 3) conectar Supabase a Claude (gratis, en los conectores de claude.ai) y pedirle que deje esa cuenta como administrador y saque la otra, corra `supabase/cambios/0001-errores.sql` y revise el Security Advisor. Sin conectar nada también se puede: el SQL está en `supabase/LEEME.md` › Ajustes de administrador. Los correos no van al repo. 4) Activar el respaldo diario (punto siguiente).
 - [ ] **Activar el respaldo diario** (2026-12-22; Franco lo hará cuando tenga PC, cerca del 2026-12-30): crear un repo privado, copiar los dos archivos y poner dos secretos. Pasos en `supabase/respaldo/LEEME.md`. Hasta entonces la base no tiene copia automática.
-- [ ] **Fondos con imagen** (Franco, 2026-12-24): agregar fondos e imágenes en Opciones de diseño, que se combinen con el acabado. `scripts/dibujar_fondo.py` dibuja un primer paisaje (montañas y pinos, sin derechos de nadie); aún no está en la app.
+- [ ] **Fondos con imagen** (Franco, 2026-12-24): agregar fondos e imágenes en Opciones de diseño, que se combinen con el acabado. `scripts/dibujar_montanas.py` dibuja un primer paisaje (montañas y pinos, sin derechos de nadie); aún no está en la app.
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo.
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
@@ -71,8 +70,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Quedó como un ajuste aparte del color: `data-acabado` en `<html>`, `gym-acabado` en el celular y `diseno.acabado` en los ajustes de la persona. Liso sigue por defecto.
 - Todo el aspecto va en un bloque al final de los estilos de `app/index.html`. El contraste se midió sobre los píxeles de 16 vistas en los cinco fondos.
 - `revisar_cortes.cjs` acepta el acabado junto al tema: `light+vidrio`.
+- **Fondos** (2026-12-25): a Franco los arcos de veta le parecieron infantiles. De cuatro opciones eligió los listones como principal, dejó ondas talladas y luz de estudio para elegir, y descartó la tarima. `data-fondo` en `<html>`, `gym-fondo` en el celular y `diseno.fondo` en los ajustes. Las imágenes las dibuja `scripts/dibujar_fondos.py` (10 archivos, unos 350 KB en total; el celular baja solo las que muestra).
 - Pendiente: probarlo en celulares de verdad; el desenfoque al deslizar no se puede medir desde acá. Fotos en `docs/img/vidrio.jpg`.
-- Commit: el de este PR.
+- Franco vio Inicio en los cinco colores con los tres fondos y pidió publicarlo (2026-12-25).
+- Commit: PR #219.
 
 ## 2026-12-24 · Claude (sesión "Rediseño para el celular") · Tarjeta «Hoy» más baja
 

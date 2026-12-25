@@ -104,8 +104,8 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(req.url);
   if (u.origin === self.location.origin && u.pathname.startsWith(PRUEBAS)) return;
   if (u.origin === self.location.origin && PUBLICADA && PROPIOS.has(u.pathname)) { e.respondWith(copiaPrimero(req)); return; }
-  // fotos chicas de los ejercicios (app/fotos/): no cambian, se guardan la primera vez (Italo 2026-12-17)
-  if (u.origin === self.location.origin && /\/fotos\/[^/]+\.jpg$/.test(u.pathname)) { e.respondWith(guardadoPrimero(req)); return; }
+  // fotos chicas de los ejercicios (app/fotos/) y dibujos del fondo (app/fondos/, 2026-12-25): no cambian, se guardan la primera vez (Italo 2026-12-17)
+  if (u.origin === self.location.origin && /\/(fotos\/[^/]+\.jpg|fondos\/[^/]+\.webp)$/.test(u.pathname)) { e.respondWith(guardadoPrimero(req)); return; }
   if (u.origin === self.location.origin) { e.respondWith(redPrimero(req)); return; }
   if (u.hostname === 'raw.githubusercontent.com') {
     e.respondWith(guardadoPrimero(req));
