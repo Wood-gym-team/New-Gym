@@ -1,7 +1,7 @@
 # Paso 3: junta los ejercicios de los ej_*.py (con el mismo id de data/ejercicios.json) y los dibuja. Uso en LEEME.md
 from apoyo import *
-import sys, ej_empuje, ej_tiron, ej_pierna, ej_core
-TODOS={**ej_empuje.TODOS,**ej_tiron.TODOS,**ej_pierna.TODOS,**ej_core.TODOS}
+import sys, ej_empuje, ej_empuje3, ej_tiron, ej_pierna, ej_core
+TODOS={**ej_empuje.TODOS,**ej_empuje3.TODOS,**ej_tiron.TODOS,**ej_pierna.TODOS,**ej_core.TODOS}
 def puntos():
     dg=bpy.context.evaluated_depsgraph_get(); return np.concatenate([A3([o.matrix_world@v.co for v in o.data.vertices]) for o in bpy.data.objects if o.type=='MESH'])
 if __name__=='__main__':
