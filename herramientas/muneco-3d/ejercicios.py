@@ -1,7 +1,8 @@
 # Paso 3: junta los ejercicios de los ej_*.py (con el mismo id de data/ejercicios.json) y los dibuja. Uso en LEEME.md
 from apoyo import *
-import sys, ej_empuje, ej_empuje3, ej_tiron, ej_tiron2, ej_hombro, ej_triceps, ej_biceps, ej_bisagra, ej_pierna, ej_core
-TODOS={**ej_empuje.TODOS,**ej_empuje3.TODOS,**ej_tiron.TODOS,**ej_tiron2.TODOS,**ej_hombro.TODOS,**ej_triceps.TODOS,**ej_biceps.TODOS,**ej_bisagra.TODOS,**ej_pierna.TODOS,**ej_core.TODOS}
+import sys, ej_empuje, ej_empuje3, ej_tiron, ej_tiron2, ej_hombro, ej_triceps, ej_biceps, ej_bisagra, ej_sentadilla, ej_pierna, ej_pierna2, ej_core
+TODOS={**ej_empuje.TODOS,**ej_empuje3.TODOS,**ej_tiron.TODOS,**ej_tiron2.TODOS,**ej_hombro.TODOS,**ej_triceps.TODOS,**ej_biceps.TODOS,**ej_bisagra.TODOS,**ej_sentadilla.TODOS,**ej_pierna.TODOS,**ej_pierna2.TODOS,**ej_core.TODOS}
+CICLO={**ej_biceps.CICLO,**ej_sentadilla.CICLO,**ej_pierna2.CICLO}      # los que vuelven al inicio sin rebobinar, con sus dos cuadros para la foto quieta
 def puntos():
     dg=bpy.context.evaluated_depsgraph_get(); return np.concatenate([A3([o.matrix_world@v.co for v in o.data.vertices]) for o in bpy.data.objects if o.type=='MESH'])
 if __name__=='__main__':
@@ -10,7 +11,7 @@ if __name__=='__main__':
     ks=[float(a) for a in sys.argv[5].split(',')] if len(sys.argv)>5 else [0,1]
     for n in sys.argv[3].split(','):
         n,*o=n.split(':'); P=[]
-        for k in(0,.5,1): print(n,k); limpia(); c=TODOS[n](k); P.append(puntos())
+        for k in(0,.25,.5,1) if n in CICLO else (0,.5,1): print(n,k); limpia(); c=TODOS[n](k); P.append(puntos())
         if o: c['az'],c['el']=float(o[0]),float(o[1])
         obj,D=encuadra(np.concatenate(P),c['az'],c['el'],asp=asp)
         for k in ks:

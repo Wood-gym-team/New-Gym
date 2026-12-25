@@ -1,5 +1,6 @@
 # Pierna y glúteo. Cada función dibuja el ejercicio en el momento k y devuelve la cámara.
 from apoyo import *
+rad=math.radians
 def sentadilla(k):
     E=equipo(); inc,hz,cur=L((3,.898,(0,0,0)),(35,.475,(0,0,0)),k); y=0
     for _ in range(6):
@@ -20,12 +21,13 @@ def rumano_mancuernas(k):
     viste('rumano_mancuernas',V); mancuernas(M,E); return dict(az=118,el=9)
 # ---------- prensa a 45 grados: la plataforma corre por un riel; los pies van fijos en ella
 G45=math.radians(45); DP=A3([0,-math.cos(G45),math.sin(G45)]); TP=A3([0,math.sin(G45),math.cos(G45)])
-def _prensa(k,ident,rod,alto,x,pf=None):
+def _prensa(k,ident,rod,alto,x,pf=None,una=False):
     E=equipo(); cad=A3([0,0,.44]); inc=-68; u=A3(UP(inc)); jo=J['thigh_l.head'][0]
     if pf is None:
         s0=math.sqrt(pierna(rod)**2-alto**2-(x-jo)**2); t=cad+DP*s0+TP*alto; P=lados(lambda s:((SG[s]*x,t[1],t[2]),TP+A3([SG[s]*.14,0,0]),tuple(TP+A3([SG[s]*.12,0,0])),-DP)); pl=t+DP*.129
     else:
         s0=math.sqrt(pierna(rod)**2-alto**2-(x-jo)**2); t=cad+DP*s0+TP*alto; q=math.radians(pf); P=lados(lambda s:((SG[s]*x,t[1],t[2]),TP*math.cos(q)+DP*math.sin(q),tuple(TP),-DP*math.cos(q)+TP*math.sin(q),pf*.8)); r=gira([0,0,1.],(0,-1,0),P['l'][3],P['l'][1]); b0=J['ball_l.head']-J['foot_l.head']; ba=t+r@A3([0,b0[1],b0[2]]); pl=ba+DP*.047-TP*.02
+    if una: P['r']=plano(-.17,-.50,'r',10,polo=(-.3,-.6,1))      # la otra pierna descansa en el suelo
     V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*.30,.035,.425),tuple(-u*.0+A3([0,.75,.25])*1.0),(SG[s]*.5,1,.0))),P,cadera=cad,arriba=u,frente=(0,-1,0),curva=(0,0,0),cuello=(-6,-10),hombro=0); viste(ident,V)
     c=pl+(TP*.05 if pf is None else TP*.19); caja(c+DP*.018,(.56,.036,.46 if pf is None else .40),E['hierro'],ejes=[[1,0,0],DP,TP],bis=.008); g=c+DP*.07
     for s in(1,-1):
@@ -38,16 +40,17 @@ def _prensa(k,ident,rod,alto,x,pf=None):
 def prensa(k): return _prensa(k,'prensa',L(8,88,k),.045,.145)
 def prensa_pies_bajos(k): return _prensa(k,'prensa_pies_bajos',L(8,84,k),-.005,.105)
 def gemelos_prensa(k): return _prensa(k,'gemelos_prensa',4,.0,.11,L(-18,38,k))
-def hack_smith(k):
-    E=equipo(); inc=-26; r=A3(UP(inc)); n=A3([0,-r[2],r[1]]); A=A3([0,-.52,.30]); rod=L(8,108,k); ad=.16; jo=J['thigh_l.head'][0]; x=.17; s0=math.sqrt(pierna(rod)**2-ad**2-(x-jo)**2); cad=A+r*s0-n*ad
+def _hack(k,ident,x):
+    E=equipo(); inc=-26; r=A3(UP(inc)); n=A3([0,-r[2],r[1]]); A=A3([0,-.52,.30]); rod=L(8,108,k); ad=.16; jo=J['thigh_l.head'][0]; s0=math.sqrt(pierna(rod)**2-ad**2-(x-jo)**2); cad=A+r*s0-n*ad
     au=nz(A3([0,.34,.94])); df=A3([0,-.94,.34]); P=lados(lambda s:((SG[s]*x,A[1],A[2]),df+A3([SG[s]*.22,0,0]),(SG[s]*.32,-1,.2),au))
     def m(h,R): return lados(lambda s:(lambda q:(q-r*.02+n*.245+A3([SG[s]*.03,0,0]),tuple(A3([SG[s]*1.,0,0])),tuple(-r*1.+A3([SG[s]*.5,0,0]))))(hombro_de(h,s)))
-    V,h,R,M=posar(m,P,cadera=cad,arriba=r,frente=(0,-1,0),curva=(0,-2,-2),cuello=(0,2),hombro=.05); viste('hack_smith',V)
+    V,h,R,M=posar(m,P,cadera=cad,arriba=r,frente=(0,-1,0),curva=(0,-2,-2),cuello=(0,2),hombro=.05); viste(ident,V)
     mm=respaldo(E,cad,inc,largo=.98,ancho=.34,sep=.130,patas=False)
     for s in 'lr': q=hombro_de(h,s)+A3([0,0,0])-A3([SG[s]*.06,0,0])+r*.105; caja(q+n*.0,(.10,.24,.055),E['tapiz'],ejes=[[1,0,0],n,r],bis=.02); cil(A3(M[s][0])-A3([SG[s]*.06,0,0]),A3(M[s][0])+A3([SG[s]*.06,0,0]),.0165,E['goma'],12); cil(A3(M[s][0])-A3([SG[s]*.055,0,0]),q+n*.10-A3([SG[s]*.0,0,0]),.012,E['acero'],8)
     b0=A3([0,.02,.16]); 
     for s in(1,-1): a=A3([s*.27,*(cad-n*.215-r*(s0-.10))[1:]]); a=a-r*((a[2]-.05)/r[2]); b=a+r*1.95; tubo(a,b,E['marco'],.055); tubo(b,(s*.27,b[1]+.10,.03),E['marco'],.055); tubo((s*.27,a[1],.03),(s*.27,b[1]+.12,.03),E['marco'],.055); q=mm+r*.0; w=A3([s*.27,*(a+r*float((q-a)@r))[1:]]); caja(w,(.09,.09,.20),E['marco'],ejes=[[1,0,0],n,r]); cil(w,w+A3([s*.27,0,0]),.024,E['acero'],12); [disco(w+A3([s*(.10+i*.052),0,0]),(1,0,0),E,.20,.045) for i in range(2)]
     tubo((-.27,mm[1],mm[2]),(.27,mm[1],mm[2]),E['marco'],.05); c=A-au*.132+df*.05; caja(c,(.62,.44,.03),E['hierro'],ejes=[[1,0,0],df,au],bis=.008); tubo(c-au*.02+df*.12,(0,(c+df*.12)[1],.03),E['marco'],.055); tubo((0,(c+df*.12)[1],.03),(0,a[1],.03),E['marco'],.055); tubo((-.27,a[1],.03),(.27,a[1],.03),E['marco'],.055); return dict(az=58,el=12)
+def hack_smith(k): return _hack(k,'hack_smith',.17)
 def hip_thrust(k):
     E=equipo(); zb=.42; an=math.radians(L(40,-1,k)); up=A3([0,math.cos(an),math.sin(an)]); fr=A3([0,-math.sin(an),math.cos(an)]); piv=A3([0,.36,zb-.005])+fr*.13+up*.07; cad=piv-up*.43
     P=lados(lambda s:((SG[s]*.17,-.385,TOB),abierto(SG[s],14),(SG[s]*.32,-.3,1)))
@@ -79,11 +82,11 @@ def step_ups(k):
     q=math.radians(38*math.sin(math.pi*u))
     P=dict(l=plano(.11,-.42,'l',5,z=zc,polo=(.16,-1,0)),r=((-.11,L(.10,-.42,max(0,(u-.30)/.70)),L(TOB,zc+TOB,min(1,u*1.9))+.07*math.sin(math.pi*u)),(-.08,-math.cos(q),-math.sin(q)),(-.14,-1,0),(0,-math.sin(q),math.cos(q))))
     V,h,R,M=posar(_mancuernas_al_costado(0,.21),P,cadera=(0,cy,cz),arriba=UP(inc),frente=(0,-1,0),cuello=(-2,-4)); viste('step_ups',V); mancuernas(M,E); caja((0,-.50,zc/2),(.62,.46,zc-.004),E['marco'],bis=.015); caja((0,-.50,zc-.014),(.60,.44,.022),E['goma'],bis=.006); return dict(az=66,el=10)
-def _maquina_sentada(k,ident,rod,rodillo,inc=-14,z=.56):
+def _maquina_sentada(k,ident,rod,rodillo,inc=-14,z=.56,otra=None):
     # extensión de cuádriceps y curl sentado: la rodilla queda justo frente al eje de la palanca
     E=equipo(); cad=A3([0,0,z+.133]); r=math.radians(rod); f=A3([0,-math.cos(r),-math.sin(r)]); th=nz(A3([0,-1,.015]))
-    f=th*math.cos(r)+nz(A3([0,-.015,-1]))*math.sin(r)
-    V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*.265,-.03,z+.05),(0,1,.0),(SG[s]*.6,1,.1))),lambda h,R:lados(lambda s:pie(h,s,th,f,(0,-.2,1),pf=-2 if rodillo>0 else 0)),cadera=cad,arriba=UP(inc),frente=(0,-1,0),curva=(0,-2,-2),cuello=(2,6),hombro=0); viste(ident,V)
+    fl=lambda r:th*math.cos(r)+nz(A3([0,-.015,-1]))*math.sin(r); f=dict(l=fl(r),r=fl(rad(otra) if otra else r))      # otra = rodilla de la pierna que descansa
+    V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*.265,-.03,z+.05),(0,1,.0),(SG[s]*.6,1,.1))),lambda h,R:lados(lambda s:pie(h,s,th,f[s],(0,-.2,1),pf=-2 if rodillo>0 else 0)),cadera=cad,arriba=UP(inc),frente=(0,-1,0),curva=(0,-2,-2),cuello=(2,6),hombro=0); viste(ident,V)
     m=respaldo(E,cad,inc,largo=.84,sep=.130,ancho=.34,patas=False); caja((0,-.035,z-.035),(.40,.38,.07),E['tapiz'],bis=.02); tubo((0,-.02,.03),(0,-.02,z-.07),E['marco'],.07); tubo((0,-.36,.03),(0,.62,.03),E['marco'],.06); [tubo((-.30,y,.025),(.30,y,.025),E['marco']) for y in(-.34,.58)]; p=m+A3(UP(inc))*.05; tubo(p,(0,.42,.03),E['marco'],.055)
     ro=h('calf_l',J['calf_l.head']); to=h('calf_l',J['foot_l.head']); d=nz(to-ro); n=nz(np.cross((1,0,0),d)); n=n if n@A3([0,-1,.4])>0 else -n; c=A3([0,*(to-d*.045+n*rodillo)[1:]]); cil(c-A3([.21,0,0]),c+A3([.21,0,0]),.048,E['tapiz'],16)
     x=-.30; o=A3([x,*ro[1:]]); cil(o-A3([.03,0,0]),o+A3([.03,0,0]),.075,E['hierro'],20); w=A3([x,*c[1:]]); tubo(o,w,E['marco'],.045); cil(w,c-A3([.20,0,0]),.016,E['acero'],10); tubo(o-A3([0,0,.0]),(x,ro[1]+.05,.03),E['marco'],.05); tubo((x,ro[1]+.05,.03),(0,ro[1]+.05,.03),E['marco'],.05)

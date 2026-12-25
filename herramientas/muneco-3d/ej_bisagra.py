@@ -53,7 +53,7 @@ def pull_through(k):
     for s in 'lr': g=A3(M[s][0]); e=nz(M[s][1]); e=e if e@(w-g)>0 else -e; cil(g-e*.055,g+e*.05,.0125,E['goma'],10); cil(g+e*.045,w,.0115,E['goma'],10); cil(g-e*.08,g-e*.055,.022,E['goma'],12)
     cil(w,w+nz(t-w)*.04,.013,E['acero'],10); cable(w,t,E); polea(t,(1,0,0),E); tubo((0,1.22,.10),(0,1.50,.10),E['marco'],.05); pila(E,0,1.50,L(0,.30,k),alto=1.75); tubo((-.30,1.50,.03),(.30,1.50,.03),E['marco'],.06); return dict(az=62,el=9)
 def _espalda(h): return h('spine_03',J['spine_03.tail']+A3([0,.092,.002]))
-def _manos_barra(b,x=.42): return par(lambda s:((s*x,b[1],b[2]),(s,0,0),(s*.25,.75,-1)))
+def _manos_barra(b,x=.42): return par(lambda s:((b[0]+s*x,b[1],b[2]),(s,0,0),(s*.25,.75,-1)))
 def _con_barra_atras(ident,P,E,x=.42,**a):
     V,h,_=posa(manos=_manos_barra((0,0,1.3)),pies=P,avisa=False,**a); b=_espalda(h); V,h,_=posa(manos=_manos_barra(b,x),pies=P,hombro=.05,**a); viste(ident,V); return V,h,b
 def buenos_dias(k):
