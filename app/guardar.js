@@ -57,7 +57,7 @@ function filaSerie(si, l) {
 }
 function registrarSerie(si, l) {
   const f = filaSerie(si, l), ses = sesionDe(); l.n = f.numero;
-  enCola(async () => { const sid = await asegurarSesion(ses); await DB.series.agregar({ ...f, id: l.id, sesion_id: sid, ...(esDominada(l.ex) ? { peso_corporal_kg: l.corporal } : {}) }); });
+  enCola(async () => { const sid = await asegurarSesion(ses); await DB.series.agregar({ ...f, id: l.id, sesion_id: sid, ...(usaCuerpo(l.ex) ? { peso_corporal_kg: l.corporal } : {}) }); });
 }
 function cambiarSerie(si, l) {
   if (!l.id) return; const f = filaSerie(si, l);
@@ -73,7 +73,7 @@ function renumerar(si) {
 function registrarDrop(si, l, dp) {
   const u = unidadDe(si), d = DAY[si], ses = sesionDe();
   const f = { ejercicio_id: l.ex, slot_id: d.id || null, posicion: pos(si), numero: l.n || logsFor(si).indexOf(l) + 1, peso: enUnidad(dp.w, u), unidad: u, reps: dp.r, rir: 0, drop_de: l.id };
-  enCola(async () => { const sid = await asegurarSesion(ses); await DB.series.agregar({ ...f, id: dp.id, sesion_id: sid, ...(esDominada(l.ex) ? { peso_corporal_kg: l.corporal ?? null } : {}) }); });
+  enCola(async () => { const sid = await asegurarSesion(ses); await DB.series.agregar({ ...f, id: dp.id, sesion_id: sid, ...(usaCuerpo(l.ex) ? { peso_corporal_kg: l.corporal ?? null } : {}) }); });
 }
 function cambiarDrop(si, dp) {
   if (!dp.id) return; const u = unidadDe(si);
@@ -117,7 +117,7 @@ async function leerRegistro() {
     // con las sesiones de ejemplo sumadas manda la regla de esa capa (lo real antes que lo de ejemplo)
     const u = EJEMPLO ? (await DB.series.ultimaVez(id, { sinSesion: sid }))?.series : ultimaDe(porEj.get(id), sid);
     const ss = (u || []).filter(x => !x.drop_de);
-    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? 2), corporal: esDominada(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
+    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? 2), corporal: usaCuerpo(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
     if (ss.length) EX[id].last.jump = esSalto(id, EX[id].last.w, porEj.get(id).filter(x => x.sesion_id !== ss[0].sesion_id && x.hecha_en < ss[0].hecha_en), sid);
   }));
   const lunes = lunesDe(new Date()), desde = new Date(lunes); desde.setDate(desde.getDate() - 7 * 12);

@@ -784,6 +784,42 @@ const PRUEBAS = {
       b.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); return sigue;
     }), true, 'sigue ahí');
   },
+  // La nube no tiene columna para el peso corporal ni acepta pesos negativos: van guardados aparte (2026-12-25)
+  async 'lastre y ayuda suben en todas las variantes con el peso del cuerpo, y vuelven igual'({ pg, s }) {
+    const ids = await pg.evaluate(() => Object.keys(EX).filter(usaCuerpo)); igual(ids.length, 13, 'variantes');
+    await pg.evaluate(async ids => {
+      const sid = (await DB.sesiones.iniciar()).id;
+      let n = 0; for (const id of ids) for (const w of [10, 0, -20]) await DB.series.agregar({ id: crypto.randomUUID(), sesion_id: sid, ejercicio_id: id, numero: ++n, peso: w, reps: 5, rir: 2, peso_corporal_kg: 80 });
+    }, ids);
+    const suben = () => [...s.T.series.values()].filter(f => ids.includes(f.ejercicio_id) && String(f.aviso_orden).includes('corporal'));
+    await hasta(() => suben().length === ids.length * 3, 'subir las 39 series');
+  },
+  // Una serie con lastre, otra solo con el cuerpo y otra con banda, o al revés (Franco 2026-12-25)
+  async 'en dominadas y fondos se elige la carga de cada serie, y la próxima vez viene igual'({ pg, s }) {
+    const ver = () => pg.evaluate(() => { const c = document.querySelector('[data-slot="0"]'); return [...c.querySelectorAll('input.cell[data-set][data-f="w"]')].map((e, i) => `${e.value}${c.querySelectorAll('.carga')[i - logsFor(0).length]?.querySelector('.on')?.textContent || ''}`); });
+    const elegir = v => pg.click(`[data-slot="0"] [data-a="carga"][data-v="${v}"]`);
+    const casilla = i => `[data-slot="0"] input.cell[data-set="${i}"][data-f="w"]`;
+    const escribir = async (i, v) => { await pg.fill(casilla(i), v); await pg.evaluate(() => document.activeElement.blur()); await espera(60); };
+    const partir = id => pg.evaluate(id => { DAY[0].alts[0] = id; DAY[0].sets = 3; S.alt[0] = 0; S.chosen[0] = true; S.perfil = { ...S.perfil, pesoKg: 80 }; S.draft = makeDraft(0); render(); }, id);
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await partir('fondos_paralelas');
+    igual(await ver(), ['0Corporal', '0Corporal', '0Corporal'], 'parte solo con el cuerpo');
+    await elegir('0,lastre'); igual(await pg.evaluate(() => document.activeElement.matches('[data-set="0"][data-f="w"]')), true, 'pide los kilos');
+    igual(await ver(), ['Lastre', '0Corporal', '0Corporal'], 'lastre sin kilos');
+    await pg.evaluate(() => { document.activeElement.blur(); act('log'); }); igual(await pg.evaluate(() => [S.logs.length, S.msg.t]), [0, 'Faltan los kilos.'], 'sin kilos no se marca');
+    await escribir(0, '10'); igual(await ver(), ['+10Lastre', '+10Lastre', '+10Lastre'], 'los kilos bajan a las demás');
+    await elegir('1,cuerpo'); await elegir('2,banda'); igual(await ver(), ['+10Lastre', '0Corporal', 'Banda'], 'cada serie con lo suyo');
+    await escribir(2, '20'); igual(await ver(), ['+10Lastre', '0Corporal', '−20Banda'], 'con banda basta el número');
+    await elegir('2,lastre'); await elegir('2,banda'); igual(await ver(), ['+10Lastre', '0Corporal', '−20Banda'], 'al cambiar de idea vuelven los kilos');
+    for (let i = 0; i < 3; i++) await marcar(pg, { r: 6 });
+    igual(await pg.evaluate(() => S.logs.map(l => [l.w, l.corporal])), [[10, 80], [0, 80], [-20, 80]], 'lo marcado');
+    igual(await ver(), ['+10', '0', '−20'], 'el signo queda a la vista');
+    await hasta(() => [...s.T.series.values()].filter(f => f.ejercicio_id === 'fondos_paralelas').length === 3, 'subir');
+    // la próxima vez
+    igual(await pg.evaluate(() => { S.logs = []; S.pre = {}; EX.fondos_paralelas.last = { w: -20, ws: [10, 0, -20], r: [6, 6, 6], rir: [2, 2, 2], corporal: [80, 80, 80] }; S.draft = makeDraft(0); render(); return 0; }), 0, '');
+    igual(await ver(), ['+10Lastre', '0Corporal', '−20Banda'], 'repite la carga de cada serie'); await marcar(pg);
+    igual(await pg.evaluate(() => S.draft.w), 0, 'la segunda no copia el lastre de la primera');
+    await partir('press_banca_barra'); igual(await pg.evaluate(() => document.querySelectorAll('.carga').length), 0, 'solo donde se mueve el cuerpo');
+  },
   async 'dos ajustes a la vez no se pisan'({ pg }) {
     igual(await pg.evaluate(async () => {
       await Promise.all([DB.ajustes.guardar({ perfil: { pesoKg: 80 } }), DB.ajustes.guardar({ comodinAparte: true })]);

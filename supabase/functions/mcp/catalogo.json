@@ -1319,7 +1319,7 @@
 },
 "aduccion_banda": {
 "n": "Aducción de cadera con banda",
-"eq": "Otro",
+"eq": "Banda elástica",
 "p": [
 "adu"
 ],
@@ -1373,7 +1373,7 @@
 },
 "caminata_monstruo": {
 "n": "Caminata lateral con banda",
-"eq": "Otro",
+"eq": "Banda elástica",
 "p": [
 "isq"
 ],
@@ -2329,7 +2329,7 @@
 "tec": "Palmas hacia ti: más bíceps que la dominada normal. Baja hasta estirar los brazos."
 },
 "dominadas_asistidas": {
-"n": "Dominadas asistidas",
+"n": "Dominadas asistidas en máquina",
 "eq": "Máquina",
 "p": [
 "espalda"
@@ -2340,7 +2340,7 @@
 "comp": true,
 "fat": "media",
 "pat": "tiron_vertical",
-"tec": "Con elástico o máquina asistida: anota la ayuda como peso negativo."
+"tec": "Más peso en la máquina es más ayuda: anota cuántos kilos te ayuda."
 },
 "dominadas_lastre": {
 "n": "Dominadas con lastre",
@@ -4110,6 +4110,572 @@
 "fat": "baja",
 "pat": "flexion_tronco",
 "tec": "El balón deja estirar el abdomen antes de subir."
+},
+"flexiones": {
+"n": "Flexiones",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"tec": "Cuerpo recto de la cabeza a los talones: que no se hunda la cadera."
+},
+"flexiones_rodillas": {
+"n": "Flexiones de rodillas",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "baja",
+"pat": "empuje_horizontal",
+"tec": "Recto de la cabeza a las rodillas: no dejes la cadera atrás."
+},
+"flexiones_pared": {
+"n": "Flexiones contra la pared",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "baja",
+"pat": "empuje_horizontal",
+"tec": "La más suave para empezar. Mientras más lejos los pies de la pared, más cuesta."
+},
+"plancha_hombros": {
+"n": "Plancha tocando hombros",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [
+"front"
+],
+"comp": false,
+"fat": "baja",
+"pat": "anti_rotacion",
+"tec": "La gracia es que la cadera no gire. Con los pies más separados es más fácil."
+},
+"zancada_atras_sin_peso": {
+"n": "Zancada atrás sin peso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "unilateral_pierna",
+"tec": "El peso queda en la pierna de adelante. Da el paso largo y baja recto."
+},
+"bulgara_sin_peso": {
+"n": "Sentadilla búlgara sin peso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"tec": "El pie de atrás solo ayuda al equilibrio: empuja con el de adelante."
+},
+"subida_silla": {
+"n": "Subida a la silla",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "unilateral_pierna",
+"tec": "Usa una silla firme apoyada contra la pared. Sube con la pierna de arriba, sin impulsarte con la de abajo."
+},
+"sentadilla_abierta_sin_peso": {
+"n": "Sentadilla abierta sin peso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "baja",
+"pat": "sentadilla_sumo",
+"tec": "Las rodillas van hacia donde apuntan los pies."
+},
+"peso_muerto_una_pierna_sin_peso": {
+"n": "Peso muerto a una pierna sin peso",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"tec": "La cadera mira al suelo todo el rato. Si pierdes el equilibrio, toca una pared con un dedo."
+},
+"puente_pies_elevados": {
+"n": "Puente de glúteo con pies elevados",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"tec": "Sube hasta quedar en línea de hombros a rodillas; no arquees la espalda para llegar más arriba."
+},
+"gemelos_sin_peso": {
+"n": "Gemelos de pie sin peso",
+"eq": "Sin máquina",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"tec": "Con la punta de los pies en un escalón, el talón baja más y el recorrido es completo."
+},
+"gemelos_una_pierna": {
+"n": "Gemelos a una pierna sin peso",
+"eq": "Sin máquina",
+"p": [
+"pant"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_plantar",
+"tec": "Haz las mismas repeticiones con cada pierna y parte por la más débil."
+},
+"pajaro_perro": {
+"n": "Pájaro-perro",
+"eq": "Sin máquina",
+"p": [
+"lumbar"
+],
+"s": [
+"isq",
+"post"
+],
+"comp": false,
+"fat": "baja",
+"pat": "extension_lumbar",
+"tec": "Estira, no levantes de más: la espalda queda quieta como una mesa."
+},
+"toques_talon": {
+"n": "Toques de talón",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_lateral",
+"tec": "Los hombros quedan despegados del suelo todo el rato y el tronco se dobla solo hacia el lado."
+},
+"remo_banda": {
+"n": "Remo sentado con banda",
+"eq": "Banda elástica",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "baja",
+"pat": "tiron_horizontal",
+"tec": "Pasa los codos cerca del cuerpo y no te eches hacia atrás para tirar."
+},
+"jalon_banda": {
+"n": "Jalón con banda",
+"eq": "Banda elástica",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "baja",
+"pat": "tiron_vertical",
+"tec": "Engancha la banda bien arriba y revisa que esté firme antes de tirar."
+},
+"press_pecho_banda": {
+"n": "Press de pecho con banda",
+"eq": "Banda elástica",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "baja",
+"pat": "empuje_horizontal",
+"tec": "La banda pasa por detrás de la espalda, a la altura de las escápulas, sin quedar doblada."
+},
+"press_hombro_banda": {
+"n": "Press de hombro con banda",
+"eq": "Banda elástica",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "baja",
+"pat": "empuje_vertical",
+"tec": "Aprieta el abdomen para no arquear la espalda al empujar."
+},
+"lateral_banda": {
+"n": "Elevación lateral con banda",
+"eq": "Banda elástica",
+"p": [
+"lat"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_hombro",
+"tec": "Sube hasta la altura de los hombros, no más, y baja frenando la banda."
+},
+"apertura_atras_banda": {
+"n": "Apertura hacia atrás con banda",
+"eq": "Banda elástica",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"tec": "Piensa en separar las manos, no en llevarlas atrás a la fuerza."
+},
+"curl_banda": {
+"n": "Curl de bíceps con banda",
+"eq": "Banda elástica",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"tec": "Los codos quedan pegados al cuerpo; si se van adelante, usa una banda más liviana."
+},
+"triceps_banda": {
+"n": "Extensión de tríceps con banda",
+"eq": "Banda elástica",
+"p": [
+"tri"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_codo",
+"tec": "Los codos no se mueven: solo se estira el antebrazo."
+},
+"sentadilla_banda": {
+"n": "Sentadilla con banda",
+"eq": "Banda elástica",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "dominante_rodilla",
+"tec": "La banda cuesta más arriba que abajo: baja lento para trabajar todo el recorrido."
+},
+"peso_muerto_banda": {
+"n": "Peso muerto con banda",
+"eq": "Banda elástica",
+"p": [
+"isq"
+],
+"s": [
+"lumbar"
+],
+"comp": true,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"tec": "La cadera va atrás y la espalda queda recta. Mientras más corta tomes la banda, más cuesta."
+},
+"curl_femoral_banda": {
+"n": "Curl femoral acostado con banda",
+"eq": "Banda elástica",
+"p": [
+"isq"
+],
+"s": [
+"pant"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_rodilla",
+"tec": "Deja la cadera pegada al suelo mientras doblas las rodillas."
+},
+"dominadas_banda": {
+"n": "Dominada asistida con banda",
+"eq": "Banda elástica",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_vertical",
+"tec": "Mientras más gruesa la banda, más ayuda. Anota más o menos cuántos kilos te ayuda."
+},
+"dominadas_negativas": {
+"n": "Dominada negativa",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"tec": "Solo se trabaja la bajada: que dure entre 3 y 5 segundos."
+},
+"remo_invertido_pies_elevados": {
+"n": "Remo invertido con pies elevados",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"tec": "Con los pies arriba cuesta más que con los talones en el suelo. Mantén el cuerpo recto."
+},
+"dominadas_anchas": {
+"n": "Dominada con agarre ancho",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"tec": "Abre el agarre solo un poco más que en la normal: muy ancho deja el hombro en mala posición."
+},
+"flexion_pica": {
+"n": "Flexión en pica",
+"eq": "Sin máquina",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_vertical",
+"tec": "La cabeza baja un poco por delante de las manos, no entre ellas."
+},
+"fondos_anillas": {
+"n": "Fondos en anillas",
+"eq": "Otro",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical_abajo",
+"tec": "Las anillas se mueven: domina primero los fondos en paralelas. Mantenlas cerca del cuerpo."
+},
+"pies_barra": {
+"n": "Pies a la barra",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [
+"espalda",
+"ante"
+],
+"comp": true,
+"fat": "media",
+"pat": "flexion_tronco",
+"tec": "Sube enrollando la pelvis y sin balancearte. Si no llegas, dobla un poco las rodillas."
+},
+"flexion_arquera": {
+"n": "Flexión arquera",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"tec": "El brazo estirado solo acompaña: el peso va casi todo al lado que se dobla."
+},
+"sentadilla_camaron": {
+"n": "Sentadilla camarón",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "unilateral_pierna",
+"tec": "Baja lento y toca apenas con la rodilla: no caigas sobre ella. Pon algo blando debajo."
+},
+"sentadilla_pistola": {
+"n": "Sentadilla pistola",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "alta",
+"pat": "unilateral_pierna",
+"tec": "Pide buen tobillo: si el talón se levanta, practica primero bajando a una silla."
+},
+"flexion_pseudoplancha": {
+"n": "Flexión pseudoplancha",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"front",
+"tri"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"tec": "Mientras más adelante queden los hombros de las manos, más cuesta. Avanza de a poco por las muñecas."
+},
+"flexion_pino": {
+"n": "Flexión de pino en la pared",
+"eq": "Sin máquina",
+"p": [
+"front"
+],
+"s": [
+"tri",
+"lat"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical",
+"tec": "Aprende antes a subir y bajar del pino con control. Pon algo blando bajo la cabeza."
+},
+"dominada_arquera": {
+"n": "Dominada arquera",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"bi"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"tec": "Sirve de paso a la dominada a un brazo: el brazo estirado ayuda lo menos posible."
+},
+"bandera_dragon": {
+"n": "Bandera dragón",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [
+"espalda"
+],
+"comp": true,
+"fat": "alta",
+"pat": "anti_extension",
+"tec": "El cuerpo baja recto como una tabla. Si se quiebra la cadera, dobla las rodillas."
+},
+"muscle_up": {
+"n": "Muscle-up",
+"eq": "Sin máquina",
+"p": [
+"espalda"
+],
+"s": [
+"tri",
+"bi",
+"pecho"
+],
+"comp": true,
+"fat": "alta",
+"pat": "tiron_vertical",
+"tec": "Domina antes las dominadas al pecho y los fondos en barra. Sube con fuerza y pasa los codos por encima en un solo movimiento."
 }
 }
 }

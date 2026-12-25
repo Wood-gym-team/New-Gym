@@ -25,7 +25,7 @@ CORTO = {
 }
 EQUIPO = {
     "barra": "Barra", "mancuernas": "Mancuernas", "maquina": "Máquina", "polea": "Polea",
-    "peso_corporal": "Sin máquina", "smith": "Smith", "otro": "Otro",
+    "peso_corporal": "Sin máquina", "smith": "Smith", "banda": "Banda elástica", "otro": "Otro",
 }
 PATRON = {
     "empuje_horizontal": "empuje horizontal", "empuje_inclinado": "empuje inclinado",
@@ -82,6 +82,8 @@ def main():
             # peso con mancuernas (Italo 2026-12-23): se anota una. "una": se usa una sola con las dos manos;
             # "par": mismo movimiento con barra y con dos mancuernas, para sugerir un peso al cambiar
             **({"una": 1} if e.get("una_mancuerna") else {}),
+            # se mueve el cuerpo entero: cada serie va con banda, solo el cuerpo o lastre (Franco 2026-12-25)
+            **({"cuerpo": 1} if e.get("carga_cuerpo") else {}),
             **({"par": e["par"]} if e.get("par") else {}),
         }
     # rutinas base para quien parte (Italo 2026-12-05): plantillas que se copian a las rutinas propias

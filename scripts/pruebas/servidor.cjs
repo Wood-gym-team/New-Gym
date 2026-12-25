@@ -4,7 +4,9 @@ const http = require('http'), fs = require('fs'), path = require('path'), vm = r
 const USUARIO = '11111111-1111-1111-1111-111111111111';
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webmanifest': 'application/json' };
 const entero = (v, a, b) => v == null || (Number.isInteger(v) && v >= a && v <= b);
-const serieValida = f => entero(f.reps, 0, 32767) && entero(f.rir, 0, 10) && (f.peso == null || (f.peso >= 0 && f.peso < 10000));
+// Columnas de la tabla series según esquema.sql: la nube rechaza la fila entera si trae otra
+const COL_SERIE = new Set([...fs.readFileSync(path.join(__dirname, '../../supabase/esquema.sql'), 'utf8').match(/create table if not exists public\.series \(([\s\S]*?)\n\);/)[1].matchAll(/^  (\w+)/gm)].map(m => m[1]));
+const serieValida = f => Object.keys(f).every(c => COL_SERIE.has(c)) && entero(f.reps, 0, 32767) && entero(f.rir, 0, 10) && (f.peso == null || (f.peso >= 0 && f.peso < 10000));
 
 async function crear(app) {
   const T = { rutinas: new Map(), sesiones: new Map(), series: new Map(), ajustes: new Map() };

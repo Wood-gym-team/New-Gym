@@ -96,7 +96,7 @@ function informeSesion(V) {
         if (t.length && (!rec || (t.includes('peso') && !rec.t.includes('peso')) || (t.includes('fuerza') && !rec.t.includes('peso') && !rec.t.includes('fuerza')))) rec = { t, w, r: x.reps };
         recAplicar(st, w, x.reps, x.rir, null, c);
       });
-      if (rec) { const p = esDominada(g.ex) ? pesoDominadaTxt(toU(rec.w), S.unit).toLowerCase() : rec.w > 0 ? `${fmt(toU(rec.w))} ${S.unit}` : 'sin peso';
+      if (rec) { const p = usaCuerpo(g.ex) ? pesoCuerpoTxt(toU(rec.w), S.unit).toLowerCase() : rec.w > 0 ? `${fmt(toU(rec.w))} ${S.unit}` : 'sin peso';
         recs.push({ n: e.n, t: rec.t.includes('peso') ? `Récord de peso · ${p}` : rec.t.includes('fuerza') ? 'Récord de fuerza' : `Récord · ${rec.r} reps con ${p}` }); }
     }
     return { n: e.n, nuevo: !prev.length, series: g.filas.length, pct: ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, sets: g.filas.map(x => `${fmt(x.peso ?? 0)}×${x.reps ?? 0}`).join(' · ') };
@@ -127,7 +127,7 @@ function hsSheet() {
   const grupos = [];
   V.series.filter(x => !x.drop_de).forEach(x => { let g = grupos.find(g => g.ex === x.ejercicio_id && g.pos === x.posicion); if (!g) grupos.push(g = { ex: x.ejercicio_id, pos: x.posicion, filas: [] }); g.filas.push(x); });
   const fila = (x, drop) => `<div class="hs-set ${drop ? 'drop' : ''}"><span class="hs-n">${drop ? '↳' : x.numero}</span>
-      <label class="cellw"><input class="cell" inputmode="${esDominada(x.ejercicio_id) ? 'text' : 'decimal'}" data-hs="${x.id}" data-f="peso" value="${x.peso ?? ''}" aria-label="Peso"><span class="u">${x.unidad || 'kg'}</span></label>
+      <label class="cellw"><input class="cell" inputmode="${usaCuerpo(x.ejercicio_id) ? 'text' : 'decimal'}" data-hs="${x.id}" data-f="peso" value="${usaCuerpo(x.ejercicio_id) ? conSigno(x.peso) : x.peso ?? ''}" aria-label="Peso"><span class="u">${x.unidad || 'kg'}</span></label>
       <label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="reps" value="${x.reps ?? ''}" aria-label="Repeticiones"><span class="u">reps</span></label>
       ${drop ? '<span></span>' : `<label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="rir" value="${x.rir ?? ''}" aria-label="RIR"><span class="u">RIR</span></label>`}
       <button class="hs-del" data-a="hsDel" data-v="${x.id}" aria-label="Borrar serie">✕</button></div>`;

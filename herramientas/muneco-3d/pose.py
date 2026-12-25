@@ -80,7 +80,7 @@ def caja(c,t,m,ejes=None,bis=.008):
 def tubo(a,b,m,g=.05): 
     a,b=A3(a,float),A3(b,float); d=nz(b-a); q=A3([1.,0,0]) if abs(d[0])<.9 else A3([0,1.,0]); u=nz(q-d*(q@d)); w=np.cross(d,u); return caja((a+b)/2,(g,g,np.linalg.norm(b-a)),m,ejes=[u,w,d],bis=.006)
 def equipo():
-    return dict(acero=mat('acero','#C9CDD3',.28,.9),hierro=mat('hierro','#4A4E55',.5,.35),borde=mat('borde','#E9A256',.4),marco=mat('marco','#6A6F78',.45,.4),tapiz=mat('tapiz','#34373D',.65),goma=mat('goma','#26282C',.7))
+    return dict(acero=mat('acero','#C9CDD3',.28,.9),hierro=mat('hierro','#4A4E55',.5,.35),borde=mat('borde','#E9A256',.4),marco=mat('marco','#6A6F78',.45,.4),tapiz=mat('tapiz','#34373D',.65),goma=mat('goma','#26282C',.7),banda=mat('banda','#E9A256',.6))
 def barra(c,eje,E,largo=1.0,discos=((.225,.045),),sep=.0):
     c=A3(c,float); e=nz(eje); REG['barra']=c; cil(c-e*largo*.66,c+e*largo*.66,.0135,E['acero'],10)
     for s in(1,-1):

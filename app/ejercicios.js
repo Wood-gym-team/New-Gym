@@ -94,7 +94,7 @@ function exCarrusel() {
   return `<div class="sec-t"><span class="eyebrow">Ejercicios</span></div>${excFila(false)}`;
 }
 // filtro simple por equipo, sin imágenes (Italo 2026-12-09)
-const EX_EQUIPOS = [['Máquina', ['Máquina', 'Smith']], ['Mancuernas', ['Mancuernas']], ['Polea', ['Polea']], ['Barra', ['Barra']], ['Sin máquina', ['Sin máquina']], ['Otro', ['Otro']]];
+const EX_EQUIPOS = [['Máquina', ['Máquina', 'Smith']], ['Mancuernas', ['Mancuernas']], ['Polea', ['Polea']], ['Barra', ['Barra']], ['Sin máquina', ['Sin máquina']], ['Banda', ['Banda elástica']], ['Otro', ['Otro']]];
 // al abrir la ventana desde Entrenamiento, los muñecos suben desde donde estaban hasta arriba de la ventana
 let EXC_FLIP = null;
 

@@ -54,8 +54,8 @@
     forma: { comp: [10, 12], iso: [12, 15], vol: 0.6, setsComp: 2, setsIso: 2 },
   };
   // quien parte aprende más fácil en máquinas y poleas; para fuerza, los básicos con barra
-  const EQ_PARTE = ['Máquina', 'Polea', 'Smith', 'Mancuernas', 'Sin máquina', 'Barra', 'Otro'];
-  const EQ_FUERZA = ['Barra', 'Smith', 'Máquina', 'Mancuernas', 'Polea', 'Sin máquina', 'Otro'];
+  const EQ_PARTE = ['Máquina', 'Polea', 'Smith', 'Mancuernas', 'Sin máquina', 'Barra', 'Banda elástica', 'Otro'];
+  const EQ_FUERZA = ['Barra', 'Smith', 'Máquina', 'Mancuernas', 'Polea', 'Sin máquina', 'Banda elástica', 'Otro'];
   // series que caben en una sesión (compuestos 2-3 min de descanso, aislados 60-90 s)
   const SERIES_SESION = { 45: 13, 60: 17, 75: 21 };
   // músculos sin meta en la app que igual conviene cubrir un poco

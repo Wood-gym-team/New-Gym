@@ -23,8 +23,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Italo y Franco: mirar las animaciones en sus celulares** (2026-12-25; ya están en la app, PR 223), en iPhone y Android: que se muevan, que no se vean cortadas y que carguen rápido.
 - [ ] **Italo: preguntarle a Tripo por los derechos de tu modelo.** Franco dice que fue con el plan gratis, y su ayuda dice que con ese plan los derechos quedan para ellos. Franco decidió publicar sin esperar la respuesta (2026-12-25).
 - [ ] **Botón ⋯ de cada opción en la sesión: no se ve** (visto 2026-12-25). `.opt-info` quedó con `position: relative` desde el PR 171 y cae fuera del recuadro.
+- [ ] **Fondos asistidos en máquina** (2026-12-25): se siguen anotando como una máquina cualquiera, así que más ayuda se lee como más peso. Pasarlo a «Ayuda» daría vuelta lo que la gente ya anotó: hay que decidir qué hacer con eso.
+- [ ] **El conector de IA no ve la ayuda de banda o máquina** (2026-12-25; ya pasaba en dominadas): la nube la guarda aparte y `supabase/functions/mcp` recibe esas series sin peso.
 - [ ] **Borrar `app/fotos/` y `scripts/armar_miniaturas.py`**, que ya no se usan, cuando las animaciones lleven unos días publicadas.
-- [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 301 del catálogo tienen postura y rangos medidos; falta dibujarlos todos en movimiento, un formato liviano para la app y los nuevos de casa y calistenia. Plan en `herramientas/muneco-3d/PLAN.md`. La versión mujer, después y en otra conversación.
+- [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 341 del catálogo ya tienen postura medida y animación. Faltan los que se aguantan por tiempo (la app anota repeticiones, no segundos) y la versión mujer, en otra conversación. Plan en `herramientas/muneco-3d/PLAN.md`.
+- [ ] **Italo: mirar la lista de 40 ejercicios nuevos** (2026-12-25): Franco la aprobó entera; falta tu visto bueno. Está en `herramientas/muneco-3d/PLAN.md`, etapa 4.
 - [ ] **Fondo definitivo de la app** (Franco, 2026-12-25): lo deciden en una reunión. Mientras tanto viene puesta la luz de estudio (`aplicarFondo` y `FONDOS`).
 - [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195 a 202, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
 - [x] **Italo: probar los arrastres en su Android** (PR 182; Franco avisó el 2026-12-23 que Italo lo probó y lo aprobó): mover ejercicios en Editar rutina hasta el borde, cambiar A y B, llevar rutinas entre días y «Ordena tus opciones». Avisar si destella o queda en blanco.
@@ -69,6 +72,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · 40 ejercicios nuevos de casa, banda y calistenia
+
+- La lista la aprobó Franco entera: 14 para la casa, 12 con banda elástica y 14 de calistenia. El catálogo queda en 341. Cada uno trae textos propios, músculos, postura medida (todos en `BIOMECÁNICA OK`) y su animación en `app/mov/`. Hay un filtro nuevo, «Banda».
+- Los que usan el peso del cuerpo (dominada con banda, negativa, ancha y arquera, fondos en anillas y muscle-up) también dejan elegir banda, corporal o lastre en cada serie.
+- La dominada negativa solo muestra la bajada, lenta. El muscle-up lleva más cuadros, porque pasa por tres partes.
+- **Se corrigió una falla en dos ya publicados:** en la sentadilla pistola en Smith y la sentadilla a una pierna al cajón, la pierna estirada tenía la punta del pie hacia abajo. Se dibujaron de nuevo. También la aducción con banda y la caminata con banda, para que la banda sea del mismo color en todos.
+- Se revisaron las citas nuevas de `rangos.py`: una tenía mal los autores (es Dill et al. 2014) y dos decían más de lo que encontró el estudio.
+- 10 de los nuevos no tienen ningún estudio propio y otros 7 solo en parte; están en «Falta ciencia» de `PLAN.md`.
+- Pendiente: que Italo vea la lista, y mirarlos en un iPhone y un Android de verdad. Commit: los de este PR (#224).
 
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · La app muestra los ejercicios en movimiento, con el modelo de Italo
 

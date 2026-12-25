@@ -82,11 +82,11 @@ def pullover_doblado(k):
     V,h,R,M=posar(m,P,cadera=cad,arriba=up,frente=fr,curva=(0,-2,-2),cuello=(4,6),hombro=.10,encoge=L(0,.10,k),abiertas=True); viste('pullover_doblado',V); c=medio(M); fo=nz(c-(h('lowerarm_l',J['lowerarm_l.head'])+h('lowerarm_r',J['lowerarm_r.head']))/2); mancuerna(c-fo*.060,fo,E,r=.075,g=.085)
     caja((0,.50,zb-.045),(1.05,.30,.09),E['tapiz'],bis=.02); [tubo((s*.42,.50,.03),(s*.42,.50,zb-.09),E['marco']) for s in(1,-1)]; [tubo((s*.42,.36,.025),(s*.42,.68,.025),E['marco']) for s in(1,-1)]; return dict(az=70,el=14)
 # ---------- dominadas
-def _dominada(k,ident,x,eje,polo,sube=.165,atras=.15,inc=-14,zb=2.18,cruce=False):
-    E=equipo(); cad=A3([0,0,1.3]); inc=L(0,inc,k); a=dict(arriba=UP(inc),frente=(0,-1,0),curva=(0,-2,-3),cuello=(-2,L(-4,-2,k)),hombro=L(.35,.0,k),encoge=L(.16,-.06,k)); M=lados(lambda s:((SG[s]*x,0,zb),eje(s),esp(L((.9,.2,-1),polo,k),s))); lar=lambda h:math.sqrt(alcance(4)**2-(x-abs(hombro_de(h,'l')[0]))**2)
+def _dominada(k,ident,x,eje,polo,sube=.165,atras=.15,inc=-14,zb=2.18,pies=None,hom=(.35,.0)):
+    E=equipo(); cad=A3([0,0,1.3]); inc=L(0,inc,k); a=dict(arriba=UP(inc),frente=(0,-1,0),curva=(0,-2,-3),cuello=(-2,L(-4,-2,k)),hombro=L(*hom,k),encoge=L(.16,-.06,k)); M=lados(lambda s:((SG[s]*x,0,zb),eje(s),esp(L((.9,.2,-1),polo,k),s))); lar=lambda h:math.sqrt(alcance(4)**2-(x-abs(hombro_de(h,'l')[0]))**2)
     sz=None
     for i in range(5):
-        V,h,R,_=posar(M,lambda h,R:lados(lambda s:pie(h,s,(SG[s]*.03,-.06,-1),(0,L(.55,.75,k),-1),pf=28)),n=2,calla=i<4,cadera=cad,**a); q=(hombro_de(h,'l')+hombro_de(h,'r'))/2; sz=zb-L(lar(h),sube,k); cad=cad+A3([0,L(.005,atras,k)-q[1],sz-q[2]])
+        V,h,R,_=posar(M,pies or (lambda h,R:lados(lambda s:pie(h,s,(SG[s]*.03,-.06,-1),(0,L(.55,.75,k),-1),pf=28))),n=2,calla=i<4,cadera=cad,**a); q=(hombro_de(h,'l')+hombro_de(h,'r'))/2; sz=zb-L(lar(h),sube,k); cad=cad+A3([0,L(.005,atras,k)-q[1],sz-q[2]])
     viste(ident,V); return E,V,h,R,_
 def dominadas_supinas(k): E,V,h,R,M=_dominada(k,'dominadas_supinas',.215,SUPINO,(.25,-1,-.55),sube=.150,atras=.175); _barra_fija(E,.215); return dict(az=148,el=6)
 def dominadas_neutras(k):
@@ -191,12 +191,12 @@ def remo_polea_cuerda_alto(k):
     V,h,R,M=posar(m,PIES_SENT_,cadera=(0,0,z+.128),arriba=UP(inc),frente=(0,-1,0),cuello=(-2,-2),hombro=L(.12,-.02,k)); viste('remo_polea_cuerda_alto',V); c=medio(M); p=c+nz(t-c)*.13; [manilla(M[s][0],M[s][1],E,l=.055) for s in 'lr']; [cil(A3(M[s][0])+nz(M[s][1])*q*.055,p,.009,E['acero'],8) for s in 'lr' for q in(1,-1)]
     cable(p,t,E); polea(t,(1,0,0),E); tubo((0,-1.30,.16),(0,-1.58,.16),E['marco'],.05); pila(E,0,-1.58,L(0,.30,k),alto=1.85); tubo((-.30,-1.58,.03),(.30,-1.58,.03),E['marco'],.06); caja((0,.10,z-.035),(1.05,.34,.07),E['tapiz'],bis=.02); [(tubo((s*.40,.10,.03),(s*.40,.10,z-.07),E['marco']),tubo((s*.40,-.06,.025),(s*.40,.26,.025),E['marco'])) for s in(1,-1)]; return dict(az=112,el=14)
 # ---------- remo con el propio cuerpo: recto de cabeza a talones, gira en los talones
-def _colgado(k,ident,x,yb,zb,eje,polo,hasta,co=5,abre=0):
+def _colgado(k,ident,x,yb,zb,eje,polo,hasta,co=5,abre=0,sube=0):
     # el cuerpo se inclina lo justo para que los brazos queden estirados (k=0) o para llegar a `hasta` grados (k=1)
     X=L(x,x+abre,k); lar=math.sqrt(pierna(3)**2-.0009); 
     def cuerpo(an):
-        a=math.radians(an); ta=A3([0,0,TOB*math.sin(a)+.055*math.cos(a)]); up=A3([0,math.cos(a),math.sin(a)]); fr=A3([0,-math.sin(a),math.cos(a)]); P=lados(lambda s:(ta+A3([SG[s]*.10,0,0]),nz(up*-.06+fr*1.0+A3([SG[s]*.14,0,0])),tuple(fr+A3([SG[s]*.1,0,0])),nz(up+fr*.06))); return posar(lados(lambda s:((SG[s]*X,yb,zb),eje(s),esp(polo,s))),P,n=0,calla=True,cadera=ta+up*lar,arriba=up,frente=fr,curva=(0,0,0),cuello=(2,2),hombro=L(.22,-.04,k),encoge=L(.04,-.04,k))
-    lo,hi=8.,60.
+        a=math.radians(an); ta=A3([0,0,sube+TOB*math.sin(a)+.055*math.cos(a)]); up=A3([0,math.cos(a),math.sin(a)]); fr=A3([0,-math.sin(a),math.cos(a)]); P=lados(lambda s:(ta+A3([SG[s]*.10,0,0]),nz(up*-.06+fr*1.0+A3([SG[s]*.14,0,0])),tuple(fr+A3([SG[s]*.1,0,0])),nz(up+fr*.06))); return posar(lados(lambda s:((SG[s]*X,yb,zb),eje(s),esp(polo,s))),P,n=0,calla=True,cadera=ta+up*lar,arriba=up,frente=fr,curva=(0,0,0),cuello=(2,2),hombro=L(.22,-.04,k),encoge=L(.04,-.04,k))
+    lo,hi=(8.,60.) if not sube else (-20.,40.)
     for _ in range(9):
         mi=(lo+hi)/2; V,h,R,M=cuerpo(mi); lo,hi=(mi,hi) if np.linalg.norm(A3([X,yb,zb])-hombro_de(h,'l'))>alcance(co) else (lo,mi)
     V,h,R,M=cuerpo(L(hi,hasta,k)); viste(ident,V); return equipo(),V,h,R,M
