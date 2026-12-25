@@ -1,11 +1,11 @@
 # Roadmap
 
-Estado al 2026-11-25. Plan por etapas. Lo inmediato (y quién está en qué) vive en `BITACORA.md`; al terminar algo, márcalo con `[x]` acá y anótalo en la bitácora.
+Estado al 2026-12-25. Plan por etapas. Lo inmediato (y quién está en qué) vive en `BITACORA.md` y todo lo que falta, en `docs/auditoria.md`; al terminar algo, márcalo con `[x]` acá y anótalo en la bitácora.
 
 ## Ahora
 
 - [ ] Recibir feedback de Italo sobre el prototipo y el mapa de calor.
-- [ ] Decidir el estilo de íconos: pipeline propio (MediaPipe), íconos hechos con ChatGPT, o comprar (Gymvisual si confirman permiso por escrito; exerciseimages.com como respaldo).
+- [x] Estilo de los ejercicios: animaciones propias con el modelo 3D de Italo (2026-12-25).
 
 ## PWA real (versión 1)
 
@@ -13,10 +13,10 @@ Estado al 2026-11-25. Plan por etapas. Lo inmediato (y quién está en qué) viv
 - [x] Pasar la UI del prototipo a la app, leyendo `data/` (vía `app/catalogo.js`).
 - [x] App en blanco: el usuario arma sus días y slots en Editar.
 - [x] Registro de series (ejercicio usado, posición en la sesión, peso, reps, RIR, drop sets).
-- [ ] Metas semanales por músculo editables en la app.
+- [x] Metas semanales por músculo editables en la app (2026-12-16).
 - [ ] Regla de progresión completa (ver bitácora), con sesión anterior y meta de hoy.
 - [ ] Conteo semanal ponderado con metas que define el usuario, y aviso del músculo atrasado.
-- [ ] Sugerencia del día 4 de rescate.
+- [x] Día 4 de rescate: la rutina Comodín (2026-12-05).
 - [ ] Recorte por falta de tiempo según prioridad del slot.
 - [ ] Sugerencia de ejercicio de relleno mientras se espera una máquina.
 
@@ -30,7 +30,7 @@ Estado al 2026-11-25. Plan por etapas. Lo inmediato (y quién está en qué) viv
 ## Deploy
 
 - [x] Publicación automática en GitHub Pages desde `main` (`.github/workflows/publicar.yml`).
-- [ ] Italo activa Pages y agrega las variables (`docs/instalar-en-el-celular.md`).
+- [x] Italo activa Pages y agrega las variables (`docs/instalar-en-el-celular.md`).
 - [ ] Instalar en el celular como ícono de inicio.
 
 ## Después
@@ -38,5 +38,5 @@ Estado al 2026-11-25. Plan por etapas. Lo inmediato (y quién está en qué) viv
 - [ ] Gráficos de progresión por ejercicio y por músculo.
 - [ ] Semana liviana cada 5-6 semanas.
 - [ ] Peso corporal y % de grasa (balanza Fitdays).
-- [ ] Íconos propios para los 150 ejercicios.
-- [ ] Copiar las fotos de free-exercise-db al repo para no depender de GitHub.
+- [x] Animación propia para los 341 ejercicios (2026-12-25).
+- [x] No depender de fotos de afuera (2026-12-25).

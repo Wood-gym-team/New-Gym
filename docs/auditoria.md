@@ -17,7 +17,8 @@ Franco la pidió el 2026-12-25: «mejora primero todo lo que tenemos, audita tod
 - [x] **El conector de IA** ya ve la ayuda de banda, el lastre y el peso corporal, y calcula la fuerza igual que la app.
 - [x] **App más liviana:** el catálogo que baja el celular pasó de 319 a 199 KB, y salieron cálculos y estilos que ya no mostraban nada. También se sacan del celular las fotos viejas.
 - [x] **Más fácil de tocar y de leer con lector de pantalla:** ✕ y Cambiar en Editar rutina, y el buscador de ejercicios.
-- [x] **Documentos atrasados:** `README.md` decía que la app no estaba empezada.
+- [x] **Documentos atrasados:** `README.md` decía que la app no estaba empezada, y `ROADMAP.md` tenía como pendientes cosas ya hechas.
+- [x] **`verificar.sh`** ahora también avisa si un script de Python quedó con un error de escritura.
 
 ## Tienen que decidir Franco e Italo
 
@@ -64,10 +65,11 @@ Unirlos ordena la lista, pero hay que pasar el historial de uno al otro para que
 
 - [ ] **Anotar segundos.** Plancha, plancha lateral, pinza de discos, paseo del granjero, escaladores y caminata de monstruo se anotan hoy como repeticiones. También destraba sentadilla en la pared, hollow, L-sit, pino, front lever y planche.
 - [ ] **Fondos asistidos en máquina:** más ayuda se lee como más peso (está en Pendientes, hay que decidir qué pasa con lo ya anotado).
+- [ ] **La prioridad promete más de lo que hace:** Editar rutina dice «qué se recorta primero si falta tiempo», pero la app no recorta nada. Hoy solo ordena la rutina Comodín y avisa al reordenar. O se hace el recorte, o se cambia el texto.
 - [ ] **Coma o punto:** en la sesión la casilla dice «102.5» y el resto de la app «102,5».
 - [ ] **Un día puede decir «Entrenado» arriba y «Libre» abajo** en Entrenamiento, si se entrenó sin tener rutina ese día.
 - [ ] **Avisos de orden que la sesión ya no mostraba** («Ojo: tríceps antes de press…» al abrir, «La última vez lo hiciste de 2.º»): se calculaban sin mostrarse y se sacaron. El aviso al reordenar sigue. ¿Los quieren de vuelta?
-- [ ] **Letras de 10 y 11 px** en 21 textos chicos (gráficos y etiquetas): cuesta leerlas.
+- [ ] **Letras de 10 y 11 px** en 22 textos chicos (gráficos y etiquetas): cuesta leerlas.
 - [ ] **Barras de los gráficos:** cada semana mide 19 px de ancho; con el dedo es fácil tocar la de al lado.
 
 ## Falta hacer en los ejercicios

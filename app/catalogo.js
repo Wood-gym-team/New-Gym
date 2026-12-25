@@ -644,7 +644,8 @@ window.CATALOGO = {
 "Tira de ella hacia la cadera con el codo pegado al cuerpo.",
 "Bájala lento hasta estirar el brazo. Haz todas antes de cambiar de lado."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "remo_t": {
 "n": "Remo en T",
@@ -1204,7 +1205,8 @@ window.CATALOGO = {
 "Empuja con el pie de adelante para volver y alterna las piernas."
 ],
 "b": 1,
-"par": "zancada"
+"par": "zancada",
+"mv": 2
 },
 "step_ups": {
 "n": "Step-ups con mancuernas",
@@ -1231,7 +1233,8 @@ window.CATALOGO = {
 "Baja lento con la otra pierna. Haz todas antes de cambiar."
 ],
 "b": 1,
-"par": "step_up"
+"par": "step_up",
+"mv": 2
 },
 "extension_cuadriceps": {
 "n": "Extensión de cuádriceps",
@@ -5142,7 +5145,8 @@ window.CATALOGO = {
 "Sube una cruzando por delante hacia el hombro contrario.",
 "Baja despacio.",
 "Alterna los brazos."
-]
+],
+"mv": 2
 },
 "curl_arana": {
 "n": "Curl araña",
@@ -5212,7 +5216,8 @@ window.CATALOGO = {
 "Sube las mancuernas hasta los hombros.",
 "Arriba, gira las palmas hacia abajo.",
 "Baja despacio así y vuelve a girar abajo."
-]
+],
+"mv": 2
 },
 "curl_barra_z_cerrado": {
 "n": "Curl con barra Z agarre cerrado",
@@ -5669,7 +5674,8 @@ window.CATALOGO = {
 "Sube empujando con esa pierna hasta quedar derecho.",
 "Baja controlado y alterna."
 ],
-"par": "step_up"
+"par": "step_up",
+"mv": 2
 },
 "sentadilla_pistola_smith": {
 "n": "Sentadilla a una pierna en Smith",
@@ -6072,7 +6078,8 @@ window.CATALOGO = {
 "Agárrate de las manillas.",
 "Dobla la rodilla llevando el talón al glúteo.",
 "Baja despacio y cambia de pierna."
-]
+],
+"mv": 2
 },
 "curl_femoral_balon": {
 "n": "Curl femoral en balón",
@@ -6198,7 +6205,8 @@ window.CATALOGO = {
 "Inclina el torso adelante llevando la otra pierna atrás.",
 "Baja hasta sentir el isquio estirado.",
 "Vuelve a quedar derecho y cambia de lado."
-]
+],
+"mv": 2
 },
 "hip_thrust_maquina": {
 "n": "Hip thrust en Smith",
@@ -7247,7 +7255,8 @@ window.CATALOGO = {
 "Sube las mancuernas girando las palmas hacia arriba.",
 "Baja despacio."
 ],
-"par": "curl"
+"par": "curl",
+"mv": 2
 },
 "curl_arrastre": {
 "n": "Curl arrastrado con barra",
@@ -8625,7 +8634,8 @@ window.CATALOGO = {
 "Pasa el mentón junto a la mano que trabaja.",
 "Baja al centro y haz lo mismo hacia el otro lado."
 ],
-"cuerpo": 1
+"cuerpo": 1,
+"mv": 2
 },
 "bandera_dragon": {
 "n": "Bandera dragón",

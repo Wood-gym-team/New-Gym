@@ -14,18 +14,18 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-25 | Claude (sesión "Imágenes propias de ejercicios") | `claude/modest-archimedes-21rn36` | auditoría general: textos en `data/ejercicios.json`, 10 animaciones, limpieza en `app/index.html` y `app/sesion.js`, `app/sw.js`, conector de IA, `docs/auditoria.md` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
+- [ ] **Todo lo que falta, revisado de punta a punta** (Franco, 2026-12-25): la lista completa está en `docs/auditoria.md`. Lo primero que tienen que decidir Franco e Italo: los músculos secundarios de los ejercicios parecidos, porque cambian las series de la semana.
 - [ ] **Italo y Franco: mirar las animaciones en sus celulares** (2026-12-25; ya están en la app, PR 223), en iPhone y Android: que se muevan, que no se vean cortadas y que carguen rápido.
 - [ ] **Italo: preguntarle a Tripo por los derechos de tu modelo.** Franco dice que fue con el plan gratis, y su ayuda dice que con ese plan los derechos quedan para ellos. Franco decidió publicar sin esperar la respuesta (2026-12-25).
-- [ ] **Botón ⋯ de cada opción en la sesión: no se ve** (visto 2026-12-25). `.opt-info` quedó con `position: relative` desde el PR 171 y cae fuera del recuadro.
+- [x] **Botón ⋯ de cada opción en la sesión: no se ve** (visto y corregido el 2026-12-25). `.opt-info` quedó con `position: relative` desde el PR 171 y cae fuera del recuadro.
 - [ ] **Fondos asistidos en máquina** (2026-12-25): se siguen anotando como una máquina cualquiera, así que más ayuda se lee como más peso. Pasarlo a «Ayuda» daría vuelta lo que la gente ya anotó: hay que decidir qué hacer con eso.
-- [ ] **El conector de IA no ve la ayuda de banda o máquina** (2026-12-25; ya pasaba en dominadas): la nube la guarda aparte y `supabase/functions/mcp` recibe esas series sin peso.
+- [x] **El conector de IA no ve la ayuda de banda o máquina** (corregido el 2026-12-25; ya pasaba en dominadas): la nube la guarda aparte y `supabase/functions/mcp` recibe esas series sin peso.
 - [ ] **Borrar `app/fotos/` y `scripts/armar_miniaturas.py`**, que ya no se usan, cuando las animaciones lleven unos días publicadas.
 - [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 341 del catálogo ya tienen postura medida y animación. Faltan los que se aguantan por tiempo (la app anota repeticiones, no segundos) y la versión mujer, en otra conversación. Plan en `herramientas/muneco-3d/PLAN.md`.
 - [ ] **Italo: mirar la lista de 40 ejercicios nuevos** (2026-12-25): Franco la aprobó entera; falta tu visto bueno. Está en `herramientas/muneco-3d/PLAN.md`, etapa 4.
@@ -41,13 +41,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - [x] **Día 4 de rescate** (2026-11-26): Italo lo pidió el 2026-12-05 como rutina automática **Comodín** en Entrenamiento (PR del hilo "Recuperar series pendientes automáticamente").
 - [ ] **Feedback de Italo sobre el prototipo y el mapa de calor** (2026-11-25).
-- [ ] **Estilo de íconos** (2026-11-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
+- [x] **Estilo de íconos** (2026-11-25; ya no va: son animaciones propias desde el 2026-12-25): pipeline propio, ChatGPT o compra. Si es Gymvisual, falta que confirmen **por escrito** que se pueden editar y usar con IA.
 - [x] **Puntaje de cumplimiento** (2026-11-26): Italo decidió el 2026-12-03 que sea solo el porcentaje de series semanales (sin días ni esfuerzo).
 - [x] **Rotación de rutinas en la PWA real** (2026-11-25; ya no va: el 2026-12-02 Italo decidió que la app no lleva rotación, ver «Sin días numerados ni rotación» en `DECISIONES.md`): que avance al terminar una rutina. Reordenar ya se puede (mantener apretada, 2026-11-30).
 - [x] **Evitar la pausa de Supabase gratis** (2026-11-26): `.github/workflows/despertar-supabase.yml` consulta la base cada 3 días (2026-12-05, PR 77). Funciona solo cuando el PR esté en `main` y usa las variables `SUPABASE_URL`/`SUPABASE_CLAVE` que ya existen.
 - [x] **Hacer `main` la rama por defecto en GitHub** (Settings → General → Default branch). Verificado el 2026-11-29: ya es `main`.
 - [ ] **Decidir si el repo vuelve a privado.** Hoy es público. Los textos de openGym (AGPL) ya se reemplazaron por texto propio (2026-12-09), así que eso no lo impide. Opciones y costos en `docs/seguridad.md` y el doc "Woodgym: seguridad del repo y la app" (2026-12-09).
-- [ ] **Seguridad, pasos de Italo** (2026-12-09): mover `SUPABASE_ACCESS_TOKEN` al environment `supabase` (solo `main`) y borrarlo de los secretos del repo; prender secret scanning, push protection y Dependabot; revisar miembros de la org y exigir 2FA; 2FA en GitHub, Supabase, Namecheap y Google; ocultar su correo en los commits; decidir licencia.
+- [ ] **Seguridad, pasos de Italo** (2026-12-09): mover `SUPABASE_ACCESS_TOKEN` al environment `supabase` (solo `main`) y borrarlo de los secretos del repo; prender Dependabot (secret scanning y push protection ya están prendidos, comprobado el 2026-12-25); revisar miembros de la org y exigir 2FA; 2FA en GitHub, Supabase, Namecheap y Google; ocultar su correo en los commits; decidir licencia.
 - [ ] **Fase 0 del lanzamiento** (2026-12-05): `esquema.sql` corrido y dominio conectado (2026-12-07). Falta seguir `supabase/LEEME.md` › Correo propio con Resend y › Publicar la app de Google, y revisar el Security Advisor de Supabase (Advisors → Security). Responsable y correo de contacto ya están en `app/privacidad.html`.
 - [x] **Conectar `woodgym.fit`** (2026-12-06): conectado con HTTPS, Supabase al día (2026-12-07). Pasos en `docs/dominio.md`.
 - [x] **Activar el conector de IA** (2026-12-07): hecho el mismo día (claves ECC, OAuth Server con `/autorizar.html`, secreto `SUPABASE_ACCESS_TOKEN`, Pro manual para las cuentas de prueba, conectado en Claude).
@@ -73,6 +73,17 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Auditoría general
+
+- Franco pidió mejorar primero lo que ya hay, auditar todo y anotar cada cosa que falte, antes de sumar más ejercicios. La lista completa, con quién decide cada punto, está en `docs/auditoria.md`.
+- **App:** volvió el botón ⋯ de cada opción; una serie sin peso dice «9 reps» en vez de «0×9» (`serieTxt`); ✕ y Cambiar son más fáciles de tocar; el catálogo pasó de 319 a 199 KB; salieron cálculos y estilos que ya no mostraban nada, entre ellos dos avisos de orden que no se veían desde antes del PR 171.
+- **Ejercicios:** 10 animaciones dibujadas de nuevo, porque a mitad del movimiento el peso o el pie se metía en el cuerpo o en el equipo, o la mano no llegaba. Antes se medía solo al inicio, al medio y al final. Se corrigieron textos y nombres; los `id` no cambian.
+- **Un dibujo corregido ahora llega al celular:** `dibujo` en `data/ejercicios.json` le pone `?v=N` a la dirección (`movDe`) y `sw.js` bota la copia anterior.
+- **Conector de IA:** lee banda, lastre y peso corporal. Se probó aparte, no con una cuenta real.
+- `verificar.sh` también revisa los scripts de Python: pasó uno con un error de escritura.
+- No se tocó lo que cambia los números de la gente (músculos secundarios, ejercicios repetidos) ni se borraron archivos o ramas.
+- Pendiente: las decisiones de `docs/auditoria.md`, y mirar esto en un iPhone y un Android de verdad. Commit: los de este PR (#225).
 
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · 40 ejercicios nuevos de casa, banda y calistenia
 
