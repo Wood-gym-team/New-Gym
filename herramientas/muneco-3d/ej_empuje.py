@@ -12,23 +12,23 @@ def press_banca_barra(k):
 def press_banca_mancuernas(k):
     E=equipo(); z=.45; el,pl=L((88,80),(56,-10),k)
     def m(h,R): return lados(lambda s:brazo(h,s,tron(R,D(el,pl),s),esp((L(-.10,.03,k),0,1),s),(SG[s],0,0)))
-    V,h,R,M=posar(m,PIES_BANCO,cadera=(0,0,z+.14),hombro=L(.10,0,k),**ACOSTADO); viste('press_banca_mancuernas',V); mancuernas(M,E); banco(E,z); return dict(az=140,el=30)
+    V,h,R,M=posar(m,PIES_BANCO,cadera=(0,0,z+.147),hombro=L(.10,0,k),**ACOSTADO); viste('press_banca_mancuernas',V); mancuernas(M,E); banco(E,z); return dict(az=140,el=30)
 def aperturas_mancuernas(k):
     E=equipo(); z=.45; el,pl=L((86,82),(78,-4),k)
     def m(h,R):
         def f(s): u=tron(R,D(el,pl),s); p=math.radians(pl); return brazo(h,s,u,dobla(u,20,tron(R,(-math.sin(p),-math.cos(p),0),s)),(0,-1,0))
         return lados(f)
-    V,h,R,M=posar(m,PIES_BANCO,cadera=(0,0,z+.14),hombro=L(.08,0,k),**ACOSTADO); viste('aperturas_mancuernas',V); mancuernas(M,E); banco(E,z); return dict(az=150,el=32)
+    V,h,R,M=posar(m,PIES_BANCO,cadera=(0,0,z+.147),hombro=L(.08,0,k),**ACOSTADO); viste('aperturas_mancuernas',V); mancuernas(M,E); banco(E,z); return dict(az=150,el=32)
 INCL=lambda g:dict(arriba=(0,math.cos(math.radians(g)),math.sin(math.radians(g))),frente=(0,-math.sin(math.radians(g)),math.cos(math.radians(g))),curva=(-3,-4,1),cuello=(-6,-8))
 PIES_SENT=lados(lambda s:((SG[s]*.25,-.44,TOB),abierto(SG[s],14),(SG[s]*.25,-1,1)))
 def press_inclinado_mancuernas(k):
     E=equipo(); z=.45; el,pl=L((116,80),(64,-6),k); cad=(0,0,z+.135)
     def m(h,R): return lados(lambda s:brazo(h,s,tron(R,D(el,pl),s),esp((L(-.10,.03,k),0,1),s),(SG[s],0,0)))
-    V,h,R,M=posar(m,PIES_SENT,cadera=cad,hombro=L(.08,0,k),**INCL(30)); viste('press_inclinado_mancuernas',V); mancuernas(M,E); respaldo(E,cad,-60,sep=.128); asiento(E,z,-.10,.34); return dict(az=112,el=16)
+    V,h,R,M=posar(m,PIES_SENT,cadera=cad,hombro=L(.08,0,k),**INCL(30)); viste('press_inclinado_mancuernas',V); mancuernas(M,E); respaldo(E,cad,-60,sep=.143); asiento(E,z,-.10,.34); return dict(az=112,el=16)
 def press_inclinado_smith(k):
     E=equipo(); z=.45; cad=(0,0,z+.135); y=.335; a=dict(cadera=cad,**INCL(30)); V,h,R,M=posar(par(lambda s:((s*.39,y,1.2),(s,0,0),(s*.7,-.5,-.6))),PIES_SENT,n=1,**a)
-    g=L(1.385,encima(V,y)+.002,k); V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*.39,y,g),(SG[s],0,0),tron(R,(.75,.1,-.45),s))),PIES_SENT,hombro=L(.08,0,k),**a)
-    viste('press_inclinado_smith',V); barra((0,y,g),(1,0,0),E); respaldo(E,cad,-60,sep=.128); asiento(E,z,-.10,.34)
+    g=L(1.305,encima(V,y)+.002,k); V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*.39,y,g),(SG[s],0,0),tron(R,(.75,.1,-.45),s))),PIES_SENT,hombro=L(.08,0,k),**a)
+    viste('press_inclinado_smith',V); barra((0,y,g),(1,0,0),E); respaldo(E,cad,-60,sep=.143); asiento(E,z,-.10,.34)
     for s in(1,-1): cil((s*.60,y,.05),(s*.60,y,1.70),.016,E['acero'],12); caja((s*.60,y,g),(.06,.07,.13),E['marco']); tubo((s*.60,y+.12,.03),(s*.60,y+.12,1.72),E['marco'],.06); tubo((s*.60,y-.35,.03),(s*.60,y+.45,.03),E['marco'],.06); tubo((s*.60,y-.03,1.72),(s*.60,y+.15,1.72),E['marco'],.05)
     tubo((-.60,y+.12,1.72),(.60,y+.12,1.72),E['marco'],.06); return dict(az=128,el=16)
 def press_banca_maquina(k):

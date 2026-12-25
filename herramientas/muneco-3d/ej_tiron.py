@@ -37,13 +37,13 @@ def remo_barra(k):
 def remo_mancuerna(k):
     E=equipo(); z=.45; cad=A3([0,.10,.885]); inc=78; b=-.115
     def pies(h,R): r=h('pelvis',J['thigh_r.head']); return dict(l=plano(.20,.16,'l',10,polo=(.35,-1,0)),r=pie(h,'r',(-.02,-.06,-1),(0,1,-.13),pf=52))
-    def m(h,R): u=va(A3([.06,-.03,-1]),tron(R,D(24,-78)),k); q=hombro_de(h,'r'); return dict(l=brazo(h,'l',u,(L(.02,-.03,k),L(.0,-.02,k),-1),(-.10,1,0)),r=((q[0]+.02,q[1]+.03,z+.004),(-1,0,0),(-.6,.9,0),(0,-1,0)))
+    def m(h,R): u=va(A3([.06,-.03,-1]),tron(R,D(33,-74)),k); q=hombro_de(h,'r'); return dict(l=brazo(h,'l',u,(L(.02,.09,k),L(.0,-.02,k),-1),(L(-.10,.30,k),1,0)),r=((q[0]+.02,q[1]+.03,z+.004),(-1,0,0),(-.6,.9,0),(0,-1,0)))
     V,h,R,M=posar(m,pies,cadera=cad,arriba=UP(inc),frente=(0,-1,0),cuello=(-8,-12),hombro=dict(l=L(.10,-.02,k),r=.04),abiertas='r'); viste('remo_mancuerna',V); mancuerna(M['l'][0],M['l'][1],E)
     caja((b,-.16,z-.035),(.28,1.12,.07),E['tapiz'],bis=.02); tubo((b,-.60,z-.08),(b,.28,z-.08),E['marco']); [(tubo((b,y,.05),(b,y,z-.1),E['marco']),tubo((b-.22,y,.025),(b+.22,y,.025),E['marco'])) for y in(-.60,.26)]; return dict(az=58,el=16)
 def remo_t(k):
     E=equipo(); inc=50; a=dict(cadera=(0,.225,cadera_z(30,.195,.12)),arriba=UP(inc),frente=(0,-1,0),cuello=(-10,-14)); P=lados(lambda s:plano(SG[s]*.225,.03,s,14))
-    def m(h,R): return lados(lambda s:brazo(h,s,va(esp((-.03,-.02,-1),s),tron(R,D(28,-58),s),k),esp((L(-.04,-.16,k),L(.0,-.12,k),-1),s),(0,1,.10)))
-    V,h,R,M=posar(m,P,hombro=L(.10,0,k),**a); viste('remo_t',V); c=(A3(M['l'][0])+A3(M['r'][0]))/2; o=A3([0,1.05,.10]); w=c+A3([0,0,-.055]); d=nz(w-o); fin=w+d*.30; cil(o,fin,.021,E['acero'],12); [disco(w+d*(.10+i*.05),d,E,.19,.045) for i in range(2)]
+    an=math.radians(L(23.2,36.9,k)); o=A3([0,1.05,.10]); d=A3([0,-math.cos(an),math.sin(an)]); m=par(lambda s:((s*.115,*(o+d*1.288)[1:]),(0,1,.10),(s*.35,1,.5)))      # la barra gira en torno a su base: el agarre va siempre a la misma distancia
+    V,h,R,M=posar(m,P,hombro=L(.10,0,k),**a); viste('remo_t',V); c=(A3(M['l'][0])+A3(M['r'][0]))/2; w=c+A3([0,0,-.055]); d=nz(w-o); fin=w+d*.60; cil(o,fin,.021,E['acero'],12); [disco(w+d*(.47+i*.05),d,E,.16,.045) for i in range(2)]
     for s in 'lr': g=A3(M[s][0]); manilla(g,M[s][1],E,l=.06); cil(g+nz(M[s][1])*.058,(0,*(w+d*-.03)[1:]),.012,E['acero'],8); cil(g-nz(M[s][1])*.058,(0,*(w+d*.05)[1:]),.012,E['acero'],8)
     caja((0,1.05,.05),(.24,.20,.10),E['marco']); return dict(az=60,el=14)
 def remo_polea_baja(k):
@@ -97,15 +97,15 @@ def pec_deck_inverso(k):
         def f(s): p=math.radians(pl); u=tron(R,D(el,pl),s); return brazo(h,s,u,dobla(u,14,tron(R,(-math.sin(p),-math.cos(p),0),s)),(0,0,-1))
         return lados(f)
     V,h,R,M=posar(m,PIES_SENT_,cadera=cad,arriba=UP(3),frente=(0,-1,0),cuello=(0,0),hombro=L(.08,-.02,k)); viste('pec_deck_inverso',V)
-    q=V[(W0[:,[i for i,b in enumerate(B) if b in('spine_02','spine_03')]].sum(1)>.6)&(np.abs(V[:,0])<.10)&(V[:,2]>.75)]; y=q[:,1].min()-.032; caja((0,y,.86),(.22,.06,.44),E['tapiz'],bis=.02); tubo((0,y-.05,.80),(0,-.46,.80),E['marco'],.045); asiento(E,z,.02,.34); tubo((0,.02,.03),(0,-.75,.03),E['marco'],.06); tubo((0,-.46,.03),(0,-.46,1.59),E['marco'],.07); tubo((-.32,-.46,.03),(.32,-.46,.03),E['marco'],.06); tubo((-.26,.02,1.59),(.26,.02,1.59),E['marco'],.06); tubo((0,.02,1.59),(0,-.75,1.52),E['marco'],.06)
+    q=V[(W0[:,[i for i,b in enumerate(B) if b in('spine_02','spine_03')]].sum(1)>.6)&(np.abs(V[:,0])<.10)&(V[:,2]>.75)]; y=q[:,1].min()-.032; caja((0,y,.86),(.22,.06,.44),E['tapiz'],bis=.02); tubo((0,y-.05,.80),(0,-.46,.80),E['marco'],.045); asiento(E,z,.02,.34); tubo((0,.14,.03),(0,-.75,.03),E['marco'],.06); tubo((0,-.46,.03),(0,-.46,1.59),E['marco'],.07); tubo((-.30,.14,.03),(.30,.14,.03),E['marco'],.06); tubo((-.26,.02,1.59),(.26,.02,1.59),E['marco'],.06); tubo((0,.02,1.59),(0,-.75,1.52),E['marco'],.06)
     for s in 'lr': c=A3(M[s][0]); manilla(c,(0,0,1),E,l=.075); o=A3([SG[s]*.235,.03,1.56]); e=A3([c[0],c[1],1.56]); cil(o-A3([0,0,.03]),o+A3([0,0,.03]),.04,E['hierro'],16); tubo(o,e,E['marco'],.045); cil((c[0],c[1],c[2]+.05),e,.014,E['acero'],10)
     pila(E,0,-.75,L(0,.26,k)); return dict(az=140,el=16)
 def vuelos_posteriores(k):
-    E=equipo(); z=.45; inc=58; cad=(0,-.02,z+.13); P=lados(lambda s:((SG[s]*.13,-.36,TOB),abierto(SG[s],6),(SG[s]*.1,-1,1)))
+    E=equipo(); z=.45; inc=52; cad=(0,-.02,z+.13); P=lados(lambda s:((SG[s]*.13,-.52,TOB),abierto(SG[s],6),(SG[s]*.1,-1,1)))
     def m(h,R):
-        def f(s): u=va(esp((.12,.12,-1),s),tron(R,D(86,-2),s),k); return brazo(h,s,u,dobla(u,18,va(esp((-.6,-.6,0),s),tron(R,(0,-1,0),s),k)),va(esp((-.12,1,0),s),tron(R,(0,0,-1),s),k))
+        def f(s): u=va(esp((.10,.16,-1),s),tron(R,D(86,-2),s),k); return brazo(h,s,u,dobla(u,18,va(esp((-.6,-.6,0),s),tron(R,(0,-1,0),s),k)),va(esp((-.45,1,0),s),tron(R,(0,0,-1),s),k))
         return lados(f)
-    V,h,R,M=posar(m,P,cadera=cad,arriba=UP(inc),frente=(0,-1,0),curva=(-2,-3,-3),cuello=(4,-8),hombro=L(.10,-.02,k)); viste('vuelos_posteriores',V); mancuernas(M,E); banco(E,z,y0=-.14,y1=.90); return dict(az=128,el=22)
+    V,h,R,M=posar(m,P,cadera=cad,arriba=UP(inc),frente=(0,-1,0),curva=(3,3,2),cuello=(4,-8),hombro=L(.10,-.02,k)); viste('vuelos_posteriores',V); mancuernas(M,E); banco(E,z,y0=-.14,y1=.90); return dict(az=128,el=22)
 def _curl(k,ident,agarre,ab=0,codo=(10,132)):
     a,P=de_pie(rod=8,x=.14,inc=0,y=.035); co=L(*codo,k); c=math.radians(co)
     def m(h,R):
