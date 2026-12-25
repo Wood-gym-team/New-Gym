@@ -15,7 +15,7 @@ def tela(V,vueltas=60):
     V=V.copy(); V[n0:n0+m]=X; return V
 REG={}      # lo último que se posó; lo lee biomecanica.py
 def Rx(a):
-    # giro de una vértebra: un número dobla adelante (-) o atrás (+); (dobla, inclina de lado, gira) para los demás
+    # giro de una vértebra: un número dobla adelante (+) o atrás (-); (dobla, inclina de lado, gira) para los demás
     a,l,g=[math.radians(x) for x in(a if isinstance(a,(tuple,list)) else (a,0,0))]; c,s=math.cos(a),math.sin(a); X=A3([[1,0,0],[0,c,-s],[0,s,c]])
     if not(l or g): return X
     c,s=math.cos(l),math.sin(l); Y=A3([[c,0,s],[0,1,0],[-s,0,c]]); c,s=math.cos(g),math.sin(g); return A3([[c,-s,0],[s,c,0],[0,0,1]])@Y@X

@@ -63,11 +63,11 @@ def encima(V,y,x=.12,zona=('pelvis','spine')):
     q=V[(W0[:,[i for i,b in enumerate(B) if b.split('_')[0] in zona]].sum(1)>.6)&(np.abs(V[:,1]-y)<.03)&(np.abs(V[:,0])<x)]; return q[:,2].max()+.0165
 def plano(x,y,s,g=10,z=0,polo=None): return ((x,y,z+TOB),abierto(SG[s],g),polo or (SG[s]*.2,-1,0))      # pie entero en el suelo (o a la altura z)
 def lados(f): return {s:f(s) for s in 'lr'}
-def posar(manos,pies,n=5,**kw):
+def posar(manos,pies,n=5,calla=False,**kw):
     """posa() repetido hasta calzar: manos y pies pueden ser función de (h,R), con el cuerpo ya puesto"""
     Mn=par(lambda s:((s*.40,-.05,1.0),(0,1,0),(s*.3,1,0))) if callable(manos) else manos; Pi=lados(lambda s:plano(SG[s]*.15,.03,s)) if callable(pies) else pies
     for i in range(n+1):
-        V,h,R=posa(manos=Mn,pies=Pi,avisa=i==n,**kw)
+        V,h,R=posa(manos=Mn,pies=Pi,avisa=i==n and not calla,**kw)
         if i<n: Mn=manos(h,R) if callable(manos) else Mn; Pi=pies(h,R) if callable(pies) else Pi
     return V,h,R,Mn
 def de_pie(rod=8,x=.15,g=12,inc=0,y=0):
