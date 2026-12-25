@@ -1,36 +1,49 @@
 # Muñeco 3D haciendo los ejercicios (prototipo)
 
-Genera imágenes propias de ejercicios: un muñeco de madera facetado, como el del logo, con los músculos trabajados en rojo. Salen dos cuadros por ejercicio (inicio y final), en PNG sin fondo. **La app todavía no usa nada de acá.** Muestra: `multimedia/muneco-3d/muneco-ejercicios-v1.webp`.
+Genera imágenes y animaciones propias de ejercicios con **el cuerpo que modeló Italo**: madera tallada, short y zapatillas negras, y los músculos trabajados en rojo. Salen en PNG sin fondo. **La app todavía no usa nada de acá.**
+
+## Preparar el cuerpo (una vez)
+
+Todo gratis y sin tarjeta gráfica. Necesita Python 3.13 y `pip install bpy numpy scipy` (Blender como librería).
+
+El modelo de Italo es `muscular human 3d model.glb`, en la carpeta **Base** del Drive del equipo. **No se sube al repo**, que es público, hasta que Italo confirme su licencia; tampoco `italo.npz` ni `italo_base.npz`, que salen de él (están en `.gitignore`).
+
+```
+python3 italo.py "<ruta>/muscular human 3d model.glb"   # esqueleto, dedos y puños
+python3 ropa.py                                         # músculos, short y zapatillas
+```
+
+Sin ese archivo se dibuja con `muneco.npz`, un cuerpo de reserva facetado y de dominio público. Las poses están ajustadas al de Italo.
 
 ## Dibujar
 
-Todo gratis y sin tarjeta gráfica. Necesita Python 3.13 y `pip install bpy numpy` (Blender como librería).
-
 ```
-python3 ejercicios.py 900 12 press_banca,sentadilla <carpeta de salida>
+python3 ejercicios.py 900 16 press_banca,sentadilla <carpeta de salida>
+python3 ejercicios.py 660 10 sentadilla <carpeta> 0,0.25,0.5,0.75,1
 ```
 
-Son: ancho en píxeles, calidad (muestras), ejercicios y carpeta (si falta, `salida/`, que no se versiona). `press_banca:125:24` prueba otra cámara (giro y altura en grados).
+Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del movimiento (0 = inicio, 1 = final; si faltan, esos dos). `press_banca:125:24` prueba otra cámara (giro y altura en grados). Si una mano o un pie no alcanza su lugar, lo avisa.
 
 ## Archivos
 
 | Archivo | Qué hace |
 |---|---|
-| `muneco.npz` | el muñeco listo: malla, huesos y el músculo de cada cara |
-| `ejercicios.py` | una función por ejercicio: pose, equipo, músculos y cámara. **Acá se agregan los nuevos** |
-| `pose.py` | mueve el muñeco (se dice dónde van manos y pies, y brazos y piernas llegan solos) y arma barras, mancuernas, cajas y tubos |
+| `ejercicios.py` | una función por ejercicio: pose, equipo, músculos y cámara, para cualquier momento `k` entre 0 y 1. **Acá se agregan los nuevos** |
+| `pose.py` | mueve el cuerpo (se dice dónde van manos y pies, y brazos y piernas llegan solos) y arma barras, mancuernas, cajas y tubos |
 | `escena.py` | madera, luces, cámara y encuadre 3:2 |
-| `cuerpo.py`, `facetas.py` | rehacen `muneco.npz`; solo si cambia el cuerpo |
+| `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz` |
+| `muneco.npz` | cuerpo de reserva; lo rehacen `cuerpo.py` y `facetas.py` |
 
-Para rehacer el cuerpo: `pip download anny==0.6.2 --no-deps`, descomprimir el `.whl`, `python3 cuerpo.py <carpeta>/anny/data/mpfb2` y `python3 facetas.py 1500`.
+Para rehacer el de reserva: `pip download anny==0.6.2 --no-deps`, descomprimir el `.whl`, `python3 cuerpo.py <carpeta>/anny/data/mpfb2` y `python3 facetas.py 1500`.
 
 ## Licencia
 
-La malla base, sus formas y sus pesos vienen de MakeHuman/MPFB2, en **CC0** (dominio público): se puede usar en una app comercial. De `anny` se toman solo esos datos, no su código.
+- Cuerpo de Italo: **por confirmar** antes de usar estas imágenes en la app.
+- Cuerpo de reserva: la malla, sus formas y sus pesos vienen de MakeHuman/MPFB2, en **CC0** (dominio público). De `anny` se toman solo esos datos, no su código.
 
 ## Por mejorar
 
-- Parecerlo más al logo: cara más lisa y planos más grandes.
-- El hombro anterior casi no se pinta (6 caras) y el tono de los secundarios se distingue poco del principal.
-- Manos abiertas (flexiones, plancha): hoy solo hay puños.
+- El borde del short queda separado de la pierna en la sentadilla profunda.
+- El tono de los músculos secundarios se distingue poco del principal.
+- Manos abiertas (flexiones, plancha): el modelo las trae abiertas, pero hoy solo se usan en puño.
 - En 3:2 los ejercicios de pie quedan chicos en las tarjetas.

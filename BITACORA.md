@@ -66,6 +66,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los ejercicios, con el modelo de Italo
+
+- Franco pidió usar el cuerpo que ya modeló Italo (y sus láminas de poses) en vez del muñeco facetado de la muestra. El modelo estaba en el Drive del equipo, carpeta Base: es solo el cuerpo, sin esqueleto, ropa ni músculos separados.
+- Se le puso esqueleto, dedos que se cierran en puño, 17 zonas de músculos, y el short y las zapatillas negras de las láminas. Los mismos cinco ejercicios se rehicieron con él, y ahora se mueven de corrido (cualquier punto entre inicio y final), no solo en dos cuadros. Revisado: en 13 puntos de cada recorrido, manos y pies llegan a su lugar.
+- El modelo y lo que sale de él **no se suben al repo** (es público) hasta que Italo confirme la licencia. El muñeco facetado queda de reserva. Cómo se usa: `herramientas/muneco-3d/LEEME.md`.
+- **La app no cambia**: siguen las fotos de free-exercise-db.
+- Pendiente: Italo confirma la licencia de su modelo y si aprueba el estilo; después, los 61 ejercicios básicos. Commit: el de este PR.
+
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Muestra del muñeco haciendo ejercicios
 
 - Franco pidió cambiar las fotos genéricas de los ejercicios por imágenes propias, profesionales y elegantes ("se ve muy de aplicación barata").

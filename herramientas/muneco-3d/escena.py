@@ -4,7 +4,8 @@ from mathutils import Vector
 A3=np.array
 nz=lambda v:A3(v,float)/np.linalg.norm(v)
 AQUI=os.path.dirname(os.path.abspath(__file__))
-M=np.load(AQUI+'/muneco.npz'); V0=M['V'];W0=M['W'];T0=M['T'];MUS=M['mus'];B=[str(b) for b in M['B']];IX={b:i for i,b in enumerate(B)}
+M=np.load(AQUI+('/italo.npz' if os.path.exists(AQUI+'/italo.npz') else '/muneco.npz'))   # el cuerpo de Italo si está armado; si no, el de reserva (CC0)
+V0=M['V'];W0=M['W'];T0=M['T'];MUS=M['mus'];PIEZA=M['pieza'] if 'pieza' in M.files else np.zeros(len(T0),int);B=[str(b) for b in M['B']];IX={b:i for i,b in enumerate(B)}
 J={k:A3(v) for k,v in json.loads(str(M['J'])).items()}; AG=json.loads(str(M['agarre']))
 def lin(h):
     c=[int(h[i:i+2],16)/255 for i in(1,3,5)]; return tuple((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in c)+(1,)
@@ -21,6 +22,18 @@ def mat(nm,col,rug=.5,met=0,veta=False,bump=0):
         c=lin(col); r.color_ramp.elements[0].color=(c[0]*.80,c[1]*.70,c[2]*.6,1); r.color_ramp.elements[1].color=(min(1,c[0]*1.06),min(1,c[1]*1.10),c[2]*1.1,1)
         l.new(no.outputs['Fac'],r.inputs['Fac']); l.new(r.outputs['Color'],p.inputs['Base Color'])
     return m
+def madera(nm='madera',col='#D9772A'):
+    # madera tallada de las láminas: veta fina que sigue el cuerpo, con remolinos y poco brillo
+    m=bpy.data.materials.new(nm); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; p=n['Principled BSDF']; c=lin(col)
+    tc=n.new('ShaderNodeAttribute'); tc.attribute_name='reposo'
+    mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1,1,.30); l.new(tc.outputs['Vector'],mp.inputs['Vector'])
+    w=n.new('ShaderNodeTexWave'); w.wave_type='RINGS'; w.rings_direction='Z'; w.inputs['Scale'].default_value=11; w.inputs['Distortion'].default_value=9; w.inputs['Detail'].default_value=3; w.inputs['Detail Scale'].default_value=1.1; l.new(mp.outputs['Vector'],w.inputs['Vector'])
+    m2=n.new('ShaderNodeMapping'); m2.inputs['Scale'].default_value=(60,60,5); l.new(tc.outputs['Vector'],m2.inputs['Vector'])
+    f=n.new('ShaderNodeTexNoise'); f.inputs['Scale'].default_value=2.5; f.inputs['Detail'].default_value=4; l.new(m2.outputs['Vector'],f.inputs['Vector'])
+    r=n.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=.0; e[0].color=(c[0]*.84,c[1]*.74,c[2]*.66,1); e[1].position=.40; e[1].color=(*c[:3],1); x=e.new(1.0); x.color=(min(1,c[0]*1.05),c[1]*1.08,c[2]*1.1,1); l.new(w.outputs['Fac'],r.inputs['Fac'])
+    r2=n.new('ShaderNodeValToRGB'); r2.color_ramp.elements[0].position=.35; r2.color_ramp.elements[0].color=(.80,.74,.70,1); r2.color_ramp.elements[1].position=.62; r2.color_ramp.elements[1].color=(1,1,1,1); l.new(f.outputs['Fac'],r2.inputs['Fac'])
+    mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs['Factor'].default_value=.8; l.new(r.outputs['Color'],mx.inputs[6]); l.new(r2.outputs['Color'],mx.inputs[7]); l.new(mx.outputs[2],p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value=.42; return m
 def malla(nm,v,f,mats,idx=None,reposo=None,bisel=0):
     me=bpy.data.meshes.new(nm); me.from_pydata([tuple(map(float,x)) for x in v],[],[list(map(int,x)) for x in f]); o=bpy.data.objects.new(nm,me); bpy.context.collection.objects.link(o)
     for m in mats: me.materials.append(m)

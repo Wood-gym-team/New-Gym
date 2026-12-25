@@ -70,8 +70,10 @@ def mancuerna(c,eje,E,r=.062,g=.075):
     c=A3(c,float); e=nz(eje); cil(c-e*.07,c+e*.07,.015,E['acero'],10)
     for s in(1,-1):
         cil(c+s*e*.062,c+s*e*(.062+g),r,E['hierro'],8); cil(c+s*e*(.062+g*.96),c+s*e*(.062+g+.005),r*.62,E['borde'],8); cil(c+s*e*(.062+g*.96),c+s*e*(.062+g+.009),r*.48,E['hierro'],8)
-def muneco(V,prin,sec=()):
-    ms=[mat('madera','#EC8A17',.46,veta=True),mat('rojo','#DE2B2B',.42,veta=False),mat('medio','#E4572A',.44)]
-    malla('m',V,T0,ms,idx=[1 if x in prin else 2 if x in sec else 0 for x in MUS],reposo=V0)
+def muneco(V,prin,sec=(),suave=26):
+    ms=[madera(),madera('rojo','#D92A22'),madera('medio','#E0561F'),mat('short','#26272B',.8),mat('pretina','#1B1C1F',.7),mat('zapa','#222327',.5),mat('suela','#17181A',.6),mat('cordon','#3A3C42',.7),mat('short_r','#7A1F1C',.8)]
+    idx=[]
+    for x,z in zip(MUS.tolist(),PIEZA.tolist()): idx.append((1 if x in prin else 2 if x in sec else 0) if z==0 else (8 if z==1 and x in prin and x in('gluteo',) else 2+z))
+    o=malla('m',V,T0,ms,idx=idx,reposo=V0); o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=math.radians(suave)); return o
 def sombra():
     o=caja((0,0,-.006),(9,9,.01),mat('piso','#808080',1),bis=0); o.is_shadow_catcher=True
