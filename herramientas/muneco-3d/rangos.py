@@ -44,6 +44,11 @@ FUENTES={
  'gemelos':('Elevación de talones con la rodilla estirada (de pie) y a 90 grados (sentado)','Kinoshita et al. 2023',pmc(10753835)),
  'abdominales':('Midió la activación de la rueda, la elevación de piernas colgado y otros abdominales','Escamilla et al. 2006','https://pubmed.ncbi.nlm.nih.gov/16649890/'),
  'core':('La plancha lateral es un ejercicio de estabilidad: poca carga y casi sin movimiento','revisión de Oliva-Lozano y Muyor 2020',pmc(7345922)),
+ 'crunch_maquina_balon':('Comparó el crunch sentado en máquina con el crunch en balón con banda elástica: en el balón trabaja más el abdomen y menos el músculo que dobla la cadera','Sundstrup et al. 2012','https://pubmed.ncbi.nlm.nih.gov/22893857/'),
+ 'plancha':('Describe la plancha: antebrazos y puntas de los pies, codos justo bajo los hombros, pies al ancho de hombros y columna, pelvis y cabeza en posición neutra','García-Jaén et al. 2020',pmc(7600276)),
+ 'bicho':('Comparó siete ejercicios de estabilidad del tronco, entre ellos el bicho muerto y la plancha','Tsartsapakis et al. 2024',pmc(11036226)),
+ 'giro_pie':('Giro del tronco de pie con banda elástica y sentado en máquina, de un lado al otro y en forma controlada','Vinstrup et al. 2015',pmc(4628648)),
+ 'curl_cruzado':('Comparó ejercicios de tronco, entre ellos subir derecho y subir llevando el codo hacia la rodilla contraria','Konrad, Schmitz y Denner 2001',pmc(155519)),
  'banca_agarre':('Banca con agarre angosto (igual al ancho de hombros), medio (1,4 veces) y ancho (1,7 veces): con el angosto el brazo queda más pegado al cuerpo y trabaja más el tríceps','Larsen et al. 2021',pmc(7862765)),
  'banca_cerrada':('Press de banca cerrado con las manos al 95% del ancho de hombros; la barra toca justo sobre la punta del esternón','Lockie et al. 2017',pmc(5968970)),
  'banca_posicion':('Banca plana, inclinada 25 grados y declinada 25 grados, con agarre ancho de 81 cm, el máximo de competencia','Saeterbakken et al. 2017',pmc(5504579)),
@@ -102,6 +107,8 @@ GEM=junta(todo(rodilla=(0,10)),{0:{'tobillo':(-25,-12)},1:{'tobillo':(28,52)}});
 MUERTO=junta(RECTA,todo(codo=(0,8),columna=(-3,20)),{1:{'cadera_flex':(-8,8),'rodilla':(0,12),'tronco':(0,5)}}); MUE=['espalda recta: la zona lumbar se dobla menos de lo que miden los estudios','brazos estirados, solo sostienen']
 TABLA=junta(todo(linea_cuerpo=(0,14))); PUENTE=junta({0:{'cadera_flex':(50,75)},1:{'cadera_flex':(-8,8),'linea_cadera':(0,14),'rodilla':(85,110)}}); PUE=['arriba, hombros, cadera y rodillas en línea','la espalda no se arquea para subir más']
 VERT='antebrazo casi vertical bajo el peso'; NEU='columna neutra'; ESCO='el tronco no se balancea'
+CRU={0:{'columna':(-6,6)},1:{'columna':(25,40)}}; ENR='se dobla la espalda y la cadera no se mueve'; CAB='las manos acompañan la cabeza, no la tiran'; TIRA='las manos no tiran: quedan fijas junto a la cabeza'
+PELV={0:{'columna':(-6,6)},1:{'columna':(20,40),'cadera_flex':(95,125)}}; PEL='al final la pelvis se enrolla: si no, trabaja solo la cadera'; HAP='los hombros no se despegan del suelo'; NOE='sin estudio propio todavía: el recorrido respeta los límites medidos de cada articulación'; LADO='se inclina solo hacia el lado, sin girar ni irse adelante'
 RANGOS={
  # empuje
  'press_banca_barra':R_(junta(BANCO,{0:{'codo':(0,15),'barra_hombro':(-5,5),'agarre_hombros':(1.5,1.9)},.5:{'hombro_abre':(45,75)},1:{'hombro_abre':(45,75),'antebrazo_vert':(0,20),'barra_cuerpo':(1.3,3.5),'barra_hombro':(-14,-5)}}),['banca_apertura'],['la barra toca el pecho abajo y termina sobre los hombros',VERT,'la distancia entre hombros del esqueleto se mide entre articulaciones, que es menor que el ancho biacromial']),
@@ -392,4 +399,29 @@ RANGOS={
  'lenador_polea':R_(junta(todo(columna=(-6,18)),{0:{'columna_giro':(15,45)},1:{'columna_giro':(-45,-15)}}),[],['el giro se reparte entre pies, cadera y tronco: por eso el talón de atrás se levanta']),
  'inclinacion_lateral':R_(junta(todo(columna=(-6,6),columna_giro=(-3,3)),{0:{'columna_lado':(-3,3)},1:{'columna_lado':(-28,-12)}}),[],['se inclina solo hacia el lado, sin girar ni irse adelante']),
  'plancha_lateral':R_(junta(RECTA,todo(columna_giro=(-3,3)),{1:{'linea_cuerpo':(0,8),'columna_lado':(-4,4),'hombro_abre_l':(75,100)}}),['core'],['codo bajo el hombro','cuerpo en línea de cabeza a pies']),
+ 'crunch':R_(junta(CRU,todo(cadera_flex=(45,65))),['abdominales'],[ENR,CAB]),
+ 'crunch_declinado':R_(junta(CRU,todo(cadera_flex=(-5,15))),['abdominales'],[ENR,CAB,'el estudio midió el crunch en el suelo: aquí la banca baja 16 grados']),
+ 'crunch_balon':R_(junta({0:{'columna':(-20,0)},1:{'columna':(25,45)}},todo(cadera_flex=(-10,20))),['crunch_maquina_balon'],['la espalda baja queda apoyada en el balón','parte un poco más atrás que en el suelo',CAB]),
+ 'crunch_maquina':R_({0:{'columna':(-10,4),'cadera_flex':(60,85)},1:{'columna':(25,45),'cadera_flex':(60,90)}},['crunch_maquina_balon'],[ENR,'el eje de la palanca va a la altura de la cintura']),
+ 'crunch_polea_sentado':R_({0:{'columna':(-8,8)},1:{'columna':(25,45),'cadera_flex':(80,105)}},[],[ENR,TIRA,NOE]),
+ 'crunch_polea_cuerda_pie':R_(junta({0:{'columna':(-8,8)},1:{'columna':(25,45)}},todo(cadera_flex=(5,30),rodilla=(5,25))),[],[ENR,TIRA,NOE]),
+ 'crunch_oblicuo':R_(junta(todo(columna=(-6,6),columna_giro=(-3,3)),{0:{'columna_lado':(0,10)},1:{'columna_lado':(18,28)}}),[],['la cintura de arriba se acorta y la cadera no se despega',NOE]),
+ 'abdominales_completos':R_({0:{'columna':(-6,6),'tronco':(82,98)},.5:{'columna':(20,40)},1:{'tronco':(0,20)}},['abdominales'],['primero se enrolla la espalda y después sube la cadera']),
+ 'crunch_inverso':R_(PELV,['abdominales'],[PEL,HAP]),
+ 'crunch_inverso_polea':R_(PELV,['abdominales'],[PEL,HAP,'el estudio lo midió sin polea']),
+ 'elevacion_piernas_banco':R_({0:{'cadera_flex':(-5,10),'columna':(-6,6)},1:{'cadera_flex':(75,100),'rodilla':(0,15),'columna':(0,15)}},[],['la espalda baja no se arquea al bajar las piernas',NOE]),
+ 'elevacion_rodillas_paralelas':R_({0:{'cadera_flex':(-5,12),'columna':(-6,6),'codo':(80,100)},1:{'cadera_flex':(80,110),'columna':(12,35),'codo':(80,100)}},['abdominales'],[PEL,'el estudio midió la subida de rodillas colgado de unas correas']),
+ 'navaja':R_({0:{'columna':(-6,6),'linea_cuerpo':(0,8)},1:{'columna':(20,40),'cadera_flex':(75,100),'rodilla':(0,12)}},[],['tronco y piernas suben a la vez',NOE]),
+ 'rueda_barra':R_({0:{'columna':(0,30)},.5:{'columna':(0,30)},1:{'columna':(0,20),'hombro_abre':(140,175),'codo':(0,20)}},['abdominales'],['la espalda baja no se hunde en ningún momento','el estudio usó una rueda, no una barra']),
+ 'plancha':R_(junta(RECTA,todo(codo=(80,100)),{1:{'linea_cuerpo':(0,8),'linea_cadera':(0,8),'hombro_abre':(75,95)}}),['plancha','bicho'],['codos justo bajo los hombros','cuerpo en línea de cabeza a pies']),
+ 'escaladores':R_({k:{'columna':(-4,12),'codo':(0,12),'cadera_flex_'+a:(95,125),'cadera_flex_'+b:(-5,10),'rodilla_'+b:(0,12)} for k,a,b in((0,'l','r'),(.5,'r','l'))},[],['manos bajo los hombros y cadera baja',NOE]),
+ 'bicho_muerto':R_(junta(RECTA,{0:{'cadera_flex':(80,100),'rodilla':(80,100)},1:{'cadera_flex_l':(5,25),'rodilla_l':(0,15),'hombro_abre_r':(145,175),'cadera_flex_r':(80,100)}}),['bicho'],['la zona lumbar no se separa del suelo ni se arquea']),
+ 'bicicleta_abdominal':R_({0:{'columna':(20,40),'columna_giro':(15,40),'cadera_flex_l':(90,120),'cadera_flex_r':(10,35)},.5:{'columna':(20,40),'columna_giro':(-40,-15),'cadera_flex_r':(90,120),'cadera_flex_l':(10,35)}},['curl_cruzado'],['gira el tronco, no solo el codo','el estudio midió el giro con los pies quietos']),
+ 'giro_ruso':R_(junta(todo(columna=(-6,20)),{0:{'columna_giro':(20,45)},1:{'columna_giro':(-45,-20)}}),[],['giran los hombros y no solo los brazos','la espalda no se encorva',NOE]),
+ 'giro_polea':R_(junta(PIE,todo(codo=(0,35)),{0:{'columna_giro':(20,45)},1:{'columna_giro':(-45,-20)}}),['giro_pie'],['pies y cadera quedan quietos: gira el tronco','los brazos no tiran: siguen al tronco']),
+ 'pallof_giro':R_(junta(PIE,{0:{'codo':(85,120),'columna_giro':(-3,3)},.5:{'codo':(0,30),'columna_giro':(-3,3)},1:{'codo':(0,30),'columna_giro':(-30,-12)}}),[],['primero se empuja al frente y recién ahí se gira',NOE]),
+ 'lenador_bajo_alto':R_(junta(todo(columna=(-6,18)),{0:{'columna_giro':(15,45)},1:{'columna_giro':(-45,-15),'hombro_abre':(85,130)}}),[],['las rodillas se estiran al subir: el impulso parte de las piernas',NOE]),
+ 'landmine_giro':R_(junta(RECTA,{0:{'columna_giro':(15,45)},.5:{'columna_giro':(-3,3)},1:{'columna_giro':(-45,-15)}}),[],['brazos casi estirados','la espalda no se dobla',NOE]),
+ 'inclinacion_lateral_polea':R_(junta(todo(columna=(-6,6),columna_giro=(-3,3)),{0:{'columna_lado':(-12,0)},1:{'columna_lado':(12,28)}}),[],[LADO,NOE]),
+ 'inclinacion_lateral_barra':R_(junta(todo(columna=(-6,6),columna_giro=(-3,3)),{0:{'columna_lado':(-3,3)},1:{'columna_lado':(-28,-12)}}),[],[LADO,NOE]),
 }
