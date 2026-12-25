@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-25 | Claude (sesión "Imágenes propias de ejercicios") | `claude/modest-archimedes-21rn36` | `herramientas/muneco-3d/` y `multimedia/muneco-3d/`; no toca `app/` |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -64,6 +65,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Muestra del muñeco haciendo ejercicios
+
+- Franco pidió cambiar las fotos genéricas de los ejercicios por imágenes propias, profesionales y elegantes ("se ve muy de aplicación barata").
+- Muestra: un muñeco de madera facetado, como el del logo, hace cinco ejercicios (press de banca, sentadilla, jalón al pecho, elevaciones laterales y peso muerto rumano) en dos cuadros sin fondo, con los músculos del catálogo en rojo. Se probó dentro de la app con datos de ejemplo, en tema oscuro y claro. Se hace con Blender como librería, gratis; el cuerpo base es de MakeHuman (CC0). Cómo usarlo: `herramientas/muneco-3d/LEEME.md`.
+- **La app no cambia**: siguen las fotos de free-exercise-db (`DECISIONES.md`, Datos e imágenes, 2026-11-23).
+- Pendiente: que Franco e Italo aprueben el estilo. Italo decidió usar esas fotos y tiene su propio muñeco en Blender: si su modelo está avanzado, conviene posar el suyo. Si se aprueba, pulir el muñeco y seguir con los 61 ejercicios básicos antes que con el resto. Commit: el de este PR.
 
 ## 2026-12-25 · Claude (sesión "Rediseño para el celular") · Luz de estudio de entrada y madera más sutil
 

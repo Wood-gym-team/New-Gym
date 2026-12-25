@@ -86,4 +86,4 @@ Las imágenes que **la app usa de verdad** no se copian acá, para no tener dos 
 
 ### Muñeco 3D
 
-Todavía vacío. Acá irán los prototipos de Blender.
+<a href="muneco-3d/muneco-ejercicios-v1.webp"><img src="muneco-3d/muneco-ejercicios-v1.webp" width="480" alt="muneco ejercicios v1" title="muneco ejercicios v1"></a>
