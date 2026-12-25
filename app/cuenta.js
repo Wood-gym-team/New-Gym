@@ -42,7 +42,7 @@ function viewLogin() {
       <input class="txt" id="lgNombre" type="text" autocomplete="name" autocapitalize="words" value="${esc(L.nombre || '')}">
       <label class="small muted" for="lgPeso">Peso corporal (kg)</label>
       <input class="txt" id="lgPeso" inputmode="decimal" required value="${esc(L.peso || '')}" aria-describedby="lgPesoAyuda">
-      <small class="small muted" id="lgPesoAyuda">Para calcular la carga de tus dominadas. Lo puedes cambiar en Cuenta.</small>` : ''}
+      <small class="small muted" id="lgPesoAyuda">Para calcular la carga de dominadas, fondos y otros con tu cuerpo. Lo puedes cambiar en Cuenta.</small>` : ''}
       <label class="small muted" for="lgPass">Contraseña${crear ? ' (mínimo 6 caracteres)' : ''}</label>
       <input class="txt" id="lgPass" type="password" autocomplete="${crear ? 'new-password' : 'current-password'}">
       ${crear ? `<label class="small muted" for="lgPass2">Repetir contraseña</label>
@@ -373,7 +373,7 @@ function guiaGuardar(cambio) {
 function perfilForm() {
   const F = S.perfilF;
   return `${F.pagina ? '' : '<h2 id="perfilTitulo">Datos personales</h2>'}
-    <p class="small muted">Tu peso corporal se usa para calcular la carga de las dominadas.</p>
+    <p class="small muted">Tu peso corporal se usa para calcular la carga de dominadas, fondos y otros ejercicios donde mueves tu cuerpo.</p>
     <label class="small" for="perfilPeso">Peso corporal (kg)</label>
     <input class="txt" id="perfilPeso" inputmode="decimal" value="${esc(F.peso)}" ${F.guardando ? 'disabled' : ''}>
     <label class="small" for="perfilAltura">Altura (cm) · opcional</label>

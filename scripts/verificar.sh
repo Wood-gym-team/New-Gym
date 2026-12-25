@@ -24,6 +24,21 @@ else
     fallas=$((fallas + 1))
 fi
 
+echo "== Sintaxis de los scripts de Python =="
+if git ls-files -co --exclude-standard '*.py' | python3 -c "
+import ast, sys
+mal = 0
+for f in sys.stdin.read().split('\n'):
+    if f:
+        try: ast.parse(open(f, encoding='utf-8').read())
+        except FileNotFoundError: pass
+        except SyntaxError as e: mal = 1; print(f'   FALLA: {f}:{e.lineno} {e.msg}')
+sys.exit(mal)"; then
+    echo "   ok"
+else
+    fallas=$((fallas + 1))
+fi
+
 echo "== JavaScript del prototipo =="
 if command -v node >/dev/null; then
     tmp=$(mktemp --suffix=.js)

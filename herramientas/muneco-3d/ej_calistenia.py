@@ -17,7 +17,7 @@ def dominada_arquera(k):
     E=equipo(); zb=2.18; X=.50; cad=A3([0,0,1.3]); inc=L(0,-12,k); M=dict(l=((X,0,zb),(1,0,0),L((.9,.2,-1),(.35,.1,-1),k)),r=((-X,0,zb),(-1,0,0),(-.9,.3,-1)))
     for i in range(6):
         V,h,R,_=posar(M,lambda h,R:lados(lambda s:pie(h,s,(SG[s]*.03,-.06,-1),(0,L(.55,.75,k),-1),pf=28)),n=2,calla=i<5,cadera=cad,arriba=UP(inc),frente=(0,-1,0),curva=(0,-2,-3),cuello=(-2,L(-4,-2,k)),hombro=dict(l=L(.30,.0,k),r=L(.30,.20,k)),encoge=dict(l=L(.14,-.06,k),r=L(.14,.06,k)))
-        l,r=hombro_de(h,'l'),hombro_de(h,'r'); q=(l+r)/2; w=abs(l[0]-r[0])/2; z0=math.sqrt(alcance(4)**2-(X-w)**2); ab=L(z0,.165,k); y=L(.005,.13,k); sx=math.sqrt(max(alcance(12)**2-ab**2-y*y,0))-(X-w); cad=cad+A3([max(sx,0)*suave(min(1,k*2))-q[0],y-q[1],zb-ab-q[2]])
+        l,r=hombro_de(h,'l'),hombro_de(h,'r'); q=(l+r)/2; w=abs(l[0]-r[0])/2; z0=math.sqrt(alcance(4)**2-(X-w)**2); ab=L(z0,.165,k); y=L(.005,.13,k); sx=math.sqrt(max(alcance(12)**2*(1-.17*k)-ab**2-y*y,0))-(X-w); cad=cad+A3([max(sx,0)*suave(min(1,k*2))-q[0],y-q[1],zb-ab-q[2]])
     viste('dominada_arquera',V); _barra_fija(E,X); return dict(az=150,el=6)
 def pies_barra(k):
     # las piernas suben casi estiradas y la pelvis se enrolla hasta que los pies tocan la barra

@@ -49,4 +49,4 @@ Para rehacer el de reserva: `pip download anny==0.6.2 --no-deps`, descomprimir e
 - El tono de los músculos secundarios se distingue poco del principal.
 - En 3:2 los ejercicios de pie quedan chicos en las tarjetas.
 - Los que no van y vienen parejo (`LARGOS`, `SOLO_IDA`) necesitan más cuadros: están en `FINO`, en `para_app.py`.
-- En la app van en AVIF (unos 65 KB cada una; en webp eran unos 580) con un cuadro quieto en webp. Las arma `para_app.py`.
+- En la app van en AVIF (unos 65 KB cada una; en webp eran unos 580) con un cuadro quieto en webp. Las arma `para_app.py`. Si el ejercicio ya estaba en `main`, le sube el `dibujo` en `data/ejercicios.json`: sin eso, quien ya lo vio se queda con el dibujo viejo. Después corre `python3 scripts/armar_catalogo.py`.

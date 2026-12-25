@@ -3,7 +3,7 @@
 //   nuevas llegan por detrás: al publicar cambia este archivo, el navegador baja la versión entera aparte y, recién
 //   cuando está completa, reemplaza a la anterior y la app se recarga (ver el final de index.html).
 // - Lo demás del sitio: primero la red y, si no hay señal, tarda más de 3 s o responde con error, la copia guardada.
-// - Fotos de ejercicios: la copia guardada primero (no cambian). La letra va con los archivos de la app.
+// - Ejercicios en movimiento y fondos: la copia guardada primero (un dibujo corregido cambia su ?v=). La letra va con los archivos de la app.
 // - Supabase no pasa por acá: la capa de datos ya guarda todo en el celular.
 // - Las versiones de prueba de los PR (pr/N/) tampoco: tienen su propio service worker.
 const VERSION = '__VERSION__';
@@ -48,6 +48,8 @@ self.addEventListener('message', (e) => { if (e.data === 'activar') e.waitUntil(
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if (k.startsWith('gym-app-') && k !== APP) await caches.delete(k);
+    // las fotos viejas de GitHub ya no se usan (2026-12-25): se sacan del celular
+    const fotos = await caches.open(FOTOS); for (const k of await fotos.keys()) if (k.url.startsWith('https://raw.githubusercontent.com/')) await fotos.delete(k);
     await self.clients.claim();
   })());
 });
@@ -92,9 +94,10 @@ async function guardadoPrimero(req) {
   const c = await caches.open(FOTOS);
   const g = await c.match(req.url);
   if (g) return g;
-  // las fotos de GitHub permiten CORS: se guardan como respuesta normal (no opaca)
-  const r = await fetch(req.url, { mode: 'cors', credentials: 'omit' }).catch(() => fetch(req));
-  if (r.ok || r.type === 'opaque') c.put(req.url, r.clone());
+  const r = await fetch(req.url);
+  if (r.ok) c.put(req.url, r.clone()).then(async () => { // si llegó un dibujo nuevo (?v=2), se bota el anterior
+    for (const k of await c.keys(req.url, { ignoreSearch: true })) if (k.url !== req.url) await c.delete(k);
+  });
   return r;
 }
 
@@ -104,10 +107,7 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(req.url);
   if (u.origin === self.location.origin && u.pathname.startsWith(PRUEBAS)) return;
   if (u.origin === self.location.origin && PUBLICADA && PROPIOS.has(u.pathname)) { e.respondWith(copiaPrimero(req)); return; }
-  // ejercicios en movimiento (app/mov/) y dibujos del fondo (app/fondos/, 2026-12-25): no cambian, se guardan la primera vez (Italo 2026-12-17)
+  // ejercicios en movimiento (app/mov/) y dibujos del fondo (app/fondos/, 2026-12-25): se guardan la primera vez; si un dibujo cambia, cambia su ?v= (Italo 2026-12-17)
   if (u.origin === self.location.origin && /\/(mov\/[^/]+\.(webp|avif)|fondos\/[^/]+\.webp)$/.test(u.pathname)) { e.respondWith(guardadoPrimero(req)); return; }
-  if (u.origin === self.location.origin) { e.respondWith(redPrimero(req)); return; }
-  if (u.hostname === 'raw.githubusercontent.com') {
-    e.respondWith(guardadoPrimero(req));
-  }
+  if (u.origin === self.location.origin) e.respondWith(redPrimero(req));
 });

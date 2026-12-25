@@ -14,7 +14,7 @@
 
 App personal de gimnasio en español. Resuelve: alternativa equivalente al toque cuando una máquina está ocupada (slots con A/B/C), series duras por músculo en la semana, y cuándo subir peso. Requisitos originales en `docs/contexto-app-entrenamiento.md`; lo vigente en `DECISIONES.md`.
 
-**Estado (2026-11-26):** la PWA v1 está en `app/` (pantallas del prototipo + registro en Supabase) y se publica en GitHub Pages desde `main`. `prototipo/` queda como referencia de UI. Ver `ROADMAP.md`.
+**Estado (2026-12-25):** la app está en `app/` (341 ejercicios con animación propia y registro en Supabase) y se publica en GitHub Pages desde `main`. Lo que falta está en `docs/auditoria.md`. `prototipo/` queda como referencia de UI. Ver `ROADMAP.md`.
 
 ## 2. Cómo se entregan los cambios
 
@@ -48,7 +48,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 | `app/index.html` nació del prototipo | Los cambios de UI se hacen en `app/`; el prototipo ya no es la app. |
 | Hay una versión publicada de la app (artifact de Claude "Woodgym", antes "Slot · App de gimnasio") | Desde el 2026-11-30 muestra la app de `app/`, no el prototipo. Se arma con `python3 scripts/artefacto/armar.py` (fotos dentro, datos de ejemplo, sin Supabase). Lee la versión publicada antes de republicar: Italo puede haberla comentado o cambiado. |
 | Textos de cómo se hace cada ejercicio | Son propios (`pasos` en `data/ejercicios.json`). No copies ni parafrasees textos de otras apps o bases (openGym es AGPL, se sacó el 2026-12-09). |
-| Ejercicios en movimiento en `app/mov/` (2026-12-25) | `IMG[id]` es el cuadro quieto (`<id>.webp`, listas y tarjetas) y `exMov(id)` la animación (`<id>.avif`). Salen de `herramientas/muneco-3d/`; si agregas un ejercicio, dibújale los dos (`validar_datos.py` avisa si falta). `app/fotos/` ya no se usa. |
+| Ejercicios en movimiento en `app/mov/` (2026-12-25) | `IMG[id]` es el cuadro quieto (`<id>.webp`, listas y tarjetas) y `exMov(id)` la animación (`<id>.avif`). Salen de `herramientas/muneco-3d/`; si agregas un ejercicio, dibújale los dos (`validar_datos.py` avisa si falta). El celular guarda cada archivo para siempre: si vuelves a dibujar uno ya publicado, `para_app.py` le sube el `dibujo` en `data/ejercicios.json` para que lo pida de nuevo; usa siempre `movDe(id, tipo)` y no escribas la dirección a mano. `app/fotos/` ya no se usa. |
 | La letra es una sola, Google Sans (`app/fuentes/google-sans.woff2`, 2026-12-24) | Trae grosores de 400 a 700. Es más alta que las de antes: con `overflow: hidden` usa `line-height` de 1,25 o más, si no corta las tildes. No trae ▲ ▼ ✓ ✕ ★ ⇅: los pone la letra del celular. Todo campo lleva 16 px o más (con menos, el iPhone acerca la pantalla solo). Lo revisa `probar_app.cjs` en 320 px. |
 | Recuadros de Inicio en su página (`S.pag`, `pagInicio`, 2026-12-21) | Fuerza, Cumplimiento, Músculos y Metas abren una página como Editar rutina, sin vidrio ni animación. Página nueva: agrégala a `PAGINAS`. |
 | El acabado liso va al final de los estilos de `app/index.html` (2026-12-24) | Pisa reglas de más arriba (vidrio, contornos, mayúsculas). Si un cambio de estilo no se nota, mira primero ese bloque. `--line` es suave: lo que se escribe usa `--linea-campo`. Un solo `.btn.primary` por pantalla. |

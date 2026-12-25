@@ -4,12 +4,14 @@ Uso:  python scripts/validar_datos.py
 
 Revisa que:
 - cada músculo exista en data/musculos.json,
+- los textos estén parejos (4 pasos, largo, punto final, sin masculino) y no se repitan nombres,
 - cada fedb_id exista en free-exercise-db y cada ejercicio tenga sus pasos,
 - las rutinas base usen ejercicios del catálogo, y las alternativas de cada slot
   tengan el mismo patrón y músculo principal que la A,
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,6 +22,27 @@ URL_IMG = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exerc
 
 def cargar(nombre):
     return json.loads((DATA / nombre).read_text(encoding="utf-8"))
+
+
+# Palabras que hablan de la persona en masculino: los textos sirven igual para cualquiera.
+GENERO = re.compile(r"quedar (derecho|colgado|apoyado|parado|sentado)|\b(cansado|erguido)\b|colgado (con|de)|sentado o|o sentado", re.I)
+
+
+def revisar_texto(e):
+    """Los textos de cada ejercicio, parejos: 4 pasos completos y un consejo que no repite un paso."""
+    mal = []
+    if len(e["pasos"]) != 4:
+        mal.append(f"{e['id']}: tiene {len(e['pasos'])} pasos y van 4")
+    for x in [e["tecnica"], *e["pasos"]]:
+        if not 20 <= len(x) <= 160 or x[0] != x[0].upper() or not x.endswith("."):
+            mal.append(f"{e['id']}: texto muy corto, muy largo, sin mayúscula o sin punto: «{x}»")
+        if GENERO.search(x) or "  " in x:
+            mal.append(f"{e['id']}: texto en masculino o con espacios de más: «{x}»")
+    if e["tecnica"] in e["pasos"] or len(set(e["pasos"])) != len(e["pasos"]):
+        mal.append(f"{e['id']}: hay un texto repetido")
+    if e["principal"] in e["secundarios"]:
+        mal.append(f"{e['id']}: el músculo principal está también en secundarios")
+    return mal
 
 
 def main():
@@ -37,10 +60,14 @@ def main():
             errores.append(f"{e['id']}: fedb_id '{e['fedb_id']}' no existe")
         if not e.get("pasos") or not all(isinstance(x, str) and x.strip() for x in e["pasos"]):
             errores.append(f"{e['id']}: faltan los pasos de cómo se hace")
+        else:
+            errores += revisar_texto(e)
         if e.get("una_mancuerna") and e["equipo"] != "mancuernas":
             errores.append(f"{e['id']}: 'una_mancuerna' es solo para ejercicios con mancuernas")
         if e.get("par") and e["equipo"] not in ("barra", "mancuernas"):
             errores.append(f"{e['id']}: 'par' es solo para barra y mancuernas")
+    nombres = [e["nombre"].lower() for e in catalogo.values()]
+    errores += [f"nombre repetido: {n}" for n in {n for n in nombres if nombres.count(n) > 1}]
     for par in {e["par"] for e in catalogo.values() if e.get("par")}:
         if len({e["equipo"] for e in catalogo.values() if e.get("par") == par}) != 2:
             errores.append(f"par '{par}': le falta la versión con barra o con mancuernas")

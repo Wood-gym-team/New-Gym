@@ -245,6 +245,28 @@ const PRUEBAS = {
     }
     igual(await pg.evaluate(() => porPartes >= 4), true, 'se usó el cambio por partes');
   },
+  // El ⋯ de cada opción estuvo meses fuera de su foto (2026-12-25)
+  async 'el botón ⋯ de cada opción se ve y abre cómo se hace'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const fuera = await pg.evaluate(() => [...document.querySelectorAll('.opt-pic > .opt-info')].filter(b => {
+      const a = b.getBoundingClientRect(), f = b.parentElement.getBoundingClientRect(); return a.top < f.top || a.bottom > f.bottom || a.left < f.left || a.right > f.right;
+    }).length);
+    igual(fuera, 0, 'botones fuera de su foto');
+    await pg.touchscreen.tap(...await centro(pg, '.opt-info', 1));
+    await hasta(() => pg.evaluate(() => S.exInfo === DAY[0].alts[1]), 'la ficha de esa opción');
+  },
+
+  // Sin peso salía «0×9» en el informe y en la última vez (2026-12-25)
+  async 'una serie sin peso se lee en repeticiones'({ pg }) {
+    igual(await pg.evaluate(() => [serieTxt('dominadas', 0, 9), serieTxt('dominadas', 10, 8), serieTxt('dominadas', -20, 7), serieTxt('flexiones', 0, 15), serieTxt('press_banca_barra', 62.5, 6)]),
+      ['9 reps', '+10×8', '−20×7', '15 reps', '62,5×6'], 'cómo se lee');
+    await hasta(() => pg.evaluate(() => HISTORIA.some(x => x.ejercicio_id === 'dominadas' && x.peso === 0)), 'la historia');
+    await pg.evaluate(() => { act('tab', 'hoy'); act('hsAbrir', HISTORIA.find(x => x.ejercicio_id === 'dominadas' && x.peso === 0).sesion_id); });
+    await hasta(() => pg.evaluate(() => /Dominadas/.test(document.getElementById('root').innerText)), 'el informe');
+    const txt = await pg.evaluate(() => document.getElementById('root').innerText);
+    igual([/ \d+ reps/.test(txt), /(^|[^\d,.])0×/.test(txt)], [true, false], 'el informe');
+  },
+
   async 'lo que se toca entrenando tiene una zona cómoda'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const chicos = await pg.evaluate(() => [...document.querySelectorAll('.chk.cur, .cell, [data-a="addSet"]')].filter(b => {
@@ -907,6 +929,14 @@ const PRUEBAS = {
     igual(await pg.evaluate(async () => [VERSION, (await caches.keys()).filter(k => k.startsWith('gym-app-'))]), ['prueba-1', ['gym-app-prueba-1']], 'sigue la anterior');
     s.ctl.falta = null; await pg.reload();
     await hasta(async () => await pg.evaluate(() => VERSION).catch(() => null) === 'prueba-2', 'reintenta y llega').catch(async e => { throw new Error(e.message + ' ' + JSON.stringify(await pg.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return [VERSION, await caches.keys(), !!r.installing, !!r.waiting, r.active && r.active.state]; }))); });
+  }, { sw: true }),
+  // Sin esto, quien ya vio un ejercicio se quedaba para siempre con el dibujo viejo (2026-12-25)
+  'un dibujo corregido llega y bota el anterior': Object.assign(async ({ pg }) => {
+    await conCopia(pg);
+    const guardados = () => pg.evaluate(async () => (await (await caches.open('gym-fotos-1')).keys()).map(k => k.url.split('/').pop()).filter(x => x.startsWith('plancha.avif')));
+    igual(await pg.evaluate(() => { const antes = movDe('plancha', 'avif'); CAT.EX.plancha.mv = 2; return [antes, movDe('plancha', 'avif')]; }), ['mov/plancha.avif', 'mov/plancha.avif?v=2'], 'la dirección');
+    await pg.evaluate(async () => { await (await fetch('mov/plancha.avif')).blob(); }); await hasta(async () => String(await guardados()) === 'plancha.avif', 'guardar el primero');
+    await pg.evaluate(async () => { await (await fetch('mov/plancha.avif?v=2')).blob(); }); await hasta(async () => String(await guardados()) === 'plancha.avif?v=2', 'quedar solo el nuevo');
   }, { sw: true }),
   'si la app se muda de dirección, la sigue': Object.assign(async ({ pg, s }) => {
     await conCopia(pg); s.ctl.mudada = true;

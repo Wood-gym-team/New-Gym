@@ -14,7 +14,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','orderOk','conflictOk','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','descansos'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','descansos'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 // el modo pruebas también: su sesión en curso no pisa la real
 const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
@@ -145,7 +145,7 @@ async function leerRegistro() {
   const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
   S.lastDone = ult ? ult.k : RUT.length - 1;
   // ejercicios de las rutinas (quietos y en movimiento): se piden para que el service worker las guarde y se vean sin señal
-  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMG[a] ? [IMG[a], `mov/${a}.avif`] : []).forEach(src => { const im = new Image(); im.src = src; }))));
+  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMG[a] ? [IMG[a], movDe(a, 'avif')] : []).forEach(src => { const im = new Image(); im.src = src; }))));
 }
 
 // ¿La última vez se subió el peso? La sesión que sigue valida ese salto (plan, en index.html; regla de Italo 2026-11-24).

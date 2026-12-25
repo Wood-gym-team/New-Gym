@@ -1,8 +1,8 @@
-# New Gym
+# Woodgym
 
-App personal de registro y orientación en el gimnasio. Pensada para un gimnasio lleno: cuando una máquina está ocupada, la app te da la alternativa equivalente al toque (y te explica por qué sirve), cuenta tus series duras por músculo en la semana y te dice cuándo subir peso.
+App de registro y orientación en el gimnasio. Pensada para un gimnasio lleno: cuando una máquina está ocupada, la app te da la alternativa equivalente al toque (y te explica por qué sirve), cuenta tus series duras por músculo en la semana y te dice cuándo subir peso.
 
-Uso personal, sin publicidad ni pagos, en español.
+En español de Chile. El plan de lanzamiento y precios está en [`DECISIONES.md`](DECISIONES.md).
 
 ## Qué hace (o hará)
 
@@ -15,15 +15,15 @@ Uso personal, sin publicidad ni pagos, en español.
 
 ## Estado
 
-Hoy existe un **prototipo interactivo** completo (`prototipo/index.html`) con datos de ejemplo. La PWA real todavía no está empezada. Ver [`ROADMAP.md`](ROADMAP.md).
+La app está publicada en **[woodgym.fit](https://woodgym.fit/)** y se instala desde el navegador del celular. Lo que falta está en [`docs/auditoria.md`](docs/auditoria.md) y en «Pendientes abiertos» de [`BITACORA.md`](BITACORA.md). `prototipo/` queda como referencia de la primera versión.
 
 ## Stack (decidido)
 
 | Parte | Tecnología |
 |---|---|
 | App | HTML + JS sin framework, como PWA (se instala desde el navegador del celular) |
-| Datos | Google Sheets en el Drive del usuario, vía Google Apps Script (planilla visible y editable como respaldo) |
-| Hosting | Cloudflare Pages (GitHub Pages no sirve gratis con repo privado) |
+| Datos | Primero en el celular y después en Supabase (plan gratis), con una cuenta por persona |
+| Hosting | GitHub Pages, publicado solo desde `main` |
 | Scripts de datos | Python 3, sin dependencias externas |
 
 ## Si eres una IA (o una persona) que llega al repo
@@ -44,16 +44,20 @@ Este repo lo trabajan varios chats de IA en paralelo. Para no pisarse ni contrad
 
 ```
 REGLAS.md · DECISIONES.md · BITACORA.md · AGENTS.md (CLAUDE.md) · MAPA.md · ROADMAP.md
-prototipo/index.html   prototipo interactivo (un solo archivo)
+app/                   la app que se publica
+supabase/              la base, sus permisos, el respaldo y el conector de IA
+prototipo/index.html   primera versión, de referencia
 data/                  catálogo de ejercicios, músculos, fuentes de terceros, lista de íconos
 docs/                  requisitos, evaluación de fuentes, capturas
 scripts/               sincronizar.sh, verificar.sh, validar_datos.py, armar_catalogo.py
-herramientas/iconos/   prototipo del generador de íconos
+herramientas/          muñeco 3D que hace los ejercicios (muneco-3d/) y otros generadores
 ```
 
 Detalle en [`MAPA.md`](MAPA.md).
 
 ## Cómo correrlo
+
+**App:** `python3 -m http.server -d app` y abre `http://localhost:8000`.
 
 **Prototipo:** abre `prototipo/index.html` en el navegador. No necesita servidor ni internet (salvo las fuentes de Google). Para verlo como en el celular, usa el modo responsive del navegador (~390 px de ancho).
 
@@ -73,7 +77,7 @@ python3 scripts/armar_catalogo.py
 
 ## Deploy
 
-Todavía no hay deploy. Plan: conectar este repo a Cloudflare Pages (sin paso de build, carpeta de salida = la carpeta de la PWA) y un Apps Script publicado como web app que lea y escriba la planilla. Los secretos (URL del Apps Script, IDs de planilla) **no van al repo**.
+Automático: al fusionar un PR en `main`, GitHub Actions publica `app/` en [woodgym.fit](https://woodgym.fit/). Cada PR abierto tiene su versión de prueba en `woodgym.fit/pr/N/`. Ver [`docs/instalar-en-el-celular.md`](docs/instalar-en-el-celular.md).
 
 ## Licencias de datos
 

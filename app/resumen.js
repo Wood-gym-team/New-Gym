@@ -13,7 +13,7 @@ function resumenSesion() {
     vol += kilosMovidos(l.ex, l.w, l.r); (l.drops || []).forEach(dp => { vol += kilosMovidos(l.ex, dp.w, dp.r); });
     const e = EX[l.ex]; if (!e) return; e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5);
   });
-  orden.forEach(j => { const ls = logsFor(j); if (ls.length) ejs.push({ n: exOf(j).n, nuevo: !exOf(j).last, series: ls.length, de: nS(j), pct: pctSlot(j), sets: ls.map(l => `${fmt(toU(l.w))}×${l.r}`).join(' · ') }); });
+  orden.forEach(j => { const ls = logsFor(j); if (ls.length) ejs.push({ n: exOf(j).n, nuevo: !exOf(j).last, series: ls.length, de: nS(j), pct: pctSlot(j), sets: ls.map(l => serieTxt(l.ex, l.w, l.r)).join(' · ') }); });
   // lo que quedó sin hacer, en el orden de hoy: cada fila lleva su botón para volver a ese ejercicio (Italo 2026-12-23)
   const faltan = orden.map(j => ({ j, n: exOf(j).n, series: logsFor(j).length, de: nS(j) })).filter(x => x.series < x.de);
   const recs = S.logs.map(l => { const t = recDeLog(l); return t.length ? { n: (EX[l.ex] || {}).n, t: recTexto({ si: l.si, t, w: l.w, r: l.r, ex: l.ex }) } : null; }).filter(Boolean);
@@ -99,7 +99,7 @@ function informeSesion(V) {
       if (rec) { const p = usaCuerpo(g.ex) ? pesoCuerpoTxt(toU(rec.w), S.unit).toLowerCase() : rec.w > 0 ? `${fmt(toU(rec.w))} ${S.unit}` : 'sin peso';
         recs.push({ n: e.n, t: rec.t.includes('peso') ? `Récord de peso · ${p}` : rec.t.includes('fuerza') ? 'Récord de fuerza' : `Récord · ${rec.r} reps con ${p}` }); }
     }
-    return { n: e.n, nuevo: !prev.length, series: g.filas.length, pct: ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, sets: g.filas.map(x => `${fmt(x.peso ?? 0)}×${x.reps ?? 0}`).join(' · ') };
+    return { n: e.n, nuevo: !prev.length, series: g.filas.length, pct: ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, sets: g.filas.map(x => serieTxt(g.ex, kg(x), x.reps ?? 0)).join(' · ') };
   });
   let ds = [];
   try { ds = (JSON.parse(V.notas || '{}').descansos) || []; } catch {}
