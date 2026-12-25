@@ -37,22 +37,24 @@ Cambian lo que la gente ve en sus números, o borran algo. No se tocó nada de e
 
 ### Músculos secundarios (cada uno suma media serie en la semana)
 
-Ejercicios casi iguales suman distinto. Esta es la propuesta completa, con lo que dicen los estudios. **No está aplicada:** cambia las series por músculo de todos, también las de semanas pasadas, así que necesita el sí de los dos.
+Ejercicios casi iguales sumaban distinto. Franco aprobó el 2026-12-25 aplicar **solo lo que tiene estudio** (`[x]`); las animaciones de esos ejercicios se volvieron a dibujar. Cambia las series por músculo de todos, también las de semanas pasadas: **falta que Italo lo confirme antes de fusionar**. Lo que dice `[ ]` sigue como estaba.
 
 | Grupo | Propuesta | A cuántos les cambia | Respaldo |
 |---|---|---|---|
-| [ ] Remos | Todos suman hombro posterior | 8 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/26422610/): en el remo invertido pasa de 60 % de su máximo. En el sentado trabaja [menos que en el pec deck inverso](https://pubmed.ncbi.nlm.nih.gov/24947920/), por eso va como secundario |
-| [ ] Trapecio en remos | Todos suman trapecio | 16 | [Con estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC449729): la mayor actividad del trapecio medio fue en el remo sentado |
-| [ ] Sentadillas y prensas | Todas suman aductores | 13 | [Con estudio](https://link.springer.com/article/10.1007/s00421-019-04181-y): el aductor creció más con sentadilla profunda que con media. [Otro](https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/) también lo vio crecer |
+| [x] Remos | Todos suman hombro posterior | 8 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/26422610/): en el remo invertido pasa de 60 % de su máximo. En el sentado trabaja [menos que en el pec deck inverso](https://pubmed.ncbi.nlm.nih.gov/24947920/), por eso va como secundario |
+| [x] Trapecio en remos | Todos suman trapecio | 16 | [Con estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC449729): la mayor actividad del trapecio medio fue en el remo sentado |
+| [x] Sentadillas y prensas | Todas suman aductores | 14 | [Con estudio](https://link.springer.com/article/10.1007/s00421-019-04181-y): el aductor creció más con sentadilla profunda que con media. [Otro](https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/) también lo vio crecer |
 | [ ] Zancadas, búlgaras y a una pierna | Todas suman aductores | 14 | **Sin estudio directo encontrado.** Sería por igualdad con la sentadilla |
-| [ ] Aperturas de pecho | Todas suman hombro anterior | 4 | [Con estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC7675616): trabaja, aunque menos que en el press |
-| [ ] Vuelos posteriores | Todos suman trapecio | 2 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/12774999/): abrir los brazos hacia atrás es de lo que más activa el trapecio medio |
-| [ ] Curls de bíceps | Todos suman antebrazo | 11 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/36976950/): el braquiorradial trabaja con los tres agarres, también con la palma hacia arriba. Cambia la propuesta anterior, que lo dejaba solo para agarre neutro |
-| [ ] Dominadas | Todas suman antebrazo | 7 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/28011412/): actividad parecida con todos los agarres. Los jalones quedan como están: no se encontró medición |
-| [ ] Curl femoral | Todos suman pantorrilla | 5 | [Con estudio](https://pure.psu.edu/en/publications/examining-the-role-of-the-gastrocnemius-during-the-leg-curl-exerc/): el gemelo ayuda a doblar la rodilla |
-| [ ] `push_press` y `press_hombro_un_brazo` | Suman hombro lateral, como los otros press de hombro | 2 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/23096062/) en press con barra y mancuernas; a un brazo, por igualdad |
+| [x] Aperturas de pecho | Todas suman hombro anterior | 4 | [Con estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC7675616): trabaja, aunque menos que en el press |
+| [x] Vuelos posteriores | Todos suman trapecio | 2 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/12774999/): abrir los brazos hacia atrás es de lo que más activa el trapecio medio |
+| [x] Curls de bíceps | Todos suman antebrazo | 11 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/36976950/): el braquiorradial trabaja con los tres agarres, también con la palma hacia arriba. Cambia la propuesta anterior, que lo dejaba solo para agarre neutro |
+| [x] Dominadas | Todas suman antebrazo | 7 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/28011412/): actividad parecida con todos los agarres. Los jalones quedan como están: no se encontró medición |
+| [x] Curl femoral | Todos suman pantorrilla | 5 | [Con estudio](https://pure.psu.edu/en/publications/examining-the-role-of-the-gastrocnemius-during-the-leg-curl-exerc/): el gemelo ayuda a doblar la rodilla |
+| [x] `push_press` y `press_hombro_un_brazo` | Suman hombro lateral, como los otros press de hombro | 2 | [Con estudio](https://pubmed.ncbi.nlm.nih.gov/23096062/) en press con barra y mancuernas; a un brazo, por igualdad |
 | [ ] Peso muerto sumo y hexagonal | Suman lo mismo que el peso muerto (espalda y antebrazo) | 2 | **Sin estudio directo encontrado.** Por igualdad |
-| [ ] Hip thrust y puentes | Dejarlos sin cuádriceps | 0 | [Con estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/): el cuádriceps creció bastante menos que con sentadilla |
+| [x] Hip thrust y puentes | Dejarlos sin cuádriceps | 0 | [Con estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/): el cuádriceps creció bastante menos que con sentadilla |
+
+- [ ] `prensa_pies_bajos` es la única prensa que no suma isquios y glúteos. Falta decidir si se empareja con las demás.
 
 ### Ejercicios que parecen repetidos
 

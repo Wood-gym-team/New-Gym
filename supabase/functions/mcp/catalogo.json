@@ -113,7 +113,9 @@
 "p": [
 "pecho"
 ],
-"s": [],
+"s": [
+"front"
+],
 "comp": false,
 "fat": "baja",
 "pat": "aduccion_horizontal",
@@ -125,7 +127,9 @@
 "p": [
 "pecho"
 ],
-"s": [],
+"s": [
+"front"
+],
 "comp": false,
 "fat": "baja",
 "pat": "aduccion_horizontal",
@@ -137,7 +141,9 @@
 "p": [
 "pecho"
 ],
-"s": [],
+"s": [
+"front"
+],
 "comp": false,
 "fat": "baja",
 "pat": "aduccion_horizontal",
@@ -270,7 +276,8 @@
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "alta",
@@ -331,7 +338,8 @@
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -363,7 +371,8 @@
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -394,7 +403,8 @@
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -457,7 +467,9 @@
 "p": [
 "post"
 ],
-"s": [],
+"s": [
+"trap"
+],
 "comp": false,
 "fat": "baja",
 "pat": "abduccion_horizontal",
@@ -469,7 +481,9 @@
 "p": [
 "post"
 ],
-"s": [],
+"s": [
+"trap"
+],
 "comp": false,
 "fat": "baja",
 "pat": "abduccion_horizontal",
@@ -677,7 +691,9 @@
 "p": [
 "cuad"
 ],
-"s": [],
+"s": [
+"adu"
+],
 "comp": true,
 "fat": "media",
 "pat": "extension_rodilla",
@@ -689,7 +705,9 @@
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_rodilla",
@@ -701,7 +719,9 @@
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_rodilla",
@@ -1671,7 +1691,9 @@
 "p": [
 "pecho"
 ],
-"s": [],
+"s": [
+"front"
+],
 "comp": false,
 "fat": "baja",
 "pat": "aduccion_horizontal",
@@ -1821,7 +1843,8 @@
 ],
 "s": [
 "tri",
-"abs"
+"abs",
+"lat"
 ],
 "comp": true,
 "fat": "media",
@@ -2339,7 +2362,8 @@
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "media",
@@ -2428,7 +2452,8 @@
 "s": [
 "bi",
 "post",
-"lumbar"
+"lumbar",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -2443,7 +2468,9 @@
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -2458,7 +2485,9 @@
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -2473,7 +2502,9 @@
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -2487,7 +2518,9 @@
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -2517,7 +2550,8 @@
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -2532,7 +2566,8 @@
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -2547,7 +2582,8 @@
 ],
 "s": [
 "bi",
-"trap"
+"trap",
+"post"
 ],
 "comp": true,
 "fat": "media",
@@ -2577,7 +2613,9 @@
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -2591,7 +2629,9 @@
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -2646,7 +2686,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -2658,7 +2700,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -2670,7 +2714,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -2682,7 +2728,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -2694,7 +2742,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -2706,7 +2756,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -2718,7 +2770,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -2758,7 +2812,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -2770,7 +2826,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -2812,7 +2870,8 @@
 ],
 "s": [
 "isq",
-"abs"
+"abs",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -2826,7 +2885,8 @@
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -2841,7 +2901,8 @@
 ],
 "s": [
 "isq",
-"abs"
+"abs",
+"adu"
 ],
 "comp": true,
 "fat": "media",
@@ -2855,7 +2916,8 @@
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "media",
@@ -2884,7 +2946,8 @@
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "baja",
@@ -2899,7 +2962,8 @@
 ],
 "s": [
 "isq",
-"ante"
+"ante",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -2913,7 +2977,8 @@
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -2927,7 +2992,8 @@
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -2941,7 +3007,8 @@
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -2955,7 +3022,8 @@
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -3263,7 +3331,9 @@
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_rodilla",
@@ -3303,7 +3373,9 @@
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "media",
 "pat": "flexion_rodilla",
@@ -3722,7 +3794,8 @@
 ],
 "s": [
 "tri",
-"cuad"
+"cuad",
+"lat"
 ],
 "comp": true,
 "fat": "alta",
@@ -3844,7 +3917,8 @@
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -3859,7 +3933,9 @@
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -3914,7 +3990,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -3940,7 +4018,9 @@
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -3969,7 +4049,8 @@
 ],
 "s": [
 "isq",
-"abs"
+"abs",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -3984,7 +4065,8 @@
 ],
 "s": [
 "isq",
-"pant"
+"pant",
+"adu"
 ],
 "comp": true,
 "fat": "media",
@@ -4023,7 +4105,9 @@
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_rodilla",
@@ -4320,7 +4404,8 @@
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "baja",
@@ -4430,7 +4515,8 @@
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "baja",
@@ -4472,7 +4558,8 @@
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "media",
@@ -4487,7 +4574,8 @@
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "alta",
@@ -4503,7 +4591,8 @@
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -4517,7 +4606,8 @@
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "alta",
@@ -4651,7 +4741,8 @@
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "alta",
@@ -4682,7 +4773,8 @@
 "s": [
 "tri",
 "bi",
-"pecho"
+"pecho",
+"ante"
 ],
 "comp": true,
 "fat": "alta",

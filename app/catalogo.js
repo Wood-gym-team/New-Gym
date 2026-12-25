@@ -192,7 +192,9 @@ window.CATALOGO = {
 "p": [
 "pecho"
 ],
-"s": [],
+"s": [
+"front"
+],
 "comp": false,
 "fat": "baja",
 "pat": "aduccion_horizontal",
@@ -219,7 +221,9 @@ window.CATALOGO = {
 "p": [
 "pecho"
 ],
-"s": [],
+"s": [
+"front"
+],
 "comp": false,
 "fat": "baja",
 "pat": "aduccion_horizontal",
@@ -246,7 +250,9 @@ window.CATALOGO = {
 "p": [
 "pecho"
 ],
-"s": [],
+"s": [
+"front"
+],
 "comp": false,
 "fat": "baja",
 "pat": "aduccion_horizontal",
@@ -508,7 +514,8 @@ window.CATALOGO = {
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "alta",
@@ -626,7 +633,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -684,7 +692,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -741,7 +750,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -865,7 +875,9 @@ window.CATALOGO = {
 "p": [
 "post"
 ],
-"s": [],
+"s": [
+"trap"
+],
 "comp": false,
 "fat": "baja",
 "pat": "abduccion_horizontal",
@@ -891,7 +903,9 @@ window.CATALOGO = {
 "p": [
 "post"
 ],
-"s": [],
+"s": [
+"trap"
+],
 "comp": false,
 "fat": "baja",
 "pat": "abduccion_horizontal",
@@ -1291,7 +1305,9 @@ window.CATALOGO = {
 "p": [
 "cuad"
 ],
-"s": [],
+"s": [
+"adu"
+],
 "comp": true,
 "fat": "media",
 "pat": "extension_rodilla",
@@ -1314,7 +1330,9 @@ window.CATALOGO = {
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_rodilla",
@@ -1339,7 +1357,9 @@ window.CATALOGO = {
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_rodilla",
@@ -3163,7 +3183,9 @@ window.CATALOGO = {
 "p": [
 "pecho"
 ],
-"s": [],
+"s": [
+"front"
+],
 "comp": false,
 "fat": "baja",
 "pat": "aduccion_horizontal",
@@ -3430,7 +3452,8 @@ window.CATALOGO = {
 ],
 "s": [
 "tri",
-"abs"
+"abs",
+"lat"
 ],
 "comp": true,
 "fat": "media",
@@ -4399,7 +4422,8 @@ window.CATALOGO = {
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "media",
@@ -4556,7 +4580,8 @@ window.CATALOGO = {
 "s": [
 "bi",
 "post",
-"lumbar"
+"lumbar",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -4583,7 +4608,9 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -4611,7 +4638,9 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -4637,7 +4666,9 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -4663,7 +4694,9 @@ window.CATALOGO = {
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -4715,7 +4748,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -4741,7 +4775,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -4768,7 +4803,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"trap"
+"trap",
+"post"
 ],
 "comp": true,
 "fat": "media",
@@ -4820,7 +4856,9 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -4846,7 +4884,9 @@ window.CATALOGO = {
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -4950,7 +4990,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -4973,7 +5015,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -4996,7 +5040,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -5020,7 +5066,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -5043,7 +5091,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -5066,7 +5116,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -5089,7 +5141,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -5163,7 +5217,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -5185,7 +5241,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -5260,7 +5318,8 @@ window.CATALOGO = {
 ],
 "s": [
 "isq",
-"abs"
+"abs",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -5285,7 +5344,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -5311,7 +5371,8 @@ window.CATALOGO = {
 ],
 "s": [
 "isq",
-"abs"
+"abs",
+"adu"
 ],
 "comp": true,
 "fat": "media",
@@ -5337,7 +5398,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "media",
@@ -5388,7 +5450,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "baja",
@@ -5415,7 +5478,8 @@ window.CATALOGO = {
 ],
 "s": [
 "isq",
-"ante"
+"ante",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -5440,7 +5504,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -5466,7 +5531,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -5491,7 +5557,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -5516,7 +5583,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -6072,7 +6140,9 @@ window.CATALOGO = {
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_rodilla",
@@ -6145,7 +6215,9 @@ window.CATALOGO = {
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "media",
 "pat": "flexion_rodilla",
@@ -6949,7 +7021,8 @@ window.CATALOGO = {
 ],
 "s": [
 "tri",
-"cuad"
+"cuad",
+"lat"
 ],
 "comp": true,
 "fat": "alta",
@@ -7168,7 +7241,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -7195,7 +7269,9 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"lumbar"
+"lumbar",
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "alta",
@@ -7295,7 +7371,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -7342,7 +7420,9 @@ window.CATALOGO = {
 "p": [
 "bi"
 ],
-"s": [],
+"s": [
+"ante"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_codo",
@@ -7392,7 +7472,8 @@ window.CATALOGO = {
 ],
 "s": [
 "isq",
-"abs"
+"abs",
+"adu"
 ],
 "comp": true,
 "fat": "alta",
@@ -7417,7 +7498,8 @@ window.CATALOGO = {
 ],
 "s": [
 "isq",
-"pant"
+"pant",
+"adu"
 ],
 "comp": true,
 "fat": "media",
@@ -7489,7 +7571,9 @@ window.CATALOGO = {
 "p": [
 "isq"
 ],
-"s": [],
+"s": [
+"pant"
+],
 "comp": false,
 "fat": "baja",
 "pat": "flexion_rodilla",
@@ -8037,7 +8121,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "baja",
@@ -8238,7 +8323,8 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"isq",
+"adu"
 ],
 "comp": true,
 "fat": "baja",
@@ -8314,7 +8400,8 @@ window.CATALOGO = {
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "media",
@@ -8341,7 +8428,8 @@ window.CATALOGO = {
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "alta",
@@ -8368,7 +8456,8 @@ window.CATALOGO = {
 ],
 "s": [
 "bi",
-"post"
+"post",
+"trap"
 ],
 "comp": true,
 "fat": "media",
@@ -8393,7 +8482,8 @@ window.CATALOGO = {
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "alta",
@@ -8628,7 +8718,8 @@ window.CATALOGO = {
 "espalda"
 ],
 "s": [
-"bi"
+"bi",
+"ante"
 ],
 "comp": true,
 "fat": "alta",
@@ -8680,7 +8771,8 @@ window.CATALOGO = {
 "s": [
 "tri",
 "bi",
-"pecho"
+"pecho",
+"ante"
 ],
 "comp": true,
 "fat": "alta",
