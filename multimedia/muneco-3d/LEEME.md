@@ -16,4 +16,4 @@ Prototipos del muñeco de Woodgym hechos en Blender: la figura 3D y sus cortes p
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
-| | | |
+| `muneco-ejercicios-v1.webp` | 2026-12-25 | Muestra: el muñeco hace cinco ejercicios (inicio arriba, final abajo). Hecho con `herramientas/muneco-3d/`, no es el modelo de Italo. |

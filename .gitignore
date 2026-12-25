@@ -9,6 +9,10 @@ __pycache__/
 herramientas/iconos/poses.json
 herramientas/iconos/*.task
 herramientas/fotos/
+herramientas/muneco-3d/crudo.npz
+herramientas/muneco-3d/italo.npz
+herramientas/muneco-3d/italo_base.npz
+herramientas/muneco-3d/salida/
 .DS_Store
 # configuración de Supabase de cada uno (ver app/config.ejemplo.js)
 app/config.js

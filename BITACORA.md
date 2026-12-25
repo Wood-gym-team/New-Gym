@@ -20,6 +20,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Italo: mirar los ejercicios con tu modelo y responder dos cosas** (Franco pidió avisarte, 2026-12-25). Está todo el catálogo (PR 222); en la carpeta Base del Drive del equipo hay un video con los primeros cinco. Falta: 1) si se puede usar tu modelo en una app que se vende: Franco dice que fue con el plan gratis de Tripo, y su ayuda dice que con ese plan los derechos quedan para ellos; 2) si estás de acuerdo con cambiar las fotos de free-exercise-db por estas imágenes, que hoy son una decisión tuya. Hasta eso, la app sigue igual.
+- [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 301 del catálogo tienen postura y rangos medidos; falta dibujarlos todos en movimiento, un formato liviano para la app y los nuevos de casa y calistenia. Plan en `herramientas/muneco-3d/PLAN.md`. La versión mujer, después y en otra conversación.
 - [ ] **Fondo definitivo de la app** (Franco, 2026-12-25): lo deciden en una reunión. Mientras tanto viene puesta la luz de estudio (`aplicarFondo` y `FONDOS`).
 - [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195 a 202, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
 - [x] **Italo: probar los arrastres en su Android** (PR 182; Franco avisó el 2026-12-23 que Italo lo probó y lo aprobó): mover ejercicios en Editar rutina hasta el borde, cambiar A y B, llevar rutinas entre días y «Ordena tus opciones». Avisar si destella o queda en blanco.
@@ -64,6 +66,38 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los 301 ejercicios del catálogo, con el modelo de Italo
+
+- Franco pidió armar todos los ejercicios igual que los 61 básicos. Se sumaron los otros 240: empuje, tirón, hombros, brazos, espalda baja, piernas y abdomen. Todos terminan en `BIOMECÁNICA OK` y se miraron dibujados al inicio y al final.
+- 41 no tienen un estudio que mida su ejecución. Se apoyan en la técnica usual, sin pasar los límites de cada articulación, y están en la lista de `PLAN.md`.
+- Un texto del catálogo está mal y no se cambió: `aperturas_polea_un_brazo` dice «toma la manilla con la mano más lejana» y es con la más cercana a la polea.
+- **La app no cambia**: siguen las fotos de free-exercise-db, que son una decisión de Italo.
+- Pendiente: dibujar los 240 en movimiento, elegir un formato liviano, los ejercicios nuevos de casa y calistenia (la lista la aprueban Franco e Italo), aclarar los derechos del modelo y, en otra conversación, la versión mujer. Commit: los de este PR (#222).
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los 61 ejercicios básicos, con el modelo de Italo
+
+- Franco decidió (2026-12-25) que **todos** los ejercicios de la app se muestren con el muñeco propio: los del catálogo y los que se agreguen, de gimnasio, calistenia y casa. Puede tomar días. Primero todos con el cuerpo de Italo; la versión mujer va después, en otra conversación, con ese mismo diseño. El plan está en `herramientas/muneco-3d/PLAN.md`.
+- También puso la regla de que todo se base en la ciencia y nada sea inventado. Por eso cada ejercicio se mide en el esqueleto (`biomecanica.py`): que ninguna articulación pase su límite normal, que el cuerpo no atraviese el equipo y que los ángulos queden en los rangos de `rangos.py`, cada uno con su estudio o anotado como criterio.
+- Listos los 61 básicos: empuje 18, tirón 18, pierna 18 y abdomen 7. Los 61 terminan en `BIOMECÁNICA OK`. Trece todavía no tienen un estudio propio de su ejecución: están en el plan.
+- Midiendo se corrigieron posturas que a simple vista parecían bien: espalda y tobillo en la prensa, el pie de atrás en la búlgara, el recorrido del remo en T, los codos en hack y gemelos, y las muñecas en las flexiones, entre otras. El short ahora sigue la piel y ya no se abre en la sentadilla profunda.
+- **La app no cambia**: siguen las fotos de free-exercise-db, que son una decisión de Italo (`DECISIONES.md`, 2026-11-23).
+- Pendiente: los otros 240 del catálogo, un formato liviano para la app, y las dos respuestas de Italo (ver «Pendientes abiertos»). Commit: los de este PR (#222).
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los ejercicios, con el modelo de Italo
+
+- Franco pidió usar el cuerpo que ya modeló Italo (y sus láminas de poses) en vez del muñeco facetado de la muestra. El modelo estaba en el Drive del equipo, carpeta Base: es solo el cuerpo, sin esqueleto, ropa ni músculos separados.
+- Se le puso esqueleto, dedos que se cierran en puño, 17 zonas de músculos, y el short y las zapatillas negras de las láminas. Los mismos cinco ejercicios se rehicieron con él, y ahora se mueven de corrido (cualquier punto entre inicio y final), no solo en dos cuadros. Revisado: en 13 puntos de cada recorrido, manos y pies llegan a su lugar.
+- El modelo y lo que sale de él **no se suben al repo** (es público) hasta que Italo confirme la licencia. El muñeco facetado queda de reserva. Cómo se usa: `herramientas/muneco-3d/LEEME.md`.
+- **La app no cambia**: siguen las fotos de free-exercise-db.
+- Pendiente: Italo confirma la licencia de su modelo y si aprueba el estilo; después, los 61 ejercicios básicos. Commit: el de este PR.
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Muestra del muñeco haciendo ejercicios
+
+- Franco pidió cambiar las fotos genéricas de los ejercicios por imágenes propias, profesionales y elegantes ("se ve muy de aplicación barata").
+- Muestra: un muñeco de madera facetado, como el del logo, hace cinco ejercicios (press de banca, sentadilla, jalón al pecho, elevaciones laterales y peso muerto rumano) en dos cuadros sin fondo, con los músculos del catálogo en rojo. Se probó dentro de la app con datos de ejemplo, en tema oscuro y claro. Se hace con Blender como librería, gratis; el cuerpo base es de MakeHuman (CC0). Cómo usarlo: `herramientas/muneco-3d/LEEME.md`.
+- **La app no cambia**: siguen las fotos de free-exercise-db (`DECISIONES.md`, Datos e imágenes, 2026-11-23).
+- Pendiente: que Franco e Italo aprueben el estilo. Italo decidió usar esas fotos y tiene su propio muñeco en Blender: si su modelo está avanzado, conviene posar el suyo. Si se aprueba, pulir el muñeco y seguir con los 61 ejercicios básicos antes que con el resto. Commit: el de este PR.
 
 ## 2026-12-25 · Claude (sesión "Rediseño para el celular") · Luz de estudio de entrada y madera más sutil
 
