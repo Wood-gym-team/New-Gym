@@ -640,7 +640,8 @@ window.CATALOGO = {
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/1.jpg"
 ],
-"b": 1
+"b": 1,
+"cuerpo": 1
 },
 "jalon_pecho": {
 "n": "Jalón al pecho",
@@ -3521,7 +3522,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Chest_Version/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Chest_Version/1.jpg"
-]
+],
+"cuerpo": 1
 },
 "flexiones_pies_elevados": {
 "n": "Flexiones con pies elevados",
@@ -5139,7 +5141,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Parallel_Bar_Dip/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Parallel_Bar_Dip/1.jpg"
-]
+],
+"cuerpo": 1
 },
 "press_cerrado_barra": {
 "n": "Press de banca agarre cerrado",
@@ -5392,7 +5395,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/1.jpg"
-]
+],
+"cuerpo": 1
 },
 "dominadas_asistidas": {
 "n": "Dominadas asistidas",
@@ -5424,7 +5428,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/1.jpg"
-]
+],
+"cuerpo": 1
 },
 "dominadas_lastre": {
 "n": "Dominadas con lastre",
@@ -5456,7 +5461,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/1.jpg"
-]
+],
+"cuerpo": 1
 },
 "jalon_cerrado": {
 "n": "Jalón al pecho agarre cerrado",
@@ -8790,7 +8796,8 @@ window.CATALOGO = {
 "img": [
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pullup/0.jpg",
 "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pullup/1.jpg"
-]
+],
+"cuerpo": 1
 },
 "jalon_arrodillado_un_brazo": {
 "n": "Jalón arrodillado a un brazo",

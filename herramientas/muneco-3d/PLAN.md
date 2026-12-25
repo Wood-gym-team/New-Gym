@@ -16,7 +16,11 @@ Lo pidió Franco (2026-12-25): que ningún ejercicio de la app se muestre con fo
   - [x] Dibujados en movimiento (2026-12-25).
 - [x] 3. **Llevarlos a la app** (2026-12-25): en `app/mov/`, en AVIF.
   - [ ] Mirarlos en un iPhone y un Android de verdad.
-- [ ] 4. **Ejercicios nuevos** de casa y calistenia. Primero se agregan a `data/ejercicios.json` con textos propios; la lista la aprueban Franco e Italo.
+- [ ] 4. **40 ejercicios nuevos** de casa, banda y calistenia (lista aprobada por Franco el 2026-12-25; falta que la vea Italo). Cada uno con textos propios en `data/ejercicios.json`, postura, rangos y animación.
+  - [ ] Casa: flexiones, de rodillas y contra la pared; plancha tocando hombros; zancada atrás, búlgara, subida a la silla, sentadilla abierta y peso muerto a una pierna, sin peso; puente con pies elevados; gemelos de pie y a una pierna sin peso; pájaro-perro; toques de talón.
+  - [ ] Banda elástica: remo sentado, jalón, press de pecho, press de hombro, elevación lateral, apertura hacia atrás, curl de bíceps, extensión de tríceps, sentadilla, peso muerto, curl femoral acostado, dominada asistida.
+  - [ ] Calistenia: dominada negativa, ancha y arquera; remo invertido con pies elevados; flexión en pica, arquera, pseudoplancha y de pino en la pared; fondos en anillas; pies a la barra; sentadilla camarón y pistola; bandera dragón; muscle-up.
+  - [ ] Más adelante, cuando la app anote segundos: sentadilla en la pared, hollow, L-sit, pino en la pared, front lever y planche con rodillas recogidas.
 - [ ] 5. **Versión mujer** de todos, en otra conversación.
 
 ## Falta ciencia

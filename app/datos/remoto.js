@@ -10,7 +10,7 @@ const ESPERA_MAX_MS = 30000; // con mala señal un pedido puede quedar colgado: 
 const MARGEN_RENOVAR = 60; // segundos antes de que venza el pase para renovarlo
 
 // El campo peso de la nube acepta solo valores no negativos. La extensión
-// versionada de Dominadas conserva el peso corporal y la asistencia en la misma
+// versionada (nació con las dominadas) conserva el peso corporal y la asistencia en la misma
 // fila usando el campo de texto existente. IndexedDB y las exportaciones ven
 // los valores originales, y un aviso de orden previo se conserva.
 const SERIE_DOM_V1 = 'woodgym:dominadas:v1:';
@@ -23,13 +23,13 @@ const ajustarSerie = (f) => ({ ...f,
   ...('peso' in f ? { peso: f.peso == null ? null : entre(+f.peso, -9999, 9999) } : {}) });
 function serieParaNube(original) {
   const fila = ajustarSerie(original);
-  if (fila.ejercicio_id !== 'dominadas' || (!Object.hasOwn(fila, 'peso_corporal_kg') && !(fila.peso < 0))) return fila;
+  if (!Object.hasOwn(fila, 'peso_corporal_kg') && !(fila.peso < 0)) return fila; // en cualquier ejercicio: la nube rechaza la fila si van sueltos
   const { peso_corporal_kg, ...f } = fila;
   const ext = { corporal: peso_corporal_kg ?? null, asistencia: f.peso < 0 ? f.peso : null, aviso: f.aviso_orden ?? null };
   return { ...f, peso: ext.asistencia == null ? f.peso : null, aviso_orden: SERIE_DOM_V1 + JSON.stringify(ext) };
 }
 function serieDesdeNube(fila) {
-  if (fila.ejercicio_id !== 'dominadas' || !fila.aviso_orden?.startsWith(SERIE_DOM_V1)) return fila;
+  if (!fila.aviso_orden?.startsWith(SERIE_DOM_V1)) return fila;
   try {
     const { corporal, asistencia, aviso } = JSON.parse(fila.aviso_orden.slice(SERIE_DOM_V1.length));
     return { ...fila, peso: asistencia ?? fila.peso, peso_corporal_kg: corporal, aviso_orden: aviso };

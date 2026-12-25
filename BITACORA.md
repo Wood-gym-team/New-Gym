@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-25 | Hilo Claude "Muñeco 3D en los ejercicios" (Franco) | `claude/modest-archimedes-21rn36` | Banda, corporal o lastre en cada serie (`sesion.js`, `marcar.js`, `remoto.js`) y 40 ejercicios nuevos (`data/`, `app/mov/`, `herramientas/muneco-3d/`) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
@@ -23,6 +24,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Italo y Franco: mirar las animaciones en sus celulares** (2026-12-25; ya están en la app, PR 223), en iPhone y Android: que se muevan, que no se vean cortadas y que carguen rápido.
 - [ ] **Italo: preguntarle a Tripo por los derechos de tu modelo.** Franco dice que fue con el plan gratis, y su ayuda dice que con ese plan los derechos quedan para ellos. Franco decidió publicar sin esperar la respuesta (2026-12-25).
 - [ ] **Botón ⋯ de cada opción en la sesión: no se ve** (visto 2026-12-25). `.opt-info` quedó con `position: relative` desde el PR 171 y cae fuera del recuadro.
+- [ ] **Fondos asistidos en máquina** (2026-12-25): se siguen anotando como una máquina cualquiera, así que más ayuda se lee como más peso. Pasarlo a «Ayuda» daría vuelta lo que la gente ya anotó: hay que decidir qué hacer con eso.
+- [ ] **El conector de IA no ve la ayuda de banda o máquina** (2026-12-25; ya pasaba en dominadas): la nube la guarda aparte y `supabase/functions/mcp` recibe esas series sin peso.
 - [ ] **Borrar `app/fotos/` y `scripts/armar_miniaturas.py`**, que ya no se usan, cuando las animaciones lleven unos días publicadas.
 - [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 301 del catálogo tienen postura y rangos medidos; falta dibujarlos todos en movimiento, un formato liviano para la app y los nuevos de casa y calistenia. Plan en `herramientas/muneco-3d/PLAN.md`. La versión mujer, después y en otra conversación.
 - [ ] **Fondo definitivo de la app** (Franco, 2026-12-25): lo deciden en una reunión. Mientras tanto viene puesta la luz de estudio (`aplicarFondo` y `FONDOS`).

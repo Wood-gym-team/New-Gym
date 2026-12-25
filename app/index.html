@@ -916,6 +916,10 @@ html:has(.sheet-bg) { overflow: hidden; }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--e1); background: var(--surface-2); padding: var(--e1); border-radius: 10px; }
 .seg button { border: none; background: transparent; border-radius: 7px; padding: var(--e2) var(--e1); font-weight: 600; font-size: var(--t-chico); color: var(--muted); }
 .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.carga { padding: var(--e1) 0 var(--e2) calc(26px + 2 * var(--e2)); }
+.carga .seg { margin: 0; justify-content: stretch; }
+.carga p { margin: var(--e1) 0 0; }
+.sesion-guia .carga { padding: 0; }
 /* inicio de Rutina: elegir qué rutina hacer */
 .rut-next { gap: var(--e2); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .rut-main { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--e3); align-items: center; }
@@ -2131,21 +2135,25 @@ const S = { hsFold: true, fold: {}, orderOk: {}, conflictOk: {},
 };
 
 const fmt = n => (Math.round(n*10)/10).toString().replace('.', ',');
-// dominadas y sus variantes: 0 = peso corporal, positivo = lastre, negativo = asistencia
-const DOMINADAS = new Set(['dominadas', 'dominadas_supinas', 'dominadas_neutras', 'dominadas_asistidas', 'dominadas_lastre']);
-const esDominada = id => DOMINADAS.has(id);
+// dominadas, fondos y otros donde se mueve el cuerpo entero (`carga_cuerpo` en data/ejercicios.json): 0 = solo el cuerpo,
+// positivo = lastre, negativo = ayuda de una banda o máquina. Se elige en cada serie (Franco 2026-12-25)
+const usaCuerpo = id => !!EX[id]?.cuerpo;
 const numeroIngresado = valor => Number(String(valor).trim().replace('−', '-').replace(',', '.'));
+// Lo escrito en una casilla de peso. En una serie con banda basta el número: el signo lo pone la serie.
+const numeroCasilla = c => { const n = numeroIngresado(c.value); return c.dataset.neg && !/^[+−-]/.test(c.value.trim()) && n ? -n : n; };
+const conSigno = w => { if (w == null || w === '') return ''; const t = String(Math.abs(w)).replace('.', ','); return w > 0 ? `+${t}` : w < 0 ? `−${t}` : '0'; };
+const pesoCasilla = (id, w) => usaCuerpo(id) ? conSigno(toU(w)) : toU(w) ?? '';
 const pesoDelPerfil = () => S.perfil?.pesoKg ?? null;
 function cargaEfectiva(id, peso, corporal) {
-  if (!esDominada(id)) return peso;
+  if (!usaCuerpo(id)) return peso;
   return corporal > 0 && peso != null && corporal + peso > 0 ? corporal + peso : null;
 }
 // Con mancuernas se anota el peso de una (Italo 2026-12-23): lo que mueves son dos (o una por lado),
 // salvo donde se toma una sola con las dos manos (`una` en el catálogo: pullover, goblet…).
 const kilosMovidos = (id, peso, reps) => peso > 0 && reps ? peso * reps * (EX[id]?.eq === 'Mancuernas' && !EX[id].una ? 2 : 1) : 0;
-function pesoDominadaTxt(peso, unidad) {
+function pesoCuerpoTxt(peso, unidad) {
   if (peso === 0) return 'Peso corporal';
-  return peso > 0 ? `+${fmt(peso)} ${unidad} de lastre` : `${fmt(Math.abs(peso))} ${unidad} de asistencia`;
+  return peso > 0 ? `+${fmt(peso)} ${unidad} de lastre` : `${fmt(Math.abs(peso))} ${unidad} de ayuda`;
 }
 
 // kg/lb se elige por slot: S.unit lee el del slot que se está dibujando (o el activo)
@@ -2170,7 +2178,7 @@ function pctSerie(si, i, w, r, rir, corporal = pesoDelPerfil()) {
 }
 // % de una serie frente a la misma serie de la vez anterior (también lo usa el informe de un entrenamiento anterior)
 function pctEntre(id, w0, r0, rir0, cor0, w, r, rir, corporal) {
-  if (esDominada(id)) {
+  if (usaCuerpo(id)) {
     const anterior = cargaEfectiva(id, w0, cor0);
     const actual = cargaEfectiva(id, w, corporal);
     if (anterior != null && actual != null) {
@@ -2220,7 +2228,7 @@ function pesoParecido(si) {
 }
 function plan(si) {
   const d = DAY[si], e = exOf(si), [lo, hi] = d.reps, n = nS(si);
-  const id = exIdOf(si), dom = esDominada(id);
+  const id = exIdOf(si), dom = usaCuerpo(id);
   const inicio = S.pesosIniciales[id] ?? (dom ? 0 : e.sugW ?? pesoParecido(si)?.w ?? 0);
   if (!e.last) return { why: 'nuevo', w: inicio, reps: Array.from({length: n}, () => lo) };
   const L = e.last, lr = L.r, rr = L.rir || lr.map(() => 2), k = lr.length - 1, st = stepOf(e);
@@ -2247,22 +2255,25 @@ function plan(si) {
   });
   return { why: 'rep', w: L.w, reps };
 }
-function target(si, i) { const p = plan(si); return { w: p.w, r: p.reps[i] ?? p.reps[p.reps.length - 1], why: p.why }; }
+// Con el peso del cuerpo cada serie repite la carga que tuvo la última vez: lastre, cuerpo y banda pueden ir en la misma tanda
+function target(si, i) { const p = plan(si), L = exOf(si).last; return { w: usaCuerpo(exIdOf(si)) && L?.ws ? L.ws[i] ?? p.w : p.w, r: p.reps[i] ?? p.reps[p.reps.length - 1], why: p.why }; }
 const defRir = (si, i) => DAY[si].type === 'iso' && i === nS(si) - 1 ? 0 : 2;
 // Lo escrito en una serie que aún no marcas. El peso vale solo para el ejercicio en que se escribió.
 function preDe(si, i) {
   const p = S.pre[`${si}-${i}`] || {};
   return p.w != null && p.ex && p.ex !== exIdOf(si) ? { ...p, w: undefined } : p;
 }
+// Se eligió banda o lastre pero todavía no los kilos
+const faltaCarga = (si, i) => { const p = S.pre[`${si}-${i}`]; return p?.falta && p.w == null && p.ex === exIdOf(si) ? p.falta : null; };
 const preGuardar = (si, i, f, v) => { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v, ...(f === 'w' ? { ex: exIdOf(si) } : {}) }; };
 function makeDraft(si) {
   if (!DAY[si]) return { w: 0, r: 0, rir: 2 };
   // el peso de la serie anterior solo sirve si fue del mismo ejercicio: 24 kg de mancuerna no son 24 de barra (Italo 2026-12-23)
   const n = logsFor(si).length, prev = logsFor(si).filter(l => l.ex === exIdOf(si)).pop(), t = target(si, n);
-  const w = prev ? prev.w : t.w;
+  const w = prev && !(usaCuerpo(exIdOf(si)) && exOf(si).last) ? prev.w : t.w;
   const r = t.r;
   const pre = preDe(si, n);
-  return { w: pre.w ?? w, r: pre.r ?? r, rir: pre.rir ?? defRir(si, n) };
+  return { w: faltaCarga(si, n) ? null : pre.w ?? w, r: pre.r ?? r, rir: pre.rir ?? defRir(si, n) };
 }
 
 function weekly(includePlan) {
@@ -2346,9 +2357,9 @@ function progressionNote(si) {
   const l = ls[ls.length - 1], minRir = d.type === 'iso' ? 0 : 1;
   if (l.r >= d.reps[1] && l.rir >= minRir && l.rir <= 2) {
     const st = stepOf(e);
-    if (esDominada(l.ex)) {
+    if (usaCuerpo(l.ex)) {
       const w = l.w < 0 ? Math.min(0, l.w + st) : l.w + st;
-      return `Llegaste al tope con ${l.rir} en reserva. Para la próxima, prueba ${pesoDominadaTxt(toU(w), S.unit).toLowerCase()}.`;
+      return `Llegaste al tope con ${l.rir} en reserva. Para la próxima, prueba ${pesoCuerpoTxt(toU(w), S.unit).toLowerCase()}.`;
     }
     const w = Math.max(l.w + st, roundTo(l.w * 1.06, st));
     return `La última serie llegó al tope (${d.reps[1]}) con ${l.rir} en reserva. La próxima vez sube a ${fmt(toU(w))} ${S.unit} (+${Math.round((w / l.w - 1) * 100)}%): la última serie debería caer cerca de ${d.reps[0]}.`;
@@ -3025,6 +3036,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (S.scrollVacio) { S.scrollVacio = false; const c = r.querySelector('#slotVacio'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   if (S.kaching) { const k = S.kaching; S.kaching = null; kaching(k); }
   if (S.recFiesta) { const k = S.recFiesta; S.recFiesta = null; fiestaRecord(k); }
+  if (S.enfocar) { const c = r.querySelector(S.enfocar); S.enfocar = null; if (c) c.focus({ preventScroll: true }); } // el toque sigue en curso: el celular abre el teclado
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   if (scrolls) ponerScroll(r, scrolls);
   hojasQueEntran(r, hojasAntes);

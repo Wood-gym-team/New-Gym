@@ -288,10 +288,10 @@ function recordsDetalle() {
   if (!ids.length) return `${tit}<p class="small muted">Registra series para ver tus mejores marcas.</p>`;
   const fila = id => {
     const x = REC.st[id], e = ultRec[id], ab = S.recEx === id, nuevo = e && e.f >= hace(7);
-    const etiqueta = w => esDominada(id) ? pesoDominadaTxt(w, 'kg') : w > 0 ? kg(w) : 'Sin peso';
+    const etiqueta = w => usaCuerpo(id) ? pesoCuerpoTxt(w, 'kg') : w > 0 ? kg(w) : 'Sin peso';
     const reps = Object.values(x.reps).sort((a, b) => b.kg - a.kg).slice(0, 8);
     const mejor = reps[0];
-    const top = x.kg > 0 ? `${esDominada(id) ? '+' : ''}${kg(x.kg)} × ${x.kgR}` : `${mejor.r} reps`;
+    const top = x.kg > 0 ? `${usaCuerpo(id) ? '+' : ''}${kg(x.kg)} × ${x.kgR}` : `${mejor.r} reps`;
     return `<div class="fza-ex rec-ex ${ab ? 'abierto' : ''}">
       <button class="rec-ex-t" data-a="recEx" data-v="${id}" aria-expanded="${ab}">
         <span class="m">${nuevo ? '<span class="rec-m" aria-label="Récord esta semana">★</span> ' : ''}${esc(EX[id].n)}</span>
@@ -299,7 +299,7 @@ function recordsDetalle() {
         <span class="small muted rec-sub">${x.fz ? `Fuerza est. ${kg(x.fz)}` : etiqueta(mejor.kg)}${e ? ` · último récord ${fch(e.f)}` : ''}</span>
       </button>
       ${ab ? `<div class="rec-det">
-        ${x.kg > 0 ? `<p class="small"><b>${esDominada(id) ? 'Mayor lastre' : 'Mayor peso'}:</b> ${kg(x.kg)} × ${x.kgR} · ${fch(x.kgF)}</p>` : ''}
+        ${x.kg > 0 ? `<p class="small"><b>${usaCuerpo(id) ? 'Mayor lastre' : 'Mayor peso'}:</b> ${kg(x.kg)} × ${x.kgR} · ${fch(x.kgF)}</p>` : ''}
         ${x.fzS ? `<p class="small"><b>Mejor fuerza estimada:</b> ${kg(x.fz)} (${kg(x.fzS.kg)} × ${x.fzS.r}${x.fzS.rir != null ? ` a RIR ${x.fzS.rir}` : ''}) · ${fch(x.fzS.f)}</p>` : ''}
         <p class="small"><b>Más reps con cada peso</b></p>
         <div class="rec-chips">${reps.map(c => `<span>${etiqueta(c.kg)} <b>× ${c.r}</b></span>`).join('')}</div>

@@ -5,10 +5,11 @@
 function marcarSerie(si) {
   if (S.draft.rir == null) { S.msg = { cls:'info', t:'Falta el RIR.', s:'Anota en la casilla RIR cuántas repeticiones más podías hacer.' }; return; }
   const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir };
-  if (esDominada(nl.ex)) {
+  if (usaCuerpo(nl.ex)) {
+    if (nl.w == null) { S.msg = { cls: 'info', t: 'Faltan los kilos.', s: faltaCarga(si, logsFor(si).length) === 'lastre' ? 'Anota cuánto lastre usaste.' : 'Anota cuántos kilos te ayudó la banda.' }; return; }
     nl.corporal = pesoDelPerfil();
     if (nl.corporal != null && nl.w < 0 && nl.corporal + nl.w <= 0) {
-      S.msg = { cls: 'info', t: 'Revisa la asistencia.', s: 'Debe ser menor que tu peso corporal registrado.' };
+      S.msg = { cls: 'info', t: 'Revisa la ayuda.', s: 'Debe ser menor que tu peso corporal registrado.' };
       return;
     }
   }
@@ -44,7 +45,7 @@ function quitarSerie(si, v) {
   S.swiped = null; S.msg = null; S.draft = makeDraft(si);
 }
 function agregarDrop(si) {
-  const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) return; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: esDominada(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd && S.restSlot === si) { S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restAviso = false; }
+  const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) return; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: usaCuerpo(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd && S.restSlot === si) { S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restAviso = false; }
 }
 function quitarDrop(si, v) {
   const [i, k] = v.split(',').map(Number), l = logsFor(si)[i]; if (l && l.drops && l.drops[k]) { const dp = l.drops.splice(k, 1)[0]; if (dp.id) enCola(() => DB.series.borrar(dp.id)); }
@@ -190,27 +191,27 @@ document.addEventListener('change', ev => {
   if (t.dataset && t.dataset.hs && S.hsVer) {
     const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = t.value.trim();
     const v = raw === '' ? null : numeroIngresado(raw);
-    if (!x || (v != null && (!Number.isFinite(v) || (v < 0 && (f !== 'peso' || !esDominada(x.ejercicio_id)))))) { render(); return; }
+    if (!x || (v != null && (!Number.isFinite(v) || (v < 0 && (f !== 'peso' || !usaCuerpo(x.ejercicio_id)))))) { render(); return; }
     x[f] = f === 'peso' || v == null ? v : f === 'rir' ? Math.min(10, Math.round(v)) : Math.round(v); S.hsVer.cambio = true;
     enCola(() => DB.series.cambiar(x.id, { [f]: x[f] }));
     return;
   }
   if (t.dataset && t.dataset.drop != null) {
     selSlot(ev);
-    const [i, k] = t.dataset.drop.split(',').map(Number), f = t.dataset.f, raw = t.value.trim(), v = numeroIngresado(raw);
+    const [i, k] = t.dataset.drop.split(',').map(Number), f = t.dataset.f, raw = t.value.trim(), v = numeroCasilla(t);
     const l = logsFor(S.si)[i], dp = l?.drops?.[k];
-    if (raw && Number.isFinite(v) && dp && (v >= 0 || (f === 'w' && esDominada(l.ex)))) {
+    if (raw && Number.isFinite(v) && dp && (v >= 0 || (f === 'w' && usaCuerpo(l.ex)))) {
       dp[f] = f === 'w' ? fromU(v) : Math.round(v); cambiarDrop(S.si, dp);
     }
     guardarTodo(); renderTrasCasilla(); return;
   }
   if (!t.dataset || t.dataset.set == null) return;
   selSlot(ev);
-  const i = +t.dataset.set, f = t.dataset.f, raw = t.value.trim(), n = numeroIngresado(raw);
+  const i = +t.dataset.set, f = t.dataset.f, raw = t.value.trim(), n = numeroCasilla(t);
   const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : f === 'rir' ? Math.min(10, Math.round(n)) : Math.round(n); // la nube solo acepta reps enteras y RIR de 0 a 10
   const guiada = !!t.closest('.sesion-guia');
-  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !esDominada(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
-  const antes = f === 'w' ? pesoFila(si, i) : null;
+  if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !usaCuerpo(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
+  const antes = f !== 'w' ? null : faltaCarga(si, i) ? S.pre[`${si}-${i}`].antes : pesoFila(si, i);
   if (l) { l[f] = v; cambiarSerie(si, l); }
   else if (i === logsFor(si).length) { S.draft[f] = v; preGuardar(si, i, f, v); }
   else preGuardar(si, i, f, v);
@@ -222,7 +223,8 @@ document.addEventListener('change', ev => {
 // cambiaste a mano (tienen otro peso que el que tenía esta). Así no hay que corregirlas una por una.
 function pesoFila(si, i) {
   const l = logsFor(si)[i]; if (l) return l.w;
-  if (i === logsFor(si).length) return S.draft ? S.draft.w : null;
+  if (i === logsFor(si).length && si === S.si) return S.draft ? S.draft.w : null;
+  if (faltaCarga(si, i)) return null;
   return preDe(si, i).w ?? target(si, i).w;
 }
 function bajarPeso(si, i, antes, v) {
@@ -231,7 +233,7 @@ function bajarPeso(si, i, antes, v) {
     if (pesoFila(si, j) !== antes) break;
     preGuardar(si, j, 'w', v);
     if (j === n && S.si === si && S.draft) S.draft.w = v;
-    const c = document.querySelector(`[data-slot="${si}"] input.cell[data-set="${j}"][data-f="w"]`); if (c && c !== document.activeElement) c.value = toU(v);
+    const c = document.querySelector(`[data-slot="${si}"] input.cell[data-set="${j}"][data-f="w"]`); if (c && c !== document.activeElement) { c.value = pesoCasilla(exIdOf(si), v); if (usaCuerpo(exIdOf(si)) && v < 0) c.dataset.neg = 1; else delete c.dataset.neg; }
   }
 }
 // Al pasar de una casilla de la serie (peso, reps, RIR) a otra, no se redibuja: redibujar borra la casilla
@@ -250,7 +252,7 @@ document.addEventListener('input', ev => {
   if (fila) {
     const box = fila.querySelector('.pct-box'), sc = ev.target.closest('[data-slot]'); if (!box || !sc) return;
     const v = f => { const raw = fila.querySelector(`[data-f="${f}"]`)?.value.trim(), x = numeroIngresado(raw); return raw && Number.isFinite(x) ? x : null; };
-    const w = v('w');
+    const cw = fila.querySelector('[data-f="w"]'), nw = cw && cw.value.trim() ? numeroCasilla(cw) : NaN, w = Number.isFinite(nw) ? nw : null;
     box.innerHTML = pctHtml(pctSerie(+sc.dataset.slot, +ev.target.dataset.set, w == null ? null : fromU(w), v('r'), v('rir')));
     return;
   }
