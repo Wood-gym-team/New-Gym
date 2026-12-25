@@ -29,7 +29,7 @@ def pegada(V,z,x=.24):
 ZONA=dict(espalda={'dorsal'},isquios_gluteos={'isquios','gluteo'},aductores={'aductor'},pantorrillas={'pantorrilla'})
 CATALOGO={e['id']:e for e in json.load(open(os.path.join(AQUI,'..','..','data','ejercicios.json')))['ejercicios']}
 # el catálogo junta isquios con glúteos y todo el abdomen; acá se separa según la articulación que mueve cada ejercicio
-PRECISO=dict(curl_femoral_sentado=({'isquios'},set()),curl_femoral_tumbado=({'isquios'},set()),hip_thrust=({'gluteo'},{'isquios'}),pallof_press=({'oblicuos'},{'abdomen'}),lenador_polea=({'oblicuos'},{'abdomen'}),inclinacion_lateral=({'oblicuos'},{'lumbar'}),plancha_lateral=({'oblicuos'},{'abdomen'}))
+PRECISO=dict(abductor_maquina=({'gluteo','gluteo_medio'},set()),caminata_monstruo=({'gluteo','gluteo_medio'},set()),curl_femoral_sentado=({'isquios'},set()),curl_femoral_tumbado=({'isquios'},set()),hip_thrust=({'gluteo'},{'isquios'}),pallof_press=({'oblicuos'},{'abdomen'}),lenador_polea=({'oblicuos'},{'abdomen'}),inclinacion_lateral=({'oblicuos'},{'lumbar'}),plancha_lateral=({'oblicuos'},{'abdomen'}))
 def musculos(n):
     if n in PRECISO: return PRECISO[n]
     e=CATALOGO[n]; z=lambda l:set().union(*[ZONA.get(m,{m}) for m in l]) if l else set(); p=z([e['principal']]); return p,z(e['secundarios'])-p
@@ -73,6 +73,10 @@ def posar(manos,pies,n=5,calla=False,**kw):
 def de_pie(rod=8,x=.15,g=12,inc=0,y=0):
     # de pie: cadera y pies para una rodilla apenas doblada
     return dict(cadera=(0,y,cadera_z(rod,y-.03,x-.105)),arriba=UP(inc),frente=(0,-1,0)),lados(lambda s:plano(SG[s]*x,.03,s,g))
+def al_alcance(h,s,p):
+    # si la pierna no llega al tobillo p, lo acerca a la cadera: el pie de atrás se despega cuando el cuerpo ya se fue
+    c=h('pelvis',J[f'thigh_{s}.head']); d=A3(p[0])-c; n=float(np.linalg.norm(d)); m=pierna(5)
+    return p if n<=m else (tuple(c+d*m/n),*p[1:])
 def agachado(rod,tib,inc,x=.15,g=12,y=.03,z=0):
     # pies enteros en el suelo, rodilla doblada `rod` grados y canilla inclinada `tib` hacia adelante: la cadera queda donde corresponde
     lt=np.linalg.norm(J['calf_l.head']-J['thigh_l.head']); lc=np.linalg.norm(J['foot_l.head']-J['calf_l.head']); ab=(x-J['thigh_l.head'][0])/pierna(rod); dy=(lt*math.sin(math.radians(rod-tib))-lc*math.sin(math.radians(tib)))*math.sqrt(1-ab*ab)      # con los pies abiertos la pierna se ve más corta de lado

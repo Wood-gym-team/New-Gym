@@ -36,7 +36,7 @@ def _abre(k,ident,a,fuera):
         manilla((g*.265,.02,z+.06),(0,1,0),E,l=.07); cil((g*.265,.08,z+.06),(g*.17,.08,z-.04),.012,E['acero'],8)
     pila(E,0,.80,L(0,.30,k)); return dict(az=30,el=16)
 def aductor_maquina(k): return _abre(k,'aductor_maquina',(38,5),-1)
-def abductor_maquina(k): return _abre(k,'abductor_maquina',(6,36),1)
+def abductor_maquina(k): return _abre(k,'abductor_maquina',(6,36),1) | dict(az=66,el=20)   # más de costado, para ver el glúteo medio
 # ---------- de pie: una pierna trabaja y la otra sostiene
 def _parado(h,s,ab,fl): return nz(A3([SG[s]*math.sin(rad(ab)),-math.sin(rad(fl)),-math.cos(rad(fl))*math.cos(rad(ab))]))
 def _aduce(k,ident,manos):
@@ -47,10 +47,10 @@ def aduccion_banda(k):
     E,V,h,R,M=_aduce(k,'aduccion_banda',_cint); c=_tobillera(h,'l',E); t=A3([1.10,-.06,.14]); tubo((1.10,-.06,.03),(1.10,-.06,1.55),E['marco'],.07); tubo((1.10,-.38,.03),(1.10,.26,.03),E['marco'],.06); tubo((.86,-.06,.03),(1.34,-.06,.03),E['marco'],.06); cil(t-A3([0,0,.03]),t+A3([0,0,.03]),.055,E['goma'],16); [tubo(c+A3([0,s*.045,0]),t+A3([0,s*.045,0]),E['goma'],.016) for s in(1,-1)]; return dict(az=-10,el=9)
 def caminata_monstruo(k):
     # un paso de lado visto con el cuerpo al centro: primero sale un pie y después lo sigue el otro; k = 0 y 1 son el mismo cuadro
-    E=equipo(); t=k%1; a=suave(min(1,t*2)); b=suave(max(0,t*2-1)); w=.17+.10*(a-b); z=dict(l=.05*math.sin(math.pi*min(1,t*2)),r=.05*math.sin(math.pi*max(0,t*2-1))); A,_=agachado(42,18,24,x=w,g=6,y=.03); P=lados(lambda s:plano(SG[s]*w,.03,s,6,z=z[s],polo=(SG[s]*.16,-1,0))); V,h,R,M=posar(_cint,P,cuello=(-3,-5),hombro=.03,**A); viste('caminata_monstruo',V); c={s:_tobillera(h,s,E) for s in 'lr'}; [tubo(c['l']+A3([0,q*.05,0]),c['r']+A3([0,q*.05,0]),E['goma'],.018) for q in(1,-1)]; return dict(az=24,el=9)
+    E=equipo(); t=k%1; a=suave(min(1,t*2)); b=suave(max(0,t*2-1)); w=.17+.10*(a-b); z=dict(l=.05*math.sin(math.pi*min(1,t*2)),r=.05*math.sin(math.pi*max(0,t*2-1))); A,_=agachado(42,18,24,x=w,g=6,y=.03); P=lados(lambda s:plano(SG[s]*w,.03,s,6,z=z[s],polo=(SG[s]*.16,-1,0))); V,h,R,M=posar(_cint,P,cuello=(-3,-5),hombro=.03,**A); viste('caminata_monstruo',V); c={s:_tobillera(h,s,E) for s in 'lr'}; [tubo(c['l']+A3([0,q*.05,0]),c['r']+A3([0,q*.05,0]),E['goma'],.018) for q in(1,-1)]; return dict(az=152,el=8)   # desde atrás: así se ve el glúteo, que es el que trabaja
 def patada_gluteo_polea(k):
     E=equipo(); inc=L(12,20,k); fl=L(24,-18,k); x=-.05; q=A3([0,-.50,1.12]); u=nz(A3([.02,-math.sin(rad(fl)),-math.cos(rad(fl))])); P=lambda h,R:dict(r=plano(x-.03,.03,'r',6),l=pie(h,'l',u,nz(u+A3([0,L(.06,.24,k),0])),(0,-1,0),pf=L(0,-14,k))); V,h,R,M=posar(lambda h,R:lados(lambda s:(q+A3([SG[s]*.17,0,0]),(SG[s],0,0),(SG[s]*.3,1,-.5))),P,cadera=(x-J['thigh_r.head'][0]-.03,L(.05,.03,k),cadera_z(5,.02,.03)),arriba=UP(inc),frente=(0,-1,0),cuello=(-2,-4),hombro=.05); viste('patada_gluteo_polea',V)
-    c=_tobillera(h,'l',E); t=A3([.10,-.72,.12]); d=nz(t-c); cil(c+d*.06,c+d*.12,.014,E['acero'],8); cable(c+d*.11,t,E); polea(t,(1,0,0),E); pila(E,0,-1.0,L(0,.26,k)); tubo((0,-.72,.06),(0,-1.0,.06),E['marco'],.05); tubo((-.10,-.72,.06),(.12,-.72,.06),E['marco'],.04); cil(q-A3([.26,0,0]),q+A3([.26,0,0]),.0165,E['goma'],12); [tubo((s*.155,-1.0,q[2]),(s*.155,q[1],q[2]),E['marco'],.035) for s in(1,-1)]; return dict(az=64,el=9)
+    c=_tobillera(h,'l',E); t=A3([.10,-.72,.12]); d=nz(t-c); cil(c+d*.06,c+d*.12,.014,E['acero'],8); cable(c+d*.11,t,E); polea(t,(1,0,0),E); pila(E,0,-1.0,L(0,.26,k)); tubo((0,-.72,.06),(0,-1.0,.06),E['marco'],.05); tubo((-.10,-.72,.06),(.12,-.72,.06),E['marco'],.04); cil(q-A3([.26,0,0]),q+A3([.26,0,0]),.0165,E['goma'],12); [tubo((s*.155,-1.0,q[2]),(s*.155,q[1],q[2]),E['marco'],.035) for s in(1,-1)]; return dict(az=122,el=10)
 def patada_gluteo_suelo(k):
     E=equipo(); zc=ROD+LT; inc=73; a=rad(L(90,8,k)); u=nz(A3([.02,math.cos(a),-math.sin(a)])); f=nz(A3([0,math.sin(a),math.cos(a)+.135*(1-k)])); dn=A3([0,0,-1.]); at=A3([0,1,.135])
     P=lambda h,R:dict(r=pie(h,'r',dn,at,(0,-1,0),pf=52),l=pie(h,'l',u,f,tuple(-f) if k<0 else tuple(nz(u*1.-f*.6)),pf=L(52,6,k)))

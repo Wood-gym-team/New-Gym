@@ -51,7 +51,7 @@ def pull_through(k):
     V,h,R,M=posar(m,P,cadera=(0,cy,hz),arriba=UP(inc),frente=(0,-1,0),curva=(L(2,0,k),)*3,cuello=L((-6,-8),(0,2),k),hombro=L(.12,.05,k)); viste('pull_through',V)
     c=medio(M); t=A3([0,1.22,.16]); w=c+nz(t-c)*.13
     for s in 'lr': g=A3(M[s][0]); e=nz(M[s][1]); e=e if e@(w-g)>0 else -e; cil(g-e*.055,g+e*.05,.0125,E['goma'],10); cil(g+e*.045,w,.0115,E['goma'],10); cil(g-e*.08,g-e*.055,.022,E['goma'],12)
-    cil(w,w+nz(t-w)*.04,.013,E['acero'],10); cable(w,t,E); polea(t,(1,0,0),E); tubo((0,1.22,.10),(0,1.50,.10),E['marco'],.05); pila(E,0,1.50,L(0,.30,k),alto=1.75); tubo((-.30,1.50,.03),(.30,1.50,.03),E['marco'],.06); return dict(az=62,el=9)
+    cil(w,w+nz(t-w)*.04,.013,E['acero'],10); cable(w,t,E); polea(t,(1,0,0),E); tubo((0,1.22,.10),(0,1.50,.10),E['marco'],.05); pila(E,0,1.50,L(0,.30,k),alto=1.75); tubo((-.30,1.50,.03),(.30,1.50,.03),E['marco'],.06); return dict(az=118,el=10)
 def _espalda(h): return h('spine_03',J['spine_03.tail']+A3([0,.092,.002]))
 def _manos_barra(b,x=.42): return par(lambda s:((b[0]+s*x,b[1],b[2]),(s,0,0),(s*.25,.75,-1)))
 def _con_barra_atras(ident,P,E,x=.42,**a):
@@ -59,7 +59,7 @@ def _con_barra_atras(ident,P,E,x=.42,**a):
 def buenos_dias(k):
     E=equipo(); a,P=agachado(L(8,21,k),L(3,-5,k),L(3,52,k),x=.16,g=12); V,h,b=_con_barra_atras('buenos_dias',P,E,curva=(L(0,5,k),)*3,cuello=L((0,0),(-10,-12),k),**a); barra(b,(1,0,0),E,discos=((.18,.045),)); return dict(az=112,el=9)
 def buenos_dias_sentado(k):
-    z=.45; E=equipo(); P=lados(lambda s:((SG[s]*.30,-.36,TOB),abierto(SG[s],30),(SG[s]*.62,-1,.6))); V,h,b=_con_barra_atras('buenos_dias_sentado',P,E,curva=(L(0,5,k),)*3,cuello=L((0,0),(-6,-8),k),**sentado(z,L(4,36,k))); barra(b,(1,0,0),E,discos=((.15,.04),)); banco(E,z,y0=-.14,y1=.80); return dict(az=52,el=11)
+    z=.45; E=equipo(); P=lados(lambda s:((SG[s]*.30,-.36,TOB),abierto(SG[s],30),(SG[s]*.62,-1,.6))); V,h,b=_con_barra_atras('buenos_dias_sentado',P,E,curva=(L(0,5,k),)*3,cuello=L((0,0),(-6,-8),k),**sentado(z,L(4,36,k))); barra(b,(1,0,0),E,discos=((.15,.04),)); banco(E,z,y0=-.14,y1=.80); return dict(az=128,el=14)
 def rumano_una_pierna(k):
     # la pierna libre y el tronco se mueven juntos, como una tabla que gira en la cadera
     E=equipo(); inc=L(3,74,k); rod=L(8,17,k); cy=L(.03,.135,k); x0=-.045; cad=(x0,cy,cadera_z(rod,cy-.03,.0)); a=rad(L(-6,70,k)); u=A3([0,math.sin(a),-math.cos(a)]); b_=a+.74*(1-min(1,k*1.6)); f=A3([0,math.sin(b_),-math.cos(b_)])
@@ -69,7 +69,7 @@ def swing_pesa_rusa(k):
     # golpe de cadera: los brazos van sueltos y la pesa sube hasta el pecho
     E=equipo(); inc=L(62,-2,k); rod=L(46,5,k); a,P=agachado(rod,L(4,2,k),inc,x=.21,g=18); q=rad(L(28,-84,k)); d=A3([0,math.sin(q),-math.cos(q)]); e_=nz(d+A3([0,L(.35,-.0,k),0]))
     def m(h,R): c=(hombro_de(h,'l')+hombro_de(h,'r'))/2; c=c+d*math.sqrt(alcance(L(5,12,k))**2-(.225-.038)**2); return par(lambda s:((s*.038,*c[1:]),(s,0,0),(s*1,L(.5,.0,k),L(.2,-1,k))))
-    V,h,R,M=posar(m,P,curva=(L(2,0,k),)*3,cuello=L((-8,-10),(0,2),k),hombro=L(.12,.10,k),**a); viste('swing_pesa_rusa',V); pesa_rusa(medio(M),e_,E); return dict(az=58,el=9)
+    V,h,R,M=posar(m,P,curva=(L(2,0,k),)*3,cuello=L((-8,-10),(0,2),k),hombro=L(.12,.10,k),**a); viste('swing_pesa_rusa',V); pesa_rusa(medio(M),e_,E); return dict(az=118,el=10)
 # ---------- puentes: la espalda alta no se mueve del apoyo
 def _cadera_arriba(k,ident,S,ab,ayp,x=.15,g=8,manos=None,una=False,cu=((4,6),(12,14)),curva=(0,0,0)):
     # S = dónde quedan los hombros (y, z); ab = inclinación del tronco al inicio y al final

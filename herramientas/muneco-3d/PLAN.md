@@ -13,8 +13,9 @@ Lo pidió Franco (2026-12-25): que ningún ejercicio de la app se muestre con fo
 
 - [x] 1. **Los 61 básicos** (empuje 18, tirón 18, pierna 18, abdomen 7), los que usan las rutinas a la medida.
 - [x] 2. **Los otros 240 del catálogo**: los 301 tienen postura y rangos, y terminan en `BIOMECÁNICA OK`.
-  - [ ] Dibujarlos en movimiento y que Franco e Italo los miren.
-- [ ] 3. **Llevarlos a la app**: elegir formato y peso, reemplazar las fotos y probar en iPhone y Android. Necesita el acuerdo de los dos y la licencia del cuerpo.
+  - [x] Dibujados en movimiento (2026-12-25).
+- [x] 3. **Llevarlos a la app** (2026-12-25): en `app/mov/`, en AVIF.
+  - [ ] Mirarlos en un iPhone y un Android de verdad.
 - [ ] 4. **Ejercicios nuevos** de casa y calistenia. Primero se agregan a `data/ejercicios.json` con textos propios; la lista la aprueban Franco e Italo.
 - [ ] 5. **Versión mujer** de todos, en otra conversación.
 
@@ -31,5 +32,5 @@ En estos 41 está comprobado que las articulaciones no pasan su límite normal, 
 
 ## Espera respuesta de Italo
 
-1. ¿Se puede usar el modelo en una app que se vende? Franco dice que se generó con el plan gratis de Tripo, y [la ayuda de Tripo](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) dice que con ese plan los derechos quedan para ellos. Hay que aclararlo antes de llevar las imágenes a la app.
+1. ¿Se puede usar el modelo en una app que se vende? Franco dice que se generó con el plan gratis de Tripo, y [la ayuda de Tripo](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) dice que con ese plan los derechos quedan para ellos. Franco decidió publicarlas sin esperar (2026-12-25); sigue por aclarar.
 2. ¿Está de acuerdo con cambiar las fotos por estas imágenes?

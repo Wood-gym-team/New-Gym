@@ -56,7 +56,7 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
 }
 /* Layout: una columna tipo app de celular (máx. 480px), barra de pestañas fija abajo, todo operable con el pulgar */
 :root {
-  --foto-fondo: #fff;
+  --foto-fondo: radial-gradient(circle at 50% 38%, #54412f, #30231a 80%);
   --sombra-arrastre: rgba(10, 20, 40, .35);
   /* El fondo del área visible y de los bordes seguros sigue el tema activo. */
   background: var(--roble-cromo, var(--bg));
@@ -279,8 +279,7 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .alt-l { position: absolute; top: -5px; left: -5px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 4px; background: var(--accent); color: var(--bg); font-size: var(--t-etiqueta); font-weight: 600; line-height: 16px; text-align: center; }
 .alt-f.abierta { border-color: var(--accent); }
 .alt-det { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--e2); padding-top: var(--e1); }
-.alt-det-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e1); }
-.alt-det-fotos img { width: 100%; aspect-ratio: 3 / 2; max-height: 72px; object-fit: cover; border-radius: 6px; background: var(--foto-fondo); display: block; }
+.alt-det-fotos img { width: 100%; max-width: 240px; aspect-ratio: 3 / 2; margin-inline: auto; object-fit: cover; border-radius: 6px; background: var(--foto-fondo); display: block; }
 .alt-det-tip { font-size: var(--t-chico); line-height: 1.4; color: var(--muted); }
 .alt-f .alt-pic { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; background: var(--foto-fondo); display: block; }
 .alt-asa { width: 34px; height: 34px; display: grid; place-items: center; color: var(--muted); touch-action: none; cursor: grab; }
@@ -396,20 +395,17 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .opts.mini .opt-n { font-size: var(--t-etiqueta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .opt.busy .opt-n { text-decoration: line-through; }
 .opts.mini .opt:not(.opt-more) { padding: 3px; display: block; }
-.opt-pic { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: #fff; }
+.opt-pic { position: relative; display: grid; grid-template-rows: 100%; /* conserva el alto aunque falte la imagen */ place-items: center; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: var(--foto-fondo); }
+.opt-pic picture { display: contents; }
 .opt-pic img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; display: block; }
-.opt-pic .f2 { opacity: 0; }
-.cur-card .opt.on .opt-pic .f2 { animation: exflip 2.4s steps(1, end) infinite; }
-@keyframes exflip { 0% { opacity: 0; } 50% { opacity: 1; } }
 .opt-pic .opt-l { position: absolute; left: 3px; top: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
-.opt-pic .opt-n { padding: var(--e1); text-align: center; white-space: normal !important; color: #333; }
+.opt-pic .opt-n { padding: var(--e1); text-align: center; white-space: normal !important; color: #f7eddf; }
 .opt.busy .opt-pic img { filter: grayscale(1); }
 .opt-info { position: absolute; right: 3px; top: 3px; width: 22px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: rgba(150,150,155,.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #fff; cursor: pointer; }
 .opt-info svg { fill: currentColor; display: block; }
 .opts.mini .opt-info { width: 18px; height: 16px; right: 2px; top: 2px; }
 .exi { max-height: 85vh; overflow-y: auto; }
-.exi-pics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e1); }
-.exi-pics img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; background: #fff; display: block; }
+.exi-pics img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; background: var(--foto-fondo); display: block; }
 .exi-h { font-family: var(--display); font-size: var(--t-texto); margin: var(--e1) 0 calc(-1 * var(--e1)); }
 .exi-l { margin: 0; padding-left: var(--e4); display: flex; flex-direction: column; gap: var(--e1); font-size: var(--t-texto); line-height: 1.4; }
 .exi-l.ojo li::marker { color: var(--bad); }
@@ -448,7 +444,7 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 /* «Ordena tus opciones» no la usa: dibuja pocas filas y necesita su alto real para no perder el lugar */
 .pick-list > .alt { content-visibility: auto; contain-intrinsic-size: auto 66px; }
 .alt.pk .letter { width: 72px; height: 48px; }
-.pk-pic { width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: #fff; display: block; }
+.pk-pic { width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: var(--foto-fondo); display: block; }
 .alt .name { font-weight: 600; font-size: var(--t-texto); }
 .alt .sub { font-size: var(--t-chico); color: var(--muted); }
 .state { font-size: var(--t-etiqueta); font-weight: 600; padding: 3px var(--e2); border-radius: 6px; white-space: nowrap; }
@@ -1083,7 +1079,7 @@ main.app.pasando { opacity: 0; }
 .pk-pic.sin-foto { background: var(--accent-soft); }
 .exa-top { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; gap: var(--e3); align-items: center; }
 .exa-top h2 { margin: 2px 0; }
-.exa-pic { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: #fff; display: block; }
+.exa-pic { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: var(--foto-fondo); display: block; }
 .exa-info { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-size: var(--t-pagina); padding: 0; }
 /* pendiente de la semana dentro de la sesión (Italo 2026-12-05) */
 .recup { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--e2) 0 var(--e1); margin: var(--e1) 0 var(--e3); }
@@ -2064,16 +2060,12 @@ Object.entries(CAT.EX).forEach(([id, e]) => { EX[id] = { ...e, last: null, sugW:
 // técnica: pasos propios de data/ejercicios.json + el consejo del catálogo
 const TEC = {};
 Object.entries(CAT.EX).forEach(([id, e]) => { TEC[id] = { como: e.como, ojo: e.como.length === 1 && e.como[0] === e.tec ? [] : [e.tec] }; });
-// fotos: free-exercise-db (dominio público), 2 cuadros por ejercicio; el service worker las guarda para usarlas sin señal
+// Cada ejercicio con el modelo 3D (app/mov/, sale de herramientas/muneco-3d): <id>.webp es el cuadro quieto, para listas
+// y tarjetas, y <id>.avif el movimiento completo. El service worker los guarda para verlos sin señal.
 const IMG = {};
-Object.entries(CAT.EX).forEach(([id, e]) => { if (e.img && e.img.length === 2) IMG[id] = e.img; });
-// Fotos chicas (320 px, app/fotos/, las arma scripts/armar_miniaturas.py) para tarjetas y listas: las grandes miden
-// 850 px y, con decenas en Editar rutina, Chrome en Android se quedaba sin memoria y dibujaba en blanco (Italo 2026-12-17).
-// Las grandes quedan para el detalle del ejercicio.
-const FOTOS_GH = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
-const fotoChica = src => src.startsWith(FOTOS_GH) ? 'fotos/' + src.slice(FOTOS_GH.length).replace('/', '_') : src;
-const IMGM = {};
-Object.entries(IMG).forEach(([id, l]) => { IMGM[id] = l.map(fotoChica); });
+Object.keys(CAT.EX).forEach(id => { IMG[id] = `mov/${id}.webp`; });
+// En movimiento; queda quieto si el celular pide menos movimiento o no lee AVIF
+const exMov = id => `<picture><source type="image/avif" media="(prefers-reduced-motion: no-preference)" srcset="mov/${id}.avif"><img src="${IMG[id]}" alt="" draggable="false"></picture>`;
 const SHORT = {};
 let DAY = [];
 // Rutinas del usuario, en el orden de la rotación ({ id, name, last, slots }). Se leen y guardan con app/datos/.

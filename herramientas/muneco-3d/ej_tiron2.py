@@ -207,5 +207,5 @@ def remo_invertido(k):
 def remo_trx(k):
     y=.52; z=1.10; ya=.15; E,V,h,R,M=_colgado(k,'remo_trx',.16,y,z,lambda s:(0,-.55,-.83),(.45,.3,-1),56,abre=.07); t=A3([0,ya,2.42]); cil(t-A3([.55,0,0]),t+A3([.55,0,0]),.0165,E['acero'],12); [ (tubo((s*.57,ya,.03),(s*.57,ya,2.46),E['marco'],.06),tubo((s*.57,ya-.42,.03),(s*.57,ya+.42,.03),E['marco'],.06)) for s in(1,-1)]; n=t+nz(A3([0,y,z])-t)*.55; tubo(t,n,E['goma'],.022)
     for s in 'lr': c=A3(M[s][0]); manilla(c,M[s][1],E,l=.06); p=c+nz(n-c)*.16; [cil(c+nz(M[s][1])*q*.06,p,.006,E['goma'],6) for q in(1,-1)]; tubo(p,n,E['goma'],.016)
-    return dict(az=58,el=8)
+    return dict(az=122,el=14)
 TODOS={f.__name__:f for f in(encogimientos_barra,encogimientos_mancuernas,encogimientos_polea,encogimientos_maquina,encogimientos_smith_atras,encogimientos_barra_atras,encogimientos_gemelo,encogimiento_escapular,encogimiento_inclinado,remo_menton_barra,remo_menton_mancuernas,remo_menton_polea,remo_menton_smith,pullover_doblado,pullover_barra,dominadas_supinas,dominadas_asistidas,dominadas_lastre,dominadas_neutras,jalon_cerrado,jalon_supino,jalon_un_brazo,jalon_arrodillado,jalon_arrodillado_un_brazo,remo_alto_maquina,remo_mancuernas_dos,remo_mancuerna_neutro,remo_barra_supino,remo_smith,remo_landmine,remo_t_barra,remo_t_pecho_apoyado,remo_banco_barra,remo_polea_un_brazo,remo_polea_cuerda_alto,remo_invertido,remo_trx)}

@@ -1,7 +1,7 @@
 # Arma la versión de revisión de la app (un solo HTML, con fotos dentro y datos de ejemplo,
 # sin Supabase) para publicarla como artifact de Claude. Uso: python3 scripts/artefacto/armar.py
 # Deja salida-artefacto/app-gym.html (ignorado por git).
-import json, re, base64, io, os, sys, urllib.request
+import json, re, base64, os, sys
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = os.path.join(ROOT, 'app')
@@ -10,20 +10,20 @@ OUT = os.path.join(ROOT, 'salida-artefacto')
 cache = os.path.join(OUT, 'fotos'); os.makedirs(cache, exist_ok=True)
 src = open(f'{APP}/catalogo.js', encoding='utf8').read()
 cat = json.loads(src[src.index('{'):src.rindex('}') + 1])
-def dataurl(url):
-    fn = os.path.join(cache, re.sub(r'[^A-Za-z0-9_.-]', '_', url.split('/exercises/')[-1]))
+def quieto(id):  # el cuadro quieto, chico; el movimiento no va: con los 301 el archivo pesaría más de 25 MB
+    fn = os.path.join(cache, id + '.webp')
     if not os.path.exists(fn):
-        raw = urllib.request.urlopen(url, timeout=30).read()
-        im = Image.open(io.BytesIO(raw)).convert('RGB'); im.thumbnail((300, 300))
-        b = io.BytesIO(); im.save(b, 'JPEG', quality=62, optimize=True); open(fn, 'wb').write(b.getvalue())
-    return 'data:image/jpeg;base64,' + base64.b64encode(open(fn, 'rb').read()).decode()
-for k, e in cat['EX'].items():
-    e['img'] = [dataurl(u) for u in e.get('img', [])]
-catjs = 'window.CATALOGO = ' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')) + ';'
+        im = Image.open(f'{APP}/mov/{id}.webp').convert('RGBA'); im.thumbnail((300, 300)); im.save(fn, 'WEBP', quality=60)
+    return 'data:image/webp;base64,' + base64.b64encode(open(fn, 'rb').read()).decode()
+quietos = {k: quieto(k) for k in cat['EX']}
+for e in cat['EX'].values(): e.pop('img', None)
+catjs = 'window.CATALOGO = ' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')) + ';\nconst QUIETOS = ' + json.dumps(quietos, separators=(',', ':')) + ';'
 h = open(f'{APP}/index.html', encoding='utf8').read()
 def rep(old, new, count=1):
     global h
     assert h.count(old) == count, (old, h.count(old)); h = h.replace(old, new)
+rep('IMG[id] = `mov/${id}.webp`;', 'IMG[id] = QUIETOS[id];')
+rep('<source type="image/avif" media="(prefers-reduced-motion: no-preference)" srcset="mov/${id}.avif">', '')
 rep('<link rel="manifest" href="manifest.webmanifest">\n', '')
 h = re.sub(r'<link rel="preload" as="image" href="[^"]+">\n', '', h)  # las imágenes van dentro del archivo: no hace falta precargarlas
 rep('<link rel="icon" href="iconos/favicon.ico" sizes="any">\n', '')

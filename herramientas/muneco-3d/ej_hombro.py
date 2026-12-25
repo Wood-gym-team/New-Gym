@@ -73,7 +73,7 @@ def lateral_inclinado(k):
 # ---------- rotación externa: el codo a 90 grados y pegado al cuerpo, gira el antebrazo
 def rotacion_externa_polea(k):
     E=equipo(); a,P=de_pie(rod=8,x=.15); w=rad(L(-58,42,k)); t=A3([-.85,-.16,1.10]); V,h,R,M=posar(lambda h,R:dict(l=brazo(h,'l',tron(R,D(8,L(60,10,k))),A3([math.sin(w),-math.cos(w),0]),(0,0,-1)),r=en_cintura(h,'r')),P,cuello=(0,2),hombro=dict(l=L(.05,-.05,k),r=0),abiertas='r',**a); viste('rotacion_externa_polea',V)
-    polea(t,(0,0,1),E); b=manilla(M['l'][0],M['l'][1],E,t); cable(b,t,E); tubo((-.85,-.16,1.10),(-1.05,-.16,1.10),E['marco'],.045); pila(E,-1.10,-.16,L(0,.20,k),giro=90,alto=1.75); q=(h('upperarm_l',(J['upperarm_l.head']+J['lowerarm_l.head']*2)/3)+h('spine_02',J['spine_02.head']))/2; tubo((-1.10,-.50,.03),(-1.10,.20,.03),E['marco'],.06); return dict(az=14,el=14)
+    polea(t,(0,0,1),E); b=manilla(M['l'][0],M['l'][1],E,t); cable(b,t,E); tubo((-.85,-.16,1.10),(-1.05,-.16,1.10),E['marco'],.045); pila(E,-1.10,-.16,L(0,.20,k),giro=90,alto=1.75); q=(h('upperarm_l',(J['upperarm_l.head']+J['lowerarm_l.head']*2)/3)+h('spine_02',J['spine_02.head']))/2; tubo((-1.10,-.50,.03),(-1.10,.20,.03),E['marco'],.06); return dict(az=150,el=14)
 def rotacion_externa_mancuerna(k):
     # acostado sobre el costado derecho; el brazo de arriba va pegado al cuerpo
     E=equipo(); cad=A3([0,-.25,.207]); w=rad(L(-38,62,k))

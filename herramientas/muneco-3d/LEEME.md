@@ -6,7 +6,7 @@ Genera imágenes y animaciones propias de ejercicios con **el cuerpo que modeló
 
 Todo gratis y sin tarjeta gráfica. Necesita Python 3.13 y `pip install bpy numpy scipy` (Blender como librería).
 
-El modelo de Italo es `muscular human 3d model.glb`, en la carpeta **Base** del Drive del equipo. **No se sube al repo**, que es público, hasta que Italo confirme su licencia; tampoco `italo.npz` ni `italo_base.npz`, que salen de él (están en `.gitignore`).
+El modelo de Italo es `muscular human 3d model.glb`, en la carpeta **Base** del Drive del equipo. **No se sube al repo**, que es público; tampoco `italo.npz` ni `italo_base.npz`, que salen de él (están en `.gitignore`). Las animaciones sí están en `app/mov/` (Franco, 2026-12-25).
 
 ```
 python3 italo.py "<ruta>/muscular human 3d model.glb"   # esqueleto, dedos y puños
@@ -41,11 +41,11 @@ Para rehacer el de reserva: `pip download anny==0.6.2 --no-deps`, descomprimir e
 
 ## Licencia
 
-- Cuerpo de Italo: **por confirmar** antes de usar estas imágenes en la app. Se generó con Tripo, y [su página de ayuda](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) dice que el uso comercial depende del plan y que con el gratis los derechos quedan para ellos. Franco dice que se usó el gratis. Si no se puede, las poses, el equipo, las cámaras y las mediciones sirven igual con otro cuerpo parecido.
+- Cuerpo de Italo: **por confirmar**. Franco decidió publicar las animaciones sin esperar (2026-12-25). Se generó con Tripo, y [su página de ayuda](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) dice que el uso comercial depende del plan y que con el gratis los derechos quedan para ellos. Franco dice que se usó el gratis. Si no se puede, las poses, el equipo, las cámaras y las mediciones sirven igual con otro cuerpo parecido.
 - Cuerpo de reserva: la malla, sus formas y sus pesos vienen de MakeHuman/MPFB2, en **CC0** (dominio público). De `anny` se toman solo esos datos, no su código.
 
 ## Por mejorar
 
 - El tono de los músculos secundarios se distingue poco del principal.
 - En 3:2 los ejercicios de pie quedan chicos en las tarjetas.
-- Las animaciones en webp pesan mucho para cientos de ejercicios: falta elegir un formato liviano antes de llevarlas a la app.
+- En la app van en AVIF (unos 65 KB cada una; en webp eran unos 580) con un cuadro quieto en webp. Las arma `para_app.py`.

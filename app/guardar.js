@@ -144,8 +144,8 @@ async function leerRegistro() {
   }).sort((a, b) => a.f - b.f);
   const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
   S.lastDone = ult ? ult.k : RUT.length - 1;
-  // fotos de las rutinas: se piden para que el service worker las guarde y se vean sin señal
-  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMGM[a] || []).forEach(src => { const im = new Image(); im.src = src; }))));
+  // ejercicios de las rutinas (quietos y en movimiento): se piden para que el service worker las guarde y se vean sin señal
+  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMG[a] ? [IMG[a], `mov/${a}.avif`] : []).forEach(src => { const im = new Image(); im.src = src; }))));
 }
 
 // ¿La última vez se subió el peso? La sesión que sigue valida ese salto (plan, en index.html; regla de Italo 2026-11-24).

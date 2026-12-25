@@ -77,6 +77,7 @@ Todavía no hay deploy. Plan: conectar este repo a Cloudflare Pages (sin paso de
 
 ## Licencias de datos
 
-- free-exercise-db: dominio público (Unlicense), incluidas las fotos.
+- free-exercise-db: dominio público (Unlicense). La app usa sus datos.
+- Animaciones de los ejercicios (`app/mov/`): hechas para Woodgym con el modelo 3D de Italo. El modelo se generó con Tripo (ver [`herramientas/muneco-3d/LEEME.md`](herramientas/muneco-3d/LEEME.md)).
 - Nombres, pasos y consejos de los ejercicios: texto propio de Woodgym.
 - Detalle en [`data/fuentes/LEEME.md`](data/fuentes/LEEME.md) y [`docs/fuentes-de-datos.md`](docs/fuentes-de-datos.md).
