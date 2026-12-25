@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-25 | Claude (sesión "Rediseño para el celular") | `claude/vibrant-wright-cjke0d` | El fondo y el vidrio de la app (estilos de Vidrio en `app/index.html`, `app/fondos/`). Espera el visto bueno de Franco. |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
@@ -69,7 +68,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-25 · Claude (sesión "Rediseño para el celular") · Luz de estudio de entrada y madera más sutil
 
 - Franco pidió un fondo más sutil y elegante, donde se luzca el vidrio, y mandó dos fotos de listones de nogal. Se usaron solo de referencia (tonos y proporciones); el dibujo es propio. De tres versiones eligió la de luz desde arriba.
-- Después decidió que la madera quede como opción y que la app abra con luz de estudio (el color difuminado, sin madera). Es provisorio: el fondo definitivo lo deciden en una reunión.
+- Después decidió que la madera quede como opción y que la app abra con luz de estudio (el color difuminado, sin madera). Es provisorio: el fondo definitivo lo deciden en una reunión. Lo vio en el PR y en la versión de prueba, y pidió publicarlo.
 - Listones nuevos en los cinco colores (`app/fondos/tablillas-…`; los `listones-…` se borraron). Con ellos, la franja de la hora y los encabezados sólidos toman el tono de la madera.
 - Vidrio más limpio: tarjetas algo más transparentes, canto de arriba más brillante y menos desenfoque (6 px en tarjetas, 16 px en barras y ventanas).
 - Commit: el de este PR.
