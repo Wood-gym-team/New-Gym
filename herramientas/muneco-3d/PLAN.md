@@ -20,13 +20,13 @@ Lo pidió Franco (2026-12-25): que ningún ejercicio de la app se muestre con fo
 
 ## Falta ciencia
 
-En estos 43 está comprobado que las articulaciones no pasan su límite normal, pero falta un estudio que mida la ejecución, que por ahora se apoya en la técnica usual. El detalle de cada uno está en `rangos.py`.
+En estos 41 está comprobado que las articulaciones no pasan su límite normal, pero falta un estudio que mida la ejecución, que por ahora se apoya en la técnica usual. El detalle de cada uno está en `rangos.py`.
 
 - **Empuje:** pec deck, cruce de poleas y desde polea baja, aperturas en polea con un brazo, press cerrado con mancuernas, press landmine.
 - **Tríceps:** máquina, press JM, press Tate.
 - **Tirón:** pullover en polea, encogimiento inclinado.
 - **Antebrazo:** los curls y extensiones de muñeca, curl de dedos, rodillo, pinza con discos, paseo del granjero.
-- **Pierna y espalda baja:** step up (con y sin barra), patada de glúteo en polea, sissy, swing con pesa rusa, extensión de espalda.
+- **Pierna y espalda baja:** patada de glúteo en polea, sissy, swing con pesa rusa, extensión de espalda.
 - **Abdomen:** crunch en polea (de rodillas, sentado y de pie), crunch oblicuo, elevación de piernas en banco, navaja, escaladores, giro ruso, Pallof con y sin giro, leñador en los dos sentidos, giro con landmine e inclinaciones laterales.
 
 ## Espera respuesta de Italo

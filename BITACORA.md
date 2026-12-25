@@ -71,7 +71,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los 301 ejercicios del catálogo, con el modelo de Italo
 
 - Franco pidió armar todos los ejercicios igual que los 61 básicos. Se sumaron los otros 240: empuje, tirón, hombros, brazos, espalda baja, piernas y abdomen. Todos terminan en `BIOMECÁNICA OK` y se miraron dibujados al inicio y al final.
-- 43 no tienen un estudio que mida su ejecución. Se apoyan en la técnica usual, sin pasar los límites de cada articulación, y están en la lista de `PLAN.md`.
+- 41 no tienen un estudio que mida su ejecución. Se apoyan en la técnica usual, sin pasar los límites de cada articulación, y están en la lista de `PLAN.md`.
 - Un texto del catálogo está mal y no se cambió: `aperturas_polea_un_brazo` dice «toma la manilla con la mano más lejana» y es con la más cercana a la polea.
 - **La app no cambia**: siguen las fotos de free-exercise-db, que son una decisión de Italo.
 - Pendiente: dibujar los 240 en movimiento, elegir un formato liviano, los ejercicios nuevos de casa y calistenia (la lista la aprueban Franco e Italo), aclarar los derechos del modelo y, en otra conversación, la versión mujer. Commit: los de este PR (#222).
