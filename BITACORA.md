@@ -21,6 +21,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Italo: mirar los ejercicios con tu modelo y responder dos cosas** (Franco pidió avisarte, 2026-12-25). Están los 61 básicos en movimiento (PR 222); en la carpeta Base del Drive del equipo hay un video con los primeros cinco. Falta: 1) si el plan con que generaste el modelo en Tripo permite usarlo en una app que se vende; 2) si estás de acuerdo con cambiar las fotos de free-exercise-db por estas imágenes, que hoy son una decisión tuya. Hasta eso, la app sigue igual.
+- [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): van 61 de 301. Plan en `herramientas/muneco-3d/PLAN.md`. La versión mujer, después y en otra conversación.
 - [ ] **Fondo definitivo de la app** (Franco, 2026-12-25): lo deciden en una reunión. Mientras tanto viene puesta la luz de estudio (`aplicarFondo` y `FONDOS`).
 - [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195 a 202, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
 - [x] **Italo: probar los arrastres en su Android** (PR 182; Franco avisó el 2026-12-23 que Italo lo probó y lo aprobó): mover ejercicios en Editar rutina hasta el borde, cambiar A y B, llevar rutinas entre días y «Ordena tus opciones». Avisar si destella o queda en blanco.
@@ -65,6 +67,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los 61 ejercicios básicos, con el modelo de Italo
+
+- Franco decidió (2026-12-25) que **todos** los ejercicios de la app se muestren con el muñeco propio: los del catálogo y los que se agreguen, de gimnasio, calistenia y casa. Puede tomar días. Primero todos con el cuerpo de Italo; la versión mujer va después, en otra conversación, con ese mismo diseño. El plan está en `herramientas/muneco-3d/PLAN.md`.
+- También puso la regla de que todo se base en la ciencia y nada sea inventado. Por eso cada ejercicio se mide en el esqueleto (`biomecanica.py`): que ninguna articulación pase su límite normal, que el cuerpo no atraviese el equipo y que los ángulos queden en los rangos de `rangos.py`, cada uno con su estudio o anotado como criterio.
+- Listos los 61 básicos: empuje 18, tirón 18, pierna 18 y abdomen 7. Los 61 terminan en `BIOMECÁNICA OK`. Trece todavía no tienen un estudio propio de su ejecución: están en el plan.
+- Midiendo se corrigieron posturas que a simple vista parecían bien: espalda y tobillo en la prensa, el pie de atrás en la búlgara, el recorrido del remo en T, los codos en hack y gemelos, y las muñecas en las flexiones, entre otras. El short ahora sigue la piel y ya no se abre en la sentadilla profunda.
+- **La app no cambia**: siguen las fotos de free-exercise-db, que son una decisión de Italo (`DECISIONES.md`, 2026-11-23).
+- Pendiente: los otros 240 del catálogo, un formato liviano para la app, y las dos respuestas de Italo (ver «Pendientes abiertos»). Commit: los de este PR (#222).
 
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los ejercicios, con el modelo de Italo
 

@@ -1,6 +1,6 @@
 # Muñeco 3D haciendo los ejercicios (prototipo)
 
-Genera imágenes y animaciones propias de ejercicios con **el cuerpo que modeló Italo**: madera tallada, short y zapatillas negras, y los músculos trabajados en rojo. Salen en PNG sin fondo. **La app todavía no usa nada de acá.**
+Genera imágenes y animaciones propias de ejercicios con **el cuerpo que modeló Italo**: madera tallada, short y zapatillas negras, y los músculos trabajados en rojo. Salen en PNG sin fondo. **La app todavía no usa nada de acá.** Están los 61 ejercicios básicos; lo que sigue está en [`PLAN.md`](PLAN.md).
 
 ## Preparar el cuerpo (una vez)
 
@@ -18,18 +18,20 @@ Sin ese archivo se dibuja con `muneco.npz`, un cuerpo de reserva facetado y de d
 ## Dibujar
 
 ```
-python3 ejercicios.py 900 16 press_banca,sentadilla <carpeta de salida>
+python3 ejercicios.py 900 16 press_banca_barra,sentadilla <carpeta de salida>
 python3 ejercicios.py 660 10 sentadilla <carpeta> 0,0.25,0.5,0.75,1
 ```
 
-Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del movimiento (0 = inicio, 1 = final; si faltan, esos dos). `press_banca:125:24` prueba otra cámara (giro y altura en grados). Si una mano o un pie no alcanza su lugar, lo avisa.
+Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del movimiento (0 = inicio, 1 = final; si faltan, esos dos). Los nombres son los `id` de `data/ejercicios.json`. `press_banca_barra:125:24` prueba otra cámara (giro y altura en grados). Si una mano o un pie no alcanza su lugar, lo avisa.
 
 ## Archivos
 
 | Archivo | Qué hace |
 |---|---|
-| `ejercicios.py` | una función por ejercicio: pose, equipo, músculos y cámara, para cualquier momento `k` entre 0 y 1. **Acá se agregan los nuevos** |
-| `biomecanica.py`, `rangos.py` | miden los ángulos del esqueleto en cada ejercicio y los comparan con rangos, cada uno con su estudio o anotado como criterio sin estudio todavía. **Un ejercicio nuevo no se da por listo hasta que `python3 biomecanica.py <ejercicio>` termina en `BIOMECÁNICA OK`** |
+| `ej_empuje.py`, `ej_tiron.py`, `ej_pierna.py`, `ej_core.py` | una función por ejercicio, con el mismo nombre que su `id`: pose, equipo y cámara, para cualquier momento `k` entre 0 (inicio) y 1 (final). **Acá se agregan los nuevos** |
+| `apoyo.py` | lo que comparten: bancos, respaldos, poleas, pilas de peso, manillas, direcciones de brazos y piernas. Los músculos en rojo salen de `data/ejercicios.json`; `PRECISO` los corrige donde el dato es muy general |
+| `ejercicios.py` | junta los cuatro y los dibuja |
+| `biomecanica.py`, `rangos.py` | miden el esqueleto al inicio, a la mitad y al final. Revisan que ninguna articulación pase lo que puede moverse una persona sana, que el cuerpo no se meta en el equipo ni en el suelo, y los rangos propios de cada ejercicio, con su estudio o anotados como criterio sin estudio todavía. **Un ejercicio nuevo no se da por listo hasta que `python3 biomecanica.py <ejercicio>` termina en `BIOMECÁNICA OK`** |
 | `pose.py` | mueve el cuerpo (se dice dónde van manos y pies, y brazos y piernas llegan solos) y arma barras, mancuernas, cajas y tubos |
 | `escena.py` | madera, luces, cámara y encuadre 3:2 |
 | `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz` |
@@ -39,12 +41,11 @@ Para rehacer el de reserva: `pip download anny==0.6.2 --no-deps`, descomprimir e
 
 ## Licencia
 
-- Cuerpo de Italo: **por confirmar** antes de usar estas imágenes en la app.
+- Cuerpo de Italo: **por confirmar** antes de usar estas imágenes en la app. Se generó con Tripo, y [su página de ayuda](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) dice que el uso comercial depende del plan. Si no se puede, las poses, el equipo, las cámaras y las mediciones sirven igual con otro cuerpo parecido.
 - Cuerpo de reserva: la malla, sus formas y sus pesos vienen de MakeHuman/MPFB2, en **CC0** (dominio público). De `anny` se toman solo esos datos, no su código.
 
 ## Por mejorar
 
-- El borde del short queda separado de la pierna en la sentadilla profunda.
 - El tono de los músculos secundarios se distingue poco del principal.
-- Manos abiertas (flexiones, plancha): el modelo las trae abiertas, pero hoy solo se usan en puño.
 - En 3:2 los ejercicios de pie quedan chicos en las tarjetas.
+- Las animaciones en webp pesan mucho para cientos de ejercicios: falta elegir un formato liviano antes de llevarlas a la app.
