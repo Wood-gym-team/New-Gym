@@ -52,6 +52,13 @@ FUENTES={
  'rotacion_externa':('Siete ejercicios de rotación externa, entre ellos acostado de lado y de pie con el codo pegado al cuerpo','Reinold et al. 2004','https://pubmed.ncbi.nlm.nih.gov/15296366/'),
  'vuelos_agarre':('Apertura hacia atrás en máquina: con las palmas enfrentadas trabaja más el hombro posterior que con las palmas hacia abajo','Schoenfeld et al. 2013','https://pubmed.ncbi.nlm.nih.gov/23302754/'),
  'triceps_ejercicios':('Midió el tríceps en ocho ejercicios, entre ellos patada, polea con barra y con cuerda, extensión acostado y sobre la cabeza','Boehler, tesis de la Universidad de Wisconsin-La Crosse','https://minds.wisc.edu/items/4876923b-3a14-47c3-9a69-decf731bd027'),
+ 'muerto':('Peso muerto y buenos días medidos en 13 personas. En el peso muerto la cadera llegó a unos 103 grados y la rodilla a 103-108; en levantadores, otros estudios que cita dan cadera 108-124 y rodilla 56-69','Schellenberg et al. 2013',pmc(3878967)),
+ 'buenos_dias':('Buenos días con cinco cargas: cadera cerca de 75 grados, rodilla entre 17 y 25 y zona lumbar entre 25 y 28','Vigotsky et al. 2015',pmc(4304869)),
+ 'sumo':('Sumo y convencional en un campeonato: en el sumo el tronco va 5 a 10 grados más vertical, los pies a 70 cm (32 en el convencional) y abiertos 42 grados (14 en el convencional)','Escamilla et al. 2000','https://pubmed.ncbi.nlm.nih.gov/10912892/'),
+ 'hexagonal':('Con barra hexagonal baja la carga en la zona lumbar y la cadera y sube en la rodilla','Swinton et al. 2011','https://pubmed.ncbi.nlm.nih.gov/21659894/'),
+ 'puente_rodilla':('Puente a una pierna: con la rodilla más doblada el isquiotibial trabaja mucho menos','Lehecka et al. 2017',pmc(5534144)),
+ 'hiper_inversa':('Hiperextensión normal e inversa en 20 personas: la inversa dobla menos la zona lumbar (20 contra 31 grados)','Lawrence et al. 2019','https://read.qxmd.com/read/30946266/biomechanical-comparison-of-the-reverse-hyperextension-machine-and-the-hyperextension-exercise'),
+ 'extensores':('Ejercicios de extensión de espalda: los que levantan el tronco son los que más comprimen la columna','Callaghan et al. 1998','https://pubmed.ncbi.nlm.nih.gov/9672547/'),
  'curl_agarre':('Curl con la palma arriba, enfrentada y abajo: con la palma arriba el bíceps trabaja más','Coratella et al. 2023',pmc(10054060)),
  'curl_barras':('Curl con barra recta, barra Z y mancuernas: entre barra recta y barra Z casi no hay diferencia','Marcolin et al. 2018',pmc(6047503)),
  'curl_banco':('Curl inclinado, normal y en banco Scott: el inclinado y el normal mantienen el bíceps activo en todo el recorrido; el Scott, sobre todo con el brazo casi estirado','Oliveira et al. 2009','https://jssm.org/jssm-08-24.xml-abst'),
@@ -81,6 +88,8 @@ CUR=junta(todo(hombro_abre=(0,25)),{0:{'codo':(0,20)},1:{'codo':(115,140)}}); CU
 _uno=lambda d,s='l':{k:{(q if q[-2:]=='_'+s else q+'_'+s):v for q,v in e.items()} for k,e in d.items()}
 CUR_ALT=junta(todo(hombro_abre=(0,25)),{0:{'codo_l':(0,20),'codo_r':(115,140)},1:{'codo_l':(115,140),'codo_r':(0,20)}})
 SCOTT=junta(RECTA,todo(hombro_abre=(40,75),hombro_plano=(80,100)),{0:{'codo':(5,25)},1:{'codo':(115,140)}}); MUN='solo se mueve la muñeca: el antebrazo queda apoyado y quieto'; SIN='sin estudio propio: el recorrido es el normal de la muñeca'
+MUERTO=junta(RECTA,todo(codo=(0,8),columna=(-3,20)),{1:{'cadera_flex':(-8,8),'rodilla':(0,12),'tronco':(0,5)}}); MUE=['espalda recta: la zona lumbar se dobla menos de lo que miden los estudios','brazos estirados, solo sostienen']
+TABLA=junta(todo(linea_cuerpo=(0,14))); PUENTE=junta({0:{'cadera_flex':(50,75)},1:{'cadera_flex':(-8,8),'linea_cadera':(0,14),'rodilla':(85,110)}}); PUE=['arriba, hombros, cadera y rodillas en línea','la espalda no se arquea para subir más']
 VERT='antebrazo casi vertical bajo el peso'; NEU='columna neutra'; ESCO='el tronco no se balancea'
 RANGOS={
  # empuje
@@ -275,6 +284,28 @@ RANGOS={
  'rodillo_muneca':R_(junta(PIE,todo(codo=(0,15),hombro_abre=(70,95),muneca=(0,35))),[],['los brazos quedan estirados al frente','una muñeca gira y después la otra',SIN]),
  'pinza_discos':R_(junta(RECTA,todo(codo=(0,15)),{0:{'tobillo':(-32,0),'tronco':(30,55)},1:{'tronco':(0,5),'rodilla':(0,15)}}),[],['los discos se levantan con las piernas y la espalda derecha','sin estudio propio']),
  'paseo_granjero':R_(junta(RECTA,todo(tronco=(0,8),codo=(0,15),columna_lado=(-3,3))),[],['tronco derecho y pasos cortos','los hombros no caen','sin estudio propio']),
+ # bisagra, puentes y espalda baja
+ 'peso_muerto':R_(junta(MUERTO,todo(barra_cuerpo=(1.3,4),barra_medio_pie=(-9,5),agarre_hombros=(1.1,1.5)),{0:{'rodilla':(56,108),'cadera_flex':(100,133),'barra_z':(21,24)}}),['muerto'],[*MUE,'barra sobre el medio del pie y pegada a las piernas','al partir la cadera va algo más doblada que en los estudios: depende del largo de brazos y piernas de cada persona']),
+ 'peso_muerto_sumo':R_(junta(MUERTO,todo(agarre_hombros=(.5,.9)),{0:{'rodilla':(56,108),'cadera_flex':(100,133),'tronco':(40,68),'barra_z':(21,24)}}),['sumo','muerto'],[*MUE,'tronco más vertical que en el convencional','manos entre las piernas y rodillas hacia afuera']),
+ 'peso_muerto_hexagonal':R_(junta(MUERTO,todo(barra_medio_pie=(-6,6)),{0:{'rodilla':(70,108),'cadera_flex':(95,125),'tronco':(35,60)}}),['hexagonal','muerto'],[*MUE,'manillas altas, a los lados del cuerpo']),
+ 'rack_pull':R_(junta(MUERTO,todo(barra_cuerpo=(1.3,4)),{0:{'rodilla':(20,45),'cadera_flex':(70,100),'barra_z':(48,52)}}),['muerto'],[*MUE,'parte con la barra a la altura de la rodilla']),
+ 'peso_muerto_polea':R_(junta(MUERTO,{0:{'rodilla':(50,90),'cadera_flex':(90,125)}}),['muerto'],[*MUE,'los estudios usaron barra, no polea']),
+ 'peso_muerto_piernas_rectas':R_(junta(RECTA,todo(rodilla=(0,14),codo=(0,15),barra_cuerpo=(1.3,4),columna=(-3,20)),{1:{'cadera_flex':(70,96),'tronco':(65,88)}}),['rumano','muerto'],[NEU,'rodillas casi rectas y sin trabar','brazos estirados, solo sostienen']),
+ 'rumano_deficit':R_(junta(RECTA,todo(rodilla=(10,34),codo=(0,15),barra_cuerpo=(1.3,4)),{1:{'cadera_flex':(80,104),'tronco':(65,88)}}),['rumano'],[NEU,'la plataforma permite bajar más: la cadera llega un poco más lejos que en el rumano normal']),
+ 'rumano_smith':R_(junta(RECTA,todo(rodilla=(10,34),codo=(0,15)),{1:{'cadera_flex':(64,96),'tronco':(55,80)}}),['rumano'],[NEU,SMITH,'brazos estirados, solo sostienen']),
+ 'pull_through':R_(junta(RECTA,todo(codo=(0,22)),{0:{'cadera_flex':(70,100),'rodilla':(15,34)},1:{'cadera_flex':(-8,8),'rodilla':(0,12),'tronco':(0,5)}}),['rumano'],[NEU,'el movimiento es el de la bisagra del rumano; en polea no hay estudio propio']),
+ 'buenos_dias':R_(junta(RECTA,todo(columna=(-3,28)),{1:{'cadera_flex':(70,82),'rodilla':(15,26),'tronco':(50,75)}}),['buenos_dias','muerto'],[NEU,'la rodilla se dobla poco y la cadera va atrás']),
+ 'buenos_dias_sentado':R_(junta(RECTA,todo(columna=(-3,28)),{0:{'tronco':(0,8)},1:{'tronco':(35,60)}}),['buenos_dias'],['el estudio lo midió de pie, no sentado','baja solo hasta donde es cómodo']),
+ 'rumano_una_pierna':R_(junta(RECTA,todo(rodilla_l=(5,34),codo_r=(0,15)),{1:{'cadera_flex_l':(75,96),'cadera_flex_r':(-10,12),'tronco':(60,85)}}),['rumano'],['la pierna libre y el tronco quedan en línea','cadera pareja, sin girar','el estudio midió el rumano con las dos piernas']),
+ 'swing_pesa_rusa':R_(junta(RECTA,{0:{'cadera_flex':(75,110),'rodilla':(25,60)},1:{'cadera_flex':(-8,8),'rodilla':(0,12),'hombro_abre':(65,95),'tronco':(0,5)}}),[],['la fuerza la hace la cadera, no los brazos','arriba el cuerpo queda derecho','sin estudio propio que dé los ángulos']),
+ 'puente_gluteo':R_(PUENTE,['empuje_cadera','puente_rodilla'],PUE),
+ 'puente_gluteo_barra':R_(PUENTE,['empuje_cadera'],PUE),
+ 'puente_una_pierna':R_(junta(todo(rodilla_r=(0,10)),{0:{'cadera_flex_l':(50,75)},1:{'cadera_flex_l':(-8,8),'cadera_flex_r':(-8,10),'rodilla_l':(85,110)}}),['puente_rodilla'],['cadera pareja: no se cae hacia la pierna libre','la pierna libre queda paralela a la que apoya']),
+ 'hip_thrust_maquina':R_(junta(SENTADO,{0:{'cadera_flex':(65,95),'rodilla':(100,122)},1:{'cadera_flex':(-15,8),'rodilla':(80,100),'linea_cadera':(0,12)}}),['empuje_cadera'],[SMITH,*PUE]),
+ 'superman':R_({0:{'columna':(-5,8)},1:{'columna':(-25,-8),'cadera_flex':(-15,-3)}},['extensores'],['sube poco: no se arquea al máximo','es de los que más comprimen la columna: con dolor de espalda conviene otro']),
+ 'hiperextension_suelo':R_(junta(RECTA,todo(rodilla=(0,10)),{0:{'linea_cuerpo':(0,10)},1:{'cadera_flex':(25,60)}}),['extensores','hiper_inversa'],['el movimiento sale de la cadera','no pasa de la línea recta']),
+ 'hiperextension_balon':R_({0:{'columna':(5,31)},1:{'linea_cuerpo':(0,10),'columna':(-3,3)}},['extensores','hiper_inversa'],['no pasa de la línea recta']),
+ 'hiper_inversa':R_(junta(RECTA,todo(rodilla=(0,10)),{0:{'cadera_flex':(70,95)},1:{'cadera_flex':(-5,12)}}),['hiper_inversa'],['las piernas suben con la cadera, no con la espalda','no pasa de la línea del cuerpo']),
  # pierna
  'sentadilla':R_(junta(RECTA,todo(barra_medio_pie=(-4,4),rodilla_punta=(0,12)),{0:{'rodilla':(0,12)},1:{'muslo_horiz':(-12,2),'rodilla':(100,125),'tibia':(15,40),'tronco':(20,45)}}),['paralela','sentadilla_partes','rodilla_recorrido','tobillo_carga'],['barra sobre el medio del pie, para que el peso quede sobre la base de apoyo','rodilla en la línea del pie',NEU]),
  'hack_smith':R_(junta(SENTADO,todo(tronco=(20,35)),{0:{'rodilla':(0,15)},1:{'rodilla':(90,120),'tobillo':(-30,15)}}),['rodilla_recorrido','sentadilla_partes'],['espalda y cadera pegadas al respaldo','no se traba la rodilla arriba']),

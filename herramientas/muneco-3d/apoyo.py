@@ -75,7 +75,7 @@ def de_pie(rod=8,x=.15,g=12,inc=0,y=0):
     return dict(cadera=(0,y,cadera_z(rod,y-.03,x-.105)),arriba=UP(inc),frente=(0,-1,0)),lados(lambda s:plano(SG[s]*x,.03,s,g))
 def agachado(rod,tib,inc,x=.15,g=12,y=.03,z=0):
     # pies enteros en el suelo, rodilla doblada `rod` grados y canilla inclinada `tib` hacia adelante: la cadera queda donde corresponde
-    lt=np.linalg.norm(J['calf_l.head']-J['thigh_l.head']); lc=np.linalg.norm(J['foot_l.head']-J['calf_l.head']); dy=lt*math.sin(math.radians(rod-tib))-lc*math.sin(math.radians(tib))
+    lt=np.linalg.norm(J['calf_l.head']-J['thigh_l.head']); lc=np.linalg.norm(J['foot_l.head']-J['calf_l.head']); ab=(x-J['thigh_l.head'][0])/pierna(rod); dy=(lt*math.sin(math.radians(rod-tib))-lc*math.sin(math.radians(tib)))*math.sqrt(1-ab*ab)      # con los pies abiertos la pierna se ve más corta de lado
     return dict(cadera=(0,y+dy,z+cadera_z(rod,dy,x-J['thigh_l.head'][0])),arriba=UP(inc),frente=(0,-1,0)),lados(lambda s:plano(SG[s]*x,y,s,g,z=z))
 def sentado(z,inc=0,y=0): return dict(cadera=(0,y,z+.128),arriba=UP(inc),frente=(0,-1,0))      # z = altura del asiento
 def arco(o,p0,p1,k):
@@ -124,6 +124,19 @@ def barra_z(m,E,discos=((.11,.035),)):
         for i,o in((c,p),(p,q),(q,x)): cil(i,o,r,E['acero'],10)
         cil(x,x+d*.02,.026,E['acero'],12); cil(x,x+d*.17,.018,E['acero'],12); x=x+d*.02
         for R_,w in discos: cil(x,x+d*w,R_,E['hierro'],24); cil(x+d*w*.98,x+d*(w+.004),R_*.78,E['borde'],24); cil(x+d*w*.98,x+d*(w+.008),R_*.66,E['hierro'],24); x=x+d*(w+.006)
+def esfera(c,r,m,n=28):
+    c=A3(c,float); v=[c+A3([0,0,r]),c-A3([0,0,r])]; f=[]; na=n//2
+    for i in range(1,na): t=math.pi*i/na; v+=[c+r*A3([math.sin(t)*math.cos(p),math.sin(t)*math.sin(p),math.cos(t)]) for p in np.linspace(0,2*math.pi,n,False)]
+    q=lambda i,j:2+(i-1)*n+j%n
+    for j in range(n):
+        f+=[[0,q(1,j),q(1,j+1)],[1,q(na-1,j+1),q(na-1,j)]]+[[q(i,j),q(i+1,j),q(i+1,j+1),q(i,j+1)] for i in range(1,na-1)]
+    o=malla('esfera',v,f,[m]); [setattr(p,'use_smooth',True) for p in o.data.polygons]; return o
+def pesa_rusa(c,hacia,E,r=.095):
+    # c = centro de la manilla; la bola cuelga hacia `hacia`
+    c=A3(c,float); d=nz(hacia); x=nz(A3([1.,0,0])-d*d[0]); b=c+d*(r+.075); esfera(b,r,E['hierro'])
+    P=[c-x*.055,c+x*.055,c+x*.085+d*.045,b+x*.055-d*r*.72]; cil(P[0],P[1],.0165,E['acero'],12)
+    for s in(1,-1): a,e,g=c+s*x*.053,c+s*x*.082+d*.030,b+s*x*.058-d*r*.70; cil(a,e,.0165,E['hierro'],12); cil(e,g,.0165,E['hierro'],12)
+def estera(E,y0,y1,x=.36): caja((0,(y0+y1)/2,.006),(2*x,y1-y0,.012),E['goma'],bis=.004)
 def disco(c,eje,E,r=.20,g=.04):
     c=A3(c,float); e=nz(eje); cil(c-e*g/2,c+e*g/2,r,E['hierro'],28)
     for q in(1,-1):
