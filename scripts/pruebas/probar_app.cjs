@@ -811,6 +811,23 @@ const PRUEBAS = {
     await pg.evaluate(() => localStorage.setItem('gym-tema', 'dark')); await pg.reload(); await pg.waitForSelector('nav.tabs');
     igual(await tema(), 'dark', 'quien eligió Roble oscuro lo conserva');
   },
+  // Vidrio se elige aparte del color del fondo, nadie lo recibe sin pedirlo y se guarda en la cuenta (Franco 2026-12-24)
+  async 'el acabado Vidrio se elige en Opciones de diseño y vale para cualquier fondo'({ pg }) {
+    const como = () => pg.evaluate(() => { const d = document.documentElement.dataset; return [d.theme, d.acabado, getComputedStyle(document.querySelector('.hoy-c')).backdropFilter.includes('blur')]; });
+    igual(await como(), ['charcoal', 'liso', false], 'sin elegirlo todo sigue liso');
+    await pg.evaluate(() => { act('tab', 'cuenta'); act('disAbrir', 'menu'); }); await pg.click('[data-a="disAcabado"][data-v="vidrio"]');
+    igual(await pg.evaluate(() => [...document.querySelectorAll('[data-a="disAcabado"]')].map(b => b.getAttribute('aria-pressed'))), ['false', 'true'], 'queda marcado');
+    await pg.selectOption('#temaCuenta', 'light'); await pg.evaluate(() => { act('disCerrar'); act('tab', 'inicio'); });
+    igual(await como(), ['light', 'vidrio', true], 'cambiar el color no lo saca');
+    igual(await pg.evaluate(async () => { await cola; const { tema, acabado } = (await DB.ajustes.leer()).diseno; return [tema, acabado]; }), ['light', 'vidrio'], 'los dos van a los ajustes de la persona');
+    await pg.evaluate(() => { localStorage.removeItem('gym-acabado'); }); await pg.reload(); await pg.waitForSelector('.hoy-c'); await pg.waitForFunction(() => document.documentElement.dataset.acabado === 'vidrio');
+    igual(await como(), ['light', 'vidrio', true], 'en otro celular llega desde la cuenta');
+    // lo que tapa a otra cosa no puede ser translúcido: «Eliminar» no se asoma detrás de una serie sin deslizar
+    await pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); }); await pg.waitForSelector('.sl-swipe');
+    igual(await pg.evaluate(() => [...document.querySelectorAll('.sl-swipe:not(.open) .sl-del')].every(b => getComputedStyle(b).visibility === 'hidden')), true, '«Eliminar» escondido');
+    await pg.evaluate(() => { S.swiped = `${S.si}-${document.querySelector('.sl-swipe').dataset.row}`; render(); }); await espera(300);
+    igual(await pg.evaluate(() => getComputedStyle(document.querySelector('.sl-swipe.open .sl-del')).visibility), 'visible', '«Eliminar» al deslizar');
+  },
   async 'guarda aunque el celular corte la base local'({ pg }) {
     igual(await pg.evaluate(async () => { window.baseLocal.close(); await DB.ajustes.guardar({ prueba: 1 }); return (await DB.ajustes.leer()).prueba; }), 1, 'dato guardado');
   },

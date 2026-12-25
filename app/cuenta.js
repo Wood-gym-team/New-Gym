@@ -239,7 +239,8 @@ function instalarMini() {
   return `<button class="inst-mini" data-a="instalarApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico}</svg>${e === 'abrir' ? 'Abrir aplicación' : 'Instalar app'}</button>`;
 }
 window.addEventListener('wg-instalar', () => { if (S.tab === 'inicio') render(); });
-function disenoFila() { return cuentaFila('disAbrir', 'Opciones de diseño', 'Color del fondo y del muñeco', { v: 'menu' }); }
+function disenoFila() { return cuentaFila('disAbrir', 'Opciones de diseño', 'Fondo, acabado y color del muñeco', { v: 'menu' }); }
+const ACABADOS = { liso: 'Liso', vidrio: 'Vidrio' };
 function disSheet() {
   if (S.disVer === 'muneco') return `<div class="sheet-bg" data-a="disCancelar"><div class="sheet" data-a="noop">
     <span class="eyebrow">Opciones de diseño</span><h2>Color del muñeco</h2>
@@ -259,6 +260,10 @@ function disSheet() {
       <select id="temaCuenta" class="txt">
         ${Object.entries(TEMAS).map(([id, { nombre }]) => `<option value="${id}" ${document.documentElement.dataset.theme === id ? 'selected' : ''}>${nombre}</option>`).join('')}
       </select>
+    </div>
+    <div class="dis-bloque">
+      <span class="admin-cab" id="acabadoT">Acabado</span>
+      <div class="seg" role="group" aria-labelledby="acabadoT">${Object.entries(ACABADOS).map(([id, nombre]) => { const si = document.documentElement.dataset.acabado === id; return `<button class="${si ? 'on' : ''}" aria-pressed="${si}" data-a="disAcabado" data-v="${id}">${nombre}</button>`; }).join('')}</div>
     </div>
     <div class="dis-bloque">
       <span class="admin-cab">Color del muñeco</span>
@@ -672,6 +677,10 @@ const CUENTA_ACC = {
   prOficial() { location.replace(new URL('../../', location.href).href); },
   instalarApp() { if (window.WG_INSTALAR) window.WG_INSTALAR.abrir(); },
   disAbrir(v) { if (v === 'muneco') S.disAntes = { ...(S.diseno || {}) }; S.disVer = v; render(); },
+  disAcabado(v) {
+    aplicarAcabado(v); try { localStorage.setItem(CLAVE_ACABADO, v); } catch {}
+    S.diseno = { ...(S.diseno || {}), acabado: v }; disGuardar(); render();
+  },
   disCerrar() { S.disVer = null; render(); },
   disCancelar() { S.diseno = S.disAntes || S.diseno; usarDiseno(); S.disVer = 'menu'; render(); },
   disConfirmar() { disGuardar(); S.disVer = 'menu'; render(); },

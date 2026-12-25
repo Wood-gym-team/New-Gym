@@ -3,6 +3,7 @@
 // Uso: node scripts/pruebas/revisar_cortes.cjs [versión=origin/main] [anchos=320,360,390,430] [tema] [carpeta para fotos]
 //   node scripts/pruebas/revisar_cortes.cjs                              # contra main, en los cuatro anchos
 //   node scripts/pruebas/revisar_cortes.cjs HEAD 390 light /tmp/fotos    # contra el último commit, tema claro, con fotos
+//   node scripts/pruebas/revisar_cortes.cjs origin/main 390 light+vidrio # tema claro con el acabado Vidrio
 const fs = require('fs'), os = require('os'), path = require('path'), { execSync } = require('child_process');
 const { chromium } = require('playwright');
 const { crear, USUARIO } = require('./servidor.cjs');
@@ -59,7 +60,7 @@ async function recorrer(br, app, ancho, fotos) {
   const s = await crear(app), R = {}, errores = [];
   const cx = await br.newContext({ viewport: { width: ancho, height: ancho < 350 ? 640 : 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: fotos ? 2 : 1, serviceWorkers: 'block', reducedMotion: 'reduce' });
   await cx.route(/raw\.github|fonts\.(googleapis|gstatic)/, r => r.abort());
-  await cx.addInitScript(([id, t]) => { if (t) localStorage['gym-tema'] = t; localStorage['gym-pase'] = JSON.stringify({ access_token: 'x', refresh_token: 'y', expires_at: 4e9, usuario: { id, email: 'prueba@ejemplo.cl', nombre: 'Prueba' } }); }, [USUARIO, TEMA]);
+  await cx.addInitScript(([id, t]) => { const [tema, acabado] = t.split('+'); if (tema) localStorage['gym-tema'] = tema; if (acabado) localStorage['gym-acabado'] = acabado; localStorage['gym-pase'] = JSON.stringify({ access_token: 'x', refresh_token: 'y', expires_at: 4e9, usuario: { id, email: 'prueba@ejemplo.cl', nombre: 'Prueba' } }); }, [USUARIO, TEMA]);
   const pg = await cx.newPage(); pg.on('pageerror', e => errores.push(String(e).slice(0, 160)));
   await pg.goto(s.url); await pg.waitForSelector('nav.tabs'); await pg.waitForFunction(() => HIST.length > 10); await pg.evaluate(() => document.fonts.ready); await espera(700);
   if (fotos) fs.mkdirSync(fotos, { recursive: true });
