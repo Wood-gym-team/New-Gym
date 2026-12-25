@@ -37,7 +37,7 @@ Cambian lo que la gente ve en sus números, o borran algo. No se tocó nada de e
 
 ### Músculos secundarios (cada uno suma media serie en la semana)
 
-Ejercicios casi iguales sumaban distinto. Franco aprobó el 2026-12-25 aplicar **solo lo que tiene estudio** (`[x]`); las animaciones de esos ejercicios se volvieron a dibujar. Cambia las series por músculo de todos, también las de semanas pasadas: **falta que Italo lo confirme antes de fusionar**. Lo que dice `[ ]` sigue como estaba.
+Ejercicios casi iguales sumaban distinto. Franco aprobó el 2026-12-25 aplicar **solo lo que tiene estudio** (`[x]`); las animaciones de esos ejercicios se volvieron a dibujar. Cambia las series por músculo de todos, también las de semanas pasadas: Franco dio el visto bueno para fusionar el 2026-12-25, al preguntarle también si Italo estaba de acuerdo. Lo que dice `[ ]` sigue como estaba.
 
 | Grupo | Propuesta | A cuántos les cambia | Respaldo |
 |---|---|---|---|

@@ -20,7 +20,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Todo lo que falta, revisado de punta a punta** (Franco, 2026-12-25): la lista completa está en `docs/auditoria.md`. Franco ya aprobó emparejar los músculos secundarios que tienen estudio; falta que Italo lo confirme antes de fusionar el PR 225.
+- [ ] **Todo lo que falta, revisado de punta a punta** (Franco, 2026-12-25): la lista completa está en `docs/auditoria.md`. Los músculos secundarios que tienen estudio ya están parejos (PR 225).
 - [ ] **Italo y Franco: mirar las animaciones en sus celulares** (2026-12-25; ya están en la app, PR 223), en iPhone y Android: que se muevan, que no se vean cortadas y que carguen rápido.
 - [ ] **Italo: preguntarle a Tripo por los derechos de tu modelo.** Franco dice que fue con el plan gratis, y su ayuda dice que con ese plan los derechos quedan para ellos. Franco decidió publicar sin esperar la respuesta (2026-12-25).
 - [x] **Botón ⋯ de cada opción en la sesión: no se ve** (visto y corregido el 2026-12-25). `.opt-info` quedó con `position: relative` desde el PR 171 y cae fuera del recuadro.
@@ -79,7 +79,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Franco aprobó aplicar los músculos secundarios que tienen estudio: 62 ejercicios suman lo mismo que los demás de su movimiento (regla en `DECISIONES.md`, fuentes en `docs/auditoria.md`). Corrige lo de la entrada de abajo, que decía que los músculos no se tocaban.
 - Cambia las series por músculo de la semana y de las semanas pasadas: suben sobre todo antebrazo, trapecio, aductores y hombro posterior.
 - Sus 62 animaciones se dibujaron de nuevo, porque pintan los músculos. La postura no cambia.
-- Pendiente: que Italo lo confirme antes de fusionar. Commit: los de este PR (#225).
+- Franco dio el visto bueno para fusionar el 2026-12-25, al preguntarle también si Italo estaba de acuerdo. Commit: los de este PR (#225).
 
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Los 341 ejercicios, uno por uno
 
