@@ -13,23 +13,29 @@
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
-  charcoal: { nombre: 'Carbón', barra: '#191C22' },
-  dark: { nombre: 'Roble oscuro', barra: '#211711' },
+  charcoal: { nombre: 'Carbón', barra: '#191C22', madera: '#301F18' },
+  dark: { nombre: 'Roble oscuro', barra: '#211711', madera: '#3A210B' },
   light: { nombre: 'Roble claro', barra: '#F3E4D0' },
   ash: { nombre: 'Fresno claro', barra: '#E9E6DB' },
-  forest: { nombre: 'Verde bosque', barra: '#15251D' },
+  forest: { nombre: 'Verde bosque', barra: '#15251D', madera: '#232D1C' },
 };
 function aplicarTema(tema) {
   const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'charcoal';
   document.documentElement.dataset.theme = elegido;
-  document.querySelector('meta[name="theme-color"]').content = TEMAS[elegido].barra;
+  pintarBarra();
+}
+// Con los listones, la franja de la hora y los encabezados sólidos (--cabeza) toman el tono de la madera (Franco 2026-12-25)
+function pintarBarra() {
+  const h = document.documentElement, t = TEMAS[h.dataset.theme], madera = h.dataset.acabado === 'vidrio' && h.dataset.fondo === 'listones' && t.madera;
+  document.querySelector('meta[name="theme-color"]').content = madera || t.barra;
+  if (madera) h.style.setProperty('--cabeza', madera); else h.style.removeProperty('--cabeza');
 }
 // Acabado (Franco 2026-12-24): vidrio, el que viene puesto (2026-12-25), o liso. Se combina con cualquier color del fondo.
 const CLAVE_ACABADO = 'gym-acabado';
-function aplicarAcabado(a) { document.documentElement.dataset.acabado = a === 'liso' ? 'liso' : 'vidrio'; }
-// Diseño del fondo con Vidrio (Franco 2026-12-25): listones de madera, el principal, ondas talladas o luz de estudio.
+function aplicarAcabado(a) { document.documentElement.dataset.acabado = a === 'liso' ? 'liso' : 'vidrio'; pintarBarra(); }
+// Diseño del fondo con Vidrio (Franco 2026-12-25): luz de estudio, el que viene puesto por ahora, listones de madera u ondas talladas.
 const CLAVE_FONDO = 'gym-fondo';
-function aplicarFondo(f) { document.documentElement.dataset.fondo = f === 'ondas' || f === 'luz' ? f : 'listones'; }
+function aplicarFondo(f) { document.documentElement.dataset.fondo = f === 'listones' || f === 'ondas' ? f : 'luz'; pintarBarra(); }
 let temaInicial, acabadoInicial, fondoInicial;
 try { temaInicial = localStorage.getItem(CLAVE_TEMA); acabadoInicial = localStorage.getItem(CLAVE_ACABADO); fondoInicial = localStorage.getItem(CLAVE_FONDO); } catch {}
 aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInicial);
@@ -1129,7 +1135,7 @@ body.ed-arrastrando { -webkit-user-select: none; user-select: none; }
 .pagina { display: flex; flex-direction: column; gap: var(--e3); padding-bottom: calc(var(--e5) + env(safe-area-inset-bottom, 0px)); }
 .pg-resumen.pg-fijo { cursor: default; }
 /* encabezado de las páginas propias (Editar rutina y las de Inicio): sin vidrio */
-header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--bg) !important; }
+header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--cabeza, var(--bg)) !important; }
 .ed-listo { margin-top: var(--e2); }
 .ed-quitar { margin-top: var(--e5); }
 .btn:disabled { opacity: .4; cursor: default; }
@@ -1888,37 +1894,39 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 @media (max-width: 350px) { .hoy-c { gap: var(--e2); padding-left: var(--e3); } .hoy-c h2 { font-size: var(--t-tarjeta); } .hoy-c .rut-fig .bodyfig { height: 72px; } .hoy-b { width: 88px; } .hoy-b .btn { padding-inline: var(--e1); } }
 /* ===== Acabado Vidrio (Franco 2026-12-24) =====
    Es el que viene puesto (Franco 2026-12-25) y vale para los cinco fondos; el liso se elige en Opciones de diseño. Tarjetas translúcidas con
-   desenfoque real y borde de luz. Detrás va un dibujo del mismo color, porque sobre un color plano el vidrio no se nota: listones de
-   madera (el principal), ondas talladas o luz de estudio (Franco 2026-12-25). Los dos primeros son imágenes de app/fondos/.
+   desenfoque real y borde de luz. Detrás va un dibujo del mismo color, porque sobre un color plano el vidrio no se nota: luz de
+   estudio (el que viene puesto por ahora, solo degradados), listones de madera con luz desde arriba u ondas talladas (Franco
+   2026-12-25). Los dos últimos son imágenes de app/fondos/. El fondo va sutil y oscuro a propósito: lo que tiene que lucirse es el vidrio.
    El desenfoque va en Inicio, Entrenamiento, Progreso y Cuenta; la sesión y Editar rutina (muchas filas, fotos y arrastres)
    llevan solo el relleno translúcido. */
 :root[data-acabado="vidrio"] {
   --entero: var(--surface); /* el color de siempre, para lo que tapa a otra cosa */
   --luz-1: #415F85; --luz-2: #6E4F28;
   --muted: color-mix(in srgb, var(--ink) 86%, var(--bg)); /* sobre vidrio, lo secundario va más firme */
-  --f-listones: url("fondos/listones-charcoal.webp"); --f-ondas: url("fondos/ondas-charcoal.webp");
+  --f-listones: url("fondos/tablillas-charcoal.webp"); --f-ondas: url("fondos/ondas-charcoal.webp");
   --f-luz:
     radial-gradient(ellipse 125% 58% at 84% -4%, var(--luz-1), color-mix(in srgb, var(--luz-1) 42%, transparent) 40%, transparent 88%),
     radial-gradient(ellipse 130% 40% at 14% 105%, var(--luz-2), color-mix(in srgb, var(--luz-2) 42%, transparent) 40%, transparent 88%);
   --f-elegido: var(--f-listones);
-  --tinte: color-mix(in srgb, var(--bg) 46%, transparent);
-  --liso-tarjeta: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .03) 55%), var(--tinte);
+  --tinte: color-mix(in srgb, var(--bg) 40%, transparent);
+  --liso-tarjeta: linear-gradient(168deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .055) 42%, rgba(255, 255, 255, .035)), var(--tinte);
   --vidrio-panel: var(--liso-tarjeta);
   --liso-control: rgba(255, 255, 255, .13);
-  --vidrio-borde: rgba(255, 255, 255, .19);
-  --vidrio-brillo: inset 0 1px 0 rgba(255, 255, 255, .20);
-  --vidrio-panel-sombra: 0 10px 26px rgba(0, 0, 0, .20);
+  --vidrio-borde: rgba(255, 255, 255, .17);
+  --vidrio-brillo: inset 0 1px 0 rgba(255, 255, 255, .36), inset 0 -1px 0 rgba(255, 255, 255, .05); /* el canto de arriba, que es donde pega la luz */
+  --vidrio-panel-sombra: 0 14px 34px rgba(0, 0, 0, .36);
   --vidrio-sombra: 0 -14px 40px rgba(0, 0, 0, .42);
   --vidrio-cromo: color-mix(in srgb, var(--bg) 46%, transparent);
   --vidrio-barra: color-mix(in srgb, var(--surface) 52%, transparent);
   --vidrio-hoja: linear-gradient(170deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 40%), color-mix(in srgb, var(--bg) 74%, transparent);
-  --vidrio-desenfoque: blur(20px) saturate(125%);
+  --vidrio-desenfoque: blur(16px) saturate(135%); /* barras y ventanas: debajo pasa texto */
+  --vidrio-tarjeta-desenfoque: blur(6px) saturate(135%); /* poco, para que las tablas se adivinen detrás */
 }
-:root[data-acabado="vidrio"][data-theme="dark"] { --luz-1: #74491C; --luz-2: #63351C; --f-listones: url("fondos/listones-dark.webp"); --f-ondas: url("fondos/ondas-dark.webp"); }
-:root[data-acabado="vidrio"][data-theme="forest"] { --luz-1: #3A6145; --luz-2: #5D5225; --f-listones: url("fondos/listones-forest.webp"); --f-ondas: url("fondos/ondas-forest.webp"); }
+:root[data-acabado="vidrio"][data-theme="dark"] { --luz-1: #74491C; --luz-2: #63351C; --f-listones: url("fondos/tablillas-dark.webp"); --f-ondas: url("fondos/ondas-dark.webp"); }
+:root[data-acabado="vidrio"][data-theme="forest"] { --luz-1: #3A6145; --luz-2: #5D5225; --f-listones: url("fondos/tablillas-forest.webp"); --f-ondas: url("fondos/ondas-forest.webp"); }
 :root[data-acabado="vidrio"]:is([data-theme="light"], [data-theme="ash"]) {
-  --luz-1: #E3AC6C; --luz-2: #D69A66;
-  --f-listones: url("fondos/listones-light.webp"); --f-ondas: url("fondos/ondas-light.webp");
+  --luz-1: #E3AC6C; --luz-2: #E0B087;
+  --f-listones: url("fondos/tablillas-light.webp"); --f-ondas: url("fondos/ondas-light.webp");
   --tinte: rgba(255, 255, 255, .40);
   --liso-tarjeta: linear-gradient(160deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .15) 60%), var(--tinte);
   --liso-control: color-mix(in srgb, var(--ink) 9%, transparent);
@@ -1932,7 +1940,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
   --muted: color-mix(in srgb, var(--ink) 95%, var(--bg));
   --vidrio-hoja: linear-gradient(170deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 40%), color-mix(in srgb, var(--bg) 78%, transparent);
 }
-:root[data-acabado="vidrio"][data-theme="ash"] { --luz-1: #B4C59B; --luz-2: #D9C08C; --f-listones: url("fondos/listones-ash.webp"); --f-ondas: url("fondos/ondas-ash.webp"); }
+:root[data-acabado="vidrio"][data-theme="ash"] { --luz-1: #B4C59B; --luz-2: #D9C08C; --f-listones: url("fondos/tablillas-ash.webp"); --f-ondas: url("fondos/ondas-ash.webp"); }
 :root[data-acabado="vidrio"][data-fondo="ondas"] { --f-elegido: var(--f-ondas); }
 :root[data-acabado="vidrio"][data-fondo="luz"] { --f-elegido: var(--f-luz); }
 :root[data-acabado="vidrio"] body::before { background: var(--bg) center top / cover no-repeat; background-image: var(--f-elegido); }
@@ -1948,8 +1956,8 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 :root[data-acabado="vidrio"] :is(.hoy-c, .inicio-seccion, .exc, .rut-list, .recup, .cuenta-grupo, .cuenta > .card, main.app > .card, .sem-dia:not(.sel), #x) { border: 1px solid var(--vidrio-borde); }
 :root[data-acabado="vidrio"] :is(.hoy-c, .inicio-seccion, .exc, .rut-list, .recup, .cuenta-grupo, .cuenta > .card, main.app > .card, .sem-dia) { box-shadow: var(--vidrio-brillo), var(--vidrio-panel-sombra); }
 :root[data-acabado="vidrio"] :is(.hoy-c, .inicio-seccion, .exc, .rut-list, .recup, .cuenta > .card, .sem-dia) {
-  -webkit-backdrop-filter: var(--vidrio-desenfoque);
-  backdrop-filter: var(--vidrio-desenfoque);
+  -webkit-backdrop-filter: var(--vidrio-tarjeta-desenfoque);
+  backdrop-filter: var(--vidrio-tarjeta-desenfoque);
 }
 :root[data-acabado="vidrio"] .sem-dia { --surface: var(--tinte); }
 :root[data-acabado="vidrio"] .sem-dia.sel { border-width: 1px; box-shadow: 0 0 0 1px var(--accent), var(--vidrio-panel-sombra); }
@@ -1974,7 +1982,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 :root[data-acabado="vidrio"] .sl-swipe:not(.open) .sl-del { visibility: hidden; transition: visibility 0s .2s; }
 :root[data-acabado="vidrio"] :is(.alt-top, .ex-sheet-top, .sheet.pick .pk-top) { background: color-mix(in srgb, var(--bg) 92%, var(--ink)); }
 @media (prefers-reduced-transparency: reduce) {
-  :root[data-acabado="vidrio"][data-theme] { --liso-tarjeta: var(--entero); --vidrio-hoja: var(--bg); --vidrio-cromo: var(--bg); --vidrio-barra: var(--entero); --vidrio-desenfoque: none; }
+  :root[data-acabado="vidrio"][data-theme] { --liso-tarjeta: var(--entero); --vidrio-hoja: var(--bg); --vidrio-cromo: var(--bg); --vidrio-barra: var(--entero); --vidrio-desenfoque: none; --vidrio-tarjeta-desenfoque: none; }
 }
 </style>
 </head>

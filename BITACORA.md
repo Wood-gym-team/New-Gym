@@ -20,6 +20,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Fondo definitivo de la app** (Franco, 2026-12-25): lo deciden en una reunión. Mientras tanto viene puesta la luz de estudio (`aplicarFondo` y `FONDOS`).
 - [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195 a 202, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
 - [x] **Italo: probar los arrastres en su Android** (PR 182; Franco avisó el 2026-12-23 que Italo lo probó y lo aprobó): mover ejercicios en Editar rutina hasta el borde, cambiar A y B, llevar rutinas entre días y «Ordena tus opciones». Avisar si destella o queda en blanco.
 - [ ] **Vidrio: probar en Android** (Franco, 2026-12-11): el PR #132 está en producción desde el 2026-12-11 y Franco lo confirmó en su iPhone (la app instalada se actualizó). Falta que Italo abra la app una vez en su Android con señal; desde ahí se actualiza sola.
@@ -63,6 +64,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-25 · Claude (sesión "Rediseño para el celular") · Luz de estudio de entrada y madera más sutil
+
+- Franco pidió un fondo más sutil y elegante, donde se luzca el vidrio, y mandó dos fotos de listones de nogal. Se usaron solo de referencia (tonos y proporciones); el dibujo es propio. De tres versiones eligió la de luz desde arriba.
+- Después decidió que la madera quede como opción y que la app abra con luz de estudio (el color difuminado, sin madera). Es provisorio: el fondo definitivo lo deciden en una reunión. Lo vio en el PR y en la versión de prueba, y pidió publicarlo.
+- Listones nuevos en los cinco colores (`app/fondos/tablillas-…`; los `listones-…` se borraron). Con ellos, la franja de la hora y los encabezados sólidos toman el tono de la madera.
+- Vidrio más limpio: tarjetas algo más transparentes, canto de arriba más brillante y menos desenfoque (6 px en tarjetas, 16 px en barras y ventanas).
+- Commit: el de este PR.
 
 ## 2026-12-25 · Claude (sesión "Rediseño para el celular") · Vidrio con listones para todos
 
