@@ -36,12 +36,12 @@ def _prensa(k,ident,rod,alto,x,pf=None):
     ps=m+u*.26; tubo(ps,(0,ps[1],.03),E['marco'],.055); tubo((0,-.10,.225),(0,-.10,.03),E['marco'],.055); tubo((0,b[1],.03),(0,ps[1]+.05,.03),E['marco'],.06); tubo((-.34,b[1],.03),(.34,b[1],.03),E['marco'],.055); tubo((-.34,-.10,.10),(.34,-.10,.10),E['marco'],.05)
     return dict(az=112,el=14)
 def prensa(k): return _prensa(k,'prensa',L(8,88,k),.045,.145)
-def prensa_pies_bajos(k): return _prensa(k,'prensa_pies_bajos',L(8,84,k),-.015,.105)
+def prensa_pies_bajos(k): return _prensa(k,'prensa_pies_bajos',L(8,84,k),-.005,.105)
 def gemelos_prensa(k): return _prensa(k,'gemelos_prensa',4,.0,.11,L(-18,38,k))
 def hack_smith(k):
     E=equipo(); inc=-26; r=A3(UP(inc)); n=A3([0,-r[2],r[1]]); A=A3([0,-.52,.30]); rod=L(8,108,k); ad=.16; jo=J['thigh_l.head'][0]; x=.17; s0=math.sqrt(pierna(rod)**2-ad**2-(x-jo)**2); cad=A+r*s0-n*ad
     au=nz(A3([0,.34,.94])); df=A3([0,-.94,.34]); P=lados(lambda s:((SG[s]*x,A[1],A[2]),df+A3([SG[s]*.22,0,0]),(SG[s]*.32,-1,.2),au))
-    def m(h,R): return lados(lambda s:(lambda q:(q+r*.02+n*.185+A3([SG[s]*.03,0,0]),tuple(A3([SG[s]*1.,0,0])),tuple(-r*1.+A3([SG[s]*.5,0,0]))))(hombro_de(h,s)))
+    def m(h,R): return lados(lambda s:(lambda q:(q-r*.02+n*.245+A3([SG[s]*.03,0,0]),tuple(A3([SG[s]*1.,0,0])),tuple(-r*1.+A3([SG[s]*.5,0,0]))))(hombro_de(h,s)))
     V,h,R,M=posar(m,P,cadera=cad,arriba=r,frente=(0,-1,0),curva=(0,-2,-2),cuello=(0,2),hombro=.05); viste('hack_smith',V)
     mm=respaldo(E,cad,inc,largo=.98,ancho=.34,sep=.130,patas=False)
     for s in 'lr': q=hombro_de(h,s)+A3([0,0,0])-A3([SG[s]*.06,0,0])+r*.105; caja(q+n*.0,(.10,.24,.055),E['tapiz'],ejes=[[1,0,0],n,r],bis=.02); cil(A3(M[s][0])-A3([SG[s]*.06,0,0]),A3(M[s][0])+A3([SG[s]*.06,0,0]),.0165,E['goma'],12); cil(A3(M[s][0])-A3([SG[s]*.055,0,0]),q+n*.10-A3([SG[s]*.0,0,0]),.012,E['acero'],8)
@@ -52,8 +52,8 @@ def hip_thrust(k):
     E=equipo(); zb=.42; an=math.radians(L(40,-1,k)); up=A3([0,math.cos(an),math.sin(an)]); fr=A3([0,-math.sin(an),math.cos(an)]); piv=A3([0,.36,zb-.005])+fr*.13+up*.07; cad=piv-up*.43
     P=lados(lambda s:((SG[s]*.17,-.385,TOB),abierto(SG[s],14),(SG[s]*.32,-.3,1)))
     def ba(h): return h('pelvis',J['pelvis.head']*0+A3([0,-.112,.925]))+fr*L(.115,.05,k)+up*L(.085,0,k)
-    V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*.33,*ba(h)[1:]),(SG[s],0,0),(SG[s]*.9,.6,-.3))),P,cadera=cad,arriba=up,frente=fr,curva=(0,-2,-2),cuello=L((0,0),(8,12),k),hombro=0); viste('hip_thrust',V); c=ba(h); barra(c,(1,0,0),E); cil(c-A3([.17,0,0]),c+A3([.17,0,0]),.042,E['tapiz'],18)
-    caja((0,.50,zb-.045),(1.05,.30,.09),E['tapiz'],bis=.02); [tubo((s*.42,.50,.03),(s*.42,.50,zb-.09),E['marco']) or 0 for s in(1,-1)]; [tubo((s*.42,.36,.025),(s*.42,.68,.025),E['marco']) for s in(1,-1)]; return dict(az=100,el=10)
+    V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*.33,*ba(h)[1:]),(SG[s],0,0),(SG[s]*.9,.6,-.3))),P,cadera=cad,arriba=up,frente=fr,curva=(0,-2,-2),cuello=L((0,0),(8,12),k),hombro=0); viste('hip_thrust',V); c=ba(h); barra(c,(1,0,0),E,discos=((.15,.05),(.15,.05))); cil(c-A3([.17,0,0]),c+A3([.17,0,0]),.042,E['tapiz'],18)
+    caja((0,.50,zb-.045),(1.05,.30,.09),E['tapiz'],bis=.02); [tubo((s*.42,.50,.03),(s*.42,.50,zb-.09),E['marco']) or 0 for s in(1,-1)]; [tubo((s*.42,.36,.025),(s*.42,.68,.025),E['marco']) for s in(1,-1)]; return dict(az=74,el=6)
 def extension_espalda(k):
     E=equipo(); g=math.radians(45); inc=L(45,128,k); cad=A3([0,0,.86]); d=A3([0,math.cos(g),-math.sin(g)]); 
     def m(h,R): return lados(lambda s:(h('spine_03',A3([-SG[s]*.075,-.155-(.035 if s=='l' else 0),1.315])),tuple(R['spine_03']@A3([0,-.2,-1.])),tuple(R['spine_03']@A3([SG[s]*.7,-.2,-1.])),))
@@ -67,7 +67,7 @@ def extension_espalda(k):
 def _mancuernas_al_costado(R,x=.10,cod=6): return lambda h,R:lados(lambda s:brazo(h,s,esp((x,.0,-1),s),esp((x*.4,-.06,-1),s),(0,1,-.06)))
 def bulgara(k):
     E=equipo(); inc=L(8,20,k); zb=.42; cy,cz=L((.10,.84),(.13,.545),k)
-    q=math.radians(L(42,8,k)); f=A3([0,math.cos(q),-math.sin(q)]); atras=(tuple(A3([-.10,.78,zb+.045])-f*.19),tuple(f),(-.10,-1,-.6),(0,-math.sin(q),-math.cos(q)),0)
+    q=math.radians(L(42,8,k)); f=A3([0,math.cos(q),-math.sin(q)]); atras=(tuple(A3([-.10,.78,zb-.032-.051*k+.07*k*k])-f*.19),tuple(f),(-.10,-1,-.6),(0,-math.sin(q),-math.cos(q)),0)
     P=dict(l=plano(.10,-.24,'l',6,polo=(.16,-1,0)),r=atras)
     V,h,R,M=posar(_mancuernas_al_costado(0,.21),P,cadera=(0,cy,cz),arriba=UP(inc),frente=(0,-1,0),cuello=(-2,-4)); viste('bulgara',V); mancuernas(M,E); caja((0,.72,zb-.035),(.95,.30,.07),E['tapiz'],bis=.02); [(tubo((s*.36,.72,.03),(s*.36,.72,zb-.07),E['marco']),tubo((s*.36,.58,.025),(s*.36,.86,.025),E['marco'])) for s in(1,-1)]; return dict(az=66,el=10)
 def zancadas(k):
@@ -105,7 +105,7 @@ def sissy(k):
     V,h,R,M=posar(m,P,cadera=cad,arriba=UP(-b),frente=(0,-1,0),cuello=(L(0,6,k),L(0,8,k)),hombro=0); viste('sissy',V); tubo((po[0],po[1],.03),(po[0],po[1],1.45),E['marco'],.045); tubo((po[0],-.45,.03),(po[0],.25,.03),E['marco'],.055); tubo((po[0]-.16,po[1],.03),(po[0]+.16,po[1],.03),E['marco'],.055); return dict(az=58,el=10)
 def gemelos_de_pie(k):
     E=equipo(); zc=.12; al=L(-20,36,k); P=lados(lambda s:en_punta(SG[s]*.12,-.12,s,3,al,z=zc,polo=(SG[s]*.05,-1,0))); A=(A3(P['l'][0])+A3(P['r'][0]))/2; cad=A3([0,A[1]-.012,A[2]+math.sqrt(pierna(4)**2-.0004)])
-    V,h,R,M=posar(lambda h,R:lados(lambda s:(hombro_de(h,s)+A3([SG[s]*.045,-.20,-.005]),(SG[s],0,0),(SG[s]*.6,-.2,-1))),P,cadera=cad,arriba=UP(2),frente=(0,-1,0),cuello=(0,0),hombro=.08); viste('gemelos_de_pie',V)
+    V,h,R,M=posar(lambda h,R:lados(lambda s:(hombro_de(h,s)+A3([SG[s]*.045,-.26,-.02]),(SG[s],0,0),(SG[s]*.6,-.2,-1))),P,cadera=cad,arriba=UP(2),frente=(0,-1,0),cuello=(0,0),hombro=.08); viste('gemelos_de_pie',V)
     caja((0,-.22,zc/2),(.52,.24,zc-.004),E['hierro'],bis=.01); yy=-.62
     for s in 'lr': q=hombro_de(h,s)+A3([-SG[s]*.055,-.02,.105]); caja(q,(.11,.26,.06),E['tapiz'],bis=.02); a=q+A3([0,-.10,.045]); tubo(a,(q[0],yy,1.62),E['marco'],.045); c=A3(M[s][0]); cil(c-A3([SG[s]*.06,0,0]),c+A3([SG[s]*.06,0,0]),.0165,E['goma'],12); cil(c-A3([SG[s]*.055,0,0]),a-A3([0,.0,.01]),.012,E['acero'],8)
     tubo((-.20,yy,1.62),(.20,yy,1.62),E['marco'],.06); tubo((0,yy,.03),(0,yy,1.62),E['marco'],.07); tubo((0,yy-.30,.03),(0,.25,.03),E['marco'],.06); tubo((-.32,.22,.03),(.32,.22,.03),E['marco'],.055); pila(E,0,yy-.22,L(0,.18,k)); return dict(az=128,el=9)

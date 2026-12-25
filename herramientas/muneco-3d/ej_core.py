@@ -3,14 +3,14 @@ from apoyo import *
 LT=float(np.linalg.norm(J['calf_l.head']-J['thigh_l.head'])); ROD=.072      # largo del muslo; altura de la rodilla apoyada en el suelo
 def de_rodillas(g,x=.10):
     # cadera sobre rodillas apoyadas en y = 0; g = cuánto va la cadera hacia adelante (-) o hacia los talones (+)
-    q=math.radians(g); return A3([0,LT*math.sin(q),ROD+LT*math.cos(q)]),lambda h,R:lados(lambda s:pie(h,s,(0,-math.sin(q),-math.cos(q)),(SG[s]*.0,1,.012),pf=80))
+    q=math.radians(g); return A3([0,LT*math.sin(q),ROD+LT*math.cos(q)]),lambda h,R:lados(lambda s:pie(h,s,(0,-math.sin(q),-math.cos(q)),(SG[s]*.0,1,.135),pf=52))
 def en_cintura(h,s): return (h('pelvis',A3([SG[s]*.168,.005,1.035])),(0,.25,-1),(SG[s]*1,.55,-.1),(-SG[s]*.35,-1,-.35))      # palma en la cintura, dedos adelante
 def crunch_polea(k):
     E=equipo(); cad,P=de_rodillas(L(20,24,k)); t=A3([0,-.60,1.62]); inc=L(8,16,k)
     def m(h,R):
         def f(s): g=h('head',A3([SG[s]*.150,-.075,1.655])); d=nz(A3([0,*(h('head',A3([0,-.06,1.66]))+nz(t-h('head',A3([0,-.06,1.66])))*.30)[1:]])-g); return (g,tuple(tron(R,(0,-1,L(.5,.35,k)),s)),tuple(tron(R,(.40,-.8,-1),s)))
         return lados(f)
-    V,h,R,M=posar(m,P,cadera=cad,arriba=UP(inc),frente=(0,-1,0),curva=L((-1,-1,-1),(17,19,14),k),cuello=L((2,4),(10,12),k),hombro=.05); viste('crunch_polea',V)
+    V,h,R,M=posar(m,P,cadera=cad,arriba=UP(inc),frente=(0,-1,0),curva=L((-1,-1,-1),(15,17,12),k),cuello=L((2,4),(10,12),k),hombro=.05); viste('crunch_polea',V)
     a=h('head',A3([0,-.06,1.66])); w=a+nz(t-a)*.30
     for s in 'lr': g=A3(M[s][0]); e=nz(M[s][1]); e=e if e@(w-g)>0 else -e; cil(g-e*.06,g+e*.06,.0125,E['goma'],10); cil(g+e*.055,w,.0125,E['goma'],10); cil(g-e*.085,g-e*.06,.024,E['goma'],12)
     cil(w,w+nz(t-w)*.05,.015,E['acero'],10); cable(w,t,E); polea(t,(1,0,0),E); tubo((0,-.60,1.68),(0,-.98,1.68),E['marco'],.05); pila(E,0,-1.02,L(0,.34,k),alto=1.66); tubo((-.30,-1.02,.03),(.30,-1.02,.03),E['marco'],.06); return dict(az=62,el=8)

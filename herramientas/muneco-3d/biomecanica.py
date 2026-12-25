@@ -3,7 +3,7 @@
 import sys, math, numpy as np
 import pose
 from pose import J, A3, nz, limpia
-from rangos import RANGOS
+from rangos import RANGOS, LIMITES, FUENTES
 ang=lambda u,v:math.degrees(math.acos(max(-1,min(1,float(nz(u)@nz(v))))))
 def medidas(h,R,barra=None,V=None,manos=None):
     p=lambda k,b=None:h(b or k.split('.')[0],J[k]); m={}
@@ -61,9 +61,14 @@ if __name__=='__main__':
     for n in (sys.argv[1].split(',') if len(sys.argv)>1 else E.TODOS):
         r=RANGOS.get(n)
         if not r: print('SIN RANGOS',n); mal+=1; continue
-        for k,reglas in r['mide'].items():
-            m=mide(n,k)
+        for f in r['fuentes']:
+            if f not in FUENTES: print('FUENTE QUE NO EXISTE',n,f); mal+=1
+        for k in (0,.5,1):
+            m=mide(n,k); reglas=r['mide'].get(k,{})
             for c in choques(): print('CHOCA',n,k,*c); mal+=1
+            for q,(a,b) in LIMITES.items():       # nadie dobla una articulación más de lo que se puede
+                for c in ([q] if q in m else [q+'_l',q+'_r']):
+                    if not a<=m[c]<=b: print('LÍMITE',n,k,c,m[c],f'[{a}, {b}]'); mal+=1
             for q,(a,b) in reglas.items():
                 for c in ([q] if q in m else [q+'_l',q+'_r']):
                     ok=a<=m[c]<=b; mal+=not ok; print(('ok   ' if ok else 'FUERA'),n,k,c,m[c],f'[{a}, {b}]')

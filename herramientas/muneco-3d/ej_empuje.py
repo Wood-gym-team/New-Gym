@@ -59,7 +59,7 @@ def cruce_polea(k):
 def flexiones_con_peso(k):
     E=equipo(); a=math.radians(L(15.6,.9,k)); P=lados(lambda s:en_punta(SG[s]*.09,1.02,s,0,L(74,86,k),polo=(0,-.2,-1)))
     t=(A3(P['l'][0])+A3(P['r'][0]))/2; up=A3([0,-math.cos(a),math.sin(a)]); fr=A3([0,-math.sin(a),-math.cos(a)]); cad=t+up*math.sqrt(pierna(3)**2-.015**2)
-    V,h,R,M=posar(par(lambda s:((s*.32,-.16,.002),(s,0,0),(s*.75,.75,.35),(s*.0,-1,0))),P,cadera=cad,arriba=up,frente=fr,curva=(0,0,0),cuello=(4,6),hombro=L(.06,0,k),abiertas=True); viste('flexiones_con_peso',V)
+    V,h,R,M=posar(par(lambda s:((s*.32,-.195,.002),(s,0,0),(s*.75,.75,.35),(s*.0,-1,0))),P,cadera=cad,arriba=up,frente=fr,curva=(0,0,0),cuello=(4,6),hombro=L(.06,0,k),abiertas=True); viste('flexiones_con_peso',V)
     c=h('spine_03',J['spine_03.head']+A3([0,.112,.10])); q=V[(np.abs(V[:,0])<.12)&(np.abs(V[:,1]-c[1])<.12)&(V[:,2]>c[2]-.1)]; n=A3([0,math.sin(a),math.cos(a)]); c=c+n*(max((q-c)@n)+.012); disco(c,n,E,.17,.035); return dict(az=62,el=16)
 def lateral_mancuernas(k):
     E=equipo(); el=math.radians(L(12,90,k)); pl=math.radians(L(30,41,k)); C=J['upperarm_l.head']; ra=alcance(12); u=A3([math.sin(el)*math.cos(pl),-math.sin(el)*math.sin(pl),-math.cos(el)]); q=C

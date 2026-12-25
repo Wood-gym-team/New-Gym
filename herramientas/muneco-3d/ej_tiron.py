@@ -101,11 +101,11 @@ def pec_deck_inverso(k):
     for s in 'lr': c=A3(M[s][0]); manilla(c,(0,0,1),E,l=.075); o=A3([SG[s]*.235,.03,1.56]); e=A3([c[0],c[1],1.56]); cil(o-A3([0,0,.03]),o+A3([0,0,.03]),.04,E['hierro'],16); tubo(o,e,E['marco'],.045); cil((c[0],c[1],c[2]+.05),e,.014,E['acero'],10)
     pila(E,0,-.75,L(0,.26,k)); return dict(az=140,el=16)
 def vuelos_posteriores(k):
-    E=equipo(); z=.45; inc=52; cad=(0,-.02,z+.13); P=lados(lambda s:((SG[s]*.13,-.52,TOB),abierto(SG[s],6),(SG[s]*.1,-1,1)))
+    E=equipo(); z=.45; inc=45; cad=(0,-.02,z+.13); P=lados(lambda s:((SG[s]*.13,-.52,TOB),abierto(SG[s],6),(SG[s]*.1,-1,1)))
     def m(h,R):
         def f(s): u=va(esp((.10,.16,-1),s),tron(R,D(86,-2),s),k); return brazo(h,s,u,dobla(u,18,va(esp((-.6,-.6,0),s),tron(R,(0,-1,0),s),k)),va(esp((-.45,1,0),s),tron(R,(0,0,-1),s),k))
         return lados(f)
-    V,h,R,M=posar(m,P,cadera=cad,arriba=UP(inc),frente=(0,-1,0),curva=(3,3,2),cuello=(4,-8),hombro=L(.10,-.02,k)); viste('vuelos_posteriores',V); mancuernas(M,E); banco(E,z,y0=-.14,y1=.90); return dict(az=128,el=22)
+    V,h,R,M=posar(m,P,cadera=cad,arriba=UP(inc),frente=(0,-1,0),curva=(6,6,4),cuello=(4,-8),hombro=L(.10,-.02,k)); viste('vuelos_posteriores',V); mancuernas(M,E); banco(E,z,y0=-.14,y1=.90); return dict(az=128,el=22)
 def _curl(k,ident,agarre,ab=0,codo=(10,132)):
     a,P=de_pie(rod=8,x=.14,inc=0,y=.035); co=L(*codo,k); c=math.radians(co)
     def m(h,R):
