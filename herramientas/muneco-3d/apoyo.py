@@ -73,6 +73,10 @@ def posar(manos,pies,n=5,calla=False,**kw):
 def de_pie(rod=8,x=.15,g=12,inc=0,y=0):
     # de pie: cadera y pies para una rodilla apenas doblada
     return dict(cadera=(0,y,cadera_z(rod,y-.03,x-.105)),arriba=UP(inc),frente=(0,-1,0)),lados(lambda s:plano(SG[s]*x,.03,s,g))
+def al_alcance(h,s,p):
+    # si la pierna no llega al tobillo p, lo acerca a la cadera: el pie de atrás se despega cuando el cuerpo ya se fue
+    c=h('pelvis',J[f'thigh_{s}.head']); d=A3(p[0])-c; n=float(np.linalg.norm(d)); m=pierna(5)
+    return p if n<=m else (tuple(c+d*m/n),*p[1:])
 def agachado(rod,tib,inc,x=.15,g=12,y=.03,z=0):
     # pies enteros en el suelo, rodilla doblada `rod` grados y canilla inclinada `tib` hacia adelante: la cadera queda donde corresponde
     lt=np.linalg.norm(J['calf_l.head']-J['thigh_l.head']); lc=np.linalg.norm(J['foot_l.head']-J['calf_l.head']); ab=(x-J['thigh_l.head'][0])/pierna(rod); dy=(lt*math.sin(math.radians(rod-tib))-lc*math.sin(math.radians(tib)))*math.sqrt(1-ab*ab)      # con los pies abiertos la pierna se ve más corta de lado

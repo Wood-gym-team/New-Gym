@@ -15,6 +15,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
+| 2026-12-25 | Claude (sesión "Imágenes propias de ejercicios") | `claude/modest-archimedes-21rn36` | Animaciones del modelo de Italo en vez de las fotos (`IMG` y `exMov` en `app/index.html`, y donde se usan). **No fusionar** hasta que Italo apruebe el cambio y se aclaren los derechos del modelo |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
