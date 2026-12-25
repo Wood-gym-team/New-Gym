@@ -35,8 +35,8 @@ def press_banca_maquina(k):
     E=equipo(); z=.45; cad=(0,0,z+.128); el,pl=L((62,8),(80,78),k)
     def m(h,R): return lados(lambda s:brazo(h,s,tron(R,D(el,pl),s),esp((L(.0,-.06,k),-1,L(.02,.03,k)),s),(SG[s],0,-.12)))
     V,h,R,M=posar(m,PIES_SENT,cadera=cad,arriba=UP(-6),frente=(0,-1,0),curva=(0,-2,-2),cuello=(0,4),hombro=L(0,.10,k)); viste('press_banca_maquina',V)
-    respaldo(E,cad,-6,largo=.80,sep=.128,patas=False); asiento(E,z,-.02,.38); tubo((0,.24,.03),(0,.24,1.62),E['marco'],.07); tubo((0,-.02,.03),(0,.75,.03),E['marco'],.06); tubo((-.32,.24,.03),(.32,.24,.03),E['marco'],.06); tubo((-.46,.24,1.59),(.46,.24,1.59),E['marco'],.06)
-    for s in 'lr': c=A3(M[s][0]); manilla(c,M[s][1],E); e=c+A3([SG[s]*.10,0,0]); cil(c+nz(M[s][1])*.05,e,.014,E['acero'],10); tubo(e,(SG[s]*.44,.24,1.59),E['marco'],.045)
+    respaldo(E,cad,-6,largo=.80,sep=.128,patas=False); asiento(E,z,-.02,.38); tubo((0,.24,.03),(0,.24,1.65),E['marco'],.07); tubo((0,-.02,.03),(0,.75,.03),E['marco'],.06); tubo((-.32,.24,.03),(.32,.24,.03),E['marco'],.06); tubo((-.46,-.05,1.62),(.46,-.05,1.62),E['marco'],.06); tubo((0,.24,1.62),(0,-.05,1.62),E['marco'],.06)      # el eje va sobre la cabeza: así la palanca no cambia de largo
+    for s in 'lr': c=A3(M[s][0]); manilla(c,M[s][1],E); e=c+A3([SG[s]*.10,0,0]); cil(c+nz(M[s][1])*.05,e,.014,E['acero'],10); tubo(e,(SG[s]*.44,-.05,1.62),E['marco'],.045)
     pila(E,0,.70,L(0,.26,k)); tubo((0,.24,1.62),(0,.70,1.52),E['marco'],.05); return dict(az=48,el=14)
 def pec_deck(k):
     E=equipo(); z=.45; cad=(0,0,z+.128); el,pl=L((82,2),(82,84),k)
@@ -95,8 +95,8 @@ def _press_hombro(k,ident,inc=-10):
 def press_hombro_mancuernas(k):
     E=equipo(); V,h,R,M,z,cad=_press_hombro(k,'press_hombro_mancuernas'); mancuernas(M,E); respaldo(E,cad,-10,largo=.80,sep=.128); asiento(E,z,-.02,.36); return dict(az=32,el=14)
 def press_hombro_maquina(k):
-    E=equipo(); V,h,R,M,z,cad=_press_hombro(k,'press_hombro_maquina'); respaldo(E,cad,-10,largo=.80,sep=.128,patas=False); asiento(E,z,-.02,.38); tubo((0,.30,.03),(0,.42,1.30),E['marco'],.07); tubo((0,-.02,.03),(0,.95,.03),E['marco'],.06); tubo((-.32,.30,.03),(.32,.30,.03),E['marco'],.06); tubo((-.48,.42,1.27),(.48,.42,1.27),E['marco'],.06)
-    for s in 'lr': c=A3(M[s][0]); manilla(c,M[s][1],E); e=c+A3([SG[s]*.10,0,0]); cil(c,e,.014,E['acero'],10); p=e+A3([0,.16,0]); tubo(e,p,E['marco'],.04); tubo(p,(SG[s]*.46,.42,1.27),E['marco'],.045)
+    E=equipo(); V,h,R,M,z,cad=_press_hombro(k,'press_hombro_maquina'); respaldo(E,cad,-10,largo=.80,sep=.128,patas=False); asiento(E,z,-.02,.38); tubo((0,.30,.03),(0,.45,1.30),E['marco'],.07); tubo((0,-.02,.03),(0,.95,.03),E['marco'],.06); tubo((-.32,.30,.03),(.32,.30,.03),E['marco'],.06); tubo((-.50,.45,1.27),(.50,.45,1.27),E['marco'],.06)
+    for s in 'lr': c=A3(M[s][0]); manilla(c,M[s][1],E); e=c+A3([SG[s]*.10,0,0]); cil(c,e,.014,E['acero'],10); tubo(e,(SG[s]*.48,.45,1.27),E['marco'],.045)
     pila(E,0,.90,L(0,.30,k)); return dict(az=36,el=14)
 def press_arnold(k):
     E=equipo(); z=.45; cad=(0,0,z+.128); el,pl=L((48,82),(168,24),k); q=math.pi*min(1,k*1.15)

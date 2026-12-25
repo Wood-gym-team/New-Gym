@@ -47,6 +47,11 @@ FUENTES={
  'remo_menton':('Remo al mentón con agarre de 0,5, 1 y 2 veces el ancho de hombros: más ancho, más hombro y trapecio y menos bíceps','McAllister et al. 2013','https://pubmed.ncbi.nlm.nih.gov/22362088/'),
  'remo_invertido':('Remo invertido con cuatro variantes de agarre y pies: activa mucho dorsal, trapecio, hombro posterior y bíceps','Youdas et al. 2016','https://pubmed.ncbi.nlm.nih.gov/26422610/'),
  'pullover':('Pullover con barra y jalón con brazos rectos: el jalón activa más el dorsal','Muyor y López-Miñarro 2022','https://digitum.um.es/entities/publication/ef7df07d-cfcb-49eb-a134-843acdc608f4'),
+ 'aperturas':('Aperturas con mancuernas comparadas con el press de banca: activan el pecho, aunque menos que el press','Solstad et al. 2020',pmc(7675616)),
+ 'elevacion_frontal':('La elevación frontal activa sobre todo el hombro anterior y el pecho','Coratella et al. 2020',pmc(7503819)),
+ 'rotacion_externa':('Siete ejercicios de rotación externa, entre ellos acostado de lado y de pie con el codo pegado al cuerpo','Reinold et al. 2004','https://pubmed.ncbi.nlm.nih.gov/15296366/'),
+ 'vuelos_agarre':('Apertura hacia atrás en máquina: con las palmas enfrentadas trabaja más el hombro posterior que con las palmas hacia abajo','Schoenfeld et al. 2013','https://pubmed.ncbi.nlm.nih.gov/23302754/'),
+ 'triceps_ejercicios':('Midió el tríceps en ocho ejercicios, entre ellos patada, polea con barra y con cuerda, extensión acostado y sobre la cabeza','Boehler, tesis de la Universidad de Wisconsin-La Crosse','https://minds.wisc.edu/items/4876923b-3a14-47c3-9a69-decf731bd027'),
 }
 # media más una desviación de Moromizato 2016; el tobillo con carga usa Baumbach 2014 y el hombro hacia atrás se mira en cada ejercicio
 LIMITES={'codo':(-10,148),'rodilla':(-8,154),'cadera_flex':(-21,135),'tobillo':(-46,58),'muneca':(-99,90),'columna':(-37,45),'columna_lado':(-28,28),'columna_giro':(-59,59),'hombro_abre':(0,180)}
@@ -63,6 +68,11 @@ FLEX=junta(RECTA,todo(linea_cuerpo=(0,8),linea_cadera=(0,8)),{0:{'codo':(0,25)}}
 BRAZOS=['brazos estirados: solo suben los hombros, sin girarlos','los hombros recorren unos 10 cm']; MENT=['los codos paran a la altura de los hombros']; DOMI=['sube hasta pasar el mentón sobre la barra','parte con los brazos estirados']; COLGA=['cuerpo recto de cabeza a talones','el pecho va hacia las manos']
 ENCOGE=junta(PIE,todo(codo=(0,12),hombro_abre=(5,30))); MENTON=junta(PIE,{0:{'codo':(0,12)},1:{'hombro_abre':(75,90),'codo':(85,120)}}); DOMINA=junta(SENTADO,todo(tronco=(0,25),antebrazo_vert=(0,35)),{0:{'codo':(0,18),'hombro_abre':(140,175)},1:{'codo':(110,145)}})
 INCLINA=junta(RECTA,todo(tronco=(40,70),antebrazo_vert=(165,180),rodilla=(15,45)),{0:{'codo':(0,12)}}); COLGADO=junta(RECTA,todo(linea_cuerpo=(0,8),linea_cadera=(0,8)))
+APER=junta(CODO_FIJO(10,35),{0:{'hombro_plano':(70,95)},1:{'hombro_plano':(-20,10)}}); APE=['codo apenas doblado y sin cambiar','el brazo baja hasta la altura del cuerpo, no más']; MANC='el estudio usó mancuernas, no poleas'
+FRONT=junta(PIE,todo(codo=(0,30)),{0:{'hombro_abre':(8,35)},1:{'hombro_abre':(95,120),'hombro_plano':(70,100)}}); FRO=['las manos paran a la altura de los ojos','el tronco no se balancea']
+LAT=junta(CODO_FIJO(3,25),{0:{'hombro_abre':(0,28)},.5:{'hombro_plano':(15,42)},1:{'hombro_abre':(80,100),'hombro_plano':(20,42)}}); LAT1={k:{(q if q[-2:]=='_l' else q+'_l'):v for q,v in d.items()} for k,d in LAT.items()}
+VUE=junta(CODO_FIJO(8,30),{1:{'hombro_abre':(70,95),'hombro_plano':(-20,10)}}); VUEL=['codo apenas doblado y sin cambiar','los brazos suben en línea con los hombros']
+CODO=lambda a,b,c,d:{0:{'codo':(a,b)},1:{'codo':(c,d)}}; QUI='el brazo no se mueve: solo trabaja el codo'
 VERT='antebrazo casi vertical bajo el peso'; NEU='columna neutra'; ESCO='el tronco no se balancea'
 RANGOS={
  # empuje
@@ -71,7 +81,7 @@ RANGOS={
  'press_banca_maquina':R_(junta(SENTADO,{0:{'codo':(70,110),'hombro_abre':(45,75),'antebrazo_vert':(78,100)},1:{'codo':(0,20),'hombro_abre':(45,90)}}),['banca_45'],['la mano empuja horizontal, a la altura del pecho']),
  'press_inclinado_mancuernas':R_(junta(BANCO,todo(tronco=(60,75)),{0:{'codo':(0,20),'antebrazo_vert':(0,15)},1:{'hombro_abre':(45,75),'codo':(85,115),'antebrazo_vert':(0,15)}}),['inclinado_30','banca_apertura'],[VERT]),
  'press_inclinado_smith':R_(junta(BANCO,todo(tronco=(60,75)),{1:{'hombro_abre':(45,75),'antebrazo_vert':(0,20),'barra_cuerpo':(1.3,8)}}),['inclinado_30','banca_apertura'],['la barra baja a la parte alta del pecho','la barra de la Smith solo sube y baja recta']),
- 'aperturas_mancuernas':R_(junta(BANCO,CODO_FIJO(10,35),{0:{'hombro_plano':(70,95)},1:{'hombro_abre':(65,90),'hombro_plano':(-20,10)}}),[],['codo apenas doblado y sin cambiar','el brazo baja hasta la altura del cuerpo, no más']),
+ 'aperturas_mancuernas':R_(junta(BANCO,CODO_FIJO(10,35),{0:{'hombro_plano':(70,95)},1:{'hombro_abre':(65,90),'hombro_plano':(-20,10)}}),['aperturas'],['codo apenas doblado y sin cambiar','el brazo baja hasta la altura del cuerpo, no más']),
  'pec_deck':R_(junta(SENTADO,CODO_FIJO(20,40),{0:{'hombro_plano':(-15,15)},1:{'hombro_plano':(70,100)}}),[],['codo casi fijo','manos a la altura del pecho']),
  'cruce_polea':R_(junta(RECTA,CODO_FIJO(10,35),{0:{'hombro_plano':(-15,20)},1:{'hombro_plano':(80,115)}},todo(tronco=(5,25))),[],['codo casi fijo','tronco levemente adelante']),
  'flexiones_con_peso':R_(junta(RECTA,todo(linea_cuerpo=(0,8),linea_cadera=(0,8)),{0:{'codo':(0,15)},1:{'codo':(80,122),'hombro_abre':(30,75)}}),['flexion_codo'],['aquí baja un poco más que los 90 grados del estudio, hasta rozar el suelo con el pecho']),
@@ -83,7 +93,7 @@ RANGOS={
  'lateral_polea':R_(junta(PIE,{0:{'hombro_abre_l':(0,25)},.5:{'hombro_plano_l':(15,40)},1:{'hombro_abre_l':(80,95),'codo_l':(5,25)}}),['lateral_90','plano_escapula'],['codo apenas doblado',ESCO]),
  'lateral_maquina':R_(junta(RECTA,todo(codo=(80,100),tronco=(0,8)),{0:{'hombro_abre':(0,25)},.5:{'hombro_plano':(10,40)},1:{'hombro_abre':(80,95)}}),['lateral_90','plano_escapula'],['codo a 90 porque empuja el rodillo con el brazo']),
  'triceps_polea':R_(junta(RECTA,todo(hombro_abre=(0,30),tronco=(0,20)),{0:{'codo':(85,120)},1:{'codo':(0,12)}}),['triceps_cabeza'],['el brazo no se mueve: solo se estira el codo']),
- 'press_frances':R_(junta(BANCO,todo(hombro_abre=(75,110)),{0:{'codo':(0,15)},1:{'codo':(100,130)}}),[],['el brazo no se mueve: solo se dobla el codo']),
+ 'press_frances':R_(junta(BANCO,todo(hombro_abre=(75,110)),{0:{'codo':(0,15)},1:{'codo':(100,130)}}),['triceps_ejercicios'],['el brazo no se mueve: solo se dobla el codo']),
  # empuje: variantes
  'press_banca_ancho':R_(junta(BANCO,{0:{'codo':(0,15),'barra_hombro':(-5,5),'agarre_hombros':(1.9,2.1)},1:{'hombro_abre':(60,82),'antebrazo_vert':(0,20),'barra_cuerpo':(1.3,3.5)}}),['banca_agarre','banca_posicion','banca_apertura'],[TOCA,JUNTAS]),
  'press_banca_smith':R_(junta(BANCO,{0:{'codo':(0,15)},1:{'hombro_abre':(45,75),'antebrazo_vert':(0,20),'barra_cuerpo':(1.3,3.5)}}),['banca_apertura'],['la barra toca el pecho abajo',SMITH]),
@@ -130,7 +140,7 @@ RANGOS={
  'remo_t':R_(junta(RECTA,todo(tronco=(40,70),rodilla=(15,45)),{0:{'codo':(0,25)},1:{'codo':(80,120),'hombro_abre':(15,50)}}),['remo_apertura'],[NEU,ESCO]),
  'remo_mancuerna':R_(junta(RECTA,todo(tronco=(65,90),antebrazo_vert_l=(165,180)),{0:{'codo_l':(0,15)},1:{'codo_l':(85,120),'hombro_abre_l':(15,50)}}),['remo_apertura'],[NEU,'una rodilla y una mano apoyadas en el banco']),
  'remo_pecho_apoyado':R_(junta(RECTA,todo(antebrazo_vert=(165,180)),{0:{'codo':(0,15)},1:{'codo':(75,115),'hombro_abre':(20,60)}}),['remo_apertura'],['el pecho no se despega del respaldo']),
- 'remo_maquina':R_(junta(RECTA,todo(antebrazo_vert=(78,100),tronco=(0,10)),{0:{'codo':(0,30)},1:{'codo':(100,140),'hombro_abre':(20,60)}}),['remo_apertura'],['la mano viaja horizontal']),
+ 'remo_maquina':R_(junta(RECTA,todo(antebrazo_vert=(72,104),tronco=(0,10)),{0:{'codo':(0,30)},1:{'codo':(100,140),'hombro_abre':(20,60)}}),['remo_apertura'],['las manos llegan al abdomen siguiendo el arco de la palanca','el antebrazo se aparta hasta 18 grados de la horizontal']),
  'remo_polea_baja':R_(junta(RECTA,todo(tronco=(0,15),rodilla=(10,40)),{0:{'codo':(0,15)},1:{'codo':(90,125),'hombro_abre':(10,45),'antebrazo_vert':(80,100)}}),['remo_apertura'],[NEU,'la manilla llega al abdomen']),
  'pec_deck_inverso':R_(junta(RECTA,CODO_FIJO(5,25),{0:{'hombro_plano':(70,100)},1:{'hombro_plano':(-20,10)}},todo(hombro_abre=(70,95))),['remo_apertura'],['la fuente midió el remo sentado, no este ejercicio','codo casi fijo','brazos a la altura del hombro']),
  'vuelos_posteriores':R_(junta(CODO_FIJO(10,30),todo(tronco=(45,80),columna=(-6,20)),{1:{'hombro_abre':(70,95),'hombro_plano':(-20,10)}}),['remo_apertura'],['la fuente midió el remo sentado, no este ejercicio','sentado con el tronco sobre los muslos la espalda se curva un poco: no hay carga pesada','los brazos suben en línea con los hombros']),
@@ -176,6 +186,50 @@ RANGOS={
  'remo_polea_cuerda_alto':R_(junta(RECTA,todo(tronco=(0,15)),{0:{'codo':(0,15)},1:{'codo':(90,125),'hombro_abre':(10,45)}}),['remo_apertura'],[NEU,'la manilla llega al abdomen']),
  'remo_invertido':R_(junta(COLGADO,{0:{'codo':(0,10)},1:{'codo':(110,145),'hombro_abre':(40,80),'barra_cuerpo':(1.3,10)}}),['remo_invertido'],COLGA),
  'remo_trx':R_(junta(COLGADO,{0:{'codo':(0,15)},1:{'codo':(100,140),'hombro_abre':(20,60)}}),['remo_invertido'],[*COLGA,'mientras más acostado, más difícil']),
+ # hombro y aperturas
+ 'aperturas_inclinadas':R_(junta(BANCO,APER,todo(tronco=(55,75))),['aperturas','inclinado_30'],APE),
+ 'aperturas_declinadas':R_(junta(BANCO,APER,todo(tronco=(105,120))),['aperturas','banca_posicion'],APE),
+ 'aperturas_polea_plano':R_(junta(BANCO,APER),['aperturas'],[*APE,MANC]),
+ 'aperturas_polea_inclinado':R_(junta(BANCO,APER,todo(tronco=(55,75))),['aperturas','inclinado_30'],[*APE,MANC]),
+ 'cruce_polea_baja':R_(junta(RECTA,CODO_FIJO(10,30),todo(tronco=(0,20)),{0:{'hombro_abre':(20,55),'hombro_plano':(-15,20)},1:{'hombro_abre':(80,110),'hombro_plano':(80,115)}}),[],['codo casi fijo','las manos suben hasta la altura del pecho alto']),
+ 'aperturas_polea_un_brazo':R_(junta(RECTA,todo(codo_l=(10,30),columna_giro=(-3,3),tronco=(0,15)),{0:{'hombro_abre_l':(70,95),'hombro_plano_l':(-15,15)},1:{'hombro_plano_l':(95,130)}}),[],['codo casi fijo','la mano cruza hacia la cadera contraria y el tronco no gira']),
+ 'elevacion_frontal_mancuernas':R_(FRONT,['elevacion_frontal'],FRO),
+ 'elevacion_frontal_barra':R_(junta(FRONT,todo(agarre_hombros=(.9,1.3))),['elevacion_frontal'],FRO),
+ 'elevacion_frontal_disco':R_(FRONT,['elevacion_frontal'],[*FRO,'el disco se toma por los lados']),
+ 'elevacion_frontal_polea':R_(junta(PIE,todo(codo_l=(0,30)),{0:{'hombro_abre_l':(8,35)},1:{'hombro_abre_l':(95,120),'hombro_plano_l':(70,110)}}),['elevacion_frontal'],[*FRO,'el cable pasa entre las piernas']),
+ 'lateral_sentado':R_(junta(RECTA,LAT,todo(tronco=(0,8))),['lateral_90','plano_escapula'],['codo apenas doblado',ESCO]),
+ 'lateral_un_brazo':R_(junta(RECTA,LAT1,todo(tronco=(5,15))),['lateral_90','plano_escapula'],['codo apenas doblado','el cuerpo se inclina derecho, como una tabla']),
+ 'lateral_polea_baja':R_(junta(PIE,LAT1),['lateral_90','plano_escapula'],['codo apenas doblado',ESCO]),
+ 'lateral_inclinado':R_(junta(RECTA,todo(codo_l=(0,20)),{0:{'hombro_abre_l':(5,30)},1:{'hombro_abre_l':(80,100),'hombro_plano_l':(15,42)}}),['lateral_90','plano_escapula'],['el estudio midió la elevación de pie, no acostado','el cuerpo queda apoyado de lado']),
+ 'elevacion_y':R_(junta(PIE,todo(codo=(0,15),hombro_plano=(25,45)),{0:{'hombro_abre':(0,28)},1:{'hombro_abre':(80,95)}}),['lateral_90','plano_escapula'],['pulgares hacia arriba']),
+ 'press_cubano':R_(junta(PIE,{0:{'codo':(5,25),'hombro_abre':(0,20)},.5:{'codo':(70,100),'hombro_abre':(75,95),'antebrazo_vert':(80,100)},1:{'codo':(0,22),'hombro_abre':(155,180),'antebrazo_vert':(0,12)}}),['rotacion_externa'],['el codo queda a la altura del hombro mientras gira el antebrazo','el estudio midió la rotación con el brazo a 90 grados, no el ejercicio completo']),
+ 'rotacion_externa_polea':R_(junta(PIE,todo(codo_l=(78,100),hombro_abre_l=(0,20),antebrazo_vert_l=(80,100))),['rotacion_externa'],['el codo no se despega del cuerpo','el antebrazo gira unos 100 grados']),
+ 'rotacion_externa_mancuerna':R_(junta(RECTA,todo(codo_l=(78,100),hombro_abre_l=(0,20))),['rotacion_externa'],['el codo no se despega del cuerpo','la cabeza descansa sobre el brazo de abajo']),
+ 'vuelos_polea':R_(junta(PIE,VUE,todo(hombro_abre=(75,95)),{0:{'hombro_plano':(80,105)}}),['vuelos_agarre'],[*VUEL,'el estudio usó una máquina, no poleas']),
+ 'vuelos_inclinado':R_(junta(RECTA,VUE,todo(tronco=(55,80),rodilla=(10,40))),['vuelos_agarre'],[*VUEL,'la frente se apoya y el tronco no se mueve']),
+ 'vuelos_acostado':R_(junta(RECTA,VUE,todo(tronco=(40,65))),['vuelos_agarre'],[*VUEL,'el pecho no se despega del cojín']),
+ 'vuelos_de_pie':R_(junta(RECTA,VUE,todo(tronco=(55,80),rodilla=(10,40))),['vuelos_agarre'],[*VUEL,NEU]),
+ 'vuelos_polea_baja':R_(junta(RECTA,todo(codo_l=(8,30),tronco=(55,80),rodilla=(10,40)),{0:{'hombro_plano_l':(80,125)},1:{'hombro_abre_l':(70,95),'hombro_plano_l':(-20,10)}}),['vuelos_agarre'],[*VUEL,NEU,'la otra mano se apoya en el muslo']),
+ 'remo_cara_cuerda':R_(junta(RECTA,todo(tronco=(0,10),hombro_abre=(75,100)),{0:{'codo':(0,20),'hombro_plano':(70,95)},1:{'codo':(85,125),'hombro_plano':(-20,10)}}),['remo_apertura'],['codos a la altura del hombro','la cuerda llega a la cara']),
+ 'remo_posterior_barra':R_(junta(RECTA,todo(tronco=(55,75),rodilla=(15,45),agarre_hombros=(1.7,2.2),antebrazo_vert=(150,180)),{0:{'codo':(0,15)},1:{'codo':(85,125),'hombro_abre':(75,105),'hombro_plano':(-25,10)}}),['remo_apertura'],[NEU,'codos abiertos: la barra llega al pecho alto']),
+ # tríceps
+ 'triceps_polea_barra':R_(junta(RECTA,todo(hombro_abre=(0,30),tronco=(0,20)),CODO(85,120,0,12)),['triceps_cabeza','triceps_ejercicios'],[QUI]),
+ 'triceps_polea_v':R_(junta(RECTA,todo(hombro_abre=(0,30),tronco=(0,20)),CODO(85,120,0,12)),['triceps_cabeza','triceps_ejercicios'],[QUI,'la barra en V deja la muñeca más derecha']),
+ 'triceps_polea_supino':R_(junta(RECTA,todo(hombro_abre=(0,30),tronco=(0,20)),CODO(85,120,0,12)),['triceps_cabeza'],[QUI,'palmas hacia arriba']),
+ 'triceps_polea_un_brazo':R_(junta(RECTA,todo(hombro_abre_l=(0,30),tronco=(0,20)),{0:{'codo_l':(85,120)},1:{'codo_l':(0,12)}}),['triceps_cabeza'],[QUI]),
+ 'triceps_maquina':R_(junta(RECTA,todo(hombro_abre=(40,85),hombro_plano=(80,100),tronco=(0,12)),CODO(95,125,0,15)),[],['el codo queda alineado con el eje de la máquina',QUI]),
+ 'rompecraneos_mancuernas':R_(junta(BANCO,todo(hombro_abre=(75,110)),CODO(0,15,100,130)),['triceps_ejercicios'],[QUI,'el estudio usó barra; aquí son mancuernas']),
+ 'triceps_polea_tumbado':R_(junta(BANCO,todo(hombro_abre=(75,110)),CODO(0,15,100,130)),['triceps_ejercicios'],[QUI,'el estudio usó barra; aquí es polea']),
+ 'frances_tras_nuca':R_(junta(BANCO,todo(hombro_abre=(105,130)),CODO(0,15,95,130)),['triceps_ejercicios'],[QUI,'el brazo va inclinado hacia la cabeza y la barra baja detrás']),
+ 'frances_inclinado':R_(junta(BANCO,todo(hombro_abre=(130,160),tronco=(40,60)),CODO(0,15,100,130)),['triceps_ejercicios','triceps_cabeza'],[QUI]),
+ 'press_jm':R_(junta(BANCO,todo(agarre_hombros=(.85,1.15)),CODO(0,18,110,140),{0:{'hombro_abre':(70,95)},1:{'hombro_abre':(25,50)}}),[],['los codos van hacia los pies y la barra baja al mentón']),
+ 'press_tate':R_(junta(BANCO,CODO(0,15,110,145),{1:{'hombro_plano':(20,70)}}),[],['codos hacia afuera: las mancuernas bajan juntas al centro del pecho']),
+ 'triceps_mancuerna_sobre_cabeza':R_(junta(PIE,todo(hombro_abre=(155,180)),CODO(100,130,0,15)),['triceps_cabeza','triceps_ejercicios'],[QUI,'los codos quedan cerca de la cabeza']),
+ 'triceps_sentado_mancuerna':R_(junta(RECTA,todo(hombro_abre=(155,180),tronco=(0,15)),CODO(100,130,0,15)),['triceps_cabeza','triceps_ejercicios'],[QUI,'los codos quedan cerca de la cabeza']),
+ 'triceps_polea_tras_nuca_un_brazo':R_(junta(RECTA,todo(hombro_abre_l=(155,180),tronco=(0,8)),{0:{'codo_l':(0,15)},1:{'codo_l':(100,130)}}),['triceps_cabeza'],[QUI,'el codo apunta al techo']),
+ 'triceps_cuerda_sobre_cabeza':R_(junta(RECTA,todo(hombro_abre=(140,175),tronco=(20,40)),CODO(100,125,0,15)),['triceps_cabeza','triceps_ejercicios'],[QUI,'la espalda no se arquea']),
+ 'patada_triceps':R_(junta(RECTA,todo(tronco=(65,90),hombro_abre_l=(0,30)),{0:{'codo_l':(80,100),'antebrazo_vert_l':(160,180)},1:{'codo_l':(0,15)}}),['triceps_ejercicios'],['el brazo queda paralelo al tronco y quieto']),
+ 'patada_triceps_dos':R_(junta(RECTA,todo(tronco=(55,80),hombro_abre=(0,30),rodilla=(10,40)),{0:{'codo':(80,100),'antebrazo_vert':(155,180)},1:{'codo':(0,15)}}),['triceps_ejercicios'],['el brazo queda paralelo al tronco y quieto',NEU]),
  # pierna
  'sentadilla':R_(junta(RECTA,todo(barra_medio_pie=(-4,4),rodilla_punta=(0,12)),{0:{'rodilla':(0,12)},1:{'muslo_horiz':(-12,2),'rodilla':(100,125),'tibia':(15,40),'tronco':(20,45)}}),['paralela','sentadilla_partes','rodilla_recorrido','tobillo_carga'],['barra sobre el medio del pie, para que el peso quede sobre la base de apoyo','rodilla en la línea del pie',NEU]),
  'hack_smith':R_(junta(SENTADO,todo(tronco=(20,35)),{0:{'rodilla':(0,15)},1:{'rodilla':(90,120),'tobillo':(-30,15)}}),['rodilla_recorrido','sentadilla_partes'],['espalda y cadera pegadas al respaldo','no se traba la rodilla arriba']),

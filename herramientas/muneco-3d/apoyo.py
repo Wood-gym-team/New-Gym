@@ -74,6 +74,10 @@ def de_pie(rod=8,x=.15,g=12,inc=0,y=0):
     # de pie: cadera y pies para una rodilla apenas doblada
     return dict(cadera=(0,y,cadera_z(rod,y-.03,x-.105)),arriba=UP(inc),frente=(0,-1,0)),lados(lambda s:plano(SG[s]*x,.03,s,g))
 def sentado(z,inc=0,y=0): return dict(cadera=(0,y,z+.128),arriba=UP(inc),frente=(0,-1,0))      # z = altura del asiento
+def arco(o,p0,p1,k):
+    # punto de una palanca que gira en `o` (y, z) entre p0 y p1: la palanca no cambia de largo
+    o,p0,p1=A3(o,float),A3(p0,float),A3(p1,float); r=(np.linalg.norm(p0-o)+np.linalg.norm(p1-o))/2; u=va([0,*(p0-o)],[0,*(p1-o)],k); return o+u[1:]*r
+def en_arco(m,yz): return {s:((m[s][0][0],float(yz[0]),float(yz[1])),*m[s][1:]) for s in m}      # deja las manos en esa y, z sin tocar lo demás
 # ---------- piezas de gimnasio
 def banco(E,z=.45,y0=-.25,y1=.97):
     c=(y0+y1)/2; caja((0,c,z-.035),(.30,y1-y0,.07),E['tapiz'],bis=.02); a,b=y0+.13,y1-.15; tubo((0,a,z-.08),(0,b,z-.08),E['marco'])

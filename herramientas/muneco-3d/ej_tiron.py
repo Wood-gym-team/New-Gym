@@ -62,10 +62,10 @@ def remo_pecho_apoyado(k):
     m_=c+n*.055; tubo(m_-u*.32,m_+u*.28,E['marco'],.045); tubo(m_+u*.10,(0,(m_+u*.10)[1]-.02,.03),E['marco']); f=m_-u*.30; tubo(f,(0,f[1]+.02,.03),E['marco']); tubo((0,f[1]+.05,.03),(0,(m_+u*.10)[1]-.10,.03),E['marco']); [tubo((-.24,y,.025),(.24,y,.025),E['marco']) for y in(f[1]+.02,(m_+u*.10)[1]-.02)]; return dict(az=118,el=14)
 def remo_maquina(k):
     E=equipo(); z=.45; cad=(0,0,z+.128)
-    def m(h,R): return lados(lambda s:brazo(h,s,tron(R,va(D(74,84),D(42,-64),k),s),esp((L(-.03,-.06,k),-1,L(.02,.10,k)),s),(0,0,-1)))
+    def m(h,R): return en_arco(lados(lambda s:brazo(h,s,tron(R,va(D(74,84),D(42,-64),k),s),esp((L(-.03,-.06,k),-1,L(.02,.10,k)),s),(0,0,-1))),arco((-.34,1.55),(-.589,.95),(-.137,.905),k))
     V,h,R,M=posar(m,PIES_SENT_,cadera=cad,arriba=UP(3),frente=(0,-1,0),cuello=(0,0),hombro=L(.12,-.02,k)); viste('remo_maquina',V)
-    q=V[(W0[:,[i for i,b in enumerate(B) if b in('spine_02','spine_03')]].sum(1)>.6)&(np.abs(V[:,0])<.10)&(V[:,2]>.80)]; y=q[:,1].min()-.032; caja((0,y,.90),(.20,.06,.30),E['tapiz'],bis=.02); tubo((0,y-.05,.90),(0,-.66,.90),E['marco'],.045); asiento(E,z,.02,.34); tubo((0,.02,.03),(0,-.72,.03),E['marco'],.06); tubo((0,-.66,.03),(0,-.66,1.50),E['marco'],.07); tubo((-.32,-.66,.03),(.32,-.66,.03),E['marco'],.06); tubo((-.30,-.66,1.47),(.30,-.66,1.47),E['marco'],.06)
-    for s in 'lr': c=A3(M[s][0]); manilla(c,(0,0,1),E,l=.07); x=SG[s]*.30; e=A3([x,c[1],c[2]+.09]); cil(c+A3([0,0,.065]),e,.014,E['acero'],10); tubo(e,(x,-.66,1.47),E['marco'],.045)
+    q=V[(W0[:,[i for i,b in enumerate(B) if b in('spine_02','spine_03')]].sum(1)>.6)&(np.abs(V[:,0])<.10)&(V[:,2]>.80)]; y=q[:,1].min()-.032; caja((0,y,.90),(.20,.06,.30),E['tapiz'],bis=.02); tubo((0,y-.05,.90),(0,-.66,.90),E['marco'],.045); asiento(E,z,.02,.34); tubo((0,.02,.03),(0,-.72,.03),E['marco'],.06); tubo((0,-.66,.03),(0,-.66,1.58),E['marco'],.07); tubo((-.32,-.66,.03),(.32,-.66,.03),E['marco'],.06); tubo((-.33,-.66,1.55),(.33,-.66,1.55),E['marco'],.06); [tubo((s*.30,-.66,1.55),(s*.30,-.31,1.55),E['marco'],.05) for s in(1,-1)]
+    for s in 'lr': c=A3(M[s][0]); manilla(c,(0,0,1),E,l=.07); x=SG[s]*.30; e=A3([x,c[1],c[2]+.09]); cil(c+A3([0,0,.065]),e,.014,E['acero'],10); tubo(e,(x,-.34,1.55),E['marco'],.045)
     pila(E,0,-.86,L(0,.30,k)); return dict(az=128,el=14)
 PIES_SENT_=lados(lambda s:((SG[s]*.27,-.42,TOB),abierto(SG[s],14),(SG[s]*.4,-1,1)))
 def _brazos_rectos(k,ident,inc,el0,el1,cu):

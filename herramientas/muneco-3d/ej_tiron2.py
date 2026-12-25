@@ -6,6 +6,13 @@ from ej_empuje import ACOSTADO, PIES_BANCO
 from ej_empuje2 import smith
 RECTO=lambda s:(SG[s],0,0); SUPINO=lambda s:(-SG[s],0,0); NEUTRO=lambda s:(0,-1,0)
 TRONCO=W0[:,[i for i,b in enumerate(B) if b.split('_')[0] in('pelvis','spine')]].sum(1)>.6
+def recto_a(f,e): f=nz(f); return A3(e,float)-f*(A3(e,float)@f)      # la muñeca derecha: el agarre queda perpendicular al antebrazo
+def en_muslo(h,s,t=.26):
+    # la palma se apoya en el frente del muslo, un poco más arriba de la rodilla, con los dedos hacia ella
+    ro,ca=h('calf_'+s,J[f'calf_{s}.head']),h('thigh_'+s,J[f'thigh_{s}.head']); a=nz(ro-ca); n=nz(recto_a(a,(0,-1,.25))); g=ro+(ca-ro)*t+n*(MUSLO(s,t)+.004); return (g,recto_a(n,(SG[s],0,0)),(SG[s]*1,.4,.1),nz(a+A3([-SG[s]*.35,0,0])))
+def MUSLO(s,t):
+    # del eje del muslo a la piel de adelante, medido en el modelo de pie
+    a,b=J[f'calf_{s}.head'],J[f'thigh_{s}.head']; u=b-a; l=np.linalg.norm(u); q=V0[W0[:,IX['thigh_'+s]]>.5]; p=(q-a)@u/l/l; q=q[(np.abs(p-t)<.06)&(np.abs(q[:,0]-(a+u*t)[0])<.03)]; return float((a+u*t)[1]-q[:,1].min())
 def debajo(V,y,x=.12):
     # altura de una barra a lo ancho que toca el tronco por debajo, en esa y
     q=V[TRONCO&(np.abs(V[:,1]-y)<.03)&(np.abs(V[:,0])<x)]; return q[:,2].min()-.0165
@@ -121,14 +128,14 @@ def jalon_arrodillado_un_brazo(k):
     def m(h,R): return dict(l=brazo(h,'l',va((.04,-1,.80),tron(R,D(24,-46)),k),va((-.06,-1,.80),(-.14,-.80,.66),k),(L(0,.2,k),-.55,-1)),r=en_cintura(h,'r'))
     E,V,h,R,M,t=_arrodillado(k,'jalon_arrodillado_un_brazo',m,uno=True); b=manilla(M['l'][0],M['l'][1],E,t); cable(b,t,E); return dict(az=70,el=10)
 def remo_alto_maquina(k):
-    # las palancas cuelgan de un eje adelante y arriba: las manos bajan en arco hasta el costado del pecho
-    E=equipo(); inc=L(2,-6,k); piv=A3([-.62,1.98])
-    def m(h,R): return lados(lambda s:brazo(h,s,va(esp((.14,-1,.62),s),tron(R,D(40,-34),s),k),va(esp((.02,-1,.66),s),esp((.02,-.86,.55),s),k),va(esp((1,0,-.3),s),esp((.5,.45,-.75),s),k)))
+    # las palancas cuelgan de un eje arriba y atrás de la cabeza: las manos bajan en arco hasta el costado del pecho
+    E=equipo(); inc=L(2,-6,k)
+    def m(h,R): return en_arco(lados(lambda s:brazo(h,s,va(esp((.14,-1,.62),s),tron(R,D(40,-34),s),k),va(esp((.02,-1,.66),s),esp((.02,-.86,.55),s),k),va(esp((1,0,-.3),s),esp((.5,.45,-.75),s),k))),arco(PIV_ALTO,(-.519,1.428),(-.134,.969),k))
     V,h,R,M=posar(m,PIES_JALON,cadera=(0,0,.625),arriba=UP(inc),frente=(0,-1,0),curva=(0,-2,-3),cuello=(-2,-4),hombro=L(.20,-.02,k),encoge=L(.14,-.05,k)); viste('remo_alto_maquina',V)
-    asiento(E,.497,.04); cil((-.29,-.25,.785),(.29,-.25,.785),.055,E['tapiz'],14); tubo((0,-.62,.79),(0,-.25,.785),E['marco'],.045); tubo((0,-.62,.03),(0,-.62,1.98),E['marco'],.07); tubo((-.32,-.62,.03),(.32,-.62,.03),E['marco'],.06); tubo((0,-.95,.03),(0,.16,.03),E['marco'],.06); tubo((-.48,*PIV_ALTO),(.48,*PIV_ALTO),E['marco'],.06); tubo((0,-.62,1.98),(0,*PIV_ALTO),E['marco'],.06)
+    asiento(E,.497,.04); cil((-.29,-.25,.785),(.29,-.25,.785),.055,E['tapiz'],14); tubo((0,-.62,.79),(0,-.25,.785),E['marco'],.045); tubo((0,-.62,.03),(0,-.62,1.98),E['marco'],.07); tubo((-.32,-.62,.03),(.32,-.62,.03),E['marco'],.06); tubo((0,-.95,.03),(0,.16,.03),E['marco'],.06); tubo((-.48,*PIV_ALTO),(.48,*PIV_ALTO),E['marco'],.06); tubo((0,-.62,1.96),(0,*PIV_ALTO),E['marco'],.06)
     for s in 'lr': c=A3(M[s][0]); manilla(c,M[s][1],E); x=SG[s]*.44; e=A3([x,*c[1:]]); cil(c,e,.014,E['acero'],10); o=A3([x,*PIV_ALTO]); tubo(e,o,E['marco'],.045); d=nz(e-o); q=e-d*.24; cil(q,q+A3([SG[s]*.20,0,0]),.018,E['acero'],10); [disco(q+A3([SG[s]*(.06+i*.05),0,0]),(1,0,0),E,.17,.045) for i in range(2)]
     return dict(az=128,el=12)
-PIV_ALTO=(-.62,2.0)
+PIV_ALTO=(.44,1.84)
 # ---------- remos inclinados
 def _inclinado(k,ident,inc,u0,u1,f0,f1,eje,rod=28,x=.15,ag=None):
     a=dict(cadera=(0,.245,cadera_z(rod,.215,x-.105)),arriba=UP(inc),frente=(0,-1,0),cuello=(-10,-14)); P=lados(lambda s:plano(SG[s]*x,.03,s,10))
@@ -146,7 +153,7 @@ def remo_landmine(k):
     E=equipo(); inc=54; a=dict(cadera=(0,.225,cadera_z(32,.195,.065)),arriba=UP(inc),frente=(0,-1,0),cuello=(-10,-14)); P=lados(lambda s:plano(SG[s]*.17,.03,s,10)); o=A3([.31,1.25,.09]); L_=1.55
     def en(z): return o+nz(A3([0,-math.sqrt(L_**2-(z-.09)**2),z-.09]))*L_
     def m(h,R):
-        q=hombro_de(h,'l'); z0=q[2]-alcance(6)+.01; g=en(L(z0,z0+.29,k)); return dict(l=(g,(0,1,.15),(.45,1,.6)),r=(lambda ro,ca:(ro+(ca-ro)*.22+A3([-.0,-.085,.035]),(-1,.2,0),(-1,.3,.2),(0,-.6,-1)))(h('calf_r',J['calf_r.head']),h('thigh_r',J['thigh_r.head'])))
+        q=hombro_de(h,'l'); z0=q[2]-alcance(6)+.01; g=en(L(z0,z0+.29,k)); return dict(l=(g,(0,1,.15),(.45,1,.6)),r=en_muslo(h,'r'))
     V,h,R,M=posar(m,P,hombro=dict(l=L(.12,-.02,k),r=.05),**a,abiertas='r'); viste('remo_landmine',V); g=A3(M['l'][0]); d=nz(g-o); cil(o,g+d*.12,.0135,E['acero'],10); cil(g-d*.08,g+d*.44,.0245,E['acero'],12); [disco(g+d*(.24+i*.05),d,E,.20,.045) for i in range(2)]; caja((o[0],o[1]+.03,.045),(.30,.30,.09),E['marco']); cil(o-d*.03,o+d*.10,.03,E['hierro'],12); return dict(az=62,el=14)
 def remo_t_barra(k):
     # barra trabada en una esquina y manilla en V bajo la barra
@@ -156,11 +163,11 @@ def remo_t_barra(k):
     q=.70*.45; w=1.42; caja((-q,w,.28),(.92,.05,.56),E['marco'],ejes=[[.7071,.7071,0],[-.7071,.7071,0],[0,0,1]]); caja((q,w,.28),(.92,.05,.56),E['marco'],ejes=[[.7071,-.7071,0],[.7071,.7071,0],[0,0,1]]); return dict(az=58,el=16)
 def remo_t_pecho_apoyado(k):
     E=equipo(); inc=48; cad=A3([0,.16,.78]); q=math.radians(32); au=A3([0,-math.sin(q),math.cos(q)]); df=A3([0,-math.cos(q),-math.sin(q)]); T=A3([0,.735,.235]); P=lados(lambda s:(T+A3([SG[s]*.15,0,0]),df,(0,-1,-.3),au))
-    def m(h,R): return fija(lados(lambda s:brazo(h,s,va(esp((.14,-.03,-1),s),tron(R,D(42,-46),s),k),esp((L(.02,-.10,k),L(.0,-.03,k),-1),s),(SG[s],0,0))),.32)
+    def m(h,R): return en_arco(fija(lados(lambda s:brazo(h,s,va(esp((.14,-.03,-1),s),tron(R,D(42,-46),s),k),esp((L(.02,-.10,k),L(.0,-.03,k),-1),s),(SG[s],0,0))),.32),arco((.60,.06),(-.154,.524),(.077,.773),k))
     V,h,R,M=posar(m,P,cadera=cad,arriba=UP(inc),frente=(0,-1,0),cuello=(-8,-10),hombro=L(.10,-.02,k)); viste('remo_t_pecho_apoyado',V); mc,u,n=_cojin_pecho(E,V,cad,inc,.60); w=T-au*(TOB+.012)+df*.06; caja(w,(.62,.36,.024),E['hierro'],ejes=[[1,0,0],df,au],bis=.008); [tubo((s*.28,w[1]+.06,.03),(s*.28,w[1]+.06,w[2]+.01),E['marco'],.05) for s in(1,-1)]; tubo((0,f_(mc,u)[1],.03),(0,.98,.03),E['marco'],.05)
-    X=.44; c=medio(M); cil(c-A3([X,0,0]),c+A3([X,0,0]),.0165,E['acero'],12); [cil(A3(M[s][0])-A3([.06,0,0]),A3(M[s][0])+A3([.06,0,0]),.0185,E['goma'],12) for s in 'lr']; o=A3([0,1.05,.42])
-    for s in(1,-1): p=A3([s*X,*o[1:]]); w=A3([s*X,*c[1:]]); d=nz(w-p); tubo(p,w+d*.20,E['marco'],.045); q=w+d*.14; cil(q,q+A3([s*.20,0,0]),.018,E['acero'],10); [disco(q+A3([s*(.06+i*.05),0,0]),(1,0,0),E,.17,.045) for i in range(2)]; tubo((s*X,1.05,.03),(s*X,1.05,.45),E['marco'],.06)
-    tubo((-X,1.05,.03),(X,1.05,.03),E['marco'],.06); tubo((0,.90,.03),(0,1.05,.03),E['marco'],.05); return dict(az=118,el=16)
+    X=.44; c=medio(M); [cil(A3(M[s][0]),A3([SG[s]*X,*c[1:]]),.0165,E['acero'],12) for s in 'lr']; [cil(A3(M[s][0])-A3([.06,0,0]),A3(M[s][0])+A3([.06,0,0]),.0185,E['goma'],12) for s in 'lr']; o=A3([0,.60,.06])
+    for s in(1,-1): p=A3([s*X,*o[1:]]); w=A3([s*X,*c[1:]]); d=nz(w-p); tubo(p,w+d*.20,E['marco'],.045); q=w+d*.14; cil(q,q+A3([s*.20,0,0]),.018,E['acero'],10); [disco(q+A3([s*(.06+i*.05),0,0]),(1,0,0),E,.17,.045) for i in range(2)]; cil(p-A3([s*.03,0,0]),p+A3([s*.03,0,0]),.035,E['acero'],14)
+    tubo((-X,.60,.03),(X,.60,.03),E['marco'],.05); return dict(az=118,el=16)
 f_=lambda m,u:m-u*.30
 def remo_banco_barra(k):
     # boca abajo en un banco alto: la barra sube hasta el banco

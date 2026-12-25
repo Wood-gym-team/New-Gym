@@ -76,12 +76,12 @@ def _maquina_press(k,ident,ini,fin,f0,f1,pivote,inc=-6,discos_=False,sube=.26,az
     y,zz=pivote; tubo((0,yp,.03),(0,yp,max(zz,1.05)+.03),E['marco'],.07); tubo((0,-.02,.03),(0,yp+.49,.03),E['marco'],.06); tubo((-.32,yp,.03),(.32,yp,.03),E['marco'],.06); tubo((-.46,y,zz),(.46,y,zz),E['marco'],.06); yp==y or tubo((0,yp,zz),(0,y,zz),E['marco'],.06)
     for s in 'lr':
         c=A3(M[s][0]); manilla(c,M[s][1],E); e=c+A3([SG[s]*.10,0,0]); cil(c+nz(M[s][1])*(.05 if nz(M[s][1])[0]*SG[s]>0 else -.05),e,.014,E['acero'],10); o=A3([SG[s]*.44,y,zz]); tubo(e,o,E['marco'],.045)
-        if discos_: d=nz(o-e); q=o+d*.16; tubo(o,q+d*.03,E['marco'],.045); cil(q,q+A3([SG[s]*.20,0,0]),.018,E['acero'],10); [disco(q+A3([SG[s]*(.06+i*.05),0,0]),(1,0,0),E,.17,.045) for i in range(2)]
+        if discos_: q=o+(e-o)*.58; cil(q,q+A3([SG[s]*.20,0,0]),.018,E['acero'],10); [disco(q+A3([SG[s]*(.06+i*.05),0,0]),(1,0,0),E,.17,.045) for i in range(2)]
     if not discos_: pila(E,0,yp+.46,L(0,sube,k)); tubo((0,yp,max(zz,1.05)),(0,yp+.46,1.52),E['marco'],.05)
     return dict(az=az,el=el)
-def press_pecho_palanca(k): return _maquina_press(k,'press_pecho_palanca',(62,8),(80,78),(.0,-1,.02),(-.06,-1,.03),(.24,1.62),discos_=True,az=50)
-def press_declinado_maquina(k): return _maquina_press(k,'press_declinado_maquina',(48,-6),(62,80),(.0,-1,-.42),(-.06,-1,-.42),(.24,1.66))
-def press_inclinado_maquina(k): return _maquina_press(k,'press_inclinado_maquina',(62,2),(113,74),(.0,-1,.85),(-.08,-1,.85),(.62,.62),inc=-24,az=58,el=16,yp=.62)
+def press_pecho_palanca(k): return _maquina_press(k,'press_pecho_palanca',(62,8),(80,78),(.0,-1,.02),(-.06,-1,.03),(-.05,1.62),discos_=True,az=26)
+def press_declinado_maquina(k): return _maquina_press(k,'press_declinado_maquina',(48,-6),(62,80),(.0,-1,-.42),(-.06,-1,-.42),(-.016,1.66))
+def press_inclinado_maquina(k): return _maquina_press(k,'press_inclinado_maquina',(62,2),(113,74),(.0,-1,.85),(-.08,-1,.85),(.60,1.48),inc=-24,az=58,el=16,yp=.62)
 # ---------- press en polea de pie
 def press_pecho_polea(k):
     E=equipo(); el,pl=L((66,-2),(84,82),k); a=dict(cadera=(0,-.02,.862),arriba=UP(8),frente=(0,-1,0),cuello=(0,4)); P={'l':plano(.13,-.30,'l',6),'r':en_punta(-.13,.24,'r',8,28)}

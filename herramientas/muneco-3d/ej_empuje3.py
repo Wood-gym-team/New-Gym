@@ -20,9 +20,9 @@ def press_militar_sentado(k):
 def press_hombro_smith(k):
     E=equipo(); z,cad,a=_sentado_alto(-12); g=_barra_hombro(k,'press_hombro_smith',.34,a,PIES_SENT,dz=.11,curva=(0,-2,-2),cuello=(4,6),y_fija=-.175); respaldo(E,cad,-12,largo=.76,sep=.128); asiento(E,z,-.02,.36); smith(E,*g,x=.62,alto=1.95); return dict(az=36,el=12)
 def press_hombro_palanca(k):
-    E=equipo(); V,h,R,M,z,cad=_press_hombro(k,'press_hombro_palanca'); respaldo(E,cad,-10,largo=.80,sep=.128,patas=False); asiento(E,z,-.02,.38); tubo((0,.30,.03),(0,.46,1.02),E['marco'],.07); tubo((0,-.02,.03),(0,.85,.03),E['marco'],.06); tubo((-.32,.30,.03),(.32,.30,.03),E['marco'],.06); tubo((-.50,.46,1.0),(.50,.46,1.0),E['marco'],.06)
+    E=equipo(); V,h,R,M,z,cad=_press_hombro(k,'press_hombro_palanca'); respaldo(E,cad,-10,largo=.80,sep=.128,patas=False); asiento(E,z,-.02,.38); tubo((0,.30,.03),(0,.45,1.30),E['marco'],.07); tubo((0,-.02,.03),(0,.85,.03),E['marco'],.06); tubo((-.32,.30,.03),(.32,.30,.03),E['marco'],.06); tubo((-.50,.45,1.27),(.50,.45,1.27),E['marco'],.06)
     for s in 'lr':
-        c=A3(M[s][0]); manilla(c,M[s][1],E); e=c+A3([SG[s]*.10,0,0]); cil(c,e,.014,E['acero'],10); o=A3([SG[s]*.48,.46,1.0]); p=A3([SG[s]*.48,e[1]+.17,e[2]]); tubo(e,p,E['marco'],.04); tubo(p,o,E['marco'],.045); d=nz(o-p); q=o+d*.22; tubo(o,q+d*.03,E['marco'],.045); cil(q,q+A3([SG[s]*.20,0,0]),.018,E['acero'],10); [disco(q+A3([SG[s]*(.06+i*.05),0,0]),(1,0,0),E,.17,.045) for i in range(2)]
+        c=A3(M[s][0]); manilla(c,M[s][1],E); e=c+A3([SG[s]*.10,0,0]); cil(c,e,.014,E['acero'],10); o=A3([SG[s]*.48,.45,1.27]); tubo(e,o,E['marco'],.045); q=(o+e)/2; cil(q,q+A3([SG[s]*.20,0,0]),.018,E['acero'],10); [disco(q+A3([SG[s]*(.06+i*.05),0,0]),(1,0,0),E,.17,.045) for i in range(2)]
     return dict(az=40,el=14)
 def press_hombro_polea(k):
     E=equipo(); V,h,R,M,z,cad=_press_hombro(k,'press_hombro_polea'); respaldo(E,cad,-10,largo=.80,sep=.128); asiento(E,z,-.02,.36)
@@ -66,7 +66,7 @@ def fondos_banco(k):
 def fondos_maquina(k):
     E=equipo(); z=.45; cad=(0,0,z+.128); el,pl,co=L((52,-80,90),(6,-40,8),k)
     def m(h,R): return lados(lambda s:(lambda u:brazo(h,s,u,dobla(u,co,(0,-1,-.2)),(0,1,L(0,.05,k))))(esp(D(el,pl),s)+A3([SG[s]*.10,0,0])))
-    V,h,R,M=posar(m,PIES_SENT,cadera=cad,arriba=UP(-3),frente=(0,-1,0),cuello=(0,2),hombro=0,encoge=L(.10,-.05,k)); viste('fondos_maquina',V); respaldo(E,cad,-3,largo=.66,ancho=.26,sep=.130,patas=False); asiento(E,z,-.02,.38); tubo((0,.24,.03),(0,.24,1.40),E['marco'],.07); tubo((0,-.02,.03),(0,.75,.03),E['marco'],.06); tubo((-.32,.24,.03),(.32,.24,.03),E['marco'],.06); o_=A3([0,.40,.86]); tubo((-.44,.40,.86),(.44,.40,.86),E['marco'],.06); tubo((0,.24,.86),(0,.40,.86),E['marco'],.06)
-    for s in 'lr': c=A3(M[s][0]); manilla(c,(0,1,0),E,l=.075); e=c+A3([SG[s]*.0,.10,0]); w=A3([SG[s]*.42,.40,.86]); e2=A3([SG[s]*.42,e[1],e[2]]); cil(c+A3([0,.06,0]),e,.016,E['acero'],10); tubo(e,e2,E['marco'],.035); tubo(e2,w,E['marco'],.045)
-    pila(E,0,.72,L(0,.24,k)); return dict(az=52,el=14)
+    V,h,R,M=posar(m,PIES_SENT,cadera=cad,arriba=UP(-3),frente=(0,-1,0),cuello=(0,2),hombro=0,encoge=L(.10,-.05,k)); viste('fondos_maquina',V); respaldo(E,cad,-3,largo=.66,ancho=.26,sep=.130,patas=False); asiento(E,z,-.02,.38); tubo((0,.24,.03),(0,.24,1.40),E['marco'],.07); tubo((0,-.02,.03),(0,.75,.03),E['marco'],.06); tubo((-.32,.24,.03),(.32,.24,.03),E['marco'],.06); tubo((-.44,.62,.42),(.44,.62,.42),E['marco'],.06); tubo((0,.24,.42),(0,.62,.42),E['marco'],.06)
+    for s in 'lr': c=A3(M[s][0]); manilla(c,(0,1,0),E,l=.075); e=c+A3([SG[s]*.0,.10,0]); w=A3([SG[s]*.42,.62,.42]); e2=A3([SG[s]*.42,e[1],e[2]]); cil(c+A3([0,.06,0]),e,.016,E['acero'],10); tubo(e,e2,E['marco'],.035); tubo(e2,w,E['marco'],.045)
+    pila(E,0,.80,L(0,.24,k)); return dict(az=52,el=14)
 TODOS={f.__name__:f for f in(press_banca_ancho,press_banca_smith,press_banca_neutro,press_declinado_barra,press_declinado_mancuernas,press_declinado_maquina,press_pecho_palanca,press_pecho_polea,press_inclinado_barra,press_inclinado_neutro,press_inclinado_maquina,press_inclinado_polea,press_cerrado_barra,press_cerrado_smith,press_cerrado_mancuernas,press_suelo_barra,press_suelo_mancuernas,flexiones_abiertas,flexiones_diamante,flexiones_inclinadas,flexiones_pies_elevados,press_militar_barra,press_militar_sentado,push_press,press_landmine,press_hombro_mancuernas_pie,press_hombro_un_brazo,press_hombro_palanca,press_hombro_polea,press_hombro_smith,fondos_pecho,fondos_paralelas,fondos_banco,fondos_maquina)}
