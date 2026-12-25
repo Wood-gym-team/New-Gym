@@ -811,13 +811,15 @@ const PRUEBAS = {
     await pg.evaluate(() => localStorage.setItem('gym-tema', 'dark')); await pg.reload(); await pg.waitForSelector('nav.tabs');
     igual(await tema(), 'dark', 'quien eligió Roble oscuro lo conserva');
   },
-  // Vidrio se elige aparte del color del fondo, nadie lo recibe sin pedirlo y se guarda en la cuenta (Franco 2026-12-24)
+  // Vidrio viene puesto, se elige aparte del color del fondo y se guarda en la cuenta (Franco 2026-12-24 y 25)
   async 'el acabado Vidrio se elige en Opciones de diseño y vale para cualquier fondo'({ pg }) {
     const como = () => pg.evaluate(() => { const d = document.documentElement.dataset; return [d.theme, d.acabado, getComputedStyle(document.querySelector('.hoy-c')).backdropFilter.includes('blur')]; });
-    igual(await como(), ['charcoal', 'liso', false], 'sin elegirlo todo sigue liso');
-    await pg.evaluate(() => { act('tab', 'cuenta'); act('disAbrir', 'menu'); }); igual(await pg.locator('.dis-fondos').count(), 0, 'con Liso no hay diseño del fondo que elegir');
+    igual(await como(), ['charcoal', 'vidrio', true], 'sin elegir nada, Vidrio');
+    await pg.evaluate(() => { act('tab', 'cuenta'); act('disAbrir', 'menu'); }); await pg.click('[data-a="disAcabado"][data-v="liso"]'); igual(await pg.locator('.dis-fondos').count(), 0, 'con Liso no hay diseño del fondo que elegir');
+    await pg.evaluate(async () => { act('disCerrar'); act('tab', 'inicio'); await cola; }); await pg.reload(); await pg.waitForSelector('.hoy-c'); igual(await como(), ['charcoal', 'liso', false], 'quien elige Liso lo conserva');
+    await pg.evaluate(() => { act('tab', 'cuenta'); act('disAbrir', 'menu'); });
     await pg.click('[data-a="disAcabado"][data-v="vidrio"]');
-    igual(await pg.evaluate(() => [...document.querySelectorAll('[data-a="disAcabado"]')].map(b => b.getAttribute('aria-pressed'))), ['false', 'true'], 'queda marcado');
+    igual(await pg.evaluate(() => [...document.querySelectorAll('[data-a="disAcabado"]')].map(b => [b.dataset.v, b.getAttribute('aria-pressed')].join())), ['vidrio,true', 'liso,false'], 'queda marcado');
     // el fondo parte en listones, el principal; ondas y luz se eligen (Franco 2026-12-25)
     const fondo = () => pg.evaluate(() => (getComputedStyle(document.body, '::before').backgroundImage.match(/fondos\/([\w-]+)\.webp|gradient/) || []).slice(0, 2).map(x => x || '').pop());
     igual(await fondo(), 'listones-charcoal', 'parte con los listones del color elegido');
@@ -829,7 +831,7 @@ const PRUEBAS = {
     igual(await pg.evaluate(async () => { await cola; const { tema, acabado, fondo } = (await DB.ajustes.leer()).diseno; return [tema, acabado, fondo]; }), ['light', 'vidrio', 'ondas'], 'los tres van a los ajustes de la persona');
     // cada color tiene sus dos imágenes y existen
     igual(await pg.evaluate(async () => { const mal = []; for (const t of Object.keys(TEMAS)) for (const f of ['listones', 'ondas']) if (!(await fetch(`fondos/${f}-${t}.webp`)).ok) mal.push(`${f}-${t}`); return mal; }), [], 'no falta ninguna imagen');
-    await pg.evaluate(() => { localStorage.removeItem('gym-acabado'); localStorage.removeItem('gym-fondo'); }); await pg.reload(); await pg.waitForSelector('.hoy-c'); await pg.waitForFunction(() => document.documentElement.dataset.acabado === 'vidrio');
+    await pg.evaluate(() => { localStorage.removeItem('gym-acabado'); localStorage.removeItem('gym-fondo'); }); await pg.reload(); await pg.waitForSelector('.hoy-c'); await pg.waitForFunction(() => document.documentElement.dataset.fondo === 'ondas');
     igual(await como(), ['light', 'vidrio', true], 'en otro celular llega desde la cuenta'); igual(await fondo(), 'ondas-light', 'con su fondo');
     // lo que tapa a otra cosa no puede ser translúcido: «Eliminar» no se asoma detrás de una serie sin deslizar
     await pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); }); await pg.waitForSelector('.sl-swipe');
