@@ -213,7 +213,8 @@ window.CATALOGO = {
 "Baja las manos en un arco hasta juntarlas frente a la parte baja del pecho, sin doblar más los codos.",
 "Vuelve lento hasta sentir el pecho estirado y repite."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "pec_deck": {
 "n": "Pec deck (apertura en máquina)",
@@ -242,7 +243,8 @@ window.CATALOGO = {
 "Junta los brazos al frente apretando el pecho.",
 "Ábrelos de vuelta lento hasta sentir estiramiento, sin que el peso choque, y repite."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "aperturas_mancuernas": {
 "n": "Aperturas con mancuernas",
@@ -269,7 +271,8 @@ window.CATALOGO = {
 "Abre los brazos hacia los lados bajando en un arco amplio.",
 "Vuelve a juntarlos arriba del pecho por el mismo camino y repite."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "lateral_mancuernas": {
 "n": "Elevaciones laterales con mancuernas",
@@ -535,7 +538,8 @@ window.CATALOGO = {
 "Baja lento hasta estirar los brazos y repite."
 ],
 "b": 1,
-"cuerpo": 1
+"cuerpo": 1,
+"mv": 2
 },
 "jalon_pecho": {
 "n": "Jalón al pecho",
@@ -711,7 +715,8 @@ window.CATALOGO = {
 "Tira hacia el abdomen, llevando los codos atrás y sacando pecho.",
 "Vuelve lento hasta estirar los brazos, sin doblarte hacia adelante, y repite."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "remo_pecho_apoyado": {
 "n": "Remo con pecho apoyado",
@@ -768,7 +773,8 @@ window.CATALOGO = {
 "Tira hacia ti llevando los codos atrás y juntando los omóplatos.",
 "Vuelve lento hasta estirar los brazos y repite sin que el peso golpee."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "pullover_polea": {
 "n": "Pullover en polea",
@@ -895,7 +901,8 @@ window.CATALOGO = {
 "Abre los brazos hacia atrás hasta que queden en línea con el cuerpo.",
 "Vuelve lento al frente y repite sin que el peso choque."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "vuelos_posteriores": {
 "n": "Vuelos posteriores con mancuernas",
@@ -923,7 +930,8 @@ window.CATALOGO = {
 "Abre los brazos hacia los lados hasta la altura de los hombros, con los codos apenas doblados.",
 "Baja lento y repite sin levantar el torso."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "curl_barra_z": {
 "n": "Curl con barra Z",
@@ -1322,7 +1330,8 @@ window.CATALOGO = {
 "Baja doblando las rodillas en control, sin despegar la cadera ni los talones.",
 "Empuja hasta casi estirar las piernas y repite. Al final, pon los seguros."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "curl_femoral_sentado": {
 "n": "Curl femoral sentado",
@@ -1349,7 +1358,8 @@ window.CATALOGO = {
 "Dobla las rodillas llevando los talones hacia abajo y atrás.",
 "Vuelve lento hasta casi estirar las piernas y repite."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "curl_femoral_tumbado": {
 "n": "Curl femoral tumbado",
@@ -1376,7 +1386,8 @@ window.CATALOGO = {
 "Dobla las rodillas subiendo el rodillo hacia los glúteos.",
 "Baja lento hasta casi estirar las piernas y repite."
 ],
-"b": 1
+"b": 1,
+"mv": 2
 },
 "rumano_mancuernas": {
 "n": "Peso muerto rumano con mancuernas",
@@ -3200,7 +3211,8 @@ window.CATALOGO = {
 "Dobla un poco los codos y mantenlos así.",
 "Abre los brazos en un arco hacia los lados hasta sentir el pecho estirado.",
 "Ciérralos por el mismo camino hasta juntar casi las mancuernas y repite."
-]
+],
+"mv": 2
 },
 "pullover_doblado": {
 "n": "Pullover con mancuerna brazos doblados",
@@ -3469,7 +3481,8 @@ window.CATALOGO = {
 "Aprieta abdomen y glúteos para que el tronco no se incline.",
 "Empuja la mancuerna hacia arriba hasta estirar el brazo.",
 "Baja en control hasta el hombro. Haz todas y cambia de lado."
-]
+],
+"mv": 2
 },
 "elevacion_frontal_mancuernas": {
 "n": "Elevación frontal con mancuernas",
@@ -4440,7 +4453,8 @@ window.CATALOGO = {
 "Sube llevando los codos hacia abajo hasta que el mentón pase la barra.",
 "Baja lento hasta estirar los brazos y repite. Al terminar, bájate de a un pie."
 ],
-"cuerpo": 1
+"cuerpo": 1,
+"mv": 2
 },
 "dominadas_lastre": {
 "n": "Dominadas con lastre",
@@ -4598,7 +4612,8 @@ window.CATALOGO = {
 "Tira las mancuernas hacia la cintura juntando los omóplatos.",
 "Baja en control hasta estirar los brazos y repite sin enderezarte."
 ],
-"par": "remo"
+"par": "remo",
+"mv": 2
 },
 "remo_barra_supino": {
 "n": "Remo con barra agarre supino",
@@ -4628,7 +4643,8 @@ window.CATALOGO = {
 "Tira la barra hacia el ombligo juntando los omóplatos.",
 "Bájala en control hasta estirar los brazos y repite sin enderezarte."
 ],
-"par": "remo"
+"par": "remo",
+"mv": 2
 },
 "remo_smith": {
 "n": "Remo en Smith",
@@ -4656,7 +4672,8 @@ window.CATALOGO = {
 "Desbloquéala e inclina el torso desde la cadera, con la espalda recta y las rodillas algo dobladas.",
 "Tira hacia la parte alta del abdomen llevando los codos atrás.",
 "Baja en control hasta estirar los brazos y repite. Al terminar, déjala trabada."
-]
+],
+"mv": 2
 },
 "remo_landmine": {
 "n": "Remo landmine a un brazo",
@@ -4685,7 +4702,8 @@ window.CATALOGO = {
 "Párate al lado de los discos, inclina el torso con la espalda recta y toma la barra con una mano.",
 "Tira llevando el codo hacia atrás, cerca del cuerpo, sin girar el torso.",
 "Baja lento hasta estirar el brazo. Haz todas y cambia de lado."
-]
+],
+"mv": 2
 },
 "remo_polea_un_brazo": {
 "n": "Remo en polea a un brazo",
@@ -4712,7 +4730,8 @@ window.CATALOGO = {
 "Tómala con una mano, con el brazo estirado y la espalda recta.",
 "Tira hacia la cintura llevando el codo atrás, casi sin girar el torso.",
 "Vuelve lento hasta estirar el brazo. Haz todas y cambia de lado."
-]
+],
+"mv": 2
 },
 "remo_alto_maquina": {
 "n": "Remo alto en máquina",
@@ -4765,7 +4784,8 @@ window.CATALOGO = {
 "Toma las manillas con los brazos estirados.",
 "Tira hacia arriba llevando los codos atrás y juntando los omóplatos.",
 "Baja en control hasta estirar los brazos y repite sin despegar el pecho."
-]
+],
+"mv": 2
 },
 "remo_invertido": {
 "n": "Remo invertido",
@@ -4793,7 +4813,8 @@ window.CATALOGO = {
 "Cuélgate con los brazos estirados, los talones en el suelo y el cuerpo recto.",
 "Lleva el pecho hacia la barra juntando los omóplatos.",
 "Baja lento hasta estirar los brazos, sin que la cadera se hunda, y repite."
-]
+],
+"mv": 2
 },
 "remo_polea_cuerda_alto": {
 "n": "Remo en polea baja con asiento alto",
@@ -4820,7 +4841,8 @@ window.CATALOGO = {
 "Toma el agarre con los brazos estirados y la espalda recta.",
 "Tira hacia el abdomen llevando los codos atrás y juntando los omóplatos.",
 "Vuelve lento hasta estirar los brazos, sin redondear la espalda, y repite."
-]
+],
+"mv": 2
 },
 "pullover_barra": {
 "n": "Pullover con barra",
@@ -4875,7 +4897,8 @@ window.CATALOGO = {
 "Tira las mancuernas hacia la cintura, con los codos pegados al cuerpo.",
 "Baja en control hasta estirar los brazos y repite sin enderezarte."
 ],
-"par": "remo"
+"par": "remo",
+"mv": 2
 },
 "remo_banco_barra": {
 "n": "Remo con barra en banco",
@@ -4904,7 +4927,8 @@ window.CATALOGO = {
 "Tira hacia el banco llevando los codos atrás y juntando los omóplatos.",
 "Baja en control hasta estirar los brazos y repite."
 ],
-"par": "remo_apoyado"
+"par": "remo_apoyado",
+"mv": 2
 },
 "curl_barra": {
 "n": "Curl con barra recta",
@@ -5007,7 +5031,8 @@ window.CATALOGO = {
 "Deja colgar los brazos estirados, con las palmas hacia adelante.",
 "Sube las mancuernas doblando los codos, sin llevarlos hacia adelante.",
 "Baja lento hasta estirar los brazos por completo y repite."
-]
+],
+"mv": 2
 },
 "curl_concentrado": {
 "n": "Curl concentrado",
@@ -5032,7 +5057,8 @@ window.CATALOGO = {
 "Inclina el torso y apoya la parte de atrás del brazo en la cara interna del muslo.",
 "Sube la mancuerna hacia el hombro sin mover el brazo.",
 "Baja lento hasta estirar el codo. Haz todas y cambia de lado."
-]
+],
+"mv": 2
 },
 "curl_predicador_barra": {
 "n": "Curl en banco Scott con barra",
@@ -5058,7 +5084,8 @@ window.CATALOGO = {
 "Apoya los brazos y toma la barra con las palmas hacia arriba, al ancho de los hombros.",
 "Sube la barra doblando los codos, sin despegar los brazos.",
 "Baja lento hasta casi estirarlos y repite."
-]
+],
+"mv": 2
 },
 "curl_predicador_maquina": {
 "n": "Curl Scott en máquina",
@@ -5083,7 +5110,8 @@ window.CATALOGO = {
 "Toma las manillas con las palmas hacia arriba.",
 "Sube doblando los codos, sin despegar los brazos.",
 "Baja lento hasta casi estirarlos y repite sin que el peso golpee."
-]
+],
+"mv": 2
 },
 "curl_predicador_mancuerna": {
 "n": "Curl Scott a un brazo con mancuerna",
@@ -5108,7 +5136,8 @@ window.CATALOGO = {
 "Parte con el brazo casi estirado y la palma hacia arriba.",
 "Sube la mancuerna hacia el hombro, sin despegar el brazo.",
 "Baja lento hasta casi estirarlo. Haz todas y cambia de lado."
-]
+],
+"mv": 2
 },
 "curl_predicador_polea": {
 "n": "Curl Scott en polea",
@@ -5133,7 +5162,8 @@ window.CATALOGO = {
 "Apoya los brazos en el cojín y toma la barra con las palmas hacia arriba.",
 "Sube doblando los codos, sin despegar los brazos.",
 "Baja lento hasta casi estirarlos y repite."
-]
+],
+"mv": 2
 },
 "curl_maquina": {
 "n": "Curl de bíceps en máquina",
@@ -5158,7 +5188,8 @@ window.CATALOGO = {
 "Toma las manillas con las palmas hacia arriba.",
 "Sube doblando los codos hasta que las manos queden cerca de los hombros.",
 "Baja lento hasta casi estirar los brazos y repite sin que el peso golpee."
-]
+],
+"mv": 2
 },
 "curl_martillo_cuerda": {
 "n": "Curl martillo en polea con cuerda",
@@ -5233,7 +5264,8 @@ window.CATALOGO = {
 "Toma una barra Z con las palmas hacia adelante y los brazos colgando rectos.",
 "Sube la barra doblando los codos, sin llevarlos atrás ni adelante.",
 "Baja lento hasta estirar los brazos y repite."
-]
+],
+"mv": 2
 },
 "curl_polea_alta": {
 "n": "Curl en polea alta",
@@ -5258,7 +5290,8 @@ window.CATALOGO = {
 "Párate al centro con los brazos estirados a los lados y las palmas hacia arriba.",
 "Dobla los codos llevando las manos hacia la cabeza, sin bajarlos.",
 "Vuelve lento hasta estirar los brazos y repite."
-]
+],
+"mv": 2
 },
 "curl_zottman": {
 "n": "Curl Zottman",
@@ -5335,7 +5368,8 @@ window.CATALOGO = {
 "Sácala, retrocede dos pasos y separa los pies al ancho de los hombros, puntas un poco afuera.",
 "Baja con el torso recto hasta que los muslos pasen la horizontal, o hasta donde controles.",
 "Sube empujando el suelo con todo el pie y repite. Al terminar, devuélvela al rack."
-]
+],
+"mv": 2
 },
 "sentadilla_smith": {
 "n": "Sentadilla en Smith",
@@ -5361,7 +5395,8 @@ window.CATALOGO = {
 "Desbloquéala y adelanta un poco los pies.",
 "Baja doblando rodillas y cadera hasta que los muslos queden paralelos al suelo, o más si controlas.",
 "Sube empujando con todo el pie y repite. Al terminar, déjala trabada."
-]
+],
+"mv": 2
 },
 "sentadilla_goblet": {
 "n": "Sentadilla goblet",
@@ -5389,7 +5424,8 @@ window.CATALOGO = {
 "Baja con el torso recto hasta donde controles, sin levantar los talones.",
 "Sube empujando el suelo con todo el pie y repite."
 ],
-"una": 1
+"una": 1,
+"mv": 2
 },
 "sentadilla_mancuernas": {
 "n": "Sentadilla con mancuernas",
@@ -5415,7 +5451,8 @@ window.CATALOGO = {
 "Endereza la espalda y mira al frente.",
 "Baja doblando rodillas y cadera hasta que los muslos queden paralelos al suelo, o más si controlas.",
 "Sube empujando el suelo con todo el pie y repite."
-]
+],
+"mv": 2
 },
 "sentadilla_caja": {
 "n": "Sentadilla a cajón",
@@ -5468,7 +5505,8 @@ window.CATALOGO = {
 "Estira los brazos al frente para equilibrarte.",
 "Baja llevando la cadera atrás y doblando las rodillas, con los talones en el suelo.",
 "Sube empujando con todo el pie hasta estirar las piernas y repite."
-]
+],
+"mv": 2
 },
 "hack_barra": {
 "n": "Sentadilla hack con barra",
@@ -5495,7 +5533,8 @@ window.CATALOGO = {
 "Agáchate con la espalda recta y tómala por detrás, con las palmas hacia atrás.",
 "Levántate empujando el suelo con las piernas, hasta quedar de pie.",
 "Baja en control hasta que los discos toquen el suelo y repite."
-]
+],
+"mv": 2
 },
 "prensa_horizontal": {
 "n": "Prensa en Smith",
@@ -5522,7 +5561,8 @@ window.CATALOGO = {
 "Estira las piernas y desbloquéala con ayuda de alguien o con las manos.",
 "Baja doblando las rodillas hacia el pecho, sin que la cadera se despegue del suelo.",
 "Empuja hasta casi estirar las piernas y repite. Al terminar, déjala trabada."
-]
+],
+"mv": 2
 },
 "prensa_pies_juntos": {
 "n": "Prensa con pies juntos",
@@ -5548,7 +5588,8 @@ window.CATALOGO = {
 "Empuja un poco y quita los seguros.",
 "Baja doblando las rodillas hasta donde la cadera no se despegue del asiento.",
 "Empuja hasta casi estirar las piernas y repite. Al final, pon los seguros."
-]
+],
+"mv": 2
 },
 "hack_pies_juntos": {
 "n": "Sentadilla hack pies juntos",
@@ -5574,7 +5615,8 @@ window.CATALOGO = {
 "Junta los pies al centro de la plataforma y quita los seguros.",
 "Baja doblando las rodillas hasta donde controles, sin levantar los talones.",
 "Sube empujando con todo el pie, sin trabar las rodillas, y repite. Al final, pon los seguros."
-]
+],
+"mv": 2
 },
 "sentadilla_maquina_acostado": {
 "n": "Sentadilla en máquina acostado",
@@ -5601,7 +5643,8 @@ window.CATALOGO = {
 "Pon los pies al ancho de los hombros en la plataforma y quita los seguros.",
 "Baja doblando las rodillas hasta unos 90° o un poco más.",
 "Empuja hasta casi estirar las piernas y repite sin que el peso golpee."
-]
+],
+"mv": 2
 },
 "extension_un_pie": {
 "n": "Extensión de cuádriceps a una pierna",
@@ -6233,7 +6276,8 @@ window.CATALOGO = {
 "Aprieta glúteos y abdomen para quedar en línea recta de rodillas a cabeza.",
 "Déjate ir hacia adelante lo más lento que puedas, sin quebrar la cadera.",
 "Frena con las manos al llegar abajo, empújate un poco para volver y repite."
-]
+],
+"mv": 2
 },
 "swing_pesa_rusa": {
 "n": "Swing con pesa rusa",
@@ -7038,7 +7082,8 @@ window.CATALOGO = {
 "Dobla un poco las rodillas, con el torso recto y los talones en el suelo.",
 "Estira las piernas de golpe y aprovecha ese impulso para empujar la barra sobre la cabeza.",
 "Bájala en control a los hombros, dobla las rodillas para recibirla y repite."
-]
+],
+"mv": 2
 },
 "elevacion_y": {
 "n": "Elevación en Y con mancuernas",
@@ -7259,7 +7304,8 @@ window.CATALOGO = {
 "Échate hacia atrás con los brazos estirados, los talones en el suelo y el cuerpo recto.",
 "Lleva el pecho hacia las manos, con los codos cerca del cuerpo.",
 "Baja en control hasta estirar los brazos, sin que la cadera se hunda, y repite."
-]
+],
+"mv": 2
 },
 "remo_t_barra": {
 "n": "Remo T con barra en esquina",
@@ -7287,7 +7333,8 @@ window.CATALOGO = {
 "Párate con un pie a cada lado, inclina el torso con la espalda recta y toma la manilla.",
 "Tira hacia el abdomen llevando los codos atrás.",
 "Baja en control hasta estirar los brazos y repite sin enderezarte."
-]
+],
+"mv": 2
 },
 "curl_martillo_alterno": {
 "n": "Curl martillo alterno",
@@ -7388,7 +7435,8 @@ window.CATALOGO = {
 "Párate cerca de la polea, con el codo pegado al cuerpo y el brazo estirado.",
 "Sube la manilla hacia el hombro doblando solo el codo.",
 "Baja lento hasta estirar el brazo. Haz todas y cambia de lado."
-]
+],
+"mv": 2
 },
 "curl_martillo_inclinado": {
 "n": "Curl martillo en banco inclinado",
@@ -7436,7 +7484,8 @@ window.CATALOGO = {
 "Pega los codos al cuerpo y estira los brazos.",
 "Sube la barra doblando los codos hasta la parte alta del pecho.",
 "Baja lento hasta estirar los brazos y repite sin balancearte."
-]
+],
+"mv": 2
 },
 "sentadilla_abierta": {
 "n": "Sentadilla con barra pies abiertos",
@@ -7488,7 +7537,8 @@ window.CATALOGO = {
 "Junta las manos frente al pecho, sácala y separa los pies al ancho de los hombros.",
 "Baja con el torso recto hasta que los codos queden cerca de los muslos.",
 "Sube empujando el suelo con todo el pie y repite. Al terminar, devuélvela al rack."
-]
+],
+"mv": 2
 },
 "sentadilla_salto": {
 "n": "Sentadilla con salto",
@@ -7515,7 +7565,8 @@ window.CATALOGO = {
 "Baja a media sentadilla llevando los brazos hacia atrás.",
 "Salta lo más alto que puedas, subiendo los brazos.",
 "Aterriza con todo el pie y las rodillas dobladas, y encadena el siguiente salto."
-]
+],
+"mv": 2
 },
 "zancadas_sin_peso": {
 "n": "Zancadas caminando sin peso",
@@ -7588,7 +7639,8 @@ window.CATALOGO = {
 "Dobla las rodillas y sube la cadera.",
 "Estira las piernas lento, deslizando los talones, sin apoyar la cadera.",
 "Recoge los talones hacia ti para volver y repite."
-]
+],
+"mv": 2
 },
 "gemelos_sentado_barra": {
 "n": "Gemelos sentado con barra",
@@ -8139,7 +8191,8 @@ window.CATALOGO = {
 "Toma una punta en cada mano, con la espalda recta.",
 "Lleva las manos a la cintura juntando los omóplatos.",
 "Vuelve lento hasta estirar los brazos y repite."
-]
+],
+"mv": 2
 },
 "jalon_banda": {
 "n": "Jalón con banda",
@@ -8340,7 +8393,8 @@ window.CATALOGO = {
 "Deja los codos adelante y el pecho en alto.",
 "Baja hasta que los muslos queden paralelos al suelo.",
 "Sube empujando con todo el pie y repite."
-]
+],
+"mv": 2
 },
 "peso_muerto_banda": {
 "n": "Peso muerto con banda",
@@ -8419,7 +8473,8 @@ window.CATALOGO = {
 "Sube llevando los codos hacia abajo hasta pasar el mentón.",
 "Baja lento hasta estirar los brazos y repite. Al terminar, saca el pie con cuidado: la banda salta."
 ],
-"cuerpo": 1
+"cuerpo": 1,
+"mv": 2
 },
 "dominadas_negativas": {
 "n": "Dominada negativa",
@@ -8446,7 +8501,8 @@ window.CATALOGO = {
 "Baja lo más lento que puedas hasta estirar los brazos.",
 "Vuelve a subirte al cajón y repite."
 ],
-"cuerpo": 1
+"cuerpo": 1,
+"mv": 2
 },
 "remo_invertido_pies_elevados": {
 "n": "Remo invertido con pies elevados",
@@ -8473,7 +8529,8 @@ window.CATALOGO = {
 "Apoya los talones sobre un banco o cajón y deja el cuerpo recto.",
 "Lleva el pecho hacia la barra juntando los omóplatos.",
 "Baja lento hasta estirar los brazos y repite."
-]
+],
+"mv": 2
 },
 "dominadas_anchas": {
 "n": "Dominada con agarre ancho",
@@ -8500,7 +8557,8 @@ window.CATALOGO = {
 "Sube llevando los codos hacia los costados hasta pasar el mentón.",
 "Baja lento hasta estirar los brazos y repite."
 ],
-"cuerpo": 1
+"cuerpo": 1,
+"mv": 2
 },
 "flexion_pica": {
 "n": "Flexión en pica",
@@ -8790,7 +8848,8 @@ window.CATALOGO = {
 "Inclina el tronco adelante y pasa los codos por encima de la barra.",
 "Empuja hasta estirar los brazos, baja en control y repite."
 ],
-"cuerpo": 1
+"cuerpo": 1,
+"mv": 2
 }
 },
 "BASE": [
