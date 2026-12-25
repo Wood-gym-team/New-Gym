@@ -104,19 +104,28 @@ for v,f in due.items():
         for j in range(3): w[u,ix[f'{f}_0{j+1}_{sd}']]=pes[j+1]
 # ---- puño
 def R(ax,g): return A(Matrix.Rotation(math.radians(g),3,Vector(ax)))
+def dobla(f,k,s,ax,g):
+    r=R(ax,g); h=J[f'{f}_0{k}_{s}.head'].copy(); q=w[:,[ix[f'{f}_0{m}_{s}'] for m in range(k,4)]].sum(1)[:,None]; P[:]=P+q*((P-h)@r.T-(P-h))
+    for m in range(k,4):
+        for e in('head','tail'): J[f'{f}_0{m}_{s}.{e}']=(J[f'{f}_0{m}_{s}.{e}']-h)@r.T+h
+# mano abierta, para apoyarse: cada dedo se estira hasta quedar en el plano de la palma
+P0=P.copy(); J0={k:v.copy() for k,v in J.items()}; abierta={}
+for s in'lr':
+    me=J[f'middle_01_{s}.head']-J[f'hand_{s}.head']; kn=J[f'pinky_01_{s}.head']-J[f'index_01_{s}.head']; pn=nz(np.cross(kn,me)); cc=J[f'middle_03_{s}.tail']-J[f'middle_01_{s}.head']; pn=pn if pn@cc>0 else -pn; me=nz(me-pn*(me@pn))
+    for f in DED:
+        for k in(1,2,3):
+            d=nz(J[f'{f}_0{k}_{s}.tail']-J[f'{f}_0{k}_{s}.head']); q=d-pn*(d@pn); ax=nz(np.cross(d,q)); dobla(f,k,s,ax,math.degrees(math.acos(min(1,d@nz(q))))*(.95 if f!='thumb' else .6))
+    man=P[w[:,[i for i,b in enumerate(B) if b.endswith('_'+s) and b.split('_')[0] in DED+('hand',)]].sum(1)>.6]; m=(J[f'middle_01_{s}.head']+J[f'hand_{s}.head'])/2; abierta[s]=dict(centro=(m+pn*np.sort((man-m)@pn)[-12]).tolist(),dedos=me.tolist(),eje=nz(kn-me*(kn@me)-pn*(kn@pn)).tolist())
+Pab=P.copy(); P[:]=P0; J.update(J0)
 agarre={}
 G4={'index':(52,62,40),'middle':(50,62,42),'ring':(52,62,42),'pinky':(55,60,42)}
 for s in'lr':
     kn=nz(J[f'pinky_01_{s}.head']-J[f'index_01_{s}.head']); a=J[f'middle_01_{s}.tail']-J[f'middle_01_{s}.head']; cc=J[f'middle_03_{s}.tail']-J[f'middle_03_{s}.head']; sg=np.sign(np.cross(a,cc)@kn)
-    def dobla(f,k,ax,g):
-        r=R(ax,g); h=J[f'{f}_0{k}_{s}.head'].copy(); q=w[:,[ix[f'{f}_0{m}_{s}'] for m in range(k,4)]].sum(1)[:,None]; P[:]=P+q*((P-h)@r.T-(P-h))
-        for m in range(k,4):
-            for e in('head','tail'): J[f'{f}_0{m}_{s}.{e}']=(J[f'{f}_0{m}_{s}.{e}']-h)@r.T+h
     for f,g in G4.items():
-        for k in(3,2,1): dobla(f,k,kn*sg,g[k-1])
+        for k in(3,2,1): dobla(f,k,s,kn*sg,g[k-1])
     dedo=nz(a); palma=nz(np.cross(kn*sg,dedo)); 
-    dobla('thumb',3,kn*sg,-35); dobla('thumb',2,kn*sg,-30); dobla('thumb',1,kn*sg,16)
+    dobla('thumb',3,s,kn*sg,-35); dobla('thumb',2,s,kn*sg,-30); dobla('thumb',1,s,kn*sg,16)
     cen=np.mean([J[f'{f}_0{k}_{s}.{e}'] for f in G4 for k,e in((1,'head'),(2,'head'),(3,'head'),(3,'tail'))],0)
-    agarre[s]=dict(centro=cen.tolist(),eje=kn.tolist(),palma=palma.tolist(),dedo=dedo.tolist())
+    agarre[s]=dict(centro=cen.tolist(),eje=kn.tolist(),palma=palma.tolist(),dedo=dedo.tolist(),abierta=abierta[s])
     h=[ix[f'{f}_0{k}_{s}'] for f in DED for k in(1,2,3)]; w[:,ix['hand_'+s]]+=w[:,h].sum(1); w[:,h]=0
-np.savez_compressed('italo_base.npz',P=P,T=T,w=w,B=A(B),J=json.dumps({k:v.tolist() for k,v in J.items()}),agarre=json.dumps(agarre))
+np.savez_compressed('italo_base.npz',Pab=Pab,P=P,T=T,w=w,B=A(B),J=json.dumps({k:v.tolist() for k,v in J.items()}),agarre=json.dumps(agarre))

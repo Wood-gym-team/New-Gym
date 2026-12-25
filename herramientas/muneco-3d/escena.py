@@ -5,7 +5,7 @@ A3=np.array
 nz=lambda v:A3(v,float)/np.linalg.norm(v)
 AQUI=os.path.dirname(os.path.abspath(__file__))
 M=np.load(AQUI+('/italo.npz' if os.path.exists(AQUI+'/italo.npz') else '/muneco.npz'))   # el cuerpo de Italo si está armado; si no, el de reserva (CC0)
-V0=M['V'];W0=M['W'];T0=M['T'];MUS=M['mus'];PIEZA=M['pieza'] if 'pieza' in M.files else np.zeros(len(T0),int);B=[str(b) for b in M['B']];IX={b:i for i,b in enumerate(B)}
+V0=M['V'];VAB=M['Va'] if 'Va' in M.files else V0;W0=M['W'];T0=M['T'];MUS=M['mus'];PIEZA=M['pieza'] if 'pieza' in M.files else np.zeros(len(T0),int);B=[str(b) for b in M['B']];IX={b:i for i,b in enumerate(B)}
 J={k:A3(v) for k,v in json.loads(str(M['J'])).items()}; AG=json.loads(str(M['agarre']))
 def lin(h):
     c=[int(h[i:i+2],16)/255 for i in(1,3,5)]; return tuple((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in c)+(1,)

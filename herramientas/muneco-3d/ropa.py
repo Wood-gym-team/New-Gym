@@ -5,7 +5,10 @@ from mathutils.bvhtree import BVHTree
 from scipy.spatial import ConvexHull, cKDTree
 from collections import Counter, defaultdict
 os.chdir(os.path.dirname(os.path.abspath(__file__))); A=np.array; nz=lambda v:v/np.linalg.norm(v)
-d=np.load('italo_base.npz'); P=d['P'];T=d['T'];w=d['w'];B=[str(b) for b in d['B']];J={k:A(v) for k,v in json.loads(str(d['J'])).items()};ix={b:i for i,b in enumerate(B)}
+ZC0,ZC1=.86,.95; d=np.load('italo_base.npz'); P=d['P'];T=d['T'];w=d['w'];B=[str(b) for b in d['B']];J={k:A(v) for k,v in json.loads(str(d['J'])).items()};ix={b:i for i,b in enumerate(B)}
+# la cintura y la parte alta del glúteo van con la pelvis, no con el muslo: si no, la pretina se abre al doblar la cadera
+for s_ in'lr':
+    t_=np.clip((P[:,2]-ZC0)/(ZC1-ZC0),0,1); t_=t_*t_*(3-2*t_); q_=w[:,ix['thigh_'+s_]]*t_; w[:,ix['thigh_'+s_]]-=q_; w[:,ix['pelvis']]+=q_
 # ---- músculos
 c=P[T].mean(1); nn=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]); nn/=np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-12)
 wt=w[T].mean(1); hb=lambda *b: sum(wt[:,ix[k]] for k in b); ax=np.abs(c[:,0]); lado=np.where(c[:,0]>0,'l','r'); z=c[:,2]; y=c[:,1]
@@ -63,13 +66,22 @@ for k in range(60):
         holg=.007+.011*np.clip((Z1-O[:,2])/(Z1-Z0),0,1); s=((Q-O)*N0).sum(1); Q+=N0*np.maximum(holg-s,0)[:,None]; Q[:,2]=np.where(bor,O[:,2],Q[:,2])
 arb=cKDTree(P); di,ii=arb.query(O,k=3); k_=1/np.maximum(di,1e-5); k_/=k_.sum(1,keepdims=True); wq=(w[ii]*k_[:,:,None]).sum(1)
 for _ in range(14): wq=A([.4*wq[i]+.6*wq[vec[i]].mean(0) for i in range(len(wq))])   # la tela reparte el movimiento: sin pliegues duros en la entrepierna
+# la tela no se mueve con pesos propios: cada punto queda pegado a un lugar de la piel, a la distancia que tiene de pie (lo arma pose.py ya posado)
+bv0=BVHTree.FromPolygons([tuple(x) for x in P],[tuple(map(int,t)) for t in T]); np_=np.zeros_like(P); f_=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]); [np.add.at(np_,T[:,k],f_) for k in range(3)]; np_/=np.maximum(np.linalg.norm(np_,axis=1,keepdims=True),1e-12)
+tri=[];bar=[]
+for p_ in O:
+    h_,_,k_,_=bv0.find_nearest(Vector(p_)); a_,b_,c_=P[T[k_]]; m_=np.linalg.lstsq(np.c_[a_,b_,c_],A(h_),rcond=None)[0]; m_=np.clip(m_,0,1); tri.append(T[k_]); bar.append(m_/m_.sum())
+tri=A(tri);bar=A(bar); pe=(P[tri]*bar[:,:,None]).sum(1); no_=(np_[tri]*bar[:,:,None]).sum(1); no_/=np.linalg.norm(no_,axis=1,keepdims=True); off=np.clip(((Q-pe)*no_).sum(1),.006,.022)
+ar=A([(i,j) for i in range(len(O)) for j in (vb[i] if bor[i] else vec[i])])
 cen=Q[Fs].mean(1); cc=cKDTree(c[usa]); mus_s=M[usa][cc.query(O[Fs].mean(1))[1]]
 pretina=cen[:,2]>ZB
 dentro=((z>Z0+.03)&(z<Z1-.02)&~mano&~an&(ax<.30))|(z<.078)
 vals=[(P,w,T[~dentro],M[~dentro],np.zeros((~dentro).sum(),int))]
 vals.append((Q,wq,Fs,mus_s,np.where(pretina,2,1)))
 # ---- zapatillas
-def rigido(X,b): x=np.zeros((len(X),len(B))); x[:,ix[b]]=1; return x
+def rigido(X,b):
+    # la zapatilla se dobla en la base de los dedos, para poder pararse en puntas
+    x=np.zeros((len(X),len(B))); s=b[-1]; to,pu=J[f'foot_{s}.head'],J[f'ball_{s}.head']; e=pu-to; e[2]=0; L=np.linalg.norm(e); t=np.clip((((X-to)@(e/L))-L+.012)/.030,0,1); t=t*t*(3-2*t); x[:,ix[f'ball_{s}']]=t; x[:,ix[b]]=1-t; return x
 for s,sg in(('l',1),('r',-1)):
     pf=P[(P[:,2]<.092)&(P[:,0]*sg>0)]; pf=pf[(np.abs(pf[:,0])<.30)]; ce=pf.mean(0); ce[2]=.03
     X=pf.copy(); r=X-ce; r[:,2]=0; X+=r/np.maximum(np.linalg.norm(r,axis=1,keepdims=True),1e-6)*.010; X[:,2]=X[:,2]+.012; X=np.concatenate([X,np.c_[X[:,:2],np.full(len(X),-.004)][X[:,2]<.05]])
@@ -98,4 +110,5 @@ for s,sg in(('l',1),('r',-1)):
             Fz=[]; [Fz.extend([[i,(i+1)%6,6+(i+1)%6],[i,6+(i+1)%6,6+i]]) for i in range(6)]; V=A(V); vals.append((V,rigido(V,'foot_'+s),A(Fz),np.full(len(Fz),''),np.full(len(Fz),5)))
 VV=[];WW=[];TT=[];MM=[];PP=[];n=0
 for v,ww,t,m,p in vals: VV.append(v);WW.append(ww);TT.append(t+n);MM.append(m.astype('U18'));PP.append(p);n+=len(v)
-np.savez_compressed('italo.npz',V=np.concatenate(VV),W=np.concatenate(WW),T=np.concatenate(TT),mus=np.concatenate(MM),pieza=np.concatenate(PP),B=A(B),J=d['J'],agarre=d['agarre']); print('vertices',n,'caras',sum(map(len,TT)))
+Va=np.concatenate(VV).copy(); Va[:len(P)]=d['Pab'] if 'Pab' in d.files else P
+np.savez_compressed('italo.npz',tela_ini=len(P),tela_tri=tri,tela_bar=bar,tela_off=off,tela_ar=ar,piel=T,Va=Va,V=np.concatenate(VV),W=np.concatenate(WW),T=np.concatenate(TT),mus=np.concatenate(MM),pieza=np.concatenate(PP),B=A(B),J=d['J'],agarre=d['agarre']); print('vertices',n,'caras',sum(map(len,TT)))

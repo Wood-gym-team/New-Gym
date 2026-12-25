@@ -23,6 +23,11 @@ def medidas(h,R,barra=None,V=None,manos=None):
     m['tronco']=ang(R['spine_02']@A3([0,0,1.]),A3([0,0,1.]))      # inclinación: 0 = vertical, 90 = horizontal
     cu=lambda a,b:math.degrees(math.atan2(float((R[a].T@R[b])[1,2]),float((R[a].T@R[b])[2,2])))
     m['columna']=-cu('pelvis','spine_03')                         # curva sobre la postura de pie: + se dobla adelante, - se arquea
+    a_,b_,c_=[(p(f'{x}_l.head')+p(f'{x}_r.head'))/2 for x in('upperarm','thigh','foot')]; ro=(p('calf_l.head')+p('calf_r.head'))/2
+    m['linea_cuerpo']=180-ang(a_-b_,c_-b_); m['linea_cadera']=180-ang(a_-b_,ro-b_)      # 0 = hombro, cadera y tobillo (o rodilla) en línea
+    Q=R['pelvis'].T@R['spine_03']; m['columna_lado']=math.degrees(math.atan2(-float(Q[0,2]),float(Q[2,2]))); m['columna_giro']=math.degrees(math.atan2(float(Q[1,0]),float(Q[0,0])))
+    for s in 'lr':
+        t=nz(p(f'calf_{s}.head')-p(f'foot_{s}.head')); f=R[f'foot_{s}']@nz(A3([J[f'ball_{s}.head'][0]-J[f'foot_{s}.head'][0],J[f'ball_{s}.head'][1]-J[f'foot_{s}.head'][1],0.])); m[f'tobillo_{s}']=ang(t,f)-90      # + punta estirada, - punta recogida
     m['cuello']=-cu('spine_03','head')
     if barra is not None:
         c=A3(barra,float); medio=(p('foot_l.head')+p('ball_l.head'))/2; m['barra_medio_pie']=float(c[1]-medio[1])*100; m['barra_hombro']=float(c[1]-p('upperarm_l.head')[1])*100
@@ -34,13 +39,18 @@ def medidas(h,R,barra=None,V=None,manos=None):
     return {k:round(float(v),1 if 'agarre' not in k else 2) for k,v in m.items()}
 def mide(n,k):
     import ejercicios as E
-    g={}; po,ba=pose.posa,pose.barra
-    def posa(*a,**q): r=po(*a,**q); g['p']=r; g['m']=q.get('manos',a[3] if len(a)>3 else None); return r
-    def barra(c,*a,**q): g['b']=c; return ba(c,*a,**q)
-    E.posa,E.barra=posa,barra
-    try: limpia(); E.TODOS[n](k)
-    finally: E.posa,E.barra=po,ba
-    V,h,R=g['p']; return medidas(h,R,g.get('b'),V,g['m'])
+    pose.REG.clear(); limpia(); E.TODOS[n](k); V,h,R=pose.REG['p']; return medidas(h,R,pose.REG.get('barra'),V,pose.REG['manos'])
+def choques(tope=.03):
+    # equipo que se mete en el cuerpo: cada pieza es convexa, así que basta mirar qué vértices del cuerpo quedan dentro (las manos no cuentan)
+    import bpy; V=pose.REG['p'][0]; man=pose.W0[:,[i for i,b in enumerate(pose.B) if b.startswith('hand')]].sum(1)>.4; q=V[~man]; r=[]
+    for o in bpy.data.objects:
+        if o.name.split('.')[0] in('m','piso') or o.type!='MESH' or not o.data.polygons: continue
+        p=np.array([f.center for f in o.data.polygons]); n=np.array([f.normal for f in o.data.polygons]); c=np.array([v.co for v in o.data.vertices]).mean(0); n=n*np.sign(((p-c)*n).sum(1))[:,None]
+        d=((p[None]-q[:,None])*n[None]).sum(2).min(1); m=d.max()
+        if m>tope: r.append((o.name,round(float(m)*100,1),q[d.argmax()].round(2).tolist()))
+    piso=float(V[:,2].min()); 
+    if piso<-.022: r.append(('suelo',round(-piso*100,1),V[V[:,2].argmin()].round(2).tolist()))
+    return r
 if __name__=='__main__':
     import ejercicios as E
     mal=0
@@ -49,6 +59,7 @@ if __name__=='__main__':
         if not r: print('SIN RANGOS',n); mal+=1; continue
         for k,reglas in r['mide'].items():
             m=mide(n,k)
+            for c in choques(): print('CHOCA',n,k,*c); mal+=1
             for q,(a,b) in reglas.items():
                 for c in ([q] if q in m else [q+'_l',q+'_r']):
                     ok=a<=m[c]<=b; mal+=not ok; print(('ok   ' if ok else 'FUERA'),n,k,c,m[c],f'[{a}, {b}]')
