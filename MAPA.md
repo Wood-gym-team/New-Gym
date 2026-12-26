@@ -11,6 +11,7 @@ BITACORA.md            en curso, pendientes abiertos y registro de sesiones
 AGENTS.md              cómo se trabaja acá (CLAUDE.md apunta a este)
 MAPA.md                este archivo
 ROADMAP.md             plan por etapas
+.claude/skills/ui-ux-pro-max/   skill de UX/UI para trabajar el frontend (de terceros, MIT; de dónde sale en su ORIGEN.md). No es parte de la app
 .github/pull_request_template.md   plantilla de PR: qué cambia, para qué y qué no se puede perder (REGLAS.md 16)
 README.md              presentación para humanos
 prototipo/

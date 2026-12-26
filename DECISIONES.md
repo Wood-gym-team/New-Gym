@@ -83,6 +83,7 @@
 ## Interfaz (aprobada en el prototipo)
 
 - Celular primero: una columna de máx. 480 px, todo con el pulgar, registrar una serie en pocos toques. (2026-11-23)
+- **Skill de UX/UI en el repo** (Franco, 2026-12-26: "quiero que la ocupes siempre que hablemos y trabajemos en frontend" y "déjala dentro del repo"): `ui-ux-pro-max`, la más votada de GitHub en UX/UI, para que la use la IA de cada uno. Sus reglas son una guía: lo decidido en este archivo manda sobre ellas.
 - **Rediseño para el celular** (Franco, 2026-12-24; en curso): letra Google Sans, menos zoom y un aspecto más profesional y compacto, sin cambiar cómo se usa la app. La guía es **Hevy o Strong**: tablas de series apretadas, casi sin adornos (Franco, 2026-12-24). Se hace por etapas con `docs/plan-diseno-movil.md`, que también dice qué necesita el visto bueno de Italo. Cada etapa se fusiona a `main` apenas pasa las pruebas, sin esperar a Franco (Franco, 2026-12-24).
   - **Etapa 1, letra y zoom** (2026-12-24, PR 207): una sola letra, Google Sans, dentro de la app; nada se pide a Google. Ningún campo bajo 16 px, porque el iPhone acerca la pantalla solo al tocarlo. (Desde la etapa 3 ninguna fila de la sesión repite «kg»; en 350 px o menos tampoco al editar una sesión anterior.)
   - **Etapa 2, medidas** (2026-12-24): 7 tamaños de letra (24, 18, 16, 14, 12, 11 y 10) y espacios de 4, 8, 12, 16 y 24, como variables en `:root`; grosores 400, 500 y 600. Los encabezados bajan de 57 a 48 px y conservan los íconos de Italo.
