@@ -80,6 +80,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Sección progreso") · Cuerpo de mujer del muñeco, por aprobar
+
+- Franco pidió la versión mujer con el mismo proceso y el mismo cuidado que el muñeco de Italo. Están hechos el cuerpo, el esqueleto, los puños, los músculos y la ropa. **Falta que Franco e Italo aprueben la forma.** La app no cambia.
+- `herramientas/muneco-3d/mujer.py` la esculpe desde el cuerpo de Italo: mismas caras, surcos, esqueleto y zonas de músculos. Cambian los anchos y el volumen, con metas sacadas de estudios (ANSUR II y levantadores de competencia). Las 6 medidas quedan a menos de 3 % de su meta y los huesos miden lo mismo que los de él. De dónde sale cada número, y qué es criterio, en `PLAN.md`.
+- `ropa.py mujer` le pone short ajustado, top, zapatillas y moño, que se puede sacar. El top es angosto atrás para que se vean los dorsales, y adelante se tiñe cuando trabaja el pecho.
+- Medidos los 361 ejercicios con su cuerpo: 336 cumplen sin tocar nada, 25 hay que ajustarlos y en otros 3 la mano queda corta de la barra. La lista está en `PLAN.md`. El muñeco de Italo queda idéntico, comprobado dato por dato.
+- Lo que no sirvió: aplicarle la diferencia entre el hombre y la mujer de MakeHuman. Parecía un hombre con caderas anchas.
+- Ojo: los estudios se leyeron en resúmenes, porque sus páginas están bloqueadas desde la sesión.
+- Pendiente: aprobar la forma, ajustar esas posturas, dibujar las 361 y decidir cómo se elige en la app. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Sección progreso") · Versión con el muñeco 2D, guardada por si se quiere volver
 
 - Franco pidió guardar la app con el muñeco 2D antes de publicar el 3D. Es el commit `d80f969` de `main`; cómo volver está en `DECISIONES.md` › Mapa de calor muscular.

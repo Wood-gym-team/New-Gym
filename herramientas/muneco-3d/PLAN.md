@@ -27,7 +27,11 @@ Lo pidió Franco (2026-12-25): que ningún ejercicio de la app se muestre con fo
   - [x] Cuerpo: `mujer.py` lo esculpe desde el de Italo y lo compara con medidas de personas. Termina en `MEDIDAS OK`.
   - [x] Esqueleto, manos, músculos, short, top, zapatillas y moño: `ropa.py mujer`. El top es angosto atrás para que se vean dorsales y trapecio; adelante se tiñe de rojo cuando trabaja el pecho, igual que el short con los glúteos.
   - [ ] **Que Franco e Italo aprueben la forma** (`lamina.py`). Hasta entonces no se dibujan las animaciones.
-  - [ ] Ajustar las posturas que no calzan con su cuerpo hasta que las 361 terminen en `BIOMECÁNICA OK`.
+  - [ ] Ajustar las posturas que no calzan con su cuerpo hasta que las 361 terminen en `BIOMECÁNICA OK`, sin mover las de él. Medidas el 2026-12-26: **336 cumplen sin tocar nada** y 25 no.
+    - Mancuernas que tocan la cadera, el muslo o el pecho (8): `curl_mancuernas`, `curl_alterno`, `curl_martillo`, `curl_martillo_alterno`, `curl_martillo_cruzado`, `curl_inclinado`, `remo_pecho_apoyado`, `bulgara`.
+    - Busto o moño que tocan el banco, el suelo o la máquina (5): `remo_banco_barra`, `curl_femoral_banda`, `curl_femoral_deslizante`, `flexion_pino`, `rumano_smith`.
+    - Ángulo o distancia pasados por poco (12): `press_banca_barra`, `press_inclinado_barra`, `press_inclinado_smith`, `remo_maquina`, `remo_t`, `peso_muerto`, `hack_barra`, `flexion_pseudoplancha`, `jalon_pecho`, `sentadilla_sumo_mancuerna`, `sentadilla_frontal`, `sentadilla_banda`.
+    - Además, colgada de la barra la mano queda 1 a 2 cm corta en `dominadas`, `pies_barra` y `muscle_up`.
   - [ ] Dibujar las 361 y decidir cómo se elige en la app.
 
 ## Falta ciencia
