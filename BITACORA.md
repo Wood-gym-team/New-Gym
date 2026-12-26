@@ -74,6 +74,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · El muñeco de espalda ya no mira de frente
+
+- Franco notó que el muñeco de «Tirón» parecía estar de frente con músculos de espalda: la figura de espalda usaba la cabeza de frente. Se redibujaron solo la cabeza y el cuello en `app/mapa-muscular-madera-dorada.webp`, que es la imagen de todos los muñecos de músculos de la app.
+- Se comparó cada grupo muscular con la imagen anterior: se pintan las mismas zonas. También se actualizaron las referencias de `disenos/mapa-muscular/`.
+- La versión publicada como artefacto de Claude sigue con la imagen anterior hasta que se vuelva a armar.
+- Pendiente: que Italo lo mire, porque el muñeco original lo aprobó Italo. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Ficha con cuerpo gris, aprobada
 
 - A Franco e Italo les gusta (lo dijo Franco). La leyenda dice «Principal» y «Secundario».
