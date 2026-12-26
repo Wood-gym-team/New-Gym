@@ -3,7 +3,8 @@
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, META, HOY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
 function viewInicioApp() {
-  const d = cumpDatos(), { R, W, musR, col } = d;
+  // siempre esta semana: mirar otra, en su página, no cambia el número de Inicio (Franco 2026-12-26)
+  const d = cumpDatos(11, 1), { W, musR, col } = d, nueva = sinEntrenar();
   // Inicio muestra solo los resúmenes; cada recuadro abre su propia página con ‹ para volver (Italo 2026-12-21;
   // antes llevaba a la pestaña Progreso o abría una ventana encima)
   return `
@@ -12,12 +13,12 @@ function viewInicioApp() {
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
         <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
-        <span class="cump-mini-t"><h2>Cumplimiento</h2>
-          <span class="small muted">${W.cur && R === 1 ? 'Esta semana' : R === 1 ? `Semana del ${W.f0.getDate()}/${W.f0.getMonth() + 1}` : `Últimas ${R} semanas`} · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta</span>
+        <span class="cump-mini-t"><h2>${nueva ? 'Tu primera semana' : 'Cumplimiento'}</h2>
+          <span class="small muted">${nueva ? 'Termina un entrenamiento y aquí verás tu avance.' : `Esta semana · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta`}</span>
 </span>
         <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
       </button>
-      ${cumpBarras(d)}
+      ${nueva ? '' : cumpBarras(d)}
     </section>
     ${musculosInicio()}
     ${S.empVer ? empSheet() : ''}`;
@@ -26,15 +27,37 @@ function viewInicioApp() {
 // Hoy (Franco 2026-12-24): lo primero de Inicio es entrenar. Muestra la rutina que pusiste en el día de hoy, sin obligar:
 // un día sin rutina es libre y el botón deja elegir cualquiera.
 function hoyTarjeta() {
-  const d = hoyDia(), curso = enCurso(S.rut) && RUT[S.rut], hecho = !curso && semCump(d);
-  const x = curso || (hecho ? null : RUT.find(r => r.id === semIds(d).find(id => RUT.some(q => q.id === id && q.slots.length))));
-  const k = RUT.indexOf(x), dato = x ? `${x.slots.length} ejercicio${x.slots.length > 1 ? 's' : ''}<br>~${rutMins(x.slots)}&nbsp;min` : hecho ? 'Tu sesión ya quedó guardada.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Crea tu primera rutina para empezar.';
+  const d = hoyDia(), curso = enCurso(S.rut) && RUT[S.rut], { x, queda, hecho, medias } = curso ? { x: curso } : hoyPlan(d);
+  const k = RUT.indexOf(x), ser = medias && `Hiciste ${medias.n} de ${medias.de} series.`;
+  // un nombre largo ocupa todo el ancho, con el muñeco y los botones debajo: así se lee completo (Franco 2026-12-26)
+  const largo = x && (innerWidth <= 350 ? x.name.length > 24 || /\S{8}/.test(x.name) : x.name.length > 30 || /\S{12}/.test(x.name));
+  const dato = x ? `${x.slots.length} ejercicio${x.slots.length > 1 ? 's' : ''}${largo ? ' · ' : '<br>'}~${rutMins(x.slots)}&nbsp;min`
+    : medias ? ser + (medias.auto ? ' Lo que falta quedó en Series pendientes.' : medias.dia != null ? ` Lo que falta se suma el ${SEM_L[medias.dia].toLowerCase()}.` : '')
+    : hecho ? 'Tu sesión ya quedó guardada.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Crea tu primera rutina para empezar.';
   // todo en una fila: texto, muñeco y los botones en columna a la derecha, para que no ocupe tanto (Franco 2026-12-24)
-  return `<section class="hoy-c"><span class="hoy-x"><span class="small muted">${curso ? 'En curso' : `Hoy, ${SEM_L[d].toLowerCase()}`}</span>
-      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : hecho ? 'Ya entrenaste' : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}
+  return `<section class="hoy-c${largo ? ' largo' : ''}"><span class="hoy-x"><span class="small muted">${curso ? 'En curso' : queda ? 'Hoy te queda' : `Hoy, ${SEM_L[d].toLowerCase()}`}</span>
+      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : medias ? 'Quedó a medias' : hecho ? 'Ya entrenaste' : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}
     <span class="hoy-b">${curso ? '<button class="btn primary curso" data-a="empAbrir">Seguir</button>'
       : x ? `<button class="btn primary" data-a="empGo" data-v="${k}">Empezar</button><button class="btn" data-a="empAbrir">Elegir otra</button>`
+      : medias && medias.auto ? `<button class="btn" data-a="empGo" data-v="${RUT.indexOf(medias.auto)}">Series pendientes</button><button class="btn" data-a="empAbrir">Elegir otra</button>`
       : `<button class="btn ${hecho ? '' : 'primary'}" data-a="empAbrir">${hecho ? 'Entrenar de nuevo' : 'Elegir'}</button>`}</span></section>`;
+}
+// Qué ofrece «Hoy» (Franco 2026-12-26): las rutinas del día y, en su día, Series pendientes (si ese día tiene rutinas propias, va
+// dentro de ellas). Si ya entrenaste: la rutina del día que queda (x, queda) o la que dejaste a medias, bajo el 80 % de sus series.
+function hoyPlan(d) {
+  const auto = !comDiaConRut() && RUT.find(r => r.auto && r.slots.length);
+  const plan = semIds(d).map(id => RUT.find(r => r.id === id)).filter(r => r.slots.length);
+  if (auto && d === semRecup()) plan.push(auto);
+  if (!semCump(d)) return { x: plan[0] };
+  const hoy = diaKey(new Date()), ses = HIST.filter(h => diaKey(h.f) === hoy), hechas = ses.map(h => RUT[h.k]);
+  // se cuentan los entrenamientos: si cambiaste la rutina del día por otra, esa vale y no se insiste
+  const x = ses.length < plan.length && plan.find(r => !hechas.includes(r));
+  if (x) return { x, queda: true, hecho: true };
+  const series = r => ses.reduce((t, h) => t + (RUT[h.k] === r ? h.n : 0), 0), total = r => setsRut(RUT.indexOf(r));
+  const r = hechas.find(r => r && !interna(r) && series(r) < total(r) * .8);
+  // si no quedó nada pendiente (ya llegaste al mínimo de esos músculos), no hay nada que completar
+  const medias = r && Object.keys(faltaDe(PEND)).length && { n: series(r), de: total(r), auto, dia: !auto && comDiaConRut() && semRecup() > d ? semRecup() : null };
+  return { hecho: true, medias: medias || null };
 }
 // Inicio: el muñeco con lo que llevas en la semana. Se gira con el dedo (muneco-3d.js) y al tocarlo se abre el detalle por músculo
 function musculosInicio() {
@@ -45,6 +68,25 @@ function musculosInicio() {
     <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo. Con las flechas izquierda y derecha se gira el muñeco">${window.MUNECO3D.html(bodyLevels('semana'))}</button>
     ${volumenSemana(vol)}
   </section>`;
+}
+// Quien nunca ha entrenado no tiene semanas que mostrar (Franco 2026-12-26). En un celular nuevo espera la primera
+// sincronización: antes de eso no se sabe si la persona ya tiene entrenamientos.
+function sinEntrenar() {
+  const e = DB ? DB.estado() : {};
+  return PEND_LISTO && ACTIV.desde == null && !(e.nube && e.usuario && (e.sincronizando || !e.ultimaSync));
+}
+// Cuántas series hay que hacer para cubrir lo que falta de cada músculo (Franco 2026-12-26). Un press suma al pecho y también al
+// tríceps: sumar lo que falta por músculo daba series de más. Recorre tus rutinas serie por serie (sin rutinas, los ejercicios
+// que has hecho) y cuenta solo las que todavía le sirven a su músculo principal. Lo que ninguno trabaja va de a una por músculo.
+function seriesPara(falta) {
+  const f = { ...falta }, propias = RUT.filter(r => !interna(r)).flatMap(r => r.slots.map(d => [EX[d.alts[0]], d.sets])).filter(([e]) => e);
+  const xs = propias.length ? propias : Object.values(EX).filter(e => e.last).map(e => [e, 3]);
+  let n = 0, antes;
+  do {
+    antes = n;
+    xs.forEach(([e, sets]) => { for (let i = 0; i < sets && e.p.some(m => f[m] > 0); i++) { n++; e.p.forEach(m => { f[m] = (f[m] || 0) - 1; }); e.s.forEach(m => { f[m] = (f[m] || 0) - .5; }); } });
+  } while (n > antes);
+  return n + Object.values(f).reduce((t, x) => t + Math.max(0, Math.ceil(x)), 0);
 }
 // Volumen de la semana por grupo (Franco 2026-12-11): series que llevas contra la meta mínima de cada músculo
 // (META, principal 1 y secundario 0,5) y cuántas faltan. Lo que sobra en un músculo no tapa lo que falta en otro
@@ -60,9 +102,10 @@ function volumenDatos() {
     const meta = sum(x => x.b), hecho = sum(x => Math.min(x.a, x.b)), falta = sum(x => Math.max(0, x.b - x.a));
     return { g, meta, llevas: sum(x => x.a), falta, p: Math.round(hecho / meta * 100) };
   }).filter(Boolean).sort((a, b) => b.falta - a.falta);
-  const falta = filas.reduce((t, f) => t + f.falta, 0), dias = 7 - (HOY.getDay() + 6) % 7;
-  const resumen = falta <= 0 ? 'Llegaste a la meta de todos los grupos esta semana.'
-    : `Faltan <b>${fmt(falta)} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
+  const falta = seriesPara(Object.fromEntries(Object.values(por).map(x => [x.m, Math.max(0, x.b - x.a)]))), dias = 7 - (HOY.getDay() + 6) % 7;
+  const resumen = sinEntrenar() ? 'A medida que entrenes, el muñeco se pinta con lo que llevas en la semana.'
+    : falta <= 0 ? 'Llegaste a la meta de todos los grupos esta semana.'
+    : `Te ${falta === 1 ? 'falta' : 'faltan'} unas <b>${falta} series</b> y ${dias === 1 ? 'queda hoy' : `quedan ${dias} días con hoy`}: ${dias === 1 ? 'todo hoy' : `unas <b>${Math.ceil(falta / dias)} por día</b>`}.`;
   return { filas, resumen };
 }
 function volumenSemana({ filas }) {
@@ -144,8 +187,10 @@ function pagInicio() {
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const INICIO_ACC = {
   // páginas de Inicio (Italo 2026-12-21): se abren como Editar rutina, sin ventana encima ni cambio de pestaña
-  pag(v) { S.pag = v; if (v === 'mus') S.bodyMode = 'semana'; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
+  pag(v) { S.pag = v; if (v === 'mus') S.bodyMode = 'semana'; if (v === 'cump') S.calWeek = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
   pagCerrar() { if (S.pag === 'informe') { CUENTA_ACC.hsSalir(); return true; } if (S.pag === 'metas') { act('metasCerrar'); return true; } if (S.pag === 'perfil') { CUENTA_ACC.perfilCerrar(); return true; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
+  // una barra de Cumplimiento abre su página en esa semana; el recuadro, en la actual
+  calVer(v) { INICIO_ACC.pag('cump'); S.calWeek = +v; S.cumpRange = 1; },
   bodyOpen(v) { S.bodySheet = true; if (v) S.bodyMode = v; },
   bodyMode(v) { S.bodyMode = v; },
   bodyClose() { S.bodySheet = false; },

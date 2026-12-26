@@ -573,7 +573,8 @@ const PRUEBAS = {
   async '«Hoy» en Inicio ofrece la rutina del día, deja elegir otra y sigue la que está en curso'({ pg }) {
     const hoy = () => pg.evaluate(() => { const c = document.querySelector('.hoy-c'); return [c.querySelector('h2').textContent.replace(/\u00a0/g, ' '), ...[...c.querySelectorAll('button')].map(b => b.textContent)]; });
     // semCump dice si ya se entrenó ese día: se fija acá para no depender del historial de ejemplo
-    await pg.evaluate(() => { S.semana = Array.from({ length: 7 }, () => []); semCump = () => 'ok'; act('tab', 'inicio'); });
+    await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
+    await pg.evaluate(() => { S.semana = Array.from({ length: 7 }, () => []); S.semRecup = (hoyDia() + 1) % 7; HIST = HIST.filter(h => diaKey(h.f) !== diaKey(new Date())); semCump = () => 'ok'; act('tab', 'inicio'); });
     igual(await hoy(), ['Ya entrenaste', 'Entrenar de nuevo'], 'con el día ya entrenado');
     await pg.evaluate(() => { semCump = () => null; render(); });
     igual(await hoy(), ['¿Qué entrenas hoy?', 'Elegir'], 'un día sin rutina es libre');
@@ -586,6 +587,64 @@ const PRUEBAS = {
     await pg.click('.hoy-c .btn.primary'); await pg.waitForSelector('.setlist');
     igual(await pg.evaluate(() => S.rut), k, 'Empezar entra a esa rutina');
     await pg.evaluate(() => act('tab', 'inicio')); igual(await hoy(), [nombre, 'Seguir'], 'con una sesión en curso, seguirla');
+  },
+  // Franco 2026-12-26
+  async '«Hoy» ofrece Series pendientes en su día, la otra rutina del día y lo que quedó a medias'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10 && RUT.some(r => r.auto && r.slots.length)), 'cargar el registro');
+    const hoy = () => pg.evaluate(() => { render(); const c = document.querySelector('.hoy-c'); return [c.querySelector('.small').textContent.split(',')[0], c.querySelector('h2').textContent.replace(/\u00a0/g, ' '), ...[...c.querySelectorAll('button')].map(b => b.textContent)]; });
+    // deja el día sin nada; hizo: [rutina, parte de sus series] de cada entrenamiento de hoy. semCump se fija acá: depende del día en que se prueba
+    const poner = (dia, hizo, recup = 1) => pg.evaluate(([dia, hizo, recup]) => { window.A ??= RUT.filter(r => !interna(r) && r.slots.length).slice(0, 3); const h = new Date(), t = diaKey(h); act('tab', 'inicio');
+      S.semana = Array.from({ length: 7 }, () => []); S.semana[hoyDia()] = dia.map(i => A[i].id); S.semRecup = (hoyDia() + recup) % 7; semCump = () => hizo.length ? 'mid' : null;
+      HIST = HIST.filter(x => diaKey(x.f) !== t).concat(hizo.map(([i, p]) => { const k = RUT.indexOf(A[i]); return { f: h, k, id: 'p' + i, n: Math.round(setsRut(k) * p), sd: p, ri: 1, ser: [] }; })); return A.map(r => r.name); }, [dia, hizo, recup]);
+    const [a, b] = await poner([], []);
+    igual(await hoy(), [(await hoy())[0], '¿Qué entrenas hoy?', 'Elegir'], 'otro día sin rutina sigue libre');
+    await poner([], [], 0); igual((await hoy()).slice(1), ['Series pendientes', 'Empezar', 'Elegir otra'], 'en su día, Series pendientes');
+    await poner([0], [], 0); igual((await hoy())[1], a, 'si ese día tiene rutina propia, va esa');
+    await poner([0, 1], [[0, 1]]); igual(await hoy(), ['Hoy te queda', b, 'Empezar', 'Elegir otra'], 'hiciste una de las dos');
+    await poner([0, 1], [[0, 1], [2, 1]]); igual((await hoy())[1], 'Ya entrenaste', 'cambiaste una por otra: vale');
+    await poner([0], [[0, 1]]); igual((await hoy())[1], 'Ya entrenaste', 'la única del día, completa');
+    await poner([], [[0, 1]], 0); igual((await hoy())[1], 'Ya entrenaste', 'en el día de Series pendientes, después de entrenar');
+    await poner([0], [[0, .4]]); await pg.evaluate(() => { faltaDe = () => ({ pecho: 3 }); });
+    igual((await hoy()).slice(1), ['Quedó a medias', 'Series pendientes', 'Elegir otra'], 'a medias');
+    igual(await pg.evaluate(() => { const n = setsRut(RUT.indexOf(A[0])); return document.querySelector('.hoy-c .small:last-child').textContent.startsWith(`Hiciste ${Math.round(n * .4)} de ${n} series.`); }), true, 'cuántas llevas');
+    await pg.evaluate(() => { faltaDe = () => ({}); }); igual((await hoy())[1], 'Ya entrenaste', 'a medias, pero sin nada que completar');
+    await poner([], [], 0); await hoy(); await pg.click('.hoy-c .btn.primary'); await pg.waitForSelector('.setlist'); igual(await pg.evaluate(() => !!RUT[S.rut].auto), true, 'Empezar entra a Series pendientes');
+  },
+  async 'el nombre de la rutina se lee completo en «Hoy»'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
+    await pg.evaluate(() => { const k = RUT.findIndex(r => !interna(r) && r.slots.length); window.R = RUT[k]; S.semana = Array.from({ length: 7 }, () => []); S.semana[hoyDia()] = [R.id]; semCump = () => null; act('tab', 'inicio'); });
+    for (const width of [320, 390]) { await pg.setViewportSize({ width, height: 800 });
+      for (const n of ['Pierna', 'Espalda · Bíceps · Antebrazos', 'Tren superior pesado con énfasis en espalda alta y hombro posterior', 'Acondicionamiento general', 'Pantorrillas y abdomen', 'Cuádriceps']) igual(await pg.evaluate(async n => { R.name = n; render(); await new Promise(r => setTimeout(r, 150));
+        const c = document.querySelector('.hoy-c'), q = s => c.querySelector(s).getBoundingClientRect(), h = c.querySelector('h2'), f = q('.rut-fig'), b = q('.hoy-b'), t = c.getBoundingClientRect(), linea = parseFloat(getComputedStyle(h).lineHeight);
+        h.style.overflowWrap = 'normal'; const parte = h.scrollWidth > h.clientWidth; h.style.overflowWrap = '';
+        return [h.scrollHeight <= h.clientHeight + 1, !parte, h.offsetHeight <= linea * 4 + 1, f.right <= b.left && b.top < f.bottom && b.right <= t.right && b.bottom <= t.bottom]; }, n), [true, true, true, true], `«${n}» en ${width} px`); }
+  },
+  async 'Inicio cuenta las series que de verdad faltan: una serie suma a varios músculos'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
+    igual(await pg.evaluate(() => { const ids = Object.keys(EX), con = (p, s) => ids.find(id => EX[id].p.join() === p && s.every(m => EX[id].s.includes(m))), press = con('pecho', ['tri']), curl = con('bi', []), antes = [...RUT];
+      const rut = (...xs) => RUT.splice(0, RUT.length, { id: 'x', name: 'X', slots: xs.map(([id, sets]) => ({ id: 's' + id, alts: [id], sets })) });
+      rut([press, 4], [curl, 3]); const r = [seriesPara({ pecho: 4, tri: 2 }), seriesPara({ pecho: 6, tri: 2, bi: 2 }), seriesPara({ pecho: 2, cuad: 2.5 }), seriesPara({})]; RUT.splice(0, RUT.length, ...antes); return r; }), [4, 8, 5, 0], 'press de banca, curl y un músculo que la rutina no trabaja');
+    igual(await pg.evaluate(() => { act('tab', 'inicio'); const n = +(document.querySelector('.vol-res b')?.textContent.match(/\d+/) || [0])[0], suma = volumenDatos().filas.reduce((t, f) => t + f.falta, 0); return Number.isInteger(n) && n <= Math.ceil(suma) && (n > 0) === (suma > 0); }), true, 'nunca más que la suma por músculo');
+  },
+  async 'Inicio muestra siempre esta semana; una barra abre Cumplimiento en la suya'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro'); await pg.evaluate(() => act('tab', 'inicio'));
+    const ver = () => pg.evaluate(() => [document.querySelector('.cump-n b').textContent, document.querySelector('.cump-mini[data-v="cump"] .small').textContent.split(' · ')[0]]), antes = await ver();
+    igual(antes[1], 'Esta semana', 'la actual');
+    await pg.evaluate(() => { act('cumpRange', '4'); act('calWeek', '3'); }); igual(await ver(), antes, 'lo que se elige en Progreso no la cambia');
+    await pg.evaluate(() => document.querySelectorAll('.cal-sc')[7].click());
+    igual(await pg.evaluate(() => [S.pag, cumpDatos().semW, cumpDatos().R, document.querySelector('.pg-col[aria-pressed="true"]').dataset.v]), ['cump', 7, 1, '7'], 'la barra abre su semana');
+    await pg.evaluate(() => act('pagCerrar')); igual(await ver(), antes, 'al volver sigue la actual');
+    await pg.click('.cump-mini[data-v="cump"]'); igual(await pg.evaluate(() => cumpDatos().semW), 11, 'el recuadro abre la semana actual');
+  },
+  async 'quien recién parte no ve semanas en rojo'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
+    const ver = () => pg.evaluate(() => { act('tab', 'inicio'); render(); return [document.querySelector('.cump-n').closest('button').querySelector('h2').textContent, document.querySelectorAll('.cal-sc').length, document.querySelectorAll('.cal-sc.low').length, document.querySelectorAll('.cal-sc.antes').length, /Te faltan?/.test(document.querySelector('.vol-res').textContent)]; });
+    await pg.evaluate(() => { const l = lunesDe(HOY); l.setDate(l.getDate() - 14); HIST = HIST.filter(h => h.f >= l); ACTIV.desde = diaNum(l); });
+    igual((await ver()).filter((_, i) => i !== 2 && i !== 4), ['Cumplimiento', 12, 9], 'partió hace dos semanas: las 9 de antes no se juzgan');
+    igual(await pg.evaluate(() => { act('tab', 'progreso'); const n = document.querySelectorAll('.pg-resumen-grafico rect.antes').length; return n >= 9; }), true, 'en Progreso, igual');
+    await pg.evaluate(() => { HIST = []; ACTIV = { dias: new Map(), sem: new Map(), desde: null }; });
+    igual(await ver(), ['Tu primera semana', 0, 0, 0, false], 'nunca ha entrenado');
+    igual(await pg.evaluate(() => { const e = DB.estado; DB.estado = () => ({ ...e(), ultimaSync: null }); render(); const t = document.querySelectorAll('.cal-sc').length; DB.estado = e; return t; }), 12, 'antes de la primera sincronización no lo da por nuevo');
   },
   async 'entrar con Google pregunta con qué cuenta'({ pg }) {
     let ida = null; await pg.route(/auth\/v1\/authorize/, r => { ida = new URL(r.request().url()).searchParams; return r.fulfill({ status: 204 }); });

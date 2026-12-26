@@ -652,7 +652,7 @@ details[open] summary { margin-bottom: var(--e1); }
 .cal-d { width: 16px; height: 18px; border: 0; border-radius: 3px; background: var(--surface-2); padding: 0; }
 .cal-d.on { background: color-mix(in srgb, var(--accent) var(--q, 100%), var(--surface-2)); }
 .cal-sc { align-self: end; width: 16px; border: 0; padding: 0; border-radius: 3px; background: var(--ok); min-height: 2px; }
-.cal-sc.mid { background: var(--warn); } .cal-sc.low { background: var(--bad); } .cal-sc.curso { background: var(--neutro); } .cal-sc.cur:not(.curso) { opacity: .5; }
+.cal-sc.mid { background: var(--warn); } .cal-sc.low { background: var(--bad); } .cal-sc.curso { background: var(--neutro); } .cal-sc.antes { background: var(--line); box-shadow: none; } .cal-sc.cur:not(.curso) { opacity: .5; }
 .cal-sc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cal-dl .sc { align-self: end; line-height: 12px; }
 .cal-wrap.solo .cal, .cal-wrap.solo .cal-dl { grid-template-rows: 12px 48px; }
@@ -723,7 +723,7 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-resumen-grafico { position: relative; height: 44px; }
 .pg-resumen-grafico svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .pg-resumen-grafico rect { fill: var(--accent); } .pg-resumen-grafico rect.cur:not(.curso) { opacity: .45; }
-.pg-resumen-grafico rect.ok { fill: var(--ok); } .pg-resumen-grafico rect.mid { fill: var(--warn); } .pg-resumen-grafico rect.low { fill: var(--bad); } .pg-resumen-grafico rect.curso { fill: var(--neutro); }
+.pg-resumen-grafico rect.ok { fill: var(--ok); } .pg-resumen-grafico rect.mid { fill: var(--warn); } .pg-resumen-grafico rect.low { fill: var(--bad); } .pg-resumen-grafico rect.curso { fill: var(--neutro); } .pg-resumen-grafico rect.antes { fill: var(--line); }
 .pg-resumen-grafico path:not(.f1, .f2) { fill: none; stroke: var(--ok); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .pg-resumen-grafico line.base { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .pg-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--ok); }
@@ -1891,7 +1891,8 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .hoy-c { display: flex; align-items: center; gap: var(--e3); padding: var(--e3) var(--e3) var(--e3) var(--e4); border-radius: var(--r-tarjeta); background: var(--liso-tarjeta); }
 .hoy-x { flex: 1; min-width: 0; }
 .hoy-x .small { display: block; line-height: 1.35; }
-.hoy-c h2 { margin: 2px 0; font-size: var(--t-pagina); line-height: 1.25; overflow-wrap: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.hoy-c h2 { margin: 2px 0; font-size: var(--t-pagina); line-height: 1.25; overflow-wrap: break-word; }
+.hoy-c.largo { flex-wrap: wrap; row-gap: var(--e2); } .hoy-c.largo .hoy-x { flex: 1 0 100%; } .hoy-c.largo .rut-fig { flex: 1; }
 .hoy-c .rut-fig .bodyfig { height: 88px; }
 .hoy-b { flex: none; display: grid; gap: var(--e2); width: 100px; }
 .hoy-b .btn { min-height: 44px; padding: var(--e1) var(--e2); font-size: var(--t-texto); line-height: 1.2; }

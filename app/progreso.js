@@ -67,7 +67,9 @@ function musSemana(l) {
 const nivel = p => p >= 80 ? '' : p >= 60 ? 'mid' : 'low';
 // Color de una o más semanas de cumplimiento. La semana en curso no se juzga antes de terminar: va en gris brillante ('curso', --neutro) mientras
 // completarla todavía pueda subir el color, y en verde apenas llega (Franco 2026-12-26; antes cada lunes partía en rojo).
+// Las semanas anteriores a tu primer entrenamiento tampoco se juzgan: 'antes', apenas una marca (Franco 2026-12-26).
 function nivelSemanas(ws) {
+  if (ws.every(x => x.antes)) return 'antes';
   const prom = f => Math.round(ws.reduce((a, x) => a + f(x), 0) / ws.length), va = nivel(prom(x => x.pts));
   return va && nivel(prom(x => x.cur ? 100 : x.pts)) !== va ? 'curso' : va;
 }
@@ -325,15 +327,15 @@ function recInfoSheet() {
       <p class="small muted">La primera vez que haces un ejercicio no cuenta: es tu punto de partida.</p>
       <button class="btn primary block" data-a="recInfo">Entendido</button></div></div>`;
 }
-// Datos de cumplimiento de las últimas 12 semanas (los usan Inicio y Progreso)
-function cumpDatos() {
+// Datos de cumplimiento de las últimas 12 semanas (los usan Inicio y Progreso). semW: semana elegida (11 es la actual); R: cuántas
+function cumpDatos(semW = S.calWeek ?? 11, R = S.cumpRange || 1) {
   const SEM = 12, lunes = new Date(HOY); lunes.setDate(HOY.getDate() - (HOY.getDay() + 6) % 7 - 7 * (SEM - 1));
-  const semW = S.calWeek ?? SEM - 1, NR = 0; // sin los cuadraditos por rutina: solo la barra de cada semana (Italo 2026-12-03)
+  const NR = 0; // sin los cuadraditos por rutina: solo la barra de cada semana (Italo 2026-12-03)
   let celdas = '', sems = [];
   for (let w = 0; w < SEM; w++) {
     const f0 = new Date(lunes); f0.setDate(lunes.getDate() + w * 7);
     const f6 = new Date(f0); f6.setDate(f0.getDate() + 6);
-    const c = cumpSemana(f0); sems.push({ ...c, f0, f6 });
+    const c = { ...cumpSemana(f0), f0, f6 }; c.antes = !c.cur && (ACTIV.desde == null || diaNum(f6) < ACTIV.desde); sems.push(c);
     const mesNuevo = w > 0 && (f0.getMonth() !== f6.getMonth() || f0.getDate() === 1);
     celdas += `<span class="cal-mes ${mesNuevo ? 'corte' : ''}">${w === 0 || mesNuevo ? MESES_C[f6.getMonth()] : ''}</span>`;
     for (let k = 0; k < NR; k++) {
@@ -343,13 +345,13 @@ function cumpDatos() {
       const cls = ['cal-d', h ? 'on' : '', h && S.calDay === key ? 'sel' : '', f0 > HOY ? 'fut' : ''].join(' ');
       celdas += `<button class="${cls}" ${h ? `style="--q:${q}%" data-a="calDay" data-v="${key}"` : 'disabled'} aria-label="Semana del ${fechaTxt(f0)} · ${RUT[k].name}${h ? `: ${fechaTxt(h.f)}, ${ptsSesion(h)} puntos` : ': no se hizo'}"></button>`;
     }
-    celdas += `<button class="cal-sc ${nivelSemanas([c])} ${c.cur ? 'cur' : ''} ${w === semW ? 'sel' : ''}" style="height:${Math.max(2, c.pts * .48)}px" data-a="calWeek" data-v="${w}" aria-label="Semana del ${fechaTxt(f0)}: ${c.pts}% de series"></button>`;
+    celdas += `<button class="cal-sc ${nivelSemanas([c])} ${c.cur ? 'cur' : ''} ${w === semW ? 'sel' : ''}" style="height:${Math.max(2, c.pts * .48)}px" data-a="calVer" data-v="${w}" aria-label="Semana del ${fechaTxt(f0)}: ${c.antes ? 'todavía no entrenabas' : `${c.pts}% de series`}"></button>`;
   }
-  const R = S.cumpRange || 1, ws = sems.slice(Math.max(0, semW - R + 1), semW + 1);
+  const ws = sems.slice(Math.max(0, semW - R + 1), semW + 1);
   const avg = f => ws.reduce((a, x) => a + f(x), 0) / ws.length;
   const W = { pts: Math.round(avg(x => x.pts)), dias: avg(x => x.dias), series: avg(x => x.series), mus: avg(x => x.mus), esf: avg(x => x.esf), n: ws.reduce((a, x) => a + x.n, 0), hechas: ws.reduce((a, x) => a + x.hechas, 0), plan: ws.reduce((a, x) => a + x.plan, 0), cur: ws[ws.length - 1].cur, f0: ws[0].f0, f6: ws[ws.length - 1].f6 };
   const musR = musSemana(ws[0].f0).map((x, i) => { const all = ws.map(w => musSemana(w.f0)[i]); const a = all.reduce((s2, y) => s2 + y.a, 0); return { m: x.m, a, b: x.b * ws.length, p: Math.min(100, Math.round(a / (x.b * ws.length) * 100)) }; });
-  const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)', curso: 'var(--neutro)' }[nivelSemanas(ws)];
+  const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)', curso: 'var(--neutro)', antes: 'var(--neutro)' }[nivelSemanas(ws)];
   return { sems, celdas, semW, R, ws, W, musR, col, SEM, NR };
 }
 const cumpBarras = ({ celdas, NR }) => `<div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>`;
@@ -361,7 +363,7 @@ function cumpDetalle(d) {
   const { sems, semW, R, W, musR, ws } = d, niv = nivelSemanas(ws);
   const enMeta = musR.filter(x => x.a >= x.b).length;
   const tit = pgTitulo('cump', 'Cumplimiento', {
-    valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja', curso: '' }[niv],
+    valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja', curso: '', antes: '' }[niv],
     sub: pgPlegada('cump') ? `${enMeta} de ${musR.length} músculos en meta` : periodoCumplimiento(d),
     graf: miniBarras(sems.map(x => x.pts), (v, i) => nivelSemanas([sems[i]]) || 'ok', 100), // colores del gráfico de Inicio (Italo 2026-12-21)
   });
@@ -372,7 +374,7 @@ function cumpDetalle(d) {
     <p class="small muted">Últimas ${sems.length} semanas</p>
     ${pgGraficoBarras(sems, 'pts', [0, 50, 100], semW, 'calWeek', 'Puntaje de cumplimiento', '%')}
     ${pendientes.length ? `<h3 class="pg-separador">Más lejos de la meta</h3>
-      ${pendientes.slice(0, 2).map(x => pgDestacado('', MUS[x.m] || x.m, `${fmt(x.a)} de ${fmt(x.b)} series`, niv === 'curso' ? '' : 'pg-tono-baja')).join('')}` : ''}
+      ${pendientes.slice(0, 2).map(x => pgDestacado('', MUS[x.m] || x.m, `${fmt(x.a)} de ${fmt(x.b)} series`, niv === 'curso' || niv === 'antes' ? '' : 'pg-tono-baja')).join('')}` : ''}
     ${pgEnlace('Ver todos los músculos', 'cumpMusculo')}
     <div class="pg-opciones">
       <span class="small muted">Ver por semanas</span>
