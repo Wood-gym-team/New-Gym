@@ -20,6 +20,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Tiempos reales: que Italo los pruebe entrenando** (2026-12-26): los minutos de las rutinas, «Última vez ≈3:00» en el descanso y la hora de término arriba.
 - [ ] **Versión mujer del muñeco: contarle a Italo y probarla en iPhone y Android** (Franco, 2026-12-26). Está en 25 ejercicios y en Inicio, y se ve solo si la persona es mujer. Que mire también la pregunta nueva, «Sexo», y el cambio en la política de privacidad, donde figura como responsable. Quien ya tiene cuenta lo elige en Cuenta → Datos personales.
 - [ ] **Skill de UX/UI: contarle a Italo** (Franco, 2026-12-26) que quedó en el repo y que su IA también la usa al trabajar el frontend.
 - [ ] **Inicio, primera parte: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-26). Cambia cosas que él pidió en Cumplimiento: tocar una barra ahora abre su página, y las semanas anteriores al primer entrenamiento van sin color.
@@ -84,6 +85,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (hilo "Estimar entrenamiento con mis descansos reales") · Minutos con los descansos reales
+
+- Italo pidió que la app aprenda de los descansos de la persona, sobre todo para estimar el tiempo; ver en el cronómetro cuánto descansó la última vez (parte en 2:30 y termina en 3:00 por el cansancio), y la hora estimada de término arriba.
+- `app/ritmo.js` saca los tiempos de la hora de cada serie guardada (`HISTORIA`), sin cambiar la base. No cuenta pausas largas ni biseries, y reparte las marcas pegadas. Lo usan `rutMins`, `slotMins`, el armador de planes y el cronómetro. Reglas en `DECISIONES.md`.
+- La meta de descanso y su aviso no cambian. La hora sale con `faltaTxt` y no se corre mientras se descansa.
+- Tres pruebas nuevas. Pendiente: que Italo lo pruebe entrenando. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Sección de inicio UX/UI") · «Hoy» en un día libre y sin rutinas
 

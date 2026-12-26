@@ -11,9 +11,14 @@ const ARM_AYUDA = {
   forma: 'Menos series y cargas que puedas mover con control.',
 };
 const minsArmado = r => rutMins(r.slots.map(d => ({ ...d, type: EX[d.alts[0]].comp ? 'comp' : 'iso' })));
+// El plan cabe en los minutos elegidos al ritmo real de la persona, el mismo con que se muestran sus minutos
+function armarRitmo() {
+  const ids = new Map(Object.entries(EX).map(([id, e]) => [e, id]));
+  return { cambio: cambioMins(), costo: e => serMins({ type: e.comp ? 'comp' : 'iso', alts: [ids.get(e)] }, 3) / 3 };
+}
 function baseArmado() {
   const B = S.base;
-  return window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: B.foco }, { EX, META });
+  return window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: B.foco, ...armarRitmo() }, { EX, META });
 }
 function baseRutinas(p, clave) {
   const B = S.base;
@@ -42,7 +47,7 @@ function baseSheet() {
   const todas = { slots: p ? p.rutinas.flatMap(r => r.slots) : [] };
   const total = todas.slots.reduce((a, d) => a + d.sets, 0);
   const zonas = { Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'isq', 'pant'], Hombros: ['lat', 'post', 'front'], Brazos: ['bi', 'tri'], Abdomen: ['abs'] };
-  const base = p && B.foco.length ? window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: [] }, { EX, META }) : null;
+  const base = p && B.foco.length ? window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: [], ...armarRitmo() }, { EX, META }) : null;
   const prioridad = base ? B.foco.map(z => {
     const diferencia = (zonas[z] || []).reduce((sum, m) => sum + (p.semana[m] || 0) - (base.semana[m] || 0), 0);
     return diferencia > 0 ? `${z}: más trabajo que en el plan equilibrado.` : `${z}: no aumentó el trabajo con esta combinación de días y tiempo.`;

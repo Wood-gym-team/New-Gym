@@ -170,6 +170,7 @@ p { margin: 0; }
 .clock { font-size: var(--t-chico); color: var(--muted); font-variant-numeric: tabular-nums; }
 .clock { display: flex; align-items: center; gap: var(--e1); }
 .clock b { color: var(--ink); font-weight: 600; font-size: var(--t-texto); font-family: var(--display); min-width: 34px; }
+.sw-falta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .sw { width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; padding: 0; flex: none; }
 .sw.on { background: var(--surface-2); color: var(--ink); }
 .sw.sw-stop { background: var(--bad); color: var(--surface); }
@@ -546,6 +547,8 @@ a.hs-row { text-decoration: none; }
 /* descanso: una línea fina sobre la serie que viene (Italo 2026-12-23) */
 .rest { display: flex; align-items: center; gap: var(--e2); height: 18px; padding: 0 var(--e1) 0 var(--e2); color: var(--muted); font-size: var(--t-etiqueta); line-height: 1; position: relative; z-index: 2; }
 .setlist .rest { border-top: 1px solid var(--line); }
+.rest-ult { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rest-antes { margin: 0; text-align: center; font-variant-numeric: tabular-nums; }
 .rest-barra { flex: 1; height: 2px; border-radius: 1px; overflow: hidden; background: var(--surface-2); }
 .rest-barra::before { content: ""; display: block; height: 100%; width: calc(100% * var(--p, 0)); border-radius: inherit; background: var(--accent); transition: width 1s linear; }
 .rest-t { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1996,6 +1999,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 <script src="semana.js?v=__VERSION__"></script>
 <script src="editar-rutina.js?v=__VERSION__"></script>
 <script src="sesion.js?v=__VERSION__"></script>
+<script src="ritmo.js?v=__VERSION__"></script>
 <script src="reloj.js?v=__VERSION__"></script>
 <script src="segundos.js?v=__VERSION__"></script>
 <script src="resumen.js?v=__VERSION__"></script>
@@ -2074,7 +2078,7 @@ let DAY = [];
 // Rutinas del usuario, en el orden de la rotación ({ id, name, last, slots }). Se leen y guardan con app/datos/.
 const RUT = [];
 const useDay = k => { DAY = (RUT[k] || RUT[0] || { slots: [] }).slots; };
-const rutMins = sl => Math.round(sl.reduce((a, d) => a + d.sets * (45 + (d.type === 'comp' ? 150 : 75)) / 60 + 2, 0));
+const rutMins = sl => Math.round(sl.reduce((a, d) => a + serMins(d, d.sets) + cambioMins(), 0)); // con los tiempos reales (ritmo.js)
 const PRANK = { alta:3, media:2, baja:1 };
 // orden de hoy (se puede cambiar arrastrando); no toca la rutina guardada
 // slot nuevo con un solo ejercicio (A) y valores de partida según si es compuesto o aislado
@@ -2477,7 +2481,7 @@ function renderFondo() {
   try { render(); } finally { fondo.activo = false; }
 }
 // Lo que cambia solo con el reloj o dura un instante (animaciones de entrada) no cuenta como diferencia
-const sinReloj = h => h.replace(/(id="(?:swT|restT)"[^>]*>)[^<]*/g, '$1').replace(/--p:[\d.]+/g, '').replace(/class="(rest|bodyfab) (?:enter|pulse|done)?\s*"/g, 'class="$1"');
+const sinReloj = h => h.replace(/(id="(?:swT|restT)"[^>]*>)[^<]*/g, '$1').replace(/(id="swFalta">)(?:<span[^>]*>[^<]*<\/span>|[^<])*/g, '$1').replace(/--p:[\d.]+/g, '').replace(/class="(rest|bodyfab) (?:enter|pulse|done)?\s*"/g, 'class="$1"');
 // Desplazamiento de las ventanas y carruseles, por clase y orden
 function leerScroll(r) {
   const n = {}, l = [];
@@ -3126,6 +3130,7 @@ addEventListener('scroll', () => { if (!hpRaf) hpRaf = requestAnimationFrame(set
 setInterval(() => {
   if (revisarSalida()) render();
   const ck = document.getElementById('swT'); if (ck && S.startAt && !S.pausedAt) { const e = swElapsed(); ck.textContent = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; }
+  const fl = document.getElementById('swFalta'); if (fl && !S.pausedAt) { const h = faltaTxt(); if (fl.innerHTML !== h) fl.innerHTML = h; }
   cronoTick();
   if (!S.restEnd) return;
   const t = restPasado(), sobre = S.restLen && t >= S.restLen;

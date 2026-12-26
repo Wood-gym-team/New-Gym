@@ -31,7 +31,8 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
   segundos.js          ejercicios por tiempo (enSeg, serieEnSeg, rangoDe, rangoTxt, planSeg, mensajeSeg) y el cronómetro de la serie (cronoHtml, cronoParar, cronoTick, SEG_ACC)
-  reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), llegada y salida (revisarSalida, horaGuardar)
+  ritmo.js             tiempos reales de la persona (ritmo, serSeg, serMins, cambioMins) y cuánto descansó la última vez (descansoAntes)
+  reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), lo que falta y la hora de término (faltaMins, faltaTxt), llegada y salida (revisarSalida, horaGuardar)
   resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
   guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), calzarSesion (si la rutina cambió desde otro dispositivo), apartarSesion (si no deja abrir la app), registrarSerie/cambiarSerie/borrarSerie; ponerPerfil (datos personales: si es mujer, cambia los dibujos y el muñeco de Inicio)
                        y drops, terminarSesion, recargarRegistro/leerRegistro, cargarRutinas, cargarAjustes. Todo pasa por DB (datos/)
