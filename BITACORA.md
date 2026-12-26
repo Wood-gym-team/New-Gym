@@ -74,6 +74,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Ficha con cuerpo gris, principal rojo y secundarios amarillos
+
+- Reemplaza las rayas de la entrada de abajo, que no llegaron a publicarse: a Franco le pareció que el color se perdía.
+- En la ficha, el muñeco va gris. El principal lleva el rojo de siempre (o el color que cada persona elige en Cuenta) y los secundarios, amarillo. La leyenda se mantiene.
+- En `app/muneco.js`, `html(niveles, vista, true)` usa esos colores. El resto de los muñecos de la app no cambia.
+- Pendiente: que Franco e Italo lo miren. Commit: el de este PR.
+
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Principal lleno, secundarios rayados
 
 - Franco prefirió no cambiar los colores de las animaciones, pero pidió que se note la diferencia entre el músculo principal y los secundarios.
