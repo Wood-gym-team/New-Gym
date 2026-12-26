@@ -34,6 +34,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 - Letra y espacios también son variables (`--t-…` y `--e1` a `--e5`, 2026-12-24): 7 tamaños y 5 espacios, nada suelto. Lo revisa `verificar.sh`.
 - Después de tocar `data/`, `python3 scripts/validar_datos.py`.
 - La PWA real va en una carpeta nueva `app/` (no reemplaza a `prototipo/`, que queda como referencia de UI).
+- **Para hablar o trabajar de frontend se usa siempre la skill `ui-ux-pro-max`** (Franco, 2026-12-26). Está en `.claude/skills/ui-ux-pro-max/`: Claude la carga sola; otra IA lee su `SKILL.md`. Se busca con `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "touch target size" --domain ux`, y sus listas de control están en `references/`. Da reglas generales: si una choca con `DECISIONES.md`, manda `DECISIONES.md` (por ejemplo, sugiere Barlow Condensed, que se sacó el 2026-12-24).
 
 ## 4. Trampas conocidas
 
