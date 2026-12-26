@@ -14,14 +14,13 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-26 | Claude (sesión "Sección progreso") | `claude/bold-franklin-7pqws4` | Versión mujer del muñeco: `herramientas/muneco-3d/` y, en la app, `cuenta.js`, `guardar.js`, `muneco-3d.js`, `sw.js`, `datos/`, `privacidad.html` y `movDe` en `index.html` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
-- [ ] **Versión mujer del muñeco: contarle a Italo** (Franco, 2026-12-26). Está en 25 ejercicios y en Inicio, y se ve solo si la persona es mujer. Que mire también la pregunta nueva, «Sexo», y el cambio en la política de privacidad, donde figura como responsable. Quien ya tiene cuenta lo elige en Cuenta → Datos personales.
+- [ ] **Versión mujer del muñeco: contarle a Italo y probarla en iPhone y Android** (Franco, 2026-12-26). Está en 25 ejercicios y en Inicio, y se ve solo si la persona es mujer. Que mire también la pregunta nueva, «Sexo», y el cambio en la política de privacidad, donde figura como responsable. Quien ya tiene cuenta lo elige en Cuenta → Datos personales.
 - [ ] **Muñeco 3D de Inicio** (Franco, 2026-12-26): probarlo en iPhone y Android (que gire suave, que la página siga bajando con el dedo encima y que se entienda el aviso) y contarle a Italo, que había aprobado el dibujado de frente y espalda.
 - [ ] **Rachas: confirmar las reglas** (2026-12-26): que se cuenten por semana, partir en 3 días y el 80 % de las series. Franco e Italo.
 - [ ] **Semana en curso en gris brillante** (2026-12-26): contarle a Italo, porque ajusta los colores que él pidió para Cumplimiento el 2026-12-21.
@@ -79,6 +78,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (sesión "Sección progreso") · Se publica el muñeco mujer
+
+- Franco pidió publicarlo (PR 235). No consta que se haya probado antes en un celular.
+- Precisa la entrada de abajo: de las tres guías que se usaron para la lista, dos son para mujeres (The Gym Group y Fiturely) y la de Hevy es para todos. Las zancadas con mancuernas y el hip thrust en Smith se eligieron por criterio. `PLAN.md` ya lo dice así.
+- Pendiente: contarle a Italo y probarlo en iPhone y Android. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Sección progreso") · El muñeco mujer, en la app y solo si la persona es mujer
 
