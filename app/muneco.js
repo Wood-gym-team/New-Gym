@@ -181,7 +181,7 @@ window.MUNECO = (() => {
   }
 
   // En la ficha del ejercicio el cuerpo va gris, el principal con el color a 100% y los secundarios en un dorado
-  // apagado (--fig-sec, un poco más claro por el relieve), para que mande el principal (Franco, 2026-12-26)
+  // apagado (--fig-sec, un poco más claro por el relieve), para que mande el principal. El dorado lleva unas líneas finas, muy suaves (Franco, 2026-12-26)
   const FICHA = { cuerpo: [122, 118, 114], secundario: [178, 142, 72] };
   function pintar(clave) {
     // Un solo lienzo grande de trabajo; lo que se guarda son los recortes ya chicos (ver actualizar)
@@ -206,6 +206,11 @@ window.MUNECO = (() => {
         // La veta se marca más a medida que sube el rojo, para que se vea madera roja y no un maniquí pintado (Italo 2026-12-03).
         // Desde el 2026-12-13 (Italo) parte un poco más marcada y suma el relieve (ver relieve): los tonos intermedios se veían planos.
         const veta = (Math.max(B[i], B[i + 1], B[i + 2]) - brillo) * fuerza, rel = relieve[pixel];
+        if (ficha && carga > 0 && carga < 1) {
+          const k = (pixel % ancho + Math.floor(pixel / ancho)) % 26 < 8 ? .35 : 1; // cada línea deja asomar el gris del cuerpo
+          for (let c = 0; c < 3; c++) S[i + c] = (tono[c] * k + ficha.cuerpo[c] * (1 - k)) * rel + veta;
+          continue;
+        }
         S[i] = M[i] * m0 + (t0 * rel + veta) * mezclaMadera;
         S[i + 1] = M[i + 1] * m0 + (t1 * rel + veta) * mezclaMadera;
         S[i + 2] = M[i + 2] * m0 + (t2 * rel + veta) * mezclaMadera;
