@@ -15,7 +15,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-26 | Claude (sesión "Sección progreso") | `claude/bold-franklin-7pqws4` | El muñeco 3D que se gira en Inicio: `app/muneco-3d.js`, `musculosInicio()` y `herramientas/muneco-3d/mapa.py`. El muñeco dibujado (`app/muneco.js`) no se toca |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
