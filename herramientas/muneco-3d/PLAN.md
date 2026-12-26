@@ -53,13 +53,14 @@ En estos 41 está comprobado que las articulaciones no pasan su límite normal, 
 | Por qué está | Ejercicios |
 |---|---|
 | Entre los que más anotan las mujeres (StrengthLog 2025, parte de todas sus series) | Sentadilla con barra (7,7 %), peso muerto (5,4 %), prensa (2,7 %), extensión de cuádriceps (2,7 %), hip thrust (2,0 %), peso muerto rumano (1,7 %), búlgara (1,4 %), curl femoral sentado (1,3 %) y tumbado (1,2 %), peso muerto con piernas rígidas (1,1 %) y abductores en máquina (1,0 %) |
-| Sale en guías de glúteo y pierna para mujeres (Hevy, The Gym Group, Fiturely) | Patada de glúteo en polea y en cuadrupedia, puente de glúteo, hip thrust en Smith, step-ups y sentadilla goblet |
+| Sale en guías de glúteo y pierna para mujeres (The Gym Group, Fiturely) | Patada de glúteo en polea y en cuadrupedia, puente de glúteo y sentadilla goblet |
+| Es el segundo de la guía de glúteos de Hevy, que es para todos | Step-ups con mancuernas |
 | Lo usan los planes que arma la app | Sentadilla hack, rumano con mancuernas, curl femoral de pie, prensa con pies bajos, sissy y extensión de espalda |
 | Las mujeres entrenan más los aductores que los hombres (StrengthLog) | Aductores en máquina |
-| Criterio, sin un dato propio | Zancadas con mancuernas |
+| Criterio, sin un dato propio | Zancadas con mancuernas, y hip thrust en Smith, que es el mismo movimiento en otra máquina |
 
 - Las mujeres hacen 830 % más hip thrust y 42 % más prensa que los hombres ([StrengthLog](https://www.strengthlog.com/most-popular-exercises/)). En [Boostcamp](https://www.boostcamp.app/state-of-lifting/gender), abductores en máquina y hip thrust son el 9.º y el 10.º de las mujeres que recién parten. En [Fitbod](https://fitbod.me/blog/fitbod-2025-state-of-strength-report/), entrenan glúteos 56 % más.
-- Son datos de quienes usan esas apps, no de todas las mujeres. Se leyeron en extractos del buscador, porque StrengthLog y Boostcamp están bloqueados desde la sesión.
+- Son datos de quienes usan esas apps, no de todas las mujeres. Todo se leyó en extractos del buscador, no en las páginas completas, porque varias están bloqueadas desde la sesión.
 - Guías: [Hevy](https://www.hevyapp.com/lower-glute-exercises/), [The Gym Group](https://www.thegymgroup.com/blog/best-leg-and-glute-exercises-for-women/), [Fiturely](https://fiturely.com/glute-exercises-for-women/).
 
 ## De dónde salen las medidas de la mujer
