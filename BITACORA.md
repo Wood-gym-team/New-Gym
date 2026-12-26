@@ -74,6 +74,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Secundarios más suaves en la ficha
+
+- Franco eligió el cuerpo gris de la entrada de abajo, pero pidió bajar el amarillo para que a simple vista el rojo sea el protagonista.
+- Los secundarios pasan a un dorado apagado (`FICHA` en `app/muneco.js` y `--fig-sec` en `app/index.html`). Se probaron cuatro tonos en tema oscuro y claro.
+- Pendiente: que Italo lo mire. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Ficha con cuerpo gris, principal rojo y secundarios amarillos
 
 - Reemplaza las rayas de la entrada de abajo, que no llegaron a publicarse: a Franco le pareció que el color se perdía.

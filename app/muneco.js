@@ -180,9 +180,9 @@ window.MUNECO = (() => {
     } catch (e) { terminar(null); }
   }
 
-  // En la ficha del ejercicio el cuerpo va gris, el principal con el color a 100% y los secundarios en amarillo
-  // (igual a --fig-sec): sobre el cuerpo naranjo los colores se perdían (Franco, 2026-12-25)
-  const FICHA = { cuerpo: [122, 118, 114], secundario: [255, 176, 32] };
+  // En la ficha del ejercicio el cuerpo va gris, el principal con el color a 100% y los secundarios en un dorado
+  // apagado (--fig-sec, un poco más claro por el relieve), para que mande el principal (Franco, 2026-12-26)
+  const FICHA = { cuerpo: [122, 118, 114], secundario: [178, 142, 72] };
   function pintar(clave) {
     // Un solo lienzo grande de trabajo; lo que se guarda son los recortes ya chicos (ver actualizar)
     if (enTaller === clave) return taller;

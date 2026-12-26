@@ -171,7 +171,7 @@ function pickerHtml() {
 }
 
 // muñeco con el enfoque del ejercicio, en su ficha (los 3 puntitos): principal entero, secundario a la mitad (Italo 2026-12-01).
-// Va sobre un cuerpo gris: principal en rojo y secundarios en amarillo, para que resalten (Franco 2026-12-25)
+// Va sobre un cuerpo gris: principal en rojo y secundarios en dorado apagado, para que mande el principal (Franco 2026-12-26)
 function exFoco(e) {
   const lv = {}; e.s.forEach(m => lv[m] = { v: .5 }); e.p.forEach(m => lv[m] = { v: 1 });
   return `<span class="bf-fig">${window.MUNECO.html(lv, 'frente', true)}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda', true)}</span>`;
