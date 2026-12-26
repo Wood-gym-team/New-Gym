@@ -6,7 +6,7 @@ Genera imágenes y animaciones propias de ejercicios con **el cuerpo que modeló
 
 Todo gratis y sin tarjeta gráfica. Necesita Python 3.13 y `pip install bpy numpy scipy` (Blender como librería).
 
-El modelo de Italo es `muscular human 3d model.glb`, en la carpeta **Base** del Drive del equipo. **No se sube al repo**, que es público; tampoco `italo.npz` ni `italo_base.npz`, que salen de él (están en `.gitignore`). Las animaciones sí están en `app/mov/` (Franco, 2026-12-25).
+El modelo de Italo es `muscular human 3d model.glb`, en la carpeta **Base** del Drive del equipo. **No se sube al repo**, que es público; tampoco `italo.npz` ni `italo_base.npz`, que salen de él (están en `.gitignore`). Lo único que se publica es la forma del cuerpo de pie, en `app/muneco-3d-datos.js`: Italo está de acuerdo, según contó Franco (2026-12-26). Las animaciones sí están en `app/mov/` (Franco, 2026-12-25).
 
 ```
 python3 italo.py "<ruta>/muscular human 3d model.glb"   # esqueleto, dedos y puños
@@ -35,6 +35,7 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 | `pose.py` | mueve el cuerpo (se dice dónde van manos y pies, y brazos y piernas llegan solos) y arma barras, mancuernas, cajas y tubos |
 | `escena.py` | madera, luces, cámara y encuadre 3:2 |
 | `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz` |
+| `mapa.py` | el muñeco que se gira en Inicio: el mismo cuerpo de pie, sin short para que se vea cada músculo, y qué músculo es cada parte (la división sigue los surcos del modelo). `python3 mapa.py` deja `app/muneco-3d-datos.js`, que dibuja `app/muneco-3d.js` |
 | `muneco.npz` | cuerpo de reserva; lo rehacen `cuerpo.py` y `facetas.py` |
 
 Para rehacer el de reserva: `pip download anny==0.6.2 --no-deps`, descomprimir el `.whl`, `python3 cuerpo.py <carpeta>/anny/data/mpfb2` y `python3 facetas.py 1500`.

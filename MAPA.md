@@ -59,6 +59,8 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   mov/                 cada ejercicio con el modelo 3D: <id>.webp quieto (IMG) y <id>.avif en movimiento (exMov)
   fotos/               fotos chicas de free-exercise-db; ya no se usan (las reemplaza mov/)
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
+  muneco-3d.js         el muñeco de Inicio, uno solo y en 3D (WebGL): se gira con el dedo; armar, pintar, mover, avisar, html, actualizar
+  muneco-3d-datos.js   GENERADO por herramientas/muneco-3d/mapa.py: la forma del cuerpo y qué músculo es cada parte; no editar a mano
   datos-demo.js        datos de ejemplo en memoria (12 semanas): los usa el artefacto, las sesiones de ejemplo y el modo pruebas de Ajustes de administrador
   iconos/poses/        poses transparentes de la mascota para encabezados y secciones
   iconos/paginas/      íconos propios de cada página para el encabezado (Italo, desde el 2026-12-22; `cuenta.webp` ya no se usa desde el 2026-12-23)

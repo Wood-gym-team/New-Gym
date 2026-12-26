@@ -1654,7 +1654,18 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .cump-mini .cump-n b small { font-size: var(--t-chico); }
 .cump-mini .fza-n { width: 60px; height: 60px; }
 .inicio-musculos { gap: var(--e2); }
-.inicio-musculos .body-card .bodyfig { width: auto; max-width: 100%; height: 200px; }
+.inicio-musculos .body-card { touch-action: pan-y; }
+.inicio-musculos .body-card .bodyfig { width: auto; max-width: 100%; height: 200px; } /* el dibujado, si el celular no puede con el 3D */
+/* El muñeco que se gira (Franco, 2026-12-26): el aro del piso con flechas dice que da vueltas. Las flechas van con el color
+   del tema hasta que la persona lo gira una vez; después el aro queda tenue y el texto se va. */
+.giro { position: relative; display: block; width: 180px; height: 228px; margin: 0 auto; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.giro:active { cursor: grabbing; }
+.giro canvas { position: relative; display: block; width: 114px; height: 206px; margin: 0 auto; }
+.giro-aro { position: absolute; left: 0; bottom: 14px; width: 180px; height: 40px; overflow: visible; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .35; pointer-events: none; }
+.giro-flechas { stroke: var(--accent); stroke-width: 2; opacity: 1; transition: opacity 600ms, stroke 600ms; }
+.giro-txt { position: absolute; left: 0; right: 0; bottom: -2px; text-align: center; color: var(--muted); transition: opacity 600ms; }
+.giro.sabe .giro-flechas { stroke: var(--muted); opacity: .6; }
+.giro.sabe .giro-txt { opacity: 0; }
 .inicio-musculos .mus-scale i { width: 36px; }
 .inicio-musculos > .vol-res { margin: calc(-1 * var(--e1)) 0 0; }
 .vol-fila { min-height: 36px; }
@@ -1986,6 +1997,8 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
 <script src="catalogo.js"></script>
 <script src="muneco.js"></script>
+<script src="muneco-3d-datos.js?v=__VERSION__"></script>
+<script src="muneco-3d.js?v=__VERSION__"></script>
 <script src="armar-rutina.js"></script>
 <script src="instalar.js"></script>
 <script src="cuenta.js?v=__VERSION__"></script>
@@ -2982,6 +2995,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   if (vista === 'sesion' && !ventanas.trim()) prepararPartes(html); else partesAntes = { html: null, xs: null };
   usarIconosFijos(r);
   window.MUNECO.actualizar(r, vista === 'sesion' && render.vista === vista ? figAntes : null);
+  window.MUNECO3D.actualizar();
   if (focoCasilla && focoCasilla.sel) {
     const caja = focoCasilla.slot != null ? r.querySelector(`[data-slot="${focoCasilla.slot}"]`) : r, el = caja && caja.querySelector(focoCasilla.sel);
     if (el) { if (el.value !== focoCasilla.valor) el.value = focoCasilla.valor; el.focus({ preventScroll: true }); try { el.setSelectionRange(focoCasilla.ini, focoCasilla.fin); } catch {} }

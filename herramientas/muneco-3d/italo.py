@@ -128,4 +128,4 @@ for s in'lr':
     cen=np.mean([J[f'{f}_0{k}_{s}.{e}'] for f in G4 for k,e in((1,'head'),(2,'head'),(3,'head'),(3,'tail'))],0)
     agarre[s]=dict(centro=cen.tolist(),eje=kn.tolist(),palma=palma.tolist(),dedo=dedo.tolist(),abierta=abierta[s])
     h=[ix[f'{f}_0{k}_{s}'] for f in DED for k in(1,2,3)]; w[:,ix['hand_'+s]]+=w[:,h].sum(1); w[:,h]=0
-np.savez_compressed('italo_base.npz',Pab=Pab,P=P,T=T,w=w,B=A(B),J=json.dumps({k:v.tolist() for k,v in J.items()}),agarre=json.dumps(agarre))
+np.savez_compressed('italo_base.npz',P0=P0,Pab=Pab,P=P,T=T,w=w,B=A(B),J=json.dumps({k:v.tolist() for k,v in J.items()}),agarre=json.dumps(agarre))
