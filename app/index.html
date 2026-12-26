@@ -81,8 +81,6 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --fig-base: #E98111; --fig-naranja: #DF6D2F; --fig-coral: #DE2B2B; --fig-sec: #C49C4F;
   --neutro: #7A828C; /* la semana en curso en Cumplimiento: todavía no se juzga (Franco 2026-12-26) */
   --fuego: #E86E14; --fuego-2: #FFC24D; --fuego-tinta: var(--ink); /* rachas y actividad; la tinta va sobre los cuadritos más llenos */
-  /* corte de tronco del puntaje (Italo 2026-12-03) */
-  --tronco-centro: #F7E6CA; --tronco-borde: #DDB07D; --tronco-anillo: rgba(132, 78, 36, .20); --tronco-aro: #C9965F;
   /* Medidas (Franco 2026-12-24, docs/plan-diseno-movil.md): 7 tamaños de letra y 5 espacios. No metas otros sueltos.
      número destacado · título de página · título de tarjeta y casillas · texto y botones · secundario · etiquetas · gráficos */
   --t-numero: 24px; --t-pagina: 18px; --t-tarjeta: 16px; --t-texto: 14px; --t-chico: 12px; --t-etiqueta: 11px; --t-grafico: 10px;
@@ -110,7 +108,6 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --mus: #FF8B7E; --mus-0: #492822; --mus-off: #3B2D22; --mus-dim: #786452;
   --neutro: #E9EDF2;
   --fuego: #FF8A3D; --fuego-2: #FFD98A; --fuego-tinta: var(--accent-ink);
-  --tronco-centro: #5A3B25; --tronco-borde: #3C281B; --tronco-anillo: rgba(0, 0, 0, .28); --tronco-aro: #89623A;
   --roble-luz: #38291D;
   --roble-tono: #462D1D;
   --roble-veta: rgba(223, 165, 99, .07);
@@ -675,17 +672,9 @@ details[open] summary { margin-bottom: var(--e1); }
 .info-i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--muted); background: none; color: var(--muted); font-family: Georgia, serif; font-style: italic; font-weight: 600; font-size: var(--t-etiqueta); line-height: 1; padding: 0; vertical-align: 4px; margin-left: var(--e1); }
 .info-i.sm { width: 15px; height: 15px; font-size: var(--t-grafico); border-width: 1.2px; vertical-align: 0; margin-left: 3px; }
 .cump { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e3); align-items: center; }
-.cump-n { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; align-content: center; position: relative;
-  /* aro de madera (Italo 2026-12-03): vetas que dan la vuelta, sobre el avance teñido del color del puntaje */
-  background:
-    repeating-radial-gradient(circle at 47% 53%, transparent 0 1.8px, var(--tronco-anillo) 2.3px, transparent 3px 4.1px),
-    conic-gradient(color-mix(in srgb, var(--c) 80%, var(--tronco-borde)) calc(var(--p) * 1%), var(--tronco-aro) 0); }
-.cump-n::before { content: ""; position: absolute; inset: 7px; border-radius: 50%;
-  /* corte de tronco: anillos concéntricos un poco descentrados sobre madera clara */
-  background:
-    repeating-radial-gradient(circle at 44% 56%, transparent 0 3px, var(--tronco-anillo) 3.6px, transparent 4.6px 6.4px),
-    radial-gradient(circle at 44% 56%, var(--tronco-centro) 0 35%, var(--tronco-borde) 100%);
-  box-shadow: inset 0 0 0 1px var(--tronco-anillo); }
+/* Disco liso, igual que el de fuerza, y un arco fino solo con lo avanzado: sin anillos ni contorno (Franco 2026-12-26; antes, corte de tronco) */
+.cump-n { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; align-content: center; position: relative; flex-shrink: 0; background: var(--surface-2); }
+.cump-n svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; }
 .cump-n b, .cump-n span { position: relative; }
 .cump-n b { font-family: var(--display); font-size: var(--t-numero); font-weight: 600; line-height: 1; }
 .cump-n b small { font-size: var(--t-texto); margin-left: 1px; }
@@ -1246,7 +1235,6 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
   --accent: #435842;
   --accent-soft: #DCE6D5;
   --marca-ambar: #8B5428;
-  --tronco-centro: #E9DFCB; --tronco-borde: #CFC2A8; --tronco-anillo: rgba(103, 95, 77, .17); --tronco-aro: #AE9774;
   --roble-luz: #F5F3EB;
   --roble-tono: #D3CBBB;
   --roble-veta: rgba(114, 99, 77, .08);
@@ -1266,7 +1254,6 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
   --accent-soft: #354A36;
   --accent-ink: #15251D;
   --mus-off: #2C4337; --mus-dim: #627B6A;
-  --tronco-centro: #415143; --tronco-borde: #283A30; --tronco-aro: #718360;
   --roble-luz: #26392F;
   --roble-tono: #2A4336;
   --roble-veta: rgba(181, 208, 172, .07);
@@ -1286,7 +1273,6 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
   --accent-soft: #344459;
   --accent-ink: #191C22;
   --mus-off: #2D3541; --mus-dim: #677487;
-  --tronco-centro: #424C5B; --tronco-borde: #2B333F; --tronco-aro: #748398;
   --roble-luz: #252C37;
   --roble-tono: #323946;
   --roble-veta: rgba(191, 208, 233, .055);
@@ -1648,8 +1634,6 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .bi-link button { min-height: 30px; }
 .bi-link button::after { inset: -4px 0 -10px; } /* hacia arriba, solo 4: más taparía «+ Agregar serie» */
 /* Inicio (etapa 4 del rediseño, Franco 2026-12-24): recuadros más bajos. El muñeco baja a 200 px (era ~300) con el acuerdo de Italo. */
-.cump-mini .cump-n { width: 60px; height: 60px; }
-.cump-mini .cump-n::before { inset: 5px; }
 .cump-mini .cump-n b { font-size: var(--t-pagina); }
 .cump-mini .cump-n b small { font-size: var(--t-chico); }
 .cump-mini .fza-n { width: 60px; height: 60px; }

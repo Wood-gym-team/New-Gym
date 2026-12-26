@@ -12,7 +12,7 @@ function viewInicioApp() {
     ${fuerzaMini()}
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
-        <span class="cump-n" style="--p:${W.pts};--c:${col}"><b>${W.pts}<small>%</small></b><span>series</span></span>
+        <span class="cump-n" style="--c:${col}">${W.pts ? `<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28.5" pathLength="100" stroke-dasharray="${W.pts >= 100 ? '100 0' : `${W.pts} 100`}"/></svg>` : ''}<b>${W.pts}<small>%</small></b><span>series</span></span>
         <span class="cump-mini-t"><h2>${nueva ? 'Tu primera semana' : 'Cumplimiento'}</h2>
           <span class="small muted">${nueva ? 'Termina un entrenamiento y aquí verás tu avance.' : `Esta semana · ${musR.filter(x => x.a >= x.b).length}/${musR.length} músculos en meta`}</span>
 </span>
