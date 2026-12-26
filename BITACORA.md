@@ -91,7 +91,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Italo pidió que la app aprenda de los descansos de la persona, sobre todo para estimar el tiempo; ver en el cronómetro cuánto descansó la última vez (parte en 2:30 y termina en 3:00 por el cansancio), y la hora estimada de término arriba.
 - `app/ritmo.js` saca los tiempos de la hora de cada serie guardada (`HISTORIA`), sin cambiar la base. No cuenta pausas largas ni biseries, y reparte las marcas pegadas. Lo usan `rutMins`, `slotMins`, el armador de planes y el cronómetro. Reglas en `DECISIONES.md`.
 - La meta de descanso y su aviso no cambian. La hora sale con `faltaTxt` y no se corre mientras se descansa.
-- Tres pruebas nuevas. Pendiente: que Italo lo pruebe entrenando. Commit: el de este PR.
+- Tres pruebas nuevas. La de «una serie sin peso» fallaba a veces, también en `main`: abría el informe antes de que `HIST` estuviera listo. Pendiente: que Italo lo pruebe entrenando. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Sección de inicio UX/UI") · «Hoy» en un día libre y sin rutinas
 

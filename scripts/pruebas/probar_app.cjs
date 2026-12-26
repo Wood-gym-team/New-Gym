@@ -274,6 +274,11 @@ const PRUEBAS = {
     await pg.clock.setFixedTime(t + 60e3); await hasta(async () => (await ver())[0] === m0 - 1, 'faltar un minuto menos'); igual((await ver())[1], h0, 'descansando, la hora sigue');
     await pg.clock.setFixedTime(t + 20 * 60e3); await hasta(async () => (await ver())[1] !== h0, 'atrasarse si te pasas de lo habitual');
     await pg.evaluate(() => { S.salidaNo = S.lastAct; act('sw'); }); igual(await pg.evaluate(() => document.querySelectorAll('#swFalta span').length), 1, 'en pausa no promete una hora');
+    // con una sola serie pendiente y pasado su tiempo, todavía no está terminada
+    await pg.evaluate(() => { act('sw'); const u = viewOrder().at(-1); while (viewOrder().some(j => !isDone(j) && (j !== u || logsFor(u).length < nS(u) - 1))) { S.si = viewOrder().find(j => !isDone(j)); S.draft = makeDraft(S.si); S.draft.rir = 2; act('log'); } S.salidaNo = S.lastAct; });
+    const txt = () => pg.evaluate(() => faltaTxt().replace(/<[^>]+>/g, ' ')); await pg.clock.setFixedTime(t + 40 * 60e3);
+    igual(/faltan ~1 min .*fin ~/.test(await txt()), true, `falta una serie: ${await txt()}`);
+    await pg.evaluate(() => { S.si = viewOrder().find(j => !isDone(j)); S.draft = makeDraft(S.si); S.draft.rir = 2; act('log'); }); igual(await txt(), 'terminada', 'con todo hecho');
   },
   async 'el cronómetro muestra cuánto descansaste la última vez antes de esa misma serie'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
@@ -377,8 +382,8 @@ const PRUEBAS = {
   async 'una serie sin peso se lee en repeticiones'({ pg }) {
     igual(await pg.evaluate(() => [serieTxt('dominadas', 0, 9), serieTxt('dominadas', 10, 8), serieTxt('dominadas', -20, 7), serieTxt('flexiones', 0, 15), serieTxt('press_banca_barra', 62.5, 6)]),
       ['9 reps', '+10×8', '−20×7', '15 reps', '62,5×6'], 'cómo se lee');
-    await hasta(() => pg.evaluate(() => HISTORIA.some(x => x.ejercicio_id === 'dominadas' && x.peso === 0)), 'la historia');
-    await pg.evaluate(() => { act('tab', 'hoy'); act('hsAbrir', HISTORIA.find(x => x.ejercicio_id === 'dominadas' && x.peso === 0).sesion_id); });
+    await hasta(() => pg.evaluate(() => HISTORIA.some(x => x.ejercicio_id === 'dominadas' && x.peso === 0 && HIST.some(h => h.id === x.sesion_id))), 'la historia'); // HIST se arma un poco después que HISTORIA
+    await pg.evaluate(() => { act('tab', 'hoy'); act('hsAbrir', HISTORIA.find(x => x.ejercicio_id === 'dominadas' && x.peso === 0 && HIST.some(h => h.id === x.sesion_id)).sesion_id); });
     await hasta(() => pg.evaluate(() => /Dominadas/.test(document.getElementById('root').innerText)), 'el informe');
     const txt = await pg.evaluate(() => document.getElementById('root').innerText);
     igual([/ \d+ reps/.test(txt), /(^|[^\d,.])0×/.test(txt)], [true, false], 'el informe');

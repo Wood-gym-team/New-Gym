@@ -128,7 +128,7 @@ function faltaMins() {
   if (!faltan.length || !S.startAt || S.pausedAt || !S.lastAct) return total;
   const r = S.restEnd ? restDonde() : S.si, sig = faltan.includes(r) ? r : faltan[0];
   const una = serMins(DAY[sig], 1, van(sig), restSecs(sig), exIdOf(sig)) + (van(sig) ? 0 : cambioMins());
-  return total - Math.min(una, Math.max(0, Date.now() - S.lastAct) / 60e3);
+  return Math.max(1, total - Math.min(una, Math.max(0, Date.now() - S.lastAct) / 60e3)); // con una serie pendiente nunca llega a 0
 }
 // Lo que falta y, con el cronómetro corriendo o antes de partir, a qué hora termina (Italo 2026-12-26)
 function faltaTxt() {
