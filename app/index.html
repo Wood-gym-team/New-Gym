@@ -79,6 +79,7 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --tag-soft: #ECE6FA;
   --mus: #C0392B; --mus-0: #F2D3CF; --mus-off: #DCE1E8; --mus-dim: #BFC7D2;
   --fig-base: #E98111; --fig-naranja: #DF6D2F; --fig-coral: #DE2B2B; --fig-sec: #C49C4F;
+  --neutro: #7A828C; /* la semana en curso en Cumplimiento: todavía no se juzga (Franco 2026-12-26) */
   --fuego: #E86E14; --fuego-2: #FFC24D; --fuego-tinta: var(--ink); /* rachas y actividad; la tinta va sobre los cuadritos más llenos */
   /* corte de tronco del puntaje (Italo 2026-12-03) */
   --tronco-centro: #F7E6CA; --tronco-borde: #DDB07D; --tronco-anillo: rgba(132, 78, 36, .20); --tronco-aro: #C9965F;
@@ -107,6 +108,7 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --bad: #FF8B7E; --bad-soft: #492822;
   --tag: #C1ADF0; --tag-soft: #372B45;
   --mus: #FF8B7E; --mus-0: #492822; --mus-off: #3B2D22; --mus-dim: #786452;
+  --neutro: #E9EDF2;
   --fuego: #FF8A3D; --fuego-2: #FFD98A; --fuego-tinta: var(--accent-ink);
   --tronco-centro: #5A3B25; --tronco-borde: #3C281B; --tronco-anillo: rgba(0, 0, 0, .28); --tronco-aro: #89623A;
   --roble-luz: #38291D;
@@ -650,7 +652,7 @@ details[open] summary { margin-bottom: var(--e1); }
 .cal-d { width: 16px; height: 18px; border: 0; border-radius: 3px; background: var(--surface-2); padding: 0; }
 .cal-d.on { background: color-mix(in srgb, var(--accent) var(--q, 100%), var(--surface-2)); }
 .cal-sc { align-self: end; width: 16px; border: 0; padding: 0; border-radius: 3px; background: var(--ok); min-height: 2px; }
-.cal-sc.mid { background: var(--warn); } .cal-sc.low { background: var(--bad); } .cal-sc.curso { background: var(--muted); } .cal-sc.cur { opacity: .5; }
+.cal-sc.mid { background: var(--warn); } .cal-sc.low { background: var(--bad); } .cal-sc.curso { background: var(--neutro); } .cal-sc.cur:not(.curso) { opacity: .5; }
 .cal-sc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cal-dl .sc { align-self: end; line-height: 12px; }
 .cal-wrap.solo .cal, .cal-wrap.solo .cal-dl { grid-template-rows: 12px 48px; }
@@ -720,8 +722,8 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-resumen .fold-chev { margin: 0; font-size: var(--t-pagina); text-align: center; }
 .pg-resumen-grafico { position: relative; height: 44px; }
 .pg-resumen-grafico svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.pg-resumen-grafico rect { fill: var(--accent); } .pg-resumen-grafico rect.cur { opacity: .45; }
-.pg-resumen-grafico rect.ok { fill: var(--ok); } .pg-resumen-grafico rect.mid { fill: var(--warn); } .pg-resumen-grafico rect.low { fill: var(--bad); } .pg-resumen-grafico rect.curso { fill: var(--muted); }
+.pg-resumen-grafico rect { fill: var(--accent); } .pg-resumen-grafico rect.cur:not(.curso) { opacity: .45; }
+.pg-resumen-grafico rect.ok { fill: var(--ok); } .pg-resumen-grafico rect.mid { fill: var(--warn); } .pg-resumen-grafico rect.low { fill: var(--bad); } .pg-resumen-grafico rect.curso { fill: var(--neutro); }
 .pg-resumen-grafico path:not(.f1, .f2) { fill: none; stroke: var(--ok); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .pg-resumen-grafico line.base { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .pg-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--ok); }

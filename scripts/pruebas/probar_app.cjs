@@ -683,9 +683,9 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => { const s = (...p) => nivelSemanas(p.map((pts, i) => ({ pts, cur: i === p.length - 1 }))), c = pts => nivelSemanas([{ pts, cur: false }]);
       return [s(0), s(79), s(80), c(79), c(20), s(100, 100, 100, 0), s(20, 20, 20, 0), s(90, 90, 90, 90)]; }), ['curso', 'curso', '', 'mid', 'low', 'curso', 'low', ''], 'en curso, cerradas y rangos');
     // un lunes sin entrenar: ni Inicio ni Progreso muestran rojo por la semana en curso
-    igual(await pg.evaluate(() => { const l = lunesDe(new Date()); HIST = HIST.filter(h => h.f < l); act('tab', 'inicio'); const a = [document.querySelector('.cump-n').getAttribute('style').includes('--muted'), document.querySelector('.cal-sc.cur').classList.contains('curso')];
+    igual(await pg.evaluate(() => { const l = lunesDe(new Date()); HIST = HIST.filter(h => h.f < l); act('tab', 'inicio'); const c = document.querySelector('.cal-sc.cur'), a = [document.querySelector('.cump-n').getAttribute('style').includes('--neutro'), c.classList.contains('curso'), getComputedStyle(c).opacity];
       act('tab', 'progreso'); const v = document.getElementById('pg-valor-cump'); a.push(v.textContent, v.classList.contains('baja')); act('pgFold', 'cump'); a.push(document.querySelectorAll('#pg-cump .pg-destacado .pg-tono-baja').length); act('pgDetalle', 'cumpMusculo'); act('cumpGrupo', 'Pierna'); a.push(document.querySelectorAll('.pg-hoja .pg-tono-baja').length); act('pgDetalle', '');
-      act('calWeek', '10'); a.push(cumpDatos().W.cur); return a; }), [true, true, '0%', false, 0, 0, false], 'semana en curso en gris');
+      act('calWeek', '10'); a.push(cumpDatos().W.cur); return a; }), [true, true, '1', '0%', false, 0, 0, false], 'semana en curso en gris brillante');
   },
   async 'rachas: una semana cumplida es un fueguito, la que va en curso no corta y la meta nueva no toca las de antes'({ pg, s }) {
     await hasta(() => pg.evaluate(() => HIST.length > 10 && ACTIV.dias.size > 0), 'cargar el registro');

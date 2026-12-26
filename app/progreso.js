@@ -65,7 +65,7 @@ function musSemana(l) {
   return Object.keys(META).map(m => ({ m, a: Math.round((t[m] || 0) * 10) / 10, b: META[m][0], p: Math.min(100, Math.round((t[m] || 0) / META[m][0] * 100)) }));
 }
 const nivel = p => p >= 80 ? '' : p >= 60 ? 'mid' : 'low';
-// Color de una o más semanas de cumplimiento. La semana en curso no se juzga antes de terminar: va en gris ('curso') mientras
+// Color de una o más semanas de cumplimiento. La semana en curso no se juzga antes de terminar: va en gris brillante ('curso', --neutro) mientras
 // completarla todavía pueda subir el color, y en verde apenas llega (Franco 2026-12-26; antes cada lunes partía en rojo).
 function nivelSemanas(ws) {
   const prom = f => Math.round(ws.reduce((a, x) => a + f(x), 0) / ws.length), va = nivel(prom(x => x.pts));
@@ -349,7 +349,7 @@ function cumpDatos() {
   const avg = f => ws.reduce((a, x) => a + f(x), 0) / ws.length;
   const W = { pts: Math.round(avg(x => x.pts)), dias: avg(x => x.dias), series: avg(x => x.series), mus: avg(x => x.mus), esf: avg(x => x.esf), n: ws.reduce((a, x) => a + x.n, 0), hechas: ws.reduce((a, x) => a + x.hechas, 0), plan: ws.reduce((a, x) => a + x.plan, 0), cur: ws[ws.length - 1].cur, f0: ws[0].f0, f6: ws[ws.length - 1].f6 };
   const musR = musSemana(ws[0].f0).map((x, i) => { const all = ws.map(w => musSemana(w.f0)[i]); const a = all.reduce((s2, y) => s2 + y.a, 0); return { m: x.m, a, b: x.b * ws.length, p: Math.min(100, Math.round(a / (x.b * ws.length) * 100)) }; });
-  const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)', curso: 'var(--muted)' }[nivelSemanas(ws)];
+  const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)', curso: 'var(--neutro)' }[nivelSemanas(ws)];
   return { sems, celdas, semW, R, ws, W, musR, col, SEM, NR };
 }
 const cumpBarras = ({ celdas, NR }) => `<div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>`;
