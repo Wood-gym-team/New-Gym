@@ -650,7 +650,7 @@ details[open] summary { margin-bottom: var(--e1); }
 .cal-d { width: 16px; height: 18px; border: 0; border-radius: 3px; background: var(--surface-2); padding: 0; }
 .cal-d.on { background: color-mix(in srgb, var(--accent) var(--q, 100%), var(--surface-2)); }
 .cal-sc { align-self: end; width: 16px; border: 0; padding: 0; border-radius: 3px; background: var(--ok); min-height: 2px; }
-.cal-sc.mid { background: var(--warn); } .cal-sc.low { background: var(--bad); } .cal-sc.cur { opacity: .5; }
+.cal-sc.mid { background: var(--warn); } .cal-sc.low { background: var(--bad); } .cal-sc.curso { background: var(--muted); } .cal-sc.cur { opacity: .5; }
 .cal-sc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cal-dl .sc { align-self: end; line-height: 12px; }
 .cal-wrap.solo .cal, .cal-wrap.solo .cal-dl { grid-template-rows: 12px 48px; }
@@ -721,7 +721,7 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-resumen-grafico { position: relative; height: 44px; }
 .pg-resumen-grafico svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .pg-resumen-grafico rect { fill: var(--accent); } .pg-resumen-grafico rect.cur { opacity: .45; }
-.pg-resumen-grafico rect.ok { fill: var(--ok); } .pg-resumen-grafico rect.mid { fill: var(--warn); } .pg-resumen-grafico rect.low { fill: var(--bad); }
+.pg-resumen-grafico rect.ok { fill: var(--ok); } .pg-resumen-grafico rect.mid { fill: var(--warn); } .pg-resumen-grafico rect.low { fill: var(--bad); } .pg-resumen-grafico rect.curso { fill: var(--muted); }
 .pg-resumen-grafico path:not(.f1, .f2) { fill: none; stroke: var(--ok); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .pg-resumen-grafico line.base { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .pg-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--ok); }
