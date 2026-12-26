@@ -95,6 +95,19 @@ FUENTES={
 }
 # media más una desviación de Moromizato 2016; el tobillo con carga usa Baumbach 2014 y el hombro hacia atrás se mira en cada ejercicio
 LIMITES={'codo':(-10,148),'rodilla':(-8,154),'cadera_flex':(-21,135),'tobillo':(-46,58),'muneca':(-99,90),'columna':(-37,45),'columna_lado':(-28,28),'columna_giro':(-59,59),'hombro_abre':(0,180)}
+FUENTES.update({
+ 'copenhague':('El ejercicio de Copenhague sube la fuerza y la activación de los aductores en futbolistas; se hace de lado, con la pierna de arriba sostenida','revisión de Schaber et al. 2021',pmc(8486394)),
+ 'nordico_inverso':('Nórdico inverso en karatecas jóvenes: de rodillas, brazos cruzados en el pecho, tronco firme; se echan hacia atrás doblando las rodillas con la cadera estirada, hasta donde controlen. No dice los grados','estudio de 2024 en J. Funct. Morphol. Kinesiol.','https://www.mdpi.com/2411-5142/9/4/265'),
+ 'cadera_banda':('Flexión de cadera de pie con la banda bajo el pie de apoyo y en el tobillo del otro: sube con la cadera y la rodilla dobladas todo lo posible, con el tronco derecho y tomándose de una mesa','protocolo PHETHAS-1, 2019',pmc(6694449)),
+ 'cadera_banda_fuerza':('Seis semanas de flexión de cadera con banda subieron 17% la fuerza de los flexores de cadera','Thorborg et al. 2016','https://link.springer.com/article/10.1007/s00167-015-3583-y'),
+ 'abduccion_lado':('De los ejercicios que comparó, la abducción acostado de lado fue el que más activó el glúteo medio (81% del máximo)','Distefano et al. 2009','https://pubmed.ncbi.nlm.nih.gov/19574661/'),
+ 'abduccion_giro':('Acostado de lado, con la pierna girada hacia adentro trabaja más el glúteo medio que con la punta del pie hacia arriba','estudio de 2014','https://pubmed.ncbi.nlm.nih.gov/24560168/'),
+ 'abduccion_banda':('Abducción de pie con banda en el tobillo: activa más el glúteo medio que la máquina sentado','Brandt et al. 2013',pmc(3867074)),
+ 'cinturon':('Sentadilla con cinturón y con barra hasta la paralela: el cuádriceps trabaja parecido y la espalda baja, cerca de la mitad','Joseph et al. 2020',pmc(7126258)),
+ 'plus':('En la flexión plus, el empujón final con los codos estirados es donde más trabaja el serrato','Ludewig et al. 2004','https://pubmed.ncbi.nlm.nih.gov/14977678/'),
+ 'suspension':('Flexiones en correas y en el suelo: en las correas trabajan más el pecho, el hombro anterior y el tríceps; el pecho baja hasta la altura de las manos','Snarr y Esco 2013',pmc(3916913)),
+ 'suspension_altura':('Los estudios de flexiones en correas ponen las manillas a unos 10 cm del suelo','revisión de 2022',pmc(9121296)),
+})
 def todo(**r): return {0:dict(r),.5:dict(r),1:dict(r)}
 def junta(*ds):
     o={}
@@ -481,4 +494,13 @@ RANGOS={
  'sentadilla_pistola':R_(junta(RECTA,{0:{'rodilla_l':(0,12)},1:{'rodilla_l':(120,154),'rodilla_punta_l':(0,14),'rodilla_r':(0,12)}},todo(tobillo_l=(-40,5))),['una_pierna','tobillo_una_pierna'],['talón apoyado todo el tiempo',PMED,'el estudio llegó a unos 88 grados de rodilla, no hasta el fondo']),
  'sentadilla_camaron':R_(junta(RECTA,{0:{'rodilla_l':(0,12)},1:{'rodilla_l':(110,145),'rodilla_punta_l':(0,14),'rodilla_r':(100,154)}},todo(tobillo_l=(-40,5))),['tobillo_una_pierna'],['la rodilla de atrás toca suave el suelo',PMED,NOE]),
  'bandera_dragon':R_({0:{'columna':(0,40),'linea_cadera':(0,30)},.5:{'linea_cadera':(0,20)},1:{'columna':(-6,8),'linea_cuerpo':(0,8)}},[],['el cuerpo baja recto: la cadera no se dobla','se para antes de tocar el banco','es muy exigente para la espalda baja: solo con el abdomen ya fuerte',NOE]),
+# los 8 nuevos (Franco, 2026-12-26)
+ 'plancha_copenhague':R_(junta(todo(columna=(-6,6),columna_giro=(-3,3),rodilla=(0,8)),{0:{'cadera_abre_r':(10,35),'columna_lado':(-16,16)},1:{'linea_cuerpo':(0,10),'columna_lado':(-4,4),'hombro_abre_l':(70,105),'cadera_abre_l':(-12,14)}}),['copenhague','aductores','core'],['arriba, el cuerpo queda en línea de cabeza a pies','codo bajo el hombro','cuánto baja la cadera: sin estudio que diga los grados']),
+ 'nordico_inverso':R_(junta(RECTA,todo(cadera_flex=(-8,8),linea_cadera=(0,8)),{0:{'rodilla':(80,100)},1:{'rodilla':(115,140)}}),['nordico_inverso'],['de rodillas a hombros el cuerpo va en línea','cuánto baja: sin estudio que diga los grados; la rodilla queda por debajo de su límite']),
+ 'flexion_cadera_banda':R_(junta(PIE,todo(rodilla_r=(0,10)),{0:{'cadera_flex_l':(-5,15)},1:{'cadera_flex_l':(85,115),'rodilla_l':(80,115)}}),['cadera_banda','cadera_banda_fuerza'],['el tronco no se va hacia atrás','la banda va en el empeine, no en el tobillo como en el estudio']),
+ 'abduccion_cadera_acostado':R_(junta(todo(columna=(-6,6),rodilla_r=(0,8),cadera_flex_r=(-15,4)),{0:{'cadera_abre_r':(-8,8)},1:{'cadera_abre_r':(25,42)}}),['abduccion_lado','abduccion_giro'],['la pelvis no se mueve','la punta del pie mira al frente','cuánto sube: técnica usual, sin estudio que diga los grados']),
+ 'abduccion_banda':R_(junta(PIE,todo(rodilla=(0,10),columna_lado=(-4,4)),{0:{'cadera_abre_l':(-8,8)},1:{'cadera_abre_l':(25,42)}}),['abduccion_banda'],['el tronco no se inclina','cuánto se abre: técnica usual, sin estudio que diga los grados']),
+ 'sentadilla_cinturon':R_(junta(SEN,{1:{'muslo_horiz':(-10,10),'rodilla':(90,125),'tronco':(5,30)}}),['cinturon','paralela'],['el peso cuelga entre las piernas sin tocar el suelo','los estudios usaron máquina; aquí va con discos colgando','con el peso en la cadera el tronco va más derecho']),
+ 'flexion_plus':R_(junta(FLEX,{0:{'codo':(0,15)},1:{'codo':(80,115),'hombro_abre':(30,75)}}),['plus','flexion_codo'],['el empujón final sube el tronco unos centímetros sin doblar los codos']),
+ 'flexiones_anillas':R_(junta(FLEX,{1:{'codo':(80,120),'hombro_abre':(25,75)}}),['suspension','suspension_altura','flexion_codo'],['las anillas parten bajo los hombros y se abren un poco al bajar']),
 }

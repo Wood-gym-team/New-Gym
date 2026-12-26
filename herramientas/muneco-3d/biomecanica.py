@@ -15,6 +15,7 @@ def medidas(h,R,barra=None,V=None,manos=None):
         m[f'hombro_abre_{s}']=ang(b,-arr)                        # elevación del brazo respecto del tronco
         m[f'hombro_plano_{s}']=math.degrees(math.atan2(-float(b@atras),float(b@lado)))   # 0 = hacia el lado, 90 = hacia adelante
         m[f'cadera_flex_{s}']=math.degrees(math.atan2(-float(mus@Rp[:,1]),-float(mus@Rp[:,2])))
+        m[f'cadera_abre_{s}']=math.degrees(math.atan2(float(mus@Rp[:,0])*sg,math.hypot(float(mus@Rp[:,1]),float(mus@Rp[:,2]))))      # pierna hacia el lado, respecto de la pelvis; negativo = cruzada
         m[f'muslo_horiz_{s}']=math.degrees(math.asin(float(-mus[2])))      # 0 = muslo paralelo al suelo; negativo = más abajo
         pie=pu-to; pie[2]=0; mh=mus.copy(); mh[2]=0; m[f'rodilla_punta_{s}']=ang(mh,pie) if np.linalg.norm(mh)>.25 else 0.0   # rodilla en la línea del pie
         m[f'tibia_{s}']=ang(ro-to,A3([0,0,1.]))

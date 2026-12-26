@@ -4786,6 +4786,114 @@
 "pat": "tiron_vertical",
 "tec": "Domina antes las dominadas al pecho y los fondos en barra. Sube con fuerza y pasa los codos por encima en un solo movimiento.",
 "cuerpo": 1
+},
+"plancha_copenhague": {
+"n": "Plancha Copenhague",
+"eq": "Sin máquina",
+"p": [
+"adu"
+],
+"s": [
+"abs"
+],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_cadera",
+"tec": "Es dura: si cuesta mucho, apoya la rodilla en el banco en vez del pie. Sube de a poco las repeticiones."
+},
+"nordico_inverso": {
+"n": "Nórdico inverso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_rodilla",
+"tec": "Al principio baja poco y ve ganando recorrido. Si duele la rodilla, para."
+},
+"flexion_cadera_banda": {
+"n": "Flexión de cadera con banda",
+"eq": "Banda elástica",
+"p": [
+"cuad"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_cadera",
+"tec": "Trabaja los músculos que levantan la pierna: el psoas y la parte del cuádriceps que cruza la cadera."
+},
+"abduccion_cadera_acostado": {
+"n": "Abducción de cadera de lado en el suelo",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_cadera",
+"tec": "Trabaja el glúteo medio. La punta del pie mira al frente, no al techo, y la cadera no se va hacia atrás."
+},
+"abduccion_banda": {
+"n": "Abducción de cadera de pie con banda",
+"eq": "Banda elástica",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_cadera",
+"tec": "Tronco derecho: si te inclinas hacia el lado, usa una banda más suave. La pierna de apoyo también trabaja."
+},
+"sentadilla_cinturon": {
+"n": "Sentadilla con cinturón",
+"eq": "Otro",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "media",
+"pat": "dominante_rodilla",
+"tec": "El peso cuelga de la cadera, así que la espalda baja descansa. Sirve si la barra te molesta en la espalda."
+},
+"flexion_plus": {
+"n": "Flexión plus",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"tec": "El empujón final trabaja el serrato, que mantiene el omóplato en su lugar. Los codos no se doblan en esa parte."
+},
+"flexiones_anillas": {
+"n": "Flexiones en anillas o TRX",
+"eq": "Otro",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front",
+"abs"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"tec": "Cuestan más que en el suelo porque las anillas se mueven. Para partir, súbelas: mientras más altas, más fácil."
 }
 }
 }
