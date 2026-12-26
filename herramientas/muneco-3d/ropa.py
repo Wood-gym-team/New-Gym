@@ -111,4 +111,4 @@ for s,sg in(('l',1),('r',-1)):
 VV=[];WW=[];TT=[];MM=[];PP=[];n=0
 for v,ww,t,m,p in vals: VV.append(v);WW.append(ww);TT.append(t+n);MM.append(m.astype('U18'));PP.append(p);n+=len(v)
 Va=np.concatenate(VV).copy(); Va[:len(P)]=d['Pab'] if 'Pab' in d.files else P
-np.savez_compressed('italo.npz',tela_ini=len(P),tela_tri=tri,tela_bar=bar,tela_off=off,tela_ar=ar,piel=T,Va=Va,V=np.concatenate(VV),W=np.concatenate(WW),T=np.concatenate(TT),mus=np.concatenate(MM),pieza=np.concatenate(PP),B=A(B),J=d['J'],agarre=d['agarre']); print('vertices',n,'caras',sum(map(len,TT)))
+np.savez_compressed('italo.npz',tela_ini=len(P),tela_tri=tri,tela_bar=bar,tela_off=off,tela_ar=ar,piel=T,mus_piel=M,Va=Va,V=np.concatenate(VV),W=np.concatenate(WW),T=np.concatenate(TT),mus=np.concatenate(MM),pieza=np.concatenate(PP),B=A(B),J=d['J'],agarre=d['agarre']); print('vertices',n,'caras',sum(map(len,TT)))

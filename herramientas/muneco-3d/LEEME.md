@@ -35,6 +35,7 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 | `pose.py` | mueve el cuerpo (se dice dónde van manos y pies, y brazos y piernas llegan solos) y arma barras, mancuernas, cajas y tubos |
 | `escena.py` | madera, luces, cámara y encuadre 3:2 |
 | `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz` |
+| `mapa.py` | el muñeco de músculos de la app: el mismo cuerpo de pie, de frente y de espalda, sin short para que se vea cada músculo, y qué músculo es cada píxel (la división sigue los surcos del modelo). Necesita también `pip install pillow` y deja sus dos imágenes en `app/`: `python3 mapa.py` |
 | `muneco.npz` | cuerpo de reserva; lo rehacen `cuerpo.py` y `facetas.py` |
 
 Para rehacer el de reserva: `pip download anny==0.6.2 --no-deps`, descomprimir el `.whl`, `python3 cuerpo.py <carpeta>/anny/data/mpfb2` y `python3 facetas.py 1500`.

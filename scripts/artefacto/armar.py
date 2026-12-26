@@ -50,7 +50,8 @@ for f in sorted(os.listdir(f'{APP}/fondos')):  # los dibujos del fondo del acaba
 rep('<link rel="preload" as="font" type="font/woff2" href="fuentes/google-sans.woff2" crossorigin>\n', '')
 fuente = 'data:font/woff2;base64,' + base64.b64encode(open(f'{APP}/fuentes/google-sans.woff2', 'rb').read()).decode()
 rep('url("fuentes/google-sans.woff2")', f'url("{fuente}")')
-muneco = 'data:image/webp;base64,' + base64.b64encode(open(f'{APP}/mapa-muscular-madera-dorada.webp', 'rb').read()).decode()
+muneco = [f'data:image/{t};base64,' + base64.b64encode(open(f'{APP}/{f}', 'rb').read()).decode()
+          for f, t in (('mapa-muscular-3d.webp', 'webp'), ('mapa-muscular-3d-zonas.png', 'png'))]
 rep('<script src="muneco.js"></script>', '<script>\nwindow.MUNECO_IMAGEN = ' + json.dumps(muneco) + ';\n'
     + open(f'{APP}/muneco.js', encoding='utf8').read() + '\n</script>')
 rep('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Woodgym</title>\n', '<title>Woodgym</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'

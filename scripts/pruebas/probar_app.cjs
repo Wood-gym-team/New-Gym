@@ -50,6 +50,15 @@ const PRUEBAS = {
     const sueltas = Object.keys(t).filter(n => !aparte.includes(n) && t[n].some(a => !junta.includes(a)));
     igual([sinFuncion, repetidos, sueltas], [[], [], []], 'botones sin función, nombres repetidos, tablas fuera de BOTONES'); igual(usados.length > 200, true, 'encontró los botones');
   },
+  // Las zonas del muñeco van en una imagen aparte (mapa.py): si se agrega un músculo en un lado y no en el otro, se pintaría corrido
+  async 'cada músculo del muñeco tiene su zona en la imagen'({ pg }) {
+    igual(await pg.evaluate(async () => {
+      const leer = async src => { const i = new Image(); i.src = src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return [i.width, i.height, x.getImageData(0, 0, i.width, i.height).data]; };
+      const [w, h, d] = await leer('mapa-muscular-3d-zonas.png'), [w2, h2] = await leer('mapa-muscular-3d.webp'), hay = new Set(); for (let i = 0; i < d.length; i += 4) hay.add(d[i]);
+      const n = MUNECO.html({ pecho: { v: 1 } }).match(/data-muneco="([^"]*)"/)[1].split(',').length;
+      return [w === w2 && h === h2, [...hay].sort((a, b) => a - b).join() === Array.from({ length: n + 2 }, (_, k) => k * 12).join()];
+    }), [true, true], 'mismo tamaño, y una zona por músculo');
+  },
   // Con menos de 16 px el iPhone acerca la pantalla solo al tocar el campo, y queda acercada (Franco 2026-12-24)
   async 'una sola letra, que viene en la app, y ningún campo bajo 16 px ni con el número cortado'({ pg }) {
     igual(await pg.evaluate(async () => { await document.fonts.ready; return [[...document.fonts].map(f => `${f.family.replace(/"/g, '')} ${f.status}`), performance.getEntriesByType('resource').map(r => r.name).filter(n => /googleapis|gstatic/.test(n))]; }), [['Google Sans loaded'], []], 'letras cargadas y pedidos a Google');
