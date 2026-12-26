@@ -58,6 +58,8 @@ def main():
             **({"una": 1} if e.get("una_mancuerna") else {}),
             # se mueve el cuerpo entero: cada serie va con banda, solo el cuerpo o lastre (Franco 2026-12-25)
             **({"cuerpo": 1} if e.get("carga_cuerpo") else {}),
+            # se mide por tiempo: la casilla de reps guarda segundos y no lleva RIR (Franco 2026-12-26)
+            **({"seg": 1} if e.get("por_tiempo") else {}),
             **({"par": e["par"]} if e.get("par") else {}),
             # vez que se dibujó: va en la dirección de la animación para que el celular pida la nueva (2026-12-25)
             **({"mv": e["dibujo"]} if e.get("dibujo", 1) > 1 else {}),
@@ -71,7 +73,7 @@ def main():
         "// Generado por scripts/armar_catalogo.py desde data/. No editar a mano.\n"
         "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE}, ensure_ascii=False, indent=0) + ";\n"
     )
-    MCP = {"MUS": MUS, "EX": {k: {c: v[c] for c in ("n", "eq", "p", "s", "comp", "fat", "pat", "tec", "cuerpo") if c in v} for k, v in EX.items()}}
+    MCP = {"MUS": MUS, "EX": {k: {c: v[c] for c in ("n", "eq", "p", "s", "comp", "fat", "pat", "tec", "cuerpo", "seg") if c in v} for k, v in EX.items()}}
     salida_mcp = json.dumps(MCP, ensure_ascii=False, indent=0) + "\n"
     if "--revisar" in sys.argv:
         for ruta, texto in ((SALIDA, salida), (SALIDA_MCP, salida_mcp)):

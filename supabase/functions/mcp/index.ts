@@ -20,7 +20,7 @@ import { z } from 'npm:zod@^4.3.6'
 
 import catalogo from './catalogo.json' with { type: 'json' }
 
-type Ej = { n: string; eq: string; p: string[]; s: string[]; comp: boolean; fat: string; pat: string; tec: string; cuerpo?: number }
+type Ej = { n: string; eq: string; p: string[]; s: string[]; comp: boolean; fat: string; pat: string; tec: string; cuerpo?: number; seg?: number }
 const MUS = catalogo.MUS as Record<string, string>
 const EX = catalogo.EX as Record<string, Ej>
 
@@ -60,6 +60,7 @@ Serie dura: a RIR 0-3. El volumen se cuenta por músculo y semana: el músculo p
 Regla de progresión: cada serie a 1-2 RIR dentro del rango de reps; es normal que las reps bajen de serie en serie. Se sube el peso (~5-8 % o el mínimo del equipo) cuando la ÚLTIMA serie llega al tope del rango con 1-2 RIR.
 Las rutinas no tienen días numerados ni orden: la persona elige qué rutina hace cada día.
 Fuerza estimada (1RM estimado) = peso × (1 + (reps + RIR) / 30).
+Ejercicios por tiempo (por_tiempo en ver_ejercicios: plancha, plancha lateral, pinza de discos, paseo del granjero y escaladores): se anotan segundos y no llevan RIR ni fuerza estimada. La meta es un rango de segundos (de partida, 20 a 40); al llegar al tope en la última serie se sube el peso si llevan peso, o los segundos si no.
 Usa solo ejercicios del catálogo (ver_ejercicios) y sus ids. Habla simple, sin jerga, en español de Chile.
 No inventes datos de entrenamiento: si no hay registros, dilo. No das consejo médico.
 Rutinas y metas: la persona tiene una meta de series duras por semana para cada músculo (ver_metas). Cada vez que armes, crees o edites una rutina, antes de guardarla revisa con revisar_volumen cómo queda la semana completa (todas sus rutinas, con la nueva o la editada en vez de la anterior) contra esas metas. Si la persona eligió cumplir sus metas sin su día comodín (revisar_volumen lo indica), lo que va ese día no cuenta y las metas se tienen que cumplir con los otros días. Si algún músculo queda bajo su mínimo, o claramente sobre su máximo, díselo en simple (músculo, series que quedarían y su meta) y pregúntale qué prefiere: ajustar la rutina (propón cambios concretos: más o menos series, o un ejercicio para ese músculo), ajustar sus metas (con cambiar_metas) o dejarlo así. No decidas por la persona ni cambies sus metas sin que lo pida. Si todo calza, dilo en una línea y sigue.`
@@ -161,9 +162,11 @@ const EJERCICIOS = z.array(z.object({
   series: z.number().int().min(1).max(8),
   reps_min: z.number().int().min(1).max(50),
   reps_max: z.number().int().min(1).max(50),
+  seg_min: z.number().int().min(5).max(300).optional().describe('Solo si alguna alternativa es por_tiempo: segundos mínimos (de partida, 20)'),
+  seg_max: z.number().int().min(5).max(300).optional().describe('Solo si alguna alternativa es por_tiempo: segundos máximos (de partida, 40)'),
 })).min(1).max(15)
 type EjRutina = z.infer<typeof EJERCICIOS>[number]
-type Slot = { id: string; name: string; sets: number; reps: [number, number]; prio: string; type: string; alts: string[]; [k: string]: unknown }
+type Slot = { id: string; name: string; sets: number; reps: [number, number]; seg?: [number, number]; prio: string; type: string; alts: string[]; [k: string]: unknown }
 
 const idsMalos = (ejercicios: EjRutina[]) => {
   const malos = ejercicios.flatMap((x) => x.alternativas).filter((id) => !EX[id])
@@ -174,10 +177,12 @@ const idsMalos = (ejercicios: EjRutina[]) => {
 // conserva su id y lo demás que la app le haya puesto: las series ya anotadas apuntan a ese id.
 function armarSlot(x: EjRutina, antes?: Slot): Slot {
   const alts = [...new Set(x.alternativas)], e = EX[alts[0]]
+  const s0 = x.seg_min ?? antes?.seg?.[0] ?? 20, s1 = x.seg_max ?? antes?.seg?.[1] ?? 40
   return {
     ...(antes ?? {}),
     id: antes?.id ?? crypto.randomUUID(), name: e.n, sets: x.series,
     reps: [Math.min(x.reps_min, x.reps_max), Math.max(x.reps_min, x.reps_max)],
+    ...(x.seg_min != null || x.seg_max != null ? { seg: [Math.min(s0, s1), Math.max(s0, s1)] as [number, number] } : {}),
     prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts,
   }
 }
@@ -222,7 +227,7 @@ Deno.serve(
                 .filter(([, e]) => !m || e.p.includes(m) || e.s.includes(m))
                 .filter(([id, e]) => !b || sinTilde(e.n).includes(b) || id.includes(b))
                 .map(([id, e]) => ({
-                  id, nombre: e.n, equipo: e.eq, tipo: e.comp ? 'compuesto' : 'aislado',
+                  id, nombre: e.n, equipo: e.eq, tipo: e.comp ? 'compuesto' : 'aislado', ...(e.seg ? { por_tiempo: true } : {}),
                   principal: e.p.map((k) => MUS[k]), secundarios: e.s.map((k) => MUS[k]), tecnica: e.tec,
                 }))
               return json({ musculos: Object.values(MUS), ejercicios: lista })
@@ -233,7 +238,7 @@ Deno.serve(
             'ver_rutinas',
             {
               title: 'Ver mis rutinas',
-              description: 'Muestra las rutinas de la persona (id y nombre): cada slot con sus alternativas A/B/C, series y rango de reps.',
+              description: 'Muestra las rutinas de la persona (id y nombre): cada slot con sus alternativas A/B/C, series y rango de reps (segundos, en las alternativas por tiempo).',
               inputSchema: z.object({}),
               annotations: SOLO_LECTURA,
             },
@@ -244,7 +249,7 @@ Deno.serve(
               const rutinas = (data ?? []).map((r: { id: string; nombre: string; slots: Array<Record<string, unknown>> }) => ({
                 id: r.id, nombre: r.nombre,
                 ejercicios: (r.slots || []).map((d) => ({
-                  series: d.sets, reps: d.reps,
+                  series: d.sets, reps: d.reps, ...(((d.alts as string[]) || []).some((id) => EX[id]?.seg) ? { segundos: d.seg ?? [20, 40] } : {}),
                   alternativas: ((d.alts as string[]) || []).map((id, k) => ({ opcion: 'ABC'[k] || '', id, nombre: nombreEj(id) })),
                 })),
               }))
@@ -278,7 +283,7 @@ Deno.serve(
             'ver_historial',
             {
               title: 'Ver mi historial',
-              description: 'Entrenamientos de las últimas semanas: cada sesión con sus ejercicios y cada serie (peso, reps, RIR). En dominadas, fondos y muscle-up, peso 0 es solo el cuerpo, positivo es lastre y negativo es ayuda de una banda; peso_corporal_kg es lo que pesaba la persona.',
+              description: 'Entrenamientos de las últimas semanas: cada sesión con sus ejercicios y cada serie (peso, reps, RIR). Las series por tiempo traen segundos en vez de reps y RIR. En dominadas, fondos y muscle-up, peso 0 es solo el cuerpo, positivo es lastre y negativo es ayuda de una banda; peso_corporal_kg es lo que pesaba la persona.',
               inputSchema: z.object({ semanas: z.number().int().min(1).max(26).default(4).describe('Cuántas semanas hacia atrás (1 a 26)') }),
               annotations: SOLO_LECTURA,
             },
@@ -289,9 +294,9 @@ Deno.serve(
               const porSesion = new Map<string, typeof series>()
               for (const s of series) porSesion.set(s.sesion_id, [...(porSesion.get(s.sesion_id) || []), s])
               const salida = sesiones.filter((x) => porSesion.has(x.id)).map((x) => {
-                const ej = new Map<string, Array<{ peso: number | null; unidad: string; reps: number | null; rir: number | null; peso_corporal_kg?: number; bajada_drop_set?: true }>>()
+                const ej = new Map<string, Array<{ peso: number | null; unidad: string; reps?: number | null; rir?: number | null; segundos?: number | null; peso_corporal_kg?: number; bajada_drop_set?: true }>>()
                 for (const s of porSesion.get(x.id)!) {
-                  const f = { peso: s.peso, unidad: s.unidad, reps: s.reps, rir: s.rir, ...(s.corporal ? { peso_corporal_kg: s.corporal } : {}), ...(s.drop_de ? { bajada_drop_set: true as const } : {}) }
+                  const f = { peso: s.peso, unidad: s.unidad, ...(EX[s.ejercicio_id]?.seg && s.rir == null ? { segundos: s.reps } : { reps: s.reps, rir: s.rir }), ...(s.corporal ? { peso_corporal_kg: s.corporal } : {}), ...(s.drop_de ? { bajada_drop_set: true as const } : {}) }
                   ej.set(s.ejercicio_id, [...(ej.get(s.ejercicio_id) || []), f])
                 }
                 return {
@@ -337,7 +342,7 @@ Deno.serve(
                   for (const m of e.s) v[m] = (v[m] || 0) + 0.5
                   volumen.set(w, v)
                 }
-                const f = fuerza(carga(s), s.reps, s.rir)
+                const f = e?.seg ? null : fuerza(carga(s), s.reps, s.rir)
                 if (f) {
                   const b = mejor.get(s.ejercicio_id) || {}
                   b[w] = Math.max(b[w] || 0, f)

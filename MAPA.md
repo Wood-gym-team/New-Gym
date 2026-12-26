@@ -28,6 +28,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   editar-rutina.js     Editar rutina (edPagina, viewRutina, edTiles, sugAlts) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
   sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
+  segundos.js          ejercicios por tiempo (enSeg, serieEnSeg, rangoDe, rangoTxt, planSeg, mensajeSeg) y el cronómetro de la serie (cronoHtml, cronoParar, cronoTick, SEG_ACC)
   reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), llegada y salida (revisarSalida, horaGuardar)
   resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
   guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), calzarSesion (si la rutina cambió desde otro dispositivo), apartarSesion (si no deja abrir la app), registrarSerie/cambiarSerie/borrarSerie

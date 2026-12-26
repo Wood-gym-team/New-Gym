@@ -14,7 +14,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','descansos'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','descansos','crono'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 // el modo pruebas también: su sesión en curso no pisa la real
 const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
@@ -117,7 +117,7 @@ async function leerRegistro() {
     // con las sesiones de ejemplo sumadas manda la regla de esa capa (lo real antes que lo de ejemplo)
     const u = EJEMPLO ? (await DB.series.ultimaVez(id, { sinSesion: sid }))?.series : ultimaDe(porEj.get(id), sid);
     const ss = (u || []).filter(x => !x.drop_de);
-    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? 2), corporal: usaCuerpo(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
+    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => serieEnSeg(id, x.rir) ? null : x.rir ?? 2), corporal: usaCuerpo(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
     if (ss.length) EX[id].last.jump = esSalto(id, EX[id].last.w, porEj.get(id).filter(x => x.sesion_id !== ss[0].sesion_id && x.hecha_en < ss[0].hecha_en), sid);
   }));
   const lunes = lunesDe(new Date()), desde = new Date(lunes); desde.setDate(desde.getDate() - 7 * 12);
@@ -140,7 +140,8 @@ async function leerRegistro() {
     const k = RUT.findIndex(r => r.id === s.rutina_id), xs = porSes[s.id], f = new Date(s.inicio);
     if (k >= 0 && !RUT[k].last) RUT[k].last = fechaTxt(f);
     const bien = xs.filter(x => x.rir === 1 || x.rir === 2 || (x.rir === 0 && EX[x.ejercicio_id] && !EX[x.ejercicio_id].comp)).length;
-    return { f, fin: s.fin ? new Date(s.fin) : null, notas: s.notas || null, k, id: s.id, nombre: s.rutina_nombre || (k >= 0 ? RUT[k].name : 'Sesión'), n: xs.length, sd: setsRut(k) ? Math.min(1, xs.length / setsRut(k)) : 1, ri: bien / xs.length, ser: xs.map(x => ({ ex: x.ejercicio_id, rir: x.rir })) };
+    const conRir = xs.filter(x => !serieEnSeg(x.ejercicio_id, x.rir)).length; // las series por tiempo no llevan RIR: no cuentan en el esfuerzo
+    return { f, fin: s.fin ? new Date(s.fin) : null, notas: s.notas || null, k, id: s.id, nombre: s.rutina_nombre || (k >= 0 ? RUT[k].name : 'Sesión'), n: xs.length, sd: setsRut(k) ? Math.min(1, xs.length / setsRut(k)) : 1, ri: conRir ? bien / conRir : 1, ser: xs.map(x => ({ ex: x.ejercicio_id, rir: x.rir })) };
   }).sort((a, b) => a.f - b.f);
   const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
   S.lastDone = ult ? ult.k : RUT.length - 1;

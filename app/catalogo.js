@@ -1671,7 +1671,8 @@ window.CATALOGO = {
 "enf": [
 "oblicuos"
 ],
-"b": 1
+"b": 1,
+"seg": 1
 },
 "encogimientos_barra": {
 "n": "Encogimientos con barra",
@@ -2278,7 +2279,8 @@ window.CATALOGO = {
 "Agáchate y tómalos por arriba, con los dedos de un lado y el pulgar del otro.",
 "Levántate con la espalda recta y aguanta con los brazos estirados el tiempo que te propongas.",
 "Déjalos en el suelo con cuidado antes de que se te resbalen."
-]
+],
+"seg": 1
 },
 "paseo_granjero": {
 "n": "Paseo del granjero",
@@ -2306,7 +2308,8 @@ window.CATALOGO = {
 "Párate con la espalda recta, abdomen firme y hombros atrás.",
 "Camina con pasos cortos la distancia o el tiempo que te propongas.",
 "Deja el peso con la espalda recta, doblando las piernas."
-]
+],
+"seg": 1
 },
 "curl_dedos": {
 "n": "Curl de dedos con barra",
@@ -6699,7 +6702,8 @@ window.CATALOGO = {
 "Estira las piernas atrás y apoya la punta de los pies.",
 "Aprieta abdomen y glúteos para quedar en línea recta de la cabeza a los talones.",
 "Aguanta el tiempo que te propongas y para cuando la cadera se empiece a hundir."
-]
+],
+"seg": 1
 },
 "rueda_barra": {
 "n": "Rodillo abdominal con barra",
@@ -7787,7 +7791,8 @@ window.CATALOGO = {
 "Lleva una rodilla hacia el pecho, sin subir la cadera.",
 "Cambia de pierna de un salto corto, como si corrieras.",
 "Sigue alternando el tiempo que te propongas."
-]
+],
+"seg": 1
 },
 "crunch_balon": {
 "n": "Crunch en balón suizo",

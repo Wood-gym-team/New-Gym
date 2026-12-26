@@ -78,7 +78,7 @@ function calcFuerza(ser, desde) {
   const sem = Array.from({ length: nSem }, (_, i) => { const f = new Date(desde); f.setDate(f.getDate() + 7 * i); return f; });
   const ex = {};
   ser.forEach(x => {
-    if (x.drop_de || !EX[x.ejercicio_id]) return;
+    if (x.drop_de || !EX[x.ejercicio_id] || enSeg(x.ejercicio_id)) return; // por tiempo no hay 1RM que estimar
     const kg = cargaEfectiva(x.ejercicio_id, kgDe(x.peso, x.unidad), x.peso_corporal_kg);
     if (!(kg > 0) || !x.reps) return;
     const w = Math.round((lunesDe(new Date(x.hecha_en)) - desde) / 6048e5);
@@ -99,21 +99,24 @@ function calcFuerza(ser, desde) {
 // REC_BASE: lo de antes de la sesión en curso (para celebrar al marcar). REC: todo, con la lista de récords (Progreso).
 let REC_BASE = {}, REC = { st: {}, ev: [] };
 const recClave = kg => String(Math.round((kg || 0) * 4) / 4);
-const recNuevo = () => ({ kg: 0, kgR: 0, kgF: null, fz: 0, fzS: null, reps: {} });
+// En un ejercicio por tiempo (seg) no hay fuerza estimada, y los segundos se comparan aparte de las reps que se anotaban antes.
+const recNuevo = id => ({ seg: enSeg(id), kg: 0, kgR: 0, kgF: null, fz: 0, fzS: null, reps: {} });
 const recCopia = s => ({ ...s, reps: { ...s.reps } });
 function recTipos(s, kg, r, rir, carga = kg) {
   const t = [];
   if (!r) return t;
   if (kg > 0 && kg > s.kg + 1e-6) t.push('peso'); // de 0 (sin peso) a con lastre también cuenta
-  if (carga > 0 && s.fz > 0 && e1rm(carga, r, rir) > s.fz + 0.05) t.push('fuerza');
-  const k = s.reps[recClave(kg)]; if (k && r > k.r) t.push('reps');
+  const enS = s.seg && rir == null;
+  if (!s.seg && carga > 0 && s.fz > 0 && e1rm(carga, r, rir) > s.fz + 0.05) t.push('fuerza');
+  const k = s.reps[recClave(kg) + (enS ? 's' : '')]; if (k && r > k.r) t.push('reps');
   return t;
 }
 function recAplicar(s, kg, r, rir, f, carga = kg) {
   if (!r) return;
-  if (kg > s.kg + 1e-6) { s.kg = kg; s.kgR = r; s.kgF = f; } else if (Math.abs(kg - s.kg) < 1e-6 && r > s.kgR) { s.kgR = r; s.kgF = f; }
-  if (carga > 0) { const v = e1rm(carga, r, rir); if (v > s.fz) { s.fz = v; s.fzS = { kg: carga, r, rir, f }; } }
-  const c = recClave(kg); if (!s.reps[c] || r > s.reps[c].r) s.reps[c] = { kg, r, f };
+  const enS = s.seg && rir == null, mismo = Math.abs(kg - s.kg) < 1e-6;
+  if (kg > s.kg + 1e-6 || mismo && (enS && !s.kgS || enS === !!s.kgS && r > s.kgR)) { s.kg = kg; s.kgR = r; s.kgF = f; s.kgS = enS; }
+  if (!s.seg && carga > 0) { const v = e1rm(carga, r, rir); if (v > s.fz) { s.fz = v; s.fzS = { kg: carga, r, rir, f }; } }
+  const c = recClave(kg) + (enS ? 's' : ''); if (!s.reps[c] || r > s.reps[c].r) s.reps[c] = { kg, r, f, enS };
 }
 function calcRecords(ser, sid) {
   const filas = ser.filter(x => !x.drop_de && EX[x.ejercicio_id] && x.reps)
@@ -122,7 +125,7 @@ function calcRecords(ser, sid) {
   filas.forEach(x => {
     const id = x.ejercicio_id, kg = kgDe(x.peso, x.unidad) ?? 0, f = new Date(x.hecha_en);
     const carga = cargaEfectiva(id, kg, x.peso_corporal_kg);
-    const s = st[id] = st[id] || recNuevo(); ses1[id] = ses1[id] || x.sesion_id;
+    const s = st[id] = st[id] || recNuevo(id); ses1[id] = ses1[id] || x.sesion_id;
     if (ses1[id] !== x.sesion_id) {
       const t = recTipos(s, kg, x.reps, x.rir, carga);
       if (t.length) { // un récord por ejercicio y sesión, con todos sus tipos
@@ -131,7 +134,7 @@ function calcRecords(ser, sid) {
       }
     }
     recAplicar(s, kg, x.reps, x.rir, f, carga);
-    if (x.sesion_id !== sid) recAplicar(base[id] = base[id] || recNuevo(), kg, x.reps, x.rir, f, carga);
+    if (x.sesion_id !== sid) recAplicar(base[id] = base[id] || recNuevo(id), kg, x.reps, x.rir, f, carga);
   });
   REC_BASE = base;
   REC = { st, ev: Object.values(ev).sort((a, b) => b.f - a.f) };
@@ -289,9 +292,9 @@ function recordsDetalle() {
   const fila = id => {
     const x = REC.st[id], e = ultRec[id], ab = S.recEx === id, nuevo = e && e.f >= hace(7);
     const etiqueta = w => usaCuerpo(id) ? pesoCuerpoTxt(w, 'kg') : w > 0 ? kg(w) : 'Sin peso';
-    const reps = Object.values(x.reps).sort((a, b) => b.kg - a.kg).slice(0, 8);
+    const reps = Object.values(x.reps).sort((a, b) => b.kg - a.kg || !!b.enS - !!a.enS).slice(0, 8), un = s => s ? ' s' : '';
     const mejor = reps[0];
-    const top = x.kg > 0 ? `${usaCuerpo(id) ? '+' : ''}${kg(x.kg)} × ${x.kgR}` : `${mejor.r} reps`;
+    const top = x.kg > 0 ? `${usaCuerpo(id) ? '+' : ''}${kg(x.kg)} × ${x.kgR}${un(x.kgS)}` : `${mejor.r} ${mejor.enS ? 's' : 'reps'}`;
     return `<div class="fza-ex rec-ex ${ab ? 'abierto' : ''}">
       <button class="rec-ex-t" data-a="recEx" data-v="${id}" aria-expanded="${ab}">
         <span class="m">${nuevo ? '<span class="rec-m" aria-label="Récord esta semana">★</span> ' : ''}${esc(EX[id].n)}</span>
@@ -299,10 +302,10 @@ function recordsDetalle() {
         <span class="small muted rec-sub">${x.fz ? `Fuerza est. ${kg(x.fz)}` : etiqueta(mejor.kg)}${e ? ` · último récord ${fch(e.f)}` : ''}</span>
       </button>
       ${ab ? `<div class="rec-det">
-        ${x.kg > 0 ? `<p class="small"><b>${usaCuerpo(id) ? 'Mayor lastre' : 'Mayor peso'}:</b> ${kg(x.kg)} × ${x.kgR} · ${fch(x.kgF)}</p>` : ''}
+        ${x.kg > 0 ? `<p class="small"><b>${usaCuerpo(id) ? 'Mayor lastre' : 'Mayor peso'}:</b> ${kg(x.kg)} × ${x.kgR}${un(x.kgS)} · ${fch(x.kgF)}</p>` : ''}
         ${x.fzS ? `<p class="small"><b>Mejor fuerza estimada:</b> ${kg(x.fz)} (${kg(x.fzS.kg)} × ${x.fzS.r}${x.fzS.rir != null ? ` a RIR ${x.fzS.rir}` : ''}) · ${fch(x.fzS.f)}</p>` : ''}
-        <p class="small"><b>Más reps con cada peso</b></p>
-        <div class="rec-chips">${reps.map(c => `<span>${etiqueta(c.kg)} <b>× ${c.r}</b></span>`).join('')}</div>
+        <p class="small"><b>${EX[id].seg ? 'Más tiempo' : 'Más reps'} con cada peso</b></p>
+        <div class="rec-chips">${reps.map(c => `<span>${etiqueta(c.kg)} <b>× ${c.r}${EX[id].seg ? c.enS ? ' s' : ' reps' : ''}</b></span>`).join('')}</div>
       </div>` : ''}
     </div>`;
   };
@@ -312,7 +315,7 @@ function recInfoSheet() {
   return `<div class="sheet-bg" data-a="recInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Récords</span><h2>Qué cuenta como récord</h2>
       <p class="small"><b>Mayor peso:</b> levantaste más kilos que nunca en ese ejercicio.</p>
       <p class="small"><b>Mejor fuerza estimada:</b> tu serie vale más que cualquiera anterior, sumando peso, reps y RIR (la misma cuenta de Fuerza estimada).</p>
-      <p class="small"><b>Más reps con un peso:</b> hiciste más repeticiones que nunca con un peso que ya habías usado.</p>
+      <p class="small"><b>Más reps con un peso:</b> hiciste más repeticiones que nunca con un peso que ya habías usado. En los ejercicios por tiempo, más segundos.</p>
       <p class="small muted">La primera vez que haces un ejercicio no cuenta: es tu punto de partida.</p>
       <button class="btn primary block" data-a="recInfo">Entendido</button></div></div>`;
 }

@@ -80,7 +80,7 @@ Unirlos ordena la lista, pero hay que pasar el historial de uno al otro para que
 
 ## Falta hacer en la app
 
-- [ ] **Anotar segundos.** Plancha, plancha lateral, pinza de discos, paseo del granjero, escaladores y caminata de monstruo se anotan hoy como repeticiones. También destraba sentadilla en la pared, hollow, L-sit, pino, front lever y planche.
+- [x] **Anotar segundos** (hecho el 2026-12-26). Plancha, plancha lateral, pinza de discos, paseo del granjero y escaladores ya se anotan en segundos; la caminata de monstruo sigue en pasos. Destraba sentadilla en la pared, hollow, L-sit, pino, front lever y planche.
 - [ ] **Fondos asistidos en máquina:** más ayuda se lee como más peso (está en Pendientes, hay que decidir qué pasa con lo ya anotado).
 - [ ] **La prioridad promete más de lo que hace:** Editar rutina dice «qué se recorta primero si falta tiempo», pero la app no recorta nada. Hoy solo ordena la rutina Comodín y avisa al reordenar. O se hace el recorte, o se cambia el texto.
 - [ ] **Coma o punto:** en la sesión la casilla dice «102.5» y el resto de la app «102,5».

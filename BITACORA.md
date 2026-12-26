@@ -22,6 +22,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - [ ] **Todo lo que falta, revisado de punta a punta** (Franco, 2026-12-25): la lista completa está en `docs/auditoria.md`. Los músculos secundarios que tienen estudio ya están parejos (PR 225).
 - [ ] **Italo y Franco: mirar las animaciones en sus celulares** (2026-12-25; ya están en la app, PR 223), en iPhone y Android: que se muevan, que no se vean cortadas y que carguen rápido.
+- [ ] **Italo y Franco: probar el cronómetro de las planchas en sus celulares** (2026-12-26): que avise al llegar a la meta. Con la pantalla apagada puede no sonar.
 - [ ] **Italo: preguntarle a Tripo por los derechos de tu modelo.** Franco dice que fue con el plan gratis, y su ayuda dice que con ese plan los derechos quedan para ellos. Franco decidió publicar sin esperar la respuesta (2026-12-25).
 - [x] **Botón ⋯ de cada opción en la sesión: no se ve** (visto y corregido el 2026-12-25). `.opt-info` quedó con `position: relative` desde el PR 171 y cae fuera del recuadro.
 - [ ] **Fondos asistidos en máquina** (2026-12-25): se siguen anotando como una máquina cualquiera, así que más ayuda se lee como más peso. Pasarlo a «Ayuda» daría vuelta lo que la gente ya anotó: hay que decidir qué hacer con eso.
@@ -73,6 +74,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Segundos en los ejercicios por tiempo
+
+- Plancha, plancha lateral, pinza de discos, paseo del granjero y escaladores se anotan en segundos y sin RIR, con un cronómetro en la misma fila. Lo aprobó Franco; cambia, solo para esos cinco, la regla de anotar RIR en cada serie (`DECISIONES.md`).
+- El código nuevo está en `app/segundos.js`. No cambia la base: los segundos van en `reps` con `rir` vacío, y lo anotado antes (con RIR) se sigue leyendo como repeticiones.
+- El conector de IA también distingue segundos de repeticiones y puede poner la meta en segundos.
+- El muñeco de espalda de la entrada de abajo quedó aprobado por Franco y publicado (PR 228).
+- Pendiente: probar el cronómetro y su aviso en un celular real. Si la pantalla se apaga sola, el tiempo se mide bien, pero el aviso puede no sonar. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Antebrazos y manos del muñeco de espalda
 

@@ -64,6 +64,8 @@ def main():
             errores += revisar_texto(e)
         if e.get("una_mancuerna") and e["equipo"] != "mancuernas":
             errores.append(f"{e['id']}: 'una_mancuerna' es solo para ejercicios con mancuernas")
+        if e.get("por_tiempo") and e.get("carga_cuerpo"):
+            errores.append(f"{e['id']}: 'por_tiempo' y 'carga_cuerpo' no van juntos")
         if e.get("par") and e["equipo"] not in ("barra", "mancuernas"):
             errores.append(f"{e['id']}: 'par' es solo para barra y mancuernas")
     nombres = [e["nombre"].lower() for e in catalogo.values()]
