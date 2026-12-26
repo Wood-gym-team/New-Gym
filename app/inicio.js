@@ -25,22 +25,35 @@ function viewInicioApp() {
 }
 
 // Hoy (Franco 2026-12-24): lo primero de Inicio es entrenar. Muestra la rutina que pusiste en el día de hoy, sin obligar:
-// un día sin rutina es libre y el botón deja elegir cualquiera.
+// un día sin rutina es libre: dice cuál es la próxima y el botón deja elegir cualquiera (2026-12-26).
 function hoyTarjeta() {
   const d = hoyDia(), curso = enCurso(S.rut) && RUT[S.rut], { x, queda, hecho, medias } = curso ? { x: curso } : hoyPlan(d);
   const k = RUT.indexOf(x), ser = medias && `Hiciste ${medias.n} de ${medias.de} series.`;
+  const libre = !x && !hecho, sig = libre && hoySiguiente(d), crear = libre && sinRutinas();
   // un nombre largo ocupa todo el ancho, con el muñeco y los botones debajo: así se lee completo (Franco 2026-12-26)
   const largo = x && (innerWidth <= 350 ? x.name.length > 24 || /\S{8}/.test(x.name) : x.name.length > 30 || /\S{12}/.test(x.name));
   const dato = x ? `${x.slots.length} ejercicio${x.slots.length > 1 ? 's' : ''}${largo ? ' · ' : '<br>'}~${rutMins(x.slots)}&nbsp;min`
     : medias ? ser + (medias.auto ? ' Lo que falta quedó en Series pendientes.' : medias.dia != null ? ` Lo que falta se suma el ${SEM_L[medias.dia].toLowerCase()}.` : '')
-    : hecho ? 'Tu sesión ya quedó guardada.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Crea tu primera rutina para empezar.';
+    : hecho ? 'Tu sesión ya quedó guardada.' : sig ? `Lo próximo: ${sig.dia}, ${esc(sig.x.name).replace(/ · /g, '&nbsp;· ')}` : crear ? 'A mano o según tu objetivo.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Elige una rutina o entrena sin una.';
   // todo en una fila: texto, muñeco y los botones en columna a la derecha, para que no ocupe tanto (Franco 2026-12-24)
   return `<section class="hoy-c${largo ? ' largo' : ''}"><span class="hoy-x"><span class="small muted">${curso ? 'En curso' : queda ? 'Hoy te queda' : `Hoy, ${SEM_L[d].toLowerCase()}`}</span>
-      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : medias ? 'Quedó a medias' : hecho ? 'Ya entrenaste' : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}
+      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : medias ? 'Quedó a medias' : hecho ? 'Ya entrenaste' : sig ? 'Día libre' : crear ? (sinEntrenar() ? 'Arma tu primera rutina' : 'Arma una rutina') : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}
     <span class="hoy-b">${curso ? '<button class="btn primary curso" data-a="empAbrir">Seguir</button>'
       : x ? `<button class="btn primary" data-a="empGo" data-v="${k}">Empezar</button><button class="btn" data-a="empAbrir">Elegir otra</button>`
       : medias && medias.auto ? `<button class="btn" data-a="empGo" data-v="${RUT.indexOf(medias.auto)}">Series pendientes</button><button class="btn" data-a="empAbrir">Elegir otra</button>`
-      : `<button class="btn ${hecho ? '' : 'primary'}" data-a="empAbrir">${hecho ? 'Entrenar de nuevo' : 'Elegir'}</button>`}</span></section>`;
+      : crear ? '<button class="btn primary" data-a="rutNew">Crear rutina</button>'
+      : `<button class="btn ${hecho || sig ? '' : 'primary'}" data-a="empAbrir">${hecho ? 'Entrenar de nuevo' : sig ? 'Entrenar igual' : 'Elegir'}</button>`}</span></section>`;
+}
+// En un día libre, lo próximo que toca en la semana (Franco 2026-12-26). Si ninguna rutina tiene día, no se sabe: devuelve null y se pregunta.
+function hoySiguiente(d) {
+  const rutsDe = k => semIds(k).map(id => RUT.find(r => r.id === id)).filter(r => r.slots.length);
+  if (![0, 1, 2, 3, 4, 5, 6].some(k => rutsDe(k).length)) return null;
+  const auto = !comDiaConRut() && RUT.find(r => r.auto && r.slots.length);
+  for (let i = 1; i < 7; i++) {
+    const k = (d + i) % 7, x = rutsDe(k)[0] || (k === semRecup() && auto);
+    if (x) return { x, dia: i === 1 ? 'mañana' : SEM_L[k].toLowerCase() };
+  }
+  return null;
 }
 // Qué ofrece «Hoy» (Franco 2026-12-26): las rutinas del día y, en su día, Series pendientes (si ese día tiene rutinas propias, va
 // dentro de ellas). Si ya entrenaste: la rutina del día que queda (x, queda) o la que dejaste a medias, bajo el 80 % de sus series.
@@ -71,10 +84,12 @@ function musculosInicio() {
 }
 // Quien nunca ha entrenado no tiene semanas que mostrar (Franco 2026-12-26). En un celular nuevo espera la primera
 // sincronización: antes de eso no se sabe si la persona ya tiene entrenamientos.
-function sinEntrenar() {
+function yaSeSabe() {
   const e = DB ? DB.estado() : {};
-  return PEND_LISTO && ACTIV.desde == null && !(e.nube && e.usuario && (e.sincronizando || !e.ultimaSync));
+  return PEND_LISTO && !(e.nube && e.usuario && (e.sincronizando || !e.ultimaSync));
 }
+const sinEntrenar = () => yaSeSabe() && ACTIV.desde == null;
+const sinRutinas = () => yaSeSabe() && !RUT.some(r => r.slots.length);
 // Cuántas series hay que hacer para cubrir lo que falta de cada músculo (Franco 2026-12-26). Un press suma al pecho y también al
 // tríceps: sumar lo que falta por músculo daba series de más. Recorre tus rutinas serie por serie (sin rutinas, los ejercicios
 // que has hecho) y cuenta solo las que todavía le sirven a su músculo principal. Lo que ninguno trabaja va de a una por músculo.

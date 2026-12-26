@@ -85,6 +85,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Sección de inicio UX/UI") · «Hoy» en un día libre y sin rutinas
+
+- Franco preguntó si estaba bien partir Inicio con «¿Qué entrenas hoy?». La tarjeta se queda arriba; la pregunta salía en dos casos donde no calzaba, y aceptó cambiarlos.
+- Día sin rutina: «Día libre», lo próximo de la semana (`hoySiguiente`, cuenta también Series pendientes) y «Entrenar igual». Sin rutinas: «Arma tu primera rutina» y «Crear rutina», que abre «¿Cómo la armas?». Mientras llega la primera sincronización no lo dice (`yaSeSabe`).
+- Si hay rutinas pero ninguna tiene día, sigue la pregunta. Falta verlo en celulares reales. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Sección de inicio UX/UI") · Círculo de Cumplimiento liso
 
 - Franco pidió sacar los anillos y el contorno del círculo del puntaje. Ahora es un disco liso como el de fuerza, con un arco fino que marca lo avanzado. Se quitaron las variables `--tronco-*`.
