@@ -93,6 +93,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - La meta de descanso y su aviso no cambian. La hora sale con `faltaTxt` y no se corre mientras se descansa.
 - Tres pruebas nuevas. La de «una serie sin peso» fallaba a veces, también en `main`: abría el informe antes de que `HIST` estuviera listo. Pendiente: que Italo lo pruebe entrenando. Commit: el de este PR.
 
+## 2026-12-26 · Claude (hilo "Mostrar pendientes en resumen de rutina") · Lo pendiente en el resumen de la rutina
+
+- Italo pidió que, al tocar una rutina antes de empezarla, lo pendiente de otras rutinas salga al final de la lista con un tiempo extra («+15 min»). Lo hacen `pendResumen` y `pendResumenHtml` (`app/comodin.js`); la del día comodín, que ya tenía su lista, ahora también dice los minutos.
+- Muestra lo mismo que adentro: `recupSug` y el resumen comparten `sugPend`. Los minutos salen de `serMins`, la misma cuenta de `rutMins`.
+- Falta que Italo lo pruebe en su celular. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Sección de inicio UX/UI") · «Hoy» en un día libre y sin rutinas
 
 - Franco preguntó si estaba bien partir Inicio con «¿Qué entrenas hoy?». La tarjeta se queda arriba; la pregunta salía en dos casos donde no calzaba, y aceptó cambiarlos.
