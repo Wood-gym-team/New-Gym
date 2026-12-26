@@ -1,6 +1,6 @@
 # Muñeco 3D haciendo los ejercicios
 
-Genera imágenes y animaciones propias de ejercicios con **el cuerpo que modeló Italo**: madera tallada, short y zapatillas negras, y los músculos trabajados en rojo. Salen en PNG sin fondo y la app los muestra desde `app/mov/`. Están los 349 ejercicios del catálogo; lo que sigue está en [`PLAN.md`](PLAN.md).
+Genera imágenes y animaciones propias de ejercicios con **el cuerpo que modeló Italo**: madera tallada, short y zapatillas negras, y los músculos trabajados en rojo. Salen en PNG sin fondo y la app los muestra desde `app/mov/`. Están los 361 ejercicios del catálogo; lo que sigue está en [`PLAN.md`](PLAN.md).
 
 ## Preparar el cuerpo (una vez)
 

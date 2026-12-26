@@ -82,7 +82,7 @@ supabase/
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
-  ejercicios.json      catálogo curado: 349 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
+  ejercicios.json      catálogo curado: 361 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
   rutinas-base.json    planes listos para principiantes (se copian a las rutinas propias; van a catalogo.js como BASE)
                        La variante a la medida se genera con app/armar-rutina.js.
@@ -117,7 +117,7 @@ scripts/
   publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html
   artefacto/           armar.py: app/ → un HTML con datos de ejemplo (app/datos-demo.js) para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
-herramientas/muneco-3d/ el modelo 3D de Italo haciendo los 349 ejercicios del catálogo (Blender como librería → PNG), con la postura medida contra estudios; plan en PLAN.md; la app los muestra desde app/mov/
+herramientas/muneco-3d/ el modelo 3D de Italo haciendo los 361 ejercicios del catálogo (Blender como librería → PNG), con la postura medida contra estudios; plan en PLAN.md; la app los muestra desde app/mov/
 .github/workflows/      publicar.yml (GitHub Pages) y despertar-supabase.yml (lectura cada 3 días para que Supabase gratis no se pause) y desplegar-conector.yml (sube el conector de IA a Supabase)
 ```
 

@@ -96,7 +96,8 @@ Unirlos ordena la lista, pero hay que pasar el historial de uno al otro para que
 - [ ] **La muñeca en la sentadilla frontal** pasa por 1° el límite que nos pusimos (91° y el tope es 90°). A la vista no se nota.
 - [ ] **Versión mujer** de todos (Franco: después, en otra conversación).
 - [x] **8 ejercicios nuevos** (Franco, 2026-12-26): plancha Copenhague, nórdico inverso, flexión de cadera con banda, abducción de cadera de lado en el suelo, abducción de pie con banda, sentadilla con cinturón, flexión plus y flexiones en anillas o TRX.
-- [ ] **12 ejercicios nuevos propuestos**, esperando el visto bueno: curl de espaldas a la polea, hip thrust a una pierna, zancada con el pie de adelante elevado, rotación interna en polea, hip thrust con banda, remo con mochila, flexión esfinge, flexión explosiva, fondos en barra recta y limpiaparabrisas; buenos días y face pull con banda.
+- [x] **12 ejercicios nuevos más** (Franco, 2026-12-26): curl de espaldas a la polea, hip thrust a una pierna, zancada con el pie de adelante elevado, rotación interna en polea, hip thrust con banda, remo con mochila, flexión esfinge, flexión explosiva, fondos en barra recta y limpiaparabrisas; buenos días y face pull con banda.
+- [ ] **Subescapular sin grupo propio:** la rotación interna en polea cuenta como hombro anterior, porque la app no tiene un grupo para ese músculo.
 
 ## Lo de afuera (ya está en «Pendientes abiertos»)
 

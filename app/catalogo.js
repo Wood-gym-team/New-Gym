@@ -9059,6 +9059,317 @@ window.CATALOGO = {
 "Baja en control hasta que el pecho llegue a la altura de las manos.",
 "Empuja hasta estirar los brazos, sin que la cadera se hunda, y repite."
 ]
+},
+"curl_polea_atras": {
+"n": "Curl de espaldas a la polea",
+"eq": "Polea",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"tec": "El codo se queda detrás del cuerpo todo el tiempo. Si se adelanta, baja el peso.",
+"alias": [
+"bayesian curl",
+"curl bayesiano",
+"behind the back cable curl",
+"curl por detrás"
+],
+"como": [
+"Pon una manilla en la polea baja, tómala con una mano y dale la espalda a la máquina.",
+"Da un paso adelante hasta que el brazo quede estirado, un poco detrás del cuerpo.",
+"Dobla el codo y lleva la manilla hacia el hombro, sin mover el brazo.",
+"Baja lento hasta estirar el codo. Haz todas y cambia de lado."
+]
+},
+"hip_thrust_una_pierna": {
+"n": "Hip thrust a una pierna",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"tec": "La cadera sube pareja: que no se caiga hacia el lado de la pierna que va en el aire.",
+"alias": [
+"single leg hip thrust",
+"empuje de cadera a una pierna",
+"hip thrust unilateral"
+],
+"como": [
+"Siéntate en el suelo con la espalda alta apoyada en el borde de un banco o sillón firme.",
+"Apoya un pie en el suelo, al centro, y levanta la otra pierna con la rodilla doblada.",
+"Empuja con el talón y sube la cadera hasta quedar en línea recta de la rodilla a los hombros.",
+"Aprieta el glúteo un segundo y baja lento. Haz todas y cambia de pierna."
+]
+},
+"zancada_pie_elevado": {
+"n": "Zancada con el pie de adelante elevado",
+"eq": "Mancuernas",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"tec": "El escalón deja bajar más. Parte con uno bajo, de unos 10 cm, y sin peso.",
+"alias": [
+"front foot elevated split squat",
+"split squat con pie elevado",
+"zancada estática con escalón"
+],
+"como": [
+"Pon un pie entero sobre un escalón bajo y firme, y el otro bien atrás, apoyado en la punta.",
+"Toma una mancuerna en cada mano, con el tronco derecho.",
+"Baja recto hasta que la rodilla de atrás quede cerca del suelo.",
+"Sube empujando con el pie de adelante. Haz todas y cambia de pierna."
+]
+},
+"rotacion_interna_polea": {
+"n": "Rotación interna en polea",
+"eq": "Polea",
+"p": [
+"front"
+],
+"s": [
+"pecho"
+],
+"comp": false,
+"fat": "baja",
+"pat": "rotacion_interna",
+"tec": "Trabaja el subescapular, un músculo que va bajo el omóplato y no se ve. Usa peso muy liviano.",
+"alias": [
+"internal rotation",
+"rotador interno",
+"subescapular",
+"manguito rotador"
+],
+"como": [
+"Pon la polea a la altura del codo, párate de lado y toma la manilla con la mano más cercana.",
+"Dobla el codo a 90° y pégalo al cuerpo, con la mano apuntando hacia la polea.",
+"Gira el antebrazo hacia el abdomen sin despegar el codo.",
+"Vuelve lento hasta donde sea cómodo. Haz todas y cambia de lado."
+]
+},
+"hip_thrust_banda": {
+"n": "Hip thrust con banda",
+"eq": "Banda elástica",
+"p": [
+"isq"
+],
+"s": [],
+"comp": true,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"tec": "La banda aprieta más arriba, así que haz una pausa ahí. Revisa que las puntas queden bien firmes.",
+"alias": [
+"band hip thrust",
+"empuje de cadera con banda",
+"hip thrust con elástico",
+"hip thrust con liga"
+],
+"como": [
+"Siéntate en el suelo con la espalda alta apoyada en el borde de un banco o sillón firme.",
+"Pasa la banda sobre la cadera y sujeta cada punta al suelo con una mancuerna pesada.",
+"Empuja con los talones y sube la cadera hasta quedar en línea recta de rodillas a hombros.",
+"Aprieta los glúteos un segundo, baja lento y repite."
+]
+},
+"remo_mochila": {
+"n": "Remo con mochila",
+"eq": "Otro",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post",
+"trap"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"tec": "Llena la mochila con libros o botellas de agua y ciérrala bien. La espalda queda recta y quieta.",
+"alias": [
+"backpack row",
+"remo en casa",
+"remo con bolso"
+],
+"como": [
+"Apoya una mano en una silla firme e inclina el tronco, con un pie más atrás que el otro.",
+"Toma la mochila cargada de la manilla de arriba y deja el brazo estirado.",
+"Llévala hacia la cadera, con el codo cerca del cuerpo y sin girar el tronco.",
+"Baja lento hasta estirar el brazo. Haz todas y cambia de lado."
+]
+},
+"flexion_esfinge": {
+"n": "Flexión esfinge",
+"eq": "Sin máquina",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front",
+"abs"
+],
+"comp": true,
+"fat": "media",
+"pat": "extension_codo",
+"tec": "Los codos apuntan hacia atrás y no se abren. Si cuesta mucho, apoya las rodillas.",
+"alias": [
+"sphinx push up",
+"extensión de tríceps en el suelo",
+"tríceps sin máquina",
+"bodyweight triceps extension"
+],
+"como": [
+"Ponte en plancha sobre los antebrazos, con los codos bajo los hombros y las palmas en el suelo.",
+"Deja el cuerpo recto de la cabeza a los pies, con el abdomen firme.",
+"Empuja con las palmas hasta despegar los codos y estirar los brazos.",
+"Baja lento hasta apoyar los codos a la vez y repite."
+]
+},
+"flexion_explosiva": {
+"n": "Flexión explosiva",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"tec": "Primero domina la flexión normal. Cae con los codos algo doblados para no golpear las muñecas.",
+"alias": [
+"plyometric push up",
+"flexión pliométrica",
+"flexión con salto",
+"lagartija explosiva"
+],
+"como": [
+"Ponte en posición de flexión, con las manos algo más anchas que los hombros y el cuerpo recto.",
+"Baja en control hasta que el pecho quede cerca del suelo.",
+"Empuja con toda tu fuerza hasta que las manos se despeguen del suelo.",
+"Cae con los codos algo doblados, baja de inmediato y repite."
+]
+},
+"fondos_barra_recta": {
+"n": "Fondos en barra recta",
+"eq": "Sin máquina",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical_abajo",
+"tec": "Es la parte final del muscle-up. El tronco se inclina para no perder el equilibrio.",
+"alias": [
+"straight bar dip",
+"fondos en barra fija",
+"fondos sobre la barra"
+],
+"como": [
+"Sube a la barra con un salto y queda con los brazos estirados y la barra a la altura de la cadera.",
+"Lleva las piernas un poco adelante, con el cuerpo firme.",
+"Baja en control inclinando el tronco, hasta que la barra quede cerca del pecho.",
+"Empuja hasta estirar los brazos y repite."
+],
+"cuerpo": 1
+},
+"limpiaparabrisas": {
+"n": "Limpiaparabrisas",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "media",
+"pat": "rotacion_tronco",
+"tec": "Baja solo hasta donde los dos hombros sigan en el suelo. Con las rodillas dobladas es más fácil.",
+"alias": [
+"windshield wipers",
+"parabrisas",
+"giro de piernas acostado"
+],
+"como": [
+"Acuéstate boca arriba con los brazos abiertos en cruz y las palmas en el suelo.",
+"Sube las piernas juntas hasta que apunten al techo.",
+"Baja las piernas hacia un lado, en control, sin despegar los hombros.",
+"Vuelve al centro y baja hacia el otro lado, sin impulso."
+],
+"enf": [
+"oblicuos"
+]
+},
+"buenos_dias_banda": {
+"n": "Buenos días con banda",
+"eq": "Banda elástica",
+"p": [
+"lumbar"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"tec": "La cadera va atrás y la espalda queda recta. La banda pesa más arriba, al terminar de pararte.",
+"alias": [
+"band good morning",
+"buenos días con elástico",
+"buenos días con liga"
+],
+"como": [
+"Pisa una banda circular con los dos pies y pásala por detrás del cuello, apoyada en la parte alta de la espalda.",
+"Toma la banda delante de los hombros y dobla apenas las rodillas.",
+"Lleva la cadera atrás e inclina el tronco hasta sentir tirantez atrás de los muslos.",
+"Empuja la cadera adelante hasta quedar de pie y repite."
+]
+},
+"face_pull_banda": {
+"n": "Face pull con banda",
+"eq": "Banda elástica",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"tec": "Codos altos y manos que se separan al llegar a la cara. No te eches hacia atrás para tirar.",
+"alias": [
+"band face pull",
+"tirón a la cara con banda",
+"face pull con elástico",
+"face pull con liga"
+],
+"como": [
+"Engancha la banda a la altura de la cara en algo firme y toma una punta en cada mano.",
+"Da un paso atrás hasta que la banda tense, con los brazos estirados.",
+"Tira hacia la cara separando las manos, con los codos altos.",
+"Vuelve lento hasta estirar los brazos y repite."
+]
 }
 },
 "BASE": [

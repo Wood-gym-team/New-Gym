@@ -4894,6 +4894,176 @@
 "fat": "media",
 "pat": "empuje_horizontal",
 "tec": "Cuestan más que en el suelo porque las anillas se mueven. Para partir, súbelas: mientras más altas, más fácil."
+},
+"curl_polea_atras": {
+"n": "Curl de espaldas a la polea",
+"eq": "Polea",
+"p": [
+"bi"
+],
+"s": [
+"ante"
+],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_codo",
+"tec": "El codo se queda detrás del cuerpo todo el tiempo. Si se adelanta, baja el peso."
+},
+"hip_thrust_una_pierna": {
+"n": "Hip thrust a una pierna",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": true,
+"fat": "media",
+"pat": "bisagra_cadera",
+"tec": "La cadera sube pareja: que no se caiga hacia el lado de la pierna que va en el aire."
+},
+"zancada_pie_elevado": {
+"n": "Zancada con el pie de adelante elevado",
+"eq": "Mancuernas",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "media",
+"pat": "unilateral_pierna",
+"tec": "El escalón deja bajar más. Parte con uno bajo, de unos 10 cm, y sin peso."
+},
+"rotacion_interna_polea": {
+"n": "Rotación interna en polea",
+"eq": "Polea",
+"p": [
+"front"
+],
+"s": [
+"pecho"
+],
+"comp": false,
+"fat": "baja",
+"pat": "rotacion_interna",
+"tec": "Trabaja el subescapular, un músculo que va bajo el omóplato y no se ve. Usa peso muy liviano."
+},
+"hip_thrust_banda": {
+"n": "Hip thrust con banda",
+"eq": "Banda elástica",
+"p": [
+"isq"
+],
+"s": [],
+"comp": true,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"tec": "La banda aprieta más arriba, así que haz una pausa ahí. Revisa que las puntas queden bien firmes."
+},
+"remo_mochila": {
+"n": "Remo con mochila",
+"eq": "Otro",
+"p": [
+"espalda"
+],
+"s": [
+"bi",
+"post",
+"trap"
+],
+"comp": true,
+"fat": "media",
+"pat": "tiron_horizontal",
+"tec": "Llena la mochila con libros o botellas de agua y ciérrala bien. La espalda queda recta y quieta."
+},
+"flexion_esfinge": {
+"n": "Flexión esfinge",
+"eq": "Sin máquina",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front",
+"abs"
+],
+"comp": true,
+"fat": "media",
+"pat": "extension_codo",
+"tec": "Los codos apuntan hacia atrás y no se abren. Si cuesta mucho, apoya las rodillas."
+},
+"flexion_explosiva": {
+"n": "Flexión explosiva",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_horizontal",
+"tec": "Primero domina la flexión normal. Cae con los codos algo doblados para no golpear las muñecas."
+},
+"fondos_barra_recta": {
+"n": "Fondos en barra recta",
+"eq": "Sin máquina",
+"p": [
+"tri"
+],
+"s": [
+"pecho",
+"front"
+],
+"comp": true,
+"fat": "alta",
+"pat": "empuje_vertical_abajo",
+"tec": "Es la parte final del muscle-up. El tronco se inclina para no perder el equilibrio.",
+"cuerpo": 1
+},
+"limpiaparabrisas": {
+"n": "Limpiaparabrisas",
+"eq": "Sin máquina",
+"p": [
+"abs"
+],
+"s": [],
+"comp": false,
+"fat": "media",
+"pat": "rotacion_tronco",
+"tec": "Baja solo hasta donde los dos hombros sigan en el suelo. Con las rodillas dobladas es más fácil."
+},
+"buenos_dias_banda": {
+"n": "Buenos días con banda",
+"eq": "Banda elástica",
+"p": [
+"lumbar"
+],
+"s": [
+"isq"
+],
+"comp": true,
+"fat": "baja",
+"pat": "bisagra_cadera",
+"tec": "La cadera va atrás y la espalda queda recta. La banda pesa más arriba, al terminar de pararte."
+},
+"face_pull_banda": {
+"n": "Face pull con banda",
+"eq": "Banda elástica",
+"p": [
+"post"
+],
+"s": [
+"trap"
+],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_horizontal",
+"tec": "Codos altos y manos que se separan al llegar a la cara. No te eches hacia atrás para tirar."
 }
 }
 }
