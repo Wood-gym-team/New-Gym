@@ -610,6 +610,24 @@ const PRUEBAS = {
     await pg.evaluate(() => { faltaDe = () => ({}); }); igual((await hoy())[1], 'Ya entrenaste', 'a medias, pero sin nada que completar');
     await poner([], [], 0); await hoy(); await pg.click('.hoy-c .btn.primary'); await pg.waitForSelector('.setlist'); igual(await pg.evaluate(() => !!RUT[S.rut].auto), true, 'Empezar entra a Series pendientes');
   },
+  // Franco 2026-12-26
+  async '«Hoy» dice qué viene en un día libre y ofrece crear cuando no hay rutinas'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10 && PEND_LISTO && !leyendo && RUT.some(r => r.auto && r.slots.length)), 'cargar el registro');
+    const hoy = () => pg.evaluate(() => { render(); const c = document.querySelector('.hoy-c'); return [c.querySelector('h2').textContent, c.querySelector('.small:last-child').textContent.replace(/\u00a0/g, ' '), ...[...c.querySelectorAll('button')].map(b => b.textContent + (b.classList.contains('primary') ? '*' : ''))]; });
+    // en: cuántos días faltan para la rutina; recup: para Series pendientes
+    const poner = (en, recup) => pg.evaluate(([en, recup]) => { window.A ??= RUT.find(r => !interna(r) && r.slots.length); act('tab', 'inicio'); semCump = () => null; S.semana = Array.from({ length: 7 }, () => []);
+      if (en != null) S.semana[(hoyDia() + en) % 7] = [A.id]; S.semRecup = (hoyDia() + recup) % 7; return [A.name, SEM_L[(hoyDia() + 3) % 7].toLowerCase()]; }, [en, recup]);
+    const [a, dia3] = await poner(3, 5); igual(await hoy(), ['Día libre', `Lo próximo: ${dia3}, ${a}`, 'Entrenar igual'], 'la próxima rutina');
+    for (const width of [320, 390]) { await pg.setViewportSize({ width, height: 800 }); await espera(150);
+      igual(await pg.evaluate(() => { const c = document.querySelector('.hoy-c'), b = c.querySelector('.btn'); return [b.scrollWidth <= b.clientWidth, b.offsetHeight >= 44, c.scrollWidth <= c.clientWidth]; }), [true, true, true], `sin cortes en ${width} px`); }
+    await poner(1, 5); igual((await hoy())[1], `Lo próximo: mañana, ${a}`, 'mañana');
+    await poner(3, 2); igual((await hoy())[1].endsWith(', Series pendientes'), true, 'Series pendientes, si viene antes');
+    await poner(null, 2); igual((await hoy()).slice(0, 1).concat((await hoy())[2]), ['¿Qué entrenas hoy?', 'Elegir*'], 'sin rutinas con día, pregunta');
+    await pg.evaluate(() => { S.semana = []; RUT.splice(0); }); igual(await hoy(), ['Arma una rutina', 'A mano o según tu objetivo.', 'Crear rutina*'], 'sin rutinas, pero ya entrenó');
+    await pg.evaluate(() => { ACTIV.desde = null; }); igual((await hoy())[0], 'Arma tu primera rutina', 'persona nueva');
+    await pg.evaluate(() => { PEND_LISTO = false; }); igual((await hoy())[0], '¿Qué entrenas hoy?', 'mientras carga no dice que falta la primera');
+    await pg.evaluate(() => { PEND_LISTO = true; render(); }); await pg.click('.hoy-c .btn'); await pg.waitForSelector('.crear-sheet');
+  },
   async 'el nombre de la rutina se lee completo en «Hoy»'({ pg }) {
     await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
     await pg.evaluate(() => { const k = RUT.findIndex(r => !interna(r) && r.slots.length); window.R = RUT[k]; S.semana = Array.from({ length: 7 }, () => []); S.semana[hoyDia()] = [R.id]; semCump = () => null; act('tab', 'inicio'); });
