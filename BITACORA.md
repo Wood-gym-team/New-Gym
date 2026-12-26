@@ -74,6 +74,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Antebrazos y manos del muñeco de espalda
+
+- Franco notó que las manos del muñeco de espalda eran las mismas de frente (se veía el pulgar) y que antebrazo, muñeca y mano no calzaban en dirección. Se redibujaron los dos brazos desde el codo, mirando el modelo 3D de Italo por atrás: los músculos bajan del codo hacia el lado del meñique y el pulgar queda escondido.
+- En `app/muneco.js` cambiaron los puntos del antebrazo de espalda. Ahora se pinta entero: antes la parte de arriba y de afuera quedaba siempre color madera. Los otros 15 grupos pintan las mismas zonas.
+- Pendiente: que Franco e Italo lo miren. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · El muñeco de espalda ya no mira de frente
 
 - Franco notó que el muñeco de «Tirón» parecía estar de frente con músculos de espalda: la figura de espalda usaba la cabeza de frente. Se redibujaron solo la cabeza y el cuello en `app/mapa-muscular-madera-dorada.webp`, que es la imagen de todos los muñecos de músculos de la app.

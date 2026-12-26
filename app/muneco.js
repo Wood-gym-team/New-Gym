@@ -31,8 +31,8 @@ window.MUNECO = (() => {
       { grupos: ['post'], puntos: [[890, 253], [1145, 253]] },
       { grupos: ['bi'], puntos: [[261, 345], [555, 345]] },
       { grupos: ['tri'], puntos: [[873, 343], [1161, 343], [223, 342], [593, 342], [834, 343], [1200, 343]] },
-      { grupos: ['ante'], puntos: [[226, 455], [591, 456], [857, 425], [1176, 426], [818, 471], [1216, 471]] },
-      { grupos: ['ante'], puntos: [[190, 468], [628, 468], [803, 468], [1232, 468]], hasta: 525 },
+      { grupos: ['ante'], puntos: [[226, 455], [591, 456], [857, 425], [1176, 426], [812, 410], [1223, 410], [818, 471], [1216, 471]] },
+      { grupos: ['ante'], puntos: [[190, 468], [628, 468]], hasta: 525 },
       // En el WebP los oblicuos se unen con el abdomen abajo: una línea (la que sigue el borde entre ambos) los separa (Italo 2026-12-22)
       { grupos: ['abs'], puntos: [[408, 335], [437, 375], [381, 375], [385, 415], [434, 415], [407, 464]], admite: (x, y) => ladoOblicuo(x, y) !== true },
       { grupos: ['obl'], puntos: [[340, 440], [478, 440]], admite: (x, y) => ladoOblicuo(x, y) !== false },

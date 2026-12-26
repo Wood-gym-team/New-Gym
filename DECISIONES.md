@@ -180,7 +180,7 @@
 
 - Figura de frente y espalda. Desde el 2026-12-01, se usa la **madera dorada aprobada por Italo** con vetas y separaciones transparentes. Cada zona toma la carga del grupo correspondiente. El hombro frontal comparte contorno y usa el mayor valor entre deltoides anterior y lateral.
 - La escala de fábrica parte en la madera ámbar del logo al 0 %, pasa por naranja al 50 % y llega al rojo `#DE2B2B` al 100 %. Las vetas se mantienen visibles. (Italo, 2026-12-05) Desde el 2026-12-13 (Italo), cada músculo pintado se oscurece un poco hacia sus bordes y se aclara al centro, para que los tonos intermedios no se vean planos; es sutil.
-- **El muñeco de espalda se ve de espaldas** (Franco, 2026-12-26): tenía la misma cabeza de frente, con el mentón sobre el cuello. Ahora lleva nuca: base del cráneo y cuello que sube hasta ella. Los músculos no cambian.
+- **El muñeco de espalda se ve de espaldas** (Franco, 2026-12-26): tenía la misma cabeza de frente, con el mentón sobre el cuello. Ahora lleva nuca: base del cráneo y cuello que sube hasta ella. También se rehicieron codo, antebrazo, muñeca y manos, que eran los de frente: por atrás se ve el canto del meñique y el pulgar queda escondido.
 - Aductores y trapecio son grupos sin meta semanal. Oblicuos cuentan como abdomen, glúteo y abductores como isquios y glúteos, romboides y dorsal como espalda. Serrato y tibial se mantienen en madera base.
 - En el encabezado va sin recuadro, con el conteo de series al costado.
 
