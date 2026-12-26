@@ -22,10 +22,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - [ ] **Versión mujer del muñeco: contarle a Italo y probarla en iPhone y Android** (Franco, 2026-12-26). Está en 25 ejercicios y en Inicio, y se ve solo si la persona es mujer. Que mire también la pregunta nueva, «Sexo», y el cambio en la política de privacidad, donde figura como responsable. Quien ya tiene cuenta lo elige en Cuenta → Datos personales.
 - [ ] **Skill de UX/UI: contarle a Italo** (Franco, 2026-12-26) que quedó en el repo y que su IA también la usa al trabajar el frontend.
-- [ ] **Mejorar Inicio** (Franco, 2026-12-26): auditado dos veces, la segunda con la skill; no se ha cambiado nada y falta que Franco elija por dónde partir.
-  - Errores: el domingo «Hoy» no ofrece Series pendientes; «Ya entrenaste» sale con la sesión a medias o con otra rutina del día sin hacer; «Faltan N series» suma por músculo y da más de las que hay que hacer; al tocar una barra de Cumplimiento, el puntaje de Inicio queda en esa semana; una cuenta nueva ve 11 semanas en rojo.
-  - Uso: se corta el nombre largo de una rutina en «Hoy»; no crece con la letra del navegador; filas de 36 px con 2 de separación; varios botones no responden al apretarlos; el anillo y la barra vacía tienen poco contraste; con daltonismo rojo-verde el muñeco se ve casi de un color; el foco se pierde al abrir y cerrar una página.
-  - Necesita el sí de Italo: cambiar el orden de Inicio o los colores del muñeco.
+- [ ] **Inicio, primera parte: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-26). Cambia cosas que él pidió en Cumplimiento: tocar una barra ahora abre su página, y las semanas anteriores al primer entrenamiento van sin color.
+- [ ] **Inicio, lo que sigue** (auditado con la skill de UX/UI, 2026-12-26):
+  - Uso: no crece con la letra del navegador; filas de músculos de 36 px con 2 de separación; varios botones no responden al apretarlos; el anillo y la barra vacía tienen poco contraste; el foco se pierde al abrir y cerrar una página.
+  - Necesita el sí de Italo: cambiar el orden de Inicio, los colores de las barras o los del muñeco (con daltonismo rojo-verde se ve casi de un color).
 - [ ] **Muñeco 3D de Inicio** (Franco, 2026-12-26): probarlo en iPhone y Android (que gire suave, que la página siga bajando con el dedo encima y que se entienda el aviso) y contarle a Italo, que había aprobado el dibujado de frente y espalda.
 - [ ] **Rachas: confirmar las reglas** (2026-12-26): que se cuenten por semana, partir en 3 días y el 80 % de las series. Franco e Italo.
 - [ ] **Semana en curso en gris brillante** (2026-12-26): contarle a Italo, porque ajusta los colores que él pidió para Cumplimiento el 2026-12-21.
@@ -83,6 +83,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (sesión "Sección de inicio UX/UI") · Seis arreglos en Inicio
+
+- Franco los eligió con una lámina de «ahora» y «quedaría»:
+  1. En su día, «Hoy» ofrece Series pendientes.
+  2. Con dos rutinas el mismo día ofrece la que queda, y avisa si una quedó a medias (`hoyPlan`).
+  3. Las series que faltan ya no salen infladas (`seriesPara`): con los datos de ejemplo, 40 en vez de 50,5.
+  4. Inicio muestra siempre esta semana; una barra abre Cumplimiento en la suya (`calVer`).
+  5. Quien nunca ha entrenado ve «Tu primera semana», y las semanas de antes de empezar no van en rojo (`antes` en `nivelSemanas`).
+  6. El nombre de la rutina se lee completo.
+- `cumpDatos(semana, cuántas)` recibe la semana: Inicio pide la actual y Progreso usa la elegida.
+- Pruebas: 5 nuevas en `probar_app.cjs`. La de «Hoy» que ya estaba dependía del entrenamiento de hoy del historial de ejemplo; se corrigió. `revisar_cortes.cjs` sin cortes nuevos en 4 anchos. No se probó en celulares reales.
+- Pendiente: probarlo en celulares y contarle a Italo. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Sección de inicio UX/UI") · Skill de UX/UI en el repo y auditoría de Inicio
 
