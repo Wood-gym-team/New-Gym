@@ -5,7 +5,7 @@
 // Solo usa la clave pública (anon o publishable). Nunca pongas acá la clave secreta.
 
 // Versión de la política de privacidad y términos (app/privacidad.html) que acepta quien crea cuenta.
-const PRIVACIDAD = '2026-12-05';
+const PRIVACIDAD = '2026-12-26';
 const ESPERA_MAX_MS = 30000; // con mala señal un pedido puede quedar colgado: se corta y se reintenta después
 const MARGEN_RENOVAR = 60; // segundos antes de que venza el pase para renovarlo
 
@@ -89,7 +89,7 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     const googleNuevo = u.app_metadata?.provider === 'google'
       && Math.abs(Date.parse(u.last_sign_in_at) - Date.parse(u.created_at)) < 60_000;
     return { id: u.id, email: u.email, nombre: m.nombre || m.full_name || m.name || '',
-      pesoInicialKg: m.peso_inicial_kg, googleNuevo };
+      pesoInicialKg: m.peso_inicial_kg, sexoInicial: m.sexo_inicial, googleNuevo };
   }
   const conVuelta = (ruta, volverA) => (volverA ? `${ruta}?redirect_to=${encodeURIComponent(volverA)}` : ruta);
 
@@ -97,9 +97,9 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
 
   // `volverA`: a dónde lleva el enlace del correo de confirmación (tiene que
   // estar en las Redirect URLs de Supabase; si no, usa la Site URL).
-  async function crearCuenta(email, clave_, nombre, volverA, pesoInicialKg) {
+  async function crearCuenta(email, clave_, nombre, volverA, pesoInicialKg, sexoInicial) {
     const d = await pedir(conVuelta('/auth/v1/signup', volverA), {
-      metodo: 'POST', cuerpo: { email, password: clave_, data: { nombre, peso_inicial_kg: pesoInicialKg, acepto_privacidad: PRIVACIDAD, acepto_en: new Date().toISOString() } },
+      metodo: 'POST', cuerpo: { email, password: clave_, data: { nombre, peso_inicial_kg: pesoInicialKg, ...(sexoInicial ? { sexo_inicial: sexoInicial } : {}), acepto_privacidad: PRIVACIDAD, acepto_en: new Date().toISOString() } },
     });
     // Con "Confirm email" prendido, si el correo ya tiene cuenta Supabase no
     // da error (para no revelar quién está registrado): devuelve un usuario sin identidades.

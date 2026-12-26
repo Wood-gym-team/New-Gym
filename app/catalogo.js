@@ -1040,7 +1040,8 @@ window.CATALOGO = {
 "Baja llevando la cadera atrás y doblando las rodillas, con la espalda recta, hasta que los muslos queden paralelos al suelo o más abajo.",
 "Sube empujando el suelo con todo el pie y repite. Al terminar, devuelve la barra al rack."
 ],
-"b": 1
+"b": 1,
+"mj": 1
 },
 "prensa": {
 "n": "Prensa de piernas",
@@ -1067,7 +1068,8 @@ window.CATALOGO = {
 "Baja la plataforma doblando las rodillas, sin despegar la cadera del asiento.",
 "Empuja hasta casi estirar las piernas y repite, sin trabar las rodillas. Al final, pon los seguros."
 ],
-"b": 1
+"b": 1,
+"mj": 1
 },
 "hack_smith": {
 "n": "Sentadilla hack",
@@ -1093,7 +1095,8 @@ window.CATALOGO = {
 "Baja doblando las rodillas lo más que puedas sin despegar la espalda ni los talones.",
 "Sube empujando con todo el pie y repite. Al terminar, pon los seguros."
 ],
-"b": 1
+"b": 1,
+"mj": 1
 },
 "peso_muerto_rumano": {
 "n": "Peso muerto rumano",
@@ -1121,7 +1124,8 @@ window.CATALOGO = {
 "Cuando sientas tirantez atrás de los muslos, sube llevando la cadera adelante y repite."
 ],
 "b": 1,
-"par": "rumano"
+"par": "rumano",
+"mj": 1
 },
 "hip_thrust": {
 "n": "Hip thrust",
@@ -1144,7 +1148,8 @@ window.CATALOGO = {
 "Empuja con los talones y sube la cadera hasta que el cuerpo quede recto de rodillas a hombros.",
 "Aprieta los glúteos un segundo, baja lento y repite."
 ],
-"b": 1
+"b": 1,
+"mj": 1
 },
 "extension_espalda": {
 "n": "Extensión de espalda (hiperextensión)",
@@ -1171,7 +1176,8 @@ window.CATALOGO = {
 "Baja el torso doblándote en la cadera, con la espalda recta.",
 "Sube apretando los glúteos hasta quedar en línea con las piernas y repite, sin pasarte hacia atrás."
 ],
-"b": 1
+"b": 1,
+"mj": 1
 },
 "bulgara": {
 "n": "Sentadilla búlgara",
@@ -1199,7 +1205,8 @@ window.CATALOGO = {
 "Baja doblando la rodilla de adelante, con el torso apenas inclinado, hasta que la de atrás casi toque el suelo.",
 "Sube empujando con el pie de adelante. Haz todas antes de cambiar de pierna."
 ],
-"b": 1
+"b": 1,
+"mj": 1
 },
 "zancadas": {
 "n": "Zancadas con mancuernas",
@@ -1229,7 +1236,8 @@ window.CATALOGO = {
 ],
 "b": 1,
 "par": "zancada",
-"mv": 2
+"mv": 2,
+"mj": 1
 },
 "step_ups": {
 "n": "Step-ups con mancuernas",
@@ -1257,7 +1265,8 @@ window.CATALOGO = {
 ],
 "b": 1,
 "par": "step_up",
-"mv": 2
+"mv": 2,
+"mj": 1
 },
 "extension_cuadriceps": {
 "n": "Extensión de cuádriceps",
@@ -1282,7 +1291,8 @@ window.CATALOGO = {
 "Estira las piernas hasta dejarlas rectas y aprieta un segundo.",
 "Baja lento sin que el peso choque abajo y repite."
 ],
-"b": 1
+"b": 1,
+"mj": 1
 },
 "sissy": {
 "n": "Sentadilla sissy",
@@ -1305,7 +1315,8 @@ window.CATALOGO = {
 "Baja llevando las rodillas hacia adelante y el cuerpo hacia atrás, recto como una tabla.",
 "Baja lo que tu rodilla aguante con comodidad, vuelve arriba y repite. Para sumar peso, sostén un disco en el pecho."
 ],
-"b": 1
+"b": 1,
+"mj": 1
 },
 "prensa_pies_bajos": {
 "n": "Prensa con pies bajos",
@@ -1331,7 +1342,8 @@ window.CATALOGO = {
 "Empuja hasta casi estirar las piernas y repite. Al final, pon los seguros."
 ],
 "b": 1,
-"mv": 2
+"mv": 2,
+"mj": 1
 },
 "curl_femoral_sentado": {
 "n": "Curl femoral sentado",
@@ -1359,7 +1371,8 @@ window.CATALOGO = {
 "Vuelve lento hasta casi estirar las piernas y repite."
 ],
 "b": 1,
-"mv": 2
+"mv": 2,
+"mj": 1
 },
 "curl_femoral_tumbado": {
 "n": "Curl femoral tumbado",
@@ -1387,7 +1400,8 @@ window.CATALOGO = {
 "Baja lento hasta casi estirar las piernas y repite."
 ],
 "b": 1,
-"mv": 2
+"mv": 2,
+"mj": 1
 },
 "rumano_mancuernas": {
 "n": "Peso muerto rumano con mancuernas",
@@ -1414,7 +1428,8 @@ window.CATALOGO = {
 "Cuando sientas tirantez atrás de los muslos, sube llevando la cadera adelante y repite."
 ],
 "b": 1,
-"par": "rumano"
+"par": "rumano",
+"mj": 1
 },
 "gemelos_de_pie": {
 "n": "Gemelos de pie",
@@ -2535,7 +2550,8 @@ window.CATALOGO = {
 "Ajusta la apertura para partir con un estiramiento cómodo.",
 "Junta las piernas apretando por dentro de los muslos.",
 "Abre lento hasta volver al inicio y repite."
-]
+],
+"mj": 1
 },
 "aduccion_polea": {
 "n": "Aducción de cadera en polea",
@@ -2663,7 +2679,8 @@ window.CATALOGO = {
 "Toma las manillas y pega la cadera al asiento.",
 "Abre las piernas hacia afuera hasta donde llegues y aguanta un segundo.",
 "Ciérralas lento sin que el peso golpee y repite."
-]
+],
+"mj": 1
 },
 "caminata_monstruo": {
 "n": "Caminata lateral con banda",
@@ -5428,7 +5445,8 @@ window.CATALOGO = {
 "Sube empujando el suelo con todo el pie y repite."
 ],
 "una": 1,
-"mv": 2
+"mv": 2,
+"mj": 1
 },
 "sentadilla_mancuernas": {
 "n": "Sentadilla con mancuernas",
@@ -5903,7 +5921,8 @@ window.CATALOGO = {
 "Lleva la cadera atrás, dobla las rodillas y tómala justo afuera de las piernas, con la espalda recta.",
 "Empuja el suelo y lleva la cadera adelante hasta quedar de pie, con la barra rozando las piernas.",
 "Bájala por el mismo camino hasta el suelo, acomódate y repite."
-]
+],
+"mj": 1
 },
 "peso_muerto_sumo": {
 "n": "Peso muerto sumo",
@@ -5984,7 +6003,8 @@ window.CATALOGO = {
 "Deja las rodillas casi rectas, sin trabarlas.",
 "Lleva la cadera atrás y baja la barra hasta sentir tirantez atrás de los muslos.",
 "Sube llevando la cadera adelante hasta quedar de pie y repite."
-]
+],
+"mj": 1
 },
 "rumano_smith": {
 "n": "Peso muerto rumano en Smith",
@@ -6154,7 +6174,8 @@ window.CATALOGO = {
 "Toma la máquina con las manos y dobla apenas la rodilla de la pierna de apoyo.",
 "Lleva la otra pierna hacia atrás, casi estirada, y aprieta el glúteo un segundo.",
 "Vuelve lento. Haz todas y cambia de lado."
-]
+],
+"mj": 1
 },
 "patada_gluteo_suelo": {
 "n": "Patada de glúteo en cuadrupedia",
@@ -6178,7 +6199,8 @@ window.CATALOGO = {
 "Aprieta el abdomen para que la espalda quede quieta.",
 "Sube una pierna hacia atrás con la rodilla doblada, hasta que el muslo quede en línea con la espalda.",
 "Aprieta el glúteo un segundo y baja lento. Haz todas y cambia de lado."
-]
+],
+"mj": 1
 },
 "curl_femoral_de_pie": {
 "n": "Curl femoral de pie",
@@ -6204,7 +6226,8 @@ window.CATALOGO = {
 "Dobla la rodilla llevando el talón hacia el glúteo.",
 "Baja lento hasta casi estirar la pierna. Haz todas y cambia."
 ],
-"mv": 2
+"mv": 2,
+"mj": 1
 },
 "curl_femoral_balon": {
 "n": "Curl femoral en balón",
@@ -6356,7 +6379,8 @@ window.CATALOGO = {
 "Pon la barra acolchada sobre la cadera, apoya los pies firmes y desbloquéala.",
 "Empuja con los talones y sube la cadera hasta quedar en línea recta de rodillas a hombros.",
 "Aprieta los glúteos un segundo, baja lento y repite. Al terminar, déjala trabada."
-]
+],
+"mj": 1
 },
 "gemelos_smith": {
 "n": "Gemelos de pie en Smith",
@@ -7618,7 +7642,8 @@ window.CATALOGO = {
 "Deja los brazos a los lados y aprieta el abdomen.",
 "Empuja con los talones y sube la cadera hasta quedar en línea recta de rodillas a hombros.",
 "Aguanta uno o dos segundos, baja lento y repite."
-]
+],
+"mj": 1
 },
 "curl_femoral_deslizante": {
 "n": "Curl femoral deslizante",

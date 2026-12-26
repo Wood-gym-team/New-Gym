@@ -68,6 +68,50 @@ const PRUEBAS = {
     const x = {}; for (const m of ['lat', 'pecho', 'abs', 'cuad', 'pant']) x[m] = await alto(m);
     igual([x.lat > 14 && x.lat < 28, x.pecho > 17 && x.pecho < 27, x.abs > 28 && x.abs < 46, x.cuad > 45 && x.cuad < 66, x.pant > 68 && x.pant < 88], [true, true, true, true, true], `dónde se pinta ${JSON.stringify(x)}`);
   },
+  // Franco 2026-12-26: el muñeco mujer se usa solo si la persona es mujer. En los ejercicios que no lo tienen sigue el hombre
+  'el muñeco mujer sale solo si la persona es mujer': Object.assign(async ({ pg }) => {
+    const pedidos = []; pg.on('request', r => pedidos.push(r.url()));
+    const ver = () => pg.evaluate(() => [movDe('hip_thrust', 'avif').split('?')[0], IMG.hip_thrust.split('?')[0], movDe('plancha', 'avif').split('?')[0], MUNECO3D.estado().mujer]);
+    const EL = ['mov/hip_thrust.avif', 'mov/hip_thrust.webp', 'mov/plancha.avif', false], DE_ELLA = ['mov/mujer/hip_thrust.avif', 'mov/mujer/hip_thrust.webp', 'mov/plancha.avif', true];
+    await hasta(() => pg.evaluate(() => MUNECO3D.estado().en3d), 'armar el cuerpo');
+    igual([await ver(), pedidos.filter(u => u.includes('mujer')).length], [EL, 0], 'sin decirlo se ve el hombre y no se baja nada de ella');
+    const elegir = async v => { await pg.evaluate(() => { act('tab', 'cuenta'); act('perfilAbrir', 'pagina'); }); await pg.fill('#perfilPeso', '61,5'); await pg.click(`[data-a="sexoElegir"][data-v="${v}"]`); };
+    const guardar = async () => { await pg.click('[data-a="perfilGuardar"]'); await hasta(() => pg.evaluate(() => !S.perfilF), 'guardar los datos'); return pg.evaluate(async () => (await DB.ajustes.leer()).perfil); };
+    await elegir('mujer'); igual(await pg.evaluate(() => [document.getElementById('perfilPeso').value, ...[...document.querySelectorAll('[data-a="sexoElegir"]')].map(b => b.getAttribute('aria-pressed'))]), ['61,5', 'true', 'false'], 'elegir no borra lo escrito');
+    igual(await guardar(), { pesoKg: 61.5, alturaCm: null, sexo: 'mujer' }, 'lo guardado'); await hasta(async () => (await ver())[3], 'bajar su cuerpo'); igual(await ver(), DE_ELLA, 'siendo mujer');
+    igual(await pg.evaluate(() => [...document.querySelectorAll('.cuenta-fila')].some(f => f.textContent.includes('Mujer · 61,5 kg'))), true, 'se lee en Cuenta');
+    igual(await pg.evaluate(async () => { const im = new Image(); im.src = movDe('hip_thrust', 'avif'); await im.decode(); return im.naturalWidth > 200; }), true, 'su animación se abre');
+    // al abrir de nuevo sale ella desde el primer dibujo, sin que se asome el hombre
+    const caras = await pg.evaluate(() => { act('tab', 'inicio'); return atob(MUNECO3D_DATOS.caras).length / 2; }); await pg.reload(); await pg.waitForSelector('.giro'); await hasta(() => pg.evaluate(() => MUNECO3D.estado().en3d), 'armar el de ella');
+    igual([await ver(), await pg.evaluate(n => [DIBUJADO.length > 0, DIBUJADO.includes(n)], caras)], [DE_ELLA, [true, false]], 'al volver a abrir');
+    await elegir('mujer'); igual((await guardar()).sexo, null, 'tocar el elegido lo quita'); igual(await ver(), EL, 'sin decirlo vuelve el hombre');
+    await elegir('hombre'); igual((await guardar()).sexo, 'hombre', 'hombre'); igual(await ver(), EL, 'siendo hombre');
+  }, { antes: () => { const o = WebGLRenderingContext.prototype.drawElements; window.DIBUJADO = []; WebGLRenderingContext.prototype.drawElements = function (...a) { DIBUJADO.push(a[1]); return o.apply(this, a); }; } }),
+  // sin señal la primera vez no hay cuerpo de ella: queda el de siempre y llega cuando vuelve la señal
+  async 'el cuerpo de mujer de Inicio que no llega se pide de nuevo al volver la señal'({ pg, s }) {
+    s.ctl.falta = 'muneco-3d-mujer.js'; await hasta(() => pg.evaluate(() => MUNECO3D.estado().en3d), 'armar el cuerpo');
+    await pg.evaluate(() => { ponerPerfil({ sexo: 'mujer' }); render(); }); await espera(600);
+    igual(await pg.evaluate(() => { const c = document.querySelector('[data-giro]'); return [MUNECO3D.estado().mujer, c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(x => x)]; }), [false, true], 'mientras tanto se ve el de siempre');
+    const vuelve = () => pg.evaluate(() => dispatchEvent(new Event('online')));
+    // si entre medio dijo que es hombre, la señal no la trae
+    await pg.evaluate(() => ponerPerfil({ sexo: 'hombre' })); s.ctl.falta = null; await vuelve(); await espera(500); igual(await pg.evaluate(() => [MUNECO3D.estado().mujer, !!window.MUNECO3D_MUJER]), [false, false], 'siendo hombre no llega');
+    s.ctl.falta = 'muneco-3d-mujer.js'; await pg.evaluate(() => ponerPerfil({ sexo: 'mujer' })); await espera(500); s.ctl.falta = null; await vuelve();
+    await hasta(() => pg.evaluate(() => MUNECO3D.estado().mujer && MUNECO3D.estado().en3d), 'verse ella');
+  },
+  // el celular guarda ese archivo para siempre: si se rearma y la marca no cambia, nadie ve el nuevo
+  async 'el cuerpo de mujer de Inicio lleva la marca de lo que trae'() {
+    const marca = fs.readFileSync(path.join(APP, 'muneco-3d.js'), 'utf8').match(/muneco-3d-mujer\.js\?v=(\w+)/)[1];
+    igual(marca, require('crypto').createHash('sha1').update(fs.readFileSync(path.join(APP, 'muneco-3d-mujer.js'))).digest('hex').slice(0, 8), 'la marca (corre mapa.py mujer)');
+  },
+  async 'crear la cuenta guarda el sexo solo si se dice'({ pg }) {
+    const cuerpos = []; await pg.route('**/auth/v1/signup*', r => { cuerpos.push(r.request().postDataJSON().data); return r.fulfill({ status: 422, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"msg":"prueba"}' }); });
+    await pg.evaluate(() => { act('lgIr'); act('lgModo'); });
+    const llenar = async () => { for (const [id, v] of [['lgMail', 'ella@ejemplo.cl'], ['lgNombre', 'Ella'], ['lgPeso', '58'], ['lgPass', 'secreta1'], ['lgPass2', 'secreta1']]) await pg.fill(`#${id}`, v); await pg.check('#lgAcepto'); };
+    const crear = async n => { await pg.click('[data-a="lgEntrar"]'); await hasta(async () => cuerpos.length === n && await pg.evaluate(() => !S.loginF.ocupado), 'pedir la cuenta'); };
+    await llenar(); await crear(1); igual('sexo_inicial' in cuerpos[0], false, 'sin decirlo no va');
+    await llenar(); await pg.click('[data-a="sexoElegir"][data-v="mujer"]'); igual(await pg.inputValue('#lgNombre'), 'Ella', 'elegir no borra lo escrito');
+    await crear(2); igual(cuerpos[1].sexo_inicial, 'mujer', 'lo que se manda'); igual(await pg.evaluate(() => document.querySelector('[data-a="sexoElegir"][data-v="mujer"]').getAttribute('aria-pressed')), 'true', 'con un error, lo elegido sigue');
+  },
   'sin WebGL, Inicio usa el muñeco dibujado': Object.assign(async ({ pg }) => {
     await hasta(() => pg.evaluate(() => { const f = document.querySelector('.inicio-musculos [data-muneco]'); return !!f && !document.querySelector('.giro') && Math.round(f.getBoundingClientRect().height) === 200; }), 'mostrar el dibujado');
     await pg.evaluate(() => render()); igual(await pg.evaluate(() => [document.querySelectorAll('.giro').length, document.querySelectorAll('.inicio-musculos [data-muneco]').length > 0]), [0, true], 'y se queda con él');
@@ -1071,6 +1115,12 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => { const antes = movDe('plancha', 'avif'); CAT.EX.plancha.mv = 2; return [antes, movDe('plancha', 'avif')]; }), ['mov/plancha.avif', 'mov/plancha.avif?v=2'], 'la dirección');
     await pg.evaluate(async () => { await (await fetch('mov/plancha.avif')).blob(); }); await hasta(async () => String(await guardados()) === 'plancha.avif', 'guardar el primero');
     await pg.evaluate(async () => { await (await fetch('mov/plancha.avif?v=2')).blob(); }); await hasta(async () => String(await guardados()) === 'plancha.avif?v=2', 'quedar solo el nuevo');
+  }, { sw: true }),
+  'el muñeco mujer queda guardado para verse sin señal': Object.assign(async ({ pg }) => {
+    await conCopia(pg); const guardados = () => pg.evaluate(async () => (await (await caches.open('gym-fotos-1')).keys()).map(k => new URL(k.url).pathname.slice(1)).filter(x => x.includes('mujer')));
+    igual(await guardados(), [], 'antes no hay nada de ella');
+    await pg.evaluate(async () => { ponerPerfil({ sexo: 'mujer' }); for (const t of ['webp', 'avif']) await (await fetch(movDe('hip_thrust', t))).blob(); });
+    await hasta(async () => { const g = await guardados(); return ['mov/mujer/hip_thrust.webp', 'mov/mujer/hip_thrust.avif', 'muneco-3d-mujer.js'].every(x => g.includes(x)); }, 'guardarse en el celular');
   }, { sw: true }),
   'si la app se muda de dirección, la sigue': Object.assign(async ({ pg, s }) => {
     await conCopia(pg); s.ctl.mudada = true;

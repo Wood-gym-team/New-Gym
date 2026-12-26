@@ -94,7 +94,7 @@ Unirlos ordena la lista, pero hay que pasar el historial de uno al otro para que
 - [x] **Diferencia entre principal y secundarios:** en la ficha, el muñeco va gris, con el principal en rojo y los secundarios en dorado apagado con líneas finas, y con leyenda. En las animaciones se dejan los colores como están (Franco, 2026-12-25).
 - [ ] **Músculo casi tapado** por la postura: abductores en máquina, plancha, curl femoral sentado, rotación externa con mancuerna y hip thrust. Hay que probar otros ángulos de cámara; mientras, la ficha igual muestra el muñeco con los músculos.
 - [ ] **La muñeca en la sentadilla frontal** pasa por 1° el límite que nos pusimos (91° y el tope es 90°). A la vista no se nota.
-- [ ] **Versión mujer** de todos (Franco: después, en otra conversación).
+- [x] **Versión mujer** en los 25 ejercicios que más hacen las mujeres: glúteo, pierna y tren inferior (2026-12-26). Se ve solo si la persona es mujer. La lista y su porqué, en `herramientas/muneco-3d/PLAN.md`.
 - [x] **8 ejercicios nuevos** (Franco, 2026-12-26): plancha Copenhague, nórdico inverso, flexión de cadera con banda, abducción de cadera de lado en el suelo, abducción de pie con banda, sentadilla con cinturón, flexión plus y flexiones en anillas o TRX.
 - [x] **12 ejercicios nuevos más** (Franco, 2026-12-26): curl de espaldas a la polea, hip thrust a una pierna, zancada con el pie de adelante elevado, rotación interna en polea, hip thrust con banda, remo con mochila, flexión esfinge, flexión explosiva, fondos en barra recta y limpiaparabrisas; buenos días y face pull con banda.
 - [ ] **Subescapular sin grupo propio:** la rotación interna en polea cuenta como hombro anterior, porque la app no tiene un grupo para ese músculo.

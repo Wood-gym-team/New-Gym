@@ -6,7 +6,7 @@ from ej_core import en_cintura,ROD,LT
 from ej_empuje2 import smith
 _mb=lambda h,R:_manos_barra(_espalda(h))
 _cint=lambda h,R:lados(lambda s:en_cintura(h,s))
-def _tobillera(h,s,E,m='goma'): a=h('calf_'+s,J[f'foot_{s}.head']); d=nz(a-h('calf_'+s,J[f'calf_{s}.head'])); c=a-d*.075; cil(c-d*.026,c+d*.026,.064,E[m],20); return c
+def _tobillera(h,s,E,m='goma'): a=h('calf_'+s,J[f'foot_{s}.head']); d=nz(a-h('calf_'+s,J[f'calf_{s}.head'])); c=a-d*.075; cil(c-d*.026,c+d*.026,.064,E[m],20).name='correa'; return c
 # ---------- máquinas
 def prensa_pies_juntos(k): return _prensa(k,'prensa_pies_juntos',L(8,84,k),-.005,.062)
 def prensa_un_pie(k): return _prensa(k,'prensa_un_pie',L(8,86,k),.045,.10,una=True)

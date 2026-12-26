@@ -8,6 +8,8 @@ def L(a,b,k):
     # punto intermedio entre inicio y final; sirve para números, puntos y listas anidadas
     return tuple(L(u,v,k) for u,v in zip(a,b)) if isinstance(a,(tuple,list)) else a+(b-a)*k
 TOB=.114   # altura del tobillo con zapatilla
+ELLA=CUERPO=='mujer'      # sus hombros son más angostos y su cadera más ancha: donde la postura de él no le calza, se dice acá la de ella
+def segun(el,ella): return ella if ELLA else el
 UP=lambda inc:(0,-math.sin(math.radians(inc)),math.cos(math.radians(inc)))      # hacia dónde apunta el tronco inclinado `inc` grados adelante (negativo = atrás)
 def pierna(rod,s='l'):
     # distancia cadera-tobillo con la rodilla doblada `rod` grados

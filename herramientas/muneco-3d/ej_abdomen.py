@@ -30,7 +30,7 @@ def _pelvis_sube(k,ident,manos,fl,ro,phi,zs,ya=.48,canilla=None,sep=.09,cu=(3,4)
 def crunch_inverso(k): E=equipo(); _pelvis_sube(k,'crunch_inverso',_palmas,L(86,112,k),L(88,104,k),34,.118); estera(E,-.50,1.02); return dict(az=66,el=12)
 def crunch_inverso_polea(k):
     E=equipo(); V,h,R,M=_pelvis_sube(k,'crunch_inverso_polea',_palmas,L(52,112,k),L(78,104,k),34,.118); estera(E,-.45,1.02); t=A3([0,-1.45,.14]); a=(h('calf_l',J['foot_l.head'])+h('calf_r',J['foot_r.head']))/2; c=[]
-    for s in 'lr': q=h('calf_'+s,J[f'foot_{s}.head']); d=nz(q-h('calf_'+s,J[f'calf_{s}.head'])); p=q-d*.07; cil(p-d*.026,p+d*.026,.064,E['goma'],20); c.append(p)
+    for s in 'lr': q=h('calf_'+s,J[f'foot_{s}.head']); d=nz(q-h('calf_'+s,J[f'calf_{s}.head'])); p=q-d*.07; cil(p-d*.026,p+d*.026,.064,E['goma'],20).name='correa'; c.append(p)
     w=(c[0]+c[1])/2; w=w+nz(t-w)*.17; [cil(p+nz(w-p)*.05,w,.006,E['acero'],6) for p in c]; cil(w,w+nz(t-w)*.05,.015,E['acero'],10); cable(w,t,E); polea(t,(1,0,0),E); tubo((0,-1.45,.08),(0,-1.72,.08),E['marco'],.05); pila(E,0,-1.74,L(0,.36,k),alto=1.5); tubo((-.30,-1.74,.03),(.30,-1.74,.03),E['marco'],.06); return dict(az=66,el=11)
 def elevacion_piernas_banco(k):
     E=equipo(); z=.45; m=lambda h,R:lados(lambda s:(lambda q:((SG[s]*.165,q[1]+.30,z-.035),(0,-1,.0),(SG[s]*.8,.3,1)))(hombro_de(h,s))); a=L(2,86,k); V,h,R,M=_pelvis_sube(k,'elevacion_piernas_banco',m,a,3,7,z+.118,abiertas=False); banco(E,z,-.12,1.02); return dict(az=68,el=10)

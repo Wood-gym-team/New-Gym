@@ -107,7 +107,8 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(req.url);
   if (u.origin === self.location.origin && u.pathname.startsWith(PRUEBAS)) return;
   if (u.origin === self.location.origin && PUBLICADA && PROPIOS.has(u.pathname)) { e.respondWith(copiaPrimero(req)); return; }
-  // ejercicios en movimiento (app/mov/) y dibujos del fondo (app/fondos/, 2026-12-25): se guardan la primera vez; si un dibujo cambia, cambia su ?v= (Italo 2026-12-17)
-  if (u.origin === self.location.origin && /\/(mov\/[^/]+\.(webp|avif)|fondos\/[^/]+\.webp)$/.test(u.pathname)) { e.respondWith(guardadoPrimero(req)); return; }
+  // ejercicios en movimiento (app/mov/) y dibujos del fondo (app/fondos/, 2026-12-25): se guardan la primera vez; si un dibujo cambia, cambia su ?v= (Italo 2026-12-17).
+  // Igual el muñeco mujer de Inicio (2026-12-26): solo lo baja quien lo usa
+  if (u.origin === self.location.origin && /\/(mov\/(mujer\/)?[^/]+\.(webp|avif)|fondos\/[^/]+\.webp|muneco-3d-mujer\.js)$/.test(u.pathname)) { e.respondWith(guardadoPrimero(req)); return; }
   if (u.origin === self.location.origin) e.respondWith(redPrimero(req));
 });

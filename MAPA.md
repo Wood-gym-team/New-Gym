@@ -32,7 +32,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   segundos.js          ejercicios por tiempo (enSeg, serieEnSeg, rangoDe, rangoTxt, planSeg, mensajeSeg) y el cronómetro de la serie (cronoHtml, cronoParar, cronoTick, SEG_ACC)
   reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), llegada y salida (revisarSalida, horaGuardar)
   resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
-  guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), calzarSesion (si la rutina cambió desde otro dispositivo), apartarSesion (si no deja abrir la app), registrarSerie/cambiarSerie/borrarSerie
+  guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), calzarSesion (si la rutina cambió desde otro dispositivo), apartarSesion (si no deja abrir la app), registrarSerie/cambiarSerie/borrarSerie; ponerPerfil (datos personales: si es mujer, cambia los dibujos y el muñeco de Inicio)
                        y drops, terminarSesion, recargarRegistro/leerRegistro, cargarRutinas, cargarAjustes. Todo pasa por DB (datos/)
   marcar.js            lo que se toca en la sesión: marcarSerie, deshacerSerie, quitarSerie, drops, casillas, deslizar para eliminar, mover opción (op) o slot (lp),
                        y el toque de todos los botones (se carga DESPUÉS de index.html y antes que arrastrar.js)
@@ -56,11 +56,12 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arma scripts/dibujar_fondos.py
-  mov/                 cada ejercicio con el modelo 3D: <id>.webp quieto (IMG) y <id>.avif en movimiento (exMov)
+  mov/                 cada ejercicio con el modelo 3D: <id>.webp quieto (IMG) y <id>.avif en movimiento (exMov). En mov/mujer/, los 25 que tienen además la versión mujer; cuál se ve lo decide movDe según ELLA
   fotos/               fotos chicas de free-exercise-db; ya no se usan (las reemplaza mov/)
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
   muneco-3d.js         el muñeco de Inicio, uno solo y en 3D (WebGL): se gira con el dedo; armar, pintar, mover, avisar, html, actualizar
   muneco-3d-datos.js   GENERADO por herramientas/muneco-3d/mapa.py: la forma del cuerpo y qué músculo es cada parte; no editar a mano
+  muneco-3d-mujer.js   GENERADO por mapa.py mujer: la forma de ella, con su ropa y su pelo; se baja solo si la persona es mujer (cambiarCuerpo, en muneco-3d.js)
   datos-demo.js        datos de ejemplo en memoria (12 semanas): los usa el artefacto, las sesiones de ejemplo y el modo pruebas de Ajustes de administrador
   iconos/poses/        poses transparentes de la mascota para encabezados y secciones
   iconos/paginas/      íconos propios de cada página para el encabezado (Italo, desde el 2026-12-22; `cuenta.webp` ya no se usa desde el 2026-12-23)
@@ -120,7 +121,7 @@ scripts/
   publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html
   artefacto/           armar.py: app/ → un HTML con datos de ejemplo (app/datos-demo.js) para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
-herramientas/muneco-3d/ el modelo 3D de Italo haciendo los 361 ejercicios del catálogo (Blender como librería → PNG), con la postura medida contra estudios; plan en PLAN.md; la app los muestra desde app/mov/
+herramientas/muneco-3d/ el modelo 3D de Italo haciendo los 361 ejercicios del catálogo (Blender como librería → PNG), con la postura medida contra estudios; plan en PLAN.md; la app los muestra desde app/mov/. mujer.py esculpe la versión mujer desde el mismo cuerpo, para 25 ejercicios y el muñeco de Inicio
 .github/workflows/      publicar.yml (GitHub Pages) y despertar-supabase.yml (lectura cada 3 días para que Supabase gratis no se pause) y desplegar-conector.yml (sube el conector de IA a Supabase)
 ```
 

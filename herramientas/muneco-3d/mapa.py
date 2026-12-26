@@ -1,7 +1,8 @@
 # El muñeco de Inicio que se gira con el dedo: el cuerpo de Italo de pie, con qué músculo es cada parte.
 # Uso (después de italo.py y ropa.py): python3 mapa.py     Deja app/muneco-3d-datos.js, que dibuja app/muneco-3d.js
+#      (después de mujer.py y ropa.py mujer): python3 mapa.py mujer     Deja app/muneco-3d-mujer.js: la misma malla y las mismas zonas, con la forma de ella
 # Va la forma del cuerpo y nada más: ni su archivo original ni el esqueleto. Italo autorizó publicarla (dicho por Franco, 2026-12-26).
-import base64, os
+import base64, os, sys
 from escena import *
 from mathutils.bvhtree import BVHTree
 from scipy import ndimage as nd
@@ -78,14 +79,51 @@ def cuerpo_entero(h,z):
     o=np.zeros((len(V),w.shape[1])); k=[IJ[4,0],IJ[0,4],IJ[0,0]]
     for c in range(3): o[T[:,c]]=w[SUB[:,k[c]]]
     return o[:,1:]
-def sombra_propia(radio,n=96):
+def normales(P,T):
+    f=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]); N=np.zeros_like(P); [np.add.at(N,T[:,k],f) for k in range(3)]; return N/np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-12)
+def sombra_propia(radio,n=96,V=V,T=T):
     # cuánto cielo ve cada punto: los surcos y los pliegues quedan más oscuros
-    f=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]); N=np.zeros_like(V); [np.add.at(N,T[:,k],f) for k in range(3)]; N/=np.linalg.norm(N,axis=1,keepdims=True); bv=BVHTree.FromPolygons([tuple(p) for p in V],[tuple(map(int,t)) for t in T])
+    N=normales(V,T); bv=BVHTree.FromPolygons([tuple(p) for p in V],[tuple(map(int,t)) for t in T])
     i=np.arange(n)+.5; ph=np.arccos(1-2*i/n); th=math.pi*(1+5**.5)*i; D=np.c_[np.cos(th)*np.sin(ph),np.sin(th)*np.sin(ph),np.cos(ph)]; o=np.zeros(len(V))
     for v in range(len(V)):
-        c=D@N[v]; q=np.nonzero(c>.05)[0]; p=Vector(V[v]+N[v]*.0015); o[v]=sum(c[k] for k in q if bv.ray_cast(p,Vector(D[k]),radio)[0] is None)/c[q].sum()
+        c=D@N[v]; q=np.nonzero(c>.05)[0]; p=Vector(V[v]+N[v]*.0015); o[v]=sum(c[k] for k in q if bv.ray_cast(p,Vector(D[k]),radio)[0] is None)/max(c[q].sum(),1e-9)
     return o
-if __name__=='__main__':
+# ---- la versión mujer. mujer.py parte cada cara en 4 y deja primero los puntos de siempre: con esos basta, y las caras y los músculos ya están en la de él.
+# La piel que tapa la ropa se saca, y encima van las prendas de las animaciones (short, top, zapatillas y pelo) con menos caras: a este tamaño no se nota
+PRENDAS=[('short',(1,2),1400),('top',(1,2),1700),('zapatilla',(3,),900),('suela',(4,),384),('pelo',(6,),1000)]
+def aligera(P,T,caras):
+    me=bpy.data.meshes.new('p'); me.from_pydata([tuple(p) for p in P],[],T.tolist()); o=bpy.data.objects.new('p',me); bpy.context.collection.objects.link(o)
+    d=o.modifiers.new('d','DECIMATE'); d.ratio=min(1,caras/len(T)); o.modifiers.new('t','TRIANGULATE'); me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    return A3([v.co for v in me.vertices]),A3([p.vertices[:] for p in me.polygons],int)
+def de_ella():
+    m=np.load(AQUI+'/mujer.npz'); b=np.load(AQUI+'/mujer_base.npz'); P=b['P0'][:len(V)].copy(); X,F,pz,mu=m['V'],m['T'],m['pieza'],m['mus']; alto=X[F].mean(1)[:,2]; N=normales(P,T)
+    queda=set(map(tuple,F[pz==0].tolist())); tapa=~A3([tuple(t) in queda for t in b['T'].tolist()],bool).reshape(-1,4).any(1)      # caras de la malla de él que en ella quedan enteras bajo la ropa
+    puntos=[P]; caras=[T[~tapa]]; prendas=[]; ropa=[]; n=len(P)
+    for nombre,piezas,cuantas in PRENDAS:
+        s=np.isin(pz,piezas)&((alto<1.1) if nombre=='short' else (alto>1.1) if nombre=='top' else True); i,k=np.unique(F[s],return_inverse=True); k=k.reshape(-1,3); Q=X[i]
+        # cuánto se tiñe cada punto: el short con el glúteo y el top con el pecho, como en las animaciones. Lo demás de la tela no cambia
+        zona={'short':'isq','top':'pecho'}.get(nombre); q=np.isin(mu[s],('gluteo','gluteo_medio') if nombre=='short' else ('pecho',)).astype(float); veces=np.maximum(np.bincount(k.ravel(),minlength=len(i)),1)
+        en=lambda c: np.bincount(k.ravel(),np.repeat(c,3),len(i))/veces
+        w=en(q); de=en(pz[s].astype(float))
+        for _ in range(4): w=en(w[k].mean(1))
+        H,FH=aligera(Q,k,cuantas); c=cKDTree(Q).query(H)[1]
+        prendas.append(np.c_[np.full(len(H),NUM[zona]-1 if zona else 0),np.round(de[c]*40),np.round((w[c] if zona else np.ones(len(H)))*255)]); puntos.append(H); ropa.append(FH+n); n+=len(H)
+        if zona is None: continue
+        # la piel que queda bajo la tela se hunde un poco, para que no se asome entre las caras más grandes
+        e=np.sort(np.concatenate([k[:,[0,1]],k[:,[1,2]],k[:,[2,0]]]),1); u,c=np.unique(e,axis=0,return_counts=True); o=Q[u[c==1]]; orilla=cKDTree(np.concatenate([o[:,0]+(o[:,1]-o[:,0])*x for x in np.linspace(0,1,9)])); bv=BVHTree.FromPolygons([tuple(p) for p in Q],k.tolist())
+        for v in range(len(P)):
+            q,nq,_,d=bv.find_nearest(Vector(P[v]),.03)
+            if q is not None and orilla.query(A3(q))[0]>.008 and float(A3(nq)@N[v])>.2: P[v]=A3(q)-A3(nq)*.007
+    P[~np.isin(np.arange(len(P)),caras[0])]=0      # los que ninguna cara usa (van igual, para no correr los números)
+    G=np.concatenate(puntos); ropa=np.concatenate(ropa); prendas=np.concatenate(prendas); K=np.r_[caras[0],ropa]; so=sombra_propia(.06,V=G,T=K)*.6+sombra_propia(.5,V=G,T=K)*.4; so=np.round(np.nan_to_num(so,nan=1).clip(0,1)*255)
+    b64=lambda x: base64.b64encode(x.tobytes()).decode(); r=dict(pos=b64(np.round(G*10000).astype('<i2')),tapa=b64(np.packbits(tapa,bitorder='little')),sombra=b64(so[:len(P)].astype('u1')),prendas=b64(np.c_[prendas,so[len(P):]].astype('u1')),ropa=b64(ropa.astype('<u2')))
+    t='// GENERADO por herramientas/muneco-3d/mapa.py mujer: no editar a mano\nwindow.MUNECO3D_MUJER = '+json.dumps(r)+';\n'
+    with open(APP+'/muneco-3d-mujer.js','w') as g: g.write(t)
+    # el celular guarda ese archivo para siempre: la marca cambia con lo que trae, así lo vuelve a pedir si se rearma
+    import hashlib,re; js=APP+'/muneco-3d.js'; a=open(js,encoding='utf8').read(); a,k=re.subn(r"(muneco-3d-mujer\.js\?v=)\w+",r'\g<1>'+hashlib.sha1(t.encode()).hexdigest()[:8],a); assert k==1,k; open(js,'w',encoding='utf8').write(a)
+    print('piel',len(P),'· tapadas',int(tapa.sum()),'caras · ropa',len(G)-len(P),'puntos',len(ropa),'caras · sombra',so.min(),np.median(so),so.max(),'·',len(t)//1000,'KB')
+if __name__=='__main__' and 'mujer' in sys.argv: de_ella()
+elif __name__=='__main__':
     h=alturas(); s=h>-9; w=cuerpo_entero(h,de_plano(surcos(h,s),s))
     # cada punto guarda sus dos zonas más fuertes y cuánto pesa la primera: de ahí sale el borde entre músculos
     o=np.argsort(-w,1)[:,:2]; a=np.take_along_axis(w,o,1); pz=a[:,0]/a.sum(1); so=sombra_propia(.06)*.6+sombra_propia(.5)*.4

@@ -64,7 +64,7 @@ def curl_femoral_banda(k):
     m=lambda h,R:lados(lambda s:_palma(h,s,(SG[s]*.80,-.62,-.17),(-SG[s]*.97,-.30,.0),(0,-1,0)))
     V,h,R,M=posar(m,lambda h,R:lados(lambda s:pie(h,s,th+A3([SG[s]*.02,0,0]),f,(0,0,-1),pf=L(46,8,k))),cadera=(0,0,.150),**_tum(90),curva=(0,-2,-2),cuello=(-4,-4),hombro=.05,encoge=.12,abiertas=True); viste('curl_femoral_banda',V); estera(E,-1.05,.95)
     t=A3([0,1.62,.13]); c={}
-    for s in 'lr': q=h('calf_'+s,J[f'foot_{s}.head']); d=nz(q-h('calf_'+s,J[f'calf_{s}.head'])); p=q-d*.055; cil(p-d*.022,p+d*.022,.060,E['banda'],20); c[s]=p
+    for s in 'lr': q=h('calf_'+s,J[f'foot_{s}.head']); d=nz(q-h('calf_'+s,J[f'calf_{s}.head'])); p=q-d*.055; cil(p-d*.022,p+d*.022,.060,E['banda'],20).name='correa'; c[s]=p
     [liga(E,c[s]+nz(t-c[s])*.055+A3([SG[s]*.03,0,0]),t+A3([SG[s]*.03,0,0])) for s in 'lr']; cil(t-A3([0,0,.03]),t+A3([0,0,.03]),.040,E['banda'],16); tubo((0,1.62,.03),(0,1.62,.62),E['marco'],.06); tubo((-.30,1.62,.03),(.30,1.62,.03),E['marco'],.06); tubo((0,1.40,.03),(0,1.86,.03),E['marco'],.06); return dict(az=64,el=14)
 def dominadas_banda(k):
     # la banda cuelga de la barra y sostiene una rodilla: ayuda más abajo, que es donde más estirada va
