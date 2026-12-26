@@ -31,8 +31,10 @@ function restHtml() {
 // (slot.descanso); en Sin rutina, Comodín y lo agregado solo por hoy no hay dónde guardarlo y no se ofrece.
 const REST_MIN = 15, REST_MAX = 600;
 const restFijable = si => !!DAY[si] && !DAY[si].recup && !interna(RUT[S.rut]);
+// El cambio se guarda en el ejercicio que puso el tiempo: entre dos, el del descanso más largo
+const restDeQuien = () => S.restDe ?? S.restSlot ?? S.si;
 function restSheet() {
-  const F = S.restF, si = S.restSlot ?? S.si, antes = descansoAntes();
+  const F = S.restF, si = restDeQuien(), antes = descansoAntes();
   return `<div class="sheet-bg" data-a="restNo"><div class="sheet rest-sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="restTitulo">
     <span class="eyebrow">${esc(DAY[si].name)}</span><h2 id="restTitulo">Tiempo de descanso</h2>
     <div class="rest-ctl"><button data-a="restPaso" data-v="-15" aria-label="15 segundos menos" ${F.s <= REST_MIN ? 'disabled' : ''}>−</button><b id="restMeta" aria-live="polite">${mmss(F.s)}</b><button data-a="restPaso" data-v="15" aria-label="15 segundos más" ${F.s >= REST_MAX ? 'disabled' : ''}>+</button></div>
@@ -42,7 +44,7 @@ function restSheet() {
   </div></div>`;
 }
 function restGuardar() {
-  const F = S.restF, si = S.restSlot ?? S.si;
+  const F = S.restF, si = restDeQuien();
   S.restPref = { ...(S.restPref || {}) };
   if (F.siempre && restFijable(si)) {
     delete S.restPref[si];
@@ -114,7 +116,10 @@ function anotarDescanso(si, nl) {
   if (s > 0 && s < 3600) (S.descansos = S.descansos || []).push({ log: nl.id, de: S.restEx, a: nl.ex, s, tipo: S.restSlot === si || biPartner(si) === S.restSlot ? 'serie' : 'ejercicio', ...(S.restFin ? {} : { aprox: true }) });
 }
 function empezarDescanso(si) {
-  S.restLen = restSecs(si); S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restIn = true; S.restSlot = si; S.restEx = exIdOf(si); S.restFin = null; S.restAviso = false; S.restF = null;
+  S.restAt = S.restEnd = Date.now(); S.restSlot = si;
+  // entre dos ejercicios vale el descanso más largo de los dos, en cualquier orden (Italo 2026-12-26)
+  const sig = restDonde(); S.restDe = restSecs(sig) > restSecs(si) ? sig : si;
+  S.restLen = restSecs(S.restDe); S.restEnd = S.restAt + S.restLen * 1000; S.restIn = true; S.restEx = exIdOf(si); S.restFin = null; S.restAviso = false; S.restF = null;
   S.restLog = S.logs.length ? S.logs[S.logs.length - 1].id : null;
 }
 // Minutos que le quedan a un ejercicio, con los tiempos reales de la persona (ritmo.js)

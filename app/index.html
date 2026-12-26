@@ -2110,7 +2110,7 @@ function correrSesion(lugar) {
   const obj = o => { const r = {}; for (const [k, v] of Object.entries(o || {})) { const n = m(+k); if (n != null) r[n] = v; } return r; };
   S.logs.forEach(l => { l.si = m(l.si); });
   for (const k of ['chosen', 'extra', 'fold', 'alt', 'pend', 'pendDia', 'units', 'restPref']) S[k] = obj(S[k]);
-  S.restSlot = m(S.restSlot);
+  S.restSlot = m(S.restSlot); S.restDe = m(S.restDe);
   const pre = {}; for (const [k, v] of Object.entries(S.pre || {})) { const [a, n] = k.split('-'), x = m(+a); if (x != null) pre[`${x}-${n}`] = v; } S.pre = pre;
   const bi = {}; for (const [k, v] of Object.entries(S.bi || {})) { const [a, b] = k.split('-').map(Number), x = m(a), y = m(b); if (x != null && y != null) bi[biKey(x, y)] = v; } S.bi = bi;
   if (S.view) S.view = S.view.map(m).filter(x => x != null);
@@ -2123,7 +2123,7 @@ function correrSesion(lugar) {
   S.si = m(S.si) ?? viewOrder().find(x => logsFor(x).length < nS(x)) ?? 0;
   S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null;
 }
-const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null, crono:null }); S.draft = makeDraft(0); };
+const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restDe:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null, crono:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
