@@ -74,6 +74,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Ficha con cuerpo gris, aprobada
+
+- A Franco e Italo les gusta (lo dijo Franco). La leyenda dice «Principal» y «Secundario».
+- El cuerpo gris queda **solo en la ficha de cada ejercicio**. En el resto de la app el muñeco sigue color madera. `probar_app.cjs` lo revisa.
+- Pendiente: mirarla en un celular de verdad. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Líneas finas en los secundarios de la ficha
 
 - Franco pidió algo muy minimalista dentro del color de los secundarios, para separarlos más del principal. Entre difuminado, líneas finas y puntos, eligió las **líneas finas**: el dorado las lleva muy suaves y el rojo sigue parejo.

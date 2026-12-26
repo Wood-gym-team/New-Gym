@@ -182,7 +182,7 @@ function exInfoSheet(id) {
   return `<div class="sheet-bg" data-a="exInfoClose"><div class="sheet exi" data-a="noop">
     <span class="eyebrow">${x.eq}</span><h2>${x.n}</h2>
     ${IMG[id] ? `<div class="exi-pics">${exMov(id)}</div>` : ''}
-    <div>${mus(x.p, '', 'Principal')}${mus(x.s, 'sec', 'También trabaja')}</div>
+    <div>${mus(x.p, '', 'Principal')}${mus(x.s, 'sec', 'Secundario')}</div>
     <div class="exi-fig">${exFoco(x)}</div>
     <h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
     ${t.ojo.length ? `<h3 class="exi-h">Cosas que cuidar</h3><ul class="exi-l ojo">${t.ojo.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}

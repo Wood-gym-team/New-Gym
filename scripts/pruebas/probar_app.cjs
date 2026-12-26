@@ -569,7 +569,7 @@ const PRUEBAS = {
     await pg.click('[data-a="exInfo"]'); igual(await pg.evaluate(() => document.querySelectorAll('.exi ol li').length > 0), true, 'cómo se hace');
     // en la ficha el muñeco usa sus propios colores (clave con «f»): principal 100 y secundarios 50, con su leyenda; el resto de los muñecos sigue igual
     igual(await pg.evaluate(() => { S.exInfo = 'remo_barra'; render(); const n = new Set([...document.querySelectorAll('.exi [data-muneco]')].flatMap(c => c.dataset.muneco.replace(/^f/, '').split(',')));
-      return [[...n].sort().join(), document.querySelectorAll('.exi .exi-mus').length, [...document.querySelectorAll('[data-muneco]')].filter(c => !c.closest('.exi') && c.dataset.muneco.startsWith('f')).length, [...document.querySelectorAll('.exi [data-muneco]')].every(c => c.dataset.muneco.startsWith('f'))]; }), ['0,100,50', 2, 0, true], 'principal y secundarios con sus colores');
+      return [[...n].sort().join(), [...document.querySelectorAll('.exi .exi-mus b')].map(b => b.textContent).join(' '), [...document.querySelectorAll('[data-muneco]')].filter(c => !c.closest('.exi') && c.dataset.muneco.startsWith('f')).length, [...document.querySelectorAll('.exi [data-muneco]')].every(c => c.dataset.muneco.startsWith('f'))]; }), ['0,100,50', 'Principal: Secundario:', 0, true], 'principal y secundarios con sus colores');
     await pg.click('.exi .btn.primary');
     const antes = await pg.evaluate(() => RUT[0].slots.length);
     await pg.click('[data-a="exAccRut"]'); await pg.click('[data-a="exAccRutGo"][data-v="0"]');
