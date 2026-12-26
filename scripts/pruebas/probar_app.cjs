@@ -764,6 +764,13 @@ const PRUEBAS = {
     // la rutina del martes no se hizo: el miércoles queda pendiente entera
     await poner(23, [[0, 0, 99]]); igual(await hay(), [true, await series(1)], 'el día pasó y no se entrenó');
     igual(await abrir(1), [0, 0, 0], 'al hacerla atrasada no se suma a sí misma'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
+    // Italo 2026-12-26: el resumen de otra rutina, antes de empezarla, termina con lo pendiente y sus minutos extra, lo mismo que sale adentro
+    const resumen = k => pg.evaluate(k => { act('tab', 'hoy'); act('semVer', '7'); if (S.rutVer !== k) act('rutVer', String(k)); const t = document.querySelector('.rut-pend-min'); return t && [t.lastElementChild.textContent, t.nextElementSibling.children.length, t.nextElementSibling.nextElementSibling.classList.contains('rut-start')]; }, k);
+    await poner(23, [[0, 0, 99]]); igual(await resumen(1), null, 'el resumen de la saltada no se suma a sí misma');
+    const res = await resumen(2), g = await pg.evaluate(() => { const g = pendResumen(RUT[2], false); return [`+${g.min}\u00a0min`, g.filas.length, g.min > 0]; });
+    igual([res && res.slice(0, 2), res && res[2], g[2]], [g.slice(0, 2), true, true], 'el de otra rutina termina con lo pendiente y su tiempo');
+    const nombres = await pg.evaluate(() => pendResumen(RUT[2], false).filas.map(f => f[0]).sort()); await abrir(2);
+    igual(await pg.evaluate(() => [...new Set([...Object.keys(S.pend).map(si => exOf(si).n), ...[...document.querySelectorAll('.recup-it b')].map(b => b.textContent)])].sort()), nombres, 'adentro sale lo mismo'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
     // saltada dos veces: al abrirla se descuenta solo la que se va a hacer
     await poner(24, [[0, 0, 99]]); await pg.evaluate(() => act('semTog', `2,${RUT[1].id}`));
     igual(await pg.evaluate(() => [rutSaltadas()[0].n, calcPend(RUT[1].id).ex, comDiaN(RUT[1]) > 0]), [2, await pg.evaluate(() => Object.fromEntries(RUT[1].slots.map(d => [d.alts[0], d.sets]))), true], 'queda la otra vez pendiente');

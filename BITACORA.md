@@ -85,6 +85,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (hilo "Mostrar pendientes en resumen de rutina") · Lo pendiente en el resumen de la rutina
+
+- Italo pidió que, al tocar una rutina antes de empezarla, lo pendiente de otras rutinas salga al final de la lista con un tiempo extra («+15 min»). Lo hacen `pendResumen` y `pendResumenHtml` (`app/comodin.js`); la del día comodín, que ya tenía su lista, ahora también dice los minutos.
+- Muestra lo mismo que adentro: `recupSug` y el resumen comparten `sugPend`. Los minutos salen de `serMins`, la misma cuenta de `rutMins`.
+- Falta que Italo lo pruebe en su celular. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Sección de inicio UX/UI") · «Hoy» en un día libre y sin rutinas
 
 - Franco preguntó si estaba bien partir Inicio con «¿Qué entrenas hoy?». La tarjeta se queda arriba; la pregunta salía en dos casos donde no calzaba, y aceptó cambiarlos.

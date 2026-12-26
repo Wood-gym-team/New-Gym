@@ -911,6 +911,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-tag.ok { background: var(--ok-soft); color: var(--ok); }
 .rut-meta > .rut-com { color: var(--warn); font-weight: 600; }
 .rut-pend-t { display: block; margin-top: var(--e2); color: var(--warn); }
+.rut-pend-t.rut-pend-min { display: flex; justify-content: space-between; gap: var(--e2); }
 .rut-exs.rut-pend li span:last-child { color: var(--warn); }
 /* series que faltaron en rutinas ya hechas (Italo 2026-12-22) */
 .rut-pend-rojo, .rut-pend-t.rut-pend-rojo, .rut-exs.rut-pend.rut-pend-rojo li span:last-child { color: var(--bad); }
@@ -2074,7 +2075,8 @@ let DAY = [];
 // Rutinas del usuario, en el orden de la rotación ({ id, name, last, slots }). Se leen y guardan con app/datos/.
 const RUT = [];
 const useDay = k => { DAY = (RUT[k] || RUT[0] || { slots: [] }).slots; };
-const rutMins = sl => Math.round(sl.reduce((a, d) => a + d.sets * (45 + (d.type === 'comp' ? 150 : 75)) / 60 + 2, 0));
+const serMins = (d, n) => n * (45 + (d.type === 'comp' ? 150 : 75)) / 60; // minutos de n series con su descanso
+const rutMins = sl => Math.round(sl.reduce((a, d) => a + serMins(d, d.sets) + 2, 0));
 const PRANK = { alta:3, media:2, baja:1 };
 // orden de hoy (se puede cambiar arrastrando); no toca la rutina guardada
 // slot nuevo con un solo ejercicio (A) y valores de partida según si es compuesto o aislado
