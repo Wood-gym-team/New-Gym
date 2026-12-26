@@ -23,16 +23,17 @@ Lo pidió Franco (2026-12-25): que ningún ejercicio de la app se muestre con fo
   - [ ] Más adelante, cuando la app anote segundos: sentadilla en la pared, hollow, L-sit, pino en la pared, front lever y planche con rodillas recogidas.
 - [x] **8 nuevos** (Franco, 2026-12-26), en `ej_nuevos.py`: plancha Copenhague, nórdico inverso, flexión de cadera con banda, abducción de lado en el suelo y de pie con banda, sentadilla con cinturón, flexión plus y flexiones en anillas.
 - [x] **12 nuevos más** (Franco, 2026-12-26), en `ej_nuevos2.py`: curl de espaldas a la polea, hip thrust a una pierna y con banda, zancada con el pie de adelante elevado, rotación interna en polea, remo con mochila, flexión esfinge y explosiva, fondos en barra recta, limpiaparabrisas, buenos días y face pull con banda.
-- [ ] 5. **Versión mujer** de todos (Franco, 2026-12-26: que la creación sea idéntica a la de Italo e igual de meticulosa).
+- [ ] 5. **Versión mujer** (Franco, 2026-12-26: que la creación sea idéntica a la de Italo e igual de meticulosa). **Solo en los ejercicios que más hacen las mujeres**, como hip thrust, glúteo, pierna y tren inferior; no los 361, por cómputo y peso.
   - [x] Cuerpo: `mujer.py` lo esculpe desde el de Italo y lo compara con medidas de personas. Termina en `MEDIDAS OK`.
   - [x] Esqueleto, manos, músculos, short, top, zapatillas y moño: `ropa.py mujer`. El top es angosto atrás para que se vean dorsales y trapecio; adelante se tiñe de rojo cuando trabaja el pecho, igual que el short con los glúteos.
-  - [ ] **Que Franco e Italo aprueben la forma** (`lamina.py`). Hasta entonces no se dibujan las animaciones.
-  - [ ] Ajustar las posturas que no calzan con su cuerpo hasta que las 361 terminen en `BIOMECÁNICA OK`, sin mover las de él. Medidas el 2026-12-26: **336 cumplen sin tocar nada** y 25 no.
+  - [ ] **Terminar el diseño.** Franco aprobó el cuerpo como base (2026-12-26) y lo va corrigiendo con imágenes de referencia. Hasta entonces no se ajustan posturas ni se dibujan animaciones.
+  - [ ] Elegir la lista de ejercicios. El catálogo tiene 100 con foco en tren inferior.
+  - [ ] Ajustar las posturas de esa lista que no calzan con su cuerpo hasta que terminen en `BIOMECÁNICA OK`, sin mover las de él. Medidas el 2026-12-26, de las 361 **336 cumplen sin tocar nada** y 25 no; de tren inferior son 9: `peso_muerto`, `hack_barra`, `bulgara`, `rumano_smith`, `sentadilla_frontal`, `sentadilla_banda`, `sentadilla_sumo_mancuerna`, `curl_femoral_banda` y `curl_femoral_deslizante`. Hay que volver a medir si cambia el cuerpo.
     - Mancuernas que tocan la cadera, el muslo o el pecho (8): `curl_mancuernas`, `curl_alterno`, `curl_martillo`, `curl_martillo_alterno`, `curl_martillo_cruzado`, `curl_inclinado`, `remo_pecho_apoyado`, `bulgara`.
     - Busto o moño que tocan el banco, el suelo o la máquina (5): `remo_banco_barra`, `curl_femoral_banda`, `curl_femoral_deslizante`, `flexion_pino`, `rumano_smith`.
     - Ángulo o distancia pasados por poco (12): `press_banca_barra`, `press_inclinado_barra`, `press_inclinado_smith`, `remo_maquina`, `remo_t`, `peso_muerto`, `hack_barra`, `flexion_pseudoplancha`, `jalon_pecho`, `sentadilla_sumo_mancuerna`, `sentadilla_frontal`, `sentadilla_banda`.
     - Además, colgada de la barra la mano queda 1 a 2 cm corta en `dominadas`, `pies_barra` y `muscle_up`.
-  - [ ] Dibujar las 361 y decidir cómo se elige en la app.
+  - [ ] Dibujar esos ejercicios y decidir cómo se elige en la app.
 
 ## Falta ciencia
 

@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Versión mujer del muñeco: aprobar la forma** (Franco lo pidió el 2026-12-26). El cuerpo ya está armado con su esqueleto y ropa; falta que Franco e Italo digan si es así, con o sin moño. Después se ajustan las posturas y se dibujan los 361. Pasos en `herramientas/muneco-3d/PLAN.md`, etapa 5.
+- [ ] **Versión mujer del muñeco: terminar el diseño** (Franco, 2026-12-26). El cuerpo sacado del modelo de Italo queda como base y Franco lo va corrigiendo con imágenes. Después se elige la lista de ejercicios que más hacen las mujeres (glúteo, pierna y tren inferior, no los 361), se ajustan sus posturas y se dibujan. Falta contarle a Italo. Pasos en `herramientas/muneco-3d/PLAN.md`, etapa 5.
 - [ ] **Muñeco 3D de Inicio** (Franco, 2026-12-26): probarlo en iPhone y Android (que gire suave, que la página siga bajando con el dedo encima y que se entienda el aviso) y contarle a Italo, que había aprobado el dibujado de frente y espalda.
 - [ ] **Rachas: confirmar las reglas** (2026-12-26): que se cuenten por semana, partir en 3 días y el 80 % de las series. Franco e Italo.
 - [ ] **Semana en curso en gris brillante** (2026-12-26): contarle a Italo, porque ajusta los colores que él pidió para Cumplimiento el 2026-12-21.
@@ -79,6 +79,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (sesión "Sección progreso") · La versión mujer va solo en algunos ejercicios
+
+- Franco vio el cuerpo de mujer: le sirve como diseño principal y lo va a ir corrigiendo con indicaciones e imágenes de referencia.
+- Cambia lo que decía el plan: no se dibujan los 361 ejercicios con ella, solo los que más hacen las mujeres (hip thrust, glúteo, pierna y tren inferior). Es por cómputo y peso. Anotado en `DECISIONES.md`.
+- Pendiente: sus correcciones al diseño, y después la lista de ejercicios. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Sección progreso") · Cuerpo de mujer del muñeco, por aprobar
 
