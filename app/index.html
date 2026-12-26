@@ -78,7 +78,7 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --tag: #6B4FC4;
   --tag-soft: #ECE6FA;
   --mus: #C0392B; --mus-0: #F2D3CF; --mus-off: #DCE1E8; --mus-dim: #BFC7D2;
-  --fig-base: #E98111; --fig-naranja: #DF6D2F; --fig-coral: #DE2B2B;
+  --fig-base: #E98111; --fig-naranja: #DF6D2F; --fig-coral: #DE2B2B; --fig-sec: #C49C4F;
   /* corte de tronco del puntaje (Italo 2026-12-03) */
   --tronco-centro: #F7E6CA; --tronco-borde: #DDB07D; --tronco-anillo: rgba(132, 78, 36, .20); --tronco-aro: #C9965F;
   /* Medidas (Franco 2026-12-24, docs/plan-diseno-movil.md): 7 tamaños de letra y 5 espacios. No metas otros sueltos.
@@ -388,6 +388,9 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .exi-h { font-family: var(--display); font-size: var(--t-texto); margin: var(--e1) 0 calc(-1 * var(--e1)); }
 .exi-l { margin: 0; padding-left: var(--e4); display: flex; flex-direction: column; gap: var(--e1); font-size: var(--t-texto); line-height: 1.4; }
 .exi-l.ojo li::marker { color: var(--bad); }
+.exi-mus { display: flex; align-items: baseline; gap: var(--e2); margin: 0; font-size: var(--t-texto); line-height: 1.5; }
+.exi-mus i { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--fig-coral); transform: translateY(2px); }
+.exi-mus.sec i { background: repeating-linear-gradient(135deg, #948358 0 1.5px, var(--fig-sec) 1.5px 5px); }
 .exi-fig { display: flex; justify-content: center; gap: var(--e3); margin: var(--e1) 0 var(--e1); }
 .exi-fig .bf-fig .bodyfig { height: 190px; width: auto; display: block; }
 .opt-cap { margin: calc(-1 * var(--e1)) 0 0; font-size: var(--t-chico); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -74,6 +74,37 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Ficha con cuerpo gris, aprobada
+
+- A Franco e Italo les gusta (lo dijo Franco). La leyenda dice «Principal» y «Secundario».
+- El cuerpo gris queda **solo en la ficha de cada ejercicio**. En el resto de la app el muñeco sigue color madera. `probar_app.cjs` lo revisa.
+- Pendiente: mirarla en un celular de verdad. Commit: el de este PR.
+
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Líneas finas en los secundarios de la ficha
+
+- Franco pidió algo muy minimalista dentro del color de los secundarios, para separarlos más del principal. Entre difuminado, líneas finas y puntos, eligió las **líneas finas**: el dorado las lleva muy suaves y el rojo sigue parejo.
+- Pendiente: que Italo lo mire. Commit: el de este PR.
+
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Secundarios más suaves en la ficha
+
+- Franco eligió el cuerpo gris de la entrada de abajo, pero pidió bajar el amarillo para que a simple vista el rojo sea el protagonista.
+- Los secundarios pasan a un dorado apagado (`FICHA` en `app/muneco.js` y `--fig-sec` en `app/index.html`). Se probaron cuatro tonos en tema oscuro y claro.
+- Pendiente: que Italo lo mire. Commit: el de este PR.
+
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Ficha con cuerpo gris, principal rojo y secundarios amarillos
+
+- Reemplaza las rayas de la entrada de abajo, que no llegaron a publicarse: a Franco le pareció que el color se perdía.
+- En la ficha, el muñeco va gris. El principal lleva el rojo de siempre (o el color que cada persona elige en Cuenta) y los secundarios, amarillo. La leyenda se mantiene.
+- En `app/muneco.js`, `html(niveles, vista, true)` usa esos colores. El resto de los muñecos de la app no cambia.
+- Pendiente: que Franco e Italo lo miren. Commit: el de este PR.
+
+## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Principal lleno, secundarios rayados
+
+- Franco prefirió no cambiar los colores de las animaciones, pero pidió que se note la diferencia entre el músculo principal y los secundarios.
+- En la ficha de cada ejercicio, el muñeco pinta lleno el principal y **rayados** los secundarios, con el mismo rojo. Arriba va la leyenda: «Principal: …» y «También trabaja: …». Sigue los colores que cada persona elige en Cuenta.
+- En `app/muneco.js`, un nivel con `raya: true` va rayado (en la clave queda como número negativo). El resto de los muñecos de la app no cambia.
+- Pendiente: que Franco lo mire. Commit: el de este PR.
+
 ## 2026-12-25 · Claude (sesión "Imágenes propias de ejercicios") · Músculos secundarios parejos
 
 - Franco aprobó aplicar los músculos secundarios que tienen estudio: 62 ejercicios suman lo mismo que los demás de su movimiento (regla en `DECISIONES.md`, fuentes en `docs/auditoria.md`). Corrige lo de la entrada de abajo, que decía que los músculos no se tocaban.
