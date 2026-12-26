@@ -26,14 +26,11 @@ Lo pidió Franco (2026-12-25): que ningún ejercicio de la app se muestre con fo
 - [ ] 5. **Versión mujer** (Franco, 2026-12-26: que la creación sea idéntica a la de Italo e igual de meticulosa). **Solo en los ejercicios que más hacen las mujeres**, como hip thrust, glúteo, pierna y tren inferior; no los 361, por cómputo y peso.
   - [x] Cuerpo: `mujer.py` lo esculpe desde el de Italo. Suaviza el relieve de los músculos, le da la forma por partes y la compara con medidas de personas. Termina en `MEDIDAS OK`.
   - [x] Esqueleto, manos, músculos, short, top, zapatillas y moño: `ropa.py mujer`. El top es angosto atrás para que se vean dorsales y trapecio; adelante se tiñe de rojo cuando trabaja el pecho, igual que el short con los glúteos.
-  - [ ] **Terminar el diseño.** Franco aprobó el cuerpo como base (2026-12-26) y lo va corrigiendo. Primera corrección, del mismo día: lo encontró muy de culturista y lo quiere natural, delgado arriba y con más volumen abajo. Está hecha y falta que la apruebe. Hasta entonces no se ajustan posturas ni se dibujan animaciones.
-  - [ ] Elegir la lista de ejercicios. El catálogo tiene 100 con foco en tren inferior.
-  - [ ] Ajustar las posturas de esa lista que no calzan con su cuerpo hasta que terminen en `BIOMECÁNICA OK`, sin mover las de él. Medidos el 2026-12-26 los 100 de tren inferior con el cuerpo nuevo, **88 cumplen sin tocar nada** y 12 no. Hay que volver a medir si cambia el cuerpo. Los de tren superior no se midieron con este cuerpo, porque ella no los hace.
-    - Mancuernas que tocan la cadera o el muslo, que ahora son más anchos (5): `bulgara`, `step_ups`, `zancadas`, `zancada_atras` y `zancada_pie_elevado`.
-    - Partes que tocan la máquina (2): el moño en `rumano_smith` y el muslo en `curl_femoral_tumbado`, que se hunde en el banco apenas más de lo permitido.
-    - Ángulo o distancia fuera de rango (5): `hack_barra`, `peso_muerto`, `pull_through`, `sentadilla_frontal` y `sentadilla_sumo_mancuerna`.
-    - Además, la mano no llega a su lugar en `sentadilla_camaron` (5 cm) y `hip_thrust_maquina` (2 cm).
-  - [ ] Dibujar esos ejercicios y decidir cómo se elige en la app.
+  - [x] Diseño: Franco encontró la primera versión muy de culturista y la pidió natural, delgada arriba y con más volumen abajo. Aprobó la corregida el 2026-12-26.
+  - [x] Lista: 25 de los 100 con foco en tren inferior. De dónde sale, más abajo.
+  - [x] Posturas: las 25 terminan en `BIOMECÁNICA OK` con ella. Hubo que ajustar 6 sin mover las de él: `bulgara`, `step_ups` y `zancadas` (la mancuerna tocaba la cadera), `curl_femoral_tumbado` (el muslo se hundía en el banco), `peso_muerto` (agarre y cadera fuera de rango) y `hip_thrust_maquina` (la mano no llegaba a la barra).
+  - [x] Dibujarlas y mostrarlas en la app solo si la persona es mujer.
+  - [ ] Si algún día se suman más, estos de tren inferior no calzan con su cuerpo y hay que ajustarlos antes: `rumano_smith`, `hack_barra`, `pull_through`, `sentadilla_frontal`, `sentadilla_sumo_mancuerna`, `sentadilla_camaron`, `zancada_atras` y `zancada_pie_elevado`. Los de tren superior no se midieron con este cuerpo.
 
 ## Falta ciencia
 
@@ -50,6 +47,20 @@ En estos 41 está comprobado que las articulaciones no pasan su límite normal, 
   - Los 8 del 2026-12-26 tienen estudio del ejercicio o del músculo, pero ninguno que se haya podido leer da los grados: cuánto baja la cadera en la Copenhague, cuánto se echa atrás el nórdico inverso y cuánto se abre la pierna son criterio.
   - De los 12 siguientes del 2026-12-26, limpiaparabrisas no tiene ningún estudio. Zancada con pie elevado, remo con mochila, flexión esfinge, fondos en barra recta, buenos días con banda y face pull con banda se apoyan en estudios de un ejercicio parecido. Los otros cinco tienen estudio del ejercicio o de uno casi igual, leído por su resumen, que no da los grados.
   - Con estudio del músculo o de un ejercicio parecido, pero no de sus ángulos: flexión en pica y de pino, pseudoplancha, sentadilla pistola hasta el fondo, press de pecho y de hombro con banda, paso sobre la barra del muscle-up.
+
+## De dónde sale la lista de la mujer
+
+| Por qué está | Ejercicios |
+|---|---|
+| Entre los que más anotan las mujeres (StrengthLog 2025, parte de todas sus series) | Sentadilla con barra (7,7 %), peso muerto (5,4 %), prensa (2,7 %), extensión de cuádriceps (2,7 %), hip thrust (2,0 %), peso muerto rumano (1,7 %), búlgara (1,4 %), curl femoral sentado (1,3 %) y tumbado (1,2 %), peso muerto con piernas rígidas (1,1 %) y abductores en máquina (1,0 %) |
+| Sale en guías de glúteo y pierna para mujeres (Hevy, The Gym Group, Fiturely) | Patada de glúteo en polea y en cuadrupedia, puente de glúteo, hip thrust en Smith, step-ups y sentadilla goblet |
+| Lo usan los planes que arma la app | Sentadilla hack, rumano con mancuernas, curl femoral de pie, prensa con pies bajos, sissy y extensión de espalda |
+| Las mujeres entrenan más los aductores que los hombres (StrengthLog) | Aductores en máquina |
+| Criterio, sin un dato propio | Zancadas con mancuernas |
+
+- Las mujeres hacen 830 % más hip thrust y 42 % más prensa que los hombres ([StrengthLog](https://www.strengthlog.com/most-popular-exercises/)). En [Boostcamp](https://www.boostcamp.app/state-of-lifting/gender), abductores en máquina y hip thrust son el 9.º y el 10.º de las mujeres que recién parten. En [Fitbod](https://fitbod.me/blog/fitbod-2025-state-of-strength-report/), entrenan glúteos 56 % más.
+- Son datos de quienes usan esas apps, no de todas las mujeres. Se leyeron en extractos del buscador, porque StrengthLog y Boostcamp están bloqueados desde la sesión.
+- Guías: [Hevy](https://www.hevyapp.com/lower-glute-exercises/), [The Gym Group](https://www.thegymgroup.com/blog/best-leg-and-glute-exercises-for-women/), [Fiturely](https://fiturely.com/glute-exercises-for-women/).
 
 ## De dónde salen las medidas de la mujer
 

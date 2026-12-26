@@ -40,6 +40,7 @@ function viewLogin() {
       <input class="txt" id="lgMail" type="email" autocomplete="email" inputmode="email" value="${esc(L.email || '')}">
       ${crear ? `<label class="small muted" for="lgNombre">Nombre</label>
       <input class="txt" id="lgNombre" type="text" autocomplete="name" autocapitalize="words" value="${esc(L.nombre || '')}">
+      ${sexoCampo(L.sexo, 'small muted')}
       <label class="small muted" for="lgPeso">Peso corporal (kg)</label>
       <input class="txt" id="lgPeso" inputmode="decimal" required value="${esc(L.peso || '')}" aria-describedby="lgPesoAyuda">
       <small class="small muted" id="lgPesoAyuda">Para calcular la carga de dominadas, fondos y otros con tu cuerpo. Lo puedes cambiar en Cuenta.</small>` : ''}
@@ -327,10 +328,15 @@ const cuentaFila = (a, titulo, bajada, { href, clase = '', v } = {}) => {
   return href ? `<a class="hs-row cuenta-fila ${clase}" href="${href}">${dentro}</a>` : `<button class="hs-row cuenta-fila ${clase}" data-a="${a}"${v ? ` data-v="${v}"` : ''}>${dentro}</button>`;
 };
 const cuentaGrupo = (titulo, filas) => { filas = filas.filter(Boolean); return filas.length ? `<span class="eyebrow cuenta-eyebrow">${titulo}</span><section class="card cuenta-grupo">${filas.join('')}</section>` : ''; };
+// Mujer u hombre: decide el muñeco que muestra los ejercicios (Franco 2026-12-26). Es opcional: tocar el elegido lo quita
+const SEXOS = { mujer: 'Mujer', hombre: 'Hombre' };
+const sexoCampo = (cur, clase) => `<span class="${clase}" id="sexoT">Sexo · opcional</span>
+    <div class="seg" role="group" aria-labelledby="sexoT" aria-describedby="sexoAyuda">${Object.entries(SEXOS).map(([k, t]) => `<button type="button" class="${cur === k ? 'on' : ''}" data-a="sexoElegir" data-v="${k}" aria-pressed="${cur === k}">${t}</button>`).join('')}</div>
+    <small class="small muted" id="sexoAyuda">Decide el muñeco que te muestra los ejercicios.</small>`;
 function perfilFila() {
-  const { pesoKg, alturaCm } = S.perfil || {};
+  const { pesoKg, alturaCm, sexo } = S.perfil || {};
   // desde Cuenta abre su propia página (Italo 2026-12-22); desde otras partes sigue siendo ventana
-  return cuentaFila('perfilAbrir', 'Datos personales', `${pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar'} · ${alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar'}`, { v: 'pagina' });
+  return cuentaFila('perfilAbrir', 'Datos personales', `${SEXOS[sexo] ? `${SEXOS[sexo]} · ` : ''}${pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar'} · ${alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar'}`, { v: 'pagina' });
 }
 function guiaFila() {
   const n = Object.keys(AYUDAS).filter(conAyuda).length, nivel = NIVELES[S.guia?.experiencia];
@@ -378,6 +384,7 @@ function perfilForm() {
     <input class="txt" id="perfilPeso" inputmode="decimal" value="${esc(F.peso)}" ${F.guardando ? 'disabled' : ''}>
     <label class="small" for="perfilAltura">Altura (cm) · opcional</label>
     <input class="txt" id="perfilAltura" inputmode="decimal" value="${esc(F.altura)}" ${F.guardando ? 'disabled' : ''}>
+    ${sexoCampo(F.sexo, 'small')}
     ${F.error ? `<p class="small" role="alert">${esc(F.error)}</p>` : ''}
     <button class="btn primary block" data-a="perfilGuardar" ${F.guardando ? 'disabled' : ''}>${F.guardando ? 'Guardando…' : 'Guardar'}</button>
     ${F.pagina ? '' : `<button class="btn ghost block" data-a="perfilCerrar" ${F.guardando ? 'disabled' : ''}>${F.nuevo ? 'Ahora no' : 'Cancelar'}</button>`}`;
@@ -569,8 +576,8 @@ const CUENTA_ACC = {
   hsCerrar() { S.hsEditar = false; render(); },
   lgModo() { const L = S.loginF; L.modo = L.modo === 'crear' ? 'entrar' : 'crear'; L.error = null; L.sinConfirmar = false; L.email = document.getElementById('lgMail')?.value || L.email; render(); },
   perfilAbrir(modo) {
-    const { pesoKg, alturaCm } = S.perfil || {};
-    S.perfilF = { peso: pesoKg ?? '', altura: alturaCm ?? '', nuevo: modo === 'nuevo', pagina: modo === 'pagina' };
+    const { pesoKg, alturaCm, sexo } = S.perfil || {};
+    S.perfilF = { peso: pesoKg ?? '', altura: alturaCm ?? '', sexo: sexo ?? null, nuevo: modo === 'nuevo', pagina: modo === 'pagina' };
     if (modo === 'pagina') { S.pag = 'perfil'; window.scrollTo(0, 0); render(); return; }
     render();
     document.getElementById('perfilPeso')?.focus({ preventScroll: true });
@@ -580,6 +587,12 @@ const CUENTA_ACC = {
     if (S.perfilF?.pagina) S.pag = null;
     S.perfilF = null;
     render();
+  },
+  // sin redibujar: así no se pierde lo que ya está escrito en el formulario
+  sexoElegir(v) {
+    const F = S.perfilF || S.loginF; if (!F || F.guardando || F.ocupado) return;
+    F.sexo = F.sexo === v ? null : v;
+    document.querySelectorAll('[data-a="sexoElegir"]').forEach(b => { const on = b.dataset.v === F.sexo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   },
   async perfilGuardar() {
     const F = S.perfilF;
@@ -593,9 +606,9 @@ const CUENTA_ACC = {
     if (F.error) { render(); return; }
     F.guardando = true; render();
     try {
-      const perfil = { pesoKg, alturaCm };
+      const perfil = { pesoKg, alturaCm, sexo: F.sexo };
       await DB.ajustes.guardar({ perfil });
-      S.perfil = perfil;
+      ponerPerfil(perfil);
       if (F.pagina) S.pag = null;
       S.perfilF = null;
       // fuera de Cuenta, un aviso breve de dónde se cambian después (Italo 2026-12-10)
@@ -624,7 +637,7 @@ const CUENTA_ACC = {
     L.ocupado = true; L.error = null; render();
     try {
       if (crear) {
-        const r = await DB.cuenta.crear(email, pass, nombre, pesoKg);
+        const r = await DB.cuenta.crear(email, pass, nombre, pesoKg, L.sexo);
         if (r.confirmarCorreo) { L.ocupado = false; L.modo = 'entrar'; L.revisar = email; render(); return; }
       } else await DB.cuenta.entrar(email, pass);
       L.ocupado = false; await entrarApp();

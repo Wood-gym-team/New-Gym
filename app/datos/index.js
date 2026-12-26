@@ -217,9 +217,9 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   const cuenta = {
     usuario: () => usuario,
-    async crear(email, contrasena, nombre, pesoInicialKg) {
+    async crear(email, contrasena, nombre, pesoInicialKg, sexoInicial) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
-      const r = await remoto.crearCuenta(email, contrasena, nombre, aqui(), pesoInicialKg);
+      const r = await remoto.crearCuenta(email, contrasena, nombre, aqui(), pesoInicialKg, sexoInicial);
       if (r.pase) await alEntrar(r.pase);
       return { confirmarCorreo: r.confirmarCorreo };
     },
@@ -375,7 +375,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
       // posteriores de la cuenta, incluso un peso borrado, tienen prioridad.
       const inicial = usuario?.pesoInicialKg;
       return Number.isFinite(inicial) && inicial > 0 && !Object.hasOwn(datos, 'perfil')
-        ? { ...datos, perfil: { pesoKg: inicial } } : datos;
+        ? { ...datos, perfil: { pesoKg: inicial, ...(usuario.sexoInicial ? { sexo: usuario.sexoInicial } : {}) } } : datos;
     },
     guardar: (cambios) => enTurno(async () => {
       const id = ID_AJUSTES();
@@ -480,7 +480,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   // Todo lo de la cuenta (o de este celular, sin cuenta), para descargarlo.
   async function exportar() {
-    const datos = { app: 'Woodgym', exportado_en: ahora(), cuenta: usuario ? { email: usuario.email, nombre: usuario.nombre, peso_inicial_kg: usuario.pesoInicialKg } : null };
+    const datos = { app: 'Woodgym', exportado_en: ahora(), cuenta: usuario ? { email: usuario.email, nombre: usuario.nombre, peso_inicial_kg: usuario.pesoInicialKg, sexo_inicial: usuario.sexoInicial } : null };
     for (const t of TABLAS) datos[t] = vivas(await local.todas(t)).map(limpiar);
     return datos;
   }

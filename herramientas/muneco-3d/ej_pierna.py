@@ -67,7 +67,9 @@ def extension_espalda(k):
     b=c+n*.05; to=(h('calf_l',J['foot_l.head'])+h('calf_r',J['foot_r.head']))/2; f=to+n*.02+d*.142; tubo(b-d*.06,b+d*.56,E['marco'],.055); caja(f-n*.03,(.42,.26,.03),E['hierro'],ejes=[[1,0,0],n,d],bis=.008); cil(to-n*.115-d*.03-A3([.21,0,0]),to-n*.115-d*.03+A3([.21,0,0]),.045,E['tapiz'],16); tubo(f+n*.10,(0,(f+n*.10)[1],.03),E['marco'],.05)
     for s in(1,-1): tubo(to-n*.115-d*.03+A3([s*.21,0,0]),f-n*.02+A3([s*.21,0,0]),E['marco'],.03)
     w=b+d*.10; tubo(w,(0,w[1]-.06,.03),E['marco'],.055); tubo((0,w[1]-.10,.03),(0,(f+n*.10)[1]+.10,.03),E['marco'],.055); [tubo((-.28,y,.025),(.28,y,.025),E['marco']) for y in(w[1]-.08,(f+n*.10)[1]+.05)]; return dict(az=70,el=10)
-def _mancuernas_al_costado(R,x=.10,cod=6): return lambda h,R:lados(lambda s:brazo(h,s,esp((x,.0,-1),s),esp((x*.4,-.06,-1),s),(0,1,-.06)))
+def _mancuernas_al_costado(R,x=.10,cod=6):
+    # ella separa más los brazos, para que las mancuernas no le toquen la cadera
+    a,b=segun((x,x*.4),(x+.09,x*.9)); return lambda h,R:lados(lambda s:brazo(h,s,esp((a,.0,-1),s),esp((b,-.06,-1),s),(0,1,-.06)))
 def bulgara(k):
     E=equipo(); inc=L(8,20,k); zb=.42; cy,cz=L((.10,.84),(.13,.545),k)
     q=math.radians(L(42,8,k)); f=A3([0,math.cos(q),-math.sin(q)]); atras=(tuple(A3([-.10,.78,zb-.032-.051*k+.07*k*k])-f*.19),tuple(f),(-.10,-1,-.6),(0,-math.sin(q),-math.cos(q)),0)
@@ -96,7 +98,7 @@ def extension_cuadriceps(k): E,V,h,R,ro=_maquina_sentada(k,'extension_cuadriceps
 def curl_femoral_sentado(k):
     E,V,h,R,ro=_maquina_sentada(k,'curl_femoral_sentado',L(6,102,k),-.092); q=V[(W0[:,[IX['thigh_l'],IX['thigh_r']]].sum(1)>.7)&(np.abs(V[:,1]-ro[1]-.10)<.05)]; z=q[:,2].max()+.045; cil((-.22,ro[1]+.10,z),(.22,ro[1]+.10,z),.047,E['tapiz'],16); tubo((-.30,ro[1]+.10,z),(-.30,ro[1],ro[2]),E['marco'],.04); cil((-.30,ro[1]+.10,z),(-.20,ro[1]+.10,z),.016,E['acero'],10); pila(E,0,.80,L(0,.30,k)); return dict(az=84,el=5)
 def curl_femoral_tumbado(k):
-    E=equipo(); z=.62; r=math.radians(L(5,112,k)); g=math.radians(8); up=A3([0,-math.cos(g),-math.sin(g)*0+math.sin(g)*0]); up=A3([0,-1,.07]); fr=A3([0,-.07,-1]); cad=A3([0,0,z+.122]); th=nz(A3([0,1,-.055])); f=th*math.cos(r)+nz(A3([0,.055,1]))*math.sin(r)
+    E=equipo(); z=.62; r=math.radians(L(5,112,k)); g=math.radians(8); up=A3([0,-math.cos(g),-math.sin(g)*0+math.sin(g)*0]); up=A3([0,-1,.07]); fr=A3([0,-.07,-1]); cad=A3([0,0,z+segun(.122,.132)]); th=nz(A3([0,1,-.055])); f=th*math.cos(r)+nz(A3([0,.055,1]))*math.sin(r)
     V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*.215,-.66,z-.17),(0,.35,-1),(SG[s]*.8,.6,.1))),lambda h,R:lados(lambda s:pie(h,s,th+A3([SG[s]*.02,0,0]),f,(0,0,-1),pf=5)),cadera=cad,arriba=up,frente=fr,curva=(0,-2,-2),cuello=(0,-2),hombro=.05); viste('curl_femoral_tumbado',V)
     caja((0,-.16,z-.035),(.34,.90,.07),E['tapiz'],bis=.02); tubo((0,-.60,z-.09),(0,.40,z-.09),E['marco']); [(tubo((0,y,.05),(0,y,z-.11),E['marco']),tubo((-.27,y,.025),(.27,y,.025),E['marco'])) for y in(-.55,.18)]; tubo((0,-.55,.03),(0,.95,.03),E['marco'],.05)
     for s in 'lr': c=A3(M[s][0]); manilla(c,M[s][1],E,l=.06); cil(c+nz(M[s][1])*-.05,(SG[s]*.10,-.60,z-.08),.013,E['acero'],8)

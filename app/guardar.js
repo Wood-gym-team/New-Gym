@@ -147,7 +147,14 @@ async function leerRegistro() {
   const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
   S.lastDone = ult ? ult.k : RUT.length - 1;
   // ejercicios de las rutinas (quietos y en movimiento): se piden para que el service worker las guarde y se vean sin señal
-  RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMG[a] ? [IMG[a], movDe(a, 'avif')] : []).forEach(src => { const im = new Image(); im.src = src; }))));
+  pedirDibujos();
+}
+function pedirDibujos() { RUT.forEach(r => r.slots.forEach(d => d.alts.forEach(a => (IMG[a] ? [IMG[a], movDe(a, 'avif')] : []).forEach(src => { const im = new Image(); im.src = src; })))); }
+// Los datos personales de la cuenta. Si es mujer, los ejercicios y el muñeco de Inicio pasan a su versión
+function ponerPerfil(perfil) {
+  S.perfil = perfil || {}; const ella = S.perfil.sexo === 'mujer';
+  if (ella === ELLA) return;
+  ELLA = ella; ponerDibujos(); pedirDibujos(); window.MUNECO3D.cuerpo(S.perfil.sexo);
 }
 
 // ¿La última vez se subió el peso? La sesión que sigue valida ese salto (plan, en index.html; regla de Italo 2026-11-24).
@@ -203,7 +210,7 @@ async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   // con «Series por semana» abierta no se pisa lo que se está editando: se guarda al cerrar
   if (!S.metasVer) META = metasDe(a.metas);
-  S.perfil = a.perfil || {}; S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {}; S.racha = a.racha || {};
+  ponerPerfil(a.perfil); S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {}; S.racha = a.racha || {};
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;

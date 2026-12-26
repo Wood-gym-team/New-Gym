@@ -2076,8 +2076,12 @@ Object.entries(CAT.EX).forEach(([id, e]) => { TEC[id] = { como: e.como, ojo: e.c
 // y tarjetas, y <id>.avif el movimiento completo. El service worker los guarda para verlos sin señal.
 const IMG = {};
 // Un dibujo corregido lleva ?v=N (`dibujo` en data/ejercicios.json): el celular guarda cada archivo y no lo vuelve a pedir
-const movDe = (id, tipo) => `mov/${id}.${tipo}${CAT.EX[id].mv ? `?v=${CAT.EX[id].mv}` : ''}`;
-Object.keys(CAT.EX).forEach(id => { IMG[id] = movDe(id, 'webp'); });
+// Los ejercicios que más hacen las mujeres tienen además su versión, en mov/mujer/ (`mujer` en data/ejercicios.json). Se usa
+// solo si la persona es mujer (Cuenta → Datos personales); en los demás se ve el hombre (Franco 2026-12-26)
+let ELLA = false;
+const movDe = (id, tipo) => { const { mv, mj } = CAT.EX[id], suya = ELLA && mj, v = suya ? mj : mv; return `mov/${suya ? 'mujer/' : ''}${id}.${tipo}${v > 1 ? `?v=${v}` : ''}`; };
+const ponerDibujos = () => Object.keys(CAT.EX).forEach(id => { IMG[id] = movDe(id, 'webp'); });
+ponerDibujos();
 // En movimiento; queda quieto si el celular pide menos movimiento o no lee AVIF
 const exMov = id => `<picture><source type="image/avif" media="(prefers-reduced-motion: no-preference)" srcset="${movDe(id, 'avif')}"><img src="${IMG[id]}" alt="" draggable="false"></picture>`;
 const SHORT = {};

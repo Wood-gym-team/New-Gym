@@ -63,6 +63,8 @@ def main():
             **({"par": e["par"]} if e.get("par") else {}),
             # vez que se dibujó: va en la dirección de la animación para que el celular pida la nueva (2026-12-25)
             **({"mv": e["dibujo"]} if e.get("dibujo", 1) > 1 else {}),
+            # tiene además la versión mujer, y cuántas veces se dibujó (Franco 2026-12-26)
+            **({"mj": e["mujer"]} if e.get("mujer") else {}),
         }
     # rutinas base para quien parte (Italo 2026-12-05): plantillas que se copian a las rutinas propias
     base = json.loads((RAIZ / "data/rutinas-base.json").read_text(encoding="utf-8"))["planes"]

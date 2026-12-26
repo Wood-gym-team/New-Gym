@@ -14,14 +14,14 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-26 | Claude (sesión "Sección progreso") | `claude/bold-franklin-7pqws4` | Versión mujer del muñeco: `herramientas/muneco-3d/` (`mujer.py`, `ropa.py`, `pose.py`, `escena.py`, `biomecanica.py`). No toca la app |
+| 2026-12-26 | Claude (sesión "Sección progreso") | `claude/bold-franklin-7pqws4` | Versión mujer del muñeco: `herramientas/muneco-3d/` y, en la app, `cuenta.js`, `guardar.js`, `muneco-3d.js`, `sw.js`, `datos/`, `privacidad.html` y `movDe` en `index.html` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
-- [ ] **Versión mujer del muñeco: terminar el diseño** (Franco, 2026-12-26). El cuerpo sacado del modelo de Italo queda como base y Franco lo va corrigiendo. La primera corrección (menos culturista: delgada arriba y con volumen abajo) está hecha y falta que la apruebe. Después se elige la lista de ejercicios que más hacen las mujeres (glúteo, pierna y tren inferior, no los 361), se ajustan sus posturas y se dibujan. Falta contarle a Italo. Pasos en `herramientas/muneco-3d/PLAN.md`, etapa 5.
+- [ ] **Versión mujer del muñeco: contarle a Italo** (Franco, 2026-12-26). Está en 25 ejercicios y en Inicio, y se ve solo si la persona es mujer. Que mire también la pregunta nueva, «Sexo», y el cambio en la política de privacidad, donde figura como responsable. Quien ya tiene cuenta lo elige en Cuenta → Datos personales.
 - [ ] **Muñeco 3D de Inicio** (Franco, 2026-12-26): probarlo en iPhone y Android (que gire suave, que la página siga bajando con el dedo encima y que se entienda el aviso) y contarle a Italo, que había aprobado el dibujado de frente y espalda.
 - [ ] **Rachas: confirmar las reglas** (2026-12-26): que se cuenten por semana, partir en 3 días y el 80 % de las series. Franco e Italo.
 - [ ] **Semana en curso en gris brillante** (2026-12-26): contarle a Italo, porque ajusta los colores que él pidió para Cumplimiento el 2026-12-21.
@@ -33,7 +33,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Fondos asistidos en máquina** (2026-12-25): se siguen anotando como una máquina cualquiera, así que más ayuda se lee como más peso. Pasarlo a «Ayuda» daría vuelta lo que la gente ya anotó: hay que decidir qué hacer con eso.
 - [x] **El conector de IA no ve la ayuda de banda o máquina** (corregido el 2026-12-25; ya pasaba en dominadas): la nube la guarda aparte y `supabase/functions/mcp` recibe esas series sin peso.
 - [ ] **Borrar `app/fotos/` y `scripts/armar_miniaturas.py`**, que ya no se usan, cuando las animaciones lleven unos días publicadas.
-- [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 341 del catálogo ya tienen postura medida y animación. Faltan los que se aguantan por tiempo (la app anota repeticiones, no segundos) y la versión mujer, en curso desde el 2026-12-26. Plan en `herramientas/muneco-3d/PLAN.md`.
+- [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 341 del catálogo ya tienen postura medida y animación. Faltan los que se aguantan por tiempo (la app anota repeticiones, no segundos). Plan en `herramientas/muneco-3d/PLAN.md`.
 - [ ] **Italo: mirar la lista de 40 ejercicios nuevos** (2026-12-25): Franco la aprobó entera; falta tu visto bueno. Está en `herramientas/muneco-3d/PLAN.md`, etapa 4.
 - [ ] **Fondo definitivo de la app** (Franco, 2026-12-25): lo deciden en una reunión. Mientras tanto viene puesta la luz de estudio (`aplicarFondo` y `FONDOS`).
 - [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195 a 202, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
@@ -79,6 +79,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (sesión "Sección progreso") · El muñeco mujer, en la app y solo si la persona es mujer
+
+- Franco aprobó el físico («Está bien así») y decidió que ese muñeco se use solo si la persona es mujer. Anotado en `DECISIONES.md`.
+- **Lista:** 25 ejercicios de glúteo, pierna y tren inferior, elegidos con datos de uso de apps, guías para mujeres y los planes de Woodgym. El porqué de cada uno, con sus fuentes, en `herramientas/muneco-3d/PLAN.md`. Los datos se leyeron en extractos del buscador.
+- **Posturas:** las 25 cumplen la biomecánica con su cuerpo. Se ajustaron 6 con `segun(el, ella)`, que da un valor a cada uno. Las del hombre salen idénticas, comprobado cuadro por cuadro.
+- **App:** pregunta «Sexo», opcional, en Datos personales y al crear la cuenta; cambia `app/privacidad.html` (versión del 26 de diciembre). Con «Mujer» cambian esas 25 animaciones (`app/mov/mujer/`) y el muñeco 3D de Inicio (`app/muneco-3d-mujer.js`). Quien no es mujer no baja nada de eso.
+- **Inicio:** la primera versión pintaba la ropa sobre la piel y el top salía con dientes; ahora las prendas van aparte, con menos caras. El hombre sale igual, comprobado en 24 fotos.
+- Lo que sigue igual: los muñecos dibujados (detalle, sesión y Progreso) y los otros 336 ejercicios, donde una mujer ve al hombre.
+- Pendiente: contarle a Italo y probarlo en iPhone y Android. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Sección progreso") · El cuerpo de mujer, menos culturista y más natural
 

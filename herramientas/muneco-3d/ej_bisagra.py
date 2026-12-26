@@ -15,7 +15,7 @@ def _levanta(k,ini,x=.13,g=10,xm=.27,eje=lambda s:(s,0,0),z0=.225,y=None,base=0,
     for _ in range(7): q=cuerpo(0,inc); inc+=max(-15,min(15,(q[5]-z0)*130))
     return q if k==0 else cuerpo(k,inc),(q[4],q[5])
 DL=dict(az=52,el=9)
-def peso_muerto(k): E=equipo(); (V,h,R,M,y,z),o=_levanta(k,(84,13)); viste('peso_muerto',V); barra((0,y,z),(1,0,0),E); return DL.copy()
+def peso_muerto(k): E=equipo(); (V,h,R,M,y,z),o=_levanta(k,segun((84,13),(80,12)),xm=segun(.27,.25),hom=segun(.18,.22),cur=segun(15,17)); viste('peso_muerto',V); barra((0,y,z),(1,0,0),E); return DL.copy()
 def peso_muerto_sumo(k): E=equipo(); (V,h,R,M,y,z),o=_levanta(k,(92,9),x=.36,g=38,xm=.13,cur=12); viste('peso_muerto_sumo',V); barra((0,y,z),(1,0,0),E); return dict(az=38,el=9)
 def rack_pull(k):
     E=equipo(); (V,h,R,M,y,z),o=_levanta(k,(36,6),z0=.50,cur=9,hom=.10); viste('rack_pull',V); barra((0,y,z),(1,0,0),E)
@@ -90,7 +90,7 @@ def hip_thrust_maquina(k):
     # como el hip thrust, pero la barra del Smith sube derecha: la cadera se acomoda bajo ella
     E=equipo(); zb=.42; an=rad(L(38,-1,k)); up=A3([0,math.cos(an),math.sin(an)]); fr=A3([0,-math.sin(an),math.cos(an)]); piv=A3([0,.36,zb-.005])+fr*.13+up*.07; cad=piv-up*.43; Y=-.045; P=lados(lambda s:((SG[s]*.17,-.385,TOB),abierto(SG[s],14),(SG[s]*.32,-.3,1)))
     def ba(h): c=_sobre_cadera(h,fr,up,L(.105,.05,k),0); return c+up*((Y-c[1])/up[1])
-    V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*.30,*ba(h)[1:]),(SG[s],0,0),(SG[s]*.9,.6,-.3))),P,cadera=cad,arriba=up,frente=fr,curva=(0,-2,-2),cuello=L((0,0),(8,12),k),hombro=0); viste('hip_thrust_maquina',V); c=ba(h); smith(E,c[1],c[2],x=.62,alto=1.45); cil(c-A3([.17,0,0]),c+A3([.17,0,0]),.042,E['tapiz'],18)
+    V,h,R,M=posar(lambda h,R:lados(lambda s:((SG[s]*segun(.30,.23),*ba(h)[1:]),(SG[s],0,0),(SG[s]*.9,.6,-.3))),P,cadera=cad,arriba=up,frente=fr,curva=(0,-2,-2),cuello=L((0,0),(8,12),k),hombro=0); viste('hip_thrust_maquina',V); c=ba(h); smith(E,c[1],c[2],x=.62,alto=1.45); cil(c-A3([.17,0,0]),c+A3([.17,0,0]),.042,E['tapiz'],18)
     caja((0,.50,zb-.045),(1.05,.30,.09),E['tapiz'],bis=.02); [tubo((s*.42,.50,.03),(s*.42,.50,zb-.09),E['marco']) for s in(1,-1)]; [tubo((s*.42,.36,.025),(s*.42,.68,.025),E['marco']) for s in(1,-1)]; return dict(az=48,el=10)
 # ---------- boca abajo
 def _cruzados(h,R): return lados(lambda s:(h('spine_03',A3([-SG[s]*.075,-.155-(.035 if s=='l' else 0),1.315])),tuple(R['spine_03']@A3([0,-.2,-1.])),tuple(R['spine_03']@A3([SG[s]*.7,-.2,-1.]))))

@@ -97,6 +97,10 @@ def main():
         for ext in ("webp", "avif"):
             if not (RAIZ / f"app/mov/{i}.{ext}").exists():
                 errores.append(f"falta app/mov/{i}.{ext}")
+    # la versión mujer: los ejercicios con `mujer` tienen sus dos archivos, y no hay archivos de más
+    van = {f"{i}.{ext}" for i, e in catalogo.items() if e.get("mujer") for ext in ("webp", "avif")}
+    hay = {f.name for f in (RAIZ / "app/mov/mujer").glob("*")}
+    errores += [f"falta app/mov/mujer/{f}" for f in sorted(van - hay)] + [f"app/mov/mujer/{f} sobra: a su ejercicio le falta `mujer`" for f in sorted(hay - van)]
 
     if errores:
         print("ERRORES:")

@@ -11,17 +11,18 @@ cache = os.path.join(OUT, 'fotos'); os.makedirs(cache, exist_ok=True)
 src = open(f'{APP}/catalogo.js', encoding='utf8').read()
 cat = json.loads(src[src.index('{'):src.rindex('}') + 1])
 def quieto(id):  # el cuadro quieto, chico; el movimiento no va: con todos el archivo pesaría más de 25 MB
-    fn = os.path.join(cache, id + '.webp')
+    fn = os.path.join(cache, id.replace('/', '-') + '.webp')
     if not os.path.exists(fn) or os.path.getmtime(fn) < os.path.getmtime(f'{APP}/mov/{id}.webp'):  # si se volvió a dibujar, se rehace
         im = Image.open(f'{APP}/mov/{id}.webp').convert('RGBA'); im.thumbnail((300, 300)); im.save(fn, 'WEBP', quality=60)
     return 'data:image/webp;base64,' + base64.b64encode(open(fn, 'rb').read()).decode()
 quietos = {k: quieto(k) for k in cat['EX']}
-catjs = 'window.CATALOGO = ' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')) + ';\nconst QUIETOS = ' + json.dumps(quietos, separators=(',', ':')) + ';'
+quietas = {k: quieto(f'mujer/{k}') for k, e in cat['EX'].items() if e.get('mj')}  # las que se ven solo si la persona es mujer
+catjs = 'window.CATALOGO = ' + json.dumps(cat, ensure_ascii=False, separators=(',', ':')) + ';\nconst QUIETOS = ' + json.dumps(quietos, separators=(',', ':')) + ', QUIETAS = ' + json.dumps(quietas, separators=(',', ':')) + ';'
 h = open(f'{APP}/index.html', encoding='utf8').read()
 def rep(old, new, count=1):
     global h
     assert h.count(old) == count, (old, h.count(old)); h = h.replace(old, new)
-rep("IMG[id] = movDe(id, 'webp');", 'IMG[id] = QUIETOS[id];')
+rep("IMG[id] = movDe(id, 'webp');", 'IMG[id] = ELLA && QUIETAS[id] || QUIETOS[id];')
 rep('<source type="image/avif" media="(prefers-reduced-motion: no-preference)" srcset="${movDe(id, \'avif\')}">', '')
 rep('<link rel="manifest" href="manifest.webmanifest">\n', '')
 h = re.sub(r'<link rel="preload" as="image" href="[^"]+">\n', '', h)  # las imágenes van dentro del archivo: no hace falta precargarlas
@@ -53,8 +54,9 @@ rep('url("fuentes/google-sans.woff2")', f'url("{fuente}")')
 muneco = 'data:image/webp;base64,' + base64.b64encode(open(f'{APP}/mapa-muscular-madera-dorada.webp', 'rb').read()).decode()
 rep('<script src="muneco.js"></script>', '<script>\nwindow.MUNECO_IMAGEN = ' + json.dumps(muneco) + ';\n'
     + open(f'{APP}/muneco.js', encoding='utf8').read() + '\n</script>')
-for f in ('muneco-3d-datos.js', 'muneco-3d.js'):
-    rep(f'<script src="{f}?v=__VERSION__"></script>', '<script>\n' + open(f'{APP}/{f}', encoding='utf8').read() + '\n</script>')
+# el muñeco mujer, que la app baja solo si hace falta, acá va siempre: el artefacto no puede pedir otros archivos
+for f, antes in (('muneco-3d-datos.js', ''), ('muneco-3d.js', 'muneco-3d-mujer.js')):
+    rep(f'<script src="{f}?v=__VERSION__"></script>', '<script>\n' + ''.join(open(f'{APP}/{x}', encoding='utf8').read() for x in (antes, f) if x) + '\n</script>')
 rep('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Woodgym</title>\n', '<title>Woodgym</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
     # el visor del artefacto pinta el body de blanco; la app pone el fondo en <html> (PR 112), así que el body va transparente
     '<style>body{background:transparent}</style>\n')

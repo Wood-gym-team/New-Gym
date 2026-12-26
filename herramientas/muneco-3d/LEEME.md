@@ -20,7 +20,18 @@ python3 mujer.py           # esculpe el cuerpo y lo compara con medidas de perso
 python3 ropa.py mujer      # las mismas zonas de músculos, short ajustado, top, zapatillas y moño
 ```
 
-Después, `CUERPO=mujer` delante de cualquier comando la usa a ella: `CUERPO=mujer python3 ejercicios.py 900 16 sentadilla <carpeta>`, `CUERPO=mujer python3 biomecanica.py sentadilla`. Sin eso se usa el de Italo. `mujer.npz` y `mujer_base.npz` tampoco se suben al repo: salen de su modelo.
+Después, `CUERPO=mujer` delante de cualquier comando la usa a ella: `CUERPO=mujer python3 ejercicios.py 900 16 sentadilla <carpeta>`, `CUERPO=mujer python3 biomecanica.py sentadilla`. Sin eso se usa el de Italo. `mujer.npz` y `mujer_base.npz` tampoco se suben al repo: salen de su modelo. Su forma de pie, con ropa, sí se publica, en `app/muneco-3d-mujer.js`.
+
+Si una postura no le calza (la mancuerna le toca la cadera, la mano no llega), se usa `segun(el, ella)`, de `apoyo.py`: da un valor a cada cuerpo y el de él no se toca. Después se miden los dos.
+
+**Agregarle un ejercicio.** Hace los 25 que más hacen las mujeres; cuáles y por qué, en [`PLAN.md`](PLAN.md). Para sumar otro:
+
+```
+CUERPO=mujer python3 biomecanica.py <ejercicio>        # tiene que terminar en BIOMECÁNICA OK
+CUERPO=mujer python3 ejercicios.py 480 16 <ejercicio> <carpeta> 0,0.017,0.067,0.1464,0.25,0.3706,0.5,0.6294,0.75,0.8536,0.933,0.983,1
+CUERPO=mujer python3 para_app.py <carpeta> <ejercicio> # lo deja en app/mov/mujer/ y lo anota («mujer») en data/ejercicios.json
+python3 ../../scripts/armar_catalogo.py
+```
 
 Sin ese archivo se dibuja con `muneco.npz`, un cuerpo de reserva facetado y de dominio público. Las poses están ajustadas al de Italo.
 
@@ -46,7 +57,7 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 | `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz`. `ropa.py mujer` viste a la mujer |
 | `mujer.py` | esculpe el cuerpo de mujer desde el de Italo: parte cada cara en 4, suaviza el relieve de los músculos y da la forma, el tronco por alturas y brazos y piernas a lo largo del hueso. **Para corregirla se cambian los controles del comienzo del archivo**, que van en cm. Las metas y sus estudios están en `METAS` y en [`PLAN.md`](PLAN.md) |
 | `lamina.py` | dibuja el cuerpo de pie, una vista por imagen, para revisar la forma |
-| `mapa.py` | el muñeco que se gira en Inicio: el mismo cuerpo de pie, sin short para que se vea cada músculo, y qué músculo es cada parte (la división sigue los surcos del modelo). `python3 mapa.py` deja `app/muneco-3d-datos.js`, que dibuja `app/muneco-3d.js` |
+| `mapa.py` | el muñeco que se gira en Inicio: el mismo cuerpo de pie, sin short para que se vea cada músculo, y qué músculo es cada parte (la división sigue los surcos del modelo). `python3 mapa.py` deja `app/muneco-3d-datos.js`, que dibuja `app/muneco-3d.js`. `python3 mapa.py mujer` deja la de ella en `app/muneco-3d-mujer.js`: las mismas caras y músculos, menos la piel que tapa la ropa, y encima short, top, zapatillas y pelo con menos caras |
 | `muneco.npz` | cuerpo de reserva; lo rehacen `cuerpo.py` y `facetas.py` |
 
 Para rehacer el de reserva: `pip download anny==0.6.2 --no-deps`, descomprimir el `.whl`, `python3 cuerpo.py <carpeta>/anny/data/mpfb2` y `python3 facetas.py 1500`.
