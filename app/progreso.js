@@ -34,6 +34,7 @@ function seriesMusculos(l, dias = 7) {
 const GRUPOS_MUS = [['Pierna', ['cuad', 'isq', 'adu', 'pant']], ['Espalda', ['espalda', 'trap', 'lumbar']], ['Pecho', ['pecho']], ['Hombros', ['front', 'lat', 'post']], ['Bíceps', ['bi', 'ante']], ['Tríceps', ['tri']], ['Abdomen', ['abs']]];
 // Brazos se separó en Bíceps (con antebrazo) y Tríceps (Franco 2026-12-11)
 function porMusculoCumplimiento({ musR, ws }) {
+  const curso = nivelSemanas(ws) === 'curso';
   const metas = new Map(musR.map(x => [x.m, x]));
   const totales = seriesMusculos(ws[0].f0, 7 * ws.length);
   const grupos = [...GRUPOS_MUS].sort((a, b) => (a[1].length === 1) - (b[1].length === 1));
@@ -52,7 +53,7 @@ function porMusculoCumplimiento({ musR, ws }) {
           return `<div class="pg-fila-detalle pg-tabla-cump">
             <span>${esc(MUS[m] || m)}</span>
             <span class="pg-valor">${x ? `${fmt(x.a)} / ${fmt(x.b)}` : fmt(totales[m] || 0)}</span>
-            ${!x ? '<span class="small muted">Sin meta</span>' : faltan > 0 ? `<strong class="pg-tono-baja">${fmt(faltan)}</strong>` : '<span class="pg-tono-sube" aria-label="Meta alcanzada">✓</span>'}
+            ${!x ? '<span class="small muted">Sin meta</span>' : faltan > 0 ? `<strong${curso ? '' : ' class="pg-tono-baja"'}>${fmt(faltan)}</strong>` : '<span class="pg-tono-sube" aria-label="Meta alcanzada">✓</span>'}
           </div>`;
         }).join('')}
       </div>` : ''}
@@ -64,6 +65,12 @@ function musSemana(l) {
   return Object.keys(META).map(m => ({ m, a: Math.round((t[m] || 0) * 10) / 10, b: META[m][0], p: Math.min(100, Math.round((t[m] || 0) / META[m][0] * 100)) }));
 }
 const nivel = p => p >= 80 ? '' : p >= 60 ? 'mid' : 'low';
+// Color de una o más semanas de cumplimiento. La semana en curso no se juzga antes de terminar: va en gris brillante ('curso', --neutro) mientras
+// completarla todavía pueda subir el color, y en verde apenas llega (Franco 2026-12-26; antes cada lunes partía en rojo).
+function nivelSemanas(ws) {
+  const prom = f => Math.round(ws.reduce((a, x) => a + f(x), 0) / ws.length), va = nivel(prom(x => x.pts));
+  return va && nivel(prom(x => x.cur ? 100 : x.pts)) !== va ? 'curso' : va;
+}
 // ---------- Fuerza estimada (Italo 2026-12-04) ----------
 // Sobrecarga progresiva: de cada serie sale un 1RM estimado (Epley con reps + RIR:
 // peso × (1 + (reps + RIR) / 30)). Por ejercicio se toma la mejor serie de cada semana.
@@ -234,13 +241,12 @@ function fuerzaMini() {
 const fuerzaCabeza = (r, n) => `<span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctTxt(r.pct)}</b><span>fuerza</span></span>
       <span class="cump-mini-t"><h2>Avance de fuerza</h2>
         <span class="small muted">${r.n ? `${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
+// Un ejercicio que todavía no empezaba suma 0 % desde el principio. Si recién se contara al empezar, entraría en 0 % y bajaría
+// el promedio de golpe sin que hayas perdido fuerza (Franco 2026-12-26). El último punto es el mismo % del título.
 function curvaFuerza(comparables) {
   return FZA.sem.map((_, w) => {
     if (!comparables.some(([, x]) => x.pts.some(p => p.w === w))) return null;
-    const valores = comparables.flatMap(([, x]) => {
-      const ultimo = x.pts.filter(p => p.w <= w).at(-1);
-      return ultimo ? [(ultimo.v / x.pts[0].v - 1) * 100] : [];
-    });
+    const valores = comparables.map(([, x]) => ((x.pts.filter(p => p.w <= w).at(-1) || x.pts[0]).v / x.pts[0].v - 1) * 100);
     return valores.reduce((suma, valor) => suma + valor, 0) / valores.length;
   });
 }
@@ -271,8 +277,8 @@ function fuerzaDetalle() {
 function fzaInfoSheet() {
   return `<div class="sheet-bg" data-a="fzaInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Avance de fuerza</span><h2>Cómo leerlo</h2>
       <p class="small"><b>Fuerza estimada:</b> el peso que podrías levantar una sola vez, calculado con el peso, las reps y el RIR de tu mejor serie de la semana (peso × (1 + (reps + RIR) / 30)). Sube si haces más reps con el mismo peso, o el mismo peso con más reps en reserva, o si subes el peso aunque bajen las reps.</p>
-      <p class="small"><b>El porcentaje:</b> cuánto subió esa fuerza desde tu primera semana con datos hasta la última, en las últimas ${FZA.sem.length} semanas. Por eso sirve para comparar ejercicios livianos (laterales) con pesados (sentadilla).</p>
-      <p class="small"><b>Por músculo:</b> el promedio de los ejercicios donde ese músculo es el principal. Los ejercicios sin peso (dominadas, flexiones) no cuentan.</p>
+      <p class="small"><b>El porcentaje:</b> cuánto subió esa fuerza desde tu primera semana con datos hasta la última, en las últimas ${FZA.sem.length} semanas. Por eso sirve para comparar ejercicios livianos (laterales) con pesados (sentadilla). En el gráfico, un ejercicio que empezaste después cuenta 0% hasta que lo empiezas.</p>
+      <p class="small"><b>Por músculo:</b> el promedio de los ejercicios donde ese músculo es el principal. Las dominadas, los fondos y el muscle-up cuentan con tu peso corporal, si lo anotaste en Cuenta → Datos personales. No cuentan los que haces sin peso, como las flexiones, ni los que van por tiempo.</p>
       <p class="small"><b>Por ejercicio:</b> toca uno para ver su gráfico semana a semana, y toca un punto para ver la mejor serie de esa semana.</p>
       <p class="small muted">Es distinto del cumplimiento: ese mide cuántas series haces; esto mide si estás levantando más.</p>
       <button class="btn primary block" data-a="fzaInfo">Entendido</button></div></div>`;
@@ -337,13 +343,13 @@ function cumpDatos() {
       const cls = ['cal-d', h ? 'on' : '', h && S.calDay === key ? 'sel' : '', f0 > HOY ? 'fut' : ''].join(' ');
       celdas += `<button class="${cls}" ${h ? `style="--q:${q}%" data-a="calDay" data-v="${key}"` : 'disabled'} aria-label="Semana del ${fechaTxt(f0)} · ${RUT[k].name}${h ? `: ${fechaTxt(h.f)}, ${ptsSesion(h)} puntos` : ': no se hizo'}"></button>`;
     }
-    celdas += `<button class="cal-sc ${nivel(c.pts)} ${c.cur ? 'cur' : ''} ${w === semW ? 'sel' : ''}" style="height:${Math.max(2, c.pts * .48)}px" data-a="calWeek" data-v="${w}" aria-label="Semana del ${fechaTxt(f0)}: ${c.pts}% de series"></button>`;
+    celdas += `<button class="cal-sc ${nivelSemanas([c])} ${c.cur ? 'cur' : ''} ${w === semW ? 'sel' : ''}" style="height:${Math.max(2, c.pts * .48)}px" data-a="calWeek" data-v="${w}" aria-label="Semana del ${fechaTxt(f0)}: ${c.pts}% de series"></button>`;
   }
   const R = S.cumpRange || 1, ws = sems.slice(Math.max(0, semW - R + 1), semW + 1);
   const avg = f => ws.reduce((a, x) => a + f(x), 0) / ws.length;
   const W = { pts: Math.round(avg(x => x.pts)), dias: avg(x => x.dias), series: avg(x => x.series), mus: avg(x => x.mus), esf: avg(x => x.esf), n: ws.reduce((a, x) => a + x.n, 0), hechas: ws.reduce((a, x) => a + x.hechas, 0), plan: ws.reduce((a, x) => a + x.plan, 0), cur: ws[ws.length - 1].cur, f0: ws[0].f0, f6: ws[ws.length - 1].f6 };
   const musR = musSemana(ws[0].f0).map((x, i) => { const all = ws.map(w => musSemana(w.f0)[i]); const a = all.reduce((s2, y) => s2 + y.a, 0); return { m: x.m, a, b: x.b * ws.length, p: Math.min(100, Math.round(a / (x.b * ws.length) * 100)) }; });
-  const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)' }[nivel(W.pts)];
+  const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)', curso: 'var(--neutro)' }[nivelSemanas(ws)];
   return { sems, celdas, semW, R, ws, W, musR, col, SEM, NR };
 }
 const cumpBarras = ({ celdas, NR }) => `<div class="cal-wrap solo"><div class="cal-dl"><span></span>${RUT.slice(0, NR).map((x, k) => `<span><b>${x.name.split(' · ')[0]}</b></span>`).join('')}<span class="eje" aria-hidden="true"><i>100%</i><i>50%</i><i>0</i></span></div><div class="cal">${celdas}</div></div>`;
@@ -352,12 +358,12 @@ function periodoCumplimiento({ W, ws }) {
   return W.cur ? 'Esta semana · en curso' : `Semana del ${fechaTxt(W.f0)}`;
 }
 function cumpDetalle(d) {
-  const { sems, semW, R, W, musR } = d;
+  const { sems, semW, R, W, musR, ws } = d, niv = nivelSemanas(ws);
   const enMeta = musR.filter(x => x.a >= x.b).length;
   const tit = pgTitulo('cump', 'Cumplimiento', {
-    valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja' }[nivel(W.pts)],
+    valor: W.pts, unidad: '%', cls: { '': 'sube', mid: 'mid', low: 'baja', curso: '' }[niv],
     sub: pgPlegada('cump') ? `${enMeta} de ${musR.length} músculos en meta` : periodoCumplimiento(d),
-    graf: miniBarras(sems.map(x => x.pts), v => nivel(v) || 'ok', 100), // colores del gráfico de Inicio (Italo 2026-12-21)
+    graf: miniBarras(sems.map(x => x.pts), (v, i) => nivelSemanas([sems[i]]) || 'ok', 100), // colores del gráfico de Inicio (Italo 2026-12-21)
   });
   if (pgPlegada('cump')) return tit;
   const pendientes = musR.filter(x => x.a < x.b).sort((a, b) => a.a / a.b - b.a / b.b);
@@ -366,7 +372,7 @@ function cumpDetalle(d) {
     <p class="small muted">Últimas ${sems.length} semanas</p>
     ${pgGraficoBarras(sems, 'pts', [0, 50, 100], semW, 'calWeek', 'Puntaje de cumplimiento', '%')}
     ${pendientes.length ? `<h3 class="pg-separador">Más lejos de la meta</h3>
-      ${pendientes.slice(0, 2).map(x => pgDestacado('', MUS[x.m] || x.m, `${fmt(x.a)} de ${fmt(x.b)} series`, 'pg-tono-baja')).join('')}` : ''}
+      ${pendientes.slice(0, 2).map(x => pgDestacado('', MUS[x.m] || x.m, `${fmt(x.a)} de ${fmt(x.b)} series`, niv === 'curso' ? '' : 'pg-tono-baja')).join('')}` : ''}
     ${pgEnlace('Ver todos los músculos', 'cumpMusculo')}
     <div class="pg-opciones">
       <span class="small muted">Ver por semanas</span>
@@ -376,7 +382,7 @@ function cumpDetalle(d) {
   </div>`;
 }
 function cumpInfoSheet({ R, ws, W }) {
-  return `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Toca una barra para elegir una semana. Debajo puedes cambiar el rango a 1, 2 o 4 semanas.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. En cada grupo puedes ver cuántas series hiciste y cuántas faltan para llegar al mínimo.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>`;
+  return `<div class="sheet-bg" data-a="cumpInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Cumplimiento</span><h2>Cómo leerlo</h2><p class="small">${R === 1 ? (W.cur ? 'Esta semana, en curso.' : `Semana del ${fechaTxt(W.f0)}.`) : `Promedio de ${ws.length} semanas: del ${W.f0.getDate()} ${MESES_C[W.f0.getMonth()]} al ${W.f6.getDate()} ${MESES_C[W.f6.getMonth()]}${W.cur ? ' (incluye la semana en curso)' : ''}.`} Toca una barra para elegir una semana. Debajo puedes cambiar el rango a 1, 2 o 4 semanas.</p><p class="small"><b>El porcentaje:</b> cuánto llegó cada músculo a su mínimo semanal de series duras, en promedio (un músculo que pasa su mínimo cuenta 100%, no más). Es lo mismo de "Por músculo", resumido en un número. Verde desde 80, ámbar 60-79, rojo bajo 60. La semana en curso va en gris hasta que llegue a 80, porque todavía no termina.</p><p class="small"><b>Por músculo:</b> Series duras ${R === 1 ? 'de la semana' : `de las ${ws.length} semanas`} sobre tu mínimo semanal de cada músculo${R === 1 ? '' : ' (multiplicado por las semanas)'}. Principal cuenta 1, secundario 0,5. En cada grupo puedes ver cuántas series hiciste y cuántas faltan para llegar al mínimo.</p><button class="btn primary block" data-a="cumpInfo">Entendido</button></div></div>`;
 }
 
 // Constancia: entrenamientos y series de cada semana.
@@ -395,7 +401,7 @@ function constanciaHtml({ sems }) {
   const tit = pgTitulo('const', 'Constancia', {
     valor: mostrar(promedio(cerradas)), unidad: ` ${unidad} por semana`, sub: 'Promedio de semanas completas',
     // cada semana con el color de su cumplimiento, como el gráfico de Inicio (Italo 2026-12-21)
-    graf: miniBarras(semanas.map(x => x[modo]), (v, i) => nivel(sems[i].pts) || 'ok'),
+    graf: miniBarras(semanas.map(x => x[modo]), (v, i) => nivelSemanas([sems[i]]) || 'ok'),
   });
   if (pgPlegada('const')) return tit;
   const max = dias ? 7 : Math.max(10, Math.ceil(Math.max(...semanas.map(x => x.series)) / 10) * 10);

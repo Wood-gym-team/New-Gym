@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Rachas: confirmar las reglas** (2026-12-26): que se cuenten por semana, partir en 3 días y el 80 % de las series. Franco e Italo.
-- [ ] **Errores vistos en Progreso** (2026-12-26, sin corregir, propuestos a Franco): 1) la curva de fuerza baja al empezar un ejercicio nuevo, porque entra en 0 % y arrastra el promedio (`curvaFuerza`); 2) Cumplimiento parte cada semana en rojo, porque compara la semana en curso con la meta completa; 3) la ayuda de Fuerza dice que las dominadas no cuentan, y sí cuentan si se anotó el peso corporal (`fzaInfoSheet`).
+- [ ] **Semana en curso en gris brillante** (2026-12-26): contarle a Italo, porque ajusta los colores que él pidió para Cumplimiento el 2026-12-21.
 - [ ] **Todo lo que falta, revisado de punta a punta** (Franco, 2026-12-25): la lista completa está en `docs/auditoria.md`. Los músculos secundarios que tienen estudio ya están parejos (PR 225).
 - [ ] **Italo y Franco: mirar las animaciones en sus celulares** (2026-12-25; ya están en la app, PR 223), en iPhone y Android: que se muevan, que no se vean cortadas y que carguen rápido.
 - [ ] **Italo y Franco: probar el cronómetro de las planchas en sus celulares** (2026-12-26): que avise al llegar a la meta. Con la pantalla apagada puede no sonar.
@@ -76,6 +76,21 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (sesión "Sección progreso") · Gris brillante para la semana en curso
+
+- Franco vio dos opciones para Cumplimiento y eligió la A: verde, ámbar y rojo en las semanas terminadas, y un gris brillante solo para la semana en curso. La B eran tres colores, sin ámbar.
+- Color nuevo `--neutro`: casi blanco en los temas oscuros y gris medio en los claros, donde uno brillante no se vería. Contraste con el fondo de 3 a 1 o más en los cinco temas.
+- Pendiente: contarle a Italo. Commit: el de este PR.
+
+## 2026-12-26 · Claude (sesión "Sección progreso") · Tres errores de Progreso
+
+- Los pidió corregir Franco. Son los tres que quedaron anotados al hacer las rachas (PR 232, ya fusionado).
+- **Curva de fuerza:** bajaba al empezar un ejercicio nuevo, porque ese ejercicio entraba en 0 % y arrastraba el promedio. Ahora cuenta 0 % desde el principio (`curvaFuerza`). El % del título no cambia; los puntos anteriores de la curva sí pueden salir más bajos que antes si hay ejercicios que empezaron después.
+- **Cumplimiento:** la semana en curso va en gris mientras completarla todavía pueda subir el color, y en verde apenas llega a 80 % (`nivelSemanas`). Vale para Inicio, Cumplimiento y Constancia. Las rachas no cambian.
+- **Ayuda de Fuerza:** decía que las dominadas no cuentan. Cuentan, igual que los fondos y el muscle-up, si se anotó el peso corporal.
+- Dos pruebas nuevas en `probar_app.cjs`.
+- Pendiente: contarle a Italo lo del gris. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Sección progreso") · Rachas y calendario de actividad
 

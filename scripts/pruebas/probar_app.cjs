@@ -668,6 +668,25 @@ const PRUEBAS = {
     }, d), true, `detalle ${d}`);
     igual(fallas, [], 'errores');
   },
+  async 'la curva de fuerza no baja al empezar un ejercicio nuevo y termina en el mismo % del título'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10 && Object.keys(FZA.ex).length > 0), 'cargar el registro');
+    const curva = (...xs) => pg.evaluate(xs => curvaFuerza(xs.map(([ini, v]) => ['x', { pts: v.map((v, i) => ({ w: ini + i, v })) }])).map(v => v == null ? null : +v.toFixed(2)), xs);
+    const A = [0, Array.from({ length: 12 }, (_, i) => 100 + i)];
+    igual(await curva(A), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'uno solo');
+    igual(await curva(A, [7, [50, 50.5, 51, 51.5, 52]]), [0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4.5, 5.5, 6.5, 7.5], 'otro que parte en la semana 8 no la baja');
+    igual((await curva(A, [7, [50, 45]]))[8], -1, 'si de verdad baja, se ve');
+    igual(await pg.evaluate(() => { const c = curvaFuerza(Object.entries(FZA.ex).filter(([, x]) => x.pct != null)).filter(v => v != null); return Math.abs(c.at(-1) - fuerzaResumen().pct) < 1e-6; }), true, 'termina en el % del título');
+    igual(await pg.evaluate(() => { const id = 'dominadas', t = fzaInfoSheet(), g = FZA; calcFuerza([14, 7].map((d, i) => ({ ejercicio_id: id, peso: 0, unidad: 'kg', reps: 8 + 2 * i, rir: 2, peso_corporal_kg: 80, hecha_en: new Date(HOY - d * 864e5).toISOString() })), new Date(HOY - 84 * 864e5)); const p = Math.round(FZA.ex[id].pct); FZA = g; return [p, /dominadas[^.]*cuentan con tu peso corporal/.test(t)]; }), [5, true], 'las dominadas cuentan, y la ayuda lo dice');
+  },
+  async 'Cumplimiento no pone en rojo la semana que recién empieza'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
+    igual(await pg.evaluate(() => { const s = (...p) => nivelSemanas(p.map((pts, i) => ({ pts, cur: i === p.length - 1 }))), c = pts => nivelSemanas([{ pts, cur: false }]);
+      return [s(0), s(79), s(80), c(79), c(20), s(100, 100, 100, 0), s(20, 20, 20, 0), s(90, 90, 90, 90)]; }), ['curso', 'curso', '', 'mid', 'low', 'curso', 'low', ''], 'en curso, cerradas y rangos');
+    // un lunes sin entrenar: ni Inicio ni Progreso muestran rojo por la semana en curso
+    igual(await pg.evaluate(() => { const l = lunesDe(new Date()); HIST = HIST.filter(h => h.f < l); act('tab', 'inicio'); const c = document.querySelector('.cal-sc.cur'), a = [document.querySelector('.cump-n').getAttribute('style').includes('--neutro'), c.classList.contains('curso'), getComputedStyle(c).opacity];
+      act('tab', 'progreso'); const v = document.getElementById('pg-valor-cump'); a.push(v.textContent, v.classList.contains('baja')); act('pgFold', 'cump'); a.push(document.querySelectorAll('#pg-cump .pg-destacado .pg-tono-baja').length); act('pgDetalle', 'cumpMusculo'); act('cumpGrupo', 'Pierna'); a.push(document.querySelectorAll('.pg-hoja .pg-tono-baja').length); act('pgDetalle', '');
+      act('calWeek', '10'); a.push(cumpDatos().W.cur); return a; }), [true, true, '1', '0%', false, 0, 0, false], 'semana en curso en gris brillante');
+  },
   async 'rachas: una semana cumplida es un fueguito, la que va en curso no corta y la meta nueva no toca las de antes'({ pg, s }) {
     await hasta(() => pg.evaluate(() => HIST.length > 10 && ACTIV.dias.size > 0), 'cargar el registro');
     // el puntaje por semana es el mismo de Cumplimiento, y los días, los mismos de Constancia
