@@ -79,6 +79,7 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --tag-soft: #ECE6FA;
   --mus: #C0392B; --mus-0: #F2D3CF; --mus-off: #DCE1E8; --mus-dim: #BFC7D2;
   --fig-base: #E98111; --fig-naranja: #DF6D2F; --fig-coral: #DE2B2B; --fig-sec: #C49C4F;
+  --fuego: #E86E14; --fuego-2: #FFC24D; --fuego-tinta: var(--ink); /* rachas y actividad; la tinta va sobre los cuadritos más llenos */
   /* corte de tronco del puntaje (Italo 2026-12-03) */
   --tronco-centro: #F7E6CA; --tronco-borde: #DDB07D; --tronco-anillo: rgba(132, 78, 36, .20); --tronco-aro: #C9965F;
   /* Medidas (Franco 2026-12-24, docs/plan-diseno-movil.md): 7 tamaños de letra y 5 espacios. No metas otros sueltos.
@@ -106,6 +107,7 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --bad: #FF8B7E; --bad-soft: #492822;
   --tag: #C1ADF0; --tag-soft: #372B45;
   --mus: #FF8B7E; --mus-0: #492822; --mus-off: #3B2D22; --mus-dim: #786452;
+  --fuego: #FF8A3D; --fuego-2: #FFD98A; --fuego-tinta: var(--accent-ink);
   --tronco-centro: #5A3B25; --tronco-borde: #3C281B; --tronco-anillo: rgba(0, 0, 0, .28); --tronco-aro: #89623A;
   --roble-luz: #38291D;
   --roble-tono: #462D1D;
@@ -720,7 +722,7 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-resumen-grafico svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .pg-resumen-grafico rect { fill: var(--accent); } .pg-resumen-grafico rect.cur { opacity: .45; }
 .pg-resumen-grafico rect.ok { fill: var(--ok); } .pg-resumen-grafico rect.mid { fill: var(--warn); } .pg-resumen-grafico rect.low { fill: var(--bad); }
-.pg-resumen-grafico path { fill: none; stroke: var(--ok); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pg-resumen-grafico path:not(.f1, .f2) { fill: none; stroke: var(--ok); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .pg-resumen-grafico line.base { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .pg-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--ok); }
 .pg-ctl { display: flex; align-items: center; justify-content: flex-end; gap: var(--e2); margin-top: -2px; }
@@ -773,6 +775,64 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-fila-detalle + .pg-fila-detalle { border-top: 1px solid var(--line); }
 .pg-tabla-cump { grid-template-columns: minmax(0, 1fr) 88px 64px; }
 .pg-tabla-cump > :not(:first-child) { text-align: right; }
+/* Rachas y Actividad (rachas.js, Franco 2026-12-26) */
+.fuego { display: block; width: 100%; height: auto; overflow: visible; }
+.fuego.on .f1 { fill: var(--fuego); } .fuego.on .f2 { fill: var(--fuego-2); }
+.fuego.curso .f1 { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; } .fuego.curso .f2 { fill: none; }
+.fuego-no { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); opacity: .6; justify-self: center; align-self: center; }
+.fuego-no.antes { visibility: hidden; }
+.racha-mini { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; align-items: center; height: 100%; }
+.racha { display: flex; flex-direction: column; gap: var(--e2); }
+.racha + .racha { border-top: 1px solid var(--line); padding-top: var(--e3); }
+.racha-cab { display: flex; align-items: center; gap: var(--e2); min-height: 36px; }
+.racha-cab h3 { flex: 1; min-width: 0; }
+.racha-cab .meta-ctl { grid-template-columns: 36px 28px 36px; }
+.racha-cab .meta-ctl button { position: relative; }
+.racha-cab .meta-ctl button::after { content: ""; position: absolute; inset: -4px; }
+.racha-n { display: flex; align-items: center; gap: var(--e2); }
+.racha-n .fuego { width: 32px; flex: none; }
+.racha-n b { font: 600 var(--t-numero)/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.racha-n span { color: var(--muted); font-weight: 600; }
+.racha-tira { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--e1); align-items: center; min-height: 22px; }
+.racha-datos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e1) var(--e3); }
+.racha-datos b { color: var(--ink); font-variant-numeric: tabular-nums; }
+/* cuadritos: de vacío a lleno, un solo color. Más carga, más naranjo, como en el muñeco */
+:is(.act-mini, .act-cuadros, .act-ley) i { display: block; aspect-ratio: 1; border-radius: 2px; }
+:is(.act-mini, .act-cuadros, .act-ley) .n0, .act-dia.n0 { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+:is(.act-mini, .act-cuadros, .act-ley, .act-cal) .n1 { background: color-mix(in srgb, var(--fuego) 30%, transparent); }
+:is(.act-mini, .act-cuadros, .act-ley, .act-cal) .n2 { background: color-mix(in srgb, var(--fuego) 50%, transparent); }
+:is(.act-mini, .act-cuadros, .act-ley, .act-cal) .n3 { background: color-mix(in srgb, var(--fuego) 76%, transparent); }
+:is(.act-mini, .act-cuadros, .act-ley, .act-cal) .n4 { background: var(--fuego); }
+.act-mini { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 1.5px; height: 100%; justify-content: end; }
+.act-mini i { border-radius: 1px; height: 100%; }
+.act-vistas button { flex: 1; min-height: 40px; }
+.act-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; text-align: center; }
+.act-nav > span { display: flex; flex-direction: column; gap: 2px; }
+.act-nav button { min-height: 44px; border: 0; background: none; color: var(--ink); display: grid; place-items: center; }
+.act-nav button:disabled { opacity: .25; }
+.act-nav svg { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.act-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--e1); }
+.act-letras { display: contents; }
+.act-letras span { text-align: center; font-size: var(--t-etiqueta); color: var(--muted); }
+.act-dia { aspect-ratio: 1; width: 100%; min-width: 0; min-height: 38px; padding: 0; border: 0; border-radius: 8px; color: var(--ink); font-size: var(--t-chico); font-variant-numeric: tabular-nums; }
+.act-dia:is(.n3, .n4) { color: var(--fuego-tinta); font-weight: 600; }
+.act-dia:disabled { background: none; color: var(--muted); opacity: .5; }
+.act-dia.hoy { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.act-dia[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.act-semana .act-dia { aspect-ratio: auto; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.act-semana .act-dia b { font-size: var(--t-tarjeta); font-weight: 600; } .act-semana .act-dia small { font-size: var(--t-grafico); line-height: 1.25; min-height: 2.5em; }
+.act-mitad { display: grid; grid-template: 20px auto / 10px minmax(0, 1fr); gap: 0 var(--e1); }
+/* los meses van encima de los cuadritos: se toca el mes entero */
+.act-meses { grid-area: 1 / 2 / 3 / 3; z-index: 1; display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 2px; }
+.act-mes { display: flex; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--muted); font-size: var(--t-etiqueta); line-height: 20px; white-space: nowrap; }
+.act-cuadros { grid-area: 2 / 2; display: grid; grid-auto-flow: column; grid-template-columns: repeat(26, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); gap: 2px; }
+.act-cuadros .fut { visibility: hidden; }
+.act-cuadros .hoy { box-shadow: 0 0 0 1.5px var(--ink); }
+.act-lado { grid-area: 2 / 1; display: flex; flex-direction: column; justify-content: space-between; font-size: var(--t-grafico); line-height: 1; color: var(--muted); }
+.act-ley { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e1) var(--e2); }
+.act-ley > span { display: inline-flex; align-items: center; gap: var(--e1); }
+.act-ley i { width: 10px; }
+.act-det { border-top: 1px solid var(--line); padding-top: var(--e3); }
 /* con una ventana abierta, lo de atrás no se mueve al deslizar (Italo 2026-12-03) */
 html:has(.sheet-bg) { overflow: hidden; }
 .sheet-bg { overscroll-behavior: contain; }
@@ -1928,6 +1988,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 <script src="instalar.js"></script>
 <script src="cuenta.js?v=__VERSION__"></script>
 <script src="progreso.js?v=__VERSION__"></script>
+<script src="rachas.js?v=__VERSION__"></script>
 <script src="inicio.js?v=__VERSION__"></script>
 <script src="ejercicios.js?v=__VERSION__"></script>
 <script src="comodin.js?v=__VERSION__"></script>
@@ -2493,7 +2554,7 @@ const NAV_ACC = {
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
-const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, SEMANA_ACC, EJERCICIOS_ACC, BASE_ACC, EDITAR_ACC, SESION_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
+const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, EJERCICIOS_ACC, BASE_ACC, EDITAR_ACC, SESION_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
@@ -2812,7 +2873,7 @@ function render() {
   // la ventana de Editar conserva dónde estabas: el slot que tocaste se queda en su lugar (Italo 2026-11-30)
   const editando = !!(S.edSheet && RUT[S.edRut]), yaEditando = !!r.querySelector('.ed-pagina');
   // página propia abierta (Editar rutina o un recuadro de Inicio) y la que había antes de redibujar
-  if (S.pag && (!PAGINAS[S.pag] || S.tab !== (S.pag === 'informe' ? S.hsTab : PAG_TAB[S.pag] || 'inicio'))) S.pag = null;
+  if (S.pag && (!PAGINAS[S.pag] || S.tab !== (S.pag === 'informe' ? S.hsTab : S.pag === 'metas' && S.metasTab ? S.metasTab : PAG_TAB[S.pag] || 'inicio'))) S.pag = null;
   if (S.hsVer && S.pag !== 'informe') { S.hsVer = null; S.hsEditar = false; }
   if (S.perfilF?.pagina && S.pag !== 'perfil') S.perfilF = null;
   const pagina = editando ? 'ed' : S.pag || null, pagAntes = r.querySelector('main [data-pag]')?.dataset.pag || null;

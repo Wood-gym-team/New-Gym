@@ -149,7 +149,7 @@ const INICIO_ACC = {
   bodyOpen(v) { S.bodySheet = true; if (v) S.bodyMode = v; },
   bodyMode(v) { S.bodyMode = v; },
   bodyClose() { S.bodySheet = false; },
-  metasAbrir() { S.metasVer = true; S.pag = 'metas'; S.metasAntes = JSON.stringify(metasPropias()); },
+  metasAbrir() { S.metasVer = true; S.pag = 'metas'; S.metasTab = S.tab; S.metasAntes = JSON.stringify(metasPropias()); },
   // − / +: de 1 en 1; bajo 1 queda sin meta. El máximo sigue al mínimo con la misma holgura (2 si no tenía)
   metaPaso(v) {
     const [m, d] = String(v).split(','), r = META[m], n = (r ? r[0] : 0) + +d;

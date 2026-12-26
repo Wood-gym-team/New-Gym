@@ -10,8 +10,8 @@ const { crear, USUARIO } = require('./servidor.cjs');
 const RAIZ = path.join(__dirname, '../..'), [, , REF = 'origin/main', ANCHOS = '320,360,390,430', TEMA = '', FOTOS = ''] = process.argv;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // Cierra todas las ventanas antes de abrir la siguiente
-const limpia = `for(const k of ['exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','edSheet','pgDetalle','pag','empVer'])S[k]=null;S.hsEditar=false;`;
-const SIGUE = ['drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'listo1', 'crearCta', 'sesion1025', 'normal']; // parten de la anterior
+const limpia = `for(const k of ['exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','edSheet','pgDetalle','pag','empVer','rachaInfo'])S[k]=null;S.hsEditar=false;`;
+const SIGUE = ['drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'actMes', 'actSemana', 'listo1', 'crearCta', 'sesion1025', 'normal']; // parten de la anterior
 const PANTALLAS = {
  inicio:()=>{act('tab','inicio')},
  insFuerza:()=>{act('tab','inicio');act('pag','fza')}, insCump:()=>{act('tab','inicio');act('pag','cump')}, insMus:()=>{act('tab','inicio');act('pag','mus')}, metas:()=>act('metasAbrir'),
@@ -31,6 +31,7 @@ const PANTALLAS = {
  guiada:()=>act('sesionVistaGuiada'), normal:()=>act('sesionVistaNormal'),
  resumen:()=>{act('finish')},
  progreso:()=>{act('tab','progreso')}, pgF:()=>act('pgFold','fza'), pgR:()=>{act('pgFold','fza');act('pgFold','rec')}, pgC:()=>{act('pgFold','rec');act('pgFold','cump')}, pgK:()=>{act('pgFold','cump');act('pgFold','const')}, pgM:()=>act('pgDetalle','cumpMusculo'), pgM2:()=>act('pgDetalle','fzaMusculo'), pgFin:()=>act('pgDetalle',''),
+ rachas:()=>{act('tab','progreso');S.pgFold={racha:false};render()}, rachaInfo:()=>act('rachaInfo'), actAnio:()=>{S.pgFold={act:false};S.actVista=null;render()}, actMes:()=>{act('actVista','mes');act('actDia',String(diaNum(HOY)))}, actSemana:()=>act('actVista','semana'),
  cuenta:()=>act('tab','cuenta'), diseno:()=>act('disAbrir','menu'), disMuneco:()=>act('disAbrir','muneco'), perfil:()=>act('perfilAbrir'), aviso:()=>act('avisoAbrir'), guia:()=>act('guiaAbrir'), admin:()=>act('cuentaAdmin'), comentarios:()=>{S.comVer=true;render()}, borrar:()=>{S.borrarF={};render()}, ia:()=>act('iaAbrir'), historial:()=>{act('tab','hoy');act('hsTodas')}, hsEditar:()=>{act('hsAbrir',String(HIST[HIST.length-1].id));act('hsEditar')}, libre:()=>{S.hsVer=null;S.pag=null;act('empLibre')}, guardarRut:()=>{act('tab','hoy');S.libGuardar={id:RUT[0].id,nombre:'Pecho · Hombro · Tríceps'};render()}, login:()=>act('lgIr'), crearCta:()=>act('lgModo','crear'),
 };
 const medir = () => {
