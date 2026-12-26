@@ -13,6 +13,15 @@ python3 italo.py "<ruta>/muscular human 3d model.glb"   # esqueleto, dedos y pu�
 python3 ropa.py                                         # músculos, short y zapatillas
 ```
 
+**Versión mujer.** Sale del cuerpo de Italo, así que necesita lo anterior:
+
+```
+python3 mujer.py           # esculpe el cuerpo y lo compara con medidas de personas: tiene que terminar en MEDIDAS OK
+python3 ropa.py mujer      # las mismas zonas de músculos, short ajustado, top, zapatillas y moño
+```
+
+Después, `CUERPO=mujer` delante de cualquier comando la usa a ella: `CUERPO=mujer python3 ejercicios.py 900 16 sentadilla <carpeta>`, `CUERPO=mujer python3 biomecanica.py sentadilla`. Sin eso se usa el de Italo. `mujer.npz` y `mujer_base.npz` tampoco se suben al repo: salen de su modelo.
+
 Sin ese archivo se dibuja con `muneco.npz`, un cuerpo de reserva facetado y de dominio público. Las poses están ajustadas al de Italo.
 
 ## Dibujar
@@ -34,7 +43,9 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 | `biomecanica.py`, `rangos.py` | miden el esqueleto al inicio, a la mitad y al final. Revisan que ninguna articulación pase lo que puede moverse una persona sana, que el cuerpo no se meta en el equipo ni en el suelo, y los rangos propios de cada ejercicio, con su estudio o anotados como criterio sin estudio todavía. **Un ejercicio nuevo no se da por listo hasta que `python3 biomecanica.py <ejercicio>` termina en `BIOMECÁNICA OK`** |
 | `pose.py` | mueve el cuerpo (se dice dónde van manos y pies, y brazos y piernas llegan solos) y arma barras, mancuernas, cajas y tubos |
 | `escena.py` | madera, luces, cámara y encuadre 3:2 |
-| `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz` |
+| `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz`. `ropa.py mujer` viste a la mujer |
+| `mujer.py` | esculpe el cuerpo de mujer desde el de Italo: mismas caras, surcos y esqueleto; cambian los anchos y el volumen de cada parte. Las metas y sus estudios están en `METAS` y en [`PLAN.md`](PLAN.md) |
+| `lamina.py` | dibuja el cuerpo de pie, una vista por imagen, para revisar la forma |
 | `mapa.py` | el muñeco que se gira en Inicio: el mismo cuerpo de pie, sin short para que se vea cada músculo, y qué músculo es cada parte (la división sigue los surcos del modelo). `python3 mapa.py` deja `app/muneco-3d-datos.js`, que dibuja `app/muneco-3d.js` |
 | `muneco.npz` | cuerpo de reserva; lo rehacen `cuerpo.py` y `facetas.py` |
 

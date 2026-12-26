@@ -14,12 +14,14 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-26 | Claude (sesión "Sección progreso") | `claude/bold-franklin-7pqws4` | Versión mujer del muñeco: `herramientas/muneco-3d/` (`mujer.py`, `ropa.py`, `pose.py`, `escena.py`). No toca la app |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
+- [ ] **Versión mujer del muñeco: aprobar la forma** (Franco lo pidió el 2026-12-26). El cuerpo ya está armado con su esqueleto y ropa; falta que Franco e Italo digan si es así, con o sin moño. Después se ajustan las posturas y se dibujan los 361. Pasos en `herramientas/muneco-3d/PLAN.md`, etapa 5.
 - [ ] **Muñeco 3D de Inicio** (Franco, 2026-12-26): probarlo en iPhone y Android (que gire suave, que la página siga bajando con el dedo encima y que se entienda el aviso) y contarle a Italo, que había aprobado el dibujado de frente y espalda.
 - [ ] **Rachas: confirmar las reglas** (2026-12-26): que se cuenten por semana, partir en 3 días y el 80 % de las series. Franco e Italo.
 - [ ] **Semana en curso en gris brillante** (2026-12-26): contarle a Italo, porque ajusta los colores que él pidió para Cumplimiento el 2026-12-21.
@@ -31,7 +33,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Fondos asistidos en máquina** (2026-12-25): se siguen anotando como una máquina cualquiera, así que más ayuda se lee como más peso. Pasarlo a «Ayuda» daría vuelta lo que la gente ya anotó: hay que decidir qué hacer con eso.
 - [x] **El conector de IA no ve la ayuda de banda o máquina** (corregido el 2026-12-25; ya pasaba en dominadas): la nube la guarda aparte y `supabase/functions/mcp` recibe esas series sin peso.
 - [ ] **Borrar `app/fotos/` y `scripts/armar_miniaturas.py`**, que ya no se usan, cuando las animaciones lleven unos días publicadas.
-- [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 341 del catálogo ya tienen postura medida y animación. Faltan los que se aguantan por tiempo (la app anota repeticiones, no segundos) y la versión mujer, en otra conversación. Plan en `herramientas/muneco-3d/PLAN.md`.
+- [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 341 del catálogo ya tienen postura medida y animación. Faltan los que se aguantan por tiempo (la app anota repeticiones, no segundos) y la versión mujer, en curso desde el 2026-12-26. Plan en `herramientas/muneco-3d/PLAN.md`.
 - [ ] **Italo: mirar la lista de 40 ejercicios nuevos** (2026-12-25): Franco la aprobó entera; falta tu visto bueno. Está en `herramientas/muneco-3d/PLAN.md`, etapa 4.
 - [ ] **Fondo definitivo de la app** (Franco, 2026-12-25): lo deciden en una reunión. Mientras tanto viene puesta la luz de estudio (`aplicarFondo` y `FONDOS`).
 - [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195 a 202, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).

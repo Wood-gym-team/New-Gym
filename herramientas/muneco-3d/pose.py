@@ -2,7 +2,7 @@
 from escena import *
 if 'tela_tri' in M.files:
     TELA={k:M['tela_'+k] for k in('ini','tri','bar','off','ar')}; PIEL=M['piel']; TELA['gr']=np.bincount(TELA['ar'][:,0],minlength=len(TELA['tri']))[:,None]
-    TELA['orilla']=np.clip(np.maximum((.800-V0[int(TELA['ini']):int(TELA['ini'])+len(TELA['tri']),2])/.025,(V0[int(TELA['ini']):int(TELA['ini'])+len(TELA['tri']),2]-.955)/.015),0,1)
+    TELA['orilla']=M['tela_orilla'] if 'tela_orilla' in M.files else np.clip(np.maximum((.800-V0[int(TELA['ini']):int(TELA['ini'])+len(TELA['tri']),2])/.025,(V0[int(TELA['ini']):int(TELA['ini'])+len(TELA['tri']),2]-.955)/.015),0,1)
 def tela(V,vueltas=60):
     # el short se arma sobre la piel ya posada: pegado a ella, con su holgura, y alisado como una tela que no pierde volumen
     if 'tela_tri' not in M.files: return V
@@ -92,14 +92,14 @@ def mancuerna(c,eje,E,r=.062,g=.075):
     for s in(1,-1):
         cil(c+s*e*.062,c+s*e*(.062+g),r,E['hierro'],8); cil(c+s*e*(.062+g*.96),c+s*e*(.062+g+.005),r*.62,E['borde'],8); cil(c+s*e*(.062+g*.96),c+s*e*(.062+g+.009),r*.48,E['hierro'],8)
 def muneco(V,prin,sec=(),suave=26):
-    ms=[madera(),madera('rojo','#D92A22'),madera('medio','#E0561F'),mat('short','#26272B',.8),mat('pretina','#1B1C1F',.7),mat('zapa','#222327',.5),mat('suela','#17181A',.6),mat('cordon','#3A3C42',.7),mat('short_r','#7A1F1C',.8)]
+    ms=[madera(),madera('rojo','#D92A22'),madera('medio','#E0561F'),mat('short','#26272B',.8),mat('pretina','#1B1C1F',.7),mat('zapa','#222327',.5),mat('suela','#17181A',.6),mat('cordon','#3A3C42',.7),mat('short_r','#7A1F1C',.8),madera('pelo','#5E3621')]
     idx=[]
     c=V0[T0].mean(1); ax=np.abs(c[:,0]); z_=c[:,2]
     # aductores y glúteo medio quedan casi enteros bajo el short: cuando son lo principal se marcan también encima, en su lugar
     q=((z_>.60)&(z_<.745)&(ax<.078+.07*(z_-.60)))|((z_>=.737)&(z_<.885)&(ax<.092-.30*(z_-.737)))
     MU=np.where(('aductor' in prin)&q&(PIEZA<2),'aductor',MUS); MU=np.where(('gluteo_medio' in prin)&(PIEZA==1)&(z_>.845)&(z_<.955)&(ax>.112)&(c[:,1]>-.085),'gluteo_medio',MU)
     MU=np.where(('serrato' in prin)&(MU=='oblicuos')&(z_>1.115)&(ax>.105),'serrato',MU)      # el serrato son los dedos de arriba del costado
-    for x,z in zip(MU.tolist(),PIEZA.tolist()): idx.append((1 if x in prin else 2 if x in sec else 0) if z==0 else (8 if z==1 and x in prin and x in('gluteo','gluteo_medio','aductor') else 2+z))
+    for x,z in zip(MU.tolist(),PIEZA.tolist()): idx.append((1 if x in prin else 2 if x in sec else 0) if z==0 else 9 if z==6 else (8 if z==1 and x in prin and x in('gluteo','gluteo_medio','aductor','pecho') else 2+z))
     o=malla('m',V,T0,ms,idx=idx,reposo=V0); o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=math.radians(suave)); return o
 def sombra():
     o=caja((0,0,-.006),(9,9,.01),mat('piso','#808080',1),bis=0); o.is_shadow_catcher=True
