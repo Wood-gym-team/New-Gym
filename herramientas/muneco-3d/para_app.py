@@ -6,7 +6,7 @@ APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'app'
 IDA = '0 0.017 0.067 0.1464 0.25 0.3706 0.5 0.6294 0.75 0.8536 0.933 0.983 1'.split()   # va y vuelve
 VUELTA = ['%g' % (i / 20) for i in range(20)]                                            # los de CICLO, que no se devuelven
 FINO = ['%g' % round((1 - math.cos(math.pi * i / 24)) / 2, 4) for i in range(25)]        # el doble de cuadros, para los de abajo
-LARGOS = {'muscle_up', 'flexion_plus'}                # movimiento con varias partes: va y vuelve con más cuadros
+LARGOS = {'muscle_up', 'flexion_plus', 'flexion_explosiva', 'limpiaparabrisas'}                # movimiento con varias partes: va y vuelve con más cuadros
 SOLO_IDA = {'dominadas_negativas'}    # se trabaja solo la bajada: baja lento y parte de nuevo desde arriba
 
 def pasar(carpeta, n):

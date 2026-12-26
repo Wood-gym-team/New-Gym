@@ -75,6 +75,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · 12 ejercicios nuevos más
+
+- Los pidió Franco: curl de espaldas a la polea, hip thrust a una pierna, zancada con el pie de adelante elevado, rotación interna en polea, hip thrust con banda, remo con mochila, flexión esfinge, flexión explosiva, fondos en barra recta, limpiaparabrisas, buenos días con banda y face pull con banda. El catálogo queda en 361.
+- Cada uno con textos propios, animación y postura medida (`BIOMECÁNICA OK`). Las fuentes se leyeron por sus resúmenes. Lo que no tiene estudio quedó dicho en `rangos.py` y en `PLAN.md` › Falta ciencia; limpiaparabrisas no tiene ninguno.
+- La rotación interna trabaja el subescapular, que no tiene grupo en la app: cuenta como hombro anterior.
+- El remo con mochila va a una mano, apoyado en una silla: a dos manos la mochila chocaba con los muslos.
+- Pendiente: que Italo los vea. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · 8 ejercicios nuevos
 
 - Los pidió Franco: plancha Copenhague, nórdico inverso, flexión de cadera con banda, abducción de cadera de lado en el suelo, abducción de pie con banda, sentadilla con cinturón, flexión plus y flexiones en anillas o TRX. El catálogo queda en 349.

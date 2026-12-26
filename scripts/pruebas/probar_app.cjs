@@ -812,7 +812,7 @@ const PRUEBAS = {
   },
   // La nube no tiene columna para el peso corporal ni acepta pesos negativos: van guardados aparte (2026-12-25)
   async 'lastre y ayuda suben en todas las variantes con el peso del cuerpo, y vuelven igual'({ pg, s }) {
-    const ids = await pg.evaluate(() => Object.keys(EX).filter(usaCuerpo)); igual(ids.length, 13, 'variantes');
+    const ids = await pg.evaluate(() => Object.keys(EX).filter(usaCuerpo)); igual(ids.length, 14, 'variantes');
     await pg.evaluate(async ids => {
       const sid = (await DB.sesiones.iniciar()).id;
       let n = 0; for (const id of ids) for (const w of [10, 0, -20]) await DB.series.agregar({ id: crypto.randomUUID(), sesion_id: sid, ejercicio_id: id, numero: ++n, peso: w, reps: 5, rir: 2, peso_corporal_kg: 80 });
