@@ -16,7 +16,7 @@ Todas las imágenes del proyecto en un solo lugar, para mirarlas desde GitHub. T
 Las imágenes que **la app usa de verdad** no se copian acá, para no tener dos versiones. Están en:
 
 - [`../app/iconos/`](../app/iconos/): ícono de la app y logo.
-- [`../app/mapa-muscular-3d.webp`](../app/mapa-muscular-3d.webp): el muñeco del mapa muscular, con el modelo 3D de Italo (sale de `herramientas/muneco-3d/mapa.py`).
+- [`../app/mapa-muscular-madera-dorada.webp`](../app/mapa-muscular-madera-dorada.webp): el muñeco de madera del mapa muscular (si cambia, revisa `app/muneco.js`).
 - [`../disenos/`](../disenos/): logo, nombre gráfico y mapa muscular aprobados, con su explicación.
 - [`../docs/img/`](../docs/img/): imágenes que usan los documentos.
 

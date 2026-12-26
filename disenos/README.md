@@ -39,8 +39,8 @@ El brazo flexionado de madera dorada tiene fondo transparente y se usa junto al 
 
 ## Muñeco del mapa muscular
 
-- La app usa el [modelo 3D de Italo](../app/mapa-muscular-3d.webp) (2026-12-26). El dibujo de antes queda de referencia: [PNG transparente](mapa-muscular/madera-dorada.png).
+- [PNG transparente](mapa-muscular/madera-dorada.png) exportado a partir del [WebP que usa la app](../app/mapa-muscular-madera-dorada.webp).
 - Vistas previas sobre [fondo claro](mapa-muscular/fondo-claro.webp) y [fondo oscuro](mapa-muscular/fondo-oscuro.webp).
-- El [renderizado de la app](../app/muneco.js) conserva la luz y las vetas y pinta los grupos según la carga. Ámbar del logo (`#E98111` como referencia) al 0 %, naranja `#DF6D2F` al 50 % y rojo `#DE2B2B` al 100 % en la escala de fábrica.
+- El [renderizado de la app](../app/muneco.js) conserva las vetas y pinta los grupos según la carga. Ámbar del logo (`#E98111` como referencia) al 0 %, naranja `#DF6D2F` al 50 % y rojo `#DE2B2B` al 100 % en la escala de fábrica.
 
 Al aplicar un diseño nuevo en la app, guarda sus archivos de referencia aquí y enlaza el recurso que se publica desde `app/`.

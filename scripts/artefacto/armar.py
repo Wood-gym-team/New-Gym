@@ -50,10 +50,11 @@ for f in sorted(os.listdir(f'{APP}/fondos')):  # los dibujos del fondo del acaba
 rep('<link rel="preload" as="font" type="font/woff2" href="fuentes/google-sans.woff2" crossorigin>\n', '')
 fuente = 'data:font/woff2;base64,' + base64.b64encode(open(f'{APP}/fuentes/google-sans.woff2', 'rb').read()).decode()
 rep('url("fuentes/google-sans.woff2")', f'url("{fuente}")')
-muneco = [f'data:image/{t};base64,' + base64.b64encode(open(f'{APP}/{f}', 'rb').read()).decode()
-          for f, t in (('mapa-muscular-3d.webp', 'webp'), ('mapa-muscular-3d-zonas.png', 'png'))]
+muneco = 'data:image/webp;base64,' + base64.b64encode(open(f'{APP}/mapa-muscular-madera-dorada.webp', 'rb').read()).decode()
 rep('<script src="muneco.js"></script>', '<script>\nwindow.MUNECO_IMAGEN = ' + json.dumps(muneco) + ';\n'
     + open(f'{APP}/muneco.js', encoding='utf8').read() + '\n</script>')
+for f in ('muneco-3d-datos.js', 'muneco-3d.js'):
+    rep(f'<script src="{f}?v=__VERSION__"></script>', '<script>\n' + open(f'{APP}/{f}', encoding='utf8').read() + '\n</script>')
 rep('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Woodgym</title>\n', '<title>Woodgym</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
     # el visor del artefacto pinta el body de blanco; la app pone el fondo en <html> (PR 112), así que el body va transparente
     '<style>body{background:transparent}</style>\n')

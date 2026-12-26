@@ -40,6 +40,38 @@ const conCopia = pg => hasta(() => pg.evaluate(async () => {
 }), 'la primera copia');
 
 const PRUEBAS = {
+  // Franco 2026-12-26: en Inicio, un solo muñeco en 3D que se gira con el dedo; el resto de la app sigue con el dibujado
+  async 'el muñeco 3D de Inicio gira con el dedo, y solo un toque abre el detalle'({ pg }) {
+    const c = await pg.context().newCDPSession(pg), t = (type, ...p) => c.send('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y]) => ({ x, y })) });
+    const deslizar = async (dx, dy) => { const [x, y] = await centro(pg, '.giro'); await t('touchStart', [x, y]); for (let i = 1; i <= 8; i++) { await t('touchMove', [x + dx * i / 8, y + dy * i / 8]); await espera(18); } await espera(120); await t('touchEnd'); await espera(450); };
+    const ver = () => pg.evaluate(() => ({ ...MUNECO3D.estado(), pag: S.pag || null, y: scrollY }));
+    await hasta(() => pg.evaluate(() => MUNECO3D.estado().en3d), 'armar el cuerpo'); await pg.evaluate(() => document.querySelector('.giro').scrollIntoView({ block: 'center' }));
+    igual(await pg.evaluate(() => [document.querySelectorAll('.giro canvas').length, document.querySelectorAll('.inicio-musculos [data-muneco]').length, getComputedStyle(document.querySelector('.giro-txt')).opacity, MUNECO3D.estado().en3d]), [1, 0, '1', true], 'un solo muñeco, en 3D y con el aviso');
+    await hasta(async () => (await ver()).vaiven, 'mecerse para mostrar que gira'); await hasta(async () => !(await ver()).vaiven, 'quedar de frente'); igual((await ver()).angulo, 0, 'vuelve de frente');
+    const y0 = (await ver()).y; await deslizar(0, -120); let v = await ver();
+    igual([v.angulo, v.usado, v.pag, v.y > y0 + 40], [0, false, null, true], 'hacia arriba se desliza la página'); await pg.evaluate(() => document.querySelector('.giro').scrollIntoView({ block: 'center' }));
+    await deslizar(-100, 6); v = await ver();
+    igual([v.angulo > 60 && v.angulo < 150, v.usado, v.pag], [true, true, null], 'hacia el lado gira y no abre nada'); await hasta(() => pg.evaluate(() => getComputedStyle(document.querySelector('.giro-txt')).opacity === '0'), 'irse el aviso');
+    await pg.evaluate(() => render()); igual((await ver()).angulo, v.angulo, 'al redibujar no pierde el giro');
+    await pg.touchscreen.tap(...await centro(pg, '.giro')); await hasta(async () => (await ver()).pag === 'mus', 'abrir el detalle con un toque');
+    igual(await pg.evaluate(() => [document.querySelectorAll('.body-big [data-muneco]').length > 0, document.querySelectorAll('.body-big .giro').length]), [true, 0], 'el detalle sigue con el dibujado');
+    await pg.evaluate(() => act('pagCerrar')); await espera(300); await pg.reload(); await pg.waitForSelector('.giro'); igual(await pg.evaluate(() => document.querySelector('.giro').classList.contains('sabe')), true, 'quien ya giró no vuelve a ver el aviso');
+  },
+  async 'cada músculo del muñeco 3D se pinta en su lugar'({ pg }) {
+    igual(await pg.evaluate(() => { const p = Uint8Array.from(atob(MUNECO3D_DATOS.puntos), c => c.charCodeAt(0)), n = Array(16).fill(0); for (let i = 0; i < p.length; i += 4) n[p[i]]++; return n.every(x => x > 20); }), true, 'todas las zonas tienen su parte del cuerpo');
+    await hasta(() => pg.evaluate(() => MUNECO3D.estado().en3d), 'armar el cuerpo');
+    // qué cambia al cargar solo un músculo: altura media (0 la coronilla, 1 los pies) de los píxeles más rojos
+    const alto = m => pg.evaluate(m => {
+      const c = document.querySelector('[data-giro]'), foto = lv => { const d = document.createElement('div'); d.innerHTML = MUNECO3D.html(lv); c.dataset.giro = d.querySelector('[data-giro]').dataset.giro; MUNECO3D.actualizar(); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data; };
+      const a = foto({}), b = foto({ [m]: { v: 1 } }); let n = 0, y = 0; for (let i = 0; i < a.length; i += 4) if (a[i + 1] - b[i + 1] > 25) { n++; y += Math.floor(i / 4 / c.width) / c.height; } return n > 40 ? Math.round(y / n * 100) : n;
+    }, m);
+    const x = {}; for (const m of ['lat', 'pecho', 'abs', 'cuad', 'pant']) x[m] = await alto(m);
+    igual([x.lat > 14 && x.lat < 28, x.pecho > 17 && x.pecho < 27, x.abs > 28 && x.abs < 46, x.cuad > 45 && x.cuad < 66, x.pant > 68 && x.pant < 88], [true, true, true, true, true], `dónde se pinta ${JSON.stringify(x)}`);
+  },
+  'sin WebGL, Inicio usa el muñeco dibujado': Object.assign(async ({ pg }) => {
+    await hasta(() => pg.evaluate(() => { const f = document.querySelector('.inicio-musculos [data-muneco]'); return !!f && !document.querySelector('.giro') && Math.round(f.getBoundingClientRect().height) === 200; }), 'mostrar el dibujado');
+    await pg.evaluate(() => render()); igual(await pg.evaluate(() => [document.querySelectorAll('.giro').length, document.querySelectorAll('.inicio-musculos [data-muneco]').length > 0]), [0, true], 'y se queda con él');
+  }, { antes: () => { const o = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : o.call(this, t, ...a); }; } }),
   async 'cada botón tiene su función y ningún nombre se repite'({ pg }) {
     const textos = fs.readdirSync(APP).filter(f => f === 'index.html' || /\.js$/.test(f) && !['sw.js', 'catalogo.js'].includes(f)).map(f => fs.readFileSync(path.join(APP, f), 'utf8'));
     const todos = re => [...new Set(textos.flatMap(t => [...t.matchAll(re)].map(m => m[1])))];
@@ -49,15 +81,6 @@ const PRUEBAS = {
     const sinFuncion = usados.filter(a => a !== 'noop' && !nombres.includes(a)), repetidos = nombres.filter((a, i) => nombres.indexOf(a) !== i);
     const sueltas = Object.keys(t).filter(n => !aparte.includes(n) && t[n].some(a => !junta.includes(a)));
     igual([sinFuncion, repetidos, sueltas], [[], [], []], 'botones sin función, nombres repetidos, tablas fuera de BOTONES'); igual(usados.length > 200, true, 'encontró los botones');
-  },
-  // Las zonas del muñeco van en una imagen aparte (mapa.py): si se agrega un músculo en un lado y no en el otro, se pintaría corrido
-  async 'cada músculo del muñeco tiene su zona en la imagen'({ pg }) {
-    igual(await pg.evaluate(async () => {
-      const leer = async src => { const i = new Image(); i.src = src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return [i.width, i.height, x.getImageData(0, 0, i.width, i.height).data]; };
-      const [w, h, d] = await leer('mapa-muscular-3d-zonas.png'), [w2, h2] = await leer('mapa-muscular-3d.webp'), hay = new Set(); for (let i = 0; i < d.length; i += 4) hay.add(d[i]);
-      const n = MUNECO.html({ pecho: { v: 1 } }).match(/data-muneco="([^"]*)"/)[1].split(',').length;
-      return [w === w2 && h === h2, [...hay].sort((a, b) => a - b).join() === Array.from({ length: n + 2 }, (_, k) => k * 12).join()];
-    }), [true, true], 'mismo tamaño, y una zona por músculo');
   },
   // Con menos de 16 px el iPhone acerca la pantalla solo al tocar el campo, y queda acercada (Franco 2026-12-24)
   async 'una sola letra, que viene en la app, y ningún campo bajo 16 px ni con el número cortado'({ pg }) {

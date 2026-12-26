@@ -36,13 +36,13 @@ function hoyTarjeta() {
       : x ? `<button class="btn primary" data-a="empGo" data-v="${k}">Empezar</button><button class="btn" data-a="empAbrir">Elegir otra</button>`
       : `<button class="btn ${hecho ? '' : 'primary'}" data-a="empAbrir">${hecho ? 'Entrenar de nuevo' : 'Elegir'}</button>`}</span></section>`;
 }
-// Inicio: el muñeco con lo que llevas en la semana; al tocarlo se abre el detalle por músculo
+// Inicio: el muñeco con lo que llevas en la semana. Se gira con el dedo (muneco-3d.js) y al tocarlo se abre el detalle por músculo
 function musculosInicio() {
   const vol = volumenDatos();
   return `<section class="inicio-seccion inicio-musculos">
     <div class="slot-head"><h2>Músculos de la semana</h2><span class="mus-scale"><span>0%</span><i></i><span>100%</span></span></div>
     <p class="small vol-res">${vol.resumen}</p>
-    <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo">${window.MUNECO.html(bodyLevels('semana'))}</button>
+    <button class="body-card" data-a="pag" data-v="mus" aria-label="Ver el detalle por músculo. Con las flechas izquierda y derecha se gira el muñeco">${window.MUNECO3D.html(bodyLevels('semana'))}</button>
     ${volumenSemana(vol)}
   </section>`;
 }

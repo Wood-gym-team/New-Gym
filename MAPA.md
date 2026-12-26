@@ -58,13 +58,13 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arma scripts/dibujar_fondos.py
   mov/                 cada ejercicio con el modelo 3D: <id>.webp quieto (IMG) y <id>.avif en movimiento (exMov)
   fotos/               fotos chicas de free-exercise-db; ya no se usan (las reemplaza mov/)
-  muneco.js            colorea cada zona del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
+  muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
+  muneco-3d.js         el muñeco de Inicio, uno solo y en 3D (WebGL): se gira con el dedo; armar, pintar, mover, avisar, html, actualizar
+  muneco-3d-datos.js   GENERADO por herramientas/muneco-3d/mapa.py: la forma del cuerpo y qué músculo es cada parte; no editar a mano
   datos-demo.js        datos de ejemplo en memoria (12 semanas): los usa el artefacto, las sesiones de ejemplo y el modo pruebas de Ajustes de administrador
   iconos/poses/        poses transparentes de la mascota para encabezados y secciones
   iconos/paginas/      íconos propios de cada página para el encabezado (Italo, desde el 2026-12-22; `cuenta.webp` ya no se usa desde el 2026-12-23)
-  mapa-muscular-3d.webp        el muñeco de los músculos: el modelo 3D de Italo de frente y de espalda; lo arma herramientas/muneco-3d/mapa.py
-  mapa-muscular-3d-zonas.png   qué músculo es cada píxel de esa imagen (sale del mismo script)
-  mapa-muscular-madera-dorada.webp  el muñeco dibujado de antes; ya no se usa
+  mapa-muscular-madera-dorada.webp  figura de madera aprobada, con transparencia
   fuentes/             Google Sans, la letra de toda la app, y su licencia (los woodgym-*.woff ya no se usan: el nombre es una imagen)
   autorizar.html       pantalla donde la persona da permiso a su Claude o ChatGPT (conector de IA)
   instalar.js          aviso "Instalar Woodgym" arriba (beforeinstallprompt en Chrome/Android; pasos de Compartir en iPhone)

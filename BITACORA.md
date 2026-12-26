@@ -15,13 +15,13 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
-| 2026-12-26 | Claude (sesión "Sección progreso") | `claude/bold-franklin-7pqws4` | El muñeco de músculos con el modelo 3D: `app/muneco.js`, sus imágenes y `herramientas/muneco-3d/mapa.py`. Borrador: falta el sí de Franco y de Italo |
+| 2026-12-26 | Claude (sesión "Sección progreso") | `claude/bold-franklin-7pqws4` | El muñeco 3D que se gira en Inicio: `app/muneco-3d.js`, `musculosInicio()` y `herramientas/muneco-3d/mapa.py`. El muñeco dibujado (`app/muneco.js`) no se toca |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
-- [ ] **Muñeco de músculos con el modelo 3D** (2026-12-26): que Franco e Italo lo aprueben. Reemplaza la madera dorada que aprobó Italo el 2026-12-01 y toca lo que dice `DECISIONES.md` › Mapa de calor muscular, que se actualiza recién con ese sí. Después, borrar `app/mapa-muscular-madera-dorada.webp`.
+- [ ] **Muñeco 3D de Inicio** (Franco, 2026-12-26): probarlo en iPhone y Android (que gire suave, que la página siga bajando con el dedo encima y que se entienda el aviso) y contarle a Italo, que había aprobado el dibujado de frente y espalda.
 - [ ] **Rachas: confirmar las reglas** (2026-12-26): que se cuenten por semana, partir en 3 días y el 80 % de las series. Franco e Italo.
 - [ ] **Semana en curso en gris brillante** (2026-12-26): contarle a Italo, porque ajusta los colores que él pidió para Cumplimiento el 2026-12-21.
 - [ ] **Todo lo que falta, revisado de punta a punta** (Franco, 2026-12-25): la lista completa está en `docs/auditoria.md`. Los músculos secundarios que tienen estudio ya están parejos (PR 225).
@@ -78,6 +78,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (sesión "Sección progreso") · Un solo muñeco 3D en Inicio, que se gira con el dedo
+
+- Cambia lo de la entrada de abajo, que no se llegó a publicar. Franco pidió el 3D solo en Inicio, en «Músculos de la semana»; uno solo y girable. El resto de la app sigue con el muñeco dibujado, igual que antes.
+- `app/muneco-3d.js` lo dibuja con WebGL, sin bibliotecas. Al deslizar hacia el lado gira y sigue un poco solo; hacia arriba o abajo se mueve la página; un toque abre el detalle de siempre. Usa los colores que elige cada persona.
+- Aviso de que gira: un aro en el piso con flechas del color del tema, «Desliza para girar» y un vaivén suave al quedar a la vista. Tras el primer giro el texto y el vaivén no vuelven, y el aro queda tenue.
+- **La forma del cuerpo ahora está en el repo**, en `app/muneco-3d-datos.js`: hasta ahora el modelo no se subía. Franco dijo hoy que Italo se lo aclaró y que se puede publicar. Va la malla con qué músculo es cada parte; el archivo original y el esqueleto siguen fuera. Lo de Tripo sigue en Pendientes.
+- Medido con la CPU 4 veces más lenta: Inicio aparece a los 438 ms (antes, 419) y el muñeco se arma justo después. Son 97 KB comprimidos. Si un celular no puede con el 3D, queda el dibujado.
+- Pruebas nuevas en `probar_app.cjs`: girar, tocar y deslizar; cada músculo en su lugar; y sin WebGL.
+- Pendiente: probarlo en celulares de verdad y contarle a Italo. Commit: el de este PR (#234).
 
 ## 2026-12-26 · Claude (sesión "Sección progreso") · Muñeco de músculos con el modelo 3D (borrador)
 

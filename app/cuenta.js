@@ -89,7 +89,7 @@ function usarDiseno() {
     raiz.setProperty('--fig-base', cero);
     raiz.setProperty('--fig-naranja', rgbAHex(hexARgb(cero).map((v, i) => Math.round((v + hexARgb(coral)[i]) / 2))));
   } else { raiz.removeProperty('--fig-base'); raiz.removeProperty('--fig-naranja'); }
-  if (window.MUNECO && window.MUNECO.colores) window.MUNECO.colores({ coral: hexARgb(coral), cero: cero && hexARgb(cero) });
+  for (const m of [window.MUNECO, window.MUNECO3D]) if (m && m.colores) m.colores({ coral: hexARgb(coral), cero: cero && hexARgb(cero) });
 }
 async function cargarConfigApp() {
   if (!DB || !DB.app) return;
