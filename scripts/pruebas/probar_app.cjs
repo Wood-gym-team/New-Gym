@@ -277,6 +277,19 @@ const PRUEBAS = {
     await borrar(1); await ve(2, [90], true, 'borrar la del medio');
     await borrar(1); await ve(1, [], false, 'borrar la última');
   },
+  async 'entre dos ejercicios se usa el descanso más largo de los dos'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const terminar = (a, b) => pg.evaluate(([a, b]) => {
+      act('restFin'); S.logs = S.logs.filter(l => l.si !== 0); S.restPref = { 0: a, 1: b }; S.si = 0; S.draft = makeDraft(0);
+      const largos = []; while (!isDone(0)) { S.draft.rir = 2; act('log'); largos.push(S.restLen); } return [largos[0], largos.at(-1), S.restDe];
+    }, [a, b]);
+    igual(await terminar(150, 60), [150, 150, 0], 'del más largo al más corto');
+    igual(await terminar(60, 150), [60, 150, 1], 'del más corto al más largo');
+    // cambiarlo ahí cambia el del ejercicio que puso el tiempo, no el del que terminó
+    await pg.evaluate(() => { act('restAbrir'); act('restPaso', '15'); });
+    igual(await pg.evaluate(() => document.querySelector('.rest-sheet .eyebrow').textContent === DAY[1].name), true, 'la ventana dice cuál');
+    await pg.evaluate(() => act('restOk')); igual(await pg.evaluate(() => [S.restLen, restSecs(0), restSecs(1)]), [165, 60, 165], 'guardar');
+  },
   async 'el tiempo de descanso se cambia solo por hoy o para siempre'({ pg, s }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg);
     const rut = await pg.evaluate(() => RUT[S.rut].id), base = await pg.evaluate(() => S.restLen), nube = () => s.T.rutinas.get(rut)?.slots[0].descanso;
