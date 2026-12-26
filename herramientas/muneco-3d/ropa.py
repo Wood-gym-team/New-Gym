@@ -9,11 +9,15 @@ from collections import Counter, defaultdict
 os.chdir(os.path.dirname(os.path.abspath(__file__))); A=np.array; nz=lambda v:v/np.linalg.norm(v)
 NOM=sys.argv[1] if len(sys.argv)>1 else 'italo'; ELLA=NOM=='mujer'; ZC0,ZC1=.86,.95; d=np.load(NOM+'_base.npz'); P=d['P'];T=d['T'];w=d['w'];B=[str(b) for b in d['B']];J={k:A(v) for k,v in json.loads(str(d['J'])).items()};ix={b:i for i,b in enumerate(B)}
 # la cintura y la parte alta del glúteo van con la pelvis, no con el muslo: si no, la pretina se abre al doblar la cadera
-for s_ in'lr':
-    t_=np.clip((P[:,2]-ZC0)/(ZC1-ZC0),0,1); t_=t_*t_*(3-2*t_); q_=w[:,ix['thigh_'+s_]]*t_; w[:,ix['thigh_'+s_]]-=q_; w[:,ix['pelvis']]+=q_
-# ---- músculos. Las dos versiones comparten caras, así que las zonas se buscan siempre en el cuerpo de Italo
-SUYO=(P,J)
-if ELLA: i_=np.load('italo_base.npz'); P=i_['P']; J={k:A(v) for k,v in json.loads(str(i_['J'])).items()}
+def cintura(P,w,ella=False):
+    for s_ in'lr':
+        t_=np.clip((P[:,2]-ZC0)/(ZC1-ZC0),0,1); t_=t_*t_*(3-2*t_)
+        if ella: l_=np.clip((np.abs(P[:,0])-.11)/.06,0,1); l_=l_*l_*(3-2*l_); u_=np.clip((P[:,2]-.76)/.23,0,1); t_=t_*(1-l_)+u_*u_*(3-2*u_)*l_      # con la cadera más ancha, el costado acompaña de a poco al abrir la pierna; si no, sale un bulto
+        q_=w[:,ix['thigh_'+s_]]*t_; w[:,ix['thigh_'+s_]]-=q_; w[:,ix['pelvis']]+=q_
+cintura(P,w,ELLA)
+# ---- músculos. Las caras de ella salen de las de él (cada una partida en 4), así que las zonas se buscan siempre en el cuerpo de Italo
+SUYO=(P,J,T,w)
+if ELLA: i_=np.load('italo_base.npz'); P,T,w=i_['P'],i_['T'],i_['w']; J={k:A(v) for k,v in json.loads(str(i_['J'])).items()}; cintura(P,w)
 c=P[T].mean(1); nn=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]); nn/=np.maximum(np.linalg.norm(nn,axis=1,keepdims=True),1e-12)
 wt=w[T].mean(1); hb=lambda *b: sum(wt[:,ix[k]] for k in b); ax=np.abs(c[:,0]); lado=np.where(c[:,0]>0,'l','r'); z=c[:,2]; y=c[:,1]
 def limbo(a,b,fr):
@@ -52,7 +56,14 @@ for _ in range(8):
         if x and x[0][1]>=2 and x[0][0]!=M[i]: nu[i]=x[0][0]
     M=nu
 # ---- short
-P,J=SUYO; c=P[T].mean(1); ax=np.abs(c[:,0]); z=c[:,2]; y=c[:,1]
+P,J,T,w=SUYO; M,mano,an=[np.repeat(x,len(T)//len(x)) for x in(M,mano,an)]; c=P[T].mean(1); ax=np.abs(c[:,0]); z=c[:,2]; y=c[:,1]
+def empareja(M,T,n,k=14):
+    # en la malla fina de ella, el borde entre dos músculos deja de ir a saltos
+    from scipy.sparse import csr_matrix
+    nm=sorted(set(M.tolist())); G=csr_matrix((np.ones(T.size),(T.ravel(),np.repeat(np.arange(len(T)),3))),shape=(n,len(T))); f=np.stack([M==x for x in nm],1)*1.; g=np.maximum(np.asarray(G.sum(1)).ravel(),1)[:,None]
+    for _ in range(k): f=G.T@(G@f/g)/3
+    return np.array(nm,dtype=M.dtype)[f.argmax(1)]
+if ELLA: M=empareja(M,T,len(P))
 Z0,Z1,ZB,H0,H1=(.775,1.005,.970,.004,.002) if ELLA else (.735,1.000,.968,.007,.011)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bm=bmesh.new(); vs=[bm.verts.new(p) for p in P];
@@ -67,6 +78,9 @@ bv0=BVHTree.FromPolygons([tuple(x) for x in P],[tuple(map(int,t)) for t in T]); 
 def tela(O,Fs,N0,vec,vb,bor,holg,quieto=None,pasadas=0):
     # alisa la prenda sin que se meta en el cuerpo. quieto: puntos que conservan su altura (short); sin eso, la orilla queda pegada donde se cortó (top)
     Q=O.copy() if quieto is not None else O+N0*holg[:,None]; o0=Q.copy()
+    if quieto is None:       # la orilla tampoco copia los bultos de la piel: se empareja a lo largo, sin meterse en el cuerpo
+        for _ in range(16): R=A([o0[vb[i]].mean(0) if bor[i] else o0[i] for i in range(len(O))]); R=o0*.5+R*.5; o0=R+N0*np.maximum(holg-((R-O)*N0).sum(1),0)[:,None]
+        Q=o0.copy()
     for k in range(60):
         R=A([Q[vb[i] if bor[i] else vec[i]].mean(0) for i in range(len(Q))])
         if quieto is not None: R[:,2]=np.where(quieto,O[:,2],.5*R[:,2]+.5*Q[:,2])
@@ -82,10 +96,11 @@ def tela(O,Fs,N0,vec,vb,bor,holg,quieto=None,pasadas=0):
     tri=[];bar=[]
     for p_ in O:
         h_,_,k_,_=bv0.find_nearest(Vector(p_)); a_,b_,c_=P[T[k_]]; m_=np.linalg.lstsq(np.c_[a_,b_,c_],A(h_),rcond=None)[0]; m_=np.clip(m_,0,1); tri.append(T[k_]); bar.append(m_/m_.sum())
-    tri=A(tri);bar=A(bar); pe=(P[tri]*bar[:,:,None]).sum(1); no_=(np_[tri]*bar[:,:,None]).sum(1); no_/=np.linalg.norm(no_,axis=1,keepdims=True); off=np.clip(((Q-pe)*no_).sum(1),.006 if quieto is not None else .003,.022)
+    tri=A(tri);bar=A(bar); pe=(P[tri]*bar[:,:,None]).sum(1); no_=(np_[tri]*bar[:,:,None]).sum(1); no_/=np.linalg.norm(no_,axis=1,keepdims=True); off=np.clip(((Q-pe)*no_).sum(1),(.0035 if ELLA else .006) if quieto is not None else .003,.022)
     return Q,wq,tri,bar,off,A([(i,j) for i in range(len(O)) for j in (vb[i] if bor[i] else vec[i])])
 Q,wq,tri,bar,off,ar=tela(O,Fs,N0,vec,vb,bor,H0+H1*np.clip((Z1-O[:,2])/(Z1-Z0),0,1),bor|(np.abs(O[:,2]-ZB)<1e-4))
 cen=Q[Fs].mean(1); cc=cKDTree(c[usa]); mus_s=M[usa][cc.query(O[Fs].mean(1))[1]]
+if ELLA: mus_s=empareja(mus_s,Fs,len(O),24)
 pretina=cen[:,2]>ZB
 dentro=((z>Z0+.03)&(z<Z1-.02)&~mano&~an&(ax<.30))|(z<.078)
 vals=[(P,w,T[~dentro],M[~dentro],np.zeros((~dentro).sum(),int))]
@@ -93,9 +108,9 @@ vals.append((Q,wq,Fs,mus_s,np.where(pretina,2,1))); ori=np.clip(np.maximum((Z0+.
 # ---- top deportivo (versión mujer): se corta sobre la piel con la línea del escote, las sisas y el elástico, y se alisa como el short
 sv=lambda t:(lambda x:x*x*(3-2*x))(np.clip(t,0,1))
 def recorta(campo,usa,pasadas=0):
-    # la piel donde campo>0, cortada justo en la línea campo=0. Antes se parte cada cara en 16, para que salgan bien las tiras angostas
+    # la piel donde campo>0, cortada justo en la línea campo=0. Antes se parte cada cara en 4, para que salgan bien las tiras angostas
     p,n_,w_,t_=P,np_,np.c_[w,brazo],T[usa]
-    for _ in range(2):
+    for _ in range(1):
         e=np.concatenate([t_[:,[0,1]],t_[:,[1,2]],t_[:,[2,0]]]); u_,inv=np.unique(np.sort(e,1),axis=0,return_inverse=True); m=(inv.ravel()+len(p)).reshape(3,-1).T
         p,n_,w_=[np.concatenate([x,(x[u_[:,0]]+x[u_[:,1]])/2]) for x in(p,n_,w_)]; a,b,c_=t_.T; x,y_,z_=m.T; t_=np.concatenate([np.stack(k,1) for k in((a,x,z_),(x,b,y_),(z_,y_,c_),(x,y_,z_))])
     if pasadas:       # bajo el brazo la línea sigue el borde entre dos músculos, que va a saltos: se empareja antes
@@ -125,15 +140,15 @@ if ELLA:
     ZT=1.196
     # al subir los brazos, el costado bajo la axila se queda con las costillas; si no, el top se va con el brazo
     bs=brazo.copy()
-    for _ in range(6): x_=np.zeros(len(P)); [np.add.at(x_,T[:,k],bs[T].mean(1)) for k in range(3)]; bs=x_/np.maximum(n_,1)
+    for _ in range(24): x_=np.zeros(len(P)); [np.add.at(x_,T[:,k],bs[T].mean(1)) for k in range(3)]; bs=x_/np.maximum(n_,1)
     q_=.65*sv((1.335-P[:,2])/.09)*(1-sv((bs-.2)/.5))
     for s_ in 'lr': x_=w[:,ix['upperarm_'+s_]]*q_; w[:,ix['upperarm_'+s_]]-=x_; w[:,ix['spine_03']]+=x_
     lin=lambda x,*p: PchipInterpolator([a for a,_ in p],[b for _,b in p])(np.clip(x,p[0][0],p[-1][0]))
     def top(p,q):
         # adelante: escote y sisas; atrás: elástico y espalda en Y, que dejan ver dorsales y trapecio. Los tirantes se juntan arriba del hombro
         a_=np.abs(p[:,0]); z_=p[:,2]; at=sv((p[:,1]-.02)/.05)
-        sisa=(1-at)*lin(z_,(1.224,.215),(1.258,.171),(1.305,.143),(1.345,.112),(1.378,.098),(1.440,.104))+at*lin(z_,(1.224,.215),(1.250,.064),(1.295,.036),(1.350,.040),(1.400,.072),(1.440,.104))
-        esc=(1-at)*lin(z_,(1.285,-.05),(1.310,.008),(1.345,.050),(1.385,.066),(1.440,.068))+at*lin(z_,(1.335,-.05),(1.362,.006),(1.400,.040),(1.440,.068))
+        sisa=(1-at)*lin(z_,(1.224,.172),(1.258,.140),(1.305,.119),(1.345,.102),(1.385,.099),(1.440,.108))+at*lin(z_,(1.224,.172),(1.250,.058),(1.295,.034),(1.350,.040),(1.400,.078),(1.440,.108))
+        esc=(1-at)*lin(z_,(1.285,-.05),(1.310,.008),(1.345,.048),(1.385,.066),(1.440,.076))+at*lin(z_,(1.335,-.05),(1.362,.008),(1.400,.050),(1.440,.076))
         return np.minimum.reduce([z_-ZT,sisa-a_,a_-esc,(.40-q[:,-1])*.08,(.27-q[:,ix['upperarm_l']]-q[:,ix['upperarm_r']])*.12,1.52-z_])
     b3=recorta(top,(P[T][:,:,2].min(1)>1.1)&(P[T][:,:,2].max(1)<1.56),25)
     for co,no in(((0,0,ZT+.026),(0,0,1)),((0,-.005,0),(0,1,0)),((0,0,1.392),(0,0,1))): bmesh.ops.bisect_plane(b3,geom=b3.verts[:]+b3.edges[:]+b3.faces[:],plane_co=co,plane_no=no)

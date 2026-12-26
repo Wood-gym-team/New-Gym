@@ -42,10 +42,10 @@ def mide(n,k):
     import ejercicios as E
     pose.REG.clear(); limpia(); E.TODOS[n](k); V,h,R=pose.REG['p']; return medidas(h,R,pose.REG.get('barra'),V,pose.REG['manos'])
 def choques(tope=.035):
-    # equipo que se mete en el cuerpo: cada pieza es convexa, así que basta mirar qué vértices del cuerpo quedan dentro (las manos no cuentan)
+    # equipo que se mete en el cuerpo: cada pieza es convexa, así que basta mirar qué vértices del cuerpo quedan dentro (las manos no cuentan, ni la correa del tobillo, que lo rodea)
     import bpy; from scipy.sparse import csr_matrix; from scipy.sparse.csgraph import connected_components; from scipy.spatial.distance import cdist; V=pose.REG['p'][0]; man=pose.W0[:,[i for i,b in enumerate(pose.B) if b.startswith('hand')]].sum(1)>.4; q=V[~man]; r=[]
     for o in bpy.data.objects:
-        if o.name.split('.')[0] in('m','piso') or o.type!='MESH' or not o.data.polygons: continue
+        if o.name.split('.')[0] in('m','piso','correa') or o.type!='MESH' or not o.data.polygons: continue
         p=np.array([f.center for f in o.data.polygons]); n=np.array([f.normal for f in o.data.polygons]); c=np.array([v.co for v in o.data.vertices]).mean(0); n=n*np.sign(((p-c)*n).sum(1))[:,None]
         d=((p[None]-q[:,None])*n[None]).sum(2); den=d.min(1)>.002
         if not den.any(): continue

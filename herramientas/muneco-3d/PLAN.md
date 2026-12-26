@@ -5,7 +5,7 @@ Lo pidió Franco (2026-12-25): que ningún ejercicio de la app se muestre con fo
 ## Reglas
 
 - **Todo basado en la ciencia, nada inventado** (Franco, 2026-12-25). Un ejercicio está listo cuando `python3 biomecanica.py <ejercicio>` termina en `BIOMECÁNICA OK` y alguien lo miró dibujado al inicio y al final. Lo que no tiene estudio se anota como criterio, no se disfraza.
-- Se usa el cuerpo de Italo. La versión mujer (desde el 2026-12-26) es ese mismo diseño, con los músculos igual de marcados, y sigue los mismos pasos: cuerpo, esqueleto, puños, músculos, ropa y posturas medidas.
+- Se usa el cuerpo de Italo. La versión mujer (desde el 2026-12-26) es ese mismo diseño con otro físico: una atleta de gimnasio natural, delgada arriba y con volumen en glúteos y piernas (Franco, 2026-12-26). Sus músculos se ven, pero más suaves que los de él. Sigue los mismos pasos: cuerpo, esqueleto, puños, músculos, ropa y posturas medidas.
 - La app no cambia hasta que Italo y Franco lo acuerden: las fotos actuales son una decisión de Italo (`DECISIONES.md`, 2026-11-23).
 - Todo con herramientas gratis.
 
@@ -24,15 +24,15 @@ Lo pidió Franco (2026-12-25): que ningún ejercicio de la app se muestre con fo
 - [x] **8 nuevos** (Franco, 2026-12-26), en `ej_nuevos.py`: plancha Copenhague, nórdico inverso, flexión de cadera con banda, abducción de lado en el suelo y de pie con banda, sentadilla con cinturón, flexión plus y flexiones en anillas.
 - [x] **12 nuevos más** (Franco, 2026-12-26), en `ej_nuevos2.py`: curl de espaldas a la polea, hip thrust a una pierna y con banda, zancada con el pie de adelante elevado, rotación interna en polea, remo con mochila, flexión esfinge y explosiva, fondos en barra recta, limpiaparabrisas, buenos días y face pull con banda.
 - [ ] 5. **Versión mujer** (Franco, 2026-12-26: que la creación sea idéntica a la de Italo e igual de meticulosa). **Solo en los ejercicios que más hacen las mujeres**, como hip thrust, glúteo, pierna y tren inferior; no los 361, por cómputo y peso.
-  - [x] Cuerpo: `mujer.py` lo esculpe desde el de Italo y lo compara con medidas de personas. Termina en `MEDIDAS OK`.
+  - [x] Cuerpo: `mujer.py` lo esculpe desde el de Italo. Suaviza el relieve de los músculos, le da la forma por partes y la compara con medidas de personas. Termina en `MEDIDAS OK`.
   - [x] Esqueleto, manos, músculos, short, top, zapatillas y moño: `ropa.py mujer`. El top es angosto atrás para que se vean dorsales y trapecio; adelante se tiñe de rojo cuando trabaja el pecho, igual que el short con los glúteos.
-  - [ ] **Terminar el diseño.** Franco aprobó el cuerpo como base (2026-12-26) y lo va corrigiendo con imágenes de referencia. Hasta entonces no se ajustan posturas ni se dibujan animaciones.
+  - [ ] **Terminar el diseño.** Franco aprobó el cuerpo como base (2026-12-26) y lo va corrigiendo. Primera corrección, del mismo día: lo encontró muy de culturista y lo quiere natural, delgado arriba y con más volumen abajo. Está hecha y falta que la apruebe. Hasta entonces no se ajustan posturas ni se dibujan animaciones.
   - [ ] Elegir la lista de ejercicios. El catálogo tiene 100 con foco en tren inferior.
-  - [ ] Ajustar las posturas de esa lista que no calzan con su cuerpo hasta que terminen en `BIOMECÁNICA OK`, sin mover las de él. Medidas el 2026-12-26, de las 361 **336 cumplen sin tocar nada** y 25 no; de tren inferior son 9: `peso_muerto`, `hack_barra`, `bulgara`, `rumano_smith`, `sentadilla_frontal`, `sentadilla_banda`, `sentadilla_sumo_mancuerna`, `curl_femoral_banda` y `curl_femoral_deslizante`. Hay que volver a medir si cambia el cuerpo.
-    - Mancuernas que tocan la cadera, el muslo o el pecho (8): `curl_mancuernas`, `curl_alterno`, `curl_martillo`, `curl_martillo_alterno`, `curl_martillo_cruzado`, `curl_inclinado`, `remo_pecho_apoyado`, `bulgara`.
-    - Busto o moño que tocan el banco, el suelo o la máquina (5): `remo_banco_barra`, `curl_femoral_banda`, `curl_femoral_deslizante`, `flexion_pino`, `rumano_smith`.
-    - Ángulo o distancia pasados por poco (12): `press_banca_barra`, `press_inclinado_barra`, `press_inclinado_smith`, `remo_maquina`, `remo_t`, `peso_muerto`, `hack_barra`, `flexion_pseudoplancha`, `jalon_pecho`, `sentadilla_sumo_mancuerna`, `sentadilla_frontal`, `sentadilla_banda`.
-    - Además, colgada de la barra la mano queda 1 a 2 cm corta en `dominadas`, `pies_barra` y `muscle_up`.
+  - [ ] Ajustar las posturas de esa lista que no calzan con su cuerpo hasta que terminen en `BIOMECÁNICA OK`, sin mover las de él. Medidos el 2026-12-26 los 100 de tren inferior con el cuerpo nuevo, **88 cumplen sin tocar nada** y 12 no. Hay que volver a medir si cambia el cuerpo. Los de tren superior no se midieron con este cuerpo, porque ella no los hace.
+    - Mancuernas que tocan la cadera o el muslo, que ahora son más anchos (5): `bulgara`, `step_ups`, `zancadas`, `zancada_atras` y `zancada_pie_elevado`.
+    - Partes que tocan la máquina (2): el moño en `rumano_smith` y el muslo en `curl_femoral_tumbado`, que se hunde en el banco apenas más de lo permitido.
+    - Ángulo o distancia fuera de rango (5): `hack_barra`, `peso_muerto`, `pull_through`, `sentadilla_frontal` y `sentadilla_sumo_mancuerna`.
+    - Además, la mano no llega a su lugar en `sentadilla_camaron` (5 cm) y `hip_thrust_maquina` (2 cm).
   - [ ] Dibujar esos ejercicios y decidir cómo se elige en la app.
 
 ## Falta ciencia
@@ -53,16 +53,25 @@ En estos 41 está comprobado que las articulaciones no pasan su límite normal, 
 
 ## De dónde salen las medidas de la mujer
 
-Los dos cuerpos se dibujan igual de altos (1,75 m), así que cada meta es la medida de Italo × (mujer ÷ hombre del estudio) ÷ 0,928, que es cuánto más baja es la mujer en promedio.
+El muñeco mide 1,75 m, igual que el de Italo. Cada meta es la medida del estudio llevada de 1,63 m (la altura promedio de las mujeres de ANSUR II) a 1,75 m, y corrida a propósito hacia el físico que pidió Franco. Están en `METAS`, en `mujer.py`.
 
-- **Ancho de hombros y de cadera:** ANSUR II, encuesta de 1.986 mujeres y 4.082 hombres del ejército de Estados Unidos: 45,0 contra 51,0 cm y 35,3 contra 34,4 cm.
-- **Cintura, cadera, brazo y muslo:** Ferrari y otros (2022), levantadores de potencia de competencia: cintura 73,0 contra 85,7 cm; cadera 98,3 contra 100,4; brazo con fuerza 30,7 contra 38,7 y suelto 29,5 contra 35,6; muslo 56,1 contra 61,1.
+| Medida, en cm | Del estudio | A 1,75 m | Se corre | El muñeco |
+|---|---|---|---|---|
+| Ancho de hombros | 45,0 (ANSUR II) | 48,3 | −5 % | 45,3 |
+| Brazo | 30,1 (Ferrari) | 32,3 | −8 % | 29,0 |
+| Cintura | 73,0 (Ferrari) | 78,4 | −14 % | 67,8 |
+| Cadera | 98,3 (Ferrari) | 105,5 | +8 % | 113,6 |
+| Ancho de cadera | 35,3 (ANSUR II) | 37,9 | +11 % | 42,0 |
+| Muslo | 56,1 (Ferrari) | 60,2 | +12 % | 67,7 |
+
+- **ANSUR II:** encuesta de 1.986 mujeres del ejército de Estados Unidos. **Ferrari y otros (2022):** levantadoras de potencia de competencia; el brazo es el promedio entre suelto (29,5) y con fuerza (30,7).
+- **Cuánto se corre cada una es criterio.** No se encontró un estudio que mida a mujeres con ese físico. Las de Ferrari son más gruesas de brazos y cintura que lo que se busca.
+- **Por qué la primera versión se veía culturista:** usaba las medidas de Ferrari como proporción del muñeco de Italo, que es muy musculoso, y heredaba sus surcos marcados. Ahora las medidas van directo en cm y el relieve se suaviza músculo por músculo (`RELIEVE`).
 - **Largo de los huesos:** igual proporción que el hombre. Keogh y otros (2008) midieron a 14 mujeres y 54 hombres que compiten y casi no encontraron diferencia al ajustar por altura.
-- **Cuello, antebrazo y pantorrilla:** criterio, sin medida propia. Siguen a Janssen y otros (2000): la mujer tiene cerca de 40 % menos músculo arriba y 33 % menos abajo.
-- **Hombro 1 cm más bajo, trapecio más bajo, busto y forma de los glúteos:** criterio, sin medida. No se encontró publicada la altura del hombro de hombres y mujeres. Los glúteos respetan la medida de cadera de arriba.
+- **Lo demás es criterio, sin medida propia:** pecho, antebrazo, rodilla, pantorrilla, cuello, manos, pies, busto, forma de los glúteos y relieve de cada músculo. La idea de fondo es de Janssen y otros (2000): la diferencia de músculo entre hombre y mujer es mayor arriba (cerca de 40 %) que abajo (33 %).
 - **Pelo, ropa y cara lisa:** decisión de diseño. El moño se saca con `python3 ropa.py mujer --sin-pelo`.
 
-Todo se leyó en resúmenes y extractos: los estudios completos no se pudieron abrir desde la sesión. Falta comprobar ahí las cifras, en especial cuál columna de Ferrari es de mujeres (se dedujo: en su resumen la cadera es lo único parejo entre los dos) y el 0,928 de la altura.
+Todo se leyó en resúmenes y extractos: los estudios completos no se pudieron abrir desde la sesión. Falta comprobar ahí las cifras, en especial cuál columna de Ferrari es de mujeres (se dedujo: en su resumen la cadera es lo único parejo entre los dos) y la altura promedio de 1,63 m.
 
 ## Espera respuesta de Italo
 

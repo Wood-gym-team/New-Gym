@@ -14,14 +14,14 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-26 | Claude (sesión "Sección progreso") | `claude/bold-franklin-7pqws4` | Versión mujer del muñeco: `herramientas/muneco-3d/` (`mujer.py`, `ropa.py`, `pose.py`, `escena.py`). No toca la app |
+| 2026-12-26 | Claude (sesión "Sección progreso") | `claude/bold-franklin-7pqws4` | Versión mujer del muñeco: `herramientas/muneco-3d/` (`mujer.py`, `ropa.py`, `pose.py`, `escena.py`, `biomecanica.py`). No toca la app |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
-- [ ] **Versión mujer del muñeco: terminar el diseño** (Franco, 2026-12-26). El cuerpo sacado del modelo de Italo queda como base y Franco lo va corrigiendo con imágenes. Después se elige la lista de ejercicios que más hacen las mujeres (glúteo, pierna y tren inferior, no los 361), se ajustan sus posturas y se dibujan. Falta contarle a Italo. Pasos en `herramientas/muneco-3d/PLAN.md`, etapa 5.
+- [ ] **Versión mujer del muñeco: terminar el diseño** (Franco, 2026-12-26). El cuerpo sacado del modelo de Italo queda como base y Franco lo va corrigiendo. La primera corrección (menos culturista: delgada arriba y con volumen abajo) está hecha y falta que la apruebe. Después se elige la lista de ejercicios que más hacen las mujeres (glúteo, pierna y tren inferior, no los 361), se ajustan sus posturas y se dibujan. Falta contarle a Italo. Pasos en `herramientas/muneco-3d/PLAN.md`, etapa 5.
 - [ ] **Muñeco 3D de Inicio** (Franco, 2026-12-26): probarlo en iPhone y Android (que gire suave, que la página siga bajando con el dedo encima y que se entienda el aviso) y contarle a Italo, que había aprobado el dibujado de frente y espalda.
 - [ ] **Rachas: confirmar las reglas** (2026-12-26): que se cuenten por semana, partir en 3 días y el 80 % de las series. Franco e Italo.
 - [ ] **Semana en curso en gris brillante** (2026-12-26): contarle a Italo, porque ajusta los colores que él pidió para Cumplimiento el 2026-12-21.
@@ -79,6 +79,17 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (sesión "Sección progreso") · El cuerpo de mujer, menos culturista y más natural
+
+- Franco encontró la primera versión muy de culturista. La quiere como una atleta de gimnasio natural: delgada arriba y con más volumen abajo. Anotado en `DECISIONES.md`. **Está hecha y falta que la apruebe.** La app no cambia.
+- Por qué se veía así: las medidas eran de levantadoras de potencia, se aplicaban como proporción del muñeco de Italo, que es muy musculoso, y heredaba sus surcos marcados.
+- `mujer.py` ahora parte cada cara en 4, suaviza el relieve músculo por músculo y da la forma en cm: el tronco por alturas, brazos y piernas a lo largo del hueso. Contra la primera versión, los brazos tienen 36 % menos de volumen y el tronco 16 % menos; los muslos, 20 % más, y la cadera con los glúteos, 4 % más. Los huesos siguen midiendo lo mismo.
+- No se encontró un estudio que mida a mujeres con ese físico: cuánto se corre cada medida de los estudios es criterio. La tabla está en `PLAN.md`.
+- `ropa.py`: top y short ajustados a la forma nueva, y bordes parejos entre los músculos en rojo. El muñeco de Italo sale idéntico, comprobado dato por dato.
+- `biomecanica.py`: la correa que rodea el tobillo ya no cuenta como choque. Con los triángulos más chicos de ella salía como error sin serlo.
+- Medidos los 100 ejercicios de tren inferior con ella: 88 cumplen sin tocar nada y 12 hay que ajustarlos cuando se dibujen.
+- Pendiente: que Franco apruebe el físico; después, la lista de ejercicios. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Sección progreso") · La versión mujer va solo en algunos ejercicios
 
