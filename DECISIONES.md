@@ -72,7 +72,8 @@
 ## Progresión y esfuerzo (Italo, 2026-11-24, reemplaza "todas las series al tope")
 
 - Rango de repeticiones + **RIR 1-2 en cada serie**. Es normal que las reps bajen de serie en serie (10, 9, 8).
-- Se registra **peso, reps y RIR** de cada serie.
+- Se registra **peso, reps y RIR** de cada serie. Salvo en los ejercicios por tiempo:
+- **Ejercicios por tiempo: segundos y sin RIR** (Franco, 2026-12-26: "Si dale procede", a la pregunta de si él e Italo estaban de acuerdo). Son cinco: **plancha, plancha lateral, pinza de discos, paseo del granjero y escaladores** (`por_tiempo` en `data/ejercicios.json`). La casilla dice «Seg» y donde iba el RIR hay un cronómetro que avisa al llegar a la meta. Meta de partida: **20 a 40 segundos**, y se cambia en Editar rutina. Cuando la última serie llega al tope, en la pinza y el paseo se sube el peso; en los otros, 5 segundos más. No entran en la fuerza estimada ni en el peso movido, y sus récords son de peso y de tiempo con cada peso. **Lo que ya estaba anotado en repeticiones queda igual** y no se compara con los segundos. La caminata de monstruo con banda sigue en pasos.
 - **Subir peso** cuando la **última serie** llega al tope del rango con RIR 1-2. Salto de **~5-8%** o el mínimo del equipo. Con el peso nuevo la última serie debería caer cerca del mínimo.
 - **Sesión siguiente al salto**: RIR ≥ 3 → el salto fue chico, subir más. Bajo el mínimo → fue grande, bajar un poco. (En la app desde el 2026-12-24, como sugerencia y con una línea que dice por qué.)
 - Descanso: **2-3 min en compuestos**, 60-90 s en aislados.

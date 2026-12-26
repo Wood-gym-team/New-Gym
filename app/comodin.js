@@ -79,7 +79,7 @@ const comDiaConRut = () => semIds(semRecup()).some(id => { const r = RUT.find(x 
 // las series de r que hacen falta para la semana en el día comodín, propias (3 series) y sumadas (+2): [nombre, texto] por ejercicio
 function comDiaSuma(r) {
   const p = planDia(r), n = id => (EX[id] || {}).n || id, ser = k => `${k} serie${k > 1 ? 's' : ''}`;
-  return [...r.slots.flatMap((d, i) => { const c = p.cubre[i] || 0, k = p.mas[i] || 0; return c || k ? [[n(d.alts[0]), c && k ? `${ser(c)} +${k}` : k ? `+${ser(k)}` : ser(c)]] : []; }), ...p.nuevos.map(c => [n(c.alts[0]), `${c.sets} × ${c.reps[0]}-${c.reps[1]}`])];
+  return [...r.slots.flatMap((d, i) => { const c = p.cubre[i] || 0, k = p.mas[i] || 0; return c || k ? [[n(d.alts[0]), c && k ? `${ser(c)} +${k}` : k ? `+${ser(k)}` : ser(c)]] : []; }), ...p.nuevos.map(c => [n(c.alts[0]), `${c.sets} × ${rangoTxt(c)}`])];
 }
 const comDiaN = r => { const p = planDia(r); return [...Object.values(p.cubre), ...Object.values(p.mas), ...p.nuevos.map(c => c.sets)].reduce((t, n) => t + n, 0); };
 // lo pendiente sin contar a r si se saltó: lo suyo se recupera al hacerla

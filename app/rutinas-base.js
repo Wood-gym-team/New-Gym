@@ -21,7 +21,7 @@ function baseRutinas(p, clave) {
     const id = `${clave}-${k}`, abierta = B.ver === id, series = r.slots.reduce((a, d) => a + d.sets, 0);
     return `<div class="base-plan">
       <button class="base-go" data-a="baseVer" data-v="${id}" aria-expanded="${abierta}">${rutFoco(r)}<span style="min-width:0"><b>${esc(r.n)}</b><span class="rut-meta small muted"><span>${r.slots.length} ejercicios</span><span>${series} series · ~${minsArmado(r)} min</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
-      ${abierta ? `<div class="rut-det"><ol class="rut-exs arm-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span>${d.alts.length > 1 ? `<span class="arm-alts small muted">Alternativas: ${d.alts.slice(1).map(x => esc((EX[x] || {}).n || x)).join(' · ')}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
+      ${abierta ? `<div class="rut-det"><ol class="rut-exs arm-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${d.sets} × ${rangoTxt(d)}</span>${d.alts.length > 1 ? `<span class="arm-alts small muted">Alternativas: ${d.alts.slice(1).map(x => esc((EX[x] || {}).n || x)).join(' · ')}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
     </div>`;
   }).join('');
 }
@@ -50,7 +50,7 @@ function baseSheet() {
   const plan = (q, i) => `<div class="base-plan">
       <button class="base-go" data-a="baseVer" data-v="fijo${i}" aria-expanded="${B.ver === 'fijo' + i}">${rutFoco({ slots: q.rutinas.flatMap(r => r.slots) })}<span style="min-width:0"><b>${esc(q.n)}</b><span class="rut-meta small muted"><span>${q.rutinas.length === 1 ? '1 rutina' : `${q.rutinas.length} rutinas`}</span><span>${esc(q.veces)}</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
       ${B.ver === 'fijo' + i ? `<div class="rut-det">${q.rutinas.map(r => `${q.rutinas.length > 1 ? `<span class="eyebrow">${esc(r.n)}</span>` : ''}
-        <ol class="rut-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${d.sets} × ${d.reps[0]}-${d.reps[1]}</span></li>`).join('')}</ol>`).join('')}
+        <ol class="rut-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${d.sets} × ${rangoTxt(d)}</span></li>`).join('')}</ol>`).join('')}
         <button class="btn primary block" data-a="baseUsar" data-v="${i}">${q.rutinas.length === 1 ? 'Agregar a mis rutinas' : `Agregar las ${q.rutinas.length} a mis rutinas`}</button>
       </div>` : ''}
     </div>`;

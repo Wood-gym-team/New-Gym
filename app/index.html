@@ -301,6 +301,15 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .chk.on { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
 .chk.on svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .chk:disabled { opacity: .5; cursor: default; }
+/* cronómetro de una serie por tiempo: ocupa el lugar del RIR (Franco 2026-12-26) */
+.crono { width: 100%; min-height: 36px; margin-block: var(--e1); display: flex; align-items: center; justify-content: center; gap: 3px; border: none; border-radius: 10px; background: var(--liso-control, var(--surface-2)); color: var(--accent); font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; padding: 0; position: relative; cursor: pointer; }
+.crono::after { content: ""; position: absolute; inset: -4px 0; }
+.crono svg, .crono-ancho svg { width: 13px; height: 13px; flex: none; fill: currentColor; }
+.crono.on { background: var(--accent); color: var(--accent-ink); }
+.crono.on svg { width: 9px; height: 9px; }
+@media (max-width: 350px) { .crono.on svg { display: none; } }
+.crono-ancho { display: flex; align-items: center; justify-content: center; gap: var(--e2); margin-block: var(--e2); }
+.crono-ancho.on { border-color: var(--accent); color: var(--accent); }
 .sl-add { display: flex; padding: 0 var(--e2); border-top: 1px solid var(--line); }
 .sl-add { justify-content: space-between; }
 .sl-add .drop-now { color: var(--muted); }
@@ -1927,6 +1936,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 <script src="editar-rutina.js?v=__VERSION__"></script>
 <script src="sesion.js?v=__VERSION__"></script>
 <script src="reloj.js?v=__VERSION__"></script>
+<script src="segundos.js?v=__VERSION__"></script>
 <script src="resumen.js?v=__VERSION__"></script>
 <script src="notas.js?v=__VERSION__"></script>
 <script src="guardar.js?v=__VERSION__"></script>
@@ -2038,11 +2048,12 @@ function correrSesion(lugar) {
   S.returnTo = m(S.returnTo);
   S.guiaVerAlts = m(S.guiaVerAlts);
   if (S.guiaPeso && m(S.guiaPeso.si) == null) S.guiaPeso = null; else if (S.guiaPeso) S.guiaPeso.si = m(S.guiaPeso.si);
+  if (S.crono) { const x = m(S.crono.si); S.crono = x == null ? null : { ...S.crono, si: x }; }
   if (S.guiaEsfuerzo && m(S.guiaEsfuerzo.si) == null) S.guiaEsfuerzo = null; else if (S.guiaEsfuerzo) S.guiaEsfuerzo.si = m(S.guiaEsfuerzo.si);
   S.si = m(S.si) ?? viewOrder().find(x => logsFor(x).length < nS(x)) ?? 0;
   S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null;
 }
-const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null }); S.draft = makeDraft(0); };
+const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null, crono:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -2067,7 +2078,8 @@ const numeroIngresado = valor => Number(String(valor).trim().replace('−', '-')
 const numeroCasilla = c => { const n = numeroIngresado(c.value); return c.dataset.neg && !/^[+−-]/.test(c.value.trim()) && n ? -n : n; };
 const conSigno = w => { if (w == null || w === '') return ''; const t = String(Math.abs(w)).replace('.', ','); return w > 0 ? `+${t}` : w < 0 ? `−${t}` : '0'; };
 // Una serie en pocas letras: «75×9», «+10×8», «−20×8» o, sin peso, «9 reps» (antes salía «0×9»)
-const serieTxt = (id, w, r) => w ? `${(usaCuerpo(id) ? conSigno : fmt)(toU(w))}×${r}` : `${r} reps`;
+// En los ejercicios por tiempo, «10×40 s» o «40 s» (ver segundos.js): por eso hay que pasarle el RIR de la serie
+const serieTxt = (id, w, r, rir) => { const s = serieEnSeg(id, rir); return w ? `${(usaCuerpo(id) ? conSigno : fmt)(toU(w))}×${r}${s ? ' s' : ''}` : `${r} ${s ? 's' : 'reps'}`; };
 const pesoCasilla = (id, w) => usaCuerpo(id) ? conSigno(toU(w)) : toU(w) ?? '';
 const pesoDelPerfil = () => S.perfil?.pesoKg ?? null;
 function cargaEfectiva(id, peso, corporal) {
@@ -2076,7 +2088,8 @@ function cargaEfectiva(id, peso, corporal) {
 }
 // Con mancuernas se anota el peso de una (Italo 2026-12-23): lo que mueves son dos (o una por lado),
 // salvo donde se toma una sola con las dos manos (`una` en el catálogo: pullover, goblet…).
-const kilosMovidos = (id, peso, reps) => peso > 0 && reps ? peso * reps * (EX[id]?.eq === 'Mancuernas' && !EX[id].una ? 2 : 1) : 0;
+// Una serie en segundos no suma: no hay repeticiones que multiplicar.
+const kilosMovidos = (id, peso, reps, rir) => peso > 0 && reps && !serieEnSeg(id, rir) ? peso * reps * (EX[id]?.eq === 'Mancuernas' && !EX[id].una ? 2 : 1) : 0;
 function pesoCuerpoTxt(peso, unidad) {
   if (peso === 0) return 'Peso corporal';
   return peso > 0 ? `+${fmt(peso)} ${unidad} de lastre` : `${fmt(Math.abs(peso))} ${unidad} de ayuda`;
@@ -2104,6 +2117,7 @@ function pctSerie(si, i, w, r, rir, corporal = pesoDelPerfil()) {
 }
 // % de una serie frente a la misma serie de la vez anterior (también lo usa el informe de un entrenamiento anterior)
 function pctEntre(id, w0, r0, rir0, cor0, w, r, rir, corporal) {
+  if (enSeg(id) && (rir0 == null || rir == null)) return rir0 == null && rir == null ? pctSeg(w0, r0, w, r) : null; // segundos contra segundos
   if (usaCuerpo(id)) {
     const anterior = cargaEfectiva(id, w0, cor0);
     const actual = cargaEfectiva(id, w, corporal);
@@ -2156,6 +2170,7 @@ function plan(si) {
   const d = DAY[si], e = exOf(si), [lo, hi] = d.reps, n = nS(si);
   const id = exIdOf(si), dom = usaCuerpo(id);
   const inicio = S.pesosIniciales[id] ?? (dom ? 0 : e.sugW ?? pesoParecido(si)?.w ?? 0);
+  if (enSeg(id)) return planSeg(si, inicio);
   if (!e.last) return { why: 'nuevo', w: inicio, reps: Array.from({length: n}, () => lo) };
   const L = e.last, lr = L.r, rr = L.rir || lr.map(() => 2), k = lr.length - 1, st = stepOf(e);
   const descend = Array.from({length: n}, (_, i) => Math.min(hi, lo + (n - 1 - i)));
@@ -2186,12 +2201,14 @@ function target(si, i) { const p = plan(si), L = exOf(si).last; return { w: usaC
 const defRir = (si, i) => DAY[si].type === 'iso' && i === nS(si) - 1 ? 0 : 2;
 // Lo escrito en una serie que aún no marcas. El peso vale solo para el ejercicio en que se escribió.
 function preDe(si, i) {
-  const p = S.pre[`${si}-${i}`] || {};
+  let p = S.pre[`${si}-${i}`] || {};
+  // las reps escritas para una alternativa no son los segundos de otra, ni al revés
+  if (p.r != null && !!p.seg !== enSeg(exIdOf(si))) p = { ...p, r: undefined };
   return p.w != null && p.ex && p.ex !== exIdOf(si) ? { ...p, w: undefined } : p;
 }
 // Se eligió banda o lastre pero todavía no los kilos
 const faltaCarga = (si, i) => { const p = S.pre[`${si}-${i}`]; return p?.falta && p.w == null && p.ex === exIdOf(si) ? p.falta : null; };
-const preGuardar = (si, i, f, v) => { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v, ...(f === 'w' ? { ex: exIdOf(si) } : {}) }; };
+const preGuardar = (si, i, f, v) => { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v, ...(f === 'w' ? { ex: exIdOf(si) } : f === 'r' ? { seg: enSeg(exIdOf(si)) } : {}) }; };
 function makeDraft(si) {
   if (!DAY[si]) return { w: 0, r: 0, rir: 2 };
   // el peso de la serie anterior solo sirve si fue del mismo ejercicio: 24 kg de mancuerna no son 24 de barra (Italo 2026-12-23)
@@ -2199,7 +2216,7 @@ function makeDraft(si) {
   const w = prev && !(usaCuerpo(exIdOf(si)) && exOf(si).last) ? prev.w : t.w;
   const r = t.r;
   const pre = preDe(si, n);
-  return { w: faltaCarga(si, n) ? null : pre.w ?? w, r: pre.r ?? r, rir: pre.rir ?? defRir(si, n) };
+  return { w: faltaCarga(si, n) ? null : pre.w ?? w, r: pre.r ?? r, rir: enSeg(exIdOf(si)) ? null : pre.rir ?? defRir(si, n) };
 }
 
 function weekly(includePlan) {
@@ -2476,7 +2493,7 @@ const NAV_ACC = {
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
-const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, SEMANA_ACC, EJERCICIOS_ACC, BASE_ACC, EDITAR_ACC, SESION_ACC, RELOJ_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
+const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, SEMANA_ACC, EJERCICIOS_ACC, BASE_ACC, EDITAR_ACC, SESION_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
@@ -3043,6 +3060,7 @@ addEventListener('scroll', () => { if (!hpRaf) hpRaf = requestAnimationFrame(set
 setInterval(() => {
   if (revisarSalida()) render();
   const ck = document.getElementById('swT'); if (ck && S.startAt && !S.pausedAt) { const e = swElapsed(); ck.textContent = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; }
+  cronoTick();
   if (!S.restEnd) return;
   const t = restPasado(), sobre = S.restLen && t >= S.restLen;
   if (sobre && !S.restAviso) { S.restAviso = true; avisoDescanso(); }

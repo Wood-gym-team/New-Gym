@@ -130,18 +130,20 @@ function viewRutina() {
   const slots = DAY.map((d, i) => {
     const open = S.ed === i;
     const head = `<div class="ed-head">
-        <button class="ed-title" data-a="edOpen" data-v="${i}"><span class="num ed-n">${i+1}</span><span style="min-width:0"><b>${d.name}</b><br><span class="small muted">${d.sets} series × ${d.reps[0]}-${d.reps[1]} reps</span></span></button>
+        <button class="ed-title" data-a="edOpen" data-v="${i}"><span class="num ed-n">${i+1}</span><span style="min-width:0"><b>${d.name}</b><br><span class="small muted">${d.sets} series × ${rangoTxt(d, d.alts[0], true)}</span></span></button>
         <span class="ed-move"><button class="ed-more" data-a="edMenu" data-v="${i}" aria-label="Más opciones de ${d.name}" aria-expanded="${S.slotMenu === i}"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></button>${S.slotMenu === i ? `<span class="ed-menu" role="menu">${S.edNo === i ? `<span class="ed-menu-no" role="status">${ED_NO}</span>` : `<button role="menuitem" class="bad" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Sí, eliminar slot' : 'Eliminar slot'}</button>`}</span>` : ''}</span>
       </div>`;
     const tiles = edTiles(d, i);
     if (!open) return `<section class="card ed" data-ed="${i}" data-id="${d.id}">${head}${tiles}</section>`;
     const alts = altRows(d);
     const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v,l]) => `<button class="${cur===v?'on':''}" data-a="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
-    const step = (lab, act, val) => `<div class="stepper"><span class="lab">${lab}</span><div class="ctl"><button data-a="${act}" data-v="-1">−</button><span class="v">${val}</span><button data-a="${act}" data-v="1">+</button></div></div>`;
+    const step = (lab, act, val, de = '', n = 1) => `<div class="stepper"><span class="lab">${lab}</span><div class="ctl"><button data-a="${act}" data-v="${de}-${n}">−</button><span class="v">${val}</span><button data-a="${act}" data-v="${de}${n}">+</button></div></div>`;
+    // reps, segundos o los dos, según lo que sean las alternativas (2026-12-26)
+    const deReps = d.alts.some(a => !enSeg(a)), deSeg = d.alts.some(enSeg), sg = d.seg || SEG_BASE;
     return `<section class="card ed open" data-ed="${i}" data-id="${d.id}">${head}${tiles}
       <label class="small muted" for="edName">Nombre del slot</label>
       <input id="edName" class="txt" data-in="edName" value="${d.name.replace(/"/g,'&quot;')}">
-      <div class="steppers ed3">${step('Series','edSets',d.sets)}${step('Reps mín.','edLo',d.reps[0])}${step('Reps máx.','edHi',d.reps[1])}</div>
+      <div class="steppers ed3">${step('Series','edSets',d.sets)}${deReps ? step('Reps mín.','edLo',d.reps[0]) + step('Reps máx.','edHi',d.reps[1]) : ''}${deSeg ? `${deReps ? '<span></span>' : ''}${step('Seg. mín.', 'edSeg', sg[0], '0,', SEG_PASO)}${step('Seg. máx.', 'edSeg', sg[1], '1,', SEG_PASO)}` : ''}</div>
       <div class="ed-field"><span class="small muted">Prioridad (qué se recorta primero si falta tiempo)</span>${seg('edPrio', d.prio, [['alta','Alta'],['media','Media'],['baja','Baja']])}</div>
       <div class="ed-field"><span class="small muted">Tipo (define qué tan cerca del fallo ir)</span>${seg('edType', d.type, [['comp','Compuesto'],['iso','Aislado']])}</div>
       <div class="ed-field"><span class="small muted">Alternativas, en orden de preferencia</span><div class="alts">${alts}</div>

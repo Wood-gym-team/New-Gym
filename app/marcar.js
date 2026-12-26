@@ -3,7 +3,9 @@
 // Salió de index.html el 2026-12-23 sin cambiar lo que hace. Se carga DESPUÉS del código principal y antes que arrastrar.js y
 // burbuja.js: registra toques al cargar y el orden entre ellos importa.
 function marcarSerie(si) {
-  if (S.draft.rir == null) { S.msg = { cls:'info', t:'Falta el RIR.', s:'Anota en la casilla RIR cuántas repeticiones más podías hacer.' }; return; }
+  const seg = enSeg(exIdOf(si));
+  if (seg) { cronoParar(si); S.draft.rir = null; if (!(S.draft.r > 0)) { S.msg = { cls: 'info', t: 'Faltan los segundos.', s: 'Anota cuántos segundos aguantaste o mídelos con el cronómetro.' }; return; } }
+  else if (S.draft.rir == null) { S.msg = { cls:'info', t:'Falta el RIR.', s:'Anota en la casilla RIR cuántas repeticiones más podías hacer.' }; return; }
   const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir };
   if (usaCuerpo(nl.ex)) {
     if (nl.w == null) { S.msg = { cls: 'info', t: 'Faltan los kilos.', s: faltaCarga(si, logsFor(si).length) === 'lastre' ? 'Anota cuánto lastre usaste.' : 'Anota cuántos kilos te ayudó la banda.' }; return; }
@@ -15,9 +17,9 @@ function marcarSerie(si) {
   }
   if (!S.order.includes(si)) S.order.push(si);
   audioListo(); anotarDescanso(si, nl); render.parcial = true;
-  S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
-  S.msg = conAyuda('mensajes') ? feedback(si, S.draft.rir) : null; if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
-  const pn = conAyuda('mensajes') ? progressionNote(si) : null; if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
+  S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, rir: nl.rir, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
+  S.msg = !conAyuda('mensajes') ? null : seg ? mensajeSeg(si) : feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
+  const pn = conAyuda('mensajes') && !seg ? progressionNote(si) : null; if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
   empezarDescanso(si);
   S.draft = makeDraft(si); S.swap = null;
   const pb = biPartner(si);
@@ -192,6 +194,7 @@ document.addEventListener('change', ev => {
     const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = t.value.trim();
     const v = raw === '' ? null : numeroIngresado(raw);
     if (!x || (v != null && (!Number.isFinite(v) || (v < 0 && (f !== 'peso' || !usaCuerpo(x.ejercicio_id)))))) { render(); return; }
+    if (f === 'rir' && v == null && enSeg(x.ejercicio_id)) { render(); return; } // sin RIR se leería como segundos
     x[f] = f === 'peso' || v == null ? v : f === 'rir' ? Math.min(10, Math.round(v)) : Math.round(v); S.hsVer.cambio = true;
     enCola(() => DB.series.cambiar(x.id, { [f]: x[f] }));
     return;
@@ -212,6 +215,7 @@ document.addEventListener('change', ev => {
   const guiada = !!t.closest('.sesion-guia');
   if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !usaCuerpo(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
   const antes = f !== 'w' ? null : faltaCarga(si, i) ? S.pre[`${si}-${i}`].antes : pesoFila(si, i);
+  if (f === 'r' && cronoDe(si)?.i === i) S.crono = null; // lo escribió a mano: manda eso
   if (l) { l[f] = v; cambiarSerie(si, l); }
   else if (i === logsFor(si).length) { S.draft[f] = v; preGuardar(si, i, f, v); }
   else preGuardar(si, i, f, v);

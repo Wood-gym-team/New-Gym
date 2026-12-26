@@ -820,6 +820,45 @@ const PRUEBAS = {
     const suben = () => [...s.T.series.values()].filter(f => ids.includes(f.ejercicio_id) && String(f.aviso_orden).includes('corporal'));
     await hasta(() => suben().length === ids.length * 3, 'subir las 39 series');
   },
+  // Plancha, pinza, paseo del granjero y escaladores: segundos, sin RIR (Franco 2026-12-26)
+  async 'los ejercicios por tiempo se anotan en segundos, con cronómetro y sin RIR'({ pg, s }) {
+    const antes = new Set(s.T.series.keys());
+    await pg.evaluate(() => { act('empLibre', 'plancha'); }); await hasta(() => pg.evaluate(() => !S.home && !!document.querySelector('.cur-card .setlist')), 'entrar');
+    const cab = () => pg.evaluate(() => [...document.querySelectorAll('.cur-card .sl-h .cells > *')].slice(1).map(e => e.textContent));
+    igual([await cab(), await pg.evaluate(() => [S.draft.r, S.draft.rir, document.querySelectorAll('.cur-card [data-f="rir"]').length, document.querySelectorAll('.cur-card .crono').length, !!document.querySelector('.cur-card .drop-now')])], [['Seg', ''], [20, null, 0, 1, false]], 'cabecera y serie que viene');
+    // el cronómetro deja los segundos en la casilla y avisa al llegar a la meta
+    await pg.evaluate(() => { window.avisos = 0; avisoDescanso = () => { avisos++; }; }); await pg.locator('.cur-card .crono').tap();
+    igual(await pg.evaluate(() => { S.crono.at -= 33000; cronoTick(); cronoTick(); return [document.querySelector('.crono-n').textContent, avisos]; }), ['33', 1], 'corriendo');
+    await pg.locator('.cur-card .crono').tap(); igual(await pg.evaluate(() => [S.crono, S.draft.r, document.querySelector('.cur-card .sl-row.cur [data-f="r"]').value]), [null, 33, '33'], 'al parar');
+    await pg.locator('.cur-card .chk.cur').tap(); igual(await pg.evaluate(() => [S.logs.length, document.querySelectorAll('.sl-dropadd').length]), [1, 0], 'marcada, sin drop set');
+    // marcar con el cronómetro corriendo lo para y usa lo medido; escribir a mano manda sobre el cronómetro
+    await pg.evaluate(() => { act('crono'); S.crono.at -= 45000; act('log'); act('crono'); }); igual(await pg.evaluate(() => [S.logs.map(l => [l.r, l.rir]), S.restEnd]), [[[33, null], [45, null]], null], 'dos series; medir termina el descanso');
+    await pg.locator('.cur-card .sl-row.cur [data-f="r"]').fill('41'); await pg.evaluate(() => document.activeElement.blur()); await espera(100);
+    igual(await pg.evaluate(() => [S.crono, S.draft.r]), [null, 41], 'escrito a mano'); await pg.evaluate(() => act('log'));
+    igual(await pg.evaluate(() => [S.msg.t, document.querySelector('.cur-card .rec-m')]), ['La próxima vez, más segundos.', null], 'mensaje al llegar a la meta');
+    await pg.evaluate(() => act('finSi')); await hasta(() => nuevas(s, antes).length === 3, 'subir'); igual(nuevas(s, antes).map(f => [f.reps, f.rir]).sort(), [[33, null], [41, null], [45, null]], 'en la nube');
+    await hasta(() => pg.evaluate(() => EX.plancha.last?.r.length === 3), 'leer la última vez');
+    await pg.evaluate(() => { act('pagCerrar'); act('empLibre', 'plancha'); }); await hasta(() => pg.evaluate(() => !S.home && S.logs.length === 0), 'otra vez');
+    igual(await pg.evaluate(() => [plan(0).reps, document.querySelector('.cur-card .ant-v').textContent, pctSerie(0, 0, 0, 66, null)]), [[38, 50, 46], '33 s', 100], 'la próxima vez');
+  },
+  async 'lo anotado antes en repeticiones se conserva y no se mezcla con los segundos'({ pg }) {
+    igual(await pg.evaluate(() => {
+      const x = (id, d, reps, rir, peso) => ({ id: `${id}${d}${reps}`, sesion_id: `s${d}`, ejercicio_id: id, numero: 1, peso, unidad: 'kg', reps, rir, hecha_en: `2026-11-0${d}T10:00:00Z` });
+      calcRecords([x('pinza_discos', 1, 50, 1, 10), x('pinza_discos', 2, 30, null, 10), x('pinza_discos', 3, 35, null, 10)], null);
+      const r = REC.st.pinza_discos; calcFuerza([x('pinza_discos', 1, 50, 1, 10)], new Date('2026-10-01'));
+      EX.pinza_discos.last = { w: 10, ws: [10], r: [12], rir: [2] }; DAY.push(nuevoSlot('pinza_discos')); const si = DAY.length - 1, viejo = plan(si);
+      EX.pinza_discos.last = { w: 10, ws: [10], r: [40], rir: [null] }; const sube = plan(si); DAY.pop();
+      return [Object.keys(r.reps).sort(), r.fz, r.kgR, r.kgS, REC.ev.map(e => e.t), Object.keys(FZA.ex), serieTxt('pinza_discos', 10, 12, 2), serieTxt('pinza_discos', 10, 40, null), [viejo.w, viejo.reps[0]], [sube.w, sube.reps[0]], kilosMovidos('pinza_discos', 10, 40, null)];
+    }), [['10', '10s'], 0, 35, true, [['reps']], [], '10×12', '10×40 s', [10, 20], [12.5, 20], 0], 'récords, textos y peso sugerido');
+  },
+  async 'la meta de segundos se cambia en Editar rutina, aparte de las reps'({ pg }) {
+    await pg.evaluate(() => { act('rutEdit', '0'); DAY[0].alts = [DAY[0].alts[0], 'plancha']; act('edOpen', '0'); });
+    const et = () => pg.evaluate(() => [...document.querySelectorAll('.card.ed.open .stepper .lab')].map(e => e.textContent));
+    igual(await et(), ['Series', 'Reps mín.', 'Reps máx.', 'Seg. mín.', 'Seg. máx.'], 'con alternativas de los dos tipos');
+    const reps = await pg.evaluate(() => [...DAY[0].reps]); await pg.locator('[data-a="edSeg"][data-v="1,5"]').tap(); await pg.locator('[data-a="edSeg"][data-v="0,-5"]').tap();
+    igual(await pg.evaluate(() => [DAY[0].seg, DAY[0].reps]), [[15, 45], reps], 'cambia solo los segundos');
+    await pg.evaluate(() => { DAY[0].alts = ['plancha']; render(); }); igual([await et(), await pg.evaluate(() => document.querySelector('.card.ed.open .ed-title .small').textContent.split('× ')[1])], [['Series', 'Seg. mín.', 'Seg. máx.'], '15-45 s'], 'solo por tiempo');
+  },
   // Una serie con lastre, otra solo con el cuerpo y otra con banda, o al revés (Franco 2026-12-25)
   async 'en dominadas y fondos se elige la carga de cada serie, y la próxima vez viene igual'({ pg, s }) {
     const ver = () => pg.evaluate(() => { const c = document.querySelector('[data-slot="0"]'); return [...c.querySelectorAll('input.cell[data-set][data-f="w"]')].map((e, i) => `${e.value}${c.querySelectorAll('.carga')[i - logsFor(0).length]?.querySelector('.on')?.textContent || ''}`); });

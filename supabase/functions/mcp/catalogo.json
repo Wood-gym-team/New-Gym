@@ -859,7 +859,8 @@
 "comp": false,
 "fat": "baja",
 "pat": "flexion_lateral",
-"tec": "Cuerpo en línea recta de la cabeza a los pies; que la cadera no se caiga hacia el suelo."
+"tec": "Cuerpo en línea recta de la cabeza a los pies; que la cadera no se caiga hacia el suelo.",
+"seg": 1
 },
 "encogimientos_barra": {
 "n": "Encogimientos con barra",
@@ -1184,7 +1185,8 @@
 "comp": false,
 "fat": "baja",
 "pat": "agarre",
-"tec": "Los discos lisos hacia afuera obligan a apretar con los dedos. Cuidado con los pies."
+"tec": "Los discos lisos hacia afuera obligan a apretar con los dedos. Cuidado con los pies.",
+"seg": 1
 },
 "paseo_granjero": {
 "n": "Paseo del granjero",
@@ -1199,7 +1201,8 @@
 "comp": true,
 "fat": "media",
 "pat": "acarreo",
-"tec": "Pasos cortos, espalda recta y hombros atrás. No dejes que el peso te incline."
+"tec": "Pasos cortos, espalda recta y hombros atrás. No dejes que el peso te incline.",
+"seg": 1
 },
 "curl_dedos": {
 "n": "Curl de dedos con barra",
@@ -3600,7 +3603,8 @@
 "comp": false,
 "fat": "baja",
 "pat": "anti_extension",
-"tec": "La cadera no sube ni se hunde. Respira normal."
+"tec": "La cadera no sube ni se hunde. Respira normal.",
+"seg": 1
 },
 "rueda_barra": {
 "n": "Rodillo abdominal con barra",
@@ -4188,7 +4192,8 @@
 "comp": true,
 "fat": "baja",
 "pat": "anti_extension",
-"tec": "Cadera baja y abdomen firme. Mejor parejo que rápido."
+"tec": "Cadera baja y abdomen firme. Mejor parejo que rápido.",
+"seg": 1
 },
 "crunch_balon": {
 "n": "Crunch en balón suizo",
