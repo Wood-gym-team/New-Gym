@@ -79,6 +79,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Sección progreso") · Versión con el muñeco 2D, guardada por si se quiere volver
+
+- Franco pidió guardar la app con el muñeco 2D antes de publicar el 3D. Es el commit `d80f969` de `main`; cómo volver está en `DECISIONES.md` › Mapa de calor muscular.
+- Probado en una copia: juntar este PR y después deshacerlo deja la app idéntica a ese commit.
+- No se pudo dejar una etiqueta de Git con nombre: esta sesión solo puede subir a su rama. Commit: el de este PR (#234).
+
 ## 2026-12-26 · Claude (sesión "Sección progreso") · Un solo muñeco 3D en Inicio, que se gira con el dedo
 
 - Cambia lo de la entrada de abajo, que no se llegó a publicar. Franco pidió el 3D solo en Inicio, en «Músculos de la semana»; uno solo y girable. El resto de la app sigue con el muñeco dibujado, igual que antes.
