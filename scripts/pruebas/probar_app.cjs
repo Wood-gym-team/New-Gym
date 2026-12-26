@@ -660,13 +660,53 @@ const PRUEBAS = {
     const fallas = []; pg.on('pageerror', e => fallas.push(e.message));
     await hasta(() => pg.evaluate(() => HIST.length > 10 && Object.keys(FZA.ex).length > 0), 'cargar el registro');
     await pg.evaluate(() => act('tab', 'progreso'));
-    for (const k of ['fza', 'rec', 'cump', 'const']) igual(await pg.evaluate(k => {
+    for (const k of ['racha', 'act', 'fza', 'rec', 'cump', 'const']) igual(await pg.evaluate(k => {
       const alto = () => document.getElementById('pg-' + k).innerHTML.length, antes = alto(); act('pgFold', k); return alto() > antes;
     }, k), true, `abre ${k}`);
     for (const d of ['fzaMusculo', 'fzaEjercicio', 'cumpMusculo']) igual(await pg.evaluate(d => {
       act('pgDetalle', d); const h = document.querySelector('.pg-hoja'), ok = !!h && h.dataset.detalle === d && h.textContent.length > 80; act('pgDetalle', ''); return ok && !document.querySelector('.pg-hoja');
     }, d), true, `detalle ${d}`);
     igual(fallas, [], 'errores');
+  },
+  async 'rachas: una semana cumplida es un fueguito, la que va en curso no corta y la meta nueva no toca las de antes'({ pg, s }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10 && ACTIV.dias.size > 0), 'cargar el registro');
+    // el puntaje por semana es el mismo de Cumplimiento, y los días, los mismos de Constancia
+    igual(await pg.evaluate(() => { const l = lunesDe(HOY); return Array.from({ length: 12 }, (_, i) => { const f = new Date(l); f.setDate(f.getDate() - 7 * i); const n = diaNum(f), fin = new Date(f); fin.setDate(fin.getDate() + 7);
+      return [cumpDe(n) - cumpSemana(f).pts, diasDe(n) - new Set(HIST.filter(h => h.f >= f && h.f < fin).map(h => diaKey(h.f))).size]; }).filter(x => x[0] || x[1]); }), [], 'semanas que no calzan con Cumplimiento o Constancia');
+    // días entrenados por semana, de la más vieja a la actual (0 = no entrenó)
+    const racha = (dias, metas = {}) => pg.evaluate(([dias, metas]) => {
+      const hoy = lunesNum(diaNum(HOY)), x = []; S.racha = { dias: Object.fromEntries(Object.entries(metas).map(([i, m]) => [claveDia(hoy - 7 * (dias.length - 1 - i)), m])) };
+      dias.forEach((n, i) => { for (let d = 0; d < n; d++) { const f = numDia(hoy - 7 * (dias.length - 1 - i) + d); x.push({ sesion_id: `${i}-${d}`, ejercicio_id: 'press_banca_barra', hecha_en: f.toISOString() }); } });
+      calcActividad(x); const r = rachaDe('dias'); return [r.actual, r.mejor, r.total];
+    }, [dias, metas]);
+    igual([await racha([]), await racha([3, 3, 3, 1, 3, 4, 0]), await racha([3, 3, 3, 1, 3, 4, 3]), await racha([3, 0, 0, 3, 3])], [[0, 0, 0], [2, 3, 5], [3, 3, 6], [2, 2, 3]], 'actual, mejor y ganados');
+    igual([await racha([3, 3, 4, 3, 4], { 2: 4 }), await racha([1, 2, 2, 2], { 1: 2 })], [[1, 3, 4], [3, 3, 3]], 'la meta rige desde su semana');
+    // un entrenamiento que cruza la medianoche cuenta en el día en que partió
+    igual(await pg.evaluate(() => { const d = (h, m) => new Date(HOY.getFullYear(), HOY.getMonth(), HOY.getDate() - 3, h, m).toISOString(); calcActividad([['a', d(23, 50)], ['a', d(24, 20)]].map(([sesion_id, hecha_en]) => ({ sesion_id, hecha_en, ejercicio_id: 'press_banca_barra' }))); return [...ACTIV.dias].map(([n, x]) => [diaNum(HOY) - n, x.n]); }), [[3, 2]], 'medianoche');
+    await pg.evaluate(() => { S.racha = {}; act('tab', 'progreso'); act('pgFold', 'racha'); }); await pg.click('[data-a="rachaDias"][data-v="1"]');
+    igual(await pg.evaluate(() => [metaDias(lunesNum(diaNum(HOY))), metaDias(lunesNum(diaNum(HOY)) - 7)]), [4, 3], 'meta de esta semana y de la anterior');
+    await hasta(() => Object.values(s.T.ajustes.get(USUARIO)?.datos.racha?.dias || {})[0] === 4, 'sube a la nube');
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => metaDias(lunesNum(diaNum(HOY))) === 4), 'sigue al volver a abrir');
+    // Metas abre desde Progreso y ‹ vuelve a Progreso
+    await pg.evaluate(() => { act('tab', 'progreso'); S.pgFold = { racha: false }; render(); }); await pg.click('#pg-racha [data-a="metasAbrir"]'); igual(await pg.evaluate(() => !!document.querySelector('[data-pag="metas"]')), true, 'abre Metas');
+    await pg.click('.top-atras'); igual(await pg.evaluate(() => [S.tab, S.pag]), ['progreso', null], 'vuelve a Progreso');
+  },
+  async 'actividad: el año, el mes y la semana muestran lo mismo, y del año se llega al entrenamiento de un día'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10 && ACTIV.dias.size > 0), 'cargar el registro');
+    await pg.evaluate(() => { act('tab', 'progreso'); act('pgFold', 'act'); });
+    const pintados = q => pg.evaluate(q => document.querySelectorAll(`#pg-act .${q} :is(.n1, .n2, .n3, .n4)`).length, q);
+    const cuadros = await pg.evaluate(() => [document.querySelectorAll('.act-cuadros i').length, document.querySelectorAll('.act-cuadros .hoy').length, ACTIV.dias.size]);
+    igual([cuadros[0], cuadros[1], await pintados('act-cuadros')], [364, 1, cuadros[2]], 'cuadritos, hoy y días entrenados');
+    // tocar un cuadrito cualquiera abre su mes
+    const dia = await pg.evaluate(() => { const h = HIST.filter(h => h.id !== S.sesionId); return diaNum(h[h.length - 3].f); });
+    const [x, y, mes] = await pg.evaluate(n => { const p = actPeriodo(), e = document.querySelectorAll('.act-cuadros i')[n - p.a]; e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, MESES_L[numDia(lunesNum(n) + 6).getMonth()]]; }, dia);
+    await pg.touchscreen.tap(x, y); await espera(150); igual(await pg.evaluate(() => [S.actVista, document.querySelector('.act-nav b').textContent.split(' ')[0]]), ['mes', mes], 'abre el mes tocado');
+    await pg.evaluate(n => { act('actMes', String(mesNum(n))); act('actDia', String(n)); }, dia);
+    igual(await pintados('act-cal'), await pg.evaluate(n => [...ACTIV.dias.keys()].filter(d => mesNum(d) === mesNum(n)).length, dia), 'días del mes');
+    await pg.evaluate(() => act('actVista', 'semana')); igual(await pg.evaluate(n => [!!document.querySelector(`.act-semana [data-v="${n}"][aria-pressed="true"]`), document.querySelectorAll('.act-semana .act-dia').length], dia), [true, 7], 'la semana del día elegido');
+    igual(await pg.evaluate(() => { const v = []; for (let i = 0; i < 80 && !document.querySelector('.act-nav button').disabled; i++) { act('actMover', '-1'); v.push(1); } return v.length > 5 && v.length < 80; }), true, 'hacia atrás para en el primer entrenamiento');
+    await pg.evaluate(n => act('actDia', String(n)), dia); await pg.evaluate(() => act('actVista', 'mes')); await pg.click('.act-det [data-a="hsAbrir"]');
+    await hasta(() => pg.evaluate(() => S.pag === 'informe'), 'abre el entrenamiento'); await pg.evaluate(() => atras()); igual(await pg.evaluate(() => [S.tab, S.pag]), ['progreso', null], 'vuelve a Progreso');
   },
   async 'la nota de un ejercicio se guarda y aparece la próxima vez'({ pg, s }) {
     const nube = () => [...s.T.ajustes.values()][0]?.datos?.notas || {}, linea = () => pg.evaluate(() => document.querySelector('.nota-linea')?.innerText.replace(/\s+/g, ' ') || null);

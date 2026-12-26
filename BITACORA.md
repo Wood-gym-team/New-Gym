@@ -20,6 +20,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Rachas: confirmar las reglas** (2026-12-26): que se cuenten por semana, partir en 3 días y el 80 % de las series. Franco e Italo.
+- [ ] **Errores vistos en Progreso** (2026-12-26, sin corregir, propuestos a Franco): 1) la curva de fuerza baja al empezar un ejercicio nuevo, porque entra en 0 % y arrastra el promedio (`curvaFuerza`); 2) Cumplimiento parte cada semana en rojo, porque compara la semana en curso con la meta completa; 3) la ayuda de Fuerza dice que las dominadas no cuentan, y sí cuentan si se anotó el peso corporal (`fzaInfoSheet`).
 - [ ] **Todo lo que falta, revisado de punta a punta** (Franco, 2026-12-25): la lista completa está en `docs/auditoria.md`. Los músculos secundarios que tienen estudio ya están parejos (PR 225).
 - [ ] **Italo y Franco: mirar las animaciones en sus celulares** (2026-12-25; ya están en la app, PR 223), en iPhone y Android: que se muevan, que no se vean cortadas y que carguen rápido.
 - [ ] **Italo y Franco: probar el cronómetro de las planchas en sus celulares** (2026-12-26): que avise al llegar a la meta. Con la pantalla apagada puede no sonar.
@@ -74,6 +76,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (sesión "Sección progreso") · Rachas y calendario de actividad
+
+- Lo pidió Franco: rachas con fueguitos según las metas de cada uno, y un calendario de cuadritos como el de GitHub por semana, mes y año. Quedan primeras en Progreso, plegadas como los demás bloques. Archivo nuevo `app/rachas.js`; las reglas están en `DECISIONES.md` › Pestaña Progreso.
+- Usan toda la historia guardada, no solo 12 semanas. La única información nueva que se guarda es la meta de días, en los ajustes de la cuenta: no hay cambios en la base.
+- «Series por semana» (Metas) ahora también se abre desde Progreso, y ‹ vuelve ahí.
+- Pruebas nuevas: rachas y actividad en `probar_app.cjs`, y sus pantallas en `revisar_cortes.cjs`.
+- Al revisar Progreso aparecieron tres errores que no se tocaron, a la espera de Franco: están en Pendientes abiertos.
+- Pendiente: probarlo en iPhone y Android, y confirmar las reglas. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · 12 ejercicios nuevos más
 

@@ -418,7 +418,7 @@ function constanciaHtml({ sems }) {
       ${pgDestacado('', '4 semanas anteriores', `${mostrar(ant)} ${unidad}/sem`)}` : ''}
   </div>`;
 }
-// Pestaña Progreso: gráficos de fuerza, cumplimiento y constancia (Italo 2026-12-05)
+// Pestaña Progreso: rachas y actividad (en rachas.js; Franco 2026-12-26), y gráficos de fuerza, cumplimiento y constancia (Italo 2026-12-05)
 // Cada parte se pliega tocando su título; plegada muestra solo su número principal (Italo 2026-12-04)
 // parten cerradas; se abren al tocar el título o al llegar desde Inicio (Italo 2026-12-04)
 const pgPlegada = k => S.pag !== k && !(S.pgFold && S.pgFold[k] === false);
@@ -522,6 +522,8 @@ function viewProgreso() {
   const d = cumpDatos();
   return `
     ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/paginas/progreso.webp')}
+    <section class="inicio-seccion" id="pg-racha">${rachasDetalle()}</section>
+    <section class="inicio-seccion" id="pg-act">${actividadDetalle()}</section>
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
     <section class="inicio-seccion" id="pg-rec">${recordsDetalle()}</section>
     <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>
@@ -529,7 +531,8 @@ function viewProgreso() {
     ${detalleProgreso(d)}
     ${S.cumpInfo ? cumpInfoSheet(d) : ''}
     ${S.fzaInfo ? fzaInfoSheet() : ''}
-    ${S.recInfo ? recInfoSheet() : ''}`;
+    ${S.recInfo ? recInfoSheet() : ''}
+    ${S.rachaInfo ? rachaInfoSheet() : ''}`;
 }
 
 // Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
