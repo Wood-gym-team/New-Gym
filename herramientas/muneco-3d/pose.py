@@ -98,6 +98,7 @@ def muneco(V,prin,sec=(),suave=26):
     # aductores y glúteo medio quedan casi enteros bajo el short: cuando son lo principal se marcan también encima, en su lugar
     q=((z_>.60)&(z_<.745)&(ax<.078+.07*(z_-.60)))|((z_>=.737)&(z_<.885)&(ax<.092-.30*(z_-.737)))
     MU=np.where(('aductor' in prin)&q&(PIEZA<2),'aductor',MUS); MU=np.where(('gluteo_medio' in prin)&(PIEZA==1)&(z_>.845)&(z_<.955)&(ax>.112)&(c[:,1]>-.085),'gluteo_medio',MU)
+    MU=np.where(('serrato' in prin)&(MU=='oblicuos')&(z_>1.115)&(ax>.105),'serrato',MU)      # el serrato son los dedos de arriba del costado
     for x,z in zip(MU.tolist(),PIEZA.tolist()): idx.append((1 if x in prin else 2 if x in sec else 0) if z==0 else (8 if z==1 and x in prin and x in('gluteo','gluteo_medio','aductor') else 2+z))
     o=malla('m',V,T0,ms,idx=idx,reposo=V0); o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=math.radians(suave)); return o
 def sombra():

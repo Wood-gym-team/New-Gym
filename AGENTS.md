@@ -14,7 +14,7 @@
 
 App personal de gimnasio en español. Resuelve: alternativa equivalente al toque cuando una máquina está ocupada (slots con A/B/C), series duras por músculo en la semana, y cuándo subir peso. Requisitos originales en `docs/contexto-app-entrenamiento.md`; lo vigente en `DECISIONES.md`.
 
-**Estado (2026-12-25):** la app está en `app/` (341 ejercicios con animación propia y registro en Supabase) y se publica en GitHub Pages desde `main`. Lo que falta está en `docs/auditoria.md`. `prototipo/` queda como referencia de UI. Ver `ROADMAP.md`.
+**Estado (2026-12-25):** la app está en `app/` (349 ejercicios con animación propia y registro en Supabase) y se publica en GitHub Pages desde `main`. Lo que falta está en `docs/auditoria.md`. `prototipo/` queda como referencia de UI. Ver `ROADMAP.md`.
 
 ## 2. Cómo se entregan los cambios
 

@@ -8856,6 +8856,209 @@ window.CATALOGO = {
 ],
 "cuerpo": 1,
 "mv": 2
+},
+"plancha_copenhague": {
+"n": "Plancha Copenhague",
+"eq": "Sin máquina",
+"p": [
+"adu"
+],
+"s": [
+"abs"
+],
+"comp": false,
+"fat": "baja",
+"pat": "aduccion_cadera",
+"tec": "Es dura: si cuesta mucho, apoya la rodilla en el banco en vez del pie. Sube de a poco las repeticiones.",
+"alias": [
+"copenhagen plank",
+"copenhagen adduction",
+"aductor copenhague",
+"plancha de aductores"
+],
+"como": [
+"Acuéstate de lado sobre el antebrazo, con el codo bajo el hombro y el pie de arriba apoyado en un banco.",
+"Deja la otra pierna estirada debajo del banco.",
+"Aprieta el banco con la pierna de arriba y sube la cadera hasta quedar en línea recta, juntando la pierna de abajo.",
+"Baja lento hasta casi tocar el suelo. Haz todas y cambia de lado."
+]
+},
+"nordico_inverso": {
+"n": "Nórdico inverso",
+"eq": "Sin máquina",
+"p": [
+"cuad"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "extension_rodilla",
+"tec": "Al principio baja poco y ve ganando recorrido. Si duele la rodilla, para.",
+"alias": [
+"reverse nordic",
+"reverse nordic curl",
+"sissy de rodillas"
+],
+"como": [
+"Arrodíllate sobre algo blando, con las rodillas al ancho de la cadera y los brazos cruzados en el pecho.",
+"Aprieta abdomen y glúteos para quedar en línea recta de rodillas a cabeza.",
+"Échate hacia atrás lento, doblando solo las rodillas, hasta donde puedas controlar.",
+"Vuelve arriba empujando con el frente del muslo, sin quebrar la cadera, y repite."
+]
+},
+"flexion_cadera_banda": {
+"n": "Flexión de cadera con banda",
+"eq": "Banda elástica",
+"p": [
+"cuad"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "flexion_cadera",
+"tec": "Trabaja los músculos que levantan la pierna: el psoas y la parte del cuádriceps que cruza la cadera.",
+"alias": [
+"hip flexion",
+"band hip flexion",
+"elevación de rodilla con banda",
+"psoas",
+"flexores de cadera"
+],
+"como": [
+"Pisa una banda circular con un pie y pásala sobre el empeine del otro. Tómate de algo firme.",
+"Párate con el tronco derecho y el abdomen firme.",
+"Sube la rodilla lo más alto que puedas sin echarte hacia atrás.",
+"Baja lento, sin soltar la tensión. Haz todas y cambia de pierna."
+]
+},
+"abduccion_cadera_acostado": {
+"n": "Abducción de cadera de lado en el suelo",
+"eq": "Sin máquina",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_cadera",
+"tec": "Trabaja el glúteo medio. La punta del pie mira al frente, no al techo, y la cadera no se va hacia atrás.",
+"alias": [
+"side lying hip abduction",
+"abducción acostado",
+"elevación lateral de pierna",
+"glúteo medio"
+],
+"como": [
+"Acuéstate de lado con la cabeza sobre el brazo y dobla la pierna de abajo para no perder el equilibrio.",
+"Estira la pierna de arriba en línea con el cuerpo, o apenas más atrás.",
+"Súbela con el talón primero, hasta donde llegues sin mover la cadera.",
+"Baja lento sin apoyarla. Haz todas y cambia de lado."
+]
+},
+"abduccion_banda": {
+"n": "Abducción de cadera de pie con banda",
+"eq": "Banda elástica",
+"p": [
+"isq"
+],
+"s": [],
+"comp": false,
+"fat": "baja",
+"pat": "abduccion_cadera",
+"tec": "Tronco derecho: si te inclinas hacia el lado, usa una banda más suave. La pierna de apoyo también trabaja.",
+"alias": [
+"standing hip abduction",
+"abductor con elástico",
+"abducción con elástico",
+"glúteo medio"
+],
+"como": [
+"Amarra la banda a algo firme, a la altura del tobillo, y pásala por el tobillo más lejano.",
+"Párate de lado, tómate de algo firme y aléjate hasta que la banda tense.",
+"Lleva esa pierna estirada hacia afuera, con la punta del pie hacia adelante.",
+"Vuelve lento, sin soltar la tensión. Haz todas y cambia de lado."
+]
+},
+"sentadilla_cinturon": {
+"n": "Sentadilla con cinturón",
+"eq": "Otro",
+"p": [
+"cuad"
+],
+"s": [
+"isq",
+"adu"
+],
+"comp": true,
+"fat": "media",
+"pat": "dominante_rodilla",
+"tec": "El peso cuelga de la cadera, así que la espalda baja descansa. Sirve si la barra te molesta en la espalda.",
+"alias": [
+"belt squat",
+"sentadilla con lastre",
+"sentadilla con cinturón de lastre"
+],
+"como": [
+"Ponte un cinturón de lastre con discos y súbete a dos cajones firmes, con un pie en cada uno.",
+"Separa los pies para que el peso cuelgue libre entre las piernas.",
+"Baja hasta que los muslos queden casi paralelos al suelo, sin que los discos toquen el piso.",
+"Sube empujando con todo el pie y repite."
+]
+},
+"flexion_plus": {
+"n": "Flexión plus",
+"eq": "Sin máquina",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"tec": "El empujón final trabaja el serrato, que mantiene el omóplato en su lugar. Los codos no se doblan en esa parte.",
+"alias": [
+"push up plus",
+"flexión con protracción",
+"serrato",
+"serratus push up"
+],
+"como": [
+"Ponte como para una flexión: manos algo más anchas que los hombros y cuerpo recto.",
+"Baja todo el cuerpo junto hasta que el pecho quede cerca del suelo.",
+"Empuja hasta estirar los brazos.",
+"Sin doblar los codos, empuja un poco más el suelo hasta separar los omóplatos, y repite."
+]
+},
+"flexiones_anillas": {
+"n": "Flexiones en anillas o TRX",
+"eq": "Otro",
+"p": [
+"pecho"
+],
+"s": [
+"tri",
+"front",
+"abs"
+],
+"comp": true,
+"fat": "media",
+"pat": "empuje_horizontal",
+"tec": "Cuestan más que en el suelo porque las anillas se mueven. Para partir, súbelas: mientras más altas, más fácil.",
+"alias": [
+"ring push ups",
+"trx push up",
+"flexiones en suspensión",
+"lagartijas en anillas"
+],
+"como": [
+"Cuelga las anillas o el TRX cerca del suelo y toma una manilla con cada mano.",
+"Estira las piernas atrás y deja el cuerpo recto, con los brazos estirados y las manos bajo los hombros.",
+"Baja en control hasta que el pecho llegue a la altura de las manos.",
+"Empuja hasta estirar los brazos, sin que la cadera se hunda, y repite."
+]
 }
 },
 "BASE": [

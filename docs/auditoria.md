@@ -95,7 +95,8 @@ Unirlos ordena la lista, pero hay que pasar el historial de uno al otro para que
 - [ ] **Músculo casi tapado** por la postura: abductores en máquina, plancha, curl femoral sentado, rotación externa con mancuerna y hip thrust. Hay que probar otros ángulos de cámara; mientras, la ficha igual muestra el muñeco con los músculos.
 - [ ] **La muñeca en la sentadilla frontal** pasa por 1° el límite que nos pusimos (91° y el tope es 90°). A la vista no se nota.
 - [ ] **Versión mujer** de todos (Franco: después, en otra conversación).
-- [ ] **20 ejercicios nuevos propuestos**, esperando el visto bueno. Primero: plancha Copenhague, nórdico inverso, flexión de cadera con banda, abducción de cadera acostado, abducción de pie con banda, sentadilla con cinturón, flexión plus y flexiones en anillas o TRX. Después: curl de espaldas a la polea, hip thrust a una pierna, zancada con el pie de adelante elevado, rotación interna en polea, hip thrust con banda, remo con mochila, flexión esfinge, flexión explosiva, fondos en barra recta y limpiaparabrisas; buenos días y face pull con banda.
+- [x] **8 ejercicios nuevos** (Franco, 2026-12-26): plancha Copenhague, nórdico inverso, flexión de cadera con banda, abducción de cadera de lado en el suelo, abducción de pie con banda, sentadilla con cinturón, flexión plus y flexiones en anillas o TRX.
+- [ ] **12 ejercicios nuevos propuestos**, esperando el visto bueno: curl de espaldas a la polea, hip thrust a una pierna, zancada con el pie de adelante elevado, rotación interna en polea, hip thrust con banda, remo con mochila, flexión esfinge, flexión explosiva, fondos en barra recta y limpiaparabrisas; buenos días y face pull con banda.
 
 ## Lo de afuera (ya está en «Pendientes abiertos»)
 

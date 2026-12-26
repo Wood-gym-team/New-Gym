@@ -75,6 +75,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · 8 ejercicios nuevos
+
+- Los pidió Franco: plancha Copenhague, nórdico inverso, flexión de cadera con banda, abducción de cadera de lado en el suelo, abducción de pie con banda, sentadilla con cinturón, flexión plus y flexiones en anillas o TRX. El catálogo queda en 349.
+- Cada uno con textos propios, animación y postura medida (`BIOMECÁNICA OK`). Las fuentes se leyeron por sus resúmenes: el sitio de los artículos completos está bloqueado en este entorno. Lo que no tiene los grados en un estudio quedó anotado como criterio en `rangos.py`.
+- La flexión de cadera con banda cuenta como cuádriceps porque la app no tiene un grupo para los flexores de cadera. En la flexión plus el serrato va marcado solo en la animación.
+- Pendiente: que Italo los vea; los otros 12 propuestos. Commit: el de este PR.
+
 ## 2026-12-26 · Claude (sesión "Imágenes propias de ejercicios") · Segundos en los ejercicios por tiempo
 
 - Plancha, plancha lateral, pinza de discos, paseo del granjero y escaladores se anotan en segundos y sin RIR, con un cronómetro en la misma fila. Lo aprobó Franco; cambia, solo para esos cinco, la regla de anotar RIR en cada serie (`DECISIONES.md`).
