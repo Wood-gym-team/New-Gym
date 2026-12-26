@@ -14,7 +14,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','descansos','crono'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','restDe','descansos','crono'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 // el modo pruebas también: su sesión en curso no pisa la real
 const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;

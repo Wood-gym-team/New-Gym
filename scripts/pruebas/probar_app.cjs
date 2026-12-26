@@ -247,6 +247,52 @@ const PRUEBAS = {
     await espera(2200); igual(await pg.evaluate(() => avisos), 1, 'avisa una vez');
     await pg.evaluate(() => act('restFin')); igual(await pg.evaluate(() => !!S.restEnd), false, 'terminar descanso lo cierra');
   },
+  // Italo 2026-12-26: la app aprende de los descansos reales para estimar los minutos, y el cronómetro muestra los de la última vez
+  async 'los minutos se aprenden de los tiempos reales, sin contar pausas, biseries ni marcas olvidadas'({ pg }) {
+    // sesiones: por cada una, [ejercicio, serie, segundos desde la marca anterior, en biserie]
+    const con = (ses, f) => pg.evaluate(([ses, f]) => {
+      HISTORIA = ses.flatMap((xs, k) => { let t = Date.parse('2026-01-01T10:00:00Z') + k * 864e5; return xs.map(([ex, numero, s, bi]) => ({ sesion_id: `s${k}`, ejercicio_id: ex, numero, posicion: 1, biserie_con: bi || null, drop_de: null, hecha_en: new Date(t += s * 1000).toISOString() })); });
+      return new Function(`return ${f}`)();
+    }, [ses, f]);
+    const [A, B] = await pg.evaluate(() => ['comp', 'iso'].map(t => RUT.flatMap(r => r.slots).find(d => d.type === t).alts[0]));
+    const seg = (n, ex = A, tipo = 'comp') => `Math.round(serSeg('${tipo}', ${tipo === 'comp' ? 150 : 75}, '${ex}', ${n}))`;
+    const viejo = 'RUT[0].slots.reduce((a, d) => a + d.sets * (45 + (d.type === "comp" ? 150 : 75)) / 60 + 2, 0)';
+    igual(await con([], `[rutMins(RUT[0].slots) === Math.round(${viejo}), ${seg(2)}, descansoAntes()]`), [true, 195, null], 'sin historial, lo de siempre');
+    const lento = n => Array(n).fill([[A, 1, 0], [A, 2, 230], [A, 3, 290], [B, 1, 400], [B, 2, 200]]);
+    const uno = await con(lento(1), seg(3)), diez = await con(lento(10), `[${seg(2)}, ${seg(3)}, rutMins(RUT[0].slots) > ${viejo} + 5]`);
+    igual([uno > 195 && uno < 250, diez[0] > 230 && diez[0] < 255, diez[1] > 265 && diez[1] <= 290, diez[2]], [true, true, true, true], `de a poco, y la última serie más lenta ${uno} ${diez}`);
+    igual(await con(lento(10), seg(2, 'otro_ejercicio')) > 230, true, 'un ejercicio nuevo parte con el ritmo de los parecidos');
+    igual(await con([[[A, 1, 0], [A, 2, 3000], [A, 3, 60, 'x'], [A, 4, 60]]], `[${seg(2)}, ritmo().porEx.size]`), [195, 0], 'pausa y biserie no cuentan');
+    igual(await con([[[A, 1, 0], [A, 2, 400], [A, 3, 5]]], `ritmo().porEx.get('${A}').map(m => m.seg)`), [202.5, 202.5], 'una serie olvidada se reparte');
+    // el plan a la medida cabe en los minutos elegidos también a su ritmo
+    igual(await con(lento(10), `(() => { S.base = { dias: 3, min: 45, obj: 'musculo', foco: [] }; const p = baseArmado(); S.base = null; return p.rutinas.every(r => r.slots.length > 2 && minsArmado(r) <= 46); })()`), true, 'el plan cabe');
+  },
+  async 'arriba sale la hora de término, y no se corre mientras descansas'({ pg }) {
+    const t = Date.now(); await pg.clock.setFixedTime(t); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const ver = () => pg.evaluate(() => { const [a, b] = [...document.querySelectorAll('#swFalta span')].map(x => x.textContent); return [+a.match(/~(\d+) min/)[1], b ?? null, `fin ~${hhmm(Date.now() + faltaMins() * 60e3)}`]; });
+    await marcar(pg); const [m0, h0, esperada] = await ver(); igual(h0, esperada, 'la hora');
+    await pg.clock.setFixedTime(t + 60e3); await hasta(async () => (await ver())[0] === m0 - 1, 'faltar un minuto menos'); igual((await ver())[1], h0, 'descansando, la hora sigue');
+    await pg.clock.setFixedTime(t + 20 * 60e3); await hasta(async () => (await ver())[1] !== h0, 'atrasarse si te pasas de lo habitual');
+    await pg.evaluate(() => { S.salidaNo = S.lastAct; act('sw'); }); igual(await pg.evaluate(() => document.querySelectorAll('#swFalta span').length), 1, 'en pausa no promete una hora');
+    // con una sola serie pendiente y pasado su tiempo, todavía no está terminada
+    await pg.evaluate(() => { act('sw'); const u = viewOrder().at(-1); while (viewOrder().some(j => !isDone(j) && (j !== u || logsFor(u).length < nS(u) - 1))) { S.si = viewOrder().find(j => !isDone(j)); S.draft = makeDraft(S.si); S.draft.rir = 2; act('log'); } S.salidaNo = S.lastAct; });
+    const txt = () => pg.evaluate(() => faltaTxt().replace(/<[^>]+>/g, ' ')); await pg.clock.setFixedTime(t + 40 * 60e3);
+    igual(/faltan ~1 min .*fin ~/.test(await txt()), true, `falta una serie: ${await txt()}`);
+    await pg.evaluate(() => { S.si = viewOrder().find(j => !isDone(j)); S.draft = makeDraft(S.si); S.draft.rir = 2; act('log'); }); igual(await txt(), 'terminada', 'con todo hecho');
+  },
+  async 'el cronómetro muestra cuánto descansaste la última vez antes de esa misma serie'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    await pg.evaluate(() => {
+      const ex = exIdOf(0), sig = exIdOf(1); let k = 0;
+      HISTORIA = [[200, 200, 300], [190, 220, 340]].flatMap(([a, b, c]) => { let t = Date.parse('2026-01-01T10:00:00Z') + k++ * 864e5; return [[ex, 1, 0], [ex, 2, a], [ex, 3, b], [sig, 1, c]].map(([e, numero, s]) => ({ sesion_id: `s${k}`, ejercicio_id: e, numero, posicion: e === ex ? 1 : 2, drop_de: null, hecha_en: new Date(t += s * 1000).toISOString() })); });
+    });
+    const dice = () => pg.evaluate(() => document.querySelector('.rest-ult')?.textContent ?? null);
+    await marcar(pg); igual(await dice(), 'Última vez ≈2:30', 'antes de la segunda');
+    await marcar(pg); igual(await dice(), 'Última vez ≈3:00', 'antes de la tercera, con más cansancio');
+    await pg.evaluate(() => act('restAbrir')); igual(await pg.evaluate(() => document.querySelector('.rest-antes').textContent), 'Última vez ≈3:00 · Promedio ≈2:45', 'en los tres puntos'); await pg.evaluate(() => act('restNo'));
+    await pg.setViewportSize({ width: 320, height: 700 }); igual(await pg.evaluate(() => { const b = document.getElementById('restBox'); return [b.offsetHeight, b.scrollWidth <= b.clientWidth, b.querySelector('.rest-barra').offsetWidth > 40]; }), [18, true, true], 'cabe en 320 px');
+    await pg.evaluate(() => { while (!isDone(0)) { S.draft.rir = 2; act('log'); } }); igual(await dice(), 'Última vez ≈5:00', 'al pasar al ejercicio siguiente');
+  },
   async 'el descanso va sobre la serie que viene y no cambia al tocar otro ejercicio'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
     const donde = () => pg.evaluate(() => { const b = document.getElementById('restBox'); return b && [+b.closest('[data-slot]').dataset.slot, b.nextElementSibling?.dataset.row ?? null]; });
@@ -276,6 +322,19 @@ const PRUEBAS = {
     await borrar(3); await ve(3, [60, 90], true, 'borrar la pendiente');
     await borrar(1); await ve(2, [90], true, 'borrar la del medio');
     await borrar(1); await ve(1, [], false, 'borrar la última');
+  },
+  async 'entre dos ejercicios se usa el descanso más largo de los dos'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const terminar = (a, b) => pg.evaluate(([a, b]) => {
+      act('restFin'); S.logs = S.logs.filter(l => l.si !== 0); S.restPref = { 0: a, 1: b }; S.si = 0; S.draft = makeDraft(0);
+      const largos = []; while (!isDone(0)) { S.draft.rir = 2; act('log'); largos.push(S.restLen); } return [largos[0], largos.at(-1), S.restDe];
+    }, [a, b]);
+    igual(await terminar(150, 60), [150, 150, 0], 'del más largo al más corto');
+    igual(await terminar(60, 150), [60, 150, 1], 'del más corto al más largo');
+    // cambiarlo ahí cambia el del ejercicio que puso el tiempo, no el del que terminó
+    await pg.evaluate(() => { act('restAbrir'); act('restPaso', '15'); });
+    igual(await pg.evaluate(() => document.querySelector('.rest-sheet .eyebrow').textContent === DAY[1].name), true, 'la ventana dice cuál');
+    await pg.evaluate(() => act('restOk')); igual(await pg.evaluate(() => [S.restLen, restSecs(0), restSecs(1)]), [165, 60, 165], 'guardar');
   },
   async 'el tiempo de descanso se cambia solo por hoy o para siempre'({ pg, s }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg);
@@ -336,8 +395,8 @@ const PRUEBAS = {
   async 'una serie sin peso se lee en repeticiones'({ pg }) {
     igual(await pg.evaluate(() => [serieTxt('dominadas', 0, 9), serieTxt('dominadas', 10, 8), serieTxt('dominadas', -20, 7), serieTxt('flexiones', 0, 15), serieTxt('press_banca_barra', 62.5, 6)]),
       ['9 reps', '+10×8', '−20×7', '15 reps', '62,5×6'], 'cómo se lee');
-    await hasta(() => pg.evaluate(() => HISTORIA.some(x => x.ejercicio_id === 'dominadas' && x.peso === 0)), 'la historia');
-    await pg.evaluate(() => { act('tab', 'hoy'); act('hsAbrir', HISTORIA.find(x => x.ejercicio_id === 'dominadas' && x.peso === 0).sesion_id); });
+    await hasta(() => pg.evaluate(() => HISTORIA.some(x => x.ejercicio_id === 'dominadas' && x.peso === 0 && HIST.some(h => h.id === x.sesion_id))), 'la historia'); // HIST se arma un poco después que HISTORIA
+    await pg.evaluate(() => { act('tab', 'hoy'); act('hsAbrir', HISTORIA.find(x => x.ejercicio_id === 'dominadas' && x.peso === 0 && HIST.some(h => h.id === x.sesion_id)).sesion_id); });
     await hasta(() => pg.evaluate(() => /Dominadas/.test(document.getElementById('root').innerText)), 'el informe');
     const txt = await pg.evaluate(() => document.getElementById('root').innerText);
     igual([/ \d+ reps/.test(txt), /(^|[^\d,.])0×/.test(txt)], [true, false], 'el informe');
@@ -764,6 +823,13 @@ const PRUEBAS = {
     // la rutina del martes no se hizo: el miércoles queda pendiente entera
     await poner(23, [[0, 0, 99]]); igual(await hay(), [true, await series(1)], 'el día pasó y no se entrenó');
     igual(await abrir(1), [0, 0, 0], 'al hacerla atrasada no se suma a sí misma'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
+    // Italo 2026-12-26: el resumen de otra rutina, antes de empezarla, termina con lo pendiente y sus minutos extra, lo mismo que sale adentro
+    const resumen = k => pg.evaluate(k => { act('tab', 'hoy'); act('semVer', '7'); if (S.rutVer !== k) act('rutVer', String(k)); const t = document.querySelector('.rut-pend-min'); return t && [t.lastElementChild.textContent, t.nextElementSibling.children.length, t.nextElementSibling.nextElementSibling.classList.contains('rut-start')]; }, k);
+    await poner(23, [[0, 0, 99]]); igual(await resumen(1), null, 'el resumen de la saltada no se suma a sí misma');
+    const res = await resumen(2), g = await pg.evaluate(() => { const g = pendResumen(RUT[2], false); return [`+${g.min}\u00a0min`, g.filas.length, g.min > 0]; });
+    igual([res && res.slice(0, 2), res && res[2], g[2]], [g.slice(0, 2), true, true], 'el de otra rutina termina con lo pendiente y su tiempo');
+    const nombres = await pg.evaluate(() => pendResumen(RUT[2], false).filas.map(f => f[0]).sort()); await abrir(2);
+    igual(await pg.evaluate(() => [...new Set([...Object.keys(S.pend).map(si => exOf(si).n), ...[...document.querySelectorAll('.recup-it b')].map(b => b.textContent)])].sort()), nombres, 'adentro sale lo mismo'); await pg.evaluate(() => { act('finish'); act('pagCerrar'); });
     // saltada dos veces: al abrirla se descuenta solo la que se va a hacer
     await poner(24, [[0, 0, 99]]); await pg.evaluate(() => act('semTog', `2,${RUT[1].id}`));
     igual(await pg.evaluate(() => [rutSaltadas()[0].n, calcPend(RUT[1].id).ex, comDiaN(RUT[1]) > 0]), [2, await pg.evaluate(() => Object.fromEntries(RUT[1].slots.map(d => [d.alts[0], d.sets]))), true], 'queda la otra vez pendiente');

@@ -14,12 +14,14 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
 Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS.md` 8).
 
 ## Pendientes abiertos
 
+- [ ] **Tiempos reales: que Italo los pruebe entrenando** (2026-12-26): los minutos de las rutinas, «Última vez ≈3:00» en el descanso y la hora de término arriba.
 - [ ] **Versión mujer del muñeco: contarle a Italo y probarla en iPhone y Android** (Franco, 2026-12-26). Está en 25 ejercicios y en Inicio, y se ve solo si la persona es mujer. Que mire también la pregunta nueva, «Sexo», y el cambio en la política de privacidad, donde figura como responsable. Quien ya tiene cuenta lo elige en Cuenta → Datos personales.
 - [ ] **Skill de UX/UI: contarle a Italo** (Franco, 2026-12-26) que quedó en el repo y que su IA también la usa al trabajar el frontend.
 - [ ] **Inicio, primera parte: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-26). Cambia cosas que él pidió en Cumplimiento: tocar una barra ahora abre su página, y las semanas anteriores al primer entrenamiento van sin color.
@@ -84,6 +86,32 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-26 · Claude (hilo "Estimar entrenamiento con mis descansos reales") · Se juntan los PR 241, 242 y 243
+
+- Italo pidió fusionar los tres. Entran juntos por el PR 243, que trae las ramas de los otros dos.
+- `serMins` queda una sola, la de `app/ritmo.js`: los minutos extra de lo pendiente (241) también usan los tiempos reales y parten después de las series de la rutina. La ventana de descanso muestra el ejercicio que puso el tiempo (242) y la última vez con el promedio (243).
+- Pendiente: que Italo los use entrenando. Commit: el de este PR.
+
+## 2026-12-26 · Claude (hilo "Estimar entrenamiento con mis descansos reales") · Minutos con los descansos reales
+
+- Italo pidió que la app aprenda de los descansos de la persona, sobre todo para estimar el tiempo; ver en el cronómetro cuánto descansó la última vez (parte en 2:30 y termina en 3:00 por el cansancio), y la hora estimada de término arriba.
+- `app/ritmo.js` saca los tiempos de la hora de cada serie guardada (`HISTORIA`), sin cambiar la base. No cuenta pausas largas ni biseries, y reparte las marcas pegadas. Lo usan `rutMins`, `slotMins`, el armador de planes y el cronómetro. Reglas en `DECISIONES.md`.
+- La meta de descanso y su aviso no cambian. La hora sale con `faltaTxt` y no se corre mientras se descansa.
+- Tres pruebas nuevas. La de «una serie sin peso» fallaba a veces, también en `main`: abría el informe antes de que `HIST` estuviera listo. Pendiente: que Italo lo pruebe entrenando. Commit: el de este PR.
+
+## 2026-12-26 · Claude (hilo "Mostrar pendientes en resumen de rutina") · Lo pendiente en el resumen de la rutina
+
+- Italo pidió que, al tocar una rutina antes de empezarla, lo pendiente de otras rutinas salga al final de la lista con un tiempo extra («+15 min»). Lo hacen `pendResumen` y `pendResumenHtml` (`app/comodin.js`); la del día comodín, que ya tenía su lista, ahora también dice los minutos.
+- Muestra lo mismo que adentro: `recupSug` y el resumen comparten `sugPend`. Los minutos salen de `serMins`, la misma cuenta de `rutMins`.
+- Falta que Italo lo pruebe en su celular. Commit: el de este PR.
+
+## 2026-12-26 · Claude (hilo "Mejorar el tiempo de descanso") · Entre ejercicios, el descanso más largo
+
+- Pedido de Italo: al pasar de un ejercicio a otro se descansa el mayor de los dos tiempos, en cualquier orden. Antes valía solo el del ejercicio que terminó.
+- `empezarDescanso` (`app/reloj.js`) compara con el ejercicio que viene (`restDonde`) y deja en `S.restDe` cuál puso el tiempo; ahí se guarda lo que se cambie con los tres puntos. 1 prueba nueva.
+- Pendiente: que Italo lo pruebe entrenando.
+- Commit: el del PR de esta entrada.
 
 ## 2026-12-26 · Claude (sesión "Sección de inicio UX/UI") · «Hoy» en un día libre y sin rutinas
 

@@ -24,14 +24,15 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   rachas.js            Rachas y Actividad de Progreso: calcActividad (en recargarRegistro, toda la historia → ACTIV por día y por semana), rachaDe, metaDias (ajustes.datos.racha), rachasDetalle, actividadDetalle, RACHAS_ACC
   inicio.js            pantalla de Inicio, tarjeta «Hoy» (hoyTarjeta), músculos y volumen de la semana, metas, y las páginas con ‹ (PAGINAS, pagInicio)
   ejercicios.js        ejercicios: zonas (EXZ, EXZ_MUS), lista con búsqueda y equipo (exTodosSheet), ficha (exInfoSheet), qué hacer con uno (exAccSheet) y elegir uno para un slot (pickerHtml)
-  comodin.js           Comodín (planComodin, armarComodin) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, calcPend, rutSemana = qué rutinas se saltaron y cuáles vienen, rehacerPend al cambiar la semana, planDia = qué se suma a la rutina del día comodín, aplicarPend, recupSug, recupHtml)
+  comodin.js           Comodín (planComodin, armarComodin) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, calcPend, rutSemana = qué rutinas se saltaron y cuáles vienen, rehacerPend al cambiar la semana, planDia = qué se suma a la rutina del día comodín, aplicarPend, recupSug, recupHtml, pendResumen = lo pendiente y su tiempo al final del resumen de una rutina)
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
   semana.js            pantalla de Entrenamiento (viewInicio): pizarra de los días de la semana (semHtml, semCump), agregar a un día vacío (semAgregaSheet) y lista de rutinas
   editar-rutina.js     Editar rutina (edPagina, viewRutina, edTiles, sugAlts) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
   sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
   segundos.js          ejercicios por tiempo (enSeg, serieEnSeg, rangoDe, rangoTxt, planSeg, mensajeSeg) y el cronómetro de la serie (cronoHtml, cronoParar, cronoTick, SEG_ACC)
-  reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), llegada y salida (revisarSalida, horaGuardar)
+  ritmo.js             tiempos reales de la persona (ritmo, serSeg, serMins, cambioMins) y cuánto descansó la última vez (descansoAntes)
+  reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), lo que falta y la hora de término (faltaMins, faltaTxt), llegada y salida (revisarSalida, horaGuardar)
   resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
   guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), calzarSesion (si la rutina cambió desde otro dispositivo), apartarSesion (si no deja abrir la app), registrarSerie/cambiarSerie/borrarSerie; ponerPerfil (datos personales: si es mujer, cambia los dibujos y el muñeco de Inicio)
                        y drops, terminarSesion, recargarRegistro/leerRegistro, cargarRutinas, cargarAjustes. Todo pasa por DB (datos/)

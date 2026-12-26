@@ -6,6 +6,7 @@
 //     minutos: 45, 60 o 75 por sesión
 //     objetivo: 'musculo' | 'fuerza' | 'forma'
 //     foco: zonas a priorizar, [] = equilibrado ('Pecho', 'Espalda', 'Pierna', 'Gluteo', 'Hombros', 'Brazos', 'Abdomen')
+//     costo, cambio: minutos de una serie de un ejercicio (función) y de cambiar de ejercicio; si no vienen, los de partida
 //     EX: catálogo (CATALOGO.EX), META: mínimo y máximo de series semanales por músculo
 //   → { n, veces, rutinas: [{ n, slots: [{ alts, sets, reps }] }], semana: { músculo: series ponderadas } }
 //
@@ -93,7 +94,7 @@
     const eqOrden = obj.pesado ? EQ_FUERZA : EQ_PARTE;
     const pref = { ...(obj.pesado ? {} : PREFIERE), ...((pref0.foco || []).includes('Gluteo') ? PREFIERE_GLUTEO : {}) };
     const minutos = +pref0.minutos || 60;
-    const costoSerie = e => (45 + (e.comp ? 150 : 75)) / 60;
+    const costoSerie = pref0.costo || (e => (45 + (e.comp ? 150 : 75)) / 60), cambio = pref0.cambio ?? 2;
     let tope = SERIES_SESION[minutos] || SERIES_SESION[60];
     if (obj.pesado) tope -= 2; // más descanso entre series
 
@@ -137,11 +138,11 @@
       if (!alts) return false;
       const e = EX[alts[0]];
       let sets = e.comp ? obj.setsComp : obj.setsIso;
-      sets = Math.min(sets, tope - r.series, Math.floor((minutos - r.minutos - 2) / costoSerie(e)));
+      sets = Math.min(sets, tope - r.series, Math.floor((minutos - r.minutos - cambio) / costoSerie(e)));
       if (sets < 2) return false;
       usosTipo[tipo] = (usosTipo[tipo] || 0) + 1;
       r.slots.push({ tipo, alts, sets, reps: [...(e.comp ? obj.comp : obj.iso)] });
-      r.series += sets; r.minutos += 2 + sets * costoSerie(e);
+      r.series += sets; r.minutos += cambio + sets * costoSerie(e);
       Object.entries(aporte(alts[0], sets)).forEach(([m, v]) => { if (m in falta) falta[m] -= v; });
       return true;
     };
@@ -160,7 +161,7 @@
         let mejor = null, gMejor = 0.15;
         libres.forEach(t => {
           const alts = alternativas(t, EX, eqOrden, usosTipo[t] || 0, pref);
-          if (!alts || r.minutos + 2 + 2 * costoSerie(EX[alts[0]]) > minutos) return;
+          if (!alts || r.minutos + cambio + 2 * costoSerie(EX[alts[0]]) > minutos) return;
           const g = ganancia(alts[0]);
           if (g > gMejor) { gMejor = g; mejor = t; }
         });

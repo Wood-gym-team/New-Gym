@@ -184,16 +184,18 @@ function faltaDe(pend, plan) {
 // agregar un ejercicio que cubra lo que falta (falta tríceps y pecho → un press). Nunca pasa del mínimo de la semana.
 function recupSug() {
   const r = RUT[S.rut]; if (!r || interna(r) || S.recupNo) return null;
-  const pend = pendDe(r); // la rutina que se saltó no se debe a sí misma
-  const proj = weekly(true), hoy = {}, rem = {};
-  const add = (e, k) => { e.p.forEach(m => hoy[m] = (hoy[m] || 0) + k); e.s.forEach(m => hoy[m] = (hoy[m] || 0) + k * .5); };
-  DAY.forEach((d, si) => { const x = d.recup ? Math.max(nS(si), logsFor(si).length) : ((S.extra || {})[si] || 0); if (x > 0) add(exOf(si), x); });
+  const mas = DAY.map((d, si) => [exOf(si), d.recup ? Math.max(nS(si), logsFor(si).length) : ((S.extra || {})[si] || 0)]), cut = cutSet();
+  return sugPend(pendDe(r), weekly(true), mas, viewOrder().filter(si => !DAY[si].recup && !cut.has(si)).map(si => ({ si, e: exOf(si) })));
+}
+// pend: lo pendiente por músculo; proj: la semana contando la rutina; mas: [ejercicio, series] que ya se le sumaron; filas: ejercicios que pueden llevar más
+function sugPend(pend, proj, mas, filas) {
+  const hoy = {}, rem = {};
+  mas.forEach(([e, k]) => { if (k > 0) { e.p.forEach(m => hoy[m] = (hoy[m] || 0) + k); e.s.forEach(m => hoy[m] = (hoy[m] || 0) + k * .5); } });
   Object.entries(pend).forEach(([m, p]) => { let f = p - (hoy[m] || 0); if (META[m]) f = Math.min(f, META[m][0] - (proj[m] || 0)); if (f >= 1) rem[m] = f; });
   if (!Object.keys(rem).length) return null;
-  const sets = [], cut = cutSet();
-  viewOrder().forEach(si => {
-    if (DAY[si].recup || cut.has(si)) return;
-    const e = exOf(si), ms = e.p.filter(m => rem[m] >= 1); if (!ms.length) return;
+  const sets = [];
+  filas.forEach(({ si, e }) => {
+    const ms = e.p.filter(m => rem[m] >= 1); if (!ms.length) return;
     const n = Math.min(2, Math.round(Math.max(...ms.map(m => rem[m]))));
     for (let i = 0; i < n; i++) [[e.p, 1], [e.s, .5]].forEach(([xs, k]) => xs.forEach(m => { if (rem[m]) rem[m] -= k; }));
     sets.push({ si, n });
@@ -201,6 +203,28 @@ function recupSug() {
   const queda = {}; Object.entries(rem).forEach(([m, f]) => { if (f >= 1) queda[m] = f; });
   const ex = Object.keys(queda).length ? planComodin(queda, { maxEj: 2, maxSeries: 6, minSets: 1, maxSets: 3 }) : [];
   return sets.length || ex.length ? { sets, ex } : null;
+}
+// Lo pendiente al final del resumen de una rutina, antes de empezarla, con el tiempo extra (Italo 2026-12-26).
+// Es lo mismo que sale adentro: lo que se suma solo (aplicarPend) y lo que se propone (recupSug). El tiempo no cuenta
+// las series propias de la rutina que hacen falta el día comodín (cubre): esas ya están en los minutos de la rutina.
+function pendResumen(r, esComDia) {
+  if (!PEND_LISTO || !r || interna(r)) return null;
+  let filas, mas = {}, nuevos;
+  if (esComDia) { const p = planDia(r); ({ mas, nuevos } = p); filas = comDiaSuma(r); }
+  else {
+    const pend = pendDe(r), slots = r.slots.map((d, si) => ({ si, d, e: EX[d.alts[0]] })).filter(x => x.e), com = planComodin(faltaDe(pend));
+    slots.forEach(({ si, d }) => { const c = com.find(c => c.alts[0] === d.alts[0]); if (c) mas[si] = c.sets; });
+    const proj = weekly(false);
+    slots.forEach(({ si, d, e }) => { const n = d.sets + (mas[si] || 0); e.p.forEach(m => proj[m] = (proj[m] || 0) + n); e.s.forEach(m => proj[m] = (proj[m] || 0) + n * .5); });
+    const g = sugPend(pend, proj, slots.map(({ si, e }) => [e, mas[si] || 0]), slots) || { sets: [], ex: [] };
+    g.sets.forEach(x => { mas[x.si] = (mas[x.si] || 0) + x.n; }); nuevos = g.ex;
+    filas = [...slots.filter(x => mas[x.si]).map(x => [x.e.n, `+${mas[x.si]} serie${mas[x.si] > 1 ? 's' : ''}`]), ...nuevos.map(d => [EX[d.alts[0]].n, `${d.sets} × ${rangoTxt(d)}`])];
+  }
+  return filas.length ? { filas, min: Math.round(Object.entries(mas).reduce((t, [si, n]) => t + serMins(r.slots[si], n, r.slots[si].sets), 0) + nuevos.reduce((t, d) => t + serMins(d, d.sets) + cambioMins(), 0)) } : null;
+}
+function pendResumenHtml(r, esComDia) {
+  const g = pendResumen(r, esComDia); if (!g) return '';
+  return `<div class="eyebrow rut-pend-t rut-pend-min"><span>${esComDia ? 'Día comodín · Series pendientes' : 'Pendiente de la semana'}</span>${g.min ? `<span class="nw">+${g.min}\u00a0min</span>` : ''}</div><ol class="rut-exs rut-pend">${g.filas.map(([n, t]) => `<li><span>${esc(n)}</span><span class="small nw">${t}</span></li>`).join('')}</ol>`;
 }
 function recupHtml() {
   const g = recupSug(); if (!g) return '';

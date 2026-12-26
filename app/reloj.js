@@ -3,7 +3,7 @@
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
 // Meta de descanso de un ejercicio: la de este entrenamiento, la que guardó para siempre en su rutina, o la de partida
-const restBase = si => DAY[si].type === 'comp' ? 150 : 75;
+const restBase = si => descTipo(DAY[si].type);
 const restSecs = si => (S.restPref && S.restPref[si]) || DAY[si].descanso || restBase(si);
 
 // Descanso como cronómetro (Italo 2026-12-22): cuenta hacia arriba desde que marcas la serie, con una meta (2:30
@@ -24,24 +24,27 @@ function restDonde() {
   return [...v.slice(i + 1), ...v.slice(0, i)].find(falta) ?? r;
 }
 function restHtml() {
-  const t = restPasado(), sobre = S.restLen && t >= S.restLen, p = S.restLen ? Math.min(1, t / S.restLen) : 0;
-  return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-barra" aria-hidden="true"></span><span class="rest-t"><span class="solo-lector">Descanso </span><b id="restT">${mmss(t)}</b> / ${mmss(S.restLen)}</span><button class="rest-mas" data-a="restAbrir" aria-label="Cambiar el tiempo de descanso"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.2"/><circle cx="6" cy="6" r="1.2"/><circle cx="10" cy="6" r="1.2"/></svg></button></div>`;
+  const t = restPasado(), sobre = S.restLen && t >= S.restLen, p = S.restLen ? Math.min(1, t / S.restLen) : 0, antes = descansoAntes();
+  return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}">${antes ? `<span class="rest-ult">Última vez ${antes.ult}</span>` : ''}<span class="rest-barra" aria-hidden="true"></span><span class="rest-t"><span class="solo-lector">Descanso </span><b id="restT">${mmss(t)}</b> / ${mmss(S.restLen)}</span><button class="rest-mas" data-a="restAbrir" aria-label="Cambiar el tiempo de descanso"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.2"/><circle cx="6" cy="6" r="1.2"/><circle cx="10" cy="6" r="1.2"/></svg></button></div>`;
 }
 // Ventana de los tres puntos: S.restF = { s: meta en segundos, siempre }. «Siempre» queda en el ejercicio de la rutina
 // (slot.descanso); en Sin rutina, Comodín y lo agregado solo por hoy no hay dónde guardarlo y no se ofrece.
 const REST_MIN = 15, REST_MAX = 600;
 const restFijable = si => !!DAY[si] && !DAY[si].recup && !interna(RUT[S.rut]);
+// El cambio se guarda en el ejercicio que puso el tiempo: entre dos, el del descanso más largo
+const restDeQuien = () => S.restDe ?? S.restSlot ?? S.si;
 function restSheet() {
-  const F = S.restF, si = S.restSlot ?? S.si;
+  const F = S.restF, si = restDeQuien(), antes = descansoAntes();
   return `<div class="sheet-bg" data-a="restNo"><div class="sheet rest-sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="restTitulo">
     <span class="eyebrow">${esc(DAY[si].name)}</span><h2 id="restTitulo">Tiempo de descanso</h2>
     <div class="rest-ctl"><button data-a="restPaso" data-v="-15" aria-label="15 segundos menos" ${F.s <= REST_MIN ? 'disabled' : ''}>−</button><b id="restMeta" aria-live="polite">${mmss(F.s)}</b><button data-a="restPaso" data-v="15" aria-label="15 segundos más" ${F.s >= REST_MAX ? 'disabled' : ''}>+</button></div>
+    ${antes ? `<p class="small muted rest-antes">Última vez ${antes.ult}${antes.prom ? ` · Promedio ${antes.prom}` : ''}</p>` : ''}
     ${restFijable(si) ? `<div class="seg" role="group" aria-label="Cuánto dura el cambio">${[['', 'Este entrenamiento'], ['1', 'Siempre']].map(([v, l]) => `<button class="${F.siempre === !!v ? 'on' : ''}" data-a="restModo" data-v="${v}" aria-pressed="${F.siempre === !!v}">${l}</button>`).join('')}</div>` : ''}
     <div class="btn-row"><button class="btn ghost" data-a="restFin">Terminar descanso</button><button class="btn primary" data-a="restOk">Guardar</button></div>
   </div></div>`;
 }
 function restGuardar() {
-  const F = S.restF, si = S.restSlot ?? S.si;
+  const F = S.restF, si = restDeQuien();
   S.restPref = { ...(S.restPref || {}) };
   if (F.siempre && restFijable(si)) {
     delete S.restPref[si];
@@ -113,20 +116,39 @@ function anotarDescanso(si, nl) {
   if (s > 0 && s < 3600) (S.descansos = S.descansos || []).push({ log: nl.id, de: S.restEx, a: nl.ex, s, tipo: S.restSlot === si || biPartner(si) === S.restSlot ? 'serie' : 'ejercicio', ...(S.restFin ? {} : { aprox: true }) });
 }
 function empezarDescanso(si) {
-  S.restLen = restSecs(si); S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restIn = true; S.restSlot = si; S.restEx = exIdOf(si); S.restFin = null; S.restAviso = false; S.restF = null;
+  S.restAt = S.restEnd = Date.now(); S.restSlot = si;
+  // entre dos ejercicios vale el descanso más largo de los dos, en cualquier orden (Italo 2026-12-26)
+  const sig = restDonde(); S.restDe = restSecs(sig) > restSecs(si) ? sig : si;
+  S.restLen = restSecs(S.restDe); S.restEnd = S.restAt + S.restLen * 1000; S.restIn = true; S.restEx = exIdOf(si); S.restFin = null; S.restAviso = false; S.restF = null;
   S.restLog = S.logs.length ? S.logs[S.logs.length - 1].id : null;
 }
-const slotMins = (si, setsLeft) => (setsLeft ?? nS(si)) * (45 + restSecs(si)) / 60 + 2;
+// Minutos que le quedan a un ejercicio, con los tiempos reales de la persona (ritmo.js)
+const slotMins = (si, setsLeft) => { const van = logsFor(si).length; return serMins(DAY[si], setsLeft ?? nS(si) - van, van, restSecs(si), exIdOf(si)) + (van ? 0 : cambioMins()); };
 
+// Minutos que faltan. Lo que ya pasó desde la última serie se descuenta, hasta lo que se demora la que viene: así la hora de
+// término no se corre mientras descansa, y solo se atrasa si se pasa de lo habitual.
+function faltaMins() {
+  const cut = cutSet(), faltan = viewOrder().filter(si => !isDone(si) && !cut.has(si)), van = si => logsFor(si).length;
+  const total = faltan.reduce((a, si) => a + slotMins(si, nS(si) - van(si)), 0);
+  if (!faltan.length || !S.startAt || S.pausedAt || !S.lastAct) return total;
+  const r = S.restEnd ? restDonde() : S.si, sig = faltan.includes(r) ? r : faltan[0];
+  const una = serMins(DAY[sig], 1, van(sig), restSecs(sig), exIdOf(sig)) + (van(sig) ? 0 : cambioMins());
+  return Math.max(1, total - Math.min(una, Math.max(0, Date.now() - S.lastAct) / 60e3)); // con una serie pendiente nunca llega a 0
+}
+// Lo que falta y, con el cronómetro corriendo o antes de partir, a qué hora termina (Italo 2026-12-26)
+function faltaTxt() {
+  const min = faltaMins(), left = Math.ceil(min - .5);
+  if (S.startAt && !min) return 'terminada';
+  const hora = S.pausedAt ? '' : `<span class="nw">fin ~${hhmm(Date.now() + min * 60e3)}</span>`;
+  return `<span class="nw">${S.startAt ? `faltan ~${Math.max(1, left)} min` : `rutina de ~${left} min`}</span>${min ? hora : ''}`;
+}
 function clockTxt() {
   const fm = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-  const cut = cutSet();
-  const left = Math.round(DAY.reduce((a, d, si) => a + (isDone(si) || cut.has(si) ? 0 : slotMins(si, nS(si) - logsFor(si).length)), 0));
   const run = S.startAt && !S.pausedAt;
   const btn = `<button class="sw ${run ? 'on' : S.startAt ? 'pausa' : ''}" data-a="sw" aria-label="${run ? 'Pausar cronómetro' : 'Iniciar cronómetro'}">${run ? '<svg viewBox="0 0 10 10"><rect x="2" y="1.5" width="2" height="7" rx=".5"/><rect x="6" y="1.5" width="2" height="7" rx=".5"/></svg>' : '<svg viewBox="0 0 10 10"><path d="M2.5 1.5v7l6-3.5z"/></svg>'}</button>`;
   // stop junto al cronómetro: termina el entrenamiento después de preguntar (Italo 2026-12-05)
   const stop = S.startAt ? `<button class="sw sw-stop" data-a="finPedir" aria-label="Terminar entrenamiento"><svg viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : '';
-  return `${btn}${stop}${S.startAt ? `<button class="sw-t" id="swT" data-a="horaAbrir" aria-label="Cambiar hora de llegada y salida">${fm(swElapsed())}</button>` : `<b class="sw-t" id="swT">${fm(swElapsed())}</b>`}<span> · ${!S.startAt ? `rutina de ~${left} min` : left ? `faltan ~${left} min` : 'terminada'}</span>`;
+  return `${btn}${stop}${S.startAt ? `<button class="sw-t" id="swT" data-a="horaAbrir" aria-label="Cambiar hora de llegada y salida">${fm(swElapsed())}</button>` : `<b class="sw-t" id="swT">${fm(swElapsed())}</b>`}<span class="sw-falta" id="swFalta">${faltaTxt()}</span>`;
 }
 const durTxt = ms => { const m = Math.round(ms / 60e3); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min` : `${m} min`; };
 const hhmm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };

@@ -170,6 +170,7 @@ p { margin: 0; }
 .clock { font-size: var(--t-chico); color: var(--muted); font-variant-numeric: tabular-nums; }
 .clock { display: flex; align-items: center; gap: var(--e1); }
 .clock b { color: var(--ink); font-weight: 600; font-size: var(--t-texto); font-family: var(--display); min-width: 34px; }
+.sw-falta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .sw { width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; padding: 0; flex: none; }
 .sw.on { background: var(--surface-2); color: var(--ink); }
 .sw.sw-stop { background: var(--bad); color: var(--surface); }
@@ -546,6 +547,8 @@ a.hs-row { text-decoration: none; }
 /* descanso: una línea fina sobre la serie que viene (Italo 2026-12-23) */
 .rest { display: flex; align-items: center; gap: var(--e2); height: 18px; padding: 0 var(--e1) 0 var(--e2); color: var(--muted); font-size: var(--t-etiqueta); line-height: 1; position: relative; z-index: 2; }
 .setlist .rest { border-top: 1px solid var(--line); }
+.rest-ult { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rest-antes { margin: 0; text-align: center; font-variant-numeric: tabular-nums; }
 .rest-barra { flex: 1; height: 2px; border-radius: 1px; overflow: hidden; background: var(--surface-2); }
 .rest-barra::before { content: ""; display: block; height: 100%; width: calc(100% * var(--p, 0)); border-radius: inherit; background: var(--accent); transition: width 1s linear; }
 .rest-t { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -911,6 +914,7 @@ html:has(.sheet-bg) { overflow: hidden; }
 .rut-tag.ok { background: var(--ok-soft); color: var(--ok); }
 .rut-meta > .rut-com { color: var(--warn); font-weight: 600; }
 .rut-pend-t { display: block; margin-top: var(--e2); color: var(--warn); }
+.rut-pend-t.rut-pend-min { display: flex; justify-content: space-between; gap: var(--e2); }
 .rut-exs.rut-pend li span:last-child { color: var(--warn); }
 /* series que faltaron en rutinas ya hechas (Italo 2026-12-22) */
 .rut-pend-rojo, .rut-pend-t.rut-pend-rojo, .rut-exs.rut-pend.rut-pend-rojo li span:last-child { color: var(--bad); }
@@ -1996,6 +2000,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 <script src="semana.js?v=__VERSION__"></script>
 <script src="editar-rutina.js?v=__VERSION__"></script>
 <script src="sesion.js?v=__VERSION__"></script>
+<script src="ritmo.js?v=__VERSION__"></script>
 <script src="reloj.js?v=__VERSION__"></script>
 <script src="segundos.js?v=__VERSION__"></script>
 <script src="resumen.js?v=__VERSION__"></script>
@@ -2074,7 +2079,7 @@ let DAY = [];
 // Rutinas del usuario, en el orden de la rotación ({ id, name, last, slots }). Se leen y guardan con app/datos/.
 const RUT = [];
 const useDay = k => { DAY = (RUT[k] || RUT[0] || { slots: [] }).slots; };
-const rutMins = sl => Math.round(sl.reduce((a, d) => a + d.sets * (45 + (d.type === 'comp' ? 150 : 75)) / 60 + 2, 0));
+const rutMins = sl => Math.round(sl.reduce((a, d) => a + serMins(d, d.sets) + cambioMins(), 0)); // con los tiempos reales (ritmo.js)
 const PRANK = { alta:3, media:2, baja:1 };
 // orden de hoy (se puede cambiar arrastrando); no toca la rutina guardada
 // slot nuevo con un solo ejercicio (A) y valores de partida según si es compuesto o aislado
@@ -2105,7 +2110,7 @@ function correrSesion(lugar) {
   const obj = o => { const r = {}; for (const [k, v] of Object.entries(o || {})) { const n = m(+k); if (n != null) r[n] = v; } return r; };
   S.logs.forEach(l => { l.si = m(l.si); });
   for (const k of ['chosen', 'extra', 'fold', 'alt', 'pend', 'pendDia', 'units', 'restPref']) S[k] = obj(S[k]);
-  S.restSlot = m(S.restSlot);
+  S.restSlot = m(S.restSlot); S.restDe = m(S.restDe);
   const pre = {}; for (const [k, v] of Object.entries(S.pre || {})) { const [a, n] = k.split('-'), x = m(+a); if (x != null) pre[`${x}-${n}`] = v; } S.pre = pre;
   const bi = {}; for (const [k, v] of Object.entries(S.bi || {})) { const [a, b] = k.split('-').map(Number), x = m(a), y = m(b); if (x != null && y != null) bi[biKey(x, y)] = v; } S.bi = bi;
   if (S.view) S.view = S.view.map(m).filter(x => x != null);
@@ -2118,7 +2123,7 @@ function correrSesion(lugar) {
   S.si = m(S.si) ?? viewOrder().find(x => logsFor(x).length < nS(x)) ?? 0;
   S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null;
 }
-const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null, crono:null }); S.draft = makeDraft(0); };
+const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restDe:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null, crono:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -2477,7 +2482,7 @@ function renderFondo() {
   try { render(); } finally { fondo.activo = false; }
 }
 // Lo que cambia solo con el reloj o dura un instante (animaciones de entrada) no cuenta como diferencia
-const sinReloj = h => h.replace(/(id="(?:swT|restT)"[^>]*>)[^<]*/g, '$1').replace(/--p:[\d.]+/g, '').replace(/class="(rest|bodyfab) (?:enter|pulse|done)?\s*"/g, 'class="$1"');
+const sinReloj = h => h.replace(/(id="(?:swT|restT)"[^>]*>)[^<]*/g, '$1').replace(/(id="swFalta">)(?:<span[^>]*>[^<]*<\/span>|[^<])*/g, '$1').replace(/--p:[\d.]+/g, '').replace(/class="(rest|bodyfab) (?:enter|pulse|done)?\s*"/g, 'class="$1"');
 // Desplazamiento de las ventanas y carruseles, por clase y orden
 function leerScroll(r) {
   const n = {}, l = [];
@@ -3126,6 +3131,7 @@ addEventListener('scroll', () => { if (!hpRaf) hpRaf = requestAnimationFrame(set
 setInterval(() => {
   if (revisarSalida()) render();
   const ck = document.getElementById('swT'); if (ck && S.startAt && !S.pausedAt) { const e = swElapsed(); ck.textContent = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; }
+  const fl = document.getElementById('swFalta'); if (fl && !S.pausedAt) { const h = faltaTxt(); if (fl.innerHTML !== h) fl.innerHTML = h; }
   cronoTick();
   if (!S.restEnd) return;
   const t = restPasado(), sobre = S.restLen && t >= S.restLen;
