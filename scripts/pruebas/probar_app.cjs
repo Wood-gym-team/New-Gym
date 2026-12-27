@@ -1067,6 +1067,20 @@ const PRUEBAS = {
     });
     igual(m, { ancho: true, series: true, tipo: 'Compuesto', linea: false }, 'animación y series');
   },
+  // Quien no quiera el texto ni el botón los apaga en Cuenta, y sigue pudiendo cambiar de ejercicio (Franco 2026-12-27)
+  async 'el botón de sustituto se puede ocultar y se cambia desde la animación'({ pg }) {
+    const abrir = () => pg.evaluate(() => { if (S.home !== false) act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); });
+    await abrir(); igual(await pg.locator('.ej-cambia').count(), 1, 'viene a la vista');
+    await pg.evaluate(() => { act('tab', 'cuenta'); act('guiaAbrir'); });
+    await pg.locator('[data-a="guiaAyuda"][data-v="cambiar"]').tap(); igual(await pg.evaluate(() => [S.guia.cambiar, conAyuda('cambiar')]), [false, false], 'apagado');
+    await pg.evaluate(() => act('guiaNivel', 'principiante')); igual(await pg.evaluate(() => conAyuda('cambiar')), false, 'elegir la experiencia no lo vuelve a mostrar');
+    await pg.evaluate(() => { document.querySelector('[data-a="guiaCerrar"]')?.click(); }); await abrir();
+    igual(await pg.evaluate(() => [document.querySelectorAll('.ej-cambia').length, document.querySelector('.ej-fila .opt').offsetWidth === document.querySelector('.ej-fila').offsetWidth]), [0, true], 'sin botón, la animación a todo el ancho');
+    await pg.locator('.ej-fila .opt').first().tap(); await pg.locator('[data-a="exInfoCambia"]').tap();
+    await pg.locator('.cambia-sheet [data-a="cambiaPor"]').first().tap();
+    igual(await pg.evaluate(() => exIdOf(0) !== 'press_banca_barra' && EX[exIdOf(0)].g === 'press_plano'), true, 'igual se cambia');
+    igual(await pg.evaluate(async () => { await cola; return (await DB.ajustes.leer()).guia.cambiar; }), false, 'queda guardado en la cuenta');
+  },
   // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
   async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {
     const sug = id => pg.evaluate(id => sugAlts({ alts: [id] }, 3), id), hay = async (id, si, no) => { const x = await sug(id); igual([si.filter(i => !x.includes(i)), no.filter(i => x.includes(i))], [[], []], `${id}: ${x}`); };

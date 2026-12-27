@@ -339,8 +339,8 @@ function perfilFila() {
   return cuentaFila('perfilAbrir', 'Datos personales', `${SEXOS[sexo] ? `${SEXOS[sexo]} · ` : ''}${pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar'} · ${alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar'}`, { v: 'pagina' });
 }
 function guiaFila() {
-  const n = Object.keys(AYUDAS).filter(conAyuda).length, nivel = NIVELES[S.guia?.experiencia];
-  const ayudas = n === 3 ? 'todas las ayudas' : n ? `${n} de 3 ayudas` : 'sin ayudas';
+  const todas = Object.keys(AYUDAS), n = todas.filter(conAyuda).length, nivel = NIVELES[S.guia?.experiencia];
+  const ayudas = n === todas.length ? 'todas las ayudas' : n ? `${n} de ${todas.length} ayudas` : 'sin ayudas';
   return cuentaFila('guiaAbrir', 'Experiencia y ayudas', `${nivel ? nivel.nombre : 'Experiencia por elegir'} · ${ayudas}`);
 }
 function guiaContenido() {

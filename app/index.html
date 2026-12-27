@@ -1111,6 +1111,10 @@ main.app.pasando { opacity: 0; }
 .emp-libre svg { width: 12px; height: 12px; fill: currentColor; }
 /* el ejercicio y el botón para cambiarlo (Franco 2026-12-27) */
 .ej-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); align-items: center; }
+/* sin el botón (Cuenta → Ayudas), la animación usa todo el ancho y no baja las series */
+.ej-fila.solo { grid-template-columns: minmax(0, 1fr); }
+.ej-fila.solo .opt-pic { aspect-ratio: auto; height: 104px; }
+.ej-fila.solo .opt-pic img { width: auto; aspect-ratio: 3 / 2; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); } /* que la sombra no se corte en seco */
 .ej-tipo { position: absolute; left: 5px; bottom: 5px; padding: 1px 7px; border-radius: 9px; background: rgba(20, 24, 30, .6); color: #fff; font: 600 var(--t-etiqueta)/1.4 var(--body); }
 .ej-fila .opt { padding: 3px; display: block; border-radius: var(--r-boton); }
 .ej-fila .opt-pic { aspect-ratio: 3 / 2; }
@@ -2358,7 +2362,8 @@ function findFiller(si) {
 }
 
 // Experiencia y guía (Italo 2026-12-22): cada cuenta elige su nivel y qué ayudas ve al entrenar.
-// En ajustes.datos.guia queda { experiencia, mensajes, peso, sesion }; lo que falta cuenta como prendido.
+// En ajustes.datos.guia queda { experiencia, mensajes, peso, sesion, cambiar }; lo que falta cuenta como prendido.
+// `cambiar` (Franco 2026-12-27) no depende de la experiencia: solo lo apaga la persona.
 // Elegir la experiencia deja los interruptores como `trae`; después cada uno se cambia por separado.
 const NIVELES = {
   principiante: { nombre: 'Principiante', trae: { mensajes: true, peso: true, sesion: true } },
@@ -2369,6 +2374,7 @@ const AYUDAS = {
   mensajes: ['Mensajes de guía', 'Consejos de esfuerzo y cuándo subir el peso'],
   peso: ['Elegir peso inicial', 'En ejercicios que haces por primera vez'],
   sesion: ['Sesión guiada', 'El botón «Guíame en esta sesión»'],
+  cambiar: ['Cambiar por un sustituto', 'El texto y el botón junto a cada ejercicio. Sin él, se cambia tocando la animación'],
 };
 const conAyuda = k => (S.guia || {})[k] !== false;
 function feedback(si, rir) {
