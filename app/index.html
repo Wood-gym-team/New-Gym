@@ -1110,7 +1110,8 @@ main.app.pasando { opacity: 0; }
 .rut-exs li > .arm-alts { display: block; float: none; clear: both; font-size: var(--t-chico); margin-top: 1px; }
 .emp-libre svg { width: 12px; height: 12px; fill: currentColor; }
 /* el ejercicio y el botón para cambiarlo (Franco 2026-12-27) */
-.ej-fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--e2); align-items: center; }
+.ej-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); align-items: center; }
+.ej-tipo { position: absolute; left: 5px; bottom: 5px; padding: 1px 7px; border-radius: 9px; background: rgba(20, 24, 30, .6); color: #fff; font: 600 var(--t-etiqueta)/1.4 var(--body); }
 .ej-fila .opt { padding: 3px; display: block; border-radius: var(--r-boton); }
 .ej-fila .opt-pic { aspect-ratio: 3 / 2; }
 .ej-fila .opt-info { width: 18px; height: 16px; right: 2px; top: 2px; }

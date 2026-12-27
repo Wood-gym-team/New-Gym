@@ -1056,6 +1056,17 @@ const PRUEBAS = {
     // y se puede volver al de siempre
     await pg.locator(`${carta} .ej-cambia`).tap(); await pg.locator('.cambia-sheet [data-a="cambiaA"]').first().tap(); igual(await pg.evaluate(si => exIdOf(si), si), alts[0], 'de vuelta');
   },
+  // La animación ocupa la mitad del ancho, pero las series del primer ejercicio se ven sin deslizar (Franco 2026-12-27)
+  async 'la animación es grande y las series se ven sin deslizar en un celular chico'({ pg }) {
+    await pg.setViewportSize({ width: 320, height: 568 });
+    const m = await pg.evaluate(() => {
+      act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra'), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); scrollTo(0, 0);
+      const c = document.querySelector('[data-slot="0"]'), caja = q => c.querySelector(q).getBoundingClientRect(), fila = caja('.ej-fila');
+      const abajo = Math.max(...[...c.querySelectorAll('[data-a="toggle"], input')].map(x => x.getBoundingClientRect().bottom));
+      return { ancho: caja('.ej-fila .opt').width / fila.width > .45, series: abajo < document.querySelector('nav.tabs').getBoundingClientRect().top, tipo: c.querySelector('.ej-tipo').textContent, linea: !!c.querySelector('.opt-cap') };
+    });
+    igual(m, { ancho: true, series: true, tipo: 'Compuesto', linea: false }, 'animación y series');
+  },
   // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
   async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {
     const sug = id => pg.evaluate(id => sugAlts({ alts: [id] }, 3), id), hay = async (id, si, no) => { const x = await sug(id); igual([si.filter(i => !x.includes(i)), no.filter(i => x.includes(i))], [[], []], `${id}: ${x}`); };

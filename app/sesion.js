@@ -198,7 +198,7 @@ const CAMBIA_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h
 function cambiaFila(si, mueve) {
   const id = exIdOf(si), n = EX[id].n;
   return `<div class="ej-fila"><button class="opt on" data-a="pick" data-v="${altIdx(si)}" aria-label="Cómo se hace ${esc(n)}">
-      <span class="opt-pic">${IMG[id] ? (mueve ? exMov(id) : `<img src="${IMG[id]}" alt="">`) : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span></button>
+      <span class="opt-pic">${IMG[id] ? (mueve ? exMov(id) : `<img src="${IMG[id]}" alt="">`) : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="ej-tipo">${DAY[si].type === 'comp' ? 'Compuesto' : 'Aislado'}</span><span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span></button>
       <button class="ej-cambia" data-a="cambia" data-v="${si}"><span class="small muted">¿Está ocupado o no puedes hacer este ejercicio?</span><span class="ej-pas">${CAMBIA_ICO}<b>Cambiar a un ejercicio sustituto</b></span></button></div>`;
 }
 function cambiaSheet() {
@@ -252,7 +252,7 @@ function slotCard(si) {
         <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">${ejTitulo(si)}${S.fold[si] ? ` <span class="muted slot-type">· ${d.type==='comp'?'Compuesto':'Aislado'}</span>` : ''}</h2></button>
         <span class="slot-r">${pctSlot(si) == null ? '' : `<button class="pct-btn" data-a="pctInfo" data-v="${si}" aria-label="De dónde sale este porcentaje">${pctHtml(pctSlot(si))}</button>`}${notaBoton(si)}${prioIcon(d.prio)}</span>
       </div>
-      ${S.fold[si] ? '' : `<p class="opt-cap">${ejCap(si) ? `<span class="cap-n">${ejCap(si)}</span>` : ''}${faltanPend(si) ? `<span class="cap-pend">${faltanPend(si)} pendiente${faltanPend(si) > 1 ? 's' : ''}</span>` : ''}<span class="slot-type">${ejCap(si) || faltanPend(si) ? '· ' : ''}${d.type==='comp'?'Compuesto':'Aislado'}</span></p>`}
+      ${S.fold[si] || !(ejCap(si) || faltanPend(si)) ? '' : `<p class="opt-cap">${ejCap(si) ? `<span class="cap-n">${ejCap(si)}</span>` : ''}${faltanPend(si) ? `<span class="cap-pend">${faltanPend(si)} pendiente${faltanPend(si) > 1 ? 's' : ''}</span>` : ''}</p>`}
       ${S.fold[si] ? `<button class="fold-sub" data-a="fold"><span>${e.n}</span><span class="muted"> · ${ls.length}/${nS(si)} series${faltanPend(si) ? ` · <span class="cap-pend">${faltanPend(si)} pendiente${faltanPend(si) > 1 ? 's' : ''}</span>` : ''}${ls.length ? ' · ' + ls.map(l => serieTxt(l.ex, l.w, l.r, l.rir)).join(', ') : ''}</span></button>` : `
       ${cambiaFila(si, act0)}
       ${notaLinea(si)}

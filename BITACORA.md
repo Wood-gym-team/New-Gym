@@ -97,6 +97,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-27 · Claude (hilo de Franco) · La animación del ejercicio, más grande
+
+- **Qué se hizo:** Franco pidió darle más protagonismo a la animación, hacia el lado y casi nada hacia abajo. Pasó de un tercio a la mitad del ancho (2,4 veces más grande). «Compuesto» o «Aislado» va sobre la foto; la línea de arriba aparece solo si hay algo más que decir («En vez de…», pendientes).
+- **Para volver atrás:** va solo en su commit; el anterior es `98cedee`.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
 ## 2026-12-27 · Claude (hilo de Franco) · El botón de cambiar ejercicio parece botón
 
 - **Qué se hizo:** Franco pidió que se note a primera vista que se toca, pero discreto. Eligió la pastilla entre tres opciones, con sus textos: «¿Está ocupado o no puedes hacer este ejercicio?» y «Cambiar a un ejercicio sustituto». Se puede tocar toda la zona, no solo la pastilla.
