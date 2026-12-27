@@ -20,8 +20,7 @@ function viewInicioApp() {
       </button>
       ${nueva ? '' : cumpBarras(d)}
     </section>
-    ${musculosInicio()}
-    ${S.empVer ? empSheet() : ''}`;
+    ${musculosInicio()}`;
 }
 
 // Hoy (Franco 2026-12-24): lo primero de Inicio es entrenar. Muestra la rutina que pusiste en el día de hoy, sin obligar:

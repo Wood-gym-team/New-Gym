@@ -173,9 +173,10 @@ p { margin: 0; }
 .sw-falta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .sw { width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; padding: 0; flex: none; }
 .sw.on { background: var(--surface-2); color: var(--ink); }
-.sw.sw-stop { background: var(--bad); color: var(--surface); }
+/* con Vidrio --surface es translúcido y el dibujo no se veía: va el color entero (2026-12-27) */
+.sw.sw-stop { background: var(--bad); color: var(--entero, var(--surface)); }
 /* en pausa: play verde que late como el de la rutina en curso (Italo 2026-12-05) */
-.sw.pausa { position: relative; background: var(--ok); color: var(--surface); }
+.sw.pausa { position: relative; background: var(--ok); color: var(--entero, var(--surface)); }
 .sw.pausa::before, .sw.pausa::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--ok); animation: latido 2.4s ease-out infinite; pointer-events: none; }
 .sw.pausa::after { animation-delay: 1.2s; }
 @media (prefers-reduced-motion: reduce) { .sw.pausa::before, .sw.pausa::after { animation: none; opacity: 0; } }
@@ -537,6 +538,11 @@ a.hs-row { text-decoration: none; }
 .stepper .ctl { display: grid; grid-template-columns: 40px minmax(0,1fr) 40px; align-items: center; width: 100%; }
 .stepper .ctl button { height: 40px; border: none; border-radius: 10px; background: var(--surface-2); font-size: var(--t-pagina); font-weight: 600; }
 .stepper .v { font-family: var(--display); font-size: var(--t-numero); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+/* RIR al marcar: sale bajo la serie que toca y un toque la registra (Franco 2026-12-27) */
+.rir-pide { display: grid; gap: var(--e1); padding: var(--e1) var(--e2) var(--e2); background: var(--accent-soft); font-size: var(--t-chico); scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.cell[aria-invalid] { border-color: var(--bad) !important; }
+.cell-mal { margin: 0; padding: 0 var(--e2) var(--e1); color: var(--bad); font-size: var(--t-chico); font-weight: 600; }
+.sl-swipe + .cell-mal { padding-top: var(--e1); }
 .rir { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e1); }
 .rir button { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: var(--e2) 2px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
 .rir button .big { font-family: var(--display); font-size: var(--t-pagina); font-weight: 600; line-height: 1; }
@@ -1375,6 +1381,8 @@ body::before {
 .fb-pin b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent-ink); font-size: var(--t-chico); transform: translateY(-1px); }
 .fb-toast { position: fixed; z-index: 70; left: 50%; bottom: calc(94px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--ink); color: var(--surface); border-radius: 12px; padding: var(--e2) var(--e3); font-size: var(--t-chico); font-weight: 600; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
 .aviso-breve { font-weight: 500; text-align: center; animation: avisoSube .3s ease-out; }
+.aviso-breve.con-boton { display: flex; align-items: center; gap: var(--e2); width: max-content; padding-block: var(--e1); padding-right: var(--e1); text-align: left; }
+.aviso-breve button { flex: none; min-height: 44px; padding: 0 var(--e3); border: 0; border-radius: 10px; background: color-mix(in srgb, var(--surface) 16%, transparent); color: inherit; font: inherit; font-weight: 700; }
 @keyframes avisoSube { from { transform: translate(-50%, 6px); opacity: 0; } }
 .com-list { display: flex; flex-direction: column; gap: var(--e2); overflow-y: auto; overscroll-behavior: contain; max-height: 58vh; }
 .com-it { border-bottom: 1px solid var(--line); padding: var(--e2) 0; display: flex; flex-direction: column; gap: var(--e1); }
@@ -2125,9 +2133,9 @@ function correrSesion(lugar) {
   if (S.crono) { const x = m(S.crono.si); S.crono = x == null ? null : { ...S.crono, si: x }; }
   if (S.guiaEsfuerzo && m(S.guiaEsfuerzo.si) == null) S.guiaEsfuerzo = null; else if (S.guiaEsfuerzo) S.guiaEsfuerzo.si = m(S.guiaEsfuerzo.si);
   S.si = m(S.si) ?? viewOrder().find(x => logsFor(x).length < nS(x)) ?? 0;
-  S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null;
+  S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null; S.rirPide = null; S.mal = null; quitarDeshacer();
 }
-const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restDe:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null, crono:null }); S.draft = makeDraft(0); };
+const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restDe:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null, crono:null, rirPide:null, mal:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -2148,6 +2156,11 @@ const fmt = n => (Math.round(n*10)/10).toString().replace('.', ',');
 // positivo = lastre, negativo = ayuda de una banda o máquina. Se elige en cada serie (Franco 2026-12-25)
 const usaCuerpo = id => !!EX[id]?.cuerpo;
 const numeroIngresado = valor => Number(String(valor).trim().replace('−', '-').replace(',', '.'));
+// Una serie de verdad no pasa de esto: más es un error al escribir, como «1110» por poner 11 sobre un 10 (2026-12-27).
+// f es w o r, y el valor va en kilos, repeticiones o segundos. Devuelve qué está mal, o '' si está bien.
+const TOPE_KG = 1000, TOPE_REPS = 100;
+const fueraDeRango = (f, v, seg, u = S.unit) => f === 'w' ? (Math.abs(v) > TOPE_KG ? `El peso puede ser hasta ${enUnidad(TOPE_KG, u)} ${u}.` : '')
+  : f !== 'r' || (v >= 1 && v <= (seg ? CRONO_MAX : TOPE_REPS)) ? '' : seg ? `Los segundos van de 1 a ${CRONO_MAX}.` : `Las repeticiones van de 1 a ${TOPE_REPS}.`;
 // Lo escrito en una casilla de peso. En una serie con banda basta el número: el signo lo pone la serie.
 const numeroCasilla = c => { const n = numeroIngresado(c.value); return c.dataset.neg && !/^[+−-]/.test(c.value.trim()) && n ? -n : n; };
 const conSigno = w => { if (w == null || w === '') return ''; const t = String(Math.abs(w)).replace('.', ','); return w > 0 ? `+${t}` : w < 0 ? `−${t}` : '0'; };
@@ -2206,6 +2219,9 @@ function pctEntre(id, w0, r0, rir0, cor0, w, r, rir, corporal) {
   const b = w0 > 0 ? fuerzaSerie(w, r, rir) : r > 0 ? r + (rir ?? 2) : null;
   return a && b ? Math.round((b / a - 1) * 100) : null;
 }
+// El % en vivo de la serie que toca. Mientras falta el RIR se compara con el de la vez anterior: así muestra solo lo que cambia
+// por el peso y las repeticiones.
+const pctVivo = (si, i, w, r, rir) => pctSerie(si, i, w, r, rir ?? (enSeg(exIdOf(si)) ? null : exOf(si).last?.rir?.[i] ?? 2));
 // Avance del ejercicio hoy (Italo 2026-12-07): promedio del % de las series ya marcadas frente a la vez anterior.
 function pctSlot(si) {
   const ex = exIdOf(si), ps = logsFor(si).map((l, i) => l.ex === ex ? pctSerie(si, i, l.w, l.r, l.rir, l.corporal ?? null) : null).filter(p => p != null); // solo series del ejercicio elegido, contra su propio historial
@@ -2240,10 +2256,13 @@ function pesoParecido(si) {
   const w = Math.floor(kg * (e.eq === 'Barra' ? 2 : .5) * baja / st + 1e-6) * st;
   return w > 0 ? { w, de, kg } : null;
 }
+// La primera vez no se sabe cuánto vas a mover: la casilla parte vacía y se pide al marcar (Franco 2026-12-27; antes
+// partía en 0 y un toque guardaba «0 kg»). Con el cuerpo o con banda, 0 sí es lo normal.
+const pideKilos = id => !usaCuerpo(id) && !['Sin máquina', 'Banda elástica'].includes(EX[id].eq);
 function plan(si) {
   const d = DAY[si], e = exOf(si), [lo, hi] = d.reps, n = nS(si);
   const id = exIdOf(si), dom = usaCuerpo(id);
-  const inicio = S.pesosIniciales[id] ?? (dom ? 0 : e.sugW ?? pesoParecido(si)?.w ?? 0);
+  const inicio = S.pesosIniciales[id] ?? (dom ? 0 : e.sugW ?? pesoParecido(si)?.w ?? (pideKilos(id) ? null : 0));
   if (enSeg(id)) return planSeg(si, inicio);
   if (!e.last) return { why: 'nuevo', w: inicio, reps: Array.from({length: n}, () => lo) };
   const L = e.last, lr = L.r, rr = L.rir || lr.map(() => 2), k = lr.length - 1, st = stepOf(e);
@@ -2272,17 +2291,20 @@ function plan(si) {
 }
 // Con el peso del cuerpo cada serie repite la carga que tuvo la última vez: lastre, cuerpo y banda pueden ir en la misma tanda
 function target(si, i) { const p = plan(si), L = exOf(si).last; return { w: usaCuerpo(exIdOf(si)) && L?.ws ? L.ws[i] ?? p.w : p.w, r: p.reps[i] ?? p.reps[p.reps.length - 1], why: p.why }; }
-const defRir = (si, i) => DAY[si].type === 'iso' && i === nS(si) - 1 ? 0 : 2;
+// El RIR que se busca en cada serie: es solo la guía que se lee en la casilla vacía. No se completa solo, porque un RIR que
+// nadie anotó se leía como avance (Franco 2026-12-27): al marcar se elige con un toque, ver rirPideHtml en sesion.js.
+const metaRir = (si, i) => DAY[si].type === 'iso' && i === nS(si) - 1 ? '0' : '1-2';
 // Lo escrito en una serie que aún no marcas. El peso vale solo para el ejercicio en que se escribió.
 function preDe(si, i) {
   let p = S.pre[`${si}-${i}`] || {};
   // las reps escritas para una alternativa no son los segundos de otra, ni al revés
   if (p.r != null && !!p.seg !== enSeg(exIdOf(si))) p = { ...p, r: undefined };
+  if (p.rir != null && p.rirEx && p.rirEx !== exIdOf(si)) p = { ...p, rir: undefined };
   return p.w != null && p.ex && p.ex !== exIdOf(si) ? { ...p, w: undefined } : p;
 }
 // Se eligió banda o lastre pero todavía no los kilos
 const faltaCarga = (si, i) => { const p = S.pre[`${si}-${i}`]; return p?.falta && p.w == null && p.ex === exIdOf(si) ? p.falta : null; };
-const preGuardar = (si, i, f, v) => { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v, ...(f === 'w' ? { ex: exIdOf(si) } : f === 'r' ? { seg: enSeg(exIdOf(si)) } : {}) }; };
+const preGuardar = (si, i, f, v) => { const k = `${si}-${i}`; S.pre[k] = { ...(S.pre[k] || {}), [f]: v, ...(f === 'w' ? { ex: exIdOf(si) } : f === 'r' ? { seg: enSeg(exIdOf(si)) } : { rirEx: exIdOf(si) }) }; };
 function makeDraft(si) {
   if (!DAY[si]) return { w: 0, r: 0, rir: 2 };
   // el peso de la serie anterior solo sirve si fue del mismo ejercicio: 24 kg de mancuerna no son 24 de barra (Italo 2026-12-23)
@@ -2290,7 +2312,7 @@ function makeDraft(si) {
   const w = prev && !(usaCuerpo(exIdOf(si)) && exOf(si).last) ? prev.w : t.w;
   const r = t.r;
   const pre = preDe(si, n);
-  return { w: faltaCarga(si, n) ? null : pre.w ?? w, r: pre.r ?? r, rir: enSeg(exIdOf(si)) ? null : pre.rir ?? defRir(si, n) };
+  return { w: faltaCarga(si, n) ? null : pre.w ?? w, r: pre.r ?? r, rir: enSeg(exIdOf(si)) ? null : pre.rir ?? null };
 }
 
 function weekly(includePlan) {
@@ -2781,6 +2803,15 @@ document.addEventListener('focusin', e => {
   if (!e.target.closest?.('.sheet') || !e.target.matches('input, textarea, select')) return;
   setTimeout(() => { ajustarTeclado(); e.target.scrollIntoView({ block: 'nearest' }); }, 300);
 });
+// Al entrar a una casilla de la serie queda elegido lo que tiene: escribir lo reemplaza en vez de sumarse (2026-12-27). Va
+// después del toque, que pone el cursor; un segundo toque en la misma casilla sí lo pone donde tocas. No al volver a dibujar
+// (focoDevuelto): ahí se conserva el cursor.
+let focoDevuelto = false;
+document.addEventListener('focusin', e => {
+  const c = e.target; if (focoDevuelto || !esCasilla(c) || !c.value) return;
+  const antes = c.value;
+  setTimeout(() => { if (document.activeElement === c && c.value === antes) try { c.setSelectionRange(0, antes.length); } catch {} }, 0);
+});
 // Una ventana nueva sube desde abajo (o baja, si se abre arriba). render() rehace todo con innerHTML,
 // así que la animación va solo en las ventanas que no estaban antes; si no, se repetiría en cada toque.
 function entrarVista(r) {
@@ -2942,6 +2973,7 @@ function render() {
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.semAgrega != null ? semAgregaSheet() : ''}
+  ${S.empVer ? empSheet() : ''}
   ${S.crearVer ? crearSheet() : ''}
   ${S.base ? baseSheet() : ''}
   ${S.restF && S.restEnd && vista === 'sesion' && !editando ? restSheet() : ''}
@@ -2996,7 +3028,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   window.MUNECO3D.actualizar();
   if (focoCasilla && focoCasilla.sel) {
     const caja = focoCasilla.slot != null ? r.querySelector(`[data-slot="${focoCasilla.slot}"]`) : r, el = caja && caja.querySelector(focoCasilla.sel);
-    if (el) { if (el.value !== focoCasilla.valor) el.value = focoCasilla.valor; el.focus({ preventScroll: true }); try { el.setSelectionRange(focoCasilla.ini, focoCasilla.fin); } catch {} }
+    if (el) { if (el.value !== focoCasilla.valor) el.value = focoCasilla.valor; focoDevuelto = true; el.focus({ preventScroll: true }); focoDevuelto = false; try { el.setSelectionRange(focoCasilla.ini, focoCasilla.fin); } catch {} }
   }
   excFlip();
   llamarEntrenar();
@@ -3145,13 +3177,19 @@ setInterval(() => {
   const bx = document.getElementById('restBox'); if (bx && S.restLen) { bx.style.setProperty('--p', Math.min(1, t / S.restLen).toFixed(3)); bx.classList.toggle('over', !!sobre); }
 }, 1000);
 // Aviso breve abajo, sobre las pestañas; no depende de render() (Italo 2026-12-10)
-function avisoBreve(txt) {
+// Con `deshacer` lleva un botón y dura más; se va solo, o antes si tocas otro botón de la app (2026-12-27).
+function avisoBreve(txt, deshacer) {
   document.getElementById('avisoBreve')?.remove();
   const d = document.createElement('div');
   d.id = 'avisoBreve'; d.className = 'fb-toast aviso-breve'; d.setAttribute('role', 'status'); d.textContent = txt;
+  if (deshacer) {
+    const b = document.createElement('button'); b.textContent = 'Deshacer'; b.addEventListener('click', () => { d.remove(); deshacer(); });
+    d.classList.add('con-boton'); d.appendChild(b);
+  }
   document.body.appendChild(d);
-  setTimeout(() => d.remove(), 3500);
+  setTimeout(() => d.remove(), deshacer ? 7000 : 3500);
 }
+const quitarDeshacer = () => document.querySelector('#avisoBreve.con-boton')?.remove();
 window.arrancarApp = arrancar;
 </script>
 <script src="marcar.js?v=__VERSION__"></script>

@@ -2,13 +2,24 @@
 // mantener apretado para mover una opción o un ejercicio. También el toque de todos los botones (data-a → act).
 // Salió de index.html el 2026-12-23 sin cambiar lo que hace. Se carga DESPUÉS del código principal y antes que arrastrar.js y
 // burbuja.js: registra toques al cargar y el orden entre ellos importa.
+let MARCADA = 0; // cuándo se marcó la última: el segundo toque de un doble toque no la desmarca
 function marcarSerie(si) {
-  const seg = enSeg(exIdOf(si));
+  const seg = enSeg(exIdOf(si)), n = logsFor(si).length, casilla = f => `[data-slot="${si}"] input.cell[data-set="${n}"][data-f="${f}"]`;
+  if (malDe(si, n)) { S.enfocar = casilla(S.mal.f); return; }
   if (seg) { cronoParar(si); S.draft.rir = null; if (!(S.draft.r > 0)) { S.msg = { cls: 'info', t: 'Faltan los segundos.', s: 'Anota cuántos segundos aguantaste o mídelos con el cronómetro.' }; return; } }
-  else if (S.draft.rir == null) { S.msg = { cls:'info', t:'Falta el RIR.', s:'Anota en la casilla RIR cuántas repeticiones más podías hacer.' }; return; }
+  if (S.draft.w == null) {
+    const carga = faltaCarga(si, n);
+    S.msg = carga ? { cls: 'info', t: 'Faltan los kilos.', s: carga === 'lastre' ? 'Anota cuánto lastre usaste.' : 'Anota cuántos kilos te ayudó la banda.' } : null;
+    if (!carga) S.mal = { si, k: String(n), f: 'w', txt: '', que: 'Faltan los kilos. Si fue sin peso, escribe 0.', ex: exIdOf(si), falta: true };
+    S.enfocar = casilla('w'); return;
+  }
+  if (!seg && S.draft.rir == null) { // se pregunta bajo la serie: elegirlo la registra (rirPideHtml)
+    S.rirPide = { si, i: n }; S.msg = null; render.parcial = true;
+    requestAnimationFrame(() => document.querySelector('.rir-pide')?.scrollIntoView({ block: 'nearest' }));
+    return;
+  }
   const nl = { id: nuevoId(), si, ex: exIdOf(si), w: S.draft.w, r: S.draft.r, rir: S.draft.rir };
   if (usaCuerpo(nl.ex)) {
-    if (nl.w == null) { S.msg = { cls: 'info', t: 'Faltan los kilos.', s: faltaCarga(si, logsFor(si).length) === 'lastre' ? 'Anota cuánto lastre usaste.' : 'Anota cuántos kilos te ayudó la banda.' }; return; }
     nl.corporal = pesoDelPerfil();
     if (nl.corporal != null && nl.w < 0 && nl.corporal + nl.w <= 0) {
       S.msg = { cls: 'info', t: 'Revisa la ayuda.', s: 'Debe ser menor que tu peso corporal registrado.' };
@@ -16,7 +27,8 @@ function marcarSerie(si) {
     }
   }
   if (!S.order.includes(si)) S.order.push(si);
-  audioListo(); anotarDescanso(si, nl); render.parcial = true;
+  audioListo(); anotarDescanso(si, nl); render.parcial = true; MARCADA = Date.now();
+  S.rirPide = null; if (S.pre[`${si}-${n}`]) delete S.pre[`${si}-${n}`].rir; // si después se borra, la que ocupe su lugar no lo hereda
   S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, rir: nl.rir, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
   S.msg = !conAyuda('mensajes') ? null : seg ? mensajeSeg(si) : feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
   const pn = conAyuda('mensajes') && !seg ? progressionNote(si) : null; if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
@@ -36,15 +48,36 @@ function sacarSerie(l) {
   if (!logsFor(l.si).length) S.order = S.order.filter(x => x !== l.si);
   S.descansos = (S.descansos || []).filter(x => x.log !== l.id); descansoSinSerie(l);
 }
+// Deja listo cómo volver atrás al desmarcar o borrar una serie: la serie con sus bajadas, el descanso que cortó y cuántas eran.
+// El aviso con «Deshacer» se va al tocar cualquier otro botón, así que nada más cambió mientras tanto.
+function paraVolver(l) {
+  const copia = v => Array.isArray(v) ? [...v] : v && typeof v === 'object' ? { ...v } : v, foto = ks => Object.fromEntries(ks.map(k => [k, copia(S[k])]));
+  const at = S.logs.indexOf(l), antes = foto(['order', 'descansos', 'extra', 'pend']), descanso = foto(['restEnd', 'restAt', 'restLen', 'restSlot', 'restEx', 'restFin', 'restAviso', 'restLog', 'restDe']);
+  return () => {
+    Object.assign(S, antes, S.restEnd ? {} : descanso);
+    if (l) {
+      S.logs.splice(at, 0, l); renumerar(l.si);
+      [l, ...(l.drops || [])].forEach(x => { if (x.id) enCola(() => DB.series.cambiar(x.id, { borrado: false })); });
+    }
+    S.msg = null; S.rirPide = null; S.draft = makeDraft(S.si); guardarTodo(); render();
+  };
+}
 function deshacerSerie(si) {
-  const l = logsFor(si).at(-1); if (l) sacarSerie(l);
-  S.msg = null; S.draft = makeDraft(si);
+  const l = logsFor(si).at(-1); S.msg = null; S.rirPide = null;
+  if (l) {
+    const volver = paraVolver(l); sacarSerie(l);
+    // lo anotado queda en su fila: volver a marcarla es un toque
+    if (l.ex === exIdOf(si)) ['w', 'r', 'rir'].forEach(f => { if (l[f] != null) preGuardar(si, logsFor(si).length, f, l[f]); });
+    avisoBreve('Serie desmarcada', volver);
+  }
+  S.draft = makeDraft(si);
 }
 function quitarSerie(si, v) {
   const i = +v, l = logsFor(si)[i];
+  if (l || nS(si) > 1) avisoBreve('Serie eliminada', paraVolver(l));
   if (l) { sacarSerie(l); renumerar(si); }
   if (nS(si) > 1) { if (i >= nS(si) - nPend(si)) S.pend[si] = nPend(si) - 1; S.extra = S.extra || {}; S.extra[si] = (S.extra[si] || 0) - 1; }
-  S.swiped = null; S.msg = null; S.draft = makeDraft(si);
+  S.swiped = null; S.msg = null; S.rirPide = null; if (S.mal?.si === si) S.mal = null; S.draft = makeDraft(si);
 }
 function agregarDrop(si) {
   const ls = logsFor(si), l = ls[ls.length - 1]; if (!l) return; l.drops = l.drops || []; const base = l.drops.length ? l.drops[l.drops.length - 1].w : l.w; const dp = { id: nuevoId(), w: usaCuerpo(l.ex) ? base - stepOf(exOf(si)) : dropW(base), r: null }; l.drops.push(dp); registrarDrop(si, l, dp); if (S.restEnd && S.restSlot === si) { S.restAt = Date.now(); S.restEnd = S.restAt + S.restLen * 1000; S.restAviso = false; }
@@ -195,6 +228,9 @@ document.addEventListener('change', ev => {
     const v = raw === '' ? null : numeroIngresado(raw);
     if (!x || (v != null && (!Number.isFinite(v) || (v < 0 && (f !== 'peso' || !usaCuerpo(x.ejercicio_id)))))) { render(); return; }
     if (f === 'rir' && v == null && enSeg(x.ejercicio_id)) { render(); return; } // sin RIR se leería como segundos
+    const que = v == null || f === 'rir' ? '' : fueraDeRango(f === 'peso' ? 'w' : 'r', f === 'peso' ? kgDe(v, x.unidad) : v, !x.drop_de && serieEnSeg(x.ejercicio_id, x.rir), x.unidad || 'kg');
+    if (que) { ponerMal(t, 'hs', x.id, que); return; }
+    if (malDe('hs', x.id, f)) quitarMal();
     x[f] = f === 'peso' || v == null ? v : f === 'rir' ? Math.min(10, Math.round(v)) : Math.round(v); S.hsVer.cambio = true;
     enCola(() => DB.series.cambiar(x.id, { [f]: x[f] }));
     return;
@@ -202,7 +238,9 @@ document.addEventListener('change', ev => {
   if (t.dataset && t.dataset.drop != null) {
     selSlot(ev);
     const [i, k] = t.dataset.drop.split(',').map(Number), f = t.dataset.f, raw = t.value.trim(), v = numeroCasilla(t);
-    const l = logsFor(S.si)[i], dp = l?.drops?.[k];
+    const l = logsFor(S.si)[i], dp = l?.drops?.[k], que = raw && Number.isFinite(v) ? fueraDeRango(f, f === 'w' ? fromU(v) : Math.round(v), false) : '';
+    if (que) { ponerMal(t, S.si, t.dataset.drop, que); return; }
+    if (malDe(S.si, t.dataset.drop, f)) quitarMal();
     if (raw && Number.isFinite(v) && dp && (v >= 0 || (f === 'w' && usaCuerpo(l.ex)))) {
       dp[f] = f === 'w' ? fromU(v) : Math.round(v); cambiarDrop(S.si, dp);
     }
@@ -213,6 +251,9 @@ document.addEventListener('change', ev => {
   const i = +t.dataset.set, f = t.dataset.f, raw = t.value.trim(), n = numeroCasilla(t);
   const si = S.si, l = logsFor(si)[i], v = f === 'w' ? fromU(n) : f === 'rir' ? Math.min(10, Math.round(n)) : Math.round(n); // la nube solo acepta reps enteras y RIR de 0 a 10
   const guiada = !!t.closest('.sesion-guia');
+  const que = raw && Number.isFinite(v) ? fueraDeRango(f, v, l ? serieEnSeg(l.ex, l.rir) : enSeg(exIdOf(si))) : '';
+  if (que) { if (!guiada) ponerMal(t, si, i, que); return; } // la guiada lo dice al registrar
+  if (malDe(si, i, f)) quitarMal();
   if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !usaCuerpo(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
   const antes = f !== 'w' ? null : faltaCarga(si, i) ? S.pre[`${si}-${i}`].antes : pesoFila(si, i);
   if (f === 'r' && cronoDe(si)?.i === i) S.crono = null; // lo escribió a mano: manda eso
@@ -240,6 +281,17 @@ function bajarPeso(si, i, antes, v) {
     const c = document.querySelector(`[data-slot="${si}"] input.cell[data-set="${j}"][data-f="w"]`); if (c && c !== document.activeElement) { c.value = pesoCasilla(exIdOf(si), v); if (usaCuerpo(exIdOf(si)) && v < 0) c.dataset.neg = 1; else delete c.dataset.neg; }
   }
 }
+// Un número que no puede ser no se guarda: sigue escrito, en rojo y con qué corregir debajo, y la serie no se marca hasta
+// arreglarlo. Se pinta a mano porque al pasar a otra casilla no se redibuja; render() lo deja igual (casillaVal y malHtml).
+function ponerMal(t, si, k, que) {
+  quitarMal(); S.mal = { si, k: String(k), f: t.dataset.f, txt: t.value.trim(), que, ex: si === 'hs' ? null : exIdOf(si) };
+  t.setAttribute('aria-invalid', 'true'); t.setAttribute('aria-describedby', 'casillaMal');
+  (t.closest('.sl-swipe') || t.closest('.sl-row, .hs-set')).insertAdjacentHTML('afterend', malHtml(si, k));
+}
+function quitarMal() {
+  S.mal = null; document.getElementById('casillaMal')?.remove();
+  document.querySelectorAll('.cell[aria-invalid]').forEach(c => { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); });
+}
 // Al pasar de una casilla de la serie (peso, reps, RIR) a otra, no se redibuja: redibujar borra la casilla
 // donde ibas y el celular cierra el teclado (Italo, 2026-12-10). El valor ya quedó guardado; se dibuja
 // cuando el foco sale de las casillas o al tocar un botón.
@@ -257,7 +309,8 @@ document.addEventListener('input', ev => {
     const box = fila.querySelector('.pct-box'), sc = ev.target.closest('[data-slot]'); if (!box || !sc) return;
     const v = f => { const raw = fila.querySelector(`[data-f="${f}"]`)?.value.trim(), x = numeroIngresado(raw); return raw && Number.isFinite(x) ? x : null; };
     const cw = fila.querySelector('[data-f="w"]'), nw = cw && cw.value.trim() ? numeroCasilla(cw) : NaN, w = Number.isFinite(nw) ? nw : null;
-    box.innerHTML = pctHtml(pctSerie(+sc.dataset.slot, +ev.target.dataset.set, w == null ? null : fromU(w), v('r'), v('rir')));
+    const j = +sc.dataset.slot, kg = w == null ? null : fromU(w), r = v('r'), mal = fueraDeRango('w', kg ?? 0) || (r && fueraDeRango('r', r, enSeg(exIdOf(j))));
+    box.innerHTML = mal ? '' : pctHtml(pctVivo(j, +ev.target.dataset.set, kg, r, v('rir')));
     return;
   }
   if (ev.target.id === 'pesoInicialValor' && S.guiaPeso) {
@@ -277,6 +330,7 @@ document.addEventListener('input', ev => {
 document.addEventListener('click', ev => {
   if (lp.suppress) { lp.suppress = false; ev.preventDefault(); return; }
   const b = ev.target.closest('[data-a]'); if (!b) return;
-  selSlot(ev);
+  if (b.dataset.a === 'undo' && Date.now() - MARCADA < 700) return; // un doble toque al ✓ la borraba (2026-12-27)
+  quitarDeshacer(); selSlot(ev);
   act(b.dataset.a, b.dataset.v);
 });
