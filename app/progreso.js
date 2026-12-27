@@ -161,6 +161,8 @@ function avanceDe(ms) {
   return ids.length ? { pct: ids.reduce((a, id) => a + FZA.ex[id].pct, 0) / ids.length, n: ids.length } : null;
 }
 const pctTxt = p => `${p > 0.05 ? '+' : p < -0.05 ? '−' : ''}${fmt(Math.abs(p))}%`;
+// El promedio va sin decimales: es una estimación, y un decimal la haría parecer una medida exacta (Franco 2026-12-27)
+const pctEst = p => Math.abs(p) < 1 ? pctTxt(p) : `${p > 0 ? '+' : '−'}${Math.round(Math.abs(p))}%`;
 const fzaNivel = p => p > 0.5 ? 'sube' : p < -0.5 ? 'baja' : 'igual';
 function fuerzaResumen() {
   const con = Object.values(FZA.ex).filter(x => x.pct != null);
@@ -231,18 +233,18 @@ function porEjercicioFuerza() {
 // Avance de fuerza: en Inicio va el resumen; el detalle está en la pestaña Progreso (Italo 2026-12-04)
 // en Inicio, bajo el resumen, el mismo gráfico de línea de su página, como Cumplimiento con sus barras (Italo 2026-12-21)
 function fuerzaMini() {
-  const r = fuerzaResumen(), n = FZA.sem.length;
+  const r = fuerzaResumen();
   return `<section class="inicio-seccion">
     <button class="cump-mini" data-a="pag" data-v="fza" aria-label="Ver el avance de fuerza">
-      ${fuerzaCabeza(r, n)}
+      ${fuerzaCabeza(r)}
       <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
     </button>
     ${r.n ? `<button class="fza-inicio" data-a="pag" data-v="fza" aria-label="Ver el avance de fuerza">${pgGraficoFuerza(curvaFuerza(Object.entries(FZA.ex).filter(([, x]) => x.pct != null)), FZA.sem)}</button>` : ''}
   </section>`;
 }
-const fuerzaCabeza = (r, n) => `<span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctTxt(r.pct)}</b><span>fuerza</span></span>
+const fuerzaCabeza = r => `<span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctEst(r.pct)}</b><span>fuerza</span></span>
       <span class="cump-mini-t"><h2>Avance de fuerza</h2>
-        <span class="small muted">${r.n ? `${n} semanas · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
+        <span class="small muted">${r.n ? `Estimado · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
 // Un ejercicio que todavía no empezaba suma 0 % desde el principio. Si recién se contara al empezar, entraría en 0 % y bajaría
 // el promedio de golpe sin que hayas perdido fuerza (Franco 2026-12-26). El último punto es el mismo % del título.
 function curvaFuerza(comparables) {
@@ -252,37 +254,59 @@ function curvaFuerza(comparables) {
     return valores.reduce((suma, valor) => suma + valor, 0) / valores.length;
   });
 }
+// Lo mismo en palabras y con un ejercicio de ejemplo en kilos: el que tiene más semanas y sube parecido al promedio (Franco 2026-12-27).
+// Los que usan el peso del cuerpo no sirven de ejemplo: sus kilos lo incluyen y confunden.
+function fuerzaEnPalabras(r, comparables) {
+  const xs = comparables.filter(([id]) => !usaCuerpo(id)), largo = Math.max(0, ...xs.map(([, x]) => x.pts.length));
+  const ej = xs.filter(([, x]) => x.pts.length === largo).sort((a, b) => Math.abs(a[1].pct - r.pct) - Math.abs(b[1].pct - r.pct))[0];
+  const nivel = fzaNivel(r.pct), num = pctEst(Math.abs(r.pct)).replace('+', '').replace('%', '&nbsp;%');
+  const kg = ej && [ej[1].pts[0].v, ej[1].pts.at(-1).v].map(v => Math.round(v));
+  return `<p class="fza-dice">${nivel === 'igual' ? 'En promedio, levantarías <b>casi lo mismo</b> que al empezar.' : `En promedio, levantarías <b>cerca de un ${num} ${nivel === 'sube' ? 'más' : 'menos'}</b> que al empezar.`}
+    ${ej ? `<span class="small muted">Por ejemplo, ${esc(EX[ej[0]].n)}: ${kg[0] === kg[1] ? `sigue en unos ${kg[0]}&nbsp;kg` : `de unos ${kg[0]} a unos ${kg[1]}&nbsp;kg`}, si hicieras una sola repetición.</span>` : ''}</p>`;
+}
+// Para qué sirve al entrenar. Cuándo subir el peso es la regla de la app (DECISIONES, 2026-11-24) y respeta «Mensajes de guía».
+function fuerzaGuia(r) {
+  const n = fzaNivel(r.pct);
+  return `<div class="fza-guia"><b>Úsalo como guía para entrenar</b>
+    <ul class="small">
+      <li>${n === 'sube' ? 'Vas subiendo: lo que haces está funcionando.' : n === 'baja' ? 'Vas bajando: mira abajo qué ejercicios bajan.' : 'Te mantienes: mira abajo qué ejercicios suben y cuáles no.'}</li>
+      ${conAyuda('mensajes') ? '<li>Sube el peso cuando tu última serie llegue al tope de repeticiones y te queden 1 o 2.</li>' : ''}
+      <li>Mira varias semanas juntas: una sola puede subir o bajar sin que signifique algo.</li>
+    </ul></div>`;
+}
 function fuerzaDetalle() {
   const r = fuerzaResumen(), n = FZA.sem.length;
   const comparables = Object.entries(FZA.ex).filter(([, x]) => x.pct != null).sort((a, b) => a[1].pct - b[1].pct);
   const curva = curvaFuerza(comparables);
-  const tit = pgTitulo('fza', 'Fuerza estimada', {
-    valor: r.pct == null ? '–' : pctTxt(r.pct),
+  const tit = pgTitulo('fza', 'Avance de fuerza', {
+    valor: r.pct == null ? '–' : pctEst(r.pct),
     cls: r.pct == null ? '' : fzaNivel(r.pct),
-    sub: `Cambio promedio en ${n} semanas`,
+    sub: `Estimado con tus series · ${n} semanas`,
     graf: miniLinea(curva),
   });
   if (pgPlegada('fza')) return tit;
   const extremo = (label, [id, x]) => pgDestacado(label, EX[id].n, pctTxt(x.pct), `pg-tono-${fzaNivel(x.pct)}`);
   const mayor = comparables.at(-1), menor = comparables[0];
   return `${tit}<div class="pg-datos">
-    ${r.n ? pgGraficoFuerza(curva, FZA.sem) : '<p class="small muted">Registra series con peso en dos semanas para comparar.</p>'}
+    ${r.n ? fuerzaEnPalabras(r, comparables) + pgGraficoFuerza(curva, FZA.sem) + fuerzaGuia(r) : '<p class="small muted">Registra series con peso en dos semanas para comparar.</p>'}
     ${mayor && mayor[1].pct > 0.5 ? extremo('Mayor avance', mayor) : ''}
     ${menor && menor[1].pct < -0.5 ? extremo('Mayor baja', menor) : ''}
     <div class="pg-lista-detalle">
       ${pgEnlace('Ver detalle por músculo', 'fzaMusculo')}
       ${pgEnlace('Ver detalle por ejercicio', 'fzaEjercicio')}
+      <button class="hs-row pg-enlace" data-a="fzaInfo" aria-haspopup="dialog"><span>Cómo se calcula</span><span class="fold-chev" aria-hidden="true">›</span></button>
     </div>
-    <button class="info-i" data-a="fzaInfo" aria-label="Cómo se calcula la fuerza estimada">i</button>
   </div>`;
 }
 function fzaInfoSheet() {
-  return `<div class="sheet-bg" data-a="fzaInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Avance de fuerza</span><h2>Cómo leerlo</h2>
-      <p class="small"><b>Fuerza estimada:</b> el peso que podrías levantar una sola vez, calculado con el peso, las reps y el RIR de tu mejor serie de la semana (peso × (1 + (reps + RIR) / 30)). Sube si haces más reps con el mismo peso, o el mismo peso con más reps en reserva, o si subes el peso aunque bajen las reps.</p>
-      <p class="small"><b>El porcentaje:</b> cuánto subió esa fuerza desde tu primera semana con datos hasta la última, en las últimas ${FZA.sem.length} semanas. Por eso sirve para comparar ejercicios livianos (laterales) con pesados (sentadilla). En el gráfico, un ejercicio que empezaste después cuenta 0% hasta que lo empiezas.</p>
-      <p class="small"><b>Por músculo:</b> el promedio de los ejercicios donde ese músculo es el principal. Las dominadas, los fondos y el muscle-up cuentan con tu peso corporal, si lo anotaste en Cuenta → Datos personales. No cuentan los que haces sin peso, como las flexiones, ni los que van por tiempo.</p>
+  return `<div class="sheet-bg" data-a="fzaInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Avance de fuerza</span><h2>Cómo se calcula</h2>
+      <p class="small"><b>Es una estimación:</b> con el peso, las repeticiones y las que te quedaban (RIR) de tu mejor serie de cada semana, la app calcula cuánto podrías levantar una sola vez. No es una prueba ni un peso que tengas que intentar.</p>
+      <p class="small"><b>Ejemplo:</b> 60 kg × 8 y te quedaban 2 equivale a unos 80 kg una vez. 60 kg × 10 y te quedaban 2, a unos 84 kg: con el mismo peso, un 5 % más.</p>
+      <p class="small"><b>Cuándo es más confiable:</b> en series de 10 repeticiones o menos y cerca del fallo. En series largas se equivoca más.</p>
+      <p class="small"><b>El porcentaje:</b> compara tu primera semana con datos y la última, dentro de las últimas ${FZA.sem.length} semanas, y promedia tus ejercicios. Uno que empezaste después cuenta 0 % hasta que lo empiezas.</p>
+      <p class="small"><b>Qué cuenta:</b> los ejercicios con peso. Las dominadas, los fondos y el muscle-up cuentan con tu peso corporal, si lo anotaste en Cuenta → Datos personales. No cuentan los que haces sin peso, como las flexiones, ni los que van por tiempo.</p>
       <p class="small"><b>Por ejercicio:</b> toca uno para ver su gráfico semana a semana, y toca un punto para ver la mejor serie de esa semana.</p>
-      <p class="small muted">Es distinto del cumplimiento: ese mide cuántas series haces; esto mide si estás levantando más.</p>
+      <p class="small muted">Es distinto del cumplimiento: ese mide cuántas series haces; esto estima si estás levantando más. La cuenta: peso × (1 + (reps + RIR) / 30).</p>
       <button class="btn primary block" data-a="fzaInfo">Entendido</button></div></div>`;
 }
 // Récords en Progreso (2026-12-05): cuántos rompiste en 4 semanas y, por ejercicio, tus mejores marcas.
@@ -322,7 +346,7 @@ function recordsDetalle() {
 function recInfoSheet() {
   return `<div class="sheet-bg" data-a="recInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Récords</span><h2>Qué cuenta como récord</h2>
       <p class="small"><b>Mayor peso:</b> levantaste más kilos que nunca en ese ejercicio.</p>
-      <p class="small"><b>Mejor fuerza estimada:</b> tu serie vale más que cualquiera anterior, sumando peso, reps y RIR (la misma cuenta de Fuerza estimada).</p>
+      <p class="small"><b>Mejor fuerza estimada:</b> tu serie vale más que cualquiera anterior, sumando peso, reps y RIR (la misma cuenta de Avance de fuerza).</p>
       <p class="small"><b>Más reps con un peso:</b> hiciste más repeticiones que nunca con un peso que ya habías usado. En los ejercicios por tiempo, más segundos.</p>
       <p class="small muted">La primera vez que haces un ejercicio no cuenta: es tu punto de partida.</p>
       <button class="btn primary block" data-a="recInfo">Entendido</button></div></div>`;
@@ -474,7 +498,7 @@ function pgGrupo(nombre, resumen, accion, abierto, clase) {
   </button>`;
 }
 // Ejes compartidos por el gráfico de línea y los selectores semanales.
-function pgGrafico(semanas, ejes, nivel, etiqueta, trazado, referencia = null) {
+function pgGrafico(semanas, ejes, nivel, etiqueta, trazado, referencia = null, rotulo = i => `${semanas[i].getDate()}/${semanas[i].getMonth() + 1}`) {
   const hitos = [0, Math.floor((semanas.length - 1) / 2), semanas.length - 1];
   return `<div class="pg-grafico" role="group" aria-label="${etiqueta}">
     <div class="pg-y" aria-hidden="true">${ejes.map(x => `<span style="--nivel:${nivel(x.v)}%">${x.t}</span>`).join('')}</div>
@@ -482,7 +506,7 @@ function pgGrafico(semanas, ejes, nivel, etiqueta, trazado, referencia = null) {
       ${ejes.filter(x => nivel(x.v) > Math.min(...ejes.map(e => nivel(e.v)))).map(x => `<i class="pg-guia${x.v === referencia ? ' referencia' : ''}" aria-hidden="true" style="--nivel:${nivel(x.v)}%"></i>`).join('')}
       ${trazado}
     </div>
-    <div class="pg-x" aria-hidden="true">${hitos.map(i => `<span>${semanas[i].getDate()}/${semanas[i].getMonth() + 1}</span>`).join('')}</div>
+    <div class="pg-x" aria-hidden="true">${hitos.map(i => `<span>${rotulo(i)}</span>`).join('')}</div>
   </div>`;
 }
 function pgGraficoBarras(semanas, campo, marcas, seleccion, accion, etiqueta, unidad = '', rotulo = x => `${x[campo]}${unidad}`) {
@@ -507,7 +531,8 @@ function pgGraficoFuerza(curva, semanas) {
   const clase = `pg-tono-${fzaNivel(valores.at(-1))}`;
   const trazado = `<svg class="pg-linea ${clase}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${linea}"/></svg>
     <i class="pg-marca ${clase}" aria-hidden="true" style="left:${x}%;top:${y}%"></i>`;
-  return pgGrafico(semanas, marcas.map(v => ({ v, t: pctTxt(v) })), escala, 'Evolución semanal del cambio promedio de fuerza estimada', trazado, 0);
+  return pgGrafico(semanas, marcas.map(v => ({ v, t: pctTxt(v) })), escala, `Fuerza estimada, semana a semana: ${pctEst(valores.at(-1))} frente a la primera semana`, trazado, 0,
+    i => i === semanas.length - 1 ? 'Esta semana' : `Hace ${semanas.length - 1 - i} sem.`);
 }
 function detalleProgreso(d) {
   const destino = S.pgDetalle;
@@ -518,7 +543,7 @@ function detalleProgreso(d) {
   const contenido = cumplimiento ? porMusculoCumplimiento(d) : ejercicios ? porEjercicioFuerza() : porMusculoFuerza();
   return `<div class="sheet-bg" data-a="pgDetalle">
     <div class="sheet pg-hoja" data-a="noop" data-detalle="${destino}" role="dialog" aria-modal="true" aria-labelledby="pg-hoja-titulo">
-      <button class="pg-volver" data-a="pgDetalle">‹ ${cumplimiento ? 'Cumplimiento' : 'Fuerza estimada'}</button>
+      <button class="pg-volver" data-a="pgDetalle">‹ ${cumplimiento ? 'Cumplimiento' : 'Avance de fuerza'}</button>
       <h2 id="pg-hoja-titulo">${titulo}</h2>
       <p class="small muted">${contexto}</p>
       <div class="pg-lista-detalle">${contenido}</div>

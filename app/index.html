@@ -729,6 +729,10 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .pg-tono-sube { color: var(--ok); }
 .pg-tono-baja { color: var(--bad); }
 .pg-datos { display: flex; flex-direction: column; gap: var(--e3); }
+/* Avance de fuerza en palabras y como guía (Franco 2026-12-27) */
+.fza-dice { margin: 0; line-height: 1.4; } .fza-dice .small { display: block; margin-top: var(--e1); }
+.fza-guia { padding: var(--e3); border-radius: var(--r-control); background: var(--surface-2); }
+.fza-guia ul { margin: var(--e2) 0 0; padding-left: var(--e4); display: grid; gap: var(--e1); line-height: 1.4; }
 .fza-inicio { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .fza-inicio .pg-grafico { padding-block: 0; gap: 2px var(--e2); }
 .fza-inicio .pg-trazado { height: 56px; }

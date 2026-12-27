@@ -897,6 +897,19 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => { const c = curvaFuerza(Object.entries(FZA.ex).filter(([, x]) => x.pct != null)).filter(v => v != null); return Math.abs(c.at(-1) - fuerzaResumen().pct) < 1e-6; }), true, 'termina en el % del título');
     igual(await pg.evaluate(() => { const id = 'dominadas', t = fzaInfoSheet(), g = FZA; calcFuerza([14, 7].map((d, i) => ({ ejercicio_id: id, peso: 0, unidad: 'kg', reps: 8 + 2 * i, rir: 2, peso_corporal_kg: 80, hecha_en: new Date(HOY - d * 864e5).toISOString() })), new Date(HOY - 84 * 864e5)); const p = Math.round(FZA.ex[id].pct); FZA = g; return [p, /dominadas[^.]*cuentan con tu peso corporal/.test(t)]; }), [5, true], 'las dominadas cuentan, y la ayuda lo dice');
   },
+  // Franco 2026-12-27
+  async 'Avance de fuerza dice en palabras que es una estimación y sirve de guía'({ pg }) {
+    await hasta(() => pg.evaluate(() => HIST.length > 10 && Object.keys(FZA.ex).length > 0), 'cargar el registro');
+    // un ejercicio con peso que va de 80 kg estimados a otro valor en 12 semanas
+    const ver = (fin, mensajes = true) => pg.evaluate(([fin, mensajes]) => { const id = Object.keys(EX).find(id => !usaCuerpo(id) && !enSeg(id)); S.guia = { ...(S.guia || {}), mensajes };
+      FZA = { sem: FZA.sem, ex: { [id]: { pts: [{ w: 0, v: 80 }, { w: 11, v: fin }], pct: (fin / 80 - 1) * 100 } } }; S.pag = null; act('pag', 'fza'); render();
+      const x = s => document.querySelector(s).textContent.replace(/\s+/g, ' ').trim(); return [x('.pg-resumen-valor'), x('.fza-dice b'), x('.fza-dice .small').replace(EX[id].n, 'X'), x('.fza-guia li').split(':')[0], document.querySelectorAll('.fza-guia li').length, /Estimado/.test(x('.pg-resumen-sub'))]; }, [fin, mensajes]);
+    igual(await ver(88), ['+10%', 'cerca de un 10 % más', 'Por ejemplo, X: de unos 80 a unos 88 kg, si hicieras una sola repetición.', 'Vas subiendo', 3, true], 'sube');
+    igual((await ver(72)).slice(0, 4), ['−10%', 'cerca de un 10 % menos', 'Por ejemplo, X: de unos 80 a unos 72 kg, si hicieras una sola repetición.', 'Vas bajando'], 'baja');
+    igual((await ver(80.1)).slice(1, 4), ['casi lo mismo', 'Por ejemplo, X: sigue en unos 80 kg, si hicieras una sola repetición.', 'Te mantienes'], 'igual');
+    igual((await ver(88, false))[4], 2, 'sin Mensajes de guía no dice cuándo subir el peso');
+    await pg.click('[data-a="fzaInfo"]'); await pg.waitForSelector('.sheet');
+  },
   async 'Cumplimiento no pone en rojo la semana que recién empieza'({ pg }) {
     await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
     igual(await pg.evaluate(() => { const s = (...p) => nivelSemanas(p.map((pts, i) => ({ pts, cur: i === p.length - 1 }))), c = pts => nivelSemanas([{ pts, cur: false }]);
