@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-27 | Hilo Claude "Mantener vivo el entrenamiento en curso" | `claude/project-thread-si5g3q` | Barra del entrenamiento en curso y aviso a las 5 horas: `app/reloj.js`, `app/guardar.js`, `app/resumen.js`, `render()` y estilos en `app/index.html` |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
