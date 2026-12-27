@@ -85,18 +85,22 @@ function semAgregaSheet() {
     <button class="btn ${xs.length ? 'ghost' : 'primary'} block" data-a="rutNew">+ Crear rutina</button>
   </div></div>`;
 }
+// Eliminar una rutina sin entrar a Editar (Franco 2026-12-27). Pregunta ahí mismo, en el lugar de los botones, para que nada salte.
+const rutBorraHtml = x => `<div class="note warn" role="alert"><b>¿Eliminar «${esc(x.name)}»?</b> Tus entrenamientos anteriores se mantienen.</div>
+        <div class="btn-row rut-borrar"><button class="btn ghost" data-a="rutBorrarNo">Cancelar</button><button class="btn danger" data-a="rutBorrar" data-v="${x.id}">Sí, eliminar</button></div>`;
 function viewInicio() {
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
   const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}${x.id === S.edNueva ? ' recien' : ''}" data-rut="${k}" data-id="${x.id}">
       <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${x.name}</b><span class="rut-meta small muted">${x.auto && pendExTotal() ? `<span class="rut-pend-rojo">${pendExTotal()} serie${pendExTotal() > 1 ? 's' : ''} sin hacer</span>` : ''}<span>${x.slots.length ? `${x.slots.length} ejercicios · ~${rutMins(x.slots)}\u00a0min` : 'Sin ejercicios'}</span>${todas && semDiasDe(x.id).length || enCurso(k) ? `<span>${todas ? semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ') : ''}${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}${comDia(x, sel) && !enCurso(k) && comDiaN(x) ? `<span class="rut-com">${comDiaN(x)} serie${comDiaN(x) > 1 ? 's' : ''} pendiente${comDiaN(x) > 1 ? 's' : ''}</span>` : ''}</span></span></button>
-      <span class="rut-acts">${x.auto ? '' : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
+      <span class="rut-acts">${x.auto ? (enCurso(k) ? '' : `<button class="rut-ed" data-a="comodinQuitar" aria-label="Quitar ${esc(x.name)} por esta semana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>`) : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
+        ${x.auto && !enCurso(k) ? `<p class="small muted rut-porque">La app la arma sola con lo que te falta esta semana para llegar a tus metas. Si no la quieres, quítala con la ✕.</p>` : ''}
         ${x.auto ? `<div class="rut-dias" role="group" aria-label="Día de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semRecup" data-v="${d}" aria-pressed="${semRecup() === d}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>` : x.libre ? '' : `<div class="rut-dias" role="group" aria-label="Días de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semTog" data-v="${d},${x.id}" aria-pressed="${semDiasDe(x.id).includes(d)}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>`}
         ${x.auto && pendExTotal() ? `<span class="eyebrow rut-pend-t rut-pend-rojo">Sin hacer en tus rutinas</span><ol class="rut-exs rut-pend rut-pend-rojo">${Object.entries(PEND_EX).map(([id, n]) => `<li><span>${esc((EX[id] || {}).n || id)}</span><span class="small nw">${n} serie${n > 1 ? 's' : ''}</span></li>`).join('')}</ol><span class="eyebrow rut-pend-t">Para recuperarlas</span>` : ''}
         <ol class="rut-exs">${x.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.name)}</span><span class="small muted nw">${d.sets} × ${rangoTxt(d)}</span></li>`).join('')}</ol>
         ${enCurso(k) ? '' : pendResumenHtml(x, comDia(x, sel))}
-        <button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>
+        ${S.rutBorra && S.rutBorra.id === x.id && !S.rutBorra.no ? rutBorraHtml(x) : `<button class="btn primary block rut-start" data-a="rutGo" data-v="${k}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>${enCurso(k) ? 'Seguir sesión' : 'Iniciar'}</button>${rutBorrable(k) ? S.rutBorra && S.rutBorra.id === x.id ? '<div class="note warn" role="alert">Esta rutina tiene un entrenamiento en curso. Termínalo antes de eliminarla.</div>' : `<button class="btn danger block rut-borrar" data-a="rutBorrar" data-v="${x.id}">Eliminar rutina</button>` : ''}`}
       </div>` : ''}
     </div>`;
   const sel = semVista(), todas = sel === 7, delDia = todas ? null : new Set(semIds(sel));
@@ -128,6 +132,15 @@ const SEMANA_ACC = {
   semAgregaPon(v) { const [d, id] = v.split(','); S.semAgrega = null; semPoner(id, +d); semGuardar(); },
   semRecup(v) { semRecupPoner(+v); },
   semTog(v) { const [d, id] = v.split(','); if (semDiasDe(id).includes(+d)) semQuitar(id, +d); else semPoner(id, +d); semGuardar(); },
+  rutBorrar(id) {
+    const k = RUT.findIndex(r => r.id === id), b = S.rutBorra; if (!rutBorrable(k)) return;
+    if (k === S.rut && S.logs.length) { S.rutBorra = { id, no: true }; return; }
+    if (!b || b.id !== id || b.no) { S.rutBorra = { id, t: Date.now() }; return; }
+    if (Date.now() - b.t < 700) return; // un doble toque no la elimina
+    const n = RUT[k].name; S.rutBorra = null; S.rutVer = null; quitarRutina(k); avisoBreve(`Se eliminó «${n}»`);
+  },
+  // la pregunta ya se cerró en act()
+  rutBorrarNo() {},
   rutGo(v) {
     S.hoyVacio = false; {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) return;

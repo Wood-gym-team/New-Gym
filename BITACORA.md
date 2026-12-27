@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Por decidir entre los dos: con una sola rutina creada, la app igual suma Series pendientes con todo lo que falta para las metas; puede sentirse como otra rutina que nadie pidió.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
 - [ ] **Entrenamiento, lo que sigue** (auditado con la skill de UX/UI, 2026-12-27; Franco pidió primero los errores):
   - Sin chocar con nada: que la pantalla no se apague al entrenar, un solo ejercicio destacado, nombres en B y C, y qué ve una cuenta nueva.
@@ -91,6 +92,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Rutinas que aparecían solas
+
+- Franco: "yo no puse ninguna rutina y se me pusieron rutinas automáticamente", y borrarlas era lento.
+- **Causa**: Series pendientes completa las metas de la semana. `armarComodin` la mostraba también a quien no tenía rutinas, apenas anotaba una serie: 6 ejercicios y 18 series. Repetido con una cuenta vacía. No tenía cómo quitarse. No se pudo mirar la cuenta de Franco: es la única forma que se encontró en el código de que salga una rutina sin haberla creado, copiado de los planes o pedido al conector de IA (aparte del modo pruebas).
+- **Ahora** pide al menos una rutina propia con ejercicios. Con rutinas sale igual que antes, con una ✕ para quitarla por esta semana (`comodinQuitar`, `ajustes.datos.comodinNo` = el lunes de esa semana) y una línea que dice por qué está.
+- **Eliminar una rutina** se puede desde la lista (`rutBorrar`), preguntando ahí mismo. Al eliminar una, Series pendientes se rearma al tiro (`rehacerPend` en `quitarRutina`).
+- Tres pruebas nuevas en `probar_app.cjs`; las tres fallan con el código de antes. Falta verlo en celulares y contarle a Italo. Commit: el de este PR.
 
 ## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Seis errores al entrenar
 

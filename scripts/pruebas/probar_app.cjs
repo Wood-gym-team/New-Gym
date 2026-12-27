@@ -671,6 +671,41 @@ const PRUEBAS = {
     await pg.evaluate(() => { faltaDe = () => ({}); }); igual((await hoy())[1], 'Ya entrenaste', 'a medias, pero sin nada que completar');
     await poner([], [], 0); await hoy(); await pg.click('.hoy-c .btn.primary'); await pg.waitForSelector('.setlist'); igual(await pg.evaluate(() => !!RUT[S.rut].auto), true, 'Empezar entra a Series pendientes');
   },
+  // Franco 2026-12-27: "yo no puse ninguna rutina y se me pusieron rutinas automáticamente"
+  async 'sin rutinas propias la app no arma ninguna, aunque hayas entrenado esta semana'({ pg }) {
+    await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo && RUT.some(r => r.auto)), 'cargar el registro');
+    await pg.evaluate(() => { act('tab', 'hoy'); RUT.filter(r => !interna(r)).map(r => r.id).forEach(id => quitarRutina(RUT.findIndex(r => r.id === id))); render(); });
+    igual(await pg.evaluate(() => RUT.length), 0, 'al eliminar la última se va también Series pendientes');
+    await pg.evaluate(() => act('empLibre', Object.keys(EX)[0])); await espera(500); await marcar(pg, { w: 10, r: 10 }); await pg.evaluate(() => act('finish')); await espera(900);
+    await pg.evaluate(() => { act('pagCerrar'); S.libGuardar = null; act('tab', 'hoy'); act('semVer', String(semRecup())); S.semAgrega = null; render(); });
+    igual(await pg.evaluate(() => [Object.values(BASE).some(v => v > 0), RUT.filter(r => !r.libre).length, document.querySelectorAll('.rut-item').length, document.querySelectorAll('.sem-rec').length]), [true, 0, 0, 0], 'con una serie de esta semana sigue sin rutinas');
+  },
+  async 'Series pendientes se quita con un toque, se puede deshacer y vuelve la otra semana'({ pg }) {
+    await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo && RUT.some(r => r.auto)), 'cargar el registro');
+    const hay = () => pg.evaluate(() => [RUT.some(r => r.auto), document.querySelectorAll('.rut-item.auto').length, document.querySelectorAll('.sem-rec').length]);
+    await pg.evaluate(() => { S.semana = semNorm([]); act('tab', 'hoy'); act('semVer', String(semRecup())); act('rutVer', String(RUT.findIndex(r => r.auto))); }); igual(await hay(), [true, 1, 1], 'antes');
+    igual(await pg.evaluate(() => [!!document.querySelector('.rut-item.auto .rut-porque'), document.querySelectorAll('.rut-item.auto .rut-borrar').length]), [true, 0], 'dice por qué está');
+    await pg.click('.rut-item.auto [data-a="comodinQuitar"]'); igual(await hay(), [false, 0, 0], 'con un toque se va');
+    await pg.click('#avisoBreve button'); igual(await hay(), [true, 1, 1], 'Deshacer la trae');
+    await pg.click('.rut-item.auto [data-a="comodinQuitar"]'); await hasta(() => pg.evaluate(async () => (await DB.ajustes.leer()).comodinNo === semanaDeHoy()), 'guardarse');
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo && RUT.length === 3), 'abrir de nuevo'); igual((await hay())[0], false, 'al volver a abrir sigue quitada');
+    igual(await pg.evaluate(() => { const l = lunesDe(new Date()); l.setDate(l.getDate() - 7); S.comodinNo = diaKey(l); armarComodin(); return RUT.some(r => r.auto); }), true, 'lo que se quitó la semana pasada no cuenta en esta');
+    await pg.evaluate(() => act('rutGo', String(RUT.findIndex(r => r.auto)))); await espera(400);
+    igual(await pg.evaluate(() => { act('comodinQuitar'); S.home = true; S.irRutina = false; S.tab = 'hoy'; render(); return [RUT.some(r => r.auto), document.querySelectorAll('[data-a="comodinQuitar"]').length]; }), [true, 0], 'mientras la haces no se quita');
+  },
+  async 'una rutina se elimina desde la lista, preguntando ahí mismo'({ pg, s }) {
+    await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo && HIST.length > 10), 'cargar el registro'); const ses = s.T.sesiones.size;
+    const ids = await pg.evaluate(() => { act('tab', 'hoy'); act('semVer', '7'); act('rutVer', '1'); return RUT.filter(r => !interna(r)).map(r => r.id); }), quedan = () => pg.evaluate(() => RUT.filter(r => !interna(r)).map(r => r.id));
+    const boton = `[data-a="rutBorrar"][data-v="${ids[1]}"]`; igual(await pg.evaluate(() => document.querySelectorAll('.rut-start').length), 1, 'un solo Iniciar');
+    await pg.evaluate(b => { document.querySelector(b).click(); document.querySelector(b).click(); }, boton); igual([await quedan(), await pg.evaluate(() => document.querySelector('.rut-det .note').textContent.includes('¿Eliminar'))], [ids, true], 'un doble toque solo pregunta');
+    igual(await pg.evaluate(() => { return [...document.querySelectorAll('.rut-det .rut-borrar button')].map(b => b.getBoundingClientRect().height >= 44); }), [true, true], 'botones de buen tamaño');
+    await pg.click('[data-a="rutBorrarNo"]'); igual([await quedan(), await pg.evaluate(() => document.querySelectorAll('.rut-det .note').length)], [ids, 0], 'Cancelar la deja');
+    await pg.click(boton); await espera(750); await pg.click(boton); igual(await quedan(), [ids[0], ids[2]], 'Sí, eliminar'); igual(await pg.evaluate(() => S.home && !S.edSheet && S.tab), 'hoy', 'sigue en la lista');
+    await hasta(() => s.T.rutinas.get(ids[1]).borrado === true, 'borrarla de la nube'); igual([s.T.sesiones.size, [...s.T.sesiones.values()].filter(x => x.borrado).length], [ses, 0], 'los entrenamientos se mantienen');
+    // con series de hoy no se puede: lo dice en el mismo lugar
+    await pg.evaluate(() => act('rutGo', '0')); await espera(400); await marcar(pg); await pg.evaluate(() => { act('tab', 'hoy'); S.home = true; S.irRutina = false; S.rutVer = 0; render(); });
+    await pg.evaluate(id => act('rutBorrar', id), ids[0]); igual([await quedan(), await pg.evaluate(() => /en curso/.test(document.querySelector('.rut-det .note')?.textContent))], [[ids[0], ids[2]], true], 'con un entrenamiento en curso avisa');
+  },
   // Franco 2026-12-26
   async '«Hoy» dice qué viene en un día libre y ofrece crear cuando no hay rutinas'({ pg }) {
     await hasta(() => pg.evaluate(() => HIST.length > 10 && PEND_LISTO && !leyendo && RUT.some(r => r.auto && r.slots.length)), 'cargar el registro');
