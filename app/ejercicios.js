@@ -183,7 +183,7 @@ function exInfoSheet(id) {
   return `<div class="sheet-bg" data-a="exInfoClose"><div class="sheet exi" data-a="noop">
     <span class="eyebrow">${x.eq}</span><h2>${x.n}</h2>
     ${IMG[id] ? `<div class="exi-pics">${exMov(id)}</div>` : ''}
-    ${enSesion && !conAyuda('cambiar') ? '<button class="btn ghost block" data-a="exInfoCambia">Cambiar a un ejercicio sustituto</button><button class="sec-link exi-mostrar" data-a="exInfoMostrar">Mostrar este botón en la rutina</button>' : ''}
+    ${enSesion && !conAyuda('cambiar') ? '<button class="btn ghost block" data-a="exInfoCambia">Cambiar a un ejercicio sustituto</button>' : ''}
     <div>${mus(x.p, '', 'Principal')}${mus(x.s, 'sec', 'Secundario')}</div>
     <div class="exi-fig">${exFoco(x)}</div>
     <h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
@@ -247,7 +247,6 @@ const EJERCICIOS_ACC = {
   exInfo(v) { S.exInfo = v; S.exInfoSlot = null; },
   exInfoClose() { S.exInfo = null; S.exInfoSlot = null; },
   exInfoCambia() { const j = S.exInfoSlot; S.exInfo = null; S.exInfoSlot = null; if (j != null && DAY[j]) { act('cambia', j); return true; } },
-  exInfoMostrar() { S.exInfo = null; S.exInfoSlot = null; guiaGuardar({ cambiar: true }); },
   exInfoOcupada() { const j = S.exInfoSlot; S.exInfo = null; S.exInfoSlot = null; if (j != null && DAY[j]) { S.si = j; act('busy'); return true; } },
   pickOpen(v) { S.pick = v; S.q = ''; },
   // filtro por zonas al elegir un ejercicio (Italo 2026-12-14): misma fila que en Entrenamiento, filtra la lista

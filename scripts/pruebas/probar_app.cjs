@@ -1068,17 +1068,16 @@ const PRUEBAS = {
     igual(m, { ancho: true, series: true, tipo: 'Compuesto', linea: false }, 'animación y series');
   },
   // Quien no quiera el texto ni el botón los oculta ahí mismo, y sigue pudiendo cambiar de ejercicio (Franco 2026-12-27)
-  async 'el botón de sustituto se oculta en la misma rutina y vuelve desde la animación'({ pg }) {
+  async 'el botón de sustituto se oculta y vuelve a verse con el ojo, en la misma rutina'({ pg }) {
     await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra'), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); });
     const van = () => pg.locator('.ej-cambia').count(), guardado = () => pg.evaluate(async () => { await cola; return (await DB.ajustes.leer()).guia?.cambiar; });
-    igual([await van(), await pg.locator('.ej-ocultar').count()], [2, 1], 'a la vista; «Ocultar», solo en el ejercicio en curso');
-    await pg.locator('.ej-ocultar').tap(); igual([await van(), await guardado()], [0, false], 'se oculta en todos y queda guardado');
-    await pg.locator('#avisoBreve button').tap(); igual([await van(), await guardado()], [2, true], 'Deshacer lo devuelve');
-    await pg.locator('.ej-ocultar').tap(); await pg.evaluate(() => act('guiaNivel', 'principiante')); igual(await pg.evaluate(() => conAyuda('cambiar')), false, 'elegir la experiencia no lo vuelve a mostrar');
+    igual([await van(), await pg.locator('.ej-ojo').count()], [2, 1], 'a la vista; el ojo, solo en el ejercicio en curso');
+    await pg.locator('.ej-ojo').tap(); igual([await van(), await guardado(), await pg.locator('.ej-ojo').count()], [0, false, 2], 'se oculta en todos, queda guardado y el ojo sigue a la vista');
+    await pg.locator('.ej-ojo').first().tap(); igual([await van(), await guardado(), await pg.evaluate(() => S.exInfo)], [2, true, null], 'el ojo lo devuelve, sin abrir la ficha');
+    await pg.locator('.ej-ojo').tap(); await pg.evaluate(() => act('guiaNivel', 'principiante')); igual(await pg.evaluate(() => conAyuda('cambiar')), false, 'elegir la experiencia no lo vuelve a mostrar');
     await pg.evaluate(() => render()); await pg.locator('.ej-fila .opt').first().tap(); await pg.locator('[data-a="exInfoCambia"]').tap();
     await pg.locator('.cambia-sheet [data-a="cambiaPor"]').first().tap();
     igual(await pg.evaluate(() => exIdOf(0) !== 'press_banca_barra' && EX[exIdOf(0)].g === 'press_plano'), true, 'oculto, igual se cambia');
-    await pg.locator('.ej-fila .opt').first().tap(); await pg.locator('[data-a="exInfoMostrar"]').tap(); igual([await van(), await guardado()], [2, true], 'vuelve desde la animación');
   },
   // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
   async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {

@@ -195,11 +195,15 @@ const ejCap = si => nombrePropio(DAY[si]) ? exOf(si).n : altIdx(si) ? `En vez de
 // Antes estaban siempre a la vista las opciones A, B y C, y quien abría la app por primera vez no sabía qué eran. Ahora se ve
 // el ejercicio y un botón que dice para qué sirve; los reemplazos, con foto y nombre, están adentro.
 const CAMBIA_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h14M14.5 5l3.5 3.5L14.5 12M20 15.5H6M9.5 12L6 15.5 9.5 19"/></svg>';
+const VER_ICO = '<path d="M2 12c1.7-3.5 5.3-6.5 10-6.5s8.3 3 10 6.5c-1.7 3.5-5.3 6.5-10 6.5S3.7 15.5 2 12z"/><circle cx="12" cy="12" r="2.8"/>';
+const NO_VER_ICO = VER_ICO + '<path d="M4.5 3.5l15 17"/>';
+// el ojo oculta el texto y el botón en todos los ejercicios, y los vuelve a mostrar (Franco 2026-12-27)
+const ojo = (que, ico) => `<button class="ej-ojo" data-a="cambiaVer" aria-label="${que} el botón de ejercicio sustituto"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg></button>`;
 function cambiaFila(si, mueve) {
   const id = exIdOf(si), n = EX[id].n, boton = conAyuda('cambiar'); // apagado: se cambia desde «Cómo se hace»
   return `<div class="ej-fila ${boton ? '' : 'solo'}"><button class="opt on" data-a="pick" data-v="${altIdx(si)}" aria-label="Cómo se hace ${esc(n)}">
       <span class="opt-pic">${IMG[id] ? (mueve ? exMov(id) : `<img src="${IMG[id]}" alt="">`) : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="ej-tipo">${DAY[si].type === 'comp' ? 'Compuesto' : 'Aislado'}</span><span class="opt-info" role="button" tabindex="0" data-a="pick" data-v="${altIdx(si)}" aria-label="Técnica de ${n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span></button>
-      ${boton ? `<div class="ej-lado"><button class="ej-cambia" data-a="cambia" data-v="${si}"><span class="small muted">¿Está ocupado o no puedes hacer este ejercicio?</span><span class="ej-pas">${CAMBIA_ICO}<b>Cambiar a un ejercicio sustituto</b></span></button>${mueve ? '<button class="ej-ocultar" data-a="cambiaOcultar" aria-label="Ocultar el botón de ejercicio sustituto">Ocultar</button>' : ''}</div>` : ''}</div>`;
+      ${boton ? `<div class="ej-lado"><button class="ej-cambia" data-a="cambia" data-v="${si}"><span class="small muted">¿Está ocupado o no puedes hacer este ejercicio?</span><span class="ej-pas">${CAMBIA_ICO}<b>Cambiar a un ejercicio sustituto</b></span></button>${mueve ? ojo('Ocultar', NO_VER_ICO) : ''}</div>` : ojo('Mostrar', VER_ICO)}</div>`;
 }
 function cambiaSheet() {
   const si = S.cambia, d = DAY[si], k = altIdx(si), mios = d.alts.map((id, j) => [id, j]).filter(([, j]) => j !== k);
@@ -441,10 +445,9 @@ const SESION_ACC = {
   },
   cambia(v) { const j = +v; if (!DAY[j]) return; if (j !== S.si) { S.si = j; S.draft = makeDraft(j); } S.cambia = j; },
   cambiaNo() {},
-  // se oculta ahí mismo, en todos los ejercicios (Franco 2026-12-27); vuelve con «Deshacer» o desde la animación
-  cambiaOcultar() {
-    guiaGuardar({ cambiar: false });
-    avisoBreve('Oculto. Para cambiar de ejercicio, toca la animación.', () => { guiaGuardar({ cambiar: true }); render(); });
+  cambiaVer() {
+    const ver = !conAyuda('cambiar'); guiaGuardar({ cambiar: ver });
+    if (!ver) avisoBreve('Oculto. Toca el ojo para verlo de nuevo.'); else document.getElementById('avisoBreve')?.remove();
   },
   cambiaA(v, si) { ponerOpcion(si, +v); },
   cambiaPor(v, si) { const a = DAY[si].alts; if (!EX[v] || a.length >= MAXALT) return; if (!a.includes(v)) a.push(v); ponerOpcion(si, a.indexOf(v)); },
