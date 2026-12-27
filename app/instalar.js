@@ -44,6 +44,8 @@
   const css = `
 .inst { position: fixed; z-index: 90; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, -140%); width: min(448px, calc(100% - 16px)); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 6px 8px 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.25); color: var(--ink); font-family: inherit; transition: transform .35s ease; }
 .inst.ver { transform: translate(-50%, 0); }
+/* entrenando tapaba el cronómetro, la pausa y el ■ (Franco 2026-12-27) */
+html:has(.sw-stop) .inst { display: none; }
 .inst img { width: 34px; height: 34px; border-radius: 8px; flex: none; }
 .inst-t { flex: 1; min-width: 0; font-weight: 600; font-size: var(--t-texto); line-height: 1.2; }
 .inst-b { border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 19%, var(--surface)); color: var(--ink); font: inherit; font-weight: 600; font-size: var(--t-texto); padding: 8px 12px; min-height: 36px; }

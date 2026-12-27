@@ -54,7 +54,7 @@ function sesionGuiadaHtml() {
     ${salida}`;
 }
 
-// Entrenamiento vacío recién abierto: una sola cosa que hacer (Franco 2026-12-27)
+// Entrenamiento rápido recién abierto: una sola cosa que hacer (Franco 2026-12-27)
 const sesionVaciaHtml = () => `<section class="ses-vacia"><span class="ses-vacia-ico" aria-hidden="true">${ICONS.hoy}</span>
       <h2>Agrega tu primer ejercicio</h2><p class="small muted">Vas sumando ejercicios mientras entrenas. Al terminar puedes guardarlo como rutina.</p>
       <button class="btn primary block" data-a="addToday" data-v="">+ Agregar ejercicio</button></section>`;
@@ -70,7 +70,7 @@ function viewHoy() {
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
     ${recupHtml()}
     ${lib && !DAY.length ? sesionVaciaHtml() : S.hoyVacio && S.insAfter == null ? slotVacioCard(true) : `<button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio${lib ? '' : ' a hoy'}</button>`}
-    ${lib && !S.logs.length ? `<button class="btn ghost block ses-descartar" data-a="${DAY.length ? 'finPedir' : 'libDescartar'}">Descartar entrenamiento</button>` : S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finPedir">Terminar sesión</button>` : ''}`;
+    ${lib && !S.logs.length ? `<button class="btn ghost block ses-descartar" data-a="sesBorrar">Borrar entrenamiento</button>` : S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finPedir">Terminar sesión</button><button class="btn ghost block ses-descartar" data-a="sesBorrar">Borrar entrenamiento</button>` : ''}`;
 }
 
 function puedeGuiarPeso(si) {

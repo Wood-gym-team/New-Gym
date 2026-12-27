@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Entrenamiento vacío: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
+- [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sacar la palabra «slot» y las letras A, B y C a la vista** (Franco, 2026-12-27: un usuario nuevo no entiende qué son). Propuesta: «1. Press de banca» y un botón «¿Ocupada? Cambiar» con los reemplazos adentro. Va en otro PR y lo tiene que ver Italo, porque A/B/C a la vista es idea suya.
 - [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
@@ -95,14 +95,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
-## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Entrenamiento vacío que no se pierde
+## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Entrenamiento rápido que no se pierde
 
 - Franco quiere empezar de cero en el gimnasio, armando la rutina mientras entrena, y que eso no se pierda. Ya existía («Entrenar sin rutina»), pero escondido, y partía con una tarjeta A, B y C.
-- **Empezar**: botón arriba en Entrenamiento, pantalla con una sola acción (`sesionVaciaHtml`) y la lista de ejercicios de inmediato (`addToday`). Sin series se puede descartar (`libDescartar`) o guardar los ejercicios (`libSinSeries`).
+- **Empezar**: botón arriba en Entrenamiento, pantalla con una sola acción (`sesionVaciaHtml`) y la lista de ejercicios de inmediato (`addToday`). Sin series se pueden guardar los ejercicios (`libSinSeries`).
+- **Borrar** (`borrarSesion`): Franco probó y no encontró cómo borrar un entrenamiento, tampoco en pausa. Ahora se puede siempre, en cualquier entrenamiento. En su captura, además, el aviso de instalar tapaba la pausa y el ■: se esconde al entrenar.
+- El nombre «Entrenamiento rápido» es de Franco.
 - **Dónde se perdía**: la oferta de guardarlo como rutina vivía solo en la memoria. Al cerrarla, cambiar de pestaña, empezar otro entrenamiento o cerrar la app no volvía a salir. Ahora queda en el resumen y en el informe de Entrenamientos anteriores (`libPorGuardar`), que arma la rutina con las series guardadas (`slotsDeSeries`) y une la sesión a ella.
 - Al guardarlo desde el resumen, la rutina queda con el orden y las series de ese día, contando las agregadas; antes volvía siempre a 3. Desde Entrenamientos anteriores quedan solo los ejercicios que tienen series.
 - Franco decidió que Series pendientes se queda prendida; se había propuesto que partiera apagada.
-- Dos pruebas nuevas en `probar_app.cjs`. Falta verlo en celulares y contarle a Italo. Sigue lo de «slot» y A, B, C, en otro PR. Commit: el de este PR.
+- Cuatro pruebas nuevas en `probar_app.cjs`. Falta verlo en celulares y contarle a Italo. Sigue lo de «slot» y A, B, C, en otro PR. Commit: el de este PR.
 
 ## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Rutinas que aparecían solas
 

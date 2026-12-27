@@ -73,12 +73,13 @@ function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerr
 // ---------- Guardar como rutina un entrenamiento sin rutina (Franco 2026-12-27) ----------
 // La oferta no se pierde: sale al terminar, queda en el resumen y después en Entrenamientos anteriores, donde la rutina
 // se arma con las series guardadas (sirve aunque se haya cerrado la app o sea otro celular).
+const NOMBRES_LIBRE = ['Entrenamiento rápido', 'Sin rutina']; // «Sin rutina» se llamó hasta el 2026-12-27
 const libBoton = '<button class="btn ghost block" data-a="libPedir">Guardar como rutina</button>';
 // los ejercicios como quedaron hoy: [id, series], en el orden en que se ven
 const libOrden = () => viewOrder().map(j => [DAY[j].id, nS(j)]);
 function libPorGuardar() {
   if (S.pag === 'resumen') { const g = S.finRes && S.finRes.lib; return g && RUT.some(r => r.libre && r.id === g.id) ? g : null; }
-  const V = S.pag === 'informe' && S.hsVer; if (!V || V.nombre !== 'Sin rutina' || RUT.some(r => !interna(r) && r.id === V.rid)) return null;
+  const V = S.pag === 'informe' && S.hsVer; if (!V || !NOMBRES_LIBRE.includes(V.nombre) || RUT.some(r => !interna(r) && r.id === V.rid)) return null;
   const slots = slotsDeSeries(V.series); return slots.length ? { ses: V.id, slots, nombre: nombreSugerido(slots) } : null;
 }
 // Las series de una sesión → los ejercicios de una rutina: las que hiciste, y las alternativas que usaste en el mismo lugar
@@ -112,6 +113,28 @@ function guardarLibre(g, nom) {
   S.rut = en(act_); S.lastDone = en(ult); useDay(S.rut);
   guardarTodo(); enCola(async () => { await recargarRegistro(); renderFondo(); });
   avisoBreve(`«${nom}» quedó en tus rutinas`);
+}
+function sesBorrarSheet() {
+  const n = S.logs.length, lib = RUT[S.rut].libre && RUT[S.rut].slots.length;
+  return `<div class="sheet-bg" data-a="finNo"><div class="sheet" data-a="noop">
+    <span class="eyebrow">Entrenamiento en curso</span><h2>¿Borrar este entrenamiento?</h2>
+    <p class="small muted">${n ? `Se ${n === 1 ? 'borra la serie que anotaste' : `borran las ${n} series que anotaste`} y no se puede recuperar.` : 'Todavía no anotas series.'}${lib ? n ? '' : ' Puedes quedarte con los ejercicios que agregaste.' : ' Tu rutina no cambia.'}</p>
+    ${lib && !n ? '<button class="btn primary block" data-a="libSinSeries">Guardar como rutina</button>' : ''}
+    <button class="btn danger block" data-a="sesBorrarSi">Sí, borrar</button>
+    <button class="btn ghost block" data-a="finNo">Continuar entrenamiento</button>
+  </div></div>`;
+}
+// Termina la sesión en curso sin dejarla guardada: se van sus series (también de la nube); la rutina queda igual
+function borrarSesion() {
+  const h = hilo; if (S.sesionId) h.id = S.sesionId;
+  hilo = { id: null }; sacarRecup();
+  // en la fila: si una serie todavía se estaba guardando, primero termina y después se borra
+  enCola(async () => { if (!h.id) return; for (const x of await DB.series.deSesion(h.id)) await DB.series.borrar(x.id); await DB.sesiones.borrar(h.id); });
+  if (RUT[S.rut] && RUT[S.rut].libre) quitarRutina(S.rut); else resetSession(true);
+  try { localStorage.removeItem(claveSes()); } catch {}
+  Object.assign(S, { finConf: false, hoyVacio: false, home: true, tab: 'hoy', atrasLista: false }); window.scrollTo(0, 0);
+  enCola(async () => { await recargarRegistro(); renderFondo(); });
+  avisoBreve('Entrenamiento borrado');
 }
 // Informe de un entrenamiento anterior (Italo 2026-12-22): el mismo resumen del final, armado con lo guardado.
 // Avance y récords se comparan con las sesiones de antes de esa. Los descansos salen de las notas de la sesión;
@@ -214,9 +237,15 @@ const RESUMEN_ACC = {
     const g = { id: r.id, orden: libOrden() }; terminarSesion(); resetSession(true); guardarLibre(g, nombreSugerido(r.slots));
     S.home = true; window.scrollTo(0, 0);
   },
-  libDescartar() {
-    const r = RUT[S.rut]; S.finConf = false; if (!r || !r.libre || S.logs.length) return;
-    terminarSesion(); quitarRutina(S.rut); S.hoyVacio = false; S.home = true; window.scrollTo(0, 0); avisoBreve('Entrenamiento descartado');
+  // borrar el entrenamiento en curso, en cualquier momento (Franco 2026-12-27). Sin nada puesto se va al tiro; si no, pregunta
+  sesBorrar() {
+    const r = RUT[S.rut]; if (!r) return;
+    if (r.libre && !r.slots.length && !S.logs.length) { borrarSesion(); return; }
+    S.finConf = 'borrar'; S.borraT = Date.now();
+  },
+  sesBorrarSi() {
+    if (S.finConf === 'borrar' && Date.now() - S.borraT < 700) return; // un doble toque no lo borra
+    borrarSesion();
   },
   libGuardarSi() {
     const g = S.libGuardar; S.libGuardar = null; if (!g) return;
