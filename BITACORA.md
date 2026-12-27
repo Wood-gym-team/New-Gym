@@ -98,7 +98,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Franco: "yo no puse ninguna rutina y se me pusieron rutinas automáticamente", y borrarlas era lento.
 - **Causa**: Series pendientes completa las metas de la semana. `armarComodin` la mostraba también a quien no tenía rutinas, apenas anotaba una serie: 6 ejercicios y 18 series. Repetido con una cuenta vacía. No tenía cómo quitarse. No se pudo mirar la cuenta de Franco: es la única forma que se encontró en el código de que salga una rutina sin haberla creado, copiado de los planes o pedido al conector de IA (aparte del modo pruebas).
 - **Ahora** pide al menos una rutina propia con ejercicios. Con rutinas sale igual que antes, con una ✕ para quitarla por esta semana (`comodinQuitar`, `ajustes.datos.comodinNo` = el lunes de esa semana) y una línea que dice por qué está.
-- **Eliminar una rutina** se puede desde la lista (`rutBorrar`), preguntando ahí mismo. Al eliminar una, Series pendientes se rearma al tiro (`rehacerPend` en `quitarRutina`).
+- **Eliminar una rutina** se puede desde la lista (`rutBorrar`), con un basurero siempre a la vista que pregunta ahí mismo. Primero quedó dentro de la tarjeta abierta y Franco, al probarlo en su iPhone, no lo encontró. También se corrigió «1 ejercicios». Al eliminar una, Series pendientes se rearma al tiro (`rehacerPend` en `quitarRutina`).
 - Tres pruebas nuevas en `probar_app.cjs`; las tres fallan con el código de antes. Falta verlo en celulares y contarle a Italo. Commit: el de este PR.
 
 ## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Seis errores al entrenar

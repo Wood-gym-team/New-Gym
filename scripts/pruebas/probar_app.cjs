@@ -684,7 +684,7 @@ const PRUEBAS = {
     await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo && RUT.some(r => r.auto)), 'cargar el registro');
     const hay = () => pg.evaluate(() => [RUT.some(r => r.auto), document.querySelectorAll('.rut-item.auto').length, document.querySelectorAll('.sem-rec').length]);
     await pg.evaluate(() => { S.semana = semNorm([]); act('tab', 'hoy'); act('semVer', String(semRecup())); act('rutVer', String(RUT.findIndex(r => r.auto))); }); igual(await hay(), [true, 1, 1], 'antes');
-    igual(await pg.evaluate(() => [!!document.querySelector('.rut-item.auto .rut-porque'), document.querySelectorAll('.rut-item.auto .rut-borrar').length]), [true, 0], 'dice por qué está');
+    igual(await pg.evaluate(() => [!!document.querySelector('.rut-item.auto .rut-porque'), document.querySelectorAll('.rut-item.auto .rut-bas').length]), [true, 0], 'dice por qué está');
     await pg.click('.rut-item.auto [data-a="comodinQuitar"]'); igual(await hay(), [false, 0, 0], 'con un toque se va');
     await pg.click('#avisoBreve button'); igual(await hay(), [true, 1, 1], 'Deshacer la trae');
     await pg.click('.rut-item.auto [data-a="comodinQuitar"]'); await hasta(() => pg.evaluate(async () => (await DB.ajustes.leer()).comodinNo === semanaDeHoy()), 'guardarse');
@@ -695,16 +695,16 @@ const PRUEBAS = {
   },
   async 'una rutina se elimina desde la lista, preguntando ahí mismo'({ pg, s }) {
     await hasta(() => pg.evaluate(() => PEND_LISTO && !leyendo && HIST.length > 10), 'cargar el registro'); const ses = s.T.sesiones.size;
-    const ids = await pg.evaluate(() => { act('tab', 'hoy'); act('semVer', '7'); act('rutVer', '1'); return RUT.filter(r => !interna(r)).map(r => r.id); }), quedan = () => pg.evaluate(() => RUT.filter(r => !interna(r)).map(r => r.id));
-    const boton = `[data-a="rutBorrar"][data-v="${ids[1]}"]`; igual(await pg.evaluate(() => document.querySelectorAll('.rut-start').length), 1, 'un solo Iniciar');
-    await pg.evaluate(b => { document.querySelector(b).click(); document.querySelector(b).click(); }, boton); igual([await quedan(), await pg.evaluate(() => document.querySelector('.rut-det .note').textContent.includes('¿Eliminar'))], [ids, true], 'un doble toque solo pregunta');
-    igual(await pg.evaluate(() => { return [...document.querySelectorAll('.rut-det .rut-borrar button')].map(b => b.getBoundingClientRect().height >= 44); }), [true, true], 'botones de buen tamaño');
-    await pg.click('[data-a="rutBorrarNo"]'); igual([await quedan(), await pg.evaluate(() => document.querySelectorAll('.rut-det .note').length)], [ids, 0], 'Cancelar la deja');
-    await pg.click(boton); await espera(750); await pg.click(boton); igual(await quedan(), [ids[0], ids[2]], 'Sí, eliminar'); igual(await pg.evaluate(() => S.home && !S.edSheet && S.tab), 'hoy', 'sigue en la lista');
+    const ids = await pg.evaluate(() => { act('tab', 'hoy'); act('semVer', '7'); return RUT.filter(r => !interna(r)).map(r => r.id); }), quedan = () => pg.evaluate(() => RUT.filter(r => !interna(r)).map(r => r.id));
+    const boton = `.rut-bas[data-v="${ids[1]}"]`, si = '.rut-borra .btn.danger'; igual(await pg.evaluate(() => [document.querySelectorAll('.rut-det').length, document.querySelectorAll('.rut-bas').length]), [0, 3], 'a la vista en cada tarjeta, sin abrirla');
+    await pg.evaluate(b => { document.querySelector(b).click(); document.querySelector(b).click(); }, boton); igual([await quedan(), await pg.evaluate(() => document.querySelector('.rut-borra .note').textContent.includes('¿Eliminar'))], [ids, true], 'un doble toque solo pregunta');
+    igual(await pg.evaluate(() => { return [...document.querySelectorAll('.rut-borra button')].map(b => b.getBoundingClientRect().height >= 44); }), [true, true], 'botones de buen tamaño');
+    await pg.click('[data-a="rutBorrarNo"]'); igual([await quedan(), await pg.evaluate(() => document.querySelectorAll('.rut-borra').length)], [ids, 0], 'Cancelar la deja');
+    await pg.click(boton); await espera(750); await pg.click(si); igual(await quedan(), [ids[0], ids[2]], 'Sí, eliminar'); igual(await pg.evaluate(() => S.home && !S.edSheet && S.tab), 'hoy', 'sigue en la lista');
     await hasta(() => s.T.rutinas.get(ids[1]).borrado === true, 'borrarla de la nube'); igual([s.T.sesiones.size, [...s.T.sesiones.values()].filter(x => x.borrado).length], [ses, 0], 'los entrenamientos se mantienen');
-    // con series de hoy no se puede: lo dice en el mismo lugar
-    await pg.evaluate(() => act('rutGo', '0')); await espera(400); await marcar(pg); await pg.evaluate(() => { act('tab', 'hoy'); S.home = true; S.irRutina = false; S.rutVer = 0; render(); });
-    await pg.evaluate(id => act('rutBorrar', id), ids[0]); igual([await quedan(), await pg.evaluate(() => /en curso/.test(document.querySelector('.rut-det .note')?.textContent))], [[ids[0], ids[2]], true], 'con un entrenamiento en curso avisa');
+    // en curso no se puede: en su lugar está ■
+    await pg.evaluate(() => act('rutGo', '0')); await espera(400); await marcar(pg); await pg.evaluate(() => { act('tab', 'hoy'); S.home = true; S.irRutina = false; render(); });
+    await pg.evaluate(id => { act('rutBorrar', id); act('rutBorrar', id); }, ids[0]); igual([await quedan(), await pg.evaluate(id => [!!document.querySelector(`.rut-bas[data-v="${id}"]`), !!document.querySelector('.rut-stop')], ids[0])], [[ids[0], ids[2]], [false, true]], 'en curso no se elimina');
   },
   // Franco 2026-12-26
   async '«Hoy» dice qué viene en un día libre y ofrece crear cuando no hay rutinas'({ pg }) {
