@@ -1058,14 +1058,17 @@ const PRUEBAS = {
   },
   // La animación ocupa la mitad del ancho, pero las series del primer ejercicio se ven sin deslizar (Franco 2026-12-27)
   async 'la animación es grande y las series se ven sin deslizar en un celular chico'({ pg }) {
-    await pg.setViewportSize({ width: 320, height: 568 });
-    const m = await pg.evaluate(() => {
-      act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra'), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); scrollTo(0, 0);
-      const c = document.querySelector('[data-slot="0"]'), caja = q => c.querySelector(q).getBoundingClientRect(), fila = caja('.ej-fila');
-      const abajo = Math.max(...[...c.querySelectorAll('[data-a="toggle"], input')].map(x => x.getBoundingClientRect().bottom));
-      return { ancho: caja('.ej-fila .opt').width / fila.width > .45, series: abajo < document.querySelector('nav.tabs').getBoundingClientRect().top, tipo: c.querySelector('.ej-tipo').textContent, linea: !!c.querySelector('.opt-cap') };
-    });
-    igual(m, { ancho: true, series: true, tipo: 'Compuesto', linea: false }, 'animación y series');
+    await pg.setViewportSize({ width: 320, height: 568 }); await pg.waitForFunction(() => HIST.length > 0 && EX.press_banca_barra.last); // con el historial ya cargado
+    const mide = id => pg.evaluate(id => {
+      if (S.home !== false) act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot(id), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); scrollTo(0, 0);
+      const c = document.querySelector('[data-slot="0"]'), caja = q => c.querySelector(q).getBoundingClientRect(), tope = document.querySelector('nav.tabs').getBoundingClientRect().top;
+      const filas = [...new Set([...c.querySelectorAll('.setlist input')].map(x => Math.round(x.getBoundingClientRect().bottom)))];
+      return { ancho: caja('.ej-fila .opt').width / caja('.ej-fila').width > .45, seVen: filas.filter(y => y < tope).length, tipo: c.querySelector('.ej-tipo').textContent, linea: !!c.querySelector('.opt-cap') };
+    }, id);
+    igual(await mide('press_banca_barra'), { ancho: true, seVen: 3, tipo: 'Compuesto', linea: false }, 'las tres series');
+    // uno que nunca hizo suma «Elegir peso inicial»: al menos la primera serie
+    const nuevo = await pg.evaluate(() => Object.keys(EX).find(id => !EX[id].last && EX[id].g === 'press_plano' && !EX[id].cuerpo)), m = await mide(nuevo);
+    igual([await pg.locator('[data-slot="0"] [data-a="pesoGuia"]').count(), m.seVen >= 1], [1, true], `ejercicio nuevo (${nuevo}): se ven ${m.seVen}`);
   },
   // Quien no quiera el texto ni el botón los oculta ahí mismo, y sigue pudiendo cambiar de ejercicio (Franco 2026-12-27)
   async 'el botón de sustituto se oculta y vuelve a verse con el ojo, en la misma rutina'({ pg }) {
@@ -1078,6 +1081,13 @@ const PRUEBAS = {
     await pg.evaluate(() => render()); await pg.locator('.ej-fila .opt').first().tap(); await pg.locator('[data-a="exInfoCambia"]').tap();
     await pg.locator('.cambia-sheet [data-a="cambiaPor"]').first().tap();
     igual(await pg.evaluate(() => exIdOf(0) !== 'press_banca_barra' && EX[exIdOf(0)].g === 'press_plano'), true, 'oculto, igual se cambia');
+  },
+  async 'tocar la animación siempre abre el detalle del ejercicio'({ pg }) {
+    const abrir = oculto => pg.evaluate(oculto => { if (S.home !== false) act('empLibre'); S.busy = {}; S.exInfo = null; S.guia = { ...S.guia, cambiar: !oculto }; DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra'), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); }, oculto);
+    const toca = async n => { await pg.locator(`[data-slot="${n}"] .ej-fila .opt`).first().tap(); return pg.evaluate(() => [S.exInfo, document.querySelector('.exi h2')?.textContent === EX[S.exInfo]?.n]); };
+    for (const oculto of [false, true]) for (const [n, id] of [[0, 'press_banca_barra'], [1, 'curl_barra']]) { await abrir(oculto); igual(await toca(n), [id, true], `${id}, botón ${oculto ? 'oculto' : 'a la vista'}`); }
+    await abrir(false); await pg.evaluate(() => act('busy')); igual(await pg.evaluate(() => S.busy.press_banca_barra), true, 'marcado ocupado');
+    igual(await toca(0), ['press_banca_barra', true], 'ocupado, también abre');
   },
   // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
   async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {

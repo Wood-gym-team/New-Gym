@@ -197,6 +197,7 @@
   - En la sesión la tarjeta dice «1. Press de banca», muestra solo el ejercicio de ahora y la pregunta «¿Está ocupado o no puedes hacer este ejercicio?» con una pastilla debajo: «Cambiar a un ejercicio sustituto». Franco la eligió entre tres para que se note que se toca, sin recargar (2026-12-27).
   - La animación ocupa la mitad del ancho y «Compuesto» o «Aislado» va como etiqueta sobre ella (Franco, 2026-12-27). Su límite: las series del primer ejercicio, o al menos el inicio de la tabla, siempre se ven sin deslizar. No la agrandes hacia abajo.
   - El texto y el botón se ocultan ahí mismo, en la rutina en vivo, con un ojo tachado (Franco, 2026-12-27: "por si a algunos usuarios les molesta"; no en Cuenta). Vienen a la vista. Ocultos, la animación usa todo el ancho y queda sobre ella un ojo abierto para volver a mostrarlos (Franco: "por si quiere un sustituto en otro momento").
+  - Tocar la animación siempre abre el detalle del ejercicio (Franco, 2026-12-27).
   - Al tocarlo salen los reemplazos con foto y nombre, y un toque cambia. Son dos toques en vez de uno. Si hay menos de cuatro opciones, abajo sugiere parecidos en «También sirven» y deja buscar cualquiera; el que elijas ahí queda también como reemplazo en la rutina.
   - En Editar rutina los recuadros dicen «Tu ejercicio» y «Si está ocupado». En «Ordena tus opciones» van números.
   - En la base se sigue guardando igual (A, B o C).

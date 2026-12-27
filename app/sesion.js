@@ -440,8 +440,9 @@ const SESION_ACC = {
   pick(v, si) {
     const k = +v, id = DAY[si].alts[k];
     // tocar la foto de la opción elegida abre cómo se hace (Italo 2026-12-22; antes la marcaba ocupada y saltaba a otra)
-    if (k === altIdx(si) && !S.busy[id]) { S.exInfo = id; S.exInfoSlot = si; return; }
-    ponerOpcion(si, k);
+    const abre = k === altIdx(si);
+    if (!abre || S.busy[id]) ponerOpcion(si, k);
+    if (abre) { S.exInfo = id; S.exInfoSlot = si; } // siempre, también si estaba marcada ocupada (Franco 2026-12-27)
   },
   cambia(v) { const j = +v; if (!DAY[j]) return; if (j !== S.si) { S.si = j; S.draft = makeDraft(j); } S.cambia = j; },
   cambiaNo() {},

@@ -97,6 +97,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-27 · Claude (hilo de Franco) · Tocar la animación siempre abre el detalle
+
+- **Qué se hizo:** ya lo abría, menos con el ejercicio marcado como ocupado y sin reemplazo libre: ahí el primer toque solo quitaba la marca. Ahora quita la marca y abre el detalle.
+- **Queda pendiente:** que Franco e Italo prueben el PR 248 en sus celulares antes de fusionar.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
 ## 2026-12-27 · Claude (hilo de Franco) · Un ojo para ocultar y mostrar el sustituto
 
 - **Qué se hizo:** Franco eligió el ojo entre cuatro muestras. Tachado oculta el texto y el botón; abierto, sobre la animación, los vuelve a mostrar. Reemplaza a «Ocultar», a su «Deshacer» y al enlace de la ficha (corrige la entrada de abajo).
