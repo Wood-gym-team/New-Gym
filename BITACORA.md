@@ -23,7 +23,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - [ ] **Entrenamiento vacío: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sacar la palabra «slot» y las letras A, B y C a la vista** (Franco, 2026-12-27: un usuario nuevo no entiende qué son). Propuesta: «1. Press de banca» y un botón «¿Ocupada? Cambiar» con los reemplazos adentro. Va en otro PR y lo tiene que ver Italo, porque A/B/C a la vista es idea suya.
-- [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Por decidir entre los dos: con una sola rutina creada, la app igual suma Series pendientes con todo lo que falta para las metas; puede sentirse como otra rutina que nadie pidió.
+- [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
 - [ ] **Entrenamiento, lo que sigue** (auditado con la skill de UX/UI, 2026-12-27; Franco pidió primero los errores):
   - Sin chocar con nada: que la pantalla no se apague al entrenar, un solo ejercicio destacado, nombres en B y C, y qué ve una cuenta nueva.
@@ -101,6 +101,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Empezar**: botón arriba en Entrenamiento, pantalla con una sola acción (`sesionVaciaHtml`) y la lista de ejercicios de inmediato (`addToday`). Sin series se puede descartar (`libDescartar`) o guardar los ejercicios (`libSinSeries`).
 - **Dónde se perdía**: la oferta de guardarlo como rutina vivía solo en la memoria. Al cerrarla, cambiar de pestaña, empezar otro entrenamiento o cerrar la app no volvía a salir. Ahora queda en el resumen y en el informe de Entrenamientos anteriores (`libPorGuardar`), que arma la rutina con las series guardadas (`slotsDeSeries`) y une la sesión a ella.
 - Al guardarlo desde el resumen, la rutina queda con el orden y las series de ese día, contando las agregadas; antes volvía siempre a 3. Desde Entrenamientos anteriores quedan solo los ejercicios que tienen series.
+- Franco decidió que Series pendientes se queda prendida; se había propuesto que partiera apagada.
 - Dos pruebas nuevas en `probar_app.cjs`. Falta verlo en celulares y contarle a Italo. Sigue lo de «slot» y A, B, C, en otro PR. Commit: el de este PR.
 
 ## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Rutinas que aparecían solas
