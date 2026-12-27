@@ -142,7 +142,7 @@ async function leerRegistro() {
     if (k >= 0 && !RUT[k].last) RUT[k].last = fechaTxt(f);
     const bien = xs.filter(x => x.rir === 1 || x.rir === 2 || (x.rir === 0 && EX[x.ejercicio_id] && !EX[x.ejercicio_id].comp)).length;
     const conRir = xs.filter(x => !serieEnSeg(x.ejercicio_id, x.rir)).length; // las series por tiempo no llevan RIR: no cuentan en el esfuerzo
-    return { f, fin: s.fin ? new Date(s.fin) : null, notas: s.notas || null, k, id: s.id, nombre: s.rutina_nombre || (k >= 0 ? RUT[k].name : 'Sesión'), n: xs.length, sd: setsRut(k) ? Math.min(1, xs.length / setsRut(k)) : 1, ri: conRir ? bien / conRir : 1, ser: xs.map(x => ({ ex: x.ejercicio_id, rir: x.rir })) };
+    return { f, fin: s.fin ? new Date(s.fin) : null, notas: s.notas || null, k, id: s.id, rid: s.rutina_id, nombre: s.rutina_nombre || (k >= 0 ? RUT[k].name : 'Sesión'), n: xs.length, sd: setsRut(k) ? Math.min(1, xs.length / setsRut(k)) : 1, ri: conRir ? bien / conRir : 1, ser: xs.map(x => ({ ex: x.ejercicio_id, rir: x.rir })) };
   }).sort((a, b) => a.f - b.f);
   const ult = [...HIST].reverse().find(h => h.k >= 0 && h.id !== sid);
   S.lastDone = ult ? ult.k : RUT.length - 1;

@@ -552,7 +552,7 @@ const CUENTA_ACC = {
   },
   async hsAbrir(id) {
     const h = HIST.find(x => x.id === id); if (!h) return;
-    S.hsVer = { id, nombre: h.nombre, f: h.f, fin: h.fin, notas: h.notas, series: await DB.series.deSesion(id) };
+    S.hsVer = { id, rid: h.rid, nombre: h.nombre, f: h.f, fin: h.fin, notas: h.notas, series: await DB.series.deSesion(id) };
     S.hsEditar = false; S.pag = 'informe'; S.hsTab = S.tab; window.scrollTo(0, 0); render();
   },
   hsEditar() { S.hsEditar = true; S.mal = null; render(); },

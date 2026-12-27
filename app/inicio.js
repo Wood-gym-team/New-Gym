@@ -184,8 +184,8 @@ function pagInicio() {
     : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
     : k === 'aviso' ? `<section class="inicio-seccion perfil-pag">${avisoContenido()}</section>`
     : k === 'guia' ? `<section class="inicio-seccion perfil-pag">${guiaContenido()}</section>`
-    : k === 'resumen' ? `<section class="res-pag">${resumenHtml(S.finRes)}</section>`
-    : k === 'informe' ? `<section class="res-pag">${S.hsVer ? resumenHtml(informeSesion(S.hsVer), '<button class="btn primary block" data-a="hsEditar">Ver detalle y editar</button>') : ''}</section>`
+    : k === 'resumen' ? `<section class="res-pag">${resumenHtml(S.finRes, undefined, libPorGuardar() ? libBoton : '')}</section>`
+    : k === 'informe' ? `<section class="res-pag">${S.hsVer ? resumenHtml(informeSesion(S.hsVer), '<button class="btn primary block" data-a="hsEditar">Ver detalle y editar</button>', libPorGuardar() ? libBoton : '') : ''}</section>`
     : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
   return `<header class="top top-sesion ed-cab">
       <button class="top-atras" data-a="pagCerrar" aria-label="Volver"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>

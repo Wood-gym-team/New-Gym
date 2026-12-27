@@ -54,18 +54,23 @@ function sesionGuiadaHtml() {
     ${salida}`;
 }
 
+// Entrenamiento vacío recién abierto: una sola cosa que hacer (Franco 2026-12-27)
+const sesionVaciaHtml = () => `<section class="ses-vacia"><span class="ses-vacia-ico" aria-hidden="true">${ICONS.hoy}</span>
+      <h2>Agrega tu primer ejercicio</h2><p class="small muted">Vas sumando ejercicios mientras entrenas. Al terminar puedes guardarlo como rutina.</p>
+      <button class="btn primary block" data-a="addToday" data-v="">+ Agregar ejercicio</button></section>`;
 function viewHoy() {
   if (S.home) return viewInicio();
   aplicarPend();
   if (S.guiaSesion && conAyuda('sesion')) return sesionGuiadaHtml();
+  const lib = !!(RUT[S.rut] || {}).libre;
   return `
     ${conAyuda('sesion') && DAY.length && !interna(RUT[S.rut]) ? '<button class="guia-entrada" data-a="sesionVistaGuiada">Guíame en esta sesión <span aria-hidden="true">›</span></button>' : ''}
     <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
     ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
     ${recupHtml()}
-    ${S.hoyVacio && S.insAfter == null ? slotVacioCard(true) : `<button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio a hoy</button>`}
-    ${S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finPedir">Terminar sesión</button>` : ''}`;
+    ${lib && !DAY.length ? sesionVaciaHtml() : S.hoyVacio && S.insAfter == null ? slotVacioCard(true) : `<button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio${lib ? '' : ' a hoy'}</button>`}
+    ${lib && !S.logs.length ? `<button class="btn ghost block ses-descartar" data-a="${DAY.length ? 'finPedir' : 'libDescartar'}">Descartar entrenamiento</button>` : S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finPedir">Terminar sesión</button>` : ''}`;
 }
 
 function puedeGuiarPeso(si) {
@@ -450,7 +455,10 @@ const SESION_ACC = {
   biOn(v) { const [a, b] = v.split(',').map(Number); Object.keys(S.bi).forEach(k => { const [x, y] = k.split('-').map(Number); if ([x, y].some(z => z === a || z === b)) delete S.bi[k]; }); S.bi[biKey(a, b)] = true; S.fold[a] = false; S.fold[b] = false; },
   biOff(v) { delete S.bi[v]; },
   // agregar en la sesión: primero aparece el slot vacío A/B/C, igual que al editar (Italo 2026-12-03)
-  addToday(v) { S.insAfter = v === '' || v == null ? null : +v; S.insBi = false; S.hoyVacio = true; S.scrollVacio = true; },
+  addToday(v) { S.insAfter = v === '' || v == null ? null : +v; S.insBi = false;
+    // sin rutina se elige el ejercicio de inmediato, sin pasar por la tarjeta A, B y C (Franco 2026-12-27)
+    if ((RUT[S.rut] || {}).libre) { S.hoyVacio = false; S.pick = 'today'; S.q = ''; return; }
+    S.hoyVacio = true; S.scrollVacio = true; },
   hoyVacioA() { S.pick = 'today'; S.q = ''; },
   hoyVacioNo() { S.hoyVacio = false; S.insAfter = null; },
   insBi(v) { S.insBi = v === '1'; },

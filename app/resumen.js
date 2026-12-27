@@ -53,7 +53,7 @@ function retomarSesion(si) {
   enCola(async () => { if (h === hilo && !S.sesionId) S.sesionId = h.id; if (h.id) await DB.sesiones.cambiar(h.id, { fin: null }); });
   enCola(async () => { await recargarRegistro(); renderFondo(); });
 }
-function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerrar">Listo</button>') {
+function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerrar">Listo</button>', arriba = '') {
   if (!R) return '';
   const h = R.dur == null ? '–' : R.dur >= 3600 ? `${Math.floor(R.dur / 3600)} h ${Math.round(R.dur % 3600 / 60)} min` : `${Math.round(R.dur / 60)} min`;
   const dato = (v, l, c = '') => `<div class="res-dato ${c}"><b>${v}</b><span class="small muted">${l}</span></div>`;
@@ -62,12 +62,56 @@ function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerr
   const deSer = n => `${n} serie${n === 1 ? '' : 's'}`;
   return `<div class="card res-cab"><span class="eyebrow">${esc(R.fecha)}</span><h2>${esc(R.nombre)}</h2>
       <div class="res-datos">${dato(h, 'Duración')}${dato(R.plan ? `${R.hechas}<small>/${R.plan}</small>` : R.hechas, 'Series', nFalta ? 'mal' : '')}${dato(R.ejs.length, 'Ejercicios')}${R.vol ? dato(`${Math.round(toU(R.vol)).toLocaleString('es-CL')}<small> ${S.unit}</small>`, 'Peso movido') : ''}</div></div>
+    ${arriba}
     ${nFalta ? `<span class="eyebrow cuenta-eyebrow">Series pendientes · ${nFalta}</span><section class="card res-lista res-falta">${faltan.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small">${x.series ? `Falta${x.de - x.series === 1 ? '' : 'n'} ${deSer(x.de - x.series)}` : `Sin hacer · ${deSer(x.de)}`}</span></span><button class="btn" data-a="resRetomar" data-v="${x.j}" aria-label="Retomar ${esc(x.n)}">Retomar</button></div>`).join('')}</section>` : ''}
     ${R.recs.length ? `<span class="eyebrow cuenta-eyebrow">Récords</span><section class="card res-lista res-recs">${R.recs.map(x => `<div class="res-fila res-rec"><b>★ ${esc(x.n)}</b><span class="small">${esc(x.t)}</span></div>`).join('')}</section>` : ''}
     <span class="eyebrow cuenta-eyebrow">Ejercicios</span><section class="card res-lista">${R.ejs.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${x.de ? `<em class="res-n ${x.series < x.de ? 'mal' : ''}">${x.series < x.de ? '' : '✓ '}${x.series}/${x.de}</em>` : x.series} serie${!x.de && x.series === 1 ? '' : 's'} · ${esc(x.sets)}</span></span>${x.pct != null ? pctHtml(x.pct) : x.nuevo !== false ? '<span class="small muted">Nuevo</span>' : ''}</div>`).join('')}</section>
     ${R.desc.n ? `<span class="eyebrow cuenta-eyebrow">Descansos</span><section class="card"><div class="res-datos">${dato(R.desc.serie == null ? '–' : ax + mmss(R.desc.serie), 'Entre series')}${dato(R.desc.ejercicio == null ? '–' : ax + mmss(R.desc.ejercicio), 'Entre ejercicios')}${dato(ax + mmss(R.desc.total), 'En total')}</div></section>` : ''}
     ${R.mus.length ? `<span class="eyebrow cuenta-eyebrow">Músculos trabajados</span><section class="card res-lista">${R.mus.map(([m, n]) => `<div class="res-fila res-mus"><span>${MUS[m]}</span><i><b style="width:${Math.round(n / max * 100)}%"></b></i><span class="small muted">${fmt(n)} serie${n === 1 ? '' : 's'}</span></div>`).join('')}</section>` : ''}
     ${pie}`;
+}
+// ---------- Guardar como rutina un entrenamiento sin rutina (Franco 2026-12-27) ----------
+// La oferta no se pierde: sale al terminar, queda en el resumen y después en Entrenamientos anteriores, donde la rutina
+// se arma con las series guardadas (sirve aunque se haya cerrado la app o sea otro celular).
+const libBoton = '<button class="btn ghost block" data-a="libPedir">Guardar como rutina</button>';
+// los ejercicios como quedaron hoy: [id, series], en el orden en que se ven
+const libOrden = () => viewOrder().map(j => [DAY[j].id, nS(j)]);
+function libPorGuardar() {
+  if (S.pag === 'resumen') { const g = S.finRes && S.finRes.lib; return g && RUT.some(r => r.libre && r.id === g.id) ? g : null; }
+  const V = S.pag === 'informe' && S.hsVer; if (!V || V.nombre !== 'Sin rutina' || RUT.some(r => !interna(r) && r.id === V.rid)) return null;
+  const slots = slotsDeSeries(V.series); return slots.length ? { ses: V.id, slots, nombre: nombreSugerido(slots) } : null;
+}
+// Las series de una sesión → los ejercicios de una rutina: las que hiciste, y las alternativas que usaste en el mismo lugar
+function slotsDeSeries(series) {
+  const g = new Map();
+  series.filter(x => !x.drop_de && !x.borrado && EX[x.ejercicio_id]).forEach(x => {
+    const k = x.slot_id || `${x.ejercicio_id}-${x.posicion}`; let d = g.get(k);
+    if (!d) g.set(k, d = { ...nuevoSlot(x.ejercicio_id), sets: 0 });
+    if (!d.alts.includes(x.ejercicio_id) && d.alts.length < MAXALT) d.alts.push(x.ejercicio_id);
+    d.sets++;
+  });
+  return [...g.values()];
+}
+// g: { id, orden } de la sesión recién hecha, o { ses, slots } de una anterior
+function guardarLibre(g, nom) {
+  const idDe = k => RUT[k] && RUT[k].id, act_ = idDe(S.rut), ult = idDe(S.lastDone), k = g.ses ? -1 : RUT.findIndex(r => r.libre && r.id === g.id);
+  if (!g.ses && k < 0) return;
+  let r;
+  if (g.ses) {
+    r = { id: nuevoId(), name: nom, last: null, slots: g.slots };
+    enCola(() => DB.sesiones.cambiar(g.ses, { rutina_id: r.id }));
+    if (S.hsVer && S.hsVer.id === g.ses) S.hsVer.rid = r.id;
+  } else {
+    // la misma rutina deja de ser interna: conserva su id y el de sus ejercicios, así la sesión ya hecha queda unida a ella
+    r = RUT[k]; delete r.libre; r.name = nom; RUT.splice(k, 1);
+    const pos = id => { const i = g.orden.findIndex(o => o[0] === id); return i < 0 ? 99 : i; };
+    r.slots.sort((a, b) => pos(a.id) - pos(b.id)).forEach(d => { const o = g.orden.find(o => o[0] === d.id); if (o) d.sets = Math.max(1, o[1]); });
+  }
+  const at = RUT.findIndex(interna); RUT.splice(at < 0 ? RUT.length : at, 0, r);
+  const en = id => Math.max(0, RUT.findIndex(x => x.id === id));
+  S.rut = en(act_); S.lastDone = en(ult); useDay(S.rut);
+  guardarTodo(); enCola(async () => { await recargarRegistro(); renderFondo(); });
+  avisoBreve(`«${nom}» quedó en tus rutinas`);
 }
 // Informe de un entrenamiento anterior (Italo 2026-12-22): el mismo resumen del final, armado con lo guardado.
 // Avance y récords se comparan con las sesiones de antes de esa. Los descansos salen de las notas de la sesión;
@@ -155,20 +199,27 @@ const RESUMEN_ACC = {
     // al terminar una sesión sin rutina se ofrece guardarla como rutina; la sesión queda guardada igual (Italo 2026-12-05)
     const r = RUT[S.rut], ofrecer = r && r.libre && S.logs.length && r.slots.length;
     const res = S.logs.length ? { ...resumenSesion(), retomar: { ...paraRetomar(), t: S.salidaAt || Date.now() } } : null;
+    const lib = ofrecer ? { id: r.id, nombre: nombreSugerido(r.slots), orden: libOrden() } : null;
     terminarSesion(); resetSession(true); S.home = true; window.scrollTo(0, 0);
-    if (ofrecer) S.libGuardar = { id: r.id, nombre: nombreSugerido(r.slots) };
-    if (res) { S.finRes = res; S.pag = 'resumen'; S.resAbre = Date.now(); }
+    if (lib) S.libGuardar = lib;
+    if (res) { res.lib = lib; S.finRes = res; S.pag = 'resumen'; S.resAbre = Date.now(); }
   },
   // volver a la sesión recién terminada (Italo 2026-12-23)
   resRetomar(v) { retomarSesion(+v); },
+  libPedir() { S.libGuardar = libPorGuardar(); },
   libGuardarNo() { S.libGuardar = null; },
+  // sin series anotadas no hay sesión que guardar: se conservan los ejercicios como rutina, o se descarta
+  libSinSeries() {
+    const r = RUT[S.rut]; S.finConf = false; if (!r || !r.libre || S.logs.length || !r.slots.length) return;
+    const g = { id: r.id, orden: libOrden() }; terminarSesion(); resetSession(true); guardarLibre(g, nombreSugerido(r.slots));
+    S.home = true; window.scrollTo(0, 0);
+  },
+  libDescartar() {
+    const r = RUT[S.rut]; S.finConf = false; if (!r || !r.libre || S.logs.length) return;
+    terminarSesion(); quitarRutina(S.rut); S.hoyVacio = false; S.home = true; window.scrollTo(0, 0); avisoBreve('Entrenamiento descartado');
+  },
   libGuardarSi() {
-    const g = S.libGuardar, k = g ? RUT.findIndex(r => r.id === g.id) : -1; S.libGuardar = null;
-    if (k < 0) return;
-    const el = document.getElementById('libNombre'), nom = ((el && el.value) || '').trim() || g.nombre;
-    // la misma rutina deja de ser interna: conserva su id y el de sus ejercicios, así la sesión ya hecha queda unida a ella
-    const r = RUT[k]; delete r.libre; r.name = nom;
-    RUT.splice(k, 1); const at = RUT.findIndex(interna); RUT.splice(at < 0 ? RUT.length : at, 0, r);
-    S.rut = RUT.indexOf(r); useDay(S.rut); S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
+    const g = S.libGuardar; S.libGuardar = null; if (!g) return;
+    const el = document.getElementById('libNombre'); guardarLibre(g, ((el && el.value) || '').trim() || g.nombre);
   },
 };

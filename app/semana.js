@@ -113,6 +113,7 @@ function viewInicio() {
   const vacia = !lista.some((t, k) => t && RUT[k].id !== S.edNueva);
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/paginas/entrenamiento.webp', empBoton(true))}
+    ${enCurso(S.rut) && RUT[S.rut] ? '' : empLibreBoton()}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span><button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></div>
     ${semHtml()}
@@ -172,9 +173,9 @@ const SEMANA_ACC = {
       for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].libre) RUT.splice(i, 1);
       RUT.push({ id: nuevoId(), name: 'Sin rutina', libre: true, last: null, slots: [] });
       S.rut = RUT.length - 1; useDay(S.rut); resetSession(true);
-      S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = true; S.irRutina = true; S.startAt = Date.now(); S.lastAct = Date.now();
+      S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = false; S.irRutina = true; S.startAt = Date.now(); S.lastAct = Date.now();
       // desde el carrusel de ejercicios: parte con ese ejercicio ya puesto
-      if (v && EX[v]) { DAY.push(nuevoSlot(v)); S.draft = makeDraft(0); S.hoyVacio = false; S.exAcc = null; S.exTodos = false; S.exZona = null; }
+      if (v && EX[v]) { DAY.push(nuevoSlot(v)); S.draft = makeDraft(0); S.exAcc = null; S.exTodos = false; S.exZona = null; }
 
     }
   },
