@@ -947,6 +947,12 @@ main.app.pasando { opacity: 0; }
 .rut-exs li > span:first-child { margin-right: var(--e1); }
 .rut-exs li > span + span { float: right; }
 .rut-start { display: flex; align-items: center; justify-content: center; gap: var(--e2); }
+.rut-borra { grid-column: 1 / -1; display: grid; gap: var(--e2); padding: var(--e1) var(--e1) var(--e2) var(--e3); scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.rut-ed.rut-bas { color: var(--bad); }
+/* con tres botones, en celulares angostos va solo el muñeco de frente para que se lea el nombre */
+@media (max-width: 389px) { .rut-item:has(.rut-bas) .bf-fig + .bf-fig { display: none; } }
+@media (max-width: 359px) { .rut-item:has(.rut-bas) .rut-go b { -webkit-line-clamp: 3; } }
+.rut-porque { margin: 0 0 var(--e2); }
 .rut-start svg { width: 13px; height: 13px; fill: currentColor; }
 .rut-stop { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--bad); background: var(--surface); color: var(--bad); display: grid; place-items: center; padding: 0; }
 .rut-stop svg { width: 12px; height: 12px; fill: currentColor; }
@@ -2596,6 +2602,7 @@ function act(a, v) {
   if (a !== 'edDel') S.edDelConf = null;
   if (a !== 'rutDel') { S.rutDelConf = false; S.rutDelNo = false; }
   if (a !== 'rutCancelar') S.rutCancConf = false;
+  if (a !== 'rutBorrar') S.rutBorra = null;
   if (a !== 'edDel' && a !== 'edMenu') S.slotMenu = null;
   if (a !== 'edDel') S.edNo = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
@@ -2627,6 +2634,7 @@ function quitarRutina(k) {
   S.lastDone = Math.max(0, en(idUlt)); S.edRut = Math.min(k, Math.max(0, RUT.length - 1)); S.ed = null;
   if (era) { S.rut = Math.max(0, RUT.findIndex(r => r.slots.length)); useDay(S.rut); resetSession(true); }
   else S.rut = Math.max(0, en(idRut));
+  rehacerPend(); // Series pendientes sale de tus rutinas: sin esta puede cambiar o irse
 }
 // Eliminar rutina desde Editar: cualquiera propia, también la última; pueden quedar cero rutinas (Italo 2026-12-14).
 const rutBorrable = k => !!RUT[k] && !interna(RUT[k]);
@@ -2677,7 +2685,7 @@ function empSheet() {
   const grupos = [...Array.from({ length: 7 }, (_, i) => (hoy + i) % 7).map(d => [d === hoy ? `Hoy · ${SEM_L[d]}` : SEM_L[d], conEx.filter(([x]) => dias(x).includes(d)), d]),
     ['Sin día', conEx.filter(([x]) => !dias(x).length)]].filter(([, xs]) => xs.length);
   const item = ([x, k], d) => `<div class="rut-item" data-a="empGo" data-v="${k}">
-      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicios · ~${rutMins(x.slots)}&nbsp;min</span>${d === hoy && comDia(x, hoy) && comDiaN(x) ? `<span class="rut-com">${comDiaN(x)} serie${comDiaN(x) > 1 ? 's' : ''} pendiente${comDiaN(x) > 1 ? 's' : ''}</span>` : ''}</span></span></button>
+      <button class="rut-go" data-a="empGo" data-v="${k}">${rutFoco(x)}<span style="min-width:0"><b>${esc(x.name)}</b><span class="rut-meta small muted"><span>${x.slots.length} ejercicio${x.slots.length === 1 ? '' : 's'} · ~${rutMins(x.slots)}&nbsp;min</span>${d === hoy && comDia(x, hoy) && comDiaN(x) ? `<span class="rut-com">${comDiaN(x)} serie${comDiaN(x) > 1 ? 's' : ''} pendiente${comDiaN(x) > 1 ? 's' : ''}</span>` : ''}</span></span></button>
       <span class="rut-play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
     </div>`;
   return `<div class="sheet-bg" data-a="empCerrar"><div class="sheet emp-sheet" data-a="noop">

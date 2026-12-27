@@ -239,14 +239,18 @@ function comodinId() {
   const k = `gym-comodin-${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
   try { let id = localStorage.getItem(k); if (!id) { id = nuevoId(); localStorage.setItem(k, id); } return id; } catch { return nuevoId(); }
 }
+// Se puede quitar por lo que queda de la semana (Franco 2026-12-27): ajustes.datos.comodinNo es el lunes de la semana en que se quitó.
+// Lo pendiente que se suma dentro de tus rutinas sigue igual.
+const semanaDeHoy = () => diaKey(lunesDe(new Date()));
+function comodinQuitar(v) { S.comodinNo = v; enCola(() => DB.ajustes.guardar({ comodinNo: v })); armarComodin(); }
 function armarComodin() {
   const k = RUT.findIndex(r => r.auto);
   if (k >= 0 && enCurso(k)) return; // el que estás haciendo no cambia hasta terminarlo
   const ids = ['rut', 'edRut', 'lastDone'].map(x => [x, RUT[S[x]] && RUT[S[x]].id]);
   const ver = S.rutVer != null && RUT[S.rutVer] ? RUT[S.rutVer].id : null;
   const antes = k >= 0 ? RUT.splice(k, 1)[0] : null;
-  // quien no tiene rutinas ni ha entrenado esta semana todavía no tiene nada que completar
-  const hay = PEND_LISTO && (RUT.some(r => !interna(r) && r.slots.length) || Object.values(BASE).some(v => v > 0));
+  // sin rutinas propias no hay nada que completar: antes, con una sola serie anotada, armaba una de 18 (Franco 2026-12-27)
+  const hay = PEND_LISTO && S.comodinNo !== semanaDeHoy() && RUT.some(r => !interna(r) && r.slots.length);
   const slots = hay ? planComodin(faltaDe(PEND, planSemana())) : [];
   if (slots.length) RUT.push({ id: antes ? antes.id : comodinId(), name: 'Series pendientes', auto: true, last: antes ? antes.last : null, slots });
   ids.forEach(([x, id]) => { const i = RUT.findIndex(r => r.id === id); S[x] = i >= 0 ? i : Math.min(S[x], RUT.length - 1); });
@@ -258,6 +262,10 @@ function armarComodin() {
 // Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const PEND_ACC = {
+  comodinQuitar() {
+    if (enCurso(RUT.findIndex(r => r.auto))) return;
+    comodinQuitar(semanaDeHoy()); avisoBreve('Series pendientes ya no sale esta semana', () => { comodinQuitar(null); render(); });
+  },
   recupNo() { S.recupNo = true; },
   recupSet(v) { const [j, n] = v.split(',').map(Number); if (!DAY[j]) return; S.extra = S.extra || {}; S.extra[j] = (S.extra[j] || 0) + n; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j); },
   recupEj(v) {
