@@ -1,4 +1,4 @@
-// Ejercicios: zonas y músculos, la lista con búsqueda y filtro por equipo, la ficha (cómo se hace), qué hacer con uno
+// Ejercicios: zonas y músculos, la lista con búsqueda y filtro por equipo, la ficha (cómo se hace), la ficha completa
 // (exAccSheet) y elegir uno para un slot (pickerHtml).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
@@ -133,16 +133,24 @@ function exTodosSheet() {
   </div></div>`;
 }
 function exAccSheet() {
-  const id = S.exAcc, x = EX[id], curso = enCurso(S.rut) && RUT[S.rut];
+  const id = S.exAcc, x = EX[id], d = { alts: [id] }, curso = enCurso(S.rut) && RUT[S.rut];
   const ruts = RUT.map((r, k) => [r, k]).filter(([r]) => !interna(r));
-  return `<div class="sheet-bg" data-a="exAccCerrar"><div class="sheet exa" data-a="noop">
-    <div class="exa-top">${exFoto(id, 'exa-pic')}<span style="min-width:0"><span class="eyebrow">${x.eq}</span><h2>${esc(x.n)}</h2><span class="small muted">${x.p.map(m => MUS[m]).join(', ')}</span></span>
-      <button class="exa-info" data-a="exInfo" data-v="${id}" aria-label="Cómo se hace">⋯</button></div>
+  // los sustitutos salen de la misma familia de movimiento; los parecidos, solo si hay pocos, como al cambiar uno en la sesión
+  const sus = sugAlts(d, 3), cerca = sugCerca(d, 2 - sirvenOcupado(d, sus)), filas = ids => `<div class="alts">${ids.map(o => altFila(o, null, 'exVerSus', o)).join('')}</div>`;
+  return `<div class="sheet-bg" data-a="exAccCerrar"><div class="sheet exi exa" data-a="noop">
+    ${(S.exAccDe || []).length ? `<button class="exa-volver" data-a="exAccAtras"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button>` : ''}
+    <div class="exa-tit"><span class="eyebrow">${x.eq}</span><h2>${esc(x.n)}</h2></div>
+    ${IMG[id] ? `<div class="exi-pics">${exMov(id)}</div>` : ''}
+    <div class="exa-mus"><div>${exiMus(x)}</div><div class="exi-fig">${exFoco(x)}</div></div>
     ${curso ? `<button class="btn primary block" data-a="exAccHoy">Agregar a ${esc(RUT[S.rut].name)} (en curso)</button>` : ''}
-    <button class="btn ${curso ? 'ghost' : 'primary'} block" data-a="empLibre" data-v="${id}">Entrenamiento rápido</button>
-    ${ruts.length ? `<button class="btn ghost block" data-a="exAccRut" aria-expanded="${!!S.exAccRut}">Agregar a una rutina</button>
-    ${S.exAccRut ? `<div class="exa-ruts">${ruts.map(([r, k]) => `<button data-a="exAccRutGo" data-v="${k}">${esc(r.name)}</button>`).join('')}</div>` : ''}` : ''}
-    <button class="btn ghost block" data-a="exAccNueva">+ Crear rutina con este ejercicio</button>
+    <button class="btn ${curso ? 'ghost' : 'primary'} block" data-a="exAccRut" aria-expanded="${!!S.exAccRut}">Agregar a una rutina</button>
+    ${S.exAccRut ? `<div class="exa-ruts">${ruts.map(([r, k]) => `<button data-a="exAccRutGo" data-v="${k}">${esc(r.name)}</button>`).join('')}<button data-a="exAccNueva">+ Crear rutina nueva</button></div>` : ''}
+    <button class="btn ghost block" data-a="empLibre" data-v="${id}">Entrenamiento rápido</button>
+    <h3 class="exi-h">Ejercicios sustitutos</h3>
+    ${sus.length ? `<p class="small muted cambia-dif">Hacen el mismo movimiento.</p>${filas(sus)}` : ''}
+    ${cerca.ids.length ? `<span class="eyebrow alt-sec">Parecidos, no iguales</span><p class="small muted cambia-dif">${cerca.d}</p>${filas(cerca.ids)}` : ''}
+    ${sus.length + cerca.ids.length ? '' : '<p class="small muted cambia-dif">Ningún otro ejercicio hace este mismo movimiento.</p>'}
+    ${exiTecnica(id)}
   </div></div>`;
 }
 
@@ -176,18 +184,26 @@ function exFoco(e) {
   const lv = {}; e.s.forEach(m => lv[m] = { v: .5 }); e.p.forEach(m => lv[m] = { v: 1 });
   return `<span class="bf-fig">${window.MUNECO.html(lv, 'frente', true)}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda', true)}</span>`;
 }
-function exInfoSheet(id) {
-  const x = EX[id], t = TEC[id] || { como: [x.tec], ojo: [] };
-  const enSesion = S.tab === 'hoy' && S.exInfoSlot != null && DAY[S.exInfoSlot] && exIdOf(S.exInfoSlot) === id;
+// lo que comparten la ficha de la sesión (exInfoSheet) y la de la lista de ejercicios (exAccSheet)
+function exiMus(x) {
   const mus = (l, clase, t) => l.length ? `<p class="exi-mus ${clase}"><i aria-hidden="true"></i><span><b>${t}:</b> ${l.map(m => MUS[m]).join(', ')}</span></p>` : '';
+  return mus(x.p, '', 'Principal') + mus(x.s, 'sec', 'Secundario');
+}
+function exiTecnica(id) {
+  const t = TEC[id] || { como: [EX[id].tec], ojo: [] };
+  return `<h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
+    ${t.ojo.length ? `<h3 class="exi-h">Cosas que cuidar</h3><ul class="exi-l ojo">${t.ojo.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}`;
+}
+function exInfoSheet(id) {
+  const x = EX[id];
+  const enSesion = S.tab === 'hoy' && S.exInfoSlot != null && DAY[S.exInfoSlot] && exIdOf(S.exInfoSlot) === id;
   return `<div class="sheet-bg" data-a="exInfoClose"><div class="sheet exi" data-a="noop">
     <span class="eyebrow">${x.eq}</span><h2>${x.n}</h2>
     ${IMG[id] ? `<div class="exi-pics">${exMov(id)}</div>` : ''}
     ${enSesion && !conAyuda('cambiar') ? '<button class="btn ghost block" data-a="exInfoCambia">Cambiar a un ejercicio sustituto</button>' : ''}
-    <div>${mus(x.p, '', 'Principal')}${mus(x.s, 'sec', 'Secundario')}</div>
+    <div>${exiMus(x)}</div>
     <div class="exi-fig">${exFoco(x)}</div>
-    <h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
-    ${t.ojo.length ? `<h3 class="exi-h">Cosas que cuidar</h3><ul class="exi-l ojo">${t.ojo.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
+    ${exiTecnica(id)}
     ${enSesion && conAyuda('cambiar') && DAY[S.exInfoSlot].alts.length > 1 ? '<button class="btn ghost block" data-a="exInfoOcupada">Está ocupado: usar un reemplazo</button>' : ''}
     <button class="btn primary block" data-a="exInfoClose">Entendido</button>
   </div></div>`;
@@ -200,12 +216,16 @@ const exCoincide = (e, q) => { const t = exSinTilde([e.n, e.eq, ...e.p.map(m => 
 // Lo que se agrega a una rutina tuya durante el entrenamiento va solo por hoy: sale al terminar (2026-12-24, pendiente desde la v1).
 // Para dejarlo fijo está «Agregar a una rutina» o Editar. Sin rutina y Series pendientes no son rutinas guardadas: ahí se queda.
 const soloHoy = d => interna(RUT[S.rut]) ? d : { ...d, recup: true };
+const exaArriba = () => { const h = document.querySelector('.exa'); if (h) h.scrollTop = 0; };
 // Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const EJERCICIOS_ACC = {
   // carrusel de ejercicios de Entrenamiento (Italo 2026-12-05): tocar uno ofrece qué hacer con él
-  exVer(v) { S.exAcc = v; S.exAccRut = false; },
-  exAccCerrar() { S.exAcc = null; S.exAccRut = false; },
+  exVer(v) { S.exAcc = v; S.exAccRut = false; S.exAccDe = []; },
+  // un sustituto abre su propia ficha, desde arriba; «Volver» regresa a la anterior
+  exVerSus(v) { S.exAccDe = [...(S.exAccDe || []), S.exAcc]; S.exAcc = v; S.exAccRut = false; exaArriba(); },
+  exAccAtras() { const de = [...(S.exAccDe || [])]; S.exAcc = de.pop() || null; S.exAccDe = de; S.exAccRut = false; exaArriba(); },
+  exAccCerrar() { S.exAcc = null; S.exAccRut = false; S.exAccDe = []; },
   exTodos() {
     // desde Entrenamiento abre la hoja con todos los músculos; dentro de la ventana de ejercicios solo saca el filtro
     if (!S.exTodos) { S.exZona = 'Todos'; return; }
