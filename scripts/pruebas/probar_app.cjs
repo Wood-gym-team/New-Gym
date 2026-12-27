@@ -1601,6 +1601,8 @@ async function correr(br, nombre, f) {
     const pg = await cx.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', e => errores.push(e.message));
     await pg.goto(s.url); await pg.waitForSelector('nav.tabs');
     await hasta(() => pg.evaluate(() => RUT.filter(r => !r.auto).length === 3 && !DB.estado().sincronizando), 'bajar los datos');
+    // bajar no basta: la app lee el registro otra vez después, y una prueba podía partir con el historial todavía vacío (2026-12-27)
+    await hasta(() => pg.evaluate(() => HIST.length > 10 && PEND_LISTO && !leyendo), 'leer el historial');
     await f({ pg, s });
     if (errores.length && !f.conErrores) throw new Error(`errores en la página: ${errores.join(' | ')}`);
     console.log(`   ok     ${nombre}`); return true;
