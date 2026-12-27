@@ -1056,6 +1056,22 @@ const PRUEBAS = {
     // y se puede volver al de siempre
     await pg.locator(`${carta} .ej-cambia`).tap(); await pg.locator('.cambia-sheet [data-a="cambiaA"]').first().tap(); igual(await pg.evaluate(si => exIdOf(si), si), alts[0], 'de vuelta');
   },
+  // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
+  async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {
+    const sug = id => pg.evaluate(id => sugAlts({ alts: [id] }, 3), id), hay = async (id, si, no) => { const x = await sug(id); igual([si.filter(i => !x.includes(i)), no.filter(i => x.includes(i))], [[], []], `${id}: ${x}`); };
+    await hay('peso_muerto_rumano', ['rumano_mancuernas'], ['hip_thrust', 'extension_espalda']);
+    await hay('hip_thrust', ['hip_thrust_maquina'], ['rumano_mancuernas', 'rumano_smith']);
+    await hay('gemelos_de_pie', ['gemelos_smith'], ['gemelos_sentado', 'gemelos_sentado_mancuerna']);
+    await hay('prensa', ['hack_smith'], ['extension_cuadriceps', 'prensa_horizontal']);
+    await hay('press_banca_barra', ['press_banca_mancuernas', 'press_banca_maquina'], ['flexiones_pared', 'press_cerrado_barra']);
+    await hay('jalon_pecho', ['dominadas_asistidas'], ['muscle_up', 'dominada_arquera']);
+    igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const a = EX[id]; return sugAlts({ alts: [id] }, 9).some(x => EX[x].g !== a.g || EX[x].p[0] !== a.p[0] || EX[x].dif && !a.dif); })), [], 'ninguno se sale de su familia');
+    // pocos iguales: se ofrecen parecidos aparte, y dice qué cambia; con ninguno, también lo dice
+    const hoja = id => pg.evaluate(id => { act('empLibre'); S.cambia = null; DAY.length = 0; DAY.push(nuevoSlot(id)); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return document.querySelector('.cambia-sheet').innerText; }, id);
+    igual(/Parecidos, no iguales\s+Sostienes el cuerpo y cuesta más graduarlo\./.test(await hoja('extension_cuadriceps')), true, 'parecidos con su diferencia');
+    igual((await hoja('press_banca_barra')).includes('Parecidos'), false, 'con sustitutos de verdad no salen parecidos');
+    igual((await hoja('rotacion_interna_polea')).includes('Ningún otro ejercicio hace este mismo movimiento.'), true, 'sin sustitutos lo dice');
+  },
   async 'cambiar ejercicio sin reemplazos: sugiere parecidos y deja buscar cualquiera'({ pg }) {
     await pg.evaluate(() => { act('empLibre'); act('addToday', ''); act('pickEx', 'press_banca_barra'); }); await hasta(() => pg.evaluate(() => !S.home && !!document.querySelector('.ej-cambia')), 'entrar');
     igual(await pg.locator('.slot-line').innerText(), '1. Press de banca con barra', 'título'); await pg.locator('.ej-cambia').tap();

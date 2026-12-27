@@ -198,6 +198,11 @@
   - Al tocarlo salen los reemplazos con foto y nombre, y un toque cambia. Son dos toques en vez de uno. Si hay menos de cuatro opciones, abajo sugiere parecidos en «También sirven» y deja buscar cualquiera; el que elijas ahí queda también como reemplazo en la rutina.
   - En Editar rutina los recuadros dicen «Tu ejercicio» y «Si está ocupado». En «Ordena tus opciones» van números.
   - En la base se sigue guardando igual (A, B o C).
+- **Los sustitutos hacen el mismo movimiento** (Franco, 2026-12-27: "que tengan los mismos movimientos biomecánicos y estimulen los mismos músculos… respaldados científicamente"). Reemplaza la regla «mismo patrón y músculo principal».
+  - Cada ejercicio está en una familia (`data/sustitutos.json`) y solo se sugieren los de la suya. No se rellena con otros: si hay pocos, los «Parecidos, no iguales» van aparte y dicen qué cambia.
+  - No se sugiere la misma máquina como primera salida, ni un ejercicio avanzado para uno que no lo es.
+  - Vale también para las rutinas que arma la app y las rutinas base. Lo que la persona ya eligió no se toca.
+  - Estudios, criterio y lo que no está probado: `docs/sustitutos.md`.
 - **Slot nuevo parte vacío** (Italo, 2026-12-02): "Crear rutina" y "+ Agregar slot" no abren el buscador; agregan un slot vacío con las opciones A/B/C. La A dice "Agregar ejercicio"; al elegirla se sugieren B y C para confirmar (✓ / Otro). Desde el 2026-12-03 agregar un ejercicio dentro de la sesión también parte con el slot vacío.
 - **Lo agregado durante el entrenamiento va solo por hoy** (2026-12-24, faltante anotado desde la v1): «+ Agregar ejercicio a hoy» y «Agregar a … (en curso)» ya no quedan en la rutina guardada; salen al terminar. Para dejarlo fijo está «Agregar a una rutina» o Editar. En un entrenamiento sin rutina se conservan, para poder guardarlo como rutina.
 - Técnica por ejercicio con los tres puntitos de la foto; drop sets; biseries entre slots seguidos; descanso con barra y ±15 s; agregar ejercicio entre slots; deslizar para borrar serie. (2026-11-25)

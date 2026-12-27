@@ -23,6 +23,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
+- [ ] **Sustitutos: que Italo o alguien que sepa de biomecánica revise las 92 familias** (2026-12-27, `docs/sustitutos.md`), y pasar el conector de IA a esas familias.
 - [ ] **«Cambiar ejercicio» en vez de «slot» y A, B, C: que Franco e Italo lo prueben antes de fusionar** (2026-12-27). A/B/C a la vista es idea de Italo. Mostrarle que cambiar ahora son dos toques y que las opciones ya no se arrastran en la sesión.
 - [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
@@ -95,6 +96,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-27 · Claude (hilo de Franco) · Sustitutos con el mismo movimiento
+
+- **Qué se hizo:** los 361 ejercicios quedaron en 92 familias según cómo se mueven, con estudios (`data/sustitutos.json`, `docs/sustitutos.md`). Antes, 475 de 1.033 sugerencias eran de otra familia. En «Cambiar ejercicio», si hay pocos sustitutos, salen aparte «Parecidos, no iguales» con lo que cambia.
+- **Rutinas base:** en Pierna, `hip_thrust` y `gemelos_sentado` ya no son reemplazo de rumano y gemelos de pie; entraron `rumano_smith` y `gemelos_smith`. Las rutinas ya guardadas no cambian.
+- **Queda pendiente:** que alguien que sepa de biomecánica revise las familias, y que el conector de IA (`supabase/functions/mcp`) use las familias: hoy sigue con patrón y músculo.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
 
 ## 2026-12-27 · Claude (hilo de Franco) · «Cambiar ejercicio», sin «slot» ni letras
 

@@ -1,5 +1,5 @@
 {
-  "_nota": "Rutinas base para quien parte (Italo 2026-12-05). Son plantillas: la persona las copia a sus rutinas y las edita. Sin días numerados ni orden obligatorio. Cada slot lleva sus alternativas A/B/C (mismo patrón y músculo principal), series y rango de reps. Partir con máquinas y poleas, que son más fáciles de aprender. Después de editar, corre python3 scripts/armar_catalogo.py.",
+  "_nota": "Rutinas base para quien parte (Italo 2026-12-05). Son plantillas: la persona las copia a sus rutinas y las edita. Sin días numerados ni orden obligatorio. Cada slot lleva sus alternativas A/B/C (de la misma familia o de una parecida, ver data/sustitutos.json), series y rango de reps. Partir con máquinas y poleas, que son más fáciles de aprender. Después de editar, corre python3 scripts/armar_catalogo.py.",
   "planes": [
     {
       "id": "cuerpo_completo",
@@ -41,10 +41,10 @@
           "nombre": "Pierna",
           "slots": [
             { "alts": ["prensa", "hack_smith", "sentadilla"], "series": 3, "reps": [10, 12] },
-            { "alts": ["rumano_mancuernas", "peso_muerto_rumano", "hip_thrust"], "series": 3, "reps": [8, 12] },
+            { "alts": ["rumano_mancuernas", "peso_muerto_rumano", "rumano_smith"], "series": 3, "reps": [8, 12] },
             { "alts": ["extension_cuadriceps", "sissy"], "series": 2, "reps": [12, 15] },
             { "alts": ["curl_femoral_tumbado", "curl_femoral_sentado"], "series": 2, "reps": [10, 15] },
-            { "alts": ["gemelos_de_pie", "gemelos_sentado", "gemelos_prensa"], "series": 2, "reps": [12, 15] },
+            { "alts": ["gemelos_de_pie", "gemelos_prensa", "gemelos_smith"], "series": 2, "reps": [12, 15] },
             { "alts": ["crunch_polea", "elevacion_piernas"], "series": 2, "reps": [12, 15] }
           ]
         }
@@ -81,10 +81,10 @@
           "nombre": "Pierna",
           "slots": [
             { "alts": ["prensa", "hack_smith", "sentadilla"], "series": 3, "reps": [10, 12] },
-            { "alts": ["rumano_mancuernas", "peso_muerto_rumano", "hip_thrust"], "series": 3, "reps": [8, 12] },
+            { "alts": ["rumano_mancuernas", "peso_muerto_rumano", "rumano_smith"], "series": 3, "reps": [8, 12] },
             { "alts": ["extension_cuadriceps", "sissy"], "series": 2, "reps": [12, 15] },
             { "alts": ["curl_femoral_tumbado", "curl_femoral_sentado"], "series": 2, "reps": [10, 15] },
-            { "alts": ["gemelos_de_pie", "gemelos_sentado", "gemelos_prensa"], "series": 2, "reps": [12, 15] },
+            { "alts": ["gemelos_de_pie", "gemelos_prensa", "gemelos_smith"], "series": 2, "reps": [12, 15] },
             { "alts": ["crunch_polea", "elevacion_piernas"], "series": 2, "reps": [12, 15] }
           ]
         }

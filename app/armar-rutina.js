@@ -10,7 +10,7 @@
 //     EX: catálogo (CATALOGO.EX), META: mínimo y máximo de series semanales por músculo
 //   → { n, veces, rutinas: [{ n, slots: [{ alts, sets, reps }] }], semana: { músculo: series ponderadas } }
 //
-// Reglas que respeta (DECISIONES.md): cada slot con alternativas A/B/C del mismo patrón y músculo principal;
+// Reglas que respeta (DECISIONES.md): cada slot con alternativas A/B/C de la misma familia (data/sustitutos.json);
 // conteo ponderado (principal 1, secundario 0,5); rangos de reps para la regla de progresión con RIR 1-2;
 // las rutinas se nombran por lo que trabajan, sin días numerados ni orden.
 (function (raiz) {
@@ -77,12 +77,12 @@
       .sort(([ia, a], [ib, b]) => lugar(ia) - lugar(ib) || (b.b ? 1 : 0) - (a.b ? 1 : 0) || eqOrden.indexOf(a.eq) - eqOrden.indexOf(b.eq) || (b.comp - a.comp));
   }
 
-  // A/B/C: la primera opción y hasta dos más del mismo patrón y músculo principal; "vez" rota la A entre variantes
+  // A/B/C: la primera opción y hasta dos más de su misma familia (data/sustitutos.json); "vez" rota la A entre variantes
   function alternativas(tipo, EX, eqOrden, vez, pref) {
     const ops = opciones(tipo, EX, eqOrden, pref);
     if (!ops.length) return null;
     const a = ops[vez % Math.min(ops.length, 2)];
-    const mismas = ops.filter(([id, e]) => id !== a[0] && e.pat === a[1].pat && e.p[0] === a[1].p[0]);
+    const mismas = ops.filter(([id, e]) => id !== a[0] && e.g === a[1].g && !e.dif);
     return [a[0], ...mismas.slice(0, 2).map(([id]) => id)];
   }
 

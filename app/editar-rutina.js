@@ -20,7 +20,7 @@ function edPagina() {
 // opción, se intercambian; si no, la reemplaza.
 const ASA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg>';
 function altOtros(d, sin) {
-  const a = EX[d.alts[0]] || {}, p = a.p || [], pt = x => (x.p[0] === p[0] ? 2 : 0) + (x.pat === a.pat ? 2 : 0) + (x.p.some(m => p.includes(m)) || x.s.some(m => p.includes(m)) ? 1 : 0);
+  const a = EX[d.alts[0]] || {}, p = a.p || [], cerca = CERCA[a.g]?.f || [], pt = x => (x.g === a.g ? 6 : cerca.includes(x.g) ? 3 : 0) + (x.p[0] === p[0] ? 2 : 0) + (x.pat === a.pat ? 2 : 0) + (x.p.some(m => p.includes(m)) || x.s.some(m => p.includes(m)) ? 1 : 0);
   return Object.entries(EX).filter(([id]) => !(sin || d.alts).includes(id))
     .sort((x, y) => pt(y[1]) - pt(x[1]) || x[1].n.localeCompare(y[1].n, 'es'));
 }
@@ -95,17 +95,41 @@ function altSoltar(d, src, t) {
   if (a.length > Math.max(3, MAXALT - 1)) d.noSug = [...(d.noSug || []), a.pop()];
 }
 
-// Alternativas sugeridas para un slot: mismo patrón y músculo principal que la opción A,
-// primero las de otro equipo. Se muestran aparte y hay que confirmarlas (Italo 2026-11-30).
-function sugAlts(d, n) {
-  const a = EX[d.alts[0]]; if (!a) return [];
-  const no = d.noSug || [], falta = n ?? Math.max(0, 3 - d.alts.length); if (!falta) return [];
-  const eqs = d.alts.map(x => EX[x] && EX[x].eq);
-  return Object.entries(EX)
-    .filter(([id, e]) => !d.alts.includes(id) && !no.includes(id) && e.p[0] === a.p[0] && e.pat === a.pat)
-    .sort((x, y) => eqs.includes(x[1].eq) - eqs.includes(y[1].eq))
-    .slice(0, falta).map(([id]) => id);
+// ---------- Sustitutos (Franco 2026-12-27) ----------
+// Cada ejercicio está en una familia (data/sustitutos.json): misma articulación que manda, mismo músculo principal y posición
+// parecida. Dentro de ella van primero los que piden una carga y un esfuerzo similares y usan otro equipo, porque se
+// cambia cuando el equipo está ocupado. El criterio y los estudios: docs/sustitutos.md.
+const FATIGA = { baja: 0, media: 1, alta: 2 }, CERCA = CATALOGO.CERCA;
+function costoCambio(a, b) {
+  const todos = new Set([...a.s, ...b.s]), comunes = a.s.filter(m => b.s.includes(m)).length;
+  return ((a.fac || 0) !== (b.fac || 0) ? 8 : 0) + ((a.dif || 0) !== (b.dif || 0) ? 8 : 0) // muy liviano o muy difícil para el que reemplaza
+    + Math.abs(FATIGA[a.fat] - FATIGA[b.fat]) * 2 + (todos.size ? (1 - comunes / todos.size) * 2 : 0)
+    + (a.comp !== b.comp ? 2 : 0) + (!a.seg !== !b.seg ? 4 : 0) + (!a.lado !== !b.lado ? 1 : 0)
+    + (b.eq === 'Sin máquina' && b.cuerpo && !a.cuerpo ? 4 : 0) // levantar todo el cuerpo: no cualquiera pasa del jalón a la dominada
+    + (a.pu && a.pu === b.pu ? 6 : 0) // la misma máquina: si está ocupada no sirve
+    + (b.eq === 'Banda elástica' && a.eq !== b.eq ? 3 : 0) - (b.b ? 1 : 0);
 }
+// Los n mejores de esas familias. Cada uno que entra encarece repetir su equipo, así salen variados.
+function mejoresCambios(d, familias, n, fuera = []) {
+  const a = EX[d.alts[0]]; if (!a) return [];
+  const no = [...d.alts, ...(d.noSug || []), ...fuera], eqs = d.alts.map(x => EX[x] && EX[x].eq), pus = [], res = [];
+  const xs = Object.entries(EX).filter(([id, e]) => !no.includes(id) && familias.includes(e.g) && e.p[0] === a.p[0] && (!e.dif || a.dif))
+    .map(([id, e]) => ({ id, eq: e.eq, pu: e.pu, c: costoCambio(a, e) + familias.indexOf(e.g) * 2 }));
+  while (res.length < n && xs.length) {
+    const pt = x => x.c + (eqs.includes(x.eq) ? 3 : 0) + (x.pu && pus.includes(x.pu) ? 3 : 0); let k = 0;
+    xs.forEach((x, i) => { if (pt(x) < pt(xs[k])) k = i; });
+    const [x] = xs.splice(k, 1); res.push(x.id); eqs.push(x.eq); pus.push(x.pu);
+  }
+  return res;
+}
+// Sustitutos de verdad: solo de la misma familia. Si no hay, no se rellena con otros (Italo 2026-11-30: hay que confirmarlos)
+function sugAlts(d, n) {
+  const a = EX[d.alts[0]], falta = n ?? Math.max(0, 3 - d.alts.length);
+  return a && falta ? mejoresCambios(d, [a.g], falta) : [];
+}
+// Parecidos: sirven si no hay más, y siempre se dice qué cambia. Un sustituto que usa el mismo equipo ocupado no cuenta.
+const sirvenOcupado = (d, ids) => { const a = EX[d.alts[0]]; return ids.filter(id => EX[id].eq !== a.eq && !(a.pu && EX[id].pu === a.pu)).length; };
+function sugCerca(d, n) { const c = CERCA[(EX[d.alts[0]] || {}).g]; return c && n > 0 ? { ids: mejoresCambios(d, c.f, n), d: c.d } : { ids: [], d: '' }; }
 // Las opciones del slot como se ven en Sesión (fotos A/B/C), más las sugeridas por confirmar.
 // Qué es cada recuadro, en vez de las letras A, B y C (Franco 2026-12-27)
 const ED_ROT = '<div class="ed-rot small muted"><span>Tu ejercicio</span><span>Si está ocupado</span></div>';

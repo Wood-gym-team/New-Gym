@@ -4,7 +4,7 @@
     python3 scripts/armar_catalogo.py
 
 La app publicada solo ve la carpeta app/, así que el catálogo se copia ahí.
-Correrlo cada vez que cambie data/ejercicios.json, data/musculos.json o data/rutinas-base.json.
+Correrlo cada vez que cambie data/ejercicios.json, data/musculos.json, data/sustitutos.json o data/rutinas-base.json.
 verificar.sh avisa si quedó desactualizado.
 """
 import json
@@ -34,6 +34,11 @@ def main():
     mus = json.loads((RAIZ / "data/musculos.json").read_text(encoding="utf-8"))
 
     MUS = {CORTO[k]: g["nombre"] for k, g in mus["grupos"].items()}
+    # qué ejercicio reemplaza a cuál (Franco 2026-12-27): familia de cada uno y las parecidas
+    sus = json.loads((RAIZ / "data/sustitutos.json").read_text(encoding="utf-8"))
+    FAMILIA = {i: f["id"] for f in sus["familias"] for i in f["ejercicios"]}
+    PUESTO = {i: n for n, g in enumerate(sus["mismo_puesto"], 1) for i in g}  # usan la misma máquina
+    CERCA = {f["id"]: {"f": f["parecidas"], "d": f["diferencia"]} for f in sus["familias"] if f.get("parecidas")}
     EX = {}
     for e in ej:
         como = e.get("pasos") or [e["tecnica"]]  # texto propio (2026-12-09)
@@ -45,6 +50,12 @@ def main():
             "comp": e["mecanica"] == "compuesto",
             "fat": e["fatiga"],
             "pat": e["patron"],
+            # familia de sustitutos; liviano (la carga puede quedar corta), avanzado (pide mucha técnica o fuerza), de a un lado
+            "g": FAMILIA[e["id"]],
+            **({"fac": 1} if e["id"] in sus["livianos"] else {}),
+            **({"dif": 1} if e["id"] in sus["avanzados"] else {}),
+            **({"pu": PUESTO[e["id"]]} if e["id"] in PUESTO else {}),
+            **({"lado": 1} if e["id"] in sus["un_lado"] else {}),
             "tec": e["tecnica"],
             # otras formas de decirlo, para el buscador (Italo 2026-12-09): sinónimos y el nombre en inglés
             "alias": list(dict.fromkeys(e.get("alias", []) + ([e["fedb_id"].replace("_", " ").replace("-", " ").strip()] if e.get("fedb_id") else []))),
@@ -73,7 +84,7 @@ def main():
                                                       for d in r["slots"]]} for r in p["rutinas"]]} for p in base]
     salida = (
         "// Generado por scripts/armar_catalogo.py desde data/. No editar a mano.\n"
-        "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE}, ensure_ascii=False, indent=0) + ";\n"
+        "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE, "CERCA": CERCA}, ensure_ascii=False, indent=0) + ";\n"
     )
     MCP = {"MUS": MUS, "EX": {k: {c: v[c] for c in ("n", "eq", "p", "s", "comp", "fat", "pat", "tec", "cuerpo", "seg") if c in v} for k, v in EX.items()}}
     salida_mcp = json.dumps(MCP, ensure_ascii=False, indent=0) + "\n"
