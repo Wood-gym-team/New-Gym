@@ -83,7 +83,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 
 ## 5. Vocabulario
 
-- **Slot**: hueco de la rutina definido por patrón de movimiento, con 3 alternativas A/B/C.
+- **Slot**: hueco de la rutina definido por patrón de movimiento, con 3 alternativas A/B/C. Es una palabra del código: en pantalla se dice «ejercicio» y «reemplazo», sin letras (Franco, 2026-12-27).
 - **RIR**: repeticiones en reserva. RIR 0 = fallo.
 - **Compuesto / aislado**: varias articulaciones (sentadilla, remo) vs. un músculo (curl, laterales).
 - **Serie dura**: a RIR 0-3, la que cuenta para el volumen.

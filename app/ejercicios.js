@@ -186,7 +186,7 @@ function exInfoSheet(id) {
     <div class="exi-fig">${exFoco(x)}</div>
     <h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
     ${t.ojo.length ? `<h3 class="exi-h">Cosas que cuidar</h3><ul class="exi-l ojo">${t.ojo.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
-    ${S.tab === 'hoy' && S.exInfoSlot != null && DAY[S.exInfoSlot] && DAY[S.exInfoSlot].alts.length > 1 && exIdOf(S.exInfoSlot) === id ? '<button class="btn ghost block" data-a="exInfoOcupada">Está ocupada: usar otra opción</button>' : ''}
+    ${S.tab === 'hoy' && S.exInfoSlot != null && DAY[S.exInfoSlot] && DAY[S.exInfoSlot].alts.length > 1 && exIdOf(S.exInfoSlot) === id ? '<button class="btn ghost block" data-a="exInfoOcupada">Está ocupado: usar un reemplazo</button>' : ''}
     <button class="btn primary block" data-a="exInfoClose">Entendido</button>
   </div></div>`;
 }
@@ -274,7 +274,7 @@ const EJERCICIOS_ACC = {
       if (S.sugRep) DAY[S.ed].noSug = [...(DAY[S.ed].noSug || []), S.sugRep];
     }
     if (S.sugRep) { S.sugRep = null; S.pick = null; afterAltEdit(); S.ed = S.sugPrevEd; return; }
-    if (S.altHoy) { S.altHoy = false; S.pick = null; afterAltEdit(); S.ed = S.altHoyPrev; return; }
+    if (S.altHoy) { S.altHoy = false; S.pick = null; afterAltEdit(); S.ed = S.altHoyPrev; if (S.cambiaPick != null && DAY[S.cambiaPick]?.alts.includes(v)) ponerOpcion(S.cambiaPick, DAY[S.cambiaPick].alts.indexOf(v)); S.cambiaPick = null; return; }
     S.pick = null; afterAltEdit();
   },
 };

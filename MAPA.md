@@ -28,7 +28,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
   semana.js            pantalla de Entrenamiento (viewInicio): pizarra de los días de la semana (semHtml, semCump), agregar a un día vacío (semAgregaSheet) y lista de rutinas
   editar-rutina.js     Editar rutina (edPagina, viewRutina, edTiles, sugAlts) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
-  sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, rirPideHtml (el RIR al marcar), malDe/casillaVal/malHtml (casilla con un número imposible), foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
+  sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, cambiaFila y cambiaSheet (el ejercicio y su lista de reemplazos), rirPideHtml (el RIR al marcar), malDe/casillaVal/malHtml (casilla con un número imposible), foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
   segundos.js          ejercicios por tiempo (enSeg, serieEnSeg, rangoDe, rangoTxt, planSeg, mensajeSeg) y el cronómetro de la serie (cronoHtml, cronoParar, cronoTick, SEG_ACC)
   ritmo.js             tiempos reales de la persona (ritmo, serSeg, serMins, cambioMins) y cuánto descansó la última vez (descansoAntes)
@@ -36,7 +36,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), guardar como rutina un entrenamiento sin rutina (libPorGuardar, slotsDeSeries, guardarLibre), borrar el que está en curso (borrarSesion), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
   guardar.js           lo que se guarda: enCola (fila de escrituras), guardarTodo/restaurarSesion (sesión en curso en el celular), calzarSesion (si la rutina cambió desde otro dispositivo), apartarSesion (si no deja abrir la app), registrarSerie/cambiarSerie/borrarSerie; ponerPerfil (datos personales: si es mujer, cambia los dibujos y el muñeco de Inicio)
                        y drops, terminarSesion, recargarRegistro/leerRegistro, cargarRutinas, cargarAjustes. Todo pasa por DB (datos/)
-  marcar.js            lo que se toca en la sesión: marcarSerie, deshacerSerie, quitarSerie, paraVolver (el «Deshacer» del aviso), drops, casillas, ponerMal/quitarMal, deslizar para eliminar, mover opción (op) o slot (lp),
+  marcar.js            lo que se toca en la sesión: marcarSerie, deshacerSerie, quitarSerie, paraVolver (el «Deshacer» del aviso), drops, casillas, ponerMal/quitarMal, deslizar para eliminar, mover slot (lp),
                        y el toque de todos los botones (se carga DESPUÉS de index.html y antes que arrastrar.js)
   arrastrar.js         los arrastres de Entrenamiento y Editar rutina: opciones (ap), slots (ea), lista de rutinas (rp) y semana (sc)
                        (se carga DESPUÉS de marcar.js y antes que burbuja.js)

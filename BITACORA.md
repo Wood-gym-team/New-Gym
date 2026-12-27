@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-27 | Hilo Claude de Franco, «Cambiar ejercicio» | `claude/quirky-rubin-av58an` | Tarjeta del ejercicio en la sesión y Editar rutina, sin «slot» ni letras: `app/sesion.js`, `app/editar-rutina.js`, `app/index.html`. PR en borrador, espera a Italo |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
@@ -22,7 +23,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
-- [ ] **Sacar la palabra «slot» y las letras A, B y C a la vista** (Franco, 2026-12-27: un usuario nuevo no entiende qué son). Propuesta: «1. Press de banca» y un botón «¿Ocupada? Cambiar» con los reemplazos adentro. Va en otro PR y lo tiene que ver Italo, porque A/B/C a la vista es idea suya.
+- [ ] **«Cambiar ejercicio» en vez de «slot» y A, B, C: que Franco e Italo lo prueben antes de fusionar** (2026-12-27). A/B/C a la vista es idea de Italo. Mostrarle que cambiar ahora son dos toques y que las opciones ya no se arrastran en la sesión.
 - [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
 - [ ] **Entrenamiento, lo que sigue** (auditado con la skill de UX/UI, 2026-12-27; Franco pidió primero los errores):
@@ -94,6 +95,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-27 · Claude (hilo de Franco) · «Cambiar ejercicio», sin «slot» ni letras
+
+- **Qué se hizo:** Franco no entendía qué era «slot» ni para qué servían A, B y C. La tarjeta muestra el ejercicio de ahora y el botón «Cambiar ejercicio · ¿Está ocupado o no puedes?»; los reemplazos están adentro, con foto y nombre. En Editar rutina los recuadros dicen «Tu ejercicio» y «Si está ocupado».
+- **Se sacó a propósito:** arrastrar las opciones en la sesión, porque ya no están a la vista. Se ordenan en «Ordena tus opciones» y en Editar rutina. Las pruebas de ese arrastre se pasaron a esos dos lugares.
+- **Queda pendiente:** probarlo en iPhone y Android, y que lo vea Italo. No fusionar antes.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
 
 ## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Entrenamiento rápido que no se pierde
 
