@@ -138,6 +138,7 @@ function faltaMins() {
 // Lo que falta y, con el cronómetro corriendo o antes de partir, a qué hora termina (Italo 2026-12-26)
 function faltaTxt() {
   const min = faltaMins(), left = Math.ceil(min - .5);
+  if (!DAY.length) return ''; // entrenamiento rápido sin ejercicios: todavía no hay nada que terminar
   if (S.startAt && !min) return 'terminada';
   const hora = S.pausedAt ? '' : `<span class="nw">fin ~${hhmm(Date.now() + min * 60e3)}</span>`;
   return `<span class="nw">${S.startAt ? `faltan ~${Math.max(1, left)} min` : `rutina de ~${left} min`}</span>${min ? hora : ''}`;

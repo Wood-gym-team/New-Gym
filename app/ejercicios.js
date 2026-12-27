@@ -139,7 +139,7 @@ function exAccSheet() {
     <div class="exa-top">${exFoto(id, 'exa-pic')}<span style="min-width:0"><span class="eyebrow">${x.eq}</span><h2>${esc(x.n)}</h2><span class="small muted">${x.p.map(m => MUS[m]).join(', ')}</span></span>
       <button class="exa-info" data-a="exInfo" data-v="${id}" aria-label="Cómo se hace">⋯</button></div>
     ${curso ? `<button class="btn primary block" data-a="exAccHoy">Agregar a ${esc(RUT[S.rut].name)} (en curso)</button>` : ''}
-    <button class="btn ${curso ? 'ghost' : 'primary'} block" data-a="empLibre" data-v="${id}">Entrenar sin rutina</button>
+    <button class="btn ${curso ? 'ghost' : 'primary'} block" data-a="empLibre" data-v="${id}">Entrenamiento rápido</button>
     ${ruts.length ? `<button class="btn ghost block" data-a="exAccRut" aria-expanded="${!!S.exAccRut}">Agregar a una rutina</button>
     ${S.exAccRut ? `<div class="exa-ruts">${ruts.map(([r, k]) => `<button data-a="exAccRutGo" data-v="${k}">${esc(r.name)}</button>`).join('')}</div>` : ''}` : ''}
     <button class="btn ghost block" data-a="exAccNueva">+ Crear rutina con este ejercicio</button>

@@ -1046,6 +1046,68 @@ const PRUEBAS = {
     await pg.evaluate(() => act('tab', 'hoy')); await pg.locator('.cab-pestana [data-a="empAbrir"]').tap(); await pg.locator('.sheet [data-a="empLibre"]').tap();
     await hasta(() => pg.evaluate(() => !S.home && !!RUT[S.rut].libre), 'entrenar sin rutina desde aquí');
   },
+  // Entrenamiento rápido (Franco 2026-12-27)
+  async 'entrenamiento rápido: un toque para empezar, sin A, B ni C, y se descarta sin dejar rastro'({ pg, s }) {
+    await pg.evaluate(() => act('tab', 'hoy')); await hasta(() => pg.evaluate(() => !S.irRutina), 'llegar');
+    const n = await pg.evaluate(() => RUT.filter(r => !interna(r)).length);
+    await pg.locator('main [data-a="empLibre"]').tap(); await hasta(() => pg.evaluate(() => !S.home && !!document.querySelector('.ses-vacia')), 'entrar');
+    igual(await pg.evaluate(() => [document.querySelectorAll('main .btn.primary').length, document.querySelectorAll('.vacio-card').length, /terminada|slot/i.test(document.querySelector('main').textContent)]), [1, 0, false], 'una sola cosa que hacer');
+    await pg.locator('.ses-vacia [data-a="addToday"]').tap(); igual(await pg.evaluate(() => S.pick), 'today', 'abre la lista de ejercicios');
+    await pg.evaluate(() => act('pickEx', 'press_banca_barra')); igual(await pg.evaluate(() => [DAY.length, !!document.querySelector('.cur-card .setlist')]), [1, true], 'listo para anotar');
+    // sin series: ofrece quedarse con los ejercicios
+    await pg.locator('main .ses-descartar').tap(); igual(await pg.evaluate(() => [...document.querySelectorAll('.sheet .btn')].map(b => b.dataset.a)), ['libSinSeries', 'sesBorrarSi', 'finNo'], 'pregunta');
+    await espera(750); await pg.locator('.sheet [data-a="sesBorrarSi"]').tap(); igual(await pg.evaluate(() => [RUT.some(r => r.libre), !!S.startAt, S.home, RUT.filter(r => !interna(r)).length]), [false, false, true, n], 'descartado');
+    igual(await pg.evaluate(() => !!localStorage.getItem(claveSes())), false, 'no vuelve al abrir la app');
+    await pg.evaluate(() => { act('empLibre'); act('addToday', ''); act('pickEx', 'press_banca_barra'); act('finPedir'); act('libSinSeries'); });
+    igual(await pg.evaluate(() => { const r = RUT.filter(r => !interna(r)).pop(); return [RUT.filter(r => !interna(r)).length, r.slots.map(d => d.alts[0]), !!S.startAt]; }), [n + 1, ['press_banca_barra'], false], 'o se guarda como rutina');
+    await hasta(() => s.T.rutinas.size === n + 1, 'subir la rutina');
+  },
+  async 'un entrenamiento en curso se puede borrar siempre: con series, en pausa y desde la lista'({ pg, s }) {
+    const antes = new Set(s.T.series.keys()), ses = new Set(s.T.sesiones.keys());
+    const vivas = (t, a) => [...t.values()].filter(x => !a.has(x.id) && !x.borrado).length, n = await pg.evaluate(() => RUT.filter(r => !interna(r)).length);
+    // rápido, con una serie y en pausa
+    await pg.evaluate(() => { act('empLibre'); act('addToday', ''); act('pickEx', 'press_banca_barra'); }); await marcar(pg, { w: 40, r: 8 }); await hasta(() => vivas(s.T.series, antes) === 1, 'subir');
+    await pg.evaluate(() => act('sw')); igual(await pg.evaluate(() => !!S.pausedAt), true, 'en pausa');
+    await pg.locator('main .ses-descartar').tap(); await pg.evaluate(() => act('sesBorrarSi')); igual(await pg.evaluate(() => S.logs.length), 1, 'un doble toque no lo borra');
+    await espera(750); await pg.locator('.sheet [data-a="sesBorrarSi"]').tap();
+    igual(await pg.evaluate(() => [S.logs.length, !!S.startAt, S.home, RUT.some(r => r.libre), !!localStorage.getItem(claveSes())]), [0, false, true, false, false], 'borrado');
+    await hasta(() => vivas(s.T.series, antes) === 0 && vivas(s.T.sesiones, ses) === 0, 'borrar también en la nube');
+    // el de una rutina, desde el ■ de la lista: la rutina queda igual
+    const largo = await pg.evaluate(() => RUT[0].slots.length); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); await marcar(pg, { w: 40, r: 8 });
+    await pg.evaluate(() => act('tab', 'hoy')); await hasta(() => pg.evaluate(() => S.home && !S.irRutina), 'lista'); await pg.locator('.rut-stop').first().tap();
+    await pg.locator('.sheet [data-a="sesBorrar"]').tap(); await espera(750); await pg.locator('.sheet [data-a="sesBorrarSi"]').tap();
+    igual(await pg.evaluate(() => [S.logs.length, !!S.startAt, RUT.filter(r => !interna(r)).length, RUT[0].slots.length]), [0, false, n, largo], 'la rutina sigue');
+    await hasta(() => vivas(s.T.series, antes) === 0 && vivas(s.T.sesiones, ses) === 0, 'sin rastro en la nube');
+    await pg.evaluate(() => cola); await pg.reload(); await pg.waitForSelector('nav.tabs'); await espera(600); igual(await pg.evaluate(() => [S.logs.length, !!S.startAt]), [0, false], 'no vuelve al abrir la app');
+  },
+  async 'el aviso de instalar no tapa la pausa ni el ■ al entrenar'({ pg }) {
+    await pg.evaluate(() => WG_INSTALAR.abrir()); await espera(500); const ve = () => pg.evaluate(() => { const c = document.querySelector('.inst'); return !!c && getComputedStyle(c).display !== 'none'; });
+    igual(await ve(), true, 'sale en Inicio'); await pg.evaluate(() => act('empLibre')); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); igual(await ve(), false, 'entrenando se esconde');
+    await pg.evaluate(() => act('tab', 'inicio')); await espera(200); igual(await ve(), true, 'y vuelve al salir');
+  },
+  async 'entrenamiento rápido: no se pierde al cerrar la app y se guarda como rutina al terminar o después'({ pg, s }) {
+    const abrir = async () => { await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => !DB.estado().sincronizando && HIST.length > 0), 'abrir'); };
+    const propias = () => pg.evaluate(() => RUT.filter(r => !interna(r)).length), n = await propias();
+    const anotar = async ids => { await pg.evaluate(ids => { act('empLibre'); ids.forEach(id => { act('addToday', ''); act('pickEx', id); }); }, ids); await marcar(pg, { w: 40, r: 8 }); };
+    // a medio camino se cierra la app: sigue en curso con sus ejercicios y series
+    await anotar(['press_banca_barra', 'curl_martillo']); await pg.evaluate(() => guardarTodo()); await pg.reload(); await abrir();
+    igual(await pg.evaluate(() => [!!RUT[S.rut].libre, RUT[S.rut].slots.length, S.logs.length]), [true, 2, 1], 'sigue tras recargar');
+    // con una serie de más, la rutina queda con las que se hicieron
+    await pg.evaluate(() => { useDay(S.rut); S.extra = { 0: 1 }; act('finish'); }); await pg.locator('.sheet [data-a="libGuardarNo"]').first().tap({ position: { x: 5, y: 5 } }).catch(() => {});
+    await pg.evaluate(() => act('libGuardarNo')); igual(await propias(), n, 'cerrar el aviso no guarda');
+    await pg.locator('main [data-a="libPedir"]').tap(); await pg.fill('#libNombre', 'Mi primera'); await pg.locator('[data-a="libGuardarSi"]').tap();
+    igual(await pg.evaluate(() => { const r = RUT.find(r => r.name === 'Mi primera'); return [r.slots.map(d => [d.alts[0], d.sets]), !!r.libre, document.querySelectorAll('main [data-a="libPedir"]').length]; }), [[['press_banca_barra', 4], ['curl_martillo', 3]], false, 0], 'guardada desde el resumen');
+    // se cierra la app sin guardarlo: queda en Entrenamientos anteriores
+    await pg.evaluate(() => act('pagCerrar')); const antes = new Set(s.T.series.keys()); await anotar(['press_banca_barra']); await pg.evaluate(() => { act('finish'); }); await hasta(() => nuevas(s, antes).length === 1, 'subir'); await pg.evaluate(() => cola);
+    await pg.reload(); await abrir(); igual(await propias(), n + 1, 'todavía sin guardar');
+    await pg.evaluate(() => CUENTA_ACC.hsAbrir(HIST[HIST.length - 1].id)); await pg.locator('main [data-a="libPedir"]').tap(); await pg.fill('#libNombre', 'La de ayer'); await pg.locator('[data-a="libGuardarSi"]').tap();
+    igual(await pg.evaluate(() => [RUT.find(r => r.name === 'La de ayer').slots.map(d => [d.alts, d.sets]), document.querySelectorAll('main [data-a="libPedir"]').length]), [[[['press_banca_barra'], 1]], 0], 'guardada después');
+    await hasta(() => [...s.T.rutinas.values()].some(r => r.nombre === 'La de ayer'), 'subir la rutina'); const id = [...s.T.rutinas.values()].find(r => r.nombre === 'La de ayer').id;
+    await hasta(() => [...s.T.sesiones.values()].some(x => x.rutina_id === id), 'la sesión queda unida a su rutina');
+    await pg.reload(); await abrir(); await pg.evaluate(() => CUENTA_ACC.hsAbrir(HIST[HIST.length - 1].id)); igual(await pg.locator('[data-a="libPedir"]').count(), 0, 'no se ofrece dos veces');
+    // un entrenamiento de una rutina no lo ofrece
+    await pg.evaluate(() => CUENTA_ACC.hsAbrir(HIST[0].id)); igual(await pg.locator('[data-a="libPedir"]').count(), 0, 'solo sin rutina');
+  },
   async 'el RIR no viene puesto: al marcar se elige con un toque y el % no inventa avance'({ pg, s }) {
     const antes = new Set(s.T.series.keys());
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
