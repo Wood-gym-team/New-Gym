@@ -97,6 +97,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-27 · Claude (hilo de Franco) · «Ocultar» en la misma rutina
+
+- **Qué se hizo:** Franco prefirió ocultar el botón de sustituto en vivo y no en Cuenta. Hay un «Ocultar» bajo la pastilla del ejercicio en curso, con «Deshacer». Se vuelve a mostrar tocando la animación. Se sacó el interruptor de Experiencia y ayudas (corrige la entrada de abajo).
+- **Para volver atrás:** va solo en su commit; el anterior es `bdf20b1`.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
 ## 2026-12-27 · Claude (hilo de Franco) · El botón de sustituto se puede ocultar
 
 - **Qué se hizo:** en Cuenta → Experiencia y ayudas hay un interruptor nuevo, «Cambiar por un sustituto». Apagado, la animación usa todo el ancho y se cambia de ejercicio tocándola. Se guarda en la cuenta (`guia.cambiar`), sin cambios en la base.
