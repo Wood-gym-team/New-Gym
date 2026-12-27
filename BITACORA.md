@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Barra del entrenamiento en curso y aviso a las 5 horas: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia que la app cerrara sola una sesión tras 12 horas sin movimiento. Mirar en Android que la barra no destelle al deslizar.
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sacar la palabra «slot» y las letras A, B y C a la vista** (Franco, 2026-12-27: un usuario nuevo no entiende qué son). Propuesta: «1. Press de banca» y un botón «¿Ocupada? Cambiar» con los reemplazos adentro. Va en otro PR y lo tiene que ver Italo, porque A/B/C a la vista es idea suya.
 - [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
@@ -94,6 +95,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-27 · Claude (hilo «Mantener vivo el entrenamiento en curso», pedido por Franco) · Barra del entrenamiento en curso y aviso a las 5 horas
+
+- **Barra**, como la de Hevy: con un entrenamiento en curso se ve en toda la app, fuera de la sesión, con el tiempo, el ejercicio y el basurero (que pregunta antes). Tocarla vuelve a la sesión. No sale en Editar rutina ni en Datos personales.
+- **A las 5 horas** de empezado, también en pausa, la app pregunta si se olvidó terminarlo: corregir cuánto duró y guardar, seguir (vuelve a preguntar en una hora) o borrarlo. Antes, tras 12 horas sin movimiento se cerraba solo y sin avisar; ahora nada se cierra ni se borra solo.
+- Terminar desde otra pestaña ahora abre el resumen; antes, si la pregunta de los 30 minutos salía fuera de Entrenamiento, el resumen no se veía.
+- Borrar desde la barra deja a la persona en la pantalla en que estaba.
+- Pendiente: probarlo en iPhone y Android y contarle a Italo.
+- Rama `claude/project-thread-si5g3q`.
 
 ## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Entrenamiento rápido que no se pierde
 

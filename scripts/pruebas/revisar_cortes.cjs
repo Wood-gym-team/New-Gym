@@ -10,7 +10,7 @@ const { crear, USUARIO } = require('./servidor.cjs');
 const RAIZ = path.join(__dirname, '../..'), [, , REF = 'origin/main', ANCHOS = '320,360,390,430', TEMA = '', FOTOS = ''] = process.argv;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // Cierra todas las ventanas antes de abrir la siguiente
-const limpia = `for(const k of ['exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','edSheet','pgDetalle','pag','empVer','rachaInfo'])S[k]=null;S.hsEditar=false;`;
+const limpia = `for(const k of ['exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','edSheet','pgDetalle','pag','empVer','rachaInfo'])S[k]=null;S.hsEditar=false;`;
 const SIGUE = ['drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'actMes', 'actSemana', 'listo1', 'crearCta', 'sesion1025', 'normal']; // parten de la anterior
 const PANTALLAS = {
  inicio:()=>{act('tab','inicio')},

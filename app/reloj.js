@@ -72,6 +72,15 @@ const RELOJ_ACC = {
   salidaSi() { if (S.salidaProp) { S.pausedAt = Math.max(S.salidaProp, S.startAt); S.salidaAt = S.pausedAt; } S.salidaProp = null; S.finConf = true; },
   salidaCambiar() { S.horaFinProp = S.salidaProp; S.salidaProp = null; S.horaVer = true; },
   salidaNo() { S.salidaNo = S.lastAct; S.salidaProp = null; },
+  // a las 5 horas (Franco 2026-12-27): corregir cuánto duró y terminar, o seguir
+  limitePaso(v) { if (S.limite) S.limite.min = Math.min(Math.floor(limiteMax()), Math.max(1, S.limite.min + +v)); },
+  limiteNo() { S.limite = null; S.limiteNo = Date.now(); S.salidaNo = S.lastAct; },
+  limiteFin() {
+    if (!S.limite) return;
+    // el tiempo elegido es el total: las pausas ya no se descuentan
+    S.pausedTotal = 0; S.pausedAt = S.salidaAt = S.startAt + S.limite.min * 60e3; S.limite = null; act('finish'); return true;
+  },
+  sesSeguir() { S.pag = null; act('empAbrir'); return true; },
 };
 // Deshacer una serie solo corta el descanso que partió con ella, no el de otro ejercicio (Italo 2026-12-23)
 function descansoSinSerie(l) { if (l && (!S.restLog || S.restLog === l.id)) { S.restEnd = null; S.restAt = null; } }
@@ -157,7 +166,44 @@ const hhmm = ms => { const d = new Date(ms); return `${String(d.getHours()).padS
 const horaAntes = (txt, hasta) => { const [h, m] = txt.split(':').map(Number), d = new Date(hasta); d.setHours(h, m, 0, 0); if (d.getTime() > hasta) d.setDate(d.getDate() - 1); return d.getTime(); };
 // Si pasan 30 min sin registrar series con el cronómetro corriendo, se pregunta si ya saliste del gimnasio.
 const SALIDA_PAUSA = 30 * 60e3, SALIDA_EXTRA = 5 * 60e3;
+// Un entrenamiento sigue vivo aunque se cierre la app. A las 5 horas de empezado, también en pausa, se pregunta si se olvidó
+// terminarlo; nunca se termina ni se borra solo (Franco 2026-12-27). «Sigo entrenando» vuelve a preguntar en una hora.
+const LIMITE = 5 * 3600e3, LIMITE_OTRA = 3600e3;
+// minutos que se proponen: hasta la salida anotada o, si no hay, la última serie + 5 min
+const limiteMin = () => Math.max(1, Math.round((Math.min(Date.now(), S.salidaAt || (S.lastAct || S.startAt) + SALIDA_EXTRA) - S.startAt) / 60e3));
+const limiteMax = () => Math.max(limiteMin(), Math.min(LIMITE, Date.now() - S.startAt) / 60e3);
+function revisarLimite() {
+  if (S.limite || !S.startAt || !RUT[S.rut] || Date.now() - S.startAt < LIMITE || S.limiteNo && Date.now() - S.limiteNo < LIMITE_OTRA) return false;
+  S.limite = { min: limiteMin() }; S.salidaProp = null; return true;
+}
+function limiteSheet() {
+  const n = S.logs.length, f = new Date(S.startAt), ayer = new Date(); ayer.setDate(ayer.getDate() - 1);
+  const dia = f.toDateString() === new Date().toDateString() ? 'hoy' : f.toDateString() === ayer.toDateString() ? 'ayer' : `el ${fechaTxt(f)}`;
+  return `<div class="sheet-bg" data-a="limiteNo"><div class="sheet limite-hoja" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="limiteTitulo">
+    <span class="eyebrow">${esc(RUT[S.rut].name)}</span><h2 id="limiteTitulo">¿Se te olvidó terminar el entrenamiento?</h2>
+    <p class="small muted">Lo empezaste ${dia} a las ${hhmm(S.startAt)}, hace más de ${Math.floor((Date.now() - S.startAt) / 3600e3)} horas. ${n ? `Anotaste ${n} serie${n === 1 ? '' : 's'}, la última a las ${hhmm(S.lastAct || S.startAt)}.` : 'No anotaste series, así que no hay nada que guardar.'}</p>
+    ${n ? `<span class="small" id="limiteDur">¿Cuánto duró?</span>
+    <div class="rest-ctl" role="group" aria-labelledby="limiteDur"><button data-a="limitePaso" data-v="-5" aria-label="5 minutos menos" ${S.limite.min <= 1 ? 'disabled' : ''}>−</button><b aria-live="polite">${durTxt(S.limite.min * 60e3)}</b><button data-a="limitePaso" data-v="5" aria-label="5 minutos más" ${S.limite.min >= Math.floor(limiteMax()) ? 'disabled' : ''}>+</button></div>
+    <button class="btn primary block" data-a="limiteFin">Terminar y guardar</button>` : ''}
+    <button class="btn ${n ? 'ghost' : 'primary'} block" data-a="limiteNo">Sigo entrenando</button>
+    <button class="btn danger block" data-a="sesBorrar">Borrar entrenamiento</button>
+  </div></div>`;
+}
+// Barra del entrenamiento en curso (Franco 2026-12-27, como la de Hevy): sale en toda la app menos dentro de la sesión, en
+// Editar rutina y en Datos personales (ahí el teclado la subiría sobre lo que se escribe). Lleva el tiempo, el ejercicio y el basurero.
+const barraVa = () => enCurso(S.rut) && !!RUT[S.rut] && !(S.tab === 'hoy' && !S.home) && !S.edSheet && S.pag !== 'perfil';
+function barraTiempo() { const s = swElapsed(), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return `${h ? `${h} h ` : ''}${h || m ? `${m} min ` : ''}${s % 60} s`; }
+function barraHtml() {
+  if (!barraVa()) return '';
+  const pausa = !!S.pausedAt;
+  return `<div class="ses-barra${S.pag ? ' sola' : ''}${pausa ? ' pausa' : ''}" role="region" aria-label="Entrenamiento en curso">
+    <button class="ses-ir" data-a="sesSeguir"><span class="ses-ico"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 8l6-6 6 6"/></svg></span><span class="ses-x"><span class="solo-lector">Volver al entrenamiento. </span><span class="ses-l"><i aria-hidden="true"></i><b>${pausa ? 'En pausa' : 'Entrenamiento'}</b> <span id="sesT">${barraTiempo()}</span></span><span class="ses-ej small muted">${DAY[S.si] ? esc(exOf(S.si).n) : 'Sin ejercicios'}</span></span></button>
+    <button class="ses-ico ses-basura" data-a="sesBorrar" aria-label="Borrar entrenamiento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg></button>
+  </div>`;
+}
 function revisarSalida() {
+  if (revisarLimite()) return true;
+  if (S.limite) return false;
   if (S.salidaProp || !S.startAt || S.pausedAt || !S.lastAct || !S.logs.length || S.salidaNo === S.lastAct) return false;
   if (Date.now() - S.lastAct < SALIDA_PAUSA) return false;
   S.salidaProp = S.lastAct + SALIDA_EXTRA; return true;

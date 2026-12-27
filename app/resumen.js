@@ -45,7 +45,7 @@ function retomarSesion(si) {
   resetSession(true); Object.assign(S, o);
   hilo = R.h; S.sesionId = hilo.id || o.sesionId || null;
   S.pausedTotal = (o.pausedTotal || 0) + Math.max(0, ahora - (o.pausedAt || R.t));
-  Object.assign(S, { pausedAt: null, salidaAt: null, salidaNo: null, lastAct: ahora, restEnd: null, restAt: null, restFin: null, restAviso: false, restLog: null, restF: null, returnTo: null, msg: null });
+  Object.assign(S, { pausedAt: null, salidaAt: null, salidaNo: null, limite: null, limiteNo: ahora, lastAct: ahora, restEnd: null, restAt: null, restFin: null, restAviso: false, restLog: null, restF: null, returnTo: null, msg: null });
   S.rut = k; useDay(k); S.si = DAY[si] ? si : 0; S.fold[S.si] = false; S.draft = makeDraft(S.si);
   Object.assign(S, { finRes: null, pag: null, libGuardar: null, tab: 'hoy', home: false, atrasLista: true, scrollCur: true });
   const h = hilo;
@@ -121,7 +121,7 @@ function sesBorrarSheet() {
     <p class="small muted">${n ? `Se ${n === 1 ? 'borra la serie que anotaste' : `borran las ${n} series que anotaste`} y no se puede recuperar.` : 'Todavía no anotas series.'}${lib ? n ? '' : ' Puedes quedarte con los ejercicios que agregaste.' : ' Tu rutina no cambia.'}</p>
     ${lib && !n ? '<button class="btn primary block" data-a="libSinSeries">Guardar como rutina</button>' : ''}
     <button class="btn danger block" data-a="sesBorrarSi">Sí, borrar</button>
-    <button class="btn ghost block" data-a="finNo">Continuar entrenamiento</button>
+    <button class="btn ghost block" data-a="finNo">${S.limite ? 'Volver' : 'Continuar entrenamiento'}</button>
   </div></div>`;
 }
 // Termina la sesión en curso sin dejarla guardada: se van sus series (también de la nube); la rutina queda igual
@@ -132,7 +132,9 @@ function borrarSesion() {
   enCola(async () => { if (!h.id) return; for (const x of await DB.series.deSesion(h.id)) await DB.series.borrar(x.id); await DB.sesiones.borrar(h.id); });
   if (RUT[S.rut] && RUT[S.rut].libre) quitarRutina(S.rut); else resetSession(true);
   try { localStorage.removeItem(claveSes()); } catch {}
-  Object.assign(S, { finConf: false, hoyVacio: false, home: true, tab: 'hoy', atrasLista: false }); window.scrollTo(0, 0);
+  // desde la barra se borra sin moverse de la pantalla en que se está
+  if (S.tab === 'hoy' && !S.home) window.scrollTo(0, 0);
+  Object.assign(S, { finConf: false, hoyVacio: false, home: true, atrasLista: false });
   enCola(async () => { await recargarRegistro(); renderFondo(); });
   avisoBreve('Entrenamiento borrado');
 }
@@ -225,7 +227,7 @@ const RESUMEN_ACC = {
     const lib = ofrecer ? { id: r.id, nombre: nombreSugerido(r.slots), orden: libOrden() } : null;
     terminarSesion(); resetSession(true); S.home = true; window.scrollTo(0, 0);
     if (lib) S.libGuardar = lib;
-    if (res) { res.lib = lib; S.finRes = res; S.pag = 'resumen'; S.resAbre = Date.now(); }
+    if (res) { res.lib = lib; S.finRes = res; S.tab = 'hoy'; S.pag = 'resumen'; S.resAbre = Date.now(); }
   },
   // volver a la sesión recién terminada (Italo 2026-12-23)
   resRetomar(v) { retomarSesion(+v); },
