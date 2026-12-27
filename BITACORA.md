@@ -26,6 +26,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Skill de UX/UI: contarle a Italo** (Franco, 2026-12-26) que quedó en el repo y que su IA también la usa al trabajar el frontend.
 - [ ] **Inicio, primera parte: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-26). Cambia cosas que él pidió en Cumplimiento: tocar una barra ahora abre su página, y las semanas anteriores al primer entrenamiento van sin color.
 - [ ] **PREGUNTARLE A ITALO apenas abra una sesión en el repo: ¿las barras de Cumplimiento solo en gris?** (Franco, 2026-12-26: "solo gris es más elegante y serio"). Los colores son decisión de Italo del 2026-12-21 y no se tocan hasta que responda. El detalle y dónde responder: issue #238. Contarle también que el círculo del puntaje ya no es un corte de tronco.
+- [ ] **Avance de fuerza más claro: contarle a Italo y verlo en iPhone y Android** (Franco, 2026-12-27).
 - [ ] **Inicio, lo que sigue** (auditado con la skill de UX/UI, 2026-12-26):
   - Uso: no crece con la letra del navegador; filas de músculos de 36 px con 2 de separación; varios botones no responden al apretarlos; el anillo y la barra vacía tienen poco contraste; el foco se pierde al abrir y cerrar una página.
   - Necesita el sí de Italo: cambiar el orden de Inicio, los colores de las barras o los del muñeco (con daltonismo rojo-verde se ve casi de un color).
@@ -86,6 +87,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-27 · Claude (sesión "Sección de inicio UX/UI") · Avance de fuerza más claro
+
+- Franco preguntó qué era el gráfico de fuerza estimada y pidió que fuera más claro, que se entienda que es estimativo y que sirva de guía para entrenar.
+- Se llama igual en Inicio y en Progreso. Trae una frase con un ejemplo en kilos (`fuerzaEnPalabras`), la guía (`fuerzaGuia`), el promedio sin decimales (`pctEst`) y un eje en semanas. «Cómo se calcula» reemplaza la «i» y su texto es más simple. El cálculo no cambió.
+- Falta contarle a Italo, que diseñó este gráfico, y verlo en celulares reales. Commit: el de este PR.
 
 ## 2026-12-26 · Claude (hilo "Estimar entrenamiento con mis descansos reales") · Se juntan los PR 241, 242 y 243
 
