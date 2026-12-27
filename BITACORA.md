@@ -21,6 +21,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
+- [ ] **Entrenamiento, lo que sigue** (auditado con la skill de UX/UI, 2026-12-27; Franco pidió primero los errores):
+  - Sin chocar con nada: que la pantalla no se apague al entrenar, un solo ejercicio destacado, nombres en B y C, y qué ve una cuenta nueva.
+  - Cambia algo ya decidido, así que hay que preguntar antes: el descanso más visible, plegar los ejercicios que no tocan, el orden de la página y la tira de la semana.
 - [ ] **Tiempos reales: que Italo los pruebe entrenando** (2026-12-26): los minutos de las rutinas, «Última vez ≈3:00» en el descanso y la hora de término arriba.
 - [ ] **Versión mujer del muñeco: contarle a Italo y probarla en iPhone y Android** (Franco, 2026-12-26). Está en 25 ejercicios y en Inicio, y se ve solo si la persona es mujer. Que mire también la pregunta nueva, «Sexo», y el cambio en la política de privacidad, donde figura como responsable. Quien ya tiene cuenta lo elige en Cuenta → Datos personales.
 - [ ] **Skill de UX/UI: contarle a Italo** (Franco, 2026-12-26) que quedó en el repo y que su IA también la usa al trabajar el frontend.
@@ -87,6 +91,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Seis errores al entrenar
+
+- Franco pidió auditar Entrenamiento con la skill de UX/UI y corregir primero los seis errores. Cada uno tiene su prueba en `probar_app.cjs`; las seis fallan con el código de antes.
+- **«Entrenar» no hacía nada en Entrenamiento**: la ventana se dibujaba solo en Inicio. Ahora va con las demás, en `render()`. Por eso tampoco se llegaba desde ahí a «Entrenar sin rutina».
+- **El RIR venía en 2** y, sin tocarlo, inventaba avance (igual que la vez anterior daba +3 %). Parte vacío y se elige al marcar (`rirPideHtml`). También en el drop set.
+- **Un ejercicio nuevo partía en 0 kg** y se guardaba de un toque. Parte vacío y se pide (`pideKilos`).
+- **Cualquier número valía** (escribir 11 sobre el 10 daba 1110, con récord). Al tocar una casilla queda elegido lo que tiene, y hay límites (`fueraDeRango`), también en las bajadas, la sesión guiada y los entrenamientos anteriores.
+- **Un doble toque al ✓ borraba la serie.** Ya no, y desmarcar o eliminar trae «Deshacer» (`paraVolver`). En la nube la misma fila vuelve a `borrado = false`.
+- **Parar y seguir no se veían con Vidrio**: usaban `--surface`, que ahí es translúcido.
+- Lo ya guardado con 0 kg o con un RIR que nadie eligió queda como está: no hay cómo saber cuáles son.
+- Probado en Chromium, en cuatro anchos, los cinco fondos y los dos acabados. Falta en iPhone y Android, y contarle a Italo. Commit: el de este PR.
 
 ## 2026-12-27 · Claude (sesión "Sección de inicio UX/UI") · Avance de fuerza más claro
 

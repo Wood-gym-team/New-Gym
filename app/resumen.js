@@ -128,10 +128,10 @@ function hsSheet() {
   V.series.filter(x => !x.drop_de).forEach(x => { let g = grupos.find(g => g.ex === x.ejercicio_id && g.pos === x.posicion); if (!g) grupos.push(g = { ex: x.ejercicio_id, pos: x.posicion, filas: [] }); g.filas.push(x); });
   const enS = x => !x.drop_de && serieEnSeg(x.ejercicio_id, x.rir);
   const fila = (x, drop) => `<div class="hs-set ${drop ? 'drop' : ''}"><span class="hs-n">${drop ? '↳' : x.numero}</span>
-      <label class="cellw"><input class="cell" inputmode="${usaCuerpo(x.ejercicio_id) ? 'text' : 'decimal'}" data-hs="${x.id}" data-f="peso" value="${usaCuerpo(x.ejercicio_id) ? conSigno(x.peso) : x.peso ?? ''}" aria-label="Peso"><span class="u">${x.unidad || 'kg'}</span></label>
-      <label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="reps" value="${x.reps ?? ''}" aria-label="${enS(x) ? 'Segundos' : 'Repeticiones'}"><span class="u">${enS(x) ? 'seg' : 'reps'}</span></label>
+      <label class="cellw"><input class="cell" inputmode="${usaCuerpo(x.ejercicio_id) ? 'text' : 'decimal'}" data-hs="${x.id}" data-f="peso" ${casillaVal('hs', x.id, 'peso', usaCuerpo(x.ejercicio_id) ? conSigno(x.peso) : x.peso ?? '')} aria-label="Peso"><span class="u">${x.unidad || 'kg'}</span></label>
+      <label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="reps" ${casillaVal('hs', x.id, 'reps', x.reps ?? '')} aria-label="${enS(x) ? 'Segundos' : 'Repeticiones'}"><span class="u">${enS(x) ? 'seg' : 'reps'}</span></label>
       ${drop || enS(x) ? '<span></span>' : `<label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="rir" value="${x.rir ?? ''}" aria-label="RIR"><span class="u">RIR</span></label>`}
-      <button class="hs-del" data-a="hsDel" data-v="${x.id}" aria-label="Borrar serie">✕</button></div>`;
+      <button class="hs-del" data-a="hsDel" data-v="${x.id}" aria-label="Borrar serie">✕</button></div>${malHtml('hs', x.id)}`;
   return `<div class="sheet-bg" data-a="hsCerrar"><div class="sheet" data-a="noop">
     <span class="eyebrow">${fechaTxt(V.f)}</span><h2>${esc(V.nombre)}</h2>
     <div class="hora-fila"><label>Llegada<input class="txt" type="time" data-hsh="inicio" value="${hhmm(V.f)}"></label>

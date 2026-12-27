@@ -555,7 +555,7 @@ const CUENTA_ACC = {
     S.hsVer = { id, nombre: h.nombre, f: h.f, fin: h.fin, notas: h.notas, series: await DB.series.deSesion(id) };
     S.hsEditar = false; S.pag = 'informe'; S.hsTab = S.tab; window.scrollTo(0, 0); render();
   },
-  hsEditar() { S.hsEditar = true; render(); },
+  hsEditar() { S.hsEditar = true; S.mal = null; render(); },
   async hsSalir() { const V = S.hsVer; S.hsVer = null; S.hsEditar = false; S.pag = null; if (V && V.cambio) await enCola(recargarRegistro); render(); },
   hsTodas() { S.histTodas = true; render(); },
   hsFold() { S.hsFold = !S.hsFold; render(); },

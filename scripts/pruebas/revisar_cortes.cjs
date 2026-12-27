@@ -23,7 +23,7 @@ const PANTALLAS = {
  editar:()=>act('rutEdit','0'), editarSlot:()=>{act('rutEdit','0');act('edOpen','0')},
  informe:()=>{act('tab','hoy');const h=HIST.filter(x=>x.id);act('hsAbrir',String((h[h.length-1]||HIST[HIST.length-1]).id))},
  sesion:()=>{act('tab','hoy');act('rutGo','0')},
- sesion1025:()=>{DAY[0]&&(S.draft.w=102.5);S.draft.r=12;S.draft.rir=2;act('log');act('log')},
+ sesion1025:()=>{DAY[0]&&(S.draft.w=102.5);S.draft.r=12;S.draft.rir=2;act('log');S.draft.rir=2;act('log')},
  drop:()=>{act('dropAdd','0')},
  descanso:()=>act('restAbrir'), prioridad:()=>act('prioSheet','0'), nota:()=>act('nota',DAY[0].alts[0]), pct:()=>{S.pctInfo=0;render()}, opciones:()=>act('altSheet','0'), elegir:()=>act('addToday'),
  hora:()=>act('horaAbrir'), terminar:()=>act('finPedir'), muneco:()=>act('bodyOpen'),
