@@ -1047,7 +1047,7 @@ const PRUEBAS = {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); await pg.evaluate(() => { const si = DAY.findIndex(d => d.alts.length === 3); S.si = si; S.fold[si] = false; S.draft = makeDraft(si); render(); });
     const [si, alts] = await pg.evaluate(() => [S.si, DAY[S.si].alts]), carta = `[data-slot="${si}"]`;
     igual(await pg.evaluate(() => [/slot/i.test(document.querySelector('main').textContent), document.querySelectorAll('main .opt-l').length, document.querySelectorAll('.cur-card .opt-pic').length]), [false, 0, 1], 'ni «slot» ni letras: un ejercicio');
-    igual(await pg.locator(`${carta} .ej-cambia`).innerText(), 'Cambiar ejercicio\n¿Está ocupado o no puedes?', 'el botón se explica solo');
+    igual(await pg.locator(`${carta} .ej-cambia`).innerText(), '¿Está ocupado o no puedes hacer este ejercicio?\nCambiar a un ejercicio sustituto', 'el botón se explica solo');
     igual((await pg.locator(`${carta} .ej-cambia`).boundingBox()).height >= 44, true, 'cabe el dedo');
     await marcar(pg, { w: 40, r: 8 }); await pg.locator(`${carta} .ej-cambia`).tap();
     igual(await pg.evaluate(() => [...document.querySelectorAll('.cambia-sheet [data-a="cambiaA"] .name')].map(e => e.textContent)), await pg.evaluate(a => a.slice(1).map(id => EX[id].n), alts), 'los reemplazos, con nombre');
