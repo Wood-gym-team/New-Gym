@@ -104,7 +104,7 @@ function eaSoltar() {
   if (!activo) return;
   setTimeout(() => { lp.suppress = false; }, 350);
   const d = DAY[si];
-  if (t !== k && modo === 'slot' && S.edRut === S.rut && S.logs.length) S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.';
+  if (t !== k && modo === 'slot' && S.edRut === S.rut && S.logs.length) S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar ejercicios.';
   else if (t !== k && modo === 'slot') {
     const idEd = S.ed != null && DAY[S.ed] ? DAY[S.ed].id : null;
     const [x] = DAY.splice(k, 1); DAY.splice(t, 0, x);
@@ -170,7 +170,7 @@ function rpSoltar() {
   if (tg.dia != null) { semSoltar(RUT[k] && RUT[k].id, semVista(), tg.dia); return; }
   const at = (tg.k > k ? tg.k - 1 : tg.k) + (tg.after ? 1 : 0);
   if (tipo === 'ed') {
-    if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar slots.'; render(); deslizar(antes, sel); return; }
+    if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar ejercicios.'; render(); deslizar(antes, sel); return; }
     const idEd = S.ed != null && DAY[S.ed] ? DAY[S.ed].id : null;
     const d = DAY.splice(k, 1)[0]; DAY.splice(at, 0, d);
     S.ed = idEd ? DAY.findIndex(x => x.id === idEd) : null; resetSession();

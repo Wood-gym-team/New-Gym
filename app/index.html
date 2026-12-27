@@ -209,8 +209,6 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .card.dragging { position: relative; z-index: 14; background: var(--surface); box-shadow: 0 14px 34px rgba(10, 20, 40, .28); opacity: .96; transition: none; }
 .drop-before { box-shadow: 0 -4px 0 0 var(--accent); }
 .drop-after { box-shadow: 0 4px 0 0 var(--accent); }
-.opts .opt.drop-before { box-shadow: -4px 0 0 0 var(--accent); }
-.opts .opt.drop-after { box-shadow: 4px 0 0 0 var(--accent); }
 .opts .opt.dragging { position: relative; z-index: 14; opacity: .9; transition: none; }
 .opts .opt img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
 .fold-card, .cur-card.folded { padding-block: var(--e3); gap: 2px; }
@@ -374,18 +372,10 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .opt-l { font-family: var(--display); font-weight: 600; font-size: var(--t-chico); width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; background: var(--surface-2); }
 .opt-n { font-size: var(--t-chico); font-weight: 600; line-height: 1.2; }
 .opt-s { font-size: var(--t-etiqueta); color: var(--muted); font-variant-numeric: tabular-nums; }
-.opt-b { font-size: var(--t-grafico); font-weight: 600; color: var(--bad); text-transform: uppercase; letter-spacing: .05em; }
 .opt.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
 .opt.on .opt-l { background: var(--accent); color: var(--accent-ink); }
 .opt.busy { opacity: .6; }
-.opts.mini { gap: var(--e1); }
-.opt-more { grid-column: -2 / -1; justify-content: center; align-items: center; font-weight: 600; font-size: var(--t-tarjeta); padding: 0 !important; color: var(--muted); }
-.opts.mini .opt { flex-direction: row; align-items: center; gap: var(--e1); padding: var(--e1) var(--e1); border-radius: 9px; }
-.opts.mini .opt-l { width: 16px; height: 16px; font-size: var(--t-etiqueta); border-radius: 4px; }
-.opts.mini .opt-s, .opts.mini .opt-b { display: none; }
-.opts.mini .opt-n { font-size: var(--t-etiqueta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .opt.busy .opt-n { text-decoration: line-through; }
-.opts.mini .opt:not(.opt-more) { padding: 3px; display: block; }
 .opt-pic { position: relative; display: grid; grid-template-rows: 100%; /* conserva el alto aunque falte la imagen */ place-items: center; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: var(--foto-fondo); }
 .opt-pic picture { display: contents; }
 .opt-pic img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -394,7 +384,6 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .opt.busy .opt-pic img { filter: grayscale(1); }
 .opt-info { position: absolute; right: 3px; top: 3px; width: 22px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: rgba(150,150,155,.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #fff; cursor: pointer; }
 .opt-info svg { fill: currentColor; display: block; }
-.opts.mini .opt-info { width: 18px; height: 16px; right: 2px; top: 2px; }
 .exi { max-height: 85vh; overflow-y: auto; }
 .exi-pics img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; background: var(--foto-fondo); display: block; }
 .exi-h { font-family: var(--display); font-size: var(--t-texto); margin: var(--e1) 0 calc(-1 * var(--e1)); }
@@ -419,9 +408,6 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .opt.vacio:not(.a) { opacity: .6; }
 .opt.vacio.a { cursor: pointer; border-color: var(--accent); }
 .opt.vacio.a .opt-s { color: var(--accent); font-weight: 600; }
-.opt-add { border-style: dashed; background: var(--surface-2); cursor: pointer; }
-.opt-add .opt-pic { background: transparent; border: 1px dashed var(--line); }
-.opts.mini .opt-add .vacio-mas { font-size: var(--t-pagina); }
 .vacio-mas { font-size: var(--t-numero); font-weight: 300; line-height: 1; color: var(--accent); }
 .opt.sug .opt-pic img { opacity: .6; }
 .opt.sug .opt-s { color: var(--muted); }
@@ -1123,6 +1109,37 @@ main.app.pasando { opacity: 0; }
 .base-sheet .arm-res .rut-fig .bodyfig, .base-sheet .arm-res .rut-fig svg { height: 60px; }
 .rut-exs li > .arm-alts { display: block; float: none; clear: both; font-size: var(--t-chico); margin-top: 1px; }
 .emp-libre svg { width: 12px; height: 12px; fill: currentColor; }
+/* el ejercicio y el botón para cambiarlo (Franco 2026-12-27) */
+.ej-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); align-items: center; }
+/* con el botón oculto, la animación usa todo el ancho y no baja las series */
+.ej-fila.solo { grid-template-columns: minmax(0, 1fr); }
+.ej-fila.solo .opt-pic { aspect-ratio: auto; height: 104px; }
+.ej-fila.solo .opt-pic img { width: auto; aspect-ratio: 3 / 2; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); } /* que la sombra no se corte en seco */
+.ej-tipo { position: absolute; left: 5px; bottom: 5px; padding: 1px 7px; border-radius: 9px; background: rgba(20, 24, 30, .6); color: #fff; font: 600 var(--t-etiqueta)/1.4 var(--body); }
+.ej-fila .opt { padding: 3px; display: block; border-radius: var(--r-boton); }
+.ej-fila .opt-pic { aspect-ratio: 3 / 2; }
+.ej-fila .opt-info { width: 18px; height: 16px; right: 2px; top: 2px; }
+.ej-fila img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
+.ej-cambia { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--e1); min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; line-height: 1.3; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ej-cambia .small { text-wrap: balance; }
+.ej-lado { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.ej-ojo { position: relative; display: grid; place-items: center; align-self: flex-end; width: 28px; height: 24px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ej-ojo::after { content: ""; position: absolute; inset: 0 -12px -20px -24px; } /* se toca fácil sin acercarse a la pastilla */
+.ej-ojo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ej-ojo:active { color: var(--ink); }
+.ej-fila.solo { position: relative; }
+.ej-fila.solo .ej-ojo { position: absolute; right: 6px; bottom: 6px; width: 28px; height: 22px; border-radius: 8px; background: rgba(20, 24, 30, .6); color: #fff; }
+.ej-fila.solo .ej-ojo::after { inset: -12px -8px -10px -12px; }
+.ej-pas { display: flex; align-items: center; gap: var(--e1); max-width: 100%; min-height: 36px; padding: var(--e1) var(--e2); border-radius: 18px; background: var(--liso-control); transition: transform 160ms var(--ease-out); }
+.ej-pas svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ej-pas b { min-width: 0; font-size: var(--t-texto); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.ej-cambia:active .ej-pas { transform: scale(.97); background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.cambia-sheet .alt-f { grid-template-columns: 56px minmax(0, 1fr); }
+.cambia-sheet .alt-f .alt-pic { width: 56px; height: 44px; }
+.cambia-sheet .alt-f > span:last-child:empty { display: none; }
+.cambia-dif { margin: 0; }
+.cambia-orden { align-self: center; min-height: 44px; }
+.ed-rot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--e1); }
 /* entrenamiento rápido recién abierto (Franco 2026-12-27) */
 .ses-vacia { display: flex; flex-direction: column; align-items: center; gap: var(--e2); text-align: center; padding: var(--e5) 0 var(--e2); }
 .ses-vacia-ico svg { width: 44px; height: 44px; color: var(--muted); }
@@ -1577,7 +1594,6 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 45%, 
 main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
 .card.dragging { border-radius: var(--r-tarjeta); }
 .opt { border-radius: var(--r-boton); border-color: var(--vidrio-borde); background: color-mix(in srgb, var(--surface) 50%, transparent); transition: transform 160ms var(--ease-out); }
-.opts.mini .opt { border-radius: var(--r-boton); }
 .opt:active { transform: scale(0.96); }
 .opt-pic { border-radius: 9px; }
 .pico { border-radius: var(--r-control); }
@@ -1599,7 +1615,7 @@ main.app > .card:is(.bi-a, .bi-b) { border-color: var(--accent); }
    Zonas de toque: lo más cerca de 44 px sin pisar al vecino; el dibujo queda igual y crece el área invisible. */
 .sl-add button, .sl-dropadd button, .bi-link button, .tabs button,
 .inst-mini, .ed-opts .sug-act button, .alt-l, .opt-s, .stepper .lab, .target small, .pct, .fza-ab em { font-size: var(--t-chico); }
-.rut-tag, .prio, .opt-b, .cellw .u, .drop-t, .bodyfab .bf-t, .fza-n span, .rir button .tiny, .sl-row small, .antes { font-size: var(--t-etiqueta); }
+.rut-tag, .prio, .cellw .u, .drop-t, .bodyfab .bf-t, .fza-n span, .rir button .tiny, .sl-row small, .antes { font-size: var(--t-etiqueta); }
 .cal-mes, .cal-dl .eje i, .cump-n span, .fza-graf .eje text, .sl-h .antes, .info-i.sm { font-size: var(--t-grafico); }
 .sl-pend { font-size: var(--t-grafico); }
 /* botones de texto dentro de la tabla y entre ejercicios: más alto para el pulgar */
@@ -1655,8 +1671,6 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .card[data-slot] > .opt-cap { display: flex; flex-wrap: wrap; column-gap: var(--e1); height: 18px; line-height: 18px; white-space: normal; margin: calc(-1 * var(--e2)) 0 0 14px; }
 .opt-cap > * { flex: none; white-space: nowrap; }
 .opt-cap > .cap-n { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.opts.mini .opt-pic { aspect-ratio: 16 / 9; }
-.opts.mini .opt-pic .opt-n { padding: 0 2px; font-size: var(--t-grafico); line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; letter-spacing: -.02em; }
 .bi-link button { min-height: 30px; }
 .bi-link button::after { inset: -4px 0 -10px; } /* hacia arriba, solo 4: más taparía «+ Agregar serie» */
 /* Inicio (etapa 4 del rediseño, Franco 2026-12-24): recuadros más bajos. El muñeco baja a 200 px (era ~300) con el acuerdo de Italo. */
@@ -1728,7 +1742,6 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 }
 /* hasta 380 px: «Tren inferior» y el nombre de la rutina junto al cronómetro */
 @media (max-width: 380px) {
-  .opts.mini .opt-pic { aspect-ratio: 3 / 2; }
   .exz .exc-it .exc-n { font-size: var(--t-grafico); }
   .top.top-sesion h1 { font-size: calc(var(--t-texto) - 1px * var(--hp)); }
 }
@@ -1887,7 +1900,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .res-cab .eyebrow::first-letter { text-transform: uppercase; }
 /* rótulos de sección como título, no en mayúsculas */
 .eyebrow { font-size: var(--t-chico); letter-spacing: 0; text-transform: none; }
-.stepper .lab, .drop-t, .cump-n span, .rut-tag, .sl-pend, .opt-b { letter-spacing: 0; text-transform: none; }
+.stepper .lab, .drop-t, .cump-n span, .rut-tag, .sl-pend { letter-spacing: 0; text-transform: none; }
 .sec-t .eyebrow, .cuenta-eyebrow { font-size: var(--t-tarjeta); letter-spacing: 0; text-transform: none; color: var(--ink); }
 @media (max-width: 350px) { .sec-t .eyebrow { font-size: var(--t-texto); } }
 /* tabla de series: solo la serie que toca lleva contorno */
@@ -2381,7 +2394,8 @@ function findFiller(si) {
 }
 
 // Experiencia y guía (Italo 2026-12-22): cada cuenta elige su nivel y qué ayudas ve al entrenar.
-// En ajustes.datos.guia queda { experiencia, mensajes, peso, sesion }; lo que falta cuenta como prendido.
+// En ajustes.datos.guia queda { experiencia, mensajes, peso, sesion, cambiar }; lo que falta cuenta como prendido.
+// `cambiar` (Franco 2026-12-27) no es un interruptor de Cuenta: se oculta y se muestra con el ojo, en la misma sesión.
 // Elegir la experiencia deja los interruptores como `trae`; después cada uno se cambia por separado.
 const NIVELES = {
   principiante: { nombre: 'Principiante', trae: { mensajes: true, peso: true, sesion: true } },
@@ -2631,6 +2645,7 @@ function act(a, v) {
   if (a !== 'rutDel') { S.rutDelConf = false; S.rutDelNo = false; }
   if (a !== 'rutCancelar') S.rutCancConf = false;
   if (a !== 'rutBorrar') S.rutBorra = null;
+  if (a !== 'cambia') S.cambia = null; // la lista de reemplazos se cierra con cualquier botón
   if (a !== 'edDel' && a !== 'edMenu') S.slotMenu = null;
   if (a !== 'edDel') S.edNo = null;
   if (CUENTA_ACC[a]) { CUENTA_ACC[a](v); return; }
@@ -2794,7 +2809,7 @@ function viewSemana() {
 }
 
 const LET = 'ABCD', MAXALT = 4;
-const altRows = d => d.alts.map((a, k) => `<div class="alt"><span class="letter">${LET[k]}</span><span style="min-width:0"><span class="name">${EX[a].n}</span><br><span class="sub">${EX[a].eq} · ${EX[a].p.map(m=>MUS[m]).join(', ')}</span></span>
+const altRows = d => d.alts.map((a, k) => `<div class="alt"><span class="letter">${k + 1}</span><span style="min-width:0"><span class="name">${EX[a].n}</span><br><span class="sub">${EX[a].eq} · ${EX[a].p.map(m=>MUS[m]).join(', ')}</span></span>
         <span class="ed-move"><button data-a="altMove" data-v="${k},-1" aria-label="Subir" ${k===0?'disabled':''}>↑</button><button data-a="altMove" data-v="${k},1" aria-label="Bajar" ${k===d.alts.length-1?'disabled':''}>↓</button><button data-a="altDel" data-v="${k}" aria-label="Quitar" ${d.alts.length===1?'disabled':''}>✕</button></span></div>`).join('');
 // Editar rutina y «Ordena tus opciones» están en editar-rutina.js; sus arrastres y los de la semana, en arrastrar.js (2026-12-23)
 const ICONS = {
@@ -3008,6 +3023,7 @@ function render() {
   ${S.hsVer && S.hsEditar ? hsSheet() : ''}
   ${S.perfilF && !S.perfilF.pagina ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
+  ${S.cambia != null && vista === 'sesion' && !editando && DAY[S.cambia] ? cambiaSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.semAgrega != null ? semAgregaSheet() : ''}
   ${S.empVer ? empSheet() : ''}
@@ -3039,7 +3055,7 @@ function render() {
   </div></div>` : ''}
   ${S.altSheet && !S.pick ? altSheetHtml() : ''}
 ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" data-a="noop">
-      <span class="eyebrow">${S.pick === 'new' ? 'Nuevo slot' : S.pick === 'today' ? (S.insAfter != null ? `Después de ${DAY[S.insAfter].name.toLowerCase()}` : (RUT[S.rut] || {}).libre ? 'Entrenamiento en curso' : 'Al final de la rutina de hoy') : `Opción ${LET[S.cambiarK != null ? S.cambiarK : DAY[S.ed].alts.length]} para ${DAY[S.ed].name}`}</span>
+      <span class="eyebrow">${S.pick === 'new' ? 'Ejercicio nuevo' : S.pick === 'today' ? (S.insAfter != null ? `Después de ${DAY[S.insAfter].name.toLowerCase()}` : (RUT[S.rut] || {}).libre ? 'Entrenamiento en curso' : 'Al final de la rutina de hoy') : S.cambiarK != null ? `En vez de ${EX[DAY[S.ed].alts[S.cambiarK]].n}` : `Reemplazo de ${DAY[S.ed].name}`}</span>
       <h2>${S.pick === 'today' && (RUT[S.rut] || {}).libre ? 'Agregar ejercicio' : S.pick === 'today' ? 'Agregar ejercicio a hoy' : 'Elige un ejercicio'}</h2>
       ${S.pick === 'today' && S.insAfter != null ? `<div class="seg"><button class="${S.insBi ? '' : 'on'}" data-a="insBi" data-v="0">Solo agregar</button><button class="${S.insBi ? 'on' : ''}" data-a="insBi" data-v="1">⇅ En biserie con ${DAY[S.insAfter].name.toLowerCase()}</button></div>` : ''}
       <div class="pk-top">${excFila(true, 'pk', S.pkGrupo)}${exzChips(S.pkGrupo, S.pkMus, 'pk')}

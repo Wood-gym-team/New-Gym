@@ -6,8 +6,9 @@ Revisa que:
 - cada músculo exista en data/musculos.json,
 - los textos estén parejos (4 pasos, largo, punto final, sin masculino) y no se repitan nombres,
 - cada fedb_id exista en free-exercise-db y cada ejercicio tenga sus pasos,
+- cada ejercicio esté en una sola familia de data/sustitutos.json, con el mismo músculo principal que las demás de su familia,
 - las rutinas base usen ejercicios del catálogo, y las alternativas de cada slot
-  tengan el mismo patrón y músculo principal que la A,
+  sean de la misma familia que la A o de una parecida,
 """
 
 import json
@@ -74,6 +75,28 @@ def main():
         if len({e["equipo"] for e in catalogo.values() if e.get("par") == par}) != 2:
             errores.append(f"par '{par}': le falta la versión con barra o con mancuernas")
 
+    sus = cargar("sustitutos.json")
+    familias = {f["id"]: f for f in sus["familias"]}
+    familia = {i: f["id"] for f in sus["familias"] for i in f["ejercicios"]}
+    en_familias = [i for f in sus["familias"] for i in f["ejercicios"]]
+    errores += [f"sustitutos: falta poner {i} en una familia" for i in catalogo if i not in familia]
+    errores += [f"sustitutos: {i} está en más de una familia" for i in sorted({i for i in en_familias if en_familias.count(i) > 1})]
+    for i in [*en_familias, *sus["livianos"], *sus["avanzados"], *sus["un_lado"], *sum(sus["mismo_puesto"], [])]:
+        if i not in catalogo:
+            errores.append(f"sustitutos: ejercicio desconocido {i}")
+    principal = {}
+    for f in sus["familias"]:
+        ms = {catalogo[i]["principal"] for i in f["ejercicios"] if i in catalogo}
+        principal[f["id"]] = ms
+        if len(ms) != 1:
+            errores.append(f"sustitutos: la familia {f['id']} mezcla músculos principales {sorted(ms)}")
+        if bool(f.get("parecidas")) != bool(f.get("diferencia")):
+            errores.append(f"sustitutos: a {f['id']} le faltan las parecidas o la diferencia")
+    for f in sus["familias"]:
+        for c in f.get("parecidas", []):
+            if c == f["id"] or principal.get(c) != principal[f["id"]]:
+                errores.append(f"sustitutos: {c} no puede ser parecida de {f['id']}")
+
     ruta_base = DATA / "rutinas-base.json"
     if ruta_base.exists():
         for plan in cargar("rutinas-base.json")["planes"]:
@@ -86,7 +109,7 @@ def main():
                         continue
                     a = catalogo[d["alts"][0]]
                     for b in d["alts"][1:]:
-                        if (catalogo[b]["patron"], catalogo[b]["principal"]) != (a["patron"], a["principal"]):
+                        if familia.get(b) not in [familia.get(a["id"]), *familias.get(familia.get(a["id"]), {}).get("parecidas", [])]:
                             errores.append(f"{donde}: {b} no es equivalente a {a['id']}")
                     lo, hi = d["reps"]
                     if not (1 <= d["series"] <= 6 and 1 <= lo < hi):

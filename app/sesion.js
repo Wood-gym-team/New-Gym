@@ -187,23 +187,54 @@ function malDe(si, k, f) {
 const casillaVal = (si, k, f, v) => { const m = malDe(si, k, f); return m ? `value="${esc(m.txt)}" aria-invalid="true" aria-describedby="casillaMal"` : `value="${v}"`; };
 const malHtml = (si, k) => { const m = malDe(si, k); return m ? `<p class="cell-mal" id="casillaMal" role="alert">${m.que}</p>` : ''; };
 
+// El número es el lugar en que se hace hoy. Si no le pusiste nombre propio, el título es el ejercicio de ahora (Franco 2026-12-27)
+const nombrePropio = d => d.name !== (EX[d.alts[0]] || {}).n && !d.alts.some(a => EX[a].n === d.name);
+const ejTitulo = si => `${viewOrder().indexOf(si) + 1}. ${nombrePropio(DAY[si]) ? DAY[si].name : exOf(si).n}`;
+const ejCap = si => nombrePropio(DAY[si]) ? exOf(si).n : altIdx(si) ? `En vez de ${EX[DAY[si].alts[0]].n}` : '';
+// ---------- Cambiar el ejercicio (Franco 2026-12-27) ----------
+// Antes estaban siempre a la vista las opciones A, B y C, y quien abría la app por primera vez no sabía qué eran. Ahora se ve
+// el ejercicio y un botón que dice para qué sirve; los reemplazos, con foto y nombre, están adentro.
+const CAMBIA_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h14M14.5 5l3.5 3.5L14.5 12M20 15.5H6M9.5 12L6 15.5 9.5 19"/></svg>';
+const VER_ICO = '<path d="M2 12c1.7-3.5 5.3-6.5 10-6.5s8.3 3 10 6.5c-1.7 3.5-5.3 6.5-10 6.5S3.7 15.5 2 12z"/><circle cx="12" cy="12" r="2.8"/>';
+const NO_VER_ICO = VER_ICO + '<path d="M4.5 3.5l15 17"/>';
+// el ojo oculta el texto y el botón en todos los ejercicios, y los vuelve a mostrar (Franco 2026-12-27)
+const ojo = (que, ico) => `<button class="ej-ojo" data-a="cambiaVer" aria-label="${que} el botón de ejercicio sustituto"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg></button>`;
+function cambiaFila(si, mueve) {
+  const id = exIdOf(si), n = EX[id].n, boton = conAyuda('cambiar'); // apagado: se cambia desde «Cómo se hace»
+  return `<div class="ej-fila ${boton ? '' : 'solo'}"><button class="opt on" data-a="pick" data-v="${altIdx(si)}" aria-label="Cómo se hace ${esc(n)}">
+      <span class="opt-pic">${IMG[id] ? (mueve ? exMov(id) : `<img src="${IMG[id]}" alt="">`) : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="ej-tipo">${DAY[si].type === 'comp' ? 'Compuesto' : 'Aislado'}</span><span class="opt-info" role="button" tabindex="0" data-a="pick" data-v="${altIdx(si)}" aria-label="Técnica de ${n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span></button>
+      ${boton ? `<div class="ej-lado"><button class="ej-cambia" data-a="cambia" data-v="${si}"><span class="small muted">¿Está ocupado o no puedes hacer este ejercicio?</span><span class="ej-pas">${CAMBIA_ICO}<b>Cambiar a un ejercicio sustituto</b></span></button>${mueve ? ojo('Ocultar', NO_VER_ICO) : ''}</div>` : ojo('Mostrar', VER_ICO)}</div>`;
+}
+function cambiaSheet() {
+  const si = S.cambia, d = DAY[si], k = altIdx(si), mios = d.alts.map((id, j) => [id, j]).filter(([, j]) => j !== k);
+  const otros = d.alts.length < MAXALT ? sugAlts(d, Math.max(2, 4 - mios.length)) : [];
+  // los parecidos salen solo si hay pocos sustitutos de verdad
+  const cerca = d.alts.length < MAXALT ? sugCerca(d, 2 - sirvenOcupado(d, [...mios.map(x => x[0]), ...otros])) : { ids: [] };
+  return `<div class="sheet-bg" data-a="cambiaNo"><div class="sheet pick cambia-sheet" data-a="noop">
+    <span class="eyebrow">En vez de ${esc(exOf(si).n)}</span><h2>Cámbialo por</h2>
+    ${mios.length ? `<div class="alts">${mios.map(([id, j]) => altFila(id, null, 'cambiaA', j)).join('')}</div>` : ''}
+    ${otros.length ? `${mios.length ? '<span class="eyebrow alt-sec">También sirven</span>' : ''}<div class="alts">${otros.map(id => altFila(id, null, 'cambiaPor', id)).join('')}</div>` : ''}
+    ${cerca.ids.length ? `<span class="eyebrow alt-sec">Parecidos, no iguales</span><p class="small muted cambia-dif">${cerca.d}</p><div class="alts">${cerca.ids.map(id => altFila(id, null, 'cambiaPor', id)).join('')}</div>` : ''}
+    ${mios.length + otros.length + cerca.ids.length ? '' : '<p class="small muted cambia-dif">Ningún otro ejercicio hace este mismo movimiento.</p>'}
+    <button class="btn ghost block" data-a="cambiaMas">${d.alts.length < MAXALT ? 'Buscar otro ejercicio' : 'Editar mis opciones'}</button>
+    ${d.alts.length > 1 && d.alts.length < MAXALT ? '<button class="sec-link small cambia-orden" data-a="altSheet">Ordenar mis opciones</button>' : ''}
+  </div></div>`;
+}
+// Pone la opción k en la sesión de hoy; las series ya marcadas quedan con el ejercicio en que se hicieron
+function ponerOpcion(si, k) {
+  S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[DAY[si].alts[k]]; S.alt[si] = k; S.draft = makeDraft(S.si); S.swap = null; S.showWhy = false;
+}
+
 function slotCard(si) {
   unitSlot = si;
   const act0 = si === S.si, DR = act0 ? S.draft : makeDraft(si);
   const d = DAY[si], e = exOf(si), ls = logsFor(si), done = isDone(si), cut = cutSet();
   const dom = usaCuerpo(exIdOf(si)), seg = enSeg(exIdOf(si));
   const p = pos(si), filler = findFiller(si);
-  const alts = d.alts.map((id, k) => {
-    const x = EX[id], on = k === altIdx(si), b = !!S.busy[id];
-    return `<button class="opt ${on?'on':''} ${b?'busy':''}" data-a="pick" data-v="${k}" aria-pressed="${on}" aria-label="${LET[k]}: ${x.n}">
-      <span class="opt-pic">${IMG[id] ? (on && act0 ? exMov(id) : `<img src="${IMG[id]}" alt="">`) : `<span class="opt-n">${SHORT[id] || x.n}</span>`}<span class="opt-l">${LET[k]}</span><span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${x.n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>
-      <span class="opt-s">${!x.last ? 'Nuevo' : !usaCuerpo(id) ? `${fmt(x.last.w)} kg` : x.last.w ? `${conSigno(x.last.w)} kg` : 'Corporal'}</span>
-      ${b ? '<span class="opt-b">Ocupado</span>' : ''}</button>`;
-  }).join('');
 
   let swapHtml = '';
   if (S.swap && S.swap.none) {
-    swapHtml = `<div class="note warn flash"><b>Las tres opciones están ocupadas.</b>${filler != null
+    swapHtml = `<div class="note warn flash"><b>No quedan reemplazos libres.</b>${filler != null
       ? `<span>No esperes parado: haz ${DAY[filler].name.toLowerCase()} (${exOf(filler).n.toLowerCase()}) mientras se libera. No cansa ${muscles(si).filter(m=>m!=='front').map(m=>MUS[m].toLowerCase()).join(' ni ')}.</span>`
       : `<span>No queda un aislado que no interfiera. Descansa un poco más o pasa al siguiente compuesto.</span>`}</div>
       ${filler != null ? `<div class="btn-row"><button class="btn primary" data-a="filler" data-v="${filler}">Hacer ${DAY[filler].name.toLowerCase()}</button><button class="btn ghost" data-a="free">Se liberó una</button></div>` : ''}
@@ -222,12 +253,12 @@ function slotCard(si) {
   return `
     <section data-slot="${si}" class="card ${act0 ? 'cur-card' : ''} ${S.fold[si]?'folded':''} ${biPartner(si) != null ? (biFirst(si) ? 'bi-a' : 'bi-b') : ''}">
       <div class="slot-head">
-        <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">Slot ${si+1}: ${d.name}${S.fold[si] ? ` <span class="muted slot-type">· ${d.type==='comp'?'Compuesto':'Aislado'}</span>` : ''}</h2></button>
+        <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">${ejTitulo(si)}${S.fold[si] ? ` <span class="muted slot-type">· ${d.type==='comp'?'Compuesto':'Aislado'}</span>` : ''}</h2></button>
         <span class="slot-r">${pctSlot(si) == null ? '' : `<button class="pct-btn" data-a="pctInfo" data-v="${si}" aria-label="De dónde sale este porcentaje">${pctHtml(pctSlot(si))}</button>`}${notaBoton(si)}${prioIcon(d.prio)}</span>
       </div>
-      ${S.fold[si] ? '' : `<p class="opt-cap"><span class="cap-n"><b>${LET[altIdx(si)]}</b> · ${e.n}</span>${faltanPend(si) ? `<span class="cap-pend">${faltanPend(si)} pendiente${faltanPend(si) > 1 ? 's' : ''}</span>` : ''}<span class="slot-type">· ${d.type==='comp'?'Compuesto':'Aislado'}</span></p>`}
+      ${S.fold[si] || !(ejCap(si) || faltanPend(si)) ? '' : `<p class="opt-cap">${ejCap(si) ? `<span class="cap-n">${ejCap(si)}</span>` : ''}${faltanPend(si) ? `<span class="cap-pend">${faltanPend(si)} pendiente${faltanPend(si) > 1 ? 's' : ''}</span>` : ''}</p>`}
       ${S.fold[si] ? `<button class="fold-sub" data-a="fold"><span>${e.n}</span><span class="muted"> · ${ls.length}/${nS(si)} series${faltanPend(si) ? ` · <span class="cap-pend">${faltanPend(si)} pendiente${faltanPend(si) > 1 ? 's' : ''}</span>` : ''}${ls.length ? ' · ' + ls.map(l => serieTxt(l.ex, l.w, l.r, l.rir)).join(', ') : ''}</span></button>` : `
-      <div class="opts ${chosen ? 'mini' : ''}" style="grid-template-columns: repeat(${Math.max(3, d.alts.length)}, minmax(0,1fr)) 30px">${alts}${[...LET.slice(d.alts.length, 3)].map(l => `<button class="opt opt-add" data-a="altAddHoy" data-v="${si}" aria-label="Agregar opción ${l}"><span class="opt-pic"><span class="opt-l">${l}</span><span class="vacio-mas" aria-hidden="true">+</span></span></button>`).join('')}<button class="opt opt-more" data-a="altSheet" aria-label="Editar opciones">⋯</button></div>
+      ${cambiaFila(si, act0)}
       ${notaLinea(si)}
       ${act0 ? swapHtml : ''}
       ${puedeGuiarPeso(si) ? `<button class="btn ghost peso-inicial-entrada" data-a="pesoGuia">${S.pesosIniciales[exIdOf(si)] == null ? 'Elegir peso inicial' : 'Cambiar peso inicial'}</button>` : ''}
@@ -260,7 +291,7 @@ function foldedCard(j) {
   const st = dn ? `✓ ${lg.map(kg).join(', ')}` : ct ? 'Se recorta hoy' : lg.length ? `${lg.length}/${nS(j)} series · ${lg.map(kg).join(', ')}` : `${nS(j)} series · ${rangoTxt(x, exIdOf(j), true)}`;
   return `<section class="card fold-card ${dn?'done':''} ${ct?'cut':''} ${biPartner(j) != null ? (biFirst(j) ? 'bi-a' : 'bi-b') : ''}" data-slot="${j}" data-a="fold">
       <div class="slot-head">
-        <button class="fold-btn" data-a="fold" aria-expanded="false"><span class="fold-chev" aria-hidden="true">›</span><h2 class="slot-line">Slot ${j+1}: ${x.name} <span class="muted slot-type">· ${x.type==='comp'?'Compuesto':'Aislado'}</span></h2></button>
+        <button class="fold-btn" data-a="fold" aria-expanded="false"><span class="fold-chev" aria-hidden="true">›</span><h2 class="slot-line">${ejTitulo(j)} <span class="muted slot-type">· ${x.type==='comp'?'Compuesto':'Aislado'}</span></h2></button>
         <span class="slot-r">${notaBoton(j)}${prioIcon(x.prio)}</span>
       </div>
       <button class="fold-sub" data-a="fold"><span>${ex.n}</span><span class="muted"> · ${st}</span></button>
@@ -409,9 +440,20 @@ const SESION_ACC = {
   pick(v, si) {
     const k = +v, id = DAY[si].alts[k];
     // tocar la foto de la opción elegida abre cómo se hace (Italo 2026-12-22; antes la marcaba ocupada y saltaba a otra)
-    if (k === altIdx(si) && !S.busy[id]) { S.exInfo = id; S.exInfoSlot = si; return; }
-    S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[id]; S.alt[si] = k; S.draft = makeDraft(si); S.swap = null; S.showWhy = false;
+    const abre = k === altIdx(si);
+    if (!abre || S.busy[id]) ponerOpcion(si, k);
+    if (abre) { S.exInfo = id; S.exInfoSlot = si; } // siempre, también si estaba marcada ocupada (Franco 2026-12-27)
   },
+  cambia(v) { const j = +v; if (!DAY[j]) return; if (j !== S.si) { S.si = j; S.draft = makeDraft(j); } S.cambia = j; },
+  cambiaNo() {},
+  cambiaVer() {
+    const ver = !conAyuda('cambiar'); guiaGuardar({ cambiar: ver });
+    if (!ver) avisoBreve('Oculto. Toca el ojo para verlo de nuevo.'); else document.getElementById('avisoBreve')?.remove();
+  },
+  cambiaA(v, si) { ponerOpcion(si, +v); },
+  cambiaPor(v, si) { const a = DAY[si].alts; if (!EX[v] || a.length >= MAXALT) return; if (!a.includes(v)) a.push(v); ponerOpcion(si, a.indexOf(v)); },
+  // al elegir en la lista completa queda puesto (pickEx, en ejercicios.js)
+  cambiaMas(v, si) { if (DAY[si].alts.length >= MAXALT) { act('altSheet'); return true; } act('altAddHoy', si); S.cambiaPick = si; return true; },
   busy(v, si) {
     const id = exIdOf(si); S.busy[id] = true;
     const next = DAY[si].alts.findIndex(x => !S.busy[x]);
@@ -454,7 +496,7 @@ const SESION_ACC = {
   fold(v, si) { S.fold[si] = !S.fold[si]; },
   biOn(v) { const [a, b] = v.split(',').map(Number); Object.keys(S.bi).forEach(k => { const [x, y] = k.split('-').map(Number); if ([x, y].some(z => z === a || z === b)) delete S.bi[k]; }); S.bi[biKey(a, b)] = true; S.fold[a] = false; S.fold[b] = false; },
   biOff(v) { delete S.bi[v]; },
-  // agregar en la sesión: primero aparece el slot vacío A/B/C, igual que al editar (Italo 2026-12-03)
+  // agregar en la sesión: primero aparece el recuadro vacío, igual que al editar (Italo 2026-12-03)
   addToday(v) { S.insAfter = v === '' || v == null ? null : +v; S.insBi = false;
     // sin rutina se elige el ejercicio de inmediato, sin pasar por la tarjeta A, B y C (Franco 2026-12-27)
     if ((RUT[S.rut] || {}).libre) { S.hoyVacio = false; S.pick = 'today'; S.q = ''; return; }
@@ -463,7 +505,7 @@ const SESION_ACC = {
   hoyVacioNo() { S.hoyVacio = false; S.insAfter = null; },
   insBi(v) { S.insBi = v === '1'; },
   // cuadros vacíos con + en la tarjeta del slot: agregan la opción B o C ahí mismo (Italo 2026-12-03)
-  altAddHoy(v) { S.altHoyPrev = S.ed; S.ed = +v; S.altHoy = true; S.pick = 'alt'; S.q = ''; },
+  altAddHoy(v) { S.cambiaPick = null; S.altHoyPrev = S.ed; S.ed = +v; S.altHoy = true; S.pick = 'alt'; S.q = ''; },
   pesoGuia(v, si) { if (puedeGuiarPeso(si)) S.guiaPeso = { si, id: exIdOf(si), paso: 'elegir' }; },
   pesoCerrar() { S.guiaPeso = null; },
   pesoPaso(v) { if (S.guiaPeso) Object.assign(S.guiaPeso, { paso: v, ajuste: null, error: null }); },

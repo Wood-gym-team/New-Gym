@@ -35,7 +35,7 @@ for (let dias = 2; dias <= 6; dias++) for (const minutos of [45, 60, 75]) {
         assert.ok(alts.length >= 1 && alts.length <= 3);
         const principal = EX[alts[0]];
         duracion += 2 + sets * (principal.comp ? 3.25 : 2);
-        assert.ok(alts.every(id => EX[id].pat === principal.pat && EX[id].p[0] === principal.p[0]));
+        assert.ok(alts.every(id => EX[id].g === principal.g && EX[id].p[0] === principal.p[0]));
       }
       assert.ok(duracion <= minutos, JSON.stringify({ dias, minutos, objetivo, foco, duracion }));
     }

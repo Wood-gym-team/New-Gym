@@ -23,7 +23,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - [ ] **Barra del entrenamiento en curso y aviso a las 5 horas: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia que la app cerrara sola una sesión tras 12 horas sin movimiento. Mirar en Android que la barra no destelle al deslizar.
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
-- [ ] **Sacar la palabra «slot» y las letras A, B y C a la vista** (Franco, 2026-12-27: un usuario nuevo no entiende qué son). Propuesta: «1. Press de banca» y un botón «¿Ocupada? Cambiar» con los reemplazos adentro. Va en otro PR y lo tiene que ver Italo, porque A/B/C a la vista es idea suya.
+- [ ] **Sustitutos: que Italo o alguien que sepa de biomecánica revise las 92 familias** (2026-12-27, `docs/sustitutos.md`), y pasar el conector de IA a esas familias.
+- [ ] **Sustitutos, músculos secundarios** (Franco, 2026-12-27, va en otro PR): el movimiento y el principal son obligatorios, los secundarios solo ordenan y no hay terciarios. Revisar las 36 sugerencias (de 888) que no comparten ningún secundario, las fichas que no calzan (la búlgara lista aductores y la búlgara en Smith no) y si plancha y escaladores se separan. Cambiar secundarios mueve el volumen semanal.
 - [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
 - [ ] **Entrenamiento, lo que sigue** (auditado con la skill de UX/UI, 2026-12-27; Franco pidió primero los errores):
@@ -95,6 +96,62 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-27 · Claude (hilo de Franco) · El PR 248 se junta con la barra del entrenamiento (#249)
+
+- **Qué se hizo:** se trajo `main`. Chocaban esta bitácora y la lista de ventanas de `revisar_cortes.cjs`; se conservó lo de los dos. Probado junto: la barra muestra el sustituto elegido.
+- **Aprobación:** Franco cuenta que Italo aprobó el PR 248.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo de Franco) · Tocar la animación siempre abre el detalle
+
+- **Qué se hizo:** ya lo abría, menos con el ejercicio marcado como ocupado y sin reemplazo libre: ahí el primer toque solo quitaba la marca. Ahora quita la marca y abre el detalle.
+- **Queda pendiente:** que Franco e Italo prueben el PR 248 en sus celulares antes de fusionar.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo de Franco) · Un ojo para ocultar y mostrar el sustituto
+
+- **Qué se hizo:** Franco eligió el ojo entre cuatro muestras. Tachado oculta el texto y el botón; abierto, sobre la animación, los vuelve a mostrar. Reemplaza a «Ocultar», a su «Deshacer» y al enlace de la ficha (corrige la entrada de abajo).
+- **Para volver atrás:** va solo en su commit; el anterior es `02ded83`.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo de Franco) · «Ocultar» en la misma rutina
+
+- **Qué se hizo:** Franco prefirió ocultar el botón de sustituto en vivo y no en Cuenta. Hay un «Ocultar» bajo la pastilla del ejercicio en curso, con «Deshacer». Se vuelve a mostrar tocando la animación. Se sacó el interruptor de Experiencia y ayudas (corrige la entrada de abajo).
+- **Para volver atrás:** va solo en su commit; el anterior es `bdf20b1`.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo de Franco) · El botón de sustituto se puede ocultar
+
+- **Qué se hizo:** en Cuenta → Experiencia y ayudas hay un interruptor nuevo, «Cambiar por un sustituto». Apagado, la animación usa todo el ancho y se cambia de ejercicio tocándola. Se guarda en la cuenta (`guia.cambiar`), sin cambios en la base.
+- **Para volver atrás:** va solo en su commit; el anterior es `9995fae`.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo de Franco) · La animación del ejercicio, más grande
+
+- **Qué se hizo:** Franco pidió darle más protagonismo a la animación, hacia el lado y casi nada hacia abajo. Pasó de un tercio a la mitad del ancho (2,4 veces más grande). «Compuesto» o «Aislado» va sobre la foto; la línea de arriba aparece solo si hay algo más que decir («En vez de…», pendientes).
+- **Para volver atrás:** va solo en su commit; el anterior es `98cedee`.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo de Franco) · El botón de cambiar ejercicio parece botón
+
+- **Qué se hizo:** Franco pidió que se note a primera vista que se toca, pero discreto. Eligió la pastilla entre tres opciones, con sus textos: «¿Está ocupado o no puedes hacer este ejercicio?» y «Cambiar a un ejercicio sustituto». Se puede tocar toda la zona, no solo la pastilla.
+- **Para volver atrás:** este cambio va solo en su commit; el anterior es `38a12b8`.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo de Franco) · Sustitutos con el mismo movimiento
+
+- **Qué se hizo:** los 361 ejercicios quedaron en 92 familias según cómo se mueven, con estudios (`data/sustitutos.json`, `docs/sustitutos.md`). Antes, 475 de 1.033 sugerencias eran de otra familia. En «Cambiar ejercicio», si hay pocos sustitutos, salen aparte «Parecidos, no iguales» con lo que cambia.
+- **Rutinas base:** en Pierna, `hip_thrust` y `gemelos_sentado` ya no son reemplazo de rumano y gemelos de pie; entraron `rumano_smith` y `gemelos_smith`. Las rutinas ya guardadas no cambian.
+- **Queda pendiente:** que alguien que sepa de biomecánica revise las familias, y que el conector de IA (`supabase/functions/mcp`) use las familias: hoy sigue con patrón y músculo.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo de Franco) · «Cambiar ejercicio», sin «slot» ni letras
+
+- **Qué se hizo:** Franco no entendía qué era «slot» ni para qué servían A, B y C. La tarjeta muestra el ejercicio de ahora y el botón «Cambiar ejercicio · ¿Está ocupado o no puedes?»; los reemplazos están adentro, con foto y nombre. En Editar rutina los recuadros dicen «Tu ejercicio» y «Si está ocupado».
+- **Se sacó a propósito:** arrastrar las opciones en la sesión, porque ya no están a la vista. Se ordenan en «Ordena tus opciones» y en Editar rutina. Las pruebas de ese arrastre se pasaron a esos dos lugares.
+- **Queda pendiente:** probarlo en iPhone y Android, y que lo vea Italo. No fusionar antes.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
 
 ## 2026-12-27 · Claude (hilo «Mantener vivo el entrenamiento en curso», pedido por Franco) · Barra del entrenamiento en curso y aviso a las 5 horas
 

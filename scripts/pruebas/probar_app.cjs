@@ -389,8 +389,8 @@ const PRUEBAS = {
       const a = b.getBoundingClientRect(), f = b.parentElement.getBoundingClientRect(); return a.top < f.top || a.bottom > f.bottom || a.left < f.left || a.right > f.right;
     }).length);
     igual(fuera, 0, 'botones fuera de su foto');
-    await pg.touchscreen.tap(...await centro(pg, '.opt-info', 1));
-    await hasta(() => pg.evaluate(() => S.exInfo === DAY[0].alts[1]), 'la ficha de esa opción');
+    await pg.touchscreen.tap(...await centro(pg, '.cur-card .opt-info'));
+    await hasta(() => pg.evaluate(() => S.exInfo === exIdOf(S.si)), 'la ficha de esa opción');
   },
 
   // Sin peso salía «0×9» en el informe y en la última vez (2026-12-25)
@@ -499,21 +499,19 @@ const PRUEBAS = {
     const [r0, r1, ...rs] = await pg.evaluate(() => { document.querySelector('.rut-item[data-rut]').scrollIntoView({ block: 'center' }); return RUT.filter(r => !interna(r)).map(r => r.name); }); await espera(300);
     let p = await centro(pg, '.rut-item[data-rut]'), q = await centro(pg, '.rut-item[data-rut]', 1); await arrastrar(pg, p, [p[0], q[1] + 15], 'touchEnd', medio);
     igual(await pg.evaluate(() => RUT.filter(r => !interna(r)).map(r => r.name)), [r1, r0, ...rs], 'rutinas de la lista');
-    // opciones A/B/C, en la tarjeta de la sesión y en «Ordena tus opciones»
+    // las opciones de un ejercicio, en «Ordena tus opciones» (en la sesión ya no están a la vista, 2026-12-27)
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await espera(500);
     const si = await pg.evaluate(() => DAY.findIndex(d => d.alts.length > 2)), alts = () => pg.evaluate(si => DAY[si].alts, si), [a, b, ...resto] = await alts();
-    const opt = `[data-slot="${si}"] .opts .opt[data-a="pick"]`;
-    await pg.evaluate(([si, opt]) => { S.si = si; S.fold[si] = false; render(); document.querySelector(opt).scrollIntoView({ block: 'center' }); }, [si, opt]); await espera(300);
-    p = await centro(pg, opt); q = await centro(pg, opt, 1); await arrastrar(pg, p, [q[0] + 15, p[1]], 'touchEnd', medio); igual(await alts(), [b, a, ...resto], 'opciones en la sesión');
+    await pg.evaluate(si => { S.si = si; S.fold[si] = false; render(); }, si);
     await pg.evaluate(() => act('altSheet')); await espera(100);
-    p = await centro(pg, '#altMias .alt-asa'); q = await centro(pg, '#altMias > *', 1); await arrastrar(pg, p, [p[0], q[1] + 15], 'touchEnd', medio); igual(await alts(), [a, b, ...resto], 'opciones en la ventana');
+    p = await centro(pg, '#altMias .alt-asa'); q = await centro(pg, '#altMias > *', 1); await arrastrar(pg, p, [p[0], q[1] + 15], 'touchEnd', medio); igual(await alts(), [b, a, ...resto], 'opciones en la ventana');
     igual(await fantasmas(), 0, 'no queda nada colgado'); await pg.evaluate(() => act('altSheetClose')); igual(await pg.evaluate(() => !document.querySelector('#altMias')), true, 'después se sigue redibujando');
   },
   // Sin la imagen el recuadro se achicaba y el botón ⋯ quedaba bajo el dedo (2026-12-25)
   async 'sin señal y sin la imagen guardada, la opción igual se arrastra'({ pg }) {
-    await pg.route(/\/mov\//, r => r.abort()); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await espera(500);
-    const si = await pg.evaluate(() => DAY.findIndex(d => d.alts.length > 2)), alts = () => pg.evaluate(si => DAY[si].alts, si), [a, b, ...resto] = await alts(), opt = `[data-slot="${si}"] .opts .opt[data-a="pick"]`;
-    await pg.evaluate(([si, opt]) => { S.si = si; S.fold[si] = false; render(); document.querySelector(opt).scrollIntoView({ block: 'center' }); }, [si, opt]); await espera(300);
+    await pg.route(/\/mov\//, r => r.abort()); await pg.evaluate(() => act('rutEdit', '0')); await espera(500);
+    const si = await pg.evaluate(() => DAY.findIndex(d => d.alts.length > 2)), alts = () => pg.evaluate(si => DAY[si].alts, si), [a, b, ...resto] = await alts(), opt = `.ed-pagina [data-ed="${si}"] .ed-opts .opt[data-k]`;
+    await pg.evaluate(opt => document.querySelector(opt).scrollIntoView({ block: 'center' }), opt); await espera(300);
     const p = await centro(pg, opt), q = await centro(pg, opt, 1); await arrastrar(pg, p, [q[0] + 15, p[1]]); igual(await alts(), [b, a, ...resto], 'orden de las opciones');
   },
   async 'un segundo dedo a mitad de un arrastre no deja la app congelada'({ pg }) {
@@ -527,9 +525,7 @@ const PRUEBAS = {
       await hasta(async () => !await quedan(), cuando + ': no queda nada colgado');
       await hasta(() => pg.evaluate(() => !lp.suppress), 'pasa la pausa que ignora el toque justo después de soltar');
     };
-    const si = await pg.evaluate(() => DAY.findIndex(d => d.alts.length > 2)), opt = `[data-slot="${si}"] .opts .opt[data-a="pick"]`;
-    await pg.evaluate(([si, opt]) => { S.si = si; S.fold[si] = false; render(); document.querySelector(opt).scrollIntoView({ block: 'center' }); }, [si, opt]); await espera(300);
-    await dos(opt, 'opciones en la sesión');
+    await pg.evaluate(() => { const si = DAY.findIndex(d => d.alts.length > 2); S.si = si; S.fold[si] = false; render(); });
     await pg.evaluate(() => act('altSheet')); await espera(100); await dos('#altMias .alt-asa', 'opciones en la ventana');
     await pg.evaluate(() => act('altSheetClose')); await pg.tap('nav.tabs [data-v="inicio"]');
     await hasta(() => pg.evaluate(() => render.vista === 'inicio'), 'la app sigue respondiendo');
@@ -1045,6 +1041,79 @@ const PRUEBAS = {
     }
     await pg.evaluate(() => act('tab', 'hoy')); await pg.locator('.cab-pestana [data-a="empAbrir"]').tap(); await pg.locator('.sheet [data-a="empLibre"]').tap();
     await hasta(() => pg.evaluate(() => !S.home && !!RUT[S.rut].libre), 'entrenar sin rutina desde aquí');
+  },
+  // Cambiar el ejercicio, sin letras ni «slot» (Franco 2026-12-27)
+  async 'cambiar ejercicio: dice para qué es, muestra los reemplazos con nombre y se cambia con un toque'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); await pg.evaluate(() => { const si = DAY.findIndex(d => d.alts.length === 3); S.si = si; S.fold[si] = false; S.draft = makeDraft(si); render(); });
+    const [si, alts] = await pg.evaluate(() => [S.si, DAY[S.si].alts]), carta = `[data-slot="${si}"]`;
+    igual(await pg.evaluate(() => [/slot/i.test(document.querySelector('main').textContent), document.querySelectorAll('main .opt-l').length, document.querySelectorAll('.cur-card .opt-pic').length]), [false, 0, 1], 'ni «slot» ni letras: un ejercicio');
+    igual(await pg.locator(`${carta} .ej-cambia`).innerText(), '¿Está ocupado o no puedes hacer este ejercicio?\nCambiar a un ejercicio sustituto', 'el botón se explica solo');
+    igual((await pg.locator(`${carta} .ej-cambia`).boundingBox()).height >= 44, true, 'cabe el dedo');
+    await marcar(pg, { w: 40, r: 8 }); await pg.locator(`${carta} .ej-cambia`).tap();
+    igual(await pg.evaluate(() => [...document.querySelectorAll('.cambia-sheet [data-a="cambiaA"] .name')].map(e => e.textContent)), await pg.evaluate(a => a.slice(1).map(id => EX[id].n), alts), 'los reemplazos, con nombre');
+    await pg.locator('.cambia-sheet [data-a="cambiaA"]').first().tap();
+    igual(await pg.evaluate(si => [exIdOf(si), S.cambia ?? null, S.logs[0].ex, DAY[si].alts], si), [alts[1], null, alts[0], alts], 'cambiado; la serie hecha y la rutina quedan igual');
+    // y se puede volver al de siempre
+    await pg.locator(`${carta} .ej-cambia`).tap(); await pg.locator('.cambia-sheet [data-a="cambiaA"]').first().tap(); igual(await pg.evaluate(si => exIdOf(si), si), alts[0], 'de vuelta');
+  },
+  // La animación ocupa la mitad del ancho, pero las series del primer ejercicio se ven sin deslizar (Franco 2026-12-27)
+  async 'la animación es grande y las series se ven sin deslizar en un celular chico'({ pg }) {
+    await pg.setViewportSize({ width: 320, height: 568 }); await pg.waitForFunction(() => HIST.length > 0 && EX.press_banca_barra.last); // con el historial ya cargado
+    const mide = id => pg.evaluate(id => {
+      if (S.home !== false) act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot(id), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); scrollTo(0, 0);
+      const c = document.querySelector('[data-slot="0"]'), caja = q => c.querySelector(q).getBoundingClientRect(), tope = document.querySelector('nav.tabs').getBoundingClientRect().top;
+      const filas = [...new Set([...c.querySelectorAll('.setlist input')].map(x => Math.round(x.getBoundingClientRect().bottom)))];
+      return { ancho: caja('.ej-fila .opt').width / caja('.ej-fila').width > .45, seVen: filas.filter(y => y < tope).length, tipo: c.querySelector('.ej-tipo').textContent, linea: !!c.querySelector('.opt-cap') };
+    }, id);
+    igual(await mide('press_banca_barra'), { ancho: true, seVen: 3, tipo: 'Compuesto', linea: false }, 'las tres series');
+    // uno que nunca hizo suma «Elegir peso inicial»: al menos la primera serie
+    const nuevo = await pg.evaluate(() => Object.keys(EX).find(id => !EX[id].last && EX[id].g === 'press_plano' && !EX[id].cuerpo)), m = await mide(nuevo);
+    igual([await pg.locator('[data-slot="0"] [data-a="pesoGuia"]').count(), m.seVen >= 1], [1, true], `ejercicio nuevo (${nuevo}): se ven ${m.seVen}`);
+  },
+  // Quien no quiera el texto ni el botón los oculta ahí mismo, y sigue pudiendo cambiar de ejercicio (Franco 2026-12-27)
+  async 'el botón de sustituto se oculta y vuelve a verse con el ojo, en la misma rutina'({ pg }) {
+    await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra'), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); });
+    const van = () => pg.locator('.ej-cambia').count(), guardado = () => pg.evaluate(async () => { await cola; return (await DB.ajustes.leer()).guia?.cambiar; });
+    igual([await van(), await pg.locator('.ej-ojo').count()], [2, 1], 'a la vista; el ojo, solo en el ejercicio en curso');
+    await pg.locator('.ej-ojo').tap(); igual([await van(), await guardado(), await pg.locator('.ej-ojo').count()], [0, false, 2], 'se oculta en todos, queda guardado y el ojo sigue a la vista');
+    await pg.locator('.ej-ojo').first().tap(); igual([await van(), await guardado(), await pg.evaluate(() => S.exInfo)], [2, true, null], 'el ojo lo devuelve, sin abrir la ficha');
+    await pg.locator('.ej-ojo').tap(); await pg.evaluate(() => act('guiaNivel', 'principiante')); igual(await pg.evaluate(() => conAyuda('cambiar')), false, 'elegir la experiencia no lo vuelve a mostrar');
+    await pg.evaluate(() => render()); await pg.locator('.ej-fila .opt').first().tap(); await pg.locator('[data-a="exInfoCambia"]').tap();
+    await pg.locator('.cambia-sheet [data-a="cambiaPor"]').first().tap();
+    igual(await pg.evaluate(() => exIdOf(0) !== 'press_banca_barra' && EX[exIdOf(0)].g === 'press_plano'), true, 'oculto, igual se cambia');
+  },
+  async 'tocar la animación siempre abre el detalle del ejercicio'({ pg }) {
+    const abrir = oculto => pg.evaluate(oculto => { if (S.home !== false) act('empLibre'); S.busy = {}; S.exInfo = null; S.guia = { ...S.guia, cambiar: !oculto }; DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra'), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); }, oculto);
+    const toca = async n => { await pg.locator(`[data-slot="${n}"] .ej-fila .opt`).first().tap(); return pg.evaluate(() => [S.exInfo, document.querySelector('.exi h2')?.textContent === EX[S.exInfo]?.n]); };
+    for (const oculto of [false, true]) for (const [n, id] of [[0, 'press_banca_barra'], [1, 'curl_barra']]) { await abrir(oculto); igual(await toca(n), [id, true], `${id}, botón ${oculto ? 'oculto' : 'a la vista'}`); }
+    await abrir(false); await pg.evaluate(() => act('busy')); igual(await pg.evaluate(() => S.busy.press_banca_barra), true, 'marcado ocupado');
+    igual(await toca(0), ['press_banca_barra', true], 'ocupado, también abre');
+  },
+  // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
+  async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {
+    const sug = id => pg.evaluate(id => sugAlts({ alts: [id] }, 3), id), hay = async (id, si, no) => { const x = await sug(id); igual([si.filter(i => !x.includes(i)), no.filter(i => x.includes(i))], [[], []], `${id}: ${x}`); };
+    await hay('peso_muerto_rumano', ['rumano_mancuernas'], ['hip_thrust', 'extension_espalda']);
+    await hay('hip_thrust', ['hip_thrust_maquina'], ['rumano_mancuernas', 'rumano_smith']);
+    await hay('gemelos_de_pie', ['gemelos_smith'], ['gemelos_sentado', 'gemelos_sentado_mancuerna']);
+    await hay('prensa', ['hack_smith'], ['extension_cuadriceps', 'prensa_horizontal']);
+    await hay('press_banca_barra', ['press_banca_mancuernas', 'press_banca_maquina'], ['flexiones_pared', 'press_cerrado_barra']);
+    await hay('jalon_pecho', ['dominadas_asistidas'], ['muscle_up', 'dominada_arquera']);
+    igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const a = EX[id]; return sugAlts({ alts: [id] }, 9).some(x => EX[x].g !== a.g || EX[x].p[0] !== a.p[0] || EX[x].dif && !a.dif); })), [], 'ninguno se sale de su familia');
+    // pocos iguales: se ofrecen parecidos aparte, y dice qué cambia; con ninguno, también lo dice
+    const hoja = id => pg.evaluate(id => { act('empLibre'); S.cambia = null; DAY.length = 0; DAY.push(nuevoSlot(id)); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return document.querySelector('.cambia-sheet').innerText; }, id);
+    igual(/Parecidos, no iguales\s+Sostienes el cuerpo y cuesta más graduarlo\./.test(await hoja('extension_cuadriceps')), true, 'parecidos con su diferencia');
+    igual((await hoja('press_banca_barra')).includes('Parecidos'), false, 'con sustitutos de verdad no salen parecidos');
+    igual((await hoja('rotacion_interna_polea')).includes('Ningún otro ejercicio hace este mismo movimiento.'), true, 'sin sustitutos lo dice');
+  },
+  async 'cambiar ejercicio sin reemplazos: sugiere parecidos y deja buscar cualquiera'({ pg }) {
+    await pg.evaluate(() => { act('empLibre'); act('addToday', ''); act('pickEx', 'press_banca_barra'); }); await hasta(() => pg.evaluate(() => !S.home && !!document.querySelector('.ej-cambia')), 'entrar');
+    igual(await pg.locator('.slot-line').innerText(), '1. Press de banca con barra', 'título'); await pg.locator('.ej-cambia').tap();
+    const id = await pg.evaluate(() => document.querySelector('.cambia-sheet [data-a="cambiaPor"]').dataset.v); igual(await pg.evaluate(id => EX[id].p[0] === EX.press_banca_barra.p[0], id), true, 'mismo músculo');
+    await pg.locator('.cambia-sheet [data-a="cambiaPor"]').first().tap(); igual(await pg.evaluate(() => [exIdOf(0), DAY.length, document.querySelector('.slot-line').textContent.trim() === `1. ${exOf(0).n}`, document.querySelector('.cap-n').textContent]), [id, 1, true, 'En vez de Press de banca con barra'], 'puesto');
+    await pg.locator('.ej-cambia').tap(); await pg.locator('.cambia-sheet [data-a="cambiaMas"]').tap(); igual(await pg.evaluate(() => S.pick), 'alt', 'la lista completa');
+    await pg.evaluate(() => act('pickEx', 'flexiones')); igual(await pg.evaluate(() => [exIdOf(0), S.pick, S.cambiaPick ?? null]), ['flexiones', null, null], 'el elegido queda puesto');
+    // con el máximo de opciones no se cae
+    await pg.evaluate(() => { DAY[0].alts = Object.keys(EX).slice(0, 4); S.alt[0] = 0; render(); act('cambia', '0'); }); igual(await pg.locator('.cambia-sheet [data-a="cambiaA"]').count(), 3, 'tres'); await pg.locator('.cambia-sheet [data-a="cambiaMas"]').tap(); igual(await pg.evaluate(() => S.altSheet), true, 'a editarlas');
   },
   // Entrenamiento rápido (Franco 2026-12-27)
   async 'entrenamiento rápido: un toque para empezar, sin A, B ni C, y se descarta sin dejar rastro'({ pg, s }) {

@@ -178,15 +178,17 @@ function exFoco(e) {
 }
 function exInfoSheet(id) {
   const x = EX[id], t = TEC[id] || { como: [x.tec], ojo: [] };
+  const enSesion = S.tab === 'hoy' && S.exInfoSlot != null && DAY[S.exInfoSlot] && exIdOf(S.exInfoSlot) === id;
   const mus = (l, clase, t) => l.length ? `<p class="exi-mus ${clase}"><i aria-hidden="true"></i><span><b>${t}:</b> ${l.map(m => MUS[m]).join(', ')}</span></p>` : '';
   return `<div class="sheet-bg" data-a="exInfoClose"><div class="sheet exi" data-a="noop">
     <span class="eyebrow">${x.eq}</span><h2>${x.n}</h2>
     ${IMG[id] ? `<div class="exi-pics">${exMov(id)}</div>` : ''}
+    ${enSesion && !conAyuda('cambiar') ? '<button class="btn ghost block" data-a="exInfoCambia">Cambiar a un ejercicio sustituto</button>' : ''}
     <div>${mus(x.p, '', 'Principal')}${mus(x.s, 'sec', 'Secundario')}</div>
     <div class="exi-fig">${exFoco(x)}</div>
     <h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
     ${t.ojo.length ? `<h3 class="exi-h">Cosas que cuidar</h3><ul class="exi-l ojo">${t.ojo.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
-    ${S.tab === 'hoy' && S.exInfoSlot != null && DAY[S.exInfoSlot] && DAY[S.exInfoSlot].alts.length > 1 && exIdOf(S.exInfoSlot) === id ? '<button class="btn ghost block" data-a="exInfoOcupada">Está ocupada: usar otra opción</button>' : ''}
+    ${enSesion && conAyuda('cambiar') && DAY[S.exInfoSlot].alts.length > 1 ? '<button class="btn ghost block" data-a="exInfoOcupada">Está ocupado: usar un reemplazo</button>' : ''}
     <button class="btn primary block" data-a="exInfoClose">Entendido</button>
   </div></div>`;
 }
@@ -244,6 +246,7 @@ const EJERCICIOS_ACC = {
   },
   exInfo(v) { S.exInfo = v; S.exInfoSlot = null; },
   exInfoClose() { S.exInfo = null; S.exInfoSlot = null; },
+  exInfoCambia() { const j = S.exInfoSlot; S.exInfo = null; S.exInfoSlot = null; if (j != null && DAY[j]) { act('cambia', j); return true; } },
   exInfoOcupada() { const j = S.exInfoSlot; S.exInfo = null; S.exInfoSlot = null; if (j != null && DAY[j]) { S.si = j; act('busy'); return true; } },
   pickOpen(v) { S.pick = v; S.q = ''; },
   // filtro por zonas al elegir un ejercicio (Italo 2026-12-14): misma fila que en Entrenamiento, filtra la lista
@@ -274,7 +277,7 @@ const EJERCICIOS_ACC = {
       if (S.sugRep) DAY[S.ed].noSug = [...(DAY[S.ed].noSug || []), S.sugRep];
     }
     if (S.sugRep) { S.sugRep = null; S.pick = null; afterAltEdit(); S.ed = S.sugPrevEd; return; }
-    if (S.altHoy) { S.altHoy = false; S.pick = null; afterAltEdit(); S.ed = S.altHoyPrev; return; }
+    if (S.altHoy) { S.altHoy = false; S.pick = null; afterAltEdit(); S.ed = S.altHoyPrev; if (S.cambiaPick != null && DAY[S.cambiaPick]?.alts.includes(v)) ponerOpcion(S.cambiaPick, DAY[S.cambiaPick].alts.indexOf(v)); S.cambiaPick = null; return; }
     S.pick = null; afterAltEdit();
   },
 };

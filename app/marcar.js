@@ -118,40 +118,7 @@ document.addEventListener('pointerup', ev => {
 });
 document.addEventListener('pointercancel', () => { if (swEl) { swEl.style.transition = ''; swEl.style.transform = ''; } swX = null; swEl = null; swDrag = false; });
 
-// mantener apretada una opción A/B/C en la sesión para moverla a otra posición (Italo 2026-12-10)
-const op = { timer: null, active: false, el: null, si: null, k: null, x0: 0, y0: 0, t: null };
-function opFin() { clearTimeout(op.timer); op.timer = null; document.querySelectorAll('.opts .drop-before,.opts .drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
-const opHermanos = () => [...op.el.parentNode.querySelectorAll('.opt[data-a="pick"]')];
-document.addEventListener('pointerdown', ev => {
-  if (S.tab !== 'hoy' || ev.target.closest('.opt-info')) return;
-  const o = ev.target.closest('section[data-slot] .opts .opt[data-a="pick"]'); if (!o) return;
-  const sec = o.closest('[data-slot]'); if (DAY[+sec.dataset.slot].alts.length < 2) return;
-  Object.assign(op, { el: o, si: +sec.dataset.slot, k: +o.dataset.v, x0: ev.clientX, y0: ev.clientY, active: false, t: null });
-  op.timer = setTimeout(() => { op.active = true; o.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
-});
-document.addEventListener('pointermove', ev => {
-  if (!op.el) return;
-  if (!op.active) { if (Math.hypot(ev.clientX - op.x0, ev.clientY - op.y0) > 8) { opFin(); op.el = null; } return; }
-  ev.preventDefault();
-  op.el.style.transform = `translateX(${ev.clientX - op.x0}px)`;
-  const hs = opHermanos(), otros = hs.filter(x => x !== op.el);
-  otros.forEach(x => x.classList.remove('drop-before', 'drop-after'));
-  const i = otros.findIndex(x => { const r = x.getBoundingClientRect(); return ev.clientX < r.left + r.width / 2; });
-  if (i >= 0) { otros[i].classList.add('drop-before'); op.t = i; } else { otros[otros.length - 1].classList.add('drop-after'); op.t = otros.length; }
-}, { passive: false });
-document.addEventListener('touchmove', ev => { if (op.active) ev.preventDefault(); }, { passive: false });
-document.addEventListener('contextmenu', ev => { if (ev.target.closest('.opts .opt')) ev.preventDefault(); });
-const opSoltar = () => {
-  if (!op.el) return;
-  const was = op.active, el = op.el, si = op.si, k = op.k, t = op.t; opFin(); op.el = null; op.active = false;
-  if (!was) return; lp.suppress = true; setTimeout(() => { lp.suppress = false; }, 350);
-  el.classList.remove('dragging'); el.style.transform = '';
-  if (t == null || t === k) { render(); return; }
-  const a = DAY[si].alts, sel = exIdOf(si), [x] = a.splice(k, 1); a.splice(t, 0, x);
-  S.alt[si] = a.indexOf(sel); guardarTodo(); render();
-};
-document.addEventListener('pointerup', opSoltar);
-document.addEventListener('pointercancel', opSoltar);
+document.addEventListener('contextmenu', ev => { if (ev.target.closest('.opts .opt, .ej-fila .opt')) ev.preventDefault(); });
 
 // mantener apretado el encabezado de un slot para moverlo
 const lp = { timer: null, active: false, el: null, slot: null, y0: 0, x0: 0, target: null, suppress: false };
