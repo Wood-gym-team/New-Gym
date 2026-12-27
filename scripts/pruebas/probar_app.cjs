@@ -811,11 +811,16 @@ const PRUEBAS = {
     await pg.fill('[data-in="exQ"]', 'zzzz'); igual((await lista()).length, 0, 'búsqueda sin resultados');
     await pg.fill('[data-in="exQ"]', 'press'); igual(await pg.evaluate(ids => ids.length > 0 && ids.every(id => exCoincide(EX[id], 'press')), await lista()), true, 'búsqueda');
     const id = (await lista())[0]; await pg.click(`#exLista [data-v="${id}"]`);
-    await pg.click('[data-a="exInfo"]'); igual(await pg.evaluate(() => document.querySelectorAll('.exi ol li').length > 0), true, 'cómo se hace');
+    // tocar un ejercicio abre su ficha completa (Franco 2026-12-27)
+    igual(await pg.evaluate(() => { const h = document.querySelector('.exa'); return [h.querySelector('h2').textContent === EX[S.exAcc].n, !!h.querySelector('.exi-pics source[type="image/avif"]'), /^Principal:/.test(h.querySelector('.exi-mus').textContent), h.querySelectorAll('.exi-fig [data-muneco]').length > 0, h.querySelectorAll('ol li').length > 0, h.querySelectorAll('.btn.primary').length]; }), [true, true, true, true, true, 1], 'animación, músculos y cómo se hace');
+    const sus = await pg.evaluate(() => [...document.querySelectorAll('.exa [data-a="exVerSus"]')].map(b => b.dataset.v));
+    igual(await pg.evaluate(([id, sus]) => sus.length > 1 && EX[sus[0]].g === EX[id].g && !sus.includes(id), [id, sus]), true, 'sustitutos de la misma familia');
+    await pg.click(`.exa [data-v="${sus[0]}"]`); igual(await pg.evaluate(() => [S.exAcc, document.querySelector('.exa').scrollTop]), [sus[0], 0], 'un sustituto abre su ficha, desde arriba');
+    await pg.click('[data-a="exAccAtras"]'); igual(await pg.evaluate(() => [S.exAcc, !!document.querySelector('.exa-volver')]), [id, false], '«Volver» regresa a la primera');
     // en la ficha el muñeco usa sus propios colores (clave con «f»): principal 100 y secundarios 50, con su leyenda; el resto de los muñecos sigue igual
-    igual(await pg.evaluate(() => { S.exInfo = 'remo_barra'; render(); const n = new Set([...document.querySelectorAll('.exi [data-muneco]')].flatMap(c => c.dataset.muneco.replace(/^f/, '').split(',')));
-      return [[...n].sort().join(), [...document.querySelectorAll('.exi .exi-mus b')].map(b => b.textContent).join(' '), [...document.querySelectorAll('[data-muneco]')].filter(c => !c.closest('.exi') && c.dataset.muneco.startsWith('f')).length, [...document.querySelectorAll('.exi [data-muneco]')].every(c => c.dataset.muneco.startsWith('f'))]; }), ['0,100,50', 'Principal: Secundario:', 0, true], 'principal y secundarios con sus colores');
-    await pg.click('.exi .btn.primary');
+    igual(await pg.evaluate(() => { S.exInfo = 'remo_barra'; render(); const n = new Set([...document.querySelectorAll('.exi:not(.exa) [data-muneco]')].flatMap(c => c.dataset.muneco.replace(/^f/, '').split(',')));
+      return [[...n].sort().join(), [...document.querySelectorAll('.exi:not(.exa) .exi-mus b')].map(b => b.textContent).join(' '), [...document.querySelectorAll('[data-muneco]')].filter(c => !c.closest('.exi') && c.dataset.muneco.startsWith('f')).length, [...document.querySelectorAll('.exi:not(.exa) [data-muneco]')].every(c => c.dataset.muneco.startsWith('f'))]; }), ['0,100,50', 'Principal: Secundario:', 0, true], 'principal y secundarios con sus colores');
+    await pg.click('[data-a="exInfoClose"].btn');
     const antes = await pg.evaluate(() => RUT[0].slots.length);
     await pg.click('[data-a="exAccRut"]'); await pg.click('[data-a="exAccRutGo"][data-v="0"]');
     igual(await pg.evaluate(() => [RUT[0].slots.length, RUT[0].slots.at(-1).alts[0], S.edSheet]), [antes + 1, id, true], 'queda en la rutina');
@@ -1596,6 +1601,8 @@ async function correr(br, nombre, f) {
     const pg = await cx.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', e => errores.push(e.message));
     await pg.goto(s.url); await pg.waitForSelector('nav.tabs');
     await hasta(() => pg.evaluate(() => RUT.filter(r => !r.auto).length === 3 && !DB.estado().sincronizando), 'bajar los datos');
+    // bajar no basta: la app lee el registro otra vez después, y una prueba podía partir con el historial todavía vacío (2026-12-27)
+    await hasta(() => pg.evaluate(() => HIST.length > 10 && PEND_LISTO && !leyendo), 'leer el historial');
     await f({ pg, s });
     if (errores.length && !f.conErrores) throw new Error(`errores en la página: ${errores.join(' | ')}`);
     console.log(`   ok     ${nombre}`); return true;

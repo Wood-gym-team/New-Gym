@@ -97,6 +97,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-27 · Claude (hilo de Franco) · Las pruebas esperan a que cargue el historial
+
+- **Qué pasaba:** a veces fallaban «terminar pregunta…» (en GitHub, PR 250) y «marcar por partes…». Partían cuando los datos ya habían bajado, pero la app todavía no los leía. Era de las pruebas, no de la app.
+- **Qué se hizo:** `correr`, en `probar_app.cjs`, espera también el historial en todas las pruebas. Comprobado frenando esa lectura a propósito: antes fallaban, ahora pasan.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo de Franco) · Ficha completa al tocar un ejercicio de la lista
+
+- **Qué se hizo:** en Entrenamiento → músculo → ejercicio, en vez de la ventana corta sale la ficha: animación, músculos, agregar a una rutina, entrenamiento rápido, sustitutos y cómo se hace. Un sustituto abre su propia ficha, con «Volver».
+- **Se movió a propósito:** «Crear rutina con este ejercicio» quedó dentro de «Agregar a una rutina», y se sacó el «⋯» porque la ficha ya muestra todo.
+- **Queda pendiente:** probarlo en iPhone y Android.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
 ## 2026-12-27 · Claude (hilo de Franco) · El PR 248 se junta con la barra del entrenamiento (#249)
 
 - **Qué se hizo:** se trajo `main`. Chocaban esta bitácora y la lista de ventanas de `revisar_cortes.cjs`; se conservó lo de los dos. Probado junto: la barra muestra el sustituto elegido.

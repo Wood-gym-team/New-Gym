@@ -1068,10 +1068,16 @@ main.app.pasando { opacity: 0; }
 .exc-n { text-align: center; font-size: var(--t-grafico); font-weight: 600; line-height: 1.2; letter-spacing: -.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 @media (max-width: 340px) { .exc-n { font-size: var(--t-grafico); letter-spacing: -.2px; } }
 .pk-pic.sin-foto { background: var(--accent-soft); }
-.exa-top { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; gap: var(--e3); align-items: center; }
-.exa-top h2 { margin: 2px 0; }
-.exa-pic { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: var(--foto-fondo); display: block; }
-.exa-info { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-size: var(--t-pagina); padding: 0; }
+.exa-tit { padding-right: 48px; } /* deja lugar al ✕ */
+.exa-tit h2 { margin: 2px 0 0; }
+.exa-mus { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e3); align-items: center; }
+.exa-mus .exi-fig { margin: 0; gap: var(--e1); }
+.exa-mus .exi-fig .bf-fig .bodyfig { height: 112px; }
+.exa .alt-f { grid-template-columns: 72px minmax(0, 1fr); }
+.exa .alt-f .alt-pic { width: 72px; height: 48px; }
+.exa .alt-f > span:last-child:empty { display: none; }
+.exa-volver { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; padding: 0 var(--e3) 0 0; border: 0; background: none; color: var(--accent); font-size: var(--t-texto); font-weight: 600; }
+.exa-volver svg { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* pendiente de la semana dentro de la sesión (Italo 2026-12-05) */
 .recup { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--e2) 0 var(--e1); margin: var(--e1) 0 var(--e3); }
 .recup-top { display: flex; align-items: center; justify-content: space-between; }
@@ -1080,7 +1086,7 @@ main.app.pasando { opacity: 0; }
 .recup-it b { display: block; font-weight: 600; }
 .recup-add { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: var(--t-pagina); line-height: 1; padding: 0; }
 .exa-ruts { display: flex; flex-wrap: wrap; gap: var(--e2); }
-.exa-ruts button { border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: var(--e2) var(--e3); font-weight: 600; font-size: var(--t-texto); }
+.exa-ruts button { min-height: 44px; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: 999px; padding: var(--e2) var(--e3); font-weight: 600; font-size: var(--t-texto); }
 .sheet.emp-sheet { max-height: 85vh; overflow-y: auto; }
 .emp-sheet .rut-item { grid-template-columns: minmax(0,1fr) auto; cursor: pointer; }
 .emp-sheet .rut-go { width: 100%; }
@@ -2945,7 +2951,7 @@ function cambiarPartes(r, antes, ahora) {
 }
 // Ventanas que siguen donde estaban al tocar algo adentro o al volver de otra que se abrió encima
 const EX_HOJA = '[data-a="exTodosCerrar"] > .sheet';
-const HOJAS_FIJAS = ['.dis-hoja', '.fza-sheet', '.base-sheet', '.peso-inicial', '[data-a="hsCerrar"] > .sheet', '[data-a="exZonaCerrar"] > .sheet', EX_HOJA];
+const HOJAS_FIJAS = ['.dis-hoja', '.fza-sheet', '.base-sheet', '.peso-inicial', '[data-a="hsCerrar"] > .sheet', '[data-a="exZonaCerrar"] > .sheet', '.exa', EX_HOJA];
 function render() {
   const toque = render.toque; render.toque = false;
   if (S.pantalla) { render.ult = render.html = render.atras = null; document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
