@@ -1920,6 +1920,30 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .hoy-b { flex: none; display: grid; gap: var(--e2); width: 100px; }
 .hoy-b .btn { min-height: 44px; padding: var(--e1) var(--e2); font-size: var(--t-texto); line-height: 1.2; }
 @media (max-width: 350px) { .hoy-c { gap: var(--e2); padding-left: var(--e3); } .hoy-c h2 { font-size: var(--t-tarjeta); } .hoy-c .rut-fig .bodyfig { height: 72px; } .hoy-b { width: 88px; } .hoy-b .btn { padding-inline: var(--e1); } }
+/* Entrenamiento en curso, sobre las pestañas (Franco 2026-12-27). En una página con ‹ no hay pestañas y baja a su lugar (.sola) */
+.ses-barra { --ses-alto: 60px; position: fixed; z-index: 19; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); max-width: 456px; min-height: var(--ses-alto); margin-inline: auto; padding: var(--e1); display: flex; align-items: center; gap: var(--e1); border: 1px solid var(--vidrio-borde); border-radius: 30px; background: color-mix(in srgb, var(--entero, var(--surface)) 84%, transparent); -webkit-backdrop-filter: var(--vidrio-desenfoque); backdrop-filter: var(--vidrio-desenfoque); box-shadow: var(--vidrio-brillo), 0 10px 30px rgba(0, 0, 0, .30); }
+.ses-barra.sola { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+.ses-barra button { border: 0; padding: 0; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+.ses-ir { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e3); border-radius: 26px; background: none; text-align: left; }
+.ses-ico { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--liso-control); }
+.ses-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ses-barra .ses-basura { background: var(--liso-control); color: var(--bad); }
+.ses-basura svg { width: 22px; height: 22px; }
+.ses-barra button:active, .ses-ir:active .ses-ico { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.ses-ir:active { background: none; }
+.ses-x { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ses-l, .ses-ej { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+.ses-l { font-size: var(--t-texto); font-variant-numeric: tabular-nums; }
+.ses-l b { font-weight: 600; }
+.ses-l i { display: inline-block; width: 8px; height: 8px; margin-right: var(--e1); border-radius: 50%; background: var(--ok); vertical-align: 1px; }
+.ses-barra.pausa .ses-l i { background: var(--warn); }
+body:has(.ses-barra) .app { padding-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
+body:has(.ses-barra.sola) .app { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+body:has(.ses-barra) .rut-borra { scroll-margin-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
+body:has(.ses-barra) .fb-toast { bottom: calc(146px + env(safe-area-inset-bottom, 0px)); }
+body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0px) + 144px); }
+@media (max-width: 350px) { .ses-ir { gap: var(--e2); } .ses-barra:not(.pausa) .ses-l b { display: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ses-barra { background: var(--entero, var(--surface)); } }
 /* ===== Acabado Vidrio (Franco 2026-12-24) =====
    Es el que viene puesto (Franco 2026-12-25) y vale para los cinco fondos; el liso se elige en Opciones de diseño. Tarjetas translúcidas con
    desenfoque real y borde de luz. Detrás va un dibujo del mismo color, porque sobre un color plano el vidrio no se nota: luz de
@@ -2134,7 +2158,7 @@ function reorderCheck(oldV, newV, j) {
 const afterAltEdit = () => { if (S.edSheet) { resetSession(); return; } S.alt[S.ed] = 0; DAY[S.ed].alts.forEach(x => delete S.busy[x]); S.draft = makeDraft(S.si); S.swap = null; };
 // sin forzar (al editar la rutina) se conserva el cronómetro si la sesión ya partió, aunque no haya series (Italo 2026-12-05)
 const resetSession = force => { if (!force && S.edSheet && S.edRut !== S.rut) return; if (!force && S.logs.length) return;
-  const reloj = !force && S.startAt ? { startAt: S.startAt, pausedAt: S.pausedAt, pausedTotal: S.pausedTotal, lastAct: S.lastAct } : null;
+  const reloj = !force && S.startAt ? { startAt: S.startAt, pausedAt: S.pausedAt, pausedTotal: S.pausedTotal, lastAct: S.lastAct, limiteNo: S.limiteNo } : null;
   resetBase(); if (reloj) Object.assign(S, reloj); };
 // Sacar el slot j de un entrenamiento en curso (sin series suyas): los que venían después se corren un lugar.
 function sacarSlotDeSesion(j) { correrSesion(x => x < j ? x : x > j ? x - 1 : null); S.draft = makeDraft(S.si); }
@@ -2158,7 +2182,7 @@ function correrSesion(lugar) {
   S.si = m(S.si) ?? viewOrder().find(x => logsFor(x).length < nS(x)) ?? 0;
   S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null; S.rirPide = null; S.mal = null; quitarDeshacer();
 }
-const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restDe:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null, crono:null, rirPide:null, mal:null }); S.draft = makeDraft(0); };
+const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, limite:null, limiteNo:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restDe:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, guiaVerAlts:null, crono:null, rirPide:null, mal:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -2532,7 +2556,7 @@ function renderFondo() {
   try { render(); } finally { fondo.activo = false; }
 }
 // Lo que cambia solo con el reloj o dura un instante (animaciones de entrada) no cuenta como diferencia
-const sinReloj = h => h.replace(/(id="(?:swT|restT)"[^>]*>)[^<]*/g, '$1').replace(/(id="swFalta">)(?:<span[^>]*>[^<]*<\/span>|[^<])*/g, '$1').replace(/--p:[\d.]+/g, '').replace(/class="(rest|bodyfab) (?:enter|pulse|done)?\s*"/g, 'class="$1"');
+const sinReloj = h => h.replace(/(id="(?:swT|restT|sesT)"[^>]*>)[^<]*/g, '$1').replace(/(id="swFalta">)(?:<span[^>]*>[^<]*<\/span>|[^<])*/g, '$1').replace(/--p:[\d.]+/g, '').replace(/class="(rest|bodyfab) (?:enter|pulse|done)?\s*"/g, 'class="$1"');
 // Desplazamiento de las ventanas y carruseles, por clase y orden
 function leerScroll(r) {
   const n = {}, l = [];
@@ -2896,7 +2920,7 @@ const escrito = e => e.tagName === 'SELECT' ? [...e.options].some(o => o.selecte
 const tieneEscrito = e => [...e.querySelectorAll('input, select, textarea')].some(escrito);
 const separarVentanas = v => (v || '').split(/(?=<div class="sheet-bg)/).map(x => x.trim()).filter(Boolean);
 function cambiarVentanas(r, antes, ventanas) {
-  const main = r.querySelector(':scope > main'), fin = r.querySelector(':scope > nav.tabs') || main;
+  const main = r.querySelector(':scope > main'), fin = r.querySelector(':scope > nav.tabs') || r.querySelector(':scope > .ses-barra') || main;
   // una casilla con algo que no se guardó vuelve a su valor solo si se rehace; el detalle de Progreso bloquea lo de atrás
   if (!main || tieneEscrito(main) || main.inert || main.querySelector('[inert]') || ventanas.includes('pg-hoja')) return false;
   // las ventanas de más abajo que no cambian también quedan quietas: así, al cerrar la de encima, la lista sigue donde estaba
@@ -2984,6 +3008,7 @@ function render() {
     </header>`}
     ${(views[S.tab] || views.inicio)()}`}
   </main>
+  ${barraHtml()}
   ${pagina ? '' : `<nav class="tabs"><div class="tabs-in">
     ${[['inicio','Inicio'],['hoy','Entrenamiento'],['progreso','Progreso'],['cuenta','Cuenta']].map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}${l}${k === 'cuenta' && cuentaAviso() ? '<i class="tab-aviso"></i>' : ''}</button>`).join('')}
   </div></nav>`}`, ventanas = `
@@ -3007,6 +3032,7 @@ function render() {
   ${S.restF && S.restEnd && vista === 'sesion' && !editando ? restSheet() : ''}
   ${S.horaVer && S.startAt ? horaSheet() : ''}
   ${S.salidaProp && S.startAt && !S.horaVer && !S.finConf ? salidaSheet() : ''}
+  ${S.limite && S.startAt && RUT[S.rut] && !S.horaVer && !S.finConf ? limiteSheet() : ''}
   ${S.finConf && RUT[S.rut] && (S.finConf === 'borrar' || (RUT[S.rut].libre && !S.logs.length)) ? sesBorrarSheet() : S.finConf && RUT[S.rut] ? `<div class="sheet-bg" data-a="finNo"><div class="sheet" data-a="noop">
     <span class="eyebrow">Entrenamiento en curso</span><h2>¿Terminar ${esc(RUT[S.rut].name)}?</h2>
     ${S.startAt ? `<button class="hs-row cuenta-fila" data-a="horaAbrir"><span><span>Llegada ${hhmm(S.startAt)} · salida ${hhmm(S.salidaAt || Date.now())}</span></span><span class="small muted">Cambiar</span></button>` : ''}
@@ -3080,7 +3106,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     if (sh && pos != null) sh.scrollTop = pos;
   }
   const pgHoja = r.querySelector('.pg-hoja');
-  if (pgHoja) r.querySelectorAll('main > :not(.sheet-bg), .tabs').forEach(el => { el.inert = true; });
+  if (pgHoja) r.querySelectorAll('main > :not(.sheet-bg), .tabs, .ses-barra').forEach(el => { el.inert = true; });
   if (pgHoja && pgAnterior) pgHoja.scrollTop = pgScroll;
   const pgDestino = pgHoja && !pgAnterior ? pgHoja.querySelector('.pg-volver')
     : pgAnterior && !pgHoja ? r.querySelector(`.pg-enlace[data-v="${CSS.escape(pgAnterior.dataset.detalle)}"]`)
@@ -3196,6 +3222,7 @@ addEventListener('scroll', () => { if (!hpRaf) hpRaf = requestAnimationFrame(set
 setInterval(() => {
   if (revisarSalida()) render();
   const ck = document.getElementById('swT'); if (ck && S.startAt && !S.pausedAt) { const e = swElapsed(); ck.textContent = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; }
+  const st = document.getElementById('sesT'); if (st && S.startAt && !S.pausedAt) st.textContent = barraTiempo();
   const fl = document.getElementById('swFalta'); if (fl && !S.pausedAt) { const h = faltaTxt(); if (fl.innerHTML !== h) fl.innerHTML = h; }
   cronoTick();
   if (!S.restEnd) return;

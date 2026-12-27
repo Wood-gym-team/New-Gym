@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-27 | Hilo Claude de Franco, «Cambiar ejercicio» | `claude/quirky-rubin-av58an` | Tarjeta del ejercicio en la sesión y Editar rutina, sin «slot» ni letras: `app/sesion.js`, `app/editar-rutina.js`, `app/index.html`. PR en borrador, espera a Italo |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
@@ -22,9 +21,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Barra del entrenamiento en curso y aviso a las 5 horas: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia que la app cerrara sola una sesión tras 12 horas sin movimiento. Mirar en Android que la barra no destelle al deslizar.
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sustitutos: que Italo o alguien que sepa de biomecánica revise las 92 familias** (2026-12-27, `docs/sustitutos.md`), y pasar el conector de IA a esas familias.
-- [ ] **«Cambiar ejercicio» en vez de «slot» y A, B, C: que Franco e Italo lo prueben antes de fusionar** (2026-12-27). A/B/C a la vista es idea de Italo. Mostrarle que cambiar ahora son dos toques y que las opciones ya no se arrastran en la sesión.
+- [ ] **Sustitutos, músculos secundarios** (Franco, 2026-12-27, va en otro PR): el movimiento y el principal son obligatorios, los secundarios solo ordenan y no hay terciarios. Revisar las 36 sugerencias (de 888) que no comparten ningún secundario, las fichas que no calzan (la búlgara lista aductores y la búlgara en Smith no) y si plancha y escaladores se separan. Cambiar secundarios mueve el volumen semanal.
 - [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
 - [ ] **Entrenamiento, lo que sigue** (auditado con la skill de UX/UI, 2026-12-27; Franco pidió primero los errores):
@@ -97,6 +97,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-27 · Claude (hilo de Franco) · El PR 248 se junta con la barra del entrenamiento (#249)
+
+- **Qué se hizo:** se trajo `main`. Chocaban esta bitácora y la lista de ventanas de `revisar_cortes.cjs`; se conservó lo de los dos. Probado junto: la barra muestra el sustituto elegido.
+- **Aprobación:** Franco cuenta que Italo aprobó el PR 248.
+- **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
 ## 2026-12-27 · Claude (hilo de Franco) · Tocar la animación siempre abre el detalle
 
 - **Qué se hizo:** ya lo abría, menos con el ejercicio marcado como ocupado y sin reemplazo libre: ahí el primer toque solo quitaba la marca. Ahora quita la marca y abre el detalle.
@@ -146,6 +152,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Se sacó a propósito:** arrastrar las opciones en la sesión, porque ya no están a la vista. Se ordenan en «Ordena tus opciones» y en Editar rutina. Las pruebas de ese arrastre se pasaron a esos dos lugares.
 - **Queda pendiente:** probarlo en iPhone y Android, y que lo vea Italo. No fusionar antes.
 - **Commit:** el de esta entrada (rama `claude/quirky-rubin-av58an`).
+
+## 2026-12-27 · Claude (hilo «Mantener vivo el entrenamiento en curso», pedido por Franco) · Barra del entrenamiento en curso y aviso a las 5 horas
+
+- **Barra**, como la de Hevy: con un entrenamiento en curso se ve en toda la app, fuera de la sesión, con el tiempo, el ejercicio y el basurero (que pregunta antes). Tocarla vuelve a la sesión. No sale en Editar rutina ni en Datos personales.
+- **A las 5 horas** de empezado, también en pausa, la app pregunta si se olvidó terminarlo: corregir cuánto duró y guardar, seguir (vuelve a preguntar en una hora) o borrarlo. Antes, tras 12 horas sin movimiento se cerraba solo y sin avisar; ahora nada se cierra ni se borra solo.
+- Terminar desde otra pestaña ahora abre el resumen; antes, si la pregunta de los 30 minutos salía fuera de Entrenamiento, el resumen no se veía.
+- Borrar desde la barra deja a la persona en la pantalla en que estaba.
+- Pendiente: probarlo en iPhone y Android y contarle a Italo.
+- Rama `claude/project-thread-si5g3q`.
 
 ## 2026-12-27 · Claude (sesión "Auditar Entrenamiento") · Entrenamiento rápido que no se pierde
 

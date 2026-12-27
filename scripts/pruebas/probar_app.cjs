@@ -1289,13 +1289,50 @@ const PRUEBAS = {
     s.ctl.fallar = {}; await pg.evaluate(() => DB.sincronizar());
     await hasta(() => nuevas(s, antes).length === 2, 'suben las dos'); igual(new Set(nuevas(s, antes).map(f => f.sesion_id)).size, 1, 'en la misma sesión');
   },
-  async 'una sesión olvidada más de 12 horas se cierra con la hora de su última serie'({ pg, s }) {
+  // Franco 2026-12-27: sigue viva aunque se cierre la app; a las 5 horas pregunta y nunca se cierra ni se borra sola
+  async 'una sesión olvidada sigue viva y a las 5 horas pregunta: corregir cuánto duró y guardar'({ pg, s }) {
     const ses = new Set(s.T.sesiones.keys()), t = Date.now(), nueva = () => [...s.T.sesiones.values()].find(f => !ses.has(f.id)); await pg.clock.setFixedTime(t);
-    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await hasta(nueva, 'la sesión sube'); await espera(400);
-    // la nube simulada no renueva el ingreso: se le da más plazo para que no venza en el salto de 13 horas
-    await pg.evaluate(() => { const p = JSON.parse(localStorage['gym-pase']); p.expires_at += 864e2; localStorage['gym-pase'] = JSON.stringify(p); });
-    await pg.clock.setFixedTime(t + 13 * 3600e3); await pg.reload(); await pg.waitForSelector('nav.tabs');
-    igual(await pg.evaluate(() => S.logs.length), 0, 'no sigue abierta'); await hasta(() => nueva().fin, 'sube cerrada'); igual(Math.round((Date.parse(nueva().fin) - t) / 60e3), 5, 'minutos hasta el cierre');
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await pg.clock.setFixedTime(t + 40 * 60e3); await marcar(pg); await hasta(nueva, 'la sesión sube'); await espera(400);
+    // la nube simulada no renueva el ingreso: se le da más plazo para que no venza en el salto de dos días
+    await pg.evaluate(() => { act('salidaNo'); act('tab', 'inicio'); const p = JSON.parse(localStorage['gym-pase']); p.expires_at += 3 * 864e2; localStorage['gym-pase'] = JSON.stringify(p); });
+    const hoja = () => pg.evaluate(() => { const h = document.querySelector('.limite-hoja'); return h && [h.querySelector('.rest-ctl b').textContent, h.querySelector('p').textContent]; });
+    await pg.clock.setFixedTime(t + 4.9 * 3600e3); await espera(1200); igual(await hoja(), null, 'antes de las 5 horas no pregunta');
+    await pg.clock.setFixedTime(t + 5 * 3600e3 + 1e3); await hasta(hoja, 'la pregunta'); await pg.locator('.limite-hoja .btn[data-a="limiteNo"]').tap(); await espera(1200);
+    igual([await hoja(), await pg.evaluate(() => S.logs.length)], [null, 1], 'sigo entrenando');
+    // dos días después, abriendo la app de nuevo
+    await pg.evaluate(() => guardarTodo()); await pg.clock.setFixedTime(t + 48 * 3600e3); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(hoja, 'pregunta al abrir');
+    const [dur, txt] = await hoja(); igual([dur, /empezaste el .*hace más de 48 horas.*Anotaste 1 serie,/.test(txt), await pg.evaluate(() => S.logs.length)], ['45 min', true, 1], `propone la última serie + 5 min: ${txt}`);
+    igual(nueva().fin ?? null, null, 'no se cerró sola');
+    await pg.locator('.limite-hoja [data-v="5"]').tap(); await pg.locator('.limite-hoja [data-v="5"]').tap(); igual((await hoja())[0], '55 min', 'se corrige');
+    await pg.locator('.limite-hoja [data-a="limiteFin"]').tap(); await hasta(() => nueva().fin, 'sube cerrada'); igual(Math.round((Date.parse(nueva().fin) - Date.parse(nueva().inicio)) / 60e3), 55, 'minutos guardados');
+    igual(await pg.evaluate(() => [S.pag, S.finRes.dur, S.logs.length, !!document.querySelector('.ses-barra')]), ['resumen', 55 * 60, 0, false], 'queda en el resumen');
+    // retomarla no vuelve a preguntar al tiro
+    await pg.locator('[data-a="resRetomar"]').first().tap(); await espera(1300); igual([await hoja(), await pg.evaluate(() => S.logs.length)], [null, 1], 'al retomar');
+  },
+  async 'la sesión olvidada se puede eliminar desde la pregunta, también en pausa'({ pg, s }) {
+    const vivas = () => [...s.T.sesiones.values()].filter(x => !ses.has(x.id) && !x.borrado).length, ses = new Set(s.T.sesiones.keys()), t = Date.now(); await pg.clock.setFixedTime(t);
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await hasta(() => vivas() === 1, 'subir');
+    await pg.evaluate(() => { act('sw'); act('tab', 'progreso'); const p = JSON.parse(localStorage['gym-pase']); p.expires_at += 864e2; localStorage['gym-pase'] = JSON.stringify(p); });
+    await pg.clock.setFixedTime(t + 6 * 3600e3); await pg.waitForSelector('.limite-hoja'); await pg.locator('.limite-hoja [data-a="sesBorrar"]').tap();
+    await pg.locator('.sheet .btn[data-a="finNo"]').tap(); igual(await pg.evaluate(() => [!!document.querySelector('.limite-hoja'), S.logs.length]), [true, 1], 'arrepentirse vuelve a la pregunta');
+    await pg.locator('.limite-hoja [data-a="sesBorrar"]').tap(); await pg.evaluate(() => { S.borraT = 0; }); await pg.locator('.sheet [data-a="sesBorrarSi"]').tap();
+    igual(await pg.evaluate(() => [S.logs.length, !!S.startAt, S.tab, !!document.querySelector('.ses-barra, .limite-hoja')]), [0, false, 'progreso', false], 'eliminado sin cambiar de pantalla'); await hasta(() => vivas() === 0, 'borrar en la nube');
+  },
+  // Franco 2026-12-27: como en Hevy, el entrenamiento en curso se ve en toda la app
+  async 'la barra del entrenamiento en curso sale fuera de la sesión, vuelve a ella y deja eliminarlo'({ pg }) {
+    const hay = () => pg.evaluate(() => { const b = document.querySelector('.ses-barra'); return b && b.querySelector('.ses-x').textContent.replace(/\s+/g, ' '); }), t = Date.now();
+    igual(await hay(), null, 'sin entrenamiento no sale'); await pg.clock.setFixedTime(t); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); igual(await hay(), null, 'dentro de la sesión no sale'); await marcar(pg);
+    const n = await pg.evaluate(() => exOf(S.si).n);
+    for (const v of ['inicio', 'progreso', 'cuenta']) { await pg.evaluate(v => act('tab', v), v); igual((await hay()).includes(n), true, `en ${v}`); }
+    await pg.evaluate(() => { act('salidaNo'); }); await pg.clock.setFixedTime(t + 4207e3); await hasta(async () => /1 h 10 min 7 s/.test(await hay()), 'el tiempo corre'); await pg.evaluate(() => act('salidaNo'));
+    // no tapa las pestañas y no se rehace la pantalla solo porque pasa el tiempo
+    igual(await pg.evaluate(() => { const b = document.querySelector('.ses-barra').getBoundingClientRect(), m = document.querySelector('nav.tabs').getBoundingClientRect(); return [b.bottom <= m.top, [...document.querySelectorAll('.ses-barra button')].every(x => x.offsetHeight >= 44 && x.offsetWidth >= 44)]; }), [true, true], 'su lugar');
+    await pg.evaluate(() => { act('tab', 'inicio'); S.pag = 'fza'; render(); }); igual([!!await hay(), await pg.evaluate(() => { const r = document.querySelector('.ses-barra').getBoundingClientRect(); return innerHeight - r.bottom; })], [true, 10], 'en una página sin pestañas');
+    // cerrar y abrir la app
+    await pg.evaluate(() => { act('pagCerrar'); guardarTodo(); }); await pg.reload(); await pg.waitForSelector('nav.tabs'); await espera(500); await pg.evaluate(() => { act('salidaNo'); act('tab', 'inicio'); }); igual((await hay()).includes(n), true, 'sigue tras recargar');
+    await pg.locator('.ses-ir').tap(); await hasta(() => pg.evaluate(() => S.tab === 'hoy' && !S.home && S.logs.length === 1), 'volver a la sesión'); igual(await hay(), null, 'ya adentro');
+    await pg.evaluate(() => act('tab', 'inicio')); await pg.locator('.ses-basura').tap(); igual(await pg.evaluate(() => S.logs.length), 1, 'pregunta antes');
+    await espera(750); await pg.evaluate(() => { S.borraT = 0; }); await pg.locator('.sheet [data-a="sesBorrarSi"]').tap(); igual([await hay(), await pg.evaluate(() => [S.logs.length, S.tab])], [null, [0, 'inicio']], 'eliminado');
   },
   async 'recargar conserva la sesión en curso'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión'); await marcar(pg); await espera(400);

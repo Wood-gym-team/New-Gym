@@ -14,7 +14,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','restDe','descansos','crono'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','limiteNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','restDe','descansos','crono'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 // el modo pruebas también: su sesión en curso no pisa la real
 const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
@@ -266,11 +266,11 @@ function restaurarSesion() {
   if (!o) return;
   if (o.libreRut && !RUT.some(r => r.id === o.libreRut.id)) RUT.push({ ...o.libreRut, libre: true, last: null });
   if (o.autoRut && !RUT.some(r => r.id === o.autoRut.id)) { for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].auto) RUT.splice(i, 1); RUT.push({ ...o.autoRut, auto: true, last: null }); }
-  const ult = o.lastAct || o.startAt || 0, vieja = Date.now() - ult > 12 * 3600e3; let k = RUT.findIndex(r => r.id === o.rutId);
+  let k = RUT.findIndex(r => r.id === o.rutId);
   // la rutina se borró desde otro dispositivo en pleno entrenamiento: con series marcadas se sigue, como un entrenamiento sin rutina
-  if (k < 0 && !vieja && o.slots && o.slots.length && (o.logs || []).length) k = RUT.push({ id: o.rutId, name: o.rutNombre, slots: o.slots, libre: true, last: null }) - 1;
-  // una sesión sin movimiento hace más de 12 horas se da por terminada
-  if (k < 0 || vieja) {
+  if (k < 0 && o.slots && o.slots.length && (o.logs || []).length) k = RUT.push({ id: o.rutId, name: o.rutNombre, slots: o.slots, libre: true, last: null }) - 1;
+  // su rutina ya no existe y no hay series: se da por terminada. Una olvidada sigue viva: a las 5 horas se pregunta (revisarLimite)
+  if (k < 0) {
     if (o.sesionId) { const fin = o.salidaAt || (o.lastAct && o.lastAct + SALIDA_EXTRA), des = notasDescansos(o.descansos), notas = des ? { notas: des } : {}; enCola(() => fin ? DB.sesiones.cambiar(o.sesionId, { fin: new Date(fin).toISOString(), ...notas }) : DB.sesiones.terminar(o.sesionId, notas)); }
     try { localStorage.removeItem(claveSes()); } catch {}
     return;
