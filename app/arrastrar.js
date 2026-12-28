@@ -34,25 +34,23 @@ function apSoltar() {
 document.addEventListener('pointerup', apSoltar);
 document.addEventListener('pointercancel', apSoltar);
 
-// ---------- Editar rutina: arrastrar slots y opciones A/B/C (Italo 2026-12-21, rehecho) ----------
-// Mantener apretado un slot (o una opción A/B/C, si el slot tiene dos o más) lo levanta. Mientras lo mueves, los
+// ---------- Editar rutina: arrastrar ejercicios (Italo 2026-12-21, rehecho) ----------
+// Mantener apretado un ejercicio lo levanta. Mientras lo mueves, los
 // demás se corren al lugar que les tocaría, sin animaciones (en Android cada animación obligaba a redibujar y
 // destellaba). Al soltar, todo ya está donde va: se guarda el orden y se redibuja una vez, reusando las fotos.
 // No se redibuja mientras arrastras.
 const ED_ESPERA = 380;
-const ED_NO_ARRASTRA = 'input, textarea, select, .ed-move, .opt-info, .sug-act, .ed.open .ed-field, .ed.open .steppers, .ed.open .alts, .ed.open .btn';
+const ED_NO_ARRASTRA = 'input, textarea, select, .ed-move, .ed.open .ed-field, .ed.open .steppers, .ed.open .btn';
 function eaLimpiar() { clearTimeout(ea.timer); ea.timer = null; cancelAnimationFrame(ea.raf); ea.raf = 0; }
 document.addEventListener('pointerdown', ev => {
   if (!S.edSheet || ea.el || (ev.pointerType === 'mouse' && ev.button > 0)) return;
   const card = ev.target.closest('.ed-pagina .card.ed[data-ed]'); if (!card || ev.target.closest(ED_NO_ARRASTRA)) return;
-  const op = ev.target.closest('.ed-opts .opt[data-k]');
-  const modo = op && card.querySelectorAll('.ed-opts .opt[data-k]').length > 1 ? 'op' : 'slot';
-  Object.assign(ea, { modo, el: modo === 'op' ? op : card, si: +card.dataset.ed, x0: ev.clientX, y0: ev.clientY, xUlt: ev.clientX, yUlt: ev.clientY, activo: false, pendiente: false });
+  Object.assign(ea, { el: card, x0: ev.clientX, y0: ev.clientY, yUlt: ev.clientY, activo: false, pendiente: false });
   ea.timer = setTimeout(eaLevantar, ED_ESPERA);
 });
 function eaLevantar() {
   if (!ea.el || !ea.el.isConnected) { ea.el = null; return; }
-  ea.els = ea.modo === 'op' ? [...ea.el.parentNode.querySelectorAll('.opt[data-k]')] : [...document.querySelectorAll('.ed-pagina .card.ed[data-ed]')];
+  ea.els = [...document.querySelectorAll('.ed-pagina .card.ed[data-ed]')];
   ea.rects = ea.els.map(x => x.getBoundingClientRect());
   ea.sy0 = scrollY; ea.tops = ea.rects.map(r => r.top + scrollY); ea.altos = ea.rects.map(r => r.height);
   ea.k = ea.els.indexOf(ea.el); ea.t = ea.k; ea.activo = true;
@@ -65,7 +63,6 @@ const eaOrden = t => { const o = ea.els.map((_, j) => j); o.splice(ea.k, 1); o.s
 function eaMover() {
   ea.raf = 0; if (!ea.activo) return;
   let sigue = false;
-  if (ea.modo === 'slot') {
     if (ea.yUlt < 100) { scrollBy(0, -12); sigue = true; } else if (ea.yUlt > innerHeight - 80) { scrollBy(0, 12); sigue = true; }
     const dy = ea.yUlt - ea.y0 + (scrollY - ea.sy0), k = ea.k, centro = ea.tops[k] + dy + ea.altos[k] / 2;
     let t = 0; ea.els.forEach((_, j) => { if (j !== k && ea.tops[j] + ea.altos[j] / 2 < centro) t++; });
@@ -76,22 +73,12 @@ function eaMover() {
     let y = ea.tops[0];
     eaOrden(t).forEach(j => { if (j !== k) ea.els[j].style.transform = y === ea.tops[j] ? '' : `translateY(${y - ea.tops[j]}px)`; y += ea.altos[j] + hueco; });
     ea.el.style.transform = `translateY(${dy}px)`;
-  } else {
-    const dx = ea.xUlt - ea.x0, dy = ea.yUlt - ea.y0, R = ea.rects, k = ea.k;
-    const cx = R[k].left + R[k].width / 2 + dx, cy = R[k].top + R[k].height / 2 + dy;
-    let t = k, mejor = Infinity;
-    R.forEach((q, j) => { const d = Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy); if (d < mejor) { mejor = d; t = j; } });
-    if (t !== ea.t && navigator.vibrate) navigator.vibrate(6);
-    ea.t = t;
-    eaOrden(t).forEach((j, lugar) => { if (j !== k) ea.els[j].style.transform = lugar === j ? '' : `translate(${R[lugar].left - R[j].left}px, ${R[lugar].top - R[j].top}px)`; });
-    ea.el.style.transform = `translate(${dx}px, ${dy}px)`;
-  }
   if (sigue) ea.raf = requestAnimationFrame(eaMover);
 }
 document.addEventListener('pointermove', ev => {
   if (!ea.el) return;
   if (!ea.activo) { if (Math.hypot(ev.clientX - ea.x0, ev.clientY - ea.y0) > 8) { eaLimpiar(); ea.el = null; } return; }
-  ev.preventDefault(); ea.xUlt = ev.clientX; ea.yUlt = ev.clientY;
+  ev.preventDefault(); ea.yUlt = ev.clientY;
   if (!ea.raf) ea.raf = requestAnimationFrame(eaMover);
 }, { passive: false });
 document.addEventListener('touchmove', ev => { if (ea.activo) ev.preventDefault(); }, { passive: false });
@@ -99,22 +86,15 @@ document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.tar
 document.addEventListener('dragstart', ev => { if (ev.target.closest && ev.target.closest('.ed-pagina')) ev.preventDefault(); });
 function eaSoltar() {
   if (!ea.el) return;
-  const { activo, modo, k, t, si, els } = ea;
+  const { activo, k, t, els } = ea;
   eaLimpiar(); ea.el = null; ea.activo = false; document.body.classList.remove('ed-arrastrando');
   if (!activo) return;
   setTimeout(() => { lp.suppress = false; }, 350);
-  const d = DAY[si];
-  if (t !== k && modo === 'slot' && S.edRut === S.rut && S.logs.length) S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar ejercicios.';
-  else if (t !== k && modo === 'slot') {
+  if (t !== k && S.edRut === S.rut && S.logs.length) S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar ejercicios.';
+  else if (t !== k) {
     const idEd = S.ed != null && DAY[S.ed] ? DAY[S.ed].id : null;
     const [x] = DAY.splice(k, 1); DAY.splice(t, 0, x);
     S.ed = idEd ? DAY.findIndex(z => z.id === idEd) : null; resetSession(); guardarTodo();
-  } else if (t !== k && d) {
-    // si la rutina está en curso, la opción de hoy sigue elegida aunque cambie de letra (sin elegir, es la A)
-    const sel = S.edRut === S.rut ? d.alts[altIdx(si)] : null;
-    const [x] = d.alts.splice(k, 1); d.alts.splice(t, 0, x);
-    if (sel != null) S.alt[si] = Math.max(0, d.alts.indexOf(sel));
-    guardarTodo();
   }
   els.forEach(x => { x.style.transform = ''; x.classList.remove('ed-alzado'); });
   ea.pendiente = false; render();

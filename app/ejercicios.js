@@ -160,7 +160,7 @@ function pickerHtml() {
   const used = fresh ? [] : DAY[S.ed].alts;
   const ref = fresh ? null : EX[DAY[S.ed].alts[0]];
   const q = (S.q || '').trim();
-  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref && e.p[0] === ref.p[0] ? '<span class="state free">Mismo músculo</span>' : '<span></span>'}</button>`; };
+  const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref ? parecidoHtml(DAY[S.ed].alts[0], id) : '<span></span>'}</button>`; };
   // con una zona elegida arriba (Italo 2026-12-14): la misma lista que el filtro de Entrenamiento, completa y en orden
   if (EXZ.some(x => x.n === S.pkGrupo)) {
     const { prin, apoyo } = exzOrden(S.pkGrupo, S.pkMus, id => !used.includes(id) && (!q || exCoincide(EX[id], q)));
@@ -168,12 +168,12 @@ function pickerHtml() {
     return prin.map(fila).join('') + (apoyo.length ? `<span class="eyebrow alt-sec">También lo trabajan</span>${apoyo.map(fila).join('')}` : '');
   }
   let list = Object.entries(EX).filter(([id, e]) => !used.includes(id) && (!q || exCoincide(e, q)));
-  if (ref) list.sort((a, b) => (b[1].p[0] === ref.p[0]) - (a[1].p[0] === ref.p[0]));
+  const par = {}; if (ref) { list.forEach(([id]) => { par[id] = parecido(DAY[S.ed].alts[0], id); }); list.sort((a, b) => par[b[0]] - par[a[0]]); }
   // al agregar una opción, sin buscar nada, arriba van los que reemplazan mejor a la opción A (Italo 2026-12-10)
   let sug = '';
   if (ref && !q && S.cambiarK == null) {
     const ids = altOtros(DAY[S.ed]).slice(0, 3).map(([id]) => id);
-    sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span><span class="state free">Agregar</span></button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
+    sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span>${parecidoHtml(DAY[S.ed].alts[0], id)}</button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
     list = list.filter(([id]) => !ids.includes(id));
   }
   return sug + list.slice(0, 12).map(([id]) => fila(id)).join('') || '<p class="small muted">No hay coincidencias.</p>';
@@ -274,7 +274,7 @@ const EJERCICIOS_ACC = {
   pkZona(v) { S.pkGrupo = S.pkGrupo === v ? null : v; S.pkMus = null; },
   pkTodos() { S.pkGrupo = null; S.pkMus = null; },
   pkMus(v) { S.pkMus = v || null; },
-  pickClose() { S.pick = null; if (S.altHoy) { S.altHoy = false; S.ed = S.altHoyPrev; } if (S.sugRep || S.cambiarK != null) { S.sugRep = null; S.cambiarK = null; S.ed = S.sugPrevEd; } },
+  pickClose() { S.pick = null; if (S.altHoy) { S.altHoy = false; S.ed = S.altHoyPrev; } if (S.cambiarK != null) { S.cambiarK = null; S.ed = S.sugPrevEd; } },
   pickEx(v) {
     const e = EX[v];
     if (S.pick === 'today') {
@@ -283,22 +283,21 @@ const EJERCICIOS_ACC = {
       order.splice(a != null ? order.indexOf(a) + 1 : order.length, 0, j); S.view = order; S.fold[j] = false;
       if (a != null && S.insBi) act('biOn', `${a},${j}`);
       if (j === S.si) S.draft = makeDraft(j); // primer ejercicio de un entrenamiento libre: parte con su meta
-      S.pick = null; S.insBi = false; S.hoyVacio = false; return;
+      S.pick = null; S.insBi = false; return;
     }
     if (S.pick === 'new') {
       DAY.push({ id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts: [v] });
-      S.ed = null; S.slotVacio = false;
+      S.ed = null; S.edAncla = null; S.irNuevo = true;
       S.pick = null; resetSession(); return;
     } else if (S.cambiarK != null) {
-      const d = DAY[S.ed], k = S.cambiarK; S.cambiarK = null;
-      if (!d.alts.includes(v)) { d.noSug = [...(d.noSug || []), d.alts[k]]; d.alts[k] = v; }
-      S.pick = null; afterAltEdit(); S.ed = S.sugPrevEd; return;
+      const i = S.ed; S.cambiarK = null;
+      // sus sustitutos se quedan si trabajan lo mismo que el nuevo; los demás ya no sirven
+      if (v !== DAY[i].alts[0]) edOpciones(i, d => { d.alts = [v, ...d.alts.slice(1).filter(x => x !== v && EX[x].p[0] === EX[v].p[0])]; });
+      S.pick = null; S.ed = S.sugPrevEd; return;
     } else if (DAY[S.ed].alts.length < MAXALT && !DAY[S.ed].alts.includes(v)) {
       DAY[S.ed].alts.push(v);
-      if (S.sugRep) DAY[S.ed].noSug = [...(DAY[S.ed].noSug || []), S.sugRep];
     }
-    if (S.sugRep) { S.sugRep = null; S.pick = null; afterAltEdit(); S.ed = S.sugPrevEd; return; }
-    if (S.altHoy) { S.altHoy = false; S.pick = null; afterAltEdit(); S.ed = S.altHoyPrev; if (S.cambiaPick != null && DAY[S.cambiaPick]?.alts.includes(v)) ponerOpcion(S.cambiaPick, DAY[S.cambiaPick].alts.indexOf(v)); S.cambiaPick = null; return; }
+    if (S.altHoy) { S.altHoy = false; S.pick = null; if (S.edSheet) { S.cambia = S.ed; S.cambiaAbre = null; } afterAltEdit(); S.ed = S.altHoyPrev; if (S.cambiaPick != null && DAY[S.cambiaPick]?.alts.includes(v)) ponerOpcion(S.cambiaPick, DAY[S.cambiaPick].alts.indexOf(v)); S.cambiaPick = null; return; }
     S.pick = null; afterAltEdit();
   },
 };
