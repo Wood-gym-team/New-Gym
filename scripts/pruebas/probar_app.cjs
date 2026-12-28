@@ -1120,6 +1120,17 @@ const PRUEBAS = {
     const nuevo = await pg.evaluate(() => Object.keys(EX).find(id => !EX[id].last && EX[id].g === 'press_plano' && !EX[id].cuerpo)), m = await mide(nuevo);
     igual([await pg.locator('[data-slot="0"] [data-a="pesoGuia"]').count(), m.seVen >= 1], [1, true], `ejercicio nuevo (${nuevo}): se ven ${m.seVen}`);
   },
+  async 'en Inicio el logo va sin franja y se va con la página; en las otras pestañas el encabezado sigue fijo'({ pg }) {
+    const ver = () => pg.evaluate(async () => {
+      const t = document.querySelector('.top'), l = t.querySelector('.logo, h1'), alto = l.offsetHeight; scrollTo(0, 400); await new Promise(r => setTimeout(r, 250));
+      const c = getComputedStyle(t), v = [t.getBoundingClientRect().bottom <= 0, c.backgroundColor === 'rgba(0, 0, 0, 0)' && c.backgroundImage === 'none' && c.backdropFilter === 'none' && c.boxShadow === 'none' && c.borderBottomWidth === '0px', l.offsetHeight === alto];
+      scrollTo(0, 0); return v;
+    });
+    for (const acabado of ['vidrio', 'liso']) for (const tema of ['charcoal', 'dark', 'light', 'ash', 'forest']) {
+      await pg.evaluate(([a, t]) => { aplicarAcabado(a); aplicarTema(t); act('tab', 'inicio'); }, [acabado, tema]); igual(await ver(), [true, true, true], `${acabado}, ${tema}`);
+    }
+    await pg.evaluate(() => act('tab', 'progreso')); igual((await ver())[0], false, 'en Progreso sigue arriba');
+  },
   // Al deslizar se perdían los títulos y una serie marcada quedaba como números sueltos: 0, 8, 2 (Franco 2026-12-28)
   async 'kg, Reps y RIR siguen a la vista al deslizar, y tapan las series que pasan por detrás'({ pg }) {
     await entrenar(pg); await marcar(pg); await pg.evaluate(() => { act('addSet'); act('addSet'); }); await espera(300);
