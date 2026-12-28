@@ -8,9 +8,13 @@
 
 También están **Fresno claro** (gris cálido y verde oliva), **Verde bosque** (verde oscuro y salvia) y **Carbón** (grafito y azul grisáceo).
 
+## Logo oficial
+
+**Desde el 28 de diciembre de 2026 (Franco)** el logo es la escultura de madera con WoodGym, con cortes diagonales en Wood y Gym en madera: [logo completo](logo/oficial/logo-oficial.jpg), [escultura](logo/oficial/escultura-oficial.jpg), [escultura transparente](logo/oficial/escultura-transparente.png) e [ícono con fondo oscuro](logo/oficial/icono-oscuro-1024.png). `python3 scripts/armar_logo.py` arma desde los originales todo lo que usa la app en `app/iconos/`. Las dos secciones que siguen son de los logos anteriores y quedan como referencia.
+
 ## Nombre gráfico
 
-**Desde el 11 de diciembre de 2026 (Franco)** el encabezado de Inicio usa **WOODGYM en mayúsculas** con las letras de la [imagen de referencia](nombre/woodgym-mayusculas-referencia.jpg) (la G y la M van cortadas). Las letras se recortaron de esa imagen como máscaras (`app/iconos/marca-wood.png` y `marca-gym.png`): la app las pinta con el color del tema, WOOD con la tinta y GYM con el ámbar, así sirven en los 5 temas. Es más chico que antes: el encabezado bajó de 75 a 57 px. Lo de abajo es el nombre anterior, que queda como referencia.
+**Desde el 11 de diciembre de 2026 (Franco)** el encabezado de Inicio usa **WOODGYM en mayúsculas** con las letras de la [imagen de referencia](nombre/woodgym-mayusculas-referencia.jpg) (la G y la M van cortadas). Las letras se recortaron de esa imagen como máscaras (`marca-wood.png` y `marca-gym.png`): la app las pintaba con el color del tema, WOOD con la tinta y GYM con el ámbar, así sirven en los 5 temas. Es más chico que antes: el encabezado bajó de 75 a 57 px. Lo de abajo es el nombre anterior, que queda como referencia.
 
 La opción aprobada el 1 de diciembre de 2026 se usa en el encabezado de Inicio. Lleva **wood** en Open Sans Semibold y **gym** en Open Sans Regular, todo en minúsculas.
 
@@ -31,7 +35,7 @@ El nombre se dibuja con texto en [el encabezado de la app](../app/index.html). L
 
 - PNG transparente de [1024 px](logo/logo-transparente-1024.png), [512 px](logo/logo-transparente-512.png) y [192 px](logo/logo-transparente-192.png). También en [WebP sin pérdida](logo/logo-transparente.webp).
 - PNG con fondo oscuro de [1024 px](logo/icono-oscuro-1024.png), [512 px](logo/icono-oscuro-512.png) y [192 px](logo/icono-oscuro-192.png). También en [JPG](logo/logo-fondo-oscuro.jpg).
-- Archivos que usa la app para el [encabezado](../app/iconos/logo.png), [Apple Touch (180 px)](../app/iconos/icono-180.png), [instalación (192 px)](../app/iconos/icono-192.png), [instalación (512 px)](../app/iconos/icono-512.png), [máscara adaptable](../app/iconos/icono-maskable-512.png) y [favicon](../app/iconos/favicon.ico).
+- Archivos que usa la app, ahora con el logo oficial: [encabezado](../app/iconos/logo.webp), [Apple Touch (180 px)](../app/iconos/icono-180.png), [instalación (192 px)](../app/iconos/icono-192.png), [instalación (512 px)](../app/iconos/icono-512.png), [máscara adaptable](../app/iconos/icono-maskable-512.png) y [favicon](../app/iconos/favicon.ico).
 
 ## Ícono de Progreso
 

@@ -120,6 +120,7 @@ scripts/
   armar_miniaturas.py  baja y achica a 320 px las fotos del catálogo que falten en app/fotos/
   dibujar_fondos.py    dibuja los listones (tablillas-…) y las ondas de app/fondos/ (acabado Vidrio)
   dibujar_montanas.py  dibuja un paisaje para los fondos con imagen (todavía no está en la app)
+  armar_logo.py        disenos/logo/oficial/ → íconos, favicon y nombre en app/iconos/ (necesita Pillow y numpy)
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
   pruebas/             probar_app.cjs: abre la app en un navegador y prueba lo esencial (marcar, terminar, sincronizar) contra una nube simulada (servidor.cjs); corre en cada PR (.github/workflows/probar-app.yml); probar_permisos.sh + permisos.sql: nadie ve ni cambia datos de otro, en un Postgres temporal
