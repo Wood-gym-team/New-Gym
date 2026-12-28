@@ -15,12 +15,14 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 
 ## Qué ve la persona
 
-Al tocar un sustituto sale «Por qué se parece» (Franco, 2026-12-28), en `app/porque.js`: cuánto aporta el movimiento y cuánto los músculos, qué coincide, qué cambia y cuánto resta, y hasta 3 estudios con su enlace. Sale de la misma cuenta que ordena la lista.
+Al tocar un sustituto se compara de una mirada con el principal (Franco, 2026-12-28), en `app/porque.js`: el porcentaje, un radar de cinco lados, los músculos de los dos lado a lado y etiquetas cortas. La primera versión explicaba todo con texto y Franco la encontró larga. Sale de la misma cuenta que ordena la lista.
 
-- Los estudios de la pantalla están en `data/estudios.json`. **Solo entran los que se abrieron y se leyeron**: son 27. Los de la tabla de abajo que solo están en PubMed no se muestran.
-- Primero van los que comparan justo esos ejercicios (`casos`). Si no hay, la app lo dice y muestra los que respaldan lo que cambia (`generales`).
-- Cada uno dice si midió crecimiento, fuerza o activación, y que la activación no asegura crecimiento.
-- La frase que describe cada movimiento es `movimiento` en `data/sustitutos.json`. Es anatomía básica escrita por Claude; falta que la mire alguien que sepa.
+- **El radar** va de 0 a 100. Movimiento, equipo y forma de hacerlo (a un lado, mover el cuerpo, aguantar) son 100 menos lo que resta cada cosa. Músculo principal y músculos de apoyo son lo que comparten.
+- **Un solo estudio, y solo si habla justo de esos dos ejercicios** (`data/estudios.json`). El titular se tiene que entender solo. Si no hay, no sale nada: de las 888 sugerencias, sale en 84.
+- Solo entran estudios que alguien abrió y leyó: son 19, de Fenwick 2009 solo el resumen.
+- Haugen 2023 sale cuando el mismo ejercicio pasa de pesas libres a máquina, o al revés.
+- «Cómo se calcula» dice que el porcentaje es una estimación nuestra.
+- «Casi idéntico» (95 o más), «Muy parecido» (85), «Parecido» (70) y «Cambia bastante» son cortes nuestros.
 
 ## Qué dicen los estudios
 
@@ -81,4 +83,4 @@ Al tocar un sustituto sale «Por qué se parece» (Franco, 2026-12-28), en `app/
 - **El porcentaje es una fórmula nuestra**, no algo que un estudio haya medido. Los estudios dicen qué diferencias importan, pero no cuánto resta cada una. El 60/40 y las restas los propuso Claude. No se encontró una fórmula publicada en un estudio; [una página que sí usa una](https://fitnessvolt.com/substitute-exercises/methodology/) tampoco cita respaldo para sus pesos.
 - **El agarre puede estar castigado de más:** en [siete variantes de jalón](https://pmc.ncbi.nlm.nih.gov/articles/PMC12452428/) (2025, 40 hombres) la activación del dorsal no cambió.
 - **Depende de las fichas:** si a una le falta un músculo secundario, el porcentaje baja. No se cambiaron, porque mueven el volumen semanal y piden un estudio (`DECISIONES.md`, 2026-12-25).
-- **De los enlaces de PubMed de la tabla se leyó solo el resumen, o menos** (los 27 de `data/estudios.json` sí se abrieron el 2026-12-28; de Fenwick 2009 y Pelland 2024, solo el resumen). Falta que los revise alguien que sepa de biomecánica.
+- **De los enlaces de PubMed de la tabla se leyó solo el resumen, o menos** (los de `data/estudios.json` sí se abrieron el 2026-12-28). Falta que los revise alguien que sepa de biomecánica.

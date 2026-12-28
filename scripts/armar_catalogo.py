@@ -40,10 +40,9 @@ def main():
     PUESTO = {i: n for n, g in enumerate(sus["mismo_puesto"], 1) for i in g}  # usan la misma máquina
     MISMO = {i: n for n, g in enumerate(sus["mismo_ejercicio"], 1) for i in g}  # el mismo ejercicio con otro equipo
     CERCA = {f["id"]: {"f": f["parecidas"], "d": f["diferencia"]} for f in sus["familias"] if f.get("parecidas")}
-    # por qué se parecen (Franco 2026-12-28): qué se mueve en cada familia y los estudios que se muestran
-    MOVIMIENTO = {f["id"]: f["movimiento"] for f in sus["familias"]}
+    # estudios que se muestran al comparar dos ejercicios (Franco 2026-12-28)
     est = json.loads((RAIZ / "data/estudios.json").read_text(encoding="utf-8"))
-    ESTUDIOS = {k: est[k] for k in ("estudios", "generales", "casos")}
+    ESTUDIOS = {k: est[k] for k in ("equipo", "estudios", "casos")}
     EX = {}
     for e in ej:
         como = e.get("pasos") or [e["tecnica"]]  # texto propio (2026-12-09)
@@ -90,7 +89,7 @@ def main():
                                                       for d in r["slots"]]} for r in p["rutinas"]]} for p in base]
     salida = (
         "// Generado por scripts/armar_catalogo.py desde data/. No editar a mano.\n"
-        "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE, "CERCA": CERCA, "MOVIMIENTO": MOVIMIENTO, "ESTUDIOS": ESTUDIOS}, ensure_ascii=False, indent=0) + ";\n"
+        "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE, "CERCA": CERCA, "ESTUDIOS": ESTUDIOS}, ensure_ascii=False, indent=0) + ";\n"
     )
     MCP = {"MUS": MUS, "EX": {k: {c: v[c] for c in ("n", "eq", "p", "s", "comp", "fat", "pat", "tec", "cuerpo", "seg") if c in v} for k, v in EX.items()}}
     salida_mcp = json.dumps(MCP, ensure_ascii=False, indent=0) + "\n"

@@ -100,16 +100,19 @@ def main():
             if c == f["id"] or principal.get(c) != principal[f["id"]]:
                 errores.append(f"sustitutos: {c} no puede ser parecida de {f['id']}")
 
-    errores += [f"sustitutos: a {f['id']} le falta el movimiento" for f in sus["familias"] if not f.get("movimiento")]
-
-    # estudios que se muestran en «Por qué se parece» (Franco 2026-12-28)
+    # estudios que se muestran al comparar dos ejercicios (Franco 2026-12-28)
     est = cargar("estudios.json")
     for k, e in est["estudios"].items():
-        errores += [f"estudios: a {k} le falta {c}" for c in ("autores", "anio", "midio", "muestra", "resultado", "url") if not e.get(c)]
+        errores += [f"estudios: a {k} le falta {c}" for c in ("autor", "anio", "midio", "muestra", "titular", "url") if not e.get(c)]
         if not e.get("url", "").startswith("https://"):
             errores.append(f"estudios: la dirección de {k} no es https")
-        errores += [f"estudios: {k} mide algo desconocido: {m}" for m in e.get("midio", []) if m not in ("crecimiento", "fuerza", "activacion", "revision")]
-    citados = [*sum(est["generales"].values(), []), *(c["estudio"] for c in est["casos"])]
+        if e.get("midio") not in ("crecimiento", "activacion"):
+            errores.append(f"estudios: {k} mide algo desconocido: {e.get('midio')}")
+        if len(e.get("titular", "")) > 85:
+            errores.append(f"estudios: el titular de {k} es muy largo; tiene que leerse de una mirada")
+        if bool(e.get("barras")) != bool(e.get("mide")) or len(e.get("barras", [0, 0])) != 2:
+            errores.append(f"estudios: las barras de {k} son dos y dicen qué miden")
+    citados = [est["equipo"], *(c["estudio"] for c in est["casos"])]
     errores += [f"estudios: se cita {k}, que no existe" for k in citados if k not in est["estudios"]]
     errores += [f"estudios: {k} no se usa" for k in est["estudios"] if k not in citados]
     for c in est["casos"]:

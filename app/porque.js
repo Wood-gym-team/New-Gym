@@ -1,65 +1,70 @@
 // ---------- Por qué se parece un sustituto (Franco 2026-12-28) ----------
-// «quiero que al apretar los ejercicios se vea el detalle de por qué se parece y la razón de ese porcentaje».
-// Todo sale de la misma cuenta que ordena la lista (movCambia y musCuenta, en editar-rutina.js): así el detalle siempre cuadra.
-// Los estudios vienen de data/estudios.json. Dicen qué importa comparar; los puntos que se restan son estimación nuestra
-// (docs/sustitutos.md), y eso se dice en pantalla. Se carga antes que el código principal: usa S, EX, etc. solo dentro de funciones.
-const EST = CATALOGO.ESTUDIOS, MOVIMIENTO = CATALOGO.MOVIMIENTO;
-const MIDIO = { crecimiento: 'Midió crecimiento', fuerza: 'Midió fuerza', activacion: 'Midió activación, que no asegura crecimiento', revision: 'Revisión de estudios' };
-const EQ_MIN = { 'Sin máquina': 'sin máquina', Smith: 'Smith' }, eqTxt = e => EQ_MIN[e.eq] || e.eq.toLowerCase();
-// Cada diferencia de movimiento, en simple. `a` es el principal y `b` el sustituto.
+// «no quiero que tenga tanto texto… explicaciones precisas y más explicación visual, con data analysis, ya sea con gráfico de radar».
+// Se lee de una mirada: el porcentaje, un radar, los músculos de los dos lado a lado y etiquetas cortas. Todo sale de la misma
+// cuenta que ordena la lista (movCambia y musCuenta, en editar-rutina.js), así el dibujo siempre calza con el número.
+// Se carga antes que el código principal: usa S, EX, etc. solo dentro de funciones.
+const EST = CATALOGO.ESTUDIOS;
+const EQ_CORTO = { 'Banda elástica': 'Banda' }, eqTxt = e => EQ_CORTO[e.eq] || e.eq, minus = t => t[0].toLowerCase() + t.slice(1);
+// Cada diferencia, en pocas palabras. `a` es el principal y `b` el sustituto.
 const CAMBIO_TXT = {
-  familia: () => 'Es otro tipo de movimiento',
-  variante: () => 'Cambia el ángulo, el agarre o la postura',
-  lado: (a, b) => b.lado ? 'Se hace a un lado y luego al otro' : 'Se hace con los dos lados a la vez',
-  cuerpo: (a, b) => mueveCuerpo(b) ? 'Mueves tu cuerpo en vez de una carga' : 'Mueves una carga en vez de tu cuerpo',
-  segundos: (a, b) => b.seg ? 'Se aguanta quieto en vez de repetir' : 'Se repite en vez de aguantar quieto',
-  equipo: (a, b) => `Cambia el equipo: ${eqTxt(b)} en vez de ${eqTxt(a)}`,
+  familia: () => 'Otro movimiento',
+  variante: () => 'Otra postura o agarre',
+  lado: (a, b) => b.lado ? 'De a un lado' : 'Los dos lados juntos',
+  cuerpo: (a, b) => mueveCuerpo(b) ? 'Mueves tu cuerpo' : 'Mueves una carga',
+  segundos: (a, b) => b.seg ? 'Se aguanta' : 'Se repite',
+  equipo: (a, b) => b.eq === 'Sin máquina' ? 'Sin equipo' : a.eq === 'Sin máquina' ? `Con ${minus(eqTxt(b))}` : `${eqTxt(b)}, no ${minus(eqTxt(a))}`,
 };
-// Hasta 3 estudios para este par: primero los que comparan justo esos ejercicios, después los que respaldan lo que cambia.
-function estudiosDe(idA, idB) {
-  const a = EX[idA], b = EX[idB], esta = (l, id) => l.includes(id) || l.includes(`familia:${EX[id].g}`);
-  const directos = EST.casos.filter(({ entre: [x, y] }) => (esta(x, idA) && esta(y, idB)) || (esta(x, idB) && esta(y, idA))).map(c => c.estudio);
-  const banda = (a.eq === 'Banda elástica') !== (b.eq === 'Banda elástica'), tipos = [EQ_TIPO[a.eq], EQ_TIPO[b.eq]].sort().join();
-  const claves = movCambia(a, b).map(([k]) => k).filter(k => k !== 'equipo' && k !== 'cuerpo');
-  if (banda) claves.push('banda'); else if (tipos === 'guiado,libre') claves.push('equipo'); // Haugen comparó peso libre con máquinas, nada más
-  const otros = claves.flatMap(k => EST.generales[k] || []);
-  return { directos: directos.slice(0, 2), otros: [...new Set(otros)].slice(0, 3 - Math.min(2, directos.length)) };
+const pqNivel = p => p >= 95 ? 'Casi idéntico' : p >= 85 ? 'Muy parecido' : p >= 70 ? 'Parecido' : 'Cambia bastante';
+// Los cinco lados del radar, de 0 a 100. Los tres primeros son lo que resta el movimiento; los otros dos, los músculos.
+function porqueEjes(idA, idB) {
+  const a = EX[idA], b = EX[idB], resta = Object.fromEntries(movCambia(a, b)), c = musCuenta(a, b);
+  const queda = (...k) => Math.round(100 - 100 * k.reduce((s, x) => s + (resta[x] || 0), 0));
+  const apoyo = new Set([...a.s, ...b.s]), comun = a.s.filter(m => b.s.includes(m)).length;
+  return [['Movimiento', queda('familia', 'variante')], ['Equipo', queda('equipo')], ['Forma de hacerlo', queda('lado', 'cuerpo', 'segundos')],
+    ['Músculos de apoyo', apoyo.size ? Math.round(100 * comun / apoyo.size) : 100], ['Músculo principal', a.p[0] === b.p[0] ? 100 : c.y[a.p[0]] ? 50 : 0]];
 }
-const estudioHtml = k => {
-  const e = EST.estudios[k];
-  return `<li><p>${esc(e.resultado)}</p><p class="pq-chico">${e.midio.length > 1 ? 'Midió ' + e.midio.map(m => m === 'activacion' ? 'activación' : m).join(' y ') : MIDIO[e.midio[0]]} · ${esc(e.muestra)}</p>
-    <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.autores)}, ${e.anio}<span class="solo-lector"> (abre el estudio en otra página)</span></a></li>`;
-};
-const pqBarra = (t, pct, pts, de) => `<div class="pq-parte"><p class="pq-cab"><b>${t}: ${pct} %</b><span class="pq-chico">${pts} de ${de} puntos</span></p><div class="pq-barra" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
-const pqPunto = (ok, t, resta) => `<li class="${ok ? 'ok' : 'no'}"><i aria-hidden="true">${ok ? '✓' : ''}</i><span>${t}</span>${resta ? `<b>−${resta} %</b>` : ''}</li>`;
-// Los puntos de cada parte van enteros y suman justo el porcentaje de la lista
-function porquePuntos(idA, idB) {
-  const total = parecido(idA, idB), mov = Math.min(total, Math.round(60 * parecidoMov(EX[idA], EX[idB])));
-  return { total, mov, mus: total - mov };
+function radarHtml(ejes) {
+  const cx = 150, cy = 112, r = 72, en = (i, v) => { const t = -Math.PI / 2 + i * 2 * Math.PI / ejes.length; return [cx + r * v / 100 * Math.cos(t), cy + r * v / 100 * Math.sin(t)].map(n => n.toFixed(1)); };
+  const linea = f => ejes.map((e, i) => en(i, f(e)).join()).join(' ');
+  // nombre arriba y número abajo, por fuera de cada punta
+  const rot = [[150, 28, 'middle'], [230, 78, 'start'], [204, 192, 'start'], [96, 192, 'end'], [70, 78, 'end']];
+  return `<svg class="pq-radar" viewBox="0 12 300 210" role="img" aria-label="${ejes.map(([n, v]) => `${n}: ${v} de 100`).join('. ')}">
+    ${[50, 100].map(v => `<polygon class="pq-red" points="${linea(() => v)}"/>`).join('')}${ejes.map((_, i) => `<path class="pq-red" d="M${cx} ${cy}L${en(i, 100).join(' ')}"/>`).join('')}
+    <polygon class="pq-a" points="${linea(() => 100)}"/><g class="pq-b"><polygon points="${linea(e => e[1])}"/>${ejes.map((e, i) => { const [x, y] = en(i, e[1]); return `<circle cx="${x}" cy="${y}" r="4"/>`; }).join('')}</g>
+    ${ejes.map(([n, v], i) => { const [x, y, d] = rot[i], p = n.split(' '), t = p.length > 1 ? [p[0], p.slice(1).join(' ')] : p; return `<text x="${x}" y="${y}" text-anchor="${d}">${t.length > 1 ? `${t[0]}<tspan x="${x}" dy="13">${t[1]}</tspan>` : i ? n : `${n} <tspan class="pq-num">${v}</tspan>`}${i ? `<tspan class="pq-num" x="${x}" dy="15">${v}</tspan>` : ''}</text>`; }).join('')}
+  </svg>`;
+}
+// Etiquetas de lo que se mantiene y lo que cambia
+function porqueTags(idA, idB) {
+  const a = EX[idA], b = EX[idB], cambia = movCambia(a, b), c = musCuenta(a, b), hay = k => cambia.some(x => x[0] === k), nom = l => minus(l.map(m => MUS[m]).join(' y '));
+  const si = [!hay('familia') && !hay('variante') && 'Mismo movimiento', !c.soloA.length && !c.soloB.length && a.p[0] === b.p[0] ? 'Mismos músculos' : a.p[0] === b.p[0] && 'Mismo músculo principal'].filter(Boolean);
+  const no = [...cambia.map(([k]) => CAMBIO_TXT[k](a, b)), a.p[0] !== b.p[0] && 'Otro músculo principal', c.soloB.length && `Suma ${nom(c.soloB)}`, c.soloA.length && `Sin ${nom(c.soloA)}`, c.liviano && (b.fac ? 'Más liviano' : 'Más carga')].filter(Boolean);
+  return { si, no };
+}
+// Un solo estudio, y solo si habla justo de estos dos ejercicios: si no, no sale nada (Franco 2026-12-28)
+function estudioDe(idA, idB) {
+  const a = EX[idA], b = EX[idB], esta = (l, id) => l.includes(id) || l.includes(`familia:${EX[id].g}`);
+  const caso = EST.casos.find(({ entre: [x, y] }) => (esta(x, idA) && esta(y, idB)) || (esta(x, idB) && esta(y, idA)));
+  if (caso) return caso.estudio;
+  // el mismo ejercicio, con pesas libres o en máquina
+  const libre = e => e.eq === 'Barra' || e.eq === 'Mancuernas', maq = e => e.eq === 'Máquina' || e.eq === 'Smith';
+  return a.mej && a.mej === b.mej && ((libre(a) && maq(b)) || (maq(a) && libre(b))) ? EST.equipo : null;
+}
+function estudioHtml(k) {
+  const e = EST.estudios[k], tope = e.barras && Math.max(...e.barras.map(x => x[1]));
+  return `<div class="pq-est"><span class="eyebrow">${/estudios$/.test(e.muestra) ? 'Repaso de' : 'Estudio con'} ${esc(e.muestra)}</span><b>${esc(e.titular)}</b>
+    ${e.barras ? `<div class="pq-barras"><span>${esc(e.mide)}</span>${e.barras.map(([n, v]) => `<div><span>${esc(n)}</span><i><i style="width:${100 * v / tope}%"></i></i><b>+${fmt(v)}&nbsp;%</b></div>`).join('')}</div>` : ''}
+    <a href="${esc(e.url)}" target="_blank" rel="noopener">Ver estudio: ${esc(e.autor)}, ${e.anio}</a></div>`;
 }
 function porqueHtml(idA, idB) {
-  const a = EX[idA], b = EX[idB], pts = porquePuntos(idA, idB), cambia = movCambia(a, b), c = musCuenta(a, b);
-  const nom = l => l.map(m => MUS[m]).join(', '), num = n => String(n).replace('.', ',');
-  const roles = c.comunes.filter(m => c.x[m] !== c.y[m]), iguales = c.comunes.filter(m => c.x[m] === c.y[m]);
-  const { directos, otros } = estudiosDe(idA, idB), otra = a.g !== b.g;
+  const a = EX[idA], b = EX[idB], total = parecido(idA, idB), { si, no } = porqueTags(idA, idB), est = estudioDe(idA, idB);
+  const lado = (e, c) => `<div><p class="${c}"><i aria-hidden="true"></i>${esc(e.n)}</p><div class="exi-fig">${exFoco(e)}</div></div>`;
   return `<section class="pq" aria-label="Por qué se parece">
-    <h3 class="pq-tit">Por qué se parece ${pts.total}&nbsp;% a ${esc(a.n)}</h3>
-    ${pqBarra('Movimiento', Math.round(100 * parecidoMov(a, b)), pts.mov, 60)}<ul>
-      ${otra ? pqPunto(false, `<b>${esc(b.n)}:</b> ${esc(MOVIMIENTO[b.g])}<br><b>${esc(a.n)}:</b> ${esc(MOVIMIENTO[a.g])}`) : pqPunto(true, `Los dos hacen esto: ${esc(MOVIMIENTO[a.g][0].toLowerCase() + MOVIMIENTO[a.g].slice(1))}`)}
-      ${cambia.map(([k, r]) => pqPunto(false, CAMBIO_TXT[k](a, b), Math.round(100 * r))).join('')}</ul></div>
-    ${pqBarra('Músculos', Math.round(100 * parecidoMus(a, b)), pts.mus, 40)}<ul>
-      ${iguales.length ? pqPunto(true, `Trabajan igual: ${nom(iguales)}`) : ''}
-      ${roles.map(m => pqPunto(false, `${MUS[m]}: ${c.y[m] > c.x[m] ? 'aquí es el principal' : 'aquí solo ayuda'}`)).join('')}
-      ${c.soloA.length ? pqPunto(false, `Aquí no trabaja: ${nom(c.soloA)}`) : ''}
-      ${c.soloB.length ? pqPunto(false, `Aquí se suma: ${nom(c.soloB)}`) : ''}
-      ${c.liviano ? pqPunto(false, `${b.fac ? 'La carga puede quedar corta' : 'La carga es bastante mayor'}: esta parte vale la mitad`) : ''}</ul>
-      <p class="pq-chico">El músculo principal vale 1 y cada secundario 0,5. Comparten ${num(c.comun)} de ${num(c.total)}.</p></div>
-    <div class="pq-parte"><p class="pq-cab"><b>Qué dicen los estudios</b></p>
-      ${directos.length ? `<ul class="pq-est">${directos.map(estudioHtml).join('')}</ul>` : '<p class="pq-chico">No encontramos un estudio que compare justo estos dos ejercicios.</p>'}
-      ${otros.length ? `<p class="pq-chico">Sobre lo que cambia entre los dos:</p><ul class="pq-est">${otros.map(estudioHtml).join('')}</ul>` : ''}
-      <p class="pq-chico">Los estudios dicen qué importa comparar. Cuánto resta cada diferencia es una estimación de Woodgym, no un dato medido.</p>
-      <details class="pq-como"><summary>Cómo se calcula el ${pts.total} %</summary>
-        <p>Movimiento vale 60 y músculos 40: ${pts.mov} + ${pts.mus} = ${pts.total}. El movimiento parte en 100 % y se resta lo que cambia. En los músculos se divide lo que comparten por todo lo que trabajan entre los dos.</p>
-        <p>Por qué un secundario vale 0,5:</p><ul class="pq-est">${EST.generales.musculos.map(estudioHtml).join('')}</ul></details></div>
+    <h3 class="pq-tit"><b>${total}&nbsp;%</b><span>${pqNivel(total)}<small>a ${esc(a.n)}</small></span></h3>
+    ${radarHtml(porqueEjes(idA, idB))}
+    <div class="pq-dos">${lado(a, 'pq-la')}${lado(b, 'pq-lb')}</div>
+    <ul class="pq-tags">${si.map(t => `<li class="ok"><i aria-hidden="true">✓</i>${t}</li>`).join('')}${no.map(t => `<li><i aria-hidden="true">≠</i><span class="solo-lector">Cambia: </span>${t}</li>`).join('')}</ul>
+    ${est ? estudioHtml(est) : ''}
+    <details class="pq-como"><summary>Cómo se calcula</summary><p>60 % movimiento y 40 % músculos. Es una estimación de Woodgym basada en estudios, no una medición.</p></details>
   </section>`;
 }
