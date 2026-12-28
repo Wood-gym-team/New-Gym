@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-28 | Hilo Claude "Planificar Woodgym basada en ciencia" (Franco) | `claude/project-thread-i7eez8` | Las 6 etapas para basar la app en ciencia. Carpeta nueva `ciencia/`, `data/`, `docs/ciencia.md`, pesos sugeridos, fuerza estimada, sustitutos, músculos, series de la semana, y una planificación por temporada nueva. **Franco pide no tocar estas partes hasta que se fusione o se cierre este PR** |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
