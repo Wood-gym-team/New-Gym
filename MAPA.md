@@ -60,6 +60,9 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arma scripts/dibujar_fondos.py
+  temporada.js         temporada, tipos de semana, lugares y la vuelta después de parar (docs/planificacion.md)
+  ciencia.js           cálculos que salen de un estudio: fuerza estimada, peso sugerido, series por experiencia; y la página «La ciencia de Woodgym»
+  fuentes.js           GENERADO por scripts/ciencia.py desde ciencia/; no editar a mano
   mov/                 cada ejercicio con el modelo 3D: <id>.webp quieto (IMG) y <id>.avif en movimiento (exMov). En mov/mujer/, los 25 que tienen además la versión mujer; cuál se ve lo decide movDe según ELLA
   fotos/               fotos chicas de free-exercise-db; ya no se usan (las reemplaza mov/)
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
@@ -82,6 +85,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
     prueba.html        página para probar cuenta, series y sincronización
 disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
 multimedia/            galería de todas las imágenes del proyecto (capturas, mapa de calor, íconos de prueba) y muneco-3d/ para los prototipos de Blender; la app no usa nada de acá
+ciencia/               biblioteca: fichas, textos completos con licencia abierta, INDICE.md y numeros.json (ver LEEME.md); se busca con scripts/ciencia.py
 supabase/
   cambios/             cambios de la base numerados, cortos, para pegar solo lo nuevo en Supabase (ver su LEEME.md)
   esquema.sql          la base completa: tablas rutinas/sesiones/series/ajustes, admins/config_app, comentarios y errores; triggers y permisos (RLS)
@@ -91,6 +95,8 @@ supabase/
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
   sustitutos.json      qué ejercicio reemplaza a cuál: 92 familias, los que son el mismo con otro equipo (mismo_ejercicio), sus parecidas y qué cambia (criterio en docs/sustitutos.md)
+  fuerza.json          repeticiones y porcentaje del máximo (Nuzzo 2023) y barra a mancuernas
+  evidencia-musculos.json  por familia y músculo: si creció, se activó o no hay estudio
   filtros.json         qué ejercicios se hacen en casa sin equipo, cuáles son de calistenia y cuáles piden banco
   estudios.json        lo que midió cada estudio, por ejercicio; sale al comparar dos que estén en el mismo
   ejercicios.json      catálogo curado: 361 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
@@ -104,6 +110,7 @@ data/
     lista-150-ejercicios.csv     150 ejercicios para dibujar íconos (UTF-8 con BOM)
 docs/
   ciencia.md           la norma científica: qué fuentes valen, cómo se citan, y qué partes de la app tienen respaldo y cuáles no (2026-12-28)
+  planificacion.md     temporada, semanas, lugares y cómo se mide el avance (2026-12-28)
   auditoria.md         todo lo que falta en la app y los ejercicios, con quién lo decide (2026-12-25)
   contexto-app-entrenamiento.md  requisitos originales (2026-11-23)
   conector-ia.md                 conector para usar Woodgym desde Claude o ChatGPT: cómo funciona y pasos para activarlo

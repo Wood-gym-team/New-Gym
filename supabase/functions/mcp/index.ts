@@ -171,8 +171,8 @@ const EJERCICIOS = z.array(z.object({
   series: z.number().int().min(1).max(8),
   reps_min: z.number().int().min(1).max(50),
   reps_max: z.number().int().min(1).max(50),
-  seg_min: z.number().int().min(5).max(300).optional().describe('Solo si alguna alternativa es por_tiempo: segundos mínimos (de partida, 20)'),
-  seg_max: z.number().int().min(5).max(300).optional().describe('Solo si alguna alternativa es por_tiempo: segundos máximos (de partida, 40)'),
+  seg_min: z.number().int().min(5).max(300).optional().describe('Solo si alguna alternativa es por_tiempo: segundos mínimos (sin esto, no hay meta)'),
+  seg_max: z.number().int().min(5).max(300).optional().describe('Solo si alguna alternativa es por_tiempo: segundos máximos (sin esto, no hay meta)'),
 })).min(1).max(15)
 type EjRutina = z.infer<typeof EJERCICIOS>[number]
 type Slot = { id: string; name: string; sets: number; reps: [number, number]; seg?: [number, number]; prio: string; type: string; alts: string[]; [k: string]: unknown }

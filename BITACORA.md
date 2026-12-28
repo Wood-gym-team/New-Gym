@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-28 | Hilo Claude "Planificar Woodgym basada en ciencia" (Franco) | `claude/project-thread-i7eez8` | Las 6 etapas para basar la app en ciencia. Carpeta nueva `ciencia/`, `data/`, `docs/ciencia.md`, pesos sugeridos, fuerza estimada, sustitutos, músculos, series de la semana, y una planificación por temporada nueva. **Franco pide no tocar estas partes hasta que se fusione o se cierre este PR** |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
@@ -22,7 +21,9 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Lo que no cumple la norma científica: decidir punto por punto** (Franco e Italo, 2026-12-28). Son 9, en `docs/ciencia.md`. Conviene partir por el peso sugerido de barra a mancuernas, porque puede sugerir de más.
+- [ ] **Woodgym basada en ciencia: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-28, PR 261). Para mirar juntos: las metas por músculo de Italo siguen (glúteos e isquios ahora tienen 10 a 12 cada uno), y el porcentaje de los sustitutos se sacó.
+- [ ] **Técnica de unos 50 ejercicios sin estudio** (2026-12-28): hace falta un libro, como el de la NSCA. Y que un kinesiólogo revise los músculos de apoyo y los reemplazos.
+- [ ] **Conector de IA: desplegar la función y que vea la temporada** (2026-12-28). El código ya tiene glúteos aparte y la fuerza nueva, pero falta publicarlo.
 - [ ] **Norma científica: contarle a Italo** (Franco, 2026-12-28), porque rige también para su IA y toca cosas suyas, como las metas por músculo y la fuerza estimada.
 - [ ] **Filtros para elegir ejercicios: probarlos en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). Reemplaza su filtro de un solo equipo del 2026-12-09.
 - [ ] **Logo oficial: contarle a Italo y ver el ícono en iPhone y Android** (Franco, 2026-12-28). Cambia su mascota del 2026-11-30. Quien ya instaló la app: en Android Chrome lo ofrece solo en su menú o al actualizar; en iPhone hay que quitarla y volver a agregarla (antes, revisar que esté todo sincronizado).
@@ -106,6 +107,18 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido por Franco) · La app basada en ciencia, en 6 etapas
+
+- **Qué pidió Franco:** una biblioteca con las fuentes completas, músculos reales por ejercicio, planificación por temporada y que cambiar de rutina, lugar o ejercicio no rompa el progreso. Aprobó la lista y pidió hacerla entera, corrigiendo también los pesos.
+- **Biblioteca:** `ciencia/`, 189 fuentes, buscador y revisión automática. En la app, Cuenta → «La ciencia de Woodgym».
+- **Los 9 puntos sin respaldo:** 6 corregidos, 1 en parte (las fichas), 1 pendiente (la técnica) y las metas por músculo, que siguen siendo las de Italo. Cómo quedó cada uno, en `docs/ciencia.md`.
+- **Músculos:** glúteos e isquiotibiales separados, también en el muñeco 3D. Cada músculo de una ficha dice «Creció», «Se activó» o «Sin estudio».
+- **Progreso:** los ejercicios sin peso cuentan por sus repeticiones, y uno nuevo ya no baja el promedio.
+- **Temporada y lugares:** `app/temporada.js`, explicado en `docs/planificacion.md`.
+- **Pruebas:** la app completa y los dos casos que dio Franco (de la casa al gimnasio, y pierna sin gimnasio en la semana 24). Falta probarla en celulares de verdad.
+- **Queda pendiente:** lo anotado arriba, en «Pendientes abiertos».
+- **Commit:** los de la rama `claude/project-thread-i7eez8` (PR 261).
 
 ## 2026-12-28 · Claude (hilo «Definir la ciencia como regla general», pedido por Franco) · Si no hay fuente, se busca; también vale Jeff Nippard
 

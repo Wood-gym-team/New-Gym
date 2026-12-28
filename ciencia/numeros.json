@@ -1,1 +1,326 @@
-{"_nota":"","vigilados":[],"no_son_ciencia":[],"numeros":[]}
+{
+ "_nota": "Cada número que la app usa para entrenar y de dónde sale. estado: 'fuente' (un estudio, un libro o Jeff Nippard) o 'persona' (lo decidió alguien del equipo y así se dice en pantalla). codigo: el texto que tiene que seguir igual en ese archivo; si cambia, verificar.sh avisa. La nota se lee en Cuenta → La ciencia de Woodgym.",
+ "vigilados": [
+  "app/ciencia.js",
+  "app/temporada.js",
+  "app/armar-rutina.js",
+  "app/comodin.js",
+  "app/segundos.js",
+  "app/rachas.js"
+ ],
+ "no_son_ciencia": [
+  "SEG_LIBRE",
+  "CRONO_MAX",
+  "FUEGO_SVG",
+  "ACT_CORTES",
+  "ACT_SEM",
+  "TEMP_NIVEL",
+  "TEMP_OBJ",
+  "SEM_TIPOS"
+ ],
+ "numeros": [
+  {
+   "id": "contar",
+   "que": "Cómo se cuentan las series",
+   "valor": "Directa 1, de apoyo 0,5",
+   "estado": "fuente",
+   "fuentes": [
+    "pelland2026"
+   ],
+   "codigo": {
+    "app/index.html": "e.p.forEach(m => t[m] += k); e.s.forEach(m => t[m] += k * 0.5);"
+   },
+   "nota": "De las tres formas que probó el estudio (0, 0,5 y 1), fue la que mejor explicó cuánto crece el músculo. Es un promedio, no la parte exacta de cada ejercicio.",
+   "en_app": true
+  },
+  {
+   "id": "nivel",
+   "que": "Series por músculo a la semana según tu experiencia",
+   "valor": "8 a 12, 8 a 15 o 12 a 20",
+   "estado": "fuente",
+   "fuentes": [
+    "nippard_series",
+    "pelland2026"
+   ],
+   "codigo": {
+    "app/ciencia.js": "const SERIES_NIVEL = { principiante: [8, 12], intermedio: [8, 15], avanzado: [12, 20] };"
+   },
+   "nota": "Recomendación de Jeff Nippard. Con más series se crece más, pero cada vez se gana menos.",
+   "en_app": true
+  },
+  {
+   "id": "metas",
+   "que": "Metas de partida de cada músculo",
+   "valor": "De 6 a 16 series",
+   "estado": "persona",
+   "fuentes": [
+    "pelland2026"
+   ],
+   "codigo": {
+    "app/index.html": "const META_BASE = { espalda:[14,16], pecho:[12,14], cuad:[10,12], isq:[10,12], glu:[10,12], lat:[8,10], post:[8,10], tri:[8,10], bi:[8,10], pant:[6,8] };"
+   },
+   "nota": "Las eligió el equipo de Woodgym. Ningún estudio da un número distinto para cada músculo; puedes cambiarlas.",
+   "en_app": true
+  },
+  {
+   "id": "mantener",
+   "que": "Series para mantenerte",
+   "valor": "4 a 8 por músculo",
+   "estado": "fuente",
+   "fuentes": [
+    "nippard_series",
+    "spiering2021"
+   ],
+   "codigo": {
+    "app/temporada.js": "const SERIES_MANTENER = [4, 8];"
+   },
+   "nota": "Recomendación de Jeff Nippard.",
+   "en_app": true
+  },
+  {
+   "id": "rir",
+   "que": "Qué tan cerca del fallo",
+   "valor": "1 o 2 en reserva",
+   "estado": "fuente",
+   "fuentes": [
+    "robinson2024",
+    "refalo2022"
+   ],
+   "codigo": {
+    "app/index.html": "&& i === nS(si) - 1 ? '0' : '1-2')"
+   },
+   "nota": "Más cerca del fallo crece un poco más; llegar siempre al fallo no hace falta. Dejar el fallo solo para la última serie de los aislados es criterio.",
+   "en_app": true
+  },
+  {
+   "id": "fuerza_est",
+   "que": "Tu fuerza estimada",
+   "valor": "Según repeticiones y tipo de ejercicio",
+   "estado": "fuente",
+   "fuentes": [
+    "nuzzo2023"
+   ],
+   "codigo": {
+    "app/ciencia.js": "const FUERZA = CATALOGO.FUERZA;"
+   },
+   "nota": "Usa cuántas repeticiones logró la gente con cada porcentaje de su máximo. Sumar las que te quedaban en reserva es una aproximación.",
+   "en_app": true
+  },
+  {
+   "id": "subir",
+   "que": "Cuánto subir el peso",
+   "valor": "6 %",
+   "estado": "fuente",
+   "fuentes": [
+    "acsm2009"
+   ],
+   "codigo": {
+    "app/ciencia.js": "const SUBIDA = .06;"
+   },
+   "nota": "El rango recomendado es de 2 a 10 %. Elegir 6 dentro de él es criterio.",
+   "en_app": true
+  },
+  {
+   "id": "mancuernas",
+   "que": "Pasar de barra a mancuernas",
+   "valor": "83 % en press de banca, 93 % en press militar de pie",
+   "estado": "fuente",
+   "fuentes": [
+    "saeterbakken2011",
+    "saeterbakken2013"
+   ],
+   "codigo": {
+    "data/fuerza.json": "\"press_banca\""
+   },
+   "nota": "Solo en los ejercicios que se midieron. En los demás, la app no sugiere un peso.",
+   "en_app": true
+  },
+  {
+   "id": "drop",
+   "que": "Cuánto bajar en un drop set",
+   "valor": "20 %",
+   "estado": "fuente",
+   "fuentes": [
+    "sdal2023",
+    "nippard_drop"
+   ],
+   "codigo": {
+    "app/ciencia.js": "const BAJADA_DROP = .2;"
+   },
+   "nota": "Es lo que usó la mayoría de los estudios. Jeff Nippard recomienda 30 a 50 %.",
+   "en_app": true
+  },
+  {
+   "id": "descanso",
+   "que": "Cuánto descansar",
+   "valor": "Más de 1 minuto",
+   "estado": "fuente",
+   "fuentes": [
+    "singer2024"
+   ],
+   "codigo": {
+    "app/ritmo.js": "tipo === 'comp' ? 150 : 75"
+   },
+   "nota": "Los 2:30 en compuestos y 1:15 en aislados son criterio.",
+   "en_app": true
+  },
+  {
+   "id": "bloques",
+   "que": "Cómo se divide la temporada",
+   "valor": "Bloques de 4 semanas",
+   "estado": "fuente",
+   "fuentes": [
+    "evans2019"
+   ],
+   "codigo": {
+    "app/temporada.js": "const BLOQUE = 4, SUAVE_CADA = 8, PAUSA_DIAS = 14;"
+   },
+   "nota": "Un macrociclo dura cerca de un año; un mesociclo, cerca de un mes; un microciclo, una semana.",
+   "en_app": true
+  },
+  {
+   "id": "suave",
+   "que": "La semana suave",
+   "valor": "Cada 8 semanas, con la mitad de las series",
+   "estado": "fuente",
+   "fuentes": [
+    "nippard_descarga",
+    "bell2023",
+    "coleman2024"
+   ],
+   "codigo": {
+    "app/temporada.js": "series: n => Math.ceil(n / 2), meta: .5, rir:"
+   },
+   "nota": "Jeff Nippard recomienda una cada 4 a 8 semanas. Ponerla cada 8 es criterio: en un estudio, parar una semana no ayudó a crecer.",
+   "en_app": true
+  },
+  {
+   "id": "minima",
+   "que": "La semana mínima",
+   "valor": "1 serie por ejercicio, con el mismo peso",
+   "estado": "fuente",
+   "fuentes": [
+    "spiering2021",
+    "bickel2011"
+   ],
+   "codigo": {
+    "app/temporada.js": "series: () => 1, meta: 1 / 3"
+   },
+   "nota": "Mantiene hasta 32 semanas en adultos jóvenes. En personas mayores hacen falta 2 a 3 series y 2 sesiones.",
+   "en_app": true
+  },
+  {
+   "id": "vuelta",
+   "que": "Volver después de parar 14 días o más",
+   "valor": "50 % y 30 % menos",
+   "estado": "fuente",
+   "fuentes": [
+    "caterisano2019"
+   ],
+   "codigo": {
+    "app/temporada.js": "series: n => Math.max(1, Math.round(n * .7)), meta: .5"
+   },
+   "nota": "Es una guía de seguridad para deportistas, no un experimento.",
+   "en_app": true
+  },
+  {
+   "id": "sumar",
+   "que": "Subir las series de a poco",
+   "valor": "1 serie por músculo",
+   "estado": "persona",
+   "fuentes": [
+    "sousa2024"
+   ],
+   "codigo": {
+    "app/temporada.js": "plan[m] + 1 <= tope"
+   },
+   "nota": "El estudio recomienda partir con poco y subir según cómo te recuperas. Que sea de a 1 por semana es criterio.",
+   "en_app": true
+  },
+  {
+   "id": "livianas",
+   "que": "Entrenar sin pesas",
+   "valor": "Hasta 40 repeticiones, cerca del fallo",
+   "estado": "fuente",
+   "fuentes": [
+    "iversen2021",
+    "lopez2020",
+    "acsm2026"
+   ],
+   "codigo": {
+    "app/temporada.js": "const LIVIANO_DESDE = 15, LIVIANO_HASTA = 40;"
+   },
+   "nota": "El músculo crece parecido. La fuerza máxima mejora más con cargas altas.",
+   "en_app": true
+  },
+  {
+   "id": "objetivos",
+   "que": "Repeticiones y series de cada objetivo",
+   "valor": "Fuerza 5 a 8, músculo 8 a 15",
+   "estado": "fuente",
+   "fuentes": [
+    "acsm2026",
+    "iversen2021",
+    "nuzzo2023",
+    "roth2022"
+   ],
+   "codigo": {
+    "app/armar-rutina.js": "fuerza: { comp: [5, 8], iso: [8, 12], series: 10, setsComp: 3, setsIso: 2, pesado: true },"
+   },
+   "nota": "Fuerza: cerca del 80 % de tu máximo. Al bajar de peso, 10 o más series cuidan el músculo.",
+   "en_app": true
+  },
+  {
+   "id": "ondula",
+   "que": "Días pesados y medios para ganar fuerza",
+   "valor": "Se alternan",
+   "estado": "fuente",
+   "fuentes": [
+    "moesgaard2022"
+   ],
+   "codigo": {
+    "app/armar-rutina.js": "pref0.ondula && r.vez % 2 === 1"
+   },
+   "nota": "Da algo más de fuerza en gente entrenada. Para crecer no hay diferencia clara.",
+   "en_app": true
+  },
+  {
+   "id": "dias",
+   "que": "En qué días van las rutinas",
+   "valor": "Repartidos en la semana",
+   "estado": "persona",
+   "fuentes": [
+    "pelland2026"
+   ],
+   "codigo": {
+    "app/temporada.js": "const TEMP_DIAS = { 2: [0, 3]"
+   },
+   "nota": "Con las mismas series, cuántos días entrenas casi no cambia el tamaño. Qué días son es criterio; puedes moverlos.",
+   "en_app": true
+  },
+  {
+   "id": "racha",
+   "que": "Cuándo se pone verde tu semana",
+   "valor": "80 % de la meta",
+   "estado": "persona",
+   "fuentes": [],
+   "codigo": {
+    "app/rachas.js": "const RACHA = { dias: 3, cump: 80 };"
+   },
+   "nota": "Es para motivar, no viene de un estudio.",
+   "en_app": true
+  },
+  {
+   "id": "pendientes",
+   "que": "Cuánto cabe en Series pendientes",
+   "valor": "18 series y 6 ejercicios",
+   "estado": "persona",
+   "fuentes": [],
+   "codigo": {
+    "app/comodin.js": "const COMODIN = { maxSeries: 18, maxEj: 6, minSets: 1, maxSets: 3 };"
+   },
+   "nota": "Lo eligió el equipo de Woodgym.",
+   "en_app": true
+  }
+ ]
+}

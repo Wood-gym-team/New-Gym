@@ -1076,6 +1076,10 @@ const PRUEBAS = {
       return [cambio, pide, S.temporada, JSON.stringify(S.semana.map((_, d) => semIds(d))) === sem, JSON.stringify(META) === meta, a.temporada ?? null];
     }), [true, true, null, true, true, null], 'queda como antes');
   },
+  async 'La ciencia de Woodgym muestra cada número con su fuente y dice lo que decidió una persona'({ pg }) {
+    igual(await pg.evaluate(() => { act('tab', 'cuenta'); act('pag', 'ciencia'); const xs = Object.values(NUMEROS), h = document.querySelector('.cien-pag');
+      return [h.querySelectorAll('details').length === xs.length, xs.filter(x => x.e === 'fuente').every(x => x.f.length && x.f.every(k => FUENTES[k]?.u.startsWith('https://'))), h.querySelectorAll('a[href^="https://"]').length > 15, h.textContent.includes('Lo decidió una persona')]; }), [true, true, true, true], 'números y fuentes');
+  },
   // Franco 2026-12-28: pasar del gimnasio a la casa no puede verse como perder fuerza
   async 'los ejercicios sin peso cuentan en el avance por sus repeticiones, y cambiar de ejercicio no lo baja'({ pg }) {
     igual(await pg.evaluate(() => {

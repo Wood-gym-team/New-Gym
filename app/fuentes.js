@@ -1,5 +1,23 @@
 // Lo arma scripts/ciencia.py desde ciencia/: no lo edites a mano.
 const FUENTES = {
+"acsm2009": {
+"a": "ACSM 2009",
+"t": "postura oficial",
+"m": "postura oficial",
+"r": "Subir la carga 2 a 10 % cuando se logran 1 o 2 repeticiones más de las buscadas.",
+"l": "La postura de 2026 la reemplaza en series y cargas.",
+"u": "https://pubmed.ncbi.nlm.nih.gov/19204579/",
+"c": "solo el resumen"
+},
+"acsm2026": {
+"a": "ACSM 2026",
+"t": "postura oficial",
+"m": "137 revisiones, más de 30.000 personas",
+"r": "Fuerza: cerca de 80 % del máximo, 2 a 3 series por ejercicio. Crecer: cerca de 10 series semanales por músculo. Todos los músculos grandes al menos 2 veces por semana. El fallo, el tipo de equipo y la periodización compleja no cambian el resultado de forma consistente. Bandas, peso del cuerpo y casa funcionan.",
+"l": "Se leyó la página oficial, no el artículo.",
+"u": "https://acsm.org/resistance-training-guidelines-update-2026/",
+"c": "la página oficial"
+},
 "attarieh2025": {
 "a": "Attarieh et al. 2025",
 "t": "estudio",
@@ -7,6 +25,15 @@ const FUENTES = {
 "r": "Curl en polea con el brazo detrás del cuerpo y curl Scott en polea: el bíceps creció y ganó fuerza parecido con los dos",
 "l": "",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/",
+"c": "texto completo"
+},
+"bell2023": {
+"a": "Bell et al. 2023",
+"t": "consenso de expertos",
+"m": "21 a 29 entrenadores expertos",
+"r": "La semana suave puede ir al inicio, al medio o al final del mesociclo. Se baja series, repeticiones o días, y se mantienen los ejercicios. No hay un plazo fijo.",
+"l": "Es opinión de expertos, no un experimento.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/",
 "c": "texto completo"
 },
 "berry2019": {
@@ -17,6 +44,15 @@ const FUENTES = {
 "l": "Son pacientes con dolor, no personas sanas.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6580468/",
 "c": "texto completo"
+},
+"bickel2011": {
+"a": "Bickel et al. 2011",
+"t": "estudio con personas",
+"m": "70 adultos, 48 semanas",
+"r": "Los jóvenes mantuvieron el músculo 32 semanas con un tercio y hasta un noveno del volumen. Los mayores no.",
+"l": "Extensión, prensa y sentadilla.",
+"u": "https://pubmed.ncbi.nlm.nih.gov/21131862/",
+"c": "solo el resumen"
 },
 "boehler2011": {
 "a": "Boehler et al. 2011",
@@ -52,6 +88,24 @@ const FUENTES = {
 "r": "Activación con 60 % del máximo. Hombro de adelante: press de hombro 33 %, banca 21 %, elevación lateral 21 %, aperturas 19 %. Hombro del lado: lateral 30 %, press de hombro 28 %, banca 5 %, aperturas 3 %. Hombro de atrás: lateral 24 %, press de hombro 11 %, banca 4 %, aperturas 3 %.",
 "l": "Mide activación, no crecimiento.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706677/",
+"c": "texto completo"
+},
+"caterisano2019": {
+"a": "Caterisano et al. 2019",
+"t": "consenso de expertos",
+"m": "consenso de dos organizaciones",
+"r": "Después de 2 semanas o más sin entrenar, volver con la mitad del volumen la primera semana y 30 % menos la segunda. Quien parte de cero o viene de una lesión: 50, 30, 20 y 10 % menos en cuatro semanas. No más de 3 sesiones por músculo la primera semana.",
+"l": "Escrito para deportistas universitarios. Con derechos de autor: no se copia.",
+"u": "https://journals.lww.com/nsca-scj/fulltext/2019/06000/cscca_and_nsca_joint_consensus_guidelines_for.1.aspx",
+"c": "texto completo"
+},
+"coleman2024": {
+"a": "Coleman et al. 2024",
+"t": "estudio con personas",
+"m": "39 personas entrenadas, 9 semanas",
+"r": "Parar una semana completa a la mitad dio el mismo crecimiento y menos fuerza que seguir.",
+"l": "Fue parar del todo, no una semana suave.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10809978/",
 "c": "texto completo"
 },
 "coratella2020": {
@@ -153,6 +207,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12372072/",
 "c": "texto completo"
 },
+"evans2019": {
+"a": "Evans Jonathan W. 2019",
+"t": "revisión",
+"m": "revisión narrativa",
+"r": "Define los ciclos: el macrociclo suele durar un año, el mesociclo cerca de un mes y el microciclo cerca de una semana. La semana suave puede ir al final de cada mesociclo. Periodizar ayuda a la fuerza; para crecer, no está claro que haga falta.",
+"l": "Los largos dependen de la meta y del calendario de cada persona.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6351492/",
+"c": "texto completo"
+},
 "fenwick2009": {
 "a": "Fenwick et al. 2009",
 "t": "estudio con personas",
@@ -187,6 +250,15 @@ const FUENTES = {
 "r": "Los flexores del codo crecieron igual con jalones (6,1 %) que con curl (5,8 %).",
 "l": "Contradice a Mannarino 2019, que vio la mitad con remo.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4592763/",
+"c": "texto completo"
+},
+"iversen2021": {
+"a": "Iversen Vegard et al. 2021",
+"t": "revisión",
+"m": "revisión narrativa",
+"r": "Mínimo 4 series por músculo a la semana; 10 o más si hay tiempo. Cargas para 6 a 15 repeticiones, o 15 a 40 cerca del fallo, útil en casa. Al menos un ejercicio de pierna, uno de tirar y uno de empujar.",
+"l": "Es para quien tiene poco tiempo: marca un piso, no un ideal.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/",
 "c": "texto completo"
 },
 "kassiano2025b": {
@@ -259,6 +331,15 @@ const FUENTES = {
 "r": "El trapecio medio trabaja más en el remo sentado. Cambiar el agarre del jalón cambia poco el dorsal y no cambia el bíceps.",
 "l": "Mide activación, con contracciones quietas.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC449729/",
+"c": "texto completo"
+},
+"lopez2020": {
+"a": "LOPEZ et al. 2020",
+"t": "metaanálisis",
+"m": "28 estudios, 747 personas",
+"r": "Si se llega al fallo, el músculo crece igual con cargas bajas, medias o altas. La fuerza máxima mejora más con cargas altas (diferencia 0,60 a 0,63 frente a bajas).",
+"l": "Vale para series llevadas al fallo.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8126497/",
 "c": "texto completo"
 },
 "maeo2020": {
@@ -342,6 +423,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/",
 "c": "texto completo"
 },
+"moesgaard2022": {
+"a": "Moesgaard et al. 2022",
+"t": "metaanálisis",
+"m": "35 estudios",
+"r": "Con el mismo volumen, periodizar da algo más de fuerza (0,31) y nada claro en tamaño (0,13). En gente entrenada, la ondulante da más fuerza que la lineal (0,61).",
+"l": "Se leyó el resumen.",
+"u": "https://pubmed.ncbi.nlm.nih.gov/35044672/",
+"c": "solo el resumen"
+},
 "monajati2017": {
 "a": "Monajati et al. 2017",
 "t": "estudio",
@@ -369,6 +459,42 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/",
 "c": "solo el resumen"
 },
+"nippard_descarga": {
+"a": "Jeff Nippard",
+"t": "recomendación de Jeff Nippard",
+"m": "",
+"r": "Semana suave cada 4 a 8 semanas. Quien lleva menos de un año, probablemente no la necesita. Bajar el volumen 30 a 50 % (1 o 2 series menos por ejercicio) y el esfuerzo a 6-8 de 10.",
+"l": "Leído en un resumen de la transcripción de otro sitio, no en el video: falta anotar el minuto.",
+"u": "https://www.youtube.com/watch?v=LT_aBQatj5s",
+"c": "a través de otro sitio"
+},
+"nippard_drop": {
+"a": "Jeff Nippard",
+"t": "recomendación de Jeff Nippard",
+"m": "",
+"r": "Recomienda bajar 30 a 50 % en un drop set.",
+"l": "Leído en una nota de otro sitio.",
+"u": "https://barbend.com/news/jeff-nippard-3-time-saving-tips-for-efficient-workouts/",
+"c": "a través de otro sitio"
+},
+"nippard_series": {
+"a": "Jeff Nippard",
+"t": "recomendación de Jeff Nippard",
+"m": "",
+"r": "Series semanales por músculo. Principiante (menos de 1 año): partir con 4 a 8 y llegar a 8 a 12. Intermedio (1 a 4 años): 8 a 15. Avanzado (más de 4 años): 12 a 20, y 15 a 25 en uno o dos músculos. Mantener: 4 a 8.",
+"l": "Es recomendación suya, no un estudio. Cuenta los músculos de apoyo como 1.",
+"u": "https://jeffnippard.com/blogs/news/how-many-sets-do-you-need",
+"c": "la página oficial"
+},
+"nuzzo2023": {
+"a": "Nuzzo James et al. 2023",
+"t": "metaanálisis",
+"m": "269 estudios, cerca de 7.300 personas",
+"r": "Cuántas repeticiones se logran al fallo con cada porcentaje del máximo. General: 95 % 3,3; 90 % 4,9; 85 % 7,2; 80 % 9,8; 75 % 12,4; 70 % 14,8; 65 % 17,1; 60 % 19,5. Banca: 2,6; 4,1; 6,2; 8,8; 11,5; 14,1; 16,6; 19,3. Prensa: 7,0; 8,7; 10,7; 13,1; 15,8; 19,0; 22,6; 26,7. (Tablas de las figuras 2, 3 y 4.)",
+"l": "Varía mucho entre personas: al 80 %, 2,5 repeticiones de desviación.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10933212/",
+"c": "texto completo"
+},
 "paz2022": {
 "a": "Paz et al. 2022",
 "t": "estudio con personas",
@@ -376,6 +502,15 @@ const FUENTES = {
 "r": "Máquina de abductores comparada con dos ejercicios acostado de lado: la máquina trabaja más el glúteo medio y menos el músculo de al lado (tensor)",
 "l": "Se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/35500965/",
+"c": "solo el resumen"
+},
+"pelland2026": {
+"a": "Pelland et al. 2026",
+"t": "metaanálisis",
+"m": "67 estudios, 2.058 personas",
+"r": "Más series a la semana hacen crecer más, cada vez con menos ganancia. Contar 0,5 las series indirectas fue la mejor de las tres formas probadas (0, 0,5 y 1). La frecuencia casi no cambia el tamaño y sí ayuda a la fuerza.",
+"l": "El 0,5 es un promedio: no dice cuánto trabaja cada músculo en cada ejercicio.",
+"u": "https://sportrxiv.org/index.php/server/preprint/view/460",
 "c": "solo el resumen"
 },
 "piering1993": {
@@ -405,6 +540,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/",
 "c": "texto completo"
 },
+"refalo2022": {
+"a": "Refalo Martin et al. 2022",
+"t": "metaanálisis",
+"m": "15 estudios",
+"r": "Llegar al fallo no hizo crecer más que quedarse cerca (0,12, sin diferencia clara).",
+"l": "Las definiciones de fallo varían entre estudios.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9935748/",
+"c": "texto completo"
+},
 "reinold2004": {
 "a": "Reinold et al. 2004",
 "t": "estudio con personas",
@@ -412,6 +556,15 @@ const FUENTES = {
 "r": "Siete ejercicios de rotación externa, entre ellos acostado de lado y de pie con el codo pegado al cuerpo",
 "l": "Se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/15296366/",
+"c": "solo el resumen"
+},
+"robinson2024": {
+"a": "Robinson et al. 2024",
+"t": "metaanálisis",
+"m": "",
+"r": "El músculo crece más mientras más cerca del fallo termina la serie. La fuerza mejora parecido en un rango amplio.",
+"l": "Estimó el RIR de cada estudio.",
+"u": "https://sportrxiv.org/index.php/server/preprint/view/295",
 "c": "solo el resumen"
 },
 "rodriguezridao2020": {
@@ -422,6 +575,33 @@ const FUENTES = {
 "l": "",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505/",
 "c": "texto completo"
+},
+"roth2022": {
+"a": "Roth et al. 2022",
+"t": "revisión",
+"m": "15 estudios",
+"r": "Comiendo menos, los programas con 10 o más series semanales por músculo perdieron poco o nada de músculo; subir el volumen fue mejor que bajarlo.",
+"l": "Solo 4 de 15 estudios permitían contar series: los autores dicen que la evidencia no alcanza para concluir.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9012799/",
+"c": "texto completo"
+},
+"saeterbakken2011": {
+"a": "Saeterbakken et al. 2011",
+"t": "estudio con personas",
+"m": "12 hombres entrenados",
+"r": "En press de banca, el máximo con mancuernas fue 17 % menor que con barra y 14 % menor que en la Smith; con barra, 3 % mayor que en la Smith.",
+"l": "Solo press de banca plano y pocas personas.",
+"u": "https://pubmed.ncbi.nlm.nih.gov/21225489/",
+"c": "solo el resumen"
+},
+"saeterbakken2013": {
+"a": "Saeterbakken y Fimland 2013",
+"t": "estudio con personas",
+"m": "15 hombres",
+"r": "Press de hombro de pie: el máximo con mancuernas fue cerca de 7 % menor que con barra. Con mancuernas, de pie fue cerca de 10 % menor que sentado.",
+"l": "Pocas personas.",
+"u": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
+"c": "solo el resumen"
 },
 "schaber2021": {
 "a": "Schaber et al. 2021",
@@ -450,6 +630,15 @@ const FUENTES = {
 "u": "https://pubmed.ncbi.nlm.nih.gov/23302754/",
 "c": "solo el resumen"
 },
+"sdal2023": {
+"a": "Sødal Lena et al. 2023",
+"t": "metaanálisis",
+"m": "6 estudios, 142 personas",
+"r": "Bajar el peso y seguir (drop set) da un crecimiento parecido en la mitad o un tercio del tiempo. La mayoría bajó cerca de 20 %.",
+"l": "Personas de 19 a 27 años.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10390395/",
+"c": "texto completo"
+},
 "serner2014": {
 "a": "Serner et al. 2014",
 "t": "estudio con personas",
@@ -459,6 +648,15 @@ const FUENTES = {
 "u": "https://pubmed.ncbi.nlm.nih.gov/23511698/",
 "c": "solo el resumen"
 },
+"singer2024": {
+"a": "Singer et al. 2024",
+"t": "metaanálisis",
+"m": "9 estudios",
+"r": "Descansar más de 60 segundos da una leve ventaja para crecer; pasados los 90, no hay diferencia clara.",
+"l": "Mucha variación entre estudios.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11349676/",
+"c": "texto completo"
+},
 "solstad2020": {
 "a": "Solstad et al. 2020",
 "t": "estudio con personas",
@@ -466,6 +664,24 @@ const FUENTES = {
 "r": "En el press trabajan más el tríceps y el hombro que en las aperturas con mancuernas.",
 "l": "Mide activación.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/33239937/",
+"c": "solo el resumen"
+},
+"sousa2024": {
+"a": "Sousa Colby et al. 2024",
+"t": "revisión",
+"m": "revisión",
+"r": "Tren inferior, ejercicios de varias articulaciones y series al fallo piden más recuperación. Conviene empezar con poco volumen y subirlo según cómo se recupera la persona.",
+"l": "Gran variación entre personas.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11057610/",
+"c": "texto completo"
+},
+"spiering2021": {
+"a": "Spiering et al. 2021",
+"t": "revisión",
+"m": "revisión",
+"r": "La fuerza y el músculo se mantienen hasta 32 semanas con una sesión semanal y una serie por ejercicio, si no se baja el peso. En mayores, 2 sesiones y 2 a 3 series.",
+"l": "Mantener no es progresar. Se leyó el resumen.",
+"u": "https://pubmed.ncbi.nlm.nih.gov/33629972/",
 "c": "solo el resumen"
 },
 "tsartsapakis2024": {
@@ -505,4 +721,203 @@ const FUENTES = {
 "c": "texto completo"
 }
 };
-const NUMEROS = {};
+const NUMEROS = {
+"contar": {
+"q": "Cómo se cuentan las series",
+"v": "Directa 1, de apoyo 0,5",
+"e": "fuente",
+"n": "De las tres formas que probó el estudio (0, 0,5 y 1), fue la que mejor explicó cuánto crece el músculo. Es un promedio, no la parte exacta de cada ejercicio.",
+"f": [
+"pelland2026"
+]
+},
+"nivel": {
+"q": "Series por músculo a la semana según tu experiencia",
+"v": "8 a 12, 8 a 15 o 12 a 20",
+"e": "fuente",
+"n": "Recomendación de Jeff Nippard. Con más series se crece más, pero cada vez se gana menos.",
+"f": [
+"nippard_series",
+"pelland2026"
+]
+},
+"metas": {
+"q": "Metas de partida de cada músculo",
+"v": "De 6 a 16 series",
+"e": "persona",
+"n": "Las eligió el equipo de Woodgym. Ningún estudio da un número distinto para cada músculo; puedes cambiarlas.",
+"f": [
+"pelland2026"
+]
+},
+"mantener": {
+"q": "Series para mantenerte",
+"v": "4 a 8 por músculo",
+"e": "fuente",
+"n": "Recomendación de Jeff Nippard.",
+"f": [
+"nippard_series",
+"spiering2021"
+]
+},
+"rir": {
+"q": "Qué tan cerca del fallo",
+"v": "1 o 2 en reserva",
+"e": "fuente",
+"n": "Más cerca del fallo crece un poco más; llegar siempre al fallo no hace falta. Dejar el fallo solo para la última serie de los aislados es criterio.",
+"f": [
+"robinson2024",
+"refalo2022"
+]
+},
+"fuerza_est": {
+"q": "Tu fuerza estimada",
+"v": "Según repeticiones y tipo de ejercicio",
+"e": "fuente",
+"n": "Usa cuántas repeticiones logró la gente con cada porcentaje de su máximo. Sumar las que te quedaban en reserva es una aproximación.",
+"f": [
+"nuzzo2023"
+]
+},
+"subir": {
+"q": "Cuánto subir el peso",
+"v": "6 %",
+"e": "fuente",
+"n": "El rango recomendado es de 2 a 10 %. Elegir 6 dentro de él es criterio.",
+"f": [
+"acsm2009"
+]
+},
+"mancuernas": {
+"q": "Pasar de barra a mancuernas",
+"v": "83 % en press de banca, 93 % en press militar de pie",
+"e": "fuente",
+"n": "Solo en los ejercicios que se midieron. En los demás, la app no sugiere un peso.",
+"f": [
+"saeterbakken2011",
+"saeterbakken2013"
+]
+},
+"drop": {
+"q": "Cuánto bajar en un drop set",
+"v": "20 %",
+"e": "fuente",
+"n": "Es lo que usó la mayoría de los estudios. Jeff Nippard recomienda 30 a 50 %.",
+"f": [
+"sdal2023",
+"nippard_drop"
+]
+},
+"descanso": {
+"q": "Cuánto descansar",
+"v": "Más de 1 minuto",
+"e": "fuente",
+"n": "Los 2:30 en compuestos y 1:15 en aislados son criterio.",
+"f": [
+"singer2024"
+]
+},
+"bloques": {
+"q": "Cómo se divide la temporada",
+"v": "Bloques de 4 semanas",
+"e": "fuente",
+"n": "Un macrociclo dura cerca de un año; un mesociclo, cerca de un mes; un microciclo, una semana.",
+"f": [
+"evans2019"
+]
+},
+"suave": {
+"q": "La semana suave",
+"v": "Cada 8 semanas, con la mitad de las series",
+"e": "fuente",
+"n": "Jeff Nippard recomienda una cada 4 a 8 semanas. Ponerla cada 8 es criterio: en un estudio, parar una semana no ayudó a crecer.",
+"f": [
+"nippard_descarga",
+"bell2023",
+"coleman2024"
+]
+},
+"minima": {
+"q": "La semana mínima",
+"v": "1 serie por ejercicio, con el mismo peso",
+"e": "fuente",
+"n": "Mantiene hasta 32 semanas en adultos jóvenes. En personas mayores hacen falta 2 a 3 series y 2 sesiones.",
+"f": [
+"spiering2021",
+"bickel2011"
+]
+},
+"vuelta": {
+"q": "Volver después de parar 14 días o más",
+"v": "50 % y 30 % menos",
+"e": "fuente",
+"n": "Es una guía de seguridad para deportistas, no un experimento.",
+"f": [
+"caterisano2019"
+]
+},
+"sumar": {
+"q": "Subir las series de a poco",
+"v": "1 serie por músculo",
+"e": "persona",
+"n": "El estudio recomienda partir con poco y subir según cómo te recuperas. Que sea de a 1 por semana es criterio.",
+"f": [
+"sousa2024"
+]
+},
+"livianas": {
+"q": "Entrenar sin pesas",
+"v": "Hasta 40 repeticiones, cerca del fallo",
+"e": "fuente",
+"n": "El músculo crece parecido. La fuerza máxima mejora más con cargas altas.",
+"f": [
+"iversen2021",
+"lopez2020",
+"acsm2026"
+]
+},
+"objetivos": {
+"q": "Repeticiones y series de cada objetivo",
+"v": "Fuerza 5 a 8, músculo 8 a 15",
+"e": "fuente",
+"n": "Fuerza: cerca del 80 % de tu máximo. Al bajar de peso, 10 o más series cuidan el músculo.",
+"f": [
+"acsm2026",
+"iversen2021",
+"nuzzo2023",
+"roth2022"
+]
+},
+"ondula": {
+"q": "Días pesados y medios para ganar fuerza",
+"v": "Se alternan",
+"e": "fuente",
+"n": "Da algo más de fuerza en gente entrenada. Para crecer no hay diferencia clara.",
+"f": [
+"moesgaard2022"
+]
+},
+"dias": {
+"q": "En qué días van las rutinas",
+"v": "Repartidos en la semana",
+"e": "persona",
+"n": "Con las mismas series, cuántos días entrenas casi no cambia el tamaño. Qué días son es criterio; puedes moverlos.",
+"f": [
+"pelland2026"
+]
+},
+"racha": {
+"q": "Cuándo se pone verde tu semana",
+"v": "80 % de la meta",
+"e": "persona",
+"n": "Es para motivar, no viene de un estudio.",
+"f": []
+},
+"pendientes": {
+"q": "Cuánto cabe en Series pendientes",
+"v": "18 series y 6 ejercicios",
+"e": "persona",
+"n": "Lo eligió el equipo de Woodgym.",
+"f": []
+}
+};

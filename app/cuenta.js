@@ -312,7 +312,7 @@ function viewCuenta() {
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
     </section>
     ${cuentaGrupo('Tú', [perfilFila(), guiaFila(), iaFila()])}
-    ${cuentaGrupo('La app', [avisoFila(), disenoFila(), comentariosFila()])}
+    ${cuentaGrupo('La app', [avisoFila(), disenoFila(), cuentaFila('pag', 'La ciencia de Woodgym', 'De dónde sale cada número', { v: 'ciencia' }), comentariosFila()])}
     ${cuentaGrupo('Tus datos', datosFilas())}
     ${cuentaGrupo('Administrador', [adminFila()])}
     <footer class="cuenta-pie">

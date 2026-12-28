@@ -393,10 +393,16 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .ev-m:first-child { border-top: none; }
 .ev-m summary { display: flex; align-items: center; gap: var(--e2); min-height: 48px; cursor: pointer; list-style: none; font-size: var(--t-texto); line-height: 1.25; }
 .ev-m summary::-webkit-details-marker { display: none; }
-.ev-m summary > span:not(.ev-chip) { flex: 1; min-width: 0; }
+.ev-m summary > span:not(.ev-chip, .fold-chev) { flex: 1; min-width: 0; }
 .ev-m small { display: block; font-size: var(--t-chico); color: var(--muted); }
 .ev-m > div { padding: 0 0 var(--e2) calc(14px + var(--e2)); font-size: var(--t-chico); line-height: 1.4; }
+.ev-m summary { color: var(--ink); padding: var(--e1) 0; }
+.ev-m summary .fold-chev { flex: none; }
 .ev-m p { margin: 0; }
+.cien-pag .ev-m > div { padding-left: 0; }
+.ev-m .cien-r { margin-top: var(--e2); color: var(--muted); }
+.cien-pag h2 { margin: var(--e3) 0 0; }
+.ev-m[open] .fold-chev { transform: rotate(90deg); }
 .ev-m a, .fte a { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .ev-chip { flex: none; padding: var(--e1) var(--e2); border-radius: 999px; background: var(--surface-2); font-size: var(--t-chico); font-weight: 600; }
 .ev-chip.crecio { color: var(--ok); }
@@ -1852,7 +1858,7 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .exz-card:active { transform: scale(0.96); }
 .exz-circ { flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .exz-circ .bodyfig { max-width: 44px; max-height: 44px; width: auto; height: auto; display: block; }
-.exz-cn { font-size: var(--t-texto); font-weight: 600; line-height: 1.2; min-width: 0; }
+.exz-cn { hyphens: auto; overflow-wrap: anywhere; font-size: var(--t-texto); font-weight: 600; line-height: 1.2; min-width: 0; }
 .exz-ver { margin-top: auto; }
 .exz-chips { display: flex; gap: var(--e1); overflow-x: auto; padding: 2px var(--e1) var(--e2); scrollbar-width: none; }
 .exz-chips::-webkit-scrollbar { display: none; }
@@ -2297,6 +2303,7 @@ const muscles = si => { const e = exOf(si); return [...e.p, ...e.s]; };
 // Subida o caída de una serie frente a la misma serie de la vez anterior (Italo 2026-12-05).
 // Compara el máximo estimado de cada serie (maxEstimado, ciencia.js). Sin vez anterior, o sin RIR, no hay número.
 function pctSerie(si, i, w, r, rir, corporal = pesoDelPerfil()) {
+  if (SEM_TIPOS[S.semPuesta]?.rir) return null; // semana suave: hacer menos es a propósito, no se compara
   const L = exOf(si).last; if (!L || L.r[i] == null) return null;
   return pctEntre(exIdOf(si), L.ws ? L.ws[i] : L.w, L.r[i], L.rir?.[i], L.corporal?.[i], w, r, rir, corporal);
 }
@@ -2393,7 +2400,7 @@ function plan(si) {
 function target(si, i) { const p = plan(si), L = exOf(si).last; return { w: usaCuerpo(exIdOf(si)) && L?.ws ? L.ws[i] ?? p.w : p.w, r: p.reps[i] ?? p.reps[p.reps.length - 1], why: p.why }; }
 // El RIR que se busca en cada serie: es solo la guía que se lee en la casilla vacía. No se completa solo, porque un RIR que
 // nadie anotó se leía como avance (Franco 2026-12-27): al marcar se elige con un toque, ver rirPideHtml en sesion.js.
-const metaRir = (si, i) => SEM_TIPOS[S.semPuesta]?.rir || (rangoLugar(DAY[si], exIdOf(si)) ? '0-1' : null) || DAY[si].type === 'iso' && i === nS(si) - 1 ? '0' : '1-2';
+const metaRir = (si, i) => SEM_TIPOS[S.semPuesta]?.rir || (rangoLugar(DAY[si], exIdOf(si)) ? '0-1' : null) || (DAY[si].type === 'iso' && i === nS(si) - 1 ? '0' : '1-2');
 // Lo escrito en una serie que aún no marcas. El peso vale solo para el ejercicio en que se escribió.
 function preDe(si, i) {
   let p = S.pre[`${si}-${i}`] || {};

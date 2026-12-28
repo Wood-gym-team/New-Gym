@@ -80,7 +80,7 @@ const tempSlot = m => tempRuts().flatMap(r => r.slots).filter(d => EX[d.alts[0]]
 
 // ---------- Lugares ----------
 // Cambiar de lugar cambia los ejercicios de hoy, no la rutina: mismos músculos, mismas series y mismo esfuerzo. El músculo crece
-// parecido con pesos livianos o altos si se llega cerca del fallo (Lopez 2021), y el tipo de equipo no cambia el resultado (ACSM 2026).
+// parecido con pesos livianos o altos si se llega cerca del fallo (Lopez 2020), y el tipo de equipo no cambia el resultado (ACSM 2026).
 const LUGARES = [
   { k: 'gym', n: 'Gimnasio', eq: [], i: FIL_GYM },
   { k: 'casa', n: 'Casa', eq: ['casa'], i: FIL_EQ[0].i },
@@ -256,7 +256,7 @@ function ponerSlots(r, nuevos) {
 const TEMP_ACC = {
   tempAbrir() {
     const ex = S.guia?.experiencia;
-    S.tempF = { obj: 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, dias: 3, min: 60, nuevas: !tempRuts().length }; S.pag = 'temporada'; window.scrollTo(0, 0);
+    S.tempF = { obj: 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, dias: 3, min: 60, nuevas: !tempRuts().length }; S.tab = 'inicio'; S.pag = 'temporada'; window.scrollTo(0, 0);
   },
   tempPon(v) {
     const [c, x] = v.split(':'), f = S.tempF; if (!f) return;

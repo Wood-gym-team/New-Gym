@@ -35,3 +35,14 @@ function pesoMenor(id, kg, reps, rir, meta) {
   return Math.max(st, Math.min(kg - st, w ? Math.floor(w / st + 1e-6) * st : kg - st));
 }
 const pesoMayor = (id, kg) => Math.max(kg + stepOf(EX[id]), roundTo(kg * (1 + SUBIDA), stepOf(EX[id])));
+
+// ---------- La ciencia de Woodgym (Cuenta) ----------
+// Cada número que la app usa para entrenar, con su fuente. Sale de ciencia/numeros.json: lo que decidió una persona lo dice.
+function cienciaContenido() {
+  const xs = Object.values(NUMEROS), con = xs.filter(x => x.e === 'fuente'), sin = xs.filter(x => x.e !== 'fuente');
+  const fila = x => `<details class="ev-m"><summary><span><b>${esc(x.q)}</b><small>${esc(x.v)}</small></span><span class="fold-chev" aria-hidden="true">›</span></summary><div><p>${esc(x.n)}</p>${x.f.map(k => { const f = FUENTES[k]; return f ? `<p class="cien-r">${esc(f.r)}</p>${fuenteLink(k)}` : ''; }).join('')}</div></details>`;
+  return `<p class="small muted">Toca uno para ver qué dice el estudio y abrirlo.</p>
+    <div>${con.map(fila).join('')}</div>
+    <h2>Lo decidió una persona</h2><p class="small muted">Aquí ningún estudio da el número exacto. Puedes cambiar tus metas y tus días.</p>
+    <div>${sin.map(fila).join('')}</div>`;
+}
