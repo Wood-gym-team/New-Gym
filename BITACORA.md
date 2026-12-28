@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-28 | Codex | `codex/progreso-bisel-profundo` | Ícono de Progreso con bisel profundo y respaldo de la versión anterior. |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
@@ -106,6 +105,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Codex (pedido de Italo) · Bisel profundo en Progreso
+
+- Se aplicó la opción 1 a la flecha del encabezado de Progreso. Conserva cuatro remaches, extremos rectos, transparencia y 132 × 132 px. Las pruebas en perspectiva quedan fuera de la app.
+- Se guardó la [versión anterior del PR #262](disenos/iconos/respaldo-2026-12-28/antes-bisel-profundo/progreso.webp) sin sobrescribir el primer respaldo. Para recuperarla, copiarla a `app/iconos/paginas/progreso.webp` y publicar de nuevo.
+- Sin cambios en Entrenamiento ni en la lógica. Sin pendientes de implementación. Commit `0f5002c`.
 
 ## 2026-12-28 · Codex (pedido de Italo) · Madera del logo en Entrenamiento y Progreso
 
