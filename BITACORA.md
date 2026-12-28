@@ -21,6 +21,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Lo que no cumple la norma científica: decidir punto por punto** (Franco e Italo, 2026-12-28). Son 9, en `docs/ciencia.md`. Conviene partir por el peso sugerido de barra a mancuernas, porque puede sugerir de más.
+- [ ] **Norma científica: contarle a Italo** (Franco, 2026-12-28), porque rige también para su IA y toca cosas suyas, como las metas por músculo y la fuerza estimada.
 - [ ] **Filtros para elegir ejercicios: probarlos en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). Reemplaza su filtro de un solo equipo del 2026-12-09.
 - [ ] **Logo oficial: contarle a Italo y ver el ícono en iPhone y Android** (Franco, 2026-12-28). Cambia su mascota del 2026-11-30. Quien ya instaló la app: en Android Chrome lo ofrece solo en su menú o al actualizar; en iPhone hay que quitarla y volver a agregarla (antes, revisar que esté todo sincronizado).
 - [ ] **Crear y Editar rutina con el diseño nuevo: probarlo en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). Cambia cosas suyas: los tres recuadros, arrastrar las opciones ahí y el recuadro vacío al agregar.
@@ -103,6 +105,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Claude (hilo «Definir la ciencia como regla general», pedido por Franco) · La ciencia como norma
+
+- **Qué pidió Franco:** dejar como regla general que la app se basa 100 % en la ciencia del deporte y la biomecánica, sin nada inventado o estimado por una IA, antes de trabajar en su próxima idea para Entrenamiento.
+- **Qué se hizo:** `REGLAS.md` 20 a 24, «Base científica» en `DECISIONES.md` y `docs/ciencia.md`, con qué fuentes valen y la revisión de lo que hoy tiene respaldo y lo que no. La plantilla de PR pide la fuente. La app no cambió.
+- **Ojo:** la revisión salió de leer el código y los documentos. De varios estudios se leyó solo el resumen, y está dicho.
+- **Queda pendiente:** decidir los 9 puntos y contarle a Italo.
+- **Commit:** el de esta entrada (rama `claude/project-thread-1fahvd`).
 
 ## 2026-12-28 · Claude (hilo «Mejorar filtros para elegir ejercicios», pedido por Franco) · Filtros en un ícono
 

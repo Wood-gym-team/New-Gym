@@ -103,6 +103,7 @@ data/
   iconos/
     lista-150-ejercicios.csv     150 ejercicios para dibujar íconos (UTF-8 con BOM)
 docs/
+  ciencia.md           la norma científica: qué fuentes valen, cómo se citan, y qué partes de la app tienen respaldo y cuáles no (2026-12-28)
   auditoria.md         todo lo que falta en la app y los ejercicios, con quién lo decide (2026-12-25)
   contexto-app-entrenamiento.md  requisitos originales (2026-11-23)
   conector-ia.md                 conector para usar Woodgym desde Claude o ChatGPT: cómo funciona y pasos para activarlo

@@ -42,6 +42,16 @@ Italo y Franco trabajan cada uno con su IA. El código muestra qué cambió, per
 18. **Se conservan las dos intenciones.** Si no se puede, o no está claro, **no elijas tú**: dile al usuario, en simple, qué quería cada cambio, qué se perdería y qué propones. Si uno de los cambios es de la otra persona, tienen que acordarlo entre los dos. Si un PR no dice su intención, búscala en sus commits y en `BITACORA.md`; si no aparece, pregunta, no la inventes.
 19. **Después de juntar, comprueba** cada punto de "Qué no se puede perder" de los dos PR, y anota en "Cruces con otros PR" qué chocaba y cómo quedó.
 
+## La base es la ciencia
+
+La app se basa **100 % en la ciencia del deporte y la biomecánica** (Franco, 2026-12-28). Vale para todo lo que afirma, calcula o recomienda sobre entrenar. Detalle, qué fuentes valen y qué falta: `docs/ciencia.md`.
+
+20. **Nada inventado ni estimado por una IA.** Todo número, fórmula, regla, músculo o consejo sale de un estudio científico del deporte o de un libro reconocido de la actividad física. Lo que una IA «sabe» no es una fuente.
+21. **Busca, abre y lee la fuente antes de escribir el código.** Nunca cites de memoria. Si solo leíste el resumen, dilo.
+22. **Deja la fuente anotada** (autor, año, enlace y qué número se usa) en el documento del tema y en el PR.
+23. **Si no hay fuente, no lo hagas ni lo rellenes**: dile al usuario qué buscaste y qué falta, y que decida. Tampoco armes una fórmula propia juntando estudios.
+24. **Lo que ya está en la app sin respaldo** está en la lista de `docs/ciencia.md`. No lo uses como base para algo nuevo ni lo cambies por tu cuenta.
+
 ## La bitácora es de solo agregar
 
 Nunca se edita ni se borra una entrada vieja, ni siquiera la propia. Si algo quedó mal, se agrega una entrada nueva que lo corrige. Las únicas secciones que sí se editan son **"En curso"** y **"Pendientes abiertos"**, porque son estado actual, no historia.
