@@ -10995,149 +10995,197 @@ window.CATALOGO = {
 "d": "Se hace de pie y con peso."
 }
 },
+"MOVIMIENTO": {
+"press_plano": "empujas hacia adelante",
+"press_declinado": "empujas hacia adelante y abajo",
+"press_inclinado": "empujas hacia adelante y arriba",
+"fondos_pecho": "bajas y subes el cuerpo, inclinado hacia adelante",
+"apertura_plana": "cierras los brazos frente al pecho",
+"apertura_inclinada": "cierras los brazos hacia adelante y arriba",
+"pullover_pecho": "llevas los brazos de atrás de la cabeza al pecho",
+"press_cerrado": "empujas con las manos juntas",
+"press_suelo": "empujas acostado en el suelo",
+"fondos_triceps": "bajas y subes el cuerpo, derecho",
+"fondos_banco": "bajas y subes con las manos detrás",
+"press_hombro": "empujas sobre la cabeza",
+"press_landmine": "empujas en diagonal hacia arriba",
+"push_press": "empujas sobre la cabeza con ayuda de las piernas",
+"elevacion_frontal": "subes los brazos hacia adelante",
+"elevacion_lateral": "subes los brazos hacia los lados",
+"elevacion_y": "subes los brazos en forma de Y",
+"remo_menton": "subes las manos pegadas al cuerpo",
+"rotacion_externa": "giras el brazo hacia afuera",
+"press_cubano": "giras el brazo hacia afuera y empujas arriba",
+"rotacion_interna": "giras el brazo hacia adentro",
+"triceps_costado": "estiras el codo con el brazo al costado",
+"patada_triceps": "estiras el codo con el brazo atrás",
+"triceps_tumbado": "estiras el codo acostado",
+"press_jm": "estiras el codo y empujas a la vez",
+"flexion_esfinge": "estiras los codos para subir el cuerpo",
+"triceps_arriba": "estiras el codo con el brazo sobre la cabeza",
+"tiron_vertical": "tiras de arriba hacia abajo",
+"remo_alto": "tiras en diagonal, de arriba hacia ti",
+"muscle_up": "tiras hacia abajo y terminas empujando",
+"remo_apoyado": "tiras hacia ti, sin cargar la espalda baja",
+"remo_inclinado": "tiras hacia ti, inclinado y sin apoyo",
+"pullover": "bajas los brazos casi rectos",
+"vuelo_posterior": "abres los brazos hacia atrás",
+"tiron_cara": "tiras hacia la cara",
+"remo_posterior": "tiras hacia ti con los codos abiertos",
+"encogimientos": "subes los hombros",
+"dominada_escapular": "bajas los hombros colgado",
+"retraccion_escapular": "juntas los hombros atrás",
+"curl_costado": "doblas el codo con el brazo al costado",
+"curl_adelante": "doblas el codo con el brazo adelante",
+"curl_atras": "doblas el codo con el brazo atrás",
+"curl_martillo": "doblas el codo con las palmas enfrentadas",
+"curl_invertido": "doblas el codo con las palmas abajo",
+"flexion_muneca": "doblas la muñeca hacia la palma",
+"rodillo_muneca": "enrollas la carga con las muñecas",
+"extension_muneca": "doblas la muñeca hacia atrás",
+"curl_dedos": "cierras los dedos con carga",
+"pinza": "aprietas la carga con los dedos",
+"acarreo": "caminas cargando peso",
+"sentadilla": "bajas y subes de pie",
+"prensa": "empujas con las piernas, con la carga guiada",
+"sentadilla_salto": "bajas y saltas",
+"zancada": "bajas y subes con una pierna adelante",
+"subida": "subes a un cajón",
+"una_pierna": "bajas y subes con una sola pierna",
+"extension_rodilla": "estiras la rodilla sentado",
+"sissy": "estiras la rodilla sosteniendo tu cuerpo",
+"flexion_cadera": "subes la rodilla hacia el tronco",
+"sentadilla_sumo": "bajas y subes con las piernas bien abiertas",
+"zancada_lateral": "bajas hacia un lado",
+"aduccion_cadera": "juntas las piernas",
+"copenhague": "sostienes el cuerpo apretando la pierna",
+"abduccion_cadera": "abres las piernas",
+"rumano": "te inclinas desde la cadera, casi sin doblar las rodillas",
+"extension_cadera_banco": "subes el tronco apoyado en el banco",
+"pull_through": "te inclinas desde la cadera, con la carga detrás",
+"peso_muerto": "levantas la carga desde abajo",
+"swing": "balanceas la carga con la cadera",
+"empuje_cadera": "subes la cadera",
+"patada_gluteo": "llevas la pierna hacia atrás",
+"curl_femoral": "doblas la rodilla contra la carga",
+"curl_femoral_suelo": "doblas la rodilla con la cadera en el aire",
+"curl_nordico": "frenas tu cuerpo con las rodillas",
+"gemelos_rodilla_recta": "subes los talones con la pierna estirada",
+"gemelos_sentado": "subes los talones con la rodilla doblada",
+"buenos_dias": "te inclinas con la carga en la espalda",
+"rack_pull": "levantas la carga desde media altura",
+"extension_lumbar": "arqueas la espalda hacia arriba",
+"pajaro_perro": "estiras un brazo y la pierna contraria",
+"crunch": "acercas las costillas a la cadera",
+"elevacion_piernas": "subes las piernas",
+"abdominal_completo": "subes el tronco completo",
+"rueda": "estiras el cuerpo sin arquear la espalda",
+"plancha": "mantienes el tronco firme",
+"anti_rotacion": "resistes el giro",
+"plancha_hombros": "resistes el giro en posición de plancha",
+"inclinacion_lateral": "te inclinas hacia un lado",
+"oblicuo_suelo": "te doblas hacia un lado, acostado",
+"plancha_lateral": "sostienes el cuerpo de lado",
+"giro_carga": "giras el tronco de pie",
+"giro_suelo": "giras el tronco en el suelo"
+},
 "ESTUDIOS": {
-"equipo": "haugen2023",
-"estudios": {
-"haugen2023": {
-"autor": "Haugen",
-"anio": 2023,
-"midio": "crecimiento",
-"muestra": "13 estudios",
-"titular": "Con máquina o con pesas libres, el músculo crece parecido",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10426227/"
-},
-"marcolin2018": {
-"autor": "Marcolin",
-"anio": 2018,
+"schanke2012": {
+"autor": "Schanke",
+"anio": 2012,
 "midio": "activacion",
-"muestra": "12 personas",
-"titular": "Con barra Z el bíceps trabaja un poco más que con mancuernas",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6047503/"
+"muestra": "14 personas",
+"musculo": "el pecho",
+"valores": {
+"press_banca_barra": 100,
+"press_banca_maquina": 79,
+"flexiones": 61,
+"flexiones_anillas": 63,
+"pec_deck": 98,
+"cruce_polea": 93
 },
-"kikuchi2017": {
-"autor": "Kikuchi",
+"url": "https://www.acefitness.org/certifiednewsarticle/2884/ace-sponsored-research-top-3-most-effective-chest-exercises/"
+},
+"edelburg2017": {
+"autor": "Edelburg",
 "anio": 2017,
-"midio": "crecimiento",
-"muestra": "18 personas, 8 semanas",
-"titular": "Con una carga parecida, las flexiones hacen crecer el pecho como el press de banca",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5812864/"
-},
-"chaves2020": {
-"autor": "Chaves",
-"anio": 2020,
-"midio": "crecimiento",
-"muestra": "47 personas, 8 semanas",
-"titular": "El press inclinado hace crecer más la parte alta del pecho",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7449336/"
-},
-"saeterbakken2021": {
-"autor": "Saeterbakken",
-"anio": 2021,
 "midio": "activacion",
-"muestra": "28 personas",
-"titular": "Abrir más el agarre casi no cambia lo que trabajan los músculos",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8296276/"
+"muestra": "19 personas",
+"musculo": "la espalda",
+"valores": {
+"jalon_pecho": 88,
+"dominadas": 108,
+"dominadas_supinas": 105,
+"remo_barra": 91,
+"remo_polea_baja": 90,
+"remo_invertido": 83,
+"remo_trx": 49
+},
+"url": "https://minds.wisc.edu/server/api/core/bitstreams/fbcbc957-be96-4dd5-8358-1cfb6e570f13/content"
+},
+"boehler2011": {
+"autor": "ACE",
+"anio": 2011,
+"midio": "activacion",
+"muestra": "15 personas",
+"musculo": "el tríceps",
+"valores": {
+"flexiones_diamante": 100,
+"press_cerrado_barra": 62,
+"patada_triceps": 87,
+"triceps_polea_barra": 67,
+"press_frances": 62
+},
+"url": "https://acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises"
 },
 "mckenzie2022": {
 "autor": "McKenzie",
 "anio": 2022,
 "midio": "activacion",
 "muestra": "13 personas",
-"titular": "El tríceps trabaja más en barras que en banco",
+"musculo": "el tríceps",
+"valores": {
+"fondos_paralelas": 1.04,
+"fondos_banco": 0.83
+},
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
 },
-"coratella2022": {
-"autor": "Coratella",
-"anio": 2022,
-"midio": "activacion",
-"muestra": "8 personas",
-"titular": "Con barra el hombro lateral trabaja más que en máquina",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9354811/"
-},
-"larsen2025": {
-"autor": "Larsen",
-"anio": 2025,
-"midio": "crecimiento",
-"muestra": "24 personas, 8 semanas",
-"titular": "Con polea o mancuerna, el hombro crece parecido",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277279/"
-},
-"attarieh2025": {
-"autor": "Attarieh",
-"anio": 2025,
-"midio": "crecimiento",
-"muestra": "15 personas, 10 semanas",
-"titular": "Con el brazo adelante o atrás, el bíceps crece parecido",
-"mide": "Cuánto creció el bíceps",
-"barras": [
-[
-"Brazo adelante",
-7
-],
-[
-"Brazo atrás",
-9
-]
-],
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/"
-},
-"buonsenso2025": {
-"autor": "Buonsenso",
-"anio": 2025,
-"midio": "activacion",
-"muestra": "40 personas",
-"titular": "Cambiar el agarre del jalón no cambia cuánto trabaja la espalda",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12452428/"
-},
-"fenwick2009": {
-"autor": "Fenwick",
-"anio": 2009,
-"midio": "activacion",
-"muestra": "7 personas",
-"titular": "El remo invertido carga menos la espalda baja que el remo con barra",
-"url": "https://pubmed.ncbi.nlm.nih.gov/19197209/"
-},
-"muyor2022": {
-"autor": "Muyor",
-"anio": 2022,
-"midio": "activacion",
-"muestra": "20 personas",
-"titular": "Con brazos rectos en polea trabaja más la espalda; con barra, el pecho",
-"url": "https://www.mdpi.com/2076-3417/12/21/11138"
-},
-"martinfuentes2020": {
+"andersen2018": {
 "autor": "Martín-Fuentes",
 "anio": 2020,
 "midio": "activacion",
 "muestra": "19 estudios",
-"titular": "En el rumano manda el femoral, más que la espalda baja",
+"musculo": "el femoral",
+"valores": {
+"peso_muerto": 108,
+"peso_muerto_hexagonal": 83
+},
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046193/"
 },
-"krause2020": {
-"autor": "Krause Neto",
+"escamilla2002": {
+"autor": "Martín-Fuentes",
 "anio": 2020,
 "midio": "activacion",
-"muestra": "16 estudios",
-"titular": "Subir al cajón activa más el glúteo que la zancada",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/"
+"muestra": "19 estudios",
+"musculo": "el femoral",
+"valores": {
+"peso_muerto": 28,
+"peso_muerto_sumo": 29
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046193/"
 },
 "kinoshita2023": {
 "autor": "Kinoshita",
 "anio": 2023,
 "midio": "crecimiento",
 "muestra": "14 personas, 12 semanas",
-"titular": "De pie, el gemelo crece mucho más que sentado",
-"mide": "Cuánto creció el gemelo, por el lado de afuera",
-"barras": [
-[
-"De pie",
-12.4
-],
-[
-"Sentado",
-1.7
-]
-],
+"musculo": "el gemelo",
+"nota": "por el lado de afuera",
+"titular": "De pie, el gemelo creció mucho más que sentado",
+"valores": {
+"gemelos_de_pie": 12.4,
+"gemelos_sentado": 1.7
+},
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/"
 },
 "maeo2021": {
@@ -11145,276 +11193,52 @@ window.CATALOGO = {
 "anio": 2021,
 "midio": "crecimiento",
 "muestra": "20 personas, 12 semanas",
-"titular": "Sentado, el femoral crece más que acostado",
-"mide": "Cuánto creció el femoral",
-"barras": [
-[
-"Sentado",
-14.1
-],
-[
-"Acostado",
-9.3
-]
-],
+"musculo": "el femoral",
+"titular": "Sentado, el femoral creció más que acostado",
+"valores": {
+"curl_femoral_sentado": 14.1,
+"curl_femoral_tumbado": 9.3
+},
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/"
 },
-"marcos2026": {
-"autor": "Marcos-Frutos",
-"anio": 2026,
-"midio": "activacion",
-"muestra": "19 personas",
-"titular": "Libre o en Smith, los músculos trabajan parecido",
-"url": "https://www.mdpi.com/2075-4663/14/12/559"
+"larsen2025": {
+"autor": "Larsen",
+"anio": 2025,
+"midio": "crecimiento",
+"muestra": "24 personas, 8 semanas",
+"musculo": "el hombro",
+"titular": "Con polea o mancuernas, el hombro creció casi igual",
+"valores": {
+"lateral_polea": 4.6,
+"lateral_mancuernas": 3.9
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277279/"
 },
 "enes2024": {
 "autor": "Enes",
 "anio": 2024,
 "midio": "crecimiento",
 "muestra": "24 personas, 12 semanas",
-"titular": "Con la barra adelante o atrás, el muslo crece parecido",
-"mide": "Cuánto creció el muslo",
-"barras": [
-[
-"Barra adelante",
-5.1
-],
-[
-"Barra atrás",
-4.4
-]
-],
+"musculo": "el muslo",
+"titular": "Con la barra adelante o atrás, el muslo creció casi igual",
+"valores": {
+"sentadilla_frontal": 5.1,
+"sentadilla": 4.4
+},
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11235860/"
 },
-"mackey2021": {
-"autor": "Mackey",
-"anio": 2021,
-"midio": "activacion",
-"muestra": "20 personas",
-"titular": "En la búlgara la rodilla trabaja menos que en la sentadilla",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8136570/"
+"attarieh2025": {
+"autor": "Attarieh",
+"anio": 2025,
+"midio": "crecimiento",
+"muestra": "15 personas, 10 semanas",
+"musculo": "el bíceps",
+"titular": "Con el brazo adelante o atrás, el bíceps creció casi igual",
+"valores": {
+"curl_predicador_polea": 7,
+"curl_polea_atras": 9
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/"
 }
-},
-"casos": [
-{
-"estudio": "marcolin2018",
-"entre": [
-[
-"curl_barra_z",
-"curl_barra_z_cerrado"
-],
-[
-"curl_mancuernas",
-"curl_alterno"
-]
-]
-},
-{
-"estudio": "kikuchi2017",
-"entre": [
-[
-"press_banca_barra"
-],
-[
-"flexiones",
-"flexiones_con_peso"
-]
-]
-},
-{
-"estudio": "chaves2020",
-"entre": [
-[
-"familia:press_plano"
-],
-[
-"familia:press_inclinado"
-]
-]
-},
-{
-"estudio": "saeterbakken2021",
-"entre": [
-[
-"press_banca_barra"
-],
-[
-"press_banca_ancho"
-]
-]
-},
-{
-"estudio": "mckenzie2022",
-"entre": [
-[
-"familia:fondos_triceps"
-],
-[
-"fondos_banco"
-]
-]
-},
-{
-"estudio": "coratella2022",
-"entre": [
-[
-"press_militar_barra",
-"press_militar_sentado"
-],
-[
-"press_hombro_maquina",
-"press_hombro_palanca"
-]
-]
-},
-{
-"estudio": "larsen2025",
-"entre": [
-[
-"lateral_mancuernas",
-"lateral_un_brazo",
-"lateral_sentado"
-],
-[
-"lateral_polea",
-"lateral_polea_baja"
-]
-]
-},
-{
-"estudio": "attarieh2025",
-"entre": [
-[
-"familia:curl_adelante"
-],
-[
-"familia:curl_atras"
-]
-]
-},
-{
-"estudio": "buonsenso2025",
-"entre": [
-[
-"jalon_pecho",
-"jalon_neutro",
-"jalon_cerrado",
-"jalon_supino"
-],
-[
-"jalon_pecho",
-"jalon_neutro",
-"jalon_cerrado",
-"jalon_supino"
-]
-]
-},
-{
-"estudio": "fenwick2009",
-"entre": [
-[
-"remo_invertido",
-"remo_invertido_pies_elevados"
-],
-[
-"remo_barra"
-]
-]
-},
-{
-"estudio": "muyor2022",
-"entre": [
-[
-"pullover_barra"
-],
-[
-"jalon_brazos_rectos",
-"pullover_polea"
-]
-]
-},
-{
-"estudio": "martinfuentes2020",
-"entre": [
-[
-"peso_muerto",
-"peso_muerto_hexagonal",
-"peso_muerto_sumo"
-],
-[
-"familia:rumano"
-]
-]
-},
-{
-"estudio": "krause2020",
-"entre": [
-[
-"familia:zancada"
-],
-[
-"step_ups",
-"step_up_barra"
-]
-]
-},
-{
-"estudio": "kinoshita2023",
-"entre": [
-[
-"familia:gemelos_sentado"
-],
-[
-"familia:gemelos_rodilla_recta"
-]
-]
-},
-{
-"estudio": "maeo2021",
-"entre": [
-[
-"curl_femoral_sentado"
-],
-[
-"curl_femoral_tumbado"
-]
-]
-},
-{
-"estudio": "marcos2026",
-"entre": [
-[
-"sentadilla"
-],
-[
-"sentadilla_smith"
-]
-]
-},
-{
-"estudio": "enes2024",
-"entre": [
-[
-"sentadilla"
-],
-[
-"sentadilla_frontal"
-]
-]
-},
-{
-"estudio": "mackey2021",
-"entre": [
-[
-"bulgara",
-"bulgara_smith"
-],
-[
-"sentadilla",
-"sentadilla_frontal"
-]
-]
-}
-]
 }
 };

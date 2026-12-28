@@ -15,13 +15,14 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 
 ## Qué ve la persona
 
-Al tocar un sustituto se compara de una mirada con el principal (Franco, 2026-12-28), en `app/porque.js`: el porcentaje, un radar de cinco lados, los músculos de los dos lado a lado y etiquetas cortas. La primera versión explicaba todo con texto y Franco la encontró larga. Sale de la misma cuenta que ordena la lista.
+Al tocar un sustituto se compara con el principal (Franco, 2026-12-28), en `app/porque.js`: el porcentaje y sus dos partes, **mismo movimiento** y **mismos músculos**. Cada una lleva su barra, los dos ejercicios lado a lado y una frase corta. Sale de la misma cuenta que ordena la lista. Antes hubo una versión con mucho texto y otra con un radar; el radar se sacó porque sus variables no se entendían a la primera.
 
-- **El radar** va de 0 a 100. Movimiento, equipo y forma de hacerlo (a un lado, mover el cuerpo, aguantar) son 100 menos lo que resta cada cosa. Músculo principal y músculos de apoyo son lo que comparten.
-- **Un solo estudio, y solo si habla justo de esos dos ejercicios** (`data/estudios.json`). El titular se tiene que entender solo. Si no hay, no sale nada: de las 888 sugerencias, sale en 84.
-- Solo entran estudios que alguien abrió y leyó: son 19, de Fenwick 2009 solo el resumen.
-- Haugen 2023 sale cuando el mismo ejercicio pasa de pesas libres a máquina, o al revés.
-- «Cómo se calcula» dice que el porcentaje es una estimación nuestra.
+- La frase del movimiento es `movimiento` en `data/sustitutos.json`: qué haces, en pocas palabras. La escribió Claude.
+- **Un solo estudio, y solo si midió justo esos dos ejercicios, con sus números** (`data/estudios.json`). Si no hay, no sale nada: de las 888 sugerencias, sale en 19. También sale entre las opciones que la persona puso en su rutina.
+- Si midió activación, el ejercicio de la persona vale 100 y el otro se muestra en proporción, porque cada estudio usa su escala. La activación no asegura crecimiento.
+- **Los estudios de la Universidad de Wisconsin encargados por ACE** (Schanke 2012, el del tríceps de 2011) salieron en la revista de ACE, y Edelburg 2017 es una tesis: no son artículos de revista científica. Se usan porque midieron muchos ejercicios con las mismas personas.
+- **El estudio y el porcentaje pueden no decir lo mismo.** El press en máquina se parece 96 % al de barra porque comparte movimiento y músculos, pero en Schanke 2012 el pecho trabajó 21 % menos. El porcentaje no mide cuánto trabaja cada músculo, solo cuáles.
+- Quedaron fuera la sentadilla en Smith, porque [un estudio](https://pmc.ncbi.nlm.nih.gov/articles/PMC9745169) vio menos trabajo del muslo y [otro](https://www.mdpi.com/2075-4663/14/12/559) no vio diferencia clara, y los estudios sin números por ejercicio en la página.
 - «Casi idéntico» (95 o más), «Muy parecido» (85), «Parecido» (70) y «Cambia bastante» son cortes nuestros.
 
 ## Qué dicen los estudios

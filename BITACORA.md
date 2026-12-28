@@ -101,6 +101,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-28 · Claude (hilo "Ordenar ejercicios sustitutos por parentesco") · Dos barras en vez del radar, y citas con números
+
+- A Franco le gustó la dirección, pero el radar no se entendía a la primera. Ahora son «Mismo movimiento» y «Mismos músculos», con los dos ejercicios lado a lado y una frase. Volvió `movimiento` a `data/sustitutos.json`, más corto.
+- Citas: solo si el estudio midió justo esos dos ejercicios, con el número de cada uno. Por eso `data/estudios.json` ahora va por ejercicio (11 tablas) y sale en 19 de las 888 sugerencias.
+- Pendiente: que Franco dé el sí para publicar, probarlo en celulares y contarle a Italo. PR 255.
+
 ## 2026-12-28 · Claude (hilo "Ordenar ejercicios sustitutos por parentesco") · Comparación visual en vez de texto
 
 - Franco encontró larga y confusa la explicación, y que las citas no tenían sentido. Ahora es un radar, los músculos de los dos ejercicios lado a lado y etiquetas cortas (`app/porque.js`).

@@ -1136,19 +1136,22 @@ const PRUEBAS = {
     igual(await toca(0), ['press_banca_barra', true], 'ocupado, también abre');
   },
   // Al tocar un sustituto se explica su porcentaje, con estudios (Franco 2026-12-28): app/porque.js y data/estudios.json
-  async 'tocar un sustituto lo compara de una mirada: radar, músculos y pocas palabras'({ pg }) {
-    // en todos los pares que la app puede sugerir: el radar calza con el porcentaje, y se lee rápido (Franco 2026-12-28: «no quiero que tenga tanto texto»)
+  async 'tocar un sustituto lo compara de una mirada: movimiento, músculos y pocas palabras'({ pg }) {
+    // en todos los pares que la app puede sugerir: las dos barras calzan con el porcentaje, y se lee rápido (Franco 2026-12-28: «no quiero que tenga tanto texto»)
     igual(await pg.evaluate(() => { const caja = document.createElement('div'); return Object.keys(EX).flatMap(id => { const d = { alts: [id] }; return [...sugAlts(d, 9), ...sugCerca(d, 9).ids].filter(x => {
-      const ejes = porqueEjes(id, x).map(e => e[1]), mov = Math.max(0, ejes[0] + ejes[1] + ejes[2] - 200); caja.innerHTML = porqueHtml(id, x).replace(/<details[\s\S]*<\/details>|<svg[\s\S]*?<\/svg>/g, '');
-      return Math.abs(mov - 100 * parecidoMov(EX[id], EX[x])) > .01 || ejes.some(v => v < 0 || v > 100) || /undefined|NaN|null/.test(caja.innerHTML) || caja.textContent.trim().split(/\s+/).length > 70;
+      caja.innerHTML = porqueHtml(id, x).replace(/<details[\s\S]*<\/details>|<svg[\s\S]*?<\/svg>/g, '');
+      const v = [...caja.querySelectorAll('.pq-parte > .pq-barra > i')].map(i => parseFloat(i.style.width)); return v.length !== 2 || Math.abs(.6 * v[0] + .4 * v[1] - parecido(id, x)) > .51 || /undefined|NaN|null/.test(caja.innerHTML) || caja.textContent.trim().split(/\s+/).length > 95;
     }).map(x => `${id} y ${x}`); }); }), [], 'pares que no cuadran o con mucho texto');
-    igual(await pg.evaluate(() => [['gemelos_sentado', 'gemelos_de_pie'], ['gemelos_de_pie', 'gemelos_sentado'], ['press_banca_barra', 'press_banca_mancuernas'], ['press_banca_barra', 'press_banca_maquina'], ['press_banca_barra', 'press_pecho_banda']].map(x => estudioDe(...x))),
-      ['kinoshita2023', 'kinoshita2023', null, 'haugen2023', null], 'un estudio solo si habla de esos dos');
+    igual(await pg.evaluate(() => [['gemelos_sentado', 'gemelos_de_pie'], ['gemelos_sentado', 'gemelos_smith'], ['press_banca_barra', 'press_banca_mancuernas'], ['press_banca_barra', 'press_banca_maquina']].map(x => estudioDe(...x))),
+      ['kinoshita2023', null, null, 'schanke2012'], 'un estudio solo si midió justo esos dos');
+    // el número sale al derecho en los dos sentidos: 79 de 100 es 21 % menos, y al revés 27 % más
+    igual(await pg.evaluate(() => [['press_banca_barra', 'press_banca_maquina'], ['press_banca_maquina', 'press_banca_barra']].map(([a, b]) => { const c = document.createElement('div'); c.innerHTML = estudioHtml(estudioDe(a, b), a, b); return [c.querySelector('.pq-est > b').textContent.replace(/\u00a0/g, ' '), ...[...c.querySelectorAll('p b')].map(x => x.textContent)]; })),
+      [['El pecho trabajó un 21 % menos que en press de banca con barra', '100', '79'], ['El pecho trabajó un 27 % más que en press de pecho en máquina', '100', '127']], 'literal y con números');
     await pg.setViewportSize({ width: 320, height: 568 });
     await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); });
     const filas = pg.locator('.cambia-sheet [data-a="cambiaVe"]'), n = await filas.count(); await filas.first().tap();
     const id = await filas.first().getAttribute('data-v');
-    igual(await pg.evaluate(id => { const d = document.querySelector('.cambia-det'), s = d.closest('.sheet'); return [exIdOf(0), d.querySelector('.pq-tit').textContent.replace(/\s+/g, ' ').includes(`${parecido('press_banca_barra', id)} %`) && d.querySelector('.pq-tit').textContent.includes(`a ${EX.press_banca_barra.n}`), s.scrollWidth <= s.clientWidth, d.querySelector('details').open, d.querySelectorAll('.pq-radar circle').length, d.querySelectorAll('.pq-dos .bf-fig').length]; }, id), ['press_banca_barra', true, true, false, 5, 4], 'explica sin cambiar todavía');
+    igual(await pg.evaluate(id => { const d = document.querySelector('.cambia-det'), s = d.closest('.sheet'); return [exIdOf(0), d.querySelector('.pq-tit').textContent.replace(/\s+/g, ' ').includes(`${parecido('press_banca_barra', id)} %`) && d.querySelector('.pq-tit').textContent.includes(`a ${EX.press_banca_barra.n}`), s.scrollWidth <= s.clientWidth, d.querySelector('details').open, d.querySelectorAll('.pq-dos figure img').length, d.querySelectorAll('.pq-dos .bf-fig').length]; }, id), ['press_banca_barra', true, true, false, 2, 4], 'explica sin cambiar todavía');
     await pg.locator('.cambia-det .pq-tit').tap(); igual(await pg.locator('.cambia-det').count(), 1, 'tocar el texto no lo cierra');
     await pg.locator('.cambia-sheet [data-v="press_banca_maquina"]').tap(); const a = pg.locator('.cambia-det .pq-est a');
     igual([await a.getAttribute('target'), /^https:/.test(await a.getAttribute('href')), (await a.boundingBox()).height >= 44], ['_blank', true, true], 'el estudio se abre aparte y cabe el dedo');
@@ -1159,7 +1162,7 @@ const PRUEBAS = {
     await cambiarPor(pg); igual(await pg.evaluate(id => [exIdOf(0) === id, S.cambia], id), [true, null], 'y el botón cambia');
     // en la ficha de un sustituto abierta desde otro ejercicio, la misma explicación
     await pg.evaluate(() => { act('exVer', 'gemelos_sentado'); }); igual(await pg.locator('.exa .pq').count(), 0, 'la primera ficha no se compara con nada');
-    await pg.evaluate(() => act('exVerSus', 'gemelos_de_pie')); igual(/70\s%[\s\S]*a Gemelos sentado[\s\S]*12,4/.test(await pg.locator('.exa .pq').innerText()), true, 'la del sustituto, sí');
+    await pg.evaluate(() => act('exVerSus', 'gemelos_de_pie')); igual(/70\s%[\s\S]*a Gemelos sentado[\s\S]*1,7[\s\S]*12,4/.test(await pg.locator('.exa .pq').innerText()), true, 'la del sustituto, sí');
   },
   // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
   async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {
