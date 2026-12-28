@@ -112,8 +112,8 @@ function viewInicio() {
   // sin tarjetas a la vista (la que se está creando no aparece hasta aceptarla): "Sin rutinas" en Todas o "Libre" en un día
   const vacia = !lista.some((t, k) => t && RUT[k].id !== S.edNueva);
   return `
-    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/paginas/entrenamiento.webp', empBoton(true))}
-    ${enCurso(S.rut) && RUT[S.rut] ? '' : empLibreBoton()}
+    ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/paginas/entrenamiento.webp')}
+    ${enCurso(S.rut) && RUT[S.rut] ? '' : empLibreBoton('primary madera')}
     ${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span><button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></div>
     ${semHtml()}

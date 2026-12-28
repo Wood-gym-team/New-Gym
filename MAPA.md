@@ -48,7 +48,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        sesión guiada opcional: sesionGuiadaHtml, acciones sesionVistaGuiada/Normal y sesionGuiaRegistrar (mismo registro y descanso)
                        aviso de descanso: avisoDescanso, tonoDescanso, avisoCfg; su página en Cuenta: avisoContenido, acciones avisoAbrir/avisoSw/avisoDur/avisoProbar
                        experiencia y ayudas (Cuenta): NIVELES, AYUDAS, conAyuda(k), guiaContenido, acciones guiaAbrir/guiaNivel/guiaAyuda
-                       botón Empezar entrenamiento (Inicio y Entrenamiento): empBoton, empSheet, acciones empAbrir/empGo/empNueva/empLibre (rutina interna libre: true, no se guarda)
+                       empezar a entrenar: empLibreBoton (Entrenamiento rápido, arriba en Entrenamiento) y empSheet («¿Qué entrenas hoy?», desde «Hoy» de Inicio), acciones empAbrir/empGo/empNueva/empLibre (rutina interna libre: true, no se guarda)
                        Comodín (rutina interna auto: true): faltaDe (lo pendiente más lo que las rutinas no alcanzan de la meta) → planComodin (ejercicios), armarComodin (en recargarRegistro), interna()
                        Pendiente de la semana en la sesión: pendientesSemana → PEND, recupSug, recupHtml, acciones recupSet/recupEj/recupNo (slots recup: true no se guardan)
                        pestaña Progreso: viewProgreso = rachasDetalle + actividadDetalle (rachas.js) + fuerzaDetalle + recordsDetalle + cumpDetalle + constanciaHtml; cumpDatos calcula las 12 semanas
