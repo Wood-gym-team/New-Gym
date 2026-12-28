@@ -38,6 +38,7 @@ def main():
     sus = json.loads((RAIZ / "data/sustitutos.json").read_text(encoding="utf-8"))
     FAMILIA = {i: f["id"] for f in sus["familias"] for i in f["ejercicios"]}
     PUESTO = {i: n for n, g in enumerate(sus["mismo_puesto"], 1) for i in g}  # usan la misma máquina
+    MISMO = {i: n for n, g in enumerate(sus["mismo_ejercicio"], 1) for i in g}  # el mismo ejercicio con otro equipo
     CERCA = {f["id"]: {"f": f["parecidas"], "d": f["diferencia"]} for f in sus["familias"] if f.get("parecidas")}
     EX = {}
     for e in ej:
@@ -55,6 +56,7 @@ def main():
             **({"fac": 1} if e["id"] in sus["livianos"] else {}),
             **({"dif": 1} if e["id"] in sus["avanzados"] else {}),
             **({"pu": PUESTO[e["id"]]} if e["id"] in PUESTO else {}),
+            **({"mej": MISMO[e["id"]]} if e["id"] in MISMO else {}),
             **({"lado": 1} if e["id"] in sus["un_lado"] else {}),
             "tec": e["tecnica"],
             # otras formas de decirlo, para el buscador (Italo 2026-12-09): sinónimos y el nombre en inglés

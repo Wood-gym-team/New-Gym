@@ -88,7 +88,7 @@ supabase/
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
-  sustitutos.json      qué ejercicio reemplaza a cuál: 92 familias, sus parecidas y qué cambia (criterio en docs/sustitutos.md)
+  sustitutos.json      qué ejercicio reemplaza a cuál: 92 familias, los que son el mismo con otro equipo (mismo_ejercicio), sus parecidas y qué cambia (criterio en docs/sustitutos.md)
   ejercicios.json      catálogo curado: 361 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
   rutinas-base.json    planes listos para principiantes (se copian a las rutinas propias; van a catalogo.js como BASE)

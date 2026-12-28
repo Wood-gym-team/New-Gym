@@ -81,9 +81,12 @@ def main():
     en_familias = [i for f in sus["familias"] for i in f["ejercicios"]]
     errores += [f"sustitutos: falta poner {i} en una familia" for i in catalogo if i not in familia]
     errores += [f"sustitutos: {i} está en más de una familia" for i in sorted({i for i in en_familias if en_familias.count(i) > 1})]
-    for i in [*en_familias, *sus["livianos"], *sus["avanzados"], *sus["un_lado"], *sum(sus["mismo_puesto"], [])]:
+    for i in [*en_familias, *sus["livianos"], *sus["avanzados"], *sus["un_lado"], *sum(sus["mismo_puesto"], []), *sum(sus["mismo_ejercicio"], [])]:
         if i not in catalogo:
             errores.append(f"sustitutos: ejercicio desconocido {i}")
+    iguales = sum(sus["mismo_ejercicio"], [])
+    errores += [f"sustitutos: {i} está en más de un grupo de mismo_ejercicio" for i in sorted({i for i in iguales if iguales.count(i) > 1})]
+    errores += [f"sustitutos: mismo_ejercicio junta familias distintas: {g}" for g in sus["mismo_ejercicio"] if len({familia.get(i) for i in g}) != 1]
     principal = {}
     for f in sus["familias"]:
         ms = {catalogo[i]["principal"] for i in f["ejercicios"] if i in catalogo}

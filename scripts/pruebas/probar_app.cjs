@@ -1143,6 +1143,12 @@ const PRUEBAS = {
     await hay('press_banca_barra', ['press_banca_mancuernas', 'press_banca_maquina'], ['flexiones_pared', 'press_cerrado_barra']);
     await hay('jalon_pecho', ['dominadas_asistidas'], ['muscle_up', 'dominada_arquera']);
     igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const a = EX[id]; return sugAlts({ alts: [id] }, 9).some(x => EX[x].g !== a.g || EX[x].p[0] !== a.p[0] || EX[x].dif && !a.dif); })), [], 'ninguno se sale de su familia');
+    // por parentesco: primero el mismo ejercicio con otro equipo, después los que comparten más músculos secundarios
+    const orden = async (id, ids) => igual(await sug(id), ids, `orden de ${id}`);
+    await orden('bulgara', ['bulgara_smith', 'zancadas', 'zancada_pie_elevado']);
+    await orden('press_cerrado_mancuernas', ['press_cerrado_barra', 'press_cerrado_smith', 'flexiones_diamante']);
+    await orden('dominadas_supinas', ['jalon_supino', 'dominadas_asistidas', 'jalon_arrodillado']);
+    igual(await pg.evaluate(() => sugAlts({ alts: ['plancha'] }, 3)[0]), 'bicho_muerto', 'plancha: antes el quieto que los escaladores');
     // pocos iguales: se ofrecen parecidos aparte, y dice qué cambia; con ninguno, también lo dice
     const hoja = id => pg.evaluate(id => { act('empLibre'); S.cambia = null; DAY.length = 0; DAY.push(nuevoSlot(id)); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return document.querySelector('.cambia-sheet').innerText; }, id);
     igual(/Parecidos, no iguales\s+Sostienes el cuerpo y cuesta más graduarlo\./.test(await hoja('extension_cuadriceps')), true, 'parecidos con su diferencia');

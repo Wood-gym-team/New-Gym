@@ -9,8 +9,12 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 ## Cómo se elige ahora
 
 1. **Misma familia.** Misma articulación que manda, mismo músculo principal y posición parecida del cuerpo. Hay 92 familias y cada ejercicio está en una sola.
-2. **Dentro de la familia**, van primero los más parecidos en músculos que ayudan, cansancio y carga posible, y los que usan otro equipo.
-3. **Se castiga** lo que no resuelve: la misma máquina (prensa con pies juntos si la prensa está ocupada), lo muy liviano y pasar del jalón a levantar todo el cuerpo. Un ejercicio avanzado no se sugiere para uno que no lo es.
+2. **Dentro de la familia van por parentesco** (2026-12-28). Cada paso pesa más que todos los que siguen:
+   1. **Que sirva.** Al final queda lo que no resuelve: la misma máquina (prensa con pies juntos si la prensa está ocupada), lo muy liviano y pasar del jalón a levantar todo el cuerpo.
+   2. **El mismo ejercicio con otro equipo** (búlgara y búlgara en Smith): los grupos `mismo_ejercicio` de `data/sustitutos.json`. Las bandas van después de lo que hay en un gimnasio.
+   3. **Cuántos músculos secundarios comparten.**
+   4. **Equipo parecido** (barra, mancuernas y Smith entre sí; máquina, polea y Smith entre sí), sin repetir equipo, y cansancio similar.
+3. Un ejercicio avanzado no se sugiere para uno que no lo es.
 4. **Si hay pocos**, se muestran aparte los «Parecidos, no iguales», y se dice qué cambia. Si no hay ninguno, también se dice.
 
 ## Qué dicen los estudios
@@ -40,7 +44,13 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 | [Zancada, búlgara y a una pierna](https://pubmed.ncbi.nlm.nih.gov/29870422/) | Activación parecida, según una revisión que lo cita | Familias parecidas entre sí |
 | [Abdominales](https://pubmed.ncbi.nlm.nih.gov/16649890/) (Escamilla 2006) | Cambia cuánto trabaja el músculo que dobla la cadera | Crunch y elevación de piernas van separados |
 
+## Por qué los secundarios no van primero
+
+Se probó con los 361. En la mayoría de las familias todos comparten los mismos secundarios, así que no separan nada. Donde sí cambian, a veces es por cómo está llena la ficha: la búlgara lista aductores y la búlgara en Smith no. Con los secundarios primero, la búlgara en Smith quedaba cuarta para la búlgara, y la sentadilla con barra salía de las tres primeras para la sentadilla en Smith. No se cambiaron las fichas: mueven el volumen semanal y piden un estudio (`DECISIONES.md`, 2026-12-25).
+
 ## Lo que no está probado
+
+- **Qué es «el mismo ejercicio con otro equipo»** lo decidió Claude mirando cómo se hace cada uno; no sale de un estudio.
 
 - **No hay un estudio por cada par.** Los estudios respaldan los criterios; asignar cada ejercicio a su familia es un juicio biomecánico, según cómo se hace. Lo más débil: tronco, antebrazo, encogimientos y oblicuos.
 - **Sentadilla y prensa:** hay [uno que las compara](https://pubmed.ncbi.nlm.nih.gov/27735888/) (Rossi 2018), pero solo se pudo confirmar lo de fuerza: la sentadilla mejora más la sentadilla. No se encontró uno que mida el tamaño de cada músculo. Van separadas porque en la prensa la espalda va apoyada.

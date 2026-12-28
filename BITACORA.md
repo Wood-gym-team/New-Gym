@@ -27,7 +27,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Barra del entrenamiento en curso y aviso a las 5 horas: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia que la app cerrara sola una sesión tras 12 horas sin movimiento. Mirar en Android que la barra no destelle al deslizar.
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sustitutos: que Italo o alguien que sepa de biomecánica revise las 92 familias** (2026-12-27, `docs/sustitutos.md`), y pasar el conector de IA a esas familias.
-- [ ] **Sustitutos, músculos secundarios** (Franco, 2026-12-27, va en otro PR): el movimiento y el principal son obligatorios, los secundarios solo ordenan y no hay terciarios. Revisar las 36 sugerencias (de 888) que no comparten ningún secundario, las fichas que no calzan (la búlgara lista aductores y la búlgara en Smith no) y si plancha y escaladores se separan. Cambiar secundarios mueve el volumen semanal.
+- [ ] **Orden de los sustitutos por parentesco: que Franco confirme el criterio y contarle a Italo** (2026-12-28, `docs/sustitutos.md`).
+- [ ] **Sustitutos, músculos secundarios** (Franco, 2026-12-27, va en otro PR): el movimiento y el principal son obligatorios, los secundarios solo ordenan (hecho el 2026-12-28) y no hay terciarios. Revisar las 36 sugerencias (de 888) que no comparten ningún secundario, las fichas que no calzan (la búlgara lista aductores y la búlgara en Smith no) y si plancha y escaladores se separan. Cambiar secundarios mueve el volumen semanal.
 - [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
 - [ ] **Entrenamiento, lo que sigue** (auditado con la skill de UX/UI, 2026-12-27; Franco pidió primero los errores):
@@ -99,6 +100,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Claude (hilo «Ordenar ejercicios sustitutos por parentesco», pedido por Franco) · Sustitutos ordenados por parentesco
+
+- **Qué se hizo:** dentro de su familia, los sustitutos van así: el mismo ejercicio con otro equipo, después los que comparten más músculos secundarios, y el equipo parecido desempata. Grupos nuevos `mismo_ejercicio` en `data/sustitutos.json`. En 138 de los 361 cambian las tres primeras sugerencias o su orden.
+- **Por qué no van primero los secundarios:** se probó, y alejaba la búlgara de la búlgara en Smith por diferencias en las fichas (`docs/sustitutos.md`).
+- **Queda pendiente:** que Franco confirme el criterio y contarle a Italo. Las fichas de músculos secundarios no se tocaron.
+- **Commit:** el de esta entrada (rama `claude/project-thread-0pzwzy`).
 
 ## 2026-12-28 · Claude (hilo «Aclarar tabla de series al deslizar», pedido por Franco) · Los títulos de la tabla de series quedan fijos
 
