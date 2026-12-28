@@ -106,6 +106,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-28 · Codex (pedido de Italo) · Madera del logo en Entrenamiento y Progreso
+
+- Se actualizaron las mancuernas y la flecha con cuatro remaches para combinar con la escultura de Inicio. Se mantienen las rutas, la transparencia, los 132 × 132 píxeles y el tamaño de los encabezados.
+- Los dos WebP anteriores están en [el respaldo](disenos/iconos/respaldo-2026-12-28/). Para volver a ellos, copiar los dos archivos a `app/iconos/paginas/` y publicar una versión nueva.
+- Sin cambios en Inicio, Cuenta ni la lógica de la app. Sin pendientes de diseño. Commit `32c0eba`.
+
 ## 2026-12-28 · Claude (hilo «Definir la ciencia como regla general», pedido por Franco) · Si no hay fuente, se busca; también vale Jeff Nippard
 
 - **Qué pidió Franco:** que si falta una fuente se busque en internet o se use lo que dice y recomienda Jeff Nippard. Completa la entrada de abajo.
