@@ -8,6 +8,10 @@
 
 <!-- Qué problema resuelve y quién lo pidió. -->
 
+## Fuente científica
+
+<!-- Si cambia algo sobre entrenar (series, descansos, músculos, técnica, cálculos): autor, año, enlace y qué número se usa (REGLAS.md 20 a 24). Si no, "no aplica". -->
+
 ## Qué no se puede perder al fusionar
 
 <!-- Lo que tiene que seguir funcionando igual después de juntar este PR con otros. Concreto: qué hace la persona y qué debe pasar, y en qué función o archivo vive. -->

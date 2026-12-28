@@ -2,6 +2,8 @@
 
 App de registro y orientación en el gimnasio. Pensada para un gimnasio lleno: cuando una máquina está ocupada, la app te da la alternativa equivalente al toque (y te explica por qué sirve), cuenta tus series duras por músculo en la semana y te dice cuándo subir peso.
 
+**Se basa 100 % en la ciencia del deporte y la biomecánica**: lo que dice sobre entrenar tiene que salir de estudios, de libros reconocidos o, si no hay, de divulgadores que se basan en ellos (Jeff Nippard). Nada inventado. Cómo se aplica y qué falta: [`docs/ciencia.md`](docs/ciencia.md).
+
 En español de Chile. El plan de lanzamiento y precios está en [`DECISIONES.md`](DECISIONES.md).
 
 ## Qué hace (o hará)
@@ -36,6 +38,7 @@ Este repo lo trabajan varios chats de IA en paralelo. Para no pisarse ni contrad
 | saber qué está decidido hoy | [`DECISIONES.md`](DECISIONES.md) |
 | saber quién está en qué, qué falta y qué se hizo | [`BITACORA.md`](BITACORA.md) |
 | saber cómo se trabaja y las trampas conocidas | [`AGENTS.md`](AGENTS.md) |
+| saber qué fuentes valen y qué tiene respaldo | [`docs/ciencia.md`](docs/ciencia.md) |
 | encontrar un archivo o una función | [`MAPA.md`](MAPA.md) |
 | ver el plan por etapas | [`ROADMAP.md`](ROADMAP.md) |
 | los requisitos originales | [`docs/contexto-app-entrenamiento.md`](docs/contexto-app-entrenamiento.md) |
