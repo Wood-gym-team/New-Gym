@@ -18,7 +18,7 @@ function armarRitmo() {
 }
 function baseArmado() {
   const B = S.base;
-  return window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: B.foco, ...armarRitmo() }, { EX, META });
+  return window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: B.foco, ...armarRitmo() }, { EX: filCatalogo(), META });
 }
 function baseRutinas(p, clave) {
   const B = S.base;
@@ -47,7 +47,7 @@ function baseSheet() {
   const todas = { slots: p ? p.rutinas.flatMap(r => r.slots) : [] };
   const total = todas.slots.reduce((a, d) => a + d.sets, 0);
   const zonas = { Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'isq', 'pant'], Hombros: ['lat', 'post', 'front'], Brazos: ['bi', 'tri'], Abdomen: ['abs'] };
-  const base = p && B.foco.length ? window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: [], ...armarRitmo() }, { EX, META }) : null;
+  const base = p && B.foco.length ? window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: [], ...armarRitmo() }, { EX: filCatalogo(), META }) : null;
   const prioridad = base ? B.foco.map(z => {
     const diferencia = (zonas[z] || []).reduce((sum, m) => sum + (p.semana[m] || 0) - (base.semana[m] || 0), 0);
     return diferencia > 0 ? `${z}: más trabajo que en el plan equilibrado.` : `${z}: no aumentó el trabajo con esta combinación de días y tiempo.`;
@@ -69,6 +69,7 @@ function baseSheet() {
     <div class="arm">
       <div class="arm-q"><span class="eyebrow">¿Cuántos días por semana?</span>${seg('baseDias', B.dias, [2, 3, 4, 5, 6].map(n => [n, n]))}</div>
       <div class="arm-q"><span class="eyebrow">¿Cuánto dura cada sesión?</span>${seg('baseMin', B.min, [45, 60, 75].map(n => [n, n + ' min']))}</div>
+      <div class="arm-q"><span class="eyebrow">¿Con qué entrenas?</span>${filEquipo()}<div class="fil-chips arm-banco">${filBanco()}</div></div>
       <div class="arm-q"><span class="eyebrow">¿Qué quieres lograr?</span>${seg('baseObj', B.obj, ARM_OBJ)}<p class="small muted arm-ayuda">${ARM_AYUDA[B.obj]}</p></div>
       <div class="arm-q"><span class="eyebrow">¿Qué quieres priorizar? (opcional)</span>${foco}
         <p class="small muted arm-ayuda">${B.foco.length === 2 ? 'Seleccionaste 2 zonas. Quita una para cambiarla.' : B.foco.length === 1 ? 'Puedes elegir una zona más.' : 'Elige hasta 2 zonas o déjalo equilibrado.'}</p>
@@ -78,9 +79,10 @@ function baseSheet() {
     ${p ? `<div class="arm-res">
       <div class="arm-sem">${rutFoco(todas)}<span style="min-width:0"><b>${esc(p.n)}</b><span class="rut-meta small muted"><span>${p.rutinas.length === 1 ? '1 rutina' : `${p.rutinas.length} rutinas`}</span><span>${total} series a la semana</span></span></span></div>
       <p class="small muted arm-ayuda">${esc(prioridad)} Toca una rutina para ver sus ejercicios; puedes hacerlas en el orden que prefieras.</p>
+      ${p.rutinas.some(r => r.slots.length < 3) ? '<div class="note warn"><b>Alcanza para pocos ejercicios.</b><span>Elige menos días o suma otro equipo.</span></div>' : ''}
       <div class="rut-list">${baseRutinas(p, 'arm')}</div>
       <details class="small"><summary>Cómo leer el plan</summary><p>3 × 8–12 significa 3 series de 8 a 12 repeticiones. Hay hasta 2 alternativas según el ejercicio, por si un equipo está ocupado. Los minutos son estimados.</p></details>
-      <button class="btn primary block" data-a="baseUsar" data-v="armado">Guardar en mis rutinas</button>
+      ${p.rutinas.every(r => r.slots.length) ? '<button class="btn primary block" data-a="baseUsar" data-v="armado">Guardar en mis rutinas</button>' : ''}
     </div>` : ''}
     <button class="btn ghost block" data-a="baseListos">Prefiero un plan listo</button>`}
     <button class="btn ghost block" data-a="baseCerrar">Cerrar</button>

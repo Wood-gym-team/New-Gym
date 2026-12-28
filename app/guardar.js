@@ -210,7 +210,7 @@ async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   // con «Series por semana» abierta no se pisa lo que se está editando: se guarda al cerrar
   if (!S.metasVer) META = metasDe(a.metas);
-  ponerPerfil(a.perfil); S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {}; S.racha = a.racha || {};
+  ponerPerfil(a.perfil); S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {}; S.racha = a.racha || {}; if (!S.filVer) ponerFiltro(a.filtro);
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true; S.comodinNo = a.comodinNo || null;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;

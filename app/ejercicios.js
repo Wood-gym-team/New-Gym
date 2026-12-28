@@ -1,4 +1,4 @@
-// Ejercicios: zonas y músculos, la lista con búsqueda y filtro por equipo, la ficha (cómo se hace), la ficha completa
+// Ejercicios: zonas y músculos, la lista con búsqueda y filtros (filtros.js), la ficha (cómo se hace), la ficha completa
 // (exAccSheet) y elegir uno para un slot (pickerHtml).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
@@ -60,41 +60,41 @@ const exzIds = (g, sec) => Object.keys(EX).filter(id => {
 // fila de zonas: en Entrenamiento, arriba de la ventana de ejercicios y al elegir un ejercicio para un slot
 // (Italo 2026-12-14), donde marca la zona elegida. a: prefijo de las acciones (ex = Entrenamiento, pk = elegir ejercicio)
 function excFila(enHoja, a = 'ex', grupo = S.exGrupo) {
-  const on = n => enHoja && (grupo || 'Todos') === n ? ' on' : '';
+  const on = n => enHoja && (grupo || ((S[a + 'Mus'] || []).length ? '' : 'Todos')) === n ? ' on' : '';
   return `<div class="exc exz" role="list" aria-label="Ejercicios por zona">
     ${EXZ.map(z => `<button class="exc-it${on(z.n)}" role="listitem" data-a="${a}Zona" data-v="${z.n}" aria-pressed="${!!on(z.n)}"><span class="exc-fig">${exzFig(z.fig, z.v)}</span><span class="exc-n">${z.n}</span></button>`).join('')}
     <button class="exc-it exz-todos${on('Todos')}" role="listitem" data-a="${a}Todos" aria-pressed="${!!on('Todos')}"><span class="exc-fig"><span class="exz-ico">${exzTodosIco}</span></span><span class="exc-n">Ver todos</span></button>
   </div>`;
 }
-// fichas con los músculos de la zona elegida, bajo la fila de zonas
-function exzChips(grupo, mus, a = 'ex') {
+// fichas con los músculos de la zona elegida, bajo la fila de zonas; se pueden elegir varias (Francois 2026-12-28)
+function exzChips(grupo, mus = [], a = 'ex') {
   const z = EXZ.find(x => x.n === grupo); if (!z) return '';
-  return `<div class="exz-chips" role="group" aria-label="Músculo">${[['Todo', ''], ...z.mus.map(n => [n, n])].map(([n, v]) => `<button class="exz-chip${(mus || '') === v ? ' on' : ''}" data-a="${a}Mus" data-v="${v}" aria-pressed="${(mus || '') === v}">${n}</button>`).join('')}</div>`;
+  const on = v => v ? mus.includes(v) : !mus.length;
+  return `<div class="exz-chips" role="group" aria-label="Músculo">${[['Todo', ''], ...z.mus.map(n => [n, n])].map(([n, v]) => `<button class="exz-chip${on(v) ? ' on' : ''}" data-a="${a}Mus" data-v="${v}" aria-pressed="${on(v)}">${n}</button>`).join('')}</div>`;
 }
-// ejercicios de la zona o del músculo elegido, en orden alfabético: los que lo trabajan como principal y,
-// con un músculo elegido, aparte los que lo trabajan de apoyo. ok: los demás filtros (búsqueda, equipo, ya usados)
+// ejercicios de la zona o de los músculos elegidos, en orden alfabético: los que los trabajan como principal y,
+// con músculos elegidos, aparte los que lo trabajan de apoyo. ok: los demás filtros (búsqueda, equipo, ya usados)
 function exzOrden(grupo, mus, ok) {
-  const z = EXZ.find(x => x.n === grupo), mu = z && EXZ_MUS[mus], g = mu || z || null;
+  const z = EXZ.find(x => x.n === grupo), ms = (mus || []).map(m => EXZ_MUS[m]).filter(Boolean), g = ms.length ? ms : z ? [z] : null;
+  const de = sec => [...new Set((ms.length || !sec ? g : []).flatMap(x => exzIds(x, sec)))], uno = g ? de(false) : Object.keys(EX);
   const orden = ids => ids.filter(ok).sort((a, b) => EX[a].n.localeCompare(EX[b].n, 'es'));
-  return { prin: orden(g ? exzIds(g) : Object.keys(EX)), apoyo: mu ? orden(exzIds(mu, true)) : [] };
+  return { prin: orden(uno), apoyo: ms.length ? orden(de(true).filter(id => !uno.includes(id))) : [] };
 }
 // hoja con los músculos de una zona (Italo 2026-12-11)
 function exZonaSheet() {
   // «Ver todos» muestra todas las zonas con sus músculos en una sola hoja (Italo 2026-12-11)
   const todas = S.exZona === 'Todos', z = todas ? null : EXZ.find(x => x.n === S.exZona); if (!todas && !z) return '';
-  const n = todas ? Object.keys(EX).length : exzIds(z).length;
+  const n = (todas ? Object.keys(EX) : exzIds(z)).filter(filOk).length; // con el equipo que ya tenía puesto
   const card = nm => { const g = EXZ_MUS[nm]; return `<button class="exz-card" data-a="exMus" data-v="${nm}"><span class="exz-circ">${exzFig(g.fig || g.m, g.v)}</span><span class="exz-cn">${nm}</span></button>`; };
   return `<div class="sheet-bg" data-a="exZonaCerrar"><div class="sheet pick exz-sheet" data-a="noop">
     <div class="ex-cab"><button class="ex-volver" data-a="exZonaCerrar"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button><span class="ex-cab-t">${todas ? 'Músculos' : z.n}</span></div>
     ${(todas ? EXZ : [z]).map(zz => `${todas ? `<h3 class="exz-zona">${zz.n}</h3>` : ''}${zz.secs.map(([t, ns]) => `${t ? `<span class="eyebrow exz-sec">${t}</span>` : ''}<div class="exz-grid">${ns.map(card).join('')}</div>`).join('')}`).join('')}
-    <button class="btn primary block exz-ver" data-a="exMus" data-v="">Ver los ${n} ejercicios</button>
+    <button class="btn primary block exz-ver" data-a="exMus" data-v="">${n === 1 ? 'Ver el ejercicio' : n ? `Ver los ${n} ejercicios` : 'Ver ejercicios'}</button>
   </div></div>`;
 }
 function exCarrusel() {
   return `<div class="sec-t"><span class="eyebrow">Ejercicios</span></div>${excFila(false)}`;
 }
-// filtro simple por equipo, sin imágenes (Italo 2026-12-09)
-const EX_EQUIPOS = [['Máquina', ['Máquina', 'Smith']], ['Mancuernas', ['Mancuernas']], ['Polea', ['Polea']], ['Barra', ['Barra']], ['Sin máquina', ['Sin máquina']], ['Banda', ['Banda elástica']], ['Otro', ['Otro']]];
 // al abrir la ventana desde Entrenamiento, los muñecos suben desde donde estaban hasta arriba de la ventana
 let EXC_FLIP = null;
 
@@ -109,25 +109,24 @@ function excFlip() {
   hoja.querySelectorAll('.ex-sheet-cuerpo').forEach(c => c.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 80, easing: 'ease-out', fill: 'backwards' }));
 }
 function exTodosItems() {
-  const q = (S.exQ || '').trim(), eq = EX_EQUIPOS.find(x => x[0] === S.exEq);
-  const ok = id => (!eq || eq[1].includes(EX[id].eq)) && (!q || exCoincide(EX[id], q));
+  const q = (S.exQ || '').trim();
+  const ok = id => filOk(id) && (!q || exCoincide(EX[id], q));
   const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="exVer" data-v="${id}">${exFoto(id, 'pk-pic')}<span style="min-width:0"><span class="name">${esc(e.n)}</span><br><span class="sub">${e.eq} · ${e.p.map(m => MUS[m]).join(', ')}</span></span><span></span></button>`; };
   // con un músculo elegido, abajo van los que lo trabajan de apoyo (si no, Lumbar o Trapecio quedaban casi vacíos)
   const { prin, apoyo } = exzOrden(S.exGrupo, S.exMus, ok);
-  if (!prin.length && !apoyo.length) return '<p class="small muted">No hay coincidencias.</p>';
+  if (!prin.length && !apoyo.length) return filVacio();
   return prin.map(fila).join('') + (apoyo.length ? `<span class="eyebrow alt-sec">También lo trabajan</span>${apoyo.map(fila).join('')}` : '');
 }
 
 function exTodosSheet() {
-  const chip = (n, v) => `<button class="ex-eq${(S.exEq || null) === v ? ' on' : ''}" data-a="exEq" data-v="${v || ''}" aria-pressed="${(S.exEq || null) === v}">${n}</button>`;
   return `<div class="sheet-bg" data-a="exTodosCerrar"><div class="sheet pick ex-sheet" data-a="noop">
     <div class="ex-sheet-top">
       <div class="ex-cab"><button class="ex-volver" data-a="exTodosCerrar"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button><span class="ex-cab-t">Ejercicios</span></div>
       ${excFila(true)}
       ${exzChips(S.exGrupo, S.exMus)}</div>
     <div class="ex-sheet-cuerpo">
-      <div class="ex-busca"><input class="txt" data-in="exQ" inputmode="search" placeholder="Busca un ejercicio" aria-label="Buscar un ejercicio" value="${esc(S.exQ || '')}"><button class="ex-filtro${S.exEq ? ' on' : ''}" data-a="exEqVer" aria-expanded="${!!S.exEqVer}" aria-label="Filtrar por equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></button></div>
-      ${S.exEqVer ? `<div class="ex-eqs" role="group" aria-label="Equipo">${chip('Todo', null)}${EX_EQUIPOS.map(([n]) => chip(n, n)).join('')}</div>` : ''}
+      <div class="ex-busca"><input class="txt" data-in="exQ" inputmode="search" placeholder="Busca un ejercicio" aria-label="Buscar un ejercicio" value="${esc(S.exQ || '')}">${filBoton()}</div>
+      ${filPuestos()}
       <div class="alts pick-list" id="exLista">${exTodosItems()}</div>
     </div>
   </div></div>`;
@@ -155,28 +154,29 @@ function exAccSheet() {
   </div></div>`;
 }
 
+const pkUsados = () => S.pick === 'new' || S.pick === 'today' ? [] : (DAY[S.ed] || { alts: [] }).alts;
 function pickerHtml() {
   const fresh = S.pick === 'new' || S.pick === 'today';
-  const used = fresh ? [] : DAY[S.ed].alts;
+  const used = pkUsados();
   const ref = fresh ? null : EX[DAY[S.ed].alts[0]];
   const q = (S.q || '').trim();
   const fila = id => { const e = EX[id]; return `<button class="alt pk" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${e.n}</span><br><span class="sub">${e.eq} · ${e.p.map(m=>MUS[m]).join(', ')}${e.s.length ? ` (+ ${e.s.map(m=>MUS[m].toLowerCase()).join(', ')})` : ''}</span></span>${ref ? parecidoHtml(DAY[S.ed].alts[0], id) : '<span></span>'}</button>`; };
   // con una zona elegida arriba (Italo 2026-12-14): la misma lista que el filtro de Entrenamiento, completa y en orden
-  if (EXZ.some(x => x.n === S.pkGrupo)) {
-    const { prin, apoyo } = exzOrden(S.pkGrupo, S.pkMus, id => !used.includes(id) && (!q || exCoincide(EX[id], q)));
-    if (!prin.length && !apoyo.length) return '<p class="small muted">No hay coincidencias.</p>';
+  if (S.pkGrupo || (S.pkMus || []).length) {
+    const { prin, apoyo } = exzOrden(S.pkGrupo, S.pkMus, id => !used.includes(id) && filOk(id) && (!q || exCoincide(EX[id], q)));
+    if (!prin.length && !apoyo.length) return filVacio();
     return prin.map(fila).join('') + (apoyo.length ? `<span class="eyebrow alt-sec">También lo trabajan</span>${apoyo.map(fila).join('')}` : '');
   }
-  let list = Object.entries(EX).filter(([id, e]) => !used.includes(id) && (!q || exCoincide(e, q)));
+  let list = Object.entries(EX).filter(([id, e]) => !used.includes(id) && filOk(id) && (!q || exCoincide(e, q)));
   const par = {}; if (ref) { list.forEach(([id]) => { par[id] = parecido(DAY[S.ed].alts[0], id); }); list.sort((a, b) => par[b[0]] - par[a[0]]); }
   // al agregar una opción, sin buscar nada, arriba van los que reemplazan mejor a la opción A (Italo 2026-12-10)
   let sug = '';
   if (ref && !q && S.cambiarK == null) {
     const ids = altOtros(DAY[S.ed]).slice(0, 3).map(([id]) => id);
-    sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span>${parecidoHtml(DAY[S.ed].alts[0], id)}</button>`).join('')}<span class="eyebrow alt-sec">Todos</span>`;
+    if (ids.length) sug = `<span class="eyebrow alt-sec">Sugeridos</span>${ids.map(id => `<button class="alt pk pk-sug" data-a="pickEx" data-v="${id}">${IMG[id] ? `<img class="pk-pic" src="${IMG[id]}" alt="" loading="lazy">` : '<span class="letter">+</span>'}<span style="min-width:0"><span class="name">${EX[id].n}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m=>MUS[m]).join(', ')}</span></span>${parecidoHtml(DAY[S.ed].alts[0], id)}</button>`).join('')}${list.length > ids.length ? '<span class="eyebrow alt-sec">Todos</span>' : ''}`;
     list = list.filter(([id]) => !ids.includes(id));
   }
-  return sug + list.slice(0, 12).map(([id]) => fila(id)).join('') || '<p class="small muted">No hay coincidencias.</p>';
+  return sug + list.slice(0, filHay() ? list.length : 12).map(([id]) => fila(id)).join('') || filVacio(); // con un filtro puesto salen todos
 }
 
 // muñeco con el enfoque del ejercicio, en su ficha (los 3 puntitos): principal entero, secundario a la mitad (Italo 2026-12-01).
@@ -230,21 +230,20 @@ const EJERCICIOS_ACC = {
   exTodos() {
     // desde Entrenamiento abre la hoja con todos los músculos; dentro de la ventana de ejercicios solo saca el filtro
     if (!S.exTodos) { S.exZona = 'Todos'; return; }
-    S.exGrupo = null; S.exMus = null;
+    S.exGrupo = null; S.exMus = [];
   },
   exZona(v) {
     // desde Entrenamiento abre la hoja de músculos de la zona; dentro de la ventana de ejercicios filtra por la zona
-    if (S.exTodos) { S.exGrupo = v; S.exMus = null; return; }
+    if (S.exTodos) { S.exGrupo = v; S.exMus = []; return; }
     S.exZona = v;
   },
   exZonaCerrar() { S.exZona = null; },
   exMus(v) {
     // desde la hoja de la zona abre la lista; dentro de la lista cambia el músculo
-    if (!S.exTodos) { S.exQ = ''; S.exEq = null; S.exEqVer = false; S.exGrupo = S.exZona === 'Todos' ? (v ? (EXZ.find(z => z.mus.includes(v)) || {}).n || null : null) : S.exZona; }
-    S.exTodos = true; S.exMus = v || null;
+    if (S.exTodos) { S.exMus = v ? filPon(S.exMus || [], v) : []; return; }
+    S.exQ = ''; S.exGrupo = S.exZona === 'Todos' ? (v ? (EXZ.find(z => z.mus.includes(v)) || {}).n || null : null) : S.exZona;
+    S.exTodos = true; S.exMus = v ? [v] : [];
   },
-  exEq(v) { S.exEq = v || null; S.exEqVer = false; },
-  exEqVer() { S.exEqVer = !S.exEqVer; },
   // vuelve a la hoja de músculos de donde vino
   exTodosCerrar() { S.exTodos = false; },
   exAccRut() { S.exAccRut = !S.exAccRut; },
@@ -271,9 +270,9 @@ const EJERCICIOS_ACC = {
   exInfoOcupada() { const j = S.exInfoSlot; S.exInfo = null; S.exInfoSlot = null; if (j != null && DAY[j]) { S.si = j; act('busy'); return true; } },
   pickOpen(v) { S.pick = v; S.q = ''; },
   // filtro por zonas al elegir un ejercicio (Italo 2026-12-14): misma fila que en Entrenamiento, filtra la lista
-  pkZona(v) { S.pkGrupo = S.pkGrupo === v ? null : v; S.pkMus = null; },
-  pkTodos() { S.pkGrupo = null; S.pkMus = null; },
-  pkMus(v) { S.pkMus = v || null; },
+  pkZona(v) { S.pkGrupo = S.pkGrupo === v ? null : v; S.pkMus = []; },
+  pkTodos() { S.pkGrupo = null; S.pkMus = []; },
+  pkMus(v) { S.pkMus = v ? filPon(S.pkMus || [], v) : []; },
   pickClose() { S.pick = null; if (S.altHoy) { S.altHoy = false; S.ed = S.altHoyPrev; } if (S.cambiarK != null) { S.cambiarK = null; S.ed = S.sugPrevEd; } },
   pickEx(v) {
     const e = EX[v];

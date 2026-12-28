@@ -831,13 +831,45 @@ const PRUEBAS = {
     const p = await centro(pg, '#altMias .alt-asa'), q = await centro(pg, '#altMias > *', 1); await arrastrar(pg, p, [p[0], q[1] + 15]);
     igual(await pg.evaluate(() => [DAY[S.ed].alts, document.querySelectorAll('.alt-fant').length]), [[b, a, ...resto], 0], 'A y B cambian de lugar');
   },
+  // Francois 2026-12-28: un ícono con todas las opciones, varias a la vez, en todas las listas donde se elige un ejercicio
+  async 'los filtros se juntan, se ven, se quitan y el equipo se recuerda'({ pg }) {
+    const ids = q => pg.evaluate(q => [...document.querySelectorAll(q)].map(b => b.dataset.v), q), todos = (l, f) => pg.evaluate(([l, f]) => l.length > 0 && l.every(id => new Function('e', 'return ' + f)(EX[id])), [l, f]);
+    const pon = async (...v) => { await pg.click('[data-a="filAbrir"]'); for (const x of v) await pg.click(`.fil-sheet ${x}`); const n = +(await pg.textContent('.fil-pie .primary')).match(/\d+/)[0]; await pg.click('.fil-pie .primary'); return n; };
+    // Crear rutina: dos equipos y dos músculos de zonas distintas
+    await pg.evaluate(() => { act('tab', 'hoy'); act('rutNew'); act('crearManual'); act('pickOpen', 'new'); });
+    igual((await ids('#pickList [data-a="pickEx"]')).length, 12, 'sin filtros, como antes');
+    const n = await pon('[data-v="mancuernas"]', '[data-v="banda"]', '[data-v="Pecho"]', '[data-v="Bíceps"]', '[data-a="filBanco"]');
+    let l = await ids('#pickList [data-a="pickEx"]'); igual(l.length, n, 'el botón dice cuántos quedan');
+    igual(await todos(l, "['Mancuernas', 'Banda elástica'].includes(e.eq) && !e.banco && [...e.p, ...e.s].some(m => ['pecho', 'bi'].includes(m))"), true, 'equipo, músculos y sin banco a la vez');
+    igual(await todos(l, "e.eq === 'Mancuernas'"), false, 'dos equipos se suman');
+    igual([await pg.textContent('.pk-top .fil-n'), await pg.locator('.pk-top .fil-puesto').count()], ['5', 5], 'se ve lo que está puesto');
+    await pg.click('.fil-puesto[data-v="eq:banda"]'); igual(await todos(await ids('#pickList [data-a="pickEx"]'), "e.eq === 'Mancuernas'"), true, 'se quita con un toque');
+    // Entrenamiento rápido: el equipo sigue puesto; los músculos parten de cero
+    await pg.evaluate(() => { act('pickClose'); act('edClose'); act('empLibre'); }); await hasta(() => pg.evaluate(() => !S.home && !!RUT[S.rut].libre), 'entrar'); await pg.evaluate(() => act('addToday'));
+    igual(await pg.evaluate(() => [fil().eq, fil().banco, S.pkMus]), [['mancuernas'], true, []], 'recuerda el equipo y no los músculos');
+    await pg.evaluate(() => act('filLimpiar')); await pon('[data-v="casa"]', '[data-v="comp"]');
+    l = await ids('#pickList [data-a="pickEx"]'); igual([await todos(l, 'e.casa && e.comp'), l.includes('flexiones'), l.includes('dominadas')], [true, true, false], 'casa: nada que pida una barra');
+    await pon('[data-v="casa"]', '[data-v="calistenia"]'); igual((await ids('#pickList [data-a="pickEx"]')).includes('dominadas'), true, 'calistenia trae las dominadas');
+    // sin resultados hay salida, y el atrás cierra solo los filtros
+    await pg.fill('#pickQ', 'zzzz'); await pg.click('.fil-vacio [data-a="filLimpiar"]'); igual(await pg.evaluate(() => fil().eq.length), 0, 'quitar los filtros desde la lista vacía');
+    await pg.click('[data-a="filAbrir"]'); await pg.evaluate(() => atras()); igual(await pg.evaluate(() => [!!S.filVer, S.pick]), [false, 'today'], 'atrás vuelve a la lista');
+    // al volver a abrir la app sigue ahí
+    await pg.evaluate(async () => { act('filEq', 'mancuernas'); await enCola(() => {}); }); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => fil().eq[0] === 'mancuernas'), 'recordar el equipo');
+  },
+  async 'el plan según mi objetivo usa solo lo que la persona tiene'({ pg }) {
+    const r = await pg.evaluate(() => { const o = {}; act('crearObjetivo');
+      for (const k of ['casa', 'calistenia', 'mancuernas', 'banda']) { fil().eq = [k]; fil().banco = true; o[k] = [2, 3, 4, 5, 6].every(d => { S.base.dias = d; const rs = baseArmado().rutinas; return rs.every(r => r.slots.length && r.slots.every(s => s.alts.every(id => filEquipoOk(EX[id])))); }); }
+      return o; });
+    igual(r, { casa: true, calistenia: true, mancuernas: true, banda: true }, 'cada ejercicio y sus reemplazos');
+    igual(await pg.evaluate(() => { fil().eq = ['otro']; S.base.preview = false; act('basePrev'); return [/pocos ejercicios/.test(document.querySelector('.base-sheet').textContent), baseArmado().rutinas.every(r => r.slots.length) === !!document.querySelector('[data-a="baseUsar"]')]; }), [true, true], 'avisa si alcanza para poco');
+  },
   async 'los ejercicios se filtran, se buscan y se agregan a una rutina'({ pg }) {
     await pg.click('nav.tabs [data-v="hoy"]');
     await pg.click('[data-a="exZona"][data-v="Empuje"]'); await pg.click('.exz-card[data-v="Pecho"]');
     const lista = () => pg.evaluate(() => [...document.querySelectorAll('#exLista [data-a="exVer"]')].map(b => b.dataset.v));
     const pecho = await lista();
     igual(await pg.evaluate(ids => ids.length > 3 && ids.every(id => [...EX[id].p, ...EX[id].s].includes('pecho')), pecho), true, 'solo pecho');
-    await pg.click('[data-a="exEqVer"]'); await pg.click('[data-a="exEq"][data-v="Barra"]');
+    await pg.click('[data-a="filAbrir"]'); await pg.click('[data-a="filEq"][data-v="barra"]'); await pg.click('.fil-pie [data-a="filCerrar"]');
     const barra = await lista(); igual(await pg.evaluate(ids => ids.length > 0 && ids.every(id => EX[id].eq === 'Barra'), barra), true, 'filtro por equipo');
     await pg.fill('[data-in="exQ"]', 'zzzz'); igual((await lista()).length, 0, 'búsqueda sin resultados');
     await pg.fill('[data-in="exQ"]', 'press'); igual(await pg.evaluate(ids => ids.length > 0 && ids.every(id => exCoincide(EX[id], 'press')), await lista()), true, 'búsqueda');
