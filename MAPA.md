@@ -28,6 +28,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
   semana.js            pantalla de Entrenamiento (viewInicio): pizarra de los días de la semana (semHtml, semCump), agregar a un día vacío (semAgregaSheet) y lista de rutinas
   editar-rutina.js     Editar rutina (edPagina, viewRutina, edTiles), sustitutos (parecido, mejoresCambios, sugAlts, sugCerca) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
+  porque.js            «Por qué se parece» un sustituto: porqueHtml (el detalle), estudiosDe (qué estudios salen para cada par)
   sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, cambiaFila y cambiaSheet (el ejercicio y su lista de reemplazos), rirPideHtml (el RIR al marcar), malDe/casillaVal/malHtml (casilla con un número imposible), foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
   segundos.js          ejercicios por tiempo (enSeg, serieEnSeg, rangoDe, rangoTxt, planSeg, mensajeSeg) y el cronómetro de la serie (cronoHtml, cronoParar, cronoTick, SEG_ACC)
@@ -89,6 +90,7 @@ supabase/
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
   sustitutos.json      qué ejercicio reemplaza a cuál: 92 familias, los que son el mismo con otro equipo (mismo_ejercicio), sus parecidas y qué cambia (criterio en docs/sustitutos.md)
+  estudios.json        estudios que se muestran en «Por qué se parece»; solo los leídos
   ejercicios.json      catálogo curado: 361 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
   rutinas-base.json    planes listos para principiantes (se copian a las rutinas propias; van a catalogo.js como BASE)

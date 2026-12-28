@@ -100,6 +100,23 @@ def main():
             if c == f["id"] or principal.get(c) != principal[f["id"]]:
                 errores.append(f"sustitutos: {c} no puede ser parecida de {f['id']}")
 
+    errores += [f"sustitutos: a {f['id']} le falta el movimiento" for f in sus["familias"] if not f.get("movimiento")]
+
+    # estudios que se muestran en «Por qué se parece» (Franco 2026-12-28)
+    est = cargar("estudios.json")
+    for k, e in est["estudios"].items():
+        errores += [f"estudios: a {k} le falta {c}" for c in ("autores", "anio", "midio", "muestra", "resultado", "url") if not e.get(c)]
+        if not e.get("url", "").startswith("https://"):
+            errores.append(f"estudios: la dirección de {k} no es https")
+        errores += [f"estudios: {k} mide algo desconocido: {m}" for m in e.get("midio", []) if m not in ("crecimiento", "fuerza", "activacion", "revision")]
+    citados = [*sum(est["generales"].values(), []), *(c["estudio"] for c in est["casos"])]
+    errores += [f"estudios: se cita {k}, que no existe" for k in citados if k not in est["estudios"]]
+    errores += [f"estudios: {k} no se usa" for k in est["estudios"] if k not in citados]
+    for c in est["casos"]:
+        for x in sum(c["entre"], []):
+            if x.removeprefix("familia:") not in (familias if x.startswith("familia:") else catalogo):
+                errores.append(f"estudios: {c['estudio']} compara algo desconocido: {x}")
+
     ruta_base = DATA / "rutinas-base.json"
     if ruta_base.exists():
         for plan in cargar("rutinas-base.json")["planes"]:

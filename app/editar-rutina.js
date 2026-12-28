@@ -44,7 +44,7 @@ function altFilas(r, nuevo) {
   }
   return true;
 }
-const altFila = (id, l, a, v, asa, extra, det) => `<div class="alt alt-f${det ? ' abierta' : ''}" data-a="${a}" data-v="${v}" role="button" tabindex="0" aria-expanded="${det ? 'true' : 'false'}"${asa ? ` data-arr="${asa}"` : ''}>${l != null ? `<span class="alt-pic-l">${exFoto(id, 'alt-pic')}<span class="alt-l">${l}</span></span>` : `${exFoto(id, 'alt-pic')}`}<span style="min-width:0"><span class="name">${esc(EX[id].n)}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m => MUS[m]).join(', ')}</span></span>${extra || ''}${asa ? `<span class="alt-asa" aria-label="Arrastrar">${ASA}</span>` : '<span></span>'}${det || ''}</div>`;
+const altFila = (id, l, a, v, asa, extra, det, va = !!det) => `<div class="alt alt-f${va ? ' abierta' : ''}" data-a="${a}" data-v="${v}" role="button" tabindex="0" aria-expanded="${va}"${asa ? ` data-arr="${asa}"` : ''}>${l != null ? `<span class="alt-pic-l">${exFoto(id, 'alt-pic')}<span class="alt-l">${l}</span></span>` : `${exFoto(id, 'alt-pic')}`}<span style="min-width:0"><span class="name">${esc(EX[id].n)}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m => MUS[m]).join(', ')}</span></span>${extra || ''}${asa ? `<span class="alt-asa" aria-label="Arrastrar">${ASA}</span>` : '<span></span>'}${det || ''}</div>`;
 // Detalle compacto al tocar una fila: fotos, músculos, el consejo clave y el botón para cambiarla o agregarla.
 function altDet(id, btn, a, v) {
   const e = EX[id], tip = (TEC[id] && (TEC[id].ojo[0] || TEC[id].como[0])) || '';
@@ -104,20 +104,27 @@ const EQ_TIPO = { Barra: 'libre', Mancuernas: 'libre', Smith: 'guiado', 'Máquin
 // 0 el mismo; 1 del mismo tipo (la Smith también se parece a la barra); 2 otro; 3 banda, que cambia la resistencia en el recorrido
 const eqDist = (a, b) => a === b ? 0 : a === 'Banda elástica' || b === 'Banda elástica' ? 3 : (EQ_TIPO[a] || a) === (EQ_TIPO[b] || b) || (a === 'Smith' && b === 'Barra') || (a === 'Barra' && b === 'Smith') ? 1 : 2;
 const mueveCuerpo = e => e.eq === 'Sin máquina' || !!e.cuerpo;
+// Qué cambia del movimiento y cuánto resta cada cosa, de 0 a 1. Los nombres también eligen la explicación y el estudio (porque.js).
+function movCambia(a, b) {
+  return [
+    a.g !== b.g ? ['familia', 0.5] : a === b || (a.mej && a.mej === b.mej) ? null : ['variante', 0.3], // otro movimiento; el mismo con otro ángulo, agarre o postura; el mismo con otro equipo
+    !a.lado !== !b.lado && ['lado', 0.1],                // a dos brazos o piernas, o a uno
+    mueveCuerpo(a) !== mueveCuerpo(b) && ['cuerpo', 0.15], // se mueve el cuerpo, o se mueve la carga
+    !a.seg !== !b.seg && ['segundos', 0.2],              // se aguanta, o se repite
+    a.eq !== b.eq && ['equipo', [0, 0.03, 0.06, 0.12][eqDist(a.eq, b.eq)]],
+  ].filter(Boolean);
+}
 // Cuánto del movimiento se conserva, de 0 a 1
-function parecidoMov(a, b) {
-  return Math.max(0, 1 - (a.g !== b.g ? 0.5 : a === b || (a.mej && a.mej === b.mej) ? 0 : 0.3) // otra familia; misma familia con otro ángulo, agarre o postura; el mismo con otro equipo
-    - (!a.lado !== !b.lado ? 0.1 : 0)               // a dos brazos o piernas, o a uno
-    - (mueveCuerpo(a) !== mueveCuerpo(b) ? 0.15 : 0) // se mueve el cuerpo, o se mueve la carga
-    - (!a.seg !== !b.seg ? 0.2 : 0)                 // se aguanta, o se repite
-    - [0, 0.03, 0.06, 0.12][eqDist(a.eq, b.eq)]);
+const parecidoMov = (a, b) => Math.max(0, movCambia(a, b).reduce((q, [, r]) => q - r, 1));
+// Qué músculos comparten: principal 1 y secundario 0,5, igual que en las series de la semana. x son los de a, y los de b.
+function musCuenta(a, b) {
+  const pesos = e => Object.fromEntries([...e.s.map(m => [m, 0.5]), ...e.p.map(m => [m, 1])]), x = pesos(a), y = pesos(b);
+  let comun = 0, total = 0; const todos = [...new Set([...Object.keys(x), ...Object.keys(y)])];
+  todos.forEach(m => { comun += Math.min(x[m] || 0, y[m] || 0); total += Math.max(x[m] || 0, y[m] || 0); });
+  return { x, y, comun, total, liviano: (a.fac || 0) !== (b.fac || 0), comunes: todos.filter(m => x[m] && y[m]).sort((m, n) => x[n] - x[m]), soloA: todos.filter(m => !y[m]), soloB: todos.filter(m => !x[m]) };
 }
-// Cuánto coincide el estímulo, de 0 a 1: principal 1 y secundario 0,5, igual que en las series de la semana. La carga muy liviana baja a la mitad.
-function parecidoMus(a, b) {
-  const x = {}, y = {}; a.s.forEach(m => { x[m] = 0.5; }); a.p.forEach(m => { x[m] = 1; }); b.s.forEach(m => { y[m] = 0.5; }); b.p.forEach(m => { y[m] = 1; });
-  let comun = 0, total = 0; new Set([...Object.keys(x), ...Object.keys(y)]).forEach(m => { comun += Math.min(x[m] || 0, y[m] || 0); total += Math.max(x[m] || 0, y[m] || 0); });
-  return comun / total * ((a.fac || 0) !== (b.fac || 0) ? 0.5 : 1);
-}
+// Cuánto coincide el estímulo, de 0 a 1. La carga muy liviana baja a la mitad.
+function parecidoMus(a, b) { const c = musCuenta(a, b); return c.comun / c.total * (c.liviano ? 0.5 : 1); }
 const parecido = (idA, idB) => { const a = EX[idA], b = EX[idB]; return Math.round(60 * parecidoMov(a, b) + 40 * parecidoMus(a, b)); };
 const mismaMaquina = (a, b) => !!a.pu && a.pu === b.pu;
 // Lo que se ve a la derecha de cada sustituto. Con la misma máquina lo dice, porque esa va al final aunque se parezca más.

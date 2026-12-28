@@ -13,6 +13,15 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 3. Un ejercicio avanzado no se sugiere para uno que no lo es.
 4. **Si hay pocos**, se muestran aparte los «Parecidos, no iguales», y se dice qué cambia. Si no hay ninguno, también se dice.
 
+## Qué ve la persona
+
+Al tocar un sustituto sale «Por qué se parece» (Franco, 2026-12-28), en `app/porque.js`: cuánto aporta el movimiento y cuánto los músculos, qué coincide, qué cambia y cuánto resta, y hasta 3 estudios con su enlace. Sale de la misma cuenta que ordena la lista.
+
+- Los estudios de la pantalla están en `data/estudios.json`. **Solo entran los que se abrieron y se leyeron**: son 27. Los de la tabla de abajo que solo están en PubMed no se muestran.
+- Primero van los que comparan justo esos ejercicios (`casos`). Si no hay, la app lo dice y muestra los que respaldan lo que cambia (`generales`).
+- Cada uno dice si midió crecimiento, fuerza o activación, y que la activación no asegura crecimiento.
+- La frase que describe cada movimiento es `movimiento` en `data/sustitutos.json`. Es anatomía básica escrita por Claude; falta que la mire alguien que sepa.
+
 ## Qué dicen los estudios
 
 | Tema | Qué se vio | Cómo se usa |
@@ -27,7 +36,7 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 | [Press y aperturas](https://pubmed.ncbi.nlm.nih.gov/33239937/) | En el press trabajan más tríceps y hombro | Familias separadas |
 | [Elevación lateral: polea o mancuerna](https://pmc.ncbi.nlm.nih.gov/articles/PMC12277279/) (2025) | Crecimiento parecido | Misma familia |
 | [Tríceps: brazo arriba o al costado](https://pubmed.ncbi.nlm.nih.gov/35819335/) (Maeo 2023) | Creció más con el brazo arriba | Familias separadas |
-| [Curl predicador o inclinado](https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/) (2025) | Crece más en zonas distintas del brazo; la diferencia es chica | Familias separadas, parecidas |
+| [Curl predicador o inclinado](https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/) (2025) | Comparó predicador y brazo atrás, los dos en polea: el bíceps creció 7 % y 9 %, sin diferencia clara (corregido el 2026-12-28: antes decía que crecía en zonas distintas) | Familias separadas por la posición del brazo, no por este estudio |
 | [Agarre del curl](https://pubmed.ncbi.nlm.nih.gov/36976950/) (Coratella 2023) | Con la palma hacia arriba trabaja más el bíceps | El martillo va aparte |
 | [Fondos en banco, barras o anillas](https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/) (McKenzie 2022) | El banco lleva más atrás el hombro y activa menos el tríceps | El de banco va aparte |
 | [Remos](https://pubmed.ncbi.nlm.nih.gov/19197209/) (Fenwick 2009) | Cambia la carga en la espalda baja | Con apoyo y sin apoyo van separados |
@@ -72,4 +81,4 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 - **El porcentaje es una fórmula nuestra**, no algo que un estudio haya medido. Los estudios dicen qué diferencias importan, pero no cuánto resta cada una. El 60/40 y las restas los propuso Claude. No se encontró una fórmula publicada en un estudio; [una página que sí usa una](https://fitnessvolt.com/substitute-exercises/methodology/) tampoco cita respaldo para sus pesos.
 - **El agarre puede estar castigado de más:** en [siete variantes de jalón](https://pmc.ncbi.nlm.nih.gov/articles/PMC12452428/) (2025, 40 hombres) la activación del dorsal no cambió.
 - **Depende de las fichas:** si a una le falta un músculo secundario, el porcentaje baja. No se cambiaron, porque mueven el volumen semanal y piden un estudio (`DECISIONES.md`, 2026-12-25).
-- **Se leyeron resúmenes, no los artículos completos**: la sesión en que se armó no tenía acceso a esos sitios. Falta que los revise alguien que sepa de biomecánica.
+- **De los enlaces de PubMed de la tabla se leyó solo el resumen, o menos** (los 27 de `data/estudios.json` sí se abrieron el 2026-12-28; de Fenwick 2009 y Pelland 2024, solo el resumen). Falta que los revise alguien que sepa de biomecánica.
