@@ -11,6 +11,8 @@ const hasta = async (f, que) => { for (let i = 0; i < 80; i++) { if (await f()) 
 const entrenar = pg => pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); });
 // La app no completa el RIR ni el peso de un ejercicio nuevo: la prueba los anota (2026-12-27)
 const marcar = (pg, x = {}) => pg.evaluate(x => { Object.assign(S.draft, { rir: 2, w: S.draft.w ?? 20 }, x); act('log'); }, x);
+// en «Cámbialo por»: tocar uno muestra por qué se parece, y «Cambiar por este» lo pone
+const cambiarPor = async pg => { await pg.locator('.cambia-sheet [data-a="cambiaVe"]').first().tap(); await pg.locator('.cambia-det .btn.primary').tap(); };
 // Los datos de ejemplo cambian con el día y la hora (hay un entrenamiento de hoy a las 8:10): una prueba que mira «la vez anterior»
 // de un ejercicio daba distinto. Esto borra lo que tiene ese ejercicio desde una fecha (2026-12-28)
 const borrarDesde = (pg, ex, desde) => pg.evaluate(async ([ex, desde]) => {
@@ -1063,18 +1065,18 @@ const PRUEBAS = {
     igual(await pg.locator('main [data-a="empLibre"]').count(), 0, 'en curso no sale'); await pg.locator('.ses-ir').tap(); await hasta(() => pg.evaluate(() => !S.home), 'volver por la barra');
   },
   // Cambiar el ejercicio, sin letras ni «slot» (Franco 2026-12-27)
-  async 'cambiar ejercicio: dice para qué es, muestra los reemplazos con nombre y se cambia con un toque'({ pg }) {
+  async 'cambiar ejercicio: dice para qué es, muestra los reemplazos con nombre y se cambia'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); await pg.evaluate(() => { const si = DAY.findIndex(d => d.alts.length === 3); S.si = si; S.fold[si] = false; S.draft = makeDraft(si); render(); });
     const [si, alts] = await pg.evaluate(() => [S.si, DAY[S.si].alts]), carta = `[data-slot="${si}"]`;
     igual(await pg.evaluate(() => [/slot/i.test(document.querySelector('main').textContent), document.querySelectorAll('main .opt-l').length, document.querySelectorAll('.cur-card .opt-pic').length]), [false, 0, 1], 'ni «slot» ni letras: un ejercicio');
     igual(await pg.locator(`${carta} .ej-cambia`).innerText(), '¿Está ocupado o no puedes hacer este ejercicio?\nCambiar a un ejercicio sustituto', 'el botón se explica solo');
     igual((await pg.locator(`${carta} .ej-cambia`).boundingBox()).height >= 44, true, 'cabe el dedo');
     await marcar(pg, { w: 40, r: 8 }); await pg.locator(`${carta} .ej-cambia`).tap();
-    igual(await pg.evaluate(() => [...document.querySelectorAll('.cambia-sheet [data-a="cambiaA"] .name')].map(e => e.textContent)), await pg.evaluate(a => a.slice(1).map(id => EX[id].n), alts), 'los reemplazos, con nombre');
-    await pg.locator('.cambia-sheet [data-a="cambiaA"]').first().tap();
+    igual(await pg.evaluate(() => [...document.querySelectorAll('.cambia-sheet .alts:first-of-type [data-a="cambiaVe"] .name')].map(e => e.textContent)), await pg.evaluate(a => a.slice(1).map(id => EX[id].n), alts), 'los reemplazos, con nombre');
+    await cambiarPor(pg);
     igual(await pg.evaluate(si => [exIdOf(si), S.cambia ?? null, S.logs[0].ex, DAY[si].alts], si), [alts[1], null, alts[0], alts], 'cambiado; la serie hecha y la rutina quedan igual');
     // y se puede volver al de siempre
-    await pg.locator(`${carta} .ej-cambia`).tap(); await pg.locator('.cambia-sheet [data-a="cambiaA"]').first().tap(); igual(await pg.evaluate(si => exIdOf(si), si), alts[0], 'de vuelta');
+    await pg.locator(`${carta} .ej-cambia`).tap(); await cambiarPor(pg); igual(await pg.evaluate(si => exIdOf(si), si), alts[0], 'de vuelta');
   },
   // La animación ocupa la mitad del ancho, pero las series del primer ejercicio se ven sin deslizar (Franco 2026-12-27)
   async 'la animación es grande y las series se ven sin deslizar en un celular chico'({ pg }) {
@@ -1123,7 +1125,7 @@ const PRUEBAS = {
     await mostrar.tap(); igual([await van(), await guardado(), await pg.evaluate(() => S.cambia)], [2, true, null], 'desde la lista se vuelve a mostrar');
     await pg.evaluate(() => act('jump', 0)); await ocultar.tap(); await pg.evaluate(() => act('guiaNivel', 'principiante')); igual(await pg.evaluate(() => conAyuda('cambiar')), false, 'elegir la experiencia no lo vuelve a mostrar');
     await pg.evaluate(() => render()); await pg.locator('.ej-fila .opt').first().tap(); await pg.locator('[data-a="exInfoCambia"]').tap();
-    await pg.locator('.cambia-sheet [data-a="cambiaPor"]').first().tap();
+    await cambiarPor(pg);
     igual(await pg.evaluate(() => exIdOf(0) !== 'press_banca_barra' && EX[exIdOf(0)].g === 'press_plano'), true, 'oculto, igual se cambia');
   },
   async 'tocar la animación siempre abre el detalle del ejercicio'({ pg }) {
@@ -1132,6 +1134,35 @@ const PRUEBAS = {
     for (const oculto of [false, true]) for (const [n, id] of [[0, 'press_banca_barra'], [1, 'curl_barra']]) { await abrir(oculto); igual(await toca(n), [id, true], `${id}, botón ${oculto ? 'oculto' : 'a la vista'}`); }
     await abrir(false); await pg.evaluate(() => act('busy')); igual(await pg.evaluate(() => S.busy.press_banca_barra), true, 'marcado ocupado');
     igual(await toca(0), ['press_banca_barra', true], 'ocupado, también abre');
+  },
+  // Al tocar un sustituto se explica su porcentaje, con estudios (Franco 2026-12-28): app/porque.js y data/estudios.json
+  async 'tocar un sustituto lo compara de una mirada: movimiento, músculos y pocas palabras'({ pg }) {
+    // en todos los pares que la app puede sugerir: las dos barras calzan con el porcentaje, y se lee rápido (Franco 2026-12-28: «no quiero que tenga tanto texto»)
+    igual(await pg.evaluate(() => { const caja = document.createElement('div'); return Object.keys(EX).flatMap(id => { const d = { alts: [id] }; return [...sugAlts(d, 9), ...sugCerca(d, 9).ids].filter(x => {
+      caja.innerHTML = porqueHtml(id, x).replace(/<details[\s\S]*<\/details>|<svg[\s\S]*?<\/svg>/g, '');
+      const v = [...caja.querySelectorAll('.pq-parte > .pq-barra > i')].map(i => parseFloat(i.style.width)); return v.length !== 2 || Math.abs(.6 * v[0] + .4 * v[1] - parecido(id, x)) > .51 || /undefined|NaN|null/.test(caja.innerHTML) || caja.textContent.trim().split(/\s+/).length > 95;
+    }).map(x => `${id} y ${x}`); }); }), [], 'pares que no cuadran o con mucho texto');
+    igual(await pg.evaluate(() => [['gemelos_sentado', 'gemelos_de_pie'], ['gemelos_sentado', 'gemelos_smith'], ['press_banca_barra', 'press_banca_mancuernas'], ['press_banca_barra', 'press_banca_maquina']].map(x => estudioDe(...x))),
+      ['kinoshita2023', null, null, 'schanke2012'], 'un estudio solo si midió justo esos dos');
+    // el número sale al derecho en los dos sentidos: 79 de 100 es 21 % menos, y al revés 27 % más
+    igual(await pg.evaluate(() => [['press_banca_barra', 'press_banca_maquina'], ['press_banca_maquina', 'press_banca_barra']].map(([a, b]) => { const c = document.createElement('div'); c.innerHTML = estudioHtml(estudioDe(a, b), a, b); return [c.querySelector('.pq-est > b').textContent.replace(/\u00a0/g, ' '), ...[...c.querySelectorAll('p b')].map(x => x.textContent)]; })),
+      [['El pecho trabajó un 21 % menos que en press de banca con barra', '100', '79'], ['El pecho trabajó un 27 % más que en press de pecho en máquina', '100', '127']], 'literal y con números');
+    await pg.setViewportSize({ width: 320, height: 568 });
+    await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); });
+    const filas = pg.locator('.cambia-sheet [data-a="cambiaVe"]'), n = await filas.count(); await filas.first().tap();
+    const id = await filas.first().getAttribute('data-v');
+    igual(await pg.evaluate(id => { const d = document.querySelector('.cambia-det'), s = d.closest('.sheet'); return [exIdOf(0), d.querySelector('.pq-tit').textContent.replace(/\s+/g, ' ').includes(`${parecido('press_banca_barra', id)} %`) && d.querySelector('.pq-tit').textContent.includes(`a ${EX.press_banca_barra.n}`), s.scrollWidth <= s.clientWidth, d.querySelector('details').open, d.querySelectorAll('.pq-dos figure img').length, d.querySelectorAll('.pq-dos .bf-fig').length]; }, id), ['press_banca_barra', true, true, false, 2, 4], 'explica sin cambiar todavía');
+    await pg.locator('.cambia-det .pq-tit').tap(); igual(await pg.locator('.cambia-det').count(), 1, 'tocar el texto no lo cierra');
+    await pg.locator('.cambia-sheet [data-v="press_banca_maquina"]').tap(); const a = pg.locator('.cambia-det .pq-est a');
+    igual([await a.getAttribute('target'), /^https:/.test(await a.getAttribute('href')), (await a.boundingBox()).height >= 44], ['_blank', true, true], 'el estudio se abre aparte y cabe el dedo');
+    // se abre de a uno, y el que tocas se queda bajo el dedo aunque se cierre el de arriba
+    await filas.nth(n - 1).scrollIntoViewIfNeeded(); const y = (await filas.nth(n - 1).boundingBox()).y; await filas.nth(n - 1).tap(); await espera(100);
+    igual([await pg.locator('.cambia-det').count(), Math.abs((await filas.nth(n - 1).boundingBox()).y - y) <= 2], [1, true], 'uno a la vez, sin saltar');
+    await filas.nth(n - 1).tap(); igual(await pg.locator('.cambia-det').count(), 0, 'otro toque lo cierra');
+    await cambiarPor(pg); igual(await pg.evaluate(id => [exIdOf(0) === id, S.cambia], id), [true, null], 'y el botón cambia');
+    // en la ficha de un sustituto abierta desde otro ejercicio, la misma explicación
+    await pg.evaluate(() => { act('exVer', 'gemelos_sentado'); }); igual(await pg.locator('.exa .pq').count(), 0, 'la primera ficha no se compara con nada');
+    await pg.evaluate(() => act('exVerSus', 'gemelos_de_pie')); igual(/70\s%[\s\S]*a Gemelos sentado[\s\S]*1,7[\s\S]*12,4/.test(await pg.locator('.exa .pq').innerText()), true, 'la del sustituto, sí');
   },
   // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
   async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {
@@ -1143,6 +1174,16 @@ const PRUEBAS = {
     await hay('press_banca_barra', ['press_banca_mancuernas', 'press_banca_maquina'], ['flexiones_pared', 'press_cerrado_barra']);
     await hay('jalon_pecho', ['dominadas_asistidas'], ['muscle_up', 'dominada_arquera']);
     igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const a = EX[id]; return sugAlts({ alts: [id] }, 9).some(x => EX[x].g !== a.g || EX[x].p[0] !== a.p[0] || EX[x].dif && !a.dif); })), [], 'ninguno se sale de su familia');
+    // por porcentaje de parecido (Franco 2026-12-28): 60 % movimiento y 40 % músculos, de mayor a menor
+    igual(await pg.evaluate(() => [['press_banca_barra', 'press_banca_mancuernas'], ['bulgara', 'bulgara_smith'], ['bulgara', 'zancadas'], ['jalon_pecho', 'dominadas_asistidas']].map(x => parecido(...x))), [98, 86, 82, 79], 'porcentajes');
+    igual(await pg.evaluate(() => Object.keys(EX).filter(id => parecido(id, id) !== 100 || Object.keys(EX).some(x => parecido(id, x) !== parecido(x, id)))), [], 'consigo mismo 100, e igual en los dos sentidos');
+    igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const s = sugAlts({ alts: [id] }, 9).filter(x => !mismaMaquina(EX[id], EX[x])); return s.some((x, i) => i && parecido(id, x) > parecido(id, s[i - 1])); })), [], 'siempre de mayor a menor');
+    const orden = async (id, ids) => igual(await sug(id), ids, `orden de ${id}`);
+    await orden('bulgara', ['bulgara_smith', 'zancadas', 'zancada_pie_elevado']);
+    await orden('press_cerrado_mancuernas', ['press_cerrado_barra', 'press_cerrado_smith', 'flexiones_diamante']);
+    igual(await pg.evaluate(() => sugAlts({ alts: ['plancha'] }, 3)[0]), 'bicho_muerto', 'plancha: antes el quieto que los escaladores');
+    // los de la rutina también van por porcentaje, y el orden guardado no cambia
+    igual(await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('bulgara')); DAY[0].alts = ['bulgara', 'zancada_barra', 'bulgara_smith']; S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return [[...document.querySelector('.cambia-sheet .alts').querySelectorAll('[data-a="cambiaVe"]')].map(x => [x.dataset.v, x.querySelector('.alt-par').textContent]), DAY[0].alts]; }), [[['bulgara_smith', '86 %'], ['zancada_barra', '70 %']], ['bulgara', 'zancada_barra', 'bulgara_smith']], 'los míos, ordenados');
     // pocos iguales: se ofrecen parecidos aparte, y dice qué cambia; con ninguno, también lo dice
     const hoja = id => pg.evaluate(id => { act('empLibre'); S.cambia = null; DAY.length = 0; DAY.push(nuevoSlot(id)); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return document.querySelector('.cambia-sheet').innerText; }, id);
     igual(/Parecidos, no iguales\s+Sostienes el cuerpo y cuesta más graduarlo\./.test(await hoja('extension_cuadriceps')), true, 'parecidos con su diferencia');
@@ -1152,12 +1193,12 @@ const PRUEBAS = {
   async 'cambiar ejercicio sin reemplazos: sugiere parecidos y deja buscar cualquiera'({ pg }) {
     await pg.evaluate(() => { act('empLibre'); act('addToday', ''); act('pickEx', 'press_banca_barra'); }); await hasta(() => pg.evaluate(() => !S.home && !!document.querySelector('.ej-cambia')), 'entrar');
     igual(await pg.locator('.slot-line').innerText(), '1. Press de banca con barra', 'título'); await pg.locator('.ej-cambia').tap();
-    const id = await pg.evaluate(() => document.querySelector('.cambia-sheet [data-a="cambiaPor"]').dataset.v); igual(await pg.evaluate(id => EX[id].p[0] === EX.press_banca_barra.p[0], id), true, 'mismo músculo');
-    await pg.locator('.cambia-sheet [data-a="cambiaPor"]').first().tap(); igual(await pg.evaluate(() => [exIdOf(0), DAY.length, document.querySelector('.slot-line').textContent.trim() === `1. ${exOf(0).n}`, document.querySelector('.cap-n').textContent]), [id, 1, true, 'En vez de Press de banca con barra'], 'puesto');
+    const id = await pg.evaluate(() => document.querySelector('.cambia-sheet [data-a="cambiaVe"]').dataset.v); igual(await pg.evaluate(id => EX[id].p[0] === EX.press_banca_barra.p[0], id), true, 'mismo músculo');
+    await cambiarPor(pg); igual(await pg.evaluate(() => [exIdOf(0), DAY.length, document.querySelector('.slot-line').textContent.trim() === `1. ${exOf(0).n}`, document.querySelector('.cap-n').textContent]), [id, 1, true, 'En vez de Press de banca con barra'], 'puesto');
     await pg.locator('.ej-cambia').tap(); await pg.locator('.cambia-sheet [data-a="cambiaMas"]').tap(); igual(await pg.evaluate(() => S.pick), 'alt', 'la lista completa');
     await pg.evaluate(() => act('pickEx', 'flexiones')); igual(await pg.evaluate(() => [exIdOf(0), S.pick, S.cambiaPick ?? null]), ['flexiones', null, null], 'el elegido queda puesto');
     // con el máximo de opciones no se cae
-    await pg.evaluate(() => { DAY[0].alts = Object.keys(EX).slice(0, 4); S.alt[0] = 0; render(); act('cambia', '0'); }); igual(await pg.locator('.cambia-sheet [data-a="cambiaA"]').count(), 3, 'tres'); await pg.locator('.cambia-sheet [data-a="cambiaMas"]').tap(); igual(await pg.evaluate(() => S.altSheet), true, 'a editarlas');
+    await pg.evaluate(() => { DAY[0].alts = Object.keys(EX).slice(0, 4); S.alt[0] = 0; render(); act('cambia', '0'); }); igual(await pg.locator('.cambia-sheet [data-a="cambiaVe"]').count(), 3, 'tres'); await pg.locator('.cambia-sheet [data-a="cambiaMas"]').tap(); igual(await pg.evaluate(() => S.altSheet), true, 'a editarlas');
   },
   // Entrenamiento rápido (Franco 2026-12-27)
   async 'entrenamiento rápido: un toque para empezar, sin A, B ni C, y se descarta sin dejar rastro'({ pg, s }) {

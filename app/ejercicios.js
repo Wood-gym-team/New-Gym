@@ -136,18 +136,19 @@ function exAccSheet() {
   const id = S.exAcc, x = EX[id], d = { alts: [id] }, curso = enCurso(S.rut) && RUT[S.rut];
   const ruts = RUT.map((r, k) => [r, k]).filter(([r]) => !interna(r));
   // los sustitutos salen de la misma familia de movimiento; los parecidos, solo si hay pocos, como al cambiar uno en la sesión
-  const sus = sugAlts(d, 3), cerca = sugCerca(d, 2 - sirvenOcupado(d, sus)), filas = ids => `<div class="alts">${ids.map(o => altFila(o, null, 'exVerSus', o)).join('')}</div>`;
+  const sus = sugAlts(d, 3), cerca = sugCerca(d, 2 - sirvenOcupado(d, sus)), filas = ids => `<div class="alts">${ids.map(o => altFila(o, null, 'exVerSus', o, '', parecidoHtml(id, o))).join('')}</div>`;
   return `<div class="sheet-bg" data-a="exAccCerrar"><div class="sheet exi exa" data-a="noop">
     ${(S.exAccDe || []).length ? `<button class="exa-volver" data-a="exAccAtras"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button>` : ''}
     <div class="exa-tit"><span class="eyebrow">${x.eq}</span><h2>${esc(x.n)}</h2></div>
     ${IMG[id] ? `<div class="exi-pics">${exMov(id)}</div>` : ''}
     <div class="exa-mus"><div>${exiMus(x)}</div><div class="exi-fig">${exFoco(x)}</div></div>
+    ${(S.exAccDe || []).length ? porqueHtml(S.exAccDe.at(-1), id) : ''}
     ${curso ? `<button class="btn primary block" data-a="exAccHoy">Agregar a ${esc(RUT[S.rut].name)} (en curso)</button>` : ''}
     <button class="btn ${curso ? 'ghost' : 'primary'} block" data-a="exAccRut" aria-expanded="${!!S.exAccRut}">Agregar a una rutina</button>
     ${S.exAccRut ? `<div class="exa-ruts">${ruts.map(([r, k]) => `<button data-a="exAccRutGo" data-v="${k}">${esc(r.name)}</button>`).join('')}<button data-a="exAccNueva">+ Crear rutina nueva</button></div>` : ''}
     <button class="btn ghost block" data-a="empLibre" data-v="${id}">Entrenamiento rápido</button>
     <h3 class="exi-h">Ejercicios sustitutos</h3>
-    ${sus.length ? `<p class="small muted cambia-dif">Hacen el mismo movimiento.</p>${filas(sus)}` : ''}
+    ${sus.length ? `<p class="small muted cambia-dif">Hacen el mismo movimiento. El % dice cuánto se parecen en movimiento y músculos. Toca uno para ver por qué.</p>${filas(sus)}` : ''}
     ${cerca.ids.length ? `<span class="eyebrow alt-sec">Parecidos, no iguales</span><p class="small muted cambia-dif">${cerca.d}</p>${filas(cerca.ids)}` : ''}
     ${sus.length + cerca.ids.length ? '' : '<p class="small muted cambia-dif">Ningún otro ejercicio hace este mismo movimiento.</p>'}
     ${exiTecnica(id)}

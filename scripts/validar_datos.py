@@ -81,9 +81,12 @@ def main():
     en_familias = [i for f in sus["familias"] for i in f["ejercicios"]]
     errores += [f"sustitutos: falta poner {i} en una familia" for i in catalogo if i not in familia]
     errores += [f"sustitutos: {i} está en más de una familia" for i in sorted({i for i in en_familias if en_familias.count(i) > 1})]
-    for i in [*en_familias, *sus["livianos"], *sus["avanzados"], *sus["un_lado"], *sum(sus["mismo_puesto"], [])]:
+    for i in [*en_familias, *sus["livianos"], *sus["avanzados"], *sus["un_lado"], *sum(sus["mismo_puesto"], []), *sum(sus["mismo_ejercicio"], [])]:
         if i not in catalogo:
             errores.append(f"sustitutos: ejercicio desconocido {i}")
+    iguales = sum(sus["mismo_ejercicio"], [])
+    errores += [f"sustitutos: {i} está en más de un grupo de mismo_ejercicio" for i in sorted({i for i in iguales if iguales.count(i) > 1})]
+    errores += [f"sustitutos: mismo_ejercicio junta familias distintas: {g}" for g in sus["mismo_ejercicio"] if len({familia.get(i) for i in g}) != 1]
     principal = {}
     for f in sus["familias"]:
         ms = {catalogo[i]["principal"] for i in f["ejercicios"] if i in catalogo}
@@ -96,6 +99,21 @@ def main():
         for c in f.get("parecidas", []):
             if c == f["id"] or principal.get(c) != principal[f["id"]]:
                 errores.append(f"sustitutos: {c} no puede ser parecida de {f['id']}")
+
+    errores += [f"sustitutos: a {f['id']} le falta el movimiento" for f in sus["familias"] if not f.get("movimiento")]
+
+    # estudios que se muestran al comparar dos ejercicios (Franco 2026-12-28)
+    for k, e in cargar("estudios.json")["estudios"].items():
+        errores += [f"estudios: a {k} le falta {c}" for c in ("autor", "anio", "midio", "muestra", "musculo", "valores", "url") if not e.get(c)]
+        if not e.get("url", "").startswith("https://"):
+            errores.append(f"estudios: la dirección de {k} no es https")
+        if e.get("midio") not in ("crecimiento", "activacion"):
+            errores.append(f"estudios: {k} mide algo desconocido: {e.get('midio')}")
+        if e.get("midio") == "crecimiento" and not e.get("titular"):
+            errores.append(f"estudios: a {k} le falta el titular")
+        if len(e.get("valores", {})) < 2:
+            errores.append(f"estudios: {k} necesita al menos dos ejercicios")
+        errores += [f"estudios: {k} mide un ejercicio desconocido: {i}" for i in e.get("valores", {}) if i not in catalogo]
 
     ruta_base = DATA / "rutinas-base.json"
     if ruta_base.exists():

@@ -33,6 +33,7 @@ window.CATALOGO = {
 "pat": "empuje_horizontal",
 "g": "press_plano",
 "pu": 3,
+"mej": 1,
 "tec": "Escápulas juntas y hacia abajo, pies firmes. Baja la barra controlada a la parte baja del pecho y empuja sin rebotar.",
 "alias": [
 "press banca",
@@ -64,6 +65,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"mej": 1,
 "tec": "Codos a unos 45° del cuerpo. Baja hasta sentir estiramiento en el pecho y sube juntando un poco las mancuernas.",
 "alias": [
 "press banca mancuernas",
@@ -93,6 +95,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"mej": 1,
 "tec": "Ajusta el asiento para que las manillas queden a la altura media del pecho. Espalda pegada al respaldo.",
 "alias": [
 "press pecho máquina",
@@ -122,6 +125,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"mej": 3,
 "tec": "Banco a unos 30°: mientras más parado el respaldo, más trabaja el hombro y menos el pecho. Baja en control hasta la parte alta del pecho.",
 "alias": [
 "incline dumbbell press",
@@ -151,6 +155,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"mej": 3,
 "tec": "Banco a unos 30°. Ubícalo para que la barra baje a la parte alta del pecho, bajo las clavículas.",
 "alias": [
 "incline smith press",
@@ -206,6 +211,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"mej": 4,
 "tec": "Codos levemente doblados y fijos, como si abrazaras un árbol.",
 "alias": [
 "cruce de poleas",
@@ -237,6 +243,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"mej": 4,
 "tec": "Asiento a la altura en que los brazos quedan paralelos al suelo. No dejes que los hombros se vayan hacia adelante.",
 "alias": [
 "mariposa",
@@ -268,6 +275,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"mej": 4,
 "tec": "Abre los brazos con los codos un poco doblados hasta sentir estiramiento. No bajes más de lo cómodo para el hombro.",
 "alias": [
 "dumbbell fly",
@@ -295,6 +303,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"mej": 10,
 "tec": "Sube hasta la altura del hombro, guiando con los codos y sin balanceo. Mejor menos peso y más control.",
 "alias": [
 "vuelos laterales",
@@ -322,6 +331,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"mej": 10,
 "lado": 1,
 "tec": "Polea baja, cable por delante o detrás del cuerpo. Sube el brazo hacia el lado hasta la altura del hombro.",
 "alias": [
@@ -348,6 +358,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"mej": 10,
 "tec": "El eje de la máquina va a la altura del hombro. Empuja con los codos, no con las manos.",
 "alias": [
 "vuelos laterales máquina",
@@ -375,6 +386,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"mej": 7,
 "tec": "Respaldo casi vertical. Baja las mancuernas a la altura de las orejas y empuja hacia arriba sin arquear la espalda.",
 "alias": [
 "press militar mancuernas",
@@ -405,6 +417,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"mej": 7,
 "tec": "Asiento a la altura en que las manillas quedan a la altura de los hombros al empezar.",
 "alias": [
 "press militar máquina",
@@ -515,6 +528,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_tumbado",
+"mej": 14,
 "tec": "Codos quietos y apuntando al techo: solo se mueve el antebrazo.",
 "alias": [
 "rompecráneos",
@@ -546,6 +560,7 @@ window.CATALOGO = {
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
 "pu": 7,
+"mej": 15,
 "tec": "Empieza con los brazos estirados y lleva los codos hacia los costados hasta pasar el mentón. Si todavía no salen, usa una banda o la máquina asistida.",
 "alias": [
 "pull ups",
@@ -578,6 +593,7 @@ window.CATALOGO = {
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
 "pu": 5,
+"mej": 15,
 "tec": "Agarre un poco más ancho que los hombros. Baja la barra a la parte alta del pecho llevando los codos hacia abajo y atrás.",
 "alias": [
 "tirón al pecho",
@@ -609,6 +625,7 @@ window.CATALOGO = {
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
 "pu": 5,
+"mej": 16,
 "tec": "Palmas enfrentadas. Lleva el agarre al pecho inclinando apenas el torso hacia atrás.",
 "alias": [
 "tirón agarre neutro",
@@ -641,6 +658,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"mej": 19,
 "tec": "Torso inclinado unos 45°, espalda recta. Lleva la barra al ombligo sin levantar el torso.",
 "alias": [
 "barbell row",
@@ -672,6 +690,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"mej": 18,
 "lado": 1,
 "tec": "Mano y rodilla en el banco. Lleva la mancuerna hacia la cadera, no hacia el hombro.",
 "alias": [
@@ -821,6 +840,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "extension_hombro",
 "g": "pullover",
+"mej": 20,
 "tec": "Brazos casi rectos y codos fijos: el movimiento sale del hombro.",
 "alias": [
 "pullover cuerda",
@@ -872,6 +892,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "extension_hombro",
 "g": "pullover",
+"mej": 20,
 "tec": "Codos apenas doblados y fijos. Baja solo hasta donde el hombro esté cómodo.",
 "alias": [
 "dumbbell pullover",
@@ -926,6 +947,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"mej": 21,
 "tec": "Mirando a la máquina, abre los brazos hacia atrás con codos levemente doblados. Sin juntar fuerte los omóplatos.",
 "alias": [
 "mariposa inversa",
@@ -956,6 +978,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"mej": 21,
 "tec": "El pecho queda cerca de los muslos todo el recorrido. Peso liviano.",
 "alias": [
 "pájaros",
@@ -986,6 +1009,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"mej": 24,
 "tec": "Codos quietos al costado. Sube sin balancear el cuerpo y baja lento.",
 "alias": [
 "curl bíceps barra",
@@ -1015,6 +1039,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"mej": 24,
 "tec": "Codos quietos al costado. El cable sigue tirando cuando los brazos están abajo: no sueltes el peso.",
 "alias": [
 "cable curl",
@@ -1042,6 +1067,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_martillo",
+"mej": 26,
 "tec": "Palmas enfrentadas todo el recorrido. Trabaja el bíceps y también el antebrazo.",
 "alias": [
 "hammer curl",
@@ -1071,6 +1097,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"mej": 30,
 "tec": "Pies al ancho de los hombros y rodillas en la dirección de las puntas. Baja todo lo que puedas mantener la espalda firme y los talones en el suelo.",
 "alias": [
 "squat",
@@ -1159,6 +1186,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"mej": 36,
 "tec": "Rodillas apenas dobladas y barra pegada a las piernas. Baja solo hasta donde la espalda siga recta.",
 "alias": [
 "rumano",
@@ -1187,6 +1215,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"mej": 38,
 "tec": "Sube hasta alinear el torso con los muslos y aprieta los glúteos arriba, sin arquear la espalda.",
 "alias": [
 "empuje de cadera",
@@ -1244,6 +1273,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"mej": 31,
 "tec": "El pie de adelante hace el trabajo; el de atrás solo ayuda al equilibrio.",
 "alias": [
 "split squat",
@@ -1274,6 +1304,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"mej": 32,
 "tec": "Paso largo y torso recto. Baja hasta que las dos rodillas queden a unos 90°.",
 "alias": [
 "estocadas",
@@ -1305,6 +1336,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "unilateral_pierna",
 "g": "subida",
+"mej": 35,
 "tec": "Sube al cajón empujando solo con la pierna de arriba, sin impulsarte con la de abajo.",
 "alias": [
 "subidas al cajón",
@@ -1477,6 +1509,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"mej": 36,
 "tec": "Mancuernas pegadas a las piernas y rodillas apenas dobladas. Baja solo hasta donde la espalda siga recta.",
 "alias": [
 "rumano con mancuernas",
@@ -1504,6 +1537,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"mej": 40,
 "tec": "Recorrido completo: pausa de un segundo abajo, con el talón bien bajo, y sube a la punta de los pies.",
 "alias": [
 "pantorrillas de pie",
@@ -1530,6 +1564,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_sentado",
+"mej": 42,
 "tec": "Recorrido completo, con pausa abajo. Con las rodillas dobladas trabaja sobre todo el sóleo.",
 "alias": [
 "pantorrillas sentado",
@@ -1581,6 +1616,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_tronco",
 "g": "crunch",
+"mej": 43,
 "tec": "Enrolla la espalda y deja la cadera quieta: los brazos solo sostienen la cuerda.",
 "alias": [
 "abdominales en polea",
@@ -1715,6 +1751,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_lateral",
 "g": "inclinacion_lateral",
+"mej": 45,
 "tec": "Muévete solo hacia el lado, sin echar el tronco adelante ni atrás. Sube con el costado contrario a la mancuerna.",
 "alias": [
 "side bend",
@@ -1775,6 +1812,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"mej": 22,
 "tec": "Sube los hombros derecho hacia las orejas, sin hacer círculos.",
 "alias": [
 "shrug",
@@ -1803,6 +1841,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"mej": 22,
 "tec": "Mancuernas a los costados y brazos muertos: el movimiento sale solo de los hombros.",
 "alias": [
 "shrug mancuernas",
@@ -1830,6 +1869,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"mej": 22,
 "tec": "El cable sigue tirando abajo: no sueltes de golpe.",
 "alias": [
 "shrug polea",
@@ -1856,6 +1896,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"mej": 22,
 "tec": "Ajusta la altura para partir con los hombros bien abajo y el pecho alto.",
 "alias": [
 "shrug máquina",
@@ -1882,6 +1923,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"mej": 23,
 "tec": "Con la barra atrás, lleva los hombros hacia arriba y un poco hacia atrás.",
 "alias": [
 "shrug por detrás",
@@ -1909,6 +1951,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"mej": 23,
 "tec": "Parte con poco peso: tomar la barra por detrás es más incómodo.",
 "alias": [
 "shrug detrás",
@@ -2014,6 +2057,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "remo_al_menton",
 "g": "remo_menton",
+"mej": 12,
 "tec": "Agarre al ancho de hombros o más y sube solo hasta que los codos queden a la altura de los hombros.",
 "alias": [
 "upright row",
@@ -2043,6 +2087,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "remo_al_menton",
 "g": "remo_menton",
+"mej": 12,
 "tec": "Las mancuernas dejan que cada brazo siga su camino: más cómodo para el hombro que la barra.",
 "alias": [
 "upright row mancuernas",
@@ -2071,6 +2116,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "remo_al_menton",
 "g": "remo_menton",
+"mej": 12,
 "tec": "Párate cerca de la polea para que el cable suba recto y no te tire hacia adelante.",
 "alias": [
 "upright row polea",
@@ -2098,6 +2144,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "remo_al_menton",
 "g": "remo_menton",
+"mej": 12,
 "tec": "La guía lleva la barra: preocúpate de subir los codos, no las manos.",
 "alias": [
 "upright row smith",
@@ -2122,6 +2169,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_muneca",
 "g": "flexion_muneca",
+"mej": 28,
 "tec": "Solo se mueve la muñeca; los antebrazos quedan quietos sobre el banco.",
 "alias": [
 "wrist curl",
@@ -2148,6 +2196,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_muneca",
 "g": "flexion_muneca",
+"mej": 28,
 "tec": "Recorrido completo: deja que las mancuernas rueden hacia los dedos y vuelve a cerrar.",
 "alias": [
 "wrist curl mancuernas",
@@ -2173,6 +2222,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_muneca",
 "g": "flexion_muneca",
+"mej": 28,
 "tec": "Se mueve solo la muñeca. El cable tira parejo todo el recorrido.",
 "alias": [
 "wrist curl cable",
@@ -2221,6 +2271,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "extension_muneca",
 "g": "extension_muneca",
+"mej": 29,
 "tec": "Usa poco peso: hacia este lado la muñeca tiene menos fuerza.",
 "alias": [
 "reverse wrist curl",
@@ -2247,6 +2298,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "extension_muneca",
 "g": "extension_muneca",
+"mej": 29,
 "tec": "Antebrazos apoyados y quietos; mueve solo la mano.",
 "alias": [
 "reverse wrist curl mancuerna",
@@ -2274,6 +2326,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_invertido",
+"mej": 27,
 "tec": "Palmas hacia abajo y muñecas firmes, sin doblarlas. Se usa menos peso que en el curl normal.",
 "alias": [
 "reverse curl",
@@ -2302,6 +2355,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_invertido",
+"mej": 27,
 "tec": "Codos quietos y muñecas rectas. El cable sigue tirando cuando los brazos están abajo.",
 "alias": [
 "reverse curl cable",
@@ -2328,6 +2382,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_invertido",
+"mej": 27,
 "tec": "Los nudillos miran al techo durante toda la subida.",
 "alias": [
 "reverse curl mancuernas",
@@ -2834,6 +2889,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"mej": 1,
 "tec": "Ubica el banco para que la barra caiga en la parte baja del pecho.",
 "alias": [
 "smith bench press",
@@ -2861,6 +2917,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"mej": 1,
 "tec": "Es la máquina que se carga con discos. Pon el mismo peso en cada lado y no despegues la espalda.",
 "alias": [
 "hammer chest press",
@@ -2889,6 +2946,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"mej": 1,
 "tec": "Un pie adelante para tener base y que el cuerpo no se vaya hacia atrás.",
 "alias": [
 "cable chest press",
@@ -2917,6 +2975,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_declinado",
+"mej": 2,
 "tec": "Traba bien los pies antes de sacar la barra. Si vas con mucho peso, pide que alguien te ayude.",
 "alias": [
 "decline bench press",
@@ -2945,6 +3004,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_declinado",
+"mej": 2,
 "tec": "Pide que te pasen las mancuernas o recuéstate con ellas pegadas al pecho.",
 "alias": [
 "decline dumbbell press",
@@ -3116,6 +3176,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"mej": 3,
 "tec": "Banco a unos 30°: mientras más parado el respaldo, más trabaja el hombro y menos el pecho.",
 "alias": [
 "incline bench press",
@@ -3144,6 +3205,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"mej": 3,
 "tec": "Asiento a la altura en que las manillas parten frente a la parte alta del pecho.",
 "alias": [
 "incline chest press",
@@ -3171,6 +3233,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"mej": 3,
 "tec": "Los cables tiran hacia los lados: no dejes que te abran los brazos de golpe.",
 "alias": [
 "incline cable press",
@@ -3251,6 +3314,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"mej": 4,
 "tec": "A diferencia de las mancuernas, el cable sigue tirando también cuando las manos se juntan arriba.",
 "alias": [
 "cable flyes",
@@ -3412,6 +3476,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_suelo",
+"mej": 6,
 "tec": "El suelo corta el recorrido: el hombro se estira menos que en el banco.",
 "alias": [
 "floor press",
@@ -3440,6 +3505,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_suelo",
+"mej": 6,
 "tec": "Haz una pausa corta con los brazos en el suelo: sin rebotar.",
 "alias": [
 "barbell floor press",
@@ -3468,6 +3534,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"mej": 8,
 "tec": "Aprieta glúteos y abdomen para no arquear la espalda.",
 "alias": [
 "overhead press",
@@ -3497,6 +3564,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"mej": 7,
 "tec": "Respaldo casi vertical. Si despegas la espalda para empujar, baja el peso.",
 "alias": [
 "seated military press",
@@ -3525,6 +3593,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"mej": 7,
 "tec": "Ubica el banco para que la barra baje por delante de la cara, sin tocarla.",
 "alias": [
 "smith shoulder press",
@@ -3552,6 +3621,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"mej": 7,
 "tec": "Es la máquina que se carga con discos. Pon el mismo peso en cada lado.",
 "alias": [
 "hammer shoulder press",
@@ -3579,6 +3649,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"mej": 7,
 "tec": "El cable tira parejo de arriba a abajo: baja igual de lento que subes.",
 "alias": [
 "cable shoulder press",
@@ -3607,6 +3678,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"mej": 8,
 "tec": "De pie, el abdomen trabaja para que no arquees la espalda.",
 "alias": [
 "standing dumbbell press",
@@ -3662,6 +3734,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_hombro",
 "g": "elevacion_frontal",
+"mej": 9,
 "tec": "Sube sin echar el cuerpo hacia atrás. Si te balanceas, baja el peso.",
 "alias": [
 "front raise",
@@ -3688,6 +3761,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_hombro",
 "g": "elevacion_frontal",
+"mej": 9,
 "tec": "De espaldas a la polea, el cable tira también cuando el brazo está abajo.",
 "alias": [
 "cable front raise",
@@ -3712,6 +3786,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_hombro",
 "g": "elevacion_frontal",
+"mej": 9,
 "tec": "Toma el disco por los lados, como un volante.",
 "alias": [
 "plate raise",
@@ -3736,6 +3811,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_hombro",
 "g": "elevacion_frontal",
+"mej": 9,
 "tec": "Peso liviano y cuerpo quieto: no te eches hacia atrás.",
 "alias": [
 "barbell front raise",
@@ -3785,6 +3861,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"mej": 11,
 "lado": 1,
 "tec": "Agarrarte de algo firme evita el balanceo: el hombro hace todo el trabajo.",
 "alias": [
@@ -3836,6 +3913,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"mej": 11,
 "lado": 1,
 "tec": "El cable pasa por delante de las piernas y tira también cuando el brazo está abajo.",
 "alias": [
@@ -3891,6 +3969,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"mej": 21,
 "tec": "Cruza los cables: la mano derecha toma la polea izquierda y al revés.",
 "alias": [
 "rear delt fly cable",
@@ -4054,6 +4133,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "rotacion_externa",
 "g": "rotacion_externa",
+"mej": 13,
 "tec": "Peso muy liviano. Una toalla enrollada entre el codo y el cuerpo ayuda a no despegarlo.",
 "alias": [
 "external rotation",
@@ -4079,6 +4159,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "rotacion_externa",
 "g": "rotacion_externa",
+"mej": 13,
 "tec": "Muy liviano y lento: se mueve solo el antebrazo.",
 "alias": [
 "external rotation dumbbell",
@@ -4443,6 +4524,7 @@ window.CATALOGO = {
 "pat": "empuje_horizontal",
 "g": "press_cerrado",
 "pu": 3,
+"mej": 5,
 "tec": "Manos al ancho de los hombros, no más juntas: así cuidas las muñecas.",
 "alias": [
 "close grip bench",
@@ -4471,6 +4553,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_cerrado",
+"mej": 5,
 "tec": "La guía mantiene la barra en su camino: preocúpate solo de los codos.",
 "alias": [
 "smith close grip",
@@ -4498,6 +4581,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_cerrado",
+"mej": 5,
 "tec": "Aprieta una mancuerna contra la otra durante todo el recorrido.",
 "alias": [
 "close grip dumbbell press",
@@ -4523,6 +4607,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_tumbado",
+"mej": 14,
 "tec": "Codos apuntando al techo y quietos. Parte liviano: las mancuernas bajan cerca de la cara.",
 "alias": [
 "dumbbell skullcrusher",
@@ -4548,6 +4633,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_tumbado",
+"mej": 14,
 "tec": "Como el press francés, pero el cable tira también cuando los brazos están arriba.",
 "alias": [
 "lying cable extension",
@@ -4629,6 +4715,7 @@ window.CATALOGO = {
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
 "pu": 7,
+"mej": 17,
 "tec": "Con las palmas hacia ti trabaja más el bíceps que en la dominada normal.",
 "alias": [
 "chin up",
@@ -4659,6 +4746,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"mej": 15,
 "tec": "Más peso en la máquina es más ayuda: anota cuántos kilos te ayuda.",
 "alias": [
 "assisted pull up",
@@ -4690,6 +4778,7 @@ window.CATALOGO = {
 "g": "tiron_vertical",
 "dif": 1,
 "pu": 7,
+"mej": 15,
 "tec": "Agrega peso cuando ya te salen varias dominadas limpias. Recorrido completo siempre.",
 "alias": [
 "weighted pull ups",
@@ -4745,6 +4834,7 @@ window.CATALOGO = {
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
 "pu": 5,
+"mej": 17,
 "tec": "Palmas hacia ti. Lleva los codos hacia las costillas, sin echarte hacia atrás.",
 "alias": [
 "underhand pulldown",
@@ -4830,6 +4920,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"mej": 19,
 "tec": "Espalda recta y torso quieto: los codos van hacia atrás.",
 "alias": [
 "bent over dumbbell row",
@@ -4893,6 +4984,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"mej": 19,
 "tec": "La barra solo sube y baja: párate cerca para que quede bajo tus hombros.",
 "alias": [
 "smith row",
@@ -4954,6 +5046,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"mej": 18,
 "lado": 1,
 "tec": "Deja que el hombro se vaya un poco adelante y luego tira con el codo.",
 "alias": [
@@ -5098,6 +5191,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "extension_hombro",
 "g": "pullover",
+"mej": 20,
 "tec": "Codos doblados y fijos: el movimiento sale solo del hombro.",
 "alias": [
 "barbell pullover",
@@ -5186,6 +5280,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"mej": 24,
 "tec": "Codos quietos al costado. Si balanceas el cuerpo, baja el peso.",
 "alias": [
 "barbell curl",
@@ -5213,6 +5308,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"mej": 24,
 "tec": "Gira la palma hacia arriba mientras subes: el bíceps también hace ese giro.",
 "alias": [
 "dumbbell curl",
@@ -5322,6 +5418,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"mej": 25,
 "tec": "Brazos pegados al cojín. Abajo frena: no estires los codos de golpe.",
 "alias": [
 "preacher curl",
@@ -5350,6 +5447,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"mej": 25,
 "tec": "El codo va en línea con el eje de la máquina.",
 "alias": [
 "machine preacher curl",
@@ -5377,6 +5475,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"mej": 25,
 "lado": 1,
 "tec": "Un brazo a la vez: así el más fuerte no ayuda al otro. Abajo, frena.",
 "alias": [
@@ -5405,6 +5504,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"mej": 25,
 "tec": "Con el cable cuesta también arriba, donde con la barra casi no pesa.",
 "alias": [
 "cable preacher curl",
@@ -5459,6 +5559,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_martillo",
+"mej": 26,
 "tec": "Palmas enfrentadas todo el recorrido y codos quietos.",
 "alias": [
 "rope hammer curl",
@@ -5647,6 +5748,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"mej": 30,
 "tec": "Pies un poco adelante de la barra, para bajar sin inclinarte tanto.",
 "alias": [
 "smith squat",
@@ -5706,6 +5808,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"mej": 30,
 "tec": "Mancuernas a los costados y espalda recta. Los talones no se levantan.",
 "alias": [
 "dumbbell squat",
@@ -5962,6 +6065,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"mej": 34,
 "tec": "El paso hacia atrás suele ser más fácil de controlar que el paso adelante. Torso recto.",
 "alias": [
 "reverse lunge",
@@ -5989,6 +6093,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"mej": 32,
 "tec": "Primero el equilibrio y después el peso. Torso recto.",
 "alias": [
 "barbell lunge",
@@ -6016,6 +6121,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"mej": 33,
 "tec": "Avanza en línea recta, con los pies al ancho de la cadera para no perder el equilibrio.",
 "alias": [
 "walking lunge",
@@ -6042,6 +6148,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"mej": 31,
 "tec": "El equilibrio lo pone la guía, pero la pierna de adelante hace el trabajo.",
 "alias": [
 "smith split squat",
@@ -6068,6 +6175,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "unilateral_pierna",
 "g": "subida",
+"mej": 35,
 "tec": "Sube empujando con la pierna de arriba, sin impulsarte con la de abajo.",
 "alias": [
 "barbell step up",
@@ -6291,6 +6399,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"mej": 36,
 "tec": "La barra sube y baja en línea recta: párate para que quede rozando las piernas.",
 "alias": [
 "smith rdl",
@@ -6394,6 +6503,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"mej": 39,
 "tec": "Como el hip thrust, pero desde el suelo: el recorrido es más corto.",
 "alias": [
 "glute bridge",
@@ -6633,6 +6743,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"mej": 37,
 "lado": 1,
 "tec": "Cadera pareja, mirando al suelo. La pierna libre sube en línea con el torso.",
 "alias": [
@@ -6660,6 +6771,7 @@ window.CATALOGO = {
 "fat": "media",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"mej": 38,
 "tec": "En el Smith la barra no rueda. Pon un cojín sobre la cadera.",
 "alias": [
 "smith hip thrust",
@@ -6685,6 +6797,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"mej": 40,
 "tec": "Pon un disco o un step bajo las puntas para que el talón pueda bajar más.",
 "alias": [
 "smith calf raise",
@@ -6709,6 +6822,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"mej": 41,
 "lado": 1,
 "tec": "Una pierna a la vez. La mano libre es solo para el equilibrio.",
 "alias": [
@@ -6758,6 +6872,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"mej": 40,
 "tec": "Rodillas estiradas, sin trabarlas. Si pierdes el equilibrio, hazlo en el Smith.",
 "alias": [
 "barbell calf raise",
@@ -6782,6 +6897,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_sentado",
+"mej": 42,
 "tec": "Con la rodilla doblada trabaja sobre todo el sóleo. Sirve si no hay máquina.",
 "alias": [
 "seated dumbbell calf raise",
@@ -6830,6 +6946,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_tronco",
 "g": "crunch",
+"mej": 43,
 "tec": "Enrolla la espalda; los brazos solo sostienen.",
 "alias": [
 "ab machine",
@@ -6903,6 +7020,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_tronco",
 "g": "elevacion_piernas",
+"mej": 44,
 "tec": "Despega la cadera del suelo: si solo mueves las piernas, el abdomen casi no trabaja.",
 "alias": [
 "reverse crunch",
@@ -7000,6 +7118,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_tronco",
 "g": "elevacion_piernas",
+"mej": 44,
 "tec": "Parte con muy poco peso: el cable tira de las piernas todo el tiempo.",
 "alias": [
 "cable reverse crunch",
@@ -7179,6 +7298,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_lateral",
 "g": "inclinacion_lateral",
+"mej": 45,
 "tec": "Muévete solo de lado, sin girar ni inclinarte hacia adelante.",
 "alias": [
 "cable side bend",
@@ -7234,6 +7354,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_lateral",
 "g": "inclinacion_lateral",
+"mej": 45,
 "tec": "Peso moderado y sin rebote: la barra larga tiende a balancearse.",
 "alias": [
 "barbell side bend",
@@ -7367,6 +7488,7 @@ window.CATALOGO = {
 "fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_declinado",
+"mej": 2,
 "tec": "Empuja hacia adelante y un poco hacia abajo, con la espalda pegada.",
 "alias": [
 "decline chest press",
@@ -7599,6 +7721,7 @@ window.CATALOGO = {
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
 "pu": 7,
+"mej": 16,
 "tec": "Palmas enfrentadas: para mucha gente es el agarre más cómodo.",
 "alias": [
 "neutral grip pull up",
@@ -7955,6 +8078,7 @@ window.CATALOGO = {
 "pat": "unilateral_pierna",
 "g": "zancada",
 "fac": 1,
+"mej": 33,
 "tec": "Sirve para aprender el movimiento o entrar en calor antes de cargar.",
 "alias": [
 "walking lunge",
@@ -7980,6 +8104,7 @@ window.CATALOGO = {
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
 "fac": 1,
+"mej": 39,
 "tec": "Aprieta los glúteos arriba y no arquees la espalda para subir más.",
 "alias": [
 "glute bridge",
@@ -8032,6 +8157,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_sentado",
+"mej": 42,
 "tec": "Pon una toalla o un cojín bajo la barra. Trabaja sobre todo el sóleo.",
 "alias": [
 "seated barbell calf raise",
@@ -8055,6 +8181,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"mej": 40,
 "tec": "Pausa corta arriba y abajo, sin rebotar.",
 "alias": [
 "dumbbell calf raise",
@@ -8324,6 +8451,7 @@ window.CATALOGO = {
 "pat": "unilateral_pierna",
 "g": "zancada",
 "fac": 1,
+"mej": 34,
 "tec": "El peso queda en la pierna de adelante. Da el paso largo y baja recto.",
 "alias": [
 "reverse lunge",
@@ -8352,6 +8480,7 @@ window.CATALOGO = {
 "pat": "unilateral_pierna",
 "g": "zancada",
 "fac": 1,
+"mej": 31,
 "tec": "El pie de atrás solo ayuda al equilibrio: empuja con el de adelante.",
 "alias": [
 "bodyweight bulgarian split squat",
@@ -8379,6 +8508,7 @@ window.CATALOGO = {
 "pat": "unilateral_pierna",
 "g": "subida",
 "fac": 1,
+"mej": 35,
 "tec": "Usa una silla firme apoyada contra la pared. Sube con la pierna de arriba, sin impulsarte con la de abajo.",
 "alias": [
 "step up",
@@ -8435,6 +8565,7 @@ window.CATALOGO = {
 "pat": "bisagra_cadera",
 "g": "rumano",
 "fac": 1,
+"mej": 37,
 "lado": 1,
 "tec": "La cadera mira al suelo todo el rato. Si pierdes el equilibrio, toca una pared con un dedo.",
 "alias": [
@@ -8486,6 +8617,7 @@ window.CATALOGO = {
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
 "fac": 1,
+"mej": 40,
 "tec": "Con la punta de los pies en un escalón, el talón baja más y el recorrido es completo.",
 "alias": [
 "bodyweight calf raise",
@@ -8510,6 +8642,7 @@ window.CATALOGO = {
 "fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"mej": 41,
 "lado": 1,
 "tec": "Haz las mismas repeticiones con cada pierna y parte por la más débil.",
 "alias": [
@@ -10860,6 +10993,252 @@ window.CATALOGO = {
 "giro_carga"
 ],
 "d": "Se hace de pie y con peso."
+}
+},
+"MOVIMIENTO": {
+"press_plano": "empujas hacia adelante",
+"press_declinado": "empujas hacia adelante y abajo",
+"press_inclinado": "empujas hacia adelante y arriba",
+"fondos_pecho": "bajas y subes el cuerpo, inclinado hacia adelante",
+"apertura_plana": "cierras los brazos frente al pecho",
+"apertura_inclinada": "cierras los brazos hacia adelante y arriba",
+"pullover_pecho": "llevas los brazos de atrás de la cabeza al pecho",
+"press_cerrado": "empujas con las manos juntas",
+"press_suelo": "empujas acostado en el suelo",
+"fondos_triceps": "bajas y subes el cuerpo, derecho",
+"fondos_banco": "bajas y subes con las manos detrás",
+"press_hombro": "empujas sobre la cabeza",
+"press_landmine": "empujas en diagonal hacia arriba",
+"push_press": "empujas sobre la cabeza con ayuda de las piernas",
+"elevacion_frontal": "subes los brazos hacia adelante",
+"elevacion_lateral": "subes los brazos hacia los lados",
+"elevacion_y": "subes los brazos en forma de Y",
+"remo_menton": "subes las manos pegadas al cuerpo",
+"rotacion_externa": "giras el brazo hacia afuera",
+"press_cubano": "giras el brazo hacia afuera y empujas arriba",
+"rotacion_interna": "giras el brazo hacia adentro",
+"triceps_costado": "estiras el codo con el brazo al costado",
+"patada_triceps": "estiras el codo con el brazo atrás",
+"triceps_tumbado": "estiras el codo acostado",
+"press_jm": "estiras el codo y empujas a la vez",
+"flexion_esfinge": "estiras los codos para subir el cuerpo",
+"triceps_arriba": "estiras el codo con el brazo sobre la cabeza",
+"tiron_vertical": "tiras de arriba hacia abajo",
+"remo_alto": "tiras en diagonal, de arriba hacia ti",
+"muscle_up": "tiras hacia abajo y terminas empujando",
+"remo_apoyado": "tiras hacia ti, sin cargar la espalda baja",
+"remo_inclinado": "tiras hacia ti, inclinado y sin apoyo",
+"pullover": "bajas los brazos casi rectos",
+"vuelo_posterior": "abres los brazos hacia atrás",
+"tiron_cara": "tiras hacia la cara",
+"remo_posterior": "tiras hacia ti con los codos abiertos",
+"encogimientos": "subes los hombros",
+"dominada_escapular": "bajas los hombros colgado",
+"retraccion_escapular": "juntas los hombros atrás",
+"curl_costado": "doblas el codo con el brazo al costado",
+"curl_adelante": "doblas el codo con el brazo adelante",
+"curl_atras": "doblas el codo con el brazo atrás",
+"curl_martillo": "doblas el codo con las palmas enfrentadas",
+"curl_invertido": "doblas el codo con las palmas abajo",
+"flexion_muneca": "doblas la muñeca hacia la palma",
+"rodillo_muneca": "enrollas la carga con las muñecas",
+"extension_muneca": "doblas la muñeca hacia atrás",
+"curl_dedos": "cierras los dedos con carga",
+"pinza": "aprietas la carga con los dedos",
+"acarreo": "caminas cargando peso",
+"sentadilla": "bajas y subes de pie",
+"prensa": "empujas con las piernas, con la carga guiada",
+"sentadilla_salto": "bajas y saltas",
+"zancada": "bajas y subes con una pierna adelante",
+"subida": "subes a un cajón",
+"una_pierna": "bajas y subes con una sola pierna",
+"extension_rodilla": "estiras la rodilla sentado",
+"sissy": "estiras la rodilla sosteniendo tu cuerpo",
+"flexion_cadera": "subes la rodilla hacia el tronco",
+"sentadilla_sumo": "bajas y subes con las piernas bien abiertas",
+"zancada_lateral": "bajas hacia un lado",
+"aduccion_cadera": "juntas las piernas",
+"copenhague": "sostienes el cuerpo apretando la pierna",
+"abduccion_cadera": "abres las piernas",
+"rumano": "te inclinas desde la cadera, casi sin doblar las rodillas",
+"extension_cadera_banco": "subes el tronco apoyado en el banco",
+"pull_through": "te inclinas desde la cadera, con la carga detrás",
+"peso_muerto": "levantas la carga desde abajo",
+"swing": "balanceas la carga con la cadera",
+"empuje_cadera": "subes la cadera",
+"patada_gluteo": "llevas la pierna hacia atrás",
+"curl_femoral": "doblas la rodilla contra la carga",
+"curl_femoral_suelo": "doblas la rodilla con la cadera en el aire",
+"curl_nordico": "frenas tu cuerpo con las rodillas",
+"gemelos_rodilla_recta": "subes los talones con la pierna estirada",
+"gemelos_sentado": "subes los talones con la rodilla doblada",
+"buenos_dias": "te inclinas con la carga en la espalda",
+"rack_pull": "levantas la carga desde media altura",
+"extension_lumbar": "arqueas la espalda hacia arriba",
+"pajaro_perro": "estiras un brazo y la pierna contraria",
+"crunch": "acercas las costillas a la cadera",
+"elevacion_piernas": "subes las piernas",
+"abdominal_completo": "subes el tronco completo",
+"rueda": "estiras el cuerpo sin arquear la espalda",
+"plancha": "mantienes el tronco firme",
+"anti_rotacion": "resistes el giro",
+"plancha_hombros": "resistes el giro en posición de plancha",
+"inclinacion_lateral": "te inclinas hacia un lado",
+"oblicuo_suelo": "te doblas hacia un lado, acostado",
+"plancha_lateral": "sostienes el cuerpo de lado",
+"giro_carga": "giras el tronco de pie",
+"giro_suelo": "giras el tronco en el suelo"
+},
+"ESTUDIOS": {
+"schanke2012": {
+"autor": "Schanke",
+"anio": 2012,
+"midio": "activacion",
+"muestra": "14 personas",
+"musculo": "el pecho",
+"valores": {
+"press_banca_barra": 100,
+"press_banca_maquina": 79,
+"flexiones": 61,
+"flexiones_anillas": 63,
+"pec_deck": 98,
+"cruce_polea": 93
+},
+"url": "https://www.acefitness.org/certifiednewsarticle/2884/ace-sponsored-research-top-3-most-effective-chest-exercises/"
+},
+"edelburg2017": {
+"autor": "Edelburg",
+"anio": 2017,
+"midio": "activacion",
+"muestra": "19 personas",
+"musculo": "la espalda",
+"valores": {
+"jalon_pecho": 88,
+"dominadas": 108,
+"dominadas_supinas": 105,
+"remo_barra": 91,
+"remo_polea_baja": 90,
+"remo_invertido": 83,
+"remo_trx": 49
+},
+"url": "https://minds.wisc.edu/server/api/core/bitstreams/fbcbc957-be96-4dd5-8358-1cfb6e570f13/content"
+},
+"boehler2011": {
+"autor": "ACE",
+"anio": 2011,
+"midio": "activacion",
+"muestra": "15 personas",
+"musculo": "el tríceps",
+"valores": {
+"flexiones_diamante": 100,
+"press_cerrado_barra": 62,
+"patada_triceps": 87,
+"triceps_polea_barra": 67,
+"press_frances": 62
+},
+"url": "https://acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises"
+},
+"mckenzie2022": {
+"autor": "McKenzie",
+"anio": 2022,
+"midio": "activacion",
+"muestra": "13 personas",
+"musculo": "el tríceps",
+"valores": {
+"fondos_paralelas": 1.04,
+"fondos_banco": 0.83
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
+},
+"andersen2018": {
+"autor": "Martín-Fuentes",
+"anio": 2020,
+"midio": "activacion",
+"muestra": "19 estudios",
+"musculo": "el femoral",
+"valores": {
+"peso_muerto": 108,
+"peso_muerto_hexagonal": 83
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046193/"
+},
+"escamilla2002": {
+"autor": "Martín-Fuentes",
+"anio": 2020,
+"midio": "activacion",
+"muestra": "19 estudios",
+"musculo": "el femoral",
+"valores": {
+"peso_muerto": 28,
+"peso_muerto_sumo": 29
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046193/"
+},
+"kinoshita2023": {
+"autor": "Kinoshita",
+"anio": 2023,
+"midio": "crecimiento",
+"muestra": "14 personas, 12 semanas",
+"musculo": "el gemelo",
+"nota": "por el lado de afuera",
+"titular": "De pie, el gemelo creció mucho más que sentado",
+"valores": {
+"gemelos_de_pie": 12.4,
+"gemelos_sentado": 1.7
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/"
+},
+"maeo2021": {
+"autor": "Maeo",
+"anio": 2021,
+"midio": "crecimiento",
+"muestra": "20 personas, 12 semanas",
+"musculo": "el femoral",
+"titular": "Sentado, el femoral creció más que acostado",
+"valores": {
+"curl_femoral_sentado": 14.1,
+"curl_femoral_tumbado": 9.3
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179/"
+},
+"larsen2025": {
+"autor": "Larsen",
+"anio": 2025,
+"midio": "crecimiento",
+"muestra": "24 personas, 8 semanas",
+"musculo": "el hombro",
+"titular": "Con polea o mancuernas, el hombro creció casi igual",
+"valores": {
+"lateral_polea": 4.6,
+"lateral_mancuernas": 3.9
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277279/"
+},
+"enes2024": {
+"autor": "Enes",
+"anio": 2024,
+"midio": "crecimiento",
+"muestra": "24 personas, 12 semanas",
+"musculo": "el muslo",
+"titular": "Con la barra adelante o atrás, el muslo creció casi igual",
+"valores": {
+"sentadilla_frontal": 5.1,
+"sentadilla": 4.4
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11235860/"
+},
+"attarieh2025": {
+"autor": "Attarieh",
+"anio": 2025,
+"midio": "crecimiento",
+"muestra": "15 personas, 10 semanas",
+"musculo": "el bíceps",
+"titular": "Con el brazo adelante o atrás, el bíceps creció casi igual",
+"valores": {
+"curl_predicador_polea": 7,
+"curl_polea_atras": 9
+},
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/"
 }
 }
 };
