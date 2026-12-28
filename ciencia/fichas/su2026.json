@@ -1,0 +1,31 @@
+{
+ "clave": "su2026",
+ "titulo": "Neuromuscular coordination and biomechanical characteristics of push-up performance in elite and non-elite gymnasts",
+ "autores": [
+  "Su Yiping",
+  "Ge Yan",
+  "Alhussin Alali Ahmad",
+  "Wu Runping",
+  "Su Zhanguo"
+ ],
+ "anio": 2026,
+ "revista": "Front Physiol",
+ "cita": "Front Physiol. 2026 Dec 4;17:1989588. doi: 10.3389/fphys.2026.1989588",
+ "doi": "10.3389/fphys.2026.1989588",
+ "pmid": "43213822",
+ "pmcid": "PMC13881591",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881591/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Abajo, el codo llega cerca de 90 grados (86 en gimnastas de élite, 94 en el resto), con el cuerpo recto de cabeza a talones"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC13881591.txt",
+ "mapa_postura": [
+  "flexion_codo"
+ ],
+ "otros_enlaces": []
+}

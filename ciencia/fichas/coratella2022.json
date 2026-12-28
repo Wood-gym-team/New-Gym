@@ -1,0 +1,29 @@
+{
+ "clave": "coratella2022",
+ "titulo": "An Electromyographic Analysis of Romanian, Step-Romanian, and Stiff-Leg Deadlift: Implication for Resistance Training",
+ "autores": [
+  "Coratella Giuseppe",
+  "Tornatore Gianpaolo",
+  "Longo Stefano",
+  "Esposito Fabio",
+  "Cè Emiliano"
+ ],
+ "anio": 2022,
+ "revista": "Int J Environ Res Public Health",
+ "cita": "Int J Environ Res Public Health. 2022 Feb 8;19(3):1903. doi: 10.3390/ijerph19031903",
+ "doi": "10.3390/ijerph19031903",
+ "pmid": "35162922",
+ "pmcid": "PMC8835508",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8835508/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "10 fisicoculturistas",
+ "resultado": [
+  "En el peso muerto rumano y el de piernas rígidas trabajan glúteo mayor, isquiotibiales y espalda baja; el de piernas rígidas carga más el glúteo y el rumano, el semitendinoso."
+ ],
+ "limites": "Mide activación.",
+ "lectura": "texto",
+ "texto": "textos/PMC8835508.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

@@ -1,0 +1,27 @@
+{
+ "clave": "thorborg2016",
+ "titulo": null,
+ "autores": [
+  "Thorborg et al. 2016"
+ ],
+ "anio": 2016,
+ "revista": null,
+ "cita": "Thorborg et al. 2016",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://link.springer.com/article/10.1007/s00167-015-3583-y",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Seis semanas de flexión de cadera con banda subieron 17% la fuerza de los flexores de cadera"
+ ],
+ "limites": "Falta copiar el título y los autores completos.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "cadera_banda_fuerza"
+ ],
+ "otros_enlaces": []
+}

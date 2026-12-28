@@ -1,0 +1,400 @@
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: J Int Soc Sports Nutr
+Journal ID: J Int Soc Sports Nutr
+NLM Journal ID: 101234168
+
+Journal of the International Society of Sports Nutrition
+
+EISSN: 1550-2783
+Publisher: Taylor & Francis
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC12107660
+PMID: 40405489
+DOI: 10.1080/15502783.2025.2507949
+Article ID: 2507949
+Article version: 1
+Article version: Version of Record
+Subjects: Review Article, Review Article
+
+Comparison of concurrent, resistance, or aerobic training on body fat loss: a systematic review and meta-analysis
+
+K. LAFONTANT ET AL.
+
+JOURNAL OF THE INTERNATIONAL SOCIETY OF SPORTS NUTRITION
+
+https://orcid.org/0000-0002-8756-9827 Lafontant Kworweinski a b
+https://orcid.org/0009-0009-7204-1657 Rukstela Alexa a
+https://orcid.org/0000-0003-4253-0424 Hanson Ardis c
+https://orcid.org/0000-0001-8989-911X Chan Janet c
+Alsayed Yasamian a
+Ayers-Creech Wayne A. a
+https://orcid.org/0009-0003-4230-8564 Bale Cassidy a
+Ohigashi Yuto a
+https://orcid.org/0009-0009-9510-979X Solis John a
+Shelton Gretchen a
+Alur Indira a
+Resler Cassandra a
+Heath Andrew a
+Ericksen Savannah a
+https://orcid.org/0000-0001-6896-5552 Forbes Scott C. d
+https://orcid.org/0000-0002-4106-3871 Campbell Bill I. a
+a University of South Florida , Performance & Physique Enhancement Lab, Exercise Science Program , Tampa , FL , USA
+b University of Central Florida , Physiology of Work and Exercise Response (POWER) Lab, Institute of Exercise Physiology and Rehabilitation Sciences , Orlando , FL , USA
+c University of South Florida , USF Health Libraries , Tampa , FL , USA
+d Brandon University , Department of Physical Education Studies , Brandon , Manitoba , Canada
+CONTACT Bill I. Campbell University of South Florida, Performance & Physique Enhancement Lab, USF College of Education, Exercise Science Program, 4202 E. Fowler Ave., PED 206, Tampa, FL, 33620
+Electronic publication date: 2025 May 22
+Publication date: 2025
+Volume: 22
+Issue: 1
+Electronic Location ID: 2507949
+Copyright: © 2025 The Author(s). Published by Informa UK Limited, trading as Taylor & Francis Group.
+Copyright year: 2025
+Copyright holder: The Author(s)
+License: This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/4.0/), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited. The terms on which this article has been published allow the posting of the Accepted Manuscript in a repository by the author(s) or with their consent.
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Keywords: Interference effect, body composition, lean body mass, bodyfat, exercise selection
+
+Support: Florida Education Fund 10.13039/100005819 The Florida Education Fund provided funding to assist with the costs associated with this research.
+
+Figure count: 29
+Table count: 1
+Reference count: 68
+Page count: 1
+
+==============================
+ABSTRACT
+
+Background
+
+This systematic review and meta-analysis compared the differential effects of resistance training (RT), aerobic training (AT), and concurrent training (CT) on body mass and body fat loss in metabolically healthy individuals.
+
+Methods
+
+A systematic search of PubMed, SportDiscus, and Web of Science databases for randomized controlled trials published between January 1980 and January 2023, comparing RT, AT, and CT in healthy adults was conducted. Primary outcomes of interest included changes in fat mass and body fat percentage; secondary outcomes were body mass and fat-free mass (FFM). Sub-analyses on intervention duration (< or ≥ 10 weeks), CT timing (aerobic and resistance exercises done on the same day versus different days within a week), and workload matching (equating workloads between AT, RT, and CT), were conducted. Study protocols followed PRISMA 2020 guidelines and were pre-registered on PROSPERO (CRD42023396530).
+
+Results
+
+In total, 36 studies with 1564 participants were included in the systematic review, with only 31 studies included in the meta-analysis due to missing data. For studies lasting at least 10 weeks, AT outperformed RT in reducing body mass (mean difference (MD) = -1.82 kg [95% CI = -2.72 to −0.93]; p < 0.001) and fat mass (MD = -1.06 kg [95% CI = -1.88 to −0.24]; p = 0.01) but led to less FFM retention (MD = - 0.88 kg [95% CI = -1.73 to −0.03], p = 0.04). CT reduced significantly more fat mass compared to RT (MD: −1.09 kg [95% CI = -0.27 to −1.91]; p = 0.009). No significant differences were found between CT, AT, and RT in altering body fat percentage (p > 0.05). For studies shorter than 10 weeks, no significant differences were noted across exercise modalities (p > 0.05). Under conditions where AT, RT, and CT workloads were matched, similar fat mass, body mass, body fat percentage, and FFM changes were observed between exercise modalities (p > 0.05). Similar body mass and body fat percentage loss was observed between same-day and different-day CT (p > 0.05); body fat mass loss only differed in a single study (n = 1) when comparing RT to different-day CT (aerobic and resistance exercises done on different days within a week).
+
+Conclusions
+
+While there are no differences in percent body fat loss between exercise modes, AT and CT are more effective than RT alone in reducing absolute fat mass; however, RT neither improved nor impeded fat mass loss when incorporated into CT. Combining aerobic and resistance exercises on the same-day or different-day does not appear to influence the effectiveness of CT. When exercise interventions are short in duration (<10 weeks), there does not appear to be a difference in fat loss between exercise modalities. These results support the concurrent use of aerobic and resistance exercises for fat mass reduction, as well as an emphasis on workload and duration when programming exercise for fat loss.
+
+1. Introduction
+
+A combination of adequate nutrition and exercise is the recommended approach to reducing body fat, with both aerobic and resistance exercise modalities being purported as effective forms of exercise [1]. Concurrent training (CT), defined as the combination of resistance training (RT) and aerobic training (AT) within a single week of training [2], has been investigated for its effects on maximal strength, aerobic performance, and gains in fat-free mass (FFM) compared to AT and RT [2,3]. However, less attention has been given to body fat changes with CT [2,3].
+
+Both AT and RT are suggested to augment fat loss by increasing energy expenditure and, by extension, inducing a state of negative energy balance. AT typically involves whole body repetitive and continuous exercise at a moderate-to-vigorous intensity [4]. RT directly impacts the musculoskeletal system, increasing skeletal muscle mass, which is an important site of metabolic activity [4]. However, it is not well understood if the combination of aerobic and resistance exercise can lead to a greater reduction in body fat than either strategy alone. With exercise modality being one of the main components of the FITT principle (frequency, intensity, time, and type) of exercising programming [4], an increased understanding of potential differing effects between exercise types may impact the choices that clinicians and fitness professionals make when programming exercise for patients and/or athletes. Specifically, more information is needed on how decisions that clinicians and fitness professionals can make regarding exercise programming can impact body fat loss outcomes, including the duration of their intervention, the timing of when aerobic and resistance exercises are included within a CT program, and if considerations should be made toward equating workloads between aerobic and resistance exercises during CT (i.e. “work-matched CT”).
+
+To our knowledge, there have been three systematic reviews published that directly compared training adaptations between AT, RT, and CT [3,5,6]. Although, none of these systematic reviews included body fat changes as an outcome variable. Furthermore, one standalone meta-analysis on CT included a calculation of mean effect size changes in body fat mass; however, the inclusion criteria appeared to be limited to studies that reported measures of strength, power, and/or hypertrophy [7]. In addition, the authors did not report their search strategy for the inclusion/exclusion criteria [7].
+
+The designs of previous systematic reviews have not allowed for the research question to be answered robustly. For these reasons, the primary purpose of this systematic review and meta-analysis was to examine studies from 1980 – when the earliest available and foundational study on CT was published [8] – through to 25 January 2023, that directly compared the effects of RT alone, AT alone, and CT on changes in body fat. To provide a comprehensive report on body composition changes, we also included studies that compared the effects of RT, AT, and CT on body mass and/or FFM. Additionally, we included sub-analyses focused on the other aspects of the FITT principle – frequency (when CT training sessions are programmed), intensity (whether workloads are matched between conditions), and time (length of exercise intervention). Lastly, potential biological sex differences were explored if sufficient data was available. Given the differing mechanisms behind aerobic and resistance exercises augmenting energy expenditure, we hypothesized that CT would differ in body fat changes compared to AT and RT alone regardless of intervention duration, CT timing, and work-matched CT protocols.
+
+2. Methods
+
+This systematic review and meta-analysis was conducted in accordance with the 2020 version of the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) checklist [9]. Study inclusion criteria and methods were specified a priori and pre-registered on PROSPERO (CRD42023396530). Prior to data analysis, the decision was made to include sub-analysis comparisons based on work-matched CT, CT timing/scheduling (i.e. when AT and RT sessions were scheduled within a given week), and intervention duration. These sub-analyses were added to the PROSPERO protocol after pre-registration.
+
+2.1. Search strategy
+
+PubMed, SportDiscus, and Web of Science databases were searched to identify all relevant articles published up until 25 January 2023, with the following search concepts: “aerobic training,” “resistance training,” “concurrent training,” and “randomized controlled trial.” The reference lists of included studies were also searched for additional relevant articles. Unpublished research was not included in this systematic review and meta-analysis. The search string used for PubMed is available in Appendix A.
+
+2.2. Identification and study selection
+
+In line with the PICO (population, intervention, control, outcomes) acronym, all studies had to meet the following criteria to be included in the study: P) all participants had to be metabolically healthy adult humans (i.e. at least 18 years of age and free from metabolic diseases that would alter body composition, such as cancer or diabetes mellitus); I) the study had to be at least four weeks in duration, include a CT group in which aerobic and resistance exercises both occurred within the same week; C) the study had to be a randomized controlled trial in which a CT group was compared to an AT alone active control group (utilizing any form of aerobic exercise) and a RT alone active control group (utilizing free weights and/or weight machines); O) body mass, body fat mass and/or body fat percentage had to be reported at baseline and post-intervention. A secondary outcome measure of FFM was also extracted. If outcome variables were not reported as means ± standard deviation or standard error, the corresponding authors were contacted to obtain the data. In instances where those authors did not respond, the respective studies were included in the systematic review but not the meta-analysis. Studies that included animals, adolescents/children, or metabolically unhealthy participants were excluded from the systematic review and meta-analysis.
+
+Database results were imported into a screening tool (Rayyan, Rayyan Systems, Cambridge, MA, USA). With the exceptions of AH, JC, and SF, all authors participated in title and abstract screening, which was completed in pairs. All authors were tested for inter-rater reliability prior to beginning screening using a subset of 10 studies. Percent agreement was calculated by determining the proportion of cases in which all raters agreed on their assessments out of the total number of cases evaluated. Across the 10 studies involving 110 individual assessments (10 studies × 11 raters), raters unanimously agreed on the correct responses in 109 cases, resulting in a percent agreement of approximately 99.1% [10]. In cases of disagreement within pairs, KL served as the tiebreaker. All reports that were deemed eligible or potentially eligible from the title and abstract screening had their full text screened to confirm eligibility. Full text screening was done by group consensus with the same authors that completed title and abstract screening. EndNote version 20 (Clarivate Analytics, London, UK) was used for all full-text screening.
+
+2.3. Risk of bias assessment
+
+Risk of bias due to study quality was assessed using the Physiotherapy Evidence Database (PEDro) scale [11]. The original PEDro scale consists of 11 dichotomous questions of which 10 are evaluated [11]. Scoring ranges from 0 to 10 where a higher score indicates a lower risk of bias [11]. Given that the assessors are rarely blinded, and that it is impossible to blind the participants in supervised exercise interventions, we elected to remove items 5–7 from the scale, which are specific to blinding. With the removal of these items, the maximum result on the modified PEDro 8-point scale was 7 (i.e. the first item is not included in the total score). The qualitative methodology ratings were adjusted similar to that used in previous exercise-related systematic reviews as follows: 6–7 = “excellent;” 5 = “good;” 4 = “moderate;” and 0–3 = “poor” [12,13]. Risk of bias was assessed by BIC and KL, with AR serving as a tiebreaker in cases of disagreement. No studies were excluded due to this quality assessment. Additionally, funnel plots were generated and visually inspected for publication bias (see Appendix B).
+
+2.4. Data extraction
+
+Data were extracted and organized into a Microsoft Excel spreadsheet (Version 2310, Microsoft Corporation, Redmond, WA, USA) independently by BIC and KL; any disagreements were reviewed and resolved by consensus with all authors, with the exceptions of AH, JC, and SF. Descriptive data regarding study design, as well as sample size, age, sex, and training status were extracted from each study. Baseline and post-intervention measures of body fat mass and body fat percentage were the primary outcome variables. Secondary outcome variables included body mass and FFM. All outcome variables were extracted from each study and separated by intervention group. Data was extracted as means ± standard deviation (SD) and/or error. If studies did not include data as means ± SD and/or error, their corresponding authors were contacted for the data.
+
+2.5. Meta-analyses
+
+Change scores were calculated by subtracting the pre-training mean from the post-training mean. SDs for the change scores were estimated from post and pre-training standard deviations using the following equation derived from the Cochrane Handbook for Systematic Reviews of Interventions: SD change Score = √[(SD baseline2 + SD final2) – (2 * correlation between baseline and final scores) * SD baseline * SD Final)] [14]. Standard errors were converted to standard deviations (SE = SD/√N). We used 0.8 as the correlation between final and baseline scores [15]. Heterogeneity was assessed using a chi-square test and the I2 statistic was used to quantify total variation across studies attributable to heterogeneity. Heterogeneity was determined by either a Chi2 p-value <0.01 or an I2 test value > 75%. Sensitivity analyses were conducted to assess the robustness of the overall estimates through exploring the effect of removing each individual study from the meta-analysis (“leave-one-out” analysis). We used random-effects models for our meta-analyses. Weighted mean differences (MD) and 95% confidence intervals were calculated. Forest plots were created using Review Manager Web 7.4.0 software (Cochrane Community, London, UK). Significance was established at p < 0.05.
+
+Sub-analyses on intervention duration (<10 weeks versus ≥10 weeks), CT scheduling (aerobic and resistance exercises done on the same day versus different days within a week), work-matched CT, which compared studies that attempted to equate workloads between AT, RT, and CT, sex, and training status were considered if sufficient data was available.
+
+3. Results
+
+3.1. Study selection
+
+Figure 1 provides a detailed overview of the study search and screening results. Of note, the earliest known publication on CT was excluded from this review and analysis as it was not a randomized controlled trial [8]. Two included reports originated from the same research study but analyzed different participants with no overlap and were therefore treated as two separate studies in our systematic review and meta-analysis [16,17]. One included report incorporated two different samples of older and younger adults [18], and therefore those two samples were treated as two separate studies in our systematic review and meta-analysis. Of the 36 studies included in the systematic review, only 31 studies were included in the meta-analysis [16–45]. Figure 1. PRISMA flowchart of search results and screening [9].
+
+The corresponding authors for studies that did not report data as means ± standard deviation or standard error at baseline and post-intervention were contacted for the data and followed up with up to two times over a six-week period. Three studies were excluded from meta-analyses due to no response from the corresponding authors [46–48]. One study was excluded from the meta-analysis due to no data being available [49], and another study was excluded from the meta-analysis due to no sample sizes being available [50]. Table 1 presents the study characteristics of all 36 included reports.Table 1. Study characteristics of the aerobic, resistance, and concurrent training groups (N = 36).
+
+Study	Analyzed Sample
+Size	Sex	Age (years)	BMI
+(kg/m2)	Body Mass (kg)	BF%	BF%
+Method	Training Status	Duration (weeks)	Resistance Training Type	Resistance Training Mode(s)	Aerobic Training Mode(s)	PEDro Scale Score
+Ahtiainen 2009	26	M	50–67	>28	68.0–87.0	21–29	Skinfold	U	21	WB	WM/FW	Bike	7
+Asad 2012	34	M	19.3–22.9	24.8–36.5	71.6–108.1	N/A	N/A	U	8	WB	WM/FW	Run	6
+Ashutosh 1997	25	F	34–50	NR	78.3–114.5	N/A	N/A	U	52	NR	NR	Walk	4
+Benito 2015	74	M/F	31.5–47.1	30.0–34.9	84.4–111.5	36.3–50.5	DEXA	U	22	WB	FW	Run, Bike, Elliptical	6
+Benito 2020	66	M/F	29.3–45.5	25.0–29.9	68.9–91.4	30.05–48.0	DEXA	U	22	WB	FW	Run, Bike, Elliptical	6
+Cadore 2010	23	M	61–69	NR	65.2–97.2	22.3–33.4	Skinfold	U	12	WB	WM/FW	Bike, Bike HIIT	5
+Carnero 2014	45	F	29–48	24.5–33.7	64.4–86.6	34.5–48	DEXA	U	20	WB	WM	Walk, Bike	5
+Chen 2017	45	M/F	65.8–73.3	23.0–32.7	53.4–81.5	33.9–45.5	BIA	U	8	WB	WM/FW	Step	5
+Davidson 2009	93	M/F	61.4–75.6	25.5–34.2	70.1–99.5	33.1–48.3	MRI	U	24	WB	WM/FW	Walk	6
+Dolezal 1998	30	M	18.5–21.7	NR	65.2–84.3	8.9–18.1	HW	T	10	WB	WM/FW	Run	7
+Donges 2013	39	M	43.7–53.8	26.5–36.7	84.5–119.7	19.7–32.6	DEXA	U	12	WB	WM/FW	Bike, Elliptical	6
+Dudley 1985	22	M/F	20.1–28.1	NR	47.3–80.8	N/A	N/A	U	7	LB	IK	Bike-Intervals	5
+Ghahramanloo 2009	27	M	23–28	18.4–26.3	58.5–82.2	10.0–23.6	Skinfold	U	8	WB	WM/FW	Run	7
+Glowacki 2004	41	M	20–30	NR	60.9–108.7	10.8–30.2	HW	U	13	WB	WM/FW	Run	6
+Hennessy 1994	31	M	19.8–27.9	NR	68.6–91.6	11.9–24.3	Skinfold	T	8	WB	FW	Run	4
+Ho 2012	48	M/F	43–64	23.4–45.6	71.3–107.8	28.8–55.5	DEXA	U	12	WB	FW	Run	6
+Irving 2015 (Young)	34	M/F	18–30	20.7–30.5	57.3–95.4	24.4–43.9	DEXA	U	8	WB	WM/FW	Bike	6
+Irving 2015 (Old)	30	M/F	66.8–77.9	23.8–31.3	62.4–94.6	29.7–46.3	DEXA	U	8	WB	WM/FW	Bike	7
+Izquierdo 2005	31	M	40–46	NR	72.3–99.7	16.1–28.5	Skinfold	U	20	WB	WM/FW	Bike	6
+Izquierdo 2004	31	M	62.2–69.9	16.5–33.7	67.2–92.6	17.2–29.7	Skinfold	U	20	WB	WM/FW	Bike	7
+Kraemer 2004	34	M	20–29.4	NR	62.6–90.6	7.0–26.0	HW	U	12	WB	WM/FW	Run, Sprint Intervals	5
+LeMura 2000	33	F	18–23	18.7–26.5	54.9–68.1	21.8–30.9	HW	U	16	WB	WM/FW	Bike, Row, Walk, Run	7
+Libardi 2012	34	M	43.2–54.7	22.8–31.4	66.4–96.7	N/A	N/A	U	16	WB	WM	Walk, Run	6
+Marks 1995	38	F	46.6–33.0	26.5–33.9	68.0–89.3	34.4–48.4	HW	U	20	WB	WM	Bike Intervals	4
+McCarthy 1995	30	M	24.9–29.1	NR	77.6–90.0	16.8–22.7	Skinfold	U	10	WB	WM/FW	Bike	6
+Nelson 1990	14	M	23.1–34.8	NR	61.0–100.8	5.4–29.5	HW	U	20	LB	IK	Bike	4
+Ramirez-Velez 2020	41	M/F	33.7–47.8	26.6–33.5	64.9–96.5	33.2–44.9	DEXA	U	12	WB	FW	Run-HIIT	3
+Shakiba 2019	33	M	NR	26.6–34.0	77.7–103.8	N/A	N/A	U	12	WB	FW	Run-Intervals	6
+Shaw 2011	38	M	19.4–30.6	19.7–31.8	60.6–97.8	N/A	N/A	U	16	WB	NR	Bike, Row, Walk, Step	5
+Sillanpaa 2010	70	F	39–64	21.5–27.7	56–78	27.9–42.9	DEXA	U	21	WB	WM	Bike	6
+Sillanpaa 2008	42	M	40–65	21.7–27.7	63.5–90.5	18.2–33.5	DEXA	U	21	WB	WM	Bike	5
+Sillanpaa 2009	50	F	39–64	20.3–26.0	52.0–70.4	24.8–40.3	DEXA	T	21	WB	WM	Bike	5
+Timmons 2018	63	M/F	66.1–74.5	20.9–31.2	56.5–97.9	24.4–41.4	DEXA	U	12	WB	FW	Bike, Elliptical	5
+Tseng 2013	30	M	18–29	29.3–32.4	76.9–109.6	N/A	N/A	U	12	WB	WM	Walk	5
+Villareal 2017	120	M/F	65–75	31.3–42.5	80.9–120.3	NR	DEXA	U	26	WB	WM	Walk, Bike, Stairs	6
+Wadden 1997	99	F	30.9–51.1	30.5–42.4	82.6–109.6	38.9–53.6	HW	U	48	WB	WM	Step	4
+Ranges for age, BMI, body mass, and body fat percentage were estimated by ± 1 standard deviation from the baseline means of the aerobic, resistance, and concurrent training groups if the range was not reported.
+
+Abbreviations: BF% = body fat percentage; BIA = bioelectrical impedance analysis; BMI = body mass index; DEXA = dual energy x-ray absorptiometry; F = female participants; FW = free weights; HIIT = high-intensity interval training; HW = hydrostatic weighing; IK = iso-kinetic dynamometry; LB = lower-body; M = male participants; MRI = magnetic resonance imaging; N/A = not assessed; NR = not reported; T = trained participants; U = untrained participants; WB = whole-body; WM = weight machines.
+
+3.2. Study quality assessment
+
+Study quality was assessed using a modified PEDro scale with scores ranging from 0–7. Only 1 study included in this systematic review and meta-analysis was considered “poor quality” [39], and all other included studies were at least of “moderate quality.”
+
+3.3. Meta-analyses (overall effects)
+
+Figures 2–4 present the comparisons between AT, RT, and CT regarding fat mass changes. AT and CT did not differ in fat mass changes; however, both AT and CT were favored over RT for fat mass loss. Figure 2. Comparison of aerobic and resistance training for fat mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 3. Comparison of aerobic and concurrent training for fat mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 4. Comparison of resistance and concurrent training for fat mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figures 5–7 present the comparisons between AT, RT, and CT regarding body fat percentage changes. AT, RT, and CT did not differ in body fat percentage changes. Figure 5. Comparison of aerobic and resistance training for body fat percentage loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 6. Comparison of aerobic and concurrent training for body fat percentage loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 7. Comparison of resistance and concurrent training for body fat percentage loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figures 8–10 present the comparisons between AT, RT, and CT regarding body mass changes. AT provided significantly greater body mass loss compared to RT and CT. No differences in body mass changes were observed between RT and CT. Figure 8. Comparison of aerobic and resistance training for body mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 9. Comparison of aerobic and concurrent training for body mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 10. Comparison of resistance and concurrent training for body mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figures 11–13 present the comparisons between AT, RT, and CT regarding FFM changes. CT provided similar FFM changes when compared to AT and RT. However, a greater increase in FFM was observed with RT compared to AT. Figure 11. Comparison of aerobic and resistance training for fat-free mass changes. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 12. Comparison of aerobic and concurrent training for fat-free mass changes. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 13. Comparison of resistance and concurrent training for fat-free mass changes. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+To assess the robustness of the meta-analyses, a leave-one-out analysis was performed. For the RT vs. AT comparison for FFM, results went from significant to non-significant with the removal of Ghahramanloo 2009 [28], Dolezal 1998 [25], Izquierdo 2005 [31], LeMura 2000 [33], McCarthy 1995 [37], and Villareal 2017 [45]. For the AT vs. CT comparison for body mass, removal of LeMura 2000 [33] altered the findings. For the CT vs. RT comparison for body mass, removal of Chen 2017 [23], Dudley 1985 [27], Irving 2015 (old) [18], Cadore 2010 [22], Izquierdo 2004 [32], McCarthy 1995 [37], Ramirez-Velez 2020 [39], Shakiba 2019 [40], and Villareal 2017 [45], all altered the findings from being non-significant to significant. Furthermore, for the CT and RT comparison for fat mass, removal of Dolezal 1998 [25] altered the findings. All other comparisons were not influenced by the removal of any individual study.
+
+3.4. Sub-analyses
+
+Data for intervention duration sub-analyses are presented in Figures 2–13. AT, RT, and CT did not differ in fat mass, body fat percentage, body mass, or FFM changes with short-duration (<10 weeks) interventions. Longer duration interventions (≥10 weeks) provided identical effects as the previously listed overall effects.
+
+Figures 14–21 provide the results of our work-matched CT sub-analysis on each outcome variable. Only 12 studies from our original sample attempted to equate workloads between conditions. Nine studies did so by controlling the duration of each workout session [23,26,30–32,40,41,43,44]. Two studies attempted to equate volume assessed via heart rate reserve for aerobic exercise and percentage of 15-repetition maximum for resistance exercises [16,17]. One study attempted to equate volume by calculating work measured in joules using heart rate for aerobic exercises and repetition volume for resistance exercises [39]. No differences in body mass, fat mass, body fat percentage, nor FFM changes were observed between AT, RT, and work-matched CT (Figures 14–21). Figure 14. Comparison of aerobic and work-matched concurrent training for fat mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 15. Comparison of resistance and work-matched concurrent training for fat mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 16. Comparison of aerobic and work-matched concurrent training for body fat percentage loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in %.
+
+Figure 17. Comparison of resistance and work-matched concurrent training for body fat percentage loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in %.
+
+Figure 18. Comparison of aerobic and work-matched concurrent training for body mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 19. Comparison of resistance and work-matched concurrent training for body mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 20. Comparison of aerobic and work-matched concurrent training for fat-free mass changes. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 21. Comparison of resistance and work-matched concurrent training for fat-free mass changes. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figures 22–29 provide the results of our sub-analysis on CT timing (i.e. scheduling AT and RT on the same or different days in a given week) for each outcome variable. Comparing RT to CT, there was a significant difference in fat mass loss, for interventions ≥10 weeks and overall, favoring same-day CT but not different-day CT (Figure 23). No other comparisons between same-day and different-day CT were statistically significant (Figures 22–29). Figure 22. Comparison of aerobic and same/different day concurrent training for fat mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 23. Comparison of resistance and same/different day concurrent training for fat mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 24. Comparison of aerobic and same/different day concurrent training for body fat percentage loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in %.
+
+Figure 25. Comparison of resistance and same/different day concurrent training for body fat percentage loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in %.
+
+Figure 26. Comparison of aerobic and same/different day concurrent training for body mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 27. Comparison of resistance and same/different day concurrent training for body mass loss. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 28. Comparison of aerobic and same/different day concurrent training for fat-free mass changes. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+Figure 29. Comparison of resistance and same/different day concurrent training for fat-free mass changes. Means, standard deviations (SD), and 95% confidence intervals (CI) are presented in kg.
+
+There were only 3 studies that used trained participants [25,34,47], as such there was insufficient data to conduct the training status sub-analysis. There were seven studies that used only female participants [21,33,36,47–49], and there were no significant differences between exercise modes for body mass, fat mass, % body fat, or FFM (p > 0.05). There was a non-significant trend for body mass loss to be greater following AT compared to RT (MD: −2.93 kg [95% CI = −5.91 to 0.05]; p = 0.05).
+
+4. Discussion
+
+This study compared the effects of AT, RT, and CT on fat mass, body fat percentage, body mass, and FFM in metabolically healthy adults. This systematic review and meta-analysis included 36 randomized controlled trials, including a total of 1564 research participants, spanning from January 1980 to January 2023. Our findings suggest that, compared to RT, AT leads to significantly greater loss of body mass (MD = −1.83 kg, p < 0.001) and fat mass (MD = −1.06 kg, p = 0.01) while also preserving less FFM (MD = −0.88 kg, p = 0.04). Compared to CT, AT appears to result in significantly greater body mass loss (MD = −1.13 kg, p = 0.01) but no difference in body fat percentage, fat mass, or FFM changes (p > 0.05). Additionally, when CT is juxtaposed with RT, a statistically significant difference in fat mass reduction is observed, favoring CT (MD = 1.09 kg, p = 0.009); yet no statistically significant differences are noted in body mass loss, body fat percentage loss, or FFM retention (p > 0.05). For interventions lasting less than 10 weeks, no differences were observed in any body composition changes (p > 0.05). Furthermore, in sub-analyses focusing on work-matched CT versus RT and AT, no statistically significant differences in body mass, body fat percentage, fat mass, nor FFM changes were observed (Figures 14–21). This suggests that when adjusted for similar energy expenditure, CT provides similar body composition outcomes as AT or RT alone. Additionally, same-day CT presented statistically significant improvements in fat mass loss when compared to RT (MD = 1.14 kg, p = 0.009). No significant differences were observed when comparing AT or RT to different-day CT.
+
+The results suggest that, when not attempting to match work volume, both AT and CT are favored over RT for fat mass loss. Comparing AT with CT there was no significant difference in fat mass loss (Figure 3), suggesting that combining both AT and RT neither hinders nor enhances the fat loss process. However, compared to CT, AT led to significantly greater body mass loss with no difference in body fat percentage loss. Given a two-compartment body composition model, greater body mass loss with no difference in body fat percentage loss would logically be explained by FFM retention; however, CT was statistically similar in FFM changes compared to AT while AT preserved FFM less than RT alone (Figures 11–13). Both RT and CT include resistance exercises, which are understood to help preserve FFM during caloric deficits through an upregulation of muscle protein synthesis [51]. Beyond the two-compartment model, FFM also includes retained water and stored glycogen which may be modified by AT and lead to similar FFM changes as CT. The inclusion of both aerobic and resistance exercises within CT appears to have placed it in the middle of AT and RT, where CT does not statistically differ in FFM retention from AT nor RT, yet RT provides superior FFM compared to AT. There may potentially be practically, but not statistically, significant differences between CT and other modalities for FFM retention which should be considered by coaches/trainers and clinicians aiming to preserve FFM loss. Additionally, more research is needed utilizing four- or five-compartment models of body composition to better understand how CT, AT alone, and RT alone modify FFM and if an interference effect is present.
+
+To the best of our knowledge, this is the first meta-analysis to directly compare AT to CT and RT for whole-body FFM changes. Previous systematic reviews have compared CT to RT for muscle hypertrophy, both reporting no differences in line with our findings [3,6]. This is despite methodological differences, as both Sabag et al. [6] and Schumann et al. [3] included studies that examined regional hypertrophy rather than whole body, and they focused on muscular hypertrophy rather than whole-body FFM. Nonetheless, the present results indicate that the inclusion of resistance exercises in a training regimen neither impedes nor enhances fat loss, and that AT (not CT) is disadvantageous for preserving FFM compared to RT alone but also advantageous for achieving body mass loss in healthy adults. The greater body mass loss in AT is likely attributed to a higher energy expenditure during each exercise session [52]. In comparison, RT and CT both include rest periods which could potentially result in less work being done (i.e. energy expenditure) during each exercise session compared to continuous AT. Therefore, this meta-analysis included a sub-analysis of studies that attempted to equate workload (i.e. work-matched).
+
+When studies attempted to equate duration or estimated caloric expenditure between exercise modalities, there were no observed differences in fat mass, body fat percentage, body mass, or FFM changes. This supports the previously mentioned notion that, without work-matching, AT provides superior body mass loss via increased energy expenditure compared to RT and CT, as both latter modalities involve rest periods. Despite the use of rest periods reducing the total energy expenditure during each exercise session (assuming equal session duration), RT was traditionally understood to increase energy expenditure after each exercise session via excess post-oxygen consumption (EPOC) [53,54]. However, recent evidence has shown that increases in EPOC are dependent on intensity rather than exercise modality, with interval and continuous AT eliciting similar EPOC responses compared to RT when workloads were matched between groups [55,56]. Similar energy expenditure and EPOC with work-matched protocols likely explain the observed similarities in both body mass and body fat loss. This allows for preference in exercise selection for those desiring body fat or body mass loss. However, if an increase in FFM is desired, then coaches/clinicians should ensure that RT is included in training protocols regardless of energy expenditure, with RT alone appearing to provide superior FFM retention than AT (Figure 11). Additionally, due to the inclusion of rest periods in RT and CT, aiming to increase energy expenditure via these modalities may necessitate an increase in training session duration to achieve a similar caloric expenditure as continuous AT [52]. Alternatively, techniques such as supersets and circuits may be used to mitigate the need for extended training durations [57,58].
+
+While the present results indicate no differences in body fat and body mass loss between exercise modalities when the workload is equated, our findings should be interpreted cautiously. The requirement of workload matching for inclusion in this sub-analysis led to a reduced number of studies, and the included studies varied in their approach to matching workloads. Despite these limitations, the work-matched sub-analyses highlight the importance of considering the impact of workloads when comparing different exercise modalities in the context of body mass loss and body composition changes. Future research should look to match workload through caloric expenditure measured via indirect or direct calorimetry.
+
+Regarding our sub-analysis examining study durations shorter than 10 weeks, no significant differences in body mass, body fat percentage, fat mass, nor FFM changes were observed between AT, RT, and CT. Further, the comparisons between AT, RT, and CT within studies lasting at least 10 weeks in duration were identical to the overall meta-analysis effects for all analyses. While the dose-response relationship between exercise frequency and duration during weight loss interventions are well understood [59], there is limited evidence to suggest that a particular mode of exercise confers greater fat and body mass loss in shorter duration interventions. Despite the limited evidence, AT typically is utilized by individuals looking to reduce fat mass and body mass during short interventions such as a bodybuilding preparation phase or a combat athlete fight camp [60–62]. These results provide evidence for clinicians and coaches to support the prioritization of other factors such as athlete/patient preference instead of body composition changes when determining exercise modality for short-term interventions (<10 weeks) given the similar body composition changes between AT, RT, and CT for short-term interventions. However, these results are limited to a scope of chronic adaptations, as the shortest duration for an included study was 7 weeks. For some populations, such as athletes in sports with weight categories, there may be greater need to modify body composition sub-acutely (i.e. within several days) via exercise training [62], but more research is warranted on potential differences in exercise modality efficacy for sub-acute changes. Overall, these results highlight the importance of intervention duration to elicit meaningful changes in body composition, as duration is one of the modifiable factors within the controls of exercise programming.
+
+Exercise timing/scheduling is another key modifiable factor for exercise programming, especially for CT as both resistance and aerobic exercise sessions must be programmed together within a given week [2]. A sub-analysis was conducted comparing same-day CT and different-day CT protocols against RT and AT. Interestingly, the only observed significant difference was between RT and CT regarding fat mass loss (Figure 23) where same-day CT led to significantly greater fat mass loss compared to RT, but fat mass loss was similar between different-day CT and RT. However, this sub-analysis was limited in sample size and power, where only 1 study compared different-day CT to RT and AT [23]. Considering the limitation, these results suggest that there is no meaningful effect of aerobic and resistance exercise scheduling on the overall efficacy of CT for body mass and fat loss. This would support the use of personal preference when determining the timing of resistance and aerobic exercises in a CT program.
+
+The present systematic review and meta-analysis is not without limitations. The included studies utilize a range of validated body composition techniques, which vary in standard error of measurement and estimation. This is consistent with previous systematic reviews on body composition changes [3,6]. Furthermore, variations in error exist within single techniques (e.g. variations between different models of BIA devices) [63], and the included body composition techniques are understood to be valid and reliable within 5% of total error [64]. Aside from error in the assessment of body composition, potential age and sex related differences may impact the observed results of the meta-analysis. Previous research has suggested that older adults ≥60 years of age may experience weight loss at a greater rate than younger adults [65,66]. However, methodological limitations to those studies include the inclusion of only high-responders and quasi-experimental designs [65,66]. Currently, there is a lack of compelling evidence to warrant an age-based sub-analysis, as more research is needed directly comparing exercise-induced body composition changes between older and younger adults. Likewise, previous research on relative body composition changes to weight loss interventions between sexes are equivocal [67,68]. While we did conduct sex-based sub-analyses (Appendix C), the results should be interpreted with caution as they included no more than 4 studies, are likely not robust enough to be meaningful, and were therefore not included directly in this manuscript. While there is likely a plethora of sub-analyses that could be completed, we chose to focus on the most externally valid sub-analyses with direct practical application to exercise program design decisions through the FITT principle, such as intervention duration, workout timing/frequency, and workload management, as a single study cannot feasibly account for all possible sub-analyses. Additionally, we were unable to control for potential differences in dietary habits, including the use of dietary supplements, due to inconsistent reporting between the included studies. However, the studies that did report specific dietary constraints within their study design (e.g. a 25% caloric deficit) had all groups undergo the same dietary constraint [16,17,21,24,36,39], as all included studies were designed to investigate differences between AT, RT, and CT for body composition changes. This systematic review and meta-analysis are among the first to directly compare body composition changes from AT, RT, and CT, thereby providing clinicians and fitness professionals with practical findings to apply to their clinical and coaching practices regarding how they program exercise for those pursuing fat loss and/or weight loss.
+
+5. Conclusion
+
+Both AT and CT appear to be more favorable for fat mass loss compared to RT. The absence of significant differences between AT and CT in fat mass loss suggests that combining aerobic and resistance exercises does not hinder or improve the fat loss process. However, our findings suggest that RT alone results in superior FFM retention compared to AT alone, but not CT which does not statistically differ in FFM preservation from AT or RT. There may be a practical, but not statistical, difference in FFM preservation with CT compared to RT due to the inclusion of aerobic exercises (i.e. a potential interference effect), but more research utilizing robust measures of body composition and workloads is needed to confirm that theory.
+
+The importance of workload matching is highlighted in the sub-analyses, where studies attempting to equate duration or caloric expenditure between modalities showed no differences in body mass, body fat percentage, fat mass, and FFM changes. This underscores the significance of considering workload when comparing different exercise modalities in the context of body mass loss and body composition changes. Nevertheless, there is a need for cautious interpretation, as the requirement for workload matching in the sub-analysis resulted in a reduced sample size of studies with variations in their approach to matching workloads. Future research in this area should attempt to match workloads through methods such as calorimetry to ensure a robust study design and contribute further to our understanding of the nuanced effects of different exercise modalities on body composition.
+
+Supplementary Material
+
+Supplemental Material
+
+Acknowledgments
+
+KL, AR, YA, BC participated in the design of the study, contributed to article screening and data extraction. AH, JC participated in the design of the study and conducted the searches in all included databases. WAC, CB, YO, JS, GS, IA, CR, AH, SE contributed to article screening and data extraction. SCF participated in the design of the study and completed all statistical analyses. All authors contributed to the manuscript writing. All authors have read and approved the final version of the manuscript and agree with the order of presentation of the authors.
+
+Disclosure statement
+
+No potential conflict of interest was reported by the author(s).
+
+Supplementary material
+
+Supplemental data for this article can be accessed online at https://doi.org/10.1080/15502783.2025.2507949
+
+
+References
+
+1. Donnelly JE, Blair SN, Jakicic JM, et al. American college of sports medicine position stand. Appropriate physical activity intervention strategies for weight loss and prevention of weight regain for adults. Med Sci Sports Exerc. 2009 Feb;41(2):459–31. doi: 10.1249/MSS.0b013e3181949333 19127177
+2. Lundberg TR, Feuerbacher JF, Sunkeler M, et al. The effects of concurrent aerobic and strength training on muscle fiber hypertrophy: a systematic review and meta-analysis. Sports Med. 2022 Oct;52(10):2391–2403. doi: 10.1007/s40279-022-01688-x 35476184 PMC9474354
+3. Schumann M, Feuerbacher JF, Sunkeler M, et al. Compatibility of concurrent aerobic and strength training for skeletal muscle size and function: an updated systematic review and meta-analysis. Sports Med. 2022 Mar;52(3):601–612. doi: 10.1007/s40279-021-01587-7 34757594 PMC8891239
+4. Liguori G. American college of sports medicine. ACSM’s guidelines for exercise testing and prescription. 11th ed. Philadelphia: Lippincott Williams & Wilkins; 2021.
+5. Petre H, Hemmingsson E, Rosdahl H, et al. Development of maximal dynamic strength during concurrent resistance and endurance training in untrained, moderately trained, and trained individuals: a systematic review and meta-analysis. Sports Med. 2021 May;51(5):991–1010. doi: 10.1007/s40279-021-01426-9 33751469 PMC8053170
+6. Sabag A, Najafi A, Michael S, et al. The compatibility of concurrent high intensity interval training and resistance training for muscular strength and hypertrophy: a systematic review and meta-analysis. J Sports Sci. 2018 Nov;36(21):2472–2483. doi: 10.1080/02640414.2018.1464636 29658408
+7. Wilson JM, Marin PJ, Rhea MR, et al. Concurrent training: a meta-analysis examining interference of aerobic and resistance exercises. J Strength Cond Res. 2012 Aug;26(8):2293–2307. doi: 10.1519/JSC.0b013e31823a3e2d 22002517
+8. Hickson RC. Interference of strength development by simultaneously training for strength and endurance. Eur J Appl Physiol Occup Physiol. 1980;45(2–3):255–263. doi: 10.1007/BF00421333 7193134
+9. Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. BMJ. 2021 Mar 29;372:n71. doi: 10.1136/bmj.n71 33782057 PMC8005924
+10. CRAB Meta SR. Available from: https://github.com/Wayne-Ayers-Creech/CRAB-Meta-SR/tree/main
+11. de Morton Na, de Morton NA. The PEDro scale is a valid measure of the methodological quality of clinical trials: a demographic study. Aust J Physiother. 2009;55(2):129–133. doi: 10.1016/s0004-9514(09)70043-1 19463084
+12. Schoenfeld BJ, Grgic J, Ogborn D, et al. Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis. J Strength Cond Res. 2017 Dec;31(12):3508–3523. doi: 10.1519/JSC.0000000000002200 28834797
+13. Kummel J, Kramer A, Giboin LS, et al. Specificity of balance training in healthy individuals: a systematic review and meta-analysis. Sports Med. 2016 Sep;46(9):1261–1271. doi: 10.1007/s40279-016-0515-z 26993132
+14. Cumpston M, Li T, Page MJ, et al. Updated guidance for trusted systematic reviews: a new edition of the Cochrane Handbook for Systematic Reviews of Interventions. Cochrane Database Syst Rev. 2019 Oct 3;10(10):ED000142. doi: 10.1002/14651858.ED000142 31643080 PMC10284251
+15. Higgins J, Thomas J, Chandler J, et al, editors. Cochrane handbook for systematic reviews of interventions version 6· 4 (updated August, 2023).Cochrane. 2024. Available from www.training.cochrane.org/handbook
+16. Benito PJ, Bermejo LM, Peinado AB, et al. Change in weight and body composition in obese subjects following a hypocaloric diet plus different training programs or physical activity recommendations. J Appl Physiol (1985). 2015 Apr 15;118(8):1006–1013. doi: 10.1152/japplphysiol.00928.2014 25722378
+17. Benito PJ, Lopez-Plaza B, Bermejo LM, et al. Strength plus endurance training and individualized diet reduce fat mass in overweight subjects: a randomized clinical trial. Int J Environ Res Public Health. 2020 Apr 10;17(7):2596. doi: 10.3390/ijerph17072596 32290136 PMC7177353
+18. Irving BA, Lanza IR, Henderson GC, et al. Combined training enhances skeletal muscle mitochondrial oxidative capacity independent of age. J Clin Endocrinol Metab. 2015 Apr;100(4):1654–1663. doi: 10.1210/jc.2014-3081 25599385 PMC4399307
+19. Ahtiainen JP, Hulmi JJ, Kraemer WJ, et al. Strength, [Corrected] endurance or combined training elicit diverse skeletal muscle myosin heavy chain isoform proportion but unaltered androgen receptor concentration in older men. Int J Sports Med. 2009 Dec;30(12):879–887. doi: 10.1055/s-0029-1238290 19885781
+20. Asad M, Ravasi AA, Faramarzi M, et al. The effects of three training methods endurance, resistance and concurrent on adiponectin resting levels in overweighed untrained men. Bratisl Lek Listy. 2012;113(11):664–668. doi: 10.4149/bll_2012_150 23137206
+21. Ashutosh K, Methrotra K, Fragale-Jackson J. Effects of sustained weight loss and exercise on aerobic fitness in obese women. J Sports Med Phys Fitness. 1997 Dec;37(4):252–257.9509823
+22. Cadore EL, Pinto RS, Lhullier FL, et al. Physiological effects of concurrent training in elderly men. Int J Sports Med. 2010 Oct;31(10):689–697. doi: 10.1055/s-0030-1261895 20617484
+23. Chen HT, Chung YC, Chen YJ, et al. Effects of different types of exercise on body composition, muscle strength, and IGF-1 in the elderly with sarcopenic obesity. J Am Geriatr Soc. 2017 Apr;65(4):827–832. doi: 10.1111/jgs.14722 28205203
+24. Davidson LE, Hudson R, Kilpatrick K, et al. Effects of exercise modality on insulin resistance and functional limitation in older adults: a randomized controlled trial. Arch Intern Med. 2009 Jan 26;169(2):122–131. doi: 10.1001/archinternmed.2008.558 19171808
+25. Dolezal BA, Potteiger JA. Concurrent resistance and endurance training influence basal metabolic rate in nondieting individuals. J Appl Physiol (1985). 1998 Aug;85(2):695–700. doi: 10.1152/jappl.1998.85.2.695 9688748
+26. Donges CE, Duffield R, Guelfi KJ, et al. Comparative effects of single-mode vs. duration-matched concurrent exercise training on body composition, low-grade inflammation, and glucose regulation in sedentary, overweight, middle-aged men. Appl Physiol Nutr Metab. 2013 Jul;38(7):779–788. doi: 10.1139/apnm-2012-0443 23980737
+27. Dudley GA, Djamil R. Incompatibility of endurance- and strength-training modes of exercise. J Appl Physiol (1985). 1985 Nov;59(5):1446–1451. doi: 10.1152/jappl.1985.59.5.1446 4066574
+28. Ghahramanloo E, Midgley AW, Bentley DJ. The effect of concurrent training on blood lipid profile and anthropometrical characteristics of previously untrained men. J Phys Act Health. 2009 Nov;6(6):760–766. doi: 10.1123/jpah.6.6.760 20101919
+29. Glowacki SP, Martin SE, Maurer A, et al. Effects of resistance, endurance, and concurrent exercise on training outcomes in men. Med Sci Sports Exerc. 2004 Dec;36(12):2119–2127. doi: 10.1249/01.mss.0000147629.74832.52 15570149
+30. Ho SS, Dhaliwal SS, Hills AP, et al. The effect of 12 weeks of aerobic, resistance or combination exercise training on cardiovascular risk factors in the overweight and obese in a randomized trial. BMC Public Health. 2012 Aug 28;12(1):704. doi: 10.1186/1471-2458-12-704 23006411 PMC3487794
+31. Izquierdo M, Hakkinen K, Ibanez J, et al. Effects of combined resistance and cardiovascular training on strength, power, muscle cross-sectional area, and endurance markers in middle-aged men. Eur J Appl Physiol. 2005 May;94(1–2):70–75. doi: 10.1007/s00421-004-1280-5 15616847
+32. Izquierdo M, Ibanez J, Ha K, et al. Once weekly combined resistance and cardiovascular training in healthy older men. Med Sci Sports Exerc. 2004 Mar;36(3):435–443. doi: 10.1249/01.mss.0000117897.55226.9a 15076785
+33. LeMura LM, von Duvillard SP, Andreacci J, et al. Lipid and lipoprotein profiles, cardiovascular fitness, body composition, and diet during and after resistance, aerobic and combination training in young women. Eur J Appl Physiol. 2000 Aug;82(5–6):451–458. doi: 10.1007/s004210000234 10985600
+34. Hennessy LC, Watson AWS. The interference effects of training for strength and endurance simultaneously. J Strength Cond Res. 1994;8(1):12–19. doi: 10.1519/00124278-199402000-00003
+35. Libardi CA, De Souza GV, Cavaglieri CR, et al. Effect of resistance, endurance, and concurrent training on TNF-alpha, IL-6, and CRP. Med Sci Sports Exerc. 2012 Jan;44(1):50–56. doi: 10.1249/MSS.0b013e318229d2e9 21697747
+36. Marks BL, Ward A, Morris DH, et al. Fat-free mass is maintained in women following a moderate diet and exercise program. Med Sci Sports Exerc. 1995 Sep;27(9):1243–1251. doi: 10.1249/00005768-199509000-00003 8531622
+37. McCarthy JP, Agre JC, Graf BK, et al. Compatibility of adaptive responses with combining strength and endurance training. Med Sci Sports Exerc. 1995 Mar;27(3):429–436. doi: 10.1249/00005768-199503000-00021 7752872
+38. Nelson AG, Arnall DA, Loy SF, et al. Consequences of combining strength and endurance training regimens. Phys Ther. 1990 May;70(5):287–294. doi: 10.1093/ptj/70.5.287 2333326
+39. Ramirez-Velez R, Castro-Astudillo K, Correa-Bautista JE, et al. The effect of 12 weeks of different exercise training modalities or nutritional guidance on cardiometabolic risk factors, vascular parameters, and physical fitness in overweight adults: cardiometabolic high-intensity interval training-resistance training randomized controlled study. J Strength Cond Res. 2020 Aug;34(8):2178–2188. doi: 10.1519/JSC.0000000000003533 32187150
+40. Shakiba E, Sheikholeslami-Vatani D, Rostamzadeh N, et al. The type of training program affects appetite-regulating hormones and body weight in overweight sedentary men. Appl Physiol Nutr Me. 2019 Mar;44(3):282–287. doi: 10.1139/apnm-2018-0197 30148973
+41. Shaw I, Shaw BS, Brown GA. Concurrent training and pulmonary function in smokers. Int J Sports Med. 2011 Oct;32(10):776–780. doi: 10.1055/s-0031-1277214 21618155
+42. Sillanpaa E, Hakkinen A, Laaksonen DE, et al. Serum basal hormone concentrations, nutrition and physical fitness during strength and/or endurance training in 39–64-year-old women. Int J Sports Med. 2010 Feb;31(2):110–117. doi: 10.1055/s-0029-1242811 20222003
+43. Timmons JF, Minnock D, Hone M, et al. Comparison of time-matched aerobic, resistance, or concurrent exercise training in older adults. Scand J Med Sci Spor. 2018 Nov;28(11):2272–2283. doi: 10.1111/sms.13254 29947107
+44. Tseng ML, Ho CC, Chen SC, et al. A simple method for increasing levels of high-density lipoprotein cholesterol: a pilot study of combination aerobic- and resistance-exercise training. Int J Sport Nutr Exerc Metab. 2013 Jun;23(3):271–281. doi: 10.1123/ijsnem.23.3.271 23166203
+45. Villareal DT, Aguirre L, Gurney AB, et al. Aerobic or resistance exercise, or both, in dieting obese older adults. New Engl J Med. 2017 May 18;376(20):1943–1955. doi: 10.1056/NEJMoa1616338 28514618 PMC5552187
+46. Sillanpaa E, Hakkinen A, Nyman K, et al. Body composition and fitness during strength and/or endurance training in older men. Med Sci Sports Exerc. 2008 May;40(5):950–958. doi: 10.1249/MSS.0b013e318165c854 18408601
+47. Sillanpaa E, Laaksonen DE, Hakkinen A, et al. Body composition, fitness, and metabolic health during strength and endurance training and their combination in middle-aged and older women. Eur J Appl Physiol. 2009 May;106(2):285–296. doi: 10.1007/s00421-009-1013-x 19266214
+48. Carnero EA, Amati F, Pinto RS, et al. Regional fat mobilization and training type on sedentary, premenopausal overweight and obese women. Obesity (Silver Spring). 2014 Jan;22(1):86–93. doi: 10.1002/oby.20568 23836493
+49. Wadden TA, Vogt RA, Andersen RE, et al. Exercise in the treatment of obesity: effects of four interventions on body composition, resting energy expenditure, appetite, and mood. J Consult Clin Psychol. 1997 Apr;65(2):269–277. doi: 10.1037//0022-006x.65.2.269 9086690
+50. Kraemer WJ, Vescovi JD, Volek JS, et al. Effects of concurrent resistance and aerobic training on load-bearing performance and the army physical fitness test. Mil Med. 2004 Dec;169(12):994–999. doi: 10.7205/milmed.169.12.994 15646194
+51. Hartman JW, Moore DR, Phillips SM. Resistance training reduces whole-body protein turnover and improves net protein retention in untrained young males. Appl Physiol Nutr Metab. 2006 Oct;31(5):557–564. doi: 10.1139/h06-031 17111010
+52. Bloomer RJ. Energy cost of moderate-duration resistance and aerobic exercise. J Strength Cond Res. 2005 Nov;19(4):878–882. doi: 10.1519/00124278-200511000-00026 16287370
+53. Elliot DL, Goldberg L, Kuehl KS. Effect of resistance training on excess post-exercise oxygen consumption. J Strength Cond Res. 1992;6(2):77–81. doi: 10.1519/00124278-199205000-00002
+54. Thornton MK, Potteiger JA. Effects of resistance exercise bouts of different intensities but equal work on EPOC. Med Sci Sports Exerc. 2002 Apr;34(4):715–722. doi: 10.1097/00005768-200204000-00024 11932584
+55. Greer BK, O’Brien J, Hornbuckle LM, et al. EPOC comparison between resistance training and high-intensity interval training in aerobically fit women. Int J Exerc Sci. 2021;14(2):1027–1035. Available from: https://digitalcommons.wku.edu/ijes/vol14/iss2/13 34567357 10.70252/ODIN6912 PMC8439678
+56. Greer BK, Sirithienthad P, Moffatt RJ, et al. EPOC comparison between isocaloric bouts of steady-state aerobic, intermittent aerobic, and resistance training. Res Q Exerc Sport. 2015 Jun;86(2):190–195. doi: 10.1080/02701367.2014.999190 25675374
+57. Krzysztofik M, Wilk M, Wojdala G, et al. Maximizing muscle hypertrophy: a systematic review of advanced resistance training techniques and methods. Int J Environ Res Public Health. 2019 Dec 4;16(24):4897. doi: 10.3390/ijerph16244897 31817252 PMC6950543
+58. Kelleher AR, Hackney KJ, Fairchild TJ, et al. The metabolic costs of reciprocal supersets vs. traditional resistance exercise in young recreationally active adults. J Strength Cond Res. 2010 Apr;24(4):1043–1051. doi: 10.1519/JSC.0b013e3181d3e993 20300020
+59. Singh N, Stewart RAH, Benatar JR. Intensity and duration of lifestyle interventions for long-term weight loss and association with mortality: a meta-analysis of randomised trials. BMJ Open. 2019 Aug 18;9(8):e029966. doi: 10.1136/bmjopen-2019-029966 PMC6701694 31427335
+60. Rukstela A, Lafontant K, Helms E, et al. Bodybuilding coaching strategies meet evidence-based recommendations: a qualitative approach. J Funct Morphol Kinesiol. 2023 Jun 16;8(2):84. doi: 10.3390/jfmk8020084 37367248 PMC10299204
+61. Lakicevic N, Mani D, Paoli A, et al. Weight cycling in combat sports: revisiting 25 years of scientific evidence. BMC Sports Sci Med Rehabil. 2021 Dec 14;13(1):154. doi: 10.1186/s13102-021-00381-2 34906212 PMC8670259
+62. Lebron MA, Stout JR, Fukuda DH. Physiological perturbations in combat sports: weight cycling and metabolic function—A narrative review. Metabolites. 2024 Jan 24;14(2):83. doi: 10.3390/metabo14020083 38392975 PMC10890020
+63. Siedler MR, Rodriguez C, Stratton MT, et al. Assessing the reliability and cross-sectional and longitudinal validity of fifteen bioelectrical impedance analysis devices. Br J Nutr. 2023 Sep 14;130(5):827–840. doi: 10.1017/S0007114522003749 36404739 PMC10404482
+64. Tinsley GM. Five-component model validation of reference, laboratory and field methods of body composition assessment. Br J Nutr. 2021 Jun 14;125(11):1246–1259. doi: 10.1017/S0007114520003578 32921319
+65. DeLuca L, Toro-Ramos T, Michaelides A, et al. Relationship between age and weight loss in noom: quasi-experimental study. JMIR Diabetes. 2020 Jun 4;5(2):e18363. doi: 10.2196/18363 32497017 PMC7303833
+66. Svetkey LP, Clark JM, Funk K, et al. Greater weight loss with increasing age in the weight loss maintenance trial. Obesity (Silver Spring). 2014 Jan;22(1):39–44. doi: 10.1002/oby.20506 23640912 PMC3849225
+67. Schwartz A, Doucet E. Relative changes in resting energy expenditure during weight loss: a systematic review. Obes Rev. 2010 Jul;11(7):531–547. doi: 10.1111/j.1467-789X.2009.00654.x 19761507
+68. Caudwell P, Gibbons C, Finlayson G, et al. Exercise and weight loss: no sex differences in body weight response to exercise. Exerc Sport Sci Rev. 2014 Jul;42(3):92–101. doi: 10.1249/JES.0000000000000019 24949844
+
+TABLAS
+==============================
+
+### Table 1. Study characteristics of the aerobic, resistance, and concurrent training groups (N = 36).
+| Study | Analyzed Sample Size | Sex | Age (years) | BMI (kg/m 2 ) | Body Mass (kg) | BF% | BF% Method | Training Status | Duration (weeks) | Resistance Training Type | Resistance Training Mode(s) | Aerobic Training Mode(s) | PEDro Scale Score |
+| Ahtiainen 2009 | 26 | M | 50–67 | >28 | 68.0–87.0 | 21–29 | Skinfold | U | 21 | WB | WM/FW | Bike | 7 |
+| Asad 2012 | 34 | M | 19.3–22.9 | 24.8–36.5 | 71.6–108.1 | N/A | N/A | U | 8 | WB | WM/FW | Run | 6 |
+| Ashutosh 1997 | 25 | F | 34–50 | NR | 78.3–114.5 | N/A | N/A | U | 52 | NR | NR | Walk | 4 |
+| Benito 2015 | 74 | M/F | 31.5–47.1 | 30.0–34.9 | 84.4–111.5 | 36.3–50.5 | DEXA | U | 22 | WB | FW | Run, Bike, Elliptical | 6 |
+| Benito 2020 | 66 | M/F | 29.3–45.5 | 25.0–29.9 | 68.9–91.4 | 30.05–48.0 | DEXA | U | 22 | WB | FW | Run, Bike, Elliptical | 6 |
+| Cadore 2010 | 23 | M | 61–69 | NR | 65.2–97.2 | 22.3–33.4 | Skinfold | U | 12 | WB | WM/FW | Bike, Bike HIIT | 5 |
+| Carnero 2014 | 45 | F | 29–48 | 24.5–33.7 | 64.4–86.6 | 34.5–48 | DEXA | U | 20 | WB | WM | Walk, Bike | 5 |
+| Chen 2017 | 45 | M/F | 65.8–73.3 | 23.0–32.7 | 53.4–81.5 | 33.9–45.5 | BIA | U | 8 | WB | WM/FW | Step | 5 |
+| Davidson 2009 | 93 | M/F | 61.4–75.6 | 25.5–34.2 | 70.1–99.5 | 33.1–48.3 | MRI | U | 24 | WB | WM/FW | Walk | 6 |
+| Dolezal 1998 | 30 | M | 18.5–21.7 | NR | 65.2–84.3 | 8.9–18.1 | HW | T | 10 | WB | WM/FW | Run | 7 |
+| Donges 2013 | 39 | M | 43.7–53.8 | 26.5–36.7 | 84.5–119.7 | 19.7–32.6 | DEXA | U | 12 | WB | WM/FW | Bike, Elliptical | 6 |
+| Dudley 1985 | 22 | M/F | 20.1–28.1 | NR | 47.3–80.8 | N/A | N/A | U | 7 | LB | IK | Bike-Intervals | 5 |
+| Ghahramanloo 2009 | 27 | M | 23–28 | 18.4–26.3 | 58.5–82.2 | 10.0–23.6 | Skinfold | U | 8 | WB | WM/FW | Run | 7 |
+| Glowacki 2004 | 41 | M | 20–30 | NR | 60.9–108.7 | 10.8–30.2 | HW | U | 13 | WB | WM/FW | Run | 6 |
+| Hennessy 1994 | 31 | M | 19.8–27.9 | NR | 68.6–91.6 | 11.9–24.3 | Skinfold | T | 8 | WB | FW | Run | 4 |
+| Ho 2012 | 48 | M/F | 43–64 | 23.4–45.6 | 71.3–107.8 | 28.8–55.5 | DEXA | U | 12 | WB | FW | Run | 6 |
+| Irving 2015 (Young) | 34 | M/F | 18–30 | 20.7–30.5 | 57.3–95.4 | 24.4–43.9 | DEXA | U | 8 | WB | WM/FW | Bike | 6 |
+| Irving 2015 (Old) | 30 | M/F | 66.8–77.9 | 23.8–31.3 | 62.4–94.6 | 29.7–46.3 | DEXA | U | 8 | WB | WM/FW | Bike | 7 |
+| Izquierdo 2005 | 31 | M | 40–46 | NR | 72.3–99.7 | 16.1–28.5 | Skinfold | U | 20 | WB | WM/FW | Bike | 6 |
+| Izquierdo 2004 | 31 | M | 62.2–69.9 | 16.5–33.7 | 67.2–92.6 | 17.2–29.7 | Skinfold | U | 20 | WB | WM/FW | Bike | 7 |
+| Kraemer 2004 | 34 | M | 20–29.4 | NR | 62.6–90.6 | 7.0–26.0 | HW | U | 12 | WB | WM/FW | Run, Sprint Intervals | 5 |
+| LeMura 2000 | 33 | F | 18–23 | 18.7–26.5 | 54.9–68.1 | 21.8–30.9 | HW | U | 16 | WB | WM/FW | Bike, Row, Walk, Run | 7 |
+| Libardi 2012 | 34 | M | 43.2–54.7 | 22.8–31.4 | 66.4–96.7 | N/A | N/A | U | 16 | WB | WM | Walk, Run | 6 |
+| Marks 1995 | 38 | F | 46.6–33.0 | 26.5–33.9 | 68.0–89.3 | 34.4–48.4 | HW | U | 20 | WB | WM | Bike Intervals | 4 |
+| McCarthy 1995 | 30 | M | 24.9–29.1 | NR | 77.6–90.0 | 16.8–22.7 | Skinfold | U | 10 | WB | WM/FW | Bike | 6 |
+| Nelson 1990 | 14 | M | 23.1–34.8 | NR | 61.0–100.8 | 5.4–29.5 | HW | U | 20 | LB | IK | Bike | 4 |
+| Ramirez-Velez 2020 | 41 | M/F | 33.7–47.8 | 26.6–33.5 | 64.9–96.5 | 33.2–44.9 | DEXA | U | 12 | WB | FW | Run-HIIT | 3 |
+| Shakiba 2019 | 33 | M | NR | 26.6–34.0 | 77.7–103.8 | N/A | N/A | U | 12 | WB | FW | Run-Intervals | 6 |
+| Shaw 2011 | 38 | M | 19.4–30.6 | 19.7–31.8 | 60.6–97.8 | N/A | N/A | U | 16 | WB | NR | Bike, Row, Walk, Step | 5 |
+| Sillanpaa 2010 | 70 | F | 39–64 | 21.5–27.7 | 56–78 | 27.9–42.9 | DEXA | U | 21 | WB | WM | Bike | 6 |
+| Sillanpaa 2008 | 42 | M | 40–65 | 21.7–27.7 | 63.5–90.5 | 18.2–33.5 | DEXA | U | 21 | WB | WM | Bike | 5 |
+| Sillanpaa 2009 | 50 | F | 39–64 | 20.3–26.0 | 52.0–70.4 | 24.8–40.3 | DEXA | T | 21 | WB | WM | Bike | 5 |
+| Timmons 2018 | 63 | M/F | 66.1–74.5 | 20.9–31.2 | 56.5–97.9 | 24.4–41.4 | DEXA | U | 12 | WB | FW | Bike, Elliptical | 5 |
+| Tseng 2013 | 30 | M | 18–29 | 29.3–32.4 | 76.9–109.6 | N/A | N/A | U | 12 | WB | WM | Walk | 5 |
+| Villareal 2017 | 120 | M/F | 65–75 | 31.3–42.5 | 80.9–120.3 | NR | DEXA | U | 26 | WB | WM | Walk, Bike, Stairs | 6 |
+| Wadden 1997 | 99 | F | 30.9–51.1 | 30.5–42.4 | 82.6–109.6 | 38.9–53.6 | HW | U | 48 | WB | WM | Step | 4 |

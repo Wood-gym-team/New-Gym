@@ -1,0 +1,31 @@
+{
+ "clave": "wei2023",
+ "titulo": "Effects of progressive body-weight versus barbell back squat training on strength, hypertrophy and body fat among sedentary young women",
+ "autores": [
+  "Wei Wei",
+  "Zhu JingX",
+  "Ren Shuang",
+  "Jan Yih-Kuen",
+  "Zhang WuL",
+  "Su Ronghai",
+  "He Li"
+ ],
+ "anio": 2023,
+ "revista": "Sci Rep",
+ "cita": "Sci Rep. 2023 Aug 19;13:13505. doi: 10.1038/s41598-023-40319-x",
+ "doi": "10.1038/s41598-023-40319-x",
+ "pmid": "37598268",
+ "pmcid": "PMC10439966",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10439966/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "13 mujeres jóvenes sedentarias, 6 semanas",
+ "resultado": [
+  "Sentadilla sin peso, con variantes cada vez más difíciles, contra sentadilla con barra: fuerza y músculo subieron sin diferencia entre grupos."
+ ],
+ "limites": "Muy pocas personas, principiantes y pocas semanas.",
+ "lectura": "texto",
+ "texto": "textos/PMC10439966.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

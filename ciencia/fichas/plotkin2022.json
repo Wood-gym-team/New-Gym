@@ -1,0 +1,34 @@
+{
+ "clave": "plotkin2022",
+ "titulo": "Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations",
+ "autores": [
+  "Plotkin Daniel",
+  "Coleman Max",
+  "Van Every Derrick",
+  "Maldonado Jaime",
+  "Oberlin Douglas",
+  "Israetel Michael",
+  "Feather Jared",
+  "Alto Andrew",
+  "Vigotsky Andrew D.",
+  "Schoenfeld Brad J."
+ ],
+ "anio": 2022,
+ "revista": "PeerJ",
+ "cita": "PeerJ. 2022 Sep 30;10:e14142. doi: 10.7717/peerj.14142",
+ "doi": "10.7717/peerj.14142",
+ "pmid": "36199287",
+ "pmcid": "PMC9528903",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528903/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "personas entrenadas, 8 semanas",
+ "resultado": [
+  "Subir repeticiones o subir peso dan ganancias comparables."
+ ],
+ "limites": "Ocho semanas.",
+ "lectura": "texto",
+ "texto": "textos/PMC9528903.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

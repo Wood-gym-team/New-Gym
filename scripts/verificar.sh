@@ -24,6 +24,9 @@ else
     fallas=$((fallas + 1))
 fi
 
+echo "== Fuentes científicas (ciencia/) =="
+python3 scripts/ciencia.py revisar || fallas=$((fallas + 1))
+
 echo "== Sintaxis de los scripts de Python =="
 if git ls-files -co --exclude-standard '*.py' | python3 -c "
 import ast, sys

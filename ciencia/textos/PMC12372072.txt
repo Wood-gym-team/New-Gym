@@ -1,0 +1,307 @@
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: J Funct Morphol Kinesiol
+Journal ID: J Funct Morphol Kinesiol
+NLM Journal ID: 101712257
+Journal ID: jfmk
+
+Journal of Functional Morphology and Kinesiology
+
+EISSN: 2411-5142
+Publisher: Multidisciplinary Digital Publishing Institute (MDPI)
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC12372072
+PMID: 40843853
+DOI: 10.3390/jfmk10030322
+Article ID: jfmk-10-00322
+Article version: 1
+Subjects: Article
+
+Decoding the Contribution of Shoulder and Elbow Mechanics to Barbell Kinematics and the Sticking Region in Bench and Overhead Press Exercises: A Link-Chain Model with Single- and Two-Joint Muscles
+
+Evangelista Paolo Conceptualization Methodology Investigation Resources Writing – review & editing 1
+https://orcid.org/0000-0002-5870-7514 Rum Lorenzo Methodology Validation Formal analysis Investigation Resources Writing – review & editing 2
+https://orcid.org/0000-0003-3478-7692 Picerno Pietro Methodology Software Validation Formal analysis Investigation Resources Data curation Writing – review & editing Visualization Supervision Funding acquisition 2 *
+https://orcid.org/0000-0002-0513-8805 Biscarini Andrea Conceptualization Methodology Software Validation Formal analysis Investigation Resources Data curation Writing – original draft Writing – review & editing Visualization Supervision Project administration Funding acquisition 3
+1 Invictus Academy, 25126 Brescia, Italy;
+2 Department of Engineering, University of Sassari, 07100 Sassari, Italy;
+3 Department of Medicine and Surgery, University of Perugia, 06132 Perugia, Italy;
+* Correspondence:
+Electronic publication date: 2025 Aug 20
+Publication date: 2025 Sep
+Volume: 10
+Issue: 3
+Electronic Location ID: 322
+Received 2025 Jun 24; Revised 2025 Aug 12; Accepted 2025 Aug 14
+Copyright: © 2025 by the authors.
+Copyright year: 2025
+License: Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/).
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Keywords: biomechanics, bench press, sticking region, serial chain, modeling, muscle torque, joint load
+
+Funding: This research received no external funding.
+
+==============================
+Objectives: This study investigates the biomechanics of the bench press and overhead press exercises by modeling the trunk and upper limbs as a kinematic chain of rigid links connected by revolute joints and actuated by single- and two-joint muscles, with motion constrained by the barbell. The aims were to (i) assess the different contributions of shoulder and elbow torques during lifting, (ii) identify the parameters influencing joint loads, (iii) explain the origin of the sticking region, and (iv) validate the model against experimental barbell kinematics. Methods: Equations of motion and joint reaction forces were derived analytically in closed form. Dynamic simulations produced vertical barbell velocity profiles under various conditions. A waveform similarity analysis was used to compare simulated profiles with experimental data from maximal bench press trials. Results: The sticking region occurred when shoulder torque dropped below a critical threshold, resulting in a local velocity minimum. Adding elbow torque reduced this dip and shifted the velocity minimum from 38 cm to 23 cm above the chest, although it prolonged the time needed to overcome it. Static analysis revealed that grip width and barbell constraint had a greater effect on shaping the sticking region than muscle architecture parameters. Elbow extensors contributed minimally during early lift phases but became dominant near full extension. Model predictions showed high similarity to experimental data in the pre-sticking (SI = 0.962, p = 0.028) and sticking (SI = 0.949, p = 0.014) phases, with reduced, non-significant similarity post-sticking (SI = 0.881, p > 0.05) due to the assumption of constant torques. Conclusions: The model offers biomechanical insight into how joint torques and barbell constraints shape movement. The findings support training strategies that target shoulder strength early in the lift and elbow strength near lockout to minimize sticking and improve performance.
+
+1. Introduction
+
+Upper-limb strength exercises are fundamental in athletic preparation across a wide range of sports and are integral components of general fitness training routines [1]. Among these, multi-joint push exercises—such as the bench press and overhead press—are among the most frequently performed [2,3,4]. When executed with a free-weight barbell on a stable surface, these exercises allow for maximal force expression and are particularly popular among athletes and fitness enthusiasts. In contrast, performing them on an unstable base increases the activation of stabilizing muscles but reduces the involvement of primary movers [5,6]. Compared to dumbbells or resistance bands, barbells promote symmetrical movement by keeping the hands equidistant and leveraging their high moment of inertia around perpendicular axes, which helps counteract unwanted rotations. This allows lifters to focus more effectively on force production [7]. Unlike strength machines, a barbell enables the precise quantification of the lifted load, facilitating the objective monitoring of progress and comparisons against normative or peer data [8]. The mechanics of pressing machines—due to the inclusion of levers and cams—alter the force transmitted to the hand relative to the selected weight stack or plate load. These variations depend on machine design and require complex mechanical analyses to quantify accurately [9], precluding cross-machine comparisons or the establishment of universal normative values.
+
+For these reasons, barbell-based multi-joint pressing exercises—especially the bench press—are widely regarded as the gold standard for evaluating upper-body strength [10] and have therefore been extensively studied. Research has focused on electromyographic patterns [11,12,13], barbell kinematics [14,15,16], and technical variations aimed at optimizing performance [17,18,19,20]. More recently, advanced biomechanical models of the bench press have been developed using OpenSim software (version 4.5) [21], incorporating all major contributing muscles and joint complexes, including the scapulothoracic joint. However, such models face limitations due to muscle redundancy, which requires optimization procedures that are often arbitrary and can reduce the reliability of the results [22]. Additionally, the use of generalized joint models with simplifying assumptions may neglect inter-subject variability, further affecting accuracy [23]. Due to their high complexity and extensive data requirements, these models have limited practical applicability and are less suited for addressing domain-specific questions, such as identifying the origin of the sticking region during barbell lifts [11,19,24,25,26,27,28,29,30]. The sticking region, defined as the portion of the lift in which barbell velocity decreases and reaches a local minimum [25,26,27], is a critical phase that can influence overall lift performance and provide insights into underlying neuromuscular or biomechanical limitations.
+
+An alternative approach involves the use of analytical models based on simplified representations of the human body [31]. In this framework, the body is modeled as a kinematic chain of rigid links connected by actuated revolute joints. While simplistic, such models provide valuable insights by allowing for the investigation of cause–effect relationships between biomechanical parameters without the need for complex numerical simulations [31,32]. Furthermore, a single model can be adapted to multiple exercises. This modeling approach, common in robotics [33,34], has also been applied to the bench press to investigate specific aspects of performance [35,36,37]. However, these previous studies did not simulate barbell kinematics, nor did they explore the mechanisms underlying the sticking region, its morphology (i.e., pre-sticking, sticking, and post-sticking phases), or the time required to transition through them. Additionally, prior models often assumed that shoulder and elbow joints are driven by ideal torque generators, which produce joint torques without inducing reaction forces. Physiologically, however, these joints are actuated by muscles that span either a single joint (e.g., pectoralis major, anterior deltoid) or both joints (e.g., long head of triceps brachii, biceps brachii), producing not only torque but also tensile, compressive, and shear joint forces [38]. To accurately characterize the mechanical loading on joint structures, it is essential to adopt advanced models that simulate both single- and two-joint muscle actuators. Determining the individual contributions of muscle forces, external loads, and inertial effects to joint reaction forces remains one of the most complex and technically challenging tasks in musculoskeletal biomechanics [39]. To address these limitations, this present study analyzes multi-joint pushing exercises using a simplified model of the trunk and upper limbs, represented as a kinematic chain of rigid links connected by revolute joints and actuated by single- and two-joint muscles, with the barbell modeled as a mechanical constraint. We hypothesize that this model is capable of capturing the essential biomechanical characteristics of these exercises.
+
+Specifically, we aim to:• Explain the conditions that lead to the emergence of a sticking region during a lift.
+
+• Highlight the respective contributions of shoulder and elbow torques to barbell kinematics across different phases of the movement.
+
+• Identify the kinematic (joint angles, angular velocities, and accelerations) and dynamic (muscle forces, moments, external load, and barbell reaction forces) parameters that influence joint loads at the shoulder and elbow.
+
+• Describe how the mechanical constraint imposed by the barbell affects all the above parameters.
+
+• Reproduce the experimental barbell velocity patterns reported in the literature.
+
+These insights, especially when validated against the experimental data, are intended to provide a rigorous and analytically grounded understanding of the biomechanical principles underlying multi-joint barbell pressing exercises. Such understanding offers practical guidance for researchers, coaches, rehabilitation professionals, and athletes seeking to optimize techniques and personalize training protocols for enhanced performance.
+
+2. Materials and Methods
+
+2.1. The Biomechanical Model
+
+We modeled the upper limbs and the barbell as two planar musculoskeletal chains, each consisting of two slender rigid links connected by ideal revolute joints, with a concentrated mass equal to half the barbell’s total mass incorporated at the distal extremity (endpoint P) of each chain (Figure 1a). The distal link of the chain (link 2) represents the combined forearm–hand segment and the concentrated mass, while the proximal link (link 1) corresponds to the upper-arm segment. Link 1 is articulated with link 2 at joint J2 and the chest—modeled as a fixed base (link 0)—at joint J1, which is also idealized as a revolute joint. To simulate the mechanical constraint imposed by the barbell on the chain, the endpoint of each chain has been constrained to move along a vertical straight line, sliding along a vertical frictionless track. Single-joint muscles (connecting link 1 to link 2, or link 1 to the base) and two-joint muscles (connecting link 2 to the base) are modeled as linear force actuators (Figure 1b). In line with a previous study [39], each of the two links (i = 1, 2) is characterized by the following parameters: mass mi, length li, distance lCi=JiCi from joint Ji to the center of mass Ci of the link, unit vector u^i pointing along the link from Ji, angle θi between u^i and the horizontal x-axis (with counterclockwise rotation considered positive), moment of inertia Ii around Ji, angular velocity ω→i=θ˙ik^ and acceleration ω→˙i=θ¨ik^ ( k^ is the unit vector normal to the plane of the chain), and the unit vector w^i=k^×u^i.
+
+The external forces acting on link 1 include the link’s weight, m1g→, applied at C1; the muscle forces ∑mF→12(m) and ∑mF→10(m) exerted on link 1 by the muscles connecting link 1 to link 2 and to link 0, respectively; and the joint reaction forces ϕ→10 and ϕ→12 exerted on link 1 by the base (link 0) and by link 2, respectively. The external forces acting on link 2 include the link’s weight, m2g→, applied at C2; the muscle forces ∑mF→21(m) and ∑mF→20(m) exerted on link 2 by the muscles connecting link 2 to link 1 and to the base, respectively; the joint reaction force ϕ→21 exerted on link 2 by link 1; and the horizontal reaction force Rxi^ exerted by the vertical track on the endpoint (Rx denotes the force component relative to the x-axis, and i^ is the x-axis unit vector). The adopted J1xy global reference system is displayed in Figure 1a. The summations ∑mF→ij(m) extend over all muscles joining link i to link j, and Pij(m) denotes the point of application of the muscle force F→ij(m). The following relations hold: ϕ→ij=−ϕ→ji and F→ij(m)=−F→ji(m).
+
+2.2. The Barbell Constraint
+
+The constraint on the movement of the concentrated overload mass is analytically defined by the following equation: (1) l1cosθ1 + l2cosθ2=d
+
+where d is the horizontal distance between J1 and the vertical line of endpoint movement (Figure 1a). Appendix A provides the relationships expressing the trigonometric function of θ2 in terms of θ1 (Equation (A1)). Differentiating Equation (1) with respect to θ1 yields: (2) dθ2dθ1=−l1l2 sinθ1sinθ2
+
+This equation, combined with Equation (A1), yields the following relationship: (3) θ˙2≡dθ2dt=dθ2dθ1dθ1dt=− l1sinθ1l2sinθ2θ˙1
+
+which expresses θ˙2 in terms of θ1 and θ˙1. Similarly, differentiating this equation with respect to time expresses θ¨2 in terms of θ1 and its first- and second-time derivatives: (4) θ¨2=− l1sinθ1l2sinθ2θ¨1− l1cosθ1l2sinθ2θ˙12− l1sinθ12l2cosθ2l2sinθ23θ˙12
+
+2.3. Dynamic Equations of Link 2
+
+The dynamic moment equation applied to link 2, which includes the overload mass, is given by: (5) I2θ¨2+J2C2×m2a→J2·k^=τ2−m2glC2cosθ2−Rxl2 sinθ2
+
+where τ2 is the axial torque around J2 generated by forces exerted on link 2 by the single-joint muscles (originating from link 1) and two-joint muscles (originating from link 0) that insert at link 2. Alternatively, τ2 can be defined as the torque around J2 due to muscle forces acting on the links distal to joint J2 (i.e., only link 2 in a two-link chain), exerted by both the single-joint and two-joint muscles spanning joint J2: (6) τ2=∑iJ2P21(i)×F→21(i)·k^+∑iJ2P20(i)×F→20(i)·k^
+
+Moments are considered positive when they generate angular acceleration in a counterclockwise direction. Consequently, positive values of τ2 indicate an elbow flexor torque, whereas negative values correspond to an elbow extensor torque. Considering the following relation (see Equation (A2) in Appendix A): (7) J2C2×m2a→J2·k^=lC2u^2×m2θ¨1l1w^1−θ˙12l1u^1·k^=m2lC2l1θ¨1cosθ2−θ1+θ˙12sinθ2−θ1
+
+Equation (5) can be rewritten as: (8) τ2=m2glC2cosθ2+Rxl2 sinθ2+I2θ¨2+m2lC2l1θ¨1cosθ2−θ1+θ˙12sinθ2−θ1
+
+which enables the determination of the horizontal reaction force Rx that constrains the overload to vertical movement: (9) Rx=1l2sinθ2τ2−m2glC2cosθ2−I2θ¨2−m2lC2l1θ¨1cosθ2−θ1+θ˙12sinθ2−θ1
+
+The dynamic force equation of link 2, as seen here: (10) m2a→C2=m2g→+ Rxi^+∑iF→21(i)+∑iF→20(i)+ϕ→21
+
+determines the joint reaction force ϕ→21 exerted by link 1 on link 2: (11) ϕ→21=m2a→C2−m2g→−∑iF→21i−∑iF→20(i)− 1l2sinθ2τ2−m2glC2cosθ2−I2θ¨2−m2lC2l1θ¨1cosθ2−θ1+θ˙12sinθ2−θ1i^
+
+where Equation (9) has been used.
+
+2.4. Dynamic Equations of Link 1
+
+The dynamic moment equation of link 1 is given by: (12) I1θ¨1=∑iJ1P10(i)×F→10(i)·k^+∑iJ1P12(i)×F→12(i)·k^−m1glC1cosθ1+J1J2×ϕ→12·k^
+
+Substituting the joint reaction force ϕ→12=−ϕ→21 from Equation (10) into Equation (12), we obtain: (13) I1θ¨1=∑iJ1P10(i)×F→10(i)·k^+∑iJ1P12(i)×F→12(i)·k^−m1glC1cosθ1+l1u^1×−m2a→C2+m2g→+ Rxi^·k^+∑iJ1J2×F→21(i)·k^+∑iJ1J2×F→20(i)·k^
+
+Since l1u^1×m2g→·k^=−m2gl1cosθ1, l1u^1×Rxi^·k^=−l1Rxsinθ1, and we have the following (see Equation (A2) in Appendix A): (14) J1J2×m2a→C2·k^=l1u^1×m2θ¨1l1w^1−θ˙12l1u^1+θ¨2lC2w^2−θ˙22lC2u^2·k^=m2l12θ¨1+m2l1lC2θ¨2cosθ2−θ1−θ˙22sinθ2−θ1
+
+Equation (13) becomes: (15) I1θ¨1=∑iJ1P10(i)×F→10(i)·k^+∑iJ1P12(i)×F→12(i)·k^−m1glC1cosθ1−m2gl1cosθ1−l1Rxsinθ1−m2l12θ¨1−m2l1lC2θ¨2cosθ2−θ1−θ˙22sinθ2−θ1+∑iJ1J2×F→21(i)·k^+∑iJ1J2×F→20(i)·k^
+
+The four muscle force moment summations can be rearranged as follows: (16) ∑iJ1P10(i)×F→10(i)·k^+∑iJ1P12(i)×F→12(i)·k^+∑iJ1J2×F→21(i)·k^+∑iJ1J2×F→20(i)·k^      =∑iJ1P10(i)×F→10(i)·k^−∑iJ1P21i×F→21i·k^      +∑iJ1P21i×F→21i·k^−∑iJ2P21i×F→21i·k^      +∑iJ1P20i×F→20i·k^−∑iJ2P20i×F→20i·k^      =∑iJ1P10i×F→10i·k^+∑iJ1P20i×F→20i·k^      −∑iJ2P21i×F→21i·k^+∑iJ2P20i×F→20i·k^=τ1−τ2
+
+where, according to Equation (6), the terms inside the second pair of brackets equal τ2, and τ1 is the “torque about J1 due to muscle forces acting on the links distal to joint J1 (i.e., on link 1 and link 2), exerted by both the single-joint and two-joint muscles spanning joint J1” (17) τ1=∑iJ1P10i×F→10i·k^+∑iJ1P20i×F→20i·k^
+
+Positive values of τ1 reflect a shoulder transverse flexor or abductor torque. Considering Equation (9) and Equation (16), Equation (15) takes its final form: (18) τ1=τ21+l1sinθ1l2sinθ2+m1glC1cosθ1+m2gl1cosθ1+I1+m2l12θ¨1+m2l1lC2θ¨2cosθ2−θ1−θ˙22sinθ2−θ1    −l1sinθ1l2sinθ2m2glC2cosθ2+I2θ¨2+m2lC2l1θ¨1cosθ2−θ1+θ˙12sinθ2−θ1
+
+In the static condition, this equation simplifies to: (19) τ1=τ21+l1sinθ1l2sinθ2+m1glC1cosθ1+m2gl1cosθ1−m2glC2l1sinθ1l2sinθ2cosθ2
+
+Ideally, with no contribution of τ2, the shoulder transverse flexor (or abductor) torque τ1,eq required to maintain the system in static equilibrium is: (20) τ1,eq=m1glC1cosθ1+m2gl1cosθ1−m2glC2l1sinθ1l2sinθ2cosθ2
+
+Conversely, with no contribution of τ1, the equilibrium elbow extensor torque −τ2,eq is: (21) −τ2,eq=τ1,eq1+l1sinθ1l2sinθ2=m1glC1cosθ1+m2gl1cosθ1−m2glC2l1sinθ1l2sinθ2cosθ21+l1sinθ1l2sinθ2
+
+The dynamic force equation of link 1, as seen here: (22) m1a→C1=m1g→+∑iF→12(i)+∑iF→10(i)+ϕ→10+ϕ→12
+
+determines the joint reaction force ϕ→10 acting on J1: (23) ϕ→10=m1a→C1−m1g→−∑iF→12i−∑iF→10i−ϕ→12
+
+With the aid of Equation (11), this expression takes its final form: (24) ϕ→10=m1a→C1+m2a→C2−m1+m2g→−∑iF→10i−∑iF→20(i)−1l2sinθ2τ2−m2glC2cosθ2−I2θ¨2−m2lC2l1θ¨1cosθ2−θ1+θ˙12sinθ2−θ1i^
+
+2.5. Numerical Simulation
+
+In all the above equations, θ¨2, θ˙22, sinθ2, cosθ2, sinθ2−θ1, and cosθ2−θ1 can be expressed as functions of θ1 and its first- and second-time derivatives using Equations (3), (4) and (A1). This is consistent with the fact that the system has one degree of freedom. Thus, the system configuration is conveniently referred to angle θ1 or the vertical position of the barbell—specifically, the vertical position yP of the chain endpoints, which can be expressed as a function of θ1: (25) yP=l1sinθ1+l2 sinθ2=l1sinθ1+l21−dl2−l1l2cosθ12
+
+The lift is completed when the elbow is fully extended θ2=θ1=arccosd/l1+l2, and the barbell reaches its final position ( yP,max=l1+l22−d2).
+
+With the use of Equations (19)–(21), we determined the required combinations of the torque of τ1,eq and τ2,eq, normalized to the weight Mg of mass M (the concentrated mass at the endpoint of each chain equal to half of the barbell mass), which is necessary to maintain system equilibrium. By employing Equation (18), we analyzed the influence of τ1 and τ2 (normalized to Mg) on the system kinematics for different values of d (which determines the grip width) and the initial system configuration, determined by the initial value θ1(0) of θ1. Specifically, two conditions were examined to simulate the barbell bench press (d=25 cm, θ10=−45°, M=50 kg) and the overhead press (d=10 cm, θ10=−60°, M=33.3 kg). These values of M were selected based on weightlifting strength standards for intermediate-level users [40]. However, the study results were largely independent of M, since τ1 and τ2 were normalized to Mg, and M is significantly greater than the masses of the forearm and upper-arm. The anthropometric and inertial parameters (l1, l2, lC1,lC2, m1, m2, I1,I2) were obtained from the relevant scientific literature [32,41], taking into account the concentrated mass M in the determination of lC2 and m2, in accordance with the model definition. Numerical simulations were carried out using the Maple software package (2024). Finally, the joint loads acting on the shoulder and elbow were qualitatively assessed using Equations (11) and (24).
+
+2.6. Experimental Data
+
+The validity of the model in predicting barbell velocity was assessed against the experimental data. The velocity–time curves used for validation were obtained from a previously published study [42], in which barbell velocity during a one-repetition maximum (1RM) bench press test performed by seven elite-level international Paralympic powerlifters was determined through photogrammetric analysis. Given that one of the goals of the model is to describe the mechanics of the sticking phase, we focused on waveform similarity. To achieve this, we applied Constrained Dynamic Time Warping (cDTW) [43] after normalizing both signals to 100% of their length. DTW was then applied separately to three predefined regions based on characteristic landmarks of the experimental time series [11,19,24,25,26,27,28,29,30]. These regions were segmented using three anchor points: the pre-sticking region (from the start to the first peak), the sticking region (from the first peak to the velocity minimum), and the post-sticking region (from the velocity minimum to the end of the motion). Local window constraints (w) were empirically determined to find a balance between trajectory shape preservation and overfitting avoidance and were set to w = 20 (i.e., 20% of the signal segment length) [44]. The cDTW similarity index (SI), ranging from 0 (no similarity) to 1 (full similarity), was computed for each segment as follows: (26) SI=1−DD+L
+
+where D is the cDTW distance and L is the length of the longest time series [43]. To assess statistical significance, we performed a permutation test where the experimental and model time series were randomly shuffled 1000 times, and the cDTW similarity was recalculated for each permutation [45]. The p-value was defined as the proportion of permutations yielding a similarity index greater than or equal to the observed value. This test was performed both globally and for each predefined region, following the approach commonly used in time-series analysis [46].
+
+3. Results
+
+3.1. Kinematics
+
+The shoulder transverse-flexion/abduction angle, θ1 ( θ1=0 when link 1 is horizontal), increased nonlinearly with yP and was significantly influenced by d only at the lower values of d and yP (Figure 2a). Conversely, the elbow flexion angle, θ2−θ1, decreased nonlinearly with a progressively higher rate as either yP or d increased (Figure 2b).
+
+3.2. Static Analysis
+
+In static conditions, if the torque τ2 were negligible, the muscle torque developed around joint J1 needed to maintain the system in equilibrium ( τ1,eq) would be strongly dependent on d, which represents the grip width (Figure 3a). The grip width can be expressed as approximately 2d + ds, where ds is the biacromial distance. For d greater than d* = 37 cm, τ1,eq is a non-linear descending function of yP. As d is gradually reduced below this threshold, τ1,eq reaches a relative maximum whose magnitude progressively increases, with its position initially shifting from yP= 17 cm to about yP=38 cm before returning towards yP=25 cm as d reaches 1 cm. Conversely, if τ1 were negligible, the equilibrating elbow extensor torque τ2,eq would always behave as a descending function of yP, with its behavior also depending nonlinearly on d (Figure 3b).
+
+In realistic scenarios, both τ1 and τ2 contribute to the system’s equilibrium. Given that the transverse shoulder flexor torque [47] is approximately twice the elbow extensor torque [48], we examined this specific combination (τ2=−τ1/2) to analyze the bench press exercise (Figure 3c). Compared to the curves observed for τ2=0 (Figure 3a), the main effect of τ2, set as equal to −τ1/2, was to reduce the threshold d* to 27 cm and the magnitude of the relative maxima by approximately 40% (Figure 3c). Values of τ2 progressively higher (or lower) than τ1/2 resulted in correspondingly greater (smaller) reductions in d* and the relative maxima. For example, as τ2=−τ1 (Figure 3d), d* reduces to 21 cm, and the magnitude of the relative maxima displays a limited variation of about 0.19 τ1/Mg with a further decrease of d. As the shoulder abductor torque is about three to two times greater than the elbow extensor torque [48,49], the overhead press exercise roughly corresponds to the condition τ2=−2τ1/3, which is intermediate between those displayed in Figure 3c,d. The decreasing trend of d* with the progressive higher percentage contribution of τ2 is highlighted in Figure 4.
+
+3.3. Dynamic Analysis
+
+Under simulated bench press conditions (d=25 cm, θ10=−45°, 9 cm≤yP≤59 cm), and in the absence of elbow torque contribution (τ2=0), the velocity y˙P exhibits a monotonic increase with both yP and t when τ1 exceeds the critical threshold τ1*=0.34Mg (Figure 5a,b). Below this threshold, y˙P follows a pattern characterized by a local maximum of 0.6 m/s at yP= 24 cm, followed by a local minimum around yP= 47 cm, with the velocity progressively approaching zero as τ1 is reduced to 0.3112·Mg. With the introduction of an elbow extensor torque τ2=−τ1/2, the transition occurs at τ1=0.2271·Mg, shifting the local maximum of y˙P to yP= 19 cm with a reduced peak velocity of 0.15 m/s, while the local minimum moves to approximately yP= 32 cm (Figure 5c,d).
+
+In the simulated overhead press conditions (d=10 cm, θ10=−60°, 4 cm≤yP≤63 cm), similar trends are observed, albeit with notable differences. In the absence of elbow torque (τ2=0), local extrema emerge when τ1<τ1*=0.415 Mg (Figure 6a,b). The local maximum, reaching approximately 1.3 m/s, appears at yP= 19 cm, while the local minimum approaches zero near full elbow extension (yP= 56 cm) as τ1 decreases towards 0.28838·Mg. When an elbow extensor torque τ2=−2τ1/3 is applied in addition to τ1, the critical threshold shifts to τ1*= 0.214·Mg, reducing the local maximum to 0.8 m/s and shifting the local minimum to yP= 47 cm (Figure 6c,d).
+
+Notably, in both exercises, triceps involvement shifted the sticking region to an earlier phase of the lift and reduced its depth and extent (Figure 5d and Figure 6d). However, it also substantially increased the time required to overcome the sticking region, as well as the duration of the lift in both the pre- and post-sticking phases (Figure 5c and Figure 6c).
+
+3.4. Comparison with Experimental Data
+
+The results relative to waveform similarity analysis (Figure 7) are presented as the median (IQR). A waveform similarity assessment with respect to experimental data from Rum et al. [42] for a 1 RM lift revealed a high and statistically significant similarity index for the pre-sticking (SI: 0.962 (0.019), p: 0.028 (0.033)) and sticking regions (SI: 0.949 (0.038), p: 0.014 (0.02)), while a lower and not statistically significant similarity was found for the post-sticking region (SI: 0.881 (0.012), p: 0.958 (0.205)). The comparison was performed between these experimental data and the model outcome obtained by simulating the barbell bench press (d=25 cm, θ10=−45°, τ2=−τ1/2) with τ1/Mg=0.22484, a condition corresponding to a maximal lift.
+
+4. Discussion
+
+This study analyzed the biomechanics of the barbell bench press and overhead press, modeling the trunk and upper limbs as a kinematic chain of rigid links connected by revolute joints, actuated by single- and two-joint muscles, and constrained by the barbell. The system equations of motion and the reaction forces acting on the shoulder and elbow were derived analytically in a closed form, quantifying the unique contribution of each relevant biomechanical parameter (Equations (11), (18) and (24)). Both static and direct dynamic analyses explained the condition for the appearance of a sticking region during the lift and clarified the differential contribution of shoulder and elbow torque across various lift phases.
+
+The constraint imposed by the barbell plays a crucial role in shaping both the kinematics and dynamics of the system. This constraint induces a horizontal force Rxi^ (Equation (9)) at the distal end of the chain, generating an axial moment at these two joints. Notably, Rx is not only influenced by τ2 and m2 but also depends on the instantaneous values of the kinematic parameters of the two links.
+
+The static analysis (Figure 3) highlighted how the distinct contributions of shoulder and elbow torque (τ1,eq and τ2,eq) vary to maintain equilibrium throughout the different phases of the lift. These contributions are critically modulated by the key geometric parameter d (the horizontal distance between the shoulder joint J1 and the vertical path of the endpoint P), which ultimately determines grip width.
+
+Assuming a negligible elbow torque (τ2=0), the equilibrating shoulder torque τ1,eq exhibits a progressively increasing local maximum τ1,eqmax when d is progressively reduced below a critical threshold (d* = 37 cm) (Figure 3a). In this condition, the application of a constant torque τ1 with a magnitude greater than the initial value of τ1,eq but lower than τ1,eqmax will lead to an initial acceleration phase (τ1>τ1,eq) followed by a deceleration phase (τ1<τ1,eq). If the barbell velocity drops to zero before surpassing the deceleration phase, the lift fails. Conversely, if the barbell reaches a height beyond the local maximum of τ1,eq, where the condition τ1>τ1,eq is restored, the velocity continues increasing, allowing for the lift to be completed. The final outcome is a local minimum in the barbell velocity y˙P, corresponding to the sticking region. On the other hand, when the shoulder torque is assumed negligible (τ1=0), the equilibrating elbow extension torque τ2,eq progressively decreases throughout the lift, regardless of d (Figure 3b). This indicates that the contribution of the elbow extensor muscles becomes increasingly effective in supporting the barbell, preventing any local minimum in y˙P once a constant torque τ2 capable of initiating the movement is applied.
+
+When both shoulder and elbow torques are applied simultaneously, intermediate conditions arise (Figure 3c,d). The elbow torque contributes minimally during the initial phase of the lift (τ1,eq remains nearly independent of τ2,eq) but becomes increasingly significant in the final phase (τ1,eq progressively decreases as τ2,eq increases). Notably, the critical value d* associated with the appearance of a sticking region decreases progressively as the contribution of the elbow’s extensor torque compensates more for shoulder torque decrement (Figure 4). If τ1 and τ2 vary during the lift, the ranges at which acceleration and deceleration occur depend on their comparison with the corresponding equilibrium values τ1,eq and τ2,eq. However, the relative changes in the τ1,eq and τ2,eq curves throughout the lift (Figure 3) largely exceed the variation in the maximum torque-generating capacity of the elbow and shoulder muscles within the same joint range of motion [50]. Consequently, the influence of variations in such maximum torque-generating capacities is expected to shift the transition points between acceleration and deceleration phases only marginally. This supports the study’s conclusion that the occurrence of a relative minimum in barbell velocity, namely the sticking region, is primarily determined by the system’s geometry and constraints, which determine the shape of the equilibrating torque curves τ1,eq/Mg and τ2,eq/Mg (Figure 3). These factors appear to be significantly more influential than the muscle architecture parameters that govern variations in the maximum torque-generating capacity of the elbow and shoulder muscles.
+
+The results of the direct dynamic simulation further confirmed the predictions of the static analysis. For the bench press (d=25 cm, θ10=−45°, 9 cm≤yP≤59 cm; Figure 5) and the overhead press (d=10 cm, θ10=−60°, 4 cm≤yP≤63 cm; Figure 6), in the absence of the elbow torque contribution, a progressively wider and deeper local minimum appeared in the y˙P(t) and y˙P(yP) curves as the input shoulder torque τ1 was decreased below a critical value (Figure 5a,b and Figure 6a,b). The concurrent application of an input elbow extensor torque (set at τ2=−τ1/2 for the bench press and τ2=−2τ1/3 for the overhead press) significantly reduced both the critical values of τ1, below which the local minimum occurred or the lift failed (Figure 5c,d and Figure 6c,d). Additionally, it shifted the local minimum of y˙P to an earlier stage of the lift (lower value of yP) while reducing the peak barbell velocity before the sticking region, ultimately shifting the sticking region earlier and reducing its depth and extent in the y˙P(yP) plot. Nevertheless, it also substantially increased the time needed to overcome the sticking region, increasing its extension in the y˙P(t) plot.
+
+4.1. Practical Applications
+
+The analytical framework developed in this study provides actionable insights for strength and conditioning professionals aiming to optimize performance and reduce injury risk in pressing barbell-constrained exercises. Specifically, the model indicates that the parameter d, which determines grip width (approximately 2d plus the inter-acromial distance), critically affects the torque balance between the shoulder and elbow and can determine the occurrence and location of the sticking region. Reducing d below the critical value d* increases shoulder torque demands and may shift the point of the local minimum of barbell velocity later in the lift, whereas increasing d or enhancing the elbow contribution can shift it earlier and reduce its depth. Coaches can exploit this by modulating parameter d according to the athlete’s sticking region profile—for example, slightly narrower grips to emphasize triceps contribution for late sticking regions or wider grips to enhance pectoral involvement for early sticking regions [26,29]. The simulations also suggest that modifying a joint’s starting angles can influence torque availability in the critical phase. Athletes with early sticking regions may benefit from a slightly more extended elbow at lift-off, while those with later sticking regions may benefit from maximizing scapular retraction to support shoulder torque. Complementary strategies consistent with the torque patterns predicted by the model include pressing from pins or boards at the height of the local minimum of barbell velocity and using variable resistance to better match torque demands across the range of motion [26,29].
+
+4.2. Comparison with Experimental Data
+
+These above practical considerations are further supported by the strong qualitative similarity between the model’s predictions and the velocity patterns recorded during flat bench presses performed by powerlifters with increasing loads [26,27,29,30,42,51,52,53,54], with the exception of the final phase of the lift, where the lower similarity was expected due to the model’s assumption of constant shoulder and elbow muscle torque throughout the entire movement. Notably, the bench press model with τ2=−τ1/2 predicts that during a lift with a theoretical maximum load, the velocity reaches a local maximum of about 0.2 m/s before the sticking region, and the local minimum in barbell velocity occurs slightly before the midpoint of the lift (23 cm above the chest). These values closely match those experimentally measured in previous studies with maximal loads [30,51,52]. In the theoretical model, unlike the experimental case, the velocity at the local minimum is infinitesimally greater than zero, as would be expected in theory for a maximal load. The quantitative comparison between the predicted barbell velocity patterns (Figure 5c) and the experimental data from Rum et al. [42] fully supports these qualitative assessments. Waveform similarity analysis confirmed that the model accurately predicts both the pre-sticking and sticking regions, which aligns with its intended purpose (Figure 7), while showing lower and statistically non-significant similarity in the post-sticking region. This discrepancy in the post-sticking region was expected, as the model assumes a constant muscle torque at the shoulder and elbow throughout the lift, up to full elbow extension. Consequently, once the local minimum is surpassed, the barbell velocity continues to increase until full elbow extension before rapidly dropping to zero due to the mechanical constraint imposed by the model to prevent elbow hyperextension. In real lifts, however, a deceleration phase is observed during the final portion of the movement, reducing the mechanical loading acting on the joint structures [55].
+
+4.3. Limitations
+
+The primary limitation of this study concerns the values τ1 and τ2 used as inputs in direct dynamic numerical simulations. While we tested a broad range of input torque values to evaluate their effects on barbell kinematics, these values were kept constant throughout the entire range of motion. It is well established that the maximum muscle torque-generating capacity around a joint varies across the range of motion, mainly due to changes in muscle fiber length and shortening velocity, as well as muscle moment arm. A more accurate determination of τ1 and τ2 during maximal-effort multi-joint exercises would require an inverse dynamic approach combined with EMG measurements and musculoskeletal models incorporating key architectural parameters (e.g., force–length and force–velocity relationships, as well as moment arm variations as a function of joint angles). Nevertheless, due to muscle redundancy, such models rely on optimization methods [56,57] that are, to a large extent, arbitrary, potentially limiting the reliability of the results [22]. Moreover, this type of analysis is both conceptually and methodologically far beyond the intended scope of this present study. By contrast, assuming sets of constant values for τ1 and τ2 across the range of motion allowed us to isolate and analyze the differential contributions of the shoulder and elbow torques across distinct phases of the movement, which aligns precisely with the objective of this research.
+
+5. Conclusions
+
+In conclusion, this study provides a comprehensive biomechanical modeling of the trunk and upper limbs during the barbell bench press and overhead press, emphasizing the critical role of joint torques and the constraints imposed by the barbell in shaping movement dynamics. The analytical derivation of system equations and reaction forces enabled a detailed examination of the conditions leading to the sticking region, revealing how variations in shoulder and elbow torques influence barbell acceleration and deceleration phases. The direct dynamic simulations confirmed these findings, closely aligning with the experimental data from previous studies. While the assumption of constant joint torques represents a methodological limitation, it facilitated the isolation of key biomechanical factors governing lift performance. Future research incorporating musculoskeletal modeling and inverse dynamics could further refine our understanding of muscle activation strategies in upper-limb, multi-joint movements.
+
+Acknowledgments
+
+The authors wish to acknowledge that the data used for the experimental portion of this study were collected at the University of Rome “Foro Italico” in collaboration with the Section of Bioengineering and Human Performance of the Italian Defense Institute of Biomedical Sciences.
+
+Author Contributions
+
+Conceptualization, A.B. and P.E.; methodology, A.B., L.R., P.E., and P.P.; software, A.B. and P.P.; validation, A.B., L.R., and P.P.; formal analysis, A.B., L.R., P.E., and P.P.; investigation, A.B. and L.R.; resources, A.B., L.R., P.E., and P.P.; data curation, A.B. and P.P.; writing—original draft preparation, A.B.; writing—review and editing, A.B., P.E., P.P., and L.R.; visualization, A.B. and P.P.; supervision, A.B. and P.P.; project administration, A.B.; funding acquisition, A.B. and P.P. All authors have read and agreed to the published version of the manuscript.
+
+Institutional Review Board Statement
+
+Not applicable.
+
+Informed Consent Statement
+
+Not applicable.
+
+Data Availability Statement
+
+The raw data supporting the conclusions of this article will be made available by the authors on request.
+
+Conflicts of Interest
+
+The authors declare no conflicts of interest.
+
+Appendix A
+
+Equation (A1) provides the following relationships expressing the trigonometric function of θ2 in terms of those of θ1: (A1) cosθ2=dl2−l1l2cosθ1sinθ2=1−dl2−l1l2cosθ12sinθ2−θ1=cosθ11−dl2−l1l2cosθ12−sinθ1dl2−l1l2cosθ1cosθ2−θ1=cosθ1dl2−l1l2cosθ1+sinθ11−dl2−l1l2cosθ12
+
+The accelerations of J1, J2, C1, and C2 are determined by the basic equations of rigid body kinematics: (A2) a→J1=θ¨1l1w^1−θ˙12l1u^1a→C1=θ¨1lC1w^1−θ˙12lC1u^1a→J2=a→J1+a→J2−a→J1=θ¨1l1w^1−θ˙12l1u^1+θ¨2l2w^2−θ˙22l2u^2a→C2=a→J1+a→C2−a→J1=θ¨1l1w^1−θ˙12l1u^1+θ¨2lC2w^2−θ˙22lC2u^2
+
+Figure 1 (a) Mechanical diagram of the two-link chain modeling a multi-joint barbell press exercise. The joints J1 and J2 represent the shoulder and elbow, respectively. To simulate the mechanical constraint imposed by the barbell, the chain endpoint is constrained to move along a straight vertical line, sliding along a frictionless vertical track. The proximal link (link 1) corresponds to the upper-arm segment, while the distal link (link 2) represents the combined forearm–arm segment and a concentrated mass located at the distal extremity of the link, equivalent to half the mass of the weighted barbell. The diagram includes the relevant angular quantities and unit vectors associated with each of the two links. (b) Schematic examples of single-joint muscle forces acting on link 0 ( F→01m1, F→01m2), link 1 ( F→10m1, F→10m2, F→12m1, F→21m2), and link 2 ( F→21m1, F→21m2), and two-joint muscle forces acting on link 0 ( F→02m1, F→20m2) and link 2 ( F→20m1, F→20m2). In the notation F→ijm, the subscript i denotes the link on which the force is exerted, j indicates the origin link of the muscle, and m1 and m2 identify different muscles.
+
+Figure 2 Dependence on the vertical barbell position (yP) of the shoulder angle θ1 (a) and the elbow flexion angle θ2−θ1 (b) for different values of d. The parameter d represents the horizontal distance between the shoulder (J1) and the vertical line of movement of the endpoint (P).
+
+Figure 3 (a) Dependence of the shoulder transverse flexor torque needed to maintain the system in equilibrium ( τ1,eq) at the vertical barbell (i.e., endpoint) position yP for different values of d, assuming negligible elbow extensor torque τ2=0. (b) Dependence of the elbow extensor torque needed to maintain the system in equilibrium (τ2,eq) at the vertical barbell position yP for different values of d, assuming a negligible shoulder transverse flexor torque τ1=0. Dependence of the shoulder transverse flexor torque needed to maintain the system in equilibrium (τ2,eq) on the vertical barbell position yP for different values of d, assuming that the elbow extensor torque equals 50% (c) and 100% (d) of the transverse shoulder flexor torque (τ2=−τ1/2 and τ2=−τ1, respectively). Torque τ1,eq and τ2,eq are normalized to the weight Mg of the concentrated mass applied at the chain endpoint, which equals half of the weight of the loaded barbell.
+
+Figure 4 Dependence of the critical value d* on the percentage of static contribution from τ1 and τ2 (% τ1 and % τ2, with % τ1+%τ2=100). The parameter d* represents the horizontal distance between the shoulder (J1) and the vertical line of movement of the endpoint (P), below which a local maximum occurs in the equilibrating torques, as reported in Figure 3.
+
+Figure 5 Dependence of the vertical barbell (i.e., endpoint) velocity y˙P on time (a,c) and vertical barbell position yP (b,d) for d=25 cm, θ10=−45°, M=50 kg, and the different values of shoulder torque τ1, assuming a negligible elbow torque τ2=0 (a,b) and an elbow extensor torque τ2=−τ1/2 (c,d). τ1 is normalized to the weight Mg of the concentrated mass applied at the chain endpoint, which corresponds to half of the weight of the loaded barbell.
+
+Figure 6 Dependence of the vertical barbell (i.e., endpoint) velocity y˙P on time (a,c) and vertical barbell position yP (b,d) for d=10 cm, θ10=−60°, M=33.3 kg, and different values of shoulder torque τ1, assuming a negligible elbow torque τ2=0 (a,b) and an elbow extensor torque τ2=−2τ1/3 (c,d). τ1 is normalized to the weight Mg of the concentrated mass applied at the chain endpoint, which corresponds to half of the weight of the loaded barbell.
+
+Figure 7 Waveform similarity analysis comparing barbell velocity patterns between experimental data from Rum et al. [42] for a 1 RM lift relative to a sample subject and the model outcome obtained for a simulated barbell bench press (d=25 cm, θ10=−45°, τ2=−τ1/2) with τ1/Mg=0.22484, a condition corresponding to a maximal lift.
+
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to people or property resulting from any ideas, methods, instructions or products referred to in the content.
+
+
+References
+
+1. Haff G.G. Triplett N.T. Essentials of Strength Training and Conditioning 4th ed. Human Kinetics Champaign, IL, USA 2021
+2. Evangelista P. Power Mechanics for Power Lifters Sandro Ciccarelli Editore Firenze, Italy 2021 226 228
+3. Coratella G. Tornatore G. Longo S. Esposito F. Cè E. Front vs. Back and Barbell vs. Machine Overhead Press: An Electromyographic Analysis and Implications For Resistance Training Front. Physiol. 2022 13 825880 10.3389/fphys.2022.825880 35936912 PMC9354811
+4. Melani A. Gobbi G. Galli D. Carubbi C. Masselli E. Neri L.M. Giovinco G. Cicchella A. Galuppo L. Presta V. Muscle Activation in Traditional and Experimental Barbell Bench Press Exercise: A Potential New Tool for Fitness Maintenance Sports 2019 7 224 10.3390/sports7100224 31627293 PMC6835758
+5. Behm D.G. Colado J.C. Colado J.C. Instability resistance training across the exercise continuum Sports Health. 2013 5 500 503 10.1177/1941738113477815 24427423 PMC3806173
+6. Biscarini A. Contemori S. Grolla G. Activation of Scapular and Lumbopelvic Muscles During Core Exercises Executed on a Whole-Body Wobble Board J. Sport Rehabil. 2019 28 623 634 10.1123/jsr.2018-0089 30222492
+7. van den Hoek D.J. Beaumont P.L. van den Hoek A.K. Owen P.J. Garrett J.M. Buhmann R. Latella C. Normative data for the squat, bench press and deadlift exercises in powerlifting: Data from 809,986 competition entries J. Sci. Med. Sport. 2024 27 734 742 10.1016/j.jsams.2024.07.005 39060209
+8. Biscarini A. Calandra A. Contemori S. Three-dimensional mechanical modeling of the barbell bench press exercise: Unveiling the biomechanical function of the triceps brachii Proc. IMechE Part P J. Sports Eng. Technol. 2020 234 245 256 10.1177/1754337120917831
+9. Biscarini A. Minimization of the knee shear joint load in leg-extension equipment Med. Eng. Phys. 2008 30 1032 1041 10.1016/j.medengphy.2007.12.012 18282780
+10. ACSM ACSM’s Resource Manual for Guidelines for Exercise Testing and Prescription Lippincott Williams & Wilkins Philadelphia, PA, USA 2012
+11. Elliott B.C. Wilson G.J. Kerr G.K. A biomechanical analysis of the sticking region in the bench press Med. Sci. Sports Exerc. 1989 21 450 462 10.1249/00005768-198908000-00018 2779404
+12. Stastny P. Gołaś A. Blazek D. Maszczyk A. Wilk M. Pietraszewski P. Petr M. Uhlir P. Zając A. A systematic review of surface electromyography analyses of the bench press movement task PLoS ONE 2017 12 e0171632 10.1371/journal.pone.0171632 28170449 PMC5295722
+13. López-Vivancos A. González-Gálvez N. Orquín-Castrillón F.J. Vale R.G.d.S. Marcos-Pardo P.J. Electromyographic Activity of the Pectoralis Major Muscle during Traditional Bench Press and Other Variants of Pectoral Exercises: A Systematic Review and Meta-Analysis Appl. Sci. 2023 13 5203 10.3390/app13085203
+14. González-Badillo J.J. Rodríguez-Rosell D. Sánchez-Medina L. Gorostiaga E.M. Pareja-Blanco F. Maximal intended velocity training induces greater gains in bench press performance than deliberately slower half-velocity training Eur. J. Sport Sci. 2014 14 772 781 10.1080/17461391.2014.905987 24734902
+15. García-Ramos A. Pestaña-Melero F.L. Pérez-Castilla A. Rojas F.J. Haff G.G. Differences in the Load-Velocity Profile Between 4 Bench-Press Variants Int. J. Sports Physiol. Perform. 2018 13 326 331 10.1123/ijspp.2017-0158 28714752
+16. Pareja-Blanco F. Alcazar J. Cornejo-Daza P.J. Sánchez-Valdepeñas J. Rodriguez-Lopez C. Hidalgo-de Mora J. Sánchez-Moreno M. Bachero-Mena B. Alegre L.M. Ortega-Becerra M. Effects of velocity loss in the bench press exercise on strength gains, neuromuscular adaptations, and muscle hypertrophy Scand J. Med. Sci. Sports. 2020 30 2154 2166 10.1111/sms.13775 32681665
+17. Padulo J. Laffaye G. Chaouachi A. Chamari K. Bench press exercise: The key points J. Sports Med. Phys. Fitness 2015 55 604 608 24823345
+18. Saeterbakken A.H. Mo D.A. Scott S. Andersen V. The Effects of Bench Press Variations in Competitive Athletes on Muscle Activity and Performance J. Hum. Kinet. 2017 57 61 71 10.1515/hukin-2017-0047 28713459 PMC5504579
+19. Larsen S. Gomo O. van den Tillaar R. A biomechanical analysis of wide, medium, and narrow grip width effects on kinematics, horizontal kinetics, and muscle activity on the sticking region in recreationally trained males during 1-rm bench pressing Front. Sports Act. Living 2021 2 637066 10.3389/fspor.2020.637066 33554113 PMC7862765
+20. Mausehund L. Werkhausen A. Bartsch J. Krosshaug T. Understanding bench press biomechanics-The necessity of measuring lateral barbell forces J. Strength Cond. Res. 2022 36 2685 2695 10.1519/JSC.0000000000003948 33555823
+21. Noteboom L. Belli I. Hoozemans M.J.M. Seth A. Veeger H.E.J. Van Der Helm F.C.T. Effects of bench press technique variations on musculoskeletal shoulder loads and potential injury risk Front. Physiol. 2024 15 1393235 10.3389/fphys.2024.1393235 38974522 PMC11224528
+22. Wesseling M. Derikx L.C. de Groote F. Bartels W. Meyer C. Verdonschot N. Jonkers I. Muscle optimization techniques impact the magnitude of calculated hip joint contact forces J. Orthop. Res. 2015 33 430 438 10.1002/jor.22769 25492510
+23. Gerus P. Sartori M. Besier T.F. Fregly B.J. Delp S.L. Banks S.A. Pandy M.G. D’Lima D.D. Lloyd D.G. Subject-specific knee joint geometry improves predictions of medial tibiofemoral contact forces J. Biomech. 2013 46 2778 2786 10.1016/j.jbiomech.2013.09.005 24074941 PMC3888900
+24. Lander J.E. Bates B.T. Sawhill J.A. Hamill J. A comparison between free-weight and isokinetic bench pressing Med. Sci. Sports Exerc. 1985 17 344 353 10.1249/00005768-198506000-00008 4021780
+25. van den Tillaar R. Ettema G. The “sticking period” in a maximum bench press J. Sports Sci. 2010 28 529 535 10.1080/02640411003628022 20373201
+26. van den Tillaar R. Saeterbakken A.H. Ettema G. Is the occurrence of the sticking region the result of diminishing potentiation in bench press? J. Sports Sci. 2012 30 591 599 10.1080/02640414.2012.658844 22304656
+27. van den Tillaar R. Saeterbakken A.H. Fatigue effects upon sticking region and electromyography in a six-repetition maximum bench press J. Sports Sci. 2013 31 1823 1830 10.1080/02640414.2013.803593 23879709
+28. Kompf J. Arandjelović O. Understanding and Overcoming the Sticking Point in Resistance Exercise Sports Med. 2016 46 751 762 10.1007/s40279-015-0460-2 26758462 PMC4887540
+29. Lockie R.G. Callaghan S.J. Moreno M.R. Risso F.G. Liu T.M. Stage A.A. Birmingham-Babauta S.A. Stokes J.J. Giuliano D.V. Lazar A. An Investigation of the Mechanics and Sticking Region of a One-Repetition Maximum Close-Grip Bench Press versus the Traditional Bench Press Sports 2017 5 46 10.3390/sports5030046 29910406 PMC5968970
+30. Martínez-Cava A. Morán-Navarro R. Hernández-Belmonte A. Courel-Ibáñez J. Conesa-Ros E. González-Badillo J.J. Pallarés J.G. Range of motion and sticking region effects on the bench press load-velocity relationship J. Sports Sci. Med. 2019 18 645 652 31827348 PMC6873133
+31. Zatsiorsky V.M. Kinetics of Human Motion Human Kinetics Champaign, IL, USA 2002
+32. Enoka R.M. Neuromechanics of Human Movement Human Kinetics Champaign, IL, USA 2015
+33. Craig J.J. Introduction to Robotics: Mechanics and Control 3rd ed. Pearson Prentice Hall Upper Saddle River, NJ, USA 2004
+34. Siciliano B. Sciavicco L. Villani L. Oriolo G. Robotics Modelling, Planning and Control Springer London, UK 2009
+35. Rahmani A. Rambaud O. Bourdin M. Mariot J.P. A virtual model of the bench press exercise J. Biomech. 2009 42 1610 1615 10.1016/j.jbiomech.2009.04.036 19482287
+36. Sánchez-Salinas S. Núñez Torres C. López-Martínez J. García-Vallejo D. Muyor J. Design and analysis of a constant-force bench press Mech. Mach. Theory 2019 142 103612 10.1016/j.mechmachtheory.2019.103612
+37. Sánchez-Salinas S. García-Vallejo D. López-Martínez J. Muyor J. Design of trajectories and torques by parameter optimization for the bench press exercise on a Smith machine Mech. Mach. Theory 2021 155 104089 10.1016/j.mechmachtheory.2020.104089
+38. Cleland J. On the actions of muscles passing over more than one joint J. Anat. Physiol. 1867 1 85 93 PMC1318532 17230710
+39. Biscarini A. Non-Slender n-Link Chain Driven by Single-Joint and Multi-Joint Muscle Actuators: Closed-Form Dynamic Equations and Joint Reaction Forces Appl. Sci. 2021 11 6860 10.3390/app11156860
+40. Available online: https://strengthlevel.com/strength-standards (accessed on 11 August 2025)
+41. Winter D.A. Biomechanics and Motor Control of Human Movement 3rd ed. Wiley New York, NY, USA 2005 60 64
+42. Rum L. Sciarra T. Balletti N. Lazich A. Bergamini E. Validation of an Automatic Inertial Sensor-Based Methodology for Detailed Barbell Velocity Monitoring during Maximal Paralympic Bench Press Sensors 2022 22 9904 10.3390/s22249904 36560273 PMC9784026
+43. Keogh E. Ratanamahatana C.A. Exact indexing of dynamic time warping Knowl. Inf. Syst. 2005 7 358 386 10.1007/s10115-004-0154-9
+44. Dau H.A. Silva D.F. Petitjean F. Forestier G. Bagnall A. Mueen A. Keogh E. Optimizing dynamic time warping’s window width for time series data mining applications Data Min. Knowl. Disc. 2018 32 1074 1120 10.1007/s10618-018-0565-y
+45. Good P. Permutation Tests: A Practical Guide to Resampling Methods for Testing Hypotheses Springer New York, NY, USA 2000
+46. Salvador S. Chan P. Toward accurate dynamic time warping in linear time and space Intell. Data Anal. 2007 11 561 580 10.3233/IDA-2007-11508
+47. Fleury A.M. Silva A.C. de Castro Pochini A. Ejnisman B. Lira C.A. Andrade M.S. Isokinetic muscle assessment after treatment of pectoralis major muscle rupture using surgical or non-surgical procedures Clinics 2011 66 313 320 10.1590/S1807-59322011000200022 21484052 PMC3059863
+48. Knapik J.J. Wright J.E. Mawdsley R.H. Braun J. Isometric, isotonic, and isokinetic torque variations in four muscle groups through a range of joint motion Phys. Ther. 1983 63 938 947 10.1093/ptj/63.6.938 6856681
+49. Ivey F.M. Calhoun J.H. Rusche K. Bierschenk J. Isokinetic testing of shoulder strength: Normal values Arch. Phys. Med. Rehabil. 1985 66 384 386 10.1249/00005768-198404000-00108 4004537
+50. Kulig K. Andrews J.G. Hay J.G. Human strength curves Exerc. Sport Sci. Rev. 1984 12 417 466 10.1249/00003677-198401000-00014 6376139
+51. Duffey M.J. Challis J.H. Fatigue effects on bar kinematics during the bench press J. Strength Cond. Res. 2007 21 556 560 17530967 10.1519/R-19885.1
+52. van den Tillaar R. Ettema G.A. comparison of successful and unsuccessful attempts in maximal bench pressing Med. Sci. Sports Exerc. 2009 41 2056 2063 10.1249/MSS.0b013e3181a8c360 19812510
+53. Król H. Golas A. Sobota G. Complex analysis of movement in evaluation of flat bench press performance Acta Bioeng. Biomech. 2010 12 93 98 20882947
+54. van den Tillaar R. Ettema G. A comparison of muscle activity in concentric and counter movement maximum bench press J. Hum. Kinet. 2013 38 63 71 10.2478/hukin-2013-0046 24235985 PMC3827767
+55. Newton R.U. Kraemer W.J. Developing explosive muscular power: Implications for a mixed methods training strategy Strength Cond. J. 1994 16 20 31 10.1519/1073-6840(1994)016<0020:DEMPIF>2.3.CO;2
+56. Prilutsky B.I. Zatsiorsky V.M. Optimization-based models of muscle coordination Exerc. Sport Sci. Rev. 2002 30 32 38 10.1097/00003677-200201000-00007 11800497 PMC2821033
+57. Tsirakos D. Baltzopoulos V. Bartlett R. Review of Inverse Optimization for Functional and Physiological Considerations Related to the Force-Sharing Problem Crit. Rev. Biomed. Eng. 2017 45 511 547 10.1615/CritRevBiomedEng.v45.i1-6.180 29953387

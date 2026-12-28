@@ -1,0 +1,38 @@
+{
+ "clave": "lockie2017",
+ "titulo": "An Investigation of the Mechanics and Sticking Region of a One-Repetition Maximum Close-Grip Bench Press versus the Traditional Bench Press",
+ "autores": [
+  "Lockie Robert G.",
+  "Callaghan Samuel J.",
+  "Moreno Matthew R.",
+  "Risso Fabrice G.",
+  "Liu Tricia M.",
+  "Stage Alyssa A.",
+  "Birmingham-Babauta Samantha A.",
+  "Stokes John J.",
+  "Giuliano Dominic V.",
+  "Lazar Adrina",
+  "Davis DeShaun L.",
+  "Orjalo Ashley J."
+ ],
+ "anio": 2017,
+ "revista": "Sports (Basel)",
+ "cita": "Sports (Basel). 2017 Jun 24;5(3):46. doi: 10.3390/sports5030046",
+ "doi": "10.3390/sports5030046",
+ "pmid": "29910406",
+ "pmcid": "PMC5968970",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5968970/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Press de banca cerrado con las manos al 95% del ancho de hombros; la barra toca justo sobre la punta del esternón"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC5968970.txt",
+ "mapa_postura": [
+  "banca_cerrada"
+ ],
+ "otros_enlaces": []
+}

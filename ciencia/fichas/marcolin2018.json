@@ -1,0 +1,35 @@
+{
+ "clave": "marcolin2018",
+ "titulo": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl",
+ "autores": [
+  "Marcolin Giuseppe",
+  "Panizzolo Fausto Antonio",
+  "Petrone Nicola",
+  "Moro Tatiana",
+  "Grigoletto Davide",
+  "Piccolo Davide",
+  "Paoli Antonio"
+ ],
+ "anio": 2018,
+ "revista": "PeerJ",
+ "cita": "PeerJ. 2018 Jul 13;6:e5165. doi: 10.7717/peerj.5165",
+ "doi": "10.7717/peerj.5165",
+ "pmid": "30013836",
+ "pmcid": "PMC6047503",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6047503/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "El codo recorre 117 grados en el curl con barra recta",
+  "Curl con barra recta, barra Z y mancuernas: entre barra recta y barra Z casi no hay diferencia"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC6047503.txt",
+ "mapa_postura": [
+  "curl_recorrido",
+  "curl_barras"
+ ],
+ "otros_enlaces": []
+}

@@ -1,0 +1,30 @@
+{
+ "clave": "tsartsapakis2024",
+ "titulo": "A Comparison between Core Stability Exercises and Muscle Thickness Using Two Different Activation Maneuvers",
+ "autores": [
+  "Tsartsapakis Ioannis",
+  "Bagioka Ioanna",
+  "Fountoukidou Flora",
+  "Kellis Eleftherios"
+ ],
+ "anio": 2024,
+ "revista": "J Funct Morphol Kinesiol",
+ "cita": "J Funct Morphol Kinesiol. 2024 Apr 11;9(2):70. doi: 10.3390/jfmk9020070",
+ "doi": "10.3390/jfmk9020070",
+ "pmid": "38651428",
+ "pmcid": "PMC11036226",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11036226/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Comparó siete ejercicios de estabilidad del tronco, entre ellos el bicho muerto y la plancha"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC11036226.txt",
+ "mapa_postura": [
+  "bicho"
+ ],
+ "otros_enlaces": []
+}

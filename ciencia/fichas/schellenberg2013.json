@@ -1,0 +1,31 @@
+{
+ "clave": "schellenberg2013",
+ "titulo": "Kinetic and kinematic differences between deadlifts and goodmornings",
+ "autores": [
+  "Schellenberg Florian",
+  "Lindorfer Julia",
+  "List Renate",
+  "Taylor William R",
+  "Lorenzetti Silvio"
+ ],
+ "anio": 2013,
+ "revista": "BMC Sports Sci Med Rehabil",
+ "cita": "BMC Sports Sci Med Rehabil. 2013 Dec 7;5:27. doi: 10.1186/2052-1847-5-27",
+ "doi": "10.1186/2052-1847-5-27",
+ "pmid": "24314057",
+ "pmcid": "PMC3878967",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3878967/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Peso muerto y buenos días medidos en 13 personas. En el peso muerto la cadera llegó a unos 103 grados y la rodilla a 103-108; en levantadores, otros estudios que cita dan cadera 108-124 y rodilla 56-69"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC3878967.txt",
+ "mapa_postura": [
+  "muerto"
+ ],
+ "otros_enlaces": []
+}

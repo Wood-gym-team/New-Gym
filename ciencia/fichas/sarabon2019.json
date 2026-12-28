@@ -1,0 +1,30 @@
+{
+ "clave": "sarabon2019",
+ "titulo": "Kinematic and electromyographic analysis of variations in Nordic hamstring exercise",
+ "autores": [
+  "Šarabon Nejc",
+  "Marušič Jan",
+  "Marković Goran",
+  "Kozinc Žiga"
+ ],
+ "anio": 2019,
+ "revista": "PLoS One",
+ "cita": "PLoS One. 2019 Oct 23;14(10):e0223437. doi: 10.1371/journal.pone.0223437",
+ "doi": "10.1371/journal.pone.0223437",
+ "pmid": "31644582",
+ "pmcid": "PMC6808554",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6808554/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "El femoral trabaja más cuando la rodilla va en 65 grados y baja mucho al llegar a 45, donde la mayoría ya no logra frenar la caída; la cadera se mantiene estirada"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC6808554.txt",
+ "mapa_postura": [
+  "nordico"
+ ],
+ "otros_enlaces": []
+}

@@ -1,0 +1,28 @@
+{
+ "clave": "bazvalle2022",
+ "titulo": "A Systematic Review of The Effects of Different Resistance Training Volumes on Muscle Hypertrophy",
+ "autores": [
+  "Baz-Valle Eneko",
+  "Balsalobre-Fernández Carlos",
+  "Alix-Fages Carlos",
+  "Santos-Concejero Jordan"
+ ],
+ "anio": 2022,
+ "revista": "J Hum Kinet",
+ "cita": "J Hum Kinet. 2022 Feb 10;81:199–210. doi: 10.2478/hukin-2022-0017",
+ "doi": "10.2478/hukin-2022-0017",
+ "pmid": "35291645",
+ "pmcid": "PMC8884877",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
+ "licencia": "CC BY-NC-ND",
+ "tipo": "metaanálisis",
+ "muestra": "7 estudios en hombres jóvenes entrenados",
+ "resultado": [
+  "Sin diferencia entre 12-20 y más de 20 series semanales en cuádriceps y bíceps; el tríceps creció más con más de 20. Recomienda 12 a 20."
+ ],
+ "limites": "Pocos estudios.",
+ "lectura": "texto",
+ "texto": null,
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

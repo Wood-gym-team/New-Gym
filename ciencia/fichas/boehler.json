@@ -1,0 +1,27 @@
+{
+ "clave": "boehler",
+ "titulo": null,
+ "autores": [
+  "Boehler, tesis de la Universidad de Wisconsin-La Crosse"
+ ],
+ "anio": null,
+ "revista": null,
+ "cita": "Boehler, tesis de la Universidad de Wisconsin-La Crosse",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://minds.wisc.edu/items/4876923b-3a14-47c3-9a69-decf731bd027",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Midió el tríceps en ocho ejercicios, entre ellos patada, polea con barra y con cuerda, extensión acostado y sobre la cabeza"
+ ],
+ "limites": "Falta copiar el título y los autores completos.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "triceps_ejercicios"
+ ],
+ "otros_enlaces": []
+}

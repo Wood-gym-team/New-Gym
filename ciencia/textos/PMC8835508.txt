@@ -1,0 +1,193 @@
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: Int J Environ Res Public Health
+Journal ID: Int J Environ Res Public Health
+NLM Journal ID: 101238455
+Journal ID: ijerph
+
+International Journal of Environmental Research and Public Health
+
+ISSN: 1661-7827
+EISSN: 1660-4601
+Publisher: Multidisciplinary Digital Publishing Institute (MDPI)
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC8835508
+PMID: 35162922
+DOI: 10.3390/ijerph19031903
+Article ID: ijerph-19-01903
+Article version: 1
+Subjects: Article
+
+An Electromyographic Analysis of Romanian, Step-Romanian, and Stiff-Leg Deadlift: Implication for Resistance Training
+
+https://orcid.org/0000-0001-7523-9102 Coratella Giuseppe 1 *
+https://orcid.org/0000-0002-0187-8371 Tornatore Gianpaolo 1
+https://orcid.org/0000-0001-5806-8305 Longo Stefano 1
+https://orcid.org/0000-0002-4420-2611 Esposito Fabio 1 2
+https://orcid.org/0000-0003-0691-3153 Cè Emiliano 1 2
+DiMenna Fred J. Academic Editor
+1 Department of Biomedical Sciences for Health, Università degli Studi di Milano, Via Giuseppe Colombo 71, 20133 Milano, Italy; (G.T.); (S.L.); (F.E.); (E.C.)
+2 IRCSS Galeazzi Orthopedic Institute, 20122 Milano, Italy
+* Correspondence:; Tel.: +39-0250314643
+Electronic publication date: 2022 Feb 8
+Publication date: 2022 Feb
+Volume: 19
+Issue: 3
+Electronic Location ID: 1903
+Received 2021 Dec 9; Accepted 2022 Feb 7
+Copyright: © 2022 by the authors.
+Copyright year: 2022
+License: Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/).
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Keywords: hamstrings, gluteus, muscle activation, muscle excitation, electromyography, erector spinae, weight training, strength training
+
+==============================
+The present study examined the posterior chain muscle excitation in different deadlift variations. Ten competitive bodybuilders (training seniority of 10.6 ± 1.8 years) performed the Romanian (RD), Romanian standing on a step (step-RD), and stiff-leg deadlift (SD) with an 80% 1-RM. The excitation of the gluteus maximus, gluteus medius, biceps femoris, semitendinosus, erector spinae longissimus, and iliocostalis was assessed during both the ascending and descending phases. During the ascending phase, the RMS of the gluteus maximus was greater in the step-RD than in the RD (effect size (ES): 1.70, 0.55/2.84) and SD (ES: 1.18, 0.11/2.24). Moreover, a greater RMS was found in the SD than in the RD (ES: 0.99, 0.04/1.95). The RMS of the semitendinosus was greater in the step-RD than in the RD (ES: 0.82, 0.20/1.44) and SD (ES: 3.13, 1.67/4.59). Moreover, a greater RMS was found in the RD than in the SD (ES: 1.38, 0.29/2.48). The RMS of the longissimus was greater in the step-RD than in the RD (ES: 2.12, 0.89/3.34) and SD (ES: 3.28, 1.78/4.78). The descending phase had fewer differences between the exercises. No further differences between the exercises were found. The step-RD increased the overall excitation of the posterior chain muscles, possibly because of the greater range of movement and posterior muscle elongation during the anterior flexion. Moreover, the RD appeared to target the semitendinosus more than the SD, while the latter excited the gluteus maximus more.
+
+1. Introduction
+
+Resistance training is overall performed with the aim to increase muscle strength and induce structural adaptations [1,2]. While choosing the exercises to be included in a training routine, the technique of each constitutes the sum of the neuromuscular stimuli that muscles, tendons, and joints undergo. Therefore, appropriately selecting each exercise and its variations may target the warranted muscle structures.
+
+Deadlift training is a multi-joint exercise that overall stimulates the gluteal, thigh, and back muscles and can be performed in a multitude of variations [3]. Basically, deadlifts can be divided into dynamic (e.g., regular or sumo deadlift) or isometric knee variations (e.g., Romanian or stiff-leg deadlift), where the knees perform a squat-like flexion/extension or maintain a constant angle during the whole exercise, respectively [3]. Particularly, the Romanian deadlift (RD) is performed with the knees slightly flexed, while the stiff-leg deadlift (SD) is performed with the knees extended. Although all deadlift variations strongly stimulate the targeted muscles, both the RD and SD are usually performed with the intent to enhance the stimuli to the posterior chain muscles [3]. This appears to derive from the lower role of the quadriceps, which are mainly involved in stabilizing the knees and much less involved in the dynamic lifting [4,5].
+
+Both for the RD and SD, the movement starts and ends when the discs (or dumbbells or kettlebells) touch the ground. However, while the SD allows for a wide range of motion, this is limited when performing the RD. To overcome this problem, many practitioners perform the RD standing on a step (step-RD) to increase the displacement of the barbell. While both the RD and SD have received much attention [3], the step-RD has not been examined so far. Notwithstanding, a greater anterior flexion of the trunk would further elongate the posterior chain muscles, possibly increasing their excitation [6,7,8]. Additionally, bodybuilders have a unique capacity to perform exercises with profound consistency [9] and were recently involved in assessments of electromyographic activity in different exercises [7,8,10]. Importantly, when examining the muscle excitation [11] in each exercise, it is relevant to distinguish the ascending from the descending phase, which mostly corresponds to the concentric and eccentric actions of the targeted muscles since each phase show unique short-term [12], middle-term [13,14] and long-term adaptations when systematically performed [15,16].
+
+Therefore, the present study aimed to investigate the posterior chain muscle excitation in competitive bodybuilders performing the RD, step-RD, and SD, during both the ascending and the descending phases. We hypothesized that the step-RD would result in greater muscle excitation due to the greater range of movement.
+
+2. Materials and Methods
+
+2.1. Study Design
+
+The present investigation was designed as a cross-over, repeated-measures, within-subject study. The participants were involved in six different sessions. In the first session, the participants were familiarized with the technique of each exercise. In sessions two to four, the 1-RM was measured in the Romanian deadlift (RD), the step Romanian deadlift (step-RD), and the stiff-leg deadlift (SD). In the fifth session, the participants were familiarized with the selected loads and the electrode placements. In the sixth session, the muscles’ maximum excitation values were first measured. Then, after a minimum of 30 min of passive recovery, the participants performed a non-exhausting set for each exercise in a random order, with an inter-set pause of 10 min. Each session was separated by at least three days, and the participants were instructed to avoid any further form of resistance training for the entire duration of the investigation.
+
+2.2. Participants
+
+The present investigation was advertised by the investigators during some regional and national competitions, and to be included in the study, the participants had to compete in regional competitions for a minimum of 5 years. Additionally, they had to be clinically healthy, without any reported history of a lower limb or lower back muscle injury or neurological or cardiovascular disease in the previous 12 months. To avoid possible confounding factors, the participants competed in the same weight category (Men’s Classic Bodybuilding <80 kg, <1.70 m), according to the International Federation of Bodybuilding Pro League. The use of drugs or steroids was continuously monitored by a dedicated authority under its regulations, although we could not check for it. Thereafter, 10 male competitive bodybuilders (age of 29.8 ± 3.0 years; body mass of 77.9 ± 1.0 kg; stature of 1.68 ± 0.01 m; training seniority of 10.6 ± 1.8 years) were recruited for the present procedures. The participants were asked to abstain from alcohol, caffeine, or similar beverages in the 24 h preceding the test. After a full explanation of the aims of the study and the experimental procedures, the participants provided written informed consent. They were also free to withdraw at any time. The current design was approved by the Ethical Committee of the Università degli Studi di Milano (CE 27/17) and performed following the last Declaration of Helsinki for studies involving human subjects. The individual case presented in this manuscript gave written informed consent to publish these case details.
+
+2.3. Exercise Techniques
+
+The RD was performed standing with the feet hip-distance apart, with the knees slightly bent and a barbell placed in front of the participant (Olympic barbell Vulcan Standard 20 kg, Vulcan Strength Training System, Charlotte, NC, USA). The participants hinged forward at the hips, keeping the spine straight while reaching the trunk toward the floor. They gripped the barbell with both hands at shoulder-distance apart, drawing the shoulders back and down. Thereafter, they lifted the weight up to fully extend both the knees and hips. The step-RD was performed with the participant standing on a 15 cm step with the barbell on the floor. The SD was performed similarly but with extended knees for the whole movement. The technique of each exercise is shown in Figure 1. For each exercise, the time under tension was 2 s for the ascending and descending phases, with an isometric phase lasting approximately 0.5 s, and visual time feedback was provided [7,8,10,17]. After a warm-up consisting of 2 × 15 repetitions at a self-selected load, the participants performed six repetitions at an 80% 1-RM to avoid fatigue.
+
+2.4. 1-RM Protocol
+
+The 1-RM was assessed using the same exercise techniques as described above. Briefly, after a standardized warm-up consisting of 3 × 10 repetitions of the tested exercise using three incremental self-selected loads, the 1-RM attempts started from 80% of the self-declared 1-RM and an additional 5% or less was added until failure [1]. Each attempt was separated by at least 3 min of passive recovery. A metronome was used to pace the intended duty cycle. Strong standardized encouragements were provided to the participants to maximally perform each trial.
+
+2.5. Maximum Voluntary Isometric Excitation
+
+The maximal voluntary isometric excitation of the gluteus maximum, gluteus medius, biceps femoris, semitendineous, ileocostalis, and longissimus muscles was measured in random order following the surface electromyography for the non-invasive assessment of muscles (SENIAM) procedures [18]. The electrode (H124SG Kendall ARBO model; diameter of 10 mm; inter-electrodes distance of 20 mm; Kendall, Donau, Germany) placements were in line with the SENIAM recommendations [18]. The electrodes were equipped with a probe (probe mass of 8.5 g, BTS Inc., Milano, Italy) that permitted the detection and transfer of the surface electromyography (sEMG) signal by wireless modality. The sEMG signal was acquired at 1000 Hz, amplified (gain of 2000, impedance and the common rejection mode ratio of the equipment were >1015 Ω//0.2 pF and 60/10 Hz 92 dB, respectively) and driven to a wireless electromyographic system (FREEEMG 300, BTS Inc., Milano, Italy) that digitized (1000 Hz) and filtered (band-pass 10–500 Hz) the raw sEMG signals.
+
+The sEMG electrodes for the gluteus maximus were placed at 50% on the line between the sacral vertebrae and the greater trochanter, with this position corresponding with the greatest prominence of the middle of the buttocks above the visible bulge of the greater trochanter [18]. The electrodes were orientated in the direction of the line from the posterior superior iliac spine to the middle of the posterior aspect of the thigh [18]. Starting in a prone position and lying down on a table, the participants were then instructed to lift the complete leg against manual resistance [18]. The electrodes for the gluteus medius were placed at 50% on the line from the crista iliaca to the trochanter in the direction of the line from the crista iliaca to the trochanter [18]. Starting in a prone position and lying down on a table, the participants were then instructed to press their legs against manual resistance while holding the ankles [18]. For the biceps femoris, the electrodes were placed at 50% on the line between the ischial tuberosity and the lateral epicondyle of the tibia, with an orientation in the direction of the line between the ischial tuberosity and the lateral epicondyle of the tibia [18]. The sEMG electrodes for semitendinosus were placed at 50% on the line between the ischial tuberosity and the medial epycondyle of the tibia, in the direction of the line between the ischial tuberosity and the medial epycondyle of the tibia [18]. For both the hamstring muscles, the participants laid face down with their thighs on the table and the knees flexed (to less than 90 degrees). The thighs were in a slight lateral rotation and the legs were in a slight lateral rotation with respect to the thighs. An operator pressed against the legs proximal to the ankles in the direction of the knee extension [18]. For the erector spinae longissimus, the electrodes needed to be placed laterally at a width of two fingers from the spinous process of L1, with a vertical orientation [18]. With the participants prone and their lumbar vertebral columns slightly flexed, they were instructed to lift their trunks. For the erector spinae ileocostalis, the electrodes were placed medially from the line at a width of one finger from the posterior spina iliaca superior to the lowest point of the lower rib, at the level of L2, in the direction of the line between the posterior spina iliaca superior and the lowest point of the lower rib [18]. Starting from a prone position with the lumbar vertebral columns slightly flexed, the participants were instructed to lift the trunk [18].
+
+Each attempt lasted 5 s, and three attempts were completed for each movement, interspersed by 3 min of passive recovery [8,10]. The operators provided strong standardized verbal encouragement. In line with previous procedures, the electrodes were placed on the dominant limb [7,10,17].
+
+To check for the appropriate electrode placements, the innervation zone shifts during movements for each muscle were checked by means of an 8 × 8 semi-disposable high-density electrodes matrix for sEMG detection (GR10MM0808 model, inter-electrode distance of 10 mm, OtBiolettronica Turin, Italy). The sEMG signal was acquired by a multichannel amplifier (EMG-USB model, OtBioelettronica, Turin, Italy; input impedance of >90 MΩ; CMRR of >96 dB; EMG bandwidth of 10–500; gain of 1000×) From the analysis of the sEMG signal, the innervation zone was identified and the muscle area involved in the innervation zone shift during the three exercises was avoided. Thereafter, the high-density electrode matrix was removed and replaced by the rounded electrodes.
+
+2.6. Data Analysis
+
+The sEMG signals from both the peak values recorded during the maximum voluntary isometric excitation and from the ascending and descending phases of each exercise were analyzed in a time domain using a 25-ms mobile window for the computation of the root mean square (RMS). For the maximum voluntary isometric excitation, the average of the RMS corresponding to the central 2 s was considered. During each exercise, the RMS was calculated and averaged over the 2 s of the ascending and descending phases. To identify the ascending and the descending phases, the sEMG was synchronized with an integrated camera (VixtaCam 30 Hz, BTS Inc., Milano, Italy) that provided the duration of each phase. Such a duration was used to mark the start and the end of each phase while analyzing the sEMG signal. The sEMG data were averaged, excluding the first and last repetition of each set to include possibly more consistent technique and decrease the interference of fatigue. After, the sEMG RMS of each muscle during each exercise was normalized for its respective maximum voluntary isometric excitation [7,8,10,17] and inserted into the data analysis.
+
+2.7. Statistical Analysis
+
+The statistical analysis was performed using statistical software (SPSS 27.0, IBM, Armonk, NY, USA). The normality of the data was checked using the Shapiro–Wilk test, and all distributions were normal (p > 0.05). Descriptive statistics are reported as the mean (SD). The differences in the normalized EMG RMS were separately calculated for the ascending and descending phases using a one-way repeated-measures ANOVA (factor exercise, 3 levels). Multiple comparisons were adjusted using Bonferroni’s correction. Significance was set at α < 0.05. The magnitude of the factor exercise was calculated using partial eta squared (ηp2). The pairwise differences are reported as the mean Cohen’s d effect size (ES) with a 95% confidence interval (95% CI), and the ES was interpreted according to Hopkins’ recommendations, as follows: 0.00–0.19—trivial; 0.20–0.59—small; 0.60–1.19—moderate; 1.20–1.99—large; ≥2.00—very large [19].
+
+3. Results
+
+Figure 2 shows the sEMG RMS recorded for the gluteus maximus and gluteus medius. For the gluteus maximus, the main effect for the factor exercise was found during the ascending (F2,9 = 6.549, p = 0.010, ηp2 = 0.834) and descending phases (F2,9 = 14.094, p < 0.001, ηp2 = 0.992). During the ascending phase, the RMS was greater in the step-RD than in the RD (ES: 1.70, 0.45 to 2.94) and SD (ES: 1.18, 0.11 to 2.24). Moreover, a greater RMS was found in the SD than in the RD (ES: 0.99, 0.04 to 1.95). During the descending phase, the RMS was greater in the step-RD than in the RD (ES: 2.16, 0.93 to 3.39) and SD (ES: 2.24, 0.99 to 3.49).
+
+For the gluteus medius, no main effect for the factor exercise was found during the ascending (F2,9 = 2.894, p = 0.132, ηp2 = 0.333) and descending phases (F2,9 = 3.765, p = 0.087, ηp2 = 0.557). No differences between the exercises were found.
+
+Figure 3 shows the sEMG RMS recorded for the biceps femoris and semitendinosus. For the biceps femoris, no main effect for the factor exercise was found during the ascending (F2,9 = 0.209, p = 0.817, ηp2 = 0.065) and descending phases (F2,9 = 0.077, p = 0.927, ηp2 = 0.025). No differences between the exercises were found.
+
+For the semitendinosus, the main effect for the factor exercise was found during the ascending (F2,9 = 15.625, p = 0.004, ηp2 = 0.839) and descending phases (F2,9 = 9.761, p = 0.013, ηp2 = 0.765). During the ascending phase, the RMS was greater in the step-RD than in the RD (ES: 0.82, 0.20 to 1.44) and SD (ES: 3.13, 1.67 to 4.59). Moreover, a greater RMS was found in the RD than in the SD (ES: 1.38, 0.29 to 2.48). During the descending phase, the RMS was greater in the step-RD than in the RD (ES: 0.83, 0.20 to 1.45) and SD (ES: 1.50, 0.39 to 2.61).
+
+Figure 4 shows the sEMG RMS recorded for the erector spinae longissimus and iliocostalis. For the erector spinae longissimus, the main effect for f the actor exercise was found during the ascending phase (F2,9 = 31.555, p < 0.001, ηp2 = 0.912), but not during the descending phase (F2,9 = 0.195, p = 0.828, ηp2 = 0.061). During the ascending phase, the RMS was greater in the step-RD than in the RD (ES: 2.12, 0.89 to 3.34) and SD (ES: 3.28, 1.78 to 4.78). No differences between the exercises were found during the descending phase.
+
+For the erector spinae iliocostalis, no main effect for the factor exercise was found during the ascending (F2,9 = 2.754, p = 0.098, ηp2 = 0.282) and descending phases (F2,9 = 3.663, p = 0.053, ηp2 = 0.344). No differences between the exercises were found.
+
+4. Discussion
+
+The current study investigated the excitation of the main gluteal, rear thigh, and back muscles in three deadlift variations—the RD, step-RD, and SD. The observations during the ascending phase highlighted that the gluteus maximus, semitendinosus, and erector spinae longissimus were more excited in the step-RD than in both the RD and SD. Moreover, the gluteus maximus was more excited in the SD than in the RD, while the semitendinosus was more excited in the RD than in the SD. No differences were observed for the gluteus medius, biceps femoris, and iliocostalis. The descending phase followed a similar pattern, albeit fewer differences between the exercises were observed. The use of a step to perform the RD seemed to increase the muscle excitation of the gluteus maximus, semitendinosus, and longissimus compared to the RD and SD.
+
+The gluteus maximus is located superficially to the gluteal region and, among other actions, is responsible for the hip extension [20]. Therefore, since the SD does not have any dynamic action coming from the knee extension, the barbell is mostly controlled by the hip flexion/extension. The literature reports that gluteus maximus RMS values increase with the external load [21,22], so the present data are in line with the literature. Notwithstanding, while the greater excitation in the SD than in the RD was expected, and although both have high RMS values, performing the step-RD appeared to increase the excitation of the gluteus maximus. This may be due to the greater displacement of the barbell below the feet, further elongating the posterior muscle chain. Previous studies have reported greater muscle excitation when performing a movement, leading to greater muscle elongation, including for the triceps brachii [6], different heads of the deltoid [8], and the adductor longus [7]. Interestingly, the RD appeared to increase the excitation of the semitendinosus more than the SD, while no difference was observed for the biceps femoris. In addition, it was previously observed that hip-dominant movements elicited more excitation in the biceps femoris than knee movements, the latter of which seemed to excite the semitendinosus more [23]. In the first instance, this may partially explain the greater excitation of the semitendinosus in the RD than in the SD. Additionally, although the greater elongation occurred in the step-RD, the SD may have compensated for the enhancement of the excitation of the biceps femoris given its hip dominance. The present data also highlight greater excitation of the semitendinosus than the biceps femoris, as has also been reported in previous studies [24,25].
+
+The erector spinae muscles are crucial for controlling the load during any deadlift variation [5,24,25,26], as summarized earlier in a review [3]. The greater muscle elongation reached during the step-RD can also justify the greater excitation of the erector spinae longissimus in the step-RD compared to both the RD and SD, as shown previously [6,7,8]. In contrast, the iliocostalis showed no differences between the exercises and was much less excited than the longissimus. The iliocostalis acts on the spine at a shorter level compared to the longissimus, so its role is minor, as was also observed in different squat variations performed with a similar load (80% 1-RM) [7]. Lastly, the gluteus medius acts as a stabilizer of the hips, controlling both the abduction and the internal/external rotation. Since all exercises were mostly stable on the both frontal and transverse planes, such a lack of difference appears to be justified.
+
+While it is known that the descending phase implies overall eccentric actions that require less muscle excitation than concentric actions for a given load [27], the differences between the exercises during the ascending phase were not exactly the same during the descending phase. For example, no differences between the exercises were observed for the erector spinae longissimus during the descending phase, possibly implying constant movement control when performing any deadlift variation. Additionally, no difference in the gluteus maximus and semitendinosus excitation was found between the RD and SD during the descending phase. However, differences still persisted when performing the step-RD compared to the RD and SD, possibly due to the greater range of movement, the greater elongation, and also a possible less stable position when standing on a step vs. the ground.
+
+Some limitations accompany the present investigation. First, the data refer to the current population, so it is possible that different populations would have different muscle excitation results. Second, we focused on the posterior chain muscles, and further relevant muscles, such as the quadriceps, were not assessed. Third, we only examined three deadlift variations, and we acknowledge that a more comprehensive evaluation would require further exercises. Lastly, adding kinematic data would deepen the knowledge and should be considered in future research.
+
+5. Conclusions
+
+The results of the present investigation show that performing the step-RD increased the excitation of the posterior chain muscles compared to both the RD and SD. Moreover, while the RD appeared to increase the role of the semitendinosus, the SD resulted in a greater excitation of the gluteus maximus. In resistance training, the present outcomes may help practitioners to select deadlift variations depending on the aim of the session. Particularly, the use of a step appears to increase the range of movement, further elongate the posterior muscles, and increase their excitation.
+
+Acknowledgments
+
+The authors are grateful to all the participants that volunteered for the present investigation.
+
+Author Contributions
+
+Conceptualization, G.C., G.T. and E.C.; methodology, G.T. and S.L.; formal analysis, G.T. and F.E.; investigation, G.C., G.T. and E.C.; data curation, G.T. and S.L.; writing—original draft preparation, G.C. and E.C.; writing—review and editing, G.C., G.T., S.L., F.E. and E.C.; supervision, F.E. All authors have read and agreed to the published version of the manuscript.
+
+Funding
+
+This research received no external funding.
+
+Institutional Review Board Statement
+
+The study was conducted according to the guidelines of the Declaration of Helsinki and approved by the Ethical Committee of the Università degli Studi di Milano (CE 27/17).
+
+Informed Consent Statement
+
+Informed consent was obtained from all subjects involved in the study. Written informed consent was obtained from the patient(s) to publish this paper.
+
+Data Availability Statement
+
+Data are available upon request from the corresponding author.
+
+Conflicts of Interest
+
+The authors declare no conflict of interest.
+
+Figure 1 The technique for Romanian, step-Romanian and stiff-leg deadlift is shown.
+
+Figure 2 Normalized root means squares of gluteus maximus and gluteus medius shown for each exercise and phase. a = p < 0.05 vs. RD; c = p < 0.05 vs. SD.
+
+Figure 3 Normalized root means squares of biceps femoris and semitendinosus shown for each exercise and phase. a = p < 0.05 vs. RD; c = p < 0.05 vs. SD.
+
+Figure 4 Normalized root means squares of erector spinae longissimus and iliocostalis shown for each exercise and phase. a = p < 0.05 vs. RD; c = p < 0.05 vs. SD.
+
+Publisher’s Note: MDPI stays neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+
+References
+
+1. Coratella G. Schena F. Eccentric resistance training increases and retains maximal strength, muscle endurance, and hypertrophy in trained men Appl. Physiol. Nutr. Metab. 2016 41 1184 1189 10.1139/apnm-2016-0321 27801598
+2. Coratella G. Beato M. Bertinato L. Milanese C. Venturelli M. Schena F. Including the Eccentric Phase in Resistance Training to Counteract the Effects of Detraining in Women: A Randomized Controlled Trial Available online: https://pubmed.ncbi.nlm.nih.gov/34537804/ (accessed on 8 December 2021) 10.1519/JSC.0000000000004039 PMC10842669 34537804
+3. Martín-Fuentes I. Oliva-Lozano J.M. Muyor J.M. Electromyographic activity in deadlift exercise and its variants. A systematic review PLoS ONE 2020 15 e0229507 10.1371/journal.pone.0229507 32107499 PMC7046193
+4. Lee S. Schultz J. Timgren J. Staelgraeve K. Miller M. Liu Y. An electromyographic and kinetic comparison of conventional and Romanian deadlifts J. Exerc. Sci. Fit. 2018 16 87 93 10.1016/j.jesf.2018.08.001 30662500 PMC6323186
+5. Bezerra E.S. Simao R. Fleck S.J. Paz G.A. Maia M.F. Costa P.B. Amadio A.C. Miranda H. Serrao J.C. Electromyographic activity of lower body muscles during deadlift and stiff-legged deadlift J. Exerc. Physiol. Online 2013 16 12 22
+6. Alves D. Matta T. Oliveira L. Effect of shoulder position on triceps brachii heads activity in dumbbell elbow extension exercises J. Sports Med. Phys. Fit. 2018 58 1247 1252 10.23736/S0022-4707.17.06849-9 28677940
+7. Coratella G. Tornatore G. Caccavale F. Longo S. Esposito F. Cè E. The Activation of Gluteal, Thigh, and Lower Back Muscles in Different Squat Variations Performed by Competitive Bodybuilders: Implications for Resistance Training Int. J. Environ. Res. Public Health 2021 18 772 10.3390/ijerph18020772 PMC7831128 33477561
+8. Coratella G. Tornatore G. Longo S. Esposito F. Cè E. An electromyographic analysis of lateral raise variations and frontal raise in competitive bodybuilders Int. J. Environ. Res. Public Health 2020 17 6015 10.3390/ijerph17176015 PMC7503819 32824894
+9. Maeo S. Takahashi T. Takai Y. Kanehisa H. Trainability of Muscular Activity Level during Maximal Voluntary Co-Contraction: Comparison between Bodybuilders and Nonathletes PLoS ONE 2013 8 e79486 10.1371/journal.pone.0079486 24260233 PMC3829833
+10. Coratella G. Tornatore G. Longo S. Esposito F. Cè E. Specific prime movers’ excitation during free-weight bench press variations and chest press machine in competitive bodybuilders Eur. J. Sport Sci. 2020 20 571 579 10.1080/17461391.2019.1655101 31397215
+11. Vigotsky A.D. Halperin I. Lehman G.J. Trajano G.S. Vieira T.M. Interpreting signal amplitudes in surface electromyography studies in sport and rehabilitation sciences Front. Physiol. 2018 8 985 10.3389/fphys.2017.00985 29354060 PMC5758546
+12. Beato M. Stiff A. Coratella G. Effects of postactivation potentiation after an eccentric overload bout on countermovement jump and lower-limb muscle strength J. Strength Cond. Res. 2021 35 1825 1832 10.1519/JSC.0000000000003005 30615009
+13. Coratella G. Bertinato L. Isoload vs isokinetic eccentric exercise: A direct comparison of exercise-induced muscle damage and repeated bout effect Sport Sci. Health 2015 11 87 96 10.1007/s11332-014-0213-x
+14. Coratella G. Chemello A. Schena F. Muscle damage and repeated bout effect induced by enhanced eccentric squats J. Sports Med. Phys. Fit. 2016 56 1540 1546 26671347
+15. Coratella G. Beato M. Cè E. Scurati R. Milanese C. Schena F. Esposito F. Effects of in-season enhanced negative work-based vs traditional weight training on change of direction and hamstrings-to-quadriceps ratio in soccer players Biol. Sport 2019 36 241 248 10.5114/biolsport.2019.87045 31624418 PMC6786325
+16. Coratella G. Milanese C. Schena F. Unilateral eccentric resistance training: A direct comparison between isokinetic and dynamic constant external resistance modalities Eur. J. Sport Sci. 2015 15 720 726 10.1080/17461391.2015.1060264 26289478
+17. Coratella G. Tornatore G. Longo S. Borrelli M. Doria C. Esposito F. Cè E. The Effects of Verbal Instructions on Lower Limb Muscles’ Excitation in Back-Squat Available online: https://pubmed.ncbi.nlm.nih.gov/33170116/ (accessed on 8 December 2021) 10.1080/02701367.2020.1840496 33170116
+18. Hermens H.J. Freriks B. Disselhorst-Klug C. Rau G. Development of recommendations for SEMG sensors and sensor placement procedures J. Electromyogr. Kinesiol. 2000 10 361 374 10.1016/S1050-6411(00)00027-4 11018445
+19. Hopkins W.G. Marshall S.W. Batterham A.M. Hanin J. Progressive Statistics for Studies in Sports Medicine and Exercise Science Med. Sci. Sport. Exerc. 2009 41 3 13 10.1249/MSS.0b013e31818cb278 19092709
+20. Krause Neto W. Soares E.G. Vieira T.L. Aguiar R. Chola T.A. de Lima Sampaio V. Gama E.F. Gluteus maximus activation during common strength and hypertrophy exercises: A systematic review J. Sport. Sci. Med. 2020 19 195 203 PMC7039033 32132843
+21. McCurdy K. Walker J. Yuen D. Gluteus maximus and hamstring activation during selected weight-bearing resistance exercises J. Strength Cond. Res. 2018 32 594 601 10.1519/JSC.0000000000001893 29076958
+22. Iversen V.M. Mork P.J. Vasseljen O. Bergquist R. Fimland M.S. Multiple-joint exercises using elastic resistance bands vs. conventional resistance-training equipment: A cross-over study Eur. J. Sport Sci. 2017 17 973 982 10.1080/17461391.2017.1337229 28628370
+23. Bourne M.N. Williams M.D. Opar D.A. Al Najjar A. Kerr G.K. Shield A.J. Impact of exercise selection on hamstring muscle activation Br. J. Sports Med. 2017 51 1021 1028 10.1136/bjsports-2015-095739 27467123
+24. McAllister M. Hammond K. Schilling B. Ferreria L. Reed J. Weiss L. Muscle activation during various hamstring exercises J. Strength Cond. Res. 2014 28 1573 1580 10.1519/JSC.0000000000000302 24149748
+25. Andersen V. Fimland M.S. Mo D.A. Iversen V.M. Larsen T.M. Solheim F. Saeterbakken A.H. Electromyographic comparison of the barbell deadlift using constant versus variable resistance in healthy, trained men PLoS ONE 2019 14 e0211021 10.1371/journal.pone.0211021 30668589 PMC6342300
+26. Nijem R.M. Coburn J.W. Brown L.E. Lynn S.K. Ciccone A.B. Electromyographic and force plate analysis of the deadlift performed with and without chains J. Strength Cond. Res. 2016 30 1177 1182 10.1519/JSC.0000000000001351 26840441
+27. Duchateau J. Enoka R.M. Neural control of lengthening contractions J. Exp. Biol. 2016 219 197 204 10.1242/jeb.123158 26792331

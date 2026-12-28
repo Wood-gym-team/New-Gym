@@ -1,0 +1,36 @@
+{
+ "clave": "difonza2026",
+ "titulo": "Electromyographic Analysis of Latissimus Dorsi Activation During Common Resistance Training Exercises: A Narrative Review",
+ "autores": [
+  "Di Fonza Domenico",
+  "Di Claudio Gloria",
+  "Colantuono Gianmaria",
+  "Persichini Lorenzo",
+  "Cerulo Nicola",
+  "Sangregorio Benedetta",
+  "Buonsenso Andrea",
+  "Fiorilli Giovanni",
+  "Calcagno Giuseppe",
+  "di Cagno Alessandra"
+ ],
+ "anio": 2026,
+ "revista": "J Funct Morphol Kinesiol",
+ "cita": "J Funct Morphol Kinesiol. 2026 Aug 12;11(3):315. doi: 10.3390/jfmk11030315",
+ "doi": "10.3390/jfmk11030315",
+ "pmid": "42647355",
+ "pmcid": "PMC13510307",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13510307/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "En el remo, con el brazo más pegado al cuerpo trabaja más el dorsal; a 60 y 90 grados, más el trapecio y el hombro posterior"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC13510307.txt",
+ "mapa_postura": [
+  "remo_apertura"
+ ],
+ "otros_enlaces": []
+}

@@ -1,0 +1,27 @@
+{
+ "clave": "lehecka2017",
+ "titulo": null,
+ "autores": [
+  "Lehecka et al. 2017"
+ ],
+ "anio": 2017,
+ "revista": null,
+ "cita": "Lehecka et al. 2017",
+ "doi": null,
+ "pmid": null,
+ "pmcid": "PMC5534144",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5534144/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Puente a una pierna: con la rodilla más doblada el isquiotibial trabaja mucho menos"
+ ],
+ "limites": "Falta copiar el título y los autores completos.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "puente_rodilla"
+ ],
+ "otros_enlaces": []
+}

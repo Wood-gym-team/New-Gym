@@ -1,0 +1,34 @@
+{
+ "clave": "lopez2020",
+ "titulo": "Resistance Training Load Effects on Muscle Hypertrophy and Strength Gain: Systematic Review and Network Meta-analysis",
+ "autores": [
+  "LOPEZ PEDRO",
+  "RADAELLI RÉGIS",
+  "TAAFFE DENNIS R.",
+  "NEWTON ROBERT U.",
+  "GALVÃO DANIEL A.",
+  "TRAJANO GABRIEL S.",
+  "TEODORO JULIANA L.",
+  "KRAEMER WILLIAM J.",
+  "HÄKKINEN KEIJO",
+  "PINTO RONEI S."
+ ],
+ "anio": 2020,
+ "revista": "Med Sci Sports Exerc",
+ "cita": "Med Sci Sports Exerc. 2020 Dec 26;53(6):1206–16. doi: 10.1249/MSS.0000000000002585",
+ "doi": "10.1249/MSS.0000000000002585",
+ "pmid": "33433148",
+ "pmcid": "PMC8126497",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8126497/",
+ "licencia": "CC BY-NC-ND",
+ "tipo": "metaanálisis",
+ "muestra": "28 estudios, 747 personas",
+ "resultado": [
+  "Si se llega al fallo, el músculo crece igual con cargas bajas, medias o altas. La fuerza máxima mejora más con cargas altas (diferencia 0,60 a 0,63 frente a bajas)."
+ ],
+ "limites": "Vale para series llevadas al fallo.",
+ "lectura": "texto",
+ "texto": null,
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

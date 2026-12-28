@@ -1,0 +1,30 @@
+{
+ "clave": "garciajaen2020",
+ "titulo": "Influence of Abdominal Hollowing Maneuver on the Core Musculature Activation during the Prone Plank Exercise",
+ "autores": [
+  "García-Jaén Miguel",
+  "Cortell-Tormo Juan Manuel",
+  "Hernández-Sánchez Sergio",
+  "Tortosa-Martínez Juan"
+ ],
+ "anio": 2020,
+ "revista": "Int J Environ Res Public Health",
+ "cita": "Int J Environ Res Public Health. 2020 Oct 12;17(20):7410. doi: 10.3390/ijerph17207410",
+ "doi": "10.3390/ijerph17207410",
+ "pmid": "33053717",
+ "pmcid": "PMC7600276",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7600276/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Describe la plancha: antebrazos y puntas de los pies, codos justo bajo los hombros, pies al ancho de hombros y columna, pelvis y cabeza en posición neutra"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC7600276.txt",
+ "mapa_postura": [
+  "plancha"
+ ],
+ "otros_enlaces": []
+}

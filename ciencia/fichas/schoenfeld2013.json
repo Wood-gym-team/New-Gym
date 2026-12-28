@@ -1,0 +1,27 @@
+{
+ "clave": "schoenfeld2013",
+ "titulo": "Effect of hand position on EMG activity of the posterior shoulder musculature during a horizontal abduction exercise",
+ "autores": [
+  "Schoenfeld et al."
+ ],
+ "anio": 2013,
+ "revista": "J Strength Cond Res",
+ "cita": "J Strength Cond Res 2013",
+ "doi": "10.1519/jsc.0b013e318281e1e9",
+ "pmid": "23302754",
+ "pmcid": null,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/23302754/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": null,
+ "resultado": [
+  "Apertura hacia atrás en máquina: con las palmas enfrentadas trabaja más el hombro posterior que con las palmas hacia abajo"
+ ],
+ "limites": "Se leyó el resumen.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "vuelos_agarre"
+ ],
+ "otros_enlaces": []
+}

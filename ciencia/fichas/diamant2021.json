@@ -1,0 +1,27 @@
+{
+ "clave": "diamant2021",
+ "titulo": null,
+ "autores": [
+  "Diamant et al. 2021"
+ ],
+ "anio": 2021,
+ "revista": null,
+ "cita": "Diamant et al. 2021",
+ "doi": null,
+ "pmid": null,
+ "pmcid": "PMC8136577",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8136577/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Peso muerto a una pierna comparado con el de dos piernas, midiendo glúteos, isquios y espalda"
+ ],
+ "limites": "Falta copiar el título y los autores completos.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "muerto_una_pierna"
+ ],
+ "otros_enlaces": []
+}

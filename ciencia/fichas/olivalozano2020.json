@@ -1,0 +1,28 @@
+{
+ "clave": "olivalozano2020",
+ "titulo": "Core Muscle Activity during Physical Fitness Exercises: A Systematic Review",
+ "autores": [
+  "Oliva-Lozano José M.",
+  "Muyor José M."
+ ],
+ "anio": 2020,
+ "revista": "Int J Environ Res Public Health",
+ "cita": "Int J Environ Res Public Health. 2020 Jun 16;17(12):4306. doi: 10.3390/ijerph17124306",
+ "doi": "10.3390/ijerph17124306",
+ "pmid": "32560185",
+ "pmcid": "PMC7345922",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7345922/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "La plancha lateral es un ejercicio de estabilidad: poca carga y casi sin movimiento"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC7345922.txt",
+ "mapa_postura": [
+  "core"
+ ],
+ "otros_enlaces": []
+}

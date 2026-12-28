@@ -1,0 +1,221 @@
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: Front Physiol
+Journal ID: Front Physiol
+NLM Journal ID: 101549006
+Journal ID: Front. Physiol.
+
+Frontiers in Physiology
+
+EISSN: 1664-042X
+Publisher: Frontiers Media SA
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC5744434
+PMID: 29312007
+DOI: 10.3389/fphys.2017.01105
+Article version: 1
+Subjects: Physiology, Original Research
+
+Resistance Training with Single vs. Multi-joint Exercises at Equal Total Load Volume: Effects on Body Composition, Cardiorespiratory Fitness, and Muscle Strength
+
+Paoli Antonio 1
+Gentil Paulo 2 *
+Moro Tatiana 1 3 4
+Marcolin Giuseppe 1
+Bianco Antonino 5
+1 Department of Biomedical Sciences, University of Padova , Padova , Italy
+2 Faculdade de Educação Física e Dança, Universidade Federal de Goiás , Goiania , Brazil
+3 Department of Nutrition and Metabolism, University of Texas Medical Branch , Galveston, TX , United States
+4 Sealy Center on Aging, University of Texas Medical Branch , Galveston, TX , United States
+5 Sport and Exercise Sciences Research Unit, University of Palermo , Palermo , Italy
+Edited by: Giuseppe D'Antona, University of Pavia, Italy
+
+Reviewed by: Antonio La Torre, Università degli Studi di Milano, Italy; Aaron Petersen, Victoria University, Australia
+
+*Correspondence: Paulo Gentil article was submitted to Exercise Physiology, a section of the journal Frontiers in Physiology
+
+Electronic publication date: 2017 Dec 22
+Publication date: 2017
+Volume: 8
+Electronic Location ID: 1105
+Received 2017 Oct 18; Accepted 2017 Dec 14
+Copyright: Copyright © 2017 Paoli, Gentil, Moro, Marcolin and Bianco.
+Copyright year: 2017
+Copyright holder: Paoli, Gentil, Moro, Marcolin and Bianco
+License: This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) or licensor are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms.
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Keywords: aerobic capacity, strength training, resistance exercise, fat loss, muscle strength
+Figure count: 0
+Table count: 2
+Equation count: 0
+Reference count: 43
+Page count: 6
+
+==============================
+The present study aimed to compare the effects of equal-volume resistance training performed with single-joint (SJ) or multi-joint exercises (MJ) on VO2max, muscle strength and body composition in physically active males. Thirty-six participants were divided in two groups: SJ group (n = 18, 182.1 ± 5.2, 80.03 ± 2.78 kg, 23.5 ± 2.7 years) exercised with only SJ exercises (e.g., dumbbell fly, knee extension, etc.) and MJ group (n = 18, 185.3 ± 3.6 cm, 80.69 ± 2.98 kg, 25.5 ± 3.8 years) with only MJ exercises (e.g., bench press, squat, etc.). The total work volume (repetitions × sets × load) was equated between groups. Training was performed three times a week for 8 weeks. Before and after the training period, participants were tested for VO2max, body composition, 1 RM on the bench press, knee extension and squat. Analysis of covariance (ANCOVA) was used to compare post training values between groups, using baseline values as covariates. According to the results, both groups decreased body fat and increased fat free mass with no difference between them. Whilst both groups significantly increased cardiorespiratory fitness and maximal strength, the improvements in MJ group were higher than for SJ in VO2max (5.1 and 12.5% for SJ and MJ), bench press 1 RM (8.1 and 10.9% for SJ and MJ), knee extension 1 RM (12.4 and 18.9% for SJ and MJ) and squat 1 RM (8.3 and 13.8% for SJ and MJ). In conclusion, when total work volume was equated, RT programs involving MJ exercises appear to be more efficient for improving muscle strength and maximal oxygen consumption than programs involving SJ exercises, but no differences were found for body composition.
+
+Introduction
+
+Resistance training (RT) is known to have positive effects on health (Kraemer et al., 2002a; Steele et al., 2017b), weight control (Paoli et al., 2014), and performance (Deschenes and Kraemer, 2002; Kraemer et al., 2002b). Designing RT programs is difficult due to the great number of variables involved (Tan, 1999; Paoli and Bianco, 2012), underscoring the proposition that RT should be investigated more thoroughly and rigorously by taking into account these different variables (Paoli, 2012; Paoli and Bianco, 2012; Gentil et al., 2017a). One of the many variables that coaches and researchers face when designing RT programs is exercise selection (Gentil et al., 2017c). Resistance exercises can be classified according many different criteria, considering the number of joints involved they can be classified as multi-joint (MJ) or single-joint (SJ) exercises. Although MJ and SJ have many differences, there is no precise guideline indicating which one is more suitable for different outcomes. Most popular recommendations postulate that RT sessions should involve 8 to 10 exercises performed in multiple sets with both single (SJ) and multi joint (MJ) exercises (ACSM, 2009; Garber et al., 2011).
+
+Previous studies have compared the effects of adding SJ exercises to a MJ exercise program and found no benefit regarding elbow flexors strength and size, either in untrained (Gentil et al., 2013), or trained subjects (de Franca et al., 2015). The only known study to directly compare SJ and MJ exercises was performed by Gentil et al. (2015), who found no difference in elbow flexors size and strength between a group performing only MJ (lat pull down) or a group performing only SJ exercise (biceps curl). Although the results are initially interesting, the protocols did not equate training volume between groups. This might be an important caveat, since the benefits of MJ exercise is purported to be related to higher training volume, reflected in higher hormonal and metabolic responses compared to those from SJ exercises (ACSM, 2009). Therefore, the lack of differential findings concerning elbow flexors strength and size could have been influenced by total work, as MJ exercises usually allow more weight to be lifted than SJ exercises.
+
+The debate around MJ and SJ exercises has been centered on muscle activation, strength and hypertrophy (Gentil et al., 2017c); however, more recently, the benefits of RT on metabolism, weight loss and aerobic capacity have been increasingly recognized (Paoli et al., 2010, 2013; Warner et al., 2010; Fisher and Steele, 2014; Verdijk et al., 2016; Barbalho et al., 2017; Muñoz-Martínez et al., 2017), as is the case for combining endurance training with either explosive or heavy strength training to improve running performance (Rønnestad and Mujika, 2014). Therefore, studying the effects of different exercise types in other, non-traditional outcomes may be useful in alternate areas, such as athletic training and metabolic disease treatments. In light of this, the purpose of the present study is to compare the effects of RT performed with MJ or SJ exercises with equivalent work volume on aerobic capacity, body composition and muscle strength of young active males.
+
+Materials and methods
+
+Study participants
+
+Participants were invited though records kept from previous studies conducted by the research group. Thirty-six young males (28 ± 4.5 years, 174 ± 3 cm, and 80 ± 3 kg) accepted the invitation to participate in the study. The participants were amateur soccer players with no previous experience in RT. All were screened by a Sport Physician for the presence of diseases or conditions that could place them at increased risk for an adverse event due to the study protocol. The experiment lasted 12 weeks and was performed during the pre-season. Subjects underwent 4 weeks of familiarization during which they performed a training protocol involving bench press, lat pulldown, military press, barbell biceps curl, push down, knee extension, leg press, and leg curl. All exercises were performed with 3 sets of 15 repetitions at 60% of 1 RM and 1 min of recovery between sets. After the familiarization period, the participants were randomly assigned to one of the experimental groups and performed 8 weeks of training. The volunteers were instructed to not change their nutritional habits during the study period and were constantly monitored to detect the occurrence of any major alteration (i.e., becoming a vegetarian, restricting calories, taking nutritional supplements, or ergogenic aids, etc.). Prior to acceptance for study participation, the volunteers read and signed an informed consent form, which contained a detailed explanation about the study protocol. The study conformed to standards for the use of human subjects in research as outlined in the current Declaration of Helsinki and was approved by the Ethical Board of the Department of Anatomy and Physiology of the University of Padova (DAF-U 12-3).
+
+Body composition
+
+Anthropometry was obtained with participants barefoot and wearing light clothing. Weight was measured to the nearest 100 g with a calibrated electronic scale. Height was assessed to the nearest 0.1 cm with a wall-mounted stadiometer.
+
+Body composition was assessed by Dual Energy X-ray Absorptiometry (DEXA) with fan-beam technology (Hologic QDR 4500W, Inc.). The participants were instructed to hydrate normally, to avoid the ingestion of any substance or food that could influence body fluid content (i.e., caffeine, creatine, alcohol, tea, and foods with high sodium content) and to not perform any form of physical activity during the day before the test. Before the scan, participants were asked to remove any metal objects, such as jewelry, that could attenuate the X-ray beam. Participants were positioned on the DEXA table according to the protocol recommended by the supplier, in which the subject laid supine and motionless with arms alongside. Before the scanning session, the equipment was calibrated according to the standard procedures supplied by the manufacturer. All scans were acquired and analyzed by the same experienced operator, adhering to the guidelines provided by the manufacturer.
+
+One repetition maximum (1 RM) test
+
+Maximal strength was determined by assessing 1 RM for the bench press, knee extension and squat (Technogym SpA, Gambettola, Italy) 1 day after the body composition test. The 1 RM test for the squat and bench press were performed using barbells and weight plates starting at 1 kg. Knee extension was performed using a standard resistance training machine. Tests were preceded by warm up (10 min at a comfortable speed on a treadmill) and a specific warm up of 5 repetitions with a weight they could normally lift 10 times. The weight was gradually increased until the participant could only perform one repetition. Each subject had a maximum of five attempts to achieve his 1 RM load, and the rest interval between attempts was 5 min (Bianco et al., 2015). Subjects received verbal encouragement throughout the test, and the same investigator performed all testing procedures. The test-retest reliability in our laboratory for 1 RM varies from 0.92 to 0.97 (ICC) for the exercises tested.
+
+Aerobic power
+
+Peak oxygen consumption (VO2max) was measured during a maximal incremental test using a cycle ergometer (Ergoselect 200, Ergoline GmbH, Bitz (Baden-Württemberg, Germany). Before the test, the volunteers rested quietly for 5 min, then the test started with 3 min of cycling at 20 W; the work-rate was increased by 1 W every 3 s (20 W/min) until the participant was unable to continue pedaling despite encouragement. The participants cycled at a self-selected pace that remained constant throughout the test (70–90 rpm). Heart rate was continuously monitored with electrocardiography. During the test, subjects breathed trough a face mask for a breath-by-breath analysis of oxygen uptake (VO2) and carbon dioxide production (VCO2) using an Ergocard® ergospirometer (Pacific Medical Systems, Hong Kong, S.A.R) and a “pitot tube” pneumotacograph equipped with standard gas analyzers. The system was calibrated before each measure using calibration syringes and precision oxygen and carbon dioxide gas mixtures. Subjects were requested to abstain from caffeine or alcohol consumption for 24 h prior to the measurement. Bland-Altman plots and comparison of the test-retest measurements performed in our laboratory confirmed good reproducibility of the measurements for VO2 (ICC >0.9 with p < 0.05). The aerobic tests were performed 2 days after 1RM tests which, for the post-training testing, occurred 3–5 days after the last training session.
+
+Training program
+
+The training period lasted 8 weeks and involved 3 weekly RT sessions. Participants were divided in two groups: SJ group (n = 18) exercised with only SJ exercises (e.g., dumbbell fly, knee flexion, etc.), MJ group (n = 18) with only MJ exercises (e.g., bench press, deadlift, etc.), as shown in Table 1. Participants were encouraged to perform every exercise to momentary muscle failure as previously defined by Steele et al. (2017a), and loads were adjusted set to set to keep repetitions inside the specified range. MJ exercises were performed with 6–8 maximum repetitions (RM). However, because the loads used during SJ were lower than loads used during MJ exercises, it was necessary to increase the number of repetitions for SJ exercises. Work volume matching was performed individually during the familiarization period. In general, to match the work performed during 6–8 RM in MJ exercises, it was necessary to perform 12–18 RM in the SJ exercises. All exercises were performed with 4 sets. Rest between MJ and SJ sets were 2.5–3 and 1.5–2 min, respectively. All training sessions were supervised by an exercise specialist to ensure safety and adherence to the protocol (Gentil and Bottaro, 2010), and minimum training attendance was set at 80% (Gentil and Bottaro, 2013). During the study period, all participants were engaged in the same specific soccer routine and no other activity was performed outside the study protocol.
+
+Table 1 Training programs for the multi-joint (MJ) and single joint (SJ) groups.
+
+Monday	Wednesday	Friday
+MJ	SJ	MJ	SJ	MJ	SJ
+Bech press	Peck deck machine	Leg press	Knee extension	Lat pulldown	Pullover
+Incline bench press	Incline dumbell fly	Squat	Dumbell lateral raise	Seated row	Rear del fly
+Dedlift	Biceps curl	Military press	Abdominal Crunches	Calf Raises	Pulley elbow extension
+Abdominal Crunches	Knee flexion	Abdominal Crunches		Abdominal Crunches	Calf Raises
+	Abdominal Crunches				Abdominal Crunches
+
+Statistical analysis
+
+Data is expressed as mean and standard deviation. Unpaired t-test was used to compare variables between groups at baseline. Normality of distribution for outcome measures was tested using the Shapiro Wilks test. Paired t-tests were used for within group comparisons. Analysis of covariance (ANCOVA) was used to compare post training values between groups, using baseline values as covariates. Significance was set as p < 0.05. Data analysis was performed using version 22 of SPSS software package (Statistical Package for Social Sciences, version 22, SPSS Inc., Chicago, Ill).
+
+Results
+
+The two groups were homogenous at baseline. There were no significant differences between groups for age (23.5 ± 2.7 for SJ and 25.5 ± 3.8 years for MJ) and height (182.1 ± 5.2 for SJ and 185.3 ± 3.6 cm for MJ). The results obtained by SJ and MJ groups are presented in Table 2. There were no changes in body mass in any group. Both groups significantly decreased body fat (6.5 and 11.3% for SJ and MJ, respectively) and increase fat free mass (3.5 and 4.9% for SJ and MJ, respectively), with no difference between groups. Increase in VO2max was significant for both groups; however, the 12.5% increase in MJ group was significantly higher than the 5.1% increase seen in the SJ group. Increases in 1 RM in bench press (8.1 and 10.9% for SJ and MJ, respectively), knee extension (12.4 and 18.9% for SJ and MJ, respectively) and squat (8.3 and 13.8% for SJ and MJ, respectively) were significant for both groups. For all these tests, the increases in the MJ group were significantly higher than increases for SJ group (p < 0.05).
+
+Table 2 Pre and post training values for different variables for single and multi joint groups (mean ± standard deviation).
+
+	Single joint group	Multi joint group
+	Pre	Post	Delta (%)	p	Pre	Post	Delta (%)	p	p-values for comparison of changes between groups
+Body mass (kg)	80.0 ± 2.8	80.7 ± 3.0	0.8	0.77	81.3 ± 4.0	82.1 ± 3.9	1.1	0.24	0.6
+Fat mass (kg)	15.8 ± 1.2	14.8 ± 0.7	−6.5*	>0.001	16.6 ± 1.3	14.7 ± 0.8	−11.3*	>0.001	0.09
+Fat mass (%)	19.7 ± 1.5	18.3 ± 0.8	−7.2*	0.01	20.4 ± 1.6	17.9 ± 1.3	−12.2*	>0.001	0.31
+Fat free mass (kg)	60.3 ± 3.5	62.4 ± 3.3	3.5*	0.01	60.9 ± 4.7	64.2 ± 4.9	5.5*	>0.001	0.08
+VO2max (ml/kg.min)	48.7 ± 4.3	51.2 ± 4.8	5.1*	0.01	46.5 ± 5.1	52.3 ± 4.8	12.5*.#	>0.001	0.05
+Bech press 1 RM (kg)	78.3 ± 9.0	84.7 ± 8.6	8.1*	>0.001	80.4 ± 6.8	89.2 ± 7.0	10.9*.#	>0.001	>0.01
+Knee extension 1 RM (kg)	80.6 ± 5.7	90.6 ± 4.8	12.4*	>0.001	82.2 ± 5.2	97.8 ± 6.0	18.9*.#	>0.001	>0.001
+Squat 1 RM (kg)	134.4 ± 7.5	145.6 ± 8.5	8.3*	>0.001	139.8 ± 10.4	159.1 ± 14.5	13.8*.#	>0.001	>0.01
+* Significant change whithin groups.
+
+# Significant difference between groups.
+
+Discussion
+
+The present study aimed to compare the effects of RT performed with MJ or SJ exercises on aerobic capacity, body composition and muscle strength in active males. A novel approach of the present study was equating total work volume which, as far as we know, has not been previously performed. According to our results, both protocols were equally efficient in improving body composition; however, training with MJ exercises provided higher gains in physical performance.
+
+The observed decreases in body fat supports a previous suggestion that RT might be beneficial to promote fat loss (Paoli et al., 2014) and is in agreement with previous studies that reported improvements in body composition in different populations after high intensity RT, even in the absence of caloric restriction (Pratley et al., 1994; Ibañez et al., 2005; Paoli et al., 2010, 2013; Shaw et al., 2016). These positive effects may be due to training intensity, since previous studies showed that high intensity resistance training increases basal metabolic rate and fat oxidation (Melby et al., 1993; Osterberg and Melby, 2000; Paoli et al., 2012).
+
+The molecular events associated with endurance training have been shown to interfere in the in adaptations to resistance training (i.e., decrease gains in muscle strength and hypertrophy); however the interference of resistance training in cardiovascular adaptations is controversial (Baar, 2006). Although increases in cardiorespiratory fitness are not usually associated with RT, recently it has been debated that, when performed at high intensity, RT protocols might provide adequate stimuli to increase cardiorespiratory fitness (Fisher and Steele, 2014). In agreement with this, a review by Steele et al. (2012) suggested that the acute metabolic and molecular responses to high effort RT (i.e., performed to momentary muscular failure) is similar to that of traditional aerobic training. The authors showed evidence that, in the long term, high effort RT produces many physiological adaptations that could help to explain the observed improvements in cardiovascular fitness. These adaptations include increased mitochondrial enzymes, mitochondrial proliferation, conversion of type IIx to type IIa muscle fibers, and vascular remodeling (Steele et al., 2012). Indeed, the 12.5% increase (5.8 ml/kg.min) in VO2max seen in the MJ group is similar or even higher than the results usually reported by conventional aerobic training (Milanović et al., 2015). However, it is important to note that the participants were amateur soccer players during the pre-season and specific soccer training might have affected the results. As for the difference between groups, the greater increases seen in the MJ group might be due to more muscles mass involved in the exercises, which would demand a higher oxygen consumption.
+
+According to the present results, training with MJ exercises promoted superior strength gains in all exercises tested, which may be due to the higher neural challenge promoted by MJ exercises. The results of the present study are contrary to the observed by Gentil et al. (2015) who reported similar gains in muscle strength between MJ and SJ as evaluated by isokinetic elbow flexion. The difference between the studies might reside in the differences in protocols and tests used. It has been shown that isokinetic and 1 RM tests are not equivalent and might not be used interchangeably (Gentil et al., 2017b). Therefore, comparing the results of studies that assessed strength through different tests may not be appropriate. The fact that the MJ group was more familiarized with the bench press and squat exercise might explain the differential improvements on these tests, due to movement specificity (Buckner et al., 2017). Notwithstanding, the effects of learning might be questioned since the MJ group also showed higher increases in knee extension.
+
+It is important to note that, in order to equate volume, the SJ group had to train with a higher number of repetitions in the present study. Whilst many studies have found similar strength gains when training at different repetition ranges (Morton et al., 2011; Assunção et al., 2016; Fisher et al., 2017), there are studies reporting higher strength gains in groups that trained with higher loads and low number of repetitions (Campos et al., 2002). According to previous studies, this could be explained by the specificity of the test, since training with a low number of repetitions is closer to what was performed in the 1 RM test (Buckner et al., 2017; Gentil, 2017). Although the literature is equivocal regarding the use of heavy or light loads for RT adaptations (Fisher et al., 2017), we must acknowledge the use of different repetition ranges as a possible limitation of the present study. Whilst comparing the effects of volume-matched SJ and MJ exercise was scientifically necessary, its ecological validity might be questioned, since athletes performing SJ or MJ exercises as part of their RT program will likely perform similar reps and sets for both types of exercise. We must remember that one specific objective of the present study was to compare SJ and MJ protocols with similar volume-load; adopting different repetitions ranges was necessary for that matter. However, future studies are necessary to confirm if the observed differences between the groups are due to the differences in repetitions, and therefore loads used, and not due to SJ or MJ exercises.
+
+In conclusion, the present study suggests that, if one wants to improve body composition, an exercise program composed of either SJ or MJ exercises may be of similar benefit. However, if the purpose is to improve general fitness, performing a resistance training program composed of MJ exercises seems to bring better adaptations than SJ exercises alone.
+
+Ethics statement
+
+This study was carried out in accordance with the recommendations of Guidelines of the University of Padova Ethics Committee with written informed consent from all subjects. All subjects gave written informed consent in accordance with the Declaration of Helsinki. The protocol was approved by the University of Padova Ethics Committee.
+
+Author contributions
+
+AP and TM: Designed the work; AP, PG, TM, GM, and AB: Analysis and interpretation of data; AP, PG, and AB: Drafting the work; AP, PG, TM, GM, and AB: Revising critically the work; AP, PG, TM, GM, and AB: Final approval of the version to be published.
+
+Conflict of interest statement
+
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+
+
+References
+
+ACSM (2009). American college of sports medicine position stand. progression models in resistance training for healthy adults. Med. Sci. Sport Exerc. 41, 687–708. 10.1249/MSS.0b013e3181915670 19204579
+Assunção A. R. Bottaro M. Ferreira-Junior J. B. Izquierdo M. Cadore E. L. Gentil P. (2016). The chronic effects of low- and high-intensity resistance training on muscular fitness in adolescents. PLoS ONE 11:e0160650. 10.1371/journal.pone.0160650 27509050 PMC4979886
+Baar K. (2006). Training for endurance and strength. Med. Sci. Sport. Exerc. 38, 1939–1944. 10.1249/01.mss.0000233799.62153.19 17095927
+Barbalho M. S. M. Gentil P. Izquierdo M. Fisher J. Steele J. Raiol R. A. (2017). There are no no-responders to low or high resistance training volumes among older women. Exp. Gerontol. 99, 18–26. 10.1016/j.exger.2017.09.003 28918362
+Bianco A. Filingeri D. Paoli A. Palma A. (2015). One repetition maximum bench press performance: a new approach for its evaluation in inexperienced males and females: a pilot study. J. Bodyw. Mov. Ther. 19, 362–369. 10.1016/j.jbmt.2014.11.019 25892393
+Buckner S. L. Jessee M. B. Mattocks K. T. Mouser J. G. Counts B. R. Dankel S. J. . (2017). Determining strength: a case for multiple methods of measurement. Sport. Med. 47, 193–195. 10.1007/s40279-016-0580-3 27380100
+Campos G. E. Luecke T. J. Wendeln H. K. Toma K. Hagerman F. C. Murray T. F. . (2002). Muscular adaptations in response to three different resistance-training regimens: specificity of repetition maximum training zones. Eur. J. Appl. Physiol. 88, 50–60. 10.1007/s00421-002-0681-6 12436270
+de Franca H. S. Branco P. A. Guedes Junior D. P. Gentil P. Steele J. Teixeira C. V. (2015). The effects of adding single-joint exercises to a multi-joint exercise resistance training program on upper body muscle strength and size in trained men. Appl. Physiol. Nutr. Metab. 40, 822–826. 10.1139/apnm-2015-0109 26244600
+Deschenes M. R. Kraemer W. J. (2002). Performance and physiologic adaptations to resistance training. Am. J. Phys. Med. Rehabil. 81, S3–S16. 10.1097/00002060-200211001-00003 12409807
+Fisher J. Steele J. (2014). Questioning the Resistance/Aerobic Training Dichotomy: a commentary on physiological adaptations determined by effort rather than exercise modality. J. Hum. Kinet. 44, 137–142. 10.2478/hukin-2014-0119 25713674 PMC4327364
+Fisher J. Steele J. Smith D. (2017). High- and low-load resistance training: interpretation and practical application of current research findings. Sport. Med. 47, 393–400. 10.1007/s40279-016-0602-1 27480764
+Garber C. E. Blissmer B. Deschenes M. R. Franklin B. A. Lamonte M. J. Lee I. M. . (2011). American college of sports medicine position stand. quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise. Med. Sci. Sport. Exerc. 43, 1334–1359. 10.1249/MSS.0b013e318213fefb 21694556
+Gentil P. (2017). Comment on: Determining strength: a case for multiple methods of measurement. Sport. Med. 47, 193-195. 10.1007/s40279-016-0580-3. 28444646
+Gentil P. Bottaro M. (2010). Influence of supervision ratio on muscle adaptations to resistance training in nontrained subjects. J. Strength Cond. Res. 24, 639–643. 10.1519/JSC.0b013e3181ad3373 19661830
+Gentil P. Bottaro M. (2013). Effects of training attendance on muscle strength of young men after 11 weeks of resistance training. Asian J. Sports Med. 4, 101–106. 10.5812/asjsm.34489 23802051 PMC3690729
+Gentil P. Arruda A. Souza D. Giessing J. Paoli A. Fisher J. . (2017a). Is there any practical application of meta-analytical results in strength training? Front Physiol. 8:1. 10.3389/fphys.2017.00001 28154536 PMC5243816
+Gentil P. Del Vecchio F. B. Paoli A. Schoenfeld B. J. Bottaro M. (2017b). Isokinetic Dynamometry and 1RM tests produce conflicting results for assessing alterations in muscle strength. J. Hum. Kinet. 56, 19–27. 10.1515/hukin-2017-0019 28469740 PMC5384049
+Gentil P. Fisher J. Steele J. (2017c). A review of the acute effects and long-term adaptations of single- and multi-joint exercises during resistance training. Sport. Med. 47, 843–855. 10.1007/s40279-016-0627-5 27677913
+Gentil P. Soares S. Bottaro M. (2015). Single vs. Multi-Joint resistance exercises: effects on muscle strength and hypertrophy. Asian J. Sport. Med. 6:e24057. 10.5812/asjsm.24057 26446291 PMC4592763
+Gentil P. Soares S. R. Pereira M. C. da Cunha R. R. Martorelli S. S. Martorelli A. S. . (2013). Effect of adding single-joint exercises to a multi-joint exercise resistance-training program on strength and hypertrophy in untrained subjects. Appl. Physiol. Nutr. Metab. 38, 341–344. 10.1139/apnm-2012-0176 23537028
+Ibañez J. Izquierdo M. Arguelles I. Forga L. Larrion J. L. Garcia-Unciti M. . (2005). Twice-weekly progressive resistance training decreases abdominal fat and improves insulin sensitivity in older men with type 2 diabetes. Diabetes Care 28, 662–667. 10.2337/diacare.28.3.662 15735205
+Kraemer W. J. Adams K. Cafarelli E. Dudley G. A. Dooly C. Feigenbaum M. S. . (2002a). American college of sports medicine position stand. progression models in resistance training for healthy adults. Med. Sci. Sport. Exerc. 34, 364–380. 11828249 10.1097/00005768-200202000-00027
+Kraemer W. J. Ratamess N. A. French D. N. (2002b). Resistance training for health and performance. Curr. Sport. Med. Rep. 1, 165–171. 12831709 10.1249/00149619-200206000-00007
+Melby C. Scholl C. Edwards G. Bullough R. (1993). Effect of acute resistance exercise on postexercise energy expenditure and resting metabolic rate. J. Appl. Physiol. 75, 1847–1853. 8282641 10.1152/jappl.1993.75.4.1847
+Milanović Z. Sporiš G. Weston M. (2015). Effectiveness of High-Intensity Interval Training (HIT) and continuous endurance training for VO2max improvements: a systematic review and meta-analysis of controlled trials. Sport. Med. 45, 1469–1481. 10.1007/s40279-015-0365-0 26243014
+Morton S. K. Whitehead J. R. Brinkert R. H. Caine D. J. (2011). Resistance training vs. static stretching: effects on flexibility and strength. J. Strength Cond. Res. 25, 3391–3398. 10.1519/JSC.0b013e31821624aa 21969080
+Muñoz-Martínez F. A. Rubio-Arias J. Á. Ramos-Campo D. J. Alcaraz P. E. (2017). Effectiveness of resistance circuit-based training for maximum oxygen uptake and upper-body one-repetition maximum improvements: a systematic review and meta-analysis. Sports Med. 47, 2553–2568. 10.1007/s40279-017-0773-4 28822112
+Osterberg K. L. Melby C. L. (2000). Effect of acute resistance exercise on postexercise oxygen consumption and resting metabolic rate in young women. Int. J. Sport Nutr. Exerc. Metab. 10, 71–81. 10.1123/ijsnem.10.1.71 10939877
+Paoli A. Bianco A. (2012). Not all exercises are created equal. Am. J. Cardiol. 109:305. 10.1016/j.amjcard.2011.10.011 22244130
+Paoli A. Moro T. Bianco A. (2014). Lift weights to fight overweight. Clin. Physiol. Funct. Imaging 35, 1–6. 10.1111/cpf.12136 24612071
+Paoli A. Moro T. Marcolin G. Neri M. Bianco A. Palma A. . (2012). High-Intensity Interval Resistance Training (HIRT) influences resting energy expenditure and respiratory ratio in non-dieting individuals. J. Transl. Med. 10:237. 10.1186/1479-5876-10-237 23176325 PMC3551736
+Paoli A. Pacelli F. Bargossi A. M. Marcolin G. Guzzinati S. Neri M. . (2010). Effects of three distinct protocols of fitness training on body composition, strength and blood lactate. J. Sports Med. Phys. Fitness 50, 43–51. 20308971
+Paoli A. (2012). Resistance training: the multifaceted side of exercise. Am. J. Physiol. Endocrinol. Metab. 302:E387. 10.1152/ajpendo.00541.2011 22275762
+Paoli A. Pacelli Q. F. Moro T. Marcolin G. Neri M. Battaglia G. . (2013). Effects of high-intensity circuit training, low-intensity circuit training and endurance training on blood pressure and lipoproteins in middle-aged overweight men. Lipids Heal. Dis. 12:131. 10.1186/1476-511X-12-131 24004639 PMC3846819
+Pratley R. Nicklas B. Rubin M. Miller J. Smith A. Smith M. . (1994). Strength training increases resting metabolic rate and norepinephrine levels in healthy 50- to 65-yr-old men. J. Appl. Physiol. 76, 133–137. 8175496 10.1152/jappl.1994.76.1.133
+Rønnestad B. R. Mujika I. (2014). Optimizing strength training for running and cycling endurance performance: a review. Scand. J. Med. Sci. Sports 24, 603–612. 10.1111/sms.12104 23914932
+Shaw B. S. Gouveia M. McIntyre S. Shaw I. (2016). Anthropometric and cardiovascular responses to hypertrophic resistance training in postmenopausal women. Menopause 23, 1176–1181. 10.1097/GME.0000000000000687 27433861
+Steele J. Fisher J. Giessing J. Gentil P. (2017a). Clarity in reporting terminology and definitions of set endpoints in resistance training. Muscle Nerve. 56, 368–374. 10.1002/mus.25557 28044366
+Steele J. Fisher J. McGuff D. Bruce-Low S. Smith D. (2012). Resistance training to momentary muscular failure improves cardiovascular fitness in humans: a review of acute physiological responses and chronic physiological adaptations. J. Exerc. Physiol. 15, 53–80.
+Steele J. Fisher J. Skivington M. Dunn C. Arnold J. Tew G. . (2017b). A higher effort-based paradigm in physical activity and exercise for public health: making the case for a greater emphasis on resistance training. BMC Public Health 17:300. 10.1186/s12889-017-4209-8 28381272 PMC5382466
+Tan B. (1999). Manipulating resistance training program variables to optimize maximum strength in men: a review. J. Strength Cond. Res. 13, 289–304. 10.1519/00124278-199908000-00019
+Verdijk L. B. Snijders T. Holloway T. M. Van Kranenburg J. Van Loon L. J. C. (2016). Resistance training increases skeletal muscle capillarization in healthy older men. Med. Sci. Sports Exerc. 48, 2157–2164. 10.1249/MSS.0000000000001019 27327032
+Warner S. O. Linden M. A. Liu Y. Harvey B. R. Thyfault J. P. Whaley-Connell A. T. . (2010). The effects of resistance training on metabolic health with weight regain. J. Clin. Hypertens. 12, 64–72. 10.1111/j.1751-7176.2009.00209.x 20047634 PMC8673302
+
+TABLAS
+==============================
+
+### Table 1 Training programs for the multi-joint (MJ) and single joint (SJ) groups.
+| Monday | Wednesday | Friday |
+| MJ | SJ | MJ | SJ | MJ | SJ |
+| Bech press | Peck deck machine | Leg press | Knee extension | Lat pulldown | Pullover |
+| Incline bench press | Incline dumbell fly | Squat | Dumbell lateral raise | Seated row | Rear del fly |
+| Dedlift | Biceps curl | Military press | Abdominal Crunches | Calf Raises | Pulley elbow extension |
+| Abdominal Crunches | Knee flexion | Abdominal Crunches |  | Abdominal Crunches | Calf Raises |
+|  | Abdominal Crunches |  |  |  | Abdominal Crunches |
+
+### Table 2 Pre and post training values for different variables for single and multi joint groups (mean ± standard deviation). * #
+|  | Single joint group | Multi joint group |  |
+|  | Pre | Post | Delta (%) | p | Pre | Post | Delta (%) | p | p -values for comparison of changes between groups |
+| Body mass (kg) | 80.0 ± 2.8 | 80.7 ± 3.0 | 0.8 | 0.77 | 81.3 ± 4.0 | 82.1 ± 3.9 | 1.1 | 0.24 | 0.6 |
+| Fat mass (kg) | 15.8 ± 1.2 | 14.8 ± 0.7 | −6.5 * | >0.001 | 16.6 ± 1.3 | 14.7 ± 0.8 | −11.3 * | >0.001 | 0.09 |
+| Fat mass (%) | 19.7 ± 1.5 | 18.3 ± 0.8 | −7.2 * | 0.01 | 20.4 ± 1.6 | 17.9 ± 1.3 | −12.2 * | >0.001 | 0.31 |
+| Fat free mass (kg) | 60.3 ± 3.5 | 62.4 ± 3.3 | 3.5 * | 0.01 | 60.9 ± 4.7 | 64.2 ± 4.9 | 5.5 * | >0.001 | 0.08 |
+| VO 2 max (ml/kg.min) | 48.7 ± 4.3 | 51.2 ± 4.8 | 5.1 * | 0.01 | 46.5 ± 5.1 | 52.3 ± 4.8 | 12.5 * . # | >0.001 | 0.05 |
+| Bech press 1 RM (kg) | 78.3 ± 9.0 | 84.7 ± 8.6 | 8.1 * | >0.001 | 80.4 ± 6.8 | 89.2 ± 7.0 | 10.9 * . # | >0.001 | >0.01 |
+| Knee extension 1 RM (kg) | 80.6 ± 5.7 | 90.6 ± 4.8 | 12.4 * | >0.001 | 82.2 ± 5.2 | 97.8 ± 6.0 | 18.9 * . # | >0.001 | >0.001 |
+| Squat 1 RM (kg) | 134.4 ± 7.5 | 145.6 ± 8.5 | 8.3 * | >0.001 | 139.8 ± 10.4 | 159.1 ± 14.5 | 13.8 * . # | >0.001 | >0.01 |

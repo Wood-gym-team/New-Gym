@@ -1,0 +1,329 @@
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: J Funct Morphol Kinesiol
+Journal ID: J Funct Morphol Kinesiol
+NLM Journal ID: 101712257
+Journal ID: jfmk
+
+Journal of Functional Morphology and Kinesiology
+
+EISSN: 2411-5142
+Publisher: Multidisciplinary Digital Publishing Institute (MDPI)
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC11036226
+PMID: 38651428
+DOI: 10.3390/jfmk9020070
+Article ID: jfmk-09-00070
+Article version: 1
+Subjects: Article
+
+A Comparison between Core Stability Exercises and Muscle Thickness Using Two Different Activation Maneuvers
+
+https://orcid.org/0000-0003-1663-0384 Tsartsapakis Ioannis Conceptualization Methodology Formal analysis Investigation Resources Data curation Writing – original draft Writing – review & editing Supervision Project administration *
+https://orcid.org/0009-0003-2675-058X Bagioka Ioanna Formal analysis Resources Data curation
+Fountoukidou Flora Software Investigation Data curation
+https://orcid.org/0000-0002-8179-6340 Kellis Eleftherios Validation Resources Supervision Project administration *
+Aziz Abdul Rashid Academic Editor
+Laboratory of Neuromechanics, Department of Physical Education and Sport Sciences at Serres, Aristotle University of Thessaloniki, 62100 Serres, Greece
+* Correspondence: (I.T.); (E.K.)
+Electronic publication date: 2024 Apr 11
+Publication date: 2024 Jun
+Volume: 9
+Issue: 2
+Electronic Location ID: 70
+Received 2024 Mar 12; Revised 2024 Apr 5; Accepted 2024 Apr 9
+Copyright: © 2024 by the authors.
+Copyright year: 2024
+License: Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/).
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Keywords: core stability, bracing, hollowing, ultrasound, muscle thickness
+
+Funding: This research received no external funding.
+
+==============================
+Core stability training is crucial for competitive athletes, individuals who want to improve their health and physical performance, and those undergoing clinical rehabilitation. This study compared the ultrasound (US) muscle thickness of the abdominals and lumbar multifidus (LM) muscles between seven popular trunk stability exercises performed using hollowing and bracing maneuvers. Forty-four healthy young adults, aged between 21 and 32 years, performed a plank, bird dog, beast crawl, dead bug, Pilates tap, bridge, and side planks using the bracing and the hollowing maneuver. The thickness of the transversus abdominis (TrA), internal oblique (IO), and LM muscles was measured simultaneously using two ultrasound machines. Analysis of variance designs indicated that during hollowing, the bird dog and side plank exercises resulted in the greatest increase in the muscle’s relative thickness overall. The relative thickness of all muscles was significantly greater (p < 0.001) during hollowing (22.7 ± 7.80 to 106 ± 24.5% of rest) compared to bracing (18.7 ± 7.40 to 87.1 ± 20.9% of rest). The TrA showed the greatest increase in thickness (p < 0.001) compared to the IO and LM. Additionally, the IO had a greater increase in thickness (p < 0.001) than the LM. In conclusion, our findings indicate that the bird dog and side plank exercises, when performed with hollowing, showed the most significant total muscle thickness increase. Notably, the hollowing maneuver enhances the thickness of the TrA, IO, and LM muscles more than the bracing maneuver. This contributes to the discussion on optimal strategies for dynamic core stabilization.
+
+1. Introduction
+
+Many scientists acknowledge the importance of core stability training in stabilizing and building strength for both sports and daily activities [1]. A meta-analysis by Dong et al. [2] concluded that core stability training had a large effect on athletes’ core strength and balance but little effect on specific athletic performance. In addition, core stability training was more effective than general exercise at reducing pain and improving back-specific functional status in patients with low back pain [3]. Core stability training frequently refers to exercises which aim to activate the muscles of the trunk having a stabilizing function [4]. Such exercises are utilized for the enhancement of sport performance [1,5], improvements in health and physical performance [6,7], and rehabilitation [8,9,10]. Hence, choosing the right exercises is an important step for an effective core stability training program and is an issue that often arises in this context.
+
+Studies have utilized ultrasound (US) imaging to measure the thickness of the deeper abdominal and spinal muscles at rest and during exercise, which is an indirect index of muscle contraction/activation during exercise [11,12,13]. The studies above commonly conclude that an ultrasound measurement of the trunk muscle thickness is a reliable method that can provide useful information about the function of these muscles.
+
+Research studies have compared various core stability exercises and their variations, such as the plank, supine position, side plank, dead bug, bridge, and bird dog, to determine which one activates the core muscles the most [14,15,16,17,18,19]. However, each study suggested that a different exercise (e.g., plank, side plank, dead bug, bridge, bird dog) can achieve a greater increase in muscle thickness than the others. For example, Imai et al. [19] found that the plank exercise activates all the muscles of the trunk to a greater extent. Emami et al. [17] found that the bird dog exercise is most effective for activating deep spinal muscles, while Moghadam et al. [14] argue that the bridge exercise leads to the greatest increase in trunk muscle thickness. Consequently, data on core training programs and their efficacy in everyday, mild and recreational exercise are incomplete. Finally, it appears that each muscle is activated to varying degrees depending on the core exercise performed [16,19]. Therefore, the literature does not propose a specific order of exercises for the total activation of all core muscles.
+
+The performance of trunk stabilization exercises is frequently combined with additional maneuvers, namely, abdominal hollowing or bracing. The former focuses on the contraction of specific muscles, such as the transversus abdominis (TrA), internal oblique (IO), and lumbar multifidus (LM), which pull the navel toward the lumbar spine. Conversely, bracing exercises require one to push their abdomen outwards and engage all the core muscles (rectus abdominis—RA; external oblique—EO; iliocostalis lumborum—IL) simultaneously [20,21]. However, there are inconsistencies in the evidence regarding the differences in the activation of the deep spinal muscles between these two types of maneuvers. Previous studies using ultrasound in supine [22,23], sitting [23], and standing [24] postures reported an increase in TrA thickness by almost two-fold during hollowing in comparison to bracing. Furthermore, research has shown that IO and EO muscle thickness was greater during hollowing as opposed to bracing [23]. A study [14] found conflicting findings. Moghadam et al. [14] concluded that the greatest increase in TrA thickness occurred when bracing as opposed to hollowing. Moreover, studies conducted using electromyography (EMG) have produced contradictory results. Some studies have shown that hollowing results in a greater activation of the core muscles [25,26], while others have found the opposite [27]. Based on the above studies, it is unclear which of the two maneuvers is better than the other in terms of activating the trunk stabilizers. This means that exercise professionals cannot currently decide which of these maneuvers can activate certain muscles of the spine.
+
+Over the past decade, numerous scientists have made a concerted effort to identify exercises that maximize the activation of deep core muscles [14,15,28,29]. The results of these studies vary, possibly due to the lack of a specific exercise protocol for core stability and differing goals among researchers from various scientific fields. Hence, the aim of this study was to compare the US thickness of the TrA, IO, and LM between seven popular core stability exercises, using the bracing or hollowing maneuvers. It was hypothesized that the order of exercises in terms of the relative muscle thickness increase will be different for the TrA, IO, and LM. Additionally, we hypothesize that one of the seven protocol exercises, when combined with the hollowing maneuver, will result in a significant difference in overall relative muscle thickness compared to the other exercises. The abdominal hollowing maneuver will produce a significantly greater thickness separately on each of the TrA, IO, and LM muscles in all exercises compared to the abdominal bracing maneuver.
+
+2. Materials and Methods
+
+The GPower analysis [Ver. 3.1.9.7; Heinrich-Heine-Universität Düsseldorf, Düsseldorf, Germany; http://www.gpower.hhu.de/ (accessed on 14 February 2024)] revealed that to achieve a power of 0.98, a total sample size of 30 was necessary, given an effect size of 0.35 and an alpha level of 0.05.
+
+2.1. Participants
+
+Participants were recruited through advertisements on internet exercise sites and volunteered to participate. Verbal interviews were conducted with all subjects, and those who had been engaging in recreational exercise for at least two years were included in the study. The study excluded individuals who were competitive-level professional or amateur athletes, regular users of the Pilates method of exercise, and those who were part of core training programs. Additionally, volunteers were excluded if they had recent or chronic symptoms of low back pain, shoulder, and knee injuries. Interviews were conducted with all participants during the day between September and November 2023. Those who did not meet the inclusion criteria were excluded. This study selected a sample of 44 healthy young adults (18 men), aged 27.0 ± 3.03 years (ranging from 21 to 32 years old). Participants were advised to avoid strenuous exercise for at least three days prior to the test and to abstain from alcohol for at least two days before the test. The participants provided their written consent, and the protocol was approved by Ethics University Committee (ERC-007/2024, 12 March 2024.). The characteristics of the participants are presented in Table 1.
+
+2.2. Instruments
+
+Two computerized ultrasound (US) systems (Aloka ProSound SSD 3500 SV, Aloka Co. Ltd., Tokyo, Japan) were employed to measure the thickness of the deep spinal muscles TrA, IO, and LM simultaneously (Figure 1). The transducer head, with a length of 6 cm, operated at a frequency of 13 MHz. Ultrasound gel was applied to enhance the contact area and reduce the need for inward probe pressure during muscle thickness measurement [30].
+
+2.3. Ultrasound Muscles Thickness Measurements
+
+The first probe was used to measure the thickness of the TrA and IO muscles, and another probe was used to measure the thickness of the LM. For the TrA and IO, the probe was positioned 2.5 cm above the iliac crest and along the axillary line [13]. The probe was oriented in the transverse plane, perpendicular to the muscle fibers, and situated 2 cm to the left of the center of the US image when the subject was relaxed. The TrA is the deepest layer of the abdominal musculature, followed by the IO and then the EO. The thickness of the TrA and IO muscles was determined by measuring the distance between their superior and inferior fascia while the subjects were either bracing or hollowing. For the LM, the probe was positioned perpendicular to the spine on the lower back, specifically at the L2–L4, L4–L5 [31] intervertebral spaces. The probe was oriented in the longitudinal plane, parallel to the muscle fibers. The thickness of the LM was measured as the distance between the superior and inferior fascia of the muscle. The relative thickness during each exercise was calculated as a percentage of the resting thickness for each muscle and exercise using the formula [32]. contraction − rest  rest ×100
+
+2.4. Exercise Protocol
+
+Prior to the main measurement, standard preparation was administered to all participants. Significant effort was dedicated to ensuring that all participants accurately comprehended both maneuvers through the use of real-time ultrasound imaging (RUSI). Once participants were able to perform both maneuvers accurately without the use of RUSI, we proceeded with the main measurement. The thickness of the right relaxed abdominals (TrA/IO) and LM was measured in the supine and prone positions, respectively. The selected exercises for comparison were based on previous studies [14,15,16,17,18,19] that demonstrated their effectiveness in activating the deep muscles of the trunk. Then, participants performed seven exercises using the bracing and hollowing technique, in random order as follows (Figure 2):(a) The plank exercise with elbow support and one arm extended: this variation of the traditional plank exercise primarily targets the core muscles, including the rectus abdominis, internal and external obliques, erector spinae, transverse abdominis, and lumbar multifidus.
+
+(b) The bird dog exercise: this bodyweight exercise targets the muscles of the back, abdominals, hips, and glutes.
+
+(c) The shoulder bridge exercise with one leg extended: this variation of the traditional shoulder bridge exercise targets the lower back, abs, glutes, and hamstrings.
+
+(d) The Pilates toe tap exercise: this well-known Pilates exercise targets the transverse abdominis, rectus abdominis, and obliques, working to strengthen the core.
+
+(e) The dead bug exercise: this bodyweight exercise targets several muscles, including the rectus abdominis, internal obliques, external obliques, transverse abdominis, multifidus, erector spinae, and the pelvic floor.
+
+(f) The beast crawling exercise: this exercise is a variation of the static Beast Hold exercise. It targets the core muscles, including the transverse abdominis, rectus abdominis, internal and external obliques, erector spinae, and spinal back muscles, as well as the shoulders and quads.
+
+(g) The side plank exercise with extended arm: this variation of the traditional side plank exercise targets the oblique abdominal and lateral hip muscles.
+
+Participants initially assumed the basic position for each exercise. Upon the examiner’s command, they inhaled and executed each exercise. A metronome controlled the rhythm of the movement of the body parts. The thickness of the three muscles was measured during exhalation and the voluntary movement of the body part. Three measurements were taken for each method, and the average was recorded.
+
+For detailed instructions, please refer to the Supplementary Materials, Supplementary File S1.
+
+2.5. Statistical Analysis
+
+Statistical analyses were performed using IBM SPSS Statistics ver. 29.0 (IBM Co., Armonk, NY, USA). The Kolmogorov–Smirnov test was utilized to confirm the normal distribution of the collected data. To analyze the difference in muscle thickness, a three-way (3 muscles × 7 exercises × 2 maneuvers) repeated measures analysis of variance (ANOVA) test was applied. Post hoc Bonferroni tests were conducted to examine the pairwise differences among the muscles, maneuver methods, and exercises. In addition, partial eta squared (ηp2) values were computed to indicate the effect size. The Greenhouse–Geisser correction was applied when the assumption of sphericity was violated. The level of significance was set at p < 0.05.
+
+3. Results
+
+Ultrasound Relative Thickness
+
+Table 2 presents the mean descriptive scores (±SD) for relative muscle thickness in the US for each muscle, exercise, and maneuver. The three-way (muscles, exercises, maneuvers) interaction was not statistically significant (F(12.516) = 1.566, p = 0.098, ηp2 = 0.035).
+
+The muscle and exercise interaction effect was statistically significant (F(12.256) = 4.242, p < 0.001, ηp2 = 0.090). Post hoc tests showed the TrA’s relative thickness was greater compared to the IO and LM in all seven exercises (p < 0.001, p < 0.001). Additionally, the relative thickness of the IO was significantly greater than that of the LM in all seven exercises (p < 0.001) (Table 2).
+
+Furthermore, the Bonferroni post hoc analysis revealed that the TrA had a significantly greater relative thickness during the bird dog exercise compared to the plank exercise (p = 0.006) and the bridge exercise (p = 0.027). In the ranking of exercises based on the relative thickness of the TrA, the bird dog exercise ranks first, followed by the side plank, beast crawl, dead bug, and toe tap exercises. The bridge and plank exercises are ranked last (Figure 3).
+
+Regarding the IO muscle, the Bonferroni post hoc analysis showed that the side plank exercise had a statistically significant greater relative thickness compared to the dead bug (p < 0.001), bridge (p < 0.001), plank (p = 0.006), and toe tap (p = 0.007) exercises. The statistical analysis revealed that the bird dog exercise differed significantly in relative IO thickness from the dead bug (p < 0.001), toe tap (p = 0.011), plank (p = 0.012), and bridge (p = 0.026) exercises. Additionally, the relative thickness of the IO in the beast crawl exercise differed significantly from that in the toe tap exercise (p = 0.045) (see Figure 3). According to the ranking of exercises based on the relative thickness of the IO, the side plank exercise is ranked first, followed by the bird dog exercise in second place, and the beast crawl exercise in third place. The plank, bridge, toe tap, and dead bug exercises follow (Figure 3).
+
+In relation to the LM muscle, the side plank exercise had a statistically significant greater relative thickness compared to the beast crawl (p < 0.001) and the plank (p = 0.027), according to the Bonferroni post hoc analysis. Additionally, the dead bug exercise had a statistically significant greater relative thickness compared to the beast crawl (p = 0.008) and the plank (p = 0.032) exercises (refer to Figure 3). The exercises were ranked based on the relative thickness of the LM muscle, with the side plank and dead bug exercises being ranked first, followed by the toe tap, bridge, and bird dog exercises. The plank and beast crawl exercises were ranked last (all the results of statistically significant relationships between the exercises are shown in Figure 3).
+
+A statistically significant exercise by the maneuver’s interaction effect was found, indicating that all seven exercises had a significantly higher mean relative thickness during hollowing (p < 0.001) compared to bracing (F(6.258) = 2.262, p = 0.038, ηp2 = 0.050). The Bonferroni post hoc test showed that the bird dog exercise and the side plank exercise with the hollowing maneuver had a statistically significant greater relative thickness from the plank (p < 0.001, p < 0.001), bridge (p = 0.006, p = 0.005), and toe tap exercises (p < 0.001, p = 0.005), respectively. Moreover, both exercises exhibited no significant difference in relative thickness from each other, as well as from the dead bug and beast crawl exercises (p > 0.050) (Figure 4). The exercises were ranked according to their total mean relative thickness score. The bird dog and side plank exercises were ranked first, followed by the dead bug and beast crawl exercises. The plank, toe tap, and bridge exercises were ranked last, as shown in Figure 4.
+
+A significant muscle by maneuver interaction was also found (F(2.86) = 38.373, p < 0.001, ηp2 = 0.472). The hollowing maneuver resulted in a statistically significant increase in muscle relative thickness compared to the bracing maneuver for all three muscles (p < 0.001, p < 0.001, p < 0.001) (Figure 5). The Bonferroni post hoc tests confirmed that the TrA’s relative thickness was greater than the IO’s (p < 0.001) and LM’s (p < 0.001) thickness, for each maneuver type. Moreover, the relative thickness of the IO was significantly greater than that of the LM (p < 0.001) (Figure 5)
+
+4. Discussion
+
+Core stability training is important for maintaining the health of individuals who exercise and preventing lumbar spine disorders [33,34]. For the first hypothesis of this study, the results showed that the order of exercises from the highest to lowest relative thickness ratio differed between muscles. In particular, the TrA relative thickness was greater during the bird dog exercise and the lowest during the plank exercise (Figure 3). According to several authors [35,36,37], the TrA acts as a lumbar corset and is the primary stabilizer of the lumbar spine and pelvis. The TrA is activated prior to each limb movement and is activated in anticipation of lower limb movement [35,38,39]. The bird dog exercise involves moving one foot and the opposite hand simultaneously [17]. This movement shifts the body’s weight to the other limbs, which can affect the strength and stability of the trunk muscles and the pressure on the spine. From a biomechanical point of view, the bird dog exercise engages the anterior deltoid muscles as an agonist for shoulder flexion, while the gluteus maximus muscles act as an agonist for hip extension. The posterior deltoid, latissimus dorsi, teres major, pectoralis major, and triceps brachii act as antagonists for shoulder flexion, the iliopsoas for hip extension, and the hamstring group for knee extension. To maintain this position, it is essential to activate the deep abdominal muscles, such as the TrA muscle [35]. McGill and Karpowicz [40] state that performing the bird dog exercise with hand or foot movements can activate multiple muscle groups. Studies have shown that asking people to lift either their upper or lower limb is a greater challenge to core muscle control [16,41]. McGill [40] includes this exercise as one of the ‘Big 3’ stabilization exercises that are the most appropriate for spine stability.
+
+Regarding the IO, the side plank exercise showed the most significant difference in relative muscle thickness, while the dead bug exercise showed the least (refer to Results). McGill [40] also includes this exercise as one of the ‘Big 3’ stabilization exercises. According to Youdas et al. [42], a biomechanical analysis of the side plank exercise shows that there are three main forces acting on the body: gravity acting on the center of mass and two ground reaction forces acting in opposite directions at the points where the body contacts the ground. These forces tend to cause the body to sag or bend. The muscles on the weight-bearing side are responsible for contracting against the effects of gravity and body mass to maintain proper alignment. The IO muscle is essential for stabilizing the spinal column by directing the load and responding to upper and lower limb movement [17]. The central nervous system (CNS) predicts the effects of movement and plans the recruitment of muscles to overcome disturbances. This prediction is based on an internal system of body dynamics [43]. Side planks activate the internal and external obliques, stabilizing the spine and pelvis and aiding in rotational movements during daily activities [40].
+
+Likewise, the LM relative thickness was greater during the side plank exercise and the lowest during the plank exercise (refer to Results). Although small, multifidus muscles aid several movements of the vertebral column; when contracting bilaterally, they extend the spine, while unilateral contraction like the side plank exercise aids the lateral flexion of the spine to the same side and the rotation of the spine to the opposite side [4]. Similar to the findings of previous studies [44,45,46], the side plank exercise has been shown to activate the lumbar erector spinae and LM muscles.
+
+This study’s results provide partial support for the second hypothesis. It was found that more than one exercise had a significant difference in overall relative muscle thickness while performed with the hollowing maneuver compared to the other exercises (Figure 4). The total thickness of all deep core muscles did not differ significantly between the bird dog, side plank, dead bug, and beast crawl exercises. However, the bird dog and side plank exercises showed significantly higher overall increases in relative muscle thickness compared to the plank, toe tap, and bridge exercises. Meanwhile, the dead bug and beast crawl exercises did not show any significant difference in overall relative muscle thickness from the other three exercises (plank, toe tap, and bridge). Bird dog and side plank exercises are commonly used in core stability programs [19], as well as Pilates [47]. These exercises have been shown to effectively increase the thickness of deep core muscles through activation maneuvers [48]. In our study, two ultrasound machines were used together. The thickness of the TrA, IO, and LM changed simultaneously and had the greatest overall increase during the bird dog and side plank exercises with the hollowing maneuver. Hoseinpoor et al. [49] found that ultrasound measurement established muscle activation relationships between each of the lateral abdominal wall muscles (TrA, IO, and EO) and the LM. Several studies have shown a relationship between TrA, IO, and LM muscles, either as a muscle synergy (% change in thickness) [50] or as a muscle pattern [51,52]. Based on our findings, the following exercises using the hollowing maneuver are ranked in order of their effectiveness in increasing core muscle (TrA, IO, and LM) thickness: bird dog, side plank, beast crawl, dead bug, bridge, toe tap, and plank.
+
+Over the past few years, there has been a debate about the most effective motor control strategy to achieve the dynamic stabilization of the core [40,53,54,55,56]. This study’s findings confirm the third hypothesis as the average relative thickness of all three core muscles (TrA, IO, LM) was greater when using the hollowing compared to the bracing maneuver (Figure 5), which is consistent with previous studies [15,32]. Some studies have suggested that deep abdominal muscles are activated to a greater extent by abdominal hollowing, while superficial muscles are activated to a greater extent by abdominal bracing [26,32]. Other studies, however, have reported exactly the opposite [14,27,57]. Variations in research findings may be attributed to differences in methodology and sample demographics. For example, several studies have examined individuals with LBP or untrained individuals [14,17,19,58]. As hollowing may be more difficult to understand than bracing [32,59,60], this alone could bias the results in favor of one technique.
+
+This study collected and compared exercises from previous studies that demonstrated the greatest thickness of deep core muscles. Additionally, two exercises recommended by exercise specialists, beast crawl and toe tap, were included.
+
+This study’s results have implications for individuals engaging in recreational exercise. These results contribute to the ongoing debate regarding the most effective motor control strategy for the dynamic stabilization of the core [14,15,28,29]. Specifically, for those looking to enhance core stability, the bird dog and side plank exercises, when combined with the hollowing maneuver, may be particularly advantageous. Additionally, this study may have implications for rehabilitation programs, particularly for patients recuperating from injuries or surgeries related to the core muscles. The exercises that demonstrated the most significant increase in muscle thickness could potentially assist in quicker and more efficient recovery. Coaches and trainers may find it beneficial to incorporate the exercises outlined in our findings into their training routines, as core stability is often crucial in many sports and can improve athletes’ performance. Our research could provide evidence-based guidance for developing new fitness classes or regimes focused on core stability, potentially influencing the health and fitness industry. It is important to note, however, that individual differences, proper exercise execution, and other factors can influence the effectiveness of these exercises.
+
+There are limitations to this study that need to be acknowledged. This study conducted a comparison of stability exercises for three core muscles using two activation methods. No intervention was performed in this protocol to observe changes in muscle thickness over time. The results are applicable only for trained physically active young individuals. The practical application of our results is limited to the three muscles that were examined and cannot be extended to other muscles, such as the quadriceps and other trunk muscles. The change in muscle thickness observed through ultrasound provides an indication of muscle size and contraction during exercise [61]. Therefore, our results cannot be directly compared to similar studies conducted with electromyography or MRI. Finally, due to the measurement requirements, the speed execution of all exercises was slow. With in vivo core stability training, participants perform movements at a faster pace.
+
+5. Conclusions
+
+The results indicate that the hollowing maneuver led to a greater increase in the thickness of the TrA, IO, and LM across all seven exercises tested, compared to the bracing maneuver. Additionally, the thickness of each muscle reached its maximum value at a different exercise than the other muscles. Of the seven exercises, the bird dog and side plank combined with hollowing showed the greatest increase in overall muscle thickness suggesting that these exercises could be particularly useful for core stability training.
+
+Supplementary Materials
+
+The following supporting information can be downloaded at: https://www.mdpi.com/article/10.3390/jfmk9020070/s1.
+
+Author Contributions
+
+Methodology, I.T. and E.K.; software, I.T.; validation, I.T. and E.K.; formal analysis, E.K.; investigation, I.T., I.B. and F.F.; resources, I.T. and E.K.; data curation, I.T., I.B. and F.F.; writing—original draft preparation, I.T.; writing—review and editing, I.T. and E.K.; visualization, I.T.; supervision, E.K.; project administration, I.T. and E.K.; All authors have read and agreed to the published version of the manuscript.
+
+Institutional Review Board Statement
+
+The study was conducted in accordance with the Declaration of Helsinki, and approved by the Institutional Review Board (or Ethics Committee) of Aristotle University of Thessaloniki—School of Physical Education and Sport Science at Serres (ERC-007/2024, Serres, 29 February 2024).” for studies involving humans.
+
+Informed Consent Statement
+
+Informed consent was obtained from all subjects involved in this study.
+
+Data Availability Statement
+
+Data are contained within the article and Supplementary Materials.
+
+Conflicts of Interest
+
+The authors declare no conflicts of interest.
+
+Figure 1 An illustration of the simultaneous measurement of the (A) TrA, IO, and LM by means of two ultrasound devices. (B) TrA/IO probe. (C) LM probe.
+
+Figure 2 The exercises examined were illustrated with the subject’s consent: (A) plank with one arm extended, (B) bird dog, (C) bridge with one leg extended, (D) toe tap, (E) dead bug, (F) beast crawl, and (G) side plank with extended arm.
+
+Figure 3 Relative muscle thickness of transversus abdominis (TrA), internal oblique (IO), and lumbar multifidus (LM) for all seven exercises. * = statistically significant in relative thickness from bridge and plank. $, £ = statistically significant in relative thickness from bridge, plank, toe tap, and dead bug. § = statistically significant in relative thickness from toe tap. ¥, # = statistically significant in relative thickness from beast crawl and plank.
+
+Figure 4 Exercise by maneuver interaction as shown by total mean relative thickness score. * = statistically significant from bracing. $, & = statistically significant in relative thickness from plank, bridge, and toe tap.
+
+Figure 5 Relative muscle thickness by maneuver of transversus abdominis (TrA), internal oblique (IO), and lumbar multifidus (LM) averaged for all exercises. * = statistically significant from bracing. $ = statistically significant in relative thickness from IO and LM. & = statistically significant in relative thickness from LM.
+
+jfmk-09-00070-t001_Table 1 Table 1 Mean (±SD) age, height, and weight characteristics for total sample and by gender. (BMI = body mass index). N = sample size.
+
+		Age	Height	Weight	BMI
+		M ± SD	M ± SD	M ± SD	M ± SD
+Total Sample	N = 44	27.0 ± 3.03	1.71 ± 0.08	64.4 ± 11.4	21.9 ± 2.34
+Male	N = 18	28.3 ± 3.05	1.78 ± 0.05	74.8 ± 8.51	23.5 ± 2.10
+Female	N = 26	26.1 ± 10.0	1.65 ± 0.06	57.2 ± 6.43	20.8 ± 1.82
+
+jfmk-09-00070-t002_Table 2 Table 2 The muscle relative thickness of the transversus abdominis (TrA), internal oblique (IO), and lumbar multifidus (LM) were measured with US in each exercise using either the bracing or hollowing maneuver. The measurements were expressed as a percentage of the thickness at rest and are presented as the mean (±SD).
+
+Exercise	Muscle	Bracing	Hollowing
+Plank	TrA	75.4 ± 27.5	90.1 ± 31.8 *
+IO	37.6 ± 15.0 #	47.5 ± 17.4 *#
+LM
+Total	19.4 ± 6.77 ˆ
+44.1 ± 11.2	22.7 ± 7.80 *ˆ
+53.7 ± 13.2 *
+Bird Dog	TrA	87.1 ± 20.1	106. ± 24.5 *
+IO	45.5 ± 16.4 #	54.8 ± 18.4 *#
+LM
+Total	19.9 ± 9.69 ˆ
+50.8 ± 9.54	24.5 ± 9.93 *ˆ
+61.9 ± 12.1 *
+Bridge	TrA	79.2 ± 22.9	91.1 ± 23.5 *
+IO	36.2 ± 14.6 #	45.4 ± 16.8 *#
+LM
+Total	22.1 ± 9.49 ˆ
+45.8 ± 11.1	26.7 ± 9.97 *ˆ
+54.4 ± 12.4 *
+Toe Tap	TrA	81.3 ± 23.4	91.9 ± 22.2 *
+IO	40.2 ± 16.1 #	44.6 ± 16.5 *#
+LM
+Total	21.4 ± 7.99 ˆ
+47.6 ± 10.2	26.3 ± 9.16*ˆ
+54.3 ± 11.4 *
+Dead Bug	TrA	82.9 ± 26.1	99.6 ± 24.2 *
+IO	36.4 ± 15.9 #	45.0 ± 15.8 *#
+LM
+Total	22.8 ± 9.68 ˆ
+47.4 ± 13.5	28.3 ± 11.1 *ˆ
+57.6 ± 11.3 *
+Beast Crawl	TrA	78.1 ± 17.9	97.7 ± 22.9 *
+IO	45.6 ± 17.3 #	54.4 ± 17.8 *#
+LM
+Total	18.7 ± 7.40 ˆ
+47.5 ± 8.69	23.6 ± 11.1 *ˆ
+58.6 ± 10.6 *
+Side Plank	TrA	84.8 ± 23.6	98.7 ± 24.1 *
+IO	48.3 ± 17.9 #	59.4 ± 19.4 *#
+LM
+Total	24.2 ± 9.85 ˆ
+52.4 ± 11.9	27.5 ± 10.5 *ˆ
+61.9 ± 13.3 *
+* Greater than bracing, p < 0.01; ˆ lower than IO and TrA, p < 0.01; # lower than TrA, p < 0.01.
+
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to people or property resulting from any ideas, methods, instructions or products referred to in the content.
+
+
+References
+
+1. Ben Kibler W. Press J. Sciascia A. The Role of Core Stability in Athletic Function Sport. Med. 2006 36 189 198 10.2165/00007256-200636030-00001 16526831
+2. Dong K. Yu T. Chun B. Effects of Core Training on Sport-Specific Performance of Athletes: A Meta-Analysis of Randomized Controlled Trials Behav. Sci. 2023 13 148 10.3390/bs13020148 36829378 PMC9952339
+3. Coulombe B.J. Games K.E. Neil E.R. Eberman L.E. Core Stability Exercise Versus General Exercise for Chronic Low Back Pain J. Athl. Train. 2017 52 71 72 10.4085/1062-6050-51.11.16 27849389 PMC5293521
+4. O’Sullivan P.B. Masterclass. Lumbar Segmental ‘Instability’: Clinical Presentation and Specific Stabilizing Exercise Management Man. Ther. 2000 5 2 12 10.1054/math.1999.0213 10688954
+5. Tse M.A. McManus A.M. Masters R.S. Development and Validation of a Core Endurance Intervention Program: Implications for Performance in College-Age Rowers J. Strength Cond. Res. 2005 19 547 10.1519/00124278-200508000-00011 16095402
+6. Allen S. Dudley G.A. Iosia M. Stanforth D. Steuerwald B. Core Strength Training Sport. Sci. Exch. Roundtable 2002 13 27 29
+7. Liemohn W. Pariser G. Core Strength: Implications for Fitness and Low Back Pain ACSMs Health Fit. J. 2002 6 10 16
+8. Frizziero A. Pellizzon G. Vittadini F. Bigliardi D. Costantino C. Efficacy of Core Stability in Non-Specific Chronic Low Back Pain J. Funct. Morphol. Kinesiol. 2021 6 37 10.3390/jfmk6020037 33922389 PMC8167732
+9. Hodges P.W. Core Stability Exercise in Chronic Low Back Pain Orthop. Clin. N. Am. 2003 34 245 254 10.1016/S0030-5898(03)00003-8 12914264
+10. Stuber K.J. Bruno P. Sajko S. Hayden J.A. Core Stability Exercises for Low Back Pain in Athletes Clin. J. Sport Med. 2014 24 448 456 10.1097/JSM.0000000000000081 24662572
+11. Park S. doo Reliability of Ultrasound Imaging of the Transversus Deep Abdominial, Internal Oblique and External Oblique Muscles of Patients with Low Back Pain Performing the Drawing-in Maneuver J. Phys. Ther. Sci. 2013 25 845 847 10.1589/jpts.25.845 24259867 PMC3820403
+12. Costa L.O.P. Maher C.G. Latimer J. Smeets R.J.E.M. Reproducibility of Rehabilitative Ultrasound Imaging for the Measurement of Abdominal Muscle Activity: A Systematic Review Phys. Ther. 2009 89 756 769 10.2522/ptj.20080331 19520732
+13. Kellis E. Ellinoudis A. Intziegianni K. Kofotolis N. Muscle Thickness During Core Stability Exercises in Children and Adults J. Hum. Kinet. 2020 71 131 144 10.2478/hukin-2019-0079 32148578 PMC7052719
+14. Moghadam N. Ghaffari M.S. Noormohammadpour P. Rostam M. Zarei M. Moosavi M. Kordi R. Comparison of the Recruitment of Transverse Abdominis through Drawing-in and Bracing in Different Core Stability Training Positions J. Exerc. Rehabil. 2019 15 819 825 10.12965/jer.1939064.352 31938704 PMC6944888
+15. Tsartsapakis I. Gerou M. Zafeiroudi A. Kellis E. Transversus Abdominis Ultrasound Thickness during Popular Trunk–Pilates Exercises in Young and Middle-Aged Women J. Funct. Morphol. Kinesiol. 2023 8 110 10.3390/jfmk8030110 37606405 PMC10443248
+16. Okubo Y. Kaneoka K. Mai A. Shiina I. Tatsumura M. Izumi S. Miyakawa S. Imai A. Shiina I. Tatsumura M. Electromyographic Analysis of Transversus Abdominis and Lumbar Multifidus Using Wire Electrodes during Lumbar Stabilization Exercises J. Orthop. Sport. Phys. Ther. 2010 40 743 750 10.2519/jospt.2010.3192 21041966
+17. Emami F. Pirouzi S. Taghizadeh S. Comparison of Abdominal and Lumbar Muscles Electromyography Activity During Two Types of Stabilization Exercises Zahedan J. Res. Med. Sci. 2015 17 1 7 10.5812/zjrms.17(4)2015.963
+18. García-Jaén M. Cortell-Tormo J.M. Hernández-Sánchez S. Tortosa-Martínez J. Influence of Abdominal Hollowing Maneuver on the Core Musculature Activation during the Prone Plank Exercise Int. J. Environ. Res. Public Health 2020 17 7410 10.3390/ijerph17207410 33053717 PMC7600276
+19. Imai A. Kaneoka K. Okubo Y. Shiina I. Tatsumura M. Izumi S. Shiraki H. Trunk Muscle Activity During Lumbar Stabilization Exercises on Both a Stable and Unstable Surface J. Orthop. Sport. Phys. Ther. 2010 40 369 375 10.2519/jospt.2010.3211 20511695
+20. Barnett F. Gilleard W. The Use of Lumbar Spinal Stabilization Techniques during the Performance of Abdominal Strengthening Exercise Variations J. Sports Med. Phys. Fit. 2005 45 38 43 16208289
+21. Grenier S.G. McGill S.M. Quantification of Lumbar Stability by Using 2 Different Abdominal Activation Strategies Arch. Phys. Med. Rehabil. 2007 88 54 62 10.1016/j.apmr.2006.10.014 17207676
+22. Arab A.M. Chehrehrazi M. Ultrasound Measurement of Abdominal Muscles Activity during Abdominal Hollowing and Bracing in Women with and without Stress Urinary Incontinence Man. Ther. 2011 16 596 601 10.1016/j.math.2011.06.002 21802342
+23. Madokoro S. Yokogawa M. Miaki H. Effect of the Abdominal Draw-in Maneuver and Bracing on Abdominal Muscle Thickness and the Associated Subjective Difficulty in Healthy Individuals Healthcare 2020 8 496 10.3390/healthcare8040496 33227933 PMC7712241
+24. Kim M. Kim Y. Oh S. Suh D. Eun S.-D. Yoon B. Abdominal Hollowing and Bracing Strategies Increase Joint Stability in the Trunk Region during Sudden Support Surface Translation but Not in the Lower Extremities J. Back Musculoskelet. Rehabil. 2016 29 317 325 10.3233/BMR-150633 26406212
+25. Urquhart D.M. Hodges P.W. Allen T.J. Story I.H. Abdominal Muscle Recruitment during a Range of Voluntary Exercises Man. Ther. 2005 10 144 153 10.1016/j.math.2004.08.011 15922235
+26. Vaičienė G. Berškienė K. Slapsinskaite A. Mauricienė V. Razon S. Not Only Static: Stabilization Manoeuvres in Dynamic Exercises—A Pilot Study PLoS ONE 2018 13 e0201017 10.1371/journal.pone.0201017 30089127 PMC6082523
+27. Stanton T. Kawchuk G. The Effect of Abdominal Stabilization Contractions on Posteroanterior Spinal Stiffness Spine 2008 33 694 701 10.1097/BRS.0b013e318166e034 18344865
+28. Ando F. Terashima T. Takahashi H. Kurita H. Takayama A. Endo Y. Trunk Muscle Thickness During Supine and Crawling Exercises Int. J. Exerc. Sci. 2023 16 1103 1112 38288071 10.70252/LPSS3401 PMC10824310
+29. Bae Y. Jung S. Jeon J. Hong J. Yu J. Kim J. Lee D. Comparison of Trunk Muscle Thickness during Bridge and Plank Exercise According to Surface J. ReAttach Ther. Dev. Divers. 2023 6 71 76
+30. Afzal S. Zahid M. Rehan Z.A. Shakir H.M.F. Javed H. Aljohani M.M.H. Mustafa S.K. Ahmad M. Hassan M.M. Preparation and Evaluation of Polymer-Based Ultrasound Gel and Its Application in Ultrasonography Gels 2022 8 42 10.3390/gels8010042 35049577 PMC8774352
+31. Endo Y. Ito A. Hotta S. Yakabi A. Onoda K. Tani H. Kubo A. Intraclass Correlation Coefficient of Trunk Muscle Thicknesses in Different Positions Measured Using Ultrasonography J. Phys. Ther. Sci. 2021 33 283 287 10.1589/jpts.33.283 33814717 PMC8012184
+32. Tsartsapakis I. Pantazi G.-A. Konstantinidou A. Zafeiroudi A. Kellis E. Spinal Muscle Thickness and Activation during Abdominal Hollowing and Bracing in CrossFit® Athletes Sports 2023 11 159 10.3390/sports11080159 37624139 PMC10458255
+33. Akuthota V. Ferreiro A. Moore T. Fredericson M. Core Stability Exercise Principles Curr. Sport. Med. Rep. 2008 7 39 44 10.1097/01.CSMR.0000308663.13278.69 18296944
+34. Huxel Bliven K.C. Anderson B.E. Core Stability Training for Injury Prevention Sport Health 2013 5 514 522 10.1177/1941738113481200 24427426 PMC3806175
+35. Ehsani F. Sahebi N. Shanbehzadeh S. Arab A.M. ShahAli S. Stabilization Exercise Affects Function of Transverse Abdominis and Pelvic Floor Muscles in Women with Postpartum Lumbo-Pelvic Pain: A Double-Blinded Randomized Clinical Trial Study Int. Urogynecol. J. 2020 31 197 204 10.1007/s00192-019-03877-1 31016337
+36. Morris S.L. Lay B. Allison G.T. Corset Hypothesis Rebutted—Transversus Abdominis Does Not Co-Contract in Unison Prior to Rapid Arm Movements Clin. Biomech. 2012 27 249 254 10.1016/j.clinbiomech.2011.09.007 22000066
+37. Rasouli O. Arab A.M. Amiri M. Jaberzadeh S. Ultrasound Measurement of Deep Abdominal Muscle Activity in Sitting Positions with Different Stability Levels in Subjects with and without Chronic Low Back Pain Man. Ther. 2011 16 388 393 10.1016/j.math.2011.01.009 21330182
+38. Watanabe H. Abe H. Tojima M. Yoshimoto M. Takahira N. Torii S. Ultrasonography of the Deep Abdominal Muscles at Rest and during the Drawing-in Maneuver: A Comparative Study of Japanese Adolescent vs. Adult Soccer Players Isokinet. Exerc. Sci. 2013 21 187 193 10.3233/IES-130512
+39. Pinto R.Z. Ferreira P.H. Franco M.R. Ferreira M.C. Ferreira M.L. Teixeira-Salmela L.F. Oliveira V.C. Maher C. The Effect of Lumbar Posture on Abdominal Muscle Thickness during an Isometric Leg Task in People with and without Non-Specific Low Back Pain Man. Ther. 2011 16 578 584 10.1016/j.math.2011.05.010 21708475
+40. McGill S.M. Karpowicz A. Exercises for Spine Stabilization: Motion/Motor Patterns, Stability Progressions, and Clinical Technique Arch. Phys. Med. Rehabil. 2009 90 118 126 10.1016/j.apmr.2008.06.026 19154838
+41. Queiroz B.C. Cagliari M.F. Amorim C.F. Sacco I.C. Muscle Activation During Four Pilates Core Stability Exercises in Quadruped Position Arch. Phys. Med. Rehabil. 2010 91 86 92 10.1016/j.apmr.2009.09.016 20103401
+42. Youdas J.W. Boor M.M.P. Darfler A.L. Koenig M.K. Mills K.M. Hollman J.H. Surface Electromyographic Analysis of Core Trunk and Hip Muscles During Selected Rehabilitation Exercises in the Side-Bridge to Neutral Spine Position Sport. Health Multidiscip. Approach 2014 6 416 421 10.1177/1941738114539266 25177418 PMC4137676
+43. Hodges P. Lumbopelvic Stability: A Functional Model of the Biomechanics and Motor Control Therapeutic Exercise for Lumbopelvic Stabilization Elsevier Amsterdam, The Netherlands 2004 13 28
+44. Ekstrom R.A. Donatelli R.A. Carp K.C. Electromyographic Analysis of Core Trunk, Hip, and Thigh Muscles During 9 Rehabilitation Exercises J. Orthop. Sports Phys. Ther. 2007 37 754 762 10.2519/jospt.2007.2471 18560185
+45. Calatayud J. Casaña J. Martín F. Jakobsen M.D. Colado J.C. Andersen L.L. Progression of Core Stability Exercises Based on the Extent of Muscle Activity Am. J. Phys. Med. Rehabil. 2017 96 694 699 10.1097/PHM.0000000000000713 28157133
+46. Lehman G.J. Hoda W. Oliver S. Trunk Muscle Activity during Bridging Exercises on and off a Swissball Chiropr. Osteopat. 2005 13 14 10.1186/1746-1340-13-14 16053529 PMC1187901
+47. Machado P.M. Alves M.C. Hendler K.G. Benetti V.B. de Souza Neto R.J. Barbosa R.I. Marcolino A.M. Kuriki H.U. Effectiveness of the Pilates Method for Individuals with Nonspecific Low Back Pain: Clinical and Electromyographic Aspects Mot. Rev. Educ. Física 2018 23 1 8 10.1590/s1980-6574201700040009
+48. Pirouzi S. Emami F. Taghizadeh S. Ghanbari A. Is Abdominal Muscle Activity Different from Lumbar Muscle Activity during Four-Point Kneeling? Iran. J. Med. Sci. 2013 38 327 24293787 PMC3838985
+49. Seyed Hoseinpoor T. Kahrizi S. Mobini B. Naji M. A Comparison of Abdominal Muscle Thickness Changes After a Lifting Task in Subjects with and without Chronic Low-Back Pain Hum. Factors J. Hum. Factors Ergon. Soc. 2015 57 208 217 10.1177/0018720814544213 25850152
+50. ShahAli S. Shanbehzadeh S. ShahAli S. Ebrahimi Takamjani I. Application of Ultrasonography in the Assessment of Abdominal and Lumbar Trunk Muscle Activity in Participants with and without Low Back Pain: A Systematic Review J. Manip. Physiol. Ther. 2019 42 541 550 10.1016/j.jmpt.2019.05.003 31864437
+51. Tahan N. Khademi-Kalantari K. Mohseni-Bandpei M.A. Mikaili S. Baghban A.A. Jaberzadeh S. Measurement of Superficial and Deep Abdominal Muscle Thickness: An Ultrasonography Study J. Physiol. Anthropol. 2016 35 17 10.1186/s40101-016-0106-6 27553830 PMC4995748
+52. Teyhen D.S. Miltenberger C.E. Deiters H.M. Del Toro Y.M. Pulliam J.N. Childs J.D. Boyles R.E. Flynn T.W. The Use of Ultrasound Imaging of the Abdominal Drawing-in Maneuver in Subjects with Low Back Pain J. Orthop. Sport. Phys. Ther. 2005 35 346 355 10.2519/jospt.2005.35.6.346 16001906
+53. Richardson C. Hodges P. Hides J. Therapeutic Exercise for Lumbopelvic Stabilization Elsevier Amsterdam, The Netherlands 2004 Volume 2004 9780443072932
+54. Hodges P. Transversus Abdominis: A Different View of the Elephant Br. J. Sport. Med. 2007 42 941 944 10.1136/bjsm.2008.051037 19096017
+55. Boyd K. Low Back Disorders: Evidence-Based Prevention and Rehabilitation Physiother. Can. 2003 55 124 10.2310/6640.2003.37832
+56. Vera-Garcia F.J. Elvira J.L.L.L. Brown S.H.M.M. McGill S.M. Effects of Abdominal Stabilization Maneuvers on the Control of Spine Motion and Stability against Sudden Trunk Perturbations J. Electromyogr. Kinesiol. 2007 17 556 567 10.1016/j.jelekin.2006.07.004 16996278
+57. Koh H.-W. Cho S.-H. Kim C.-Y. Comparison of the Effects of Hollowing and Bracing Exercises on Cross-Sectional Areas of Abdominal Muscles in Middle-Aged Women J. Phys. Ther. Sci. 2014 26 295 299 10.1589/jpts.26.295 24648652 PMC3944309
+58. Oshikawa T. Adachi G. Akuzawa H. Okubo Y. Kaneoka K. Electromyographic Analysis of Abdominal Muscles during Abdominal Bracing and Hollowing among Six Different Positions J. Phys. Fit. Sport. Med. 2020 9 157 163 10.7600/jpfsm.9.157
+59. Lafond D. Dimmock M. Champagne A. Descarreaux M. Intrasession Reliability and Influence of Breathing during Clinical Assessment of Lumbar Spine Postural Control Physiother. Theory Pract. 2009 25 218 227 10.1080/09593980902776589 19384740
+60. Malik Slosberg D.C. Core Stabilization Strategies: Abdominal Hollowing vs. Bracing Available online: https://dynamicchiropractic.com/article/54160-core-stabilization-strategies-abdominal-hollowing-vs-bracing (accessed on 1 February 2024)
+61. Cervera-Cano M. López-González L. Valcárcel-Linares D. Fernández-Carnero S. Achalandabaso-Ochoa A. Andrés-Sanz V. Pecos-Martín D. Core Synergies Measured with Ultrasound in Subjects with Chronic Non-Specific Low Back Pain and Healthy Subjects: A Systematic Review Sensors 2022 22 8684 10.3390/s22228684 36433283 PMC9692478
+
+TABLAS
+==============================
+
+### Table 1 Mean (±SD) age, height, and weight characteristics for total sample and by gender. (BMI = body mass index). N = sample size.
+|  |  | Age | Height | Weight | BMI |
+|  |  | M ± SD | M ± SD | M ± SD | M ± SD |
+| Total Sample | N = 44 | 27.0 ± 3.03 | 1.71 ± 0.08 | 64.4 ± 11.4 | 21.9 ± 2.34 |
+| Male | N = 18 | 28.3 ± 3.05 | 1.78 ± 0.05 | 74.8 ± 8.51 | 23.5 ± 2.10 |
+| Female | N = 26 | 26.1 ± 10.0 | 1.65 ± 0.06 | 57.2 ± 6.43 | 20.8 ± 1.82 |
+
+### Table 2 The muscle relative thickness of the transversus abdominis (TrA), internal oblique (IO), and lumbar multifidus (LM) were measured with US in each exercise using either the bracing or hollowing maneuver. The measurements were expressed as a percentage of the thickness at rest and are presented as the mean (±SD).
+| Exercise | Muscle | Bracing | Hollowing |
+| Plank | TrA | 75.4 ± 27.5 | 90.1 ± 31.8 * |
+| IO | 37.6 ± 15.0 # | 47.5 ± 17.4 *# |
+| LM Total | 19.4 ± 6.77 ˆ 44.1 ± 11.2 | 22.7 ± 7.80 *ˆ 53.7 ± 13.2 * |
+| Bird Dog | TrA | 87.1 ± 20.1 | 106. ± 24.5 * |
+| IO | 45.5 ± 16.4 # | 54.8 ± 18.4 *# |
+| LM Total | 19.9 ± 9.69 ˆ 50.8 ± 9.54 | 24.5 ± 9.93 *ˆ 61.9 ± 12.1 * |
+| Bridge | TrA | 79.2 ± 22.9 | 91.1 ± 23.5 * |
+| IO | 36.2 ± 14.6 # | 45.4 ± 16.8 *# |
+| LM Total | 22.1 ± 9.49 ˆ 45.8 ± 11.1 | 26.7 ± 9.97 *ˆ 54.4 ± 12.4 * |
+| Toe Tap | TrA | 81.3 ± 23.4 | 91.9 ± 22.2 * |
+| IO | 40.2 ± 16.1 # | 44.6 ± 16.5 *# |
+| LM Total | 21.4 ± 7.99 ˆ 47.6 ± 10.2 | 26.3 ± 9.16*ˆ 54.3 ± 11.4 * |
+| Dead Bug | TrA | 82.9 ± 26.1 | 99.6 ± 24.2 * |
+| IO | 36.4 ± 15.9 # | 45.0 ± 15.8 *# |
+| LM Total | 22.8 ± 9.68 ˆ 47.4 ± 13.5 | 28.3 ± 11.1 *ˆ 57.6 ± 11.3 * |
+| Beast Crawl | TrA | 78.1 ± 17.9 | 97.7 ± 22.9 * |
+| IO | 45.6 ± 17.3 # | 54.4 ± 17.8 *# |
+| LM Total | 18.7 ± 7.40 ˆ 47.5 ± 8.69 | 23.6 ± 11.1 *ˆ 58.6 ± 10.6 * |
+| Side Plank | TrA | 84.8 ± 23.6 | 98.7 ± 24.1 * |
+| IO | 48.3 ± 17.9 # | 59.4 ± 19.4 *# |
+| LM Total | 24.2 ± 9.85 ˆ 52.4 ± 11.9 | 27.5 ± 10.5 *ˆ 61.9 ± 13.3 * |

@@ -1,0 +1,28 @@
+{
+ "clave": "saeterbakken2013",
+ "titulo": "Effects of body position and loading modality on muscle activity and strength in shoulder presses",
+ "autores": [
+  "Saeterbakken y Fimland"
+ ],
+ "anio": 2013,
+ "revista": "J Strength Cond Res",
+ "cita": "J Strength Cond Res 2013",
+ "doi": "10.1519/JSC.0b013e318276b873",
+ "pmid": "23096062",
+ "pmcid": null,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": "15 hombres",
+ "resultado": [
+  "Press de hombro de pie: el máximo con mancuernas fue cerca de 7 % menor que con barra. Con mancuernas, de pie fue cerca de 10 % menor que sentado.",
+  "Press de hombro con barra y con mancuernas, sentado y de pie"
+ ],
+ "limites": "Pocas personas.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "press_hombro"
+ ],
+ "otros_enlaces": []
+}

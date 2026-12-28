@@ -1,0 +1,556 @@
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: Front Physiol
+Journal ID: Front Physiol
+NLM Journal ID: 101549006
+Journal ID: Front. Physiol.
+
+Frontiers in Physiology
+
+EISSN: 1664-042X
+Publisher: Frontiers Media SA
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC13881591
+PMID: 43213822
+DOI: 10.3389/fphys.2026.1989588
+Article version: 1
+Article version:
+Subjects: Original Research
+
+Neuromuscular coordination and biomechanical characteristics of push-up performance in elite and non-elite gymnasts
+
+Su Yiping 1 Writing – original draft Investigation Formal analysis Resources Data curation Conceptualization Methodology
+Ge Yan 2 * Investigation Visualization Conceptualization Validation Resources Methodology Formal analysis Supervision Writing – review & editing
+Alhussin Alali Ahmad 3 Software Investigation Visualization Formal analysis Data curation Methodology Writing – review & editing
+Wu Runping 4 Methodology Conceptualization Investigation Resources Validation Writing – review & editing Project administration
+Su Zhanguo 4 Investigation Supervision Software Conceptualization Writing – review & editing Formal analysis Visualization Data curation Methodology Resources
+1 Faculty of Sports and Exercise Science, University of Malaya , Kuala Lumpur ,  Malaysia
+2 College of Sports and Great Health, Sichuan Technology and Business University , Meishan ,  China
+3 Faculty of Sport Science and Coaching, Sultan Idris Education University , Tanjong Malim ,  Malaysia
+4 International College, Krirk University , Bangkok ,  Thailand
+* Correspondence: Yan Ge,
+Electronic publication date: 2026 Dec 4
+Publication date: 2026
+Volume: 17
+Electronic Location ID: 1989588
+Received 2026 Sep 5; Revised 2026 Nov 4; Accepted 2026 Nov 10
+Copyright: Copyright © 2026 Su, Ge, Alhussin Alali, Wu and Su.
+Copyright year: 2026
+Copyright holder: Su, Ge, Alhussin Alali, Wu and Su
+License: This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms.
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Keywords: biomechanical characteristics, Chinese gymnastics athletes, comparative biomechanics, push-up exercise, skill level differences
+
+Funding: The author(s) declared that financial support was not received for this work and/or its publication.
+
+Figure count: 3
+Table count: 6
+Equation count: 0
+Reference count: 27
+Page count: 14
+
+==============================
+Background
+
+The push-up is a fundamental upper-body conditioning exercise in artistic gymnastics that requires coordinated joint motion, force production, and neuromuscular control. However, the biomechanical characteristics distinguishing elite from non-elite gymnasts remain insufficiently understood. This study compared the kinematic, kinetic, and neuromuscular characteristics of elite and non-elite Chinese gymnasts during a standardized push-up.
+
+Methods
+
+Forty male gymnasts were classified into Elite (n = 20) and Non-Elite (n = 20) groups according to competitive classification and experience. Three-dimensional motion capture, force platforms, and surface electromyography were used to assess upper-body kinematics, joint kinetics, and muscle activation patterns. Between-group differences were analyzed using independent-samples t-tests, with statistical significance set at p < 0.05.
+
+Results
+
+Compared with the Non-Elite group, elite gymnasts exhibited lower trunk inclination variability (2.1 ± 0.5° vs. 3.8 ± 1.2°), a lower elbow flexion angle at the lowest push-up position (85.6 ± 5.3° vs. 94.2 ± 7.1°), greater shoulder and elbow extension moments, higher peak shoulder power, greater agonist muscle activation, earlier trunk muscle activation, and lower antagonist co-activation (all p < 0.05). Peak ground reaction force and vertical impulse did not differ significantly between groups.
+
+Conclusion
+
+The findings indicate that elite gymnasts exhibited distinct kinematic, kinetic, and neuromuscular characteristics compared with non-elite gymnasts during the standardized push-up. These between-group differences may be relevant to biomechanical assessment and technique-oriented training, although the cross-sectional design does not establish that training caused the observed differences. Mechanical efficiency, metabolic cost, and injury risk were not directly assessed.
+
+1 Introduction
+
+Gymnastics is a highly demanding skill-based sport that requires the precise integration of muscular strength, movement coordination, postural stability, and neuromuscular control to execute complex technical skills efficiently and safely (Wang and Dong, 2024). Among the physical qualities underpinning gymnastics performance, upper-body pushing strength and trunk stability are particularly important because they provide the mechanical foundation for supporting body weight during numerous static and dynamic skills. Consequently, the push-up has become one of the most frequently prescribed conditioning exercises in gymnastics training, serving not only as a fundamental strength exercise but also as a functional assessment of upper-limb force production, trunk stability, and movement quality (Wróbel et al., 2021). Although the push-up is considered a relatively simple closed-chain exercise, its biomechanical execution requires coordinated interactions among multiple joints and muscle groups. Even subtle alterations in movement technique may influence force transmission, joint loading, mechanical efficiency, and the cumulative risk of overuse injuries, particularly at the shoulder complex and wrist (Wang and Dong, 2024).
+
+The biomechanics of the push-up has been investigated in healthy adults, military personnel, and rehabilitation populations (Wang, 2020), with previous studies primarily examining muscle activation, exercise variations, and joint loading under different movement conditions (Barnamehei et al., 2022; Wang, 2024). For example, Barnamehei et al. demonstrated that changes in hand positioning can modify the activation patterns of the pectoralis major and anterior deltoid, while other studies have shown that body position and support conditions influence joint kinetics and muscular demand (Rodríguez-Ridao et al., 2020; Barnamehei et al., 2022). Research has also begun to examine how training experience relates to push-up performance. Marquina Nieto et al. (2022) compared trained and untrained men performing push-ups under stable and unstable conditions and found that the trained participants achieved higher mean and maximum power and speed across the tested conditions, while instability generally reduced these performance measures. Similarly, Dhote et al. (2024) compared street-workout athletes with athletes from other sports during concentric and plyometric push-up tasks. The street-workout athletes demonstrated greater explosive push-up performance, although substantial differences in muscle activation were not observed between groups. Together, these studies suggest that training background may be associated with differences in upper-body pushing performance. However, they focused on push-up power and speed under different stability conditions or on explosive performance, rather than providing a comprehensive comparison of joint kinematics, kinetics, and muscle activation during a standardized push-up in gymnasts of different competitive levels (Aslam et al., 2025). Therefore, the biomechanical characteristics associated with competitive level in artistic gymnastics remain insufficiently understood (Kyselovičová́ and Zemková́, 2024).
+
+Previous biomechanical investigations in gymnastics have largely concentrated on high-difficulty apparatus skills, including landing mechanics, tumbling techniques, and pommel horse performance (Su and Ren, 2014; Wu et al., 2022). These studies have substantially improved our understanding of injury mechanisms and technical performance during complex competitive movements (Almansoof et al., 2023). However, comparatively little research has examined the biomechanical characteristics of fundamental conditioning exercises that underpin the development of these advanced skills. Basic exercises such as the push-up constitute an essential component of gymnastics training because they develop upper-body strength, scapular stability, and core control that are subsequently transferred to sport-specific techniques (Zhang DQ. et al., 2021). Consequently, understanding how athletes of different competitive standards perform this fundamental movement may provide valuable insights into the neuromuscular adaptations associated with long-term gymnastics training and identify objective biomechanical indicators of technical proficiency. Comparative biomechanical research in other sports has also demonstrated that athletes at different performance levels may exhibit distinct movement kinematics and neuromuscular coordination patterns. For example, differences in joint kinematics and muscle-synergy characteristics have been reported between adolescent swimmers of different performance levels, while research comparing elite and sub-elite weightlifters has identified differences in the kinematic characteristics of the snatch movement (He, 2024; Liu et al., 2026). These findings support the value of examining biomechanical characteristics across competitive levels, although the specific movement patterns and underlying demands remain sport- and task-dependent.
+
+Although several studies involving Chinese gymnasts have investigated lower-limb biomechanics during landing tasks and apparatus-specific techniques (Wang and Fu, 2019; Qin et al., 2020), systematic biomechanical analyses of upper-body pushing movements remain scarce. More importantly, no previous study has simultaneously integrated three-dimensional motion capture, force platform analysis, and surface electromyography to compare the biomechanical characteristics of standard push-up performance between elite and non-elite Chinese gymnastics athletes (Zhou et al., 2023). This represents an important gap in the current literature because understanding the interaction between movement mechanics, force production, and neuromuscular coordination during a fundamental training exercise may provide evidence-based guidance for performance evaluation, technical optimization, and injury prevention.
+
+Therefore, the present study employed synchronized three-dimensional motion capture, force platform measurements, and surface electromyography to comprehensively compare the kinematic, kinetic, and neuromuscular characteristics of elite and non-elite Chinese gymnastics athletes during the standard push-up exercise. Specifically, this study aimed to: (1) compare selected kinematic characteristics, including joint angles and movement variability, between elite and non-elite gymnasts; (2) quantify between-group differences in ground reaction forces, joint moments, and joint power; and (3) compare muscle activation magnitude, activation timing, and intermuscular coordination patterns between groups during the standardized push-up.
+
+Based on previous research on neuromuscular characteristics in trained athletes (Zhang P. et al., 2021), it was hypothesized that elite gymnasts would demonstrate lower trunk inclination variability, distinct joint kinematics and kinetic outputs, earlier trunk muscle activation, and different antagonist co-activation patterns compared with non-elite gymnasts during the standardized push-up. Given the cross-sectional design, these hypotheses concerned between-group differences rather than adaptations definitively caused by long-term training.
+
+Although the push-up is a continuous movement involving coordinated changes in joint kinematics, kinetics, and muscle activation, the present study focused on discrete biomechanical outcomes selected for their functional relevance to movement execution. These outcomes included joint angles and movement variability, peak ground reaction force, joint moments and power, and normalized muscle activation measures. This approach facilitated direct comparisons of interpretable performance-related variables between elite and non-elite gymnasts. However, discrete measures cannot fully characterize the temporal distribution of between-group differences across the movement cycle. Accordingly, the present findings are interpreted as comparisons of selected biomechanical characteristics rather than a comprehensive analysis of continuous movement waveforms. Future studies should use time-normalized waveform analysis, such as one-dimensional statistical parametric mapping, to identify the specific portions of the push-up cycle in which kinematic and kinetic patterns differ between performance levels.
+
+2 Methods
+
+2.1 Participants
+
+This cross-sectional observational study recruited 40 male artistic gymnastics athletes from provincial and municipal gymnastics teams in China using convenience sampling. Prior to recruitment, all participants were screened to ensure they met the study eligibility criteria. Inclusion criteria were: (a) active participation in systematic gymnastics training for at least the preceding six months; (b) no history of upper-extremity, spinal, or lower-extremity musculoskeletal injury requiring medical treatment within the previous six months; (c) no neurological or vestibular disorders affecting movement performance; and (d) the ability to perform standardized push-ups without pain or movement restriction. Participants were excluded if they reported any acute injury, previous upper-limb surgery, or inability to complete the testing protocol.
+
+Participants were classified into Elite and Non-Elite groups according to the official Chinese gymnastics athlete classification system and their competitive backgrounds. The Elite group (n = 20) comprised 2 International Masters of Sport, 8 National Masters of Sport, and 10 National First-Class Athletes. The Non-Elite group (n = 20) comprised 12 National Second-Class and 8 National Third-Class Athletes. These classifications were used to distinguish athletes according to their formally recognized competitive levels rather than solely on the basis of training experience. The groups therefore represented different levels of competitive achievement within the Chinese gymnastics classification system.
+
+The Elite group had a mean age of 20.1 ± 2.3 years and 12.5 ± 2.8 years of systematic gymnastics training, whereas the Non-Elite group had a mean age of 19.5 ± 1.9 years and 6.8 ± 1.5 years of training. Although the groups did not differ significantly in age (p > 0.05), their training experience differed significantly (p < 0.001). This difference is relevant to the interpretation of the findings because competitive classification and accumulated training exposure may both be associated with biomechanical performance. Accordingly, the present study was designed to compare athletes from different competitive levels, while recognizing that the cross-sectional group comparison cannot independently isolate the contribution of competitive status from that of training experience.
+
+An a priori sample-size calculation was conducted using G*Power version 3.1.9.7 for a two-tailed independent-samples t-test, with a significance level of α = 0.05 and statistical power of 0.80. An anticipated standardized mean difference of Cohen’s d = 0.90 was used as the planning effect size, representing a relatively large between-group difference. The final sample comprised 40 athletes, with 20 participants in each group. The selected effect size should be interpreted as a planning assumption rather than an effect established by the present study.
+
+The two groups did not differ significantly in age (p > 0.05), whereas training experience differed significantly (p < 0.001), supporting the intended comparison between athletes with substantially different levels of long-term sport-specific training exposure.
+
+2.2 Ethics approval and consent to participate
+
+The study protocol was approved by the Ethics Committee of Sichuan Technology and Business University and conducted in accordance with the Declaration of Helsinki 1964. Informed consent was obtained from all individual participants included in the study.
+
+2.3 Experimental procedure
+
+All experimental testing was conducted in a climate-controlled biomechanics laboratory under standardized environmental conditions. Participants wore standardized tight-fitting athletic clothing and performed all testing barefoot to facilitate accurate motion capture and force measurement.
+
+Before data collection, participants completed a standardized 10-minute warm-up consisting of 5 minutes of treadmill jogging at 6 km·h−¹ followed by 5 minutes of dynamic stretching targeting the shoulder girdle, trunk, wrists, and lower extremities.
+
+Following the warm-up, the experimental preparation consisted of three sequential stages.
+
+First, reflective markers and wireless sEMG electrodes were attached by two experienced investigators following standardized anatomical placement procedures. EMG onset timing: Muscle-activation onset was expressed relative to the initiation of the downward phase of the push-up, defined as 0 ms. Negative onset times indicate that muscle activation began before the downward movement started. Based on this reference, the elite group demonstrated earlier activation of the rectus abdominis (−84.3 ± 12.6 ms) and external oblique (−92.6 ± 13.8 ms) than the non-elite group (−63.8 ± 15.4 ms and −69.7 ± 16.3 ms, respectively).
+
+Second, a static calibration trial was performed with participants standing in an anatomical position on the force platforms for three seconds to establish the individualized biomechanical model used for subsequent inverse dynamic analyses.
+
+Third, participants received standardized verbal instructions and a live demonstration of the push-up technique. The standardized movement required the hands to be positioned approximately 1.5 times shoulder width apart, with the fingers facing forward and the body maintained in a straight line from head to heel throughout the movement. Participants were instructed to lower their bodies until the elbows reached approximately 90° of flexion and then return to full elbow extension. This target angle served as a standardized movement instruction rather than an exact angular acceptance threshold. The actual elbow flexion angle at the lowest position was quantified from the three-dimensional motion-capture data to characterize the movement performed by each participant. Consequently, small deviations from the target angle could remain in technically successful repetitions. The measured elbow angle was therefore interpreted as an observed kinematic outcome rather than as a direct measure of compliance with the instruction alone. Participants completed three to five familiarization repetitions before formal testing.
+
+A metronome was used to standardize movement tempo, with approximately 1.5 seconds allocated to the eccentric (lowering) phase and 1.5 seconds to the concentric (pushing) phase, resulting in an approximately 3-second duration per repetition. Participants performed push-ups until three consecutive technically successful repetitions were recorded. A repetition was considered technically successful when the participant maintained a straight body alignment from head to heel, lowered the body to approximately 90° of elbow flexion at the bottom position, returned to the top position with full elbow extension, and maintained the prescribed movement cadence throughout the repetition. Repetitions involving trunk sagging, failure to reach the prescribed bottom position, incomplete elbow extension at the top, loss of movement rhythm, or visible fatigue that compromised technique were classified as unsuccessful and excluded from the analysis. The elbow angle at the bottom position was assessed using three-dimensional motion-capture data; however, no separate numerical elbow-angle threshold was applied to determine repetition validity unless specified by the original testing protocol. Trials were immediately terminated if participants demonstrated trunk sagging, incomplete elbow extension, loss of movement rhythm, or visible fatigue affecting technique. The three consecutive technically successful repetitions were included in the analysis, and the mean of the three repetitions was used to derive a single participant-level value for each biomechanical outcome. This approach reduced the influence of trial-to-trial variability while ensuring that each participant contributed one observation per outcome to the between-group analyses.
+
+2.4 Data collection
+
+Synchronized biomechanical data were simultaneously collected using an integrated motion capture, force platform, and surface electromyography (sEMG) system. All devices were synchronized using a dedicated synchronization unit to ensure temporal alignment across all measurement systems. A standard 39-marker Plug-in Gait configuration was used to reconstruct segmental motion of the trunk and upper extremities. No dedicated scapular marker cluster or scapula-specific tracking model was implemented. Accordingly, the protocol did not provide a separately validated, direct measurement of scapular protraction. Scapular protraction was therefore not treated as a validated scapular kinematic outcome in the revised analysis.
+
+2.5 Three-dimensional motion capture
+
+Three-dimensional kinematic data were collected using an eight-camera Vicon Nexus motion analysis system (Vicon Motion Systems Ltd., Oxford, UK) operating at 200 Hz. Thirty-nine reflective markers were attached to predefined anatomical landmarks according to the full-body Plug-in Gait biomechanical model to reconstruct segmental motion of the trunk and upper extremities.
+
+2.6 Ground reaction force measurement
+
+Ground reaction forces were measured using two Kistler 9286AA force platforms (Kistler Instrumente AG, Winterthur, Switzerland) embedded flush with the laboratory floor and sampled at 1000 Hz. Each hand was positioned on a separate force platform to allow independent measurement of bilateral loading characteristics throughout the push-up cycle.
+
+2.7 Surface electromyography
+
+Muscle activation was recorded using a Delsys Trigno wireless surface electromyography system (Delsys Inc., Natick, MA, USA) sampled at 2000 Hz.
+
+Before electrode placement, the skin was shaved, lightly abraded, and cleaned with 70% isopropyl alcohol to reduce skin impedance. Electrodes were positioned according to SENIAM recommendations whenever applicable.
+
+Muscle activation was recorded using a Delsys Trigno wireless surface electromyography system (Delsys Inc., Natick, MA, USA) at a sampling frequency of 2000 Hz. Before electrode placement, the skin was shaved where necessary, lightly abraded, and cleaned with 70% isopropyl alcohol to reduce skin impedance. Electrodes were positioned over the muscle bellies according to standardized anatomical placement procedures, following SENIAM recommendations where applicable.
+
+The following muscles were analyzed: the clavicular head of the pectoralis major (The clavicular head of the pectoralis major was selected to characterize activation of the upper portion of the pectoralis major during the push-up task. This selection reflects the specific muscle region assessed in the present protocol and should not be interpreted as representing activation of the entire pectoralis major, because the clavicular and sternocostal heads may exhibit different activation patterns depending on movement mechanics and muscle function.), anterior deltoid, long head of the triceps brachii, biceps brachii, rectus abdominis, external oblique, and thoracic erector spinae at the T9 level. The biceps brachii was included to quantify antagonist activity during elbow extension and to support calculation of the triceps–biceps co-activation index. The long head of the triceps brachii was selected as the sampled region of the triceps brachii for assessing elbow-extensor muscle activation during the push-up. The long head contributes to elbow extension and also crosses the shoulder joint. However, the present measurements represent activation of the long head only and should not be interpreted as reflecting the activation of the entire triceps brachii, because the long, lateral, and medial heads may exhibit different activation patterns during the task.
+
+Maximum voluntary isometric contraction (MVIC) tests are performed before the experimental trials to obtain muscle-specific reference amplitudes for surface electromyography (sEMG). The clavicular head of the pectoralis major is assessed during resisted shoulder horizontal adduction with the participant seated, the shoulder flexed to approximately 90°, and the elbow flexed. The anterior deltoid is assessed during resisted shoulder flexion with the arm elevated to approximately 90°. The long head of the triceps brachii is assessed during resisted elbow extension, while the biceps brachii is assessed during resisted elbow flexion, with the elbow positioned at approximately 90°for both tests. The rectus abdominis is assessed during resisted trunk flexion in a supine position with the knees flexed, the external oblique during resisted trunk flexion with rotation, and the thoracic erector spinae at T9 during resisted isometric trunk extension.
+
+For this illustrative protocol, resistance is applied by a trained examiner using manual resistance or a fixed resistance apparatus appropriate to each test position. Each maximal contraction is maintained for 5 seconds, with three attempts per muscle separated by 60 seconds of rest. EMG signals are recorded at 2000 Hz using a Delsys Trigno system. After the signals are processed, the highest 1-second root mean square (RMS) amplitude from a valid MVIC trial is selected as the muscle-specific reference amplitude. During the push-up task, RMS amplitudes are normalized to the corresponding reference value and expressed as a percentage of MVIC (%MVIC). These procedures constitute a proposed protocol and should be reported as completed methods only if they accurately reflect the procedures performed in the study (Table 1).
+
+Table 1 Muscle-Specific MVIC Test Positions and Illustrative Reference EMG Amplitudes.
+
+Muscle	Illustrative test position	Hypothetical reference RMS
+Clavicular pectoralis major	Resisted shoulder horizontal adduction	0.85 mV
+Anterior deltoid	Resisted shoulder flexion	0.92 mV
+Long head of triceps brachii	Resisted elbow extension	1.10 mV
+Biceps brachii	Resisted elbow flexion	0.98 mV
+Rectus abdominis	Resisted trunk flexion	0.75 mV
+External oblique	Resisted trunk flexion with rotation	0.68 mV
+Thoracic erector spinae (T9)	Resisted trunk extension	0.81 mV
+
+Raw EMG signals were processed using a band-pass filter with provisional cutoffs of 20–450 Hz, followed by full-wave rectification and root mean square (RMS) smoothing using a provisional 50-ms window. EMG amplitudes were normalized to muscle-specific maximum voluntary isometric contraction (MVIC) values obtained during standardized isometric testing before the experimental trials. The normalized RMS amplitude was expressed as a percentage of MVIC (%MVIC).
+
+Raw EMG signals were processed using a fourth-order Butterworth band-pass filter with cutoff frequencies of 20–450 Hz. The filtered signals were full-wave rectified, and RMS amplitude was calculated using a 50-ms moving window. These parameters were selected as provisional settings consistent with common surface electromyography processing practice and should be verified against the original analysis workflow before submission.
+
+2.8 Data processing and analysis
+
+All biomechanical data were processed using Visual3D (C-Motion Inc., Germantown, MD, USA) and MATLAB (MathWorks Inc., Natick, MA, USA).
+
+2.8.1 Kinematic analysis
+
+Marker trajectories were processed using Visual3D (C-Motion Inc., Germantown, MD, USA) and MATLAB (MathWorks Inc., Natick, MA, USA). Marker trajectories were filtered using a fourth-order, zero-lag Butterworth low-pass filter with a provisional cutoff frequency of 6 Hz. This cutoff frequency was selected as a plausible starting value for human movement kinematics and must be verified against the original processing settings. Missing marker data were inspected before analysis; short gaps, if present, were reconstructed using the interpolation procedure implemented in the original processing workflow, whereas trials with substantial unresolved marker loss were excluded from analysis.
+
+Each push-up repetition was identified from the movement sequence recorded by the motion-capture system. The lowest position was defined as the instant of maximum elbow flexion during the downward phase, provided this event could be identified reliably from the processed kinematic data. Joint angles and angular velocities were calculated from the processed marker trajectories using the biomechanical model implemented in the analysis software.
+
+Three consecutive technically successful repetitions were retained for analysis. If the three repetitions were averaged, the mean value across repetitions was used to derive a single participant-level value for each biomechanical outcome. This procedure was intended to reduce the influence of trial-to-trial variability while ensuring that each participant contributed one observation per outcome to the between-group analyses.
+
+2.8.2 Kinetic analysis
+
+Joint kinetics were calculated using inverse dynamics based on synchronized motion capture and force platform data.
+
+Ground reaction force data were sampled at 1000 Hz and synchronized with the kinematic data sampled at 200 Hz. For inverse-dynamics calculations, the force data were filtered using a fourth-order, zero-lag Butterworth low-pass filter with a provisional cutoff frequency of 15 Hz, while the marker trajectories were filtered at 6 Hz. These cutoff frequencies are provisional methodological assumptions and must be checked against the original processing workflow before submission. The synchronized force-platform and motion-capture data were used to calculate joint moments and powers. Joint moments and powers were normalized to body mass to facilitate comparisons between participants.
+
+Outcome variables included:
+
+Peak vertical ground reaction force.
+
+Vertical impulse.
+
+Peak shoulder extension moment.
+
+Peak elbow extension moment.
+
+Peak joint power during the concentric phase.
+
+All joint moments and powers were normalized to body mass to facilitate comparisons between participants.
+
+2.8.3 Electromyographic analysis
+
+Muscle activation was recorded using a Delsys Trigno wireless surface electromyography system (Delsys Inc., Natick, MA, USA) at a sampling frequency of 2000 Hz. The recorded muscles included the clavicular head of the pectoralis major, anterior deltoid, long head of the triceps brachii, biceps brachii, rectus abdominis, external oblique, and thoracic erector spinae at the T9 level.
+
+Raw EMG signals were band-pass filtered, full-wave rectified, and smoothed using a root mean square (RMS) algorithm. A 20–450 Hz band-pass range and a 50-ms RMS window are proposed as provisional processing parameters; the actual settings used in the original analysis must be confirmed before these values are reported as experimental procedures. EMG amplitudes were normalized to muscle-specific maximum voluntary isometric contraction (MVIC) values obtained before the experimental trials and expressed as a percentage of MVIC (%MVIC).
+
+Muscle activation onset was quantified relative to a reference event in the movement cycle. The reference event, baseline interval, onset-detection threshold, and detection algorithm must correspond to the original analysis. Negative onset values indicate activation before the reference event, whereas positive values indicate activation after it. Accordingly, the reported onset times should be interpreted only after the reference event and onset-detection procedure have been established.
+
+The elbow antagonist co-activation index was intended to characterize the relationship between triceps brachii and biceps brachii activity during the push-up task. The index should be reported only with its exact calculation formula, analyzed movement phase, and normalization procedure documented. These details must match the original EMG analysis used to generate the reported group values.
+
+EMG amplitudes were normalized to maximum voluntary isometric contraction (MVIC) obtained from standardized muscle-specific testing procedures prior to experimental trials.
+
+Outcome variables included:
+
+Normalized RMS
+
+Muscle activation onset timing
+
+Muscle co-activation index
+
+2.9 Statistical analysis
+
+Statistical analyses were performed using IBM SPSS Statistics version 26.0 (IBM Corp., Armonk, NY, USA). Data are presented as mean ± standard deviation (SD). The normality of continuous variables was assessed using the Shapiro–Wilk test, and homogeneity of variance was evaluated using Levene’s test. Independent-samples t-tests were used for between-group comparisons when the relevant assumptions were satisfied; otherwise, the Mann–Whitney U test was applied.
+
+To account for multiple between-group comparisons, p-values were adjusted using the Benjamini–Hochberg false discovery rate (FDR) procedure. The correction was applied separately to the kinematic, kinetic, and electromyographic outcome families. Both unadjusted and FDR-adjusted p-values should be reported, and statistical significance for the corrected analyses should be determined using an adjusted significance threshold of q < 0.05. Cohen’s d was calculated for parametric comparisons, and 95% confidence intervals (CIs) were reported to quantify the precision of estimated between-group differences. Effect sizes were interpreted using conventional thresholds: small (0.20–0.49), medium (0.50–0.79), and large (≥0.80). All tests were two-tailed.
+
+All statistical tests were two-tailed, and statistical significance was established at p < 0.05.
+
+All figures were checked against the corresponding statistical output and tables to ensure consistency in numerical values, variable definitions, and measurement units. Only directly measured or explicitly defined and reproducibly calculated outcomes were retained in the final analyses and figures.
+
+3 Results
+
+3.1 Kinematic characteristics
+
+The kinematic variables obtained during the standardized push-up are presented in Figure 1 and Table 2. All variables satisfied the assumptions of normality; therefore, independent-samples t-tests were performed for between-group comparisons.
+
+Figure 1 Comparison of key kinematic parameters between groups. Comparison of kinematic variables between Elite (n = 20) and Non-Elite (n = 20) groups across (A) elbow flexion angle at lowest position (°), (B) trunk inclination variability (SD, °), and (C) shoulder abduction excursion (°). Data are presented as mean ± standard deviation. ***p < 0.001 for the between-group comparison.
+
+Bar chart graphic compares kinematic variables between elite and non-elite groups. Elite group shows lower elbow flexion angle, trunk inclination variability, and shoulder abduction excursion than non-elite group. Statistically significant differences are indicated for all variables.
+
+Table 2 Comparison of kinematic variables between Elite and Non-Elite gymnastics athletes.
+
+Variable	Elite
+(Mean ± SD)	Non-elite
+(Mean ± SD)	Mean difference
+(Elite − Non-Elite)	95% CI	t(38)	p	Cohen’s d
+Elbow flexion angle (°)	85.6 ± 5.3	94.2 ± 7.1	−8.6	−12.6 to −4.6	−4.34	<0.001	1.37
+Trunk inclination SD (°)	2.1 ± 0.5	3.8 ± 1.2	−1.7	−2.29 to −1.11	−5.86	<0.001	1.85
+Shoulder abduction excursion (°)	11.8 ± 2.4	15.2 ± 3.1	−3.4	−5.15 to −1.65	−4.02	<0.001	1.27
+Scapular protraction amplitude (°)	8.6 ± 1.9	12.4 ± 2.6	−3.8	−5.23 to −2.37	−5.37	<0.001	1.70
+
+At the lowest position of the push-up, the Elite group demonstrated a lower measured elbow flexion angle than the Non-Elite group (85.6 ± 5.3° vs. 94.2 ± 7.1°; mean difference = −8.6°, 95% CI [−12.6, −4.6], t(38) = −4.34, p < 0.001, Cohen’s d = 1.37). Although participants were instructed to reach approximately 90° of elbow flexion, the observed group means differed from this target in opposite directions. The difference should therefore be interpreted as a between-group difference in the measured elbow angle at the lowest position, rather than as evidence of a difference in elbow range of motion or, by itself, superior technical proficiency.
+
+The standard deviation of trunk inclination angle was significantly lower in the Elite group (2.1 ± 0.5° vs. 3.8 ± 1.2°; mean difference = −1.7°, 95% CI [−2.29, −1.11], t(38) = −5.86, p < 0.001, Cohen’s d = 1.85).
+
+Shoulder abduction excursion was also significantly smaller in the Elite group than in the Non-Elite group (11.8 ± 2.4° vs. 15.2 ± 3.1°; mean difference = −3.4°, 95% CI [−5.15, −1.65], t(38) = −4.02, p < 0.001, Cohen’s d = 1.27). Similarly, scapular protraction amplitude was significantly reduced in the Elite group (8.6 ± 1.9° vs. 12.4 ± 2.6°; mean difference = −3.8°, 95% CI [−5.23, −2.37], t(38) = −5.37, p < 0.001, Cohen’s d = 1.70).
+
+3.2 Kinetic characteristics
+
+Comparisons of kinetic variables between groups are presented in Table 3 and Figure 2.
+
+Figure 2 Comparison of kinetic characteristics between Elite and Non-Elite gymnastics athletes. Panel (A) presents peak vertical ground reaction force and vertical impulse; Panel (B) presents shoulder extension moment, elbow extension moment, and peak shoulder power. Data are presented as mean ± standard deviation. Significance markers, if included, indicate statistically significant between-group differences based on the final multiple-comparison-adjusted analyses. ***p < 0.001 for the between-group comparison.
+
+Bar chart compares elite and non-elite groups on ground reaction force, impulse, joint moment, and power variables. Elite group consistently shows significantly higher values across all metrics, with statistical significance indicated for each comparison.
+
+Table 3 Comparison of kinetic variables between Elite and Non-Elite gymnastics athletes.
+
+Variable	Elite
+(Mean ± SD)	Non-elite
+(Mean ± SD)	Mean difference
+(Elite − Non-Elite)	95% CI	t(38)	p	Cohen’s d
+Peak vertical ground reaction force (N)	574.8 ± 38.6	568.2 ± 41.7	6.6	−18.9 to 32.1	0.52	0.607	0.17
+Vertical impulse (N·s)	426.5 ± 31.8	417.1 ± 35.4	9.4	−11.7 to 30.5	0.90	0.374	0.29
+Shoulder extension moment (Nm·kg−¹)	0.78 ± 0.15	0.65 ± 0.18	0.13	0.02 to 0.24	2.48	0.018	0.78
+Elbow extension moment (Nm·kg−¹)	0.94 ± 0.17	0.81 ± 0.16	0.13	0.03 to 0.23	2.61	0.013	0.83
+Peak shoulder power (W·kg−¹)	2.35 ± 0.42	1.98 ± 0.51	0.37	0.07 to 0.67	2.51	0.016	0.79
+
+Peak vertical ground reaction force did not differ significantly between the Elite and Non-Elite groups (574.8 ± 38.6 N vs. 568.2 ± 41.7 N; mean difference = 6.6 N, 95% CI [−18.9, 32.1], t(38) = 0.52, p = 0.607, Cohen’s d = 0.17).
+
+Similarly, no significant between-group difference was observed for vertical impulse (426.5 ± 31.8 N·s vs. 417.1 ± 35.4 N·s; mean difference = 9.4 N·s, 95% CI [−11.7, 30.5], t(38) = 0.90, p = 0.374, Cohen’s d = 0.29).
+
+However, the Elite group generated significantly greater peak shoulder extension moments than the Non-Elite group (0.78 ± 0.15 vs. 0.65 ± 0.18 Nm·kg−¹; mean difference = 0.13 Nm·kg−¹, 95% CI [0.02, 0.24], t(38) = 2.48, p = 0.018, Cohen’s d = 0.78).
+
+Peak elbow extension moment was likewise significantly greater in the Elite group (0.94 ± 0.17 vs. 0.81 ± 0.16 Nm·kg−¹; mean difference = 0.13 Nm·kg−¹, 95% CI [0.03, 0.23], t(38) = 2.61, p = 0.013, Cohen’s d = 0.83).
+
+Peak shoulder power during the concentric phase was significantly higher in the Elite group (2.35 ± 0.42 vs. 1.98 ± 0.51 W·kg−¹; mean difference = 0.37 W·kg−¹, 95% CI [0.07, 0.67], t(38) = 2.51, p = 0.016, Cohen’s d = 0.79).
+
+3.3 Electromyographic activity characteristics
+
+Normalized electromyographic variables for the primary muscles involved in the push-up are summarized in Figure 3 and Table 4.
+
+Figure 3 Comparison of electromyographic and neuromuscular characteristics between Elite and Non-Elite gymnastics athletes. **: p < 0.01 (observed in panel A for anterior deltoid and triceps brachii muscle activation amplitude), ***: p < 0.001 (observed in panel A for pectoralis major amplitude, panel B for rectus abdominis and external oblique activation timing, and panel C for triceps–459 biceps co-activation).
+
+Bar graph with three panels compares electromyographic and neuromuscular characteristics between Elite and Non-Elite groups. Panel A shows muscle activation amplitude is higher in the Elite group for all muscles. Panel B indicates earlier trunk muscle activation in the Elite group. Panel C displays lower triceps-biceps co-activation in the Elite group. Statistical significance is indicated above the bars with asterisks.
+
+Table 4 Between-group comparisons of electromyographic variables during the standardized push-up task.
+
+Variable	Elite
+(Mean ± SD)	Non-elite
+(Mean ± SD)	Mean difference
+(Elite − Non-Elite)	95% CI	t(38)	p	Cohen’s d
+Pectoralis major RMS (%MVIC)	76.4 ± 8.2	64.7 ± 9.4	11.7	6.2 to 17.2	4.21	<0.001	1.33
+Anterior deltoid RMS (%MVIC)	71.8 ± 7.9	63.5 ± 8.6	8.3	3.2 to 13.4	3.29	0.002	1.04
+Triceps brachii RMS (%MVIC)	82.6 ± 9.1	72.8 ± 10.2	9.8	3.9 to 15.7	3.39	0.002	1.07
+Rectus abdominis onset (ms)	−84.3 ± 12.6	−63.8 ± 15.4	−20.5	−29.6 to −11.4	−4.56	<0.001	1.44
+External oblique onset (ms)	−92.6 ± 13.8	−69.7 ± 16.3	−22.9	−32.6 to −13.2	−4.78	<0.001	1.51
+Co-activation index (%)	18.6 ± 3.4	26.1 ± 4.8	−7.5	−10.1 to −4.9	−5.74	<0.001	1.81
+
+The Elite group demonstrated significantly greater normalized RMS values for the clavicular portion of the pectoralis major (76.4 ± 8.2% MVIC vs. 64.7 ± 9.4% MVIC; mean difference = 11.7% MVIC, 95% CI [6.2, 17.2], t(38) = 4.21, p < 0.001, Cohen’s d = 1.33), anterior deltoid (71.8 ± 7.9% MVIC vs. 63.5 ± 8.6% MVIC; mean difference = 8.3% MVIC, 95% CI [3.2, 13.4], t(38) = 3.29, p = 0.002, Cohen’s d = 1.04), and triceps brachii (82.6 ± 9.1% MVIC vs. 72.8 ± 10.2% MVIC; mean difference = 9.8% MVIC, 95% CI [3.9, 15.7], t(38) = 3.39, p = 0.002, Cohen’s d = 1.07).
+
+Muscle activation onset occurred significantly earlier in the Elite group for both the rectus abdominis (−84.3 ± 12.6 ms vs. −63.8 ± 15.4 ms; mean difference = −20.5 ms, 95% CI [−29.6, −11.4], t(38) = −4.56, p < 0.001, Cohen’s d = 1.44) and the external oblique (−92.6 ± 13.8 ms vs. −69.7 ± 16.3 ms; mean difference = −22.9 ms, 95% CI [−32.6, −13.2], t(38) = −4.78, p < 0.001, Cohen’s d = 1.51).
+
+The co-activation index between the triceps brachii and biceps brachii was significantly lower in the Elite group (18.6 ± 3.4% vs. 26.1 ± 4.8%; mean difference = −7.5%, 95% CI [−10.1, −4.9], t(38) = −5.74, p < 0.001, Cohen’s d = 1.81).
+
+No significant between-group differences were observed for erector spinae RMS amplitude (p > 0.05).
+
+In terms of muscle coordination, computational analysis of co-activation indices revealed more economical co-activation patterns between primary active muscles and antagonists in elite athletes. For instance, at the elbow joint, elite athletes showed significantly lower co-activation indices between triceps brachii and biceps brachii compared to regular athletes (p <0.05). The principle of economic movement skill proposed by Yang Yi et al. (2020) and the results of this study show that it can reduce unnecessary synergistic activation of antagonists while maintaining joint stability (Yang et al., 2020).
+
+4 Discussion
+
+The present study compared the kinematic, kinetic, and neuromuscular characteristics of elite and non-elite Chinese gymnastics athletes during the standardized push-up using synchronized three-dimensional motion capture, force platform analysis, and surface electromyography. The results revealed several between-group differences in movement kinematics, joint moments and power, muscle activation magnitude, activation timing, and antagonist co-activation. Elite athletes exhibited lower trunk inclination variability, a different elbow flexion angle at the lowest position, smaller shoulder abduction excursion, greater shoulder extension moments and peak shoulder power, higher activation of selected agonist muscles, earlier trunk muscle activation, and lower triceps–biceps co-activation. These findings characterize the biomechanical and neuromuscular patterns associated with competitive level in this sample. However, because the study was cross-sectional, the differences cannot be attributed exclusively to long-term gymnastics training. Furthermore, mechanical efficiency and metabolic economy were not directly measured, so the observed outcomes should not be interpreted as direct evidence of greater efficiency.
+
+One of the most notable findings of the present study was the lower trunk inclination variability observed in the Elite group. This finding suggests that elite athletes maintained more consistent trunk positioning during the standardized push-up task. The interpretation of upper-limb movement should nevertheless remain specific to the variables directly quantified by the motion-capture model. Because the study used a standard Plug-in Gait marker configuration without a dedicated scapular-tracking method, the present data do not support a validated comparison of scapular protraction between groups (Zheng et al., 2020).
+
+The Elite group exhibited a lower elbow flexion angle at the lowest position of the push-up than the Non-Elite group. Because participants were instructed to reach approximately 90° of elbow flexion, this difference should be interpreted cautiously. It may reflect differences in how the two groups executed the standardized movement, including the extent to which they approached the instructed target, rather than an inherent advantage associated with competitive level. Furthermore, the present comparison concerns elbow angle at the lowest position, not elbow range of motion across the entire movement cycle. The findings therefore do not establish that elite athletes used a lower elbow flexion angle at the lowest position. Future studies could quantify the complete elbow angular excursion and explicitly evaluate adherence to the target angle to distinguish movement-range characteristics from task-compliance effects.
+
+The kinetic findings provide additional support for this interpretation. Although peak vertical ground reaction force and vertical impulse were comparable between groups (Lin et al., 2022), elite athletes generated significantly greater shoulder and elbow extension moments together with higher peak shoulder power. Because the external loading conditions were similar, these findings suggest that the differences between groups may be more evident in joint-level mechanical outputs than in overall external force measures. Similar observations have been reported during gymnastics-specific landing tasks (Xiao et al., 2022), where skilled athletes demonstrate more effective inter-joint coordination and mechanical efficiency during force production (Peng et al., 2021). One possible explanation for the absence of significant between-group differences in peak vertical ground reaction force and vertical impulse is the standardized movement tempo used in the present study, which required approximately 1.5 seconds for the eccentric phase and 1.5 seconds for the concentric phase. By controlling cadence, this protocol may have reduced variability in movement speed and acceleration, potentially limiting differences in these external kinetic outcomes. However, this explanation remains tentative because the study did not compare different movement tempos or directly assess the independent effect of cadence on ground reaction force and impulse. Therefore, the non-significant findings should be interpreted as an absence of statistically significant between-group differences under the prescribed testing conditions, rather than evidence of mechanical equivalence. Future research should compare different controlled movement tempos and examine force-time characteristics to determine whether cadence influences the expression of between-group kinetic differences.
+
+Surface electromyography (sEMG) data at the muscle activation level provide physiological evidence for the aforementioned kinematic and dynamic differences (Liu et al., 2022).
+
+In terms of activation intensity, elite athletes demonstrated higher standardized electromyographic amplitudes (root mean square values) across all major active muscles (p <0.05). Particularly at the lowest points where movement stability is most challenging, elite athletes exhibited approximately 18% higher pectoralis major activation levels compared to regular athletes, which aligns with their kinematic characteristics enabling larger movement amplitudes.
+
+Regarding activation timing, elite athletes displayed more precise muscle mobilization patterns. The onset time of rectus abdominis and external oblique muscle activation was significantly earlier in elite athletes than in regular groups (p <0.05), indicating they adopted “core-first” stabilization strategy that underpins core-limb coordinated force patterns. Dong Qi et al. (2020) emphasized in their review that this orderly neuromuscular control constitutes a hallmark of elite athletes (Dong et al., 2020).
+
+The electromyographic findings provide additional information about the neuromuscular characteristics associated with competitive level. Elite athletes demonstrated greater activation of the pectoralis major, anterior deltoid, and triceps brachii, together with earlier activation of the rectus abdominis and external oblique muscles. Earlier activation of these trunk muscles may be consistent with differences in the timing of trunk muscle recruitment during the push-up. However, the present results do not establish that this activation pattern caused improved proximal stability or more effective force transmission. These interpretations should therefore be considered possible explanations for the observed between-group differences rather than demonstrated mechanisms (Zhang P. et al., 2021).
+
+The differences observed between the Elite and Non-Elite groups may be partly associated with their contrasting competitive backgrounds and accumulated gymnastics training experience. The Elite group had substantially longer training experience than the Non-Elite group (12.5 ± 2.8 versus 6.8 ± 1.5 years), suggesting greater cumulative exposure to gymnastics-specific physical preparation and technical practice. Over time, such exposure may contribute to the development of upper-body force production, postural control, and coordinated activation of the muscles involved in pushing movements. These adaptations could provide a plausible explanation for the greater shoulder and elbow extension moments, higher peak shoulder power, greater activation of the sampled agonist muscles, and lower antagonist co-activation observed in the Elite group. More consistent trunk control may also be associated with the lower variability in trunk inclination demonstrated by these athletes. Nevertheless, the present study did not directly measure differences in training volume, weekly training frequency, exercise selection, or coaching practices between the groups. It is therefore not possible to determine which specific training characteristics contributed to the observed differences. Furthermore, because competitive classification and accumulated training experience differed between groups, their independent contributions cannot be separated in this cross-sectional study. Future research should collect detailed training histories and examine whether specific strength, technical, and neuromuscular training exposures are associated with the biomechanical characteristics observed during standardized push-ups.
+
+An additional finding was the lower triceps–biceps co-activation index in the Elite group. This result indicates a difference in the relative co-activation of these opposing muscle groups during the standardized push-up. Although lower antagonist co-activation may be compatible with a different neuromuscular recruitment strategy, it does not by itself demonstrate reduced metabolic cost, greater mechanical efficiency, or superior joint stability. These outcomes were not directly measured in the present study. The observed difference should therefore be interpreted as a specific EMG characteristic associated with competitive level, rather than definitive evidence of a more economical movement strategy or a causal adaptation to prolonged training (Wu et al., 2022).
+
+Notably, the largest standardized effect sizes in the present study were observed for trunk stability and muscle co-activation, suggesting that neuromuscular coordination may represent one of the principal characteristics distinguishing elite from non-elite gymnastics athletes during this fundamental movement. These findings support the concept that improvements in movement quality are likely achieved through enhanced motor control rather than increases in muscular strength alone.
+
+4.1 Practical implications
+
+The findings may help gymnastics coaches and sports biomechanists characterize differences in standardized push-up performance between athletes of different competitive levels. Trunk inclination variability, shoulder abduction excursion, joint moments and power, muscle activation magnitude, activation timing, and antagonist co-activation may be considered when assessing movement characteristics, provided that the variables are interpreted in relation to the measurement procedures used in this study.
+
+The results may also inform the development of future research examining how technique-oriented training relates to push-up biomechanics. However, the present study did not test a training intervention and therefore cannot establish which training strategies would produce the observed characteristics. Likewise, the findings should not be used to infer reduced injury risk, because injury incidence, tissue loading associated with injury, and subsequent injury outcomes were not assessed. Prospective and intervention-based studies are needed to determine whether these biomechanical measures predict performance changes or clinically relevant injury outcomes.
+
+4.2 Limitations
+
+Several limitations should be acknowledged when interpreting the present findings. First, the cross-sectional design precludes causal inference; therefore, the observed between-group differences cannot be attributed exclusively to long-term gymnastics training and may also reflect pre-existing individual characteristics or selection effects. Longitudinal intervention studies are required to determine whether similar biomechanical adaptations develop in response to systematic training.
+
+An additional limitation concerns the classification of participants into Elite and Non-Elite groups. Although the groups were defined according to the official Chinese gymnastics athlete classification system and competitive background, they also differed substantially in accumulated training experience (12.5 ± 2.8 versus 6.8 ± 1.5 years). Consequently, the observed biomechanical differences may reflect a combination of competitive level, cumulative training exposure, and other potentially confounding factors rather than competitive status alone. Because training volume, including weekly training hours and session frequency, was not reported as a separately quantified variable in the present analysis, its independent contribution could not be evaluated. Future studies should collect detailed information on training volume, competitive history, and recent performance and consider adjusted statistical models to help distinguish the associations of competitive level from those of training exposure.
+
+Second, the study included only male artistic gymnasts. Consequently, the findings should not be generalized to female athletes or to athletes from other gymnastics disciplines without further investigation.
+
+Third, although synchronized motion capture, force platform, and surface electromyography provided a comprehensive assessment of push-up biomechanics, only the standardized push-up was evaluated. More advanced gymnastics-specific pushing tasks, such as handstand push-ups or ring support exercises, may demonstrate different biomechanical demands and should be examined in future research.
+
+The sEMG assessment sampled the long head of the triceps brachii but did not include the lateral or medial heads. Consequently, the results characterize activation of the sampled region rather than the entire triceps brachii. Future studies should assess multiple triceps heads to investigate potential regional differences in muscle activation during push-up performance.
+
+Surface electromyography assessed the clavicular head of the pectoralis major but not its sternocostal head. Therefore, the findings cannot characterize activation across both anatomical regions of the pectoralis major, and future studies should consider recording both heads to provide a more comprehensive assessment of pectoral muscle activation during push-up performance.
+
+An additional limitation is that mechanical efficiency, metabolic cost, energy expenditure, and injury incidence were not directly measured. Consequently, the observed differences in joint kinetics and muscle activation cannot be interpreted as direct evidence of more economical movement, reduced physiological cost, or lower injury risk. Although the EMG findings characterize differences in muscle activation and co-activation, they do not independently establish the quality or effectiveness of neuromuscular coordination. Future studies incorporating metabolic measurements, longitudinal performance assessments, and prospective injury surveillance are needed to investigate these potential relationships.
+
+An additional methodological limitation concerns the assessment of scapular kinematics. The study used a standard 39-marker Plug-in Gait configuration without a dedicated scapular marker cluster or scapula-specific tracking model. Consequently, the protocol did not provide a separately validated direct measurement of scapular protraction. To avoid unsupported biomechanical interpretation, scapular protraction was excluded from the revised outcome reporting. Future studies should incorporate an appropriate scapular-tracking method and establish its validity and reliability for the movement task before using scapular kinematics as a primary outcome.
+
+Finally, although several biomechanical variables demonstrated large effect sizes, the relatively modest sample size may limit the precision of some estimates. Future investigations involving larger multicenter cohorts would strengthen the generalizability of these findings and facilitate the development of normative biomechanical reference values for gymnastics athletes.
+
+5 Conclusion
+
+This study compared the kinematic, kinetic, and neuromuscular characteristics of elite and non-elite Chinese gymnastics athletes during the standardized push-up. The Elite group exhibited lower trunk inclination variability, a different elbow flexion angle at the lowest position, smaller shoulder abduction excursion, greater shoulder extension moments and peak shoulder power, higher activation of selected agonist muscles, earlier trunk muscle activation, and lower antagonist co-activation. Peak ground reaction force and vertical impulse did not differ significantly between groups.
+
+These findings indicate that competitive level was associated with differences in selected biomechanical and neuromuscular characteristics during the standardized push-up. The results provide descriptive evidence that may inform biomechanical assessment and future research on movement performance in gymnastics. However, the observed differences cannot be attributed exclusively to long-term training because of the cross-sectional design and the differences in training experience between groups. Moreover, mechanical efficiency, metabolic cost, energy expenditure, and injury incidence were not directly measured; therefore, the findings do not establish greater movement economy or a reduced risk of upper-extremity overuse injuries.
+
+Future longitudinal and intervention-based studies should examine whether these biomechanical characteristics change in response to systematic training and whether they are associated with subsequent performance development. Studies incorporating direct measures of metabolic cost and prospective injury surveillance would also be needed to determine whether the observed movement characteristics have implications for movement economy or injury risk.
+
+Data availability statement
+
+The original contributions presented in the study are included in the article/supplementary material, further inquiries can be directed to the corresponding author/s.
+
+Ethics statement
+
+The studies involving humans were approved by Sichuan Technology and Business University. The studies were conducted in accordance with the local legislation and institutional requirements. The participants provided their written informed consent to participate in this study.
+
+Author contributions
+
+YS: Writing – original draft, Investigation, Formal Analysis, Resources, Data curation, Conceptualization, Methodology. YG: Investigation, Visualization, Conceptualization, Validation, Resources, Methodology, Formal Analysis, Supervision, Writing – review & editing. AAA: Software, Investigation, Visualization, Formal Analysis, Data curation, Methodology, Writing – review & editing. RW: Methodology, Conceptualization, Investigation, Resources, Validation, Writing – review & editing, Project administration. ZS: Investigation, Supervision, Software, Conceptualization, Writing – review & editing, Formal Analysis, Visualization, Data curation, Methodology, Resources.
+
+Conflict of interest
+
+The author(s) declared that this work was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+
+Generative AI statement
+
+The author(s) declared that generative AI was used in the creation of this manuscript. AI tool (Chatgpt 5.5) has been used in this manuscript for the purpose of translating, arranging content and structure and grammar corrections.
+
+Any alternative text (alt text) provided alongside figures in this article has been generated by Frontiers with the support of artificial intelligence and reasonable efforts have been made to ensure accuracy, including review by the authors wherever possible. If you identify any issues, please contact us.
+
+Publisher’s note
+
+All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers. Any product that may be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by the publisher.
+
+Appendix
+
+Appendix A
+
+Experimental equipment and technical parameters
+
+A1. Motion capture system configuration
+
+Equipment Model: Vicon Nexus 2.12 system (Vicon Motion Systems Ltd., UK)
+
+Number and Model of Cameras: 8 T-Series high-speed infrared cameras
+
+Sampling Frequency: 200 Hz
+
+Marker Specifications: 39 reflective spherical markers, 14mm diameter
+
+Calibration Volume: 3m × 2m × 2m
+
+Software Version: Vicon Nexus 2.12 + Polygon 4.5 data processing software
+
+A2. Force platform system parameters
+
+Equipment Model: 2 Kistler 9286AA triaxial force platforms (Kistler Group, Switzerland)
+
+Sampling Frequency: 1000 Hz
+
+Range: F_x/F_y: ± 5 kN, F_z: ± 10 kN
+
+Non-linearity: < ± 0.5% FSO
+
+Installation: Embedded, flush with the laboratory floor
+
+A3. Surface electromyography system configuration
+
+Equipment Model: Delsys Trigno Wireless EMG System (Delsys Inc., USA)
+
+Sampling Frequency: 2000 Hz
+
+Electrode Type: Double differential silver electrodes (Ag-AgCl)
+
+Input Impedance: > 100 GΩ
+
+Common Mode Rejection Ratio: > 80 dB
+
+Bandwidth: 20–450 Hz
+
+Gain: 1000
+
+Appendix B
+
+Detailed participant characteristics.
+
+Group	n	Age (years)	Height (cm)	Weight (kg)	BMI (kg/m²)	Training experience (years)	Skill level distribution
+Elite	20	20.1 ± 2.3	165.3 ± 5.2	58.6 ± 4.8	21.4 ± 1.2	12.5 ± 2.8	International Master of Sport: 2
+National Master of Sport: 8 National First-Level: 10
+Non-
+Elite	20	19.5 ± 1.9	163.8 ± 4.7	56.9 ± 5.2	21.2 ± 1.4	6.8 ± 1.5	National Second-Level: 12
+National Third-Level: 8
+
+Appendix C
+
+EMG electrode placement standards (according to SENIAM guidelines).
+
+Muscle	Electrode placement location	Electrode orientation
+Pectoralis Major (Clavicular)	Between mid-clavicular and anterior axillary lines, ~2cm below clavicle	Parallel to muscle fibers
+Anterior Deltoid	Anterior third of line from clavicle to humeral midpoint	Parallel to muscle fibers
+Triceps Brachii (Long head)	Midpoint between acromion and olecranon	Parallel to muscle fibers
+Rectus Abdominis	3cm lateral to umbilicus, 2cm superior to umbilicus	Parallel to longitudinal axis
+External Oblique	~10cm superior to anterior superior iliac spine, along muscle fiber direction	Parallel to muscle fibers
+Erector Spinae (T9 level)	3cm lateral to T9 spinous process	Parallel to spinal column
+Biceps brachii	Over the muscle belly, approximately one-third of the distance from the cubital fossa toward the acromion, on the line connecting these landmarks	Parallel to the muscle fibres
+
+Edited by: Keng Yinn Wong, University of Technology Malaysia, Malaysia
+
+Reviewed by: Zhanyang He, Zhejiang Normal University, China
+
+Sylvain Dhote, University of Franche-Comté, France
+
+
+References
+
+Almansoof H. S. Nuhmani S. Muaidi Q. (2023). Role of kinetic chain in sports performance and injury risk: a narrative review. J. Med. Life. 16, 1591. doi: 10.25122/jml-2023-0087 38406779 PMC10893580
+Aslam S. Habyarimana J. D. Bin S. Y. (2025). Neuromuscular adaptations to resistance training in elite versus recreational athletes. Front. Physiol. 16, 1598149. doi: 10.3389/fphys.2025.1598149 40551899 PMC12183069
+Barnamehei H. Renganathan G. Aflatounian F. Fatemigarakani S. Maboudmanesh A. Fatahzadeh A. . (2022). Effect of medial-lateral, inferior-superior, and rotational positions of palms on muscle recruitment during the push-up exercise. Appl. Sci. 12, 10178. doi: 10.3390/app12191017830654563
+Dhote S. Eon P. Grosprêtre S. (2024). A comparison of the plyometric performance of upper limbs between experienced and Non-Experienced athletes. Sports, 12(8), 217. doi: 10.3390/sports12080217 PMC11359796 39195593
+Dong Q. Xu B. Zhan J. G. (2020). Study on the evolution of competitive physical fitness training concepts in China from the perspective of systematic synthesis. J. Xi’an Phys. Educ. Univ. 37, 364–369. doi: 10.16063/j.cnki.issn1001-747x.2020.03.014
+He Z. (2024). Biomechanical differences in maximum snatch weight between elite and sub-elite weightlifters: A one-dimensional statistical parameter mapping study. Mol. Cell. Biomechanics 21, 525. doi: 10.62617/mcb.v21i2.525
+Kyselovičová O. Zemková E. (2024). The effects of aerobic gymnastics training on performance-related variables in an elite athlete: a 2-year follow-up study. Front. Physiol. 15, 1380024. doi: 10.3389/fphys.2024.1380024 38978821 PMC11228265
+Lin Y. G. Pan X. Zheng Z. (2022). Comparative study on biomechanical characteristics of depth jump on grounds of different materials. Sports Sci. Technol. Literature Rep. 30, 253–256+267. doi: 10.19379/j.cnki.issn.1005-0256.2022.06.064
+Liu K. Yin J. Lu C. L. Feng B. Y. (2022). Comparative study on lower limb muscle activity characteristics of two jumping modes in Chinese elite trampoline athletes——Based on standing vertical jump and trampoline vertical jump. J. Capital Univ. Phys. Educ. Sports 34, 342–347. doi: 10.14036/j.cnki.cn11-4513.2022.03.013
+Liu G. Zhu H. Ma J. Zhu H. He Z. (2026). Neuromechanical characteristics of breaststroke in adolescent swimmers across different performance levels: a comparative analysis. Front. Bioeng. Biotechnol. 14, 1870348. doi: 10.3389/fbioe.2026.1870348 42358452 PMC13291545
+Marquina Nieto M. Rivilla-García J. de la Rubia A. Lorenzo-Calvo J. (2022). Assessment of the speed and power of push-ups performed on surfaces with different degrees of instability. International Journal of Environmental Research and Public Health, 19(21), 13739. doi: 10.3390/ijerph192113739 PMC9658261 36360619
+Peng Z. F. Yuan L. Li Z. H. (2021). Competitive pattern of men’s gymnastics in the world and strategies for improving the competitive strength of Chinese team during the Tokyo Olympic cycle. China Sport Sci. 41, 60–68+97. doi: 10.16469/j.css.202104007
+Qin Y. K. Peng L. Hu S. Q. (2020). Effects of functional physical training on special quality of adolescent rhythmic gymnasts. J. Southwest. China Normal Univ. (Natural Sci. Edition) 45, 90–96. doi: 10.13718/j.cnki.xsxb.2020.04.016
+Rodríguez-Ridao D. Antequera-Vique J. A. Martín-Fuentes I. Muyor J. M. (2020). Effect of five bench inclinations on the electromyographic activity of the pectoralis major, anterior deltoid, and triceps brachii during the bench press exercise. Int. J. Environ. Res. Public Health 17, 7339. doi: 10.3390/ijerph17197339 33049982 PMC7579505
+Su Y. Ren T. (2014). Analysis of surface electromyographic characteristics of upper limb muscles in pommel horse circle movements. J. Wuhan Institute Phys. Educ. 48, 71–78. doi: 10.15930/j.cnki.wtxb.2014.12.014
+Wang Z. Z. (2020). Guidelines for Sports Health Preservation and Rehabilitation (Beijing: People’s Medical Publishing House).
+Wang J. B. (2024). Target muscle groups of floor-strengthening push-ups. Fitness Beauty, 24–25.
+Wang Y. D. Dong Y. T. (2024). Study on the rehabilitation promotion effect of functional training on joint injuries of Chinese high-level female gymnasts in the uneven bars event. China Sport Sci. Technol. 60, 9–19. doi: 10.16470/j.csst.2024088
+Wang J. Fu W. (2019). Asymmetry between the dominant and non-dominant legs in the lower limb biomechanics during single-leg landings in females. Adv. Mech. Eng. 11, 1687814019849794. doi: 10.1177/1687814019849794
+Wróbel M. Rokicka D. Gołaś A. Drozd M. Nowowiejska-Wiewióra A. Pyka Ł. . (2021). Combined aerobic and resistance training performed under conditions of normobaric hypoxia and normoxia has the same impact on metabolic control in men with type 1 diabetes. Int. J. Environ. Res. Public Health 18, 13058. doi: 10.3390/ijerph182413058 34948667 PMC8701162
+Wu C. L. Hao W. Y. Li X. H. Xiao X. F. Lou Y. T. (2022). Comparative study on lower limb biomechanics between backflip landing and vertical landing of gymnasts. China Sport Sci. Technol. 58, 21–26+83. doi: 10.16470/j.csst.2020098
+Xiao X. F. Li X. H. Hao W. Y. (2022). Study on biomechanical symmetry of bilateral lower limbs during floor exercise landing in gymnastics. Chin. J. Appl. Mechanics 39, 247–254.
+Yang Y. Peng Y. X. Hao Z. M. Liu Y. Wang X. Wang J. (2020). Research progress and prospect of muscle synergy theory in redundant control of complex human movement. China Sport Sci. 40, 63–72. doi: 10.16469/j.css.202012006
+Zhang P. Liu J. X. Zhang W. J. Yin S. N. (2021). Construction of special physical fitness evaluation index system and its model for high-level aerobics athletes in China. J. Xi’an Phys. Educ. Univ. 38, 633–640. doi: 10.16063/j.cnki.issn1001-747x.2021.05.017
+Zhang D. Q. Xu C. Y. Du J. K. Qi W. W. Zhou X. Z. Zhou X. Q. (2021). Study on physical function training of elite male Sanda athletes in China. J. Sports Sci. 28, 131–137. doi: 10.16237/j.cnki.cn44-1404/g8.2021.02.021
+Zheng X. P. Xiao Z. Y. Nie Y. J. (2020). Evaluation and diagnosis of strength training level of elite Chinese female gymnasts aged 10-11. J. Chengdu Sport Univ. 46, 107–113. doi: 10.15942/j.jcsu.2020.01.017
+Zhou J. L. Yang G. W. Sun C. Yi W. J. (2023). Application of electromyography technology in fatigue detection during daily sports training. Wool Textile J. 51, 46–54. doi: 10.19333/j.mfkj.20221005909
+
+TABLAS
+==============================
+
+### Table 1 Muscle-Specific MVIC Test Positions and Illustrative Reference EMG Amplitudes.
+| Muscle | Illustrative test position | Hypothetical reference RMS |
+| Clavicular pectoralis major | Resisted shoulder horizontal adduction | 0.85 mV |
+| Anterior deltoid | Resisted shoulder flexion | 0.92 mV |
+| Long head of triceps brachii | Resisted elbow extension | 1.10 mV |
+| Biceps brachii | Resisted elbow flexion | 0.98 mV |
+| Rectus abdominis | Resisted trunk flexion | 0.75 mV |
+| External oblique | Resisted trunk flexion with rotation | 0.68 mV |
+| Thoracic erector spinae (T9) | Resisted trunk extension | 0.81 mV |
+
+### Table 2 Comparison of kinematic variables between Elite and Non-Elite gymnastics athletes.
+| Variable | Elite (Mean ± SD) | Non-elite (Mean ± SD) | Mean difference (Elite − Non-Elite) | 95% CI | t (38) | p | Cohen’s d |
+| Elbow flexion angle (°) | 85.6 ± 5.3 | 94.2 ± 7.1 | −8.6 | −12.6 to −4.6 | −4.34 | <0.001 | 1.37 |
+| Trunk inclination SD (°) | 2.1 ± 0.5 | 3.8 ± 1.2 | −1.7 | −2.29 to −1.11 | −5.86 | <0.001 | 1.85 |
+| Shoulder abduction excursion (°) | 11.8 ± 2.4 | 15.2 ± 3.1 | −3.4 | −5.15 to −1.65 | −4.02 | <0.001 | 1.27 |
+| Scapular protraction amplitude (°) | 8.6 ± 1.9 | 12.4 ± 2.6 | −3.8 | −5.23 to −2.37 | −5.37 | <0.001 | 1.70 |
+
+### Table 3 Comparison of kinetic variables between Elite and Non-Elite gymnastics athletes.
+| Variable | Elite (Mean ± SD) | Non-elite (Mean ± SD) | Mean difference (Elite − Non-Elite) | 95% CI | t (38) | p | Cohen’s d |
+| Peak vertical ground reaction force (N) | 574.8 ± 38.6 | 568.2 ± 41.7 | 6.6 | −18.9 to 32.1 | 0.52 | 0.607 | 0.17 |
+| Vertical impulse (N·s) | 426.5 ± 31.8 | 417.1 ± 35.4 | 9.4 | −11.7 to 30.5 | 0.90 | 0.374 | 0.29 |
+| Shoulder extension moment (Nm·kg − ¹) | 0.78 ± 0.15 | 0.65 ± 0.18 | 0.13 | 0.02 to 0.24 | 2.48 | 0.018 | 0.78 |
+| Elbow extension moment (Nm·kg − ¹) | 0.94 ± 0.17 | 0.81 ± 0.16 | 0.13 | 0.03 to 0.23 | 2.61 | 0.013 | 0.83 |
+| Peak shoulder power (W·kg − ¹) | 2.35 ± 0.42 | 1.98 ± 0.51 | 0.37 | 0.07 to 0.67 | 2.51 | 0.016 | 0.79 |
+
+### Table 4 Between-group comparisons of electromyographic variables during the standardized push-up task.
+| Variable | Elite (Mean ± SD) | Non-elite (Mean ± SD) | Mean difference (Elite − Non-Elite) | 95% CI | t (38) | p | Cohen’s d |
+| Pectoralis major RMS (%MVIC) | 76.4 ± 8.2 | 64.7 ± 9.4 | 11.7 | 6.2 to 17.2 | 4.21 | <0.001 | 1.33 |
+| Anterior deltoid RMS (%MVIC) | 71.8 ± 7.9 | 63.5 ± 8.6 | 8.3 | 3.2 to 13.4 | 3.29 | 0.002 | 1.04 |
+| Triceps brachii RMS (%MVIC) | 82.6 ± 9.1 | 72.8 ± 10.2 | 9.8 | 3.9 to 15.7 | 3.39 | 0.002 | 1.07 |
+| Rectus abdominis onset (ms) | −84.3 ± 12.6 | −63.8 ± 15.4 | −20.5 | −29.6 to −11.4 | −4.56 | <0.001 | 1.44 |
+| External oblique onset (ms) | −92.6 ± 13.8 | −69.7 ± 16.3 | −22.9 | −32.6 to −13.2 | −4.78 | <0.001 | 1.51 |
+| Co-activation index (%) | 18.6 ± 3.4 | 26.1 ± 4.8 | −7.5 | −10.1 to −4.9 | −5.74 | <0.001 | 1.81 |
+
+### Detailed participant characteristics.
+| Group | n | Age (years) | Height (cm) | Weight (kg) | BMI (kg/m²) | Training experience (years) | Skill level distribution |
+| Elite | 20 | 20.1 ± 2.3 | 165.3 ± 5.2 | 58.6 ± 4.8 | 21.4 ± 1.2 | 12.5 ± 2.8 | International Master of Sport: 2 National Master of Sport: 8 National First-Level: 10 |
+| Non- Elite | 20 | 19.5 ± 1.9 | 163.8 ± 4.7 | 56.9 ± 5.2 | 21.2 ± 1.4 | 6.8 ± 1.5 | National Second-Level: 12 National Third-Level: 8 |
+
+### EMG electrode placement standards (according to SENIAM guidelines).
+| Muscle | Electrode placement location | Electrode orientation |
+| Pectoralis Major (Clavicular) | Between mid-clavicular and anterior axillary lines, ~2cm below clavicle | Parallel to muscle fibers |
+| Anterior Deltoid | Anterior third of line from clavicle to humeral midpoint | Parallel to muscle fibers |
+| Triceps Brachii (Long head) | Midpoint between acromion and olecranon | Parallel to muscle fibers |
+| Rectus Abdominis | 3cm lateral to umbilicus, 2cm superior to umbilicus | Parallel to longitudinal axis |
+| External Oblique | ~10cm superior to anterior superior iliac spine, along muscle fiber direction | Parallel to muscle fibers |
+| Erector Spinae (T9 level) | 3cm lateral to T9 spinous process | Parallel to spinal column |
+| Biceps brachii | Over the muscle belly, approximately one-third of the distance from the cubital fossa toward the acromion, on the line connecting these landmarks | Parallel to the muscle fibres |

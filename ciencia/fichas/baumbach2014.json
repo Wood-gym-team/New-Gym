@@ -1,0 +1,32 @@
+{
+ "clave": "baumbach2014",
+ "titulo": "The influence of knee position on ankle dorsiflexion - a biometric study",
+ "autores": [
+  "Baumbach Sebastian F",
+  "Brumann Mareen",
+  "Binder Jakob",
+  "Mutschler Wolf",
+  "Regauer Markus",
+  "Polzer Hans"
+ ],
+ "anio": 2014,
+ "revista": "BMC Musculoskelet Disord",
+ "cita": "BMC Musculoskelet Disord. 2014 Jul 23;15:246. doi: 10.1186/1471-2474-15-246",
+ "doi": "10.1186/1471-2474-15-246",
+ "pmid": "25053374",
+ "pmcid": "PMC4118219",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4118219/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Con el peso encima, el tobillo se dobla 25 grados con la rodilla estirada y 39±7 con la rodilla doblada"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC4118219.txt",
+ "mapa_postura": [
+  "tobillo_carga"
+ ],
+ "otros_enlaces": []
+}

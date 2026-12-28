@@ -1,0 +1,30 @@
+{
+ "clave": "kowalski2021",
+ "titulo": "Shoulder electromyography activity during push-up variations: a scoping review",
+ "autores": [
+  "Kowalski Katie L",
+  "Connelly Denise M",
+  "Jakobi Jennifer M",
+  "Sadi Jackie"
+ ],
+ "anio": 2021,
+ "revista": "Shoulder Elbow",
+ "cita": "Shoulder Elbow. 2021 Jun 6;14(3):326–40. doi: 10.1177/17585732211019373",
+ "doi": "10.1177/17585732211019373",
+ "pmid": "35599715",
+ "pmcid": "PMC9121296",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9121296/",
+ "licencia": "CC BY-NC",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Los estudios de flexiones en correas ponen las manillas a unos 10 cm del suelo"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": null,
+ "mapa_postura": [
+  "suspension_altura"
+ ],
+ "otros_enlaces": []
+}

@@ -1,0 +1,30 @@
+{
+ "clave": "vigotsky2015",
+ "titulo": "Effects of load on good morning kinematics and EMG activity",
+ "autores": [
+  "Vigotsky Andrew David",
+  "Harper Erin Nicole",
+  "Ryan David Russell",
+  "Contreras Bret"
+ ],
+ "anio": 2015,
+ "revista": "PeerJ",
+ "cita": "PeerJ. 2015 Jan 6;3:e708. doi: 10.7717/peerj.708",
+ "doi": "10.7717/peerj.708",
+ "pmid": "25653899",
+ "pmcid": "PMC4304869",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4304869/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Buenos días con cinco cargas: cadera cerca de 75 grados, rodilla entre 17 y 25 y zona lumbar entre 25 y 28"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC4304869.txt",
+ "mapa_postura": [
+  "buenos_dias"
+ ],
+ "otros_enlaces": []
+}

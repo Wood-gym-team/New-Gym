@@ -1,0 +1,25 @@
+{
+ "clave": "piering1993",
+ "titulo": "Electromyographic analysis of four popular abdominal exercises",
+ "autores": [
+  "Piering et al."
+ ],
+ "anio": 1993,
+ "revista": "J Athl Train",
+ "cita": "J Athl Train 1993",
+ "doi": null,
+ "pmid": "16558218",
+ "pmcid": null,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/16558218/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": null,
+ "resultado": [
+  "Comparó cuatro abdominales comunes midiendo la activación."
+ ],
+ "limites": "Mide activación; se leyó el resumen.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

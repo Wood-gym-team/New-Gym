@@ -1,0 +1,27 @@
+{
+ "clave": "ebben2011",
+ "titulo": "Kinetic analysis of several variations of push-ups",
+ "autores": [
+  "Ebben et al."
+ ],
+ "anio": 2011,
+ "revista": "ISBS, actas",
+ "cita": "ISBS, actas",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/4457",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": "23 adultos",
+ "resultado": [
+  "Parte del peso del cuerpo que se empuja en una flexión: normal 64 %; de rodillas 49 %; manos a 30 cm 55 %; manos a 60 cm 41 %; pies a 30 cm 70 %; pies a 60 cm 74 %."
+ ],
+ "limites": "Son promedios: cada cuerpo cambia un poco.",
+ "lectura": "texto",
+ "texto": null,
+ "mapa_postura": [
+  "flexion_altura"
+ ],
+ "otros_enlaces": []
+}

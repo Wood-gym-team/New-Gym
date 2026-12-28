@@ -1,0 +1,28 @@
+{
+ "clave": "evangelista2025",
+ "titulo": "Decoding the Contribution of Shoulder and Elbow Mechanics to Barbell Kinematics and the Sticking Region in Bench and Overhead Press Exercises: A Link-Chain Model with Single- and Two-Joint Muscles",
+ "autores": [
+  "Evangelista Paolo",
+  "Rum Lorenzo",
+  "Picerno Pietro",
+  "Biscarini Andrea"
+ ],
+ "anio": 2025,
+ "revista": "J Funct Morphol Kinesiol",
+ "cita": "J Funct Morphol Kinesiol. 2025 Aug 20;10(3):322. doi: 10.3390/jfmk10030322",
+ "doi": "10.3390/jfmk10030322",
+ "pmid": "40843853",
+ "pmcid": "PMC12372072",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12372072/",
+ "licencia": "CC BY",
+ "tipo": "modelo biomecánico",
+ "muestra": "modelo por computador",
+ "resultado": [
+  "En press de banca y press de hombro el hombro manda al partir y el tríceps al final."
+ ],
+ "limites": "Es un modelo, no una medición de crecimiento.",
+ "lectura": "texto",
+ "texto": "textos/PMC12372072.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

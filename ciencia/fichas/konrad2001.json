@@ -1,0 +1,27 @@
+{
+ "clave": "konrad2001",
+ "titulo": null,
+ "autores": [
+  "Konrad, Schmitz y Denner 2001"
+ ],
+ "anio": 2001,
+ "revista": null,
+ "cita": "Konrad, Schmitz y Denner 2001",
+ "doi": null,
+ "pmid": null,
+ "pmcid": "PMC155519",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC155519/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Comparó ejercicios de tronco, entre ellos subir derecho y subir llevando el codo hacia la rodilla contraria"
+ ],
+ "limites": "Falta copiar el título y los autores completos.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "curl_cruzado"
+ ],
+ "otros_enlaces": []
+}

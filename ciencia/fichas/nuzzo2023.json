@@ -1,0 +1,28 @@
+{
+ "clave": "nuzzo2023",
+ "titulo": "Maximal Number of Repetitions at Percentages of the One Repetition Maximum: A Meta-Regression and Moderator Analysis of Sex, Age, Training Status, and Exercise",
+ "autores": [
+  "Nuzzo James L.",
+  "Pinto Matheus D.",
+  "Nosaka Kazunori",
+  "Steele James"
+ ],
+ "anio": 2023,
+ "revista": "Sports Med",
+ "cita": "Sports Med. 2023 Oct 4;54(2):303–21. doi: 10.1007/s40279-023-01937-7",
+ "doi": "10.1007/s40279-023-01937-7",
+ "pmid": "37792272",
+ "pmcid": "PMC10933212",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10933212/",
+ "licencia": "CC BY",
+ "tipo": "metaanálisis",
+ "muestra": "269 estudios, cerca de 7.300 personas",
+ "resultado": [
+  "Cuántas repeticiones se logran al fallo con cada porcentaje del máximo. General: 95 % 3,3; 90 % 4,9; 85 % 7,2; 80 % 9,8; 75 % 12,4; 70 % 14,8; 65 % 17,1; 60 % 19,5. Banca: 2,6; 4,1; 6,2; 8,8; 11,5; 14,1; 16,6; 19,3. Prensa: 7,0; 8,7; 10,7; 13,1; 15,8; 19,0; 22,6; 26,7. (Tablas de las figuras 2, 3 y 4.)"
+ ],
+ "limites": "Varía mucho entre personas: al 80 %, 2,5 repeticiones de desviación.",
+ "lectura": "texto",
+ "texto": "textos/PMC10933212.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

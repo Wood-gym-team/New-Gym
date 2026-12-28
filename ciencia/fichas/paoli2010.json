@@ -1,0 +1,27 @@
+{
+ "clave": "paoli2010",
+ "titulo": "Different range of motion and electromyographical activity during military press",
+ "autores": [
+  "Paoli et al."
+ ],
+ "anio": 2010,
+ "revista": "J Strength Cond Res",
+ "cita": "J Strength Cond Res 2010",
+ "doi": "10.1519/jsc.0b013e3181d756ea",
+ "pmid": "20508462",
+ "pmcid": null,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/20508462/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": null,
+ "resultado": [
+  "Press militar sentado con el codo hasta 90, 135 y 180 grados: con el recorrido completo trabajan más casi todos los músculos"
+ ],
+ "limites": "Se leyó el resumen.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "press_recorrido"
+ ],
+ "otros_enlaces": []
+}

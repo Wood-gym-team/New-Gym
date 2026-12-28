@@ -1,0 +1,27 @@
+{
+ "clave": "lee2014",
+ "titulo": "Different hip rotations influence hip abductor muscles activity during isometric side-lying hip abduction",
+ "autores": [
+  "Lee et al."
+ ],
+ "anio": 2014,
+ "revista": "J Electromyogr Kinesiol",
+ "cita": "J Electromyogr Kinesiol 2014",
+ "doi": "10.1016/j.jelekin.2014.01.008",
+ "pmid": "24560168",
+ "pmcid": null,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/24560168/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": null,
+ "resultado": [
+  "Acostado de lado, con la pierna girada hacia adentro trabaja más el glúteo medio que con la punta del pie hacia arriba"
+ ],
+ "limites": "Se leyó el resumen.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "abduccion_giro"
+ ],
+ "otros_enlaces": []
+}

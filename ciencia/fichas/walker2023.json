@@ -1,0 +1,30 @@
+{
+ "clave": "walker2023",
+ "titulo": "Comparison of Muscle Activity During a Ring Muscle Up and a Bar Muscle Up",
+ "autores": [
+  "Walker Cody W.",
+  "Bruenger Adam J.",
+  "Tucker W. Steven",
+  "Lee Hyung Rock"
+ ],
+ "anio": 2023,
+ "revista": "Int J Exerc Sci",
+ "cita": "Int J Exerc Sci. 2023 Dec 1;16(1):1451–60. doi: 10.70252/FJQL7859",
+ "doi": "10.70252/FJQL7859",
+ "pmid": "38288256",
+ "pmcid": "PMC10824315",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824315/",
+ "licencia": "CC BY-ND",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Muscle-up en barra y en anillas en 10 hombres: midió los músculos en cada parte del movimiento"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": null,
+ "mapa_postura": [
+  "muscle_up"
+ ],
+ "otros_enlaces": []
+}

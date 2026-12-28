@@ -1,0 +1,31 @@
+{
+ "clave": "refalo2022",
+ "titulo": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis",
+ "autores": [
+  "Refalo Martin C.",
+  "Helms Eric R.",
+  "Trexler Eric. T.",
+  "Hamilton D. Lee",
+  "Fyfe Jackson J."
+ ],
+ "anio": 2022,
+ "revista": "Sports Med",
+ "cita": "Sports Med. 2022 Nov 5;53(3):649–65. doi: 10.1007/s40279-022-01784-y",
+ "doi": "10.1007/s40279-022-01784-y",
+ "pmid": "36334240",
+ "pmcid": "PMC9935748",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9935748/",
+ "licencia": "CC BY",
+ "tipo": "metaanálisis",
+ "muestra": "15 estudios",
+ "resultado": [
+  "Llegar al fallo no hizo crecer más que quedarse cerca (0,12, sin diferencia clara)."
+ ],
+ "limites": "Las definiciones de fallo varían entre estudios.",
+ "lectura": "texto",
+ "texto": "textos/PMC9935748.txt",
+ "mapa_postura": [],
+ "otros_enlaces": [
+  "https://dro.deakin.edu.au/articles/journal_contribution/Influence_of_Resistance_Training_Proximity-to-Failure_on_Skeletal_Muscle_Hypertrophy_A_Systematic_Review_with_Meta-analysis/22030796"
+ ]
+}
