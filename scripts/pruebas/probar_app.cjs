@@ -1076,13 +1076,17 @@ const PRUEBAS = {
     igual([await pg.locator('[data-slot="0"] [data-a="pesoGuia"]').count(), m.seVen >= 1], [1, true], `ejercicio nuevo (${nuevo}): se ven ${m.seVen}`);
   },
   // Quien no quiera el texto ni el botón los oculta ahí mismo, y sigue pudiendo cambiar de ejercicio (Franco 2026-12-27)
-  async 'el botón de sustituto se oculta y vuelve a verse con el ojo, en la misma rutina'({ pg }) {
+  async 'el mensaje de sustituto se oculta, quedan las flechas para cambiar y se puede volver a mostrar'({ pg }) {
     await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra'), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); });
     const van = () => pg.locator('.ej-cambia').count(), guardado = () => pg.evaluate(async () => { await cola; return (await DB.ajustes.leer()).guia?.cambiar; });
-    igual([await van(), await pg.locator('.ej-ojo').count()], [2, 1], 'a la vista; el ojo, solo en el ejercicio en curso');
-    await pg.locator('.ej-ojo').tap(); igual([await van(), await guardado(), await pg.locator('.ej-ojo').count()], [0, false, 2], 'se oculta en todos, queda guardado y el ojo sigue a la vista');
-    await pg.locator('.ej-ojo').first().tap(); igual([await van(), await guardado(), await pg.evaluate(() => S.exInfo)], [2, true, null], 'el ojo lo devuelve, sin abrir la ficha');
-    await pg.locator('.ej-ojo').tap(); await pg.evaluate(() => act('guiaNivel', 'principiante')); igual(await pg.evaluate(() => conAyuda('cambiar')), false, 'elegir la experiencia no lo vuelve a mostrar');
+    const flechas = pg.locator('.ej-flechas'), ocultar = pg.locator('.ej-ocultar'), mostrar = pg.locator('.cambia-sheet [data-a="cambiaVer"]');
+    igual([await van(), await ocultar.count(), await flechas.count()], [2, 1, 0], 'a la vista: sin flechas aparte, y «Ocultar mensaje» solo en el ejercicio en curso');
+    await ocultar.tap(); igual([await van(), await guardado(), await flechas.count()], [0, false, 2], 'se oculta en todos, queda guardado y salen las flechas');
+    await pg.locator('#avisoBreve button').tap(); igual([await van(), await guardado()], [2, true], 'Deshacer lo devuelve');
+    await pg.locator('.ej-cambia').first().tap(); igual(await mostrar.count(), 0, 'a la vista, la lista no ofrece mostrarlo'); await pg.evaluate(() => act('cambiaNo'));
+    await ocultar.tap(); await flechas.nth(1).tap(); igual(await pg.evaluate(() => [S.cambia, S.si, S.exInfo, conAyuda('cambiar')]), [1, 1, null, false], 'las flechas abren los reemplazos de su ejercicio, no la ficha ni el mensaje');
+    await mostrar.tap(); igual([await van(), await guardado(), await pg.evaluate(() => S.cambia)], [2, true, null], 'desde la lista se vuelve a mostrar');
+    await pg.evaluate(() => act('jump', 0)); await ocultar.tap(); await pg.evaluate(() => act('guiaNivel', 'principiante')); igual(await pg.evaluate(() => conAyuda('cambiar')), false, 'elegir la experiencia no lo vuelve a mostrar');
     await pg.evaluate(() => render()); await pg.locator('.ej-fila .opt').first().tap(); await pg.locator('[data-a="exInfoCambia"]').tap();
     await pg.locator('.cambia-sheet [data-a="cambiaPor"]').first().tap();
     igual(await pg.evaluate(() => exIdOf(0) !== 'press_banca_barra' && EX[exIdOf(0)].g === 'press_plano'), true, 'oculto, igual se cambia');
