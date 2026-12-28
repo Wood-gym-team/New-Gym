@@ -1096,6 +1096,20 @@ const PRUEBAS = {
     const nuevo = await pg.evaluate(() => Object.keys(EX).find(id => !EX[id].last && EX[id].g === 'press_plano' && !EX[id].cuerpo)), m = await mide(nuevo);
     igual([await pg.locator('[data-slot="0"] [data-a="pesoGuia"]').count(), m.seVen >= 1], [1, true], `ejercicio nuevo (${nuevo}): se ven ${m.seVen}`);
   },
+  // Al deslizar se perdían los títulos y una serie marcada quedaba como números sueltos: 0, 8, 2 (Franco 2026-12-28)
+  async 'kg, Reps y RIR siguen a la vista al deslizar, y tapan las series que pasan por detrás'({ pg }) {
+    await entrenar(pg); await marcar(pg); await pg.evaluate(() => { act('addSet'); act('addSet'); }); await espera(300);
+    for (const acabado of ['vidrio', 'liso']) for (const ancho of [320, 393]) {
+      await pg.setViewportSize({ width: ancho, height: 700 }); await pg.evaluate(a => { document.documentElement.dataset.acabado = a; scrollTo(0, 0); }, acabado); await espera(200);
+      await pg.evaluate(() => { const f = document.querySelectorAll('.cur-card .sl-swipe')[2].getBoundingClientRect(); scrollTo(0, scrollY + f.top - document.querySelector('.top').offsetHeight - 40); }); await espera(300);
+      igual(await pg.evaluate(() => {
+        const h = document.querySelector('.cur-card .sl-h'), c = h.getBoundingClientRect(), t = document.querySelector('.top').getBoundingClientRect();
+        return [Math.abs(c.top - t.bottom) <= 2, h.contains(document.elementFromPoint(c.left + c.width / 2, c.bottom - 6)), /^rgb\(/.test(getComputedStyle(h).backgroundColor)];
+      }), [true, true, true], `${acabado} en ${ancho}: pegados bajo el encabezado, encima y sin transparencia`);
+    }
+    // al terminar la tabla se van con ella: no quedan tapando el ejercicio siguiente
+    igual(await pg.evaluate(() => { const c = document.querySelector('.cur-card .setlist'); scrollTo(0, scrollY + c.getBoundingClientRect().bottom); return c.querySelector('.sl-h').getBoundingClientRect().bottom <= 1; }), true, 'se van con su tabla');
+  },
   // Quien no quiera el texto ni el botón los oculta ahí mismo, y sigue pudiendo cambiar de ejercicio (Franco 2026-12-27)
   async 'el mensaje de sustituto se oculta, quedan las flechas para cambiar y se puede volver a mostrar'({ pg }) {
     await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra'), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); });
