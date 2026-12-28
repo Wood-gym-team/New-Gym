@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Títulos fijos en la tabla de series: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-28). Mirar que kg, Reps y RIR queden bajo el encabezado al deslizar, sin saltos ni destellos.
 - [ ] **Barra del entrenamiento en curso y aviso a las 5 horas: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia que la app cerrara sola una sesión tras 12 horas sin movimiento. Mirar en Android que la barra no destelle al deslizar.
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sustitutos: que Italo o alguien que sepa de biomecánica revise las 92 familias** (2026-12-27, `docs/sustitutos.md`), y pasar el conector de IA a esas familias.
@@ -96,6 +97,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Claude (hilo «Aclarar tabla de series al deslizar», pedido por Franco) · Los títulos de la tabla de series quedan fijos
+
+- **Qué pasaba:** al deslizar, kg, Reps y RIR se perdían de vista, y una serie marcada, sin recuadros, quedaba como números sueltos.
+- **Qué se hizo:** los títulos se pegan bajo el encabezado mientras se ve su tabla, y la serie marcada conserva sus recuadros en verde suave. Con Liso se sacó una franja roja que se asomaba en las series marcadas: era el «Eliminar» de atrás.
+- **Queda pendiente:** probarlo en iPhone y Android y contarle a Italo.
+- **Commit:** el de esta entrada (rama `claude/project-thread-ky4d2w`).
 
 ## 2026-12-27 · Claude (hilo de Franco) · Las pruebas esperan a que cargue el historial
 

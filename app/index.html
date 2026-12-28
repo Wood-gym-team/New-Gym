@@ -1669,7 +1669,7 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 .setlist .sl-h .antes { font-size: var(--t-etiqueta); letter-spacing: 0; text-transform: none; }
 .sl-h .unit-sw { justify-self: center; padding: 1px; }
 .sl-h .unit-sw span { padding: 2px var(--e2); }
-.sl-h .unit-sw::after { inset: -10px -6px; }
+.sl-h .unit-sw::after { inset: -10px -6px -4px; } /* hacia abajo, hasta el borde: los títulos van encima y más taparía la primera casilla */
 .setlist .drop-t { font-size: var(--t-grafico); letter-spacing: 0; }
 .setlist .drop-x { justify-self: center; width: 44px; height: 44px; }
 main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-block: var(--e2) var(--e1); }
@@ -1911,11 +1911,17 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 @media (max-width: 350px) { .sec-t .eyebrow { font-size: var(--t-texto); } }
 /* tabla de series: solo la serie que toca lleva contorno */
 .setlist { border-color: transparent; background: transparent; }
-.sl-h { background: none; }
+/* kg, Reps y RIR quedan pegados bajo el encabezado mientras se ve su tabla (Franco, 2026-12-28). Va con clip y no con hidden,
+   que los soltaría; un celular que no lo conoce sigue como antes. El relleno es firme: las series pasan por detrás. */
+.setlist { overflow: clip; padding-bottom: 2px; } /* 2 px para que «+ Agregar serie» se toque entero */
+.setlist .sl-h { position: sticky; top: calc(var(--cab-alto, 69px) - 1px); z-index: 3; background: var(--entero, var(--surface)); box-shadow: inset 0 -1px var(--line); }
+.setlist .cell { scroll-margin-top: calc(var(--cab-alto, 69px) + 40px); }
 .setlist .cell { background: var(--liso-control); border-color: transparent; }
 .sl-row.cur .cell { border-color: var(--accent); background: var(--bg); }
-.sl-row.done .cell { background: transparent; }
+.sl-row.done .cell { background: color-mix(in srgb, var(--ok) 12%, transparent); color: color-mix(in srgb, var(--ok) 85%, var(--ink)); } /* sigue siendo una casilla, no un número suelto */
 .sl-row.done { background: color-mix(in srgb, var(--ok) 13%, transparent); }
+/* con Liso va entero: translúcido, se asomaba una franja roja del «Eliminar» que está detrás */
+:root:not([data-acabado="vidrio"]) .sl-swipe .sl-row.done { background: color-mix(in srgb, var(--ok) 13%, var(--surface)); }
 /* Hoy, arriba en Inicio */
 .hoy-c { display: flex; align-items: center; gap: var(--e3); padding: var(--e3) var(--e3) var(--e3) var(--e4); border-radius: var(--r-tarjeta); background: var(--liso-tarjeta); }
 .hoy-x { flex: 1; min-width: 0; }
@@ -3119,7 +3125,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
     : pgFoco ? r.querySelector(`button[data-a="${CSS.escape(pgFoco.dataset.a)}"]${pgFoco.dataset.v ? `[data-v="${CSS.escape(pgFoco.dataset.v)}"]` : ''}`) : null;
   pgDestino?.focus({ preventScroll: true });
   if (S.focusName) { S.focusName = false; const n = document.getElementById('rutName'); if (n) { n.focus(); n.select(); } }
-  setHp();
+  setHp(); seguirCab();
   if (S.irA) { const el = r.querySelector('#' + S.irA), top = r.querySelector('.top'); S.irA = null;
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0) - 4); }
   if (S.scrollVacio) { S.scrollVacio = false; const c = r.querySelector('#slotVacio'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
@@ -3220,6 +3226,10 @@ window.addEventListener('pagehide', () => guardarTodo());
 // al bajar, el encabezado achica el texto y agranda el muñeco (frente y espalda por separado)
 let hpRaf = 0;
 const setHp = () => { hpRaf = 0; const t = document.querySelector('.top'); if (t) t.style.setProperty('--hp', Math.min(1, Math.max(0, scrollY / 140)).toFixed(3)); };
+// Cuánto mide el encabezado: ahí se pegan los títulos de la tabla de series. Avisa el navegador, sin medir en cada deslizada.
+let cabVista = null;
+const cabMide = window.ResizeObserver && new ResizeObserver(() => { if (cabVista?.isConnected) document.documentElement.style.setProperty('--cab-alto', Math.floor(cabVista.getBoundingClientRect().height) + 'px'); });
+const seguirCab = () => { const t = document.querySelector('.top'); if (!cabMide || t === cabVista) return; cabMide.disconnect(); cabVista = t; if (t) cabMide.observe(t); };
 addEventListener('scroll', () => { if (!hpRaf) hpRaf = requestAnimationFrame(setHp); }, { passive: true });
 
 // Los arrastres de Editar rutina, la lista de rutinas y la semana están en arrastrar.js (2026-12-23)
