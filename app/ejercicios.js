@@ -8,7 +8,7 @@
 const EXC_GRUPOS = [
   { n: 'Pecho', m: ['pecho'], v: '175,150,470,330' },
   { n: 'Espalda', m: ['espalda', 'trap', 'lumbar'], v: '785,130,465,370' },
-  { n: 'Pierna', m: ['cuad', 'isq', 'adu', 'pant'], v: '215,470,390,610' },
+  { n: 'Pierna', m: ['cuad', 'isq', 'glu', 'adu', 'pant'], v: '215,470,390,610' },
   { n: 'Hombros', m: ['front', 'lat', 'post'], v: '160,130,500,300' },
   { n: 'Bíceps', m: ['bi', 'ante'], v: '137,200,542,360' },
   { n: 'Tríceps', m: ['tri'], v: '747,200,542,360' },
@@ -30,7 +30,8 @@ const EXZ_MUS = {
   'Bíceps': { m: ['bi'], v: '137,200,542,360' },
   'Antebrazo': { m: ['ante'], v: '137,330,542,300' },
   'Cuádriceps': { m: ['cuad'], v: '240,450,340,380' },
-  'Isquios y glúteos': { m: ['isq'], v: '845,400,350,450' },
+  'Glúteos': { m: ['glu'], v: '845,400,350,300' },
+  'Isquiotibiales': { m: ['isq'], v: '845,500,350,350' },
   'Aductores': { m: ['adu'], v: '240,470,340,300' },
   'Pantorrillas': { m: ['pant'], v: '845,720,350,330' },
   'Abdomen': { m: ['abs'], v: '270,250,280,280', sinEnf: 'oblicuos' },
@@ -43,7 +44,7 @@ const EXZ = [
   { n: 'Empuje', v: '137,30,542,540', secs: [['', ['Pecho', 'Hombros', 'Tríceps']]] },
   { n: 'Tirón', v: '747,30,541,540', secs: [['', ['Espalda', 'Trapecio', 'Hombro posterior', 'Bíceps', 'Antebrazo']]] },
   { n: 'Core', v: '137,30,542,540', secs: [['', ['Abdomen', 'Oblicuos', 'Lumbar']]] },
-  { n: 'Tren inferior', v: '262,470,296,610', secs: [['', ['Cuádriceps', 'Isquios y glúteos', 'Aductores', 'Pantorrillas']]] },
+  { n: 'Tren inferior', v: '262,470,296,610', secs: [['', ['Cuádriceps', 'Glúteos', 'Isquiotibiales', 'Aductores', 'Pantorrillas']]] },
 ];
 EXZ.forEach(z => { z.mus = z.secs.flatMap(([, ns]) => ns); z.m = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].m))]; z.fig = [...new Set(z.mus.flatMap(n => EXZ_MUS[n].fig || EXZ_MUS[n].m))]; });
 // obl va siempre explícito: así «Abdomen» pinta solo el centro y «Oblicuos» solo los costados
@@ -140,14 +141,14 @@ function exAccSheet() {
     ${(S.exAccDe || []).length ? `<button class="exa-volver" data-a="exAccAtras"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg>Volver</button>` : ''}
     <div class="exa-tit"><span class="eyebrow">${x.eq}</span><h2>${esc(x.n)}</h2></div>
     ${IMG[id] ? `<div class="exi-pics">${exMov(id)}</div>` : ''}
-    <div class="exa-mus"><div>${exiMus(x)}</div><div class="exi-fig">${exFoco(x)}</div></div>
+    <div class="exa-mus"><div class="exi-fig">${exFoco(x)}</div>${exiMus(x)}</div>
     ${(S.exAccDe || []).length ? porqueHtml(S.exAccDe.at(-1), id) : ''}
     ${curso ? `<button class="btn primary block" data-a="exAccHoy">Agregar a ${esc(RUT[S.rut].name)} (en curso)</button>` : ''}
     <button class="btn ${curso ? 'ghost' : 'primary'} block" data-a="exAccRut" aria-expanded="${!!S.exAccRut}">Agregar a una rutina</button>
     ${S.exAccRut ? `<div class="exa-ruts">${ruts.map(([r, k]) => `<button data-a="exAccRutGo" data-v="${k}">${esc(r.name)}</button>`).join('')}<button data-a="exAccNueva">+ Crear rutina nueva</button></div>` : ''}
     <button class="btn ghost block" data-a="empLibre" data-v="${id}">Entrenamiento rápido</button>
     <h3 class="exi-h">Ejercicios sustitutos</h3>
-    ${sus.length ? `<p class="small muted cambia-dif">Hacen el mismo movimiento. El % dice cuánto se parecen en movimiento y músculos. Toca uno para ver por qué.</p>${filas(sus)}` : ''}
+    ${sus.length ? `<p class="small muted cambia-dif">Hacen el mismo movimiento. Toca uno para ver qué cambia.</p>${filas(sus)}` : ''}
     ${cerca.ids.length ? `<span class="eyebrow alt-sec">Parecidos, no iguales</span><p class="small muted cambia-dif">${cerca.d}</p>${filas(cerca.ids)}` : ''}
     ${sus.length + cerca.ids.length ? '' : '<p class="small muted cambia-dif">Ningún otro ejercicio hace este mismo movimiento.</p>'}
     ${exiTecnica(id)}
@@ -168,7 +169,7 @@ function pickerHtml() {
     return prin.map(fila).join('') + (apoyo.length ? `<span class="eyebrow alt-sec">También lo trabajan</span>${apoyo.map(fila).join('')}` : '');
   }
   let list = Object.entries(EX).filter(([id, e]) => !used.includes(id) && filOk(id) && (!q || exCoincide(e, q)));
-  const par = {}; if (ref) { list.forEach(([id]) => { par[id] = parecido(DAY[S.ed].alts[0], id); }); list.sort((a, b) => par[b[0]] - par[a[0]]); }
+  const par = {}; if (ref) { list.forEach(([id]) => { par[id] = ordenPar(DAY[S.ed].alts[0], id); }); list.sort((a, b) => par[a[0]] - par[b[0]]); }
   // al agregar una opción, sin buscar nada, arriba van los que reemplazan mejor a la opción A (Italo 2026-12-10)
   let sug = '';
   if (ref && !q && S.cambiarK == null) {
@@ -186,10 +187,15 @@ function exFoco(e) {
   return `<span class="bf-fig">${window.MUNECO.html(lv, 'frente', true)}</span><span class="bf-fig">${window.MUNECO.html(lv, 'espalda', true)}</span>`;
 }
 // lo que comparten la ficha de la sesión (exInfoSheet) y la de la lista de ejercicios (exAccSheet)
+// Cada músculo dice qué lo respalda (Franco 2026-12-28): si creció en un estudio, si solo se midió activo, o si falta el estudio.
+// Al tocarlo se ve el dato y su fuente (data/evidencia-musculos.json y ciencia/).
+const EVID_TXT = { crecio: 'Creció', activo: 'Se activó', sin: 'Sin estudio' };
+const evidDe = (x, m) => CATALOGO.EVID[x.g]?.[m] || { n: 'sin', t: 'No encontramos un estudio que lo mida en este movimiento', f: [] };
 function exiMus(x) {
-  const mus = (l, clase, t) => l.length ? `<p class="exi-mus ${clase}"><i aria-hidden="true"></i><span><b>${t}:</b> ${l.map(m => MUS[m]).join(', ')}</span></p>` : '';
-  return mus(x.p, '', 'Principal') + mus(x.s, 'sec', 'Secundario');
+  const fila = (m, sec) => { const v = evidDe(x, m); return `<details class="ev-m"><summary><i class="${sec ? 'sec' : ''}" aria-hidden="true"></i><span><b>${MUS[m]}</b><small>${sec ? 'De apoyo' : 'Principal'}</small></span><span class="ev-chip ${v.n}">${EVID_TXT[v.n]}</span></summary><div><p>${esc(v.t)}.</p>${v.f.map(fuenteLink).join('')}</div></details>`; };
+  return `<div class="ev-lista">${x.p.map(m => fila(m)).join('')}${x.s.map(m => fila(m, true)).join('')}</div>`;
 }
+const fuenteLink = k => { const f = FUENTES[k]; return f ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.a)}</a>` : ''; };
 function exiTecnica(id) {
   const t = TEC[id] || { como: [EX[id].tec], ojo: [] };
   return `<h3 class="exi-h">Cómo se hace</h3><ol class="exi-l">${t.como.map(c => `<li>${c}</li>`).join('')}</ol>
@@ -202,8 +208,8 @@ function exInfoSheet(id) {
     <span class="eyebrow">${x.eq}</span><h2>${x.n}</h2>
     ${IMG[id] ? `<div class="exi-pics">${exMov(id)}</div>` : ''}
     ${enSesion && !conAyuda('cambiar') ? '<button class="btn ghost block" data-a="exInfoCambia">Cambiar a un ejercicio sustituto</button>' : ''}
-    <div>${exiMus(x)}</div>
     <div class="exi-fig">${exFoco(x)}</div>
+    ${exiMus(x)}
     ${exiTecnica(id)}
     ${enSesion && conAyuda('cambiar') && DAY[S.exInfoSlot].alts.length > 1 ? '<button class="btn ghost block" data-a="exInfoOcupada">Está ocupado: usar un reemplazo</button>' : ''}
     <button class="btn primary block" data-a="exInfoClose">Entendido</button>
@@ -285,7 +291,7 @@ const EJERCICIOS_ACC = {
       S.pick = null; S.insBi = false; return;
     }
     if (S.pick === 'new') {
-      DAY.push({ id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts: [v] });
+      DAY.push({ id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: prioDe(e), type: e.comp ? 'comp' : 'iso', alts: [v] });
       S.ed = null; S.edAncla = null; S.irNuevo = true;
       S.pick = null; resetSession(); return;
     } else if (S.cambiarK != null) {

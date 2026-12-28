@@ -1,8 +1,7 @@
 // ---------- Por qué se parece un sustituto (Franco 2026-12-28) ----------
 // «no quiero que tenga tanto texto… más explicación visual». Hubo un radar, pero sus variables no se entendían a la primera.
-// Ahora son las dos partes del porcentaje, movimiento y músculos: cada una con su barra, los dos ejercicios lado a lado y
-// una frase con lo que se hace en ellos. Todo sale de la misma cuenta que ordena la lista (movCambia y musCuenta, en
-// editar-rutina.js). Se carga antes que el código principal: usa S, EX, etc. solo dentro de funciones.
+// Ahora son dos partes, movimiento y músculos: si es igual o cambia, los dos ejercicios lado a lado y una frase. Hubo también
+// un porcentaje, que se sacó porque sus pesos no salían de un estudio. Todo sale de movCambia y musCuenta (editar-rutina.js). Se carga antes que el código principal: usa S, EX, etc. solo dentro de funciones.
 const EST = CATALOGO.ESTUDIOS, MOVIMIENTO = CATALOGO.MOVIMIENTO;
 const minus = t => t[0].toLowerCase() + t.slice(1), eqTxt = e => e.eq === 'Smith' ? 'Smith' : minus(e.eq);
 const listaY = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0] || '';
@@ -13,9 +12,8 @@ const CAMBIO_TXT = {
   cuerpo: (a, b) => mueveCuerpo(b) ? 'mueves tu propio cuerpo' : 'mueves una carga y no tu cuerpo',
   segundos: (a, b) => b.seg ? 'aguantas en vez de repetir' : 'repites en vez de aguantar',
 };
-const pqNivel = p => p >= 95 ? 'Casi idéntico' : p >= 85 ? 'Muy parecido' : p >= 70 ? 'Parecido' : 'Cambia bastante';
 function porqueMov(a, b) {
-  const cambia = movCambia(a, b), hay = k => cambia.some(x => x[0] === k), otros = Object.keys(CAMBIO_TXT).filter(k => hay(k) && !(k === 'equipo' && hay('cuerpo') && [a.eq, b.eq].includes('Sin máquina'))).map(k => CAMBIO_TXT[k](a, b));
+  const cambia = movCambia(a, b), hay = k => cambia.includes(k), otros = Object.keys(CAMBIO_TXT).filter(k => hay(k) && !(k === 'equipo' && hay('cuerpo') && [a.eq, b.eq].includes('Sin máquina'))).map(k => CAMBIO_TXT[k](a, b));
   return (hay('familia') ? `Aquí <b>${MOVIMIENTO[b.g]}</b>. En el tuyo, ${MOVIMIENTO[a.g]}.` : `En los dos <b>${MOVIMIENTO[a.g]}</b>${hay('variante') ? ', con otra postura o agarre' : ''}.`)
     + (otros.length ? ` Cambia: ${listaY(otros)}.` : '');
 }
@@ -37,14 +35,14 @@ function estudioHtml(k, idA, idB) {
     <a href="${esc(e.url)}" target="_blank" rel="noopener">Ver estudio: ${esc(e.autor)}, ${e.anio}</a></div>`;
 }
 function porqueHtml(idA, idB) {
-  const a = EX[idA], b = EX[idB], total = parecido(idA, idB), est = estudioDe(idA, idB);
-  const parte = (t, v, dibujo, frase) => `<div class="pq-parte"><p class="pq-cab"><b>${t}</b><b>${Math.round(100 * v)}&nbsp;%</b></p><div class="pq-barra" aria-hidden="true"><i style="width:${100 * v}%"></i></div>${dibujo}<p>${frase}</p></div>`;
+  const a = EX[idA], b = EX[idB], c = musCuenta(a, b), est = estudioDe(idA, idB);
+  const parte = (t, v, igual, dibujo, frase) => `<div class="pq-parte"><p class="pq-cab"><b>${t}</b><b class="pq-chip${igual ? ' igual' : ''}">${v}</b></p>${dibujo}<p>${frase}</p></div>`;
   const dos = f => `<div class="pq-dos">${f(idA, a)}${f(idB, b)}</div>`;
   return `<section class="pq" aria-label="Por qué se parece">
-    <h3 class="pq-tit"><b>${total}&nbsp;%</b><span>${pqNivel(total)}<small>a ${esc(a.n)}</small></span></h3>
-    ${parte('Mismo movimiento', parecidoMov(a, b), dos((id, e) => `<figure>${IMG[id] ? exMov(id) : ''}<figcaption><small>${id === idA ? 'Tu ejercicio' : 'Sustituto'}</small>${esc(e.n)}</figcaption></figure>`), porqueMov(a, b))}
-    ${parte('Mismos músculos', parecidoMus(a, b), dos((id, e) => `<div class="exi-fig">${exFoco(e)}</div>`) + `<p class="pq-ley" aria-hidden="true"><i></i>Principal${a.s.length + b.s.length ? '<i class="sec"></i>De apoyo' : ''}</p>`, porqueMus(a, b))}
+    <h3 class="pq-tit"><span>${NIVEL_PAR[nivelPar(a, b)]}<small>${['que', 'que', 'a', 'distinto a'][nivelPar(a, b)]} ${esc(a.n)}</small></span></h3>
+    ${parte('Movimiento', a.g === b.g ? 'Igual' : 'Cambia', a.g === b.g, dos((id, e) => `<figure>${IMG[id] ? exMov(id) : ''}<figcaption><small>${id === idA ? 'Tu ejercicio' : 'Sustituto'}</small>${esc(e.n)}</figcaption></figure>`), porqueMov(a, b))}
+    ${parte('Músculos', c.distintos ? `${c.comunes.length} en común` : 'Los mismos', !c.distintos, dos((id, e) => `<div class="exi-fig">${exFoco(e)}</div>`) + `<p class="pq-ley" aria-hidden="true"><i></i>Principal${a.s.length + b.s.length ? '<i class="sec"></i>De apoyo' : ''}</p>`, porqueMus(a, b))}
     ${est ? estudioHtml(est, idA, idB) : ''}
-    <details class="pq-como"><summary>Cómo se calcula</summary><p>60 % movimiento y 40 % músculos. Es una estimación de Woodgym basada en estudios, no una medición.</p></details>
+    <details class="pq-como"><summary>En qué orden salen</summary><p>Primero el mismo ejercicio con otro equipo, después el mismo movimiento y al final los parecidos. No llevan porcentaje: ningún estudio dice cuánto vale cada diferencia.</p></details>
   </section>`;
 }

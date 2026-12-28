@@ -134,6 +134,9 @@ function volumenSemana({ filas }) {
   </div>`;
 }
 // Editar las metas de series por semana de cada músculo (Italo 2026-12-16). Se guardan en la cuenta al cerrar.
+// Metas según los años de experiencia (Franco 2026-12-28): las elige la persona; las de partida siguen siendo META_BASE
+const metasPara = k => Object.fromEntries(Object.keys(META_BASE).map(m => [m, [...SERIES_NIVEL[k]]]));
+const metasNivel = k => JSON.stringify(metasPara(k)) === JSON.stringify(Object.fromEntries(Object.keys(META_BASE).filter(m => META[m]).map(m => [m, META[m]]))) && Object.keys(META).length === Object.keys(META_BASE).length;
 function metasContenido() {
   const total = Object.values(META).reduce((t, r) => t + r[0], 0);
   const fila = m => { const r = META[m]; return `<div class="meta-fila${r ? '' : ' sin'}">
@@ -146,6 +149,9 @@ function metasContenido() {
   const iguales = !Object.keys(metasPropias()).length;
   return `<p class="small muted">Mínimo de series duras por músculo · <b class="num">${fmt(total)}</b> en total</p>
     <label class="meta-com"><input type="checkbox" data-a="comodinAparte" ${S.comodinAparte ? 'checked' : ''}><span><b>Cumplir sin el día comodín</b><span class="small muted">Tu IA arma la semana para llegar a las metas sin contar lo que pones el día de Series pendientes</span></span></label>
+    <div class="metas-nivel"><b>¿Hace cuánto entrenas?</b>
+      <div class="seg">${Object.keys(NIVELES).map(k => `<button class="${metasNivel(k) ? 'on' : ''}" data-a="metasNivel" data-v="${k}" aria-pressed="${metasNivel(k)}">${{ principiante: 'Menos de 1 año', intermedio: '1 a 4 años', avanzado: 'Más de 4' }[k]}<small>${SERIES_NIVEL[k].join(' a ')} series</small></button>`).join('')}</div>
+      <p class="small muted">Pone la misma meta en todos. Es la recomendación de Jeff Nippard; con cerca de 10 ya se crece bien (ACSM, 2026).</p><div class="fte">${fuenteLink('nippard_series')}</div></div>
     ${grupos}
     <div class="metas-pie">
       <button class="btn block" data-a="metasPartida" ${iguales ? 'disabled' : ''}>Volver a las de partida</button>
@@ -162,12 +168,12 @@ function bodySheet() {
 }
 function bodyContenido() {
   const mode = S.bodyMode || 'hoy', lv = bodyLevels(mode);
-  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front' && !META.front)).map(m => `<div><span>${MUS[m]}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
+  const rows = Object.keys(MUS).filter(m => lv[m] && !(mode === 'semana' && m === 'front' && !META.front)).map(m => `<div><span>${MUS[m]}${mode === 'semana' && lv[m].a ? `<small>${partesTxt(directasSemana(m), lv[m].a)}</small>` : ''}</span><span class="muted">${fmt(lv[m].a)}/${fmt(lv[m].b)}</span></div>`).join('');
   return `<div class="seg"><button class="${mode==='hoy'?'on':''}" data-a="bodyMode" data-v="hoy">Hoy</button><button class="${mode==='semana'?'on':''}" data-a="bodyMode" data-v="semana">Semana</button></div>
     <div class="body-big">${window.MUNECO.html(lv)}</div>
     <div class="mus-scale"><span>0%</span><i></i><span>100%</span></div>
     <div class="mus-list">${rows || '<span class="muted">Nada planificado.</span>'}</div>
-    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy, cada una según su fuerza estimada frente a tu mejor marca (una serie a tu mejor marca cuenta 1; sin peso, 0). Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo semanal de cada músculo.'}</p>`;
+    <p class="small muted">${mode === 'hoy' ? 'Series hechas sobre las que tocan hoy, cada una según su fuerza estimada frente a tu mejor marca (una serie a tu mejor marca cuenta 1; sin peso, 0). Principal cuenta 1, secundario 0,5.' : 'Series de la semana sobre el mínimo de cada músculo. Una directa cuenta 1 y una de apoyo, 0,5: fue la forma de contar que mejor explicó cuánto crece el músculo (Pelland, 2026).'}</p>`;
 }
 
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
@@ -217,6 +223,7 @@ const INICIO_ACC = {
     else META[m] = [n, n + (r ? Math.max(0, r[1] - r[0]) : 2)];
   },
   metasPartida() { META = { ...META_BASE }; },
+  metasNivel(k) { if (SERIES_NIVEL[k]) META = metasPara(k); },
   comodinAparte() { S.comodinAparte = !S.comodinAparte; rehacerPend(); const v = S.comodinAparte; enCola(() => DB.ajustes.guardar({ comodinAparte: v })); },
   metasCerrar() {
     S.metasVer = false; if (S.pag === 'metas') S.pag = null;

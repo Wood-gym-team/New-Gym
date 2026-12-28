@@ -20,20 +20,21 @@ import { z } from 'npm:zod@^4.3.6'
 
 import catalogo from './catalogo.json' with { type: 'json' }
 
-type Ej = { n: string; eq: string; p: string[]; s: string[]; comp: boolean; fat: string; pat: string; tec: string; cuerpo?: number; seg?: number }
+type Ej = { n: string; eq: string; p: string[]; s: string[]; comp: boolean; b?: number; g?: string; pat: string; tec: string; cuerpo?: number; seg?: number }
 const MUS = catalogo.MUS as Record<string, string>
 const EX = catalogo.EX as Record<string, Ej>
 
 // Metas semanales por defecto (series duras ponderadas). Las mismas de META_BASE en app/index.html;
 // cada cuenta puede cambiarlas y quedan en ajustes.datos.metas.
 const META_BASE: Record<string, [number, number]> = {
-  espalda: [14, 16], pecho: [12, 14], cuad: [10, 12], isq: [10, 12], lat: [8, 10], post: [8, 10], tri: [8, 10], bi: [8, 10], pant: [6, 8],
+  espalda: [14, 16], pecho: [12, 14], cuad: [10, 12], isq: [10, 12], glu: [10, 12], lat: [8, 10], post: [8, 10], tri: [8, 10], bi: [8, 10], pant: [6, 8],
 }
 // Igual que metasDe() en la app: ajustes.datos.metas guarda solo lo que cambió respecto a META_BASE,
 // con null para "sin meta". Devuelve solo los músculos que tienen meta.
 type Metas = Record<string, [number, number] | null>
 function metasDe(propias?: Metas | null): Record<string, [number, number]> {
   const m: Metas = { ...META_BASE, ...(propias || {}) }
+  if (propias && 'isq' in propias && !('glu' in propias)) m.glu = m.isq // eran un solo grupo hasta el 2026-12-28
   const out: Record<string, [number, number]> = {}
   for (const [k, r] of Object.entries(m)) {
     if (!MUS[k] || !Array.isArray(r) || !(+r[0] > 0)) continue
@@ -43,9 +44,9 @@ function metasDe(propias?: Metas | null): Record<string, [number, number]> {
 }
 function metasPropias(metas: Record<string, [number, number]>): Metas {
   const o: Metas = {}
-  for (const k of Object.keys(MUS)) {
+  for (const k of Object.keys(MUS).sort((a, b) => +(a === 'glu') - +(b === 'glu'))) {
     const a = metas[k] || null, b = META_BASE[k] || null
-    if (JSON.stringify(a) !== JSON.stringify(b)) o[k] = a
+    if (JSON.stringify(a) !== JSON.stringify(b) || (k === 'glu' && 'isq' in o)) o[k] = a
   }
   return o
 }
@@ -57,10 +58,11 @@ const listaMetas = (metas: Record<string, [number, number]>) =>
 const INSTRUCCIONES = `Woodgym es una app de registro de gimnasio en español de Chile.
 Conceptos: una rutina tiene slots; cada slot es un hueco por patrón de movimiento con hasta 3 alternativas equivalentes (A/B/C) por si la máquina está ocupada.
 Serie dura: a RIR 0-3. El volumen se cuenta por músculo y semana: el músculo principal suma 1 serie y cada secundario 0,5.
-Regla de progresión: cada serie a 1-2 RIR dentro del rango de reps; es normal que las reps bajen de serie en serie. Se sube el peso (~5-8 % o el mínimo del equipo) cuando la ÚLTIMA serie llega al tope del rango con 1-2 RIR.
+Regla de progresión: cada serie a 1-2 RIR dentro del rango de reps; es normal que las reps bajen de serie en serie. Se sube el peso (6 % o el mínimo del equipo; ACSM 2009 recomienda entre 2 y 10 %) cuando la ÚLTIMA serie llega al tope del rango con 1-2 RIR.
 Las rutinas no tienen días numerados ni orden: la persona elige qué rutina hace cada día.
-Fuerza estimada (1RM estimado) = peso × (1 + (reps + RIR) / 30).
-Ejercicios por tiempo (por_tiempo en ver_ejercicios: plancha, plancha lateral, pinza de discos, paseo del granjero y escaladores): se anotan segundos y no llevan RIR ni fuerza estimada. La meta es un rango de segundos (de partida, 20 a 40); al llegar al tope en la última serie se sube el peso si llevan peso, o los segundos si no.
+Fuerza estimada (1RM estimado): sale de cuántas repeticiones se logran al fallo con cada parte del máximo (Nuzzo 2023). Sin RIR no se calcula.
+Todo lo que digas sobre entrenar tiene que salir de un estudio o un libro reconocido; si no lo hay, dilo y no lo inventes.
+Ejercicios por tiempo (por_tiempo en ver_ejercicios: plancha, plancha lateral, pinza de discos, paseo del granjero y escaladores): se anotan segundos y no llevan RIR ni fuerza estimada. La meta es un rango de segundos que pone la persona (puede no tener); al llegar al tope en la última serie se sube el peso si llevan peso, o los segundos si no.
 Usa solo ejercicios del catálogo (ver_ejercicios) y sus ids. Habla simple, sin jerga, en español de Chile.
 No inventes datos de entrenamiento: si no hay registros, dilo. No das consejo médico.
 Rutinas y metas: la persona tiene una meta de series duras por semana para cada músculo (ver_metas). Cada vez que armes, crees o edites una rutina, antes de guardarla revisa con revisar_volumen cómo queda la semana completa (todas sus rutinas, con la nueva o la editada en vez de la anterior) contra esas metas. Si la persona eligió cumplir sus metas sin su día comodín (revisar_volumen lo indica), lo que va ese día no cuenta y las metas se tienen que cumplir con los otros días. Si algún músculo queda bajo su mínimo, o claramente sobre su máximo, díselo en simple (músculo, series que quedarían y su meta) y pregúntale qué prefiere: ajustar la rutina (propón cambios concretos: más o menos series, o un ejercicio para ese músculo), ajustar sus metas (con cambiar_metas) o dejarlo así. No decidas por la persona ni cambies sus metas sin que lo pida. Si todo calza, dilo en una línea y sigue.`
@@ -68,8 +70,15 @@ Rutinas y metas: la persona tiene una meta de series duras por semana para cada 
 const texto = (t: string) => ({ content: [{ type: 'text' as const, text: t }] })
 const json = (d: unknown) => texto(JSON.stringify(d))
 const kg = (peso: number | null, unidad: string) => (peso == null ? null : unidad === 'lb' ? Math.round((peso / 2.20462) * 100) / 100 : +peso)
-const fuerza = (pesoKg: number | null, reps: number | null, rir: number | null) =>
-  pesoKg && pesoKg > 0 && reps ? Math.round(pesoKg * (1 + (reps + (rir ?? 2)) / 30) * 10) / 10 : null
+// Igual que maxEstimado() en app/ciencia.js
+const FUERZA = catalogo.FUERZA as unknown as Record<string, number[]> & { familias: Record<string, string> }
+const fuerza = (id: string, pesoKg: number | null, reps: number | null, rir: number | null) => {
+  if (!pesoKg || pesoKg <= 0 || !reps || rir == null) return null
+  const t = FUERZA[FUERZA.familias[EX[id]?.g ?? ''] ?? 'general'], p = FUERZA.porcentaje, n = reps + rir
+  if (n > t[t.length - 1]) return null
+  const i = Math.max(1, t.findIndex((r) => n <= r))
+  return Math.round(pesoKg / ((p[i - 1] + ((p[i] - p[i - 1]) * (n - t[i - 1])) / (t[i] - t[i - 1])) / 100) * 10) / 10
+}
 // Donde se mueve el cuerpo (dominadas, fondos, muscle-up), la app guarda aparte el peso corporal y la ayuda de una banda
 // (negativa): va en `aviso_orden`, igual que serieDesdeNube() en app/datos/remoto.js.
 const SERIE_CUERPO = 'woodgym:dominadas:v1:'
@@ -177,13 +186,13 @@ const idsMalos = (ejercicios: EjRutina[]) => {
 // conserva su id y lo demás que la app le haya puesto: las series ya anotadas apuntan a ese id.
 function armarSlot(x: EjRutina, antes?: Slot): Slot {
   const alts = [...new Set(x.alternativas)], e = EX[alts[0]]
-  const s0 = x.seg_min ?? antes?.seg?.[0] ?? 20, s1 = x.seg_max ?? antes?.seg?.[1] ?? 40
+  const s0 = x.seg_min ?? antes?.seg?.[0] ?? x.seg_max ?? 0, s1 = x.seg_max ?? antes?.seg?.[1] ?? x.seg_min ?? 0
   return {
     ...(antes ?? {}),
     id: antes?.id ?? crypto.randomUUID(), name: e.n, sets: x.series,
     reps: [Math.min(x.reps_min, x.reps_max), Math.max(x.reps_min, x.reps_max)],
     ...(x.seg_min != null || x.seg_max != null ? { seg: [Math.min(s0, s1), Math.max(s0, s1)] as [number, number] } : {}),
-    prio: e.fat === 'alta' ? 'alta' : e.comp ? 'media' : 'baja', type: e.comp ? 'comp' : 'iso', alts,
+    prio: e.comp ? (e.b ? 'alta' : 'media') : 'baja', type: e.comp ? 'comp' : 'iso', alts,
   }
 }
 
@@ -249,7 +258,7 @@ Deno.serve(
               const rutinas = (data ?? []).map((r: { id: string; nombre: string; slots: Array<Record<string, unknown>> }) => ({
                 id: r.id, nombre: r.nombre,
                 ejercicios: (r.slots || []).map((d) => ({
-                  series: d.sets, reps: d.reps, ...(((d.alts as string[]) || []).some((id) => EX[id]?.seg) ? { segundos: d.seg ?? [20, 40] } : {}),
+                  series: d.sets, reps: d.reps, ...(((d.alts as string[]) || []).some((id) => EX[id]?.seg) ? { segundos: d.seg ?? 'sin meta' } : {}),
                   alternativas: ((d.alts as string[]) || []).map((id, k) => ({ opcion: 'ABC'[k] || '', id, nombre: nombreEj(id) })),
                 })),
               }))
@@ -342,7 +351,7 @@ Deno.serve(
                   for (const m of e.s) v[m] = (v[m] || 0) + 0.5
                   volumen.set(w, v)
                 }
-                const f = e?.seg ? null : fuerza(carga(s), s.reps, s.rir)
+                const f = e?.seg ? null : fuerza(s.ejercicio_id, carga(s), s.reps, s.rir)
                 if (f) {
                   const b = mejor.get(s.ejercicio_id) || {}
                   b[w] = Math.max(b[w] || 0, f)

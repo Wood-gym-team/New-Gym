@@ -174,12 +174,13 @@ const PRUEBAS = {
     await escribir(62.5); await cambiar(0); igual((await peso())[0], 24, 'vuelve al de la mancuerna');
     await poner(['press_banca_mancuernas', 'press_banca_barra']);
     await escribir(24); await marcar(pg, { r: 8 }); await cambiar(1);
-    igual(await peso(), [47.5, 24, 47.5, 47.5], 'sin historial, dos mancuernas');
+    igual(await peso(), [57.5, 24, 57.5, 57.5], 'sin historial: en la barra se levanta más que con dos mancuernas');
     igual(await pg.evaluate(() => document.querySelector('.cur-card').innerText.includes('24 kg por mano')), true, 'dice de dónde sale');
     igual(await pg.evaluate(() => { const v = resumenSesion().vol; S.logs = [{ ex: 'pullover_mancuerna', si: S.si, w: 20, r: 10, rir: 2, drops: [{ w: 10, r: 5 }] }, { ex: 'press_banca_barra', si: S.si, w: 60, r: 10, rir: 2 }]; return [v, resumenSesion().vol]; }), [384, 850], 'peso movido');
     await poner(['press_banca_barra', 'press_banca_mancuernas'], true); await cambiar(1);
-    igual((await peso())[0], 30, 'de barra a mancuernas, la mitad');
-    igual(await pg.evaluate(() => { EX.press_banca_barra.last = { w: 100, ws: [100], r: [3], rir: [2] }; return makeDraft(S.si).w; }), 42, 'a pocas reps, parte más liviano');
+    igual((await peso())[0], 24, 'de barra a mancuernas, 17 % menos entre las dos');
+    igual(await pg.evaluate(() => { EX.press_banca_barra.last = { w: 100, ws: [100], r: [3], rir: [2] }; return makeDraft(S.si).w; }), 36, 'a pocas reps, parte más liviano');
+    igual(await pg.evaluate(() => { DAY[S.si].alts = ['press_inclinado_mancuernas', 'press_inclinado_barra']; EX.press_inclinado_barra.last = { w: 60, ws: [60], r: [8], rir: [2] }; S.alt[S.si] = 0; const w = makeDraft(S.si).w; S.alt[S.si] = 1; return w; }), null, 'donde no se midió, no sugiere');
     igual(await pg.evaluate(() => { DAY[S.si].alts = ['press_banca_mancuernas', 'press_banca_maquina']; return makeDraft(S.si).w; }), null, 'en máquina no sugiere: la casilla parte vacía');
   },
   async 'las cuatro pestañas abren'({ pg }) {
@@ -798,14 +799,14 @@ const PRUEBAS = {
     await pg.evaluate(() => { act('rutEdit', S.rut); act('edSusPpal', `0,${DAY[0].alts[1]}`); act('edSusNo', `0,${DAY[0].alts[1]}`); act('edClose'); }); igual(await pg.evaluate(() => { useDay(S.rut); render(); return DAY[0].alts.indexOf(exIdOf(0)); }), 0, 'sale la elegida: queda la principal');
   },
   // Crear y Editar rutina seguían con los tres recuadros de antes (Franco 2026-12-28): ahora son las mismas piezas de la sesión
-  async 'crear una rutina usa lo mismo que la sesión: un ejercicio, y sus sustitutos con porcentaje'({ pg }) {
+  async 'crear una rutina usa lo mismo que la sesión: un ejercicio, y sus sustitutos en orden'({ pg }) {
     await pg.click('nav.tabs [data-v="hoy"]'); await pg.evaluate(() => act('crearManual'));
     igual(await pg.evaluate(() => [...document.querySelectorAll('.ed-pagina .btn')].map(b => b.textContent.trim())), ['+ Agregar ejercicio', 'Cancelar'], 'vacía: una sola cosa que hacer');
     await pg.click('.ed-pagina [data-a="pickOpen"]'); await pg.click('#pickList [data-v="press_banca_barra"]');
     igual(await pg.evaluate(() => [document.querySelectorAll('.ed-pagina .opt').length, document.querySelector('.ed-pagina .slot-line').textContent, document.querySelector('.ej-pas').textContent, document.querySelectorAll('.ed-pagina .btn.primary').length]), [1, '1. Press de banca con barra', 'Elegir un sustituto', 1], 'un solo recuadro');
     await pg.click('[data-a="edSus"]');
-    const pcts = () => pg.evaluate(() => [...document.querySelectorAll('.cambia-sheet .alt-par')].map(x => parseInt(x.textContent)));
-    const p = await pcts(); igual([p.length > 2, p.every(n => n > 0), JSON.stringify(p) === JSON.stringify([...p].sort((a, b) => b - a))], [true, true, true], 'por porcentaje');
+    const p = await pg.evaluate(() => [...document.querySelectorAll('.cambia-sheet .alt-par')].map(x => x.innerText.replace(/\s+/g, ' ')));
+    igual([p.length > 2, p.every(t => /^Mismo (ejercicio|movimiento)/.test(t)), p.some(t => t.includes('%'))], [true, true, false], 'dicen qué tan iguales son, sin porcentaje');
     await pg.click('.cambia-sheet [data-v="press_banca_maquina"]'); igual(await pg.evaluate(() => document.querySelectorAll('.cambia-det .pq-parte').length), 2, 'explica el parecido');
     await pg.click('[data-a="edSusMas"]'); igual(await pg.evaluate(() => [DAY[0].alts, !!document.querySelector('.cambia-sheet')]), [['press_banca_barra', 'press_banca_maquina'], true], 'se agrega y la lista sigue abierta');
     await pg.click('.cambia-sheet [data-v="press_banca_maquina"]'); await pg.click('[data-a="edSusPpal"]');
@@ -822,7 +823,7 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => { act('pickEx', 'curl_martillo'); return [viewOrder()[1] === DAY.length - 1, S.pick]; }), [true, null], 'queda donde lo pediste');
     // la sesión guiada ofrece la misma lista, y otro ejercicio no hereda el peso digitado
     await pg.evaluate(() => { act('sesionVistaGuiada'); S.pre[`${S.si}-0`] = { ex: exIdOf(S.si), w: 99 }; }); await pg.click('.sesion-guia [data-a="cambia"]');
-    igual(await pg.evaluate(() => document.querySelectorAll('.cambia-sheet .alt-par').length > 1), true, 'sustitutos con porcentaje');
+    igual(await pg.evaluate(() => document.querySelectorAll('.cambia-sheet .alt-par').length > 1), true, 'sustitutos');
     igual(await pg.evaluate(() => { act('cambiaA', '1'); return [altIdx(S.si), S.pre[`${S.si}-0`] === undefined, S.guiaSesion]; }), [1, true, true], 'cambia sin arrastrar el peso');
   },
   async 'ordena tus opciones se arrastra'({ pg }) {
@@ -1200,12 +1201,12 @@ const PRUEBAS = {
     await abrir(false); await pg.evaluate(() => act('busy')); igual(await pg.evaluate(() => S.busy.press_banca_barra), true, 'marcado ocupado');
     igual(await toca(0), ['press_banca_barra', true], 'ocupado, también abre');
   },
-  // Al tocar un sustituto se explica su porcentaje, con estudios (Franco 2026-12-28): app/porque.js y data/estudios.json
+  // Al tocar un sustituto se explica qué es igual y qué cambia, con estudios (Franco 2026-12-28): app/porque.js y data/estudios.json
   async 'tocar un sustituto lo compara de una mirada: movimiento, músculos y pocas palabras'({ pg }) {
-    // en todos los pares que la app puede sugerir: las dos barras calzan con el porcentaje, y se lee rápido (Franco 2026-12-28: «no quiero que tenga tanto texto»)
+    // en todos los pares que la app puede sugerir: dice si el movimiento y los músculos son iguales, y se lee rápido (Franco 2026-12-28: «no quiero que tenga tanto texto»)
     igual(await pg.evaluate(() => { const caja = document.createElement('div'); return Object.keys(EX).flatMap(id => { const d = { alts: [id] }; return [...sugAlts(d, 9), ...sugCerca(d, 9).ids].filter(x => {
       caja.innerHTML = porqueHtml(id, x).replace(/<details[\s\S]*<\/details>|<svg[\s\S]*?<\/svg>/g, '');
-      const v = [...caja.querySelectorAll('.pq-parte > .pq-barra > i')].map(i => parseFloat(i.style.width)); return v.length !== 2 || Math.abs(.6 * v[0] + .4 * v[1] - parecido(id, x)) > .51 || /undefined|NaN|null/.test(caja.innerHTML) || caja.textContent.trim().split(/\s+/).length > 95;
+      const v = [...caja.querySelectorAll('.pq-chip')].map(i => i.textContent); return v.length !== 2 || (v[0] === 'Igual') !== (EX[id].g === EX[x].g) || (v[1] === 'Los mismos') !== !musCuenta(EX[id], EX[x]).distintos || /undefined|NaN|null/.test(caja.innerHTML) || caja.textContent.trim().split(/\s+/).length > 95;
     }).map(x => `${id} y ${x}`); }); }), [], 'pares que no cuadran o con mucho texto');
     igual(await pg.evaluate(() => [['gemelos_sentado', 'gemelos_de_pie'], ['gemelos_sentado', 'gemelos_smith'], ['press_banca_barra', 'press_banca_mancuernas'], ['press_banca_barra', 'press_banca_maquina']].map(x => estudioDe(...x))),
       ['kinoshita2023', null, null, 'schanke2012'], 'un estudio solo si midió justo esos dos');
@@ -1216,7 +1217,7 @@ const PRUEBAS = {
     await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); });
     const filas = pg.locator('.cambia-sheet [data-a="cambiaVe"]'), n = await filas.count(); await filas.first().tap();
     const id = await filas.first().getAttribute('data-v');
-    igual(await pg.evaluate(id => { const d = document.querySelector('.cambia-det'), s = d.closest('.sheet'); return [exIdOf(0), d.querySelector('.pq-tit').textContent.replace(/\s+/g, ' ').includes(`${parecido('press_banca_barra', id)} %`) && d.querySelector('.pq-tit').textContent.includes(`a ${EX.press_banca_barra.n}`), s.scrollWidth <= s.clientWidth, d.querySelector('details').open, d.querySelectorAll('.pq-dos figure img').length, d.querySelectorAll('.pq-dos .bf-fig').length]; }, id), ['press_banca_barra', true, true, false, 2, 4], 'explica sin cambiar todavía');
+    igual(await pg.evaluate(id => { const d = document.querySelector('.cambia-det'), s = d.closest('.sheet'); return [exIdOf(0), d.querySelector('.pq-tit').textContent === `Mismo ejercicioque ${EX.press_banca_barra.n}`, s.scrollWidth <= s.clientWidth, d.querySelector('details').open, d.querySelectorAll('.pq-dos figure img').length, d.querySelectorAll('.pq-dos .bf-fig').length]; }, id), ['press_banca_barra', true, true, false, 2, 4], 'explica sin cambiar todavía');
     await pg.locator('.cambia-det .pq-tit').tap(); igual(await pg.locator('.cambia-det').count(), 1, 'tocar el texto no lo cierra');
     await pg.locator('.cambia-sheet [data-v="press_banca_maquina"]').tap(); const a = pg.locator('.cambia-det .pq-est a');
     igual([await a.getAttribute('target'), /^https:/.test(await a.getAttribute('href')), (await a.boundingBox()).height >= 44], ['_blank', true, true], 'el estudio se abre aparte y cabe el dedo');
@@ -1227,7 +1228,7 @@ const PRUEBAS = {
     await cambiarPor(pg); igual(await pg.evaluate(id => [exIdOf(0) === id, S.cambia], id), [true, null], 'y el botón cambia');
     // en la ficha de un sustituto abierta desde otro ejercicio, la misma explicación
     await pg.evaluate(() => { act('exVer', 'gemelos_sentado'); }); igual(await pg.locator('.exa .pq').count(), 0, 'la primera ficha no se compara con nada');
-    await pg.evaluate(() => act('exVerSus', 'gemelos_de_pie')); igual(/70\s%[\s\S]*a Gemelos sentado[\s\S]*1,7[\s\S]*12,4/.test(await pg.locator('.exa .pq').innerText()), true, 'la del sustituto, sí');
+    await pg.evaluate(() => act('exVerSus', 'gemelos_de_pie')); igual(/Parecido[\s\S]*a Gemelos sentado[\s\S]*1,7[\s\S]*12,4/.test(await pg.locator('.exa .pq').innerText()), true, 'la del sustituto, sí');
   },
   // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
   async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {
@@ -1239,16 +1240,15 @@ const PRUEBAS = {
     await hay('press_banca_barra', ['press_banca_mancuernas', 'press_banca_maquina'], ['flexiones_pared', 'press_cerrado_barra']);
     await hay('jalon_pecho', ['dominadas_asistidas'], ['muscle_up', 'dominada_arquera']);
     igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const a = EX[id]; return sugAlts({ alts: [id] }, 9).some(x => EX[x].g !== a.g || EX[x].p[0] !== a.p[0] || EX[x].dif && !a.dif); })), [], 'ninguno se sale de su familia');
-    // por porcentaje de parecido (Franco 2026-12-28): 60 % movimiento y 40 % músculos, de mayor a menor
-    igual(await pg.evaluate(() => [['press_banca_barra', 'press_banca_mancuernas'], ['bulgara', 'bulgara_smith'], ['bulgara', 'zancadas'], ['jalon_pecho', 'dominadas_asistidas']].map(x => parecido(...x))), [98, 86, 82, 79], 'porcentajes');
-    igual(await pg.evaluate(() => Object.keys(EX).filter(id => parecido(id, id) !== 100 || Object.keys(EX).some(x => parecido(id, x) !== parecido(x, id)))), [], 'consigo mismo 100, e igual en los dos sentidos');
-    igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const s = sugAlts({ alts: [id] }, 9).filter(x => !mismaMaquina(EX[id], EX[x])); return s.some((x, i) => i && parecido(id, x) > parecido(id, s[i - 1])); })), [], 'siempre de mayor a menor');
+    // por pasos y sin pesos inventados (Franco 2026-12-28): cada uno decide solo si el anterior empata
+    igual(await pg.evaluate(() => [['press_banca_barra', 'press_banca_mancuernas'], ['bulgara', 'zancadas'], ['extension_cuadriceps', 'sissy'], ['bulgara', 'curl_barra']].map(([a, b]) => nivelPar(EX[a], EX[b]))), [0, 1, 2, 3], 'niveles');
+    igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const s = sugAlts({ alts: [id] }, 9).filter(x => !mismaMaquina(EX[id], EX[x])); return s.some((x, i) => i && ordenPar(id, x) < ordenPar(id, s[i - 1])); })), [], 'siempre del más al menos parecido');
     const orden = async (id, ids) => igual(await sug(id), ids, `orden de ${id}`);
     await orden('bulgara', ['bulgara_smith', 'zancadas', 'zancada_pie_elevado']);
     await orden('press_cerrado_mancuernas', ['press_cerrado_barra', 'press_cerrado_smith', 'flexiones_diamante']);
     igual(await pg.evaluate(() => sugAlts({ alts: ['plancha'] }, 3)[0]), 'bicho_muerto', 'plancha: antes el quieto que los escaladores');
-    // los de la rutina también van por porcentaje, y el orden guardado no cambia
-    igual(await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('bulgara')); DAY[0].alts = ['bulgara', 'zancada_barra', 'bulgara_smith']; S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return [[...document.querySelector('.cambia-sheet .alts').querySelectorAll('[data-a="cambiaVe"]')].map(x => [x.dataset.v, x.querySelector('.alt-par').textContent]), DAY[0].alts]; }), [[['bulgara_smith', '86 %'], ['zancada_barra', '70 %']], ['bulgara', 'zancada_barra', 'bulgara_smith']], 'los míos, ordenados');
+    // los de la rutina también van en ese orden, y el orden guardado no cambia
+    igual(await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('bulgara')); DAY[0].alts = ['bulgara', 'zancada_barra', 'bulgara_smith']; S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return [[...document.querySelector('.cambia-sheet .alts').querySelectorAll('[data-a="cambiaVe"]')].map(x => [x.dataset.v, x.querySelector('.alt-par').textContent]), DAY[0].alts]; }), [[['bulgara_smith', 'Mismoejercicio'], ['zancada_barra', 'Mismomovimiento']], ['bulgara', 'zancada_barra', 'bulgara_smith']], 'los míos, ordenados');
     // pocos iguales: se ofrecen parecidos aparte, y dice qué cambia; con ninguno, también lo dice
     const hoja = id => pg.evaluate(id => { act('empLibre'); S.cambia = null; DAY.length = 0; DAY.push(nuevoSlot(id)); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return document.querySelector('.cambia-sheet').innerText; }, id);
     igual(/Parecidos, no iguales\s+Sostienes el cuerpo y cuesta más graduarlo\./.test(await hoja('extension_cuadriceps')), true, 'parecidos con su diferencia');
@@ -1561,7 +1561,8 @@ const PRUEBAS = {
     const antes = new Set(s.T.series.keys());
     await pg.evaluate(() => { act('empLibre', 'plancha'); }); await hasta(() => pg.evaluate(() => !S.home && !!document.querySelector('.cur-card .setlist')), 'entrar');
     const cab = () => pg.evaluate(() => [...document.querySelectorAll('.cur-card .sl-h .cells > *')].slice(1).map(e => e.textContent));
-    igual([await cab(), await pg.evaluate(() => [S.draft.r, S.draft.rir, document.querySelectorAll('.cur-card [data-f="rir"]').length, document.querySelectorAll('.cur-card .crono').length, !!document.querySelector('.cur-card .drop-now')])], [['Seg', ''], [20, null, 0, 1, false]], 'cabecera y serie que viene');
+    igual([await cab(), await pg.evaluate(() => [S.draft.r, S.draft.rir, document.querySelectorAll('.cur-card [data-f="rir"]').length, document.querySelectorAll('.cur-card .crono').length, !!document.querySelector('.cur-card .drop-now')])], [['Seg', ''], [null, null, 0, 1, false]], 'cabecera y serie que viene, sin meta de fábrica');
+    await pg.evaluate(() => { DAY[0].seg = [20, 40]; S.draft = makeDraft(0); render(); });
     // el cronómetro deja los segundos en la casilla y avisa al llegar a la meta
     await pg.evaluate(() => { window.avisos = 0; avisoDescanso = () => { avisos++; }; }); await pg.locator('.cur-card .crono').tap();
     igual(await pg.evaluate(() => { S.crono.at -= 33000; cronoTick(); cronoTick(); return [document.querySelector('.crono-n').textContent, avisos]; }), ['33', 1], 'corriendo');
@@ -1575,7 +1576,7 @@ const PRUEBAS = {
     await pg.evaluate(() => act('finSi')); await hasta(() => nuevas(s, antes).length === 3, 'subir'); igual(nuevas(s, antes).map(f => [f.reps, f.rir]).sort(), [[33, null], [41, null], [45, null]], 'en la nube');
     await hasta(() => pg.evaluate(() => EX.plancha.last?.r.length === 3), 'leer la última vez');
     await pg.evaluate(() => { act('pagCerrar'); act('empLibre', 'plancha'); }); await hasta(() => pg.evaluate(() => !S.home && S.logs.length === 0), 'otra vez');
-    igual(await pg.evaluate(() => [plan(0).reps, document.querySelector('.cur-card .ant-v').textContent, pctSerie(0, 0, 0, 66, null)]), [[38, 50, 46], '33 s', 100], 'la próxima vez');
+    igual(await pg.evaluate(() => [plan(0).reps, document.querySelector('.cur-card .ant-v').textContent, pctSerie(0, 0, 0, 66, null)]), [[33, 45, 41], '33 s', 100], 'la próxima vez: la marca que hay que pasar');
   },
   async 'lo anotado antes en repeticiones se conserva y no se mezcla con los segundos'({ pg }) {
     igual(await pg.evaluate(() => {
@@ -1585,13 +1586,14 @@ const PRUEBAS = {
       EX.pinza_discos.last = { w: 10, ws: [10], r: [12], rir: [2] }; DAY.push(nuevoSlot('pinza_discos')); const si = DAY.length - 1, viejo = plan(si);
       EX.pinza_discos.last = { w: 10, ws: [10], r: [40], rir: [null] }; const sube = plan(si); DAY.pop();
       return [Object.keys(r.reps).sort(), r.fz, r.kgR, r.kgS, REC.ev.map(e => e.t), Object.keys(FZA.ex), serieTxt('pinza_discos', 10, 12, 2), serieTxt('pinza_discos', 10, 40, null), [viejo.w, viejo.reps[0]], [sube.w, sube.reps[0]], kilosMovidos('pinza_discos', 10, 40, null)];
-    }), [['10', '10s'], 0, 35, true, [['reps']], [], '10×12', '10×40 s', [10, 20], [12.5, 20], 0], 'récords, textos y peso sugerido');
+    }), [['10', '10s'], 0, 35, true, [['reps']], [], '10×12', '10×40 s', [10, null], [10, 40], 0], 'récords, textos y peso sugerido: sin meta de segundos no sube solo');
   },
   async 'la meta de segundos se cambia en Editar rutina, aparte de las reps'({ pg }) {
     await pg.evaluate(() => { act('rutEdit', '0'); DAY[0].alts = [DAY[0].alts[0], 'plancha']; act('edOpen', '0'); });
     const et = () => pg.evaluate(() => [...document.querySelectorAll('.card.ed.open .stepper .lab')].map(e => e.textContent));
     igual(await et(), ['Series', 'Reps mín.', 'Reps máx.', 'Seg. mín.', 'Seg. máx.'], 'con alternativas de los dos tipos');
-    const reps = await pg.evaluate(() => [...DAY[0].reps]); await pg.locator('[data-a="edSeg"][data-v="1,5"]').tap(); await pg.locator('[data-a="edSeg"][data-v="0,-5"]').tap();
+    const reps = await pg.evaluate(() => [...DAY[0].reps]); igual(await pg.evaluate(() => rangoTxt(DAY[0], 'plancha')), 'por tiempo', 'sin meta hasta que la persona la pone');
+    await pg.evaluate(() => { DAY[0].seg = [20, 40]; render(); }); await pg.locator('[data-a="edSeg"][data-v="1,5"]').tap(); await pg.locator('[data-a="edSeg"][data-v="0,-5"]').tap();
     igual(await pg.evaluate(() => [DAY[0].seg, DAY[0].reps]), [[15, 45], reps], 'cambia solo los segundos');
     await pg.evaluate(() => { DAY[0].alts = ['plancha']; render(); }); igual([await et(), await pg.evaluate(() => document.querySelector('.card.ed.open .ed-title .small').textContent.split('× ')[1])], [['Series', 'Seg. mín.', 'Seg. máx.'], '15-45 s'], 'solo por tiempo');
   },

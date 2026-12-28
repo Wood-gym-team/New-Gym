@@ -154,7 +154,7 @@ def en_pantalla():
     usadas = {k for n in numeros()['numeros'] for k in n.get('fuentes', [])}
     ruta = os.path.join(RAIZ, 'data', 'evidencia-musculos.json')
     if os.path.exists(ruta):
-        usadas |= set(re.findall(r'"([a-z]+\d*[a-z_]*\d*[a-z]?)"', json.dumps([r['fuentes'] for r in json.loads(lee(ruta))['reglas']])))
+        usadas |= {k for r in json.loads(lee(ruta))['reglas'] for k in r['fuentes']}
     return usadas
 
 

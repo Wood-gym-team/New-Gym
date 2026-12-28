@@ -3,7 +3,7 @@
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
 // Sus botones están al final, en SEMANA_ACC; lo que se arrastra está en arrastrar.js.
 // Muñeco de un día de la semana (Italo 2026-12-10): suma las rutinas del día y muestra solo el lado que más trabajan.
-const MUS_ESPALDA = new Set(['espalda', 'trap', 'lumbar', 'post', 'tri', 'isq', 'pant']);
+const MUS_ESPALDA = new Set(['espalda', 'trap', 'lumbar', 'post', 'tri', 'isq', 'glu', 'pant']);
 function semFig(ids) {
   const t = {};
   ids.forEach(id => { const r = RUT.find(x => x.id === id); if (!r) return;

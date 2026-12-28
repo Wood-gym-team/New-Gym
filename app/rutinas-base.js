@@ -46,7 +46,7 @@ function baseSheet() {
   const foco = `<div class="exc arm-foco" role="group" aria-label="Músculos que quieres priorizar">${FOCO_GRUPOS.map(g => { const on = B.foco.includes(g.n); return `<button class="exc-it${on ? ' on' : ''}" data-a="baseFoco" data-v="${g.n}" aria-pressed="${on}" ${!on && B.foco.length === 2 ? 'disabled' : ''}><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`; }).join('')}</div>`;
   const todas = { slots: p ? p.rutinas.flatMap(r => r.slots) : [] };
   const total = todas.slots.reduce((a, d) => a + d.sets, 0);
-  const zonas = { Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'isq', 'pant'], Hombros: ['lat', 'post', 'front'], Brazos: ['bi', 'tri'], Abdomen: ['abs'] };
+  const zonas = { Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'glu', 'isq', 'pant'], Hombros: ['lat', 'post', 'front'], Brazos: ['bi', 'tri'], Abdomen: ['abs'] };
   const base = p && B.foco.length ? window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: [], ...armarRitmo() }, { EX: filCatalogo(), META }) : null;
   const prioridad = base ? B.foco.map(z => {
     const diferencia = (zonas[z] || []).reduce((sum, m) => sum + (p.semana[m] || 0) - (base.semana[m] || 0), 0);

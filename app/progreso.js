@@ -21,22 +21,22 @@ function cumpSemana(l) {
 }
 // series duras por músculo en la semana (principal 1, secundario 0,5) sobre el mínimo semanal (META)
 // Series de todos los músculos (también los que no tienen meta) entre l y l + dias.
-function seriesMusculos(l, dias = 7) {
+function seriesMusculos(l, dias = 7, directas) {
   const fin = new Date(l); fin.setDate(l.getDate() + dias); const t = {};
   // series reales de cada sesión (sin las bajadas de un drop set)
   HIST.filter(h => h.f >= l && h.f < fin).forEach(h => h.ser.forEach(x => {
     const e = EX[x.ex]; if (!e) return;
-    e.p.forEach(m => t[m] = (t[m] || 0) + 1); e.s.forEach(m => t[m] = (t[m] || 0) + .5);
+    e.p.forEach(m => t[m] = (t[m] || 0) + 1); if (!directas) e.s.forEach(m => t[m] = (t[m] || 0) + .5);
   }));
   return t;
 }
 // Por músculo, ordenado por zona y con sus músculos dentro (Italo 2026-12-03)
-const GRUPOS_MUS = [['Pierna', ['cuad', 'isq', 'adu', 'pant']], ['Espalda', ['espalda', 'trap', 'lumbar']], ['Pecho', ['pecho']], ['Hombros', ['front', 'lat', 'post']], ['Bíceps', ['bi', 'ante']], ['Tríceps', ['tri']], ['Abdomen', ['abs']]];
+const GRUPOS_MUS = [['Pierna', ['cuad', 'glu', 'isq', 'adu', 'pant']], ['Espalda', ['espalda', 'trap', 'lumbar']], ['Pecho', ['pecho']], ['Hombros', ['front', 'lat', 'post']], ['Bíceps', ['bi', 'ante']], ['Tríceps', ['tri']], ['Abdomen', ['abs']]];
 // Brazos se separó en Bíceps (con antebrazo) y Tríceps (Franco 2026-12-11)
 function porMusculoCumplimiento({ musR, ws }) {
   const curso = nivelSemanas(ws) === 'curso';
   const metas = new Map(musR.map(x => [x.m, x]));
-  const totales = seriesMusculos(ws[0].f0, 7 * ws.length);
+  const totales = seriesMusculos(ws[0].f0, 7 * ws.length), dir = seriesMusculos(ws[0].f0, 7 * ws.length, true);
   const grupos = [...GRUPOS_MUS].sort((a, b) => (a[1].length === 1) - (b[1].length === 1));
   return grupos.map(([grupo, musculos]) => {
     const conMeta = musculos.map(m => metas.get(m)).filter(Boolean);
@@ -51,7 +51,7 @@ function porMusculoCumplimiento({ musR, ws }) {
         ${orden.map(m => {
           const x = metas.get(m), faltan = x ? Math.max(0, x.b - x.a) : 0;
           return `<div class="pg-fila-detalle pg-tabla-cump">
-            <span>${esc(MUS[m] || m)}</span>
+            <span>${esc(MUS[m] || m)}${ws.length === 1 && totales[m] ? `<small>${partesTxt(dir[m] || 0, totales[m])}</small>` : ''}</span>
             <span class="pg-valor">${x ? `${fmt(x.a)} / ${fmt(x.b)}` : fmt(totales[m] || 0)}</span>
             ${!x ? '<span class="small muted">Sin meta</span>' : faltan > 0 ? `<strong${curso ? '' : ' class="pg-tono-baja"'}>${fmt(faltan)}</strong>` : '<span class="pg-tono-sube" aria-label="Meta alcanzada">✓</span>'}
           </div>`;
@@ -74,13 +74,11 @@ function nivelSemanas(ws) {
   return va && nivel(prom(x => x.cur ? 100 : x.pts)) !== va ? 'curso' : va;
 }
 // ---------- Fuerza estimada (Italo 2026-12-04) ----------
-// Sobrecarga progresiva: de cada serie sale un 1RM estimado (Epley con reps + RIR:
-// peso × (1 + (reps + RIR) / 30)). Por ejercicio se toma la mejor serie de cada semana.
+// Sobrecarga progresiva: de cada serie sale un máximo estimado (maxEstimado en ciencia.js; sin RIR no se calcula). Por ejercicio se toma la mejor serie de cada semana.
 // El avance de un ejercicio compara su primera semana con la última dentro de las 12 semanas;
 // el de un músculo promedia el avance de los ejercicios donde es principal.
 // Así se pueden comparar elevaciones laterales con sentadilla (todo en %).
 let FZA = { sem: [], ex: {} };
-const e1rm = (kg, reps, rir) => kg * (1 + (reps + (rir ?? 2)) / 30);
 function calcFuerza(ser, desde) {
   desde = new Date(desde); desde.setDate(desde.getDate() + 7); // 12 semanas: las 11 anteriores y la actual
   const nSem = Math.round((lunesDe(new Date()) - desde) / 6048e5) + 1;
@@ -92,7 +90,8 @@ function calcFuerza(ser, desde) {
     if (!(kg > 0) || !x.reps) return;
     const w = Math.round((lunesDe(new Date(x.hecha_en)) - desde) / 6048e5);
     if (w < 0 || w >= nSem) return;
-    const v = e1rm(kg, x.reps, x.rir), e = ex[x.ejercicio_id] = ex[x.ejercicio_id] || {};
+    const v = maxEstimado(x.ejercicio_id, kg, x.reps, x.rir); if (!v) return;
+    const e = ex[x.ejercicio_id] = ex[x.ejercicio_id] || {};
     if (!e[w] || v > e[w].v) e[w] = { w, v, kg, reps: x.reps, rir: x.rir };
   });
   const out = {};
@@ -109,14 +108,14 @@ function calcFuerza(ser, desde) {
 let REC_BASE = {}, REC = { st: {}, ev: [] };
 const recClave = kg => String(Math.round((kg || 0) * 4) / 4);
 // En un ejercicio por tiempo (seg) no hay fuerza estimada, y los segundos se comparan aparte de las reps que se anotaban antes.
-const recNuevo = id => ({ seg: enSeg(id), kg: 0, kgR: 0, kgF: null, fz: 0, fzS: null, reps: {} });
+const recNuevo = id => ({ id, seg: enSeg(id), kg: 0, kgR: 0, kgF: null, fz: 0, fzS: null, reps: {} });
 const recCopia = s => ({ ...s, reps: { ...s.reps } });
 function recTipos(s, kg, r, rir, carga = kg) {
   const t = [];
   if (!r) return t;
   if (kg > 0 && kg > s.kg + 1e-6) t.push('peso'); // de 0 (sin peso) a con lastre también cuenta
   const enS = s.seg && rir == null;
-  if (!s.seg && carga > 0 && s.fz > 0 && e1rm(carga, r, rir) > s.fz + 0.05) t.push('fuerza');
+  if (!s.seg && carga > 0 && s.fz > 0 && maxEstimado(s.id, carga, r, rir) > s.fz + 0.05) t.push('fuerza');
   const k = s.reps[recClave(kg) + (enS ? 's' : '')]; if (k && r > k.r) t.push('reps');
   return t;
 }
@@ -124,7 +123,7 @@ function recAplicar(s, kg, r, rir, f, carga = kg) {
   if (!r) return;
   const enS = s.seg && rir == null, mismo = Math.abs(kg - s.kg) < 1e-6;
   if (kg > s.kg + 1e-6 || mismo && (enS && !s.kgS || enS === !!s.kgS && r > s.kgR)) { s.kg = kg; s.kgR = r; s.kgF = f; s.kgS = enS; }
-  if (!s.seg && carga > 0) { const v = e1rm(carga, r, rir); if (v > s.fz) { s.fz = v; s.fzS = { kg: carga, r, rir, f }; } }
+  if (!s.seg && carga > 0) { const v = maxEstimado(s.id, carga, r, rir); if (v > s.fz) { s.fz = v; s.fzS = { kg: carga, r, rir, f }; } }
   const c = recClave(kg) + (enS ? 's' : ''); if (!s.reps[c] || r > s.reps[c].r) s.reps[c] = { kg, r, f, enS };
 }
 function calcRecords(ser, sid) {

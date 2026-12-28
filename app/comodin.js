@@ -30,7 +30,6 @@ function planComodin(falta, o = COMODIN) {
       const n = Math.min(o.maxSets, o.maxSeries - total, Math.max(o.minSets, Math.ceil(Math.max(...e.p.map(m => falta[m] || 0)))));
       let p = cubre(e, n, falta) / n;
       if (e.last) p *= 1.3; else if (enRut.has(id)) p *= 1.15; else if (!e.b) p *= .85; // si no, los básicos del catálogo
-      if (e.fat === 'alta') p *= .9;
       if (e.p.some(m => usados[m])) p *= .4; // mejor repartir entre músculos que cargar uno solo
       if (!mejor || p > mejor.p) mejor = { id, n, p };
     });

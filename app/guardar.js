@@ -117,7 +117,7 @@ async function leerRegistro() {
     // con las sesiones de ejemplo sumadas manda la regla de esa capa (lo real antes que lo de ejemplo)
     const u = EJEMPLO ? (await DB.series.ultimaVez(id, { sinSesion: sid }))?.series : ultimaDe(porEj.get(id), sid);
     const ss = (u || []).filter(x => !x.drop_de);
-    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => serieEnSeg(id, x.rir) ? null : x.rir ?? 2), corporal: usaCuerpo(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
+    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? null), corporal: usaCuerpo(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
     if (ss.length) EX[id].last.jump = esSalto(id, EX[id].last.w, porEj.get(id).filter(x => x.sesion_id !== ss[0].sesion_id && x.hecha_en < ss[0].hecha_en), sid);
   }));
   const lunes = lunesDe(new Date()), desde = new Date(lunes); desde.setDate(desde.getDate() - 7 * 12);
@@ -128,11 +128,11 @@ async function leerRegistro() {
   calcActividad(historia); // rachas y calendario de Progreso
   const porSes = {};
   ser.forEach(x => { if (!x.drop_de) (porSes[x.sesion_id] = porSes[x.sesion_id] || []).push(x); });
-  BASE = {};
+  BASE = {}; BASE_DIR = {};
   ser.forEach(x => {
     if (x.drop_de || x.sesion_id === sid || new Date(x.hecha_en) < lunes) return;
     const e = EX[x.ejercicio_id]; if (!e) return;
-    e.p.forEach(m => BASE[m] = (BASE[m] || 0) + 1); e.s.forEach(m => BASE[m] = (BASE[m] || 0) + .5);
+    e.p.forEach(m => { BASE[m] = (BASE[m] || 0) + 1; BASE_DIR[m] = (BASE_DIR[m] || 0) + 1; }); e.s.forEach(m => BASE[m] = (BASE[m] || 0) + .5);
   });
   PEND = pendientesSemana(ses, ser, lunes, sid); PEND_LISTO = true;
   armarComodin();

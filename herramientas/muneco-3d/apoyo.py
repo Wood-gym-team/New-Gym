@@ -28,7 +28,7 @@ def pegada(V,z,x=.24):
     # y de una barra que roza las piernas por delante a la altura z
     q=V[PIERNAS&(np.abs(V[:,2]-z)<.035)&(np.abs(V[:,0])<x)]; return q[:,1].min()-.019
 # ---------- músculos: salen del catálogo de la app, para que el dibujo diga lo mismo que la ficha
-ZONA=dict(espalda={'dorsal'},isquios_gluteos={'isquios','gluteo'},aductores={'aductor'},pantorrillas={'pantorrilla'})
+ZONA=dict(espalda={'dorsal'},isquiotibiales={'isquios'},gluteos={'gluteo'},aductores={'aductor'},pantorrillas={'pantorrilla'})
 CATALOGO={e['id']:e for e in json.load(open(os.path.join(AQUI,'..','..','data','ejercicios.json')))['ejercicios']}
 # el catálogo junta isquios con glúteos y todo el abdomen; acá se separa según la articulación que mueve cada ejercicio
 PRECISO=dict(abductor_maquina=({'gluteo','gluteo_medio'},set()),caminata_monstruo=({'gluteo','gluteo_medio'},set()),abduccion_cadera_acostado=({'gluteo','gluteo_medio'},set()),abduccion_banda=({'gluteo','gluteo_medio'},set()),flexion_plus=({'pecho','serrato'},{'triceps','hombro_anterior'}),plancha_copenhague=({'aductor'},{'oblicuos'}),curl_femoral_sentado=({'isquios'},{'pantorrilla'}),curl_femoral_tumbado=({'isquios'},{'pantorrilla'}),curl_femoral_de_pie=({'isquios'},{'pantorrilla'}),curl_femoral_banda=({'isquios'},{'pantorrilla'}),hip_thrust=({'gluteo'},{'isquios'}),hip_thrust_una_pierna=({'gluteo'},{'isquios'}),hip_thrust_banda=({'gluteo'},{'isquios'}),limpiaparabrisas=({'oblicuos'},{'abdomen'}),pallof_press=({'oblicuos'},{'abdomen'}),lenador_polea=({'oblicuos'},{'abdomen'}),inclinacion_lateral=({'oblicuos'},{'lumbar'}),plancha_lateral=({'oblicuos'},{'abdomen'}))

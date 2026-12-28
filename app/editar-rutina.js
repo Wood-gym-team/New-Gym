@@ -19,11 +19,11 @@ function edPagina() {
 // saca la última) o tocar para elegir cuál reemplaza. Tocar una de arriba ofrece con cuál cambiarla: si es otra
 // opción, se intercambian; si no, la reemplaza.
 const ASA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg>';
-// De mayor a menor parecido con el principal, el mismo porcentaje de «Cámbialo por»
+// De más a menos parecido con el principal, el mismo orden de «Cámbialo por»
 function altOtros(d) {
   const { prin, apoyo } = filZona() || filMusculos().length ? exzOrden(filZona(), filMusculos(), () => true) : {}, mus = prin && new Set([...prin, ...apoyo]);
-  const ppal = d.alts[0], pt = {}; for (const id in EX) if (!d.alts.includes(id) && filOk(id) && (!mus || mus.has(id))) pt[id] = EX[ppal] ? parecido(ppal, id) : 0;
-  return Object.keys(pt).map(id => [id, EX[id]]).sort((x, y) => pt[y[0]] - pt[x[0]] || x[1].n.localeCompare(y[1].n, 'es'));
+  const ppal = d.alts[0], pt = {}; for (const id in EX) if (!d.alts.includes(id) && filOk(id) && (!mus || mus.has(id))) pt[id] = EX[ppal] ? ordenPar(ppal, id) : 0;
+  return Object.keys(pt).map(id => [id, EX[id]]).sort((x, y) => pt[x[0]] - pt[y[0]] || x[1].n.localeCompare(y[1].n, 'es'));
 }
 // La lista de abajo parte con S.altN ejercicios y crece al bajar: dibujar los 300 de una vez demoraba la ventana (2026-12-24)
 const ALT_TANDA = () => Math.max(24, Math.ceil(innerHeight / 35)); // en una pantalla muy alta, 24 no alcanzan para poder bajar
@@ -100,47 +100,51 @@ function altSoltar(d, src, t) {
 
 // ---------- Sustitutos (Franco 2026-12-27) ----------
 // Cada ejercicio está en una familia (data/sustitutos.json): misma articulación que manda, mismo músculo principal y posición
-// parecida. Dentro de ella van por porcentaje de parecido con el principal (Franco 2026-12-28): 60 % el movimiento y 40 % los
-// músculos. Los pesos son nuestros, no de un estudio; el criterio, los estudios y lo que no está probado: docs/sustitutos.md.
-const FATIGA = { baja: 0, media: 1, alta: 2 }, CERCA = CATALOGO.CERCA;
+// parecida. No llevan un porcentaje de parecido (Franco 2026-12-28): ningún estudio dice cuánto vale cada diferencia. Se
+// ordenan por pasos, y al tocar uno se ve qué es igual y qué cambia. Criterio, estudios y lo que no está probado: docs/sustitutos.md.
+const CERCA = CATALOGO.CERCA;
 const EQ_TIPO = { Barra: 'libre', Mancuernas: 'libre', Smith: 'guiado', 'Máquina': 'guiado', Polea: 'guiado', 'Sin máquina': 'cuerpo', 'Banda elástica': 'banda' };
 // 0 el mismo; 1 del mismo tipo (la Smith también se parece a la barra); 2 otro; 3 banda, que cambia la resistencia en el recorrido
 const eqDist = (a, b) => a === b ? 0 : a === 'Banda elástica' || b === 'Banda elástica' ? 3 : (EQ_TIPO[a] || a) === (EQ_TIPO[b] || b) || (a === 'Smith' && b === 'Barra') || (a === 'Barra' && b === 'Smith') ? 1 : 2;
 const mueveCuerpo = e => e.eq === 'Sin máquina' || !!e.cuerpo;
-// Qué cambia del movimiento y cuánto resta cada cosa, de 0 a 1. Los nombres también eligen la explicación y el estudio (porque.js).
+// Qué cambia del movimiento. Los nombres también eligen la explicación (porque.js).
 function movCambia(a, b) {
   return [
-    a.g !== b.g ? ['familia', 0.5] : a === b || (a.mej && a.mej === b.mej) ? null : ['variante', 0.3], // otro movimiento; el mismo con otro ángulo, agarre o postura; el mismo con otro equipo
-    !a.lado !== !b.lado && ['lado', 0.1],                // a dos brazos o piernas, o a uno
-    mueveCuerpo(a) !== mueveCuerpo(b) && ['cuerpo', 0.15], // se mueve el cuerpo, o se mueve la carga
-    !a.seg !== !b.seg && ['segundos', 0.2],              // se aguanta, o se repite
-    a.eq !== b.eq && ['equipo', [0, 0.03, 0.06, 0.12][eqDist(a.eq, b.eq)]],
+    a.g !== b.g ? 'familia' : a !== b && !mismoEj(a, b) && 'variante', // otro movimiento; el mismo con otro ángulo, agarre o postura
+    !a.lado !== !b.lado && 'lado',               // a dos brazos o piernas, o a uno
+    mueveCuerpo(a) !== mueveCuerpo(b) && 'cuerpo', // se mueve el cuerpo, o se mueve la carga
+    !a.seg !== !b.seg && 'segundos',             // se aguanta, o se repite
+    a.eq !== b.eq && 'equipo',
   ].filter(Boolean);
 }
-// Cuánto del movimiento se conserva, de 0 a 1
-const parecidoMov = (a, b) => Math.max(0, movCambia(a, b).reduce((q, [, r]) => q - r, 1));
-// Qué músculos comparten: principal 1 y secundario 0,5, igual que en las series de la semana. x son los de a, y los de b.
+const mismoEj = (a, b) => !!a.mej && a.mej === b.mej; // el mismo ejercicio con otro equipo
+// Qué músculos comparten y cuáles no. x son los de a, y los de b.
 function musCuenta(a, b) {
   const pesos = e => Object.fromEntries([...e.s.map(m => [m, 0.5]), ...e.p.map(m => [m, 1])]), x = pesos(a), y = pesos(b);
-  let comun = 0, total = 0; const todos = [...new Set([...Object.keys(x), ...Object.keys(y)])];
-  todos.forEach(m => { comun += Math.min(x[m] || 0, y[m] || 0); total += Math.max(x[m] || 0, y[m] || 0); });
-  return { x, y, comun, total, liviano: (a.fac || 0) !== (b.fac || 0), comunes: todos.filter(m => x[m] && y[m]).sort((m, n) => x[n] - x[m]), soloA: todos.filter(m => !y[m]), soloB: todos.filter(m => !x[m]) };
+  const todos = [...new Set([...Object.keys(x), ...Object.keys(y)])];
+  return { x, y, distintos: todos.filter(m => x[m] !== y[m]).length, liviano: (a.fac || 0) !== (b.fac || 0), comunes: todos.filter(m => x[m] && y[m]).sort((m, n) => x[n] - x[m]), soloA: todos.filter(m => !y[m]), soloB: todos.filter(m => !x[m]) };
 }
-// Cuánto coincide el estímulo, de 0 a 1. La carga muy liviana baja a la mitad.
-function parecidoMus(a, b) { const c = musCuenta(a, b); return c.comun / c.total * (c.liviano ? 0.5 : 1); }
-const parecido = (idA, idB) => { const a = EX[idA], b = EX[idB]; return Math.round(60 * parecidoMov(a, b) + 40 * parecidoMus(a, b)); };
+const nivelPar = (a, b) => mismoEj(a, b) ? 0 : a.g === b.g ? 1 : (CERCA[a.g]?.f || []).includes(b.g) ? 2 : 3;
+const NIVEL_PAR = ['Mismo ejercicio', 'Mismo movimiento', 'Parecido', 'Otro movimiento'];
+// En qué orden van: cada paso decide solo si el anterior empata, así ninguno necesita un peso inventado. Menor va antes.
+// 1) el mismo ejercicio, la misma familia, una parecida u otra; 2) si la carga puede quedar corta; 3) cuántos músculos no
+// comparten; 4) repetir o aguantar; 5) uno o dos lados; 6) mover el cuerpo o una carga; 7) qué tan distinto es el equipo.
+function ordenPar(idA, idB) {
+  const a = EX[idA], b = EX[idB], c = musCuenta(a, b), n = nivelPar(a, b);
+  return [Math.max(n, c.liviano && n < 2 ? 1 : 0), +c.liviano, c.distintos, +(!a.seg !== !b.seg), +(!a.lado !== !b.lado), +(mueveCuerpo(a) !== mueveCuerpo(b)), eqDist(a.eq, b.eq)].reduce((t, x) => t * 10 + Math.min(9, x), 0);
+}
 const mismaMaquina = (a, b) => !!a.pu && a.pu === b.pu;
 // Lo que se ve a la derecha de cada sustituto. Con la misma máquina lo dice, porque esa va al final aunque se parezca más.
-const parecidoHtml = (idA, id) => `<span class="alt-par">${idA === id ? 'Principal' : `${parecido(idA, id)} %`}${idA !== id && mismaMaquina(EX[idA], EX[id]) ? '<small>misma máquina</small>' : ''}</span>`;
-// Los n mejores de esas familias, de mayor a menor parecido. La misma máquina va solo si no alcanza con los demás: ocupada no sirve.
-// Con el mismo porcentaje van antes los que no repiten equipo, los que cansan parecido y los más comunes.
+const parecidoHtml = (idA, id) => `<span class="alt-par">${idA === id ? 'Principal' : NIVEL_PAR[nivelPar(EX[idA], EX[id])].replace(' ', '<br>')}${idA !== id && mismaMaquina(EX[idA], EX[id]) ? '<small>misma máquina</small>' : ''}</span>`;
+// Los n mejores de esas familias, en ese orden. La misma máquina va solo si no alcanza con los demás: ocupada no sirve.
+// Si empatan, van antes los que no repiten equipo y los más comunes.
 function mejoresCambios(d, familias, n, fuera = []) {
   const a = EX[d.alts[0]]; if (!a) return [];
   const no = [...d.alts, ...(d.noSug || []), ...fuera], eqs = d.alts.map(x => EX[x] && EX[x].eq), res = [];
-  const xs = Object.entries(EX).filter(([id, e]) => !no.includes(id) && familias.includes(e.g) && e.p[0] === a.p[0] && (!e.dif || a.dif))
-    .map(([id, e]) => ({ id, eq: e.eq, c: (mismaMaquina(a, e) ? 1e6 : 0) - parecido(d.alts[0], id) * 1000 + familias.indexOf(e.g) * 100 + Math.abs(FATIGA[a.fat] - FATIGA[e.fat]) - (e.b ? 0.8 : 0) }));
+  const xs = Object.entries(EX).filter(([id, e]) => !no.includes(id) && familias.includes(e.g) && [...a.p, ...a.s].includes(e.p[0]) && [...e.p, ...e.s].includes(a.p[0]) && (!e.dif || a.dif))
+    .map(([id, e]) => ({ id, eq: e.eq, c: (mismaMaquina(a, e) ? 1e10 : 0) + ordenPar(d.alts[0], id) * 100 + familias.indexOf(e.g) * 10 - (e.b ? 1 : 0) }));
   while (res.length < n && xs.length) {
-    const pt = x => x.c + eqs.filter(q => q === x.eq).length * 3; let k = 0;
+    const pt = x => x.c + eqs.filter(q => q === x.eq).length * 2; let k = 0;
     xs.forEach((x, i) => { if (pt(x) < pt(xs[k])) k = i; });
     const [x] = xs.splice(k, 1); res.push(x.id); eqs.push(x.eq);
   }
@@ -189,11 +193,11 @@ function viewRutina() {
     const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v,l]) => `<button class="${cur===v?'on':''}" data-a="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
     const step = (lab, act, val, de = '', n = 1) => `<div class="stepper"><span class="lab">${lab}</span><div class="ctl"><button data-a="${act}" data-v="${de}-${n}">−</button><span class="v">${val}</span><button data-a="${act}" data-v="${de}${n}">+</button></div></div>`;
     // reps, segundos o los dos, según lo que sean las alternativas (2026-12-26)
-    const deReps = d.alts.some(a => !enSeg(a)), deSeg = d.alts.some(enSeg), sg = d.seg || SEG_BASE;
+    const deReps = d.alts.some(a => !enSeg(a)), deSeg = d.alts.some(enSeg), sg = d.seg || SEG_LIBRE;
     return `<section class="card ed open" data-ed="${i}" data-id="${d.id}">${head}${fila}
       <label class="small muted" for="edName">Nombre en la rutina</label>
       <input id="edName" class="txt" data-in="edName" value="${d.name.replace(/"/g,'&quot;')}">
-      <div class="steppers ed3">${step('Series','edSets',d.sets)}${deReps ? step('Reps mín.','edLo',d.reps[0]) + step('Reps máx.','edHi',d.reps[1]) : ''}${deSeg ? `${deReps ? '<span></span>' : ''}${step('Seg. mín.', 'edSeg', sg[0], '0,', SEG_PASO)}${step('Seg. máx.', 'edSeg', sg[1], '1,', SEG_PASO)}` : ''}</div>
+      <div class="steppers ed3">${step('Series','edSets',d.sets)}${deReps ? step('Reps mín.','edLo',d.reps[0]) + step('Reps máx.','edHi',d.reps[1]) : ''}${deSeg ? `${deReps ? '<span></span>' : ''}${step('Seg. mín.', 'edSeg', sg[0] || '–', '0,', SEG_PASO)}${step('Seg. máx.', 'edSeg', sg[1] || '–', '1,', SEG_PASO)}` : ''}</div>
       <div class="ed-field"><span class="small muted">Prioridad (qué se recorta primero si falta tiempo)</span>${seg('edPrio', d.prio, [['alta','Alta'],['media','Media'],['baja','Baja']])}</div>
       <div class="ed-field"><span class="small muted">Tipo (define qué tan cerca del fallo ir)</span>${seg('edType', d.type, [['comp','Compuesto'],['iso','Aislado']])}</div>
       ${tag('armar tu rutina a tu manera, con plan B y C listos antes de llegar al gimnasio')}

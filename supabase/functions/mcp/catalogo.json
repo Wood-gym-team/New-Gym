@@ -3,7 +3,8 @@
 "espalda": "Espalda",
 "pecho": "Pecho",
 "cuad": "Cuádriceps",
-"isq": "Isquios y glúteos",
+"glu": "Glúteos",
+"isq": "Isquiotibiales",
 "lat": "Hombro lateral",
 "post": "Hombro posterior",
 "tri": "Tríceps",
@@ -15,6 +16,96 @@
 "ante": "Antebrazo",
 "adu": "Aductores",
 "trap": "Trapecio"
+},
+"FUERZA": {
+"porcentaje": [
+100,
+95,
+90,
+85,
+80,
+75,
+70,
+65,
+60,
+55,
+50,
+45,
+40,
+35,
+30,
+25,
+20,
+15
+],
+"general": [
+1,
+3.28,
+4.94,
+7.15,
+9.75,
+12.37,
+14.8,
+17.11,
+19.53,
+22.43,
+25.99,
+30.37,
+35.75,
+42.37,
+50.5,
+60.48,
+72.75,
+87.79
+],
+"banca": [
+1,
+2.59,
+4.11,
+6.23,
+8.82,
+11.51,
+14.08,
+16.59,
+19.34,
+22.79,
+27.25,
+33.01,
+40.45,
+50.1,
+62.62,
+78.88,
+100.02,
+127.49
+],
+"prensa": [
+1,
+7.04,
+8.69,
+10.69,
+13.05,
+15.79,
+18.96,
+22.59,
+26.74,
+31.47,
+36.86,
+42.96,
+49.87,
+57.67,
+66.47,
+76.41,
+87.62,
+100.3
+],
+"familias": {
+"press_plano": "banca",
+"prensa": "prensa"
+},
+"mancuernas": {
+"press_banca": 0.83,
+"press_militar_pie": 0.93
+}
 },
 "EX": {
 "press_banca_barra": {
@@ -28,7 +119,8 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Escápulas juntas y hacia abajo, pies firmes. Baja la barra controlada a la parte baja del pecho y empuja sin rebotar."
 },
@@ -43,7 +135,8 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Codos a unos 45° del cuerpo. Baja hasta sentir estiramiento en el pecho y sube juntando un poco las mancuernas."
 },
@@ -58,7 +151,8 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Ajusta el asiento para que las manillas queden a la altura media del pecho. Espalda pegada al respaldo."
 },
@@ -73,7 +167,8 @@
 "tri"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "press_inclinado",
 "pat": "empuje_inclinado",
 "tec": "Banco a unos 30°: mientras más parado el respaldo, más trabaja el hombro y menos el pecho. Baja en control hasta la parte alta del pecho."
 },
@@ -88,7 +183,8 @@
 "tri"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "press_inclinado",
 "pat": "empuje_inclinado",
 "tec": "Banco a unos 30°. Ubícalo para que la barra baje a la parte alta del pecho, bajo las clavículas."
 },
@@ -103,7 +199,8 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Cuerpo recto como una tabla. Suma peso de a poco: lo primero es que la cadera no se hunda."
 },
@@ -117,7 +214,8 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "apertura_plana",
 "pat": "aduccion_horizontal",
 "tec": "Codos levemente doblados y fijos, como si abrazaras un árbol."
 },
@@ -131,7 +229,8 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "apertura_plana",
 "pat": "aduccion_horizontal",
 "tec": "Asiento a la altura en que los brazos quedan paralelos al suelo. No dejes que los hombros se vayan hacia adelante."
 },
@@ -145,7 +244,8 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "apertura_plana",
 "pat": "aduccion_horizontal",
 "tec": "Abre los brazos con los codos un poco doblados hasta sentir estiramiento. No bajes más de lo cómodo para el hombro."
 },
@@ -157,7 +257,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "elevacion_lateral",
 "pat": "abduccion_hombro",
 "tec": "Sube hasta la altura del hombro, guiando con los codos y sin balanceo. Mejor menos peso y más control."
 },
@@ -169,7 +270,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "elevacion_lateral",
 "pat": "abduccion_hombro",
 "tec": "Polea baja, cable por delante o detrás del cuerpo. Sube el brazo hacia el lado hasta la altura del hombro."
 },
@@ -181,7 +283,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "elevacion_lateral",
 "pat": "abduccion_hombro",
 "tec": "El eje de la máquina va a la altura del hombro. Empuja con los codos, no con las manos."
 },
@@ -196,7 +299,8 @@
 "tri"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Respaldo casi vertical. Baja las mancuernas a la altura de las orejas y empuja hacia arriba sin arquear la espalda."
 },
@@ -211,7 +315,8 @@
 "tri"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Asiento a la altura en que las manillas quedan a la altura de los hombros al empezar."
 },
@@ -226,7 +331,8 @@
 "tri"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Empieza con palmas hacia ti y gíralas hacia adelante mientras subes. Movimiento lento y continuo."
 },
@@ -238,7 +344,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "triceps_costado",
 "pat": "extension_codo",
 "tec": "Codos pegados al cuerpo y quietos: solo se mueven los antebrazos."
 },
@@ -253,7 +360,8 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "fondos_triceps",
 "pat": "empuje_vertical_abajo",
 "tec": "Torso vertical para cargar el tríceps. Baja hasta que el codo quede a unos 90°."
 },
@@ -265,7 +373,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "triceps_tumbado",
 "pat": "extension_codo",
 "tec": "Codos quietos y apuntando al techo: solo se mueve el antebrazo."
 },
@@ -280,7 +389,8 @@
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Empieza con los brazos estirados y lleva los codos hacia los costados hasta pasar el mentón. Si todavía no salen, usa una banda o la máquina asistida.",
 "cuerpo": 1
@@ -295,7 +405,8 @@
 "bi"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Agarre un poco más ancho que los hombros. Baja la barra a la parte alta del pecho llevando los codos hacia abajo y atrás."
 },
@@ -309,7 +420,8 @@
 "bi"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Palmas enfrentadas. Lleva el agarre al pecho inclinando apenas el torso hacia atrás."
 },
@@ -326,7 +438,8 @@
 "trap"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "remo_inclinado",
 "pat": "tiron_horizontal",
 "tec": "Torso inclinado unos 45°, espalda recta. Lleva la barra al ombligo sin levantar el torso."
 },
@@ -342,7 +455,8 @@
 "trap"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Mano y rodilla en el banco. Lleva la mancuerna hacia la cadera, no hacia el hombro."
 },
@@ -359,7 +473,8 @@
 "trap"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "remo_inclinado",
 "pat": "tiron_horizontal",
 "tec": "Espalda recta y rodillas algo dobladas. Si el torso se levanta en cada repetición, baja el peso."
 },
@@ -375,7 +490,8 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Torso quieto y espalda recta. Tira hacia el abdomen y deja que los omóplatos se separen al volver."
 },
@@ -391,7 +507,8 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Con el pecho en el banco descansa la espalda baja: sirve aunque ya vengas con cansancio."
 },
@@ -407,7 +524,8 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Ajusta el apoyo del pecho para llegar a las manillas con los brazos estirados. No despegues el pecho al tirar."
 },
@@ -419,7 +537,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "pullover",
 "pat": "extension_hombro",
 "tec": "Brazos casi rectos y codos fijos: el movimiento sale del hombro."
 },
@@ -431,7 +550,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "pullover",
 "pat": "extension_hombro",
 "tec": "Igual que el pullover en polea, pero con barra. Codos fijos: el movimiento sale del hombro."
 },
@@ -443,7 +563,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "pullover",
 "pat": "extension_hombro",
 "tec": "Codos apenas doblados y fijos. Baja solo hasta donde el hombro esté cómodo."
 },
@@ -457,7 +578,8 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "tiron_cara",
 "pat": "abduccion_horizontal",
 "tec": "Codos altos y manos que se separan al llegar a la cara. Peso liviano y sin echarte hacia atrás."
 },
@@ -471,7 +593,8 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "vuelo_posterior",
 "pat": "abduccion_horizontal",
 "tec": "Mirando a la máquina, abre los brazos hacia atrás con codos levemente doblados. Sin juntar fuerte los omóplatos."
 },
@@ -485,7 +608,8 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "vuelo_posterior",
 "pat": "abduccion_horizontal",
 "tec": "El pecho queda cerca de los muslos todo el recorrido. Peso liviano."
 },
@@ -499,7 +623,8 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Codos quietos al costado. Sube sin balancear el cuerpo y baja lento."
 },
@@ -513,7 +638,8 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Codos quietos al costado. El cable sigue tirando cuando los brazos están abajo: no sueltes el peso."
 },
@@ -527,7 +653,8 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "curl_martillo",
 "pat": "flexion_codo",
 "tec": "Palmas enfrentadas todo el recorrido. Trabaja el bíceps y también el antebrazo."
 },
@@ -538,12 +665,13 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "lumbar",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "Pies al ancho de los hombros y rodillas en la dirección de las puntas. Baja todo lo que puedas mantener la espalda firme y los talones en el suelo."
 },
@@ -554,11 +682,12 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "prensa",
 "pat": "dominante_rodilla",
 "tec": "Baja hasta donde la espalda baja no se despegue del respaldo."
 },
@@ -569,11 +698,12 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "prensa",
 "pat": "dominante_rodilla",
 "tec": "Espalda pegada al respaldo y talones siempre apoyados. Baja en control."
 },
@@ -584,10 +714,12 @@
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "alta",
+"b": 1,
+"g": "rumano",
 "pat": "bisagra_cadera",
 "tec": "Rodillas apenas dobladas y barra pegada a las piernas. Baja solo hasta donde la espalda siga recta."
 },
@@ -595,11 +727,12 @@
 "n": "Hip thrust",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "empuje_cadera",
 "pat": "bisagra_cadera",
 "tec": "Sube hasta alinear el torso con los muslos y aprieta los glúteos arriba, sin arquear la espalda."
 },
@@ -610,10 +743,12 @@
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "extension_cadera_banco",
 "pat": "bisagra_cadera",
 "tec": "El cojín va bajo la cadera, para doblarte desde ahí. Sube hasta quedar en línea recta, no más."
 },
@@ -624,11 +759,12 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "El pie de adelante hace el trabajo; el de atrás solo ayuda al equilibrio."
 },
@@ -639,11 +775,12 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "Paso largo y torso recto. Baja hasta que las dos rodillas queden a unos 90°."
 },
@@ -654,10 +791,11 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "subida",
 "pat": "unilateral_pierna",
 "tec": "Sube al cajón empujando solo con la pierna de arriba, sin impulsarte con la de abajo."
 },
@@ -669,7 +807,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "extension_rodilla",
 "pat": "extension_rodilla",
 "tec": "Rodilla alineada con el eje de la máquina. Estira completo arriba y baja lento."
 },
@@ -681,7 +820,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "sissy",
 "pat": "extension_rodilla",
 "tec": "Tómate de algo firme. El cuerpo va en línea recta de la rodilla a la cabeza, sin quebrar la cadera."
 },
@@ -695,7 +835,8 @@
 "adu"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "prensa",
 "pat": "extension_rodilla",
 "tec": "Peso moderado y recorrido completo. Con los pies abajo la rodilla se dobla más: si se levantan los talones, súbelos un poco."
 },
@@ -709,7 +850,8 @@
 "pant"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "curl_femoral",
 "pat": "flexion_rodilla",
 "tec": "Rodilla en línea con el eje de la máquina. En esta posición los isquios trabajan más estirados que en la versión tumbado."
 },
@@ -723,7 +865,8 @@
 "pant"
 ],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "curl_femoral",
 "pat": "flexion_rodilla",
 "tec": "Cadera pegada al banco todo el recorrido. Sube el rodillo hacia los glúteos y baja lento."
 },
@@ -734,10 +877,12 @@
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
+"b": 1,
+"g": "rumano",
 "pat": "bisagra_cadera",
 "tec": "Mancuernas pegadas a las piernas y rodillas apenas dobladas. Baja solo hasta donde la espalda siga recta."
 },
@@ -749,7 +894,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "Recorrido completo: pausa de un segundo abajo, con el talón bien bajo, y sube a la punta de los pies."
 },
@@ -761,7 +907,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "gemelos_sentado",
 "pat": "flexion_plantar",
 "tec": "Recorrido completo, con pausa abajo. Con las rodillas dobladas trabaja sobre todo el sóleo."
 },
@@ -773,7 +920,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "Solo la punta de los pies en la plataforma y las rodillas casi rectas y quietas."
 },
@@ -785,7 +933,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "crunch",
 "pat": "flexion_tronco",
 "tec": "Enrolla la espalda y deja la cadera quieta: los brazos solo sostienen la cuerda."
 },
@@ -797,7 +946,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "elevacion_piernas",
 "pat": "flexion_tronco",
 "tec": "Sin balancearte. Al final enrolla la cadera hacia adelante: ahí trabaja más el abdomen."
 },
@@ -809,7 +959,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "rueda",
 "pat": "anti_extension",
 "tec": "Que la espalda baja no se hunda. Al principio, avanza poco."
 },
@@ -821,7 +972,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "anti_rotacion",
 "pat": "anti_rotacion",
 "tec": "De lado a la polea, empuja el agarre al frente y no dejes que el tronco gire hacia la máquina."
 },
@@ -833,7 +985,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "giro_carga",
 "pat": "rotacion_tronco",
 "tec": "El giro sale del tronco y la cadera acompaña; los brazos casi estirados solo guían el agarre."
 },
@@ -845,7 +998,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "inclinacion_lateral",
 "pat": "flexion_lateral",
 "tec": "Muévete solo hacia el lado, sin echar el tronco adelante ni atrás. Sube con el costado contrario a la mancuerna."
 },
@@ -857,7 +1011,8 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"b": 1,
+"g": "plancha_lateral",
 "pat": "flexion_lateral",
 "tec": "Cuerpo en línea recta de la cabeza a los pies; que la cadera no se caiga hacia el suelo.",
 "seg": 1
@@ -872,7 +1027,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "encogimientos",
 "pat": "encogimiento",
 "tec": "Sube los hombros derecho hacia las orejas, sin hacer círculos."
 },
@@ -886,7 +1041,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "encogimientos",
 "pat": "encogimiento",
 "tec": "Mancuernas a los costados y brazos muertos: el movimiento sale solo de los hombros."
 },
@@ -900,7 +1055,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "encogimientos",
 "pat": "encogimiento",
 "tec": "El cable sigue tirando abajo: no sueltes de golpe."
 },
@@ -914,7 +1069,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "encogimientos",
 "pat": "encogimiento",
 "tec": "Ajusta la altura para partir con los hombros bien abajo y el pecho alto."
 },
@@ -928,7 +1083,7 @@
 "post"
 ],
 "comp": false,
-"fat": "baja",
+"g": "encogimientos",
 "pat": "encogimiento",
 "tec": "Con la barra atrás, lleva los hombros hacia arriba y un poco hacia atrás."
 },
@@ -943,7 +1098,7 @@
 "post"
 ],
 "comp": false,
-"fat": "baja",
+"g": "encogimientos",
 "pat": "encogimiento",
 "tec": "Parte con poco peso: tomar la barra por detrás es más incómodo."
 },
@@ -955,7 +1110,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "encogimientos",
 "pat": "encogimiento",
 "tec": "Sirve si la máquina de encogimientos está ocupada. Las manos solo acompañan."
 },
@@ -969,7 +1124,7 @@
 "espalda"
 ],
 "comp": false,
-"fat": "baja",
+"g": "dominada_escapular",
 "pat": "encogimiento",
 "tec": "Los codos no se doblan: solo bajas los hombros y te elevas unos centímetros."
 },
@@ -983,7 +1138,7 @@
 "post"
 ],
 "comp": false,
-"fat": "baja",
+"g": "retraccion_escapular",
 "pat": "retraccion_escapular",
 "tec": "Piensa en juntar los omóplatos, no en doblar los codos."
 },
@@ -998,7 +1153,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_menton",
 "pat": "remo_al_menton",
 "tec": "Agarre al ancho de hombros o más y sube solo hasta que los codos queden a la altura de los hombros."
 },
@@ -1013,7 +1168,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_menton",
 "pat": "remo_al_menton",
 "tec": "Las mancuernas dejan que cada brazo siga su camino: más cómodo para el hombro que la barra."
 },
@@ -1028,7 +1183,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_menton",
 "pat": "remo_al_menton",
 "tec": "Párate cerca de la polea para que el cable suba recto y no te tire hacia adelante."
 },
@@ -1043,7 +1198,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_menton",
 "pat": "remo_al_menton",
 "tec": "La guía lleva la barra: preocúpate de subir los codos, no las manos."
 },
@@ -1055,7 +1210,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "flexion_muneca",
 "pat": "flexion_muneca",
 "tec": "Solo se mueve la muñeca; los antebrazos quedan quietos sobre el banco."
 },
@@ -1067,7 +1222,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "flexion_muneca",
 "pat": "flexion_muneca",
 "tec": "Recorrido completo: deja que las mancuernas rueden hacia los dedos y vuelve a cerrar."
 },
@@ -1079,7 +1234,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "flexion_muneca",
 "pat": "flexion_muneca",
 "tec": "Se mueve solo la muñeca. El cable tira parejo todo el recorrido."
 },
@@ -1091,7 +1246,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "flexion_muneca",
 "pat": "flexion_muneca",
 "tec": "El recorrido es corto. Brazos estirados y quietos."
 },
@@ -1103,7 +1258,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "extension_muneca",
 "pat": "extension_muneca",
 "tec": "Usa poco peso: hacia este lado la muñeca tiene menos fuerza."
 },
@@ -1115,7 +1270,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "extension_muneca",
 "pat": "extension_muneca",
 "tec": "Antebrazos apoyados y quietos; mueve solo la mano."
 },
@@ -1129,7 +1284,7 @@
 "bi"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_invertido",
 "pat": "flexion_codo",
 "tec": "Palmas hacia abajo y muñecas firmes, sin doblarlas. Se usa menos peso que en el curl normal."
 },
@@ -1143,7 +1298,7 @@
 "bi"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_invertido",
 "pat": "flexion_codo",
 "tec": "Codos quietos y muñecas rectas. El cable sigue tirando cuando los brazos están abajo."
 },
@@ -1157,7 +1312,7 @@
 "bi"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_invertido",
 "pat": "flexion_codo",
 "tec": "Los nudillos miran al techo durante toda la subida."
 },
@@ -1171,7 +1326,7 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"g": "rodillo_muneca",
 "pat": "flexion_muneca",
 "tec": "Giros cortos y parejos. Si se te cansan antes los hombros, apoya los brazos."
 },
@@ -1183,7 +1338,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "pinza",
 "pat": "agarre",
 "tec": "Los discos lisos hacia afuera obligan a apretar con los dedos. Cuidado con los pies.",
 "seg": 1
@@ -1199,7 +1354,7 @@
 "abs"
 ],
 "comp": true,
-"fat": "media",
+"g": "acarreo",
 "pat": "acarreo",
 "tec": "Pasos cortos, espalda recta y hombros atrás. No dejes que el peso te incline.",
 "seg": 1
@@ -1212,7 +1367,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "curl_dedos",
 "pat": "agarre",
 "tec": "Se mueven los dedos, no la muñeca ni el codo."
 },
@@ -1223,10 +1378,10 @@
 "lumbar"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": false,
-"fat": "baja",
+"g": "extension_lumbar",
 "pat": "extension_lumbar",
 "tec": "Sube poco y aguanta: no se trata de arquear al máximo."
 },
@@ -1237,10 +1392,10 @@
 "lumbar"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
+"g": "extension_lumbar",
 "pat": "extension_lumbar",
 "tec": "Necesitas algo o alguien que te sujete firme los tobillos."
 },
@@ -1251,10 +1406,10 @@
 "lumbar"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
+"g": "extension_lumbar",
 "pat": "extension_lumbar",
 "tec": "Apoya los pies contra la pared si te resbalas."
 },
@@ -1265,10 +1420,11 @@
 "lumbar"
 ],
 "s": [
-"isq"
+"isq",
+"glu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "buenos_dias",
 "pat": "bisagra_cadera",
 "tec": "Parte con poco peso. Baja solo hasta donde puedas mantener la espalda recta."
 },
@@ -1279,10 +1435,11 @@
 "lumbar"
 ],
 "s": [
-"isq"
+"isq",
+"glu"
 ],
 "comp": true,
-"fat": "media",
+"g": "buenos_dias",
 "pat": "extension_lumbar",
 "tec": "Usa poco peso y baja solo hasta donde la espalda siga recta."
 },
@@ -1294,12 +1451,13 @@
 ],
 "s": [
 "isq",
+"glu",
 "trap",
 "espalda",
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "rack_pull",
 "pat": "bisagra_cadera",
 "tec": "Termina de pie, sin echarte hacia atrás."
 },
@@ -1310,10 +1468,10 @@
 "lumbar"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": false,
-"fat": "baja",
+"g": "extension_lumbar",
 "pat": "extension_lumbar",
 "tec": "Sube con los glúteos, sin impulso: si las piernas se balancean, baja más lento."
 },
@@ -1325,7 +1483,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "aduccion_cadera",
 "pat": "aduccion_cadera",
 "tec": "Abre hasta sentir estiramiento, no dolor, y cierra sin golpear los cojines."
 },
@@ -1337,7 +1495,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "aduccion_cadera",
 "pat": "aduccion_cadera",
 "tec": "Tronco quieto: si te inclinas para ayudarte, baja el peso."
 },
@@ -1349,7 +1507,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "aduccion_cadera",
 "pat": "aduccion_cadera",
 "tec": "Mientras más te alejas, más cuesta. Revisa que la banda esté bien firme."
 },
@@ -1361,10 +1519,10 @@
 ],
 "s": [
 "cuad",
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
+"g": "sentadilla_sumo",
 "pat": "sentadilla_sumo",
 "tec": "Pies bien abiertos. Las rodillas siguen la dirección de las puntas."
 },
@@ -1376,10 +1534,10 @@
 ],
 "s": [
 "cuad",
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
+"g": "zancada_lateral",
 "pat": "sentadilla_sumo",
 "tec": "El pie de la pierna que se dobla queda entero en el suelo y la otra pierna se estira por dentro."
 },
@@ -1387,11 +1545,11 @@
 "n": "Abductores en máquina",
 "eq": "Máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "abduccion_cadera",
 "pat": "abduccion_cadera",
 "tec": "Trabaja el glúteo medio, al costado de la cadera. Empuja con las rodillas, no con los pies."
 },
@@ -1399,11 +1557,11 @@
 "n": "Caminata lateral con banda",
 "eq": "Banda elástica",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "abduccion_cadera",
 "pat": "abduccion_cadera",
 "tec": "Rodillas apenas dobladas, pies hacia adelante y la banda siempre tensa."
 },
@@ -1418,7 +1576,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Ubica el banco para que la barra caiga en la parte baja del pecho."
 },
@@ -1433,7 +1591,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Es la máquina que se carga con discos. Pon el mismo peso en cada lado y no despegues la espalda."
 },
@@ -1448,7 +1606,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Un pie adelante para tener base y que el cuerpo no se vaya hacia atrás."
 },
@@ -1463,7 +1621,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_declinado",
 "pat": "empuje_horizontal",
 "tec": "Traba bien los pies antes de sacar la barra. Si vas con mucho peso, pide que alguien te ayude."
 },
@@ -1478,7 +1636,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_declinado",
 "pat": "empuje_horizontal",
 "tec": "Pide que te pasen las mancuernas o recuéstate con ellas pegadas al pecho."
 },
@@ -1493,7 +1651,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Palmas enfrentadas y codos cerca del cuerpo: puede ser más cómodo si te molesta el hombro."
 },
@@ -1508,7 +1666,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Un agarre muy ancho pide más al hombro. Si te molesta, junta un poco las manos."
 },
@@ -1523,7 +1681,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "fondos_pecho",
 "pat": "empuje_vertical_abajo",
 "tec": "Inclina el torso hacia adelante y abre un poco los codos para cargar el pecho.",
 "cuerpo": 1
@@ -1539,7 +1697,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_inclinado",
 "pat": "empuje_inclinado",
 "tec": "Mientras más alto el apoyo de los pies, más cuesta. Cuerpo recto como una tabla."
 },
@@ -1554,7 +1712,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Con las manos en un banco es más fácil que en el suelo: sirve para partir."
 },
@@ -1569,7 +1727,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_inclinado",
 "pat": "empuje_inclinado",
 "tec": "Banco a unos 30°: mientras más parado el respaldo, más trabaja el hombro y menos el pecho."
 },
@@ -1584,7 +1742,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_inclinado",
 "pat": "empuje_inclinado",
 "tec": "Asiento a la altura en que las manillas parten frente a la parte alta del pecho."
 },
@@ -1599,7 +1757,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_inclinado",
 "pat": "empuje_inclinado",
 "tec": "Los cables tiran hacia los lados: no dejes que te abran los brazos de golpe."
 },
@@ -1614,7 +1772,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_inclinado",
 "pat": "empuje_inclinado",
 "tec": "Palmas enfrentadas y codos cerca del cuerpo al bajar. Banco a unos 30°."
 },
@@ -1628,7 +1786,7 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"g": "apertura_inclinada",
 "pat": "aduccion_horizontal",
 "tec": "Los codos quedan apenas doblados y fijos. Abre hasta sentir estiramiento, no más."
 },
@@ -1642,7 +1800,7 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"g": "apertura_plana",
 "pat": "aduccion_horizontal",
 "tec": "A diferencia de las mancuernas, el cable sigue tirando también cuando las manos se juntan arriba."
 },
@@ -1656,7 +1814,7 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"g": "apertura_inclinada",
 "pat": "aduccion_horizontal",
 "tec": "Es un abrazo, no un press: los codos no se doblan ni se estiran."
 },
@@ -1670,7 +1828,7 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"g": "apertura_inclinada",
 "pat": "aduccion_horizontal",
 "tec": "Sube las manos en arco, sin convertirlo en un curl de bíceps."
 },
@@ -1684,7 +1842,7 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"g": "apertura_plana",
 "pat": "aduccion_horizontal",
 "tec": "Con un brazo a la vez puedes cruzar la mano más allá del centro del cuerpo."
 },
@@ -1698,7 +1856,7 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"g": "apertura_plana",
 "pat": "aduccion_horizontal",
 "tec": "Usa peso moderado y traba bien los pies antes de recostarte."
 },
@@ -1713,7 +1871,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "media",
+"g": "pullover_pecho",
 "pat": "extension_hombro",
 "tec": "Costillas abajo y cadera firme. Baja solo hasta donde el hombro esté cómodo."
 },
@@ -1728,7 +1886,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_suelo",
 "pat": "empuje_horizontal",
 "tec": "El suelo corta el recorrido: el hombro se estira menos que en el banco."
 },
@@ -1743,7 +1901,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_suelo",
 "pat": "empuje_horizontal",
 "tec": "Haz una pausa corta con los brazos en el suelo: sin rebotar."
 },
@@ -1758,7 +1916,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Aprieta glúteos y abdomen para no arquear la espalda."
 },
@@ -1773,7 +1931,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Respaldo casi vertical. Si despegas la espalda para empujar, baja el peso."
 },
@@ -1788,7 +1946,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Ubica el banco para que la barra baje por delante de la cara, sin tocarla."
 },
@@ -1803,7 +1961,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Es la máquina que se carga con discos. Pon el mismo peso en cada lado."
 },
@@ -1818,7 +1976,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "El cable tira parejo de arriba a abajo: baja igual de lento que subes."
 },
@@ -1834,7 +1992,7 @@
 "abs"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "De pie, el abdomen trabaja para que no arquees la espalda."
 },
@@ -1850,7 +2008,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Un lado a la vez exige al abdomen y deja ver si un brazo es más débil."
 },
@@ -1862,7 +2020,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_frontal",
 "pat": "flexion_hombro",
 "tec": "Sube sin echar el cuerpo hacia atrás. Si te balanceas, baja el peso."
 },
@@ -1874,7 +2032,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_frontal",
 "pat": "flexion_hombro",
 "tec": "De espaldas a la polea, el cable tira también cuando el brazo está abajo."
 },
@@ -1886,7 +2044,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_frontal",
 "pat": "flexion_hombro",
 "tec": "Toma el disco por los lados, como un volante."
 },
@@ -1898,7 +2056,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_frontal",
 "pat": "flexion_hombro",
 "tec": "Peso liviano y cuerpo quieto: no te eches hacia atrás."
 },
@@ -1910,7 +2068,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_lateral",
 "pat": "abduccion_hombro",
 "tec": "En el banco no puedes ayudarte con las piernas: usa menos peso que de pie."
 },
@@ -1922,7 +2080,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_lateral",
 "pat": "abduccion_hombro",
 "tec": "Agarrarte de algo firme evita el balanceo: el hombro hace todo el trabajo."
 },
@@ -1934,7 +2092,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_lateral",
 "pat": "abduccion_hombro",
 "tec": "Al revés que de pie, acá cuesta más al partir y casi nada arriba. Usa poco peso."
 },
@@ -1946,7 +2104,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_lateral",
 "pat": "abduccion_hombro",
 "tec": "El cable pasa por delante de las piernas y tira también cuando el brazo está abajo."
 },
@@ -1961,7 +2119,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "baja",
+"g": "press_cubano",
 "pat": "rotacion_externa",
 "tec": "Peso muy liviano: son tres movimientos seguidos y manda el más difícil, el giro."
 },
@@ -1975,7 +2133,7 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"g": "vuelo_posterior",
 "pat": "abduccion_horizontal",
 "tec": "Cruza los cables: la mano derecha toma la polea izquierda y al revés."
 },
@@ -1989,7 +2147,7 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"g": "vuelo_posterior",
 "pat": "abduccion_horizontal",
 "tec": "Con la frente apoyada no hay balanceo: si no te sale, usa menos peso."
 },
@@ -2003,7 +2161,7 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"g": "vuelo_posterior",
 "pat": "abduccion_horizontal",
 "tec": "Con el pecho en el banco, la espalda baja descansa. Peso liviano."
 },
@@ -2017,7 +2175,7 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"g": "vuelo_posterior",
 "pat": "abduccion_horizontal",
 "tec": "Mientras más horizontal el torso, más trabaja la parte de atrás del hombro. Espalda recta."
 },
@@ -2032,7 +2190,7 @@
 "espalda"
 ],
 "comp": true,
-"fat": "baja",
+"g": "tiron_cara",
 "pat": "abduccion_horizontal",
 "tec": "Codos altos, a la altura de los hombros."
 },
@@ -2048,7 +2206,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_posterior",
 "pat": "abduccion_horizontal",
 "tec": "Codos abiertos y barra hacia la parte alta del pecho, no hacia el ombligo."
 },
@@ -2060,7 +2218,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "rotacion_externa",
 "pat": "rotacion_externa",
 "tec": "Peso muy liviano. Una toalla enrollada entre el codo y el cuerpo ayuda a no despegarlo."
 },
@@ -2072,7 +2230,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "rotacion_externa",
 "pat": "rotacion_externa",
 "tec": "Muy liviano y lento: se mueve solo el antebrazo."
 },
@@ -2084,7 +2242,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_costado",
 "pat": "extension_codo",
 "tec": "Codos pegados al cuerpo y quietos: solo se mueven los antebrazos."
 },
@@ -2096,7 +2254,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_costado",
 "pat": "extension_codo",
 "tec": "La barra en V deja las muñecas menos dobladas que la recta."
 },
@@ -2110,7 +2268,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "triceps_costado",
 "pat": "extension_codo",
 "tec": "Con las palmas hacia arriba se usa menos peso que con el agarre normal. Muñecas rectas."
 },
@@ -2122,7 +2280,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_costado",
 "pat": "extension_codo",
 "tec": "Parte por el brazo más débil y haz las mismas repeticiones con el otro."
 },
@@ -2134,7 +2292,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_arriba",
 "pat": "extension_codo_arriba",
 "tec": "Con los brazos arriba el tríceps trabaja más estirado. Codos apuntando al frente."
 },
@@ -2146,7 +2304,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_arriba",
 "pat": "extension_codo_arriba",
 "tec": "Codos cerca de la cabeza y mirando al frente. No arquees la espalda."
 },
@@ -2158,7 +2316,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_arriba",
 "pat": "extension_codo_arriba",
 "tec": "El respaldo ayuda a no arquear la espalda."
 },
@@ -2170,7 +2328,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_arriba",
 "pat": "extension_codo_arriba",
 "tec": "La otra mano puede sujetar el brazo para que el codo no se abra."
 },
@@ -2182,7 +2340,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "patada_triceps",
 "pat": "extension_codo",
 "tec": "El brazo queda paralelo al suelo y quieto: solo se mueve el antebrazo."
 },
@@ -2194,7 +2352,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_costado",
 "pat": "extension_codo",
 "tec": "El codo va en línea con el eje de la máquina."
 },
@@ -2209,7 +2367,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "fondos_triceps",
 "pat": "empuje_vertical_abajo",
 "tec": "Torso recto y hombros abajo: que no se suban a las orejas al empujar."
 },
@@ -2224,7 +2382,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "fondos_banco",
 "pat": "empuje_vertical_abajo",
 "tec": "La espalda baja rozando el banco. Si te molesta el hombro, baja menos o elige otro ejercicio."
 },
@@ -2239,7 +2397,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "fondos_triceps",
 "pat": "empuje_vertical_abajo",
 "tec": "Cuerpo vertical y codos hacia atrás para cargar el tríceps.",
 "cuerpo": 1
@@ -2255,7 +2413,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_cerrado",
 "pat": "empuje_horizontal",
 "tec": "Manos al ancho de los hombros, no más juntas: así cuidas las muñecas."
 },
@@ -2270,7 +2428,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_cerrado",
 "pat": "empuje_horizontal",
 "tec": "La guía mantiene la barra en su camino: preocúpate solo de los codos."
 },
@@ -2285,7 +2443,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_cerrado",
 "pat": "empuje_horizontal",
 "tec": "Aprieta una mancuerna contra la otra durante todo el recorrido."
 },
@@ -2297,7 +2455,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_tumbado",
 "pat": "extension_codo",
 "tec": "Codos apuntando al techo y quietos. Parte liviano: las mancuernas bajan cerca de la cara."
 },
@@ -2309,7 +2467,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_tumbado",
 "pat": "extension_codo",
 "tec": "Como el press francés, pero el cable tira también cuando los brazos están arriba."
 },
@@ -2324,7 +2482,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_cerrado",
 "pat": "empuje_horizontal",
 "tec": "Si te molestan las muñecas, separa un poco las manos."
 },
@@ -2338,7 +2496,7 @@
 "pecho"
 ],
 "comp": false,
-"fat": "media",
+"g": "press_jm",
 "pat": "extension_codo",
 "tec": "Mezcla de press cerrado y press francés. Pide ayuda o usa los topes del rack: la barra baja cerca del cuello."
 },
@@ -2353,7 +2511,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Con las palmas hacia ti trabaja más el bíceps que en la dominada normal.",
 "cuerpo": 1
@@ -2369,7 +2527,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "media",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Más peso en la máquina es más ayuda: anota cuántos kilos te ayuda.",
 "cuerpo": 1
@@ -2385,7 +2543,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Agrega peso cuando ya te salen varias dominadas limpias. Recorrido completo siempre.",
 "cuerpo": 1
@@ -2400,7 +2558,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Palmas hacia adelante y manos al ancho de los hombros."
 },
@@ -2414,7 +2572,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Palmas hacia ti. Lleva los codos hacia las costillas, sin echarte hacia atrás."
 },
@@ -2428,7 +2586,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Tira con el codo hacia la cadera, sin inclinarte hacia el lado."
 },
@@ -2442,7 +2600,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Sirve si la máquina de jalón está ocupada. Si el peso te levanta, aléjate menos o baja la carga."
 },
@@ -2459,7 +2617,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "alta",
+"g": "remo_inclinado",
 "pat": "tiron_horizontal",
 "tec": "Espalda recta y torso quieto: los codos van hacia atrás."
 },
@@ -2476,7 +2634,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "alta",
+"g": "remo_inclinado",
 "pat": "tiron_horizontal",
 "tec": "Con las palmas hacia arriba el bíceps puede ayudar más. Codos cerca del cuerpo."
 },
@@ -2493,7 +2651,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "alta",
+"g": "remo_inclinado",
 "pat": "tiron_horizontal",
 "tec": "La barra solo sube y baja: párate cerca para que quede bajo tus hombros."
 },
@@ -2510,7 +2668,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_inclinado",
 "pat": "tiron_horizontal",
 "tec": "La mano libre puede apoyarse en el muslo para cuidar la espalda baja."
 },
@@ -2526,7 +2684,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Deja que el hombro se vaya un poco adelante y luego tira con el codo."
 },
@@ -2541,7 +2699,7 @@
 "post"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_alto",
 "pat": "tiron_vertical",
 "tec": "Tiras desde arriba y adelante: es una mezcla de jalón y remo."
 },
@@ -2557,7 +2715,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Pecho siempre pegado al cojín: así no hay impulso y descansa la espalda baja."
 },
@@ -2573,7 +2731,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Mientras más horizontal el cuerpo, más cuesta. Para hacerlo más fácil, sube la barra."
 },
@@ -2589,7 +2747,7 @@
 "post"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Al quedar más alto que la polea, el cable tira desde abajo. Mantén el torso quieto."
 },
@@ -2604,7 +2762,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "media",
+"g": "pullover",
 "pat": "extension_hombro",
 "tec": "Codos doblados y fijos: el movimiento sale solo del hombro."
 },
@@ -2621,7 +2779,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "alta",
+"g": "remo_inclinado",
 "pat": "tiron_horizontal",
 "tec": "Palmas enfrentadas y codos rozando el cuerpo."
 },
@@ -2637,7 +2795,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Con el pecho en el banco, la espalda baja no carga el peso. No despegues el pecho para llegar más arriba."
 },
@@ -2651,7 +2809,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Codos quietos al costado. Si balanceas el cuerpo, baja el peso."
 },
@@ -2665,7 +2823,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Gira la palma hacia arriba mientras subes: el bíceps también hace ese giro."
 },
@@ -2679,7 +2837,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Un brazo baja mientras el otro sube, con el torso quieto."
 },
@@ -2693,7 +2851,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_atras",
 "pat": "flexion_codo",
 "tec": "Los brazos cuelgan detrás del cuerpo: el bíceps trabaja más estirado."
 },
@@ -2707,7 +2865,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_adelante",
 "pat": "flexion_codo",
 "tec": "Con el brazo contra el muslo no hay cómo hacer trampa."
 },
@@ -2721,7 +2879,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_adelante",
 "pat": "flexion_codo",
 "tec": "Brazos pegados al cojín. Abajo frena: no estires los codos de golpe."
 },
@@ -2735,7 +2893,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_adelante",
 "pat": "flexion_codo",
 "tec": "El codo va en línea con el eje de la máquina."
 },
@@ -2749,7 +2907,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_adelante",
 "pat": "flexion_codo",
 "tec": "Un brazo a la vez: así el más fuerte no ayuda al otro. Abajo, frena."
 },
@@ -2763,7 +2921,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_adelante",
 "pat": "flexion_codo",
 "tec": "Con el cable cuesta también arriba, donde con la barra casi no pesa."
 },
@@ -2777,7 +2935,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_adelante",
 "pat": "flexion_codo",
 "tec": "Codos en línea con el eje de la máquina y espalda apoyada."
 },
@@ -2791,7 +2949,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_martillo",
 "pat": "flexion_codo",
 "tec": "Palmas enfrentadas todo el recorrido y codos quietos."
 },
@@ -2805,7 +2963,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_martillo",
 "pat": "flexion_codo",
 "tec": "La mancuerna cruza por delante, sin girar la muñeca ni el torso."
 },
@@ -2819,7 +2977,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_adelante",
 "pat": "flexion_codo",
 "tec": "Los brazos cuelgan rectos: el codo no se mueve."
 },
@@ -2833,7 +2991,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_adelante",
 "pat": "flexion_codo",
 "tec": "Codos a la altura de los hombros y quietos, como mostrando el bíceps."
 },
@@ -2847,7 +3005,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Sube con las palmas hacia arriba y baja con las palmas hacia abajo: el peso lo limita la bajada."
 },
@@ -2861,7 +3019,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Manos más juntas que los hombros, en la parte de adentro de la barra."
 },
@@ -2872,12 +3030,12 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "abs",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "Codos altos para que la barra no ruede. El torso va más vertical que en la sentadilla con la barra atrás."
 },
@@ -2888,11 +3046,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "Pies un poco adelante de la barra, para bajar sin inclinarte tanto."
 },
@@ -2903,12 +3061,12 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "abs",
 "adu"
 ],
 "comp": true,
-"fat": "media",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "El peso va pegado al pecho y los codos bajan entre las rodillas."
 },
@@ -2919,11 +3077,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "Mancuernas a los costados y espalda recta. Los talones no se levantan."
 },
@@ -2934,11 +3092,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "Siéntate en control, sin dejarte caer, y sube sin rebotar."
 },
@@ -2949,11 +3107,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "baja",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "Sirve para aprender el movimiento o para entrar en calor."
 },
@@ -2964,12 +3122,12 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "ante",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "La barra va detrás de las piernas y sube rozándolas."
 },
@@ -2980,11 +3138,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "prensa",
 "pat": "dominante_rodilla",
 "tec": "Pon los topes de seguridad antes de partir: la barra queda sobre tus pies. Empieza con poco peso."
 },
@@ -2995,11 +3153,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "prensa",
 "pat": "dominante_rodilla",
 "tec": "Juntar los pies cambia la comodidad de rodillas y caderas; no está claro que trabaje más el cuádriceps."
 },
@@ -3010,11 +3168,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "prensa",
 "pat": "dominante_rodilla",
 "tec": "Las rodillas siguen la dirección de las puntas. Juntar los pies es cosa de comodidad: no está claro que trabaje más el cuádriceps."
 },
@@ -3025,11 +3183,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "prensa",
 "pat": "dominante_rodilla",
 "tec": "Espalda pegada al carro todo el recorrido."
 },
@@ -3041,7 +3199,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "extension_rodilla",
 "pat": "extension_rodilla",
 "tec": "Parte por la pierna más débil y haz las mismas repeticiones con la otra."
 },
@@ -3052,10 +3210,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "El paso hacia atrás suele ser más fácil de controlar que el paso adelante. Torso recto."
 },
@@ -3066,10 +3224,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "Primero el equilibrio y después el peso. Torso recto."
 },
@@ -3080,10 +3238,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "Avanza en línea recta, con los pies al ancho de la cadera para no perder el equilibrio."
 },
@@ -3094,10 +3252,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "El equilibrio lo pone la guía, pero la pierna de adelante hace el trabajo."
 },
@@ -3108,10 +3266,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
+"g": "subida",
 "pat": "unilateral_pierna",
 "tec": "Sube empujando con la pierna de arriba, sin impulsarte con la de abajo."
 },
@@ -3122,10 +3280,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
+"g": "una_pierna",
 "pat": "unilateral_pierna",
 "tec": "Baja solo hasta donde mantengas el control y el talón en el suelo."
 },
@@ -3136,10 +3294,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
+"g": "una_pierna",
 "pat": "unilateral_pierna",
 "tec": "El cajón marca la profundidad: siéntate suave. Mientras más bajo, más cuesta."
 },
@@ -3150,10 +3308,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
+"g": "una_pierna",
 "pat": "unilateral_pierna",
 "tec": "Empieza con menos de la mitad del peso que usas con las dos piernas. El otro pie descansa en el suelo."
 },
@@ -3161,9 +3319,10 @@
 "n": "Peso muerto con barra",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "lumbar",
 "espalda",
 "trap",
@@ -3171,7 +3330,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "peso_muerto",
 "pat": "bisagra_cadera",
 "tec": "Barra pegada a las piernas y espalda recta. Empuja el suelo, no tires con los brazos."
 },
@@ -3179,16 +3338,17 @@
 "n": "Peso muerto sumo",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "adu",
 "cuad",
 "lumbar",
 "trap"
 ],
 "comp": true,
-"fat": "alta",
+"g": "peso_muerto",
 "pat": "bisagra_cadera",
 "tec": "Rodillas hacia afuera, en la dirección de las puntas de los pies."
 },
@@ -3196,16 +3356,17 @@
 "n": "Peso muerto con barra hexagonal",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "cuad",
 "trap",
 "lumbar",
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "peso_muerto",
 "pat": "bisagra_cadera",
 "tec": "El peso queda a los lados y no adelante: el torso va más vertical que con la barra recta."
 },
@@ -3216,10 +3377,11 @@
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "alta",
+"g": "rumano",
 "pat": "bisagra_cadera",
 "tec": "Rodillas casi rectas, más que en el rumano. Baja solo hasta donde la espalda siga recta."
 },
@@ -3230,10 +3392,11 @@
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "alta",
+"g": "rumano",
 "pat": "bisagra_cadera",
 "tec": "La barra sube y baja en línea recta: párate para que quede rozando las piernas."
 },
@@ -3244,10 +3407,11 @@
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "alta",
+"g": "rumano",
 "pat": "bisagra_cadera",
 "tec": "La plataforma solo da más recorrido. Si la espalda se redondea, no la necesitas todavía."
 },
@@ -3255,14 +3419,15 @@
 "n": "Peso muerto en polea",
 "eq": "Polea",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "cuad",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
+"g": "peso_muerto",
 "pat": "bisagra_cadera",
 "tec": "Con poco peso sirve para aprender a mover la cadera antes de pasar a la barra."
 },
@@ -3270,13 +3435,14 @@
 "n": "Pull through en polea",
 "eq": "Polea",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
+"g": "pull_through",
 "pat": "bisagra_cadera",
 "tec": "Empuja con la cadera: los brazos solo sostienen la cuerda."
 },
@@ -3284,11 +3450,11 @@
 "n": "Puente de glúteo con barra",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "media",
+"g": "empuje_cadera",
 "pat": "bisagra_cadera",
 "tec": "Como el hip thrust, pero desde el suelo: el recorrido es más corto."
 },
@@ -3296,11 +3462,11 @@
 "n": "Puente de glúteo a una pierna",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "empuje_cadera",
 "pat": "bisagra_cadera",
 "tec": "Cadera pareja: que no se caiga hacia el lado de la pierna libre."
 },
@@ -3308,11 +3474,11 @@
 "n": "Patada de glúteo en polea",
 "eq": "Polea",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "patada_gluteo",
 "pat": "extension_cadera",
 "tec": "El recorrido es corto. Si arqueas la espalda para llegar más atrás, te pasaste."
 },
@@ -3320,11 +3486,11 @@
 "n": "Patada de glúteo en cuadrupedia",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "patada_gluteo",
 "pat": "extension_cadera",
 "tec": "Abdomen firme: se mueve la cadera, no la espalda."
 },
@@ -3338,7 +3504,7 @@
 "pant"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_femoral",
 "pat": "flexion_rodilla",
 "tec": "Cadera quieta contra el cojín: que no se vaya hacia atrás."
 },
@@ -3352,7 +3518,7 @@
 "pant"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_femoral_suelo",
 "pat": "flexion_rodilla",
 "tec": "La cadera queda arriba todo el tiempo. Los brazos abiertos en el suelo ayudan al equilibrio."
 },
@@ -3366,7 +3532,7 @@
 "pant"
 ],
 "comp": false,
-"fat": "media",
+"g": "curl_nordico",
 "pat": "flexion_rodilla",
 "tec": "Muy exigente: al principio ayúdate con las manos o baja solo una parte."
 },
@@ -3380,7 +3546,7 @@
 "pant"
 ],
 "comp": false,
-"fat": "media",
+"g": "curl_nordico",
 "pat": "flexion_rodilla",
 "tec": "Es muy duro: parte con pocas repeticiones y poca bajada."
 },
@@ -3388,14 +3554,15 @@
 "n": "Swing con pesa rusa",
 "eq": "Otro",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "lumbar",
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "swing",
 "pat": "bisagra_cadera",
 "tec": "El golpe es de cadera: no es una sentadilla ni una elevación de brazos."
 },
@@ -3406,10 +3573,11 @@
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
+"g": "rumano",
 "pat": "bisagra_cadera",
 "tec": "Cadera pareja, mirando al suelo. La pierna libre sube en línea con el torso."
 },
@@ -3417,11 +3585,11 @@
 "n": "Hip thrust en Smith",
 "eq": "Smith",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "media",
+"g": "empuje_cadera",
 "pat": "bisagra_cadera",
 "tec": "En el Smith la barra no rueda. Pon un cojín sobre la cadera."
 },
@@ -3433,7 +3601,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "Pon un disco o un step bajo las puntas para que el talón pueda bajar más."
 },
@@ -3445,7 +3613,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "Una pierna a la vez. La mano libre es solo para el equilibrio."
 },
@@ -3457,7 +3625,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "El peso va sobre la cadera, no sobre la espalda. Rodillas casi estiradas."
 },
@@ -3469,7 +3637,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "Rodillas estiradas, sin trabarlas. Si pierdes el equilibrio, hazlo en el Smith."
 },
@@ -3481,7 +3649,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_sentado",
 "pat": "flexion_plantar",
 "tec": "Con la rodilla doblada trabaja sobre todo el sóleo. Sirve si no hay máquina."
 },
@@ -3493,7 +3661,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "Solo se mueven los tobillos: las rodillas quedan quietas."
 },
@@ -3505,7 +3673,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "crunch",
 "pat": "flexion_tronco",
 "tec": "Enrolla la espalda; los brazos solo sostienen."
 },
@@ -3517,7 +3685,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "crunch",
 "pat": "flexion_tronco",
 "tec": "Despega solo los hombros: la espalda baja queda en el suelo."
 },
@@ -3529,7 +3697,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "crunch",
 "pat": "flexion_tronco",
 "tec": "Cuesta más que en el suelo. Para sumar peso, sostén un disco en el pecho."
 },
@@ -3541,7 +3709,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_piernas",
 "pat": "flexion_tronco",
 "tec": "Despega la cadera del suelo: si solo mueves las piernas, el abdomen casi no trabaja."
 },
@@ -3553,7 +3721,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_piernas",
 "pat": "flexion_tronco",
 "tec": "Espalda baja pegada al banco. Si se despega, dobla un poco las rodillas o baja menos."
 },
@@ -3565,7 +3733,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_piernas",
 "pat": "flexion_tronco",
 "tec": "Al final enrolla la cadera hacia adelante: ahí trabaja más el abdomen."
 },
@@ -3577,7 +3745,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "crunch",
 "pat": "flexion_tronco",
 "tec": "La cadera queda quieta: se dobla la espalda, no las piernas."
 },
@@ -3589,7 +3757,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_piernas",
 "pat": "flexion_tronco",
 "tec": "Parte con muy poco peso: el cable tira de las piernas todo el tiempo."
 },
@@ -3601,7 +3769,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "plancha",
 "pat": "anti_extension",
 "tec": "La cadera no sube ni se hunde. Respira normal.",
 "seg": 1
@@ -3617,7 +3785,7 @@
 "lumbar"
 ],
 "comp": false,
-"fat": "baja",
+"g": "rueda",
 "pat": "anti_extension",
 "tec": "Usa discos redondos que rueden bien. Avanza solo hasta donde la espalda no se hunda."
 },
@@ -3629,7 +3797,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "plancha",
 "pat": "anti_extension",
 "tec": "La espalda baja no se despega del suelo. Si se despega, estira menos."
 },
@@ -3641,7 +3809,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "giro_suelo",
 "pat": "rotacion_tronco",
 "tec": "Gira desde el torso, no solo con los brazos. Para sumar peso, sostén un disco."
 },
@@ -3653,7 +3821,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "giro_carga",
 "pat": "rotacion_tronco",
 "tec": "Brazos estirados y quietos: solo guían el agarre."
 },
@@ -3665,7 +3833,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "oblicuo_suelo",
 "pat": "flexion_lateral",
 "tec": "Acerca las costillas a la cadera del mismo lado. El recorrido es corto."
 },
@@ -3677,7 +3845,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "inclinacion_lateral",
 "pat": "flexion_lateral",
 "tec": "Muévete solo de lado, sin girar ni inclinarte hacia adelante."
 },
@@ -3689,7 +3857,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "anti_rotacion",
 "pat": "anti_rotacion",
 "tec": "Los brazos quedan estirados al frente: el que gira es el tronco."
 },
@@ -3703,7 +3871,7 @@
 "lumbar"
 ],
 "comp": false,
-"fat": "baja",
+"g": "inclinacion_lateral",
 "pat": "flexion_lateral",
 "tec": "Peso moderado y sin rebote: la barra larga tiende a balancearse."
 },
@@ -3717,7 +3885,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "giro_carga",
 "pat": "rotacion_tronco",
 "tec": "La barra dibuja un arco de lado a lado. Parte con la barra sola."
 },
@@ -3729,7 +3897,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "crunch",
 "pat": "flexion_tronco",
 "tec": "Los brazos solo sostienen la cuerda: enrolla la espalda."
 },
@@ -3741,7 +3909,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "abdominal_completo",
 "pat": "flexion_tronco",
 "tec": "Sube enrollando la espalda, sin impulso. En la última parte trabajan también los músculos de adelante de la cadera."
 },
@@ -3756,7 +3924,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Manos más anchas que en la flexión normal, con el cuerpo recto como una tabla."
 },
@@ -3771,7 +3939,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_declinado",
 "pat": "empuje_horizontal",
 "tec": "Empuja hacia adelante y un poco hacia abajo, con la espalda pegada."
 },
@@ -3786,7 +3954,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_landmine",
 "pat": "empuje_vertical",
 "tec": "La barra sube en diagonal: es útil si te molesta empujar derecho sobre la cabeza."
 },
@@ -3802,7 +3970,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "alta",
+"g": "push_press",
 "pat": "empuje_vertical",
 "tec": "El impulso sale de las piernas y los brazos terminan el trabajo."
 },
@@ -3817,7 +3985,7 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_y",
 "pat": "abduccion_hombro",
 "tec": "Brazos en diagonal, entre el frente y el lado, con los pulgares hacia arriba."
 },
@@ -3831,7 +3999,7 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"g": "vuelo_posterior",
 "pat": "abduccion_horizontal",
 "tec": "El cable pasa por debajo del cuerpo. Que no gire el torso."
 },
@@ -3843,7 +4011,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_tumbado",
 "pat": "extension_codo",
 "tec": "Codos hacia los lados. Las mancuernas bajan hacia el centro del pecho."
 },
@@ -3855,7 +4023,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_arriba",
 "pat": "extension_codo_arriba",
 "tec": "Con el banco inclinado, el tríceps trabaja más estirado que en el plano."
 },
@@ -3867,7 +4035,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_arriba",
 "pat": "extension_codo_arriba",
 "tec": "La barra baja por detrás de la cabeza, no hacia la frente."
 },
@@ -3879,7 +4047,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "patada_triceps",
 "pat": "extension_codo",
 "tec": "Espalda recta y brazos quietos junto al cuerpo."
 },
@@ -3894,7 +4062,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Palmas enfrentadas: para mucha gente es el agarre más cómodo.",
 "cuerpo": 1
@@ -3909,7 +4077,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "media",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Lleva el codo hacia la cadera, sin girar el torso."
 },
@@ -3925,7 +4093,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Mientras más adelante los pies, más cuesta. Cuerpo recto todo el tiempo."
 },
@@ -3942,7 +4110,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "alta",
+"g": "remo_inclinado",
 "pat": "tiron_horizontal",
 "tec": "La versión sin máquina: una barra en una esquina y una manilla en V. Discos chicos dan más recorrido."
 },
@@ -3956,7 +4124,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_martillo",
 "pat": "flexion_codo",
 "tec": "Palmas enfrentadas, un brazo a la vez y el torso quieto."
 },
@@ -3970,7 +4138,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Al estar en el banco cuesta más ayudarse con el cuerpo."
 },
@@ -3984,7 +4152,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Los codos van hacia atrás y la barra sube rozando el cuerpo."
 },
@@ -3998,7 +4166,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Codo fijo al costado y torso quieto."
 },
@@ -4012,7 +4180,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_martillo",
 "pat": "flexion_codo",
 "tec": "Los brazos cuelgan detrás del cuerpo, con las palmas enfrentadas."
 },
@@ -4026,7 +4194,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Manos más abiertas que los hombros. Si te molestan las muñecas, júntalas un poco."
 },
@@ -4038,10 +4206,10 @@
 ],
 "s": [
 "adu",
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "Con los pies más abiertos trabajan más los aductores. Las rodillas siguen las puntas de los pies."
 },
@@ -4052,12 +4220,12 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "abs",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "La barra va en el pliegue de los codos: una toalla o un cojín la hace más cómoda."
 },
@@ -4068,12 +4236,12 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "pant",
 "adu"
 ],
 "comp": true,
-"fat": "media",
+"g": "sentadilla_salto",
 "pat": "dominante_rodilla",
 "tec": "Aterriza suave, con las rodillas dobladas. Si aterrizas fuerte, salta menos."
 },
@@ -4084,10 +4252,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "Sirve para aprender el movimiento o entrar en calor antes de cargar."
 },
@@ -4095,11 +4263,11 @@
 "n": "Puente de glúteo sin peso",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "empuje_cadera",
 "pat": "bisagra_cadera",
 "tec": "Aprieta los glúteos arriba y no arquees la espalda para subir más."
 },
@@ -4113,7 +4281,7 @@
 "pant"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_femoral_suelo",
 "pat": "flexion_rodilla",
 "tec": "Si cuesta mucho, haz solo la parte de estirar las piernas y vuelve con la cadera abajo."
 },
@@ -4125,7 +4293,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_sentado",
 "pat": "flexion_plantar",
 "tec": "Pon una toalla o un cojín bajo la barra. Trabaja sobre todo el sóleo."
 },
@@ -4137,7 +4305,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "Pausa corta arriba y abajo, sin rebotar."
 },
@@ -4149,7 +4317,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "giro_suelo",
 "pat": "rotacion_tronco",
 "tec": "Lento: gira el tronco hasta que el hombro se acerque a la rodilla contraria."
 },
@@ -4161,7 +4329,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "abdominal_completo",
 "pat": "flexion_tronco",
 "tec": "Brazos y piernas se encuentran arriba, sin tirones. Si cuesta mucho, dobla las rodillas."
 },
@@ -4175,7 +4343,7 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"g": "giro_carga",
 "pat": "rotacion_tronco",
 "tec": "El giro sale del tronco. El pie de atrás gira para acompañar a la cadera."
 },
@@ -4190,7 +4358,7 @@
 "cuad"
 ],
 "comp": true,
-"fat": "baja",
+"g": "plancha",
 "pat": "anti_extension",
 "tec": "Cadera baja y abdomen firme. Mejor parejo que rápido.",
 "seg": 1
@@ -4203,7 +4371,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "crunch",
 "pat": "flexion_tronco",
 "tec": "El balón deja que el abdomen se estire antes de subir."
 },
@@ -4218,7 +4386,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Cuerpo recto de la cabeza a los talones: que no se hunda la cadera."
 },
@@ -4233,7 +4401,7 @@
 "front"
 ],
 "comp": true,
-"fat": "baja",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Recto de la cabeza a las rodillas: no dejes la cadera atrás."
 },
@@ -4248,7 +4416,7 @@
 "front"
 ],
 "comp": true,
-"fat": "baja",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "La más suave para empezar. Mientras más lejos los pies de la pared, más cuesta."
 },
@@ -4262,7 +4430,7 @@
 "front"
 ],
 "comp": false,
-"fat": "baja",
+"g": "plancha_hombros",
 "pat": "anti_rotacion",
 "tec": "La gracia es que la cadera no gire. Con los pies más separados es más fácil."
 },
@@ -4273,10 +4441,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "El peso queda en la pierna de adelante. Da el paso largo y baja recto."
 },
@@ -4287,11 +4455,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "El pie de atrás solo ayuda al equilibrio: empuja con el de adelante."
 },
@@ -4302,10 +4470,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
+"g": "subida",
 "pat": "unilateral_pierna",
 "tec": "Usa una silla firme apoyada contra la pared. Sube con la pierna de arriba, sin impulsarte con la de abajo."
 },
@@ -4316,11 +4484,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "baja",
+"g": "sentadilla",
 "pat": "sentadilla_sumo",
 "tec": "Las rodillas van hacia donde apuntan los pies."
 },
@@ -4331,10 +4499,11 @@
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "baja",
+"g": "rumano",
 "pat": "bisagra_cadera",
 "tec": "La cadera mira al suelo todo el rato. Si pierdes el equilibrio, toca una pared con un dedo."
 },
@@ -4342,11 +4511,11 @@
 "n": "Puente de glúteo con pies elevados",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "empuje_cadera",
 "pat": "bisagra_cadera",
 "tec": "Sube hasta quedar en línea de hombros a rodillas; no arquees la espalda para llegar más arriba."
 },
@@ -4358,7 +4527,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "Con la punta de los pies en un escalón, el talón baja más y el recorrido es completo."
 },
@@ -4370,7 +4539,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "gemelos_rodilla_recta",
 "pat": "flexion_plantar",
 "tec": "Haz las mismas repeticiones con cada pierna y parte por la más débil."
 },
@@ -4381,11 +4550,11 @@
 "lumbar"
 ],
 "s": [
-"isq",
+"glu",
 "post"
 ],
 "comp": false,
-"fat": "baja",
+"g": "pajaro_perro",
 "pat": "extension_lumbar",
 "tec": "Estira, no levantes de más: la espalda queda quieta como una mesa."
 },
@@ -4397,7 +4566,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "oblicuo_suelo",
 "pat": "flexion_lateral",
 "tec": "Los hombros quedan despegados del suelo todo el rato y el tronco se dobla solo hacia el lado."
 },
@@ -4413,7 +4582,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "baja",
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Pasa los codos cerca del cuerpo y no te eches hacia atrás para tirar."
 },
@@ -4427,7 +4596,7 @@
 "bi"
 ],
 "comp": true,
-"fat": "baja",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Engancha la banda bien arriba y revisa que esté firme antes de tirar."
 },
@@ -4442,7 +4611,7 @@
 "front"
 ],
 "comp": true,
-"fat": "baja",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "La banda pasa por detrás de la espalda, a la altura de los omóplatos, sin quedar doblada."
 },
@@ -4457,7 +4626,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "baja",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Aprieta el abdomen para no arquear la espalda al empujar."
 },
@@ -4469,7 +4638,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "elevacion_lateral",
 "pat": "abduccion_hombro",
 "tec": "Sube hasta la altura de los hombros, no más, y baja frenando la banda."
 },
@@ -4483,7 +4652,7 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"g": "vuelo_posterior",
 "pat": "abduccion_horizontal",
 "tec": "Piensa en separar las manos, no en llevarlas atrás a la fuerza."
 },
@@ -4497,7 +4666,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_costado",
 "pat": "flexion_codo",
 "tec": "Los codos quedan pegados al cuerpo; si se van adelante, usa una banda más liviana."
 },
@@ -4509,7 +4678,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "triceps_costado",
 "pat": "extension_codo",
 "tec": "Los codos no se mueven: solo se estira el antebrazo."
 },
@@ -4520,11 +4689,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "baja",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "La banda cuesta más arriba que abajo: baja lento para trabajar todo el recorrido."
 },
@@ -4535,10 +4704,11 @@
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "baja",
+"g": "rumano",
 "pat": "bisagra_cadera",
 "tec": "La cadera va atrás y la espalda queda recta. Mientras más corta tomes la banda, más cuesta."
 },
@@ -4552,7 +4722,7 @@
 "pant"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_femoral",
 "pat": "flexion_rodilla",
 "tec": "Deja la cadera pegada al suelo mientras doblas las rodillas."
 },
@@ -4567,7 +4737,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "media",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Mientras más gruesa la banda, más ayuda. Anota más o menos cuántos kilos te ayuda.",
 "cuerpo": 1
@@ -4583,7 +4753,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Solo se trabaja la bajada: que dure entre 3 y 5 segundos.",
 "cuerpo": 1
@@ -4600,7 +4770,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Con los pies arriba cuesta más que con los talones en el suelo. Mantén el cuerpo recto."
 },
@@ -4615,7 +4785,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Basta con abrir las manos un poco más que en la normal: muy ancho el recorrido se acorta y puede molestar el hombro.",
 "cuerpo": 1
@@ -4631,7 +4801,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "La cabeza baja un poco por delante de las manos, no entre ellas."
 },
@@ -4646,7 +4816,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "fondos_pecho",
 "pat": "empuje_vertical_abajo",
 "tec": "Las anillas se mueven: domina primero los fondos en paralelas. Mantenlas cerca del cuerpo.",
 "cuerpo": 1
@@ -4662,7 +4832,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "media",
+"g": "elevacion_piernas",
 "pat": "flexion_tronco",
 "tec": "Sube enrollando la cadera y sin balancearte. Si no llegas, dobla un poco las rodillas."
 },
@@ -4677,7 +4847,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "El brazo estirado solo acompaña: el peso va casi todo al lado que se dobla."
 },
@@ -4688,10 +4858,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "una_pierna",
 "pat": "unilateral_pierna",
 "tec": "Baja lento y toca apenas con la rodilla: no caigas sobre ella. Pon algo blando debajo."
 },
@@ -4702,10 +4872,10 @@
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
+"g": "una_pierna",
 "pat": "unilateral_pierna",
 "tec": "Pide buen tobillo: si el talón se levanta, practica primero bajando a una silla."
 },
@@ -4720,7 +4890,7 @@
 "tri"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Mientras más adelante queden los hombros de las manos, más cuesta. Avanza de a poco por las muñecas."
 },
@@ -4735,7 +4905,7 @@
 "lat"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_hombro",
 "pat": "empuje_vertical",
 "tec": "Aprende antes a subir y bajar del pino con control. Pon algo blando bajo la cabeza."
 },
@@ -4750,7 +4920,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "tiron_vertical",
 "pat": "tiron_vertical",
 "tec": "Sirve de paso a la dominada a un brazo: el brazo estirado ayuda lo menos posible.",
 "cuerpo": 1
@@ -4765,7 +4935,7 @@
 "espalda"
 ],
 "comp": true,
-"fat": "alta",
+"g": "rueda",
 "pat": "anti_extension",
 "tec": "El cuerpo baja recto como una tabla. Si se quiebra la cadera, dobla las rodillas."
 },
@@ -4782,7 +4952,7 @@
 "ante"
 ],
 "comp": true,
-"fat": "alta",
+"g": "muscle_up",
 "pat": "tiron_vertical",
 "tec": "Domina antes las dominadas al pecho y los fondos en barra. Sube con fuerza y pasa los codos por encima en un solo movimiento.",
 "cuerpo": 1
@@ -4797,7 +4967,7 @@
 "abs"
 ],
 "comp": false,
-"fat": "baja",
+"g": "copenhague",
 "pat": "aduccion_cadera",
 "tec": "Es dura: si cuesta mucho, apoya la rodilla en el banco en vez del pie. Sube de a poco las repeticiones."
 },
@@ -4809,7 +4979,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "sissy",
 "pat": "extension_rodilla",
 "tec": "Al principio baja poco y ve ganando recorrido. Si duele la rodilla, para."
 },
@@ -4821,7 +4991,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "flexion_cadera",
 "pat": "flexion_cadera",
 "tec": "Trabaja los músculos que levantan la pierna: el psoas y la parte del cuádriceps que cruza la cadera."
 },
@@ -4829,11 +4999,11 @@
 "n": "Abducción de cadera de lado en el suelo",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "abduccion_cadera",
 "pat": "abduccion_cadera",
 "tec": "Trabaja el glúteo medio. La punta del pie mira al frente, no al techo, y la cadera no se va hacia atrás."
 },
@@ -4841,11 +5011,11 @@
 "n": "Abducción de cadera de pie con banda",
 "eq": "Banda elástica",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
+"g": "abduccion_cadera",
 "pat": "abduccion_cadera",
 "tec": "Tronco derecho: si te inclinas hacia el lado, usa una banda más suave. La pierna de apoyo también trabaja."
 },
@@ -4856,11 +5026,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
+"g": "sentadilla",
 "pat": "dominante_rodilla",
 "tec": "El peso cuelga de la cadera, así que la espalda baja descansa. Sirve si la barra te molesta en la espalda."
 },
@@ -4875,7 +5045,7 @@
 "front"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "El empujón final trabaja el serrato, que mantiene el omóplato en su lugar. Los codos no se doblan en esa parte."
 },
@@ -4891,7 +5061,7 @@
 "abs"
 ],
 "comp": true,
-"fat": "media",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Cuestan más que en el suelo porque las anillas se mueven. Para partir, súbelas: mientras más altas, más fácil."
 },
@@ -4905,7 +5075,7 @@
 "ante"
 ],
 "comp": false,
-"fat": "baja",
+"g": "curl_atras",
 "pat": "flexion_codo",
 "tec": "El codo se queda detrás del cuerpo todo el tiempo. Si se adelanta, baja el peso."
 },
@@ -4913,11 +5083,11 @@
 "n": "Hip thrust a una pierna",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "media",
+"g": "empuje_cadera",
 "pat": "bisagra_cadera",
 "tec": "La cadera sube pareja: que no se caiga hacia el lado de la pierna que va en el aire."
 },
@@ -4928,11 +5098,11 @@
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
+"g": "zancada",
 "pat": "unilateral_pierna",
 "tec": "El escalón deja bajar más. Parte con uno bajo, de unos 10 cm, y sin peso."
 },
@@ -4946,7 +5116,7 @@
 "pecho"
 ],
 "comp": false,
-"fat": "baja",
+"g": "rotacion_interna",
 "pat": "rotacion_interna",
 "tec": "Trabaja el subescapular, un músculo que va bajo el omóplato y no se ve. Usa peso muy liviano."
 },
@@ -4954,11 +5124,11 @@
 "n": "Hip thrust con banda",
 "eq": "Banda elástica",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "baja",
+"g": "empuje_cadera",
 "pat": "bisagra_cadera",
 "tec": "La banda aprieta más arriba, así que haz una pausa ahí. Revisa que las puntas queden bien firmes."
 },
@@ -4974,7 +5144,7 @@
 "trap"
 ],
 "comp": true,
-"fat": "media",
+"g": "remo_apoyado",
 "pat": "tiron_horizontal",
 "tec": "Llena la mochila con libros o botellas de agua y ciérrala bien. La espalda queda recta y quieta."
 },
@@ -4990,7 +5160,7 @@
 "abs"
 ],
 "comp": true,
-"fat": "media",
+"g": "flexion_esfinge",
 "pat": "extension_codo",
 "tec": "Los codos apuntan hacia atrás y no se abren. Si cuesta mucho, apoya las rodillas."
 },
@@ -5005,7 +5175,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "press_plano",
 "pat": "empuje_horizontal",
 "tec": "Primero domina la flexión normal. Cae con los codos algo doblados para no golpear las muñecas."
 },
@@ -5020,7 +5190,7 @@
 "front"
 ],
 "comp": true,
-"fat": "alta",
+"g": "fondos_triceps",
 "pat": "empuje_vertical_abajo",
 "tec": "Es la parte final del muscle-up. El tronco se inclina para no perder el equilibrio.",
 "cuerpo": 1
@@ -5033,7 +5203,7 @@
 ],
 "s": [],
 "comp": false,
-"fat": "media",
+"g": "giro_suelo",
 "pat": "rotacion_tronco",
 "tec": "Baja solo hasta donde los dos hombros sigan en el suelo. Con las rodillas dobladas es más fácil."
 },
@@ -5044,10 +5214,11 @@
 "lumbar"
 ],
 "s": [
-"isq"
+"isq",
+"glu"
 ],
 "comp": true,
-"fat": "baja",
+"g": "buenos_dias",
 "pat": "bisagra_cadera",
 "tec": "La cadera va atrás y la espalda queda recta. La banda pesa más arriba, al terminar de pararte."
 },
@@ -5061,7 +5232,7 @@
 "trap"
 ],
 "comp": false,
-"fat": "baja",
+"g": "tiron_cara",
 "pat": "abduccion_horizontal",
 "tec": "Codos altos y manos que se separan al llegar a la cara. No te eches hacia atrás para tirar."
 }
