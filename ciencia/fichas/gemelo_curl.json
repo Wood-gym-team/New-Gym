@@ -13,11 +13,11 @@
  "url": "https://pure.psu.edu/en/publications/examining-the-role-of-the-gastrocnemius-during-the-leg-curl-exerc/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "9 hombres",
  "resultado": [
   "El gemelo ayuda a doblar la rodilla en el curl femoral."
  ],
- "limites": "Se leyó el resumen.",
+ "limites": "Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
  "lectura": "resumen",
  "texto": null,
  "mapa_postura": [],

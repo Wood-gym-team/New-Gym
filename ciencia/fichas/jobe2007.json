@@ -13,12 +13,12 @@
  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2140071/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "22 personas",
  "resultado": [
   "Plano de la escápula: unos 30 grados delante del costado"
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Mide activación, no crecimiento. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "plano_escapula"

@@ -25,7 +25,7 @@ Busca en las fichas (en español) y en los textos completos (en inglés). No nec
 ## Cómo se agrega una fuente
 
 1. `python3 scripts/ciencia.py traer PMC10933212` baja el artículo si es abierto y arma la ficha. Si no es abierto, copia una ficha parecida y llénala a mano.
-2. Léelo y completa `tipo`, `muestra`, `resultado` y `limites`. `lectura` dice la verdad: `texto`, `resumen`, `pagina` (página oficial) o `indirecta` (otro sitio lo cuenta).
+2. Léelo y completa `tipo`, `muestra`, `resultado` y `limites`. `lectura` dice la verdad: `texto`, `lector` (el texto completo, pero a través de un lector de páginas que lo resume: si vas a usar un número nuevo, confírmalo en el original), `resumen`, `pagina` (página oficial) o `indirecta` (otro sitio lo cuenta).
 3. Si la app va a usar un número, anótalo en `numeros.json`.
 4. `python3 scripts/ciencia.py armar`
 

@@ -11,7 +11,7 @@ import glob, html, json, math, os, re, sys, unicodedata, urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIB = os.path.join(RAIZ, 'ciencia')
-LECTURAS = {'texto': 'texto completo', 'resumen': 'solo el resumen', 'pagina': 'la página oficial', 'indirecta': 'a través de otro sitio'}
+LECTURAS = {'texto': 'texto completo', 'lector': 'texto completo, con un lector de páginas', 'resumen': 'solo el resumen', 'pagina': 'la página oficial', 'indirecta': 'a través de otro sitio'}
 CAMPOS = ('clave', 'titulo', 'autores', 'anio', 'url', 'licencia', 'tipo', 'muestra', 'resultado', 'limites', 'lectura')
 ESTADOS = ('fuente', 'criterio', 'persona')
 DEPOSITO = 'https://pmc-oa-opendata.s3.amazonaws.com'

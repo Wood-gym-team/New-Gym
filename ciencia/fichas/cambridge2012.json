@@ -1,0 +1,27 @@
+{
+ "clave": "cambridge2012",
+ "titulo": "Progressive hip rehabilitation: the effects of resistance band placement on gluteal activation during two common exercises",
+ "autores": [
+  "Cambridge et al."
+ ],
+ "anio": 2012,
+ "revista": "Clin Biomech",
+ "cita": "Clin Biomech 2012",
+ "doi": null,
+ "pmid": "22464817",
+ "pmcid": null,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/22464817/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": "9 hombres",
+ "resultado": [
+  "Pasos de lado con banda en las rodillas, los tobillos o los pies: mientras más abajo va la banda, más trabaja el glúteo medio (cerca de 20 % más en los tobillos y 45 % en los pies). El glúteo mayor solo sube con la banda en los pies."
+ ],
+ "limites": "Pocas personas y una sola dureza de banda. Mide activación, no crecimiento. Leído con un lector de páginas.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "paso_banda"
+ ],
+ "otros_enlaces": []
+}

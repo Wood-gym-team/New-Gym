@@ -13,12 +13,12 @@
  "url": "https://pubmed.ncbi.nlm.nih.gov/34542869/",
  "licencia": "con derechos o sin revisar",
  "tipo": "metaanálisis",
- "muestra": "13 estudios",
+ "muestra": "12 estudios, 414 personas",
  "resultado": [
-  "Sobre cuánto se equivoca la gente al estimar las repeticiones que le quedan."
+  "La gente suele quedarse corta: cree que le queda cerca de 1 repetición menos de las que puede hacer. Acierta más cerca del fallo y con menos de 12 repeticiones. La experiencia no cambió el acierto."
  ],
- "limites": "No se pudo leer el texto: no se usa ningún número.",
- "lectura": "resumen",
+ "limites": "Se leyó la versión previa a la revista. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [],
  "otros_enlaces": []

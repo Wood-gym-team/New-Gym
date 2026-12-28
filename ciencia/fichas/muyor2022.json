@@ -1,27 +1,31 @@
 {
  "clave": "muyor2022",
- "titulo": null,
+ "titulo": "Comparison of Electromyographic Activity during Barbell Pullover and Straight Arm Pulldown Exercises",
  "autores": [
-  "Muyor y López-Miñarro 2022"
+  "Muyor",
+  "López-Miñarro",
+  "Alacid"
  ],
  "anio": 2022,
- "revista": null,
- "cita": "Muyor y López-Miñarro 2022",
+ "revista": "Appl Sci",
+ "cita": "Appl Sci 2022;12(21):11138",
  "doi": null,
  "pmid": null,
  "pmcid": null,
  "url": "https://digitum.um.es/entities/publication/ef7df07d-cfcb-49eb-a134-843acdc608f4",
- "licencia": "con derechos o sin revisar",
+ "licencia": "CC BY 4.0",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "20 personas",
  "resultado": [
-  "Pullover con barra y jalón con brazos rectos: el jalón activa más el dorsal"
+  "Pullover con barra y jalón con brazos rectos: el jalón activa más el dorsal, el pullover más el pecho y el tríceps trabaja igual."
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Mide activación, no crecimiento. Con un peso liviano, 30 % del peso del cuerpo. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "pullover"
  ],
- "otros_enlaces": []
+ "otros_enlaces": [
+  "https://mdpi.com/2076-3417/12/21/11138"
+ ]
 }

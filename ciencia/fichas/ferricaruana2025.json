@@ -1,6 +1,6 @@
 {
  "clave": "ferricaruana2025",
- "titulo": null,
+ "titulo": "Differential Recruitment of Medial and Lateral Gastrocnemius During Heel Raises…",
  "autores": [
   "Ferri-Caruana et al. 2025"
  ],
@@ -11,14 +11,14 @@
  "pmid": null,
  "pmcid": null,
  "url": "https://www.mdpi.com/2076-3417/15/15/8731",
- "licencia": "con derechos o sin revisar",
+ "licencia": "CC BY 4.0",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "19 hombres",
  "resultado": [
-  "Elevación de talones: con más recorrido y con una sola pierna trabaja más la pantorrilla"
+  "Elevación de talones: con todo el recorrido trabaja más el gemelo de adentro, y con una sola pierna, el de afuera."
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Mide activación, no crecimiento. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "gemelos_borde"

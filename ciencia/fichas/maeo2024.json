@@ -9,16 +9,17 @@
  "cita": "Med Sci Sports Exerc 2024",
  "doi": "10.1249/mss.0000000000003490",
  "pmid": "38857522",
- "pmcid": null,
+ "pmcid": "PMC11419281",
  "url": "https://pubmed.ncbi.nlm.nih.gov/38857522/",
- "licencia": "con derechos o sin revisar",
+ "licencia": "CC BY-NC-ND",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "42 hombres, 12 semanas",
  "resultado": [
-  "El femoral crece distinto con el curl nórdico que con un ejercicio con el músculo estirado."
+  "Tras 12 semanas de curl nórdico crecieron la cabeza corta del bíceps femoral (22 %), el semitendinoso (20 %) y algo la larga (5 %). El semimembranoso no creció.",
+  "Con un ejercicio con el músculo estirado crecieron las cuatro partes: 6, 19, 27 y 14 %, en el orden corta, larga, semitendinoso y semimembranoso."
  ],
- "limites": "Se leyó el resumen.",
- "lectura": "resumen",
+ "limites": "Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [],
  "otros_enlaces": []

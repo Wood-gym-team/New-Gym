@@ -13,11 +13,11 @@
  "url": "https://pubmed.ncbi.nlm.nih.gov/39809454/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "63 mujeres jóvenes",
  "resultado": [
-  "Nueve semanas de curl inclinado o en banco Scott: el inclinado hizo crecer más la parte alta y el Scott, la parte baja"
+  "Ocho semanas de curl inclinado o en banco Scott: el inclinado hizo crecer más la parte alta (0,08 cm) y el Scott, la parte baja (0,10 cm)."
  ],
- "limites": "Se leyó el resumen.",
+ "limites": "Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
  "lectura": "resumen",
  "texto": null,
  "mapa_postura": [

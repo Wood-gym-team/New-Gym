@@ -22,7 +22,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Woodgym basada en ciencia: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-28, PR 261). Para mirar juntos: las metas por músculo de Italo siguen (glúteos e isquios ahora tienen 10 a 12 cada uno), y el porcentaje de los sustitutos se sacó.
-- [ ] **Técnica de unos 50 ejercicios sin estudio** (2026-12-28): hace falta un libro, como el de la NSCA. Y que un kinesiólogo revise los músculos de apoyo y los reemplazos.
+- [ ] **Técnica de 30 ejercicios sin fuente** (2026-12-28, lista en `docs/ciencia.md`): hace falta un libro, como el de la NSCA. Decidir también si se redibuja el rodillo de muñeca. Y que un kinesiólogo revise los músculos de apoyo y los reemplazos.
 - [ ] **Conector de IA: desplegar la función y que vea la temporada** (2026-12-28). El código ya tiene glúteos aparte y la fuerza nueva, pero falta publicarlo.
 - [ ] **Norma científica: contarle a Italo** (Franco, 2026-12-28), porque rige también para su IA y toca cosas suyas, como las metas por músculo y la fuerza estimada.
 - [ ] **Filtros para elegir ejercicios: probarlos en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). Reemplaza su filtro de un solo equipo del 2026-12-09.
@@ -107,6 +107,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Claude (hilo «Planificar Woodgym basada en ciencia») · Se leyeron completas las fuentes que se pudieron abrir
+
+- De las 99 fuentes que no se habían leído enteras, 43 ya se leyeron completas, empezando por las que sostienen números. Las otras 56 dicen en su ficha cómo se leyeron. Varias se leyeron con un lector de páginas y así queda dicho (`lector`).
+- **Errores corregidos:** dos enlaces llevaban a otro estudio (la bajada del envión y los pasos de lado con banda), una ficha decía muslo y el estudio era de bíceps (Zabaleta-Korta 2023), el curl inclinado y Scott duró 8 semanas y no 9, y tres frases decían más que su estudio (hip thrust con banda, hip thrust a una pierna y barra hexagonal).
+- **En la app cambia** el texto del curl nórdico (crecieron tres de las cuatro partes del femoral) y lo que muestra «La ciencia de Woodgym». Ningún número de entrenamiento cambió: lo leído los apoya.
+- **Técnica:** 16 de los 46 ejercicios sin fuente ya tienen una. Quedan 30.
+- **Commit:** los de la rama `claude/project-thread-i7eez8` (PR 261).
 
 ## 2026-12-28 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido por Franco) · La app basada en ciencia, en 6 etapas
 

@@ -84,12 +84,13 @@
    "estado": "fuente",
    "fuentes": [
     "robinson2024",
-    "refalo2022"
+    "refalo2022",
+    "acsm2026"
    ],
    "codigo": {
     "app/index.html": "&& i === nS(si) - 1 ? '0' : '1-2')"
    },
-   "nota": "Más cerca del fallo crece un poco más; llegar siempre al fallo no hace falta. Dejar el fallo solo para la última serie de los aislados es criterio.",
+   "nota": "Más cerca del fallo crece un poco más; llegar siempre al fallo no hace falta. ACSM sugiere dejar 2 o 3, y aclara que la evidencia no alcanza para fijar un número exacto. Dejar el fallo solo para la última serie de los aislados es criterio.",
    "en_app": true
   },
   {

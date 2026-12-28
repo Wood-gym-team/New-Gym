@@ -17,7 +17,7 @@
  "resultado": [
   "Subir la carga 2 a 10 % cuando se logran 1 o 2 repeticiones más de las buscadas."
  ],
- "limites": "La postura de 2026 la reemplaza en series y cargas.",
+ "limites": "La postura de 2026 la reemplaza en series y cargas. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
  "lectura": "resumen",
  "texto": null,
  "mapa_postura": [],

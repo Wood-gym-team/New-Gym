@@ -1,6 +1,6 @@
 {
  "clave": "contreras2016",
- "titulo": null,
+ "titulo": "A Comparison of Gluteus Maximus, Biceps Femoris, and Vastus Lateralis Electromyography Amplitude for the Barbell, Band, and American Hip Thrust Variations",
  "autores": [
   "Contreras et al. 2016"
  ],
@@ -13,12 +13,12 @@
  "url": "https://bretcontreras.com/wp-content/uploads/A-Comparison-of-Gluteus-Maximus-Biceps-Femoris-and-Vastus-Lateralis-Electromyography-Amplitude-for-the-Barbell-Band-and-American-Hip-Thrust-Variations-copy.pdf",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "13 mujeres",
  "resultado": [
-  "Hip thrust con barra, con banda y a la americana en 13 mujeres: con banda el glúteo mayor trabaja, pero menos que con barra"
+  "Hip thrust con barra, con banda y a la americana: con banda trabaja menos la parte alta del glúteo (49 contra 70 %). En la parte baja no hubo diferencia clara."
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Mide activación, no crecimiento. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "empuje_banda"

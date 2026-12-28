@@ -15,10 +15,10 @@
  "tipo": "estudio con personas",
  "muestra": "30 estudiantes, 5 semanas",
  "resultado": [
-  "Flexiones con banda, a la misma activación que la banca, dieron ganancias de fuerza parecidas."
+  "Flexiones con banda, a la misma activación que la banca, dieron ganancias parecidas: el máximo en banca subió 13,7 % con flexiones y 19,8 % con banca."
  ],
- "limites": "Cinco semanas.",
- "lectura": "resumen",
+ "limites": "Cinco semanas. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [],
  "otros_enlaces": []

@@ -11,14 +11,15 @@
  "pmid": "39364857",
  "pmcid": null,
  "url": "https://pubmed.ncbi.nlm.nih.gov/39364857/",
- "licencia": "con derechos o sin revisar",
+ "licencia": "CC BY 4.0",
  "tipo": "estudio con personas",
- "muestra": "55 adultos sin experiencia, 20 semanas de entrenamiento",
+ "muestra": "55 adultos sin experiencia (42 en el análisis), 20 semanas de entrenamiento",
  "resultado": [
-  "Parar 10 semanas al medio no cambió el resultado final: lo perdido se recuperó rápido."
+  "Parar 10 semanas al medio no cambió el resultado final: al volver, lo perdido se recuperó en unas 5 semanas.",
+  "En la pausa bajaron: máximo en prensa 5,4 %, máximo en curl 3,6 %, tamaño del muslo 9,9 % y del bíceps 7,3 %."
  ],
- "limites": "Terminaron 42; personas sin experiencia.",
- "lectura": "resumen",
+ "limites": "Personas sin experiencia; no se controló la comida. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [],
  "otros_enlaces": []

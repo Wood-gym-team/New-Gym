@@ -1,0 +1,31 @@
+{
+ "clave": "stephens2021",
+ "titulo": "Anti-rotational and rotational abdominal exercises and the concurrent muscle activation: a methodology study",
+ "autores": [
+  "Stephens",
+  "Bacon",
+  "Evans",
+  "Locke",
+  "McCulloch"
+ ],
+ "anio": 2021,
+ "revista": "Int J Exerc Sci: Conf Proc",
+ "cita": "Int J Exerc Sci: Conf Proc 2021",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://digitalcommons.wku.edu/ijesab/vol8/iss9/12",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": "4 personas",
+ "resultado": [
+  "Press Pallof: se empuja al frente y se resiste el giro, 10 segundos. Girar el tronco activó más los músculos profundos que resistir el giro."
+ ],
+ "limites": "Es una prueba piloto de 4 personas; se leyó el resumen. Mide activación, no crecimiento.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "tec_pallof"
+ ],
+ "otros_enlaces": []
+}

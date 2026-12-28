@@ -1,0 +1,27 @@
+{
+ "clave": "nsca_agarre",
+ "titulo": "Effective Methods of Grip Strength Development",
+ "autores": [
+  "Jace Derwin"
+ ],
+ "anio": null,
+ "revista": "NSCA Coach 2.3",
+ "cita": "NSCA Coach 2.3",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://dxpprod.nsca.com/contentassets/e4159c35c1354d0db3dfb58fb9790d84/caoch2.3-effective_methods_of_grip_strength_development.pdf",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "guía de la NSCA",
+ "muestra": null,
+ "resultado": [
+  "Pinza de discos: se aprietan juntos dos discos del mismo peso durante un tiempo, con una o dos manos."
+ ],
+ "limites": "Describe el ejercicio, no lo mide. Leído con un lector de páginas.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "tec_pinza"
+ ],
+ "otros_enlaces": []
+}

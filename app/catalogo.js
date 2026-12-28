@@ -11779,7 +11779,7 @@ window.CATALOGO = {
 },
 "isq": {
 "n": "crecio",
-"t": "Crecieron",
+"t": "Crecieron tres de sus cuatro partes",
 "f": [
 "maeo2024"
 ]

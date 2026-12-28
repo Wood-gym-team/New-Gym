@@ -17,7 +17,7 @@
  "resultado": [
   "El press inclinado activa más la parte alta del pecho."
  ],
- "limites": "Mide activación.",
+ "limites": "Mide activación. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
  "lectura": "resumen",
  "texto": null,
  "mapa_postura": [],

@@ -1,24 +1,25 @@
 {
  "clave": "acsm2026",
- "titulo": "Postura oficial sobre entrenamiento de fuerza",
+ "titulo": "ACSM Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews",
  "autores": [
   "ACSM"
  ],
  "anio": 2026,
- "revista": "Medicine & Science in Sports & Exercise, abril de 2026",
- "cita": "Medicine & Science in Sports & Exercise, abril de 2026",
- "doi": null,
- "pmid": null,
- "pmcid": null,
+ "revista": "Med Sci Sports Exerc",
+ "cita": "Med Sci Sports Exerc. 2026;58(4):851–72",
+ "doi": "10.1249/MSS.0000000000003897",
+ "pmid": "41843416",
+ "pmcid": "PMC12965823",
  "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
- "licencia": "con derechos o sin revisar",
+ "licencia": "CC BY-NC-ND",
  "tipo": "postura oficial",
  "muestra": "137 revisiones, más de 30.000 personas",
  "resultado": [
-  "Fuerza: cerca de 80 % del máximo, 2 a 3 series por ejercicio. Crecer: cerca de 10 series semanales por músculo. Todos los músculos grandes al menos 2 veces por semana. El fallo, el tipo de equipo y la periodización compleja no cambian el resultado de forma consistente. Bandas, peso del cuerpo y casa funcionan."
+  "Fuerza: cerca de 80 % del máximo o más, 2 a 3 series por ejercicio y 2 o más días por semana. Crecer: cerca de 10 series semanales por músculo o más. El peso (30 a 100 % del máximo), llegar al fallo y periodizar no cambian el crecimiento de forma consistente.",
+  "No hace falta llegar al fallo: sugiere dejar 2 o 3 repeticiones en reserva, y aclara que la evidencia no alcanza para fijar un número exacto. Bandas, casa y circuitos también sirven."
  ],
- "limites": "Se leyó la página oficial, no el artículo.",
- "lectura": "pagina",
+ "limites": "La mayoría de los estudios es con gente de poca experiencia.",
+ "lectura": "texto",
  "texto": null,
  "mapa_postura": [],
  "otros_enlaces": []

@@ -13,12 +13,12 @@
  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4732391/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "8 personas",
  "resultado": [
   "Flexiones con las manos en distintos lugares: juntas trabajan más el pecho y el tríceps; muy adelante o muy atrás, más el abdomen y la espalda"
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Pocas personas. Mide activación, no crecimiento. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "flexion_apoyo"

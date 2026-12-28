@@ -13,12 +13,12 @@
  "url": "https://commons.nmu.edu/isbs/vol38/iss1/140",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "10 hombres",
  "resultado": [
-  "Hip thrust con barra a una y a dos piernas: a una pierna la cadera de apoyo trabaja más, en los tres planos"
+  "Hip thrust con barra a una y a dos piernas: a una pierna la cadera de apoyo trabaja más hacia adelante y atrás (1,87 contra 1,47). En los otros planos no siempre hubo diferencia."
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Pocas personas. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "empuje_una_pierna"

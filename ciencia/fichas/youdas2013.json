@@ -1,6 +1,6 @@
 {
  "clave": "youdas2013",
- "titulo": "Side-stepping with elastic resistance",
+ "titulo": "Electromyographic analysis of trunk and hip muscles during resisted lateral band walking",
  "autores": [
   "Youdas et al."
  ],
@@ -13,15 +13,13 @@
  "url": "https://pubmed.ncbi.nlm.nih.gov/22845002/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "21 personas",
  "resultado": [
-  "Pasos de lado con banda en las rodillas, los tobillos o los pies: mientras más abajo va la banda, más trabaja el glúteo medio"
+  "Caminar de lado con banda: el glúteo medio trabaja más en la pierna que se apoya (52 %) que en la que se mueve (35 %)."
  ],
- "limites": "Se leyó el resumen.",
+ "limites": "Mide activación, no crecimiento. No comparó dónde va la banda. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
  "lectura": "resumen",
  "texto": null,
- "mapa_postura": [
-  "paso_banda"
- ],
+ "mapa_postura": [],
  "otros_enlaces": []
 }

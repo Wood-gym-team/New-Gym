@@ -73,7 +73,7 @@
     {"familias": ["curl_femoral"], "musculo": "isquiotibiales", "nivel": "crecio", "texto": "Crecieron, más sentado que tumbado", "fuentes": ["maeo2020"]},
     {"familias": ["curl_femoral", "curl_femoral_suelo", "curl_nordico"], "musculo": "pantorrillas", "nivel": "activo", "texto": "El gemelo ayuda a doblar la rodilla", "fuentes": ["gemelo_curl"]},
     {"familias": ["curl_femoral_suelo"], "musculo": "isquiotibiales", "nivel": "activo", "texto": "Activos, menos que en el curl nórdico", "fuentes": ["monajati2017"]},
-    {"familias": ["curl_nordico"], "musculo": "isquiotibiales", "nivel": "crecio", "texto": "Crecieron", "fuentes": ["maeo2024"]},
+    {"familias": ["curl_nordico"], "musculo": "isquiotibiales", "nivel": "crecio", "texto": "Crecieron tres de sus cuatro partes", "fuentes": ["maeo2024"]},
     {"familias": ["gemelos_rodilla_recta", "gemelos_sentado"], "musculo": "pantorrillas", "nivel": "crecio", "texto": "El gemelo creció mucho más de pie que sentado", "fuentes": ["kinoshita2023"]},
     {"familias": ["extension_lumbar"], "musculo": "lumbar", "nivel": "activo", "texto": "Activos, pero en el estudio en máquina no crecieron", "fuentes": ["mcgill1998", "berry2019"]},
     {"familias": ["pajaro_perro"], "musculo": "lumbar", "nivel": "activo", "texto": "El multífido, un músculo profundo de la espalda, se engruesa más", "fuentes": ["dafkou2021"]},

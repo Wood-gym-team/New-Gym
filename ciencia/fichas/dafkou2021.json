@@ -13,12 +13,12 @@
  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8136566/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "21 hombres",
  "resultado": [
   "En cuatro apoyos, levantar a la vez un brazo y la pierna contraria engruesa más el multífido, un músculo profundo de la espalda, que levantar solo el brazo (medido con ecografía)"
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Mide con ecografía cuánto se engruesa el músculo, no crecimiento ni activación eléctrica. Acostado boca abajo, levantando brazos y tronco, se engrosó más. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "cuadrupedia"

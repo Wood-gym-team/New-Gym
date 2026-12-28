@@ -11,14 +11,14 @@
  "pmid": null,
  "pmcid": null,
  "url": "https://www.mdpi.com/2813-0413/1/1/1",
- "licencia": "con derechos o sin revisar",
+ "licencia": "CC BY 4.0",
  "tipo": "revisión",
- "muestra": "revisión sistemática",
+ "muestra": "20 ensayos",
  "resultado": [
-  "Lo ganado en fuerza sigue sobre el punto de partida entre 16 y 24 semanas después de parar."
+  "Lo ganado en fuerza sigue sobre el punto de partida entre 16 y 24 semanas después de parar. A las 32 y 48 semanas ya no hay diferencia clara."
  ],
- "limites": "",
- "lectura": "resumen",
+ "limites": "Solo 2 estudios entraron en el cálculo conjunto. Sobre el tamaño del músculo no se puede concluir. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [],
  "otros_enlaces": []

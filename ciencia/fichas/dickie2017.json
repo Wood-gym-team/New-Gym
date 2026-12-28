@@ -13,11 +13,11 @@
  "url": "https://pubmed.ncbi.nlm.nih.gov/28011412/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "19 hombres",
  "resultado": [
-  "Dominadas con cuatro agarres en 19 hombres: los músculos trabajan casi igual, y menos al bajar que al subir"
+  "Dominadas con cuatro agarres en 19 hombres: los músculos trabajan casi igual, y menos al bajar que al subir. El trapecio medio trabajó más con las palmas al frente que enfrentadas (60 contra 37 %)."
  ],
- "limites": "Se leyó el resumen.",
+ "limites": "Mide activación, no crecimiento. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
  "lectura": "resumen",
  "texto": null,
  "mapa_postura": [

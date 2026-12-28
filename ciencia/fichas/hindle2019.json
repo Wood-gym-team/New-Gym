@@ -1,0 +1,27 @@
+{
+ "clave": "hindle2019",
+ "titulo": "The Biomechanics and Applications of Strongman Exercises: a Systematic Review",
+ "autores": [
+  "Hindle et al."
+ ],
+ "anio": 2019,
+ "revista": "Sports Med Open",
+ "cita": "Sports Med Open 2019",
+ "doi": "10.1186/s40798-019-0222-z",
+ "pmid": null,
+ "pmcid": "PMC6901656",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6901656/",
+ "licencia": "CC BY",
+ "tipo": "revisión",
+ "muestra": "11 estudios",
+ "resultado": [
+  "Paseo del granjero: los más fuertes dan pasos más largos y más rápidos, y apoyan el pie menos tiempo."
+ ],
+ "limites": "Habla de rendir más en competencia, no de la técnica más segura.",
+ "lectura": "texto",
+ "texto": "textos/PMC6901656.txt",
+ "mapa_postura": [
+  "tec_granjero_medido"
+ ],
+ "otros_enlaces": []
+}

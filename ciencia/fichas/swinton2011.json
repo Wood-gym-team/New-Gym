@@ -13,12 +13,12 @@
  "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "19 levantadores",
  "resultado": [
-  "Con barra hexagonal baja la carga en la zona lumbar y la cadera y sube en la rodilla"
+  "Con barra hexagonal baja la carga en la zona lumbar y la cadera, sobre todo con pesos livianos y medios, y sube en la rodilla con todos los pesos."
  ],
- "limites": "Se leyó el resumen.",
- "lectura": "resumen",
+ "limites": "Con 70 a 80 % del máximo ya no hubo diferencia clara en la zona lumbar. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "hexagonal"

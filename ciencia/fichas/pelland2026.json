@@ -15,10 +15,11 @@
  "tipo": "metaanálisis",
  "muestra": "67 estudios, 2.058 personas",
  "resultado": [
-  "Más series a la semana hacen crecer más, cada vez con menos ganancia. Contar 0,5 las series indirectas fue la mejor de las tres formas probadas (0, 0,5 y 1). La frecuencia casi no cambia el tamaño y sí ayuda a la fuerza."
+  "Más series a la semana hacen crecer más, cada vez con menos ganancia y sin un tope claro. Contar 0,5 las series indirectas fue la mejor de las tres formas probadas (0, 0,5 y 1).",
+  "El mínimo para ver crecimiento ronda las 4 series semanales; para fuerza, 1, y cerca de 4 se estanca. La frecuencia casi no cambia el tamaño y sí ayuda a la fuerza."
  ],
- "limites": "El 0,5 es un promedio: no dice cuánto trabaja cada músculo en cada ejercicio.",
- "lectura": "resumen",
+ "limites": "El 0,5 es una simplificación, dicen los autores: no dice cuánto trabaja cada músculo en cada ejercicio. Estudios de unas 10 semanas, y pocos con más de 25 series. Es una versión previa a la revista. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [],
  "otros_enlaces": []

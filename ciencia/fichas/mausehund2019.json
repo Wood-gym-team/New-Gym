@@ -13,12 +13,12 @@
  "url": "https://pubmed.ncbi.nlm.nih.gov/29870422/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "11 personas",
  "resultado": [
-  "Zancada, búlgara y sentadilla a una pierna: activación parecida en la mayoría de los músculos."
+  "Zancada, búlgara y sentadilla a una pierna: glúteo mayor (71 a 79 %) y cuádriceps (95 a 101 %) parecidos. El glúteo medio trabaja más a una pierna (82 %) que en la búlgara (55 %) o la dividida (46 %)."
  ],
- "limites": "Mide activación; se leyó el resumen.",
- "lectura": "resumen",
+ "limites": "Mide activación, no crecimiento. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [],
  "otros_enlaces": []

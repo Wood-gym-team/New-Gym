@@ -13,12 +13,12 @@
  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5534144/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "26 personas",
  "resultado": [
-  "Puente a una pierna: con la rodilla más doblada el isquiotibial trabaja mucho menos"
+  "Puente a una pierna: con la rodilla más doblada (135 grados) el isquiotibial baja de 75 a 23 %, y los glúteos trabajan igual."
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Mide activación, no crecimiento. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "puente_rodilla"

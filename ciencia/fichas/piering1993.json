@@ -13,11 +13,11 @@
  "url": "https://pubmed.ncbi.nlm.nih.gov/16558218/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "4 hombres",
  "resultado": [
-  "Comparó cuatro abdominales comunes midiendo la activación."
+  "Comparó cuatro abdominales comunes: ninguno activó más que otro, ni la parte alta más que la baja."
  ],
- "limites": "Mide activación; se leyó el resumen.",
+ "limites": "Muy pocas personas. Mide activación, no crecimiento. Se leyó el resumen.",
  "lectura": "resumen",
  "texto": null,
  "mapa_postura": [],

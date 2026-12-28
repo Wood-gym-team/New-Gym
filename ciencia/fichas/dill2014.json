@@ -9,16 +9,16 @@
  "cita": "J Athl Train 2014",
  "doi": "10.4085/1062-6050-49.3.29",
  "pmid": "25144599",
- "pmcid": null,
+ "pmcid": "PMC4264643",
  "url": "https://pubmed.ncbi.nlm.nih.gov/25144599/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "40 adultos jóvenes",
  "resultado": [
-  "Con más movilidad de tobillo, la rodilla se dobla más en la sentadilla, también en la de una pierna"
+  "Con más movilidad de tobillo la rodilla se dobla más: 113 contra 97 grados en la sentadilla con los brazos arriba, y 89 contra 77 en la de una pierna."
  ],
- "limites": "Se leyó el resumen.",
- "lectura": "resumen",
+ "limites": "No midió músculos ni fuerza. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "tobillo_una_pierna"

@@ -13,13 +13,12 @@
  "url": "https://pubmed.ncbi.nlm.nih.gov/33239937/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "17 hombres",
  "resultado": [
-  "En el press trabajan más el tríceps y el hombro que en las aperturas con mancuernas.",
-  "Aperturas con mancuernas comparadas con el press de banca: activan el pecho, aunque menos que el press"
+  "En el press trabajan más que en las aperturas con mancuernas: el pecho 16 %, el hombro 25 % y el tríceps 75 %. En las aperturas trabaja más el bíceps (76 %)."
  ],
- "limites": "Mide activación.",
- "lectura": "resumen",
+ "limites": "Mide activación, no crecimiento. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "aperturas"

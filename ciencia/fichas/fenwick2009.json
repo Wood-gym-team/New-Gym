@@ -13,12 +13,12 @@
  "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "7 hombres",
  "resultado": [
-  "Comparó remos y la carga que dejan en la espalda"
+  "El dorsal trabajó 65 % en el remo invertido, 53 % en el inclinado y 15 % en el remo a un brazo en polea. El remo inclinado es el que más comprime la columna (3.576 N, contra 2.339 y 2.457)."
  ],
- "limites": "Se leyó el resumen.",
- "lectura": "resumen",
+ "limites": "Pocas personas. Mide activación, no crecimiento. Leído con un lector de páginas.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "remo_columna"

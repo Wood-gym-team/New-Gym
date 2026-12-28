@@ -1,24 +1,26 @@
 {
  "clave": "lake",
- "titulo": null,
+ "titulo": "Exploring the biomechanical characteristics of the weightlifting jerk",
  "autores": [
-  "Lake, Lauder y Dyson"
+  "Jason Lake",
+  "Mike Lauder",
+  "Rosemary Dyson"
  ],
- "anio": null,
- "revista": null,
- "cita": "Lake, Lauder y Dyson",
+ "anio": 2006,
+ "revista": "ISBS, actas",
+ "cita": "ISBS, actas 2006",
  "doi": null,
  "pmid": null,
  "pmcid": null,
- "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/2597/2448",
+ "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/275",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "7 levantadores",
  "resultado": [
   "En la bajada previa al envión, la rodilla se dobla 58±9 grados"
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Pocas personas. Con cerca de 80 % del máximo.",
+ "lectura": "texto",
  "texto": null,
  "mapa_postura": [
   "envion"

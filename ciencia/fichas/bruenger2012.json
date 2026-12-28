@@ -1,24 +1,26 @@
 {
  "clave": "bruenger2012",
- "titulo": null,
+ "titulo": "Comparison of muscle activity during step ups and single leg squats",
  "autores": [
-  "Bruenger, Carruth y Tucker 2012"
+  "Adam J. Bruenger",
+  "Jason Carruth",
+  "W. Steven Tucker"
  ],
  "anio": 2012,
- "revista": null,
- "cita": "Bruenger, Carruth y Tucker 2012",
+ "revista": "ISBS, actas",
+ "cita": "ISBS, actas",
  "doi": null,
  "pmid": null,
  "pmcid": null,
  "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/5532",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "12 adultos",
  "resultado": [
   "Subida al cajón con barra en 12 hombres: cajón a la altura en que rodilla y tobillo quedan en 90 grados (39 a 41 cm)"
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Mide activación, no crecimiento.",
+ "lectura": "texto",
  "texto": null,
  "mapa_postura": [
   "cajon_subida"

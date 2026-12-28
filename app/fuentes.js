@@ -5,7 +5,7 @@ const FUENTES = {
 "t": "postura oficial",
 "m": "postura oficial",
 "r": "Subir la carga 2 a 10 % cuando se logran 1 o 2 repeticiones más de las buscadas.",
-"l": "La postura de 2026 la reemplaza en series y cargas.",
+"l": "La postura de 2026 la reemplaza en series y cargas. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/19204579/",
 "c": "solo el resumen"
 },
@@ -13,10 +13,10 @@ const FUENTES = {
 "a": "ACSM 2026",
 "t": "postura oficial",
 "m": "137 revisiones, más de 30.000 personas",
-"r": "Fuerza: cerca de 80 % del máximo, 2 a 3 series por ejercicio. Crecer: cerca de 10 series semanales por músculo. Todos los músculos grandes al menos 2 veces por semana. El fallo, el tipo de equipo y la periodización compleja no cambian el resultado de forma consistente. Bandas, peso del cuerpo y casa funcionan.",
-"l": "Se leyó la página oficial, no el artículo.",
+"r": "Fuerza: cerca de 80 % del máximo o más, 2 a 3 series por ejercicio y 2 o más días por semana. Crecer: cerca de 10 series semanales por músculo o más. El peso (30 a 100 % del máximo), llegar al fallo y periodizar no cambian el crecimiento de forma consistente.",
+"l": "La mayoría de los estudios es con gente de poca experiencia.",
 "u": "https://acsm.org/resistance-training-guidelines-update-2026/",
-"c": "la página oficial"
+"c": "texto completo"
 },
 "attarieh2025": {
 "a": "Attarieh et al. 2025",
@@ -50,18 +50,18 @@ const FUENTES = {
 "t": "estudio con personas",
 "m": "70 adultos, 48 semanas",
 "r": "Los jóvenes mantuvieron el músculo 32 semanas con un tercio y hasta un noveno del volumen. Los mayores no.",
-"l": "Extensión, prensa y sentadilla.",
+"l": "Extensión, prensa y sentadilla. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/21131862/",
 "c": "solo el resumen"
 },
 "boehler2011": {
 "a": "Boehler et al. 2011",
 "t": "estudio sin revisión de pares",
-"m": "15 personas",
+"m": "15 mujeres",
 "r": "Activación del tríceps: flexión diamante 100, patada 87, polea 67, press francés 62, press cerrado 62.",
-"l": "Encargado por ACE. Mide activación.",
+"l": "Encargado por ACE. Mide activación, no crecimiento. La patada y los fondos no fueron claramente distintos de la flexión diamante. Leído con un lector de páginas.",
 "u": "https://acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises",
-"c": "la página oficial"
+"c": "texto completo, con un lector de páginas"
 },
 "brandao2020": {
 "a": "Brandão et al. 2020",
@@ -77,7 +77,7 @@ const FUENTES = {
 "t": "estudio con personas",
 "m": "",
 "r": "El press inclinado activa más la parte alta del pecho.",
-"l": "Mide activación.",
+"l": "Mide activación. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/34644424/",
 "c": "solo el resumen"
 },
@@ -138,18 +138,18 @@ const FUENTES = {
 "dafkou2021": {
 "a": "Dafkou et al. 2021 2021",
 "t": "estudio",
-"m": "",
+"m": "21 hombres",
 "r": "En cuatro apoyos, levantar a la vez un brazo y la pierna contraria engruesa más el multífido, un músculo profundo de la espalda, que levantar solo el brazo (medido con ecografía)",
-"l": "Falta copiar el título y los autores completos.",
+"l": "Mide con ecografía cuánto se engruesa el músculo, no crecimiento ni activación eléctrica. Acostado boca abajo, levantando brazos y tronco, se engrosó más. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8136566/",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "dickie2017": {
 "a": "Dickie et al. 2017",
 "t": "estudio con personas",
-"m": "",
-"r": "Dominadas con cuatro agarres en 19 hombres: los músculos trabajan casi igual, y menos al bajar que al subir",
-"l": "Se leyó el resumen.",
+"m": "19 hombres",
+"r": "Dominadas con cuatro agarres en 19 hombres: los músculos trabajan casi igual, y menos al bajar que al subir. El trapecio medio trabajó más con las palmas al frente que enfrentadas (60 contra 37 %).",
+"l": "Mide activación, no crecimiento. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/28011412/",
 "c": "solo el resumen"
 },
@@ -219,11 +219,11 @@ const FUENTES = {
 "fenwick2009": {
 "a": "Fenwick et al. 2009",
 "t": "estudio con personas",
-"m": "",
-"r": "Comparó remos y la carga que dejan en la espalda",
-"l": "Se leyó el resumen.",
+"m": "7 hombres",
+"r": "El dorsal trabajó 65 % en el remo invertido, 53 % en el inclinado y 15 % en el remo a un brazo en polea. El remo inclinado es el que más comprime la columna (3.576 N, contra 2.339 y 2.457).",
+"l": "Pocas personas. Mide activación, no crecimiento. Leído con un lector de páginas.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/19197209/",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "franke2015": {
 "a": "Franke et al. 2015",
@@ -237,9 +237,9 @@ const FUENTES = {
 "gemelo_curl": {
 "a": "Universidad de Pensilvania",
 "t": "estudio con personas",
-"m": "",
+"m": "9 hombres",
 "r": "El gemelo ayuda a doblar la rodilla en el curl femoral.",
-"l": "Se leyó el resumen.",
+"l": "Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pure.psu.edu/en/publications/examining-the-role-of-the-gastrocnemius-during-the-leg-curl-exerc/",
 "c": "solo el resumen"
 },
@@ -264,9 +264,9 @@ const FUENTES = {
 "kassiano2025b": {
 "a": "Kassiano et al. 2025",
 "t": "estudio con personas",
-"m": "",
-"r": "Nueve semanas de curl inclinado o en banco Scott: el inclinado hizo crecer más la parte alta y el Scott, la parte baja",
-"l": "Se leyó el resumen.",
+"m": "63 mujeres jóvenes",
+"r": "Ocho semanas de curl inclinado o en banco Scott: el inclinado hizo crecer más la parte alta (0,08 cm) y el Scott, la parte baja (0,10 cm).",
+"l": "Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/39809454/",
 "c": "solo el resumen"
 },
@@ -291,11 +291,11 @@ const FUENTES = {
 "konrad2001": {
 "a": "Konrad, Schmitz y Denner 2001 2001",
 "t": "estudio",
-"m": "",
-"r": "Comparó ejercicios de tronco, entre ellos subir derecho y subir llevando el codo hacia la rodilla contraria",
-"l": "Falta copiar el título y los autores completos.",
+"m": "10 personas",
+"r": "Subir derecho activa más el recto (52 %) que el oblicuo (29 %). Llevando el codo a la rodilla contraria, 56 y 36 %.",
+"l": "Mide activación, no crecimiento. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC155519/",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "kubo2019": {
 "a": "Kubo et al. 2019",
@@ -354,20 +354,20 @@ const FUENTES = {
 "maeo2023": {
 "a": "Maeo et al. 2023",
 "t": "estudio con personas",
-"m": "",
-"r": "El tríceps creció más con el brazo sobre la cabeza que con el brazo al costado.",
-"l": "",
+"m": "21 personas, 12 semanas",
+"r": "El tríceps creció más con el brazo sobre la cabeza (19,9 %) que con el brazo al costado (13,9 %). En la cabeza larga, 28,5 contra 19,6 %.",
+"l": "Poca gente. Leído con un lector de páginas.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/35819335/",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "maeo2024": {
 "a": "Maeo et al. 2024",
 "t": "estudio con personas",
-"m": "",
-"r": "El femoral crece distinto con el curl nórdico que con un ejercicio con el músculo estirado.",
-"l": "Se leyó el resumen.",
+"m": "42 hombres, 12 semanas",
+"r": "Tras 12 semanas de curl nórdico crecieron la cabeza corta del bíceps femoral (22 %), el semitendinoso (20 %) y algo la larga (5 %). El semimembranoso no creció.",
+"l": "Leído con un lector de páginas.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/38857522/",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "mannarino2019": {
 "a": "Mannarino et al. 2019",
@@ -390,11 +390,11 @@ const FUENTES = {
 "mausehund2019": {
 "a": "Mausehund et al. 2019",
 "t": "estudio con personas",
-"m": "",
-"r": "Zancada, búlgara y sentadilla a una pierna: activación parecida en la mayoría de los músculos.",
-"l": "Mide activación; se leyó el resumen.",
+"m": "11 personas",
+"r": "Zancada, búlgara y sentadilla a una pierna: glúteo mayor (71 a 79 %) y cuádriceps (95 a 101 %) parecidos. El glúteo medio trabaja más a una pierna (82 %) que en la búlgara (55 %) o la dividida (46 %).",
+"l": "Mide activación, no crecimiento. Leído con un lector de páginas.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/29870422/",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "mcallister2013": {
 "a": "McAllister et al. 2013",
@@ -428,7 +428,7 @@ const FUENTES = {
 "t": "metaanálisis",
 "m": "35 estudios",
 "r": "Con el mismo volumen, periodizar da algo más de fuerza (0,31) y nada claro en tamaño (0,13). En gente entrenada, la ondulante da más fuerza que la lineal (0,61).",
-"l": "Se leyó el resumen.",
+"l": "Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/35044672/",
 "c": "solo el resumen"
 },
@@ -442,31 +442,31 @@ const FUENTES = {
 "c": "texto completo"
 },
 "muyor2022": {
-"a": "Muyor y López-Miñarro 2022 2022",
+"a": "Muyor 2022",
 "t": "estudio",
-"m": "",
-"r": "Pullover con barra y jalón con brazos rectos: el jalón activa más el dorsal",
-"l": "Falta copiar el título y los autores completos.",
+"m": "20 personas",
+"r": "Pullover con barra y jalón con brazos rectos: el jalón activa más el dorsal, el pullover más el pecho y el tríceps trabaja igual.",
+"l": "Mide activación, no crecimiento. Con un peso liviano, 30 % del peso del cuerpo. Leído con un lector de páginas.",
 "u": "https://digitum.um.es/entities/publication/ef7df07d-cfcb-49eb-a134-843acdc608f4",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "neto2020": {
 "a": "revisión de Neto et al. 2020 2020",
 "t": "estudio",
-"m": "",
-"r": "La subida al cajón, la zancada y la sentadilla dividida están entre los ejercicios que más activan el glúteo mayor",
-"l": "Falta copiar el título y los autores completos.",
+"m": "16 estudios, 231 personas",
+"r": "La subida al cajón, la zancada y la sentadilla dividida están entre los ejercicios que más activan el glúteo mayor.",
+"l": "Mide activación, no crecimiento. La cifra más alta, la de la subida al cajón, sale de un solo estudio con 15 personas. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "nippard_descarga": {
 "a": "Jeff Nippard",
 "t": "recomendación de Jeff Nippard",
 "m": "",
-"r": "Semana suave cada 4 a 8 semanas. Quien lleva menos de un año, probablemente no la necesita. Bajar el volumen 30 a 50 % (1 o 2 series menos por ejercicio) y el esfuerzo a 6-8 de 10.",
-"l": "Leído en un resumen de la transcripción de otro sitio, no en el video: falta anotar el minuto.",
+"r": "Semana suave cada 4 a 8 semanas. Quien lleva menos de un año, probablemente no la necesita. Bajar el volumen 30 a 50 % (1 o 2 series menos por ejercicio) y el esfuerzo a 6-8 de 10. Versión simple, en el minuto 4:14: quedar más lejos del fallo y hacer una serie menos.",
+"l": "Es recomendación suya, no un estudio. Se leyó la transcripción automática completa. Leído con un lector de páginas.",
 "u": "https://www.youtube.com/watch?v=LT_aBQatj5s",
-"c": "a través de otro sitio"
+"c": "texto completo, con un lector de páginas"
 },
 "nippard_drop": {
 "a": "Jeff Nippard",
@@ -508,17 +508,17 @@ const FUENTES = {
 "a": "Pelland et al. 2026",
 "t": "metaanálisis",
 "m": "67 estudios, 2.058 personas",
-"r": "Más series a la semana hacen crecer más, cada vez con menos ganancia. Contar 0,5 las series indirectas fue la mejor de las tres formas probadas (0, 0,5 y 1). La frecuencia casi no cambia el tamaño y sí ayuda a la fuerza.",
-"l": "El 0,5 es un promedio: no dice cuánto trabaja cada músculo en cada ejercicio.",
+"r": "Más series a la semana hacen crecer más, cada vez con menos ganancia y sin un tope claro. Contar 0,5 las series indirectas fue la mejor de las tres formas probadas (0, 0,5 y 1).",
+"l": "El 0,5 es una simplificación, dicen los autores: no dice cuánto trabaja cada músculo en cada ejercicio. Estudios de unas 10 semanas, y pocos con más de 25 series. Es una versión previa a la revista. Leído con un lector de páginas.",
 "u": "https://sportrxiv.org/index.php/server/preprint/view/460",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "piering1993": {
 "a": "Piering et al. 1993",
 "t": "estudio con personas",
-"m": "",
-"r": "Comparó cuatro abdominales comunes midiendo la activación.",
-"l": "Mide activación; se leyó el resumen.",
+"m": "4 hombres",
+"r": "Comparó cuatro abdominales comunes: ninguno activó más que otro, ni la parte alta más que la baja.",
+"l": "Muy pocas personas. Mide activación, no crecimiento. Se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/16558218/",
 "c": "solo el resumen"
 },
@@ -561,11 +561,11 @@ const FUENTES = {
 "robinson2024": {
 "a": "Robinson et al. 2024",
 "t": "metaanálisis",
-"m": "",
+"m": "55 estudios",
 "r": "El músculo crece más mientras más cerca del fallo termina la serie. La fuerza mejora parecido en un rango amplio.",
-"l": "Estimó el RIR de cada estudio.",
+"l": "Las repeticiones en reserva las estimaron los autores, no se midieron. No fija un número ideal. Leído con un lector de páginas.",
 "u": "https://sportrxiv.org/index.php/server/preprint/view/295",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "rodriguezridao2020": {
 "a": "Rodríguez-Ridao et al. 2020",
@@ -590,7 +590,7 @@ const FUENTES = {
 "t": "estudio con personas",
 "m": "12 hombres entrenados",
 "r": "En press de banca, el máximo con mancuernas fue 17 % menor que con barra y 14 % menor que en la Smith; con barra, 3 % mayor que en la Smith.",
-"l": "Solo press de banca plano y pocas personas.",
+"l": "Solo press de banca plano y pocas personas. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/21225489/",
 "c": "solo el resumen"
 },
@@ -599,7 +599,7 @@ const FUENTES = {
 "t": "estudio con personas",
 "m": "15 hombres",
 "r": "Press de hombro de pie: el máximo con mancuernas fue cerca de 7 % menor que con barra. Con mancuernas, de pie fue cerca de 10 % menor que sentado.",
-"l": "Pocas personas.",
+"l": "Pocas personas. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
 "c": "solo el resumen"
 },
@@ -615,11 +615,11 @@ const FUENTES = {
 "schanke2012": {
 "a": "Schanke et al. 2012",
 "t": "estudio sin revisión de pares",
-"m": "14 personas",
-"r": "Activación del pecho comparada con el press de banca con barra: pec deck 98 %, cruce en polea 93 %, máquina 79 %, flexiones 61 %.",
-"l": "Encargado por ACE. Mide activación.",
+"m": "14 hombres",
+"r": "Activación del pecho comparada con el press de banca con barra: pec deck 98 %, cruce en polea 93 %, máquina 79 %, aperturas inclinadas 69 %, fondos 69 %, flexiones 61 %.",
+"l": "Encargado por ACE. Mide activación, no crecimiento. Leído con un lector de páginas.",
 "u": "https://www.acefitness.org/certifiednewsarticle/2884/ace-sponsored-research-top-3-most-effective-chest-exercises/",
-"c": "la página oficial"
+"c": "texto completo, con un lector de páginas"
 },
 "schoenfeld2013": {
 "a": "Schoenfeld et al. 2013",
@@ -660,11 +660,11 @@ const FUENTES = {
 "solstad2020": {
 "a": "Solstad et al. 2020",
 "t": "estudio con personas",
-"m": "",
-"r": "En el press trabajan más el tríceps y el hombro que en las aperturas con mancuernas.",
-"l": "Mide activación.",
+"m": "17 hombres",
+"r": "En el press trabajan más que en las aperturas con mancuernas: el pecho 16 %, el hombro 25 % y el tríceps 75 %. En las aperturas trabaja más el bíceps (76 %).",
+"l": "Mide activación, no crecimiento. Leído con un lector de páginas.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/33239937/",
-"c": "solo el resumen"
+"c": "texto completo, con un lector de páginas"
 },
 "sousa2024": {
 "a": "Sousa Colby et al. 2024",
@@ -680,7 +680,7 @@ const FUENTES = {
 "t": "revisión",
 "m": "revisión",
 "r": "La fuerza y el músculo se mantienen hasta 32 semanas con una sesión semanal y una serie por ejercicio, si no se baja el peso. En mayores, 2 sesiones y 2 a 3 series.",
-"l": "Mantener no es progresar. Se leyó el resumen.",
+"l": "Mantener no es progresar. Se buscó el texto completo el 2026-12-28 y no está abierto: se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/33629972/",
 "c": "solo el resumen"
 },
@@ -764,10 +764,11 @@ const NUMEROS = {
 "q": "Qué tan cerca del fallo",
 "v": "1 o 2 en reserva",
 "e": "fuente",
-"n": "Más cerca del fallo crece un poco más; llegar siempre al fallo no hace falta. Dejar el fallo solo para la última serie de los aislados es criterio.",
+"n": "Más cerca del fallo crece un poco más; llegar siempre al fallo no hace falta. ACSM sugiere dejar 2 o 3, y aclara que la evidencia no alcanza para fijar un número exacto. Dejar el fallo solo para la última serie de los aislados es criterio.",
 "f": [
 "robinson2024",
-"refalo2022"
+"refalo2022",
+"acsm2026"
 ]
 },
 "fuerza_est": {

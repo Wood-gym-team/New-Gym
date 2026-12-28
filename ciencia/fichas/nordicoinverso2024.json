@@ -11,14 +11,14 @@
  "pmid": null,
  "pmcid": null,
  "url": "https://www.mdpi.com/2411-5142/9/4/265",
- "licencia": "con derechos o sin revisar",
+ "licencia": "CC BY 4.0",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "27 jóvenes, 8 semanas",
  "resultado": [
   "Nórdico inverso en karatecas jóvenes: de rodillas, brazos cruzados en el pecho, tronco firme; se echan hacia atrás doblando las rodillas con la cadera estirada, hasta donde controlen. No dice los grados"
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "No dice los grados. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "nordico_inverso"

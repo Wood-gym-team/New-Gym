@@ -6,20 +6,20 @@
  ],
  "anio": 2023,
  "revista": "J Hum Kinet",
- "cita": "J Hum Kinet 2023",
+ "cita": "J Hum Kinet. 2023 Jul 15;88:259–70",
  "doi": "10.5114/jhk/163561",
  "pmid": "37559762",
- "pmcid": null,
+ "pmcid": "PMC10407320",
  "url": "https://pubmed.ncbi.nlm.nih.gov/37559762/",
- "licencia": "con derechos o sin revisar",
+ "licencia": "CC BY",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "31 personas, 9 semanas",
  "resultado": [
-  "El muslo no crece parejo: la zona depende del ejercicio y del largo del músculo."
+  "En curl en banco Scott creció la parte baja del brazo; en curl inclinado no creció ninguna zona de forma clara. Entre los dos ejercicios no hubo diferencia."
  ],
- "limites": "Se leyó el resumen.",
- "lectura": "resumen",
- "texto": null,
+ "limites": "Faltó gente para estar seguro: hacían falta 49.",
+ "lectura": "texto",
+ "texto": "textos/PMC10407320.txt",
  "mapa_postura": [],
  "otros_enlaces": []
 }

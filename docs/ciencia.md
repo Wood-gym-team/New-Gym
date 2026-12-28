@@ -46,8 +46,14 @@ Revisión del 2026-12-28. Franco pidió corregirlos el mismo día («dale con la
 | 5 | Rutinas que arma la app | **Corregido.** Series, repeticiones y rangos de ACSM 2026, Iversen 2021 y Roth 2022. El reparto de días y los topes de Series pendientes son criterio y así se dice |
 | 6 | Ejercicios por tiempo | **Corregido.** Sin meta de partida: la persona la pone si quiere |
 | 7 | Fichas de los ejercicios | **En parte.** Glúteos e isquios van separados, se sacó la fatiga y cada músculo dice si hay estudio (`data/evidencia-musculos.json`). Las 92 familias siguen siendo criterio |
-| 8 | Técnica de unos 50 ejercicios | **Pendiente.** Hace falta un libro, como el de la NSCA, que no se pudo abrir |
+| 8 | Técnica de 46 ejercicios | **En parte.** 16 ya tienen una fuente que dice cómo se hacen (extractos gratis de libros de la NSCA y otros, estudios y Jeff Nippard). Quedan 30: lista abajo |
 | 9 | Detalles al anotar | **Corregido.** El peso a bajar sale de tus repeticiones; el drop set sigue en 20 % (Sødal 2023) |
+
+**Técnica que sigue sin fuente (30):** pec deck, press cerrado con mancuernas, encogimiento inclinado, aperturas en polea a un brazo, tríceps en máquina, press Tate, curl y extensión de muñeca con barra, curl de muñeca en polea y por detrás, curl de dedos, rodillo de muñeca, patada de glúteo en polea y en el suelo, extensión de espalda, leñador (los dos), inclinación lateral (las tres), crunch en polea sentado y de pie, crunch oblicuo, escaladores, giro ruso, Pallof con giro, giro landmine, plancha con toque de hombros, toques de talón y bandera del dragón.
+
+- El [manual de técnica de la NSCA](https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video) trae varios en su índice: pec deck, curl y extensión de muñeca, extensión en silla romana, leñador y giro ruso.
+- El rodillo de muñeca no calza con lo que muestra Jeff Nippard: él dobla los codos y los pega al cuerpo; la app lo dibuja con los brazos estirados. Falta decidir si se redibuja.
+- Las fuentes de esas 16 dicen cómo se hace el ejercicio, no los grados: esos siguen saliendo de los límites de cada articulación.
 
 Cada número de entrenamiento está en `ciencia/numeros.json` con su fuente o dicho como criterio. `verificar.sh` avisa si uno cambia o aparece sin registrar. En la app se lee en Cuenta → La ciencia de Woodgym.
 

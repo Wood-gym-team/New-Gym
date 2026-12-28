@@ -13,12 +13,12 @@
  "url": "https://minds.wisc.edu/items/4876923b-3a14-47c3-9a69-decf731bd027",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio",
- "muestra": null,
+ "muestra": "15 mujeres",
  "resultado": [
   "Midió el tríceps en ocho ejercicios, entre ellos patada, polea con barra y con cuerda, extensión acostado y sobre la cabeza"
  ],
- "limites": "Falta copiar el título y los autores completos.",
- "lectura": "resumen",
+ "limites": "Mide activación, no crecimiento. Solo se midieron dos de las tres cabezas del tríceps. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "triceps_ejercicios"
