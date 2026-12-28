@@ -197,7 +197,7 @@ function viewRutina() {
     return `<section class="card ed open" data-ed="${i}" data-id="${d.id}">${head}${fila}
       <label class="small muted" for="edName">Nombre en la rutina</label>
       <input id="edName" class="txt" data-in="edName" value="${d.name.replace(/"/g,'&quot;')}">
-      <div class="steppers ed3">${step('Series','edSets',d.sets)}${deReps ? step('Reps mín.','edLo',d.reps[0]) + step('Reps máx.','edHi',d.reps[1]) : ''}${deSeg ? `${deReps ? '<span></span>' : ''}${step('Seg. mín.', 'edSeg', sg[0] || '–', '0,', SEG_PASO)}${step('Seg. máx.', 'edSeg', sg[1] || '–', '1,', SEG_PASO)}` : ''}</div>
+      <div class="steppers ed3">${step('Series','edSets',d.sets)}${deReps ? step('Reps mín.','edLo',(rangoLugar(d, d.alts[0]) || d.reps)[0]) + step('Reps máx.','edHi',(rangoLugar(d, d.alts[0]) || d.reps)[1]) : ''}${deSeg ? `${deReps ? '<span></span>' : ''}${step('Seg. mín.', 'edSeg', sg[0] || '–', '0,', SEG_PASO)}${step('Seg. máx.', 'edSeg', sg[1] || '–', '1,', SEG_PASO)}` : ''}</div>
       <div class="ed-field"><span class="small muted">Prioridad (qué se recorta primero si falta tiempo)</span>${seg('edPrio', d.prio, [['alta','Alta'],['media','Media'],['baja','Baja']])}</div>
       <div class="ed-field"><span class="small muted">Tipo (define qué tan cerca del fallo ir)</span>${seg('edType', d.type, [['comp','Compuesto'],['iso','Aislado']])}</div>
       ${tag('armar tu rutina a tu manera, con plan B y C listos antes de llegar al gimnasio')}
@@ -228,6 +228,8 @@ const ea = { timer: null, activo: false, pendiente: false, el: null, els: [], to
 
 // Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
+// Al cambiar las repeticiones a mano, el rango largo de los ejercicios sin peso (d.liv) pasa a ser el de la persona
+const edSinLiv = d => { if (d.liv) { d.reps = [...(rangoLugar(d, d.alts[0]) || d.reps)]; delete d.liv; } return d; };
 const EDITAR_ACC = {
   rutEdit(v) { S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; },
   edClose() {
@@ -252,8 +254,8 @@ const EDITAR_ACC = {
     if (enSes) sacarSlotDeSesion(j); else resetSession();
   },
   edSets(v) { const d = DAY[S.ed]; d.sets = Math.min(8, Math.max(1, d.sets + (+v))); resetSession(); },
-  edLo(v) { const d = DAY[S.ed]; d.reps[0] = Math.max(1, Math.min(d.reps[1], d.reps[0] + (+v))); },
-  edHi(v) { const d = DAY[S.ed]; d.reps[1] = Math.max(d.reps[0], Math.min(30, d.reps[1] + (+v))); },
+  edLo(v) { const d = edSinLiv(DAY[S.ed]); d.reps[0] = Math.max(1, Math.min(d.reps[1], d.reps[0] + (+v))); },
+  edHi(v) { const d = edSinLiv(DAY[S.ed]); d.reps[1] = Math.max(d.reps[0], Math.min(LIVIANO_HASTA, d.reps[1] + (+v))); },
   edPrio(v) { DAY[S.ed].prio = v; },
   edType(v) { DAY[S.ed].type = v; },
   // sustitutos de un ejercicio de la rutina: la ventana queda abierta para seguir eligiendo (v: ejercicio de la rutina, opción)

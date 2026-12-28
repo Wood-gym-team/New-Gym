@@ -518,7 +518,7 @@ const FUENTES = {
 "t": "estudio con personas",
 "m": "4 hombres",
 "r": "Comparó cuatro abdominales comunes: ninguno activó más que otro, ni la parte alta más que la baja.",
-"l": "Muy pocas personas. Mide activación, no crecimiento. Se leyó el resumen.",
+"l": "Muy pocas personas. Mide activación, no crecimiento. Se leyó el resumen: el artículo está abierto en PMC (PMC1317695), pero escaneado como imagen, y el lector no lo puede leer.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/16558218/",
 "c": "solo el resumen"
 },
@@ -624,11 +624,11 @@ const FUENTES = {
 "schoenfeld2013": {
 "a": "Schoenfeld et al. 2013",
 "t": "estudio con personas",
-"m": "",
-"r": "Apertura hacia atrás en máquina: con las palmas enfrentadas trabaja más el hombro posterior que con las palmas hacia abajo",
-"l": "Se leyó el resumen.",
-"u": "https://pubmed.ncbi.nlm.nih.gov/23302754/",
-"c": "solo el resumen"
+"m": "19 hombres entrenados",
+"r": "Apertura hacia atrás en máquina: con las palmas enfrentadas trabaja algo más el hombro posterior que con las palmas hacia abajo (90 contra 87 % de su máximo). La diferencia es chica y los autores sugieren usar el agarre que acomode.",
+"l": "Mide activación, no crecimiento. Es el manuscrito aceptado, sin algunas de sus tablas.",
+"u": "https://www.lookgreatnaked.com/articles/effect_of_hand_position_on_EMG_activity_of_the_posterior_shoulder_musculature.pdf",
+"c": "texto completo, con un lector de páginas"
 },
 "sdal2023": {
 "a": "Sødal Lena et al. 2023",

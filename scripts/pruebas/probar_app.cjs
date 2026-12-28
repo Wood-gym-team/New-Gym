@@ -1076,6 +1076,34 @@ const PRUEBAS = {
       return [cambio, pide, S.temporada, JSON.stringify(S.semana.map((_, d) => semIds(d))) === sem, JSON.stringify(META) === meta, a.temporada ?? null];
     }), [true, true, null, true, true, null], 'queda como antes');
   },
+  async 'temporada: una rutina armada para la casa pide hasta 40 repeticiones sin peso, y en el gimnasio vuelve a lo normal'({ pg }) {
+    igual(await pg.evaluate(() => {
+      act('tempAbrir'); act('lugAbrir', 'base'); act('lugIr', 'casa'); act('lugCerrar'); act('tempPon', 'nuevas:true'); act('tempCrear');
+      const k = RUT.findIndex(r => r.id === S.temporada.rut[0]); S.rut = k; useDay(k); const si = DAY.findIndex(d => d.liv), d = DAY[si], id = d.alts[0], antes = [...d.reps]; EX[id].last = null;
+      const x = [rangoDe(d)[1], plan(si).reps[0] >= 15, metaRir(si, 0), rangoDe(d, 'sentadilla')[1] === antes[1], JSON.parse(guardados[RUT[k].id] || '{"slots":[{"liv":true}]}').slots.some(y => y.liv)];
+      S.ed = si; EDITAR_ACC.edHi('-1'); x.push(d.reps[1], 'liv' in d, rangoDe(d)[1]);
+      S.lugarBase = 'gym'; act('tempRehacer'); x.push(tempRuts().some(r => r.slots.some(y => y.liv))); return x;
+    }), [40, true, '0-1', true, true, 39, false, 39, false], 'rango');
+  },
+  async 'temporada: rehacer las rutinas conserva las series sumadas y espera si hay una en curso'({ pg }) {
+    igual(await pg.evaluate(async () => {
+      act('tempAbrir'); act('lugAbrir', 'base'); act('lugIr', 'casa'); act('lugCerrar'); for (const v of ['nuevas:true', 'nivel:intermedio', 'sem:24', 'dias:3']) act('tempPon', v); act('tempCrear');
+      const t = S.temporada; tempGuardar({ ...t, inicio: claveDia(lunesHoy() - 21) }); const A = ACTIV; ACTIV = { ...A, sem: new Map([[lunesHoy() - 7, { dias: new Set(), mus: { ...tempPlan() } }]]) };
+      const ms = tempSubir(); act('tempSuma'); ACTIV = A; const mas = S.temporada.mas, series = () => tempRuts().reduce((a, r) => a + r.slots.reduce((x, d) => x + d.sets, 0), 0);
+      S.lugarBase = 'gym'; const k = RUT.findIndex(r => r.id === t.rut[0]), antes = [S.rut, S.startAt]; S.rut = k; S.startAt = Date.now(); const espera = !tempOtroLugar(S.temporada); [S.rut, S.startAt] = antes;
+      const ofrece = tempOtroLugar(S.temporada), limpio = tempArmar(S.temporada).rutinas.reduce((a, r) => a + r.slots.reduce((x, d) => x + d.sets, 0), 0); act('tempRehacer');
+      return [ms.length > 0, Object.values(mas).reduce((a, b) => a + b, 0) === ms.length, espera, ofrece, series() - limpio === ms.length];
+    }), [true, true, true, true, true], 'series y espera');
+  },
+  // Glúteos e isquios eran un solo grupo: separarlos no puede bajar las semanas que ya pasaron
+  async 'separar glúteos e isquiotibiales no cambia el cumplimiento ni las rachas de antes'({ pg }) {
+    igual(await pg.evaluate(() => {
+      const A = ACTIV, l = GLU_DESDE - 7, todo = Object.fromEntries(Object.keys(META).map(m => [m, META[m][0]])), sem = x => { ACTIV = { ...A, sem: new Map(x) }; };
+      sem([[l, { dias: new Set([l]), mus: { ...todo, isq: 5, glu: 5 }, junto: META.isq[0] }], [GLU_DESDE, { dias: new Set(), mus: { ...todo, isq: 5, glu: 5 }, junto: META.isq[0] }]]);
+      const x = [cumpDe(l), cumpDe(GLU_DESDE) < 100]; ACTIV = A;
+      const f = numDia(l); f.setHours(0, 0, 0, 0); const xs = musSemana(f), dp = cumpDatos(11, 12).musR; return [...x, xs.some(y => y.m === 'glu'), xs.find(y => y.m === 'isq').n, cumpSemana(f).pts === cumpDe(l), dp.every(y => y.b > 0 && y.a >= 0)];
+    }), [100, true, false, 'Isquios y glúteos', true, true], 'semanas de antes');
+  },
   async 'La ciencia de Woodgym muestra cada número con su fuente y dice lo que decidió una persona'({ pg }) {
     igual(await pg.evaluate(() => { act('tab', 'cuenta'); act('pag', 'ciencia'); const xs = Object.values(NUMEROS), h = document.querySelector('.cien-pag');
       return [h.querySelectorAll('details').length === xs.length, xs.filter(x => x.e === 'fuente').every(x => x.f.length && x.f.every(k => FUENTES[k]?.u.startsWith('https://'))), h.querySelectorAll('a[href^="https://"]').length > 15, h.textContent.includes('Lo decidió una persona')]; }), [true, true, true, true], 'números y fuentes');

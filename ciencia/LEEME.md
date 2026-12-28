@@ -9,7 +9,7 @@ Pedido de Franco (2026-12-28): guardar cada fuente completa, con sus datos, y no
 | `fichas/<clave>.json` | Una ficha por fuente: autores, año, enlace, qué midió, en cuántas personas, qué encontró, sus límites, su licencia y **cómo se leyó** |
 | `textos/PMC….txt` | El artículo entero, con sus tablas al final. Solo los de licencia CC BY, que lo permite nombrando a los autores. Se les quitaron los correos |
 | `numeros.json` | Cada número de entrenamiento que usa la app, en qué archivo está y de dónde sale |
-| `INDICE.md` | La lista de todas las fuentes y dónde las usa la app. Se arma solo |
+| `INDICE.md` | La lista de todas las fuentes y dónde las usa la app, separadas en leídas enteras, sin copia abierta y a medias por otra razón. Se arma solo |
 
 Los PDF, las tablas originales y los artículos cuya licencia no deja publicarlos están en la carpeta privada del proyecto (`ciencia/pdf` y `ciencia/xml`), no aquí: el repo es público.
 
@@ -26,6 +26,7 @@ Busca en las fichas (en español) y en los textos completos (en inglés). No nec
 
 1. `python3 scripts/ciencia.py traer PMC10933212` baja el artículo si es abierto y arma la ficha. Si no es abierto, copia una ficha parecida y llénala a mano.
 2. Léelo y completa `tipo`, `muestra`, `resultado` y `limites`. `lectura` dice la verdad: `texto`, `lector` (el texto completo, pero a través de un lector de páginas que lo resume: si vas a usar un número nuevo, confírmalo en el original), `resumen`, `pagina` (página oficial) o `indirecta` (otro sitio lo cuenta).
+   Si buscaste el texto completo y no está abierto, agrega `"sin_copia": "AAAA-MM-DD"` con la fecha: así nadie lo busca de nuevo por error. No uses copias subidas sin permiso.
 3. Si la app va a usar un número, anótalo en `numeros.json`.
 4. `python3 scripts/ciencia.py armar`
 

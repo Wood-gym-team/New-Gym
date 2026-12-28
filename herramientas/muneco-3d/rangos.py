@@ -67,7 +67,7 @@ FUENTES={
  'aperturas':('Aperturas con mancuernas comparadas con el press de banca: activan el pecho, aunque menos que el press','Solstad et al. 2020',pmc(7675616)),
  'elevacion_frontal':('La elevación frontal activa sobre todo el hombro anterior y el pecho','Coratella et al. 2020',pmc(7503819)),
  'rotacion_externa':('Siete ejercicios de rotación externa, entre ellos acostado de lado y de pie con el codo pegado al cuerpo','Reinold et al. 2004','https://pubmed.ncbi.nlm.nih.gov/15296366/'),
- 'vuelos_agarre':('Apertura hacia atrás en máquina: con las palmas enfrentadas trabaja más el hombro posterior que con las palmas hacia abajo','Schoenfeld et al. 2013','https://pubmed.ncbi.nlm.nih.gov/23302754/'),
+ 'vuelos_agarre':('Apertura hacia atrás en máquina: con las palmas enfrentadas trabaja algo más el hombro posterior que con las palmas hacia abajo','Schoenfeld et al. 2013','https://pubmed.ncbi.nlm.nih.gov/23302754/'),
  'triceps_ejercicios':('Midió el tríceps en ocho ejercicios, entre ellos patada, polea con barra y con cuerda, extensión acostado y sobre la cabeza','Boehler, tesis de la Universidad de Wisconsin-La Crosse','https://minds.wisc.edu/items/4876923b-3a14-47c3-9a69-decf731bd027'),
  'muerto':('Peso muerto y buenos días medidos en 13 personas. En el peso muerto la cadera llegó a unos 103 grados y la rodilla a 103-108; en levantadores, otros estudios que cita dan cadera 108-124 y rodilla 56-69','Schellenberg et al. 2013',pmc(3878967)),
  'buenos_dias':('Buenos días con cinco cargas: cadera cerca de 75 grados, rodilla entre 17 y 25 y zona lumbar entre 25 y 28','Vigotsky et al. 2015',pmc(4304869)),

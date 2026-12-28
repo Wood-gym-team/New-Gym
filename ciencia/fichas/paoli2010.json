@@ -1,6 +1,6 @@
 {
  "clave": "paoli2010",
- "titulo": "Different range of motion and electromyographical activity during military press",
+ "titulo": "Influence of different ranges of motion on selective recruitment of shoulder muscles in the sitting military press: an electromyographic study",
  "autores": [
   "Paoli et al."
  ],
@@ -10,18 +10,20 @@
  "doi": "10.1519/jsc.0b013e3181d756ea",
  "pmid": "20508462",
  "pmcid": null,
- "url": "https://pubmed.ncbi.nlm.nih.gov/20508462/",
+ "url": "https://www.research.unipd.it/bitstream/11577/2446841/1/Influence_of_Different_Ranges_of_Motion_on.21.pdf",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "6 hombres con 3 o más años de entrenamiento",
  "resultado": [
-  "Press militar sentado con el codo hasta 90, 135 y 180 grados: con el recorrido completo trabajan más casi todos los músculos"
+  "Press militar sentado con el codo hasta 90, 135 y 180 grados: con el recorrido completo trabajan más casi todos los músculos. Con el 70 % del máximo, el hombro lateral trabaja igual a 135 que a 180, y el trapecio de arriba menos."
  ],
- "limites": "Se leyó el resumen.",
- "lectura": "resumen",
+ "limites": "Seis personas. Mide activación, no crecimiento.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [
   "press_recorrido"
  ],
- "otros_enlaces": []
+ "otros_enlaces": [
+  "https://pubmed.ncbi.nlm.nih.gov/20508462/"
+ ]
 }

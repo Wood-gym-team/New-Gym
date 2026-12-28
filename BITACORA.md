@@ -108,6 +108,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-28 · Claude (hilo «Planificar Woodgym basada en ciencia») · Repaso completo del PR 261
+
+- **Fuentes:** se terminó de buscar. De 205, 154 están leídas enteras, 44 no tienen copia abierta (solo el resumen) y 7 quedaron a medias por otra razón, que dice su ficha. `ciencia/INDICE.md` las separa y `sin_copia` guarda la fecha en que se buscó. Corrige la entrada de abajo: de las 99 que faltaban, ya son 48 leídas.
+- **Historial:** se comparó la app con `main` con los mismos datos, también con metas propias, metas quitadas y series sin RIR. Rutinas, series, días y rachas quedan iguales. Se encontró y corrigió un error: separar glúteos e isquiotibiales bajaba el cumplimiento de las semanas pasadas y apagaba rachas ya ganadas. Las semanas anteriores al 2026-12-28 se siguen midiendo con los dos juntos (`GLU_DESDE`).
+- **Los dos casos de Franco:** se recorrieron a mano, además de sus pruebas. Se corrigió: una temporada armada para la casa pedía 8 a 12 repeticiones sin peso y ahora llega a 40, cerca del fallo; rehacer las rutinas al cambiar de lugar perdía las series que se habían ido sumando; y ya no se ofrece rehacerlas con una sesión en curso.
+- **Números:** los 21 llevan a su fuente o dicen que son criterio. Se agregó el enlace en Series por semana y en Músculos.
+- **Pruebas nuevas:** 3. `revisar_cortes.cjs` sin cortes nuevos.
+- **Commit:** los de la rama `claude/project-thread-i7eez8` (PR 261).
+
 ## 2026-12-28 · Claude (hilo «Planificar Woodgym basada en ciencia») · Se leyeron completas las fuentes que se pudieron abrir
 
 - De las 99 fuentes que no se habían leído enteras, 43 ya se leyeron completas, empezando por las que sostienen números. Las otras 56 dicen en su ficha cómo se leyeron. Varias se leyeron con un lector de páginas y así queda dicho (`lector`).

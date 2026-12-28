@@ -9,17 +9,19 @@
  "cita": "Interv Med Appl Sci 2012",
  "doi": "10.1556/imas.4.2012.4.7",
  "pmid": "24265879",
- "pmcid": null,
- "url": "https://pubmed.ncbi.nlm.nih.gov/24265879/",
+ "pmcid": "PMC3831787",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3831787/",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
  "muestra": "7 hombres sin experiencia, 24 semanas",
  "resultado": [
-  "Con solo press de banca crecieron el pecho y también el tríceps."
+  "Solo con press de banca (3 series de 10, 3 días por semana) el pecho engrosó de 21,1 a 30,2 mm y el tríceps de 34,2 a 40,1 mm; el bíceps no cambió. El máximo en banca subió de 51 a 77 kg."
  ],
- "limites": "Siete personas y sin grupo de comparación.",
- "lectura": "resumen",
+ "limites": "Siete personas y sin grupo de comparación. El grosor se midió con ultrasonido.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [],
- "otros_enlaces": []
+ "otros_enlaces": [
+  "https://pubmed.ncbi.nlm.nih.gov/24265879/"
+ ]
 }

@@ -19,9 +19,9 @@ function calcActividad(historia) {
   ser.forEach(x => {
     const n = diaNum(new Date(partio.get(x.sesion_id))), l = lunesNum(n), e = EX[x.ejercicio_id];
     if (!dias.has(n)) dias.set(n, { n: 0, ex: new Set(), mus: {} });
-    if (!sem.has(l)) sem.set(l, { dias: new Set(), mus: {} });
+    if (!sem.has(l)) sem.set(l, { dias: new Set(), mus: {}, junto: 0 });
     const d = dias.get(n), s = sem.get(l); d.n++; d.ex.add(x.ejercicio_id); s.dias.add(n);
-    if (e) { e.p.forEach(m => { d.mus[m] = (d.mus[m] || 0) + 1; s.mus[m] = (s.mus[m] || 0) + 1; }); e.s.forEach(m => { s.mus[m] = (s.mus[m] || 0) + .5; }); }
+    if (e) { e.p.forEach(m => { d.mus[m] = (d.mus[m] || 0) + 1; s.mus[m] = (s.mus[m] || 0) + 1; }); e.s.forEach(m => { s.mus[m] = (s.mus[m] || 0) + .5; }); s.junto += serieJunta(e); }
   });
   ACTIV = { dias, sem, desde: dias.size ? Math.min(...dias.keys()) : null };
 }
@@ -39,7 +39,7 @@ const metaDias = l => {
 const diasDe = l => ACTIV.sem.get(l)?.dias.size || 0;
 // el mismo puntaje de Cumplimiento (cumpSemana), pero para cualquier semana
 function cumpDe(l) {
-  const t = ACTIV.sem.get(l)?.mus || {}, ms = Object.keys(META), parte = semMeta(l);
+  const s = ACTIV.sem.get(l), junta = l < GLU_DESDE && META.isq, t = junta ? { ...s?.mus, isq: s?.junto } : s?.mus || {}, ms = Object.keys(META).filter(m => !(junta && m === 'glu')), parte = semMeta(l);
   return ms.length ? Math.round(ms.reduce((a, m) => a + Math.min(1, Math.round((t[m] || 0) * 10) / 10 / (META[m][0] * parte)), 0) / ms.length * 100) : 0;
 }
 const METAS_RACHA = {

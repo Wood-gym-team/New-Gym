@@ -22,7 +22,7 @@ Las definiciones salen de Evans 2019. Periodizar da algo más de fuerza y **nada
 | Mínima | 1 por ejercicio, con el mismo peso | 1 o 2 | Cuando no hay tiempo | Spiering 2021; Bickel 2011 |
 | Vuelta 1 y 2 | 50 % y 30 % menos | 2 a 4 la primera | Tras 14 días o más sin entrenar | Caterisano 2019 |
 
-- En esas semanas la meta también baja: cumplirla vale como cualquier otra en Cumplimiento y en las rachas. Tampoco se acumulan Series pendientes.
+- En esas semanas la meta también baja: cumplirla vale como cualquier otra en Cumplimiento y en las rachas. En las dos de vuelta la meta es la mitad: en la segunda, un ejercicio de 2 series queda en 1, así que pedir 70 % haría fallar a quien hizo todo. Tampoco se acumulan Series pendientes.
 - Con menos de un año entrenando no se programa la suave (Jeff Nippard). Ponerla cada 8, el extremo largo de su rango, es criterio: en Coleman 2024 parar una semana no ayudó a crecer.
 - **Subir series:** si cumpliste la semana anterior y no bajó tu fuerza, la app propone 1 serie más en hasta 3 músculos, sin pasar del rango de tu experiencia. Partir con poco y subir según la recuperación es de Sousa 2024; el paso de 1 serie es criterio.
 
@@ -34,7 +34,7 @@ Las definiciones salen de Evans 2019. Periodizar da algo más de fuerza y **nada
 2. Si no, tu sustituto; después el mismo movimiento, uno parecido y al final otro con el mismo músculo principal.
 3. Si no hay ninguno, sus series pasan a otro ejercicio de hoy del mismo músculo. Si tampoco, la app avisa y queda pendiente.
 
-Sin pesas el rango llega a 40 repeticiones cerca del fallo (Iversen 2021; Lopez 2020). **La fuerza máxima mejora más con cargas altas:** semanas enteras sin pesas cuidan el músculo, pero no hacen subir igual tu fuerza.
+Sin pesas el rango llega a 40 repeticiones cerca del fallo (Iversen 2021; Lopez 2020), tanto en un cambio de lugar por hoy como en las rutinas de una temporada armada para la casa o el parque (`liv` en cada ejercicio); al cambiar las repeticiones a mano, manda lo que ponga la persona. **La fuerza máxima mejora más con cargas altas:** semanas enteras sin pesas cuidan el músculo, pero no hacen subir igual tu fuerza.
 
 Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporada para ese equipo. Conservan su nombre, sus días y lo hecho en la semana.
 

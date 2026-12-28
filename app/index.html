@@ -2152,6 +2152,10 @@ const BASE_RUT = CAT.BASE || [];
 // Metas semanales de partida por músculo [mínimo, máximo] de series duras. Se guardan en ajustes.
 const META_BASE = { espalda:[14,16], pecho:[12,14], cuad:[10,12], isq:[10,12], glu:[10,12], lat:[8,10], post:[8,10], tri:[8,10], bi:[8,10], pant:[6,8] };
 let META = { ...META_BASE };
+// Hasta esta semana, glúteos e isquiotibiales eran un solo grupo con una sola meta. Las semanas de antes se siguen midiendo así:
+// si no, separarlos bajaría el cumplimiento y apagaría rachas que ya estaban ganadas (Franco 2026-12-28).
+const GLU_DESDE = Date.UTC(2026, 11, 28) / 864e5; // un lunes, en días desde 1970 (diaNum)
+const serieJunta = e => ['isq', 'glu'].some(m => e.p.includes(m)) ? 1 : ['isq', 'glu'].some(m => e.s.includes(m)) ? .5 : 0;
 // Metas propias de la cuenta (Italo 2026-12-16): ajustes.datos.metas guarda solo lo que cambió respecto a META_BASE;
 // [mínimo, máximo] o null para "sin meta". Lo que no está en META no tiene meta y no cuenta en el cumplimiento.
 function metasDe(propias) {

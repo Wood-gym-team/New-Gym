@@ -51,7 +51,7 @@ function porMusculoCumplimiento({ musR, ws }) {
         ${orden.map(m => {
           const x = metas.get(m), faltan = x ? Math.max(0, x.b - x.a) : 0;
           return `<div class="pg-fila-detalle pg-tabla-cump">
-            <span>${esc(MUS[m] || m)}${ws.length === 1 && totales[m] ? `<small>${partesTxt(dir[m] || 0, totales[m])}</small>` : ''}</span>
+            <span>${esc(x?.n || MUS[m] || m)}${ws.length === 1 && totales[m] && !x?.n ? `<small>${partesTxt(dir[m] || 0, totales[m])}</small>` : ''}</span>
             <span class="pg-valor">${x ? `${fmt(x.a)} / ${fmt(x.b)}` : fmt(totales[m] || 0)}</span>
             ${!x ? '<span class="small muted">Sin meta</span>' : faltan > 0 ? `<strong${curso ? '' : ' class="pg-tono-baja"'}>${fmt(faltan)}</strong>` : '<span class="pg-tono-sube" aria-label="Meta alcanzada">✓</span>'}
           </div>`;
@@ -62,7 +62,9 @@ function porMusculoCumplimiento({ musR, ws }) {
 }
 function musSemana(l) {
   const t = seriesMusculos(l), parte = semMeta(diaNum(l)); // en una semana suave o mínima basta con menos (temporada.js)
-  return Object.keys(META).map(m => { const b = Math.round(META[m][0] * parte * 10) / 10; return { m, a: Math.round((t[m] || 0) * 10) / 10, b, p: Math.min(100, Math.round((t[m] || 0) / b * 100)) }; });
+  const junta = diaNum(l) < GLU_DESDE && META.isq; // antes, glúteos e isquiotibiales se medían juntos
+  if (junta) { const fin = new Date(l); fin.setDate(l.getDate() + 7); t.isq = HIST.filter(h => h.f >= l && h.f < fin).reduce((a, h) => a + h.ser.reduce((x, y) => x + (EX[y.ex] ? serieJunta(EX[y.ex]) : 0), 0), 0); }
+  return Object.keys(META).filter(m => !(junta && m === 'glu')).map(m => { const b = Math.round(META[m][0] * parte * 10) / 10; return { m, ...(junta && m === 'isq' ? { n: 'Isquios y glúteos' } : {}), a: Math.round((t[m] || 0) * 10) / 10, b, p: Math.min(100, Math.round((t[m] || 0) / b * 100)) }; });
 }
 const nivel = p => p >= 80 ? '' : p >= 60 ? 'mid' : 'low';
 // Color de una o más semanas de cumplimiento. La semana en curso no se juzga antes de terminar: va en gris brillante ('curso', --neutro) mientras
@@ -385,7 +387,10 @@ function cumpDatos(semW = S.calWeek ?? 11, R = S.cumpRange || 1) {
   const ws = sems.slice(Math.max(0, semW - R + 1), semW + 1);
   const avg = f => ws.reduce((a, x) => a + f(x), 0) / ws.length;
   const W = { pts: Math.round(avg(x => x.pts)), dias: avg(x => x.dias), series: avg(x => x.series), mus: avg(x => x.mus), esf: avg(x => x.esf), n: ws.reduce((a, x) => a + x.n, 0), hechas: ws.reduce((a, x) => a + x.hechas, 0), plan: ws.reduce((a, x) => a + x.plan, 0), cur: ws[ws.length - 1].cur, f0: ws[0].f0, f6: ws[ws.length - 1].f6 };
-  const musR = musSemana(ws[0].f0).map((x, i) => { const all = ws.map(w => musSemana(w.f0)[i]); const a = all.reduce((s2, y) => s2 + y.a, 0); return { m: x.m, a, b: x.b * ws.length, p: Math.min(100, Math.round(a / (x.b * ws.length) * 100)) }; });
+  const porSem = ws.map(w => musSemana(w.f0)), musR = Object.keys(META).map(m => {
+    const all = porSem.flatMap(xs => xs.filter(x => x.m === m)), a = all.reduce((t, y) => t + y.a, 0), b = Math.round(all.reduce((t, y) => t + y.b, 0) * 10) / 10;
+    return all.length ? { m, n: all.find(x => x.n)?.n, a, b, p: Math.min(100, Math.round(a / b * 100)) } : null;
+  }).filter(Boolean);
   const col = { '': 'var(--ok)', mid: 'var(--warn)', low: 'var(--bad)', curso: 'var(--neutro)', antes: 'var(--neutro)' }[nivelSemanas(ws)];
   return { sems, celdas, semW, R, ws, W, musR, col, SEM, NR };
 }

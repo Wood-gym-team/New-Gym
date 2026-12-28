@@ -12,6 +12,7 @@ import glob, html, json, math, os, re, sys, unicodedata, urllib.request
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIB = os.path.join(RAIZ, 'ciencia')
 LECTURAS = {'texto': 'texto completo', 'lector': 'texto completo, con un lector de páginas', 'resumen': 'solo el resumen', 'pagina': 'la página oficial', 'indirecta': 'a través de otro sitio'}
+A_MEDIAS = ('resumen', 'indirecta')  # las demás se leyeron enteras
 CAMPOS = ('clave', 'titulo', 'autores', 'anio', 'url', 'licencia', 'tipo', 'muestra', 'resultado', 'limites', 'lectura')
 ESTADOS = ('fuente', 'criterio', 'persona')
 DEPOSITO = 'https://pmc-oa-opendata.s3.amazonaws.com'
@@ -163,13 +164,24 @@ def armar(solo_revisar=False):
     for n in numeros()['numeros']:
         for k in n.get('fuentes', []):
             usa.setdefault(k, []).append(n['que'])
+    enteras = [k for k, f in F.items() if f['lectura'] not in A_MEDIAS]
+    resto = [k for k in F if k not in enteras]
+    cerradas = [k for k in resto if F[k].get('sin_copia')]
+    otras = [k for k in resto if k not in cerradas]
     o = ['# Índice de la biblioteca', '', f'{len(F)} fuentes. Lo arma `python3 scripts/ciencia.py armar`: no lo edites a mano.', '',
-         '| Clave | Fuente | Tipo | Muestra | Qué dice | Leído | Dónde la usa la app |', '|---|---|---|---|---|---|---|']
-    for k, f in F.items():
-        nombre = f"[{corto(f)}]({f['url']})" + (f" · [texto]({f['texto']})" if f.get('texto') else '')
-        donde = '; '.join(usa.get(k, [])) or ('Postura del muñeco: ' + ', '.join(f['mapa_postura']) if f.get('mapa_postura') else '')
-        o.append('| ' + ' | '.join(str(x or '').replace('|', '/').replace('\n', ' ') for x in
-                 (f'`{k}`', nombre, f['tipo'], f['muestra'], ' '.join(f['resultado']), LECTURAS.get(f['lectura'], '?'), donde)) + ' |')
+         f'- [Leídas enteras](#leídas-enteras): {len(enteras)}', f'- [Sin copia abierta](#sin-copia-abierta): {len(cerradas)}. Se buscó el texto completo y no está abierto: solo se leyó el resumen',
+         *([f'- [Leídas a medias por otra razón](#leídas-a-medias-por-otra-razón): {len(otras)}'] if otras else [])]
+    for titulo, claves in (('Leídas enteras', enteras), ('Sin copia abierta', cerradas), ('Leídas a medias por otra razón', otras)):
+        if not claves:
+            continue
+        o += ['', f'## {titulo}', '', '| Clave | Fuente | Tipo | Muestra | Qué dice | Leído | Dónde la usa la app |', '|---|---|---|---|---|---|---|']
+        for k in claves:
+            f = F[k]
+            nombre = f"[{corto(f)}]({f['url']})" + (f" · [texto]({f['texto']})" if f.get('texto') else '')
+            donde = '; '.join(usa.get(k, [])) or ('Postura del muñeco: ' + ', '.join(f['mapa_postura']) if f.get('mapa_postura') else '')
+            leido = LECTURAS.get(f['lectura'], '?') + (f"; buscada el {f['sin_copia']}" if f.get('sin_copia') else '')
+            o.append('| ' + ' | '.join(str(x or '').replace('|', '/').replace('\n', ' ') for x in
+                     (f'`{k}`', nombre, f['tipo'], f['muestra'], ' '.join(f['resultado']), leido, donde)) + ' |')
     en = en_pantalla()
     js = {k: {'a': corto(f), 't': f['tipo'], 'm': f['muestra'] or '', 'r': f['resultado'][0], 'l': f['limites'] or '', 'u': f['url'], 'c': LECTURAS[f['lectura']]}
           for k, f in F.items() if k in en}
@@ -214,6 +226,8 @@ def revisar():
             mal.append(f'ficha {k}: sin tipo o sin resultado: falta leerla y completarla')
         if f['lectura'] not in LECTURAS:
             mal.append(f'ficha {k}: lectura "{f["lectura"]}" no existe')
+        if f.get('sin_copia') and f['lectura'] not in A_MEDIAS:
+            mal.append(f'ficha {k}: ya se leyó entera: quítale "sin_copia"')
         if f.get('texto') and (f['licencia'] != 'CC BY' or not os.path.exists(os.path.join(BIB, f['texto']))):
             mal.append(f'ficha {k}: el texto completo no está o su licencia no permite publicarlo')
         for u in [f['url'], *f.get('otros_enlaces', []), *(['PMC' + f['pmcid'][3:]] if f.get('pmcid') else [])]:

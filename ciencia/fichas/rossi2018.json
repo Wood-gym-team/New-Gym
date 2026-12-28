@@ -10,16 +10,18 @@
  "doi": "10.23736/s0022-4707.16.06698-6",
  "pmid": "27735888",
  "pmcid": null,
- "url": "https://pubmed.ncbi.nlm.nih.gov/27735888/",
+ "url": "https://bretcontreras.com/wp-content/uploads/Strength-body-composition-and-functional-outcomes-in-the-squat-versus-leg-press-exercises.pdf",
  "licencia": "con derechos o sin revisar",
  "tipo": "estudio con personas",
- "muestra": null,
+ "muestra": "26 hombres universitarios, 10 semanas",
  "resultado": [
-  "La sentadilla mejora más la fuerza en sentadilla que la prensa."
+  "El máximo en sentadilla subió más entrenando sentadilla (76 kg) que prensa (21 kg). El máximo en prensa subió parecido con las dos, y la masa sin grasa también."
  ],
- "limites": "Solo se confirmó lo de fuerza.",
- "lectura": "resumen",
+ "limites": "Grupos de 8 o 9 hombres sin control de lo que comían. No midió cada músculo. Es el manuscrito aceptado, antes de la edición final.",
+ "lectura": "lector",
  "texto": null,
  "mapa_postura": [],
- "otros_enlaces": []
+ "otros_enlaces": [
+  "https://pubmed.ncbi.nlm.nih.gov/27735888/"
+ ]
 }
