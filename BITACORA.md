@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Crear y Editar rutina con el diseño nuevo: probarlo en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). Cambia cosas suyas: los tres recuadros, arrastrar las opciones ahí y el recuadro vacío al agregar.
 - [ ] **Títulos fijos en la tabla de series: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-28). Mirar que kg, Reps y RIR queden bajo el encabezado al deslizar, sin saltos ni destellos.
 - [ ] **Sin «Entrenar» arriba en Entrenamiento: contarle a Italo** (Franco, 2026-12-28). Quita ahí su botón del 2026-12-04; «¿Qué entrenas hoy?» queda solo en Inicio.
 - [ ] **Flechas de cambiar en vez del ojo: probarlas en iPhone y Android y contarle a Italo** (Franco, 2026-12-28).
@@ -100,6 +101,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Claude (hilo "Unificar el diseño al crear rutinas") · Crear y Editar rutina con las piezas de la sesión
+
+- Franco abrió «Crear rutina» y vio el diseño antiguo. No era una versión vieja publicada: el cambio del 2026-12-27 (un ejercicio y sus sustitutos detrás de un botón) se hizo solo en la sesión.
+- Ahora también en Crear y Editar rutina, al agregar un ejercicio dentro de una rutina en curso y en la sesión guiada. «Ordena tus opciones» y la lista para buscar un sustituto usan el mismo porcentaje; antes ordenaban con otra cuenta.
+- Se borró lo antiguo: `edTiles`, `slotVacioCard`, `altRows` y arrastrar opciones en Editar rutina, con su prueba.
+- Pendiente: el sí de Franco para publicar, probarlo en celulares y contarle a Italo.
 
 ## 2026-12-28 · Claude (hilo "Ordenar ejercicios sustitutos por parentesco") · Franco aprueba publicar los sustitutos por porcentaje
 

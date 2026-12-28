@@ -145,7 +145,7 @@ const SEMANA_ACC = {
   // la pregunta ya se cerró en act()
   rutBorrarNo() {},
   rutGo(v) {
-    S.hoyVacio = false; {
+    {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) return;
       if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup(); S.rut = k; useDay(k); resetSession(true); }
       if (!S.pendListo) S.comDia = comDia(RUT[k], semVista());
@@ -158,7 +158,7 @@ const SEMANA_ACC = {
   empAbrir() { if (enCurso(S.rut) && RUT[S.rut]) { S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0); return; } S.empVer = true; },
   empCerrar() { S.empVer = false; },
   empGo(v) {
-    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; S.hoyVacio = false; window.scrollTo(0, 0); {
+    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; window.scrollTo(0, 0); {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) return;
       if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup(); S.rut = k; useDay(k); resetSession(true); }
       if (!S.pendListo) S.comDia = comDia(RUT[k], hoyDia());
@@ -173,7 +173,7 @@ const SEMANA_ACC = {
       for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].libre) RUT.splice(i, 1);
       RUT.push({ id: nuevoId(), name: 'Entrenamiento rápido', libre: true, last: null, slots: [] });
       S.rut = RUT.length - 1; useDay(S.rut); resetSession(true);
-      S.rutVer = null; S.insAfter = null; S.insBi = false; S.hoyVacio = false; S.irRutina = true; S.startAt = Date.now(); S.lastAct = Date.now();
+      S.rutVer = null; S.insAfter = null; S.insBi = false; S.irRutina = true; S.startAt = Date.now(); S.lastAct = Date.now();
       // desde el carrusel de ejercicios: parte con ese ejercicio ya puesto
       if (v && EX[v]) { DAY.push(nuevoSlot(v)); S.draft = makeDraft(0); S.exAcc = null; S.exTodos = false; S.exZona = null; }
 
