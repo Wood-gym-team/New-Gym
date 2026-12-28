@@ -21,7 +21,7 @@ function viewLogin() {
   // Portada (Franco 2026-12-24): la marca arriba, un solo botón que manda y lo demás como enlace
   return `<main class="app lg">
     ${S.loginVolver ? '<button class="top-atras lg-volver" data-a="lgVolver" aria-label="Volver a la app"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
-    <header class="lg-marca${crear || L.revisar ? ' chica' : ''}"><img src="iconos/logo.webp" alt="" data-fija><span class="marca-nombre" role="img" aria-label="Woodgym"><i class="marca-wood"></i><i class="marca-gym"></i></span>
+    <header class="lg-marca${crear || L.revisar ? ' chica' : ''}"><span class="logo apilado" role="img" aria-label="Woodgym"></span>
       <h1>${titulo}</h1>${crear || L.revisar || !CONFIG ? '' : '<p class="muted">Registra tus series y sabe cuándo subir el peso.</p>'}</header>
     ${!CONFIG ? `<section class="lg-form">
       <p class="small muted">Esta copia no trae los datos de Supabase. Pega la Project URL y la publishable key (la pública, empieza con sb_publishable_). Quedan solo en este celular.</p>
