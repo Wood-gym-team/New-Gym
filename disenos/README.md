@@ -10,7 +10,7 @@ También están **Fresno claro** (gris cálido y verde oliva), **Verde bosque** 
 
 ## Logo oficial
 
-**Desde el 28 de diciembre de 2026 (Franco)** el logo es la escultura de madera con WoodGym, con cortes diagonales en Wood y Gym en madera: [logo completo](logo/oficial/logo-oficial.jpg), [escultura](logo/oficial/escultura-oficial.jpg), [escultura transparente](logo/oficial/escultura-transparente.png) e [ícono con fondo oscuro](logo/oficial/icono-oscuro-1024.png). `python3 scripts/armar_logo.py` arma desde los originales todo lo que usa la app en `app/iconos/`. Las dos secciones que siguen son de los logos anteriores y quedan como referencia.
+**Desde el 28 de diciembre de 2026 (Franco)** el logo es la escultura de madera con WoodGym, con cortes diagonales en Wood y Gym en madera: [logo final](logo/oficial/logo-final.png), [imagen original](logo/oficial/logo-oficial.jpg), [escultura](logo/oficial/escultura-oficial.jpg), [escultura transparente](logo/oficial/escultura-transparente.png) e [ícono con fondo oscuro](logo/oficial/icono-oscuro-1024.png). `python3 scripts/armar_logo.py` arma desde los originales todo lo que usa la app en `app/iconos/`. Las dos secciones que siguen son de los logos anteriores y quedan como referencia.
 
 ## Nombre gráfico
 

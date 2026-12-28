@@ -51,6 +51,35 @@ def recortar(original, zona, desde, hasta, maciza=False):
     return Image.fromarray(np.dstack([rgb, alfa * 255]).round().astype(np.uint8), "RGBA")
 
 
+def cortar_ood(wood):
+    """Vuelve a dibujar «ood» con cortes como el de la W (Franco, 2026-12-28): un tajo recto, sin puntas, ancho abajo a
+    la izquierda y angosto arriba a la derecha. Las letras conservan su lugar y su grosor; la W queda como en la imagen."""
+    n = 8  # se dibuja más grande y se achica, para que los bordes queden suaves
+    alfa = wood.getchannel("A")
+    capa = Image.new("L", (alfa.width * n, alfa.height * n), 0)
+    d = ImageDraw.Draw(capa)
+
+    def forma(dibujar, puntos, color):
+        dibujar([tuple(round(v * n) for v in p) for p in puntos], fill=color)
+
+    medio = 193.5
+    for cx in (399.7, 577.0, 754.7):
+        forma(d.ellipse, [(cx - 77.7, medio - 79.7), (cx + 77.7, medio + 79.7)], 255)
+        forma(d.ellipse, [(cx - 49.5, medio - 53.5), (cx + 49.5, medio + 53.5)], 0)
+    forma(d.rectangle, [(828.3, 0), (alfa.width, alfa.height)], 0)
+    forma(d.rectangle, [(799.7, 20.8), (828.3, 269.5)], 255)
+    # Mismas medidas que el tajo de la W: sube 0,55 por cada punto que avanza y se angosta de 18 a 5.
+    for cx in (399.7, 577.0, 754.7):
+        izq, der, y = cx - 84, cx + 84, lambda x: medio - .55 * (x - cx)
+        forma(d.polygon, [(izq, y(izq) - 9.5), (der, y(der) - 2.5), (der, y(der) + 2.5), (izq, y(izq) + 9.5)], 0)
+    ood = capa.resize(alfa.size, Image.LANCZOS)
+    for x, y in ((335, 0), (312, 108)):  # todo lo que queda a la derecha de la W, que arriba es más ancha
+        alfa.paste(ood.crop((x, y, *alfa.size)), (x, y))
+    lisa = Image.new("RGBA", wood.size, (255, 255, 255, 0))
+    lisa.putalpha(alfa)
+    return lisa
+
+
 def ajustar(im, ancho=None, alto=None):
     e = ancho / im.width if ancho else alto / im.height
     return im.resize((round(im.width * e), round(im.height * e)), Image.LANCZOS)
@@ -80,7 +109,7 @@ def main():
     original = Image.open(OFICIAL / "logo-oficial.jpg").convert("RGB")
     escultura = recortar(Image.open(OFICIAL / "escultura-oficial.jpg").convert("RGB"), ESCULTURA, 18, 130, maciza=True)
     escultura = escultura.crop(escultura.getchannel("A").getbbox())
-    wood, gym = recortar(original, WOOD, 20, 235), recortar(original, GYM, 20, 130, maciza=True)
+    wood, gym = cortar_ood(recortar(original, WOOD, 20, 235)), recortar(original, GYM, 20, 130, maciza=True)
     busto = recortar(original, BUSTO, 18, 130, maciza=True)
     # El logo de lado (Inicio), con cada parte en el lugar exacto que tiene en la imagen.
     lado_madera, lado_wood = (Image.new("RGBA", original.size, (0, 0, 0, 0)) for _ in range(2))
@@ -88,6 +117,10 @@ def main():
     lado_madera.paste(gym, GYM[:2])
     lado_wood.paste(wood, WOOD[:2])
     guardar_capas("logo", lado_madera, lado_wood, 240)
+    completo = Image.new("RGBA", original.size, (*FONDO, 255))
+    for capa in (lado_madera, lado_wood):
+        completo.alpha_composite(capa)
+    completo.convert("RGB").save(OFICIAL / "logo-final.png", optimize=True)
 
     # El logo apilado (Entrar y Crear cuenta): la misma escultura arriba y el mismo nombre abajo, al centro.
     nombre = Image.alpha_composite(lado_madera, lado_wood)
