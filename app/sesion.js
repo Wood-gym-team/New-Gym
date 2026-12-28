@@ -12,8 +12,7 @@ function sesionGuiadaHtml() {
   const total = nS(si), done = isDone(si), dom = usaCuerpo(id), u = unidadDe(si);
   const [lo, hi] = rangoDe(DAY[si], id), seg = enSeg(id);
   const esfuerzo = S.guiaEsfuerzo?.si === si && S.guiaEsfuerzo?.i === i ? S.guiaEsfuerzo.v : '';
-  const exAlts = DAY[si].alts.flatMap((a, k) => k === altIdx(si) ? [] : [[EX[a], k]]);
-  const ajuste = TEC[id]?.como?.[0], verAlts = S.guiaVerAlts === si;
+  const ajuste = TEC[id]?.como?.[0];
   const mensaje = S.msg ? `<div class="note ${S.msg.cls}" role="status"><b>${esc(S.msg.t)}</b><span>${esc(S.msg.s)}</span></div>` : '';
   return `<section class="card cur-card sesion-guia" data-slot="${si}" aria-labelledby="sesionGuiaNombre">
       <span class="eyebrow">Sesión guiada · ${hechas} de ${orden.length} ejercicios listos</span>
@@ -31,8 +30,7 @@ function sesionGuiadaHtml() {
       ` : `
         ${!i && ajuste ? `<p class="small">${esc(ajuste)}</p>` : ''}
         <button class="btn ghost block" data-a="exInfo" data-v="${id}">Cómo hacer el ejercicio</button>
-        ${!i && exAlts.length ? `<button class="btn ghost block" data-a="sesionGuiaVerAlts" aria-expanded="${verAlts}">¿Está ocupado el equipo?</button>
-          ${verAlts ? `<div class="sesion-guia-alts">${exAlts.map(([x, k]) => `<button class="btn ghost block" data-a="sesionGuiaAlternativa" data-v="${k}">${esc(x.n)} · ${esc(x.eq)}</button>`).join('')}</div>` : ''}` : ''}
+        ${!i ? `<button class="btn ghost block" data-a="cambia" data-v="${si}">Cambiar a un ejercicio sustituto</button>` : ''}
         <div class="sesion-guia-serie">
           ${S.restEnd ? restHtml() : ''}
           <h3>Serie ${i + 1} de ${total}</h3>
@@ -67,9 +65,9 @@ function viewHoy() {
     ${conAyuda('sesion') && DAY.length && !interna(RUT[S.rut]) ? '<button class="guia-entrada" data-a="sesionVistaGuiada">Guíame en esta sesión <span aria-hidden="true">›</span></button>' : ''}
     <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
-    ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j)) + (S.hoyVacio && S.insAfter === j ? slotVacioCard(true) : '')).join('')}${(unitSlot = null, '')}
+    ${viewOrder().map((j, k, v) => (k ? biLink(v[k - 1], j) : '') + (S.fold[j] ? foldedCard(j) : slotCard(j))).join('')}${(unitSlot = null, '')}
     ${recupHtml()}
-    ${lib && !DAY.length ? sesionVaciaHtml() : S.hoyVacio && S.insAfter == null ? slotVacioCard(true) : `<button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio${lib ? '' : ' a hoy'}</button>`}
+    ${lib && !DAY.length ? sesionVaciaHtml() : `<button class="btn ghost block" data-a="addToday" data-v="">+ Agregar ejercicio${lib ? '' : ' a hoy'}</button>`}
     ${lib && !S.logs.length ? `<button class="btn ghost block ses-descartar" data-a="sesBorrar">Borrar entrenamiento</button>` : S.logs.length || S.startAt ? `<button class="btn primary block" data-a="finPedir">Terminar sesión</button><button class="btn ghost block ses-descartar" data-a="sesBorrar">Borrar entrenamiento</button>` : ''}`;
 }
 
@@ -204,11 +202,15 @@ function cambiaFila(si, mueve) {
       <span class="opt-pic">${IMG[id] ? (mueve ? exMov(id) : `<img src="${IMG[id]}" alt="">`) : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="ej-tipo">${DAY[si].type === 'comp' ? 'Compuesto' : 'Aislado'}</span><span class="opt-info" role="button" tabindex="0" data-a="pick" data-v="${altIdx(si)}" aria-label="Técnica de ${n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span></button>
       ${boton ? `<div class="ej-lado"><button class="ej-cambia" data-a="cambia" data-v="${si}"><span class="small muted">¿Está ocupado o no puedes hacer este ejercicio?</span><span class="ej-pas">${CAMBIA_ICO}<b>Cambiar a un ejercicio sustituto</b></span></button>${mueve ? '<button class="sec-link ej-ocultar" data-a="cambiaVer">Ocultar mensaje</button>' : ''}</div>` : cambiaFlechas(si)}</div>`;
 }
+// En la sesión cambia el ejercicio de hoy; en Editar rutina (ed) elige los sustitutos que quedan guardados
 function cambiaSheet() {
-  const si = S.cambia, d = DAY[si], k = altIdx(si), ppal = d.alts[0], par = id => parecidoHtml(ppal, id);
+  const ed = S.edSheet, si = S.cambia, d = DAY[si], k = ed ? 0 : altIdx(si), ppal = d.alts[0], par = id => parecidoHtml(ppal, id);
   // tocar uno muestra por qué se parece, con el botón para cambiar (Franco 2026-12-28; antes un toque cambiaba al tiro)
+  const boton = (id, a, v) => !ed ? `<button class="btn primary block" data-a="${a}" data-v="${v}">Cambiar por este</button>`
+    : a === 'cambiaPor' ? `<button class="btn primary block" data-a="edSusMas" data-v="${si},${id}">Agregar a mis sustitutos</button>`
+    : `<button class="btn primary block" data-a="edSusPpal" data-v="${si},${id}">Usar como principal</button><button class="btn ghost block" data-a="edSusNo" data-v="${si},${id}">Quitar de mis sustitutos</button>`;
   const fila = (id, a, v) => { const va = S.cambiaAbre === id;
-    return altFila(id, null, 'cambiaVe', id, '', par(id), '', va) + (va ? `<div class="cambia-det"><button class="btn primary block" data-a="${a}" data-v="${v}">Cambiar por este</button>${id === ppal ? '<p class="small muted cambia-dif">Es tu ejercicio principal: los demás se comparan con él.</p>' : porqueHtml(ppal, id)}</div>` : '');
+    return altFila(id, null, 'cambiaVe', id, '', par(id), '', va) + (va ? `<div class="cambia-det">${boton(id, a, v)}${id === ppal ? '<p class="small muted cambia-dif">Es tu ejercicio principal: los demás se comparan con él.</p>' : porqueHtml(ppal, id)}</div>` : '');
   };
   // de mayor a menor parecido; en la rutina quedan como la persona los puso
   const mios = d.alts.map((id, j) => [id, j]).filter(([, j]) => j !== k).sort((x, y) => (x[1] ? parecido(ppal, x[0]) : 999) < (y[1] ? parecido(ppal, y[0]) : 999) ? 1 : -1);
@@ -216,19 +218,21 @@ function cambiaSheet() {
   // los parecidos salen solo si hay pocos sustitutos de verdad
   const cerca = d.alts.length < MAXALT ? sugCerca(d, 2 - sirvenOcupado(d, [...mios.map(x => x[0]), ...otros])) : { ids: [] };
   return `<div class="sheet-bg" data-a="cambiaNo"><div class="sheet pick cambia-sheet" data-a="noop">
-    <span class="eyebrow">En vez de ${esc(exOf(si).n)}</span><h2>Cámbialo por</h2>
+    <span class="eyebrow">${ed ? `Si está ocupado ${esc(EX[ppal].n)}` : `En vez de ${esc(exOf(si).n)}`}</span><h2>${ed ? 'Sustitutos' : 'Cámbialo por'}</h2>
     ${mios.length + otros.length + cerca.ids.length ? `<p class="small muted cambia-dif">${k ? `% de parecido con ${esc(EX[ppal].n)}, tu ejercicio principal. Toca uno para ver por qué.` : 'Por parecido en movimiento y músculos. Toca uno para ver por qué.'}</p>` : ''}
-    ${mios.length ? `<div class="alts">${mios.map(([id, j]) => fila(id, 'cambiaA', j)).join('')}</div>` : ''}
-    ${otros.length ? `${mios.length ? '<span class="eyebrow alt-sec">También sirven</span>' : ''}<div class="alts">${otros.map(id => fila(id, 'cambiaPor', id)).join('')}</div>` : ''}
+    ${mios.length ? `${ed ? '<span class="eyebrow alt-sec">Los tuyos</span>' : ''}<div class="alts">${mios.map(([id, j]) => fila(id, 'cambiaA', j)).join('')}</div>` : ''}
+    ${otros.length ? `${mios.length || ed ? `<span class="eyebrow alt-sec">${mios.length ? 'También sirven' : 'Te sugerimos'}</span>` : ''}<div class="alts">${otros.map(id => fila(id, 'cambiaPor', id)).join('')}</div>` : ''}
     ${cerca.ids.length ? `<span class="eyebrow alt-sec">Parecidos, no iguales</span><p class="small muted cambia-dif">${cerca.d}</p><div class="alts">${cerca.ids.map(id => fila(id, 'cambiaPor', id)).join('')}</div>` : ''}
     ${mios.length + otros.length + cerca.ids.length ? '' : '<p class="small muted cambia-dif">Ningún otro ejercicio hace este mismo movimiento.</p>'}
-    <button class="btn ghost block" data-a="cambiaMas">${d.alts.length < MAXALT ? 'Buscar otro ejercicio' : 'Editar mis opciones'}</button>
-    ${d.alts.length > 1 && d.alts.length < MAXALT ? '<button class="sec-link small cambia-orden" data-a="altSheet">Ordenar mis opciones</button>' : ''}
-    ${conAyuda('cambiar') ? '' : '<button class="sec-link small cambia-orden" data-a="cambiaVer">Volver a mostrar el mensaje en cada ejercicio</button>'}
+    ${ed ? (d.alts.length < MAXALT ? `<button class="btn ghost block" data-a="altAddHoy" data-v="${si}">Buscar otro ejercicio</button>` : `<p class="small muted cambia-dif">Tienes el máximo de ${MAXALT - 1} sustitutos. Quita uno para agregar otro.</p>`) : `<button class="btn ghost block" data-a="cambiaMas">${d.alts.length < MAXALT ? 'Buscar otro ejercicio' : 'Editar mis opciones'}</button>`}
+    ${!ed && d.alts.length > 1 && d.alts.length < MAXALT ? '<button class="sec-link small cambia-orden" data-a="altSheet">Ordenar mis opciones</button>' : ''}
+    ${ed || conAyuda('cambiar') ? '' : '<button class="sec-link small cambia-orden" data-a="cambiaVer">Volver a mostrar el mensaje en cada ejercicio</button>'}
   </div></div>`;
 }
 // Pone la opción k en la sesión de hoy; las series ya marcadas quedan con el ejercicio en que se hicieron
 function ponerOpcion(si, k) {
+  // el sustituto puede necesitar otra carga: en la guiada no se reutiliza lo que se digitó para el anterior
+  if (S.guiaSesion && k !== altIdx(si) && !logsFor(si).length) for (const x of Object.keys(S.pre)) if (x.startsWith(`${si}-`)) delete S.pre[x];
   S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[DAY[si].alts[k]]; S.alt[si] = k; S.draft = makeDraft(S.si); S.swap = null; S.showWhy = false;
 }
 
@@ -408,20 +412,13 @@ const SESION_ACC = {
     const disponibles = viewOrder().filter(j => !cutSet().has(j));
     const j = disponibles.includes(si) && !isDone(si) ? si : disponibles.find(k => !isDone(k)) ?? disponibles[0];
     if (j == null) return;
-    S.guiaSesion = true; S.guiaEsfuerzo = null; S.guiaVerAlts = null;
+    S.guiaSesion = true; S.guiaEsfuerzo = null;
     if (j !== si) { S.si = j; S.draft = makeDraft(j); S.msg = null; }
     S.fold[j] = false; window.scrollTo(0, 0);
   },
   sesionVistaNormal(v, si) {
     S.guiaSesion = false; S.guiaEsfuerzo = null;
     if (DAY[si]) S.fold[si] = false;
-  },
-  sesionGuiaVerAlts(v, si) { S.guiaVerAlts = S.guiaVerAlts === si ? null : si; },
-  sesionGuiaAlternativa(v, si) {
-    if (!S.guiaSesion || !DAY[si]?.alts[+v] || logsFor(si).length || +v === altIdx(si)) return;
-    // Una alternativa puede necesitar otra carga: no reutilizar la que se digitó para el ejercicio anterior.
-    for (const k of Object.keys(S.pre)) if (k.startsWith(`${si}-`)) delete S.pre[k];
-    S.guiaVerAlts = null; act('pick', v); return true;
   },
   sesionGuiaRegistrar(v, si) {
     if (!S.guiaSesion || !DAY[si] || isDone(si)) return;
@@ -509,13 +506,8 @@ const SESION_ACC = {
   fold(v, si) { S.fold[si] = !S.fold[si]; },
   biOn(v) { const [a, b] = v.split(',').map(Number); Object.keys(S.bi).forEach(k => { const [x, y] = k.split('-').map(Number); if ([x, y].some(z => z === a || z === b)) delete S.bi[k]; }); S.bi[biKey(a, b)] = true; S.fold[a] = false; S.fold[b] = false; },
   biOff(v) { delete S.bi[v]; },
-  // agregar en la sesión: primero aparece el recuadro vacío, igual que al editar (Italo 2026-12-03)
-  addToday(v) { S.insAfter = v === '' || v == null ? null : +v; S.insBi = false;
-    // sin rutina se elige el ejercicio de inmediato, sin pasar por la tarjeta A, B y C (Franco 2026-12-27)
-    if ((RUT[S.rut] || {}).libre) { S.hoyVacio = false; S.pick = 'today'; S.q = ''; return; }
-    S.hoyVacio = true; S.scrollVacio = true; },
-  hoyVacioA() { S.pick = 'today'; S.q = ''; },
-  hoyVacioNo() { S.hoyVacio = false; S.insAfter = null; },
+  // se elige el ejercicio de inmediato, también dentro de una rutina (Franco 2026-12-28; antes salía primero un recuadro vacío)
+  addToday(v) { S.insAfter = v === '' || v == null ? null : +v; S.insBi = false; S.pick = 'today'; S.q = ''; },
   insBi(v) { S.insBi = v === '1'; },
   // cuadros vacíos con + en la tarjeta del slot: agregan la opción B o C ahí mismo (Italo 2026-12-03)
   altAddHoy(v) { S.cambiaPick = null; S.altHoyPrev = S.ed; S.ed = +v; S.altHoy = true; S.pick = 'alt'; S.q = ''; },

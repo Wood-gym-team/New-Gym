@@ -98,11 +98,11 @@ const BASE_ACC = {
     if (S.crearVer === 'emp') { S.crearVer = null; act('empNueva'); return true; } S.crearVer = null; RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
     // creada mirando un día: queda en ese día (al aceptarla)
     { const d = semVista(); S.edNuevaDia = d < 7 ? d : null; }
-    S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true; S.edNueva = RUT[S.edRut].id;
+    S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.edNueva = RUT[S.edRut].id;
   },
   empNueva() {
     S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
-    RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.slotVacio = true;
+    RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true;
     S.empNueva = RUT[S.edRut].id; S.edNueva = S.empNueva; S.edNuevaDia = null;
   },
   baseCerrar() { S.base = null; },

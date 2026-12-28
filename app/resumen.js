@@ -134,7 +134,7 @@ function borrarSesion() {
   try { localStorage.removeItem(claveSes()); } catch {}
   // desde la barra se borra sin moverse de la pantalla en que se está
   if (S.tab === 'hoy' && !S.home) window.scrollTo(0, 0);
-  Object.assign(S, { finConf: false, hoyVacio: false, home: true, atrasLista: false });
+  Object.assign(S, { finConf: false, home: true, atrasLista: false });
   enCola(async () => { await recargarRegistro(); renderFondo(); });
   avisoBreve('Entrenamiento borrado');
 }

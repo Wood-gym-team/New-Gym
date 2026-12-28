@@ -22,6 +22,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Logo oficial: contarle a Italo y ver el ícono en iPhone y Android** (Franco, 2026-12-28). Cambia su mascota del 2026-11-30. Quien ya instaló la app: en Android Chrome lo ofrece solo en su menú o al actualizar; en iPhone hay que quitarla y volver a agregarla (antes, revisar que esté todo sincronizado).
+- [ ] **Crear y Editar rutina con el diseño nuevo: probarlo en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). Cambia cosas suyas: los tres recuadros, arrastrar las opciones ahí y el recuadro vacío al agregar.
 - [ ] **Títulos fijos en la tabla de series: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-28). Mirar que kg, Reps y RIR queden bajo el encabezado al deslizar, sin saltos ni destellos.
 - [ ] **Sin «Entrenar» arriba en Entrenamiento: contarle a Italo** (Franco, 2026-12-28). Quita ahí su botón del 2026-12-04; «¿Qué entrenas hoy?» queda solo en Inicio.
 - [ ] **Flechas de cambiar en vez del ojo: probarlas en iPhone y Android y contarle a Italo** (Franco, 2026-12-28).
@@ -104,12 +105,20 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## 2026-12-28 · Claude (hilo «Aplicar nuevo logo oficial», pedido por Franco) · Logo oficial
 
-- **Qué pidió Franco:** usar su imagen nueva como logo oficial y su escultura de madera en el ícono de la app.
-- **Qué se hizo:** `scripts/armar_logo.py` recorta la escultura y las letras de la imagen original (`disenos/logo/oficial/`) y arma los íconos de instalar, el favicon, el logo de Inicio y Entrar y el nombre. Antes la mascota era lisa y naranja, y la G y la M iban cortadas.
+- **Qué pidió Franco:** usar su logo nuevo como oficial y su escultura de madera en el ícono de la app. La primera imagen quedó en pausa; el mismo día mandó las dos definitivas ("oficial y en su ultima version").
+- **Qué se hizo:** `scripts/armar_logo.py` recorta la escultura y el nombre de las dos imágenes originales (`disenos/logo/oficial/`) y arma los íconos de instalar, el favicon, el logo de Inicio y Entrar y el nombre. Antes la mascota era lisa y naranja, y el nombre iba en mayúsculas.
 - **Ojo:** los íconos llevan `?v=2` en el manifiesto y en `index.html`. Chrome solo cambia el de una app ya instalada si cambia la dirección.
 - **Cambian de nombre:** `logo.png` y `marca-gym.png` pasan a `.webp`. El ámbar `--marca-ambar` sigue igual, lo usa «Entrenamiento rápido».
 - **Queda pendiente:** contarle a Italo y ver el ícono en iPhone y Android.
 - **Commit:** el de esta entrada (rama `claude/project-thread-loqw8n`).
+
+## 2026-12-28 · Claude (hilo "Unificar el diseño al crear rutinas") · Crear y Editar rutina con las piezas de la sesión
+
+- Franco abrió «Crear rutina» y vio el diseño antiguo. No era una versión vieja publicada: el cambio del 2026-12-27 (un ejercicio y sus sustitutos detrás de un botón) se hizo solo en la sesión.
+- Ahora también en Crear y Editar rutina, al agregar un ejercicio dentro de una rutina en curso y en la sesión guiada. «Ordena tus opciones» y la lista para buscar un sustituto usan el mismo porcentaje; antes ordenaban con otra cuenta.
+- Se borró lo antiguo: `edTiles`, `slotVacioCard`, `altRows` y arrastrar opciones en Editar rutina, con su prueba.
+- Pendiente: el sí de Franco para publicar, probarlo en celulares y contarle a Italo.
+
 ## 2026-12-28 · Claude (hilo "Ordenar ejercicios sustitutos por parentesco") · Franco aprueba publicar los sustitutos por porcentaje
 
 - Franco vio las dos barras y las citas con números y pidió fusionar: "dale si me gusta, mergea". PR 255.

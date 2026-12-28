@@ -1,4 +1,4 @@
-// Editar rutina (edPagina, viewRutina), sus opciones A/B/C (edTiles) y «Ordena tus opciones» (altSheetHtml).
+// Editar rutina (edPagina, viewRutina), sus ejercicios (edFila) y «Ordena tus opciones» (altSheetHtml).
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
 // Sus botones están al final, en EDITAR_ACC; lo que se arrastra está en arrastrar.js.
@@ -19,15 +19,15 @@ function edPagina() {
 // saca la última) o tocar para elegir cuál reemplaza. Tocar una de arriba ofrece con cuál cambiarla: si es otra
 // opción, se intercambian; si no, la reemplaza.
 const ASA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg>';
-function altOtros(d, sin) {
-  const a = EX[d.alts[0]] || {}, p = a.p || [], cerca = CERCA[a.g]?.f || [], pt = x => (x.g === a.g ? 6 : cerca.includes(x.g) ? 3 : 0) + (x.p[0] === p[0] ? 2 : 0) + (x.pat === a.pat ? 2 : 0) + (x.p.some(m => p.includes(m)) || x.s.some(m => p.includes(m)) ? 1 : 0);
-  return Object.entries(EX).filter(([id]) => !(sin || d.alts).includes(id))
-    .sort((x, y) => pt(y[1]) - pt(x[1]) || x[1].n.localeCompare(y[1].n, 'es'));
+// De mayor a menor parecido con el principal, el mismo porcentaje de «Cámbialo por»
+function altOtros(d) {
+  const ppal = d.alts[0], pt = {}; for (const id in EX) if (!d.alts.includes(id)) pt[id] = EX[ppal] ? parecido(ppal, id) : 0;
+  return Object.keys(pt).map(id => [id, EX[id]]).sort((x, y) => pt[y[0]] - pt[x[0]] || x[1].n.localeCompare(y[1].n, 'es'));
 }
 // La lista de abajo parte con S.altN ejercicios y crece al bajar: dibujar los 300 de una vez demoraba la ventana (2026-12-24)
 const ALT_TANDA = () => Math.max(24, Math.ceil(innerHeight / 35)); // en una pantalla muy alta, 24 no alcanzan para poder bajar
 const altOtroFila = id => S.altElige ? altFila(id, null, 'altPone', `${id},${S.altElige.k}`)
-  : altFila(id, null, 'altAbre', id, `id:${id}`, '', S.altAbre === id ? altDet(id, 'Agregar', 'altOtro', id) : '');
+  : altFila(id, null, 'altAbre', id, `id:${id}`, parecidoHtml(DAY[S.ed].alts[0], id), S.altAbre === id ? altDet(id, 'Agregar', 'altOtro', id) : '');
 const altTanda = (d, de, a) => altOtros(d).slice(de, a).map(([id]) => altOtroFila(id)).join('');
 document.addEventListener('scroll', ev => {
   const h = ev.target; if (!h.classList || !h.classList.contains('alt-sheet') || h.scrollTop + 2 * h.clientHeight < h.scrollHeight) return;
@@ -73,7 +73,7 @@ function altSheetHtml() {
   return `<div class="sheet-bg" data-a="altSheetClose"><div class="sheet pick alt-sheet" data-a="noop">
     <div class="alt-top">
       <div class="alt-cab"><span style="min-width:0"><span class="eyebrow">${esc(d.name)}</span><h2>Ordena tus opciones</h2></span><span class="alt-cab-b"><button class="btn ghost" data-a="altCancela">Cancelar</button><button class="btn primary" data-a="altSheetClose">Listo</button></span></div>
-      <div class="alts" id="altMias">${d.alts.map((id, k) => altFila(id, k + 1, 'altAbre', `k:${k}`, `k:${k}`, '', S.altAbre === `k:${k}` ? altDet(id, 'Cambiar ejercicio', 'altToca', k) : '')).join('')}</div>
+      <div class="alts" id="altMias">${d.alts.map((id, k) => altFila(id, k + 1, 'altAbre', `k:${k}`, `k:${k}`, parecidoHtml(d.alts[0], id), S.altAbre === `k:${k}` ? altDet(id, 'Cambiar ejercicio', 'altToca', k) : '')).join('')}</div>
     </div>
     <span class="eyebrow alt-sec">Otros ejercicios</span>
     <div class="alts" id="altOtros">${altTanda(d, 0, S.altN)}</div>
@@ -151,50 +151,48 @@ function sugAlts(d, n) {
 // Parecidos: sirven si no hay más, y siempre se dice qué cambia. Un sustituto que usa el mismo equipo ocupado no cuenta.
 const sirvenOcupado = (d, ids) => { const a = EX[d.alts[0]]; return ids.filter(id => EX[id].eq !== a.eq && !(a.pu && EX[id].pu === a.pu)).length; };
 function sugCerca(d, n) { const c = CERCA[(EX[d.alts[0]] || {}).g]; return c && n > 0 ? { ids: mejoresCambios(d, c.f, n), d: c.d } : { ids: [], d: '' }; }
-// Las opciones del slot como se ven en Sesión (fotos A/B/C), más las sugeridas por confirmar.
-// Qué es cada recuadro, en vez de las letras A, B y C (Franco 2026-12-27)
-const ED_ROT = '<div class="ed-rot small muted"><span>Tu ejercicio</span><span>Si está ocupado</span></div>';
-function edTiles(d, i) {
-  const pic = id => `<span class="opt-pic">${IMG[id] ? `<img src="${IMG[id]}" alt="" draggable="false">` : `<span class="opt-n">${SHORT[id] || EX[id].n}</span>`}<span class="opt-info" role="button" tabindex="0" data-a="exInfo" data-v="${id}" aria-label="Técnica de ${EX[id].n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span>`;
-  const mine = d.alts.map((id, k) => `<div class="opt" data-k="${id}">${pic(id)}<span class="opt-s">${EX[id].n}</span><span class="sug-act ${d.alts.length > 1 ? '' : 'uno'}">${d.alts.length > 1 ? `<button data-a="altQuitar" data-v="${i},${k}" aria-label="Quitar ${EX[id].n}">✕</button>` : ''}<button class="chg" data-a="altCambiar" data-v="${i},${k}" aria-label="Cambiar ${EX[id].n}">Cambiar</button></span></div>`);
-  const sug = sugAlts(d).map(id => `<div class="opt sug">${pic(id)}<span class="opt-s">${EX[id].n}</span>
-      <span class="sug-act"><button data-a="sugNo" data-v="${i},${id}" aria-label="Elegir otro en vez de ${EX[id].n}">Otro</button><button class="ok" data-a="sugOk" data-v="${i},${id}" aria-label="Agregar ${EX[id].n}">✓</button></span></div>`);
-  const all = mine.concat(sug);
-  return `${ED_ROT}<div class="opts ed-opts">${all.join('')}</div>`;
+// El ejercicio como se ve en la sesión: uno solo, y los sustitutos detrás de un botón (Franco 2026-12-28; antes iban siempre a
+// la vista en tres recuadros). Se ven y se eligen en la misma ventana de la sesión, cambiaSheet (sesion.js).
+function edFila(d, i) {
+  const id = d.alts[0], n = EX[id].n, sus = d.alts.length - 1;
+  return `<div class="ej-fila"><button class="opt" data-a="exInfo" data-v="${id}" aria-label="Cómo se hace ${esc(n)}">
+      <span class="opt-pic">${IMG[id] ? `<img src="${IMG[id]}" alt="" draggable="false">` : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="ej-tipo">${d.type === 'comp' ? 'Compuesto' : 'Aislado'}</span></span></button>
+      <div class="ej-lado"><button class="ej-cambia" data-a="edSus" data-v="${i}"><span class="small muted">${sus ? `Tienes ${sus} ${sus > 1 ? 'sustitutos' : 'sustituto'} por si está ocupado` : 'Por si está ocupado'}</span><span class="ej-pas">${CAMBIA_ICO}<b>${sus ? 'Ver sustitutos' : 'Elegir un sustituto'}</b></span></button></div></div>`;
 }
-// Slot recién agregado, todavía sin ejercicios: A lleva "Agregar ejercicio"; B y C esperan a que elijas A
-function slotVacioCard(hoy) {
-  const accA = hoy ? 'data-a="hoyVacioA"' : 'data-a="pickOpen" data-v="new"', n = hoy ? (S.insAfter != null ? viewOrder().indexOf(S.insAfter) + 2 : DAY.length + 1) : DAY.length + 1;
-  const quitar = hoy ? 'hoyVacioNo' : DAY.length ? 'slotVacioNo' : '';
-  const hueco = a => `<div class="opt vacio${a ? ' a' : ''}"${a ? ` role="button" tabindex="0" ${accA}` : ''}><span class="opt-pic">${a ? '<span class="vacio-mas" aria-hidden="true">+</span>' : ''}</span><span class="opt-s">${a ? 'Agregar ejercicio' : hoy ? 'Opcional' : 'Te sugerimos uno'}</span></div>`;
-  return `<section class="card ed vacio-card" id="slotVacio">
-    <div class="ed-head"><span class="ed-title"><span class="num ed-n">${n}</span><span style="min-width:0"><b>Ejercicio nuevo</b><br><span class="small muted">Elige cuál vas a hacer</span></span></span>${quitar ? `<span class="ed-move"><button class="ed-more" data-a="${quitar}" aria-label="Quitar ejercicio nuevo">✕</button></span>` : ''}</div>
-    ${ED_ROT}<div class="opts ed-opts">${hueco(true)}${hueco()}${hueco()}</div>
-  </section>`;
+// Cambia las opciones de un ejercicio de la rutina. Si no tiene nombre propio, el nombre sigue al principal; y con la rutina
+// en curso, la opción de hoy sigue elegida aunque cambie de lugar.
+function edOpciones(i, cambia) {
+  const d = DAY[i], propio = nombrePropio(d), sel = S.edRut === S.rut ? d.alts[altIdx(i)] : null;
+  cambia(d);
+  if (!propio) d.name = EX[d.alts[0]].n;
+  if (sel != null) S.alt[i] = Math.max(0, d.alts.indexOf(sel));
+  resetSession(); if (sel != null) S.draft = makeDraft(S.si);
 }
+// Rutina sin ejercicios: una sola cosa que hacer, igual que en Entrenamiento rápido
+const edVaciaHtml = () => `<section class="ses-vacia"><span class="ses-vacia-ico" aria-hidden="true">${ICONS.hoy}</span>
+      <h2>Agrega tu primer ejercicio</h2><p class="small muted">Después puedes elegirle sustitutos, por si está ocupado.</p>
+      <button class="btn primary block" data-a="pickOpen" data-v="new">+ Agregar ejercicio</button></section>`;
 const ED_NO = 'Ya registraste series de este ejercicio hoy. Bórralas en la sesión o termina el entrenamiento para eliminarlo.';
 function viewRutina() {
   const slots = DAY.map((d, i) => {
     const open = S.ed === i;
+    const cap = nombrePropio(d) ? `${esc(EX[d.alts[0]].n)} · ` : '';
     const head = `<div class="ed-head">
-        <button class="ed-title" data-a="edOpen" data-v="${i}"><span class="num ed-n">${i+1}</span><span style="min-width:0"><b>${d.name}</b><br><span class="small muted">${d.sets} series × ${rangoTxt(d, d.alts[0], true)}</span></span></button>
-        <span class="ed-move"><button class="ed-more" data-a="edMenu" data-v="${i}" aria-label="Más opciones de ${d.name}" aria-expanded="${S.slotMenu === i}"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></button>${S.slotMenu === i ? `<span class="ed-menu" role="menu">${S.edNo === i ? `<span class="ed-menu-no" role="status">${ED_NO}</span>` : `<button role="menuitem" class="bad" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Sí, eliminar ejercicio' : 'Eliminar ejercicio'}</button>`}</span>` : ''}</span>
+        <button class="ed-title" data-a="edOpen" data-v="${i}" aria-expanded="${open}"><span class="fold-chev ${open ? 'open' : ''}" aria-hidden="true">›</span><span style="min-width:0"><b class="slot-line">${i + 1}. ${esc(nombrePropio(d) ? d.name : EX[d.alts[0]].n)}</b><br><span class="small muted">${cap}${d.sets} series × ${rangoTxt(d, d.alts[0], true)}</span></span></button>
+        <span class="ed-move"><button class="ed-more" data-a="edMenu" data-v="${i}" aria-label="Más opciones de ${esc(d.name)}" aria-expanded="${S.slotMenu === i}"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></button>${S.slotMenu === i ? `<span class="ed-menu" role="menu">${S.edNo === i ? `<span class="ed-menu-no" role="status">${ED_NO}</span>` : `<button role="menuitem" data-a="edCambiar" data-v="${i}">Cambiar ejercicio</button><button role="menuitem" class="bad" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Sí, eliminar ejercicio' : 'Eliminar ejercicio'}</button>`}</span>` : ''}</span>
       </div>`;
-    const tiles = edTiles(d, i);
-    if (!open) return `<section class="card ed" data-ed="${i}" data-id="${d.id}">${head}${tiles}</section>`;
-    const alts = altRows(d);
+    const fila = edFila(d, i);
+    if (!open) return `<section class="card ed" data-ed="${i}" data-id="${d.id}">${head}${fila}</section>`;
     const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v,l]) => `<button class="${cur===v?'on':''}" data-a="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
     const step = (lab, act, val, de = '', n = 1) => `<div class="stepper"><span class="lab">${lab}</span><div class="ctl"><button data-a="${act}" data-v="${de}-${n}">−</button><span class="v">${val}</span><button data-a="${act}" data-v="${de}${n}">+</button></div></div>`;
     // reps, segundos o los dos, según lo que sean las alternativas (2026-12-26)
     const deReps = d.alts.some(a => !enSeg(a)), deSeg = d.alts.some(enSeg), sg = d.seg || SEG_BASE;
-    return `<section class="card ed open" data-ed="${i}" data-id="${d.id}">${head}${tiles}
+    return `<section class="card ed open" data-ed="${i}" data-id="${d.id}">${head}${fila}
       <label class="small muted" for="edName">Nombre en la rutina</label>
       <input id="edName" class="txt" data-in="edName" value="${d.name.replace(/"/g,'&quot;')}">
       <div class="steppers ed3">${step('Series','edSets',d.sets)}${deReps ? step('Reps mín.','edLo',d.reps[0]) + step('Reps máx.','edHi',d.reps[1]) : ''}${deSeg ? `${deReps ? '<span></span>' : ''}${step('Seg. mín.', 'edSeg', sg[0], '0,', SEG_PASO)}${step('Seg. máx.', 'edSeg', sg[1], '1,', SEG_PASO)}` : ''}</div>
       <div class="ed-field"><span class="small muted">Prioridad (qué se recorta primero si falta tiempo)</span>${seg('edPrio', d.prio, [['alta','Alta'],['media','Media'],['baja','Baja']])}</div>
       <div class="ed-field"><span class="small muted">Tipo (define qué tan cerca del fallo ir)</span>${seg('edType', d.type, [['comp','Compuesto'],['iso','Aislado']])}</div>
-      <div class="ed-field"><span class="small muted">Tu ejercicio y sus reemplazos, en orden</span><div class="alts">${alts}</div>
-      ${d.alts.length < MAXALT ? `<button class="btn ghost block" data-a="pickOpen" data-v="alt">+ Agregar reemplazo</button>` : ''}</div>
       ${tag('armar tu rutina a tu manera, con plan B y C listos antes de llegar al gimnasio')}
       ${S.edNo === i ? `<div class="note warn" role="status">${ED_NO}</div>` : `<button class="btn danger block" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Toca de nuevo para eliminarlo' : 'Eliminar ejercicio'}</button>`}
     </section>`;
@@ -203,12 +201,12 @@ function viewRutina() {
     <!-- sin la fila de días "Día 1 · Día 2 · + Nueva" (Italo 2026-12-02): se cambia de rutina y se crea una desde la lista de Sesión -->
     <label class="small muted" for="rutName">Nombre de la rutina</label>
     <input id="rutName" class="txt" data-in="rutName" value="${RUT[S.edRut].name.replace(/"/g,'&quot;')}">
-    <p class="small muted">${DAY.length ? 'Los cambios se guardan solos.' : 'Rutina vacía. Agrega el primer ejercicio; después puedes cambiar el orden manteniendo apretado un ejercicio.'}</p>
+    ${DAY.length ? '<p class="small muted">Los cambios se guardan solos. Mantén apretado un ejercicio para moverlo.</p>' : ''}
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
-    ${S.slotVacio ? slotVacioCard() : `<button class="btn primary block" data-a="slotVacio">+ Agregar ${DAY.length ? 'ejercicio' : 'el primer ejercicio'}</button>`}
-    <!-- Listo va abajo, donde queda el dedo al terminar, y lejos de Eliminar (Italo 2026-12-14) -->
-    <button class="btn primary block ed-listo" data-a="edClose">Listo</button>
+    ${DAY.length ? '<button class="btn ghost block" data-a="pickOpen" data-v="new">+ Agregar ejercicio</button>' : edVaciaHtml()}
+    <!-- Listo va abajo, donde queda el dedo al terminar, y lejos de Eliminar (Italo 2026-12-14). Sin ejercicios no hay nada que aceptar -->
+    ${DAY.length ? '<button class="btn primary block ed-listo" data-a="edClose">Listo</button>' : ''}
     ${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? (S.rutCancConf ? `<div class="note warn ed-quitar"><b>¿Seguro que quieres cancelar?</b> Se borra esta rutina nueva con lo que le agregaste.</div>
     <div class="btn-row"><button class="btn ghost" data-a="rutCancNo">Seguir creando</button><button class="btn danger" data-a="rutCancelar">Sí, cancelar</button></div>`
       : `<button class="btn ghost block ed-quitar" data-a="rutCancelar">Cancelar</button>`)
@@ -219,14 +217,14 @@ function viewRutina() {
 }
 
 // arrastre en Editar rutina (los gestos están en arrastrar.js; render() lo mira para no redibujar mientras se arrastra)
-const ea = { modo: null, timer: null, activo: false, pendiente: false, el: null, els: [], tops: [], altos: [], rects: [], k: 0, t: 0, si: 0, x0: 0, y0: 0, sy0: 0, xUlt: 0, yUlt: 0, raf: 0 };
+const ea = { timer: null, activo: false, pendiente: false, el: null, els: [], tops: [], altos: [], rects: [], k: 0, t: 0, x0: 0, y0: 0, sy0: 0, yUlt: 0, raf: 0 };
 
 // Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const EDITAR_ACC = {
   rutEdit(v) { S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; },
   edClose() {
-    S.edSheet = false; S.ed = null; S.edMsg = null; S.slotVacio = false;
+    S.edSheet = false; S.ed = null; S.edMsg = null; S.cambia = null;
     // rutina recién creada que se cierra sin ejercicios (Listo, ✕ o atrás): no se guarda (Italo 2026-12-14)
     if (S.edNueva) { const k = RUT.findIndex(r => r.id === S.edNueva); S.edNueva = null;
       if (k >= 0 && !RUT[k].slots.length) { S.empNueva = null; quitarRutina(k); return; }
@@ -251,25 +249,16 @@ const EDITAR_ACC = {
   edHi(v) { const d = DAY[S.ed]; d.reps[1] = Math.max(d.reps[0], Math.min(30, d.reps[1] + (+v))); },
   edPrio(v) { DAY[S.ed].prio = v; },
   edType(v) { DAY[S.ed].type = v; },
-  // slot nuevo: primero aparece vacío con A/B/C; al elegir la A se sugieren B y C (Italo 2026-12-02)
-  slotVacio() { S.slotVacio = true; S.ed = null; S.edAncla = null; S.scrollVacio = true; },
-  slotVacioNo() { S.slotVacio = false; },
-  sugOk(v) {
-    const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) return;
-    if (d.alts.length < MAXALT && !d.alts.includes(id)) d.alts.push(id); resetSession();
-  },
-  sugNo(v) {
-    const [i, id] = v.split(','), d = DAY[+i]; if (!d || !EX[id]) return;
-    // "Otro": abre la lista para que elijas tú; la sugerida se descarta solo si eliges otro
-    S.sugPrevEd = S.ed; S.ed = +i; S.sugRep = id; S.pick = 'alt'; S.q = '';
-  },
-  altCambiar(v) { const [i, k] = v.split(',').map(Number); if (!DAY[i]) return; S.sugPrevEd = S.ed; S.ed = i; S.cambiarK = k; S.pick = 'alt'; S.q = ''; },
-  altQuitar(v) { const [i, k] = v.split(',').map(Number), d = DAY[i]; if (!d || d.alts.length < 2) return;
-    // con la rutina en curso, la opción de hoy sigue elegida aunque cambie de letra
-    const sel = S.edRut === S.rut ? d.alts[altIdx(i)] : null, [x] = d.alts.splice(k, 1); d.noSug = [...(d.noSug || []), x];
-    if (sel != null) S.alt[i] = Math.max(0, d.alts.indexOf(sel)); resetSession(); if (sel != null) S.draft = makeDraft(S.si); },
-  altMove(v) { const [i, d] = v.split(',').map(Number); move(DAY[S.ed].alts, i, d); afterAltEdit(); },
-  altDel(v) { const a = DAY[S.ed].alts; if (a.length > 1) { a.splice(+v, 1); afterAltEdit(); } },
+  // sustitutos de un ejercicio de la rutina: la ventana queda abierta para seguir eligiendo (v: ejercicio de la rutina, opción)
+  edSus(v) { if (DAY[+v]) { S.cambia = +v; S.cambiaAbre = null; } },
+  edSusMas(v) { const [i, id] = v.split(','); if (!DAY[+i] || !EX[id]) return;
+    edOpciones(+i, d => { if (d.alts.length < MAXALT && !d.alts.includes(id)) d.alts.push(id); d.noSug = (d.noSug || []).filter(x => x !== id); }); S.cambia = +i; S.cambiaAbre = null; },
+  edSusNo(v) { const [i, id] = v.split(','), d = DAY[+i]; if (!d || d.alts.indexOf(id) < 1) return;
+    edOpciones(+i, d => { d.alts = d.alts.filter(x => x !== id); }); S.cambia = +i; S.cambiaAbre = null; },
+  edSusPpal(v) { const [i, id] = v.split(','), d = DAY[+i]; if (!d || d.alts.indexOf(id) < 1) return;
+    edOpciones(+i, d => { d.alts = [id, ...d.alts.filter(x => x !== id)]; }); S.cambia = +i; S.cambiaAbre = null; },
+  // «Cambiar ejercicio» del menú ⋯: se elige otro principal en la lista (pickEx, en ejercicios.js)
+  edCambiar(v) { if (!DAY[+v]) return; S.sugPrevEd = S.ed; S.ed = +v; S.cambiarK = 0; S.pick = 'alt'; S.q = ''; S.slotMenu = null; },
   altSheet(v, si) { S.ed = si; S.altSheet = true; S.altN = ALT_TANDA(); S.altY = 0; S.altElige = null; S.altAbre = null; const d = DAY[si]; S.altCopia = d ? { alts: [...d.alts], noSug: [...(d.noSug || [])], alt: S.alt[si] } : null; },
   // Cancelar deja las opciones como estaban al abrir la hoja
   altCancela() { const d = DAY[S.ed], c = S.altCopia; if (d && c) { d.alts = [...c.alts]; d.noSug = [...c.noSug]; afterAltEdit(); S.alt[S.ed] = c.alt || 0; S.draft = makeDraft(S.si); } S.altSheet = false; S.altElige = null; S.altAbre = null; S.altCopia = null; },
@@ -295,7 +284,7 @@ const EDITAR_ACC = {
     if (!S.edNueva || !RUT[S.edRut] || RUT[S.edRut].id !== S.edNueva) return;
     // sin ejercicios no hay nada que perder: se cancela sin preguntar (Italo 2026-12-14)
     if (!S.rutCancConf && RUT[S.edRut].slots.length) { S.rutCancConf = true; return; }
-    S.rutCancConf = false; S.edNueva = null; S.empNueva = null; S.slotVacio = false; S.rutDelConf = true; act('rutDel'); return true;
+    S.rutCancConf = false; S.edNueva = null; S.empNueva = null; S.rutDelConf = true; act('rutDel'); return true;
   },
   // la confirmación ya se limpió arriba
   rutCancNo() {},
