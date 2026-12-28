@@ -26,7 +26,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 
 ## 3. Convenciones
 
-- **La base es la ciencia** (Franco, 2026-12-28): nada sobre entrenar se inventa ni se estima; sale de un estudio o un libro reconocido, abierto y anotado. `REGLAS.md` 20 a 24 y `docs/ciencia.md`.
+- **La base es la ciencia** (Franco, 2026-12-28): nada sobre entrenar se inventa ni se estima; sale de un estudio o un libro reconocido, abierto y anotado. Si no hay, se busca en internet y vale Jeff Nippard. `REGLAS.md` 20 a 24 y `docs/ciencia.md`.
 - **Todo en español**: UI, comentarios, commits, docs. Lenguaje simple, sin jerga, pensando también en principiantes.
 - **Celular primero**: una columna de máx. 480 px, operable con el pulgar.
 - **Carbón por defecto** (Italo, 2026-12-23), con **Vidrio y luz de estudio** (Franco, 2026-12-25, hasta que se decida el fondo definitivo). La paleta se elige en Cuenta → Opciones de diseño. La preferencia queda en el dispositivo.

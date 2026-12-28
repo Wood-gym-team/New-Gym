@@ -106,6 +106,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-28 · Claude (hilo «Definir la ciencia como regla general», pedido por Franco) · Si no hay fuente, se busca; también vale Jeff Nippard
+
+- **Qué pidió Franco:** que si falta una fuente se busque en internet o se use lo que dice y recomienda Jeff Nippard. Completa la entrada de abajo.
+- **Qué se hizo:** `REGLAS.md` 20 y 23, `DECISIONES.md` y `docs/ciencia.md`. Se buscaron fuentes para varios de los 9 puntos: el 20 % del drop set ya tiene, y hay con qué comparar las metas por músculo y los planes. La app no cambió.
+- **Commit:** el de esta entrada (rama `claude/project-thread-1fahvd`).
+
 ## 2026-12-28 · Claude (hilo «Definir la ciencia como regla general», pedido por Franco) · La ciencia como norma
 
 - **Qué pidió Franco:** dejar como regla general que la app se basa 100 % en la ciencia del deporte y la biomecánica, sin nada inventado o estimado por una IA, antes de trabajar en su próxima idea para Entrenamiento.

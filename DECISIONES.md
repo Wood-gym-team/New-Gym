@@ -11,6 +11,7 @@
 ## Base científica
 
 - **La app se basa 100 % en la ciencia del deporte y la biomecánica** (Franco, 2026-12-28: "nada inventado o estimado por una IA, todo tiene que ser sacado de paper y estudios cientificos del deporte o libros famosos y de alta reputacion en el mundo de la actividad fisica"). Es la regla general de Woodgym y va primero que las demás de este archivo cuando se decide algo nuevo sobre entrenar. Reglas en `REGLAS.md` 20 a 24; qué fuentes valen, en `docs/ciencia.md`.
+  - **Si no hay fuente, se busca en internet, y también vale lo que dice y recomienda Jeff Nippard**, divulgador canadiense que se basa en la ciencia (Franco, 2026-12-28: "si no hay fuente debes buscar en internet fuentes o basarte en dichos y recomendaciones de jeff nipard"). Que los estudios vayan primero y que se diga que es recomendación suya lo propuso Claude.
   - Lo que ya estaba y no la cumple está en esa misma lista (por ejemplo, el 60/40 de los sustitutos y las metas por músculo). Sigue igual hasta que Franco e Italo decidan cada punto.
   - Que no se aplique a colores, orden o nombres, y el orden de las fuentes, lo propuso Claude.
 

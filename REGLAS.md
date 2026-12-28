@@ -46,10 +46,10 @@ Italo y Franco trabajan cada uno con su IA. El código muestra qué cambió, per
 
 La app se basa **100 % en la ciencia del deporte y la biomecánica** (Franco, 2026-12-28). Vale para todo lo que afirma, calcula o recomienda sobre entrenar. Detalle, qué fuentes valen y qué falta: `docs/ciencia.md`.
 
-20. **Nada inventado ni estimado por una IA.** Todo número, fórmula, regla, músculo o consejo sale de un estudio científico del deporte o de un libro reconocido de la actividad física. Lo que una IA «sabe» no es una fuente.
+20. **Nada inventado ni estimado por una IA.** Todo número, fórmula, regla, músculo o consejo sale de un estudio científico del deporte, de un libro reconocido de la actividad física o, si no hay, de lo que dice Jeff Nippard (regla 23). Lo que una IA «sabe» no es una fuente.
 21. **Busca, abre y lee la fuente antes de escribir el código.** Nunca cites de memoria. Si solo leíste el resumen, dilo.
 22. **Deja la fuente anotada** (autor, año, enlace y qué número se usa) en el documento del tema y en el PR.
-23. **Si no hay fuente, no lo hagas ni lo rellenes**: dile al usuario qué buscaste y qué falta, y que decida. Tampoco armes una fórmula propia juntando estudios.
+23. **Si no tienes una fuente, búscala en internet.** Si no hay estudio ni libro, vale lo que dice y recomienda **Jeff Nippard** (Franco, 2026-12-28), con enlace a dónde lo dice y presentado como recomendación suya, no como estudio. Si tampoco hay, **no lo rellenes**: dile al usuario qué buscaste y que decida. Tampoco armes una fórmula propia juntando estudios.
 24. **Lo que ya está en la app sin respaldo** está en la lista de `docs/ciencia.md`. No lo uses como base para algo nuevo ni lo cambies por tu cuenta.
 
 ## La bitácora es de solo agregar

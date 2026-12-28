@@ -2,7 +2,7 @@
 
 App de registro y orientación en el gimnasio. Pensada para un gimnasio lleno: cuando una máquina está ocupada, la app te da la alternativa equivalente al toque (y te explica por qué sirve), cuenta tus series duras por músculo en la semana y te dice cuándo subir peso.
 
-**Se basa 100 % en la ciencia del deporte y la biomecánica**: lo que dice sobre entrenar tiene que salir de estudios o de libros reconocidos, nada inventado. Cómo se aplica y qué falta: [`docs/ciencia.md`](docs/ciencia.md).
+**Se basa 100 % en la ciencia del deporte y la biomecánica**: lo que dice sobre entrenar tiene que salir de estudios, de libros reconocidos o, si no hay, de divulgadores que se basan en ellos (Jeff Nippard). Nada inventado. Cómo se aplica y qué falta: [`docs/ciencia.md`](docs/ciencia.md).
 
 En español de Chile. El plan de lanzamiento y precios está en [`DECISIONES.md`](DECISIONES.md).
 
