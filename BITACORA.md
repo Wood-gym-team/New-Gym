@@ -102,6 +102,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - **Por qué:** el ojo sobre la animación parecía servir para ocultarla (Franco).
 - **Qué se hizo:** el mensaje «Cambiar a un ejercicio sustituto» se oculta con «Ocultar mensaje», con Deshacer. Oculto, quedan sobre la animación las mismas flechas de la pastilla, que abren los reemplazos. Al final de esa lista está «Volver a mostrar el mensaje en cada ejercicio». Lo que cada persona ya había ocultado sigue oculto.
+- **Pruebas:** «valida el salto» y «la animación es grande…» fallaban según el día y la hora, también en `main`, porque los datos de ejemplo cambian con la fecha. Ahora parten de un historial fijo (`borrarDesde`).
 - **Queda pendiente:** probarlo en iPhone y Android.
 - **Commit:** el de esta entrada (rama `claude/project-thread-5sx27g`).
 
