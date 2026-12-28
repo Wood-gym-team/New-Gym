@@ -103,6 +103,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-28 · Claude (hilo «Aplicar nuevo logo oficial», pedido por Franco) · Inicio sin franja arriba
+
+- **Qué pidió Franco:** que arriba en Inicio quede solo el fondo normal y que el logo no se siga viendo al bajar.
+- **Qué se hizo:** el encabezado de Inicio (`.top-inicio`) ya no tiene franja ni línea, no se queda pegado y el logo no se achica. Las otras pestañas, la sesión y Editar rutina siguen igual. Lleva su prueba, en los cinco temas y los dos acabados.
+- **Queda pendiente:** el sí de Franco para publicar. «Instalar app» sigue bajo el logo en el navegador (Italo, 2026-12-09); Franco dirá si también sale.
+- **Commit:** el de esta entrada (rama `claude/project-thread-loqw8n`).
+
 ## 2026-12-28 · Claude (hilo «Aplicar nuevo logo oficial», pedido por Franco) · El logo, igual a la imagen
 
 - **Qué dijo Franco:** lo publicado en el PR 254 no era igual a la imagen que mandó.

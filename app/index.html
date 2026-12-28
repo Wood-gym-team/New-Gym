@@ -1830,6 +1830,9 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 :root:is([data-theme="forest"], [data-theme="charcoal"]) { --vidrio-panel: var(--liso-tarjeta); --vidrio-barra: color-mix(in srgb, var(--surface) 90%, transparent); }
 body:not(:has(.app.lg))::before { background: var(--bg); }
 .top { box-shadow: 0 0 0 100vmax var(--vidrio-cromo); }
+/* Inicio: el logo va directo sobre el fondo, sin franja, y se va con la página al bajar (Franco 2026-12-28) */
+.top.top-inicio { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; clip-path: none; }
+.top-inicio > * { --hp: 0; }
 :is(.inicio-seccion, .exc, .rut-list, .recup, .pg-resumen, .cuenta-grupo):is(*, #x), main.app > .card { border-color: transparent; }
 main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, transparent); }
 /* botones */
@@ -2955,7 +2958,7 @@ function render() {
   const vista = S.tab === 'hoy' && !S.home ? 'sesion' : S.tab, pasando = !!(S.irRutina && !S.pantalla && S.tab === 'hoy');
   // lo de atrás (la pantalla y las pestañas) va aparte de las ventanas: ver cambiarVentanas
   const atras = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}${editando ? ' editando' : ''}">
-    ${editando ? edPagina() : pagina ? pagInicio() : `    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
+    ${editando ? edPagina() : pagina ? pagInicio() : `    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : S.tab === 'inicio' ? ' top-inicio' : ''}">
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
       <div class="top-l"><h1>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="logo" aria-hidden="true"></i>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${S.tab === 'inicio' ? '' : fab}
@@ -3068,7 +3071,7 @@ ${S.pick ? `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" dat
   pgDestino?.focus({ preventScroll: true });
   if (S.focusName) { S.focusName = false; const n = document.getElementById('rutName'); if (n) { n.focus(); n.select(); } }
   setHp(); seguirCab();
-  if (S.irA) { const el = r.querySelector('#' + S.irA), top = r.querySelector('.top'); S.irA = null;
+  if (S.irA) { const el = r.querySelector('#' + S.irA), top = r.querySelector('.top:not(.top-inicio)'); S.irA = null;
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0) - 4); }
   if (S.irNuevo) { S.irNuevo = false; const c = [...r.querySelectorAll('.ed-pagina .card.ed')].at(-1); if (c) c.scrollIntoView({ block: 'center' }); }
   if (S.kaching) { const k = S.kaching; S.kaching = null; kaching(k); }
