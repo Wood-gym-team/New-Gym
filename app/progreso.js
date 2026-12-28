@@ -61,8 +61,8 @@ function porMusculoCumplimiento({ musR, ws }) {
   }).join('');
 }
 function musSemana(l) {
-  const t = seriesMusculos(l);
-  return Object.keys(META).map(m => ({ m, a: Math.round((t[m] || 0) * 10) / 10, b: META[m][0], p: Math.min(100, Math.round((t[m] || 0) / META[m][0] * 100)) }));
+  const t = seriesMusculos(l), parte = semMeta(diaNum(l)); // en una semana suave o mínima basta con menos (temporada.js)
+  return Object.keys(META).map(m => { const b = Math.round(META[m][0] * parte * 10) / 10; return { m, a: Math.round((t[m] || 0) * 10) / 10, b, p: Math.min(100, Math.round((t[m] || 0) / b * 100)) }; });
 }
 const nivel = p => p >= 80 ? '' : p >= 60 ? 'mid' : 'low';
 // Color de una o más semanas de cumplimiento. La semana en curso no se juzga antes de terminar: va en gris brillante ('curso', --neutro) mientras

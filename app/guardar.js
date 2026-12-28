@@ -14,7 +14,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','limiteNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','restDe','descansos','crono'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','lugar','hoyEx','lugMas','sinLugar','semMas','semPuesta','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','limiteNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','restDe','descansos','crono'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 // el modo pruebas también: su sesión en curso no pisa la real
 const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
@@ -212,6 +212,7 @@ async function cargarAjustes() {
   if (!S.metasVer) META = metasDe(a.metas);
   ponerPerfil(a.perfil); S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {}; S.racha = a.racha || {}; if (!S.filVer) ponerFiltro(a.filtro);
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true; S.comodinNo = a.comodinNo || null;
+  S.temporada = a.temporada || null; S.semanas = a.semanas || {}; S.lugarBase = a.lugar || null; S.lugares = a.lugares || {};
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {

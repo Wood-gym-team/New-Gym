@@ -58,10 +58,11 @@ const sesionVaciaHtml = () => `<section class="ses-vacia"><span class="ses-vacia
       <button class="btn primary block" data-a="addToday" data-v="">+ Agregar ejercicio</button></section>`;
 function viewHoy() {
   if (S.home) return viewInicio();
-  aplicarPend();
+  aplicarSemana(); aplicarPend();
   if (S.guiaSesion && conAyuda('sesion')) return sesionGuiadaHtml();
   const lib = !!(RUT[S.rut] || {}).libre;
   return `
+    ${sesionAvisos()}
     ${conAyuda('sesion') && DAY.length && !interna(RUT[S.rut]) ? '<button class="guia-entrada" data-a="sesionVistaGuiada">Guíame en esta sesión <span aria-hidden="true">›</span></button>' : ''}
     <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
@@ -188,7 +189,7 @@ const malHtml = (si, k) => { const m = malDe(si, k); return m ? `<p class="cell-
 // El número es el lugar en que se hace hoy. Si no le pusiste nombre propio, el título es el ejercicio de ahora (Franco 2026-12-27)
 const nombrePropio = d => d.name !== (EX[d.alts[0]] || {}).n && !d.alts.some(a => EX[a].n === d.name);
 const ejTitulo = si => `${viewOrder().indexOf(si) + 1}. ${nombrePropio(DAY[si]) ? DAY[si].name : exOf(si).n}`;
-const ejCap = si => nombrePropio(DAY[si]) ? exOf(si).n : altIdx(si) ? `En vez de ${EX[DAY[si].alts[0]].n}` : '';
+const ejCap = si => nombrePropio(DAY[si]) ? exOf(si).n : exIdOf(si) !== DAY[si].alts[0] ? `En vez de ${EX[DAY[si].alts[0]].n}` : '';
 // ---------- Cambiar el ejercicio (Franco 2026-12-27) ----------
 // Antes estaban siempre a la vista las opciones A, B y C, y quien abría la app por primera vez no sabía qué eran. Ahora se ve
 // el ejercicio y un botón que dice para qué sirve; los reemplazos, con foto y nombre, están adentro.
@@ -233,7 +234,7 @@ function cambiaSheet() {
 function ponerOpcion(si, k) {
   // el sustituto puede necesitar otra carga: en la guiada no se reutiliza lo que se digitó para el anterior
   if (S.guiaSesion && k !== altIdx(si) && !logsFor(si).length) for (const x of Object.keys(S.pre)) if (x.startsWith(`${si}-`)) delete S.pre[x];
-  S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[DAY[si].alts[k]]; S.alt[si] = k; S.draft = makeDraft(S.si); S.swap = null; S.showWhy = false;
+  if (S.hoyEx) delete S.hoyEx[si]; S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[DAY[si].alts[k]]; S.alt[si] = k; S.draft = makeDraft(S.si); S.swap = null; S.showWhy = false;
 }
 
 function slotCard(si) {
@@ -351,8 +352,8 @@ function intensidad(l) {
 function bodyLevels(mode) {
   const lv = {};
   if (mode === 'semana') {
-    const w = weekly(false);
-    Object.keys(META).forEach(m => lv[m] = { v: Math.min(1, w[m] / META[m][0]), a: w[m], b: META[m][0] });
+    const w = weekly(false), parte = semMeta(lunesHoy());
+    Object.keys(META).forEach(m => { const b = Math.round(META[m][0] * parte * 10) / 10; lv[m] = { v: Math.min(1, w[m] / b), a: w[m], b }; });
     if (!lv.front) lv.front = lv.lat && lv.pecho ? { ...lv.lat, v: lv.pecho.v } : null;
     return lv;
   }

@@ -999,6 +999,83 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => { const c = curvaFuerza(Object.entries(FZA.ex).filter(([, x]) => x.pct != null)).filter(v => v != null); return Math.abs(c.at(-1) - fuerzaResumen().pct) < 1e-6; }), true, 'termina en el % del título');
     igual(await pg.evaluate(() => { const id = 'dominadas', t = fzaInfoSheet(), g = FZA; calcFuerza([14, 7].map((d, i) => ({ ejercicio_id: id, peso: 0, unidad: 'kg', reps: 8 + 2 * i, rir: 2, peso_corporal_kg: 80, hecha_en: new Date(HOY - d * 864e5).toISOString() })), new Date(HOY - 84 * 864e5)); const p = Math.round(FZA.ex[id].pct); FZA = g; return [p, /dominadas[^.]*cuentan con tu peso corporal/.test(t)]; }), [5, true], 'las dominadas cuentan, y la ayuda lo dice');
   },
+  // ---------- Temporada y lugares (Franco 2026-12-28) ----------
+  async 'temporada: parte en la casa y a las dos semanas pasa al gimnasio sin perder nada'({ pg }) {
+    const r = await pg.evaluate(async () => {
+      act('tempAbrir'); act('lugAbrir', 'base'); act('lugIr', 'casa'); act('lugCerrar');
+      for (const v of ['nuevas:true', 'obj:musculo', 'nivel:intermedio', 'sem:24', 'dias:3']) act('tempPon', v);
+      act('tempCrear'); const t = S.temporada, suyas = () => t.rut.map(id => RUT.find(r => r.id === id));
+      const enCasa = suyas().every(r => r.slots.length > 2 && r.slots.every(d => EX[d.alts[0]].casa)), dias = S.semana.map(x => x.length).join('');
+      const meta = JSON.stringify(META);
+      // dos semanas después: la misma temporada, que partió hace 14 días, y ahora entrena en el gimnasio
+      S.temporada = { ...t, inicio: claveDia(lunesHoy() - 14) }; const n = tempActual().n, antes = suyas().map(r => r.id).join();
+      act('lugAbrir', 'base'); act('lugIr', 'gym'); act('lugCerrar'); S.pag = null; act('tab', 'inicio');
+      const ofrece = !!document.querySelector('[data-a="tempRehacer"]'); act('tempRehacer');
+      const gym = suyas().some(r => r.slots.some(d => !EX[d.alts[0]].casa)), queda = !document.querySelector('[data-a="tempRehacer"]');
+      await cola; const a = await DB.ajustes.leer();
+      return [enCasa, dias, n, ofrece, gym, queda, suyas().map(r => r.id).join() === antes, JSON.stringify(META) === meta, tempActual().n, a.temporada.lugar, a.lugar, S.semana.map(x => x.length).join('')];
+    });
+    igual(r, [true, '1010100', 3, true, true, true, true, true, 3, 'gym', 'gym', '1010100'], 'mismas rutinas, días, metas y semana, con otro equipo');
+    igual(await pg.evaluate(() => { const dia = d => new Date(HOY - d * 864e5).toISOString(), s = (id, d, peso, reps) => ({ ejercicio_id: id, peso, unidad: 'kg', reps, rir: 1, hecha_en: dia(d) });
+      const g = FZA; calcFuerza([s('sentadilla_peso_corporal', 21, 0, 15), s('sentadilla_peso_corporal', 14, 0, 20), s('sentadilla', 7, 60, 8), s('sentadilla', 0, 62.5, 8)], new Date(HOY - 84 * 864e5));
+      const c = curvaFuerza(Object.entries(FZA.ex).filter(([, x]) => x.pct != null)).filter(v => v != null); FZA = g; return [c.length, c.every((v, i) => !i || v >= c[i - 1] - 1e-9)]; }), [4, true], 'el avance no baja al pasar al gimnasio');
+  },
+  async 'temporada: en la semana 24, el día de pierna en la casa cuenta lo mismo y no toca la rutina'({ pg }) {
+    const r = await pg.evaluate(async () => {
+      tempGuardar({ obj: 'musculo', nivel: 'principiante', sem: 52, inicio: claveDia(lunesHoy() - 23 * 7) });
+      const k = RUT.findIndex(r => r.name === 'Pierna'), guardada = JSON.stringify(RUT[k].slots); act('empGo', String(k)); while (S.home) await new Promise(r => setTimeout(r, 50));
+      const antes = DAY.map((d, si) => [exOf(si).p[0], nS(si)]), peso = target(0, 0).w;
+      act('lugAbrir', 'ses'); act('lugIr', 'casa');
+      const dps = DAY.map((d, si) => [exOf(si).p[0], nS(si)]), casa = DAY.every((d, si) => exOf(si).casa), distintos = new Set(DAY.map((d, si) => exIdOf(si))).size === DAY.length;
+      const aviso = document.querySelector('.ses-lugar-t')?.textContent.includes('mismos músculos');
+      const w0 = weekly(false).cuad; for (let i = 0; i < 90 && DAY.some((_, si) => !isDone(si)); i++) { const j = DAY.findIndex((_, si) => !isDone(si)); if (S.si !== j) { S.si = j; S.draft = makeDraft(j); } Object.assign(S.draft, { rir: 1, w: 0, r: S.draft.r ?? 20 }); act('log'); }
+      const sube = weekly(false).cuad - w0, plan = DAY.reduce((a, d) => a + (EX[d.alts[0]].p.includes('cuad') ? d.sets : 0), 0), hechas = S.logs.length;
+      const guardado = S.logs.every(l => EX[l.ex].casa); await cola;
+      act('lugAbrir', 'ses'); act('lugIr', 'gym'); const sigue = S.logs.length === hechas && DAY.every((_, si) => exOf(si).casa);
+      act('finPedir'); return [tempActual().n, JSON.stringify(antes) === JSON.stringify(dps), casa, distintos, aviso, guardado, sube >= plan, sigue, JSON.stringify(RUT[k].slots) === guardada, peso > 0];
+    });
+    igual(r, [24, true, true, true, true, true, true, true, true, true], 'mismos músculos y series, y la rutina queda igual');
+  },
+  async 'temporada: sesión en la casa sobrevive a cerrar la app, y elegir un sustituto manda sobre el lugar'({ pg }) {
+    await pg.evaluate(async () => { act('empGo', String(RUT.findIndex(r => r.name === 'Pierna'))); while (S.home) await new Promise(r => setTimeout(r, 50)); act('lugAbrir', 'ses'); act('lugIr', 'casa'); Object.assign(S.draft, { rir: 1, w: 0, r: 20 }); act('log'); await cola; });
+    const ids = await pg.evaluate(() => DAY.map((_, si) => exIdOf(si)).join()); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => S.logs.length === 1), 'retomar');
+    igual(await pg.evaluate(() => [DAY.map((_, si) => exIdOf(si)).join(), S.lugar]), [ids, 'casa'], 'los mismos ejercicios');
+    igual(await pg.evaluate(() => { act('cambia', '1'); act('cambiaA', '1'); return exIdOf(1) === DAY[1].alts[1]; }), true, 'el sustituto elegido');
+  },
+  async 'temporada: semana suave y mínima bajan las series y la meta, y no dejan pendientes'({ pg }) {
+    const ver = tipo => pg.evaluate(async tipo => {
+      act('tempTipo', tipo); const k = RUT.findIndex(r => r.name === 'Pierna'); act('empGo', String(k)); while (S.home) await new Promise(r => setTimeout(r, 50));
+      const x = [DAY.map((d, si) => nS(si)).join(''), musSemana(lunesDe(new Date())).find(x => x.m === 'pecho').b, metaRir(0, 0), Object.keys(PEND).length, RUT.some(r => r.auto), cumpDe(lunesHoy()) >= 0, target(0, 0).w === EX[exIdOf(0)].last?.w];
+      resetSession(true); S.home = true; return x;
+    }, tipo);
+    igual([await ver('suave'), await ver('minima')], [['221112', 6, '2-4', 0, false, true, true], ['111111', 4, '1-2', 0, false, true, true]], 'series, meta, reserva, pendientes, peso');
+    igual(await pg.evaluate(() => { act('tempTipo', 'normal'); return [semTipo(), musSemana(lunesDe(new Date())).find(x => x.m === 'pecho').b]; }), ['normal', 12], 'vuelve a lo normal');
+  },
+  async 'temporada: la semana suave llega cada 8, se adelanta y se posterga; quien empieza no la tiene'({ pg }) {
+    igual(await pg.evaluate(() => {
+      const t = (nivel, semanas = {}) => { S.semanas = Object.fromEntries(Object.entries(semanas).map(([n, v]) => [claveDia(lunesHoy() + 7 * (n - 1)), v])); return tempSemanas({ obj: 'musculo', nivel, sem: 17, inicio: claveDia(lunesHoy()) }).map(x => x.tipo[0]).join(''); };
+      return [t('avanzado'), t('avanzado', { 5: 'suave' }), t('avanzado', { 8: 'normal' }), t('principiante')];
+    }), ['nnnnnnnsnnnnnnnsn', 'nnnnsnnnnnnnsnnnn', 'nnnnnnnnsnnnnnnnn', 'nnnnnnnnnnnnnnnnn'], 'dónde cae');
+  },
+  async 'temporada: después de parar 14 días propone volver de a poco, y al cumplir propone sumar una serie'({ pg }) {
+    igual(await pg.evaluate(() => {
+      const A = ACTIV, hoy = diaNum(new Date()); ACTIV = { ...A, dias: new Map([[hoy - 20, { n: 5, ex: new Set(), mus: {} }]]), sem: new Map() }; act('tab', 'inicio');
+      const ve = !!document.querySelector('[data-a="tempVuelta"]'); act('tempVuelta', 'si'); const x = [ve, semTipo(), semTipo(lunesHoy() + 7), semTipo(lunesHoy() + 14), !document.querySelector('[data-a="tempVuelta"]')];
+      ACTIV = { ...A, dias: new Map([[hoy - 13, { n: 5, ex: new Set(), mus: {} }]]) }; S.semanas = {}; render(); x.push(!document.querySelector('[data-a="tempVuelta"]')); ACTIV = A; return x;
+    }), [true, 'vuelta1', 'vuelta2', 'normal', true, true], 'volver');
+    igual(await pg.evaluate(() => {
+      S.semanas = {}; S.semana = semNorm([[RUT[0].id], [], [RUT[1].id], [], [RUT[2].id], [], []]); tempGuardar({ obj: 'musculo', nivel: 'avanzado', sem: 12, inicio: claveDia(lunesHoy() - 21) });
+      const A = ACTIV, plan = tempPlan(); ACTIV = { ...A, sem: new Map([...A.sem, [lunesHoy() - 7, { dias: new Set(), mus: { ...plan } }]]) }; render(); const ms = tempSubir(), boton = !!document.querySelector('[data-a="tempSuma"]'), n = tempRuts().reduce((a, r) => a + r.slots.reduce((x, d) => x + d.sets, 0), 0);
+      act('tempSuma'); const mas = tempRuts().reduce((a, r) => a + r.slots.reduce((x, d) => x + d.sets, 0), 0) - n; ACTIV = A; return [ms.length > 0 && ms.length <= 3, boton, mas === ms.length, tempSubir().length];
+    }), [true, true, true, 0], 'subir una serie, una vez por semana');
+  },
+  async 'temporada: terminarla deja volver a la semana y las metas de antes'({ pg }) {
+    igual(await pg.evaluate(async () => {
+      const sem = JSON.stringify(S.semana.map((_, d) => semIds(d))), meta = JSON.stringify(META); act('tempAbrir'); act('tempPon', 'nuevas:true'); act('tempPon', 'nivel:avanzado'); act('tempCrear');
+      const cambio = JSON.stringify(META) !== meta; act('tempTerminar'); const pide = !!S.temporada; act('tempTerminar', 'antes'); await cola; const a = await DB.ajustes.leer();
+      return [cambio, pide, S.temporada, JSON.stringify(S.semana.map((_, d) => semIds(d))) === sem, JSON.stringify(META) === meta, a.temporada ?? null];
+    }), [true, true, null, true, true, null], 'queda como antes');
+  },
   // Franco 2026-12-28: pasar del gimnasio a la casa no puede verse como perder fuerza
   async 'los ejercicios sin peso cuentan en el avance por sus repeticiones, y cambiar de ejercicio no lo baja'({ pg }) {
     igual(await pg.evaluate(() => {

@@ -8,7 +8,7 @@ const serieEnSeg = (id, rir) => enSeg(id) && rir == null;
 // Meta de segundos de un slot: la que pone la persona (slot.seg). No hay una de partida, porque ningún estudio dice cuánto hay que
 // aguantar (Franco 2026-12-28; antes salía 20 a 40). Va aparte de reps porque A, B y C pueden ser de distinto tipo.
 const SEG_LIBRE = [0, 0], SEG_PASO = 5, SEG_MAX = 300; // sin meta; de a cuántos segundos se ajusta y el tope de la casilla
-const rangoDe = (d, id = d.alts[0]) => enSeg(id) ? d.seg || SEG_LIBRE : d.reps;
+const rangoDe = (d, id = d.alts[0]) => enSeg(id) ? d.seg || SEG_LIBRE : rangoLugar(d, id) || d.reps;
 const sinMeta = (d, id = d.alts[0]) => enSeg(id) && !rangoDe(d, id)[1];
 const rangoTxt = (d, id = d.alts[0], largo = false) => sinMeta(d, id) ? 'por tiempo' : `${rangoDe(d, id).join('-')}${enSeg(id) ? ' s' : largo ? ' reps' : ''}`;
 // En los que llevan peso (pinza, paseo) se sube el peso; en los que usan el cuerpo, los segundos

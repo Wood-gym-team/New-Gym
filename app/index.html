@@ -1042,6 +1042,46 @@ main.app.pasando { opacity: 0; }
 .fil-eq.on svg { stroke: currentColor; }
 .fil-chip { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; padding: 0 var(--e3); border: 1.5px solid var(--linea-campo); border-radius: 999px; background: var(--surface); color: inherit; font-size: var(--t-texto); font-weight: 600; }
 .fil-chip .muted { font-size: var(--t-chico); font-weight: 500; }
+/* Temporada y lugares (temporada.js, 2026-12-28) */
+.tsem { flex: 1; min-width: 6px; height: 20px; border-radius: 4px; background: var(--neutro); opacity: .45; }
+.tsem.ya { background: var(--ok); opacity: 1; }
+.tsem.suave, .tsem.vuelta1, .tsem.vuelta2 { height: 12px; background: var(--warn); opacity: .75; }
+.tsem.minima { height: 6px; background: var(--warn); opacity: .75; }
+.tsem.ya:not(.normal) { opacity: 1; }
+.tsem.hoy { opacity: 1; outline: 2px solid var(--ink); outline-offset: 2px; }
+.ttira { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--e3); padding: var(--e1) 2px; margin: var(--e3) 0; }
+.ttira > span { display: flex; gap: var(--e1); align-items: flex-end; height: 20px; }
+.ttira.chica { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: var(--e2); margin: var(--e2) 0 0; }
+.ttira.chica > span { gap: 2px; }
+.ttira.chica .tsem { min-width: 4px; }
+.temp-leg .tsem { flex: none; width: 14px; display: inline-block; }
+.temp-cab { display: grid; gap: var(--e1); }
+.temp-n { font-size: var(--t-pagina); font-weight: 700; line-height: 1.25; }
+.temp-n small { font-size: var(--t-texto); font-weight: 500; color: var(--muted); }
+.temp-q { margin: var(--e2) 0; }
+.temp-q .fil-chip { min-width: 44px; justify-content: center; }
+.temp-q h2 { margin: 0 0 var(--e2); font-size: var(--t-texto); }
+.temp-q p { margin: var(--e2) 0 0; }
+.temp-q h2 + p { margin: 0 0 var(--e2); }
+.temp-res { margin: var(--e4) 0 var(--e3); padding: var(--e3); border-radius: 12px; background: var(--surface-2); }
+.temp-res ul { margin: var(--e1) 0 0; padding-left: 1.2em; line-height: 1.45; }
+.temp-mini { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-align: left; font-size: var(--t-texto); }
+.temp-mini > span:first-child, .temp-aviso { display: grid; gap: var(--e1); }
+.temp-bs { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e1); }
+.temp-pag .temp-aviso { margin: var(--e3) 0; background: var(--surface-2); }
+.fte summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); cursor: pointer; }
+.ses-lugar { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e2); }
+.ses-lugar-t { margin: 0 0 var(--e2); }
+.lug-b { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; padding: 0 var(--e3); border: 1.5px solid var(--linea-campo); border-radius: 999px; background: var(--surface); color: inherit; font-size: var(--t-chico); }
+.lug-b svg, .lug-e svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lug-b .tsem { flex: none; width: 10px; min-width: 0; }
+.lug-f { display: flex; align-items: center; gap: var(--e2); border: 1.5px solid var(--linea-campo); border-radius: 12px; margin-top: var(--e2); padding-right: var(--e2); }
+.lug-f.on { border-color: var(--accent); background: var(--accent-soft); }
+.lug-e { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e3); min-height: 60px; padding: var(--e2) var(--e3); border: 0; background: none; color: inherit; text-align: left; font-size: var(--t-texto); }
+.lug-e > span:not(.lug-ok) { flex: 1; min-width: 0; }
+.lug-e small { display: block; font-size: var(--t-chico); color: var(--muted); }
+.lug-ok { color: var(--accent); }
+.lug-eq { margin: var(--e2) 0 var(--e3); }
 .fil-eq:active, .fil-chip:active, .fil-puesto:active { opacity: .7; }
 .fil-pie { position: sticky; bottom: 0; z-index: 1; display: grid; grid-template-columns: auto 1fr; gap: var(--e2); margin: 0 calc(-1 * var(--e4)); padding: var(--e3) var(--e4) calc(var(--e3) + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); }
 .alt-filtro { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--e2); margin-bottom: var(--e2); }
@@ -2060,6 +2100,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="inicio.js?v=__VERSION__"></script>
 <script src="ejercicios.js?v=__VERSION__"></script>
 <script src="filtros.js?v=__VERSION__"></script>
+<script src="temporada.js?v=__VERSION__"></script>
 <script src="comodin.js?v=__VERSION__"></script>
 <script src="rutinas-base.js?v=__VERSION__"></script>
 <script src="semana.js?v=__VERSION__"></script>
@@ -2147,7 +2188,7 @@ let DAY = [];
 // Rutinas del usuario, en el orden de la rotación ({ id, name, last, slots }). Se leen y guardan con app/datos/.
 const RUT = [];
 const useDay = k => { DAY = (RUT[k] || RUT[0] || { slots: [] }).slots; };
-const rutMins = sl => Math.round(sl.reduce((a, d) => a + serMins(d, d.sets) + cambioMins(), 0)); // con los tiempos reales (ritmo.js)
+const rutMins = (sl, hoy) => Math.round(sl.reduce((a, d) => a + serMins(d, hoy ? serSem(d.sets) : d.sets) + cambioMins(), 0)); // con los tiempos reales (ritmo.js)
 const PRANK = { alta:3, media:2, baja:1 };
 // orden de hoy (se puede cambiar arrastrando); no toca la rutina guardada
 // slot nuevo con un solo ejercicio (A) y valores de partida según si es compuesto o aislado
@@ -2179,20 +2220,20 @@ function correrSesion(lugar) {
   const m = x => x == null ? x : lugar(x) ?? null;
   const obj = o => { const r = {}; for (const [k, v] of Object.entries(o || {})) { const n = m(+k); if (n != null) r[n] = v; } return r; };
   S.logs.forEach(l => { l.si = m(l.si); });
-  for (const k of ['chosen', 'extra', 'fold', 'alt', 'pend', 'pendDia', 'units', 'restPref']) S[k] = obj(S[k]);
+  for (const k of ['chosen', 'extra', 'fold', 'alt', 'pend', 'pendDia', 'hoyEx', 'lugMas', 'semMas', 'units', 'restPref']) S[k] = obj(S[k]);
   S.restSlot = m(S.restSlot); S.restDe = m(S.restDe);
   const pre = {}; for (const [k, v] of Object.entries(S.pre || {})) { const [a, n] = k.split('-'), x = m(+a); if (x != null) pre[`${x}-${n}`] = v; } S.pre = pre;
   const bi = {}; for (const [k, v] of Object.entries(S.bi || {})) { const [a, b] = k.split('-').map(Number), x = m(a), y = m(b); if (x != null && y != null) bi[biKey(x, y)] = v; } S.bi = bi;
   if (S.view) S.view = S.view.map(m).filter(x => x != null);
   S.order = (S.order || []).map(m).filter(x => x != null);
-  S.returnTo = m(S.returnTo);
+  S.returnTo = m(S.returnTo); S.sinLugar = (S.sinLugar || []).map(m).filter(x => x != null);
   if (S.guiaPeso && m(S.guiaPeso.si) == null) S.guiaPeso = null; else if (S.guiaPeso) S.guiaPeso.si = m(S.guiaPeso.si);
   if (S.crono) { const x = m(S.crono.si); S.crono = x == null ? null : { ...S.crono, si: x }; }
   if (S.guiaEsfuerzo && m(S.guiaEsfuerzo.si) == null) S.guiaEsfuerzo = null; else if (S.guiaEsfuerzo) S.guiaEsfuerzo.si = m(S.guiaEsfuerzo.si);
   S.si = m(S.si) ?? viewOrder().find(x => logsFor(x).length < nS(x)) ?? 0;
   S.kaching = null; S.recFiesta = null; S.swap = null; S.sheet = null; S.rirPide = null; S.mal = null; quitarDeshacer();
 }
-const resetBase = () => { hilo = { id: null }; Object.assign(S, { sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, limite:null, limiteNo:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restDe:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, crono:null, rirPide:null, mal:null }); S.draft = makeDraft(0); };
+const resetBase = () => { hilo = { id: null }; Object.assign(S, { lugar:null, hoyEx:{}, lugMas:{}, sinLugar:[], semMas:{}, semPuesta:null, sesionId:null, lastAct:null, chosen:{}, extra:{}, view:null, startAt:null, pausedAt:null, pausedTotal:0, salidaAt:null, salidaNo:null, salidaProp:null, limite:null, limiteNo:null, horaVer:false, fold:{}, si:0, alt:{}, busy:{}, logs:[], order:[], returnTo:null, minutes:null, msg:null, swap:null, restEnd:null, restAt:null, restFin:null, restAviso:false, restEx:null, restLog:null, restDe:null, restF:null, restPref:{}, descansos:[], sheet:null, bi:{}, recupNo:false, pend:{}, pendDia:{}, pendListo:false, comDia:false, pesosIniciales:{}, guiaPeso:null, guiaSesion:false, guiaEsfuerzo:null, crono:null, rirPide:null, mal:null }); S.draft = makeDraft(0); };
 // biserie: dos slots seguidos que se alternan sin descanso entre ellos
 const biKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function biPartner(j) { const v = viewOrder(), k = v.indexOf(j); for (const n of [v[k - 1], v[k + 1]]) if (n != null && S.bi[biKey(j, n)]) return n; return null; }
@@ -2245,8 +2286,9 @@ Object.defineProperty(S, 'unit', { get() { return S.units[unitSlot ?? S.si] || '
 const toU = kg => kg == null || kg === '' ? kg : S.unit === 'lb' ? Math.round(kg * 2.20462 * 2) / 2 : kg;
 const fromU = v => S.unit === 'lb' ? Math.round(v / 2.20462 * 100) / 100 : v;
 const altIdx = si => { const k = S.alt[si] ?? 0; return DAY[si] && k >= DAY[si].alts.length ? 0 : k; }; // la opción de hoy pudo salir de la rutina
-const exOf = si => EX[DAY[si].alts[altIdx(si)]];
-const exIdOf = si => DAY[si].alts[altIdx(si)];
+// hoyEx: el ejercicio que puso el lugar donde entrenas hoy (temporada.js); la rutina guardada no cambia
+const exIdOf = si => S.hoyEx?.[si] ?? DAY[si].alts[altIdx(si)];
+const exOf = si => EX[exIdOf(si)];
 const logsFor = si => S.logs.filter(l => l.si === si);
 const nS = si => DAY[si].sets + ((S.extra || {})[si] || 0);
 const isDone = si => logsFor(si).length >= nS(si);
@@ -2316,13 +2358,15 @@ function pesoParecido(si) {
 // partía en 0 y un toque guardaba «0 kg»). Con el cuerpo o con banda, 0 sí es lo normal.
 const pideKilos = id => !usaCuerpo(id) && !['Sin máquina', 'Banda elástica'].includes(EX[id].eq);
 function plan(si) {
-  const d = DAY[si], e = exOf(si), [lo, hi] = d.reps, n = nS(si);
-  const id = exIdOf(si), dom = usaCuerpo(id);
+  const d = DAY[si], e = exOf(si), n = nS(si);
+  const id = exIdOf(si), [lo, hi] = rangoDe(d, id), dom = usaCuerpo(id);
   const inicio = S.pesosIniciales[id] ?? (dom ? 0 : e.sugW ?? pesoParecido(si)?.w ?? (pideKilos(id) ? null : 0));
   if (enSeg(id)) return planSeg(si, inicio);
-  if (!e.last) return { why: 'nuevo', w: inicio, reps: Array.from({length: n}, () => lo) };
+  if (!e.last) return { why: 'nuevo', w: inicio, reps: Array.from({length: n}, () => rangoLugar(d, id) ? Math.max(lo, LIVIANO_DESDE) : lo) };
   const L = e.last, lr = L.r, rr = L.rir || lr.map(() => null), k = lr.length - 1;
   const descend = Array.from({length: n}, (_, i) => Math.min(hi, lo + (n - 1 - i)));
+  // semana suave o de vuelta: el mismo peso y menos repeticiones, para dejar 3 en reserva (de 2 a 4)
+  if (SEM_TIPOS[S.semPuesta]?.rir) return { why: 'suave', w: L.w, reps: Array.from({ length: n }, (_, i) => Math.max(1, (lr[i] ?? lr[k]) + Math.min(0, (rr[i] ?? rr[k] ?? 3) - 3))) };
   // validación de un salto reciente
   if (!dom && L.jump && lr.some(x => x < lo)) {
     const j = lr.indexOf(Math.min(...lr)), w = pesoMenor(id, L.w, lr[j], rr[j], lo); // la serie que más bajó manda
@@ -2349,7 +2393,7 @@ function plan(si) {
 function target(si, i) { const p = plan(si), L = exOf(si).last; return { w: usaCuerpo(exIdOf(si)) && L?.ws ? L.ws[i] ?? p.w : p.w, r: p.reps[i] ?? p.reps[p.reps.length - 1], why: p.why }; }
 // El RIR que se busca en cada serie: es solo la guía que se lee en la casilla vacía. No se completa solo, porque un RIR que
 // nadie anotó se leía como avance (Franco 2026-12-27): al marcar se elige con un toque, ver rirPideHtml en sesion.js.
-const metaRir = (si, i) => DAY[si].type === 'iso' && i === nS(si) - 1 ? '0' : '1-2';
+const metaRir = (si, i) => SEM_TIPOS[S.semPuesta]?.rir || (rangoLugar(DAY[si], exIdOf(si)) ? '0-1' : null) || DAY[si].type === 'iso' && i === nS(si) - 1 ? '0' : '1-2';
 // Lo escrito en una serie que aún no marcas. El peso vale solo para el ejercicio en que se escribió.
 function preDe(si, i) {
   let p = S.pre[`${si}-${i}`] || {};
@@ -2392,7 +2436,7 @@ const directasSemana = m => (BASE_DIR[m] || 0) + S.logs.filter(l => EX[l.ex].p.i
 function timePlan() {
   const pending = DAY.map((d, si) => si).filter(si => !isDone(si));
   const rows = pending.map(si => ({ si, mins: slotMins(si, nS(si) - logsFor(si).length) }));
-  const cut = new Set();
+  const cut = new Set(S.sinLugar || []);
   if (S.minutes != null) {
     let total = rows.reduce((a, r) => a + r.mins, 0);
     const order = [...rows].filter(r => logsFor(r.si).length === 0 && r.si !== S.si)
@@ -2425,14 +2469,17 @@ const AYUDAS = {
 };
 const conAyuda = k => (S.guia || {})[k] !== false;
 function feedback(si, rir) {
-  const d = DAY[si], n = logsFor(si).length, last = n === nS(si), e = exOf(si), lg = logsFor(si)[n - 1];
-  const bajar = () => lg.w > 0 ? `Para llegar a ${d.reps[0]} la próxima, prueba con ${fmt(toU(pesoMenor(lg.ex, lg.w, lg.r, rir, d.reps[0])))} ${S.unit}.` : 'La próxima, elige algo más liviano.'; // salen de tus repeticiones (Nuzzo 2023)
+  const d = DAY[si], n = logsFor(si).length, last = n === nS(si), e = exOf(si), lg = logsFor(si)[n - 1], [lo] = rangoDe(d, lg.ex);
+  const bajar = () => lg.w > 0 ? `Para llegar a ${lo} la próxima, prueba con ${fmt(toU(pesoMenor(lg.ex, lg.w, lg.r, rir, lo)))} ${S.unit}.` : 'La próxima, elige algo más liviano.'; // salen de tus repeticiones (Nuzzo 2023)
   if (e.last && lg && lg.w > e.last.w) {
-    if (lg.r < d.reps[0]) return { cls:'warn', t:'El salto de peso fue muy grande.', s:`No llegaste al mínimo del rango (${d.reps[0]}). ${bajar()}` };
+    if (lg.r < lo) return { cls:'warn', t:'El salto de peso fue muy grande.', s:`No llegaste al mínimo del rango (${lo}). ${bajar()}` };
     if (rir >= 3) return { cls:'warn', t:'El salto de peso quedó chico.', s:'Te sobraron 3 o más repeticiones. La próxima vez sube un poco más.' };
   }
+  if (SEM_TIPOS[S.semPuesta]?.rir) return rir >= 2 ? { cls:'ok', t:'Bien: esta semana es suave.', s:'Deja 2 a 4 repeticiones en reserva y termina con ganas.' } : { cls:'warn', t:'Esta semana no hace falta llegar tan cerca.', s:'Con el mismo peso, haz 1 o 2 repeticiones menos en la próxima serie.' };
+  // vuelves a un ejercicio que habías dejado, o hoy costó más: la primera serie dice con qué peso seguir
+  if (n === 1 && e.last && lg.r < lo && rir != null && !enSeg(lg.ex)) return { cls:'warn', t:'Hoy ese peso quedó alto.', s: lg.w > 0 ? `Para llegar a ${lo}, sigue con ${fmt(toU(pesoMenor(lg.ex, lg.w, lg.r, rir, lo)))} ${S.unit}.` : 'Sigue con una variante más fácil o con ayuda.' };
   if (d.type === 'comp') {
-    if (rir === 0) return { cls:'bad', t:'Llegaste al fallo en un compuesto.', s:'Quedarte a 1 o 2 del fallo hace crecer parecido y cansa menos.' + (lg.r < d.reps[0] ? ` ${bajar()}` : '') };
+    if (rir === 0) return { cls:'bad', t:'Llegaste al fallo en un compuesto.', s:'Quedarte a 1 o 2 del fallo hace crecer parecido y cansa menos.' + (lg.r < lo ? ` ${bajar()}` : '') };
     if (rir >= 3) return { cls:'warn', t:'Te sobraron 3 o más repeticiones.', s:'En la próxima serie haz más repeticiones o sube el peso, hasta quedar a 1 o 2 del fallo.' };
     return { cls:'ok', t:'Justo en la zona: 1-2 en reserva.', s:'Así sumas estímulo sin quemar las series que siguen.' };
   }
@@ -2445,15 +2492,17 @@ function feedback(si, rir) {
 function progressionNote(si) {
   const d = DAY[si], ls = logsFor(si), e = exOf(si);
   if (ls.length < nS(si)) return null;
-  const l = ls[ls.length - 1], minRir = d.type === 'iso' ? 0 : 1;
-  if (l.r >= d.reps[1] && l.rir != null && l.rir >= minRir && l.rir <= 2) {
+  const l = ls[ls.length - 1], minRir = d.type === 'iso' ? 0 : 1, [lo, hi] = rangoDe(d, l.ex);
+  if (SEM_TIPOS[S.semPuesta]?.rir) return null; // en una semana suave no se sube
+  if (l.r >= hi && l.rir != null && l.rir >= minRir && l.rir <= 2) {
     const st = stepOf(e);
     if (usaCuerpo(l.ex)) {
       const w = l.w < 0 ? Math.min(0, l.w + st) : l.w + st;
       return `Llegaste al tope con ${l.rir} en reserva. Para la próxima, prueba ${pesoCuerpoTxt(toU(w), S.unit).toLowerCase()}.`;
     }
+    if (!(l.w > 0)) return `Llegaste al tope (${hi}). La próxima vez elige una variante más difícil.`;
     const w = pesoMayor(l.ex, l.w);
-    return `La última serie llegó al tope (${d.reps[1]}) con ${l.rir} en reserva. La próxima vez sube a ${fmt(toU(w))} ${S.unit} (+${Math.round((w / l.w - 1) * 100)}%): la última serie debería caer cerca de ${d.reps[0]}.`;
+    return `La última serie llegó al tope (${hi}) con ${l.rir} en reserva. La próxima vez sube a ${fmt(toU(w))} ${S.unit} (+${Math.round((w / l.w - 1) * 100)}%): la última serie debería caer cerca de ${lo}.`;
   }
   return null;
 }
@@ -2654,7 +2703,7 @@ const NAV_ACC = {
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
-const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, EDITAR_ACC, SESION_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
+const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, EDITAR_ACC, SESION_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
@@ -3029,6 +3078,7 @@ function render() {
   ${S.perfilF && !S.perfilF.pagina ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.cambia != null && (vista === 'sesion' || editando) && DAY[S.cambia] ? cambiaSheet() : ''}
+  ${S.lugVer ? lugarSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.semAgrega != null ? semAgregaSheet() : ''}
   ${S.empVer ? empSheet() : ''}

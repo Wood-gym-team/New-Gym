@@ -55,7 +55,7 @@ const pendExTotal = () => Object.values(PEND_EX).reduce((t, n) => t + n, 0);
 // con otro color. Se pueden borrar como cualquier serie; si no se hacen, siguen en el Comodín para otro día.
 function aplicarPend() {
   if (S.pendListo || !PEND_LISTO) return;
-  S.pendListo = true;
+  S.pendListo = true; if (semTipo() !== 'normal') return; // en una semana suave o mínima no se recupera nada
   const r = RUT[S.rut]; if (!r || interna(r) || S.logs.length) return;
   S.extra = S.extra || {}; S.pend = {}; S.pendDia = {};
   const sumar = (si, n) => { S.extra[si] = (S.extra[si] || 0) + n; S.pend[si] = n; };
@@ -152,7 +152,7 @@ function planSemana(delDia = []) {
 }
 // t: series pendientes por músculo; ex: por ejercicio. sinRut: rutina saltada que se va a hacer ahora, se descuenta una vez
 function calcPend(sinRut) {
-  const t = {}, porEx = {}, { ses, ser, sid } = PEND_DATOS;
+  const t = {}, porEx = {}, { ses, ser, sid } = PEND_DATOS; if (semTipo() !== 'normal') return { t, ex: porEx };
   const add = (id, k) => { const e = EX[id]; if (!e) return; porEx[id] = (porEx[id] || 0) + k; e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * .5); };
   ses.forEach(s => {
     if (s.id === sid) return;
@@ -172,6 +172,7 @@ function calcPend(sinRut) {
 // Lo que falta por músculo, sin pasar del mínimo de la semana: lo pendiente y, con plan (lo que viene en la semana),
 // también lo que las rutinas no alcanzan a cubrir de la meta
 function faltaDe(pend, plan) {
+  if (semTipo() !== 'normal') return {};
   const hecho = weekly(false), falta = {};
   Object.keys(META).forEach(m => {
     if (!META[m]) return;

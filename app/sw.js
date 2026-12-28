@@ -12,7 +12,7 @@ const FOTOS = 'gym-fotos-1';
 const PRUEBAS = new URL('pr/', self.registration.scope).pathname;
 const BASE = [
   './', 'index.html', 'catalogo.js', 'muneco.js', 'muneco-3d.js', 'muneco-3d-datos.js', 'armar-rutina.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'errores.js', 'manifest.webmanifest', 'instalar.js', 'cuenta.js', 'progreso.js', 'rachas.js', 'inicio.js', 'burbuja.js',
-  'ejercicios.js', 'filtros.js', 'comodin.js', 'rutinas-base.js',
+  'ejercicios.js', 'filtros.js', 'temporada.js', 'comodin.js', 'rutinas-base.js',
   'semana.js', 'editar-rutina.js', 'arrastrar.js',
   'fuentes.js', 'ciencia.js', 'porque.js', 'sesion.js', 'ritmo.js', 'reloj.js', 'segundos.js', 'resumen.js', 'notas.js', 'guardar.js', 'marcar.js',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',

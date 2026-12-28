@@ -39,8 +39,8 @@ const metaDias = l => {
 const diasDe = l => ACTIV.sem.get(l)?.dias.size || 0;
 // el mismo puntaje de Cumplimiento (cumpSemana), pero para cualquier semana
 function cumpDe(l) {
-  const t = ACTIV.sem.get(l)?.mus || {}, ms = Object.keys(META);
-  return ms.length ? Math.round(ms.reduce((a, m) => a + Math.min(1, Math.round((t[m] || 0) * 10) / 10 / META[m][0]), 0) / ms.length * 100) : 0;
+  const t = ACTIV.sem.get(l)?.mus || {}, ms = Object.keys(META), parte = semMeta(l);
+  return ms.length ? Math.round(ms.reduce((a, m) => a + Math.min(1, Math.round((t[m] || 0) * 10) / 10 / (META[m][0] * parte)), 0) / ms.length * 100) : 0;
 }
 const METAS_RACHA = {
   dias: { nombre: 'Días por semana', cumple: l => diasDe(l) >= metaDias(l) },

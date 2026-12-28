@@ -9,6 +9,7 @@ function viewInicioApp() {
   // antes llevaba a la pestaña Progreso o abría una ventana encima)
   return `
     ${hoyTarjeta()}
+    ${tempInicio()}
     ${fuerzaMini()}
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
@@ -31,7 +32,7 @@ function hoyTarjeta() {
   const libre = !x && !hecho, sig = libre && hoySiguiente(d), crear = libre && sinRutinas();
   // un nombre largo ocupa todo el ancho, con el muñeco y los botones debajo: así se lee completo (Franco 2026-12-26)
   const largo = x && (innerWidth <= 350 ? x.name.length > 24 || /\S{8}/.test(x.name) : x.name.length > 30 || /\S{12}/.test(x.name));
-  const dato = x ? `${x.slots.length} ejercicio${x.slots.length > 1 ? 's' : ''}${largo ? ' · ' : '<br>'}~${rutMins(x.slots)}&nbsp;min`
+  const dato = x ? `${x.slots.length} ejercicio${x.slots.length > 1 ? 's' : ''}${largo ? ' · ' : '<br>'}~${rutMins(x.slots, true)}&nbsp;min`
     : medias ? ser + (medias.auto ? ' Lo que falta quedó en Series pendientes.' : medias.dia != null ? ` Lo que falta se suma el ${SEM_L[medias.dia].toLowerCase()}.` : '')
     : hecho ? 'Tu sesión ya quedó guardada.' : sig ? `Lo próximo: ${sig.dia}, ${esc(sig.x.name).replace(/ · /g, '&nbsp;· ')}` : crear ? 'A mano o según tu objetivo.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Elige una rutina o entrena sin una.';
   // todo en una fila: texto, muñeco y los botones en columna a la derecha, para que no ocupe tanto (Franco 2026-12-24)
@@ -65,7 +66,7 @@ function hoyPlan(d) {
   // se cuentan los entrenamientos: si cambiaste la rutina del día por otra, esa vale y no se insiste
   const x = ses.length < plan.length && plan.find(r => !hechas.includes(r));
   if (x) return { x, queda: true, hecho: true };
-  const series = r => ses.reduce((t, h) => t + (RUT[h.k] === r ? h.n : 0), 0), total = r => setsRut(RUT.indexOf(r));
+  const series = r => ses.reduce((t, h) => t + (RUT[h.k] === r ? h.n : 0), 0), total = r => r.slots.reduce((a, d) => a + serSem(d.sets), 0);
   const r = hechas.find(r => r && !interna(r) && series(r) < total(r) * .8);
   // si no quedó nada pendiente (ya llegaste al mínimo de esos músculos), no hay nada que completar
   const medias = r && Object.keys(faltaDe(PEND)).length && { n: series(r), de: total(r), auto, dia: !auto && comDiaConRut() && semRecup() > d ? semRecup() : null };
@@ -178,13 +179,14 @@ function bodyContenido() {
 
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
 // Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento' };
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento', temporada: 'Tu temporada' };
 // páginas que no son de Inicio: en qué pestaña viven
 const PAG_TAB = { admin: 'cuenta', perfil: 'cuenta', guia: 'cuenta', aviso: 'cuenta', resumen: 'hoy' };
 function pagInicio() {
   const k = S.pag, d = cumpDatos();
   const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
     : k === 'cump' ? `<section class="inicio-seccion">${cumpDetalle(d)}</section>`
+    : k === 'temporada' ? `<section class="inicio-seccion temp-pag">${tempContenido()}</section>`
     : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
     : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`
     : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
@@ -208,7 +210,7 @@ function pagInicio() {
 const INICIO_ACC = {
   // páginas de Inicio (Italo 2026-12-21): se abren como Editar rutina, sin ventana encima ni cambio de pestaña
   pag(v) { S.pag = v; if (v === 'mus') S.bodyMode = 'semana'; if (v === 'cump') S.calWeek = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
-  pagCerrar() { if (S.pag === 'informe') { CUENTA_ACC.hsSalir(); return true; } if (S.pag === 'metas') { act('metasCerrar'); return true; } if (S.pag === 'perfil') { CUENTA_ACC.perfilCerrar(); return true; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
+  pagCerrar() { S.tempFinConf = false; if (S.pag === 'temporada' && S.tempF) { S.tempF = null; if (S.temporada) return; } if (S.pag === 'informe') { CUENTA_ACC.hsSalir(); return true; } if (S.pag === 'metas') { act('metasCerrar'); return true; } if (S.pag === 'perfil') { CUENTA_ACC.perfilCerrar(); return true; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
   // una barra de Cumplimiento abre su página en esa semana; el recuadro, en la actual
   calVer(v) { INICIO_ACC.pag('cump'); S.calWeek = +v; S.cumpRange = 1; },
   bodyOpen(v) { S.bodySheet = true; if (v) S.bodyMode = v; },

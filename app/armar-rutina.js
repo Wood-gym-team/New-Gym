@@ -6,6 +6,7 @@
 //     minutos: 45, 60 o 75 por sesión
 //     objetivo: 'musculo' | 'fuerza' | 'forma' | 'peso'
 //     series: series semanales por músculo a las que apunta; si no viene, las del objetivo
+//     ondula: true alterna días pesados y medios entre rutinas del mismo tipo (para fuerza)
 //     foco: zonas a priorizar, [] = equilibrado ('Pecho', 'Espalda', 'Pierna', 'Gluteo', 'Hombros', 'Brazos', 'Abdomen')
 //     costo, cambio: minutos de una serie de un ejercicio (función) y de cambiar de ejercicio; si no vienen, los de partida
 //     EX: catálogo (CATALOGO.EX), META: mínimo y máximo de series semanales por músculo
@@ -139,7 +140,8 @@
       sets = Math.min(sets, Math.floor((minutos - r.minutos - cambio) / costoSerie(e)));
       if (sets < 2) return false;
       usosTipo[tipo] = (usosTipo[tipo] || 0) + 1;
-      r.slots.push({ tipo, alts, sets, reps: [...(e.comp ? obj.comp : obj.iso)] });
+      const medio = pref0.ondula && r.vez % 2 === 1; // fuerza ondulante: un día pesado y otro medio (Moesgaard 2022)
+      r.slots.push({ tipo, alts, sets, reps: [...(e.comp ? (medio ? OBJETIVOS.musculo.comp : obj.comp) : obj.iso)] });
       r.series += sets; r.minutos += cambio + sets * costoSerie(e);
       Object.entries(aporte(alts[0], sets)).forEach(([m, v]) => { if (m in falta) falta[m] -= v; });
       return true;

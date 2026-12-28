@@ -124,18 +124,22 @@ const BASE_ACC = {
   },
   baseUsar(v) {
     const p = v === 'armado' ? (S.base && baseArmado()) : BASE_RUT[+v]; if (!p) return;
-    const at = RUT.findIndex(interna), ins = at < 0 ? RUT.length : at, usados = RUT.map(r => r.name);
-    const libre = n => { let m = n, i = 2; while (usados.includes(m)) m = `${n} ${i++}`; usados.push(m); return m; };
-    const nuevas = p.rutinas.map(r => ({ id: nuevoId(), name: libre(r.n), last: null,
-      slots: r.slots.map(d => ({ ...nuevoSlot(d.alts[0]), sets: d.sets, reps: [...d.reps], alts: d.alts.filter(x => EX[x]) })) }));
-    // la "Rutina 1" vacía con que parte una cuenta nueva se reemplaza
-    const vacia = RUT.findIndex(r => !interna(r) && !r.slots.length && r.name === 'Rutina 1');
-    RUT.splice(ins, 0, ...nuevas); if (at >= 0 && S.rut >= at) S.rut += nuevas.length;
-    if (vacia >= 0 && RUT.filter(r => !interna(r)).length > nuevas.length && rutCanDel(vacia) && !enCurso(vacia)) {
-      const id = RUT[vacia].id;
-      enCola(() => DB.rutinas.borrar(id)); delete guardados[id]; RUT.splice(vacia, 1); if (S.rut > vacia) S.rut--;
-    }
-    S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === nuevas[0].id); window.scrollTo(0, 0);
-    setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${nuevas[0].id}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
+    const ids = guardarRutinas(p.rutinas);
+    S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === ids[0]); window.scrollTo(0, 0);
+    setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${ids[0]}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
   },
 };
+// Suma rutinas armadas a las de la persona, con un nombre que no se repita. Devuelve sus id.
+function guardarRutinas(rutinas) {
+  const at = RUT.findIndex(interna), ins = at < 0 ? RUT.length : at, usados = RUT.map(r => r.name);
+  const libre = n => { let m = n, i = 2; while (usados.includes(m)) m = `${n} ${i++}`; usados.push(m); return m; };
+  const nuevas = rutinas.map(r => ({ id: nuevoId(), name: libre(r.n), last: null, slots: slotsDe(r) }));
+  // la "Rutina 1" vacía con que parte una cuenta nueva se reemplaza
+  const vacia = RUT.findIndex(r => !interna(r) && !r.slots.length && r.name === 'Rutina 1');
+  RUT.splice(ins, 0, ...nuevas); if (at >= 0 && S.rut >= at) S.rut += nuevas.length;
+  if (vacia >= 0 && RUT.filter(r => !interna(r)).length > nuevas.length && rutCanDel(vacia) && !enCurso(vacia)) {
+    const id = RUT[vacia].id;
+    enCola(() => DB.rutinas.borrar(id)); delete guardados[id]; RUT.splice(vacia, 1); if (S.rut > vacia) S.rut--;
+  }
+  return nuevas.map(r => r.id);
+}
