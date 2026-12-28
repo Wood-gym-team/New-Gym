@@ -28,7 +28,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Barra del entrenamiento en curso y aviso a las 5 horas: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia que la app cerrara sola una sesión tras 12 horas sin movimiento. Mirar en Android que la barra no destelle al deslizar.
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sustitutos: que Italo o alguien que sepa de biomecánica revise las 92 familias** (2026-12-27, `docs/sustitutos.md`), y pasar el conector de IA a esas familias.
-- [ ] **Sustitutos, músculos secundarios** (Franco, 2026-12-27, va en otro PR): el movimiento y el principal son obligatorios, los secundarios solo ordenan y no hay terciarios. Revisar las 36 sugerencias (de 888) que no comparten ningún secundario, las fichas que no calzan (la búlgara lista aductores y la búlgara en Smith no) y si plancha y escaladores se separan. Cambiar secundarios mueve el volumen semanal.
+- [ ] **Sustitutos por porcentaje y su comparación visual: probarlo en iPhone y Android y contarle a Italo** (Franco, 2026-12-28, `docs/sustitutos.md`). Los pesos (60 % movimiento, 40 % músculos) se publicaron como los propuso Claude; Franco no habló de ellos en particular.
+- [ ] **Sustitutos, músculos secundarios** (Franco, 2026-12-27, va en otro PR): el movimiento y el principal son obligatorios, los secundarios solo ordenan (hecho el 2026-12-28) y no hay terciarios. Revisar las 36 sugerencias (de 888) que no comparten ningún secundario, las fichas que no calzan (la búlgara lista aductores y la búlgara en Smith no) y si plancha y escaladores se separan. Cambiar secundarios mueve el volumen semanal.
 - [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
 - [ ] **Entrenamiento, lo que sigue** (auditado con la skill de UX/UI, 2026-12-27; Franco pidió primero los errores):
@@ -109,6 +110,43 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Cambian de nombre:** `logo.png` y `marca-gym.png` pasan a `.webp`. El ámbar `--marca-ambar` sigue igual, lo usa «Entrenamiento rápido».
 - **Queda pendiente:** contarle a Italo y ver el ícono en iPhone y Android.
 - **Commit:** el de esta entrada (rama `claude/project-thread-loqw8n`).
+## 2026-12-28 · Claude (hilo "Ordenar ejercicios sustitutos por parentesco") · Franco aprueba publicar los sustitutos por porcentaje
+
+- Franco vio las dos barras y las citas con números y pidió fusionar: "dale si me gusta, mergea". PR 255.
+- Pendiente: probarlo en iPhone y Android y contarle a Italo.
+
+## 2026-12-28 · Claude (hilo "Ordenar ejercicios sustitutos por parentesco") · Dos barras en vez del radar, y citas con números
+
+- A Franco le gustó la dirección, pero el radar no se entendía a la primera. Ahora son «Mismo movimiento» y «Mismos músculos», con los dos ejercicios lado a lado y una frase. Volvió `movimiento` a `data/sustitutos.json`, más corto.
+- Citas: solo si el estudio midió justo esos dos ejercicios, con el número de cada uno. Por eso `data/estudios.json` ahora va por ejercicio (11 tablas) y sale en 19 de las 888 sugerencias.
+- Pendiente: que Franco dé el sí para publicar, probarlo en celulares y contarle a Italo. PR 255.
+
+## 2026-12-28 · Claude (hilo "Ordenar ejercicios sustitutos por parentesco") · Comparación visual en vez de texto
+
+- Franco encontró larga y confusa la explicación, y que las citas no tenían sentido. Ahora es un radar, los músculos de los dos ejercicios lado a lado y etiquetas cortas (`app/porque.js`).
+- Citas: una sola, y solo si compara justo esos dos ejercicios. Salieron las generales y las que no se entendían solas: quedan 19 en `data/estudios.json`. Ya no existe `movimiento` en `data/sustitutos.json`, de la entrada anterior.
+- Pendiente: que Franco dé el sí para publicar, probarlo en celulares y contarle a Italo. PR 255.
+
+## 2026-12-28 · Claude (hilo "Ordenar ejercicios sustitutos por parentesco") · Por qué se parece cada sustituto
+
+- Franco pidió que al apretar un sustituto se vea por qué se parece y de dónde sale el porcentaje, con estudios reales. En «Cámbialo por», tocar uno abre el detalle y se cambia con «Cambiar por este»: es un toque más que antes. En la ficha de un sustituto sale lo mismo.
+- Nuevos: `app/porque.js`, `data/estudios.json` (27 estudios abiertos y leídos) y `movimiento` en cada familia de `data/sustitutos.json`. El porcentaje no cambió: se separó en `movCambia` y `musCuenta` para que la explicación y el orden usen la misma cuenta.
+- Corregido en `docs/sustitutos.md`: el estudio del curl predicador (2025) no encontró crecimiento en zonas distintas, como decía.
+- Pendiente: que Franco confirme los pesos, probarlo en celulares y contarle a Italo. PR 255.
+
+## 2026-12-28 · Claude (hilo «Ordenar ejercicios sustitutos por parentesco», pedido por Franco) · Sustitutos por porcentaje de parecido
+
+- **Qué se hizo:** corrige la entrada de abajo, que no llegó a `main` sola. Franco pidió que el orden sea por porcentaje, según movimiento y músculos y con base en estudios. Cada sustituto muestra su % en «Cámbialo por» y en la ficha. La fórmula y los estudios están en `docs/sustitutos.md`.
+- **Ojo:** los estudios dicen qué diferencias importan, pero los pesos son nuestros.
+- **Queda pendiente:** que Franco confirme los pesos, probarlo en celulares y contarle a Italo.
+- **Commit:** el de esta entrada (rama `claude/project-thread-0pzwzy`).
+
+## 2026-12-28 · Claude (hilo «Ordenar ejercicios sustitutos por parentesco», pedido por Franco) · Sustitutos ordenados por parentesco
+
+- **Qué se hizo:** dentro de su familia, los sustitutos van así: el mismo ejercicio con otro equipo, después los que comparten más músculos secundarios, y el equipo parecido desempata. Grupos nuevos `mismo_ejercicio` en `data/sustitutos.json`. En 138 de los 361 cambian las tres primeras sugerencias o su orden.
+- **Por qué no van primero los secundarios:** se probó, y alejaba la búlgara de la búlgara en Smith por diferencias en las fichas (`docs/sustitutos.md`).
+- **Queda pendiente:** que Franco confirme el criterio y contarle a Italo. Las fichas de músculos secundarios no se tocaron.
+- **Commit:** el de esta entrada (rama `claude/project-thread-0pzwzy`).
 
 ## 2026-12-28 · Claude (hilo «Aclarar tabla de series al deslizar», pedido por Franco) · Los títulos de la tabla de series quedan fijos
 

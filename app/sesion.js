@@ -205,15 +205,22 @@ function cambiaFila(si, mueve) {
       ${boton ? `<div class="ej-lado"><button class="ej-cambia" data-a="cambia" data-v="${si}"><span class="small muted">¿Está ocupado o no puedes hacer este ejercicio?</span><span class="ej-pas">${CAMBIA_ICO}<b>Cambiar a un ejercicio sustituto</b></span></button>${mueve ? '<button class="sec-link ej-ocultar" data-a="cambiaVer">Ocultar mensaje</button>' : ''}</div>` : cambiaFlechas(si)}</div>`;
 }
 function cambiaSheet() {
-  const si = S.cambia, d = DAY[si], k = altIdx(si), mios = d.alts.map((id, j) => [id, j]).filter(([, j]) => j !== k);
+  const si = S.cambia, d = DAY[si], k = altIdx(si), ppal = d.alts[0], par = id => parecidoHtml(ppal, id);
+  // tocar uno muestra por qué se parece, con el botón para cambiar (Franco 2026-12-28; antes un toque cambiaba al tiro)
+  const fila = (id, a, v) => { const va = S.cambiaAbre === id;
+    return altFila(id, null, 'cambiaVe', id, '', par(id), '', va) + (va ? `<div class="cambia-det"><button class="btn primary block" data-a="${a}" data-v="${v}">Cambiar por este</button>${id === ppal ? '<p class="small muted cambia-dif">Es tu ejercicio principal: los demás se comparan con él.</p>' : porqueHtml(ppal, id)}</div>` : '');
+  };
+  // de mayor a menor parecido; en la rutina quedan como la persona los puso
+  const mios = d.alts.map((id, j) => [id, j]).filter(([, j]) => j !== k).sort((x, y) => (x[1] ? parecido(ppal, x[0]) : 999) < (y[1] ? parecido(ppal, y[0]) : 999) ? 1 : -1);
   const otros = d.alts.length < MAXALT ? sugAlts(d, Math.max(2, 4 - mios.length)) : [];
   // los parecidos salen solo si hay pocos sustitutos de verdad
   const cerca = d.alts.length < MAXALT ? sugCerca(d, 2 - sirvenOcupado(d, [...mios.map(x => x[0]), ...otros])) : { ids: [] };
   return `<div class="sheet-bg" data-a="cambiaNo"><div class="sheet pick cambia-sheet" data-a="noop">
     <span class="eyebrow">En vez de ${esc(exOf(si).n)}</span><h2>Cámbialo por</h2>
-    ${mios.length ? `<div class="alts">${mios.map(([id, j]) => altFila(id, null, 'cambiaA', j)).join('')}</div>` : ''}
-    ${otros.length ? `${mios.length ? '<span class="eyebrow alt-sec">También sirven</span>' : ''}<div class="alts">${otros.map(id => altFila(id, null, 'cambiaPor', id)).join('')}</div>` : ''}
-    ${cerca.ids.length ? `<span class="eyebrow alt-sec">Parecidos, no iguales</span><p class="small muted cambia-dif">${cerca.d}</p><div class="alts">${cerca.ids.map(id => altFila(id, null, 'cambiaPor', id)).join('')}</div>` : ''}
+    ${mios.length + otros.length + cerca.ids.length ? `<p class="small muted cambia-dif">${k ? `% de parecido con ${esc(EX[ppal].n)}, tu ejercicio principal. Toca uno para ver por qué.` : 'Por parecido en movimiento y músculos. Toca uno para ver por qué.'}</p>` : ''}
+    ${mios.length ? `<div class="alts">${mios.map(([id, j]) => fila(id, 'cambiaA', j)).join('')}</div>` : ''}
+    ${otros.length ? `${mios.length ? '<span class="eyebrow alt-sec">También sirven</span>' : ''}<div class="alts">${otros.map(id => fila(id, 'cambiaPor', id)).join('')}</div>` : ''}
+    ${cerca.ids.length ? `<span class="eyebrow alt-sec">Parecidos, no iguales</span><p class="small muted cambia-dif">${cerca.d}</p><div class="alts">${cerca.ids.map(id => fila(id, 'cambiaPor', id)).join('')}</div>` : ''}
     ${mios.length + otros.length + cerca.ids.length ? '' : '<p class="small muted cambia-dif">Ningún otro ejercicio hace este mismo movimiento.</p>'}
     <button class="btn ghost block" data-a="cambiaMas">${d.alts.length < MAXALT ? 'Buscar otro ejercicio' : 'Editar mis opciones'}</button>
     ${d.alts.length > 1 && d.alts.length < MAXALT ? '<button class="sec-link small cambia-orden" data-a="altSheet">Ordenar mis opciones</button>' : ''}
@@ -444,7 +451,13 @@ const SESION_ACC = {
     if (!abre || S.busy[id]) ponerOpcion(si, k);
     if (abre) { S.exInfo = id; S.exInfoSlot = si; } // siempre, también si estaba marcada ocupada (Franco 2026-12-27)
   },
-  cambia(v) { const j = +v; if (!DAY[j]) return; if (j !== S.si) { S.si = j; S.draft = makeDraft(j); } S.cambia = j; },
+  cambia(v) { const j = +v; if (!DAY[j]) return; if (j !== S.si) { S.si = j; S.draft = makeDraft(j); } S.cambia = j; S.cambiaAbre = null; },
+  // se abre de a uno; el que tocaste se queda bajo el dedo aunque se cierre otro más arriba
+  cambiaVe(v) {
+    const fila = () => document.querySelector(`.cambia-sheet [data-a="cambiaVe"][data-v="${v}"]`), y = fila()?.getBoundingClientRect().top;
+    S.cambiaAbre = S.cambiaAbre === v ? null : v;
+    queueMicrotask(() => { const f = fila(); if (f && y != null) { f.closest('.sheet').scrollTop += f.getBoundingClientRect().top - y; f.focus({ preventScroll: true }); } });
+  },
   cambiaNo() {},
   cambiaVer() {
     const ver = !conAyuda('cambiar'); guiaGuardar({ cambiar: ver });

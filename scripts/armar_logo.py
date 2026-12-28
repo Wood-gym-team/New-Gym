@@ -3,8 +3,8 @@
 
     python3 scripts/armar_logo.py
 
-Lee disenos/logo/oficial/logo-oficial.jpg, recorta la escultura y las letras (el fondo casi negro pasa a
-transparente) y escribe los archivos de app/iconos/ y disenos/logo/oficial/. Necesita Pillow y numpy.
+Lee de disenos/logo/oficial/ la escultura (escultura-oficial.jpg) y el nombre (logo-oficial.jpg), los recorta (el
+fondo casi negro pasa a transparente) y escribe los archivos de app/iconos/ y disenos/logo/oficial/. Necesita Pillow y numpy.
 Si cambia el dibujo, sube también el ?v= de los íconos en app/manifest.webmanifest y app/index.html: con la
 misma dirección, Chrome no cambia el ícono de quien ya instaló la app.
 """
@@ -17,10 +17,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 OFICIAL = RAIZ / "disenos/logo/oficial"
 ICONOS = RAIZ / "app/iconos"
 FONDO = (25, 25, 25)  # el mismo fondo oscuro que ya tenía el ícono
-# Zonas del logo original (izquierda, arriba, derecha, abajo)
-ESCULTURA = (270, 480, 880, 1035)
-WOOD = (930, 640, 1819, 870)
-GYM = (1819, 640, 2410, 870)
+# Zonas de cada imagen (izquierda, arriba, derecha, abajo)
+ESCULTURA = (330, 400, 1720, 1660)
+WOOD = (915, 590, 1760, 950)
+GYM = (1760, 590, 2415, 950)
 
 
 def recortar(original, zona, desde, hasta, maciza=False):
@@ -31,7 +31,7 @@ def recortar(original, zona, desde, hasta, maciza=False):
     rgb = np.asarray(original.crop(zona)).astype(np.float32)
     alfa = np.clip((rgb[..., 0] - desde) / (hasta - desde), 0, 1)
     if maciza:
-        afuera = Image.fromarray(np.where(alfa < .25, 255, 0).astype(np.uint8)).copy()  # sin copy() no se deja pintar
+        afuera = Image.fromarray(np.where(alfa < .06, 255, 0).astype(np.uint8)).copy()  # sin copy() no se deja pintar
         ImageDraw.floodfill(afuera, (0, 0), 128)
         afuera = Image.fromarray(np.where(np.asarray(afuera) == 128, 255, 0).astype(np.uint8))
         borde = np.asarray(afuera.filter(ImageFilter.MaxFilter(5))) > 0
@@ -65,7 +65,7 @@ def en_cuadro(im, lado, parte, fondo=None):
 
 def main():
     original = Image.open(OFICIAL / "logo-oficial.jpg").convert("RGB")
-    escultura = recortar(original, ESCULTURA, 18, 130, maciza=True)
+    escultura = recortar(Image.open(OFICIAL / "escultura-oficial.jpg").convert("RGB"), ESCULTURA, 18, 130, maciza=True)
     escultura = escultura.crop(escultura.getchannel("A").getbbox())
     wood, gym = recortar(original, WOOD, 20, 235), recortar(original, GYM, 20, 130, maciza=True)
     # Las dos partes del nombre comparten arriba y abajo, para que las letras queden a la misma altura.
@@ -80,15 +80,15 @@ def main():
     en_cuadro(escultura, 256, 1).save(ICONOS / "favicon.ico", sizes=[(n, n) for n in (16, 24, 32, 48, 64, 256)])
     ajustar(escultura, alto=216).save(ICONOS / "logo.webp", quality=90, method=6)
 
-    # WOOD es una máscara: la app la pinta con el color del texto de cada tema. GYM lleva su madera.
-    chica = ajustar(wood, alto=96)
+    # Wood es una máscara: la app la pinta con el color del texto de cada tema. Gym lleva su madera.
+    chica = ajustar(wood, alto=112)
     mascara = Image.new("RGBA", chica.size, (255, 255, 255, 0))
     mascara.putalpha(chica.getchannel("A"))
     mascara.save(ICONOS / "marca-wood.png", optimize=True)
-    ajustar(gym, alto=96).save(ICONOS / "marca-gym.webp", quality=90, method=6)
+    ajustar(gym, alto=112).save(ICONOS / "marca-gym.webp", quality=90, method=6)
 
     escultura.save(OFICIAL / "escultura-transparente.png", optimize=True)
-    en_cuadro(escultura, 512, .84, FONDO).save(OFICIAL / "icono-oscuro-512.png", optimize=True)
+    en_cuadro(escultura, 1024, .84, FONDO).save(OFICIAL / "icono-oscuro-1024.png", optimize=True)
     for f in ("marca-wood.png", "marca-gym.webp", "logo.webp"):
         print(f, Image.open(ICONOS / f).size)
 
