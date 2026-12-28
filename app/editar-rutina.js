@@ -97,35 +97,42 @@ function altSoltar(d, src, t) {
 
 // ---------- Sustitutos (Franco 2026-12-27) ----------
 // Cada ejercicio está en una familia (data/sustitutos.json): misma articulación que manda, mismo músculo principal y posición
-// parecida. Dentro de ella van por parentesco con el principal (2026-12-28), y cada paso pesa más que todos los de abajo:
-//   1. que sirva: ni la misma máquina, ni muy liviano, ni levantar todo el cuerpo
-//   2. que sea el mismo ejercicio con otro equipo (mismo_ejercicio), y las bandas después
-//   3. cuántos músculos secundarios comparten
-//   4. equipo parecido, sin repetir equipo, y cansancio
-// El criterio y los estudios: docs/sustitutos.md.
+// parecida. Dentro de ella van por porcentaje de parecido con el principal (Franco 2026-12-28): 60 % el movimiento y 40 % los
+// músculos. Los pesos son nuestros, no de un estudio; el criterio, los estudios y lo que no está probado: docs/sustitutos.md.
 const FATIGA = { baja: 0, media: 1, alta: 2 }, CERCA = CATALOGO.CERCA;
 const EQ_TIPO = { Barra: 'libre', Mancuernas: 'libre', Smith: 'guiado', 'Máquina': 'guiado', Polea: 'guiado', 'Sin máquina': 'cuerpo', 'Banda elástica': 'banda' };
-// 0 el mismo; 1 del mismo tipo (la Smith también se parece a la barra); 2 otro
-const eqDist = (a, b) => a === b ? 0 : (EQ_TIPO[a] || a) === (EQ_TIPO[b] || b) || (a === 'Smith' && b === 'Barra') || (a === 'Barra' && b === 'Smith') ? 1 : 2;
-function costoCambio(a, b) {
-  const todos = new Set([...a.s, ...b.s]), comunes = a.s.filter(m => b.s.includes(m)).length;
-  const noSirve = ((a.fac || 0) !== (b.fac || 0) ? 8 : 0) // muy liviano para el que reemplaza (lo muy difícil ni se ofrece)
-    + (b.eq === 'Sin máquina' && b.cuerpo && !a.cuerpo ? 4 : 0) // levantar todo el cuerpo: no cualquiera pasa del jalón a la dominada
-    + (a.pu && a.pu === b.pu ? 6 : 0); // la misma máquina: si está ocupada no sirve
-  return noSirve * 1000 + (a.mej && a.mej === b.mej ? 0 : 200) + (b.eq === 'Banda elástica' && a.eq !== b.eq ? 300 : 0) + ((a.dif || 0) !== (b.dif || 0) ? 100 : 0) + (!a.seg !== !b.seg ? 100 : 0)
-    + (todos.size ? (1 - comunes / todos.size) * 150 : 0)
-    + eqDist(a.eq, b.eq) + Math.abs(FATIGA[a.fat] - FATIGA[b.fat]) * 1.5 + (a.comp !== b.comp ? 1.5 : 0) + (!a.lado !== !b.lado ? 1 : 0) - (b.b ? 0.8 : 0);
+// 0 el mismo; 1 del mismo tipo (la Smith también se parece a la barra); 2 otro; 3 banda, que cambia la resistencia en el recorrido
+const eqDist = (a, b) => a === b ? 0 : a === 'Banda elástica' || b === 'Banda elástica' ? 3 : (EQ_TIPO[a] || a) === (EQ_TIPO[b] || b) || (a === 'Smith' && b === 'Barra') || (a === 'Barra' && b === 'Smith') ? 1 : 2;
+const mueveCuerpo = e => e.eq === 'Sin máquina' || !!e.cuerpo;
+// Cuánto del movimiento se conserva, de 0 a 1
+function parecidoMov(a, b) {
+  return Math.max(0, 1 - (a.g !== b.g ? 0.5 : a === b || (a.mej && a.mej === b.mej) ? 0 : 0.3) // otra familia; misma familia con otro ángulo, agarre o postura; el mismo con otro equipo
+    - (!a.lado !== !b.lado ? 0.1 : 0)               // a dos brazos o piernas, o a uno
+    - (mueveCuerpo(a) !== mueveCuerpo(b) ? 0.15 : 0) // se mueve el cuerpo, o se mueve la carga
+    - (!a.seg !== !b.seg ? 0.2 : 0)                 // se aguanta, o se repite
+    - [0, 0.03, 0.06, 0.12][eqDist(a.eq, b.eq)]);
 }
-// Los n mejores de esas familias. Entre parientes iguales, cada uno que entra encarece repetir su equipo: así salen variados.
+// Cuánto coincide el estímulo, de 0 a 1: principal 1 y secundario 0,5, igual que en las series de la semana. La carga muy liviana baja a la mitad.
+function parecidoMus(a, b) {
+  const x = {}, y = {}; a.s.forEach(m => { x[m] = 0.5; }); a.p.forEach(m => { x[m] = 1; }); b.s.forEach(m => { y[m] = 0.5; }); b.p.forEach(m => { y[m] = 1; });
+  let comun = 0, total = 0; new Set([...Object.keys(x), ...Object.keys(y)]).forEach(m => { comun += Math.min(x[m] || 0, y[m] || 0); total += Math.max(x[m] || 0, y[m] || 0); });
+  return comun / total * ((a.fac || 0) !== (b.fac || 0) ? 0.5 : 1);
+}
+const parecido = (idA, idB) => { const a = EX[idA], b = EX[idB]; return Math.round(60 * parecidoMov(a, b) + 40 * parecidoMus(a, b)); };
+const mismaMaquina = (a, b) => !!a.pu && a.pu === b.pu;
+// Lo que se ve a la derecha de cada sustituto. Con la misma máquina lo dice, porque esa va al final aunque se parezca más.
+const parecidoHtml = (idA, id) => `<span class="alt-par">${idA === id ? 'Principal' : `${parecido(idA, id)} %`}${idA !== id && mismaMaquina(EX[idA], EX[id]) ? '<small>misma máquina</small>' : ''}</span>`;
+// Los n mejores de esas familias, de mayor a menor parecido. La misma máquina va solo si no alcanza con los demás: ocupada no sirve.
+// Con el mismo porcentaje van antes los que no repiten equipo, los que cansan parecido y los más comunes.
 function mejoresCambios(d, familias, n, fuera = []) {
   const a = EX[d.alts[0]]; if (!a) return [];
-  const no = [...d.alts, ...(d.noSug || []), ...fuera], eqs = d.alts.map(x => EX[x] && EX[x].eq), pus = [], res = [];
+  const no = [...d.alts, ...(d.noSug || []), ...fuera], eqs = d.alts.map(x => EX[x] && EX[x].eq), res = [];
   const xs = Object.entries(EX).filter(([id, e]) => !no.includes(id) && familias.includes(e.g) && e.p[0] === a.p[0] && (!e.dif || a.dif))
-    .map(([id, e]) => ({ id, eq: e.eq, pu: e.pu, c: costoCambio(a, e) + familias.indexOf(e.g) * 400 }));
+    .map(([id, e]) => ({ id, eq: e.eq, c: (mismaMaquina(a, e) ? 1e6 : 0) - parecido(d.alts[0], id) * 1000 + familias.indexOf(e.g) * 100 + Math.abs(FATIGA[a.fat] - FATIGA[e.fat]) - (e.b ? 0.8 : 0) }));
   while (res.length < n && xs.length) {
-    const pt = x => x.c + eqs.filter(q => q === x.eq).length * 3 + (x.pu && pus.includes(x.pu) ? 3 : 0); let k = 0;
+    const pt = x => x.c + eqs.filter(q => q === x.eq).length * 3; let k = 0;
     xs.forEach((x, i) => { if (pt(x) < pt(xs[k])) k = i; });
-    const [x] = xs.splice(k, 1); res.push(x.id); eqs.push(x.eq); pus.push(x.pu);
+    const [x] = xs.splice(k, 1); res.push(x.id); eqs.push(x.eq);
   }
   return res;
 }

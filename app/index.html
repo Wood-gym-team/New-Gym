@@ -1049,7 +1049,7 @@ main.app.pasando { opacity: 0; }
 .exa-mus { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e3); align-items: center; }
 .exa-mus .exi-fig { margin: 0; gap: var(--e1); }
 .exa-mus .exi-fig .bf-fig .bodyfig { height: 112px; }
-.exa .alt-f { grid-template-columns: 72px minmax(0, 1fr); }
+.exa .alt-f { grid-template-columns: 72px minmax(0, 1fr) auto; }
 .exa .alt-f .alt-pic { width: 72px; height: 48px; }
 .exa .alt-f > span:last-child:empty { display: none; }
 .exa-volver { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; padding: 0 var(--e3) 0 0; border: 0; background: none; color: var(--accent); font-size: var(--t-texto); font-weight: 600; }
@@ -1118,7 +1118,9 @@ main.app.pasando { opacity: 0; }
 .ej-pas svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ej-pas b { min-width: 0; font-size: var(--t-texto); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .ej-cambia:active .ej-pas { transform: scale(.97); background: color-mix(in srgb, var(--ink) 14%, transparent); }
-.cambia-sheet .alt-f { grid-template-columns: 56px minmax(0, 1fr); }
+.cambia-sheet .alt-f { grid-template-columns: 56px minmax(0, 1fr) auto; }
+.alt-par { font-weight: 600; font-size: var(--t-texto); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.alt-par small { display: block; font-weight: 400; font-size: var(--t-chico); color: var(--muted); }
 .cambia-sheet .alt-f .alt-pic { width: 56px; height: 44px; }
 .cambia-sheet .alt-f > span:last-child:empty { display: none; }
 .cambia-dif { margin: 0; }

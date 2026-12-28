@@ -1143,12 +1143,16 @@ const PRUEBAS = {
     await hay('press_banca_barra', ['press_banca_mancuernas', 'press_banca_maquina'], ['flexiones_pared', 'press_cerrado_barra']);
     await hay('jalon_pecho', ['dominadas_asistidas'], ['muscle_up', 'dominada_arquera']);
     igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const a = EX[id]; return sugAlts({ alts: [id] }, 9).some(x => EX[x].g !== a.g || EX[x].p[0] !== a.p[0] || EX[x].dif && !a.dif); })), [], 'ninguno se sale de su familia');
-    // por parentesco: primero el mismo ejercicio con otro equipo, después los que comparten más músculos secundarios
+    // por porcentaje de parecido (Franco 2026-12-28): 60 % movimiento y 40 % músculos, de mayor a menor
+    igual(await pg.evaluate(() => [['press_banca_barra', 'press_banca_mancuernas'], ['bulgara', 'bulgara_smith'], ['bulgara', 'zancadas'], ['jalon_pecho', 'dominadas_asistidas']].map(x => parecido(...x))), [98, 86, 82, 79], 'porcentajes');
+    igual(await pg.evaluate(() => Object.keys(EX).filter(id => parecido(id, id) !== 100 || Object.keys(EX).some(x => parecido(id, x) !== parecido(x, id)))), [], 'consigo mismo 100, e igual en los dos sentidos');
+    igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const s = sugAlts({ alts: [id] }, 9).filter(x => !mismaMaquina(EX[id], EX[x])); return s.some((x, i) => i && parecido(id, x) > parecido(id, s[i - 1])); })), [], 'siempre de mayor a menor');
     const orden = async (id, ids) => igual(await sug(id), ids, `orden de ${id}`);
     await orden('bulgara', ['bulgara_smith', 'zancadas', 'zancada_pie_elevado']);
     await orden('press_cerrado_mancuernas', ['press_cerrado_barra', 'press_cerrado_smith', 'flexiones_diamante']);
-    await orden('dominadas_supinas', ['jalon_supino', 'dominadas_asistidas', 'jalon_arrodillado']);
     igual(await pg.evaluate(() => sugAlts({ alts: ['plancha'] }, 3)[0]), 'bicho_muerto', 'plancha: antes el quieto que los escaladores');
+    // los de la rutina también van por porcentaje, y el orden guardado no cambia
+    igual(await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('bulgara')); DAY[0].alts = ['bulgara', 'zancada_barra', 'bulgara_smith']; S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return [[...document.querySelectorAll('.cambia-sheet [data-a="cambiaA"]')].map(x => [x.dataset.v, x.querySelector('.alt-par').textContent]), DAY[0].alts]; }), [[['2', '86 %'], ['1', '70 %']], ['bulgara', 'zancada_barra', 'bulgara_smith']], 'los míos, ordenados');
     // pocos iguales: se ofrecen parecidos aparte, y dice qué cambia; con ninguno, también lo dice
     const hoja = id => pg.evaluate(id => { act('empLibre'); S.cambia = null; DAY.length = 0; DAY.push(nuevoSlot(id)); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return document.querySelector('.cambia-sheet').innerText; }, id);
     igual(/Parecidos, no iguales\s+Sostienes el cuerpo y cuesta más graduarlo\./.test(await hoja('extension_cuadriceps')), true, 'parecidos con su diferencia');

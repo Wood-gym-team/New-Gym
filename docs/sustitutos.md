@@ -9,11 +9,7 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 ## Cómo se elige ahora
 
 1. **Misma familia.** Misma articulación que manda, mismo músculo principal y posición parecida del cuerpo. Hay 92 familias y cada ejercicio está en una sola.
-2. **Dentro de la familia van por parentesco** (2026-12-28). Cada paso pesa más que todos los que siguen:
-   1. **Que sirva.** Al final queda lo que no resuelve: la misma máquina (prensa con pies juntos si la prensa está ocupada), lo muy liviano y pasar del jalón a levantar todo el cuerpo.
-   2. **El mismo ejercicio con otro equipo** (búlgara y búlgara en Smith): los grupos `mismo_ejercicio` de `data/sustitutos.json`. Las bandas van después de lo que hay en un gimnasio.
-   3. **Cuántos músculos secundarios comparten.**
-   4. **Equipo parecido** (barra, mancuernas y Smith entre sí; máquina, polea y Smith entre sí), sin repetir equipo, y cansancio similar.
+2. **Dentro de la familia van de mayor a menor porcentaje de parecido** (Franco, 2026-12-28). Cómo se calcula está abajo. La misma máquina va al final, y lo dice, porque ocupada no sirve.
 3. Un ejercicio avanzado no se sugiere para uno que no lo es.
 4. **Si hay pocos**, se muestran aparte los «Parecidos, no iguales», y se dice qué cambia. Si no hay ninguno, también se dice.
 
@@ -44,9 +40,27 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 | [Zancada, búlgara y a una pierna](https://pubmed.ncbi.nlm.nih.gov/29870422/) | Activación parecida, según una revisión que lo cita | Familias parecidas entre sí |
 | [Abdominales](https://pubmed.ncbi.nlm.nih.gov/16649890/) (Escamilla 2006) | Cambia cuánto trabaja el músculo que dobla la cadera | Crunch y elevación de piernas van separados |
 
-## Por qué los secundarios no van primero
+## Cómo se calcula el porcentaje
 
-Se probó con los 361. En la mayoría de las familias todos comparten los mismos secundarios, así que no separan nada. Donde sí cambian, a veces es por cómo está llena la ficha: la búlgara lista aductores y la búlgara en Smith no. Con los secundarios primero, la búlgara en Smith quedaba cuarta para la búlgara, y la sentadilla con barra salía de las tres primeras para la sentadilla en Smith. No se cambiaron las fichas: mueven el volumen semanal y piden un estudio (`DECISIONES.md`, 2026-12-25).
+**60 % el movimiento + 40 % los músculos** (`parecido` en `app/editar-rutina.js`).
+
+**Movimiento.** Parte en 100 % y se resta lo que cambia:
+
+| Qué cambia | Resta | En qué se apoya |
+|---|---|---|
+| Nada: el mismo ejercicio con otro equipo (`mismo_ejercicio`) | 0 | Peso libre y máquina hacen crecer parecido (Haugen 2023) |
+| Otro ángulo, agarre o postura, dentro de la familia | 30 | La fuerza mejora más en lo que se entrena ([transferencia entre ejercicios, NSCA 2022](https://www.nsca.com/contentassets/3c0357cb66b54c6b9a598b0ca578600a/scj-transfer-between-lifts-2022.pdf); [especificidad, 2025](https://link.springer.com/article/10.1007/s40279-025-02225-2)) |
+| Otra familia (solo en «Parecidos, no iguales») | 50 | Lo mismo |
+| Se aguanta o se repite | 20 | La fuerza dinámica subió cerca del doble que la estática no entrenada (mismo estudio de 2025) |
+| Se mueve el cuerpo o se mueve la carga | 15 | Jalón y dominada no son idénticos ([Doma 2013](https://pubmed.ncbi.nlm.nih.gov/24245055/)); solo se vio el título, no el resumen |
+| A un lado o a los dos | 10 | Una o dos extremidades (2025, tabla de arriba) |
+| Equipo del mismo tipo, de otro tipo o banda | 3, 6 o 12 | Peso libre o máquina, y bandas (tabla de arriba) |
+
+**Músculos.** El principal vale 1 y cada secundario 0,5: lo que comparten, dividido por todo lo que trabajan entre los dos. Ese 0,5 es el mismo de las series de la semana y el que mejor calzó con los datos en la [revisión de Pelland y otros](https://sportrxiv.org/index.php/server/preprint/view/460), un preprint. Si uno es demasiado liviano para reemplazar al otro, vale la mitad.
+
+**No hay músculos terciarios**: la app no los tiene, y no se encontró un estudio que sirva para asignarlos en los 361.
+
+**Ejemplo.** Búlgara y búlgara en Smith: movimiento 94 (cambia el equipo) y músculos 75 (la ficha de Smith no trae aductores), o sea 86 %.
 
 ## Lo que no está probado
 
@@ -55,5 +69,7 @@ Se probó con los 361. En la mayoría de las familias todos comparten los mismos
 - **No hay un estudio por cada par.** Los estudios respaldan los criterios; asignar cada ejercicio a su familia es un juicio biomecánico, según cómo se hace. Lo más débil: tronco, antebrazo, encogimientos y oblicuos.
 - **Sentadilla y prensa:** hay [uno que las compara](https://pubmed.ncbi.nlm.nih.gov/27735888/) (Rossi 2018), pero solo se pudo confirmar lo de fuerza: la sentadilla mejora más la sentadilla. No se encontró uno que mida el tamaño de cada músculo. Van separadas porque en la prensa la espalda va apoyada.
 - **La activación (EMG) no asegura crecimiento.** Varios estudios de la tabla solo midieron eso, con pocas personas.
-- **Los puntos del orden** (cuánto se castiga cada diferencia) son una decisión nuestra, no un número de un estudio.
+- **El porcentaje es una fórmula nuestra**, no algo que un estudio haya medido. Los estudios dicen qué diferencias importan, pero no cuánto resta cada una. El 60/40 y las restas los propuso Claude. No se encontró una fórmula publicada en un estudio; [una página que sí usa una](https://fitnessvolt.com/substitute-exercises/methodology/) tampoco cita respaldo para sus pesos.
+- **El agarre puede estar castigado de más:** en [siete variantes de jalón](https://pmc.ncbi.nlm.nih.gov/articles/PMC12452428/) (2025, 40 hombres) la activación del dorsal no cambió.
+- **Depende de las fichas:** si a una le falta un músculo secundario, el porcentaje baja. No se cambiaron, porque mueven el volumen semanal y piden un estudio (`DECISIONES.md`, 2026-12-25).
 - **Se leyeron resúmenes, no los artículos completos**: la sesión en que se armó no tenía acceso a esos sitios. Falta que los revise alguien que sepa de biomecánica.
