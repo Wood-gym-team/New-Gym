@@ -39,6 +39,8 @@ rep('<script src="armar-rutina.js"></script>', '<script>\n' + open(f'{APP}/armar
 for ruta, tipo in (
     ('iconos/logo-madera.webp', 'webp'),
     ('iconos/logo-wood.png', 'png'),
+    ('iconos/logo-apilado-madera.webp', 'webp'),
+    ('iconos/logo-apilado-wood.png', 'png'),
     ('iconos/paginas/progreso.webp', 'webp'),
     ('iconos/paginas/entrenamiento.webp', 'webp'),
 ):

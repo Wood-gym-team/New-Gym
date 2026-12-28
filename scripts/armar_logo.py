@@ -64,34 +64,52 @@ def en_cuadro(im, lado, parte, fondo=None):
     return cuadro.convert("RGB") if fondo else cuadro
 
 
+def guardar_capas(nombre, madera, wood, alto):
+    """Guarda un logo en dos capas del mismo tamaño: la madera y Wood, que es una máscara: la app la pinta de blanco,
+    como en la imagen, o de tinta en los temas claros."""
+    caja = Image.alpha_composite(madera, wood).getchannel("A").getbbox()
+    madera, wood = (ajustar(x.crop(caja), alto=alto) for x in (madera, wood))
+    madera.save(ICONOS / f"{nombre}-madera.webp", quality=92, method=6)
+    mascara = Image.new("RGBA", wood.size, (255, 255, 255, 0))
+    mascara.putalpha(wood.getchannel("A"))
+    mascara.save(ICONOS / f"{nombre}-wood.png", optimize=True)
+    print(f"{nombre}: {madera.width} / {madera.height} (es su aspect-ratio en app/index.html)")
+
+
 def main():
     original = Image.open(OFICIAL / "logo-oficial.jpg").convert("RGB")
     escultura = recortar(Image.open(OFICIAL / "escultura-oficial.jpg").convert("RGB"), ESCULTURA, 18, 130, maciza=True)
     escultura = escultura.crop(escultura.getchannel("A").getbbox())
     wood, gym = recortar(original, WOOD, 20, 235), recortar(original, GYM, 20, 130, maciza=True)
     busto = recortar(original, BUSTO, 18, 130, maciza=True)
-    # El logo completo, con cada parte en el lugar exacto que tiene en la imagen, en dos capas del mismo tamaño.
-    madera, blanco = (Image.new("RGBA", original.size, (0, 0, 0, 0)) for _ in range(2))
-    madera.paste(busto, BUSTO[:2])
-    madera.paste(gym, GYM[:2])
-    blanco.paste(wood, WOOD[:2])
-    caja = Image.alpha_composite(madera, blanco).getchannel("A").getbbox()
-    madera, blanco = (ajustar(x.crop(caja), alto=240) for x in (madera, blanco))
+    # El logo de lado (Inicio), con cada parte en el lugar exacto que tiene en la imagen.
+    lado_madera, lado_wood = (Image.new("RGBA", original.size, (0, 0, 0, 0)) for _ in range(2))
+    lado_madera.paste(busto, BUSTO[:2])
+    lado_madera.paste(gym, GYM[:2])
+    lado_wood.paste(wood, WOOD[:2])
+    guardar_capas("logo", lado_madera, lado_wood, 240)
+
+    # El logo apilado (Entrar y Crear cuenta): la misma escultura arriba y el mismo nombre abajo, al centro.
+    nombre = Image.alpha_composite(lado_madera, lado_wood)
+    nombre.paste((0, 0, 0, 0), BUSTO)
+    letras = nombre.getchannel("A").getbbox()
+    chico = busto.crop(busto.getchannel("A").getbbox())
+    ancho = letras[2] - letras[0]
+    escultura_grande = ajustar(chico, ancho=round(ancho * .56))
+    alto = escultura_grande.height + round(ancho * .07)
+    apilado_madera, apilado_wood = (Image.new("RGBA", (ancho, alto + letras[3] - letras[1]), (0, 0, 0, 0)) for _ in range(2))
+    apilado_madera.paste(escultura_grande, ((ancho - escultura_grande.width) // 2, 0))
+    apilado_madera.paste(gym, (GYM[0] - letras[0], alto + GYM[1] - letras[1]), gym)
+    apilado_wood.paste(wood, (WOOD[0] - letras[0], alto + WOOD[1] - letras[1]), wood)
+    guardar_capas("logo-apilado", apilado_madera, apilado_wood, 360)
 
     for lado in (180, 192, 512):
         en_cuadro(escultura, lado, .84, FONDO).save(ICONOS / f"icono-{lado}.png", optimize=True)
     # Android recorta este en círculo: la escultura entera cabe en la zona segura (80 % del centro).
     en_cuadro(escultura, 512, .60, FONDO).save(ICONOS / "icono-maskable-512.png", optimize=True)
     en_cuadro(escultura, 256, 1).save(ICONOS / "favicon.ico", sizes=[(n, n) for n in (16, 24, 32, 48, 64, 256)])
-    madera.save(ICONOS / "logo-madera.webp", quality=92, method=6)
-    # Wood es una máscara: la app la pinta de blanco, como en la imagen, o de tinta en los temas claros.
-    mascara = Image.new("RGBA", blanco.size, (255, 255, 255, 0))
-    mascara.putalpha(blanco.getchannel("A"))
-    mascara.save(ICONOS / "logo-wood.png", optimize=True)
-
     escultura.save(OFICIAL / "escultura-transparente.png", optimize=True)
     en_cuadro(escultura, 1024, .84, FONDO).save(OFICIAL / "icono-oscuro-1024.png", optimize=True)
-    print("Logo completo:", madera.size, "(es el aspect-ratio de .logo en app/index.html)")
 
 
 if __name__ == "__main__":
