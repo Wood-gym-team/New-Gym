@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
 <meta name="theme-color" content="#191C22">
-<link rel="preload" as="image" href="iconos/logo.webp">
-<link rel="preload" as="image" href="iconos/marca-wood.png">
-<link rel="preload" as="image" href="iconos/marca-gym.webp">
+<link rel="preload" as="image" href="iconos/logo-madera.webp">
+<link rel="preload" as="image" href="iconos/logo-wood.png">
 <link rel="preload" as="image" href="iconos/paginas/entrenamiento.webp">
 <link rel="preload" as="image" href="iconos/paginas/progreso.webp">
 <script>
@@ -42,9 +41,9 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
 </script>
 <meta name="description" content="Woodgym: registra tus series, sabe cuándo subir peso y encuentra una alternativa cuando la máquina está ocupada.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="iconos/favicon.ico?v=2" sizes="any">
-<link rel="icon" href="iconos/icono-192.png?v=2" type="image/png">
-<link rel="apple-touch-icon" href="iconos/icono-180.png?v=2">
+<link rel="icon" href="iconos/favicon.ico?v=3" sizes="any">
+<link rel="icon" href="iconos/icono-192.png?v=3" type="image/png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png?v=3">
 <link rel="preload" as="font" type="font/woff2" href="fuentes/google-sans.woff2" crossorigin>
 <style>
 /* Una sola letra para toda la app, dentro de la app (Franco 2026-12-24). WOODGYM es una imagen. */
@@ -145,7 +144,6 @@ p { margin: 0; }
 .inst-mini { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--e1); margin-top: 3px; border: 1px solid var(--line); border-radius: 0; background: none; padding: 2px var(--e2) 2px var(--e1); font: inherit; font-size: var(--t-etiqueta); font-weight: 600; line-height: 1.3; color: var(--muted); }
 .inst-mini svg { width: 11px; height: 11px; }
 .top .inst-mini { overflow: hidden; max-height: calc(22px * (1 - var(--hp))); opacity: calc(1 - var(--hp) * 1.4); }
-.top-logo { flex: none; height: calc(32px - 4px * var(--hp)); width: auto; display: block; margin-right: -2px; }
 .body-card { display: block; width: 100%; padding: var(--e1) 0 0; background: none; border: 0; cursor: pointer; }
 .body-card .bodyfig { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
 .tabs button { position: relative; }
@@ -157,13 +155,12 @@ p { margin: 0; }
 .bodyfab .bf-lado { order: -1; display: flex; flex-direction: column; align-items: flex-end; gap: var(--e1); }
 .top .eyebrow { display: block; overflow: hidden; max-height: calc(16px * (1 - var(--hp))); opacity: calc(1 - var(--hp) * 1.4); }
 .top h1 { font-size: calc(var(--t-pagina) - 2px * var(--hp)); }
-/* nombre del logo oficial (Franco 2026-12-28), salido de scripts/armar_logo.py. Wood es una máscara que toma la tinta
-   del tema, así sirve en los 5; Gym es una imagen con su madera. El alto incluye el palo de la d y la cola de la y. */
-.top h1.marca-nombre { display: flex; align-items: center; gap: 2px; height: calc(24px - 4px * var(--hp)); }
-.marca-wood, .marca-gym { display: block; height: 100%; }
-.marca-wood { aspect-ratio: 283 / 112; background: var(--ink); -webkit-mask: url(iconos/marca-wood.png) center / contain no-repeat; mask: url(iconos/marca-wood.png) center / contain no-repeat; }
-.marca-gym { aspect-ratio: 216 / 112; background: url(iconos/marca-gym.webp) center / contain no-repeat; filter: brightness(1.2); }
-:root:is([data-theme="light"], [data-theme="ash"]) .marca-gym { filter: brightness(.72); } /* la madera va más clara sobre fondo oscuro y más oscura sobre fondo claro, para que se lea */
+/* logo oficial (Franco 2026-12-28), salido de scripts/armar_logo.py: escultura y WoodGym con los lugares, tamaños y colores
+   exactos de su imagen. Son dos capas: la madera, sin retocar, y Wood, que en los temas claros va con la tinta (blanco no se leería). */
+.logo { display: block; position: relative; height: var(--logo-alto); aspect-ratio: 988 / 240; background: url(iconos/logo-madera.webp) center / contain no-repeat; }
+.logo::after { content: ''; position: absolute; inset: 0; background: #FFFFFF; -webkit-mask: url(iconos/logo-wood.png) center / contain no-repeat; mask: url(iconos/logo-wood.png) center / contain no-repeat; }
+:root:is([data-theme="light"], [data-theme="ash"]) .logo::after { background: var(--ink); }
+.top .logo { --logo-alto: calc(38px - 6px * var(--hp)); }
 .top.cab-pestana { justify-content: flex-start; gap: var(--e2); min-height: 48px; }
 .cab-pestana img { width: calc(30px - 4px * var(--hp)); height: calc(30px - 4px * var(--hp)); flex: none; object-fit: contain; }
 .top.cab-pestana h1 { font-size: calc(var(--t-pagina) - 2px * var(--hp)); }
@@ -446,12 +443,11 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 .app.lg { min-height: 100vh; min-height: 100dvh; padding-top: calc(var(--e5) + env(safe-area-inset-top, 0px)); padding-bottom: calc(var(--e4) + env(safe-area-inset-bottom, 0px)); gap: var(--e5); }
 .lg-volver { position: absolute; }
 .lg-marca { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: auto; }
-.lg-marca img { height: 72px; width: auto; }
-.lg-marca .marca-nombre { display: flex; gap: 3px; height: 32px; margin-top: var(--e3); }
+.lg-marca .logo { --logo-alto: 64px; }
 .lg-marca h1 { margin-top: var(--e5); }
 .lg-marca p { margin-top: var(--e1); }
 .lg-marca.chica { margin-top: 0; }
-.lg-marca.chica img { height: 44px; }
+.lg-marca.chica .logo { --logo-alto: 48px; }
 .lg-marca.chica h1 { margin-top: var(--e3); }
 .lg-form { display: flex; flex-direction: column; gap: var(--e2); }
 .lg-form .btn { min-height: 50px; font-size: var(--t-tarjeta); }
@@ -1726,7 +1722,7 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
   .inicio-seccion .cal { grid-auto-columns: 14px; }
   .inicio-seccion .cal-sc { width: 14px; }
   .exc.exz .exc-n { letter-spacing: -.035em; }
-  .top h1.marca-nombre { height: calc(21px - 2px * var(--hp)); }
+  .top .logo { --logo-alto: calc(34px - 4px * var(--hp)); }
   .vol-fila { grid-template-columns: 62px minmax(0, 1fr) 54px 60px; }
   .rut-meta > span { white-space: normal; }
   .hs-row > :last-child { flex: none; }
@@ -2039,9 +2035,9 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 // Italo (2026-12-11): al cambiar de pestaña la pose del encabezado aparecía un rato después, sobre todo
 // la primera vez (el <img> nuevo esperaba la red y después se decodificaba). Ahora todas se cargan y
 // decodifican al abrir la app, y render() pone siempre el mismo nodo ya listo (ver usarIconosFijos).
-const ICONOS_FIJOS = ['iconos/logo.webp', 'iconos/paginas/entrenamiento.webp', 'iconos/paginas/progreso.webp'];
+const ICONOS_FIJOS = ['iconos/paginas/entrenamiento.webp', 'iconos/paginas/progreso.webp'];
 const iconoListo = new Map(); // src → <img> ya decodificada
-for (const src of [...ICONOS_FIJOS, 'iconos/marca-wood.png', 'iconos/marca-gym.webp']) {
+for (const src of [...ICONOS_FIJOS, 'iconos/logo-madera.webp', 'iconos/logo-wood.png']) {
   const im = new Image();
   im.decoding = 'sync';
   im.src = src;
@@ -2783,7 +2779,7 @@ const LEMA_ENTRENAMIENTO = 'Fuerza, cumplimiento y constancia';
 function ruedita(texto = 'Cargando…', grande = false) {
   return `<div class="carga${grande ? ' pantalla' : ''}" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">${texto}</span></div>`;
 }
-function cabeceraPestana(titulo, bajada = '', icono = 'iconos/logo.webp', extra = '') {
+function cabeceraPestana(titulo, bajada = '', icono = '', extra = '') {
   // Encabezado compacto como el de Inicio (Franco 2026-12-11): barra fija de vidrio, pose chica y título, sin bajada
   // (la bajada repetía "Fuerza, cumplimiento y constancia" en cada pestaña y metía ruido). El parámetro queda por si vuelve.
   // Cuenta va sin ícono (Italo 2026-12-23): pasa icono = ''.
@@ -2958,9 +2954,8 @@ function render() {
   // lo de atrás (la pantalla y las pestañas) va aparte de las ventanas: ver cambiarVentanas
   const atras = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}${editando ? ' editando' : ''}">
     ${editando ? edPagina() : pagina ? pagInicio() : `    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : ''}">
-      ${S.tab === 'inicio' ? '<img class="top-logo" src="iconos/logo.webp" alt="" data-fija>' : ''}
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
-      <div class="top-l"><h1${S.tab === 'inicio' ? ' class="marca-nombre"' : ''}>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="marca-wood" aria-hidden="true"></i><i class="marca-gym" aria-hidden="true"></i>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      <div class="top-l"><h1>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="logo" aria-hidden="true"></i>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${S.tab === 'inicio' ? '' : fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}`}

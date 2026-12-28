@@ -26,9 +26,9 @@ rep("IMG[id] = movDe(id, 'webp');", 'IMG[id] = ELLA && QUIETAS[id] || QUIETOS[id
 rep('<source type="image/avif" media="(prefers-reduced-motion: no-preference)" srcset="${movDe(id, \'avif\')}">', '')
 rep('<link rel="manifest" href="manifest.webmanifest">\n', '')
 h = re.sub(r'<link rel="preload" as="image" href="[^"]+">\n', '', h)  # las imágenes van dentro del archivo: no hace falta precargarlas
-rep('<link rel="icon" href="iconos/favicon.ico?v=2" sizes="any">\n', '')
-rep('<link rel="icon" href="iconos/icono-192.png?v=2" type="image/png">\n', '')
-rep('<link rel="apple-touch-icon" href="iconos/icono-180.png?v=2">\n', '')
+rep('<link rel="icon" href="iconos/favicon.ico?v=3" sizes="any">\n', '')
+rep('<link rel="icon" href="iconos/icono-192.png?v=3" type="image/png">\n', '')
+rep('<link rel="apple-touch-icon" href="iconos/icono-180.png?v=3">\n', '')
 rep('<script src="errores.js"></script>\n', '')  # el artefacto no manda errores a la nube
 rep('<script src="config.js" onerror="window.GYM_CONFIG = null"></script>', '<script>window.GYM_CONFIG = { revision: true };</script>')  # para que se vea el formulario de cuenta (la capa demo no usa la nube)
 rep('<script src="instalar.js"></script>\n', '')  # el aviso de instalar no aplica dentro del artefacto
@@ -37,9 +37,8 @@ for nombre in ('ritmo.js', 'cuenta.js', 'progreso.js', 'rachas.js', 'inicio.js',
 rep('<script src="catalogo.js"></script>', '<script>\n' + catjs + '\n</script>')
 rep('<script src="armar-rutina.js"></script>', '<script>\n' + open(f'{APP}/armar-rutina.js', encoding='utf8').read() + '\n</script>')
 for ruta, tipo in (
-    ('iconos/logo.webp', 'webp'),
-    ('iconos/marca-wood.png', 'png'),
-    ('iconos/marca-gym.webp', 'webp'),
+    ('iconos/logo-madera.webp', 'webp'),
+    ('iconos/logo-wood.png', 'png'),
     ('iconos/paginas/progreso.webp', 'webp'),
     ('iconos/paginas/entrenamiento.webp', 'webp'),
 ):

@@ -16,8 +16,9 @@ from PIL import Image, ImageDraw, ImageFilter
 RAIZ = Path(__file__).resolve().parent.parent
 OFICIAL = RAIZ / "disenos/logo/oficial"
 ICONOS = RAIZ / "app/iconos"
-FONDO = (25, 25, 25)  # el mismo fondo oscuro que ya tenía el ícono
+FONDO = (9, 9, 9)  # el fondo casi negro de las imágenes originales
 # Zonas de cada imagen (izquierda, arriba, derecha, abajo)
+BUSTO = (270, 480, 880, 1035)  # la escultura dentro de logo-oficial.jpg
 ESCULTURA = (330, 400, 1720, 1660)
 WOOD = (915, 590, 1760, 950)
 GYM = (1760, 590, 2415, 950)
@@ -68,29 +69,29 @@ def main():
     escultura = recortar(Image.open(OFICIAL / "escultura-oficial.jpg").convert("RGB"), ESCULTURA, 18, 130, maciza=True)
     escultura = escultura.crop(escultura.getchannel("A").getbbox())
     wood, gym = recortar(original, WOOD, 20, 235), recortar(original, GYM, 20, 130, maciza=True)
-    # Las dos partes del nombre comparten arriba y abajo, para que las letras queden a la misma altura.
-    cajas = [x.getchannel("A").getbbox() for x in (wood, gym)]
-    arriba, abajo = min(c[1] for c in cajas), max(c[3] for c in cajas)
-    wood, gym = (x.crop((c[0], arriba, c[2], abajo)) for x, c in zip((wood, gym), cajas))
+    busto = recortar(original, BUSTO, 18, 130, maciza=True)
+    # El logo completo, con cada parte en el lugar exacto que tiene en la imagen, en dos capas del mismo tamaño.
+    madera, blanco = (Image.new("RGBA", original.size, (0, 0, 0, 0)) for _ in range(2))
+    madera.paste(busto, BUSTO[:2])
+    madera.paste(gym, GYM[:2])
+    blanco.paste(wood, WOOD[:2])
+    caja = Image.alpha_composite(madera, blanco).getchannel("A").getbbox()
+    madera, blanco = (ajustar(x.crop(caja), alto=240) for x in (madera, blanco))
 
     for lado in (180, 192, 512):
         en_cuadro(escultura, lado, .84, FONDO).save(ICONOS / f"icono-{lado}.png", optimize=True)
     # Android recorta este en círculo: la escultura entera cabe en la zona segura (80 % del centro).
     en_cuadro(escultura, 512, .60, FONDO).save(ICONOS / "icono-maskable-512.png", optimize=True)
     en_cuadro(escultura, 256, 1).save(ICONOS / "favicon.ico", sizes=[(n, n) for n in (16, 24, 32, 48, 64, 256)])
-    ajustar(escultura, alto=216).save(ICONOS / "logo.webp", quality=90, method=6)
-
-    # Wood es una máscara: la app la pinta con el color del texto de cada tema. Gym lleva su madera.
-    chica = ajustar(wood, alto=112)
-    mascara = Image.new("RGBA", chica.size, (255, 255, 255, 0))
-    mascara.putalpha(chica.getchannel("A"))
-    mascara.save(ICONOS / "marca-wood.png", optimize=True)
-    ajustar(gym, alto=112).save(ICONOS / "marca-gym.webp", quality=90, method=6)
+    madera.save(ICONOS / "logo-madera.webp", quality=92, method=6)
+    # Wood es una máscara: la app la pinta de blanco, como en la imagen, o de tinta en los temas claros.
+    mascara = Image.new("RGBA", blanco.size, (255, 255, 255, 0))
+    mascara.putalpha(blanco.getchannel("A"))
+    mascara.save(ICONOS / "logo-wood.png", optimize=True)
 
     escultura.save(OFICIAL / "escultura-transparente.png", optimize=True)
     en_cuadro(escultura, 1024, .84, FONDO).save(OFICIAL / "icono-oscuro-1024.png", optimize=True)
-    for f in ("marca-wood.png", "marca-gym.webp", "logo.webp"):
-        print(f, Image.open(ICONOS / f).size)
+    print("Logo completo:", madera.size, "(es el aspect-ratio de .logo en app/index.html)")
 
 
 if __name__ == "__main__":

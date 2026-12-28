@@ -17,7 +17,7 @@ const BASE = [
   'porque.js', 'sesion.js', 'ritmo.js', 'reloj.js', 'segundos.js', 'resumen.js', 'notas.js', 'guardar.js', 'marcar.js',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/google-sans.woff2',
-  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo.webp', 'iconos/marca-wood.png', 'iconos/marca-gym.webp', 'iconos/paginas/progreso.webp',
+  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo-madera.webp', 'iconos/logo-wood.png', 'iconos/paginas/progreso.webp',
   'iconos/paginas/entrenamiento.webp',
 ];
 

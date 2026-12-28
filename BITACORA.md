@@ -103,6 +103,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-28 · Claude (hilo «Aplicar nuevo logo oficial», pedido por Franco) · El logo, igual a la imagen
+
+- **Qué dijo Franco:** lo publicado en el PR 254 no era igual a la imagen que mandó.
+- **Qué estaba distinto:** la madera de Gym más clara y naranja, Wood casi blanco, la escultura y el nombre con otras proporciones (en Entrar, uno sobre el otro) y el fondo del ícono más gris.
+- **Qué se hizo:** `scripts/armar_logo.py` saca el logo completo en dos capas del mismo tamaño, `logo-madera.webp` y `logo-wood.png`, con cada parte en su lugar exacto. La app las muestra juntas con `.logo`, en Inicio y Entrar. Reemplazan a `logo.webp`, `marca-wood.png` y `marca-gym.webp`. Los íconos llevan el fondo de la imagen y pasan a `?v=3`.
+- **Queda pendiente:** lo mismo de la entrada de abajo.
+- **Commit:** el de esta entrada (rama `claude/project-thread-loqw8n`).
+
 ## 2026-12-28 · Claude (hilo «Aplicar nuevo logo oficial», pedido por Franco) · Logo oficial
 
 - **Qué pidió Franco:** usar su logo nuevo como oficial y su escultura de madera en el ícono de la app. La primera imagen quedó en pausa; el mismo día mandó las dos definitivas ("oficial y en su ultima version").
