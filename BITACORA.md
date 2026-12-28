@@ -108,7 +108,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - **Qué pidió Franco:** además del músculo, filtrar por gimnasio completo, casa sin equipo, calistenia, solo mancuernas, etc., en un ícono con todas las opciones, varias a la vez y en todas las formas de entrenar.
 - **Qué se hizo:** `app/filtros.js` y `data/filtros.json` (qué se hace en casa, qué es calistenia y qué pide banco, clasificado leyendo los pasos de cada ejercicio). «Según mi objetivo» también usa el equipo. Con un filtro puesto, la lista para elegir muestra todos y no solo 12.
-- **Queda pendiente:** el sí de Franco para publicar, probarlo en celulares y contarle a Italo.
+- **Queda pendiente:** probarlo en celulares y contarle a Italo. Franco aprobó publicar ("dale publicalo").
 - **Commit:** el de esta entrada (rama `claude/project-thread-nzutcb`).
 
 ## 2026-12-28 · Claude (hilo «Aplicar nuevo logo oficial», pedido por Franco) · Inicio sin franja arriba
