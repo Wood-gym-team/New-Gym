@@ -11,6 +11,12 @@ const hasta = async (f, que) => { for (let i = 0; i < 80; i++) { if (await f()) 
 const entrenar = pg => pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); });
 // La app no completa el RIR ni el peso de un ejercicio nuevo: la prueba los anota (2026-12-27)
 const marcar = (pg, x = {}) => pg.evaluate(x => { Object.assign(S.draft, { rir: 2, w: S.draft.w ?? 20 }, x); act('log'); }, x);
+// Los datos de ejemplo cambian con el día y la hora (hay un entrenamiento de hoy a las 8:10): una prueba que mira «la vez anterior»
+// de un ejercicio daba distinto. Esto borra lo que tiene ese ejercicio desde una fecha (2026-12-28)
+const borrarDesde = (pg, ex, desde) => pg.evaluate(async ([ex, desde]) => {
+  for (const x of HISTORIA.filter(x => x.ejercicio_id === ex && +new Date(x.hecha_en) >= desde)) await DB.series.borrar(x.id);
+  await recargarRegistro();
+}, [ex, desde]);
 // Mantener apretado y arrastrar con el dedo, como en el celular. de y hasta: [x, y]; fin 'touchCancel' = lo cortó el navegador;
 // medio: algo que pasa a mitad de camino
 const arrastrar = async (pg, de, hasta, fin = 'touchEnd', medio = null) => {
@@ -782,6 +788,7 @@ const PRUEBAS = {
       await recargarRegistro(); useDay(0); S.alt = {}; const p = plan(i), txt = saltoTxt(i);
       for (const id of viejas) { for (const x of HISTORIA.filter(x => x.sesion_id === id)) await DB.series.borrar(x.id); await DB.sesiones.borrar(id); } return [p.why, p.w, txt.replace(/<[^>]+>/g, '')];
     }, [de, a, reps, rir]);
+    await borrarDesde(pg, await pg.evaluate(() => { useDay(0); return DAY.find(d => EX[d.alts[0]].eq === 'Barra').alts[0]; }), new Date().setHours(0, 0, 0, 0));
     igual((await caso(40, 42.5, [1, 0, -1], 1)).slice(0, 2), ['grande', 40], 'bajo el mínimo: baja un poco');
     const chico = await caso(40, 42.5, [1, 1, 1], 3); igual(chico.slice(0, 2), ['chico', 45], 'con 3 en reserva: sube más'); igual(/subiste a 42,5 kg .*subir a 45 kg/.test(chico[2]), true, 'y dice por qué');
     igual((await caso(40, 42.5, [1, 1, 0], 1)).slice(0, 2), ['rep', 42.5], 'en el rango: sigue con ese peso');
@@ -1078,6 +1085,12 @@ const PRUEBAS = {
       const filas = [...new Set([...c.querySelectorAll('.setlist input')].map(x => Math.round(x.getBoundingClientRect().bottom)))];
       return { ancho: caja('.ej-fila .opt').width / caja('.ej-fila').width > .45, seVen: filas.filter(y => y < tope).length, tipo: c.querySelector('.ej-tipo').textContent, linea: !!c.querySelector('.opt-cap') };
     }, id);
+    // sin la nota «La vez pasada subiste a…», que ocupa lugar y según el día salía o no: se borra la última vez hasta que no salga
+    await mide('press_banca_barra');
+    for (let i = 0; i < 6; i++) {
+      const dia = await pg.evaluate(() => saltoTxt(0) ? Math.max(...HISTORIA.filter(x => x.ejercicio_id === 'press_banca_barra').map(x => new Date(x.hecha_en).setHours(0, 0, 0, 0))) : null);
+      if (dia == null) break; await borrarDesde(pg, 'press_banca_barra', dia);
+    }
     igual(await mide('press_banca_barra'), { ancho: true, seVen: 3, tipo: 'Compuesto', linea: false }, 'las tres series');
     // uno que nunca hizo suma «Elegir peso inicial»: al menos la primera serie
     const nuevo = await pg.evaluate(() => Object.keys(EX).find(id => !EX[id].last && EX[id].g === 'press_plano' && !EX[id].cuerpo)), m = await mide(nuevo);

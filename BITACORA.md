@@ -104,6 +104,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Qué se hizo:** salió la píldora del encabezado (`empBoton` y sus estilos, que ya no se usaban en otra parte). «Entrenamiento rápido» es el botón lleno de la pestaña, con el ámbar del logo (`--marca-ambar`) y su letra en `--marca-tinta`, para que se lea en los cinco temas. En la ventana «¿Qué entrenas hoy?» sigue plano.
 - **Lo que reemplaza a «Seguir»:** la barra del entrenamiento en curso y el ▶ verde de la rutina, que ya estaban.
 - **Pruebas:** la de «Entrenar abre la ventana en Entrenamiento y en Inicio» ahora revisa que quede un solo botón, su color y su contraste en cada tema.
+- **Dos pruebas que fallaban según el día y la hora**, también en `main` («valida el salto» y «la animación es grande…»): se trajo tal cual la corrección del PR 251 (`borrarDesde`), solo en las pruebas.
 - **Pendiente:** contarle a Italo y verlo en iPhone y Android.
 - **Commit:** el de esta entrada (rama `claude/project-thread-juwvab`).
 
