@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Logo oficial: contarle a Italo y ver el ícono en iPhone y Android** (Franco, 2026-12-28). Cambia su mascota del 2026-11-30. Quien ya instaló la app: en Android Chrome lo ofrece solo en su menú o al actualizar; en iPhone hay que quitarla y volver a agregarla (antes, revisar que esté todo sincronizado).
 - [ ] **Títulos fijos en la tabla de series: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-28). Mirar que kg, Reps y RIR queden bajo el encabezado al deslizar, sin saltos ni destellos.
 - [ ] **Sin «Entrenar» arriba en Entrenamiento: contarle a Italo** (Franco, 2026-12-28). Quita ahí su botón del 2026-12-04; «¿Qué entrenas hoy?» queda solo en Inicio.
 - [ ] **Flechas de cambiar en vez del ojo: probarlas en iPhone y Android y contarle a Italo** (Franco, 2026-12-28).
@@ -99,6 +100,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Claude (hilo «Aplicar nuevo logo oficial», pedido por Franco) · Logo oficial
+
+- **Qué pidió Franco:** usar su imagen nueva como logo oficial y su escultura de madera en el ícono de la app.
+- **Qué se hizo:** `scripts/armar_logo.py` recorta la escultura y las letras de la imagen original (`disenos/logo/oficial/`) y arma los íconos de instalar, el favicon, el logo de Inicio y Entrar y el nombre. Antes la mascota era lisa y naranja, y la G y la M iban cortadas.
+- **Ojo:** los íconos llevan `?v=2` en el manifiesto y en `index.html`. Chrome solo cambia el de una app ya instalada si cambia la dirección.
+- **Cambian de nombre:** `logo.png` y `marca-gym.png` pasan a `.webp`. El ámbar `--marca-ambar` sigue igual, lo usa «Entrenamiento rápido».
+- **Queda pendiente:** contarle a Italo y ver el ícono en iPhone y Android.
+- **Commit:** el de esta entrada (rama `claude/project-thread-loqw8n`).
 
 ## 2026-12-28 · Claude (hilo «Aclarar tabla de series al deslizar», pedido por Franco) · Los títulos de la tabla de series quedan fijos
 
