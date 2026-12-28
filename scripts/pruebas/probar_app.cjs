@@ -876,14 +876,14 @@ const PRUEBAS = {
     await pg.fill('[data-in="exQ"]', 'press'); igual(await pg.evaluate(ids => ids.length > 0 && ids.every(id => exCoincide(EX[id], 'press')), await lista()), true, 'búsqueda');
     const id = (await lista())[0]; await pg.click(`#exLista [data-v="${id}"]`);
     // tocar un ejercicio abre su ficha completa (Franco 2026-12-27)
-    igual(await pg.evaluate(() => { const h = document.querySelector('.exa'); return [h.querySelector('h2').textContent === EX[S.exAcc].n, !!h.querySelector('.exi-pics source[type="image/avif"]'), /^Principal:/.test(h.querySelector('.exi-mus').textContent), h.querySelectorAll('.exi-fig [data-muneco]').length > 0, h.querySelectorAll('ol li').length > 0, h.querySelectorAll('.btn.primary').length]; }), [true, true, true, true, true, 1], 'animación, músculos y cómo se hace');
+    igual(await pg.evaluate(() => { const h = document.querySelector('.exa'); return [h.querySelector('h2').textContent === EX[S.exAcc].n, !!h.querySelector('.exi-pics source[type="image/avif"]'), h.querySelectorAll('.ev-m .ev-chip').length > 0, h.querySelectorAll('.exi-fig [data-muneco]').length > 0, h.querySelectorAll('ol li').length > 0, h.querySelectorAll('.btn.primary').length]; }), [true, true, true, true, true, 1], 'animación, músculos y cómo se hace');
     const sus = await pg.evaluate(() => [...document.querySelectorAll('.exa [data-a="exVerSus"]')].map(b => b.dataset.v));
     igual(await pg.evaluate(([id, sus]) => sus.length > 1 && EX[sus[0]].g === EX[id].g && !sus.includes(id), [id, sus]), true, 'sustitutos de la misma familia');
     await pg.click(`.exa [data-v="${sus[0]}"]`); igual(await pg.evaluate(() => [S.exAcc, document.querySelector('.exa').scrollTop]), [sus[0], 0], 'un sustituto abre su ficha, desde arriba');
     await pg.click('[data-a="exAccAtras"]'); igual(await pg.evaluate(() => [S.exAcc, !!document.querySelector('.exa-volver')]), [id, false], '«Volver» regresa a la primera');
     // en la ficha el muñeco usa sus propios colores (clave con «f»): principal 100 y secundarios 50, con su leyenda; el resto de los muñecos sigue igual
     igual(await pg.evaluate(() => { S.exInfo = 'remo_barra'; render(); const n = new Set([...document.querySelectorAll('.exi:not(.exa) [data-muneco]')].flatMap(c => c.dataset.muneco.replace(/^f/, '').split(',')));
-      return [[...n].sort().join(), [...document.querySelectorAll('.exi:not(.exa) .exi-mus b')].map(b => b.textContent).join(' '), [...document.querySelectorAll('[data-muneco]')].filter(c => !c.closest('.exi') && c.dataset.muneco.startsWith('f')).length, [...document.querySelectorAll('.exi:not(.exa) [data-muneco]')].every(c => c.dataset.muneco.startsWith('f'))]; }), ['0,100,50', 'Principal: Secundario:', 0, true], 'principal y secundarios con sus colores');
+      return [[...n].sort().join(), [...new Set([...document.querySelectorAll('.exi:not(.exa) .ev-m small')].map(b => b.textContent))].join(), [...document.querySelectorAll('[data-muneco]')].filter(c => !c.closest('.exi') && c.dataset.muneco.startsWith('f')).length, [...document.querySelectorAll('.exi:not(.exa) [data-muneco]')].every(c => c.dataset.muneco.startsWith('f'))]; }), ['0,100,50', 'Principal,De apoyo', 0, true], 'principal y secundarios con sus colores');
     await pg.click('[data-a="exInfoClose"].btn');
     const antes = await pg.evaluate(() => RUT[0].slots.length);
     await pg.click('[data-a="exAccRut"]'); await pg.click('[data-a="exAccRutGo"][data-v="0"]');
@@ -994,10 +994,19 @@ const PRUEBAS = {
     const curva = (...xs) => pg.evaluate(xs => curvaFuerza(xs.map(([ini, v]) => ['x', { pts: v.map((v, i) => ({ w: ini + i, v })) }])).map(v => v == null ? null : +v.toFixed(2)), xs);
     const A = [0, Array.from({ length: 12 }, (_, i) => 100 + i)];
     igual(await curva(A), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'uno solo');
-    igual(await curva(A, [7, [50, 50.5, 51, 51.5, 52]]), [0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4.5, 5.5, 6.5, 7.5], 'otro que parte en la semana 8 no la baja');
-    igual((await curva(A, [7, [50, 45]]))[8], -1, 'si de verdad baja, se ve');
+    igual(await curva(A, [7, [50, 50.5, 51, 51.5, 52]]), [0, 1, 2, 3, 4, 5, 6, 7, 8.04, 9.07, 10.11, 11.14], 'otro que parte en la semana 8 no la baja: entra con lo que ya llevabas');
+    igual((await curva(A, [7, [50, 45]]))[8] < 7, true, 'si de verdad baja, se ve');
     igual(await pg.evaluate(() => { const c = curvaFuerza(Object.entries(FZA.ex).filter(([, x]) => x.pct != null)).filter(v => v != null); return Math.abs(c.at(-1) - fuerzaResumen().pct) < 1e-6; }), true, 'termina en el % del título');
     igual(await pg.evaluate(() => { const id = 'dominadas', t = fzaInfoSheet(), g = FZA; calcFuerza([14, 7].map((d, i) => ({ ejercicio_id: id, peso: 0, unidad: 'kg', reps: 8 + 2 * i, rir: 2, peso_corporal_kg: 80, hecha_en: new Date(HOY - d * 864e5).toISOString() })), new Date(HOY - 84 * 864e5)); const p = Math.round(FZA.ex[id].pct); FZA = g; return [p, /dominadas[^.]*cuentan con tu peso corporal/.test(t)]; }), [5, true], 'las dominadas cuentan, y la ayuda lo dice');
+  },
+  // Franco 2026-12-28: pasar del gimnasio a la casa no puede verse como perder fuerza
+  async 'los ejercicios sin peso cuentan en el avance por sus repeticiones, y cambiar de ejercicio no lo baja'({ pg }) {
+    igual(await pg.evaluate(() => {
+      const f = d => new Date(HOY - d * 864e5).toISOString(), s = (id, d, peso, reps) => ({ ejercicio_id: id, peso, unidad: 'kg', reps, rir: 2, hecha_en: f(d) });
+      const antes = FZA; calcFuerza([s('press_banca_barra', 70, 60, 8), s('press_banca_barra', 42, 66, 8), s('flexiones', 28, 0, 10), s('flexiones', 21, 0, 10), s('flexiones', 0, 0, 14)], new Date(HOY - 84 * 864e5));
+      S.fzaZona = { Pecho: true }; S.fzaEx = 'flexiones'; const h = porEjercicioFuerza(), c = curvaFuerza(Object.entries(FZA.ex)).filter(v => v != null).map(v => Math.round(v));
+      const r = [FZA.ex.flexiones.sinKg, FZA.ex.flexiones.pct > 5, c[1], c[2], c.at(-1) > c[2], h.includes('16 reps'), /Flexiones[^<]*de 12 reps a 16 reps/.test(h)]; FZA = antes; return r;
+    }), [true, true, 10, 10, true, true, true], 'press en el gimnasio y después flexiones en la casa');
   },
   // Franco 2026-12-27
   async 'Avance de fuerza dice en palabras que es una estimación y sirve de guía'({ pg }) {

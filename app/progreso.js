@@ -79,25 +79,43 @@ function nivelSemanas(ws) {
 // el de un músculo promedia el avance de los ejercicios donde es principal.
 // Así se pueden comparar elevaciones laterales con sentadilla (todo en %).
 let FZA = { sem: [], ex: {} };
+const soloCuerpo = id => EX[id]?.eq === 'Sin máquina' && !usaCuerpo(id) && !enSeg(id);
+// Lo que se muestra de un punto: kilos estimados o, sin peso, las repeticiones que podrías hacer hasta el fallo
+const fzaVal = p => p.sinKg ? p.reps + p.rir : p.v;
+const fzaTxt = p => p.sinKg ? `${p.reps + p.rir} reps` : `${fmt(Math.round(p.v * 2) / 2)} kg`;
+// Avance de varios ejercicios juntos, semana a semana. Cada uno se compara solo consigo mismo. Uno nuevo entra con lo que ya
+// llevabas y desde ahí suma o resta lo suyo: cambiar de ejercicio, de lugar o de rutina no baja lo avanzado (Franco 2026-12-28).
+function avanceConjunto(xs) {
+  const parte = xs.map(() => null), media = w => { const vs = xs.flatMap((x, i) => parte[i] == null ? [] : [parte[i] * x.pts.filter(p => p.w <= w).at(-1).v / x.pts[0].v]); return vs.length ? vs.reduce((a, v) => a + v, 0) / vs.length : 1; };
+  return FZA.sem.map((_, w) => {
+    if (!xs.some(x => x.pts.some(p => p.w === w))) return null;
+    const va = media(w); xs.forEach((x, i) => { if (x.pts[0].w === w) parte[i] = va; });
+    return (media(w) - 1) * 100;
+  });
+}
+const avancePct = xs => xs.length ? avanceConjunto(xs).filter(v => v != null).at(-1) : null;
 function calcFuerza(ser, desde) {
   desde = new Date(desde); desde.setDate(desde.getDate() + 7); // 12 semanas: las 11 anteriores y la actual
   const nSem = Math.round((lunesDe(new Date()) - desde) / 6048e5) + 1;
   const sem = Array.from({ length: nSem }, (_, i) => { const f = new Date(desde); f.setDate(f.getDate() + 7 * i); return f; });
-  const ex = {};
+  const ex = {}, conKg = new Set(ser.filter(x => +x.peso).map(x => x.ejercicio_id));
   ser.forEach(x => {
     if (x.drop_de || !EX[x.ejercicio_id] || enSeg(x.ejercicio_id)) return; // por tiempo no hay 1RM que estimar
-    const kg = cargaEfectiva(x.ejercicio_id, kgDe(x.peso, x.unidad), x.peso_corporal_kg);
+    // Sin peso (flexiones, sentadilla al aire): la carga es siempre la misma, así que el avance sale solo de las repeticiones.
+    // El 1 no son kilos: se compara contra sí mismo y se muestra en repeticiones (Franco 2026-12-28).
+    const sinKg = soloCuerpo(x.ejercicio_id) && !conKg.has(x.ejercicio_id);
+    const kg = sinKg ? 1 : cargaEfectiva(x.ejercicio_id, kgDe(x.peso, x.unidad), x.peso_corporal_kg);
     if (!(kg > 0) || !x.reps) return;
     const w = Math.round((lunesDe(new Date(x.hecha_en)) - desde) / 6048e5);
     if (w < 0 || w >= nSem) return;
     const v = maxEstimado(x.ejercicio_id, kg, x.reps, x.rir); if (!v) return;
     const e = ex[x.ejercicio_id] = ex[x.ejercicio_id] || {};
-    if (!e[w] || v > e[w].v) e[w] = { w, v, kg, reps: x.reps, rir: x.rir };
+    if (!e[w] || v > e[w].v) e[w] = { w, v, kg, reps: x.reps, rir: x.rir, sinKg };
   });
   const out = {};
   Object.entries(ex).forEach(([id, e]) => {
     const pts = Object.values(e).sort((a, b) => a.w - b.w);
-    out[id] = { pts, pct: pts.length >= 2 ? (pts[pts.length - 1].v / pts[0].v - 1) * 100 : null };
+    out[id] = { pts, sinKg: pts[0].sinKg, pct: pts.length >= 2 ? (pts[pts.length - 1].v / pts[0].v - 1) * 100 : null };
   });
   FZA = { sem, ex: out };
 }
@@ -157,7 +175,7 @@ function recDeLog(l) {
 // avance de un grupo de músculos: promedio de los ejercicios (sin repetir) donde alguno es principal
 function avanceDe(ms) {
   const ids = Object.keys(FZA.ex).filter(id => FZA.ex[id].pct != null && EX[id].p.some(m => ms.includes(m)));
-  return ids.length ? { pct: ids.reduce((a, id) => a + FZA.ex[id].pct, 0) / ids.length, n: ids.length } : null;
+  return ids.length ? { pct: avancePct(ids.map(id => FZA.ex[id])), n: ids.length } : null;
 }
 const pctTxt = p => `${p > 0.05 ? '+' : p < -0.05 ? '−' : ''}${fmt(Math.abs(p))}%`;
 // El promedio va sin decimales: es una estimación, y un decimal la haría parecer una medida exacta (Franco 2026-12-27)
@@ -165,7 +183,7 @@ const pctEst = p => Math.abs(p) < 1 ? pctTxt(p) : `${p > 0 ? '+' : '−'}${Math.
 const fzaNivel = p => p > 0.5 ? 'sube' : p < -0.5 ? 'baja' : 'igual';
 function fuerzaResumen() {
   const con = Object.values(FZA.ex).filter(x => x.pct != null);
-  return { pct: con.length ? con.reduce((a, x) => a + x.pct, 0) / con.length : null, n: con.length, suben: con.filter(x => x.pct > 0.5).length };
+  return { pct: avancePct(con), n: con.length, suben: con.filter(x => x.pct > 0.5).length };
 }
 function porMusculoFuerza() {
   const grupos = GRUPOS_MUS.map(([g, ms]) => ({ g, ms, avance: avanceDe(ms) }));
@@ -184,10 +202,10 @@ function porMusculoFuerza() {
 // gráfico de la fuerza estimada semana a semana de un ejercicio
 function graficoFuerza(id) {
   const x = FZA.ex[id], N = FZA.sem.length, W = 320, H = 130, L = 34, R = 10, T = 12, B = 22;
-  const vs = x.pts.map(p => p.v), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = Math.max(1, (hi0 - lo0) * .15);
+  const vs = x.pts.map(fzaVal), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = Math.max(1, (hi0 - lo0) * .15);
   const lo = Math.max(0, lo0 - pad), hi = hi0 + pad;
   const X = w => L + (N > 1 ? w / (N - 1) : .5) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
-  const linea = x.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.w).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
+  const linea = x.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.w).toFixed(1)},${Y(fzaVal(p)).toFixed(1)}`).join('');
   const sel = S.fzaPt != null && x.pts.find(p => p.w === S.fzaPt) || x.pts[x.pts.length - 1];
   const eje = [lo0, hi0].filter((v, i, a) => i === 0 || Math.abs(v - a[0]) > .5).map((v, i) => `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text>${i === 0 ? '' : `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>`}`).join('');
   const meses = FZA.sem.map((f, w) => w === 0 || w === N - 1 || w === Math.floor((N - 1) / 2) ? `<text x="${X(w)}" y="${H - 6}" text-anchor="${w === 0 ? 'start' : w === N - 1 ? 'end' : 'middle'}">${f.getDate()}/${f.getMonth() + 1}</text>` : '').join('');
@@ -196,23 +214,22 @@ function graficoFuerza(id) {
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fuerza estimada de ${esc(EX[id].n)} por semana">
       <g class="eje">${eje}${meses}</g>
       <path class="lin" d="${linea}"/>
-      ${x.pts.map(p => `<circle class="pt ${p === sel ? 'sel' : ''}" cx="${X(p.w)}" cy="${Y(p.v)}" r="${p === sel ? 5 : 3.5}"/><rect class="hit" x="${X(p.w) - 12}" y="0" width="24" height="${H}" data-a="fzaPt" data-v="${p.w}"><title>${fmt(Math.round(p.v * 2) / 2)} kg</title></rect>`).join('')}
+      ${x.pts.map(p => `<circle class="pt ${p === sel ? 'sel' : ''}" cx="${X(p.w)}" cy="${Y(fzaVal(p))}" r="${p === sel ? 5 : 3.5}"/><rect class="hit" x="${X(p.w) - 12}" y="0" width="24" height="${H}" data-a="fzaPt" data-v="${p.w}"><title>${fzaTxt(p)}</title></rect>`).join('')}
     </svg>
-    <p class="small fza-pt"><b>${fmt(Math.round(sel.v * 2) / 2)} kg</b> estimados · semana del ${f0.getDate()}/${f0.getMonth() + 1} · mejor serie ${fmt(sel.kg)} kg × ${sel.reps}${sel.rir != null ? ` a RIR ${sel.rir}` : ''}</p>
+    <p class="small fza-pt"><b>${fzaTxt(sel)}</b> ${sel.sinKg ? 'hasta el fallo, estimadas' : 'estimados'} · semana del ${f0.getDate()}/${f0.getMonth() + 1} · mejor serie ${sel.sinKg ? `${sel.reps} reps` : `${fmt(sel.kg)} kg × ${sel.reps}`}${sel.rir != null ? ` a RIR ${sel.rir}` : ''}</p>
   </div>`;
 }
 function porEjercicioFuerza() {
   const ids = Object.keys(FZA.ex).sort((a, b) => (FZA.ex[b].pct ?? -1e9) - (FZA.ex[a].pct ?? -1e9));
-  if (!ids.length) return '<p class="small muted">Todavía no hay series con peso en estas semanas.</p>';
+  if (!ids.length) return '<p class="small muted">Todavía no hay series en estas semanas.</p>';
   // cada ejercicio con dos barras: su fuerza estimada al empezar (gris) y ahora (color), en kg (Italo 2026-12-05)
-  const kg = v => fmt(Math.round(v * 2) / 2);
   const fila = (id, max) => {
-    const x = FZA.ex[id], ab = S.fzaEx === id, pri = x.pts[0], ult = x.pts[x.pts.length - 1], w = v => (v / max * 100).toFixed(1);
+    const x = FZA.ex[id], ab = S.fzaEx === id, pri = x.pts[0], ult = x.pts[x.pts.length - 1], tope = x.sinKg ? Math.max(...x.pts.map(fzaVal)) : max, w = p => (fzaVal(p) / tope * 100).toFixed(1);
     return `<div class="fza-ex ${ab ? 'abierto' : ''}">
-      <button class="fza-ex-t fza-ex-b" data-a="fzaEx" data-v="${id}" aria-expanded="${ab}" aria-label="${esc(EX[id].n)}: de ${kg(pri.v)} a ${kg(ult.v)} kg estimados">
+      <button class="fza-ex-t fza-ex-b" data-a="fzaEx" data-v="${id}" aria-expanded="${ab}" aria-label="${esc(EX[id].n)}: de ${fzaTxt(pri)} a ${fzaTxt(ult)} estimados">
         <span class="m">${esc(EX[id].n)}</span><span class="v ${x.pct == null ? 'muted' : fzaNivel(x.pct)}">${x.pct == null ? '1 semana' : pctTxt(x.pct)}</span>
-        ${x.pct == null ? '' : `<span class="fza-ab ini"><i style="width:${w(pri.v)}%"></i><em>${kg(pri.v)} kg</em></span>`}
-        <span class="fza-ab ahora ${x.pct == null ? '' : fzaNivel(x.pct)}"><i style="width:${w(ult.v)}%"></i><em>${kg(ult.v)} kg</em></span>
+        ${x.pct == null ? '' : `<span class="fza-ab ini"><i style="width:${w(pri)}%"></i><em>${fzaTxt(pri)}</em></span>`}
+        <span class="fza-ab ahora ${x.pct == null ? '' : fzaNivel(x.pct)}"><i style="width:${w(ult)}%"></i><em>${fzaTxt(ult)}</em></span>
       </button>
       ${ab ? graficoFuerza(id) : ''}
     </div>`;
@@ -222,10 +239,10 @@ function porEjercicioFuerza() {
   const zonas = [...GRUPOS_MUS.map(([g]) => g), 'Otros'].map(g => [g, ids.filter(id => zona(id) === g)]).filter(([, xs]) => xs.length);
   return zonas.map(([g, xs]) => {
     const ab = !!(S.fzaZona && S.fzaZona[g]), con = xs.filter(id => FZA.ex[id].pct != null);
-    const prom = con.length ? con.reduce((a, id) => a + FZA.ex[id].pct, 0) / con.length : null;
+    const prom = avancePct(con.map(id => FZA.ex[id]));
     return `<div class="fza-zona ${ab ? 'abierta' : ''}">
       <button class="fza-ex-t fza-zona-t" data-a="fzaZona" data-v="${g}" aria-expanded="${ab}"><span class="m"><span class="fold-chev ${ab ? 'open' : ''}" aria-hidden="true">›</span>${g}</span><span class="muted small">${xs.length} ejercicio${xs.length === 1 ? '' : 's'}</span><span class="v ${prom == null ? 'muted' : fzaNivel(prom)}">${prom == null ? '–' : pctTxt(prom)}</span></button>
-      ${ab ? `<div class="fza-zona-l"><div class="legend fza-leg"><span><i class="ini"></i>Al empezar</span><span><i></i>Ahora</span></div>${(m => xs.map(id => fila(id, m)).join(''))(Math.max(...xs.map(id => Math.max(...FZA.ex[id].pts.map(p => p.v)))))}</div>` : ''}
+      ${ab ? `<div class="fza-zona-l"><div class="legend fza-leg"><span><i class="ini"></i>Al empezar</span><span><i></i>Ahora</span></div>${(m => xs.map(id => fila(id, m)).join(''))(Math.max(1, ...xs.filter(id => !FZA.ex[id].sinKg).map(id => Math.max(...FZA.ex[id].pts.map(p => p.v)))))}</div>` : ''}
     </div>`;
   }).join('');
 }
@@ -244,19 +261,12 @@ function fuerzaMini() {
 const fuerzaCabeza = r => `<span class="fza-n ${r.pct == null ? '' : fzaNivel(r.pct)}"><b>${r.pct == null ? '–' : pctEst(r.pct)}</b><span>fuerza</span></span>
       <span class="cump-mini-t"><h2>Avance de fuerza</h2>
         <span class="small muted">${r.n ? `Estimado · ${r.suben}/${r.n} ejercicios subiendo` : 'Registra peso y reps 2 semanas para verlo'}</span></span>`;
-// Un ejercicio que todavía no empezaba suma 0 % desde el principio. Si recién se contara al empezar, entraría en 0 % y bajaría
-// el promedio de golpe sin que hayas perdido fuerza (Franco 2026-12-26). El último punto es el mismo % del título.
-function curvaFuerza(comparables) {
-  return FZA.sem.map((_, w) => {
-    if (!comparables.some(([, x]) => x.pts.some(p => p.w === w))) return null;
-    const valores = comparables.map(([, x]) => ((x.pts.filter(p => p.w <= w).at(-1) || x.pts[0]).v / x.pts[0].v - 1) * 100);
-    return valores.reduce((suma, valor) => suma + valor, 0) / valores.length;
-  });
-}
+// El último punto es el mismo % del título
+const curvaFuerza = comparables => avanceConjunto(comparables.map(([, x]) => x));
 // Lo mismo en palabras y con un ejercicio de ejemplo en kilos: el que tiene más semanas y sube parecido al promedio (Franco 2026-12-27).
 // Los que usan el peso del cuerpo no sirven de ejemplo: sus kilos lo incluyen y confunden.
 function fuerzaEnPalabras(r, comparables) {
-  const xs = comparables.filter(([id]) => !usaCuerpo(id)), largo = Math.max(0, ...xs.map(([, x]) => x.pts.length));
+  const xs = comparables.filter(([id, x]) => !usaCuerpo(id) && !x.sinKg), largo = Math.max(0, ...xs.map(([, x]) => x.pts.length));
   const ej = xs.filter(([, x]) => x.pts.length === largo).sort((a, b) => Math.abs(a[1].pct - r.pct) - Math.abs(b[1].pct - r.pct))[0];
   const nivel = fzaNivel(r.pct), num = pctEst(Math.abs(r.pct)).replace('+', '').replace('%', '&nbsp;%');
   const kg = ej && [ej[1].pts[0].v, ej[1].pts.at(-1).v].map(v => Math.round(v));
@@ -287,7 +297,7 @@ function fuerzaDetalle() {
   const extremo = (label, [id, x]) => pgDestacado(label, EX[id].n, pctTxt(x.pct), `pg-tono-${fzaNivel(x.pct)}`);
   const mayor = comparables.at(-1), menor = comparables[0];
   return `${tit}<div class="pg-datos">
-    ${r.n ? fuerzaEnPalabras(r, comparables) + pgGraficoFuerza(curva, FZA.sem) + fuerzaGuia(r) : '<p class="small muted">Registra series con peso en dos semanas para comparar.</p>'}
+    ${r.n ? fuerzaEnPalabras(r, comparables) + pgGraficoFuerza(curva, FZA.sem) + fuerzaGuia(r) : '<p class="small muted">Registra series con su RIR en dos semanas para comparar.</p>'}
     ${mayor && mayor[1].pct > 0.5 ? extremo('Mayor avance', mayor) : ''}
     ${menor && menor[1].pct < -0.5 ? extremo('Mayor baja', menor) : ''}
     <div class="pg-lista-detalle">
@@ -298,14 +308,16 @@ function fuerzaDetalle() {
   </div>`;
 }
 function fzaInfoSheet() {
+  const ej = [8, 10].map(n => maxEstimado('press_banca_barra', 60, n, 2));
   return `<div class="sheet-bg" data-a="fzaInfo"><div class="sheet" data-a="noop"><span class="eyebrow">Avance de fuerza</span><h2>Cómo se calcula</h2>
       <p class="small"><b>Es una estimación:</b> con el peso, las repeticiones y las que te quedaban (RIR) de tu mejor serie de cada semana, la app calcula cuánto podrías levantar una sola vez. No es una prueba ni un peso que tengas que intentar.</p>
-      <p class="small"><b>Ejemplo:</b> 60 kg × 8 y te quedaban 2 equivale a unos 80 kg una vez. 60 kg × 10 y te quedaban 2, a unos 84 kg: con el mismo peso, un 5 % más.</p>
+      <p class="small"><b>Ejemplo en press de banca:</b> 60 kg × 8 y te quedaban 2 equivale a unos ${Math.round(ej[0])} kg una vez. 60 kg × 10 y te quedaban 2, a unos ${Math.round(ej[1])} kg: con el mismo peso, un ${Math.round((ej[1] / ej[0] - 1) * 100)} % más.</p>
       <p class="small"><b>Cuándo es más confiable:</b> en series de 10 repeticiones o menos y cerca del fallo. En series largas se equivoca más.</p>
-      <p class="small"><b>El porcentaje:</b> compara tu primera semana con datos y la última, dentro de las últimas ${FZA.sem.length} semanas, y promedia tus ejercicios. Uno que empezaste después cuenta 0 % hasta que lo empiezas.</p>
-      <p class="small"><b>Qué cuenta:</b> los ejercicios con peso. Las dominadas, los fondos y el muscle-up cuentan con tu peso corporal, si lo anotaste en Cuenta → Datos personales. No cuentan los que haces sin peso, como las flexiones, ni los que van por tiempo.</p>
+      <p class="small"><b>El porcentaje:</b> compara tu primera semana con datos y la última, dentro de las últimas ${FZA.sem.length} semanas, y promedia tus ejercicios. Cada uno se compara solo consigo mismo. Uno nuevo parte desde lo que ya llevabas: cambiar de ejercicio no baja tu avance.</p>
+      <p class="small"><b>Qué cuenta:</b> los ejercicios con peso y los que haces solo con tu cuerpo, como las flexiones: en esos cuentan las repeticiones que podrías hacer. Las dominadas y los fondos cuentan con tu peso corporal, si lo anotaste en Cuenta → Datos personales. No cuentan los que van por tiempo ni las series sin RIR.</p>
       <p class="small"><b>Por ejercicio:</b> toca uno para ver su gráfico semana a semana, y toca un punto para ver la mejor serie de esa semana.</p>
-      <p class="small muted">Es distinto del cumplimiento: ese mide cuántas series haces; esto estima si estás levantando más. La cuenta: peso × (1 + (reps + RIR) / 30).</p>
+      <p class="small muted">Es distinto del cumplimiento: ese mide cuántas series haces; esto estima si estás levantando más.</p>
+      <div class="fte">${fuenteLink('nuzzo2023')}</div>
       <button class="btn primary block" data-a="fzaInfo">Entendido</button></div></div>`;
 }
 // Récords en Progreso (2026-12-05): cuántos rompiste en 4 semanas y, por ejercicio, tus mejores marcas.
