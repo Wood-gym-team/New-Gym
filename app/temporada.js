@@ -201,7 +201,7 @@ const fuentesHtml = ks => `<details class="small fte"><summary>¿De dónde sale?
 
 // ---------- Ver la temporada ----------
 const tempTira = (chica = false) => { const xs = tempSemanas(), hoy = lunesHoy(), bs = []; for (let i = 0; i < xs.length; i += BLOQUE) bs.push(xs.slice(i, i + BLOQUE));
-  return `<div class="ttira${chica ? ' chica' : ''}" role="img" aria-label="Semana ${tempActual()?.n || xs.length} de ${xs.length}">${bs.map(b => `<span>${b.map(x => `<i class="tsem ${x.tipo}${x.l < hoy ? ' ya' : x.l === hoy ? ' hoy' : ''}"></i>`).join('')}</span>`).join('')}</div>`; };
+  return `<div class="ttira${chica ? ' chica' : ''}" role="img" aria-label="Semana ${tempActual()?.n || xs.length} de ${xs.length}">${bs.map(b => `<span>${b.map(x => `<i class="tsem ${x.tipo}${x.l < hoy ? (ACTIV.sem.has(x.l) ? ' ya' : '') : x.l === hoy ? ' hoy' : ''}"></i>`).join('')}</span>`).join('')}</div>`; };
 function tempContenido() {
   if (S.tempF) return tempNueva();
   const t = S.temporada, tipo = semTipo(), T = SEM_TIPOS[tipo];
@@ -214,7 +214,7 @@ function tempContenido() {
   return `<div class="temp-cab"><span class="small muted">${TEMP_OBJ[t.obj][0]}</span><b class="temp-n">${a ? `Semana ${a.n} <small>de ${t.sem}</small>` : 'Terminada'}</b>
       <span class="small muted">${a ? `Bloque ${Math.ceil(a.n / BLOQUE)} de ${Math.ceil(t.sem / BLOQUE)} · ${falta ? `quedan ${plural(falta, 'semana', 'semanas')}` : 'última semana'}` : `Fue hasta el ${fechaTxt(numDia(tempFin(t)))}`}</span></div>
     ${tempTira()}
-    <div class="legend temp-leg"><span><i class="tsem normal"></i>Normal</span><span><i class="tsem suave"></i>Suave</span><span><i class="tsem minima"></i>Mínima</span></div>
+    <div class="legend temp-leg"><span><i class="tsem ya"></i>Entrenada</span><span><i class="tsem normal"></i>Normal</span><span><i class="tsem suave"></i>Suave</span><span><i class="tsem minima"></i>Mínima</span></div>
     ${a ? tempSubirHtml() + elegir : ''}
     ${prox ? `<p class="small muted">Próxima semana suave: ${fechaTxt(numDia(prox.l))}. Si te cansas antes, adelántala.</p>` : ''}
     ${dif ? tempRehacerHtml() : ''}
