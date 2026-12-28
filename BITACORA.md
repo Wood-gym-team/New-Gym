@@ -22,6 +22,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Títulos fijos en la tabla de series: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-28). Mirar que kg, Reps y RIR queden bajo el encabezado al deslizar, sin saltos ni destellos.
+- [ ] **Flechas de cambiar en vez del ojo: probarlas en iPhone y Android y contarle a Italo** (Franco, 2026-12-28).
 - [ ] **Barra del entrenamiento en curso y aviso a las 5 horas: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia que la app cerrara sola una sesión tras 12 horas sin movimiento. Mirar en Android que la barra no destelle al deslizar.
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sustitutos: que Italo o alguien que sepa de biomecánica revise las 92 familias** (2026-12-27, `docs/sustitutos.md`), y pasar el conector de IA a esas familias.
@@ -104,6 +105,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Qué se hizo:** los títulos se pegan bajo el encabezado mientras se ve su tabla, y la serie marcada conserva sus recuadros en verde suave. Con Liso se sacó una franja roja que se asomaba en las series marcadas: era el «Eliminar» de atrás.
 - **Queda pendiente:** probarlo en iPhone y Android y contarle a Italo.
 - **Commit:** el de esta entrada (rama `claude/project-thread-ky4d2w`).
+
+## 2026-12-28 · Claude (hilo de Franco) · Flechas de cambiar en vez del ojo
+
+- **Por qué:** el ojo sobre la animación parecía servir para ocultarla (Franco).
+- **Qué se hizo:** el mensaje «Cambiar a un ejercicio sustituto» se oculta con «Ocultar mensaje», con Deshacer. Oculto, quedan sobre la animación las mismas flechas de la pastilla, que abren los reemplazos. Al final de esa lista está «Volver a mostrar el mensaje en cada ejercicio». Lo que cada persona ya había ocultado sigue oculto.
+- **Pruebas:** «valida el salto» y «la animación es grande…» fallaban según el día y la hora, también en `main`, porque los datos de ejemplo cambian con la fecha. Ahora parten de un historial fijo (`borrarDesde`).
+- **Queda pendiente:** probarlo en iPhone y Android.
+- **Commit:** el de esta entrada (rama `claude/project-thread-5sx27g`).
 
 ## 2026-12-27 · Claude (hilo de Franco) · Las pruebas esperan a que cargue el historial
 
