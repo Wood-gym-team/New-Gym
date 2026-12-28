@@ -4,7 +4,7 @@
     python3 scripts/armar_catalogo.py
 
 La app publicada solo ve la carpeta app/, así que el catálogo se copia ahí.
-Correrlo cada vez que cambie data/ejercicios.json, data/musculos.json, data/sustitutos.json, data/estudios.json o data/rutinas-base.json.
+Correrlo cada vez que cambie data/ejercicios.json, data/musculos.json, data/sustitutos.json, data/filtros.json, data/estudios.json o data/rutinas-base.json.
 verificar.sh avisa si quedó desactualizado.
 """
 import json
@@ -43,6 +43,7 @@ def main():
     # estudios que se muestran al comparar dos ejercicios (Franco 2026-12-28)
     est = json.loads((RAIZ / "data/estudios.json").read_text(encoding="utf-8"))
     ESTUDIOS = est["estudios"]
+    FIL = json.loads((RAIZ / "data/filtros.json").read_text(encoding="utf-8"))  # con qué se puede hacer (Francois 2026-12-28)
     MOVIMIENTO = {f["id"]: f["movimiento"] for f in sus["familias"]}
     EX = {}
     for e in ej:
@@ -62,6 +63,10 @@ def main():
             **({"pu": PUESTO[e["id"]]} if e["id"] in PUESTO else {}),
             **({"mej": MISMO[e["id"]]} if e["id"] in MISMO else {}),
             **({"lado": 1} if e["id"] in sus["un_lado"] else {}),
+            # para los filtros: se hace en casa sin equipo, es de calistenia, pide un banco
+            **({"casa": 1} if e["id"] in FIL["casa"] else {}),
+            **({"cal": 1} if e["id"] in FIL["calistenia"] or (e["id"] in FIL["casa"] and e["equipo"] == "peso_corporal") else {}),
+            **({"banco": 1} if e["id"] in FIL["banco"] else {}),
             "tec": e["tecnica"],
             # otras formas de decirlo, para el buscador (Italo 2026-12-09): sinónimos y el nombre en inglés
             "alias": list(dict.fromkeys(e.get("alias", []) + ([e["fedb_id"].replace("_", " ").replace("-", " ").strip()] if e.get("fedb_id") else []))),

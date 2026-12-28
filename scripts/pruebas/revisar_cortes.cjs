@@ -10,7 +10,7 @@ const { crear, USUARIO } = require('./servidor.cjs');
 const RAIZ = path.join(__dirname, '../..'), [, , REF = 'origin/main', ANCHOS = '320,360,390,430', TEMA = '', FOTOS = ''] = process.argv;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // Cierra todas las ventanas antes de abrir la siguiente
-const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','edSheet','pgDetalle','pag','empVer','rachaInfo'])S[k]=null;S.hsEditar=false;`;
+const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','filVer','edSheet','pgDetalle','pag','empVer','rachaInfo'])S[k]=null;S.hsEditar=false;`;
 const SIGUE = ['drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'actMes', 'actSemana', 'listo1', 'crearCta', 'sesion1025', 'normal']; // parten de la anterior
 const PANTALLAS = {
  inicio:()=>{act('tab','inicio')},
@@ -19,6 +19,7 @@ const PANTALLAS = {
  entrenamiento:()=>act('tab','hoy'),
  semHoy:()=>act('semVer','0'), agregaDia:()=>{act('tab','hoy');S.semana[2]=[];S.semDia=S.semAgrega=2;render()},
  exTodos:()=>act('exTodos'), exZona:()=>act('exZona',EXZ[0].n), exLista:()=>{act('exZona',EXZ[1].n);act('exMus',EXZ[1].mus[0])}, exFicha:()=>act('exInfo','press_banca_barra'), ficha:()=>act('exVer','press_banca_barra'), acciones:()=>{S.exAcc='press_banca_barra';render()},
+ filtros:()=>{act('exZona',EXZ[0].n);act('exMus','');if(BOTONES.filAbrir)act('filAbrir')},
  crear:()=>act('rutNew'), objetivo:()=>act('crearObjetivo'), planVer:()=>{act('crearObjetivo');act('basePrev')}, listos:()=>{act('crearObjetivo');act('baseListos')}, listo1:()=>act('baseVer','fijo1'),
  editar:()=>act('rutEdit','0'), editarSlot:()=>{act('rutEdit','0');act('edOpen','0')},
  informe:()=>{act('tab','hoy');const h=HIST.filter(x=>x.id);act('hsAbrir',String((h[h.length-1]||HIST[HIST.length-1]).id))},

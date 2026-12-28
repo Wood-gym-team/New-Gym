@@ -23,7 +23,8 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   progreso.js          pantalla de Progreso y sus cálculos: cumplimiento, fuerza estimada, récords, constancia y gráficos (igual que cuenta.js)
   rachas.js            Rachas y Actividad de Progreso: calcActividad (en recargarRegistro, toda la historia → ACTIV por día y por semana), rachaDe, metaDias (ajustes.datos.racha), rachasDetalle, actividadDetalle, RACHAS_ACC
   inicio.js            pantalla de Inicio, tarjeta «Hoy» (hoyTarjeta), músculos y volumen de la semana, metas, y las páginas con ‹ (PAGINAS, pagInicio)
-  ejercicios.js        ejercicios: zonas (EXZ, EXZ_MUS), lista con búsqueda y equipo (exTodosSheet), ficha en la sesión (exInfoSheet), ficha completa desde la lista, con sustitutos y agregar a una rutina (exAccSheet) y elegir uno para un slot (pickerHtml)
+  ejercicios.js        ejercicios: zonas (EXZ, EXZ_MUS), lista con búsqueda (exTodosSheet), ficha en la sesión (exInfoSheet), ficha completa desde la lista, con sustitutos y agregar a una rutina (exAccSheet) y elegir uno para un slot (pickerHtml)
+  filtros.js           filtros para elegir ejercicios: ícono con número (filBoton), ventana (filSheet), lo puesto con ✕ (filPuestos), equipo (FIL_EQ, filEquipo, también en «Según mi objetivo»), filOk (pasa los filtros), FILTROS_ACC; se guarda en ajustes.datos.filtro
   comodin.js           Comodín (planComodin, armarComodin, comodinQuitar = no mostrarlo por esta semana) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, calcPend, rutSemana = qué rutinas se saltaron y cuáles vienen, rehacerPend al cambiar la semana, planDia = qué se suma a la rutina del día comodín, aplicarPend, recupSug, recupHtml, pendResumen = lo pendiente y su tiempo al final del resumen de una rutina)
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
   semana.js            pantalla de Entrenamiento (viewInicio): pizarra de los días de la semana (semHtml, semCump), agregar a un día vacío (semAgregaSheet) y lista de rutinas
@@ -90,6 +91,7 @@ supabase/
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
   sustitutos.json      qué ejercicio reemplaza a cuál: 92 familias, los que son el mismo con otro equipo (mismo_ejercicio), sus parecidas y qué cambia (criterio en docs/sustitutos.md)
+  filtros.json         qué ejercicios se hacen en casa sin equipo, cuáles son de calistenia y cuáles piden banco
   estudios.json        lo que midió cada estudio, por ejercicio; sale al comparar dos que estén en el mismo
   ejercicios.json      catálogo curado: 361 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)

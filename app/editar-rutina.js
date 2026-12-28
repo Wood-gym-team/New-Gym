@@ -21,14 +21,16 @@ function edPagina() {
 const ASA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg>';
 // De mayor a menor parecido con el principal, el mismo porcentaje de «Cámbialo por»
 function altOtros(d) {
-  const ppal = d.alts[0], pt = {}; for (const id in EX) if (!d.alts.includes(id)) pt[id] = EX[ppal] ? parecido(ppal, id) : 0;
+  const { prin, apoyo } = filZona() || filMusculos().length ? exzOrden(filZona(), filMusculos(), () => true) : {}, mus = prin && new Set([...prin, ...apoyo]);
+  const ppal = d.alts[0], pt = {}; for (const id in EX) if (!d.alts.includes(id) && filOk(id) && (!mus || mus.has(id))) pt[id] = EX[ppal] ? parecido(ppal, id) : 0;
   return Object.keys(pt).map(id => [id, EX[id]]).sort((x, y) => pt[y[0]] - pt[x[0]] || x[1].n.localeCompare(y[1].n, 'es'));
 }
 // La lista de abajo parte con S.altN ejercicios y crece al bajar: dibujar los 300 de una vez demoraba la ventana (2026-12-24)
 const ALT_TANDA = () => Math.max(24, Math.ceil(innerHeight / 35)); // en una pantalla muy alta, 24 no alcanzan para poder bajar
 const altOtroFila = id => S.altElige ? altFila(id, null, 'altPone', `${id},${S.altElige.k}`)
   : altFila(id, null, 'altAbre', id, `id:${id}`, parecidoHtml(DAY[S.ed].alts[0], id), S.altAbre === id ? altDet(id, 'Agregar', 'altOtro', id) : '');
-const altTanda = (d, de, a) => altOtros(d).slice(de, a).map(([id]) => altOtroFila(id)).join('');
+const altTanda = (d, de, a) => altOtros(d).slice(de, a).map(([id]) => altOtroFila(id)).join('') || (de ? '' : filVacio());
+const altFiltro = () => `<div id="altFiltro"><div class="alt-filtro"><span class="eyebrow alt-sec">Otros ejercicios</span>${filBoton()}</div>${filPuestos(false)}</div>`;
 document.addEventListener('scroll', ev => {
   const h = ev.target; if (!h.classList || !h.classList.contains('alt-sheet') || h.scrollTop + 2 * h.clientHeight < h.scrollHeight) return;
   const l = document.getElementById('altOtros'), d = DAY[S.ed]; if (!l || !d || S.altN >= Object.keys(EX).length) return;
@@ -38,6 +40,7 @@ document.addEventListener('scroll', ev => {
 const ALT_HOJA = '[data-a="altSheetClose"] > .alt-sheet';
 function altFilas(r, nuevo) {
   const a = r.querySelector(ALT_HOJA), b = nuevo.querySelector(ALT_HOJA); if (!a || !b || r.querySelectorAll('.sheet-bg').length > 1 || nuevo.children.length > 1) return false;
+  const f = a.querySelector('#altFiltro'), g = b.querySelector('#altFiltro'); if (f && g && !f.isEqualNode(g)) f.replaceWith(g);
   for (const l of ['#altMias', '#altOtros']) {
     const x = [...a.querySelector(l).children], y = [...b.querySelector(l).children];
     if (x.length !== y.length) a.querySelector(l).replaceChildren(...y); else y.forEach((f, i) => { if (!f.isEqualNode(x[i])) x[i].replaceWith(f); });
@@ -66,7 +69,7 @@ function altSheetHtml() {
     return `<div class="sheet-bg" data-a="altEligeNo"><div class="sheet pick alt-sheet" data-a="noop">
       <span class="eyebrow">En vez de ${esc(EX[id].n)}</span><h2>Cambiar por…</h2>
       ${d.alts.length > 1 ? `<span class="eyebrow alt-sec">Tus opciones</span><div class="alts">${d.alts.map((o, k) => k === x.k ? '' : altFila(o, k + 1, 'altPone', `${o},${x.k}`)).join('')}</div>` : ''}
-      <span class="eyebrow alt-sec">Otros ejercicios</span>
+      ${altFiltro()}
       <div class="alts" id="altOtros">${altTanda(d, 0, S.altN)}</div>
       <button class="btn ghost block" data-a="altEligeNo">Volver</button></div></div>`;
   }
@@ -75,7 +78,7 @@ function altSheetHtml() {
       <div class="alt-cab"><span style="min-width:0"><span class="eyebrow">${esc(d.name)}</span><h2>Ordena tus opciones</h2></span><span class="alt-cab-b"><button class="btn ghost" data-a="altCancela">Cancelar</button><button class="btn primary" data-a="altSheetClose">Listo</button></span></div>
       <div class="alts" id="altMias">${d.alts.map((id, k) => altFila(id, k + 1, 'altAbre', `k:${k}`, `k:${k}`, parecidoHtml(d.alts[0], id), S.altAbre === `k:${k}` ? altDet(id, 'Cambiar ejercicio', 'altToca', k) : '')).join('')}</div>
     </div>
-    <span class="eyebrow alt-sec">Otros ejercicios</span>
+    ${altFiltro()}
     <div class="alts" id="altOtros">${altTanda(d, 0, S.altN)}</div>
   </div></div>`;
 }

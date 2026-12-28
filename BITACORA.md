@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Filtros para elegir ejercicios: probarlos en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). Reemplaza su filtro de un solo equipo del 2026-12-09.
 - [ ] **Logo oficial: contarle a Italo y ver el ícono en iPhone y Android** (Franco, 2026-12-28). Cambia su mascota del 2026-11-30. Quien ya instaló la app: en Android Chrome lo ofrece solo en su menú o al actualizar; en iPhone hay que quitarla y volver a agregarla (antes, revisar que esté todo sincronizado).
 - [ ] **Crear y Editar rutina con el diseño nuevo: probarlo en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). Cambia cosas suyas: los tres recuadros, arrastrar las opciones ahí y el recuadro vacío al agregar.
 - [ ] **Títulos fijos en la tabla de series: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-28). Mirar que kg, Reps y RIR queden bajo el encabezado al deslizar, sin saltos ni destellos.
@@ -102,6 +103,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Claude (hilo «Mejorar filtros para elegir ejercicios», pedido por Franco) · Filtros en un ícono
+
+- **Qué pidió Franco:** además del músculo, filtrar por gimnasio completo, casa sin equipo, calistenia, solo mancuernas, etc., en un ícono con todas las opciones, varias a la vez y en todas las formas de entrenar.
+- **Qué se hizo:** `app/filtros.js` y `data/filtros.json` (qué se hace en casa, qué es calistenia y qué pide banco, clasificado leyendo los pasos de cada ejercicio). «Según mi objetivo» también usa el equipo. Con un filtro puesto, la lista para elegir muestra todos y no solo 12.
+- **Queda pendiente:** probarlo en celulares y contarle a Italo. Franco aprobó publicar ("dale publicalo").
+- **Commit:** el de esta entrada (rama `claude/project-thread-nzutcb`).
 
 ## 2026-12-28 · Claude (hilo «Aplicar nuevo logo oficial», pedido por Franco) · Inicio sin franja arriba
 

@@ -7,6 +7,7 @@ Revisa que:
 - los textos estén parejos (4 pasos, largo, punto final, sin masculino) y no se repitan nombres,
 - cada fedb_id exista en free-exercise-db y cada ejercicio tenga sus pasos,
 - cada ejercicio esté en una sola familia de data/sustitutos.json, con el mismo músculo principal que las demás de su familia,
+- cada ejercicio sin equipo esté en una lista de data/filtros.json,
 - las rutinas base usen ejercicios del catálogo, y las alternativas de cada slot
   sean de la misma familia que la A o de una parecida,
 """
@@ -101,6 +102,13 @@ def main():
                 errores.append(f"sustitutos: {c} no puede ser parecida de {f['id']}")
 
     errores += [f"sustitutos: a {f['id']} le falta el movimiento" for f in sus["familias"] if not f.get("movimiento")]
+
+    # filtros por equipo: todo ejercicio sin equipo dice si se hace en casa, si es de calistenia o si pide un aparato (Francois 2026-12-28)
+    fil = cargar("filtros.json")
+    lugares = [*fil["casa"], *fil["calistenia"], *fil["aparato"]]
+    errores += [f"filtros: ejercicio desconocido {i}" for i in [*lugares, *fil["banco"]] if i not in catalogo]
+    errores += [f"filtros: {i} está en más de una lista" for i in sorted({i for i in lugares if lugares.count(i) > 1})]
+    errores += [f"filtros: falta poner {e['id']} en casa, calistenia o aparato" for e in catalogo.values() if e["equipo"] == "peso_corporal" and e["id"] not in lugares]
 
     # estudios que se muestran al comparar dos ejercicios (Franco 2026-12-28)
     for k, e in cargar("estudios.json")["estudios"].items():
