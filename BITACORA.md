@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Sin «Entrenar» arriba en Entrenamiento: contarle a Italo** (Franco, 2026-12-28). Quita ahí su botón del 2026-12-04; «¿Qué entrenas hoy?» queda solo en Inicio.
 - [ ] **Barra del entrenamiento en curso y aviso a las 5 horas: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia que la app cerrara sola una sesión tras 12 horas sin movimiento. Mirar en Android que la barra no destelle al deslizar.
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sustitutos: que Italo o alguien que sepa de biomecánica revise las 92 familias** (2026-12-27, `docs/sustitutos.md`), y pasar el conector de IA a esas familias.
@@ -96,6 +97,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-28 · Claude (hilo de Franco) · Un solo botón para empezar en Entrenamiento
+
+- **Qué pidió Franco:** hay muchos botones; quitar «Entrenar» de arriba a la derecha y dejar «Entrenamiento rápido», en un color madera de la app.
+- **Qué se hizo:** salió la píldora del encabezado (`empBoton` y sus estilos, que ya no se usaban en otra parte). «Entrenamiento rápido» es el botón lleno de la pestaña, con el ámbar del logo (`--marca-ambar`) y su letra en `--marca-tinta`, para que se lea en los cinco temas. En la ventana «¿Qué entrenas hoy?» sigue plano.
+- **Lo que reemplaza a «Seguir»:** la barra del entrenamiento en curso y el ▶ verde de la rutina, que ya estaban.
+- **Pruebas:** la de «Entrenar abre la ventana en Entrenamiento y en Inicio» ahora revisa que quede un solo botón, su color y su contraste en cada tema.
+- **Pendiente:** contarle a Italo y verlo en iPhone y Android.
+- **Commit:** el de esta entrada (rama `claude/project-thread-juwvab`).
 
 ## 2026-12-27 · Claude (hilo de Franco) · Las pruebas esperan a que cargue el historial
 
