@@ -1045,14 +1045,22 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => [S.guia.experiencia, document.getElementById('root').textContent.includes('Guíame en esta sesión')]), ['avanzado', false], 'sin sesión guiada');
   },
   // Los seis errores de Entrenamiento (Franco 2026-12-27)
-  async 'Entrenar abre la ventana en Entrenamiento y en Inicio'({ pg }) {
+  async '«Elegir otra» abre la ventana en Inicio, y Entrenamiento lleva un solo botón para empezar, color madera'({ pg }) {
     const hay = () => pg.evaluate(() => [...document.querySelectorAll('.sheet h2')].map(h => h.textContent));
-    for (const [pestana, boton] of [['hoy', '.cab-pestana [data-a="empAbrir"]'], ['inicio', '.hoy-c [data-a="empAbrir"]']]) {
-      await pg.evaluate(v => act('tab', v), pestana); await hasta(() => pg.evaluate(() => !S.irRutina), 'llegar'); await pg.locator(boton).tap();
-      igual(await hay(), ['¿Qué entrenas hoy?'], `en ${pestana}`); await pg.evaluate(() => act('empCerrar')); igual(await hay(), [], 'se cierra');
-    }
-    await pg.evaluate(() => act('tab', 'hoy')); await pg.locator('.cab-pestana [data-a="empAbrir"]').tap(); await pg.locator('.sheet [data-a="empLibre"]').tap();
-    await hasta(() => pg.evaluate(() => !S.home && !!RUT[S.rut].libre), 'entrenar sin rutina desde aquí');
+    await pg.evaluate(() => act('tab', 'inicio')); await pg.locator('.hoy-c [data-a="empAbrir"]').tap(); igual(await hay(), ['¿Qué entrenas hoy?'], 'en Inicio');
+    igual(await pg.locator('.sheet [data-a="empLibre"].primary').count(), 0, 'en la ventana va plano'); await pg.evaluate(() => act('empCerrar')); igual(await hay(), [], 'se cierra');
+    // Franco 2026-12-28: sin «Entrenar» arriba a la derecha
+    await pg.evaluate(() => act('tab', 'hoy')); await hasta(() => pg.evaluate(() => !S.irRutina), 'llegar');
+    igual(await pg.evaluate(() => [document.querySelectorAll('.cab-pestana button').length, [...document.querySelectorAll('main .btn.primary')].map(b => b.dataset.a)]), [0, ['empLibre']], 'un solo botón para empezar');
+    // el color es el de la marca en cada tema, con contraste para leerlo (4,5 a 1)
+    const malos = await pg.evaluate(() => { const antes = document.documentElement.dataset.theme, lum = c => { const [r, g, b] = c.match(/[\d.]+/g).map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+      const b = document.querySelector('main [data-a="empLibre"]'), gym = document.createElement('i'); gym.style.color = 'var(--marca-ambar)'; b.after(gym); b.style.transition = 'none';
+      const xs = Object.keys(TEMAS).filter(t => { aplicarTema(t); const s = getComputedStyle(b), [x, y] = [lum(s.backgroundColor), lum(s.color)].sort((a, b) => b - a); return s.backgroundColor !== getComputedStyle(gym).color || (x + .05) / (y + .05) < 4.5; });
+      gym.remove(); aplicarTema(antes); return xs; });
+    igual(malos, [], 'temas donde no es madera o no se lee');
+    // con un entrenamiento en curso se esconde y se vuelve por la barra
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); await pg.evaluate(() => act('tab', 'hoy')); await hasta(() => pg.evaluate(() => S.home && !S.irRutina), 'lista');
+    igual(await pg.locator('main [data-a="empLibre"]').count(), 0, 'en curso no sale'); await pg.locator('.ses-ir').tap(); await hasta(() => pg.evaluate(() => !S.home), 'volver por la barra');
   },
   // Cambiar el ejercicio, sin letras ni «slot» (Franco 2026-12-27)
   async 'cambiar ejercicio: dice para qué es, muestra los reemplazos con nombre y se cambia con un toque'({ pg }) {
