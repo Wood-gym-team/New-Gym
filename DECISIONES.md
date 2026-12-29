@@ -28,6 +28,7 @@
 
 - **Planificación por temporada** (Franco: "planificar por temporada… macrociclo, mesociclo, microciclo y sesiones"): objetivo, experiencia, duración, días, tiempo y lugar. Cada semana es completa, de descarga, corta o de vuelta. Usar las rutinas propias no cambia nada de ellas; armar nuevas guarda las de antes y se puede volver.
 - **Cambiar de lugar cambia los ejercicios de hoy, nunca la rutina guardada.** Mismos músculos y series.
+- **La app no pregunta cómo te sientes** (Francois, 2026-12-29: «eso de bien, cansado o eso no me gusta»): «¿Cambió tu semana?» abre directo los días y el tiempo que quedan, y ahí mismo se puede pedir una descarga. En una semana que viene hay un solo botón: «Hacerla de descarga» o «Hacerla completa». Ya no se ofrece la semana de 1 serie por ejercicio; quien la tenga puesta vuelve con «Hacer mi semana completa».
 - **Una semana distinta se explica por lo que haces, y se deshace con un toque** (Francois, 2026-12-29: «lo de está semana corta no me gustó para nada, no entiendo qué es»): «Esta semana haces 1 serie por ejercicio», por qué y «Hacer mi semana completa». No se dice «semana corta».
 - **El plan dice cuándo se creó y «Quitar este plan» está a la vista** (Francois, 2026-12-29: no recordaba haber definido uno). La app nunca crea un plan sola.
 - **Las semanas llevan sus fechas reales** (Francois, 2026-12-29: «la gente no sabe siempre cuál es la semana 2 o 3»): en la pizarra manda «28 dic al 3 ene» y debajo va «Semana 3 de 12»; cada día lleva su fecha. Cambia el «sin fechas» del 2026-12-24.

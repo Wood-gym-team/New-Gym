@@ -109,6 +109,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Sin «Bien, Cansado, Casi sin tiempo»
+
+- A pedido de Francois se sacó esa ventana (`semSheet`). «¿Cambió tu semana?» abre directo los días y el tiempo; la descarga se pide ahí mismo. `minima` sigue en el código por las semanas ya guardadas, pero no se ofrece.
+- Pendiente: que Francois lo vea y decida si se publica (PR 266).
+
 ## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Un plan que no recordaba y «semana corta»
 
 - Francois vio en la app publicada un plan que no recordaba y «semana corta». Revisado el código: un plan se guarda solo al tocar «Empezar mi plan», y esa semana, al elegir «Casi sin tiempo». La vista previa de un PR usa la misma cuenta y la misma base que la app publicada: lo que se prueba ahí queda guardado.

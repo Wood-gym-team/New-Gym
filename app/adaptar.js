@@ -155,8 +155,8 @@ function adaptaSheet() {
     ${dias.length ? `<ul class="ad-plan">${dias.map(filaDia).join('')}</ul><p class="ad-res${piso.length ? ' ad-falta' : ''}" aria-live="polite">${res}</p>
     <div class="ad-mus">${p.mus.map(barra).join('')}</div><p class="small muted ad-ley"><i class="ya"></i>Ya hiciste<i></i>Lo que harás</p>` : `<p class="ad-res" aria-live="polite">${res}</p>`}
     <button class="btn primary block" data-a="adPoner"${dias.length ? '' : ' disabled'}>Adaptar mi semana</button>
-    ${adaptaHoy() ? '<button class="btn ghost block" data-a="adQuitar">Volver a mi semana de siempre</button>' : '<p class="small muted">Vale solo por esta semana. Tus rutinas no cambian.</p>'}
-    ${fuentesHtml(['pedersen2024', 'pelland2026', 'yang2018', 'remmert2025', 'schoenfeld_sesion', 'iversen2021', 'feigenbaum_perdido', 'sbs_adaptar'])}
+    ${adaptaHoy() ? '<button class="btn ghost block" data-a="adQuitar">Volver a mi semana de siempre</button>' : '<p class="small muted">Vale solo por esta semana. Tus rutinas no cambian.</p><button class="btn ghost block" data-a="tempTipo" data-v="suave">Mejor una semana de descarga</button><p class="small muted">La mitad de las series, con el mismo peso, para recuperarte.</p>'}
+    ${fuentesHtml(['pedersen2024', 'pelland2026', 'nippard_descarga', 'yang2018', 'remmert2025', 'schoenfeld_sesion', 'iversen2021', 'feigenbaum_perdido', 'sbs_adaptar'])}
   </div></div>`;
 }
 // lo que dice la línea de la semana (semanaLinea, en temporada.js) cuando está adaptada
