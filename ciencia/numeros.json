@@ -18,7 +18,10 @@
   "TEMP_NIVEL",
   "TEMP_OBJ",
   "SEM_TIPOS",
-  "ADAPTA_MIN"
+  "TIEMPO_MIN",
+  "TIEMPO_MAX",
+  "SIN_TOPE",
+  "TIEMPOS"
  ],
  "numeros": [
   {
@@ -169,37 +172,54 @@
   },
   {
    "id": "bloques",
-   "que": "Cómo se divide la temporada",
+   "que": "Cómo se divide el plan",
    "valor": "Bloques de 4 semanas",
    "estado": "fuente",
    "fuentes": [
-    "evans2019"
+    "evans2019",
+    "grgic2017"
    ],
    "codigo": {
     "app/temporada.js": "const BLOQUE = 4, SUAVE_CADA = 8, PAUSA_DIAS = 14;"
    },
-   "nota": "Un macrociclo dura cerca de un año; un mesociclo, cerca de un mes; un microciclo, una semana.",
+   "nota": "Un plan completo suele durar cerca de un año; un bloque, cerca de un mes. Casi todos los estudios duran unas 12 semanas: por eso recomendamos 3 meses.",
    "en_app": true
   },
   {
    "id": "suave",
-   "que": "La semana suave",
-   "valor": "Cada 8 semanas, con la mitad de las series",
+   "que": "La semana de descarga",
+   "valor": "Cada 4, 6 u 8 semanas, con la mitad de las series",
    "estado": "fuente",
    "fuentes": [
     "nippard_descarga",
+    "rogerson2024",
     "bell2023",
     "coleman2024"
    ],
    "codigo": {
     "app/temporada.js": "series: n => Math.ceil(n / 2), meta: .5, rir:"
    },
-   "nota": "Jeff Nippard recomienda una cada 4 a 8 semanas. Ponerla cada 8 es criterio: en un estudio, parar una semana no ayudó a crecer.",
+   "nota": "Jeff Nippard recomienda una cada 4 a 8 semanas; quien lleva menos de un año probablemente no la necesita. Los competidores la hacen cada 5,6 en promedio. Partir con 8 es criterio: en un estudio, parar una semana no ayudó a crecer.",
    "en_app": true
   },
   {
+   "id": "descarga_cada",
+   "que": "Cada cuánto va la descarga",
+   "valor": "4, 6 u 8 semanas",
+   "estado": "fuente",
+   "fuentes": [
+    "nippard_descarga",
+    "rogerson2024"
+   ],
+   "codigo": {
+    "app/temporada.js": "const DESCARGA_CADA = [4, 6, 8, 0];"
+   },
+   "nota": "Se elige. Con 0 no hay fecha fija.",
+   "en_app": false
+  },
+  {
    "id": "minima",
-   "que": "La semana mínima",
+   "que": "La semana corta",
    "valor": "1 serie por ejercicio, con el mismo peso",
    "estado": "fuente",
    "fuentes": [

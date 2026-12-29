@@ -31,7 +31,7 @@ const FUENTES = {
 "a": "Bell et al. 2023",
 "t": "consenso de expertos",
 "m": "21 a 29 entrenadores expertos",
-"r": "La semana suave puede ir al inicio, al medio o al final del mesociclo. Se baja series, repeticiones o días, y se mantienen los ejercicios. No hay un plazo fijo.",
+"r": "La semana de descarga puede ir al inicio, al medio o al final del mesociclo. Se baja series, repeticiones o días, y se mantienen los ejercicios. No hay un plazo fijo.",
 "l": "Es opinión de expertos, no un experimento.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/",
 "c": "texto completo"
@@ -104,7 +104,7 @@ const FUENTES = {
 "t": "estudio con personas",
 "m": "39 personas entrenadas, 9 semanas",
 "r": "Parar una semana completa a la mitad dio el mismo crecimiento y menos fuerza que seguir.",
-"l": "Fue parar del todo, no una semana suave.",
+"l": "Fue parar del todo, no una semana de descarga.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10809978/",
 "c": "texto completo"
 },
@@ -211,7 +211,7 @@ const FUENTES = {
 "a": "Evans Jonathan W. 2019",
 "t": "revisión",
 "m": "revisión narrativa",
-"r": "Define los ciclos: el macrociclo suele durar un año, el mesociclo cerca de un mes y el microciclo cerca de una semana. La semana suave puede ir al final de cada mesociclo. Periodizar ayuda a la fuerza; para crecer, no está claro que haga falta.",
+"r": "Define los ciclos: el macrociclo suele durar un año, el mesociclo cerca de un mes y el microciclo cerca de una semana. La semana de descarga puede ir al final de cada mesociclo. Periodizar ayuda a la fuerza; para crecer, no está claro que haga falta.",
 "l": "Los largos dependen de la meta y del calendario de cada persona.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6351492/",
 "c": "texto completo"
@@ -259,6 +259,15 @@ const FUENTES = {
 "r": "Los flexores del codo crecieron igual con jalones (6,1 %) que con curl (5,8 %).",
 "l": "Contradice a Mannarino 2019, que vio la mitad con remo.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4592763/",
+"c": "texto completo"
+},
+"grgic2017": {
+"a": "Grgic et al. 2017",
+"t": "metaanálisis",
+"m": "13 estudios",
+"r": "Para crecer, la periodización lineal y la ondulante diaria dan lo mismo (d −0,02).",
+"l": "Casi todo en gente sin experiencia.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5571788/",
 "c": "texto completo"
 },
 "henselmans_sesion": {
@@ -499,7 +508,7 @@ const FUENTES = {
 "a": "Jeff Nippard",
 "t": "recomendación de Jeff Nippard",
 "m": "",
-"r": "Semana suave cada 4 a 8 semanas. Quien lleva menos de un año, probablemente no la necesita. Bajar el volumen 30 a 50 % (1 o 2 series menos por ejercicio) y el esfuerzo a 6-8 de 10. Versión simple, en el minuto 4:14: quedar más lejos del fallo y hacer una serie menos.",
+"r": "Semana de descarga cada 4 a 8 semanas. Quien lleva menos de un año, probablemente no la necesita. Bajar el volumen 30 a 50 % (1 o 2 series menos por ejercicio) y el esfuerzo a 6-8 de 10. Versión simple, en el minuto 4:14: quedar más lejos del fallo y hacer una serie menos.",
 "l": "Es recomendación suya, no un estudio. Se leyó la transcripción automática completa. Leído con un lector de páginas.",
 "u": "https://www.youtube.com/watch?v=LT_aBQatj5s",
 "c": "texto completo, con un lector de páginas"
@@ -628,6 +637,15 @@ const FUENTES = {
 "r": "30 grados de inclinación activa más la parte alta del pecho; sobre 45 trabaja más el hombro",
 "l": "",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505/",
+"c": "texto completo"
+},
+"rogerson2024": {
+"a": "Rogerson et al. 2024",
+"t": "encuesta",
+"m": "246 competidores de fuerza y físico, con 8,2 años de experiencia",
+"r": "Hacen una descarga cada 5,6 semanas (más o menos 2,3), de unos 6,4 días. Bajan las series y el esfuerzo, y mantienen los días y los ejercicios.",
+"l": "Es lo que los competidores dicen que hacen, no un experimento. No muestra que sea lo mejor ni sirve para principiantes. Se leyeron el resumen y los resultados principales.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948666/",
 "c": "texto completo"
 },
 "roth2022": {
@@ -909,27 +927,29 @@ const NUMEROS = {
 ]
 },
 "bloques": {
-"q": "Cómo se divide la temporada",
+"q": "Cómo se divide el plan",
 "v": "Bloques de 4 semanas",
 "e": "fuente",
-"n": "Un macrociclo dura cerca de un año; un mesociclo, cerca de un mes; un microciclo, una semana.",
+"n": "Un plan completo suele durar cerca de un año; un bloque, cerca de un mes. Casi todos los estudios duran unas 12 semanas: por eso recomendamos 3 meses.",
 "f": [
-"evans2019"
+"evans2019",
+"grgic2017"
 ]
 },
 "suave": {
-"q": "La semana suave",
-"v": "Cada 8 semanas, con la mitad de las series",
+"q": "La semana de descarga",
+"v": "Cada 4, 6 u 8 semanas, con la mitad de las series",
 "e": "fuente",
-"n": "Jeff Nippard recomienda una cada 4 a 8 semanas. Ponerla cada 8 es criterio: en un estudio, parar una semana no ayudó a crecer.",
+"n": "Jeff Nippard recomienda una cada 4 a 8 semanas; quien lleva menos de un año probablemente no la necesita. Los competidores la hacen cada 5,6 en promedio. Partir con 8 es criterio: en un estudio, parar una semana no ayudó a crecer.",
 "f": [
 "nippard_descarga",
+"rogerson2024",
 "bell2023",
 "coleman2024"
 ]
 },
 "minima": {
-"q": "La semana mínima",
+"q": "La semana corta",
 "v": "1 serie por ejercicio, con el mismo peso",
 "e": "fuente",
 "n": "Mantiene hasta 32 semanas en adultos jóvenes. En personas mayores hacen falta 2 a 3 series y 2 sesiones.",

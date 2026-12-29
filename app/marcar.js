@@ -170,6 +170,8 @@ document.addEventListener('change', ev => {
     S.guiaEsfuerzo = { si: S.si, i: logsFor(S.si).length, v: t.value };
     return;
   }
+  // se anota sin dibujar todavía: si salió de la casilla tocando un botón, dibujar ahora se comería ese toque
+  if (t.dataset && t.dataset.tmin) { const [a, p] = t.dataset.tmin.split(','); (TEMP_ACC[a] || ADAPTA_ACC[a])(p + tiempoOk(t.value)); setTimeout(render, 250); return; }
   if (t.id === 'avisoVol') { avisoGuardar({ volumen: +t.value }); audioListo(); avisoDescanso(); return; }
   if (t.id === 'temaCuenta') {
     aplicarTema(t.value);

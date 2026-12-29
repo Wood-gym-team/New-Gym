@@ -1051,7 +1051,9 @@ main.app.pasando { opacity: 0; }
 /* Temporada y lugares (temporada.js, 2026-12-28) */
 .tsem { flex: 1; min-width: 6px; height: 20px; border-radius: 4px; background: var(--neutro); opacity: .45; }
 .tsem.ya { background: var(--ok); opacity: 1; }
-.tsem.suave, .tsem.vuelta1, .tsem.vuelta2 { height: 12px; background: var(--warn); opacity: .75; }
+.tsem.suave { display: grid; place-items: center; background: var(--warn); color: var(--bg); opacity: 1; font-size: var(--t-grafico); font-style: normal; font-weight: 700; line-height: 1; }
+.ttira.chica .tsem.suave { height: 12px; }
+.tsem.vuelta1, .tsem.vuelta2 { height: 12px; background: var(--warn); opacity: .75; }
 .tsem.minima { height: 6px; background: var(--warn); opacity: .75; }
 .tsem.ya:not(.normal) { opacity: 1; }
 .tsem.hoy { opacity: 1; outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -1061,6 +1063,9 @@ main.app.pasando { opacity: 0; }
 .ttira.chica > span { gap: 2px; }
 .ttira.chica .tsem { min-width: 4px; }
 .temp-leg .tsem { flex: none; width: 14px; display: inline-block; }
+.temp-leg .tsem.suave { display: grid; height: 14px; }
+.pl-leg .pl-d.ya { background: var(--ok); }
+.pl-leg .pl-d.va { background: var(--accent); }
 .temp-cab { display: grid; gap: var(--e1); }
 .temp-n { font-size: var(--t-pagina); font-weight: 700; line-height: 1.25; }
 .temp-n small { font-size: var(--t-texto); font-weight: 500; color: var(--muted); }
@@ -1074,6 +1079,49 @@ main.app.pasando { opacity: 0; }
 .temp-mini { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; text-align: left; font-size: var(--t-texto); }
 .temp-mini > span:first-child, .temp-aviso { display: grid; gap: var(--e1); }
 .temp-bs { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e1); }
+/* tiempo, descargas y calendario del plan (Franco 2026-12-29) */
+.tmin { display: flex; align-items: center; gap: var(--e2); margin-top: var(--e3); }
+.tmin .meta-ctl { grid-template-columns: 44px 64px 44px; gap: var(--e1); }
+.tmin .meta-ctl button { height: 44px; }
+.tmin .cell { width: 100%; height: 44px; text-align: center; }
+.desc-fs { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: var(--e2); margin-top: var(--e3); font-size: var(--t-chico); }
+.desc-fs span { display: flex; align-items: center; gap: var(--e2); }
+.desc-fs .tsem { flex: none; width: 18px; }
+.sem-op { width: 100%; border-top: 1px solid var(--line); }
+.sem-op.on { background: var(--accent-soft); border-radius: 12px; }
+.lug-e.sem-op > .sem-pts, .lug-e.sem-op > .fold-chev { flex: none; }
+.sem-pts { display: flex; gap: var(--e1); }
+.sem-pts i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.sem-pts i.on { background: var(--accent); border-color: var(--accent); }
+.ent-seg { margin: 0 0 var(--e4); }
+.ent-seg button { min-height: 40px; font-size: var(--t-texto); }
+.pl-cab { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; }
+.pl-cab span { display: grid; }
+.pl-cab small { font-size: var(--t-chico); }
+.pl-ir { display: grid; place-items: center; height: 44px; border: 0; background: none; color: inherit; }
+.pl-ir svg { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+.pl-ir:disabled { opacity: .3; }
+.pl-f { display: grid; grid-template-columns: 58px repeat(7, 1fr); gap: 2px; align-items: center; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font-size: var(--t-chico); text-align: center; }
+.pl-t { min-height: 28px; color: var(--muted); }
+.pl-n { display: grid; padding-left: var(--e2); text-align: left; line-height: 1.25; }
+.pl-n small { font-size: var(--t-grafico); font-weight: 600; color: var(--warn); }
+.pl-d { display: grid; place-items: center; width: 100%; max-width: 32px; height: 32px; margin: 0 auto; border: 1.5px solid transparent; border-radius: 9px; font-style: normal; }
+.pl-d.va { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.pl-d.ya { background: var(--ok-soft); color: var(--ok); font-weight: 700; }
+.pl-d.hoy { border-color: var(--ink); }
+.pl-s { border-top: 1px solid var(--line); border-radius: 0; }
+.pl-s.esta .pl-n b { color: var(--accent); }
+.pl-s:is(.suave, .minima, .vuelta1, .vuelta2) { background: color-mix(in srgb, var(--warn) 9%, transparent); }
+.pl-det { padding: 0 var(--e2) var(--e3); }
+.pl-det ul { list-style: none; margin: var(--e2) 0 var(--e3); padding: 0; }
+.pl-det li { display: grid; gap: 2px; padding: var(--e2) 0; font-size: var(--t-texto); }
+.pl-leg { margin-top: var(--e2); }
+.pl-leg .pl-d { display: inline-block; width: 14px; height: 14px; margin: 0; border-radius: 4px; }
+.pl-dl { margin: 0; }
+.pl-dl div { display: grid; grid-template-columns: 2fr 3fr; gap: var(--e2); padding: var(--e2) 0; border-bottom: 1px solid var(--line); font-size: var(--t-texto); }
+.pl-dl dt { color: var(--muted); }
+.pl-dl dd { margin: 0; font-weight: 600; }
+.pl-mus summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 .temp-pag .temp-aviso { margin: var(--e3) 0; background: var(--surface-2); }
 .fte summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); cursor: pointer; }
 .ses-lugar { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e2); }
@@ -1092,7 +1140,6 @@ main.app.pasando { opacity: 0; }
 /* Adaptar la semana (adaptar.js, 2026-12-29) */
 .ad-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--e1); margin: var(--e2) 0 var(--e3); }
 .ad-dias .fil-chip { min-width: 0; min-height: 48px; padding: 0; flex-direction: column; justify-content: center; gap: 0; line-height: 1.2; border-radius: 12px; }
-.ad-min { grid-template-columns: repeat(5, 1fr); }
 .ad-dias small { font-size: var(--t-chico); font-weight: 500; }
 .ad-dias [disabled] { opacity: .35; }
 .ad-plan { list-style: none; margin: var(--e3) 0 0; padding: 0; }
@@ -2509,7 +2556,7 @@ function feedback(si, rir) {
     if (lg.r < lo) return { cls:'warn', t:'El salto de peso fue muy grande.', s:`No llegaste al mínimo del rango (${lo}). ${bajar()}` };
     if (rir >= 3) return { cls:'warn', t:'El salto de peso quedó chico.', s:'Te sobraron 3 o más repeticiones. La próxima vez sube un poco más.' };
   }
-  if (SEM_TIPOS[S.semPuesta]?.rir) return rir >= 2 ? { cls:'ok', t:'Bien: esta semana es suave.', s:'Deja 2 a 4 repeticiones en reserva y termina con ganas.' } : { cls:'warn', t:'Esta semana no hace falta llegar tan cerca.', s:'Con el mismo peso, haz 1 o 2 repeticiones menos en la próxima serie.' };
+  if (SEM_TIPOS[S.semPuesta]?.rir) return rir >= 2 ? { cls:'ok', t:'Bien: esta semana es más liviana.', s:'Deja 2 a 4 repeticiones en reserva y termina con ganas.' } : { cls:'warn', t:'Esta semana no hace falta llegar tan cerca.', s:'Con el mismo peso, haz 1 o 2 repeticiones menos en la próxima serie.' };
   // vuelves a un ejercicio que habías dejado, o hoy costó más: la primera serie dice con qué peso seguir
   if (n === 1 && e.last && lg.r < lo && rir != null && !enSeg(lg.ex)) return { cls:'warn', t:'Hoy ese peso quedó alto.', s: lg.w > 0 ? `Para llegar a ${lo}, sigue con ${fmt(toU(pesoMenor(lg.ex, lg.w, lg.r, rir, lo)))} ${S.unit}.` : 'Sigue con una variante más fácil o con ayuda.' };
   if (d.type === 'comp') {
@@ -2732,7 +2779,7 @@ const confirmarSalida = () => confirm('Tienes una sesión en curso. Si sales, se
 // ejercicio activo, y al volver guarda y dibuja. Devuelven true si llamaron a otro botón, que ya lo hizo.
 const NAV_ACC = {
   // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-  tab(v) { S.pag = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
+  tab(v) { S.pag = null; S.entVer = null; S.semVer = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
   home() { S.home = true; window.scrollTo(0, 0); },
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
@@ -3113,6 +3160,7 @@ function render() {
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.cambia != null && (vista === 'sesion' || editando) && DAY[S.cambia] ? cambiaSheet() : ''}
   ${S.lugVer ? lugarSheet() : ''}
+  ${S.semVer != null ? semSheet() : ''}
   ${S.adF ? adaptaSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.semAgrega != null ? semAgregaSheet() : ''}

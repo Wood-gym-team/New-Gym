@@ -1,4 +1,6 @@
-# Planificación por temporada y lugares
+# Planificación de entrenamiento y lugares
+
+> En pantalla se llama **Planificación de entrenamiento** y se habla de «plan», no de «temporada»: quien no es atleta no conoce esa palabra (Franco, 2026-12-29). En el código sigue `temporada`.
 
 Pedido de Franco (2026-12-28): que la app planifique por temporada (macro, meso, microciclo y sesión) para cualquier objetivo, y que cambiar de rutina, de lugar o de ejercicio no rompa el progreso. El código está en `app/temporada.js`; cada número, en `ciencia/numeros.json`.
 
@@ -6,9 +8,9 @@ Pedido de Franco (2026-12-28): que la app planifique por temporada (macro, meso,
 
 | Nivel | En la app | Cuánto dura |
 |---|---|---|
-| Macrociclo | La temporada, con su objetivo | 8, 12, 24 o 52 semanas |
+| Macrociclo | El plan, con su objetivo | 8, 12, 24 o 52 semanas |
 | Mesociclo | Un bloque | 4 semanas |
-| Microciclo | La semana: normal, suave, mínima o de vuelta | 7 días, parte el lunes |
+| Microciclo | La semana: normal, de descarga, corta o de vuelta | 7 días, parte el lunes |
 | Sesión | La rutina del día, en el lugar donde entrenas hoy | |
 
 Las definiciones salen de Evans 2019. Periodizar da algo más de fuerza y **nada claro en tamaño** (Moesgaard 2022): por eso solo el objetivo de fuerza alterna días pesados y medios.
@@ -18,13 +20,25 @@ Las definiciones salen de Evans 2019. Periodizar da algo más de fuerza y **nada
 | Semana | Series | Reserva | Cuándo | Fuente |
 |---|---|---|---|---|
 | Normal | Las de la rutina | 1 o 2 | Casi siempre | |
-| Suave | La mitad, con el mismo peso | 2 a 4 | La octava semana seguida, o cuando la pidas | Jeff Nippard; Bell 2023 |
-| Mínima | 1 por ejercicio, con el mismo peso | 1 o 2 | Cuando no hay tiempo | Spiering 2021; Bickel 2011 |
+| De descarga (`suave`) | La mitad hacia arriba, con el mismo peso | 2 a 4 | Cada 4, 6 u 8 semanas seguidas, o cuando la pidas | Jeff Nippard; Bell 2023; Rogerson 2024 |
+| Corta (`minima`) | 1 por ejercicio, con el mismo peso | 1 o 2 | Cuando no hay tiempo | Spiering 2021; Bickel 2011 |
 | Vuelta 1 y 2 | 50 % y 30 % menos | 2 a 4 la primera | Tras 14 días o más sin entrenar | Caterisano 2019 |
 
 - En esas semanas la meta también baja: cumplirla vale como cualquier otra en Cumplimiento y en las rachas. En las dos de vuelta la meta es la mitad: en la segunda, un ejercicio de 2 series queda en 1, así que pedir 70 % haría fallar a quien hizo todo. Tampoco se acumulan Series pendientes.
-- Con menos de un año entrenando no se programa la suave (Jeff Nippard). Ponerla cada 8, el extremo largo de su rango, es criterio: en Coleman 2024 parar una semana no ayudó a crecer.
+- **Cada cuánto va la descarga se elige** y se ve con su fecha antes de empezar. Parte en 8, y sin fecha fija con menos de un año entrenando (Jeff Nippard: cada 4 a 8 semanas; antes del año probablemente no hace falta). 246 competidores la hacen cada 5,6 semanas en promedio (Rogerson 2024). Partir en 8 es criterio: en Coleman 2024 parar una semana no ayudó a crecer. Cambiarlo vale desde la semana siguiente.
 - **Subir series:** si cumpliste la semana anterior y no bajó tu fuerza, la app propone 1 serie más en hasta 3 músculos, sin pasar del rango de tu experiencia. Partir con poco y subir según la recuperación es de Sousa 2024; el paso de 1 serie es criterio.
+
+## ¿Un plan de un año?
+
+Un año es el largo clásico de un macrociclo (Evans 2019), como marco y no como una rutina fija. La mayoría de los estudios de periodización dura unas 12 semanas, así que no está probado que planificar un año rinda más: por eso se recomiendan 3 meses y renovar, sobre todo a quien empieza. Que un año de pesas se puede hacer lo muestra Bloch-Ibenfeldt 2024 (64 a 75 años, 3 veces por semana y con supervisión), pero no detalla lesiones.
+
+## Tiempo por sesión (Franco, 2026-12-29)
+
+«Lo que dure», sin máximo, o cualquier máximo entre 15 minutos y 5 horas. Al armar rutinas se muestra cuánto durarían y se avisa si algún músculo queda con menos de 4 series semanales (Iversen 2021). Con rutinas propias que pasan del máximo se crean **copias más cortas**: sale primero la serie del músculo mejor cubierto en la semana (el orden es criterio). Las originales no cambian y al terminar el plan se puede volver.
+
+## Dónde se ve
+
+Al empezar un plan, Entrenamiento tiene dos partes: **Rutinas** y **Planificación** (Franco, 2026-12-29). Ahí están la semana en curso, el calendario por bloques, lo que toca cada día, los datos del plan y las descargas. «¿Cansado o con poco tiempo esta semana?» reemplaza los botones Normal, Suave y Mínima.
 
 ## Lugares
 
@@ -55,7 +69,7 @@ Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporad
 
 - **No hay acuerdo entre los expertos:** Barbell Logic prefiere mover o saltar la sesión perdida antes que apretar la semana. Por eso el tiempo por día lo pone la persona y parte en el de siempre: no arma sesiones dobles.
 - **La fuerza** mejora algo más con más días: una semana corta no la frena, pero no conviene como costumbre.
-- **La meta de la semana no baja.** Si no se alcanza a cubrir, Cumplimiento lo muestra tal cual. Para bajarla está la semana mínima.
+- **La meta de la semana no baja.** Si no se alcanza a cubrir, Cumplimiento lo muestra tal cual. Para bajarla está la semana corta.
 - **Se rearma sola:** se guardan los días y los minutos, no el reparto. Lo que no se hizo el viernes pasa al sábado.
 - Usa los ejercicios de tus rutinas, para seguir desde tu último peso. Si ese día hay rutinas de dos lugares, salen dos sesiones y comparten el tiempo.
 

@@ -117,14 +117,15 @@ function viewInicio() {
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/paginas/entrenamiento.webp')}
     ${enCurso(S.rut) && RUT[S.rut] ? '' : empLibreBoton('primary madera')}
-    ${exCarrusel()}
+    ${planTabs()}
+    ${S.entVer === 'plan' && S.temporada ? `<section class="inicio-seccion temp-pag">${tempContenido()}</section>` : `${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span><button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></div>
     ${semHtml()}
     ${adaptaLinea()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
     ${semVacio(sel) ? `<button class="btn ghost block sem-agregar" data-a="semAgrega" data-v="${sel}">+ Agregar entrenamiento</button>` : ''}
-    ${sesionesAnteriores()}`;
+    ${sesionesAnteriores()}`}`;
 }
 
 // Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.

@@ -108,6 +108,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido por Franco) · Planificación de entrenamiento: que se entienda
+
+- **Qué:** Franco vio la planificación y no se entendía. Ahora se llama «Planificación de entrenamiento»; «Esta semana» es una pregunta («¿Cansado o con poco tiempo?») con lo que cambia dibujado; las semanas de descarga se ven con su fecha y se elige cada cuánto; el tiempo por sesión es libre o con cualquier máximo; y Entrenamiento tiene una parte Planificación con calendario, detalle por día y datos.
+- **De paso:** el aviso de la semana dentro de la sesión no abría nada; ahora abre la pregunta y ajusta las series de hoy.
+- **Fuentes nuevas:** Rogerson 2024 y Bloch-Ibenfeldt 2024. Un año sirve como marco; se recomiendan 3 meses. Detalle en `docs/planificacion.md`.
+- **Pendiente:** probarlo en iPhone y Android, y que Franco diga si se publica. «Arma tu plan» de Rutinas base sigue con 45, 60 y 75 minutos.
+- **PR:** #261.
+
 ## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido por Franco) · Adaptar la semana y lugar fijo por rutina
 
 - **Adaptar la semana:** cualquier día se dice qué días quedan y cuánto tiempo, y la app reparte las series que faltan (`app/adaptar.js`). Se rearma sola si algo no se hizo y se puede deshacer.

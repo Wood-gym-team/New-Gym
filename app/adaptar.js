@@ -8,7 +8,6 @@
 const PISO_SEM = 4;     // series semanales por músculo que van primero (Iversen 2021)
 const TOPE_SESION = 10; // series de un músculo en una sesión (Schoenfeld: 8 a 10; sobre 11 no se nota una mejora clara, Remmert 2025)
 const MISMO_EJ = 5;     // series de un mismo ejercicio en un día (criterio)
-const ADAPTA_MIN = [30, 45, 60, 75, 90];
 
 const adaptaHoy = () => S.adapta && S.adapta.l === claveDia(lunesHoy()) ? S.adapta : null;
 const rutAdap = d => RUT.filter(r => r.adap && r.adap.d === d && r.slots.length);
@@ -53,11 +52,11 @@ function adaptaReparto(dias, min, cerrados = new Set()) {
     const cabe = D.filter(y => {
       if (cerrados.has(`${y.d}:${x.k}`)) return false;
       const it = y.items.find(i => i.k === x.k && i.d.alts[0] === x.d.alts[0]);
-      if (it && it.n >= MISMO_EJ || y.t + minutos(x, it, 1) > min + .5) return false;
+      if (it && it.n >= MISMO_EJ || y.t + minutos(x, it, 1) > (min || SIN_TOPE) + .5) return false;
       return x.e.p.every(m => (y.mus[m] || 0) + 1 <= TOPE_SESION) && x.e.s.every(m => (y.mus[m] || 0) + .5 <= TOPE_SESION);
     });
     // sigue donde ya empezó; si no, en un día sin ese mismo ejercicio, donde ese músculo tenga menos series y quede más tiempo
-    const rep = y => y.items.some(i => i.d.alts[0] === x.d.alts[0]) ? 1 : 0, lleno = y => Math.max(...x.e.p.map(m => y.mus[m] || 0)) / TOPE_SESION + y.t / min;
+    const rep = y => y.items.some(i => i.d.alts[0] === x.d.alts[0]) ? 1 : 0, lleno = y => Math.max(...x.e.p.map(m => y.mus[m] || 0)) / TOPE_SESION + y.t / (min || 60);
     return cabe.find(y => y === x.en) || !x.en && cabe.sort((a, b) => rep(a) - rep(b) || lleno(a) - lleno(b) || (b.d === x.dia) - (a.d === x.dia))[0] || null;
   };
   const vuelta = tope => { for (;;) {
@@ -119,8 +118,8 @@ function adaptaAbrir() {
   // de partida, los días que ya tenías puestos de hoy en adelante; si no queda ninguno, hoy
   let dias = a ? a.dias.filter(d => d >= hoy) : [0, 1, 2, 3, 4, 5, 6].filter(d => d >= hoy && semIds(d).length && !(d === hoy && entrenado));
   if (!dias.length) dias = [entrenado && hoy < 6 ? hoy + 1 : hoy];
-  const largo = S.temporada?.min || Math.max(0, ...tempRuts().map(r => rutMins(r.slots))) || 60;
-  S.adF = { dias, min: a ? a.min : ADAPTA_MIN.find(x => x >= largo - 5) || 90 };
+  const largo = Math.max(0, ...tempRuts().map(r => rutMins(r.slots))) || 60;
+  S.adF = { dias, min: a ? a.min : S.temporada?.min ?? Math.ceil(largo / 5) * 5 };
 }
 const diasTxt = ds => lista(ds.map(d => d === hoyDia() ? 'hoy' : SEM_L[d].toLowerCase()));
 function adaptaSheet() {
@@ -138,7 +137,7 @@ function adaptaSheet() {
   return `<div class="sheet-bg" data-a="adCerrar"><div class="sheet pick ad-sheet" data-a="noop" role="dialog" aria-label="Adaptar esta semana">
     <h2>¿Qué días puedes entrenar?</h2>
     <div class="ad-dias" role="group" aria-label="Días que te quedan">${[0, 1, 2, 3, 4, 5, 6].map(d => `<button class="fil-chip${f.dias.includes(d) ? ' on' : ''}" data-a="adDia" data-v="${d}" aria-pressed="${f.dias.includes(d)}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}"${d < hoy ? ' disabled' : ''}>${DIAS_1[d]}${d === hoy ? '<small>hoy</small>' : ''}</button>`).join('')}</div>
-    <section class="temp-q"><h2>¿Cuántos minutos cada día?</h2><div class="ad-dias ad-min">${ADAPTA_MIN.map(n => filChip('adMin', n, String(n), f.min === n)).join('')}</div></section>
+    <section class="temp-q"><h2>¿Cuánto tiempo cada día?</h2>${tiempoHtml(f.min, 'adMin')}</section>
     ${dias.length ? `<ul class="ad-plan">${dias.map(filaDia).join('')}</ul><p class="ad-res${piso.length ? ' ad-falta' : ''}" aria-live="polite">${res}</p>
     <div class="ad-mus">${p.mus.map(barra).join('')}</div><p class="small muted ad-ley"><i class="ya"></i>Ya hiciste<i></i>Lo que harás</p>` : `<p class="ad-res" aria-live="polite">${res}</p>`}
     <button class="btn primary block" data-a="adPoner"${dias.length ? '' : ' disabled'}>Adaptar mi semana</button>
@@ -182,7 +181,7 @@ const ADAPTA_ACC = {
   adAbrir() { adaptaAbrir(); },
   adCerrar() { S.adF = null; },
   adDia(v) { const f = S.adF, d = +v; if (!f || d < hoyDia()) return; f.dias = f.dias.includes(d) ? f.dias.filter(x => x !== d) : [...f.dias, d].sort((a, b) => a - b); },
-  adMin(v) { if (S.adF) S.adF.min = +v; },
+  adMin(v) { if (S.adF) S.adF.min = tiempoOk(v); },
   adPoner() {
     const f = S.adF; if (!f || !f.dias.length) return;
     const ids = {}; f.dias.forEach(d => LUGARES.forEach(l => { ids[`${d}:${l.k}`] = nuevoId(); }));

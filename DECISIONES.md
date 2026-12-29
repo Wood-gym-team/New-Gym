@@ -18,13 +18,20 @@
 
 ## Temporada y lugares (Franco, 2026-12-28; detalle en `docs/planificacion.md`)
 
-- **Planificación por temporada** (Franco: "planificar por temporada… macrociclo, mesociclo, microciclo y sesiones"): objetivo, experiencia, duración, días, tiempo y lugar. Bloques de 4 semanas, y semana normal, suave, mínima o de vuelta. Usar las rutinas propias no cambia nada de ellas; armar nuevas guarda las de antes y se puede volver.
+- **Planificación por temporada** (Franco: "planificar por temporada… macrociclo, mesociclo, microciclo y sesiones"): objetivo, experiencia, duración, días, tiempo y lugar. Bloques de 4 semanas, y semana normal, de descarga, corta o de vuelta. Usar las rutinas propias no cambia nada de ellas; armar nuevas guarda las de antes y se puede volver.
 - **Cambiar de lugar cambia los ejercicios de hoy, nunca la rutina guardada.** Mismos músculos y series.
 - **Nada baja solo por cambiar:** un ejercicio nuevo entra al avance con lo que ya llevabas, y en una semana suave o mínima la meta también baja. Reemplaza que un ejercicio nuevo contara 0 % desde el principio (Franco, 2026-12-26).
 - **La app propone y la persona decide:** sumar series, volver de a poco o rehacer rutinas son tarjetas que se pueden rechazar.
 - «Bajar de peso» planifica solo el entrenamiento, no la comida (lo propuso Claude; falta que Franco lo confirme).
 - Que la forma de la pantalla, el orden de los reemplazos y los pasos sin estudio sean así lo propuso Claude.
 - **Adaptar la semana cualquier día** (Franco, 2026-12-29: "si el viernes te das cuenta que ese será tu último día… y ahí te ayude a adaptar y a distribuir las series"): se eligen los días que quedan y los minutos, y la app reparte lo que falta con tus mismos ejercicios. Primero 4 series por músculo, después la meta; hasta 10 por músculo en un día. Lo que no cabe se suelta: esa semana no hay Series pendientes. La meta no baja.
+- **Cómo se presenta la planificación** (Franco, 2026-12-29, al verla):
+  - Se llama **Planificación de entrenamiento** y en pantalla se dice «plan», nunca «temporada» ("por si hay gente no atletas… no saben que es una temporada").
+  - Los botones Normal, Suave y Mínima ("no entiendo nada") pasan a ser una pregunta por situación, y sus semanas se llaman **de descarga** y **corta**.
+  - **Las descargas se ven con su fecha** y se elige cada cuánto: 4, 6, 8 semanas o sin fecha fija.
+  - **Tiempo por sesión libre:** lo que dure o el máximo que ponga la persona. «Arma tu plan» de Rutinas base (Italo, 2026-12-09) sigue con 45, 60 y 75.
+  - **En Entrenamiento hay una parte Planificación** con el calendario, el detalle y los datos ("una sub seccion dedicada al detalle de la planificacion").
+  - Los nombres nuevos, los 3 meses recomendados y las copias acortadas los propuso Claude.
 - **Una rutina siempre en el mismo lugar** (Franco, 2026-12-29: "entrenar piernas solo en casa"): se fija en su tarjeta; el resto sigue en el lugar de siempre.
 
 ## Producto
