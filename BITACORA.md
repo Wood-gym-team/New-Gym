@@ -109,6 +109,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · Dos lugares en el plan, y cambiar todo de lugar
+
+- Pedido de Francois: calistenia arriba y piernas en la casa, pasar después al gimnasio y poder volver. Hecho en `app/temporada.js` (`tempLugaresHtml`, `tempMudar`, `tempGuardaLugar`).
+- Antes, «Rehacer mis rutinas» reemplazaba las del otro lugar y se perdía lo que la persona les había cambiado: ahora quedan guardadas.
+- Pendiente: que Francois lo apruebe. Commit: el de este PR.
+
 ## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · El plan en un solo bloque de Inicio
 
 - Pedido de Francois: `planInicio` (`app/temporada.js`) resume el plan y lleva a Entrenamiento; sin plan, invita a crearlo. Sin rutinas reemplaza la tarjeta «Arma tu primera rutina». Fuente nueva: `peng2022`.

@@ -1113,6 +1113,24 @@ const PRUEBAS = {
     await pg.locator('.plan-ini').tap(); igual(await pg.evaluate(() => [S.tab, S.pag, !!document.querySelector('.temp-pag')]), ['hoy', null, true], 'lleva al plan');
     igual(await pg.evaluate(() => { tempGuardar({ ...S.temporada, inicio: claveDia(lunesHoy() - 84) }); act('tab', 'inicio'); return document.querySelector('.plan-crear h2').textContent; }), 'Terminaste tu plan', 'terminado');
   },
+  async 'temporada: calistenia arriba y piernas en la casa, todo al gimnasio de un toque, y de vuelta tal como estaba'({ pg }) {
+    const crea = n => pg.evaluate(async n => {
+      act('tempAbrir'); act('tempPon', 'modo:app'); act('tempPon', 'nivel:intermedio'); act('lugAbrir', 'base'); act('lugIr', 'parque'); act('lugCerrar'); S.tempF.ds = [...TEMP_DIAS[n]]; render();
+      const dos = !!document.querySelector('[data-a="lugAbrir"][data-v="pie"]'); if (dos) { act('lugAbrir', 'pie'); act('lugIr', 'casa'); act('lugCerrar'); } return dos;
+    }, n);
+    igual(await crea(3), false, 'con 3 días cada rutina mezcla todo: un solo lugar'); igual(await crea(4), true, 'con 4, las piernas aparte');
+    igual(await pg.evaluate(async () => {
+      act('tempCrear'); await cola; const mias = () => S.temporada.rut.map(id => RUT.find(r => r.id === id)), pie = () => mias().filter(r => /^Pierna/.test(r.name)), foto = () => JSON.stringify([mias().map(r => r.slots), mias().map(rutLugarDe)]);
+      const x = [pie().length === 2 && pie().every(r => rutLugarDe(r) === 'casa' && r.slots.every(d => lugarOk('casa', EX[d.alts[0]]))), mias().filter(r => !pie().includes(r)).every(r => rutLugarDe(r) === 'parque')];
+      const d = pie()[0].slots[0]; d.sets = 4; d.reps = [12, 25]; guardarTodo(); const antes = foto(), sem = JSON.stringify(S.semana), n = HISTORIA.length;
+      const boton = v => { act('tab', 'hoy'); document.querySelector(`[data-a="tempMudar"][data-v="${v}"]`).click(); return cola; };
+      await boton('gym'); x.push(mias().every(r => rutLugarDe(r) === 'gym') && mias().some(r => r.slots.some(d => EX[d.alts[0]].eq === 'Máquina')), JSON.stringify(S.semana) === sem);
+      const g = mias().find(r => /^Torso/.test(r.name)).slots[0]; g.sets = 5; guardarTodo(); const gym = foto();
+      await boton('vuelta'); x.push(foto() === antes, HISTORIA.length === n); await boton('gym'); x.push(foto() === gym);
+      document.querySelector('#avisoBreve button').click(); await cola; x.push(foto() === antes);
+      act('lugAbrir', 'base'); act('lugIr', 'gym'); act('lugCerrar'); act('tab', 'hoy'); const a = await DB.ajustes.leer(); x.push(!!document.querySelector('[data-a="tempRehacer"]'), !!a.temporada.guar); return x;
+    }), [true, true, true, true, true, true, true, true, true, true], 'ida y vuelta');
+  },
   // Lo que pidió Franco el 2026-12-29 al ver la planificación
   async 'temporada: el formulario muestra las descargas con fecha, el tiempo que sea y lleva a Planificación en Entrenamiento'({ pg }) {
     const f = await pg.evaluate(() => {
