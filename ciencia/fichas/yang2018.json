@@ -1,0 +1,30 @@
+{
+ "clave": "yang2018",
+ "titulo": "Effects of Consecutive Versus Non-consecutive Days of Resistance Training on Strength, Body Composition, and Red Blood Cells",
+ "autores": [
+  "Yang Yifan",
+  "Bay Pang B.",
+  "Wang Yongtai R.",
+  "Huang Junli",
+  "Teo Hilary W. J.",
+  "Goh Jorming"
+ ],
+ "anio": 2018,
+ "revista": "Front Physiol",
+ "cita": "Front Physiol. 2018 Jun 18;9:725. doi: 10.3389/fphys.2018.00725",
+ "doi": "10.3389/fphys.2018.00725",
+ "pmid": "29967584",
+ "pmcid": "PMC6015912",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6015912/",
+ "licencia": "CC BY",
+ "tipo": "experimento",
+ "muestra": "30 hombres jóvenes sanos, 12 semanas",
+ "resultado": [
+  "Tres días seguidos de pesas a la semana dieron la misma mejora de fuerza y de masa magra que tres días separados."
+ ],
+ "limites": "Hombres jóvenes, activos pero sin experiencia en pesas. Un ejercicio por músculo, 3 series de 10. El texto está abierto; se leyeron el resumen y las conclusiones.",
+ "lectura": "resumen",
+ "texto": "textos/PMC6015912.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

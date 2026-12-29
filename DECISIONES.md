@@ -24,6 +24,8 @@
 - **La app propone y la persona decide:** sumar series, volver de a poco o rehacer rutinas son tarjetas que se pueden rechazar.
 - «Bajar de peso» planifica solo el entrenamiento, no la comida (lo propuso Claude; falta que Franco lo confirme).
 - Que la forma de la pantalla, el orden de los reemplazos y los pasos sin estudio sean así lo propuso Claude.
+- **Adaptar la semana cualquier día** (Franco, 2026-12-29: "si el viernes te das cuenta que ese será tu último día… y ahí te ayude a adaptar y a distribuir las series"): se eligen los días que quedan y los minutos, y la app reparte lo que falta con tus mismos ejercicios. Primero 4 series por músculo, después la meta; hasta 10 por músculo en un día. Lo que no cabe se suelta: esa semana no hay Series pendientes. La meta no baja.
+- **Una rutina siempre en el mismo lugar** (Franco, 2026-12-29: "entrenar piernas solo en casa"): se fija en su tarjeta; el resto sigue en el lugar de siempre.
 
 ## Producto
 

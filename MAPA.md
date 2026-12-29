@@ -60,6 +60,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arma scripts/dibujar_fondos.py
+  adaptar.js           adaptar la semana a los días que quedan y el lugar fijo de cada rutina (docs/planificacion.md)
   temporada.js         temporada, tipos de semana, lugares y la vuelta después de parar (docs/planificacion.md)
   ciencia.js           cálculos que salen de un estudio: fuerza estimada, peso sugerido, series por experiencia; y la página «La ciencia de Woodgym»
   fuentes.js           GENERADO por scripts/ciencia.py desde ciencia/; no editar a mano

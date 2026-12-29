@@ -55,7 +55,7 @@ const pendExTotal = () => Object.values(PEND_EX).reduce((t, n) => t + n, 0);
 // con otro color. Se pueden borrar como cualquier serie; si no se hacen, siguen en el Comodín para otro día.
 function aplicarPend() {
   if (S.pendListo || !PEND_LISTO) return;
-  S.pendListo = true; if (semTipo() !== 'normal') return; // en una semana suave o mínima no se recupera nada
+  S.pendListo = true; if (sinPend()) return; // en una semana suave o mínima no se recupera nada
   const r = RUT[S.rut]; if (!r || interna(r) || S.logs.length) return;
   S.extra = S.extra || {}; S.pend = {}; S.pendDia = {};
   const sumar = (si, n) => { S.extra[si] = (S.extra[si] || 0) + n; S.pend[si] = n; };
@@ -152,7 +152,7 @@ function planSemana(delDia = []) {
 }
 // t: series pendientes por músculo; ex: por ejercicio. sinRut: rutina saltada que se va a hacer ahora, se descuenta una vez
 function calcPend(sinRut) {
-  const t = {}, porEx = {}, { ses, ser, sid } = PEND_DATOS; if (semTipo() !== 'normal') return { t, ex: porEx };
+  const t = {}, porEx = {}, { ses, ser, sid } = PEND_DATOS; if (sinPend()) return { t, ex: porEx };
   const add = (id, k) => { const e = EX[id]; if (!e) return; porEx[id] = (porEx[id] || 0) + k; e.p.forEach(m => t[m] = (t[m] || 0) + k); e.s.forEach(m => t[m] = (t[m] || 0) + k * .5); };
   ses.forEach(s => {
     if (s.id === sid) return;
@@ -172,7 +172,7 @@ function calcPend(sinRut) {
 // Lo que falta por músculo, sin pasar del mínimo de la semana: lo pendiente y, con plan (lo que viene en la semana),
 // también lo que las rutinas no alcanzan a cubrir de la meta
 function faltaDe(pend, plan) {
-  if (semTipo() !== 'normal') return {};
+  if (sinPend()) return {};
   const hecho = weekly(false), falta = {};
   Object.keys(META).forEach(m => {
     if (!META[m]) return;
@@ -241,10 +241,13 @@ function comodinId() {
 }
 // Se puede quitar por lo que queda de la semana (Franco 2026-12-27): ajustes.datos.comodinNo es el lunes de la semana en que se quitó.
 // Lo pendiente que se suma dentro de tus rutinas sigue igual.
+// En una semana suave, mínima o adaptada no se acumula nada: lo que falta ya está repartido (adaptar.js)
+const sinPend = () => semTipo() !== 'normal' || !!adaptaHoy();
 const semanaDeHoy = () => diaKey(lunesDe(new Date()));
 function comodinQuitar(v) { S.comodinNo = v; enCola(() => DB.ajustes.guardar({ comodinNo: v })); armarComodin(); }
-function armarComodin() {
-  const k = RUT.findIndex(r => r.auto);
+function armarComodin() { armarComodinSolo(); armarAdapta(); }
+function armarComodinSolo() {
+  const k = RUT.findIndex(r => r.auto && !r.adap);
   if (k >= 0 && enCurso(k)) return; // el que estás haciendo no cambia hasta terminarlo
   const ids = ['rut', 'edRut', 'lastDone'].map(x => [x, RUT[S[x]] && RUT[S[x]].id]);
   const ver = S.rutVer != null && RUT[S.rutVer] ? RUT[S.rutVer].id : null;
@@ -263,7 +266,7 @@ function armarComodin() {
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const PEND_ACC = {
   comodinQuitar() {
-    if (enCurso(RUT.findIndex(r => r.auto))) return;
+    if (enCurso(RUT.findIndex(r => r.auto && !r.adap))) return;
     comodinQuitar(semanaDeHoy()); avisoBreve('Series pendientes ya no sale esta semana', () => { comodinQuitar(null); render(); });
   },
   recupNo() { S.recupNo = true; },

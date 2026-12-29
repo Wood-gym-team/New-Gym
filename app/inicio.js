@@ -9,6 +9,7 @@ function viewInicioApp() {
   // antes llevaba a la pestaña Progreso o abría una ventana encima)
   return `
     ${hoyTarjeta()}
+    ${sinEntrenar() ? '' : adaptaLinea()}
     ${tempInicio()}
     ${fuerzaMini()}
     <section class="inicio-seccion">
@@ -46,9 +47,9 @@ function hoyTarjeta() {
 }
 // En un día libre, lo próximo que toca en la semana (Franco 2026-12-26). Si ninguna rutina tiene día, no se sabe: devuelve null y se pregunta.
 function hoySiguiente(d) {
-  const rutsDe = k => semIds(k).map(id => RUT.find(r => r.id === id)).filter(r => r.slots.length);
+  const rutsDe = k => semDe(k).map(id => RUT.find(r => r.id === id)).filter(r => r.slots.length);
   if (![0, 1, 2, 3, 4, 5, 6].some(k => rutsDe(k).length)) return null;
-  const auto = !comDiaConRut() && RUT.find(r => r.auto && r.slots.length);
+  const auto = !comDiaConRut() && RUT.find(r => r.auto && !r.adap && r.slots.length);
   for (let i = 1; i < 7; i++) {
     const k = (d + i) % 7, x = rutsDe(k)[0] || (k === semRecup() && auto);
     if (x) return { x, dia: i === 1 ? 'mañana' : SEM_L[k].toLowerCase() };
@@ -58,6 +59,7 @@ function hoySiguiente(d) {
 // Qué ofrece «Hoy» (Franco 2026-12-26): las rutinas del día y, en su día, Series pendientes (si ese día tiene rutinas propias, va
 // dentro de ellas). Si ya entrenaste: la rutina del día que queda (x, queda) o la que dejaste a medias, bajo el 80 % de sus series.
 function hoyPlan(d) {
+  if (adaptaHoy()) { const x = rutAdap(d)[0], hecho = !!semCump(d); return { x, queda: hecho, hecho, medias: null }; }
   const auto = !comDiaConRut() && RUT.find(r => r.auto && r.slots.length);
   const plan = semIds(d).map(id => RUT.find(r => r.id === id)).filter(r => r.slots.length);
   if (auto && d === semRecup()) plan.push(auto);

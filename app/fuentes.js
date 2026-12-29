@@ -216,6 +216,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6351492/",
 "c": "texto completo"
 },
+"feigenbaum_perdido": {
+"a": "Jordan Feigenbaum",
+"t": "recomendación de experto",
+"m": "",
+"r": "Ante una sesión perdida, recomienda sumar esos ejercicios a las otras sesiones de la semana en vez de hacer dos sesiones juntas.",
+"l": "Es una respuesta a una persona, no un estudio. En otras respuestas dice que también está bien seguir con la semana siguiente.",
+"u": "https://forum.barbellmedicine.com/forums/training-q-a-with-dr-jordan-feigenbaum-and-dr-austin-baraki/6651-making-up-a-missed-workout",
+"c": "texto completo, con un lector de páginas"
+},
 "fenwick2009": {
 "a": "Fenwick et al. 2009",
 "t": "estudio con personas",
@@ -251,6 +260,24 @@ const FUENTES = {
 "l": "Contradice a Mannarino 2019, que vio la mitad con remo.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4592763/",
 "c": "texto completo"
+},
+"henselmans_sesion": {
+"a": "Menno Henselmans",
+"t": "recomendación de experto",
+"m": "",
+"r": "Entre 6 y 10 series por músculo en una sesión, agregar más casi no suma.",
+"l": "Es recomendación suya. No habla de sesiones perdidas.",
+"u": "https://mennohenselmans.com/this-is-the-goat-training-split/",
+"c": "texto completo, con un lector de páginas"
+},
+"israetel_sesion": {
+"a": "Mike Israetel",
+"t": "recomendación de experto",
+"m": "",
+"r": "Recomienda en promedio 5 a 8 series por músculo en una sesión, y cada músculo entre 2 y 4 veces por semana.",
+"l": "Es una entrevista. Se leyó la mayor parte de la transcripción, no toda.",
+"u": "https://podscripts.co/podcasts/modern-wisdom/744-dr-mike-israetel-how-to-build-the-most-muscle-using-science",
+"c": "texto completo, con un lector de páginas"
 },
 "iversen2021": {
 "a": "Iversen Vegard et al. 2021",
@@ -314,6 +341,15 @@ const FUENTES = {
 "l": "",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277279/",
 "c": "texto completo"
+},
+"lasevicius2019": {
+"a": "Lasevicius et al. 2019",
+"t": "experimento",
+"m": "28 hombres entrenados, 10 semanas",
+"r": "Con unas 12 series semanales, trabajar cada músculo 2 o 3 veces por semana dio fuerza y grosor parecidos.",
+"l": "Solo hombres jóvenes. Leve ventaja, no concluyente, para 2 veces.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6724585/",
+"c": "texto completo, con un lector de páginas"
 },
 "lauver2016": {
 "a": "Lauver et al. 2016",
@@ -504,6 +540,15 @@ const FUENTES = {
 "u": "https://pubmed.ncbi.nlm.nih.gov/35500965/",
 "c": "solo el resumen"
 },
+"pedersen2024": {
+"a": "Pedersen et al. 2024",
+"t": "experimento",
+"m": "22 personas entrenadas (15 mujeres), 8 semanas",
+"r": "Con 16 a 20 series semanales de pierna, hacerlas en 1 sesión o en 4 dio un crecimiento parecido del muslo (2,8 y 2,3 mm).",
+"l": "Pocas personas y un solo músculo medido.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11235667/",
+"c": "texto completo, con un lector de páginas"
+},
 "pelland2026": {
 "a": "Pelland et al. 2026",
 "t": "metaanálisis",
@@ -558,6 +603,15 @@ const FUENTES = {
 "u": "https://pubmed.ncbi.nlm.nih.gov/15296366/",
 "c": "solo el resumen"
 },
+"remmert2025": {
+"a": "Remmert et al. 2025",
+"t": "metaanálisis",
+"m": "67 estudios, 2.058 personas",
+"r": "Más series por sesión hacen crecer más, cada vez con menos ganancia. Sobre unas 11 series de un músculo por sesión (de apoyo contadas como 0,5) ya no se nota una mejora clara; en fuerza, sobre unas 2 directas.",
+"l": "No es un límite: hay pocos estudios con tantas series y los autores piden cautela. Aún sin revisión de otros científicos.",
+"u": "https://sportrxiv.org/index.php/server/preprint/view/537",
+"c": "texto completo, con un lector de páginas"
+},
 "robinson2024": {
 "a": "Robinson et al. 2024",
 "t": "metaanálisis",
@@ -603,6 +657,15 @@ const FUENTES = {
 "u": "https://pubmed.ncbi.nlm.nih.gov/23096062/",
 "c": "solo el resumen"
 },
+"sbs_adaptar": {
+"a": "Hayden Pritchard 2023",
+"t": "recomendación de experto",
+"m": "",
+"r": "Ordenar los ejercicios y las sesiones por importancia. Si se pierde un día, seguir con la sesión que tocaba y soltar la última de la semana. Usar rangos de series, con un par por ejercicio como piso.",
+"l": "Es experiencia de un entrenador e investigador. No recomienda apretar sesiones perdidas en menos días.",
+"u": "https://www.strongerbyscience.com/adaptable-training-program/",
+"c": "texto completo, con un lector de páginas"
+},
 "schaber2021": {
 "a": "Schaber et al. 2021",
 "t": "estudio",
@@ -629,6 +692,15 @@ const FUENTES = {
 "l": "Mide activación, no crecimiento. Es el manuscrito aceptado, sin algunas de sus tablas.",
 "u": "https://www.lookgreatnaked.com/articles/effect_of_hand_position_on_EMG_activity_of_the_posterior_shoulder_musculature.pdf",
 "c": "texto completo, con un lector de páginas"
+},
+"schoenfeld_sesion": {
+"a": "Brad Schoenfeld",
+"t": "recomendación de experto",
+"m": "",
+"r": "Recomienda un máximo de 8 a 10 series por músculo en una sesión; si se quieren más en la semana, repartirlas en dos. Con el mismo volumen, da igual una o dos sesiones.",
+"l": "Es su recomendación en una entrevista, leída en el resumen de otro sitio.",
+"u": "https://fitguide.blog/training/podcast-brad-schoenfeld-2/",
+"c": "a través de otro sitio"
 },
 "sdal2023": {
 "a": "Sødal Lena et al. 2023",
@@ -719,6 +791,24 @@ const FUENTES = {
 "l": "",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824315/",
 "c": "texto completo"
+},
+"wei2023": {
+"a": "Wei et al. 2023",
+"t": "estudio con personas",
+"m": "13 mujeres jóvenes sedentarias, 6 semanas",
+"r": "Sentadilla sin peso, con variantes cada vez más difíciles, contra sentadilla con barra: fuerza y músculo subieron sin diferencia entre grupos.",
+"l": "Muy pocas personas, principiantes y pocas semanas.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10439966/",
+"c": "texto completo"
+},
+"yang2018": {
+"a": "Yang et al. 2018",
+"t": "experimento",
+"m": "30 hombres jóvenes sanos, 12 semanas",
+"r": "Tres días seguidos de pesas a la semana dieron la misma mejora de fuerza y de masa magra que tres días separados.",
+"l": "Hombres jóvenes, activos pero sin experiencia en pesas. Un ejercicio por músculo, 3 series de 10. El texto está abierto; se leyeron el resumen y las conclusiones.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6015912/",
+"c": "solo el resumen"
 }
 };
 const NUMEROS = {
@@ -920,5 +1010,59 @@ const NUMEROS = {
 "e": "persona",
 "n": "Lo eligió el equipo de Woodgym.",
 "f": []
+},
+"adaptar": {
+"q": "Repartir la semana si tienes menos días",
+"v": "Las mismas series en los días que quedan",
+"e": "fuente",
+"n": "Con las mismas series, el músculo crece parecido en más o menos días; la fuerza mejora algo más con más días. El orden exacto y qué va en cada día son criterio: ningún estudio lo fija, y algunos entrenadores prefieren saltarse lo perdido.",
+"f": [
+"pedersen2024",
+"lasevicius2019",
+"pelland2026",
+"yang2018",
+"feigenbaum_perdido",
+"sbs_adaptar"
+]
+},
+"tope_sesion": {
+"q": "Series de un músculo en un día",
+"v": "Hasta 10 al adaptar la semana",
+"e": "fuente",
+"n": "Brad Schoenfeld recomienda 8 a 10 como máximo; otros expertos, 5 a 8. Las de apoyo cuentan la mitad.",
+"f": [
+"schoenfeld_sesion",
+"remmert2025",
+"israetel_sesion",
+"henselmans_sesion"
+]
+},
+"piso": {
+"q": "Lo primero si no cabe todo",
+"v": "4 series semanales por músculo",
+"e": "fuente",
+"n": "Es el mínimo recomendado para quien tiene poco tiempo, no un ideal.",
+"f": [
+"iversen2021",
+"pelland2026"
+]
+},
+"mismo_ej": {
+"q": "Series de un mismo ejercicio en un día",
+"v": "Hasta 5 al adaptar la semana",
+"e": "persona",
+"n": "Lo eligió el equipo de Woodgym.",
+"f": []
+},
+"lugar_fijo": {
+"q": "Una rutina siempre en la casa",
+"v": "Mismos músculos y series, hasta 40 repeticiones",
+"e": "fuente",
+"n": "El músculo crece parecido con poco peso si llegas cerca del fallo. La fuerza máxima mejora más con pesos altos.",
+"f": [
+"lopez2020",
+"wei2023",
+"iversen2021"
+]
 }
 };

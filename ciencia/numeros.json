@@ -6,7 +6,8 @@
   "app/armar-rutina.js",
   "app/comodin.js",
   "app/segundos.js",
-  "app/rachas.js"
+  "app/rachas.js",
+  "app/adaptar.js"
  ],
  "no_son_ciencia": [
   "SEG_LIBRE",
@@ -16,7 +17,8 @@
   "ACT_SEM",
   "TEMP_NIVEL",
   "TEMP_OBJ",
-  "SEM_TIPOS"
+  "SEM_TIPOS",
+  "ADAPTA_MIN"
  ],
  "numeros": [
   {
@@ -321,6 +323,85 @@
     "app/comodin.js": "const COMODIN = { maxSeries: 18, maxEj: 6, minSets: 1, maxSets: 3 };"
    },
    "nota": "Lo eligió el equipo de Woodgym.",
+   "en_app": true
+  },
+  {
+   "id": "adaptar",
+   "que": "Repartir la semana si tienes menos días",
+   "valor": "Las mismas series en los días que quedan",
+   "estado": "fuente",
+   "fuentes": [
+    "pedersen2024",
+    "lasevicius2019",
+    "pelland2026",
+    "yang2018",
+    "feigenbaum_perdido",
+    "sbs_adaptar"
+   ],
+   "codigo": {
+    "app/adaptar.js": "vuelta(m => Math.min(PISO_SEM, adaptaMeta(m))); vuelta(adaptaMeta); vuelta(null);"
+   },
+   "nota": "Con las mismas series, el músculo crece parecido en más o menos días; la fuerza mejora algo más con más días. El orden exacto y qué va en cada día son criterio: ningún estudio lo fija, y algunos entrenadores prefieren saltarse lo perdido.",
+   "en_app": true
+  },
+  {
+   "id": "tope_sesion",
+   "que": "Series de un músculo en un día",
+   "valor": "Hasta 10 al adaptar la semana",
+   "estado": "fuente",
+   "fuentes": [
+    "schoenfeld_sesion",
+    "remmert2025",
+    "israetel_sesion",
+    "henselmans_sesion"
+   ],
+   "codigo": {
+    "app/adaptar.js": "const TOPE_SESION = 10;"
+   },
+   "nota": "Brad Schoenfeld recomienda 8 a 10 como máximo; otros expertos, 5 a 8. Las de apoyo cuentan la mitad.",
+   "en_app": true
+  },
+  {
+   "id": "piso",
+   "que": "Lo primero si no cabe todo",
+   "valor": "4 series semanales por músculo",
+   "estado": "fuente",
+   "fuentes": [
+    "iversen2021",
+    "pelland2026"
+   ],
+   "codigo": {
+    "app/adaptar.js": "const PISO_SEM = 4;"
+   },
+   "nota": "Es el mínimo recomendado para quien tiene poco tiempo, no un ideal.",
+   "en_app": true
+  },
+  {
+   "id": "mismo_ej",
+   "que": "Series de un mismo ejercicio en un día",
+   "valor": "Hasta 5 al adaptar la semana",
+   "estado": "persona",
+   "fuentes": [],
+   "codigo": {
+    "app/adaptar.js": "const MISMO_EJ = 5;"
+   },
+   "nota": "Lo eligió el equipo de Woodgym.",
+   "en_app": true
+  },
+  {
+   "id": "lugar_fijo",
+   "que": "Una rutina siempre en la casa",
+   "valor": "Mismos músculos y series, hasta 40 repeticiones",
+   "estado": "fuente",
+   "fuentes": [
+    "lopez2020",
+    "wei2023",
+    "iversen2021"
+   ],
+   "codigo": {
+    "app/temporada.js": "S.lugar = rutLugarDe(r);"
+   },
+   "nota": "El músculo crece parecido con poco peso si llegas cerca del fallo. La fuerza máxima mejora más con pesos altos.",
    "en_app": true
   }
  ]

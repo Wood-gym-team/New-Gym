@@ -108,6 +108,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido por Franco) · Adaptar la semana y lugar fijo por rutina
+
+- **Adaptar la semana:** cualquier día se dice qué días quedan y cuánto tiempo, y la app reparte las series que faltan (`app/adaptar.js`). Se rearma sola si algo no se hizo y se puede deshacer.
+- **Lugar fijo:** una rutina puede quedar siempre en la casa y el resto en el gimnasio.
+- **Fuentes:** 12 nuevas, entre estudios y expertos. El tope de 10 series por músculo en un día viene de los expertos. Ningún estudio ni experto da una fórmula para el orden del reparto: es criterio y así se dice en la app. Los expertos no están todos de acuerdo en recuperar lo perdido (detalle en `docs/planificacion.md`).
+- **Se trajo `main`** (íconos de Codex, PR 262 a 264), sin cruces.
+- **Queda pendiente:** probarlo en celulares de verdad y que el conector de IA lo vea.
+- **Commit:** los de la rama `claude/project-thread-i7eez8` (PR 261).
+
 ## 2026-12-28 · Claude (hilo «Planificar Woodgym basada en ciencia») · Repaso completo del PR 261
 
 - **Fuentes:** se terminó de buscar. De 205, 154 están leídas enteras, 44 no tienen copia abierta (solo el resumen) y 7 quedaron a medias por otra razón, que dice su ficha. `ciencia/INDICE.md` las separa y `sin_copia` guarda la fecha en que se buscó. Corrige la entrada de abajo: de las 99 que faltaban, ya son 48 leídas.

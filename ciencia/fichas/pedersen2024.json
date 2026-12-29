@@ -1,0 +1,33 @@
+{
+ "clave": "pedersen2024",
+ "titulo": "High‐frequency resistance training improves maximal lower‐limb strength more than low frequency",
+ "autores": [
+  "Pedersen Helene",
+  "Iversen Vegard Moe",
+  "Vereide Pål Frøyen",
+  "Stien Nicolay",
+  "Saeterbakken Atle Hole",
+  "Fimland Marius Steiro",
+  "Schoenfeld Brad J.",
+  "Andersen Vidar"
+ ],
+ "anio": 2024,
+ "revista": "Eur J Sport Sci",
+ "cita": "Eur J Sport Sci. 2024 Mar 18;24(5):557–65. doi: 10.1002/ejsc.12055",
+ "doi": "10.1002/ejsc.12055",
+ "pmid": null,
+ "pmcid": "PMC11235667",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11235667/",
+ "licencia": "CC BY-NC-ND",
+ "tipo": "experimento",
+ "muestra": "22 personas entrenadas (15 mujeres), 8 semanas",
+ "resultado": [
+  "Con 16 a 20 series semanales de pierna, hacerlas en 1 sesión o en 4 dio un crecimiento parecido del muslo (2,8 y 2,3 mm).",
+  "La fuerza en sentadilla subió más con 4 sesiones (15 kg contra 8 kg)."
+ ],
+ "limites": "Pocas personas y un solo músculo medido.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

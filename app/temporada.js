@@ -139,7 +139,7 @@ function aplicarSemana() {
     DAY.forEach((d, si) => { const n = serSem(d.sets, tipo) - d.sets; if (n) { S.semMas[si] = n; S.extra[si] = (S.extra[si] || 0) + n; } });
     S.draft = makeDraft(S.si);
   }
-  if (!S.lugar) { S.lugar = lugarBase(); if (DAY.some((_, si) => !lugarOk(S.lugar, exOf(si)))) lugarPoner(S.lugar); }
+  if (!S.lugar) { S.lugar = rutLugarDe(r); if (DAY.some((_, si) => !lugarOk(S.lugar, exOf(si)))) lugarPoner(S.lugar); }
 }
 function sesionAvisos() {
   const r = RUT[S.rut]; if (!r || r.libre || !DAY.length) return '';
@@ -147,17 +147,18 @@ function sesionAvisos() {
   const solos = fuera.filter(si => !Object.keys(S.lugMas || {}).some(a => exOf(+a).p.includes(exOf(si).p[0])));
   return `<div class="ses-lugar"><button class="lug-b" data-a="lugAbrir" aria-haspopup="dialog" aria-label="Hoy entrenas en: ${l.n}. Cambiar"><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg><b>${l.n}</b><span class="fold-chev" aria-hidden="true">›</span></button>
     ${tipo === 'normal' ? '' : `<button class="lug-b" data-a="pag" data-v="temporada"><i class="tsem ${tipo}" aria-hidden="true"></i><b>Semana ${SEM_TIPOS[tipo].n.toLowerCase()}</b><span class="fold-chev" aria-hidden="true">›</span></button>`}</div>
-    ${Object.keys(S.hoyEx || {}).length && !S.logs.length ? `<p class="small muted ses-lugar-t">Cambiamos ${plural(Object.keys(S.hoyEx).length, 'ejercicio', 'ejercicios')} por otros para los mismos músculos, solo por hoy. Sin pesas, llega cerca del fallo: así rinden parecido.</p>` : ''}
+    ${Object.keys(S.hoyEx || {}).length && !S.logs.length ? `<p class="small muted ses-lugar-t">Cambiamos ${plural(Object.keys(S.hoyEx).length, 'ejercicio', 'ejercicios')} por otros para los mismos músculos, ${S.lugar === rutLugarDe(r) && S.lugar !== lugarBase() ? `porque esta rutina la haces en ${l.n.toLowerCase()}` : 'solo por hoy'}. Sin pesas, llega cerca del fallo: así rinden parecido.</p>` : ''}
+    ${!r.auto && lugarHoy() !== rutLugarDe(r) ? `<button class="btn ghost block" data-a="lugRut" data-v="${r.id}:${lugarHoy()}">Hacer siempre «${esc(r.name)}» en ${l.n.toLowerCase()}</button>` : ''}
     ${solos.length ? `<div class="note warn"><b>Aquí no hay cómo entrenar ${esc([...new Set(solos.map(si => MUS[exOf(si).p[0]].toLowerCase()))].join(', '))}.</b><span>Queda pendiente para otro día de esta semana.</span></div>` : ''}`;
 }
 function lugarSheet() {
-  const hoy = lugarHoy(), ses = S.lugVer === 'ses', base = lugarBase(), va = ses ? hoy : base;
+  const hoy = lugarHoy(), ses = S.lugVer === 'ses', base = lugarBase(), r = String(S.lugVer).startsWith('rut:') && RUT.find(x => x.id === S.lugVer.slice(4)), va = ses ? hoy : r ? rutLugarDe(r) : base;
   const fila = l => { const on = l.k === va, ed = S.lugEd === l.k, { eq, banco } = lugarEq(l.k);
     return `<div class="lug-f${on ? ' on' : ''}"><button class="lug-e" data-a="lugIr" data-v="${l.k}" aria-pressed="${on}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg><span><b>${l.n}</b><small>${lugarTxt(l.k)}</small></span>${on ? '<span class="lug-ok" aria-hidden="true">✓</span>' : ''}</button>
       <button class="sec-link small" data-a="lugEditar" data-v="${l.k}" aria-expanded="${ed}">Equipo</button></div>
       ${ed ? `<div class="fil-chips lug-eq">${FIL_EQ.map(x => filChip('lugEq', `${l.k}:${x.k}`, x.n, !eq.length || eq.includes(x.k))).join('')}${filChip('lugEq', `${l.k}:banco`, 'Tiene banco', !banco)}</div>` : ''}`; };
   return `<div class="sheet-bg" data-a="lugCerrar"><div class="sheet pick" data-a="noop" role="dialog" aria-label="Dónde entrenas">
-    <h2>${ses ? '¿Dónde entrenas hoy?' : '¿Dónde entrenas?'}</h2>
+    <h2>${ses ? '¿Dónde entrenas hoy?' : r ? `¿Dónde haces siempre «${esc(r.name)}»?` : '¿Dónde entrenas?'}</h2>
     <p class="small muted">Cambian los ejercicios; los músculos y las series siguen iguales. Tu avance no se pierde.</p>
     ${LUGARES.map(fila).join('')}
     ${ses && hoy !== base ? `<button class="btn block" data-a="lugSiempre">Entrenar siempre en ${lugarDe(hoy).n.toLowerCase()}</button>` : ''}
@@ -236,7 +237,7 @@ function tempSubirHtml() {
   return `<section class="inicio-seccion temp-aviso"><b>Cumpliste la semana pasada</b><span class="small muted">Puedes sumar 1 serie de ${esc(lista(ms.map(m => MUS[m].toLowerCase())))}.</span>
     <div class="temp-bs"><button class="btn" data-a="tempSuma">Sumar</button><button class="btn ghost" data-a="tempSuma" data-v="no">Seguir igual</button></div></section>`;
 }
-const lista = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}`;
+const lista = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${/^h?i(?!e)/i.test(xs.at(-1)) ? 'e' : 'y'} ${xs.at(-1)}`;
 // En Inicio: lo que pide una decisión y, debajo, la temporada en una línea
 function tempInicio() {
   if (sinEntrenar() && sinRutinas()) return '';
@@ -315,10 +316,12 @@ const TEMP_ACC = {
     }
     S.temporada = null; S.tempFinConf = false; enCola(() => DB.ajustes.guardar(sube)); rehacerPend(); armarComodin();
   },
-  lugAbrir(v) { S.lugVer = v === 'base' ? 'base' : 'ses'; S.lugEd = null; },
+  lugAbrir(v) { S.lugVer = v === 'base' || v?.startsWith('rut:') ? v : 'ses'; S.lugEd = null; },
   lugCerrar() { S.lugVer = null; S.lugEd = null; },
   lugIr(k) {
-    if (S.lugVer === 'ses') { lugarPoner(lugarDe(k).k); S.lugVer = null; } else TEMP_ACC.lugBase(k);
+    if (S.lugVer === 'ses') { lugarPoner(lugarDe(k).k); S.lugVer = null; }
+    else if (S.lugVer?.startsWith('rut:')) rutLugarPoner(S.lugVer.slice(4), lugarDe(k).k);
+    else TEMP_ACC.lugBase(k);
   },
   lugBase(k) { S.lugarBase = lugarDe(k).k; const v = S.lugarBase; enCola(() => DB.ajustes.guardar({ lugar: v })); },
   lugSiempre() { TEMP_ACC.lugBase(lugarHoy()); S.lugVer = null; },

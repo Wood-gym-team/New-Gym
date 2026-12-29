@@ -43,6 +43,26 @@ const centro = (pg, sel, i = 0) => pg.evaluate(async ([sel, i]) => {
 }, [sel, i]);
 const nuevas = (s, antes) => [...s.T.series.values()].filter(f => !antes.has(f.id));
 
+// Una semana de 5 días armada por la temporada, con el reloj en ese día y las primeras rutinas ya hechas; después se adapta
+const semanaDe5 = async (pg, dia, hechas, dias, min, casa) => {
+  const hoy = await pg.evaluate(() => hoyDia()), f = new Date(); f.setDate(f.getDate() + dia - hoy); f.setHours(12, 0, 0, 0);
+  await pg.clock.setFixedTime(f); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO), 'leer');
+  return pg.evaluate(async ([hechas, dias, min, casa]) => {
+    for (const s of await DB.sesiones.listar({ desde: lunesDe(new Date()).toISOString() })) for (const x of HISTORIA.filter(x => x.sesion_id === s.id)) await DB.series.borrar(x.id);
+    act('tempAbrir'); for (const v of ['nuevas:true', 'obj:musculo', 'nivel:intermedio', 'sem:24', 'dias:5', 'min:60']) act('tempPon', v); act('tempCrear'); await cola;
+    const dd = [0, 1, 2, 3, 4, 5, 6].filter(d => semIds(d).length), base = lunesDe(new Date());
+    for (const d of dd.slice(0, hechas)) { const r = RUT.find(x => x.id === semIds(d)[0]), t = new Date(+base + d * 864e5 + 9 * 36e5), ses = await DB.sesiones.iniciar({ rutina_id: r.id, rutina_nombre: r.name, inicio: t.toISOString() }); let i = 0;
+      for (const d of r.slots) for (let n = 1; n <= d.sets; n++) await DB.series.agregar({ id: nuevoId(), sesion_id: ses.id, ejercicio_id: d.alts[0], slot_id: d.id, posicion: 1, numero: n, peso: 20, unidad: 'kg', reps: 10, rir: 1, hecha_en: new Date(+t + i++ * 18e4).toISOString() }); }
+    await recargarRegistro(); if (casa) { const r = [...new Set(tempRuts())].filter(r => !dd.slice(0, hechas).some(d => semIds(d).includes(r.id))).at(-1); rutLugarPoner(r.id, 'casa'); }
+    const guardadas = () => JSON.stringify(RUT.filter(r => !interna(r)).map(r => r.slots)), antes = guardadas(), pool = adaptaFalta(), w = weekly(false);
+    act('adAbrir'); S.adF.dias = dias; S.adF.min = min; render(); const p = adaptaReparto(dias, min); act('adPoner'); await cola;
+    const rs = RUT.filter(r => r.adap), series = rs.flatMap(r => r.slots).reduce((a, d) => { a[d.id] = (a[d.id] || 0) + d.sets; return a; }, {}); act('tab', 'inicio'); render();
+    return { dias: [...new Set(rs.map(r => r.adap.d))].join(), tiempo: p.dias.every(y => y.t <= min + 1), tope: p.dias.every(y => Object.values(y.mus).every(v => v <= 10)), piso: p.mus.every(x => x.va >= Math.min(4, x.meta)), igual: guardadas() === antes,
+      sinPend: !RUT.some(r => r.auto && !r.adap) && !Object.keys(PEND).length, hoy: document.querySelector('.hoy-c h2').textContent.length > 3 && !!document.querySelector('.hoy-c [data-a="empGo"]'),
+      deMas: rs.flatMap(r => r.slots).reduce((a, d) => a + d.sets, 0) > pool.reduce((a, x) => a + x.n, 0), atrasados: p.mus.filter(x => (w[x.m] || 0) < 1 && pool.some(q => q.e.p.includes(x.m))).every(x => x.va > 0), lugares: [...new Set(rs.map(r => r.adap.k))].sort().join(),
+      det: p.dias.map(y => [y.d, Math.round(y.t), y.items.map(i => i.d.alts[0] + ':' + i.n).join(' ')]), mus: p.mus.map(x => `${x.m} ${x.ya}>${x.va}/${x.meta}`).join(' '), queda: p.queda };
+  }, [hechas, dias, min, casa || null]);
+};
 // Espera a que la primera copia esté completa (waitForFunction no sirve: no espera a una función async).
 const conCopia = pg => hasta(() => pg.evaluate(async () => {
   const r = await navigator.serviceWorker.getRegistration(); return !!(r && r.active && r.active.state === 'activated' && navigator.serviceWorker.controller);
@@ -1068,6 +1088,54 @@ const PRUEBAS = {
       const A = ACTIV, plan = tempPlan(); ACTIV = { ...A, sem: new Map([...A.sem, [lunesHoy() - 7, { dias: new Set(), mus: { ...plan } }]]) }; render(); const ms = tempSubir(), boton = !!document.querySelector('[data-a="tempSuma"]'), n = tempRuts().reduce((a, r) => a + r.slots.reduce((x, d) => x + d.sets, 0), 0);
       act('tempSuma'); const mas = tempRuts().reduce((a, r) => a + r.slots.reduce((x, d) => x + d.sets, 0), 0) - n; ACTIV = A; return [ms.length > 0 && ms.length <= 3, boton, mas === ms.length, tempSubir().length];
     }), [true, true, true, 0], 'subir una serie, una vez por semana');
+  },
+  // ---------- Adaptar la semana y rutina con lugar fijo (Franco 2026-12-29) ----------
+  async 'adaptar: de 5 días a 3, el lunes: reparte todo, respeta el tiempo y el tope por músculo, y no toca las rutinas'({ pg }) {
+    const r = await semanaDe5(pg, 0, 0, [0, 2, 4], 75);
+    igual([r.dias, r.tiempo, r.tope, r.piso, r.igual, r.sinPend, r.hoy], ['0,2,4', true, true, true, true, true, true], 'el reparto');
+    igual(r.deMas, false, 'ningún ejercicio lleva más series que las pedidas');
+  },
+  async 'adaptar: el viernes, último día: hace primero lo que más falta y no pasa del tiempo'({ pg }) {
+    const r = await semanaDe5(pg, 4, 2, [4], 60);
+    igual([r.dias, r.tiempo, r.tope, r.igual, r.sinPend, r.hoy, r.atrasados], ['4', true, true, true, true, true, true], 'el reparto');
+  },
+  async 'adaptar: viernes y sábado: al terminar el viernes, el sábado se rearma con lo que quedó, y se puede deshacer'({ pg }) {
+    const r = await semanaDe5(pg, 4, 2, [4, 5], 60); igual([r.dias, r.tiempo, r.tope], ['4,5', true, true], 'el reparto');
+    const x = await pg.evaluate(async () => {
+      const ids = () => rutAdap(5).flatMap(r => r.slots.map(d => d.id)), n = () => rutAdap(5).reduce((a, r) => a + setsRut(RUT.indexOf(r)), 0), antes = n();
+      act('tab', 'inicio'); const linea = document.querySelector('.ad-linea').textContent.includes('Te queda hoy y sábado');
+      const k = RUT.indexOf(rutAdap(4)[0]); act('empGo', String(k)); while (S.home) await new Promise(r => setTimeout(r, 50));
+      const plan = DAY.reduce((a, d, si) => a + nS(si), 0), propia = DAY[0].id;
+      Object.assign(S.draft, { rir: 1, w: 20 }); act('log'); act('finPedir'); act('finSi'); await cola; await recargarRegistro(); render();
+      const S1 = [linea, plan > 5, rutAdap(4).length, n() >= antes, HIST.at(-1).nombre.length > 3, Object.keys(PEND).length, HISTORIA.some(x => x.slot_id === propia)];
+      act('adAbrir'); act('adQuitar'); await cola; const a = await DB.ajustes.leer();
+      return [...S1, RUT.some(r => r.adap), a.adapta, semDe(5).join() === semIds(5).join()];
+    });
+    igual(x, [true, true, 0, true, true, 0, true, false, null, true], 'el sábado sigue y al deshacer vuelve todo');
+  },
+  async 'adaptar: una sesión adaptada sobrevive a cerrar la app y el lunes siguiente ya no vale'({ pg }) {
+    await semanaDe5(pg, 4, 2, [4, 5], 60);
+    const antes = await pg.evaluate(async () => { act('empGo', String(RUT.indexOf(rutAdap(4)[0]))); while (S.home) await new Promise(r => setTimeout(r, 50)); Object.assign(S.draft, { rir: 1, w: 20 }); act('log'); guardarTodo(); await cola; return DAY.map(d => d.id + d.sets).join(); });
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => S.logs.length === 1 && PEND_LISTO), 'retomar');
+    igual(await pg.evaluate(() => [DAY.map(d => d.id + d.sets).join(), RUT[S.rut].adap.d, rutAdap(4).length, rutAdap(5).length]), [antes, 4, 1, 1], 'la misma sesión, y el sábado sigue');
+    igual(await pg.evaluate(() => { S.adapta = { ...S.adapta, l: claveDia(lunesHoy() - 7) }; resetSession(true); rehacerPend(); return [!!adaptaHoy(), RUT.some(r => r.adap)]; }), [false, false], 'otra semana');
+  },
+  async 'adaptar: con piernas siempre en la casa, el mismo día quedan separadas del gimnasio'({ pg }) {
+    const r = await semanaDe5(pg, 4, 2, [4], 90, 'Pierna');
+    igual([r.tiempo, r.tope, r.lugares], [true, true, 'casa,gym'], 'una por lugar');
+  },
+  async 'lugar: una rutina siempre en la casa parte ahí sola, y un día se puede cambiar'({ pg }) {
+    const r = await pg.evaluate(async () => {
+      const k = RUT.findIndex(r => r.name === 'Pierna'), id = RUT[k].id, abre = async i => { act('empGo', String(i)); while (S.home) await new Promise(r => setTimeout(r, 50)); render(); }, cierra = () => { resetSession(true); S.home = true; };
+      const guardada = JSON.stringify(RUT[k].slots); act('tab', 'hoy'); act('semVer', '7'); act('rutVer', String(k)); const de = document.querySelector('.rut-det .rut-exs').textContent;
+      document.querySelector('.rut-det .rut-lug').click(); const titulo = document.querySelector('.sheet.pick h2').textContent.includes('Pierna'); act('lugIr', 'casa'); act('lugCerrar');
+      const lista = document.querySelector('.rut-det .rut-exs').textContent !== de; await cola; const a = await DB.ajustes.leer();
+      await abre(k); const casa = S.lugar === 'casa' && DAY.every((_, si) => exOf(si).casa); act('lugAbrir', 'ses'); act('lugIr', 'gym'); const hoy = DAY.every((_, si) => !S.hoyEx[si]), ofrece = !!document.querySelector('[data-a="lugRut"]'); cierra();
+      await abre(k); const vuelve = S.lugar === 'casa'; cierra();
+      const otra = RUT.findIndex((r, i) => i !== k && r.slots.length && !interna(r)); await abre(otra); const gym = S.lugar === 'gym'; cierra();
+      return [titulo, lista, a.rutLugar[id], casa, hoy, ofrece, vuelve, gym, JSON.stringify(RUT[k].slots) === guardada];
+    });
+    igual(r, [true, true, 'casa', true, true, true, true, true, true], 'pierna en casa, el resto en el gimnasio');
   },
   async 'temporada: terminarla deja volver a la semana y las metas de antes'({ pg }) {
     igual(await pg.evaluate(async () => {

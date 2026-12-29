@@ -28,7 +28,7 @@ function paraRetomar() {
   const r = RUT[S.rut] || {}, o = {}, last = {}; SNAP.forEach(k => o[k] = S[k]);
   DAY.forEach(d => d.alts.forEach(a => { last[a] = EX[a].last || null; }));
   S.logs.forEach(l => { if (EX[l.ex]) last[l.ex] = EX[l.ex].last || null; });
-  return { h: hilo, sesion: JSON.stringify(o), rut: JSON.stringify({ id: r.id, name: r.name, slots: r.slots, libre: r.libre, auto: r.auto }), last };
+  return { h: hilo, sesion: JSON.stringify(o), rut: JSON.stringify({ id: r.id, name: r.name, slots: r.slots, libre: r.libre, auto: r.auto, adap: r.adap }), last };
 }
 // Vuelve a abrir la sesión recién terminada en el ejercicio si: es la misma sesión, no una nueva. El rato que pasó
 // en el resumen no cuenta en el cronómetro.

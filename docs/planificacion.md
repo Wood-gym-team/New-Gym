@@ -38,6 +38,27 @@ Sin pesas el rango llega a 40 repeticiones cerca del fallo (Iversen 2021; Lopez 
 
 Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporada para ese equipo. Conservan su nombre, sus días y lo hecho en la semana.
 
+**Una rutina siempre en el mismo lugar** (Franco, 2026-12-29): en la tarjeta de la rutina, el botón del lugar la deja, por ejemplo, siempre en la casa y el resto en el gimnasio (`S.rutLugar`). Parte ahí sola cada vez y un día suelto se puede cambiar igual. Va por rutina, no por músculo: una sesión se hace en un solo lugar.
+
+## Adaptar la semana (Franco, 2026-12-29)
+
+«¿Puedes menos días esta semana?», en Inicio y en Entrenamiento, cualquier día. Se eligen los días que quedan y los minutos, y la app reparte lo que falta (`app/adaptar.js`). Vale hasta el domingo y las rutinas guardadas no cambian.
+
+| Regla | Respaldo |
+|---|---|
+| Las series que faltan van a los días que quedan | Con las mismas series el músculo crece parecido (Pedersen 2024, Lasevicius 2019, Pelland 2026). Jordan Feigenbaum recomienda sumarlas a las otras sesiones |
+| Los días seguidos sirven | Yang 2018. Algunos entrenadores prefieren un descanso entremedio |
+| Hasta 10 series de un músculo por día | Brad Schoenfeld, 8 a 10; Israetel, 5 a 8; Henselmans, 6 a 10; Remmert 2025, sobre 11 no se nota más |
+| Primero 4 series semanales por músculo, después tu meta y al final el resto de tus rutinas | El mínimo es de Iversen 2021; ir por prioridad, de Stronger by Science |
+| Lo que no cabe se suelta: el lunes parte normal y no quedan Series pendientes | Stronger by Science |
+| Qué serie va en qué día y hasta 5 series de un mismo ejercicio | **Criterio.** Nadie da una fórmula |
+
+- **No hay acuerdo entre los expertos:** Barbell Logic prefiere mover o saltar la sesión perdida antes que apretar la semana. Por eso el tiempo por día lo pone la persona y parte en el de siempre: no arma sesiones dobles.
+- **La fuerza** mejora algo más con más días: una semana corta no la frena, pero no conviene como costumbre.
+- **La meta de la semana no baja.** Si no se alcanza a cubrir, Cumplimiento lo muestra tal cual. Para bajarla está la semana mínima.
+- **Se rearma sola:** se guardan los días y los minutos, no el reparto. Lo que no se hizo el viernes pasa al sábado.
+- Usa los ejercicios de tus rutinas, para seguir desde tu último peso. Si ese día hay rutinas de dos lugares, salen dos sesiones y comparten el tiempo.
+
 ## Cómo se mide el avance
 
 - **Entre ejercicios distintos se comparan series por músculo**, no kilos: es la medida que usan los estudios de volumen (Pelland 2026). Series × repeticiones × kilos cambia con la palanca, la máquina y tu peso, así que solo sirve para comparar un ejercicio consigo mismo.
@@ -53,6 +74,7 @@ Están probados en `scripts/pruebas/probar_app.cjs` (`temporada:`):
 
 ## Lo que falta
 
+- El conector de IA no ve la semana adaptada ni los lugares por rutina.
 - La comida: «Bajar de peso» planifica solo el entrenamiento.
 - Llegar a un peso máximo en una fecha (bajar el volumen antes de competir).
 - El conector de IA todavía no ve ni cambia la temporada.
