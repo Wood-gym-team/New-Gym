@@ -56,7 +56,9 @@ def main():
     def como_se_hace(i):
         d = {**PAR["familias"][FAMILIA[i]], **PAR["ejercicios"].get(i, {})}
         return {"a": d["articulaciones"], "g": d["angulo"], "p": d["postura"], "t": d["apoyo"], "c": d["carga"],
-                **({"v": d["variante"]} if d.get("variante") else {}), **({"u": 1} if d.get("un_lado") or i in sus["un_lado"] else {})}
+                **({"v": d["variante"]} if d.get("variante") else {}), **({"u": 1} if d.get("un_lado") or i in sus["un_lado"] else {}),
+                # se hace con el cuerpo, pero se le agrega peso: cuenta como los que se cargan
+                **({"k": 1} if d.get("con_peso") else {})}
 
     MOVIMIENTO = {f["id"]: f["movimiento"] for f in sus["familias"]}
     EX = {}

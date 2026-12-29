@@ -27,13 +27,32 @@ Dos reglas más: sin ninguna articulación o ningún músculo en común es 0, y 
 - **El corte de 70 %.** Desde ahí es un reemplazo; con menos, sale aparte como «Parecidos, no iguales».
 - **La descripción de cada ejercicio** (`data/parecido.json`) la hizo Claude con los pasos de cada uno. Falta que la revise un kinesiólogo.
 
+## El parecido no es lo único que ordena
+
+El jalón con banda (83 %) salía antes que las dominadas (77 %): copia mejor el gesto (Francois, 2026-12-29). Subirle el peso al equipo en la ecuación lo daba vuelta, pero desordenaba otras comparaciones, y no era eso lo que faltaba: **cuánto se parecen y cuánto se puede cargar son dos cosas distintas**. Por eso va como regla aparte y el porcentaje no cambia.
+
+| Grupo | Quiénes | En pantalla |
+|---|---|---|
+| 1 | 70 % o más, y se le puede subir el peso de a poco | Arriba |
+| 2 | 70 % o más, con banda o solo con el cuerpo | «Con banda o tu propio cuerpo» |
+| 3 | Menos de 70 % | «Parecidos, no iguales» |
+
+Dentro de cada grupo manda el porcentaje. El grupo 2 existe solo si el ejercicio de la persona sí se carga: para uno con banda o sin equipo no hay nada que bajar. Dominadas y fondos cuentan como los que se cargan, porque aceptan lastre o ayuda.
+
+- **La banda no trabaja poco.** Con el mismo esfuerzo activa parecido en el jalón (Iversen 2017, leído solo el resumen) y da fuerza parecida (Lopes 2019, 8 estudios, que no midieron cuánto crece el músculo).
+- **Lo que cuesta es progresar.** Iversen 2021 prefiere el equipo convencional si lo hay, y dice que sin carga hay que cambiar el ejercicio para hacerlo más difícil. Jeff Nippard puntúa que sea fácil sumar peso (leído en una nota sobre su video).
+- **Las dominadas activaron más el dorsal que el jalón** (Edelburg 2017: 108 % contra 88 %, 19 hombres entrenados, el jalón al 70 % del máximo). Activar más no prueba que crezca más. Jeff Nippard pone el jalón un poco por encima.
+- **Es criterio nuestro** que vayan en un grupo aparte: ningún estudio dice en qué orden ofrecerlos.
+
+Cambió el orden en 87 de los 361 ejercicios.
+
 ## Cómo se comprobó
 
 `node scripts/probar_armar_rutina.cjs`, que corre en cada verificación:
 
 1. **16 comparaciones que se apoyan en estudios salen en el orden correcto** (tabla de abajo).
 2. **Se cambiaron los pesos 2.000 veces al azar**, entre 0,5 y 3, como recomienda el [manual de la OCDE](https://knowledge-for-policy.ec.europa.eu/sites/default/files/jrc47008_handbook_final.pdf). La Smith le ganó a la prensa las 2.000 veces: ese orden no depende de los pesos.
-3. En los 361 ejercicios, nada menos parecido queda más arriba, y ningún plan de la app trae un reemplazo malo o en otro orden.
+3. En los 361 ejercicios, dentro de cada grupo nada menos parecido queda más arriba, ninguno con banda o sin carga pasa antes que uno que se carga, y ningún plan de la app trae un reemplazo malo o en otro orden.
 
 | Para | Se parece más | Que | Se mantiene con pesos al azar |
 |---|---|---|---|

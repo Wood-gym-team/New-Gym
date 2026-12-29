@@ -20,7 +20,8 @@ function porqueMov(a, b) {
 function porqueMus(a, b) {
   const c = musCuenta(a, b), nom = l => minus(listaY(l.map(m => minus(MUS[m])))), otro = a.p[0] !== b.p[0];
   return [c.comunes.length ? `${c.soloA.length || c.soloB.length || otro ? 'En común' : 'Los mismos'}: <b>${nom(c.comunes)}</b>.` : '', otro && `Aquí manda ${nom(b.p)}.`,
-    c.soloB.length && `Aquí se suma ${nom(c.soloB)}.`, c.soloA.length && `Aquí falta ${nom(c.soloA)}.`, c.liviano && (b.fac ? 'Puede quedarte liviano.' : 'Es bastante más pesado.')].filter(Boolean).join(' ');
+    c.soloB.length && `Aquí se suma ${nom(c.soloB)}.`, c.soloA.length && `Aquí falta ${nom(c.soloA)}.`, c.liviano && (b.fac ? 'Puede quedarte liviano.' : 'Es bastante más pesado.'), !b.fac && Parecido.cuestaSubir(a, b) && 'Cuesta más ir subiéndole el peso.',
+    b.cuerpo && !a.cuerpo && b.eq === 'Sin máquina' && 'Si todavía no te sale, parte con ayuda.'].filter(Boolean).join(' ');
 }
 // Un estudio sale solo si midió justo estos dos ejercicios (Franco 2026-12-28: que lo diga literal, con números)
 const estudioDe = (idA, idB) => Object.keys(EST).find(k => idA !== idB && idA in EST[k].valores && idB in EST[k].valores) || null;

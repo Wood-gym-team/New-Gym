@@ -220,16 +220,20 @@ function cambiaSheet() {
   // al menos cuatro; y siguen hasta que haya dos con otro equipo, por si lo ocupado es la barra
   const sug = cabe ? sugAlts(d, 12) : [], sirven = n => sirvenOcupado(d, [...mios.map(x => x.id), ...sug.slice(0, n)].filter(id => buenCambio(ppal, id)));
   let n = Math.max(2, 4 - mios.length); while (n < Math.min(sug.length, 6) && sirven(n) < 2) n++;
-  const otros = sug.slice(0, n).map(id => ({ id }));
+  // y siempre uno con banda o sin equipo, si lo hay, por si es lo único a mano
+  const lista = sug.slice(0, n), facil = id => Parecido.cuestaSubir(EX[ppal], EX[id]);
+  if (cabe && ![...mios.map(x => x.id), ...lista].some(facil)) lista.push(...sugAlts(d, 99).filter(facil).slice(0, 1));
+  const otros = lista.map(id => ({ id }));
   // los parecidos salen solo si hay pocos sustitutos de verdad
   const cerca = cabe ? sugCerca(d, 2 - sirven(n)) : { ids: [], d: '' };
   const una = x => fila(x.id, x.j == null ? 'cambiaPor' : 'cambiaA', x.j ?? x.id, !ed && x.j != null), bloque = (t, xs, nota = '') => xs.length ? `${t ? `<span class="eyebrow alt-sec">${t}</span>` : ''}${nota}<div class="alts">${xs.map(una).join('')}</div>` : '';
-  const todos = ed ? [...otros] : [...mios, ...otros].sort(porPar), menos = [...(ed ? [] : mios.filter(x => !buenCambio(ppal, x.id))), ...cerca.ids.map(id => ({ id }))].sort(porPar);
+  const todos = ed ? [...otros] : [...mios, ...otros].sort(porPar), suave = x => facil(x.id), buenos = todos.filter(x => buenCambio(ppal, x.id)), suaves = buenos.filter(suave), menos = [...(ed ? [] : mios.filter(x => !buenCambio(ppal, x.id))), ...cerca.ids.map(id => ({ id }))].sort(porPar);
   return `<div class="sheet-bg" data-a="cambiaNo"><div class="sheet pick cambia-sheet" data-a="noop">
     <span class="eyebrow">${ed ? `Si está ocupado ${esc(EX[ppal].n)}` : `En vez de ${esc(exOf(si).n)}`}</span><h2>${ed ? 'Sustitutos' : 'Cámbialo por'}</h2>
     ${mios.length + otros.length + cerca.ids.length ? `<p class="small muted cambia-dif">${k ? `Se comparan con ${esc(EX[ppal].n)}, tu ejercicio principal. ` : ''}El porcentaje es cuánto se parece. Toca uno para ver qué cambia.</p>` : ''}
     ${ed ? bloque('Los tuyos', mios) : ''}
-    ${bloque(ed ? mios.length ? 'También sirven' : 'Te sugerimos' : '', todos.filter(x => buenCambio(ppal, x.id)))}
+    ${bloque(ed ? mios.length ? 'También sirven' : 'Te sugerimos' : '', buenos.filter(x => !suave(x)))}
+    ${bloque('Con banda o tu propio cuerpo', suaves, '<p class="small muted cambia-dif">Sirven si no tienes otro equipo, pero cuesta más ir subiendo el peso.</p>')}
     ${bloque('Parecidos, no iguales', menos, cerca.d && menos.every(x => x.j == null) ? `<p class="small muted cambia-dif">${cerca.d}</p>` : '')}
     ${mios.length + otros.length + cerca.ids.length ? '' : '<p class="small muted cambia-dif">Ningún otro ejercicio hace este mismo movimiento.</p>'}
     ${ed ? (d.alts.length < MAXALT ? `<button class="btn ghost block" data-a="altAddHoy" data-v="${si}">Buscar otro ejercicio</button>` : `<p class="small muted cambia-dif">Tienes el máximo de ${MAXALT - 1} sustitutos. Quita uno para agregar otro.</p>`) : `<button class="btn ghost block" data-a="cambiaMas">${d.alts.length < MAXALT ? 'Buscar otro ejercicio' : 'Editar mis opciones'}</button>`}

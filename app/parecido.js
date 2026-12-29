@@ -46,25 +46,33 @@
     return Math.round(1e6 * k.reduce((n, x) => n + c[x] * PESO[x], 0) / k.reduce((n, x) => n + PESO[x], 0)) / 1e4; // redondeado para que un empate sea empate
   }
   const parecido = (a, b) => a === b ? 100 : Math.min(99, Math.round(exacto(a, b)));
+  // Aparte del parecido: si se le puede subir el peso de a poco. Una banda o el cuerpo solo se parecen en el gesto, pero cuesta
+  // más medir y subir la carga (Iversen 2021: el equipo convencional si lo hay; Jeff Nippard: que sea fácil progresar). Por eso
+  // van después de los que sí, en su propio grupo, cuando el ejercicio de la persona sí usa carga (Francois 2026-12-29).
+  // Dominadas y fondos se cargan con lastre o con ayuda: esos cuentan como los demás.
+  const seCarga = e => !!e.cuerpo || !!e.m.k || !(e.eq === 'Banda elástica' || e.fac || e.m.c === 'cuerpo' && ['Sin máquina', 'Otro', 'Barra'].includes(e.eq));
+  const cuestaSubir = (a, b) => seCarga(a) && !seCarga(b);
+  // En qué grupo va: 0 reemplaza bien, 1 reemplaza bien pero cuesta subirle el peso, 2 parecido, no igual
+  const grupo = (a, b) => exacto(a, b) < BUENO ? 2 : +cuestaSubir(a, b);
   const mismaMaquina = (a, b) => !!a.pu && a.pu === b.pu;
-  // Todos los de esas familias que pueden reemplazar a id, del más al menos parecido. La misma máquina va al final: ocupada no
+  // Todos los de esas familias que pueden reemplazar a id: por grupo y, dentro de cada uno, del más al menos parecido. La misma máquina va al final: ocupada no
   // sirve. Un ejercicio avanzado no reemplaza a uno que no lo es. Si empatan, antes el más común.
   function reemplazos(EX, id, familias, no = []) {
     const a = EX[id], mus = e => [...e.p, ...e.s];
     return Object.entries(EX).filter(([i, e]) => i !== id && !no.includes(i) && familias.includes(e.g) && mus(a).includes(e.p[0]) && mus(e).includes(a.p[0]) && (!e.dif || a.dif))
-      .map(([i, e]) => ({ id: i, par: exacto(a, e), pu: +mismaMaquina(a, e), b: +!e.b }))
-      .sort((x, y) => x.pu - y.pu || y.par - x.par || x.b - y.b);
+      .map(([i, e]) => ({ id: i, par: exacto(a, e), gr: grupo(a, e), pu: +mismaMaquina(a, e), b: +!e.b }))
+      .sort((x, y) => x.pu - y.pu || x.gr - y.gr || y.par - x.par || x.b - y.b);
   }
 
   // Los n que quedan guardados en una rutina que arma la app: los más parecidos que se hacen con otro equipo, porque el del
-  // principal está ocupado. Las bandas y los que repiten equipo entran solo si no alcanza.
+  // principal está ocupado. Los que repiten equipo entran solo si no alcanza, y las bandas y el cuerpo solo, al final.
   function guardar(EX, id, familias, n = 2) {
-    const xs = reemplazos(EX, id, familias).filter(x => x.par >= BUENO && !x.pu).map(x => x.id), eqs = [EX[id].eq, 'Banda elástica'], res = [], otra = x => !res.some(y => mismaMaquina(EX[x], EX[y]));
-    for (const x of xs) if (res.length < n && !eqs.includes(EX[x].eq)) { res.push(x); eqs.push(EX[x].eq); }
-    for (const x of [...xs.filter(x => EX[x].eq !== 'Banda elástica'), ...xs]) if (res.length < n && !res.includes(x) && otra(x)) res.push(x);
+    const xs = reemplazos(EX, id, familias).filter(x => x.par >= BUENO && !x.pu).map(x => x.id), eqs = [EX[id].eq], cuesta = x => cuestaSubir(EX[id], EX[x]) || EX[x].eq === 'Banda elástica', res = [], otra = x => !res.some(y => mismaMaquina(EX[x], EX[y]));
+    for (const x of xs) if (res.length < n && !cuesta(x) && !eqs.includes(EX[x].eq)) { res.push(x); eqs.push(EX[x].eq); }
+    for (const x of [...xs.filter(x => !cuesta(x)), ...xs]) if (res.length < n && !res.includes(x) && otra(x)) res.push(x);
     return res.sort((x, y) => xs.indexOf(x) - xs.indexOf(y));
   }
 
-  const api = { PESO, BUENO, criterios, exacto, parecido, reemplazos, guardar, mismaMaquina };
+  const api = { PESO, BUENO, criterios, exacto, parecido, seCarga, cuestaSubir, grupo, reemplazos, guardar, mismaMaquina };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else raiz.Parecido = api;
 })(typeof window !== 'undefined' ? window : globalThis);

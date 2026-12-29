@@ -101,7 +101,7 @@
   "press_banca_neutro": {"variante": "neutro"},
   "press_banca_ancho": {"variante": "ancho"},
   "press_pecho_banda": {"postura": "pie", "apoyo": 0},
-  "flexiones_con_peso": {"postura": "plancha", "apoyo": 0, "carga": "cuerpo"},
+  "flexiones_con_peso": {"postura": "plancha", "apoyo": 0, "carga": "cuerpo", "con_peso": 1},
   "flexiones": {"postura": "plancha", "apoyo": 0, "carga": "cuerpo"},
   "flexiones_abiertas": {"postura": "plancha", "apoyo": 0, "carga": "cuerpo", "variante": "ancho"},
   "flexion_plus": {"postura": "plancha", "apoyo": 0, "carga": "cuerpo", "variante": "plus", "articulaciones": ["aduh_hombro", "ext_codo", "prot_escapula"]},

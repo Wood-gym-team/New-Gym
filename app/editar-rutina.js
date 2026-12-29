@@ -120,8 +120,8 @@ function musCuenta(a, b) {
   const todos = [...new Set([...Object.keys(x), ...Object.keys(y)])];
   return { x, y, distintos: todos.filter(m => x[m] !== y[m]).length, liviano: (a.fac || 0) !== (b.fac || 0), comunes: todos.filter(m => x[m] && y[m]).sort((m, n) => x[n] - x[m]), soloA: todos.filter(m => !y[m]), soloB: todos.filter(m => !x[m]) };
 }
-// Menor va antes. Si empatan, antes el más común.
-const ordenPar = (idA, idB) => 100 - Parecido.exacto(EX[idA], EX[idB]) - (EX[idB].b ? 0.001 : 0);
+// Menor va antes: primero el grupo (Parecido.grupo) y después el parecido. Si empatan, antes el más común.
+const ordenPar = (idA, idB) => 200 * Parecido.grupo(EX[idA], EX[idB]) + 100 - Parecido.exacto(EX[idA], EX[idB]) - (EX[idB].b ? 0.001 : 0);
 const mismaMaquina = Parecido.mismaMaquina;
 // El orden de una lista para elegir con qué cambiar: la misma máquina al final aunque se parezca más, porque ocupada no sirve
 const ordenCambio = (idA, idB) => ordenPar(idA, idB) + (mismaMaquina(EX[idA], EX[idB]) ? 1000 : 0);
@@ -137,7 +137,7 @@ function sugAlts(d, n) {
   return cambiosDe(d, famCerca(d)).filter(x => x.par >= Parecido.BUENO).slice(0, falta).map(x => x.id);
 }
 // Parecidos: sirven si no hay más, y siempre se dice qué cambia. Un sustituto que usa el mismo equipo ocupado no cuenta.
-const sirvenOcupado = (d, ids) => { const a = EX[d.alts[0]]; return ids.filter(id => EX[id].eq !== a.eq && !(a.pu && EX[id].pu === a.pu)).length; };
+const sirvenOcupado = (d, ids) => { const a = EX[d.alts[0]]; return ids.filter(id => EX[id].eq !== a.eq && !Parecido.cuestaSubir(a, EX[id]) && !(a.pu && EX[id].pu === a.pu)).length; };
 function sugCerca(d, n) {
   const c = CERCA[(EX[d.alts[0]] || {}).g], ids = n > 0 ? cambiosDe(d, famCerca(d)).filter(x => x.par && x.par < Parecido.BUENO).slice(0, n).map(x => x.id) : [];
   return { ids, d: c && ids.every(id => c.f.includes(EX[id].g)) ? c.d : '' };

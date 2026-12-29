@@ -15,7 +15,7 @@
             { "alts": ["curl_femoral_sentado", "curl_femoral_tumbado"], "series": 2, "reps": [10, 15] },
             { "alts": ["remo_maquina", "remo_polea_baja", "remo_pecho_apoyado"], "series": 2, "reps": [10, 12] },
             { "alts": ["press_hombro_maquina", "press_hombro_smith", "press_hombro_polea"], "series": 2, "reps": [10, 12] },
-            { "alts": ["crunch_polea", "crunch_maquina", "crunch"], "series": 2, "reps": [12, 15] }
+            { "alts": ["crunch_polea", "crunch_polea_cuerda_pie", "crunch_maquina"], "series": 2, "reps": [12, 15] }
           ]
         }
       ]
@@ -45,7 +45,7 @@
             { "alts": ["extension_cuadriceps", "sissy"], "series": 2, "reps": [12, 15] },
             { "alts": ["curl_femoral_tumbado", "curl_femoral_de_pie", "curl_femoral_sentado"], "series": 2, "reps": [10, 15] },
             { "alts": ["gemelos_de_pie", "gemelos_smith", "gemelos_barra"], "series": 2, "reps": [12, 15] },
-            { "alts": ["crunch_polea", "crunch_maquina", "crunch"], "series": 2, "reps": [12, 15] }
+            { "alts": ["crunch_polea", "crunch_polea_cuerda_pie", "crunch_maquina"], "series": 2, "reps": [12, 15] }
           ]
         }
       ]
@@ -85,7 +85,7 @@
             { "alts": ["extension_cuadriceps", "sissy"], "series": 2, "reps": [12, 15] },
             { "alts": ["curl_femoral_tumbado", "curl_femoral_de_pie", "curl_femoral_sentado"], "series": 2, "reps": [10, 15] },
             { "alts": ["gemelos_de_pie", "gemelos_smith", "gemelos_barra"], "series": 2, "reps": [12, 15] },
-            { "alts": ["crunch_polea", "crunch_maquina", "crunch"], "series": 2, "reps": [12, 15] }
+            { "alts": ["crunch_polea", "crunch_polea_cuerda_pie", "crunch_maquina"], "series": 2, "reps": [12, 15] }
           ]
         }
       ]

@@ -306,6 +306,15 @@ const FUENTES = {
 "u": "https://podscripts.co/podcasts/modern-wisdom/744-dr-mike-israetel-how-to-build-the-most-muscle-using-science",
 "c": "texto completo, con un lector de páginas"
 },
+"iversen2017": {
+"a": "Iversen et al. 2017",
+"t": "estudio con personas",
+"m": "",
+"r": "Banda elástica contra pesas en 29 personas: la banda sirve igual para el jalón y el remo, en parte para el peso muerto y activa bastante menos el cuádriceps en la sentadilla",
+"l": "Se leyó el resumen. Puede estar dentro de la tesis del autor (Universidad Noruega de Ciencia y Tecnología); su página no se pudo leer.",
+"u": "https://pubmed.ncbi.nlm.nih.gov/28628370/",
+"c": "solo el resumen"
+},
 "iversen2021": {
 "a": "Iversen Vegard et al. 2021",
 "t": "revisión",
@@ -394,6 +403,15 @@ const FUENTES = {
 "r": "El trapecio medio trabaja más en el remo sentado. Cambiar el agarre del jalón cambia poco el dorsal y no cambia el bíceps.",
 "l": "Mide activación, con contracciones quietas.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC449729/",
+"c": "texto completo"
+},
+"lopes2019": {
+"a": "Lopes Jaqueline Santos et al. 2019",
+"t": "estudio",
+"m": "",
+"r": "Entrenar con bandas o con pesas da ganancias de fuerza parecidas",
+"l": "",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6383082/",
 "c": "texto completo"
 },
 "lopez2020": {
@@ -539,6 +557,15 @@ const FUENTES = {
 "l": "Leído en una nota de otro sitio.",
 "u": "https://barbend.com/news/jeff-nippard-3-time-saving-tips-for-efficient-workouts/",
 "c": "a través de otro sitio"
+},
+"nippard_espalda": {
+"a": "Jeff Nippard 2024",
+"t": "recomendación de Jeff Nippard",
+"m": "",
+"r": "Pullover en polea: inclinarse adelante al soltar para estirar más el dorsal, llevar los codos hacia abajo y usar repeticiones altas.",
+"l": "Es recomendación suya, no un estudio. Se leyó la transcripción automática. Leído con un lector de páginas. El puntaje se leyó en una nota de BarBend y en apuntes de un tercero, no en el video. La ficha no nombra ejercicios con banda para la espalda.",
+"u": "https://rosetta.to/u/jeffnippard/the-best-and-worst-back-exercises-ranked-by-science",
+"c": "texto completo, con un lector de páginas"
 },
 "nippard_series": {
 "a": "Jeff Nippard",
@@ -1124,6 +1151,18 @@ const NUMEROS = {
 "kinoshita2023",
 "haugen2023",
 "saeterbakken2011"
+]
+},
+"parecido_carga": {
+"q": "Reemplazos con banda o con tu propio cuerpo",
+"v": "Van después de los que se cargan",
+"e": "criterio",
+"n": "Con el mismo esfuerzo activan y dan fuerza parecida, pero cuesta más medir y subir la carga. Que vayan en un grupo aparte lo decidimos nosotros.",
+"f": [
+"iversen2021",
+"nippard_espalda",
+"iversen2017",
+"lopes2019"
 ]
 }
 };

@@ -129,7 +129,7 @@ window.crearDatosDemo = async function ({ claveLocal } = {}) {
       ['Pierna', [
         sl('Sentadilla', 3, [6, 8], 'alta', 'comp', ['sentadilla', 'sentadilla_smith', 'sentadilla_mancuernas']),
         sl('Bisagra de cadera', 3, [8, 10], 'alta', 'comp', ['peso_muerto_rumano', 'rumano_mancuernas', 'rumano_smith']),
-        sl('Unilateral', 2, [8, 12], 'media', 'comp', ['bulgara', 'bulgara_smith', 'bulgara_sin_peso']),
+        sl('Unilateral', 2, [8, 12], 'media', 'comp', ['bulgara', 'bulgara_smith', 'zancada_barra']),
         sl('Cuádriceps', 2, [12, 15], 'baja', 'iso', ['extension_cuadriceps', 'sissy', 'prensa_pies_bajos']),
         sl('Femoral', 2, [10, 12], 'baja', 'iso', ['curl_femoral_sentado', 'curl_femoral_tumbado']),
         sl('Pantorrillas', 3, [10, 15], 'baja', 'iso', ['gemelos_de_pie', 'gemelos_smith', 'gemelos_barra']),

@@ -108,6 +108,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-29 · Claude (hilo "Planificar Woodgym basada en ciencia") · Reemplazos: los de banda y sin carga van después
+
+- **Por qué:** Francois vio raro que para el jalón al pecho saliera el jalón con banda antes que las dominadas. El porcentaje mide el gesto y la banda lo copia mejor; no miraba si se le puede ir subiendo el peso.
+- **Qué:** regla aparte en `app/parecido.js` (`seCarga`, `cuestaSubir`, `grupo`), sin tocar los pesos de la ecuación. En la ventana salen en «Con banda o tu propio cuerpo». Cambió el orden en 87 ejercicios. También en rutinas base, las que arma la app y el lugar de hoy.
+- **Matiz:** la idea de que la banda estimula muy poco la espalda no calza con los estudios encontrados, a igual esfuerzo. El motivo del cambio es la progresión. Fuentes y lo que es criterio: `docs/parecido.md`.
+- **Pendiente:** que Francois decida si se publica el PR 261. PR 261.
+
 ## 2026-12-29 · Hilo Claude "Planificar Woodgym basada en ciencia" · Auditoría de la interfaz del PR 261
 
 - Franco pidió auditar con UX/UI Pro Max todo lo nuevo y corregirlo. Se miraron 19 pantallas en 320 y 393 px, en temas claros y oscuros, y como alguien sin datos.

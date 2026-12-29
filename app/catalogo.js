@@ -241,7 +241,8 @@ window.CATALOGO = {
 "g": "brazo al frente",
 "p": "plancha",
 "t": 0,
-"c": "cuerpo"
+"c": "cuerpo",
+"k": 1
 },
 "tec": "Cuerpo recto como una tabla. Suma peso de a poco: lo primero es que la cadera no se hunda.",
 "alias": [
@@ -13474,8 +13475,8 @@ window.CATALOGO = {
 {
 "alts": [
 "crunch_polea",
-"crunch_maquina",
-"crunch"
+"crunch_polea_cuerda_pie",
+"crunch_maquina"
 ],
 "sets": 2,
 "reps": [
@@ -13646,8 +13647,8 @@ window.CATALOGO = {
 {
 "alts": [
 "crunch_polea",
-"crunch_maquina",
-"crunch"
+"crunch_polea_cuerda_pie",
+"crunch_maquina"
 ],
 "sets": 2,
 "reps": [
@@ -13883,8 +13884,8 @@ window.CATALOGO = {
 {
 "alts": [
 "crunch_polea",
-"crunch_maquina",
-"crunch"
+"crunch_polea_cuerda_pie",
+"crunch_maquina"
 ],
 "sets": 2,
 "reps": [

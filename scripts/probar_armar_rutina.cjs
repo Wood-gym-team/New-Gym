@@ -70,8 +70,13 @@ for (let i = 0; i < VECES; i++) { const w = Object.fromEntries(Object.keys(P.PES
 assert.equal(firme[0], VECES, 'la Smith sobre la prensa no depende de los pesos');
 const ids = Object.keys(EX);
 for (const a of ids) for (const b of ids) { const x = P.parecido(EX[a], EX[b]); assert.ok(Number.isInteger(x) && x >= 0 && x <= 100 && (x === 100) === (a === b), `${a} y ${b}: ${x}`); assert.ok(Math.abs(P.exacto(EX[a], EX[b]) - P.exacto(EX[b], EX[a])) < 1e-9, `${a} y ${b}: igual en los dos sentidos`); }
+// El parecido no dice cuánto se puede cargar: con un ejercicio que lleva peso, una banda o el cuerpo solo van después de todos los
+// que también lo llevan (Francois 2026-12-29: el jalón con banda salía antes que las dominadas)
+for (const a of ids) { const xs = P.reemplazos(EX, a, [EX[a].g]).filter(x => x.par >= P.BUENO && !x.pu), i = xs.findIndex(x => P.cuestaSubir(EX[a], EX[x.id])); assert.ok(i < 0 || xs.slice(i).every(x => P.cuestaSubir(EX[a], EX[x.id])), `${a}: uno con banda o sin peso quedó antes que uno que se carga`); }
+{ const xs = P.reemplazos(EX, 'jalon_pecho', ['tiron_vertical']).map(x => x.id); assert.ok(xs.indexOf('dominadas') < xs.indexOf('jalon_banda') && xs.indexOf('dominadas_asistidas') < xs.indexOf('jalon_banda')); }
+assert.ok(['dominadas', 'dominadas_asistidas', 'fondos_paralelas', 'flexiones_con_peso', 'sentadilla_goblet'].every(i => P.seCarga(EX[i])) && !['jalon_banda', 'flexiones', 'sentadilla_peso_corporal', 'remo_trx'].some(i => P.seCarga(EX[i])));
 // Ningún plan de la app puede traer un reemplazo que no sea bueno ni en otro orden que del más al menos parecido
-const revisar = (alts, donde) => { const [a, ...r] = alts, xs = r.map(x => par(a, x)); assert.ok(xs.every((x, i) => !i || x <= xs[i - 1] + 1e-9), `${donde}: ${alts} no van del más al menos parecido`); assert.ok(xs.every(x => x >= P.BUENO) || !P.guardar(EX, a, [EX[a].g]).length, `${donde}: ${alts} trae uno poco parecido`); };
+const revisar = (alts, donde) => { const [a, ...r] = alts, xs = r.map(x => par(a, x)), or = r.map((x, i) => 200 * P.grupo(EX[a], EX[x]) - xs[i]); assert.ok(or.every((x, i) => !i || x >= or[i - 1] - 1e-9), `${donde}: ${alts} no van del más al menos parecido`); assert.ok(xs.every(x => x >= P.BUENO) || !P.guardar(EX, a, [EX[a].g]).length, `${donde}: ${alts} trae uno poco parecido`); };
 for (const plan of window.CATALOGO.BASE) for (const r of plan.rutinas) for (const d of r.slots) revisar(d.alts, `rutina base ${plan.n}`);
 for (const [, l] of leer('app/datos-demo.js').matchAll(/ sl\('.*\['([^\]]*)'\]\)/g)) revisar(l.split("', '"), 'datos de ejemplo');
 for (const dias of [2, 3, 4, 5, 6]) for (const objetivo of OBJETIVOS) for (const r of armar({ dias, minutos: 75, objetivo, foco: [] }, cat).rutinas) for (const d of r.slots) revisar(d.alts, `armada ${dias} días, ${objetivo}`);

@@ -454,6 +454,23 @@
    },
    "nota": "Es criterio nuestro. Con menos, sale aparte como «Parecidos, no iguales».",
    "en_app": false
+  },
+  {
+   "id": "parecido_carga",
+   "que": "Reemplazos con banda o con tu propio cuerpo",
+   "valor": "Van después de los que se cargan",
+   "estado": "criterio",
+   "fuentes": [
+    "iversen2021",
+    "nippard_espalda",
+    "iversen2017",
+    "lopes2019"
+   ],
+   "codigo": {
+    "app/parecido.js": "const cuestaSubir = (a, b) => seCarga(a) && !seCarga(b);"
+   },
+   "nota": "Con el mismo esfuerzo activan y dan fuerza parecida, pero cuesta más medir y subir la carga. Que vayan en un grupo aparte lo decidimos nosotros.",
+   "en_app": true
   }
  ]
 }

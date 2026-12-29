@@ -11,8 +11,9 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 1. **Del más al menos parecido, por porcentaje** (Francois, 2026-12-29). Cómo se calcula y se comprobó: `docs/parecido.md`.
 2. **Salen los de su familia y los de las familias parecidas, desde 70 %.** Hay 92 familias y cada ejercicio está en una sola. Con menos de 70 % van aparte, en «Parecidos, no iguales».
 3. **Los que la persona tiene en su rutina van mezclados en ese orden**, con la marca «en tu rutina». Antes iban siempre arriba, y una prensa guardada quedaba sobre la Smith para la sentadilla. En la rutina guardada no se mueven.
-4. La misma máquina va al final, y lo dice, porque ocupada no sirve. Un ejercicio avanzado no se sugiere para uno que no lo es.
-5. **Las rutinas que arma la app y las rutinas base** guardan los dos más parecidos que se hacen con otro equipo (`Parecido.guardar`).
+4. **Con banda o solo con el cuerpo van en un grupo aparte**, después de los que se cargan, si el ejercicio de la persona se carga (Francois, 2026-12-29: el jalón con banda salía antes que las dominadas). Por qué: `docs/parecido.md`.
+5. La misma máquina va al final, y lo dice, porque ocupada no sirve. Un ejercicio avanzado no se sugiere para uno que no lo es.
+6. **Las rutinas que arma la app y las rutinas base** guardan los dos más parecidos que se hacen con otro equipo (`Parecido.guardar`).
 
 ## Qué ve la persona
 
