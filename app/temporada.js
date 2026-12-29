@@ -505,6 +505,30 @@ function tempSubirHtml() {
 }
 const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
 const lista = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${/^h?i(?!e)/i.test(xs.at(-1)) ? 'e' : 'y'} ${xs.at(-1)}`;
+// ---------- El plan en Inicio (Francois 2026-12-30: «solo un bloque que concentra toda la info» y, sin plan, motivar a crearlo) ----------
+// Es un solo botón que lleva a Entrenamiento: aquí no se cambia nada
+function planInicio(sola) {
+  const t = S.temporada, a = tempActual();
+  if (!yaSeSabe()) return '';
+  if (!t || !a) {
+    // sin rutinas ocupa el lugar de «Hoy»: dos tarjetas pidiendo crear algo confunden
+    const txt = t ? `Fue hasta el ${fechaCorta(tempFin(t))}. Crea el siguiente para seguir avanzando.` : 'Sabrás qué hacer cada semana y cuándo recuperarte.';
+    // el estudio mide cuánto ejercicio hace la gente, no músculo ni fuerza: no prometer más que eso
+    const dato = t ? '' : '<p class="small muted">En 35 estudios, quienes planificaron cuándo hacer ejercicio se movieron más que quienes no.</p>';
+    return `<section class="${sola ? 'hoy-c' : 'inicio-seccion'} plan-crear"><h2>${t ? 'Terminaste tu plan' : 'Crea tu plan de entrenamiento'}</h2><p>${txt}</p>${dato}
+      <div class="temp-bs"><button class="btn${sola ? ' primary' : ''}" data-a="tempAbrir">${t ? 'Crear otro plan' : 'Crear mi plan'}</button>${sola ? '<button class="btn ghost" data-a="rutNew">Solo una rutina</button>' : ''}</div>${t ? '' : fuentesHtml(['peng2022'])}</section>`;
+  }
+  const l = lunesHoy(), siete = [0, 1, 2, 3, 4, 5, 6], hechos = siete.filter(d => ACTIV.dias.has(l + d)), tocan = siete.filter(d => semDe(d).length);
+  const total = adaptaHoy() ? new Set([...hechos, ...tocan]).size : Math.max(hechos.length, tocan.length), tipo = semTipo(), desc = tempDescargas(t).find(x => x.l > l);
+  const dato = (n, v) => `<span><small class="muted">${n}</small><b>${v}</b></span>`;
+  return `<section class="inicio-seccion"><button class="plan-ini" data-a="planIni" aria-label="Ver tu plan en Entrenamiento">
+      <span class="plan-t"><span><h2>Tu plan: ${TEMP_OBJ[t.obj][0].toLowerCase()}</h2><span class="small muted">Semana ${a.n} de ${t.sem} · ${rangoSem(l)}</span></span>${flechaMini}</span>
+      <span class="plan-barra" aria-hidden="true"><i style="width:${Math.round(100 * a.n / t.sem)}%"></i></span>
+      ${tipo !== 'normal' ? `<span class="small plan-hoy">${SEM_TIPOS[tipo].h}</span>` : adaptaHoy() ? '<span class="small plan-hoy">Esta semana está adaptada a tus días</span>' : ''}
+      <span class="plan-d">${dato('Esta semana', total ? `${hechos.length} de ${plural(total, 'día', 'días')}` : 'Sin días')}${desc ? dato('Descarga', rangoSem(desc.l)) : ''}${dato('Termina', fechaCorta(tempFin(t)))}</span>
+    </button></section>`;
+}
+
 // Después de parar 14 días o más. Sale en Entrenamiento y al abrir la rutina, para que nadie empiece sin verlo
 function vueltaHtml() {
   const v = hayVuelta(); if (!v) return '';
@@ -602,6 +626,7 @@ const TEMP_ACC = {
   semNormal() { TEMP_ACC.tempTipo('normal'); },
   tiempoOtro() { S.tiempoOtro = true; },
   tiempoFijo(v) { const [a, x] = v.split('|'); S.tiempoOtro = false; (TEMP_ACC[a] || ADAPTA_ACC[a])(x); },
+  planIni() { planVer(); },
   planSem(v) { S.planSem = +v === lunesHoy() ? null : +v; S.semDia = null; S.rutVer = null; },
   planIr(v) { TEMP_ACC.planSem(v); planSubir(); },
   planMas() { S.planMas = !S.planMas; S.tempFinConf = false; },

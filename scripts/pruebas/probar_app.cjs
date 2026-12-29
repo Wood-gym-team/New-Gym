@@ -737,10 +737,10 @@ const PRUEBAS = {
     await poner(1, 5); igual((await hoy())[1], `Lo próximo: mañana, ${a}`, 'mañana');
     await poner(3, 2); igual((await hoy())[1].endsWith(', Series pendientes'), true, 'Series pendientes, si viene antes');
     await poner(null, 2); igual((await hoy()).slice(0, 1).concat((await hoy())[2]), ['¿Qué entrenas hoy?', 'Elegir*'], 'sin rutinas con día, pregunta');
-    await pg.evaluate(() => { S.semana = []; RUT.splice(0); }); igual(await hoy(), ['Arma una rutina', 'A mano o según tu objetivo.', 'Crear rutina*'], 'sin rutinas, pero ya entrenó');
-    await pg.evaluate(() => { ACTIV.desde = null; }); igual((await hoy())[0], 'Arma tu primera rutina', 'persona nueva');
+    await pg.evaluate(() => { S.semana = []; RUT.splice(0); }); igual((await hoy()).filter((_, i) => i !== 1), ['Crea tu plan de entrenamiento', 'Crear mi plan*', 'Solo una rutina'], 'sin rutinas, una sola tarjeta invita al plan');
+    await pg.evaluate(() => { ACTIV.desde = null; }); igual([(await hoy())[0], await pg.evaluate(() => document.querySelectorAll('.plan-crear').length)], ['Crea tu plan de entrenamiento', 1], 'persona nueva');
     await pg.evaluate(() => { PEND_LISTO = false; }); igual((await hoy())[0], '¿Qué entrenas hoy?', 'mientras carga no dice que falta la primera');
-    await pg.evaluate(() => { PEND_LISTO = true; render(); }); await pg.click('.hoy-c .btn'); await pg.waitForSelector('.crear-sheet');
+    await pg.evaluate(() => { PEND_LISTO = true; render(); }); await pg.click('.hoy-c [data-a="rutNew"]'); await pg.waitForSelector('.crear-sheet');
   },
   async 'el nombre de la rutina se lee completo en «Hoy»'({ pg }) {
     await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
@@ -1102,6 +1102,17 @@ const PRUEBAS = {
       const antes = DAY.map((d, si) => nS(si)), b = document.querySelector('[data-a="tempVuelta"][data-v="si"]'), ve = !!b; b?.click(); return [ve, DAY.every((d, si) => nS(si) === Math.ceil(antes[si] / 2)), !document.querySelector('[data-a="tempVuelta"]')];
     }), [true, true, true], 'en la rutina');
   },
+  async 'inicio: un solo bloque resume el plan y lleva a Entrenamiento; sin plan invita a crearlo'({ pg }) {
+    igual(await pg.evaluate(() => { act('tab', 'inicio'); const c = document.querySelector('.plan-crear'); return [!!document.querySelector('.hoy-c:not(.plan-crear)'), c.querySelectorAll('.btn').length, c.querySelectorAll('.btn.primary').length, !!c.querySelector('.fte a')]; }), [true, 1, 0, true], 'con rutinas y sin plan');
+    igual(await pg.evaluate(() => {
+      const l = lunesHoy(); S.semanas = {}; S.semana = semNorm([[RUT[0].id], [], [RUT[1].id], [], [RUT[2].id], [], []]); ACTIV = { ...ACTIV, dias: new Map([[l, ACTIV.dias.values().next().value]]) };
+      tempGuardar({ obj: 'musculo', nivel: 'avanzado', sem: 12, inicio: claveDia(l - 14) }); render(); const c = () => document.querySelector('.plan-ini').textContent, x = [c().includes(`Tu plan: ganar músculoSemana 3 de 12 · ${rangoSem(l)}`), /1 de 3 días/.test(c()), c().includes(rangoSem(l + 35)), c().includes(fechaCorta(l + 69)), document.querySelectorAll('.plan-crear').length];
+      S.semanas = { [claveDia(l)]: 'suave' }; render(); x.push(/la mitad de las series/.test(c())); S.semanas = {}; return x;
+    }), [true, true, true, true, 0, true], 'con plan');
+    for (const width of [320, 393]) { await pg.setViewportSize({ width, height: 800 }); igual(await pg.evaluate(() => { render(); return [document.documentElement.scrollWidth <= innerWidth, [...document.querySelectorAll('.plan-d > span')].every(e => e.scrollWidth <= e.clientWidth + 1)]; }), [true, true], `sin cortes en ${width}`); }
+    await pg.locator('.plan-ini').tap(); igual(await pg.evaluate(() => [S.tab, S.pag, !!document.querySelector('.temp-pag')]), ['hoy', null, true], 'lleva al plan');
+    igual(await pg.evaluate(() => { tempGuardar({ ...S.temporada, inicio: claveDia(lunesHoy() - 84) }); act('tab', 'inicio'); return document.querySelector('.plan-crear h2').textContent; }), 'Terminaste tu plan', 'terminado');
+  },
   // Lo que pidió Franco el 2026-12-29 al ver la planificación
   async 'temporada: el formulario muestra las descargas con fecha, el tiempo que sea y lleva a Planificación en Entrenamiento'({ pg }) {
     const f = await pg.evaluate(() => {
@@ -1131,8 +1142,8 @@ const PRUEBAS = {
     await pg.clock.setFixedTime(f); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO && HIST.length > 10), 'leer');
     igual(await pg.evaluate(async () => {
       for (const x of [...HISTORIA]) await DB.series.borrar(x.id); await recargarRegistro(); RUT.splice(0, RUT.length); S.semana = [[], [], [], [], [], [], []]; rehacerPend(); act('tab', 'inicio');
-      const ini = document.querySelectorAll('.temp-aviso, .temp-mini').length; act('tab', 'hoy'); return [ini, !!document.querySelector('main [data-a="tempAbrir"]'), !!document.querySelector('.sem-lin')];
-    }), [0, true, false], 'el plan se ofrece en Entrenamiento, no en Inicio');
+      const ini = document.querySelectorAll('.temp-aviso, .temp-mini, .sem-lin').length + document.querySelectorAll('.plan-crear.hoy-c [data-a="tempAbrir"].primary').length; act('tab', 'hoy'); return [ini, !!document.querySelector('main [data-a="tempAbrir"]'), !!document.querySelector('.sem-lin')];
+    }), [1, true, false], 'el plan se ofrece en Entrenamiento y, en Inicio, solo en su bloque');
     await pg.locator('main [data-a="tempAbrir"]').tap(); igual(await pg.evaluate(() => [S.tab, S.pag, document.querySelectorAll('main .btn.primary').length]), ['hoy', 'temporada', 1], 'directo a crearlo');
     await pg.locator('[data-a="tempCrear"]').tap();
     igual(await pg.evaluate(() => { const r = [semDe(0).length, semDe(1).length > 0, RUT.filter(r => r.adap).every(r => rutMins(r.slots) <= 62), RUT.some(r => r.auto && !r.adap)]; act('tab', 'inicio'); return [...r, !!document.querySelector('.hoy-c [data-a="empGo"].primary')]; }), [0, true, true, false, true], 'el lunes no es falta, hoy hay algo que hacer y cabe en una hora');

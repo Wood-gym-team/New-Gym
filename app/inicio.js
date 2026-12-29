@@ -5,11 +5,13 @@
 function viewInicioApp() {
   // siempre esta semana: mirar otra, en su página, no cambia el número de Inicio (Franco 2026-12-26)
   const d = cumpDatos(11, 1), { W, musR, col } = d, nueva = sinEntrenar();
-  // nada del plan ni de la semana: eso va en Entrenamiento (Francois 2026-12-29: «el inicio es solamente cosas más generales»)
+  // del plan, un solo bloque que lo resume; crearlo, cambiarlo y adaptar la semana van en Entrenamiento (Francois 2026-12-29 y 30)
   // Inicio muestra solo los resúmenes; cada recuadro abre su propia página con ‹ para volver (Italo 2026-12-21;
   // antes llevaba a la pestaña Progreso o abría una ventana encima)
+  const sola = sinRutinas() && !tempActual() && !enCurso(S.rut);
   return `
-    ${hoyTarjeta()}
+    ${sola ? '' : hoyTarjeta()}
+    ${planInicio(sola)}
     ${fuerzaMini()}
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
@@ -37,7 +39,7 @@ function hoyTarjeta() {
     : hecho ? 'Tu sesión ya quedó guardada.' : sig ? `Lo próximo: ${sig.dia}, ${esc(sig.x.name).replace(/ · /g, '&nbsp;· ')}` : crear ? 'A mano o según tu objetivo.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Elige una rutina o entrena sin una.';
   // todo en una fila: texto, muñeco y los botones en columna a la derecha, para que no ocupe tanto (Franco 2026-12-24)
   return `<section class="hoy-c${largo ? ' largo' : ''}"><span class="hoy-x"><span class="small muted">${curso ? 'En curso' : queda ? 'Hoy te queda' : `Hoy, ${SEM_L[d].toLowerCase()}`}</span>
-      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : medias ? 'Quedó a medias' : hecho ? 'Ya entrenaste' : sig ? 'Día libre' : crear ? (sinEntrenar() ? 'Arma tu primera rutina' : 'Arma una rutina') : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}
+      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : medias ? 'Quedó a medias' : hecho ? 'Ya entrenaste' : sig ? 'Día libre' : crear ? 'Arma una rutina' : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}
     <span class="hoy-b">${curso ? '<button class="btn primary curso" data-a="empAbrir">Seguir</button>'
       : x ? `<button class="btn primary" data-a="empGo" data-v="${k}">Empezar</button><button class="btn" data-a="empAbrir">Elegir otra</button>`
       : medias && medias.auto ? `<button class="btn" data-a="empGo" data-v="${RUT.indexOf(medias.auto)}">Series pendientes</button><button class="btn" data-a="empAbrir">Elegir otra</button>`

@@ -1139,6 +1139,19 @@ main.app.pasando { opacity: 0; }
 .pl-ir { display: grid; place-items: center; height: 44px; border: 0; background: none; color: inherit; }
 .pl-ir svg { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
 .pl-ir:disabled { opacity: .3; }
+.plan-crear { display: grid; gap: var(--e2); }
+.plan-crear :is(h2, p) { margin: 0; }
+section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
+.plan-ini { display: grid; gap: var(--e3); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.plan-ini h2 { margin: 0; }
+.plan-t { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); }
+.plan-t > span:first-child, .plan-d > span { display: grid; gap: var(--e1); }
+.plan-barra { display: block; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--neutro) 45%, transparent); }
+.plan-barra i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.plan-hoy { color: var(--warn); }
+.plan-d { display: flex; justify-content: space-between; gap: var(--e2); }
+.plan-d small { font-size: var(--t-chico); }
+.plan-d b { font-size: var(--t-texto); }
 .pl-dl { margin: 0; }
 .pl-dl div { display: grid; grid-template-columns: 2fr 3fr; gap: var(--e2); padding: var(--e2) 0; border-bottom: 1px solid var(--line); font-size: var(--t-texto); }
 .pl-dl dt { color: var(--muted); }

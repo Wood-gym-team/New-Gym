@@ -1,0 +1,29 @@
+{
+ "clave": "peng2022",
+ "titulo": "The Effectiveness of Planning Interventions for Improving Physical Activity in the General Population: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+ "autores": [
+  "Peng Sanying",
+  "Othman Ahmad Tajuddin",
+  "Yuan Fang",
+  "Liang Jinghong"
+ ],
+ "anio": 2022,
+ "revista": "Int J Environ Res Public Health",
+ "cita": "Int J Environ Res Public Health. 2022 Jun 15;19(12):7337. doi: 10.3390/ijerph19127337",
+ "doi": "10.3390/ijerph19127337",
+ "pmid": "35742582",
+ "pmcid": "PMC9223740",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9223740/",
+ "licencia": "CC BY",
+ "tipo": "metaanálisis",
+ "muestra": "41 ensayos aleatorizados con 5.439 personas; 35 en el cálculo",
+ "resultado": [
+  "Quienes planificaron cuándo, dónde y cómo hacer ejercicio hicieron más que el grupo de control (0,35; de 0,25 a 0,44): un efecto entre chico y mediano.",
+  "Hecho por internet el efecto fue menor y no claro (0,14; de −0,02 a 0,31)."
+ ],
+ "limites": "Mide cuánta actividad física hace la gente, no músculo ni fuerza. Los estudios varían bastante entre sí (I2 61 %) y una de las dos pruebas de sesgo de publicación salió positiva.",
+ "lectura": "texto",
+ "texto": "textos/PMC9223740.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

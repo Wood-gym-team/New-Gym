@@ -639,6 +639,15 @@ const FUENTES = {
 "u": "https://sportrxiv.org/index.php/server/preprint/view/460",
 "c": "texto completo, con un lector de páginas"
 },
+"peng2022": {
+"a": "Peng et al. 2022",
+"t": "metaanálisis",
+"m": "41 ensayos aleatorizados con 5.439 personas; 35 en el cálculo",
+"r": "Quienes planificaron cuándo, dónde y cómo hacer ejercicio hicieron más que el grupo de control (0,35; de 0,25 a 0,44): un efecto entre chico y mediano.",
+"l": "Mide cuánta actividad física hace la gente, no músculo ni fuerza. Los estudios varían bastante entre sí (I2 61 %) y una de las dos pruebas de sesgo de publicación salió positiva.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9223740/",
+"c": "texto completo"
+},
 "petre2021": {
 "a": "Petré et al. 2021",
 "t": "metaanálisis",
@@ -1257,6 +1266,15 @@ const NUMEROS = {
 "nippard_cardio",
 "schumann2021",
 "petre2021"
+]
+},
+"plan_invita": {
+"q": "Lo que ayuda planificar el ejercicio",
+"v": "35 estudios: quienes planificaron se movieron más",
+"e": "fuente",
+"n": "Mide cuánto ejercicio hace la gente, no cuánto músculo o fuerza gana. El efecto es entre chico y mediano, y por internet fue menor.",
+"f": [
+"peng2022"
 ]
 }
 };

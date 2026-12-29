@@ -109,6 +109,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · El plan en un solo bloque de Inicio
+
+- Pedido de Francois: `planInicio` (`app/temporada.js`) resume el plan y lleva a Entrenamiento; sin plan, invita a crearlo. Sin rutinas reemplaza la tarjeta «Arma tu primera rutina». Fuente nueva: `peng2022`.
+- Lo anterior (PR 266) ya está publicado.
+- Pendiente: que Francois lo vea y decida si se publica. Commit: el de este PR.
+
 ## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · El plan sale de Inicio
 
 - A pedido de Francois, Inicio queda con Hoy, Avance de fuerza, Cumplimiento y Músculos de la semana. «¿Cambió tu semana?», el plan y sus avisos quedan solo en Entrenamiento; volver después de una pausa se pregunta también al abrir la rutina.

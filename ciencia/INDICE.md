@@ -1,8 +1,8 @@
 # Índice de la biblioteca
 
-239 fuentes. Lo arma `python3 scripts/ciencia.py armar`: no lo edites a mano.
+240 fuentes. Lo arma `python3 scripts/ciencia.py armar`: no lo edites a mano.
 
-- [Leídas enteras](#leídas-enteras): 181
+- [Leídas enteras](#leídas-enteras): 182
 - [Sin copia abierta](#sin-copia-abierta): 44. Se buscó el texto completo y no está abierto: solo se leyó el resumen
 - [Leídas a medias por otra razón](#leídas-a-medias-por-otra-razón): 14
 
@@ -143,6 +143,7 @@
 | `patrones2024` | [Frontiers in Clinical Diabetes and Healthcare 2024](https://public-pages-files-2025.frontiersin.org/journals/clinical-diabetes-and-healthcare/articles/10.3389/fcdhc.2024.1447595/pdf) | propuesta de clasificación |  | Ordena los ejercicios por la articulación que más se mueve, las que ayudan y la dirección de la fuerza. La sentadilla queda como empuje vertical, con la rodilla primero y la cadera después; la prensa, como empuje horizontal. | texto completo, con un lector de páginas |  |
 | `pedersen2024` | [Pedersen et al. 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11235667/) | experimento | 22 personas entrenadas (15 mujeres), 8 semanas | Con 16 a 20 series semanales de pierna, hacerlas en 1 sesión o en 4 dio un crecimiento parecido del muslo (2,8 y 2,3 mm). La fuerza en sentadilla subió más con 4 sesiones (15 kg contra 8 kg). | texto completo, con un lector de páginas | Repartir la semana si tienes menos días |
 | `pelland2026` | [Pelland et al. 2026](https://sportrxiv.org/index.php/server/preprint/view/460) | metaanálisis | 67 estudios, 2.058 personas | Más series a la semana hacen crecer más, cada vez con menos ganancia y sin un tope claro. Contar 0,5 las series indirectas fue la mejor de las tres formas probadas (0, 0,5 y 1). El mínimo para ver crecimiento ronda las 4 series semanales; para fuerza, 1, y cerca de 4 se estanca. La frecuencia casi no cambia el tamaño y sí ayuda a la fuerza. | texto completo, con un lector de páginas | Cómo se cuentan las series; Series por músculo a la semana según tu experiencia; Metas de partida de cada músculo; En qué días van las rutinas; Repartir la semana si tienes menos días; Lo primero si no cabe todo; Qué días propone la app para completar tu semana |
+| `peng2022` | [Peng et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9223740/) · [texto](textos/PMC9223740.txt) | metaanálisis | 41 ensayos aleatorizados con 5.439 personas; 35 en el cálculo | Quienes planificaron cuándo, dónde y cómo hacer ejercicio hicieron más que el grupo de control (0,35; de 0,25 a 0,44): un efecto entre chico y mediano. Hecho por internet el efecto fue menor y no claro (0,14; de −0,02 a 0,31). | texto completo | Lo que ayuda planificar el ejercicio |
 | `penichettomas2025` | [Penichet-Tomas et al. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12289236/) | estudio | 13 remeras de élite | Parten con el tronco inclinado 33 a 36 grados y la rodilla doblada unos 120, y terminan con las piernas casi estiradas y el tronco hacia atrás. | texto completo | Postura del muñeco: remar |
 | `petre2021` | [Petré et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8053170/) · [texto](textos/PMC8053170.txt) | metaanálisis | 27 estudios | La fuerza máxima de piernas subió menos con cardio solo en personas entrenadas (-0,35), y solo si iba en la misma sesión que las pesas (-0,66; en otra sesión, -0,10). En principiantes no hubo diferencia. | texto completo | Cardio al final de las rutinas del plan |
 | `plotkin2022` | [Plotkin et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9528903/) · [texto](textos/PMC9528903.txt) | estudio con personas | personas entrenadas, 8 semanas | Subir repeticiones o subir peso dan ganancias comparables. | texto completo |  |
