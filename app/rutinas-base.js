@@ -130,10 +130,12 @@ const BASE_ACC = {
   },
 };
 // Suma rutinas armadas a las de la persona, con un nombre que no se repita. Devuelve sus id.
-function guardarRutinas(rutinas) {
+function guardarRutinas(rutinas, plan) {
   const at = RUT.findIndex(interna), ins = at < 0 ? RUT.length : at, usados = RUT.map(r => r.name);
   const libre = n => { let m = n, i = 2; while (usados.includes(m)) m = `${n} ${i++}`; usados.push(m); return m; };
-  const nuevas = rutinas.map(r => ({ id: nuevoId(), name: libre(r.n), last: null, slots: slotsDe(r) }));
+  // en un plan no quedan como copias («Cuerpo completo A 2», Francois 2026-12-29): si un nombre ya existe, todas dicen «· plan»
+  let de = '', i = 1; while (plan && rutinas.some(r => usados.includes(r.n + de))) de = i++ > 1 ? ` · plan ${i - 1}` : ' · plan';
+  const nuevas = rutinas.map(r => ({ id: nuevoId(), name: libre(r.n + de), last: null, slots: slotsDe(r) }));
   // la "Rutina 1" vacía con que parte una cuenta nueva se reemplaza
   const vacia = RUT.findIndex(r => !interna(r) && !r.slots.length && r.name === 'Rutina 1');
   RUT.splice(ins, 0, ...nuevas); if (at >= 0 && S.rut >= at) S.rut += nuevas.length;

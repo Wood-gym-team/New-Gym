@@ -176,10 +176,11 @@ const rutLugarBtn = r => { const l = lugarDe(rutLugarDe(r)); return `<button cla
 
 // en la tarjeta de la rutina: dónde se hace y sus ejercicios como saldrán ahí
 const rutLugarHtml = r => r.auto ? (r.adap && r.adap.k !== lugarBase() ? `<p class="small muted">En ${lugarDe(r.adap.k).n.toLowerCase()}</p>` : '') : rutLugarBtn(r);
-function rutLista(r) {
+// tipo: cómo es la semana que se mira; en una de descarga salen las series que de verdad tocan
+function rutLista(r, tipo = 'normal') {
   const x = r.auto && !r.adap ? {} : rutCambios(r);
   return r.slots.map((d, i) => { const id = x[i] || d.alts[0], falta = x[i] === null;
-    return `<li><span>${esc((EX[id] || {}).n || d.name)}${falta ? ' <span class="muted">(ahí no hay cómo)</span>' : ''}</span><span class="small muted nw">${d.sets} × ${rangoTxt(x[i] && sinCarga(id) ? { ...d, liv: true } : d, id)}</span></li>`; }).join('');
+    return `<li><span>${esc((EX[id] || {}).n || d.name)}${falta ? ' <span class="muted">(ahí no hay cómo)</span>' : ''}</span><span class="small muted nw">${serSem(d.sets, tipo)} × ${rangoTxt(x[i] && sinCarga(id) ? { ...d, liv: true } : d, id)}</span></li>`; }).join('');
 }
 
 const ADAPTA_ACC = {

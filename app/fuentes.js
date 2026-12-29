@@ -999,8 +999,8 @@ const NUMEROS = {
 ]
 },
 "bloques": {
-"q": "Cómo se divide el plan",
-"v": "Bloques de 4 semanas",
+"q": "Cuánto dura el plan",
+"v": "De 2 meses a 1 año; recomendamos 3 meses",
 "e": "fuente",
 "n": "Un plan completo suele durar cerca de un año; un bloque, cerca de un mes. Casi todos los estudios duran unas 12 semanas: por eso recomendamos 3 meses.",
 "f": [

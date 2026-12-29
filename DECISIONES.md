@@ -18,8 +18,9 @@
 
 ## Temporada y lugares (Franco, 2026-12-28; detalle en `docs/planificacion.md`)
 
-- **Planificación por temporada** (Franco: "planificar por temporada… macrociclo, mesociclo, microciclo y sesiones"): objetivo, experiencia, duración, días, tiempo y lugar. Bloques de 4 semanas, y semana normal, de descarga, corta o de vuelta. Usar las rutinas propias no cambia nada de ellas; armar nuevas guarda las de antes y se puede volver.
+- **Planificación por temporada** (Franco: "planificar por temporada… macrociclo, mesociclo, microciclo y sesiones"): objetivo, experiencia, duración, días, tiempo y lugar. Cada semana es completa, de descarga, corta o de vuelta. Usar las rutinas propias no cambia nada de ellas; armar nuevas guarda las de antes y se puede volver.
 - **Cambiar de lugar cambia los ejercicios de hoy, nunca la rutina guardada.** Mismos músculos y series.
+- **El plan se entiende sin leyenda** (Francois, 2026-12-29: «no se entiende… ¿qué es cada bloque, es una semana?»): se muestra como un camino con palabras y fechas («Semanas 1 a 7 · Tu entrenamiento completo», «Semana 8 · Descarga · Más liviana, para recuperarte»). En pantalla no se dice «bloque» ni «semana normal».
 - **La persona elige quién arma el plan** (Francois, 2026-12-29: "lo más personalizado posible… que sea un mix de construcción de la app y del usuario"): la app, ella o entre los dos, y después cambia lo que quiera sin perder el plan. Lo que ella tocó no se rehace solo. La app da consejos con fuente y nunca bloquea; "Lo quiero así" los esconde. Detalle: `docs/planificacion.md`.
 - **Nada baja solo por cambiar:** un ejercicio nuevo entra al avance con lo que ya llevabas, y en una semana suave o mínima la meta también baja. Reemplaza que un ejercicio nuevo contara 0 % desde el principio (Franco, 2026-12-26).
 - **La app propone y la persona decide:** sumar series, volver de a poco o rehacer rutinas son tarjetas que se pueden rechazar.
@@ -31,11 +32,10 @@
   - Los botones Normal, Suave y Mínima ("no entiendo nada") pasan a ser una pregunta por situación, y sus semanas se llaman **de descarga** y **corta**.
   - **Las descargas se ven con su fecha** y se elige cada cuánto: 4, 6, 8 semanas o sin fecha fija.
   - **Tiempo por sesión libre:** lo que dure o el máximo que ponga la persona. La ventana de Rutinas base (Italo, 2026-12-09) sigue con 45, 60 y 75; ahora se titula «Arma tus rutinas», para no confundirla con el plan.
-  - **En Entrenamiento hay una parte Planificación** con el calendario, el detalle y los datos ("una sub seccion dedicada al detalle de la planificacion").
+  - **El plan se ve y se cambia en Rutinas, sin parte aparte** (Francois, 2026-12-29: "es mucho más simple e intuitivo y para eso está la parte de rutinas"; reemplaza la sub sección que pidió antes ese día). La pizarra pasa de semana con flechas y debajo va «Tu plan».
   - Los nombres nuevos, los 3 meses recomendados y las copias acortadas los propuso Claude.
 - **Auditoría de la interfaz con UX/UI Pro Max** (Franco, 2026-12-29: "que no genere confusiones, que no haya bugs y que sea fácil de usar"). Lo que quedó, propuesto por Claude:
-  - **Una sola línea para cambiar la semana**, «¿Cambió tu semana?», en Inicio, Rutinas y Planificación. Antes había dos preguntas parecidas.
-  - **Rutinas y Planificación están siempre arriba en Entrenamiento**, haya plan o no; «Entrenamiento rápido» va debajo y solo en Rutinas.
+  - **Una sola línea para cambiar la semana**, «¿Cambió tu semana?», en Inicio y en Rutinas. Antes había dos preguntas parecidas.
   - **Un plan creado a mitad de semana parte ese día**: lo de los días que ya pasaron se reparte en los que quedan, sin faltas ni Series pendientes. Quien no tiene rutinas parte con 1 hora elegida.
   - Lo que cambia la semana o el plan avisa abajo, y la semana se puede deshacer.
 - **Una rutina siempre en el mismo lugar** (Franco, 2026-12-29: "entrenar piernas solo en casa"): se fija en su tarjeta; el resto sigue en el lugar de siempre.

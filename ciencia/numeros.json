@@ -172,15 +172,15 @@
   },
   {
    "id": "bloques",
-   "que": "Cómo se divide el plan",
-   "valor": "Bloques de 4 semanas",
+   "que": "Cuánto dura el plan",
+   "valor": "De 2 meses a 1 año; recomendamos 3 meses",
    "estado": "fuente",
    "fuentes": [
     "evans2019",
     "grgic2017"
    ],
    "codigo": {
-    "app/temporada.js": "const BLOQUE = 4, SUAVE_CADA = 8, PAUSA_DIAS = 14;"
+    "app/temporada.js": "const SUAVE_CADA = 8, PAUSA_DIAS = 14;"
    },
    "nota": "Un plan completo suele durar cerca de un año; un bloque, cerca de un mes. Casi todos los estudios duran unas 12 semanas: por eso recomendamos 3 meses.",
    "en_app": true

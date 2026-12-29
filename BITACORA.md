@@ -108,6 +108,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · El plan se entiende sin leyenda
+
+- Francois no entendió los cuadritos de «Así queda tu plan» ni las palabras «Normal» y «bloque». Se cambiaron por un camino con palabras y fechas (`tempRuta`), igual al crear el plan y en «Tu plan». Si es largo, muestra 4 tramos y un botón para ver todo.
+- El plan pasó a la parte Rutinas de Entrenamiento, a pedido de Francois, y se sacó la parte «Planificación» con su calendario: la pizarra de los días pasa de semana con flechas y debajo está «Tu plan».
+- Las rutinas del plan ya no quedan como copias («Cuerpo completo A 2»): si el nombre existe, dicen «· plan».
+- Inicio muestra una barra de avance y cuánto falta para la descarga.
+- Pendiente: que Francois lo vea. PR 261, en borrador.
+
 ## 2026-12-29 · Claude (hilo "Planificar Woodgym basada en ciencia") · Plan a la medida: la app, tú o entre los dos
 
 - **Por qué:** Francois quiere que la planificación sea según cada persona: armar sus rutinas, que las arme la app o una mezcla, cambiarlas a gusto y recibir un aviso si algo está mal.

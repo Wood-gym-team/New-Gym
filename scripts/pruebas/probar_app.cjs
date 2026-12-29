@@ -1094,9 +1094,9 @@ const PRUEBAS = {
     const f = await pg.evaluate(() => {
       act('tab', 'inicio'); const tarjeta = document.querySelector('[data-a="tempVer"]').textContent; act('tempVer'); act('tempAbrir'); act('tempPon', 'modo:app'); S.tempF.ds = [...TEMP_DIAS[4]];
       const fechas = () => document.querySelectorAll('.desc-fs > span').length, x = [/Planificación de entrenamiento/.test(tarjeta), document.querySelector('h1').textContent, S.tempF.min, fechas()];
-      act('tempPon', 'nivel:intermedio'); act('tempPon', 'sem:52'); x.push(fechas()); act('tempPon', 'desc:4'); x.push(fechas(), document.querySelectorAll('.temp-res .ttira .tsem.suave').length); return x;
+      act('tempPon', 'nivel:intermedio'); act('tempPon', 'sem:52'); x.push(fechas()); act('tempPon', 'desc:4'); x.push(fechas(), (act('tempRutaVer'), document.querySelectorAll('.temp-res .ruta .otra').length), /Bloque|Normal/.test(document.querySelector('.temp-res .ruta').textContent)); act('tempRutaVer'); return x;
     });
-    igual(f, [true, 'Planificación de entrenamiento', 60, 0, 6, 12, 12], 'nombre, sin máximo, y descargas a la vista');
+    igual(f, [true, 'Planificación de entrenamiento', 60, 0, 6, 12, 12, false], 'nombre, sin máximo, y descargas a la vista');
     // escribir un número cualquiera y tocar el botón sin salir antes de la casilla
     igual(await pg.locator('[data-tmin]').count(), 0, 'la casilla sale solo con «Otro»'); await pg.locator('[data-a="tiempoOtro"]').tap();
     await pg.fill('[data-tmin]', '40'); await pg.press('[data-tmin]', 'Tab'); await hasta(() => pg.evaluate(() => S.tempF.min === 40), 'el máximo escrito');
@@ -1105,12 +1105,13 @@ const PRUEBAS = {
     // si vuelve a escribir al tiro, el dibujo que quedó pendiente no borra el número nuevo
     await pg.evaluate(() => { const c = document.querySelector('[data-tmin]'); c.value = '35'; c.dispatchEvent(new Event('change', { bubbles: true })); c.focus(); c.value = '4'; c.dispatchEvent(new Event('input', { bubbles: true })); }); await pg.waitForTimeout(400); igual(await pg.locator('[data-tmin]').inputValue(), '4', 'lo que se está escribiendo no se borra');
     await pg.fill('[data-tmin]', '40'); await pg.click('[data-a="tempCrear"]'); // el toque al botón no se pierde por salir de la casilla
-    igual(await pg.evaluate(() => [S.tab, S.pag ?? null, S.temporada.min, S.temporada.desc, document.querySelector('.ent-seg .on').textContent, document.querySelectorAll('.pl-s').length, document.querySelectorAll('.pl-s.suave').length]), ['hoy', null, 40, 4, 'Planificación', 4, 1], 'queda en Entrenamiento con su calendario');
+    igual(await pg.evaluate(() => [S.tab, S.pag ?? null, S.temporada.min, S.temporada.desc, /Semana 1 de 52.*Esta semana/.test(document.querySelector('.pl-cab').textContent), document.querySelectorAll('.sem-dia:not(.vacio)').length > 1, !!document.querySelector('.ruta')]), ['hoy', null, 40, 4, true, true, true], 'queda en Entrenamiento con su calendario');
     igual(await pg.evaluate(() => {
-      act('planSem', String(lunesHoy() + 21)); const li = document.querySelectorAll('.pl-det li').length, desc = document.querySelector('.pl-det').textContent.includes('Semana de descarga'); act('planBl', '1'); const otro = document.querySelector('.pl-cab b').textContent;
-      act('semAbrir', String(lunesHoy() + 21)); act('tempTipo', 'normal'); const x = [li, desc, otro, semTipo(lunesHoy() + 21), semTipo(lunesHoy() + 28), semTipo()];
-      act('entVer', ''); x.push(!!document.querySelector('.sem'), !document.querySelector('.pl')); return x;
-    }), [4, true, 'Bloque 2 de 13', 'normal', 'suave', 'normal', true, true], 'detalle por día, y cambiar una semana de más adelante');
+      const antes = rutMins(tempRuts()[0].slots), camino = document.querySelector('.ruta .aqui').textContent, txt = () => document.querySelector('.pl-cab').textContent;
+      act('planIr', String(lunesHoy() + 21)); const x = [/Semanas 1 a 3.*Vas en la 1/.test(camino), /Semana 4.*Descarga/.test(txt()), /descarga/.test(document.querySelector('[data-a="semAbrir"]').textContent), +document.querySelector('.rut-meta').textContent.match(/~(\d+)/)[1] < antes, !!document.querySelector('.rut-list [data-a="rutEdit"]')];
+      act('rutVer', String(RUT.findIndex(r => r.id === semIds(semVista())[0]))); x.push(!document.querySelector('.rut-start')); act('planSem', String(lunesHoy() + 28)); x.push(/Semana 5/.test(txt()));
+      act('semAbrir', String(lunesHoy() + 21)); act('tempTipo', 'normal'); x.push(semTipo(lunesHoy() + 21), semTipo(lunesHoy() + 28), semTipo()); act('planSem', String(lunesHoy())); x.push(/Esta semana/.test(txt()), S.planSem); return x;
+    }), [true, true, true, true, true, true, true, 'normal', 'suave', 'normal', true, null], 'otras semanas en la misma pizarra, y cambiar una de más adelante');
   },
   async 'temporada: quien parte de cero ve el plan, lo crea a mitad de semana y empieza hoy, sin faltas'({ pg }) {
     const hoy = await pg.evaluate(() => hoyDia()), f = new Date(); f.setDate(f.getDate() + 1 - hoy); f.setHours(12, 0, 0, 0); // un martes
@@ -1119,14 +1120,14 @@ const PRUEBAS = {
       for (const x of [...HISTORIA]) await DB.series.borrar(x.id); await recargarRegistro(); RUT.splice(0, RUT.length); S.semana = [[], [], [], [], [], [], []]; rehacerPend(); act('tab', 'inicio');
       return [!!document.querySelector('[data-a="tempVer"]'), !!document.querySelector('.sem-lin')];
     }), [true, false], 'Inicio ofrece el plan y no pregunta por la semana');
-    await pg.locator('[data-a="tempVer"]').tap(); igual(await pg.evaluate(() => [S.tab, document.querySelectorAll('main .btn.primary').length]), ['hoy', 1], 'un solo botón: crear');
-    await pg.locator('main [data-a="tempAbrir"]').tap(); await pg.locator('[data-a="tempCrear"]').tap();
+    await pg.locator('[data-a="tempVer"]').tap(); igual(await pg.evaluate(() => [S.tab, S.pag, document.querySelectorAll('main .btn.primary').length]), ['hoy', 'temporada', 1], 'directo a crearlo');
+    await pg.locator('[data-a="tempCrear"]').tap();
     igual(await pg.evaluate(() => { const r = [semDe(0).length, semDe(1).length > 0, RUT.filter(r => r.adap).every(r => rutMins(r.slots) <= 62), RUT.some(r => r.auto && !r.adap)]; act('tab', 'inicio'); return [...r, !!document.querySelector('.hoy-c [data-a="empGo"].primary')]; }), [0, true, true, false, true], 'el lunes no es falta, hoy hay algo que hacer y cabe en una hora');
   },
   async 'temporada: el botón atrás del celular vuelve del formulario al plan, y terminar pregunta y se puede cancelar'({ pg }) {
-    await pg.evaluate(() => { act('tempVer'); act('tempAbrir'); }); await espera(200); await pg.goBack(); await espera(300);
-    igual(await pg.evaluate(() => [S.tab, S.entVer, S.pag ?? null]), ['hoy', 'plan', null], 'vuelve a Planificación');
-    igual(await pg.evaluate(() => { act('tempAbrir'); act('tempCrear'); act('tempTerminar'); const a = !!document.querySelector('[data-a="tempTerminar"][data-v="no"]'); act('tempTerminar', 'no'); return [a, !!S.temporada, document.querySelectorAll('[data-a="tempTerminar"]').length]; }), [true, true, 1], 'seguir con el plan');
+    await pg.evaluate(() => { act('tempAbrir'); }); await espera(200); await pg.goBack(); await espera(300);
+    igual(await pg.evaluate(() => [S.tab, S.pag ?? null]), ['hoy', null], 'vuelve a Entrenamiento');
+    igual(await pg.evaluate(() => { act('tempAbrir'); act('tempCrear'); act('planMas'); act('tempTerminar'); const a = !!document.querySelector('[data-a="tempTerminar"][data-v="no"]'); act('tempTerminar', 'no'); return [a, !!S.temporada, document.querySelectorAll('[data-a="tempTerminar"]').length]; }), [true, true, 1], 'seguir con el plan');
   },
   async 'al bajar en una ventana, la ✕ no queda encima de un botón'({ pg }) {
     await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('sentadilla')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); }); await espera(500);
@@ -1230,15 +1231,15 @@ const PRUEBAS = {
     igual(await pg.evaluate(async () => {
       const c = consejosDelPlan().find(c => c.k === 'falta'), foto = () => JSON.stringify(tempRuts().map(r => r.slots.map(d => [d.alts[0], d.sets]))), antes = foto(); act('consPon', c.ms.join());
       const cubre = c.ms.every(m => tempPlan()[m] >= 4), cambio = foto() !== antes; document.querySelector('.aviso-breve button, .toast button, [data-deshacer]')?.click(); await new Promise(r => setTimeout(r, 50)); const vuelve = foto() === antes;
-      act('entVer', 'plan'); act('consNo', consejoId(consejosDelPlan().find(c => c.k === 'falta'))); return [cubre, cambio, vuelve, consejosDelPlan().some(c => c.k === 'falta')];
+      act('consNo', consejoId(consejosDelPlan().find(c => c.k === 'falta'))); return [cubre, cambio, vuelve, consejosDelPlan().some(c => c.k === 'falta')];
     }), [true, true, true, false], 'agregar, deshacer y dejarlo así');
   },
   async 'plan: entre los dos, la app completa solo lo que falta y mis rutinas no cambian'({ pg }) {
     igual(await pg.evaluate(async () => {
       const id = RUT.find(r => r.name === 'Pierna').id, mia = JSON.stringify(RUT.find(r => r.id === id).slots); S.semana = semNorm([[id], [], [], [id]]); act('tempAbrir'); act('tempPon', 'modo:mix'); act('tempPon', 'min:0');
       const ocupado = document.querySelector('[data-a="tempPon"][data-v="dia:0"]').disabled, libres = S.tempF.ds.every(d => ![0, 3].includes(d)); act('tempCrear'); await cola;
-      const t = S.temporada, app = t.rut.map(i => RUT.find(r => r.id === i)), mus = tempPlan(app), plan = tempPlan();
-      return [ocupado, libres, JSON.stringify(RUT.find(r => r.id === id).slots) === mia, semIds(0)[0] === id && semIds(3)[0] === id, (mus.pecho || 0) >= 4 && (mus.espalda || 0) >= 4, (mus.cuad || 0) < 4, ['pecho', 'espalda', 'cuad'].every(m => plan[m] >= 4), document.body.textContent.includes('Tuya')];
+      act('planMas'); const t = S.temporada, app = t.rut.map(i => RUT.find(r => r.id === i)), mus = tempPlan(app), plan = tempPlan();
+      return [ocupado, libres, JSON.stringify(RUT.find(r => r.id === id).slots) === mia, semIds(0)[0] === id && semIds(3)[0] === id, (mus.pecho || 0) >= 4 && (mus.espalda || 0) >= 4, (mus.cuad || 0) < 4, ['pecho', 'espalda', 'cuad'].every(m => plan[m] >= 4), document.body.textContent.includes('Tuyas y de la app')];
     }), [true, true, true, true, true, true, true, true], 'mezcla');
   },
   async 'plan: cambiar el objetivo rehace lo de la app, respeta lo que cambié yo y se deshace'({ pg }) {

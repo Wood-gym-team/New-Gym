@@ -1050,25 +1050,24 @@ main.app.pasando { opacity: 0; }
 .fil-chip { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; padding: 0 var(--e3); border: 1.5px solid var(--linea-campo); border-radius: 999px; background: var(--surface); color: inherit; font-size: var(--t-texto); font-weight: 600; }
 .fil-chip .muted { font-size: var(--t-chico); font-weight: 500; }
 /* Temporada y lugares (temporada.js, 2026-12-28) */
-.tsem { flex: 1; min-width: 6px; height: 20px; border-radius: 4px; background: var(--neutro); opacity: .45; }
-.tsem.ya { background: var(--ok); opacity: 1; }
-.tsem.suave { display: grid; place-items: center; background: var(--warn); color: var(--bg); opacity: 1; font-size: var(--t-grafico); font-style: normal; font-weight: 700; line-height: 1; }
-.ttira.chica .tsem.suave { height: 12px; }
-.tsem.vuelta1, .tsem.vuelta2 { height: 12px; background: var(--warn); opacity: .75; }
-.tsem.minima { height: 6px; background: var(--warn); opacity: .75; }
-.tsem.ya:not(.normal) { opacity: 1; }
-.tsem.hoy { opacity: 1; margin-inline: 3px; background: none; outline: 2px solid var(--ink); outline-offset: 1px; }
-.tsem.hoy:not(.normal) { background: var(--warn); }
-.ttira { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--e3); padding: var(--e1) 2px; margin: var(--e3) 0; }
-.ttira > span { display: flex; gap: var(--e1); align-items: flex-end; height: 20px; }
-.ttira.chica { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: var(--e2); margin: var(--e2) 0 0; }
-.ttira.chica > span { gap: 2px; }
-.ttira.chica .tsem { min-width: 4px; }
-.temp-leg .tsem { flex: none; width: 14px; display: inline-block; }
-.temp-leg { margin-bottom: var(--e2); }
-.temp-leg .tsem.suave { display: grid; height: 14px; }
-.temp-leg .tsem.hoy { height: 12px; margin-inline: 3px var(--e1); }
-.pl-leg .pl-d.ya { background: var(--ok); }
+.tsem { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--warn); }
+/* el plan como un camino, sin leyenda (Francois 2026-12-29) */
+.ruta { list-style: none; margin: var(--e3) 0; padding: 0; }
+.ruta li { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 var(--e2); padding: 0 0 var(--e4) 28px; font-size: var(--t-texto); line-height: 1.35; }
+.ruta li::before { content: ""; position: absolute; left: 4px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.ruta li::after { content: ""; position: absolute; left: 9px; top: 19px; bottom: 1px; width: 2px; border-radius: 1px; background: var(--neutro); opacity: .45; }
+.ruta :is(small, span) { font-size: var(--t-chico); color: var(--muted); }
+.ruta :is(span, em) { grid-column: 1 / -1; }
+.ruta em { justify-self: start; margin-top: var(--e1); padding: 2px var(--e2); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: var(--t-chico); font-style: normal; font-weight: 600; }
+.ruta .otra::before { background: var(--warn); }
+.ruta .ya::before { background: var(--ok); }
+.ruta .aqui::before { box-shadow: 0 0 0 4px var(--accent-soft); }
+.ruta .fin { padding-bottom: 0; }
+.ruta .fin::before { background: none; border: 2px solid var(--muted); box-sizing: border-box; }
+.ruta .fin::after { display: none; }
+.ruta-ir { position: absolute; inset: -6px 0 6px; border: 0; background: none; }
+.temp-barra { height: 6px; margin-top: var(--e3); border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--neutro) 45%, transparent); }
+.temp-barra i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
 .temp-cab { display: grid; gap: var(--e1); }
 .temp-que { margin: var(--e3) 0; padding-left: 1.2em; font-size: var(--t-texto); line-height: 1.45; }
 .temp-que li + li { margin-top: var(--e1); }
@@ -1101,37 +1100,19 @@ main.app.pasando { opacity: 0; }
 .tmin .cell { width: 100%; height: 44px; text-align: center; }
 .desc-fs { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: var(--e2); margin-top: var(--e3); font-size: var(--t-chico); }
 .desc-fs span { display: flex; align-items: center; gap: var(--e2); }
-.desc-fs .tsem { flex: none; width: 18px; }
 .sem-op { width: 100%; border-top: 1px solid var(--line); }
 .sem-op.on { background: var(--accent-soft); border-radius: 12px; }
 .lug-e.sem-op > .sem-pts, .lug-e.sem-op > .fold-chev { flex: none; }
 .sem-pts { display: flex; gap: var(--e1); }
 .sem-pts i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
 .sem-pts i.on { background: var(--accent); border-color: var(--accent); }
-.ent-seg { margin: 0 0 var(--e4); }
-.ent-seg button { min-height: 40px; font-size: var(--t-texto); }
-.pl-cab { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; }
+.pl-cab { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; scroll-margin-top: 128px; }
+.pl-tipo { color: var(--warn); }
 .pl-cab span { display: grid; }
 .pl-cab small { font-size: var(--t-chico); }
 .pl-ir { display: grid; place-items: center; height: 44px; border: 0; background: none; color: inherit; }
 .pl-ir svg { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
 .pl-ir:disabled { opacity: .3; }
-.pl-f { display: grid; grid-template-columns: 62px repeat(7, 1fr); gap: 2px; align-items: center; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font-size: var(--t-chico); text-align: center; }
-.pl-t { min-height: 28px; color: var(--muted); }
-.pl-n { display: grid; padding-left: var(--e1); text-align: left; line-height: 1.25; }
-.pl-n small { font-size: var(--t-etiqueta); font-weight: 600; color: var(--warn); }
-.pl-d { display: grid; place-items: center; width: 100%; max-width: 32px; height: 32px; margin: 0 auto; border: 1.5px solid transparent; border-radius: 9px; font-style: normal; }
-.pl-d.va { border-color: var(--accent); color: var(--accent); font-weight: 700; }
-.pl-d.ya { background: var(--ok-soft); color: var(--ok); font-weight: 700; }
-.pl-d.hoy { outline: 2px solid var(--ink); outline-offset: 1px; }
-.pl-s { border-top: 1px solid var(--line); border-radius: 0; }
-.pl-s.esta .pl-n b { color: var(--accent); }
-.pl-s:is(.suave, .minima, .vuelta1, .vuelta2) { background: color-mix(in srgb, var(--warn) 9%, transparent); }
-.pl-det { padding: 0 var(--e2) var(--e3); }
-.pl-det ul { list-style: none; margin: var(--e2) 0 var(--e3); padding: 0; }
-.pl-det li { display: grid; gap: 2px; padding: var(--e2) 0; font-size: var(--t-texto); }
-.pl-leg { margin-top: var(--e2); }
-.pl-leg .pl-d { display: inline-block; width: 14px; height: 14px; margin: 0; border-radius: 4px; }
 .pl-dl { margin: 0; }
 .pl-dl div { display: grid; grid-template-columns: 2fr 3fr; gap: var(--e2); padding: var(--e2) 0; border-bottom: 1px solid var(--line); font-size: var(--t-texto); }
 .pl-dl dt { color: var(--muted); }
@@ -1147,7 +1128,6 @@ main.app.pasando { opacity: 0; }
 .ses-lugar-t { margin: 0 0 var(--e2); }
 .lug-b { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; padding: 0 var(--e3); border: 1.5px solid var(--linea-campo); border-radius: 999px; background: var(--surface); color: inherit; font-size: var(--t-chico); }
 .lug-b svg, .lug-e svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.lug-b .tsem { flex: none; width: 10px; min-width: 0; }
 .lug-f { display: flex; align-items: center; gap: var(--e2); border: 1.5px solid var(--linea-campo); border-radius: 12px; margin-top: var(--e2); padding-right: var(--e2); }
 .lug-f.on { border-color: var(--accent); background: var(--accent-soft); }
 .lug-e { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e3); min-height: 60px; padding: var(--e2) var(--e3); border: 0; background: none; color: inherit; text-align: left; font-size: var(--t-texto); }
@@ -2806,7 +2786,7 @@ const confirmarSalida = () => confirm('Tienes una sesión en curso. Si sales, se
 // ejercicio activo, y al volver guarda y dibuja. Devuelven true si llamaron a otro botón, que ya lo hizo.
 const NAV_ACC = {
   // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-  tab(v) { S.pag = null; S.entVer = null; S.semVer = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
+  tab(v) { S.pag = null; S.planSem = null; S.semVer = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
   home() { S.home = true; window.scrollTo(0, 0); },
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },

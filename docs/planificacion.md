@@ -9,7 +9,7 @@ Pedido de Franco (2026-12-28): que la app planifique por temporada (macro, meso,
 | Nivel | En la app | Cuánto dura |
 |---|---|---|
 | Macrociclo | El plan, con su objetivo | 8, 12, 24 o 52 semanas |
-| Mesociclo | Un bloque | 4 semanas |
+| Mesociclo | Las semanas completas hasta la descarga (nunca «bloque») | 4 a 8 semanas |
 | Microciclo | La semana: normal, de descarga, corta o de vuelta | 7 días, parte el lunes |
 | Sesión | La rutina del día, en el lugar donde entrenas hoy | |
 
@@ -46,13 +46,13 @@ Un año es el largo clásico de un macrociclo (Evans 2019), como marco y no como
 | Yo | Sus rutinas y qué día va cada una; puede crear una sin salir | Calendario, descargas y consejos |
 | Entre los dos | Sus rutinas y los días que completa la app | Rutinas con lo que falta, contando lo que las propias ya cubren |
 
-- **Cambiar después no rompe el plan.** Desde Planificación se editan rutinas y días, y se cambia objetivo, experiencia, tiempo, prioridad y duración sin volver a la semana 1.
+- **Cambiar después no rompe el plan.** Desde Rutinas se editan rutinas y días, y se cambia objetivo, experiencia, tiempo, prioridad y duración sin volver a la semana 1.
 - **Lo que tocó la persona no se rehace.** La app guarda cómo dejó cada rutina (`temporada.hue`). Al cambiar el objetivo rehace solo las que nadie tocó. Al cambiar de lugar, en las tocadas cambia solo lo que ahí no se puede hacer. Hay «Deshacer».
 - **Elegir uno mismo rinde parecido** (Rauch 2020, 17 personas, solo resumen; Baz-Valle 2019, 19 personas, donde rotar los ejercicios también subió la motivación). Que en la mezcla cada día de la app trabaje la mitad del cuerpo que más falta es criterio.
 
 ## Consejos
 
-Avisan, dicen de dónde salen y **nunca bloquean**. Se ven al crear el plan, en Planificación y al editar una rutina. «Lo quiero así» los esconde.
+Avisan, dicen de dónde salen y **nunca bloquean**. Se ven al crear el plan, en «Tu plan» y al editar una rutina. «Lo quiero así» los esconde.
 
 | Consejo | Cuándo | Fuente |
 |---|---|---|
@@ -66,7 +66,11 @@ Los dos de «mucho» cuentan solo series directas: es criterio, para no avisar d
 
 ## Dónde se ve
 
-Al empezar un plan, Entrenamiento tiene dos partes: **Rutinas** y **Planificación** (Franco, 2026-12-29). Ahí están la semana en curso, el calendario por bloques, lo que toca cada día, los datos del plan y las descargas. «¿Cansado o con poco tiempo esta semana?» reemplaza los botones Normal, Suave y Mínima.
+En **Entrenamiento, en la parte Rutinas** (Francois, 2026-12-29: «que uno las vea ahí mismo y poder modificar ahí mismo»). Ya no hay una parte aparte.
+
+- **La pizarra de los días** dice «Semana 3 de 12» y se pasa de semana con las flechas. En una que viene se ve qué toca y con cuántas series; en una que pasó, lo que se hizo.
+- **Debajo**, las rutinas del día, para editarlas ahí mismo, y «Tu plan»: el camino de semanas (tocar un tramo lleva a esa semana), los consejos, «Cambiar mi plan» y los detalles, con las descargas y las series por músculo.
+- Una rutina del plan que se llamaría igual que otra se guarda como «Torso A · plan», y no como «Torso A 2».
 
 ## Lugares
 

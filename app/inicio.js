@@ -213,7 +213,7 @@ function pagInicio() {
 const INICIO_ACC = {
   // páginas de Inicio (Italo 2026-12-21): se abren como Editar rutina, sin ventana encima ni cambio de pestaña
   pag(v) { S.pag = v; if (v === 'mus') S.bodyMode = 'semana'; if (v === 'cump') S.calWeek = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
-  pagCerrar() { S.tempFinConf = false; if (S.pag === 'temporada' && S.tempF) { S.tempF = null; TEMP_ACC.tempVer(); return; } if (S.pag === 'informe') { CUENTA_ACC.hsSalir(); return true; } if (S.pag === 'metas') { act('metasCerrar'); return true; } if (S.pag === 'perfil') { CUENTA_ACC.perfilCerrar(); return true; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
+  pagCerrar() { S.tempFinConf = false; if (S.pag === 'temporada' && S.tempF) { S.tempF = null; planVer(); return; } if (S.pag === 'informe') { CUENTA_ACC.hsSalir(); return true; } if (S.pag === 'metas') { act('metasCerrar'); return true; } if (S.pag === 'perfil') { CUENTA_ACC.perfilCerrar(); return true; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
   // una barra de Cumplimiento abre su página en esa semana; el recuadro, en la actual
   calVer(v) { INICIO_ACC.pag('cump'); S.calWeek = +v; S.cumpRange = 1; },
   bodyOpen(v) { S.bodySheet = true; if (v) S.bodyMode = v; },
