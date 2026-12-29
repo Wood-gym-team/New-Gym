@@ -194,8 +194,9 @@ const horasTxt = n => n < 60 ? `${n}\u00a0min` : `${Math.floor(n / 60)}\u00a0h${
 // a: el botón que recibe los minutos; p: lo que va delante del número en data-v
 function tiempoHtml(n, a, p = '') {
   const paso = (d, t, l) => `<button data-a="${a}" data-v="${p}${tiempoOk((n || 60) + d)}" aria-label="${l}">${t}</button>`;
-  return `<div class="fil-chips">${filChip(a, `${p}0`, 'Lo que dure', !n)}${TIEMPOS.map(x => filChip(a, p + x, horasTxt(x), n === x)).join('')}</div>
-    <div class="tmin"><span class="small muted">Otro máximo</span><span class="meta-ctl">${paso(-5, '−', '5 minutos menos')}<input class="cell" inputmode="numeric" data-tmin="${a},${p}" value="${n || ''}" placeholder="–" aria-label="Máximo de minutos por sesión">${paso(5, '+', '5 minutos más')}</span><span class="small muted">min</span></div>`;
+  const otro = S.tiempoOtro || n && !TIEMPOS.includes(n);
+  return `<div class="fil-chips">${filChip('tiempoFijo', `${a}|${p}0`, 'Lo que dure', !n && !otro)}${TIEMPOS.map(x => filChip('tiempoFijo', `${a}|${p}${x}`, horasTxt(x), n === x && !otro)).join('')}${filChip('tiempoOtro', '', 'Otro', !!otro)}</div>
+    ${otro ? `<div class="tmin"><span class="small muted">Máximo</span><span class="meta-ctl">${paso(-5, '−', '5 minutos menos')}<input class="cell" inputmode="numeric" data-tmin="${a},${p}" value="${n || ''}" placeholder="–" aria-label="Máximo de minutos por sesión">${paso(5, '+', '5 minutos más')}</span><span class="small muted">min</span></div>` : ''}`;
 }
 // Acorta una rutina propia hasta que quepa: saca una serie a la vez, del ejercicio cuyo músculo queda mejor cubierto en la semana.
 // El orden es criterio; que cada músculo no baje del mínimo antes que los demás viene de Iversen 2021.
@@ -231,8 +232,8 @@ function descHtml(t, a, p = '') {
   const cada = descCada(t), xs = tempDescargas(t).filter(x => x.l >= lunesHoy());
   const txt = cada ? (xs.length ? '' : 'En este plan ya no alcanza a caer ninguna. Elige un número más chico si la quieres.')
     : t.nivel === 'principiante' ? 'Con menos de un año entrenando casi no hace falta. Si te cansas, la pides ese día.' : 'La pides cuando te sientas cansado.';
-  return `<p class="small muted">Esa semana haces cerca de la mitad de las series, con el mismo peso, para recuperarte.</p>
-    <div class="fil-chips">${DESCARGA_CADA.map(n => filChip(a, p + n, n ? String(n) : 'Sin fecha fija', cada === n)).join('')}</div>
+  return `<p class="small muted">Una semana más liviana para recuperarte: cerca de la mitad de las series, con el mismo peso. ¿Cada cuántas semanas la quieres?</p>
+    <div class="fil-chips">${DESCARGA_CADA.map(n => filChip(a, p + n, n ? `Cada ${n}` : 'Sin fecha fija', cada === n)).join('')}</div>
     ${txt ? `<p class="small muted">${txt}</p>` : `<div class="desc-fs">${xs.slice(0, 13).map(x => `<span><i class="tsem suave" aria-hidden="true">D</i>Semana ${x.n} · ${fechaCorta(x.l)}</span>`).join('')}</div>`}`;
 }
 const fechaCorta = l => { const f = numDia(l); return `${f.getDate()} ${MESES_C[f.getMonth()]}`; };
@@ -250,10 +251,10 @@ function tempNueva() {
     ${f.nuevas ? `${q('¿Cuántos días por semana?', [2, 3, 4, 5, 6].map(n => chip('dias', n, String(n))).join(''))}
       <section class="temp-q"><h2>¿Dónde entrenas?</h2><button class="lug-b" data-a="lugAbrir" data-v="base" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true">${lugarDe(lugarBase()).i}</svg><b>${lugarDe(lugarBase()).n}</b><span class="fold-chev" aria-hidden="true">›</span></button></section>` : ''}
     <section class="temp-q"><h2>¿Cuánto tiempo tienes por sesión?</h2>${tiempoHtml(f.min, 'tempPon', 'min:')}<p class="small muted" aria-live="polite">${tempTiempoTxt(f)}</p></section>
-    <section class="temp-q"><h2>¿Cada cuántas semanas una de descarga?</h2>${descHtml(t, 'tempPon', 'desc:')}</section>
+    <section class="temp-q"><h2>Semanas de descarga</h2>${descHtml(t, 'tempPon', 'desc:')}</section>
     <div class="temp-res"><b>Así queda tu plan</b>${tempTira(false, t)}${tempLeyenda(tempSemanas(t))}<ul class="small">
       <li>${plural(f.sem, 'semana', 'semanas')}, en bloques de ${BLOQUE}.</li>
-      <li>${f.nuevas ? `${plural(f.dias, 'día', 'días')} por semana. Tu meta parte en ${lo} series por músculo${f.obj === 'mantener' ? '' : ` y puede subir hasta ${hi}`}.` : 'Tus rutinas y tus metas siguen igual.'}</li>
+      <li>${f.nuevas ? `${plural(f.dias, 'día', 'días')} por semana. Tu meta parte en ${lo} series por músculo a la semana${f.obj === 'mantener' ? '' : ` y puede subir hasta ${hi}`}.` : 'Tus rutinas y tus metas siguen igual.'}</li>
       ${pausa >= PAUSA_DIAS ? `<li>Llevas ${pausa} días sin entrenar: partes con dos semanas de vuelta.</li>` : ''}
       ${f.nuevas && ruts ? '<li>Tus rutinas de ahora quedan guardadas. Si terminas el plan, puedes volver a tu semana anterior.</li>' : ''}</ul></div>
     <button class="btn primary block" data-a="tempCrear">Empezar mi plan</button>
@@ -273,14 +274,21 @@ function semSheet() {
     ${op('normal', hoy ? 'Bien' : 'Normal', 'Entrenas tu rutina completa.')}
     ${op('suave', hoy ? 'Cansado' : 'De descarga', 'Semana de descarga: cerca de la mitad de las series, con el mismo peso, para recuperarte.')}
     ${op('minima', hoy ? 'Casi sin tiempo' : 'Con poco tiempo', 'Semana corta: 1 serie por ejercicio. No avanzas, pero mantienes lo ganado.')}
-    ${a ? `<button class="lug-e sem-op" data-a="semDias"><span><b>Puedo menos días</b><small>Repartimos lo que te falta en los días que sí puedes.</small></span><span class="fold-chev" aria-hidden="true">›</span></button>` : ''}
+    ${a ? `<button class="lug-e sem-op" data-a="semDias"><span><b>Puedo menos días</b><small>Eliges qué días y cuánto rato, y repartimos lo que te falta.</small></span><span class="fold-chev" aria-hidden="true">›</span></button>` : ''}
     ${fuentesHtml(['nippard_descarga', 'rogerson2024', 'spiering2021', 'bickel2011'])}
   </div></div>`;
 }
 const flechaMini = '<span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>';
-function semLinea() {
-  const T = SEM_TIPOS[semTipo()], normal = semTipo() === 'normal';
-  return `<section class="inicio-seccion temp-aviso sem-lin"><button class="temp-mini" data-a="semAbrir" aria-haspopup="dialog"><span><b>${normal ? '¿Cansado o con poco tiempo esta semana?' : `Esta es una ${T.s.toLowerCase()}`}</b><span class="small muted">${normal ? 'Te decimos cuánto bajar sin perder lo ganado.' : `${T.d} Toca para cambiarla.`}</span></span>${flechaMini}</button></section>`;
+// Una sola línea en Inicio, Rutinas y Planificación para todo lo que cambia una semana: antes había dos parecidas y no se
+// sabía cuál tocar (2026-12-29)
+function semanaLinea() {
+  if (sinRutinas() || hayVuelta()) return '';
+  const T = SEM_TIPOS[semTipo()], salto = semTipo() === 'normal' && !adaptaHoy() && adaptaPuede() ? rutSaltadas().map(x => x.r.name) : [];
+  const [a, t, sub] = adaptaHoy() ? ['adAbrir', ...adaptaTxt()]
+    : semTipo() !== 'normal' ? ['semAbrir', `Esta es una ${T.s.toLowerCase()}`, `${T.d} Toca para cambiarla.`]
+    : salto.length ? ['adAbrir', `Te saltaste ${salto.length > 1 ? `${salto.length} rutinas` : esc(salto[0])}`, 'Reparte lo que falta en los días que puedas']
+    : ['semAbrir', '¿Cambió tu semana?', 'Menos días, poco tiempo o cansancio: la ajustamos'];
+  return `<section class="inicio-seccion temp-aviso sem-lin"><button class="temp-mini" data-a="${a}" aria-haspopup="dialog"><span><b>${t}</b><span class="small muted">${sub}</span></span>${flechaMini}</button></section>`;
 }
 
 // ---------- Ver el plan: la parte «Planificación» de Entrenamiento (Franco 2026-12-29) ----------
@@ -288,7 +296,7 @@ const tempTira = (chica = false, t = S.temporada) => { const xs = tempSemanas(t)
   return `<div class="ttira${chica ? ' chica' : ''}" role="img" aria-label="Semana ${xs.find(x => x.l === hoy)?.n || xs.length} de ${xs.length}">${bs.map(b => `<span>${b.map(x => `<i class="tsem ${x.tipo}${x.l < hoy ? (ACTIV.sem.has(x.l) ? ' ya' : '') : x.l === hoy ? ' hoy' : ''}">${x.tipo === 'suave' && !chica ? 'D' : ''}</i>`).join('')}</span>`).join('')}</div>`; };
 // la leyenda explica solo lo que sale dibujado
 const tempLeyenda = xs => { const hoy = lunesHoy(), hay = k => xs.some(x => x.tipo === k), it = (c, n, d = '') => `<span><i class="tsem ${c}">${d}</i>${n}</span>`;
-  return `<div class="legend temp-leg">${xs.some(x => x.l < hoy && ACTIV.sem.has(x.l)) ? it('ya', 'Entrenada') : ''}${it('normal', 'Normal')}${hay('suave') ? it('suave', 'Descarga', 'D') : ''}${hay('minima') ? it('minima', 'Corta') : ''}${hay('vuelta1') || hay('vuelta2') ? it('vuelta1', 'De vuelta') : ''}</div>`; };
+  return `<div class="legend temp-leg">${xs.some(x => x.l < hoy && ACTIV.sem.has(x.l)) ? it('ya', 'Entrenada') : ''}${xs.some(x => x.l === hoy) ? it('normal hoy', 'Esta semana') : ''}${it('normal', 'Normal')}${hay('suave') ? it('suave', 'Descarga', 'D') : ''}${hay('minima') ? it('minima', 'Corta') : ''}${hay('vuelta1') || hay('vuelta2') ? it('vuelta1', 'De vuelta') : ''}</div>`; };
 // El calendario: una fila por semana y una columna por día. Tocar una semana abre lo que toca cada día.
 function planDias(x) {
   const hoy = lunesHoy(), dh = diaNum(new Date());
@@ -307,18 +315,17 @@ function planSemana1(x) {
   const det = dias.map(fila).join('');
   return `<div class="pl-s ${x.tipo}${x.l === hoy ? ' esta' : ''}"><button class="pl-f" data-a="planSem" data-v="${x.l}" aria-expanded="${abierta}" aria-label="Semana ${x.n}, del ${rangoSem(x.l)}, ${T.n.toLowerCase()}"><span class="pl-n"><b>${x.n}</b>${x.tipo === 'normal' ? '' : `<small>${T.n}</small>`}</span>${dias.map(celda).join('')}</button>
     ${abierta ? `<div class="pl-det"><p class="small"><b>${T.s}</b> · ${rangoSem(x.l)}${x.tipo === 'normal' ? '' : `<br><span class="muted">${T.d}</span>`}</p>${det ? `<ul>${det}</ul>` : `<p class="small muted">${x.l < hoy ? 'No entrenaste esta semana.' : 'Sin rutinas puestas.'}</p>`}
-      ${x.l >= hoy ? `<button class="btn block" data-a="semAbrir" data-v="${x.l}">Cambiar esta semana</button>` : ''}</div>` : ''}</div>`;
+      ${x.l >= hoy ? `<button class="btn block" data-a="semAbrir" data-v="${x.l}">${x.l === hoy ? 'Cambiar esta semana' : `Cambiar la semana ${x.n}`}</button>` : ''}</div>` : ''}</div>`;
 }
 function planCalendario() {
   const xs = tempSemanas(), hoy = lunesHoy(), bs = []; for (let i = 0; i < xs.length; i += BLOQUE) bs.push(xs.slice(i, i + BLOQUE));
   const act = Math.max(0, bs.findIndex(b => b.some(x => x.l === hoy))), ver = S.planBl ?? act, b = bs[ver] || bs[0], i = bs.indexOf(b);
   const ir = (k, t, l) => `<button class="pl-ir" data-a="planBl" data-v="${k}" aria-label="${l}"${bs[k] ? '' : ' disabled'}><svg viewBox="0 0 10 16" aria-hidden="true"><path d="${t}"/></svg></button>`;
-  return `<section class="temp-q pl"><h2>Calendario</h2>
+  return `<section class="temp-q pl"><h2>Calendario</h2><p class="small muted">Toca una semana para ver qué haces cada día.</p>
     <div class="pl-cab">${ir(i - 1, 'M8 2L2 8l6 6', 'Bloque anterior')}<span><b>Bloque ${i + 1} de ${bs.length}</b><small class="muted">${fechaCorta(b[0].l)} al ${fechaCorta(b.at(-1).l + 6)}</small></span>${ir(i + 1, 'M2 2l6 6-6 6', 'Bloque siguiente')}</div>
     <div class="pl-f pl-t" aria-hidden="true"><span class="pl-n">Sem.</span>${DIAS_1.map(d => `<span>${d}</span>`).join('')}</div>
     ${b.map(planSemana1).join('')}
-    <div class="legend pl-leg"><span><i class="pl-d ya"></i>Entrenaste</span><span><i class="pl-d va"></i>Toca entrenar</span></div>
-    <p class="small muted">Toca una semana para ver qué haces cada día.</p></section>`;
+    <div class="legend pl-leg"><span><i class="pl-d ya"></i>Entrenaste</span><span><i class="pl-d va"></i>Toca entrenar</span></div></section>`;
 }
 function planDatos(t) {
   const [lo, hi] = tempSeries(t), ruts = tempRuts(), ns = ruts.map(r => rutMins(r.slots)), dias = [0, 1, 2, 3, 4, 5, 6].filter(d => semIds(d).length), plan = tempPlan();
@@ -326,48 +333,48 @@ function planDatos(t) {
   return `<section class="temp-q"><h2>Los datos de tu plan</h2><dl class="pl-dl">
       ${f('Objetivo', TEMP_OBJ[t.obj][0])}${f('Experiencia', TEMP_NIVEL[t.nivel])}
       ${f('Desde y hasta', `${fechaCorta(numClave(t.inicio))} al ${fechaCorta(tempFin(t))}`)}
-      ${f('Días', dias.length ? lista(dias.map(d => SEM_L[d].toLowerCase())) : 'Sin días puestos')}
-      ${ns.length ? f('Cada sesión', `${entreTxt(ns)}${t.min ? ` · máximo ${horasTxt(t.min)}` : ''}`) : ''}
-      ${f('Lugar', lugarDe(lugarBase()).n)}${t.rut ? f('Series por músculo', `${lo}${t.obj === 'mantener' ? ' a' : ', hasta'} ${hi} por semana`) : ''}
+      ${f('Días', dias.length ? mayus(lista(dias.map(d => SEM_L[d].toLowerCase()))) : 'Sin días puestos')}
+      ${ns.length ? f('Cada sesión', `${mayus(entreTxt(ns))}${t.min ? `<br>Máximo ${horasTxt(t.min)}` : ''}`) : ''}
+      ${f('Lugar', lugarDe(lugarBase()).n)}${t.rut ? f('Series por músculo', `De ${lo} a ${hi} por semana`) : ''}
       ${f('Al entrenar', { fuerza: 'Días pesados de 5 a 8 repeticiones y medios de 8 a 12', mantener: 'Mismo peso, pocas series' }[t.obj] || 'Primero más repeticiones, después más peso')}</dl></section>
     <details class="pl-mus"><summary>Series por músculo cada semana</summary><dl class="pl-dl">${Object.keys(MUS).filter(m => plan[m]).sort((a, b) => plan[b] - plan[a]).map(m => f(MUS[m], `${fmt(plan[m])}${META[m] ? ` <span class="muted">de ${META[m][0]}</span>` : ''}`)).join('')}</dl></details>
-    <section class="temp-q"><h2>¿Cada cuántas semanas una de descarga?</h2>${descHtml(t, 'tempDesc')}</section>`;
+    <section class="temp-q"><h2>Semanas de descarga</h2>${descHtml(t, 'tempDesc')}</section>`;
 }
 function tempContenido() {
   if (S.tempF) return tempNueva();
   const t = S.temporada;
-  if (!t) return `<p>Dinos qué buscas y cuánto puedes entrenar. La app ordena tus semanas: cuándo subir, cuándo descansar y qué hacer si algo cambia.</p><button class="btn primary block" data-a="tempAbrir">Crear mi plan</button>${semLinea()}`;
+  if (!t) return `<div class="temp-cab"><b class="temp-n">Tu plan de entrenamiento</b></div><ul class="temp-que"><li>Dices qué buscas, cuántos días y cuánto rato.</li><li>La app te arma las rutinas o usa las tuyas.</li><li>Ves en un calendario qué toca cada día y cuándo recuperarte.</li></ul><button class="btn primary block" data-a="tempAbrir">Crear mi plan</button>`;
   const a = tempActual(), dif = tempOtroLugar(t), xs = tempSemanas(), falta = xs.filter(x => x.l > lunesHoy()).length;
   return `<div class="temp-cab"><span class="small muted">${TEMP_OBJ[t.obj][0]}</span><b class="temp-n">${a ? `Semana ${a.n} <small>de ${t.sem}</small>` : 'Plan terminado'}</b>
       <span class="small muted">${a ? `${SEM_TIPOS[a.tipo].s} · ${falta ? `quedan ${plural(falta, 'semana', 'semanas')}` : 'última semana'}` : `Fue hasta el ${fechaTxt(numDia(tempFin(t)))}`}</span></div>
     ${tempTira()}${tempLeyenda(xs)}
-    ${a ? tempSubirHtml() + semLinea() : ''}
+    ${a ? tempSubirHtml() + semanaLinea() : ''}
     ${dif ? tempRehacerHtml() : ''}
     ${a ? '' : '<button class="btn primary block" data-a="tempAbrir">Crear otro plan</button>'}
     ${planCalendario()}${planDatos(t)}
     ${fuentesHtml(TEMP_OBJ[t.obj][2].concat('evans2019', 'nippard_descarga', 'rogerson2024', 'coleman2024'))}
-    ${S.tempFinConf ? `<div class="note warn"><b>¿Terminar el plan?</b><span>Tus entrenamientos y rutinas se conservan.</span></div>${t.semAntes ? '<button class="btn block" data-a="tempTerminar" data-v="antes">Terminar y volver a mi semana anterior</button>' : ''}<button class="btn block" data-a="tempTerminar" data-v="si">${t.semAntes ? 'Terminar y dejar mi semana así' : 'Terminar'}</button>` : '<button class="btn ghost block" data-a="tempTerminar">Terminar el plan</button>'}`;
+    ${S.tempFinConf ? `<div class="note warn"><b>¿Terminar el plan?</b><span>Tus entrenamientos y rutinas se conservan.</span></div><button class="btn block" data-a="tempTerminar" data-v="no">Seguir con mi plan</button>${t.semAntes ? '<button class="btn block" data-a="tempTerminar" data-v="antes">Terminar y volver a mi semana anterior</button>' : ''}<button class="btn block" data-a="tempTerminar" data-v="si">${t.semAntes ? 'Terminar y dejar mi semana así' : 'Terminar'}</button>` : '<button class="btn ghost block" data-a="tempTerminar">Terminar el plan</button>'}`;
 }
 // arriba en Entrenamiento, cuando hay un plan: las rutinas de siempre o el plan
-const planTabs = () => S.temporada ? `<div class="seg ent-seg" role="group" aria-label="Qué ver">${[[null, 'Rutinas'], ['plan', 'Planificación']].map(([k, n]) => `<button class="${S.entVer === k || !k && !S.entVer ? 'on' : ''}" data-a="entVer" data-v="${k || ''}" aria-pressed="${k ? S.entVer === k : !S.entVer}">${n}</button>`).join('')}</div>` : '';
+const planTabs = () => `<div class="seg ent-seg" role="group" aria-label="Qué ver">${[[null, 'Rutinas'], ['plan', 'Planificación']].map(([k, n]) => `<button class="${S.entVer === k || !k && !S.entVer ? 'on' : ''}" data-a="entVer" data-v="${k || ''}" aria-pressed="${k ? S.entVer === k : !S.entVer}">${n}</button>`).join('')}</div>`;
 // Las rutinas de la temporada se armaron para otro lugar. Con una de ellas en curso se espera: no se cambia a mitad de camino
 const tempOtroLugar = t => !!t.rut && t.lugar !== lugarBase() && !t.rut.some(id => enCurso(RUT.findIndex(r => r.id === id)));
 const tempRehacerHtml = () => `<section class="inicio-seccion temp-aviso"><b>Ahora entrenas en ${lugarDe(lugarBase()).n.toLowerCase()}</b><span class="small muted">Tus rutinas se armaron para ${lugarDe(S.temporada.lugar).n.toLowerCase()}. Rehacerlas cambia sus ejercicios por otros para tu equipo; tus días, tus series y tu avance siguen.</span>
     <div class="temp-bs"><button class="btn" data-a="tempRehacer">Rehacer mis rutinas</button><button class="btn ghost" data-a="tempRehacer" data-v="no">Dejarlas así</button></div></section>`;
 function tempSubirHtml() {
   const ms = tempSubir(); if (!ms.length) return '';
-  return `<section class="inicio-seccion temp-aviso"><b>Cumpliste la semana pasada</b><span class="small muted">Puedes sumar 1 serie de ${esc(lista(ms.map(m => MUS[m].toLowerCase())))}.</span>
+  return `<section class="inicio-seccion temp-aviso"><b>Cumpliste la semana pasada</b><span class="small muted">Puedes sumar 1 serie a la semana de ${esc(lista(ms.map(m => MUS[m].toLowerCase())))}.</span>
     <div class="temp-bs"><button class="btn" data-a="tempSuma">Sumar</button><button class="btn ghost" data-a="tempSuma" data-v="no">Seguir igual</button></div></section>`;
 }
+const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
 const lista = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${/^h?i(?!e)/i.test(xs.at(-1)) ? 'e' : 'y'} ${xs.at(-1)}`;
 // En Inicio: lo que pide una decisión y, debajo, la temporada en una línea
 function tempInicio() {
-  if (sinEntrenar() && sinRutinas()) return '';
   const t = S.temporada, a = tempActual(), v = hayVuelta(), tipo = semTipo();
   const vuelta = v ? `<section class="inicio-seccion temp-aviso"><b>Llevas ${v} días sin entrenar</b><span class="small muted">Lo más seguro es volver con la mitad de las series esta semana y un 30 % menos la próxima.</span>
       <div class="temp-bs"><button class="btn" data-a="tempVuelta" data-v="si">Volver de a poco</button><button class="btn ghost" data-a="tempVuelta" data-v="no">Hacerla completa</button></div>${fuentesHtml(['caterisano2019'])}</section>` : '';
   return `${vuelta}${t && a && tempOtroLugar(t) ? tempRehacerHtml() : ''}${v ? '' : tempSubirHtml()}
-    <section class="inicio-seccion"><button class="temp-mini" data-a="tempVer"><span><b>${!t ? 'Planificación de entrenamiento' : a ? `Tu plan: semana ${a.n} de ${t.sem}` : 'Terminaste tu plan'}</b><span class="small muted">${!t ? (tipo === 'normal' ? 'Un plan por semanas según lo que buscas' : `Esta es una ${SEM_TIPOS[tipo].s.toLowerCase()}`) : a ? `${TEMP_OBJ[t.obj][0]} · ${SEM_TIPOS[tipo].s.toLowerCase()}` : 'Mira cómo te fue y crea otro'}</span></span>${flechaMini}</button>
+    <section class="inicio-seccion"><button class="temp-mini" data-a="tempVer"><span><b>${!t ? 'Planificación de entrenamiento' : a ? `Tu plan: semana ${a.n} de ${t.sem}` : 'Terminaste tu plan'}</b><span class="small muted">${!t ? (tipo === 'normal' ? 'Rutinas y calendario según lo que buscas' : `Esta es una ${SEM_TIPOS[tipo].s.toLowerCase()}`) : a ? `${TEMP_OBJ[t.obj][0]} · ${SEM_TIPOS[tipo].s.toLowerCase()}` : 'Mira cómo te fue y crea otro'}</span></span>${flechaMini}</button>
     ${t && a ? tempTira(true) : ''}</section>`;
 }
 
@@ -385,7 +392,7 @@ function ponerSlots(r, nuevos) {
 const TEMP_ACC = {
   tempAbrir() {
     const ex = S.guia?.experiencia;
-    S.tempF = { obj: 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, dias: 3, min: 0, desc: null, nuevas: !tempRuts().length }; S.tab = 'inicio'; S.pag = 'temporada'; window.scrollTo(0, 0);
+    S.tempF = { obj: 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, dias: 3, min: tempRuts().length ? 0 : 60, desc: null, nuevas: !tempRuts().length }; S.tiempoOtro = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.entVer = 'plan'; S.pag = 'temporada'; window.scrollTo(0, 0);
   },
   tempPon(v) {
     const [c, x] = v.split(':'), f = S.tempF; if (!f) return;
@@ -415,15 +422,23 @@ const TEMP_ACC = {
     }
     sube.temporada = S.temporada = t; S.semanas = semanas; S.tempF = null;
     enCola(() => DB.ajustes.guardar(sube)); rehacerPend(); armarComodin(); TEMP_ACC.tempVer();
+    // creado a mitad de semana, sin haber entrenado: los días que ya pasaron no quedan como faltas, se reparten en los que quedan
+    const hoy = hoyDia(), ds = f.nuevas ? TEMP_DIAS[f.dias] : [], quedan = ds.filter(d => d >= hoy);
+    if (quedan.length < ds.length && !ACTIV.sem.has(l)) { adaptaCon([...new Set([hoy, ...quedan])], f.min || 60, { parte: hoy }); avisoBreve('Tu plan está listo. Esta semana parte hoy.'); } else avisoBreve('Tu plan está listo');
   },
-  tempTipo(v) { if (SEM_TIPOS[v]) semPonerTipo(v, S.semVer ?? lunesHoy()); S.semVer = null; },
+  tempTipo(v) {
+    const l = S.semVer ?? lunesHoy(), era = semTipo(l); S.semVer = null; if (!SEM_TIPOS[v]) return;
+    semPonerTipo(v, l); if (v !== era) avisoBreve(`${l === lunesHoy() ? 'Esta semana' : `La semana del ${fechaCorta(l)}`}: ${SEM_TIPOS[v].n.toLowerCase()}`, () => { semPonerTipo(era, l); render(); });
+  },
   semAbrir(v) { S.semVer = v ? +v : lunesHoy(); },
   semCerrar() { S.semVer = null; },
   semDias() { S.semVer = null; adaptaAbrir(); },
-  // con un plan, a su parte de Entrenamiento; sin plan, a crearlo
+  tiempoOtro() { S.tiempoOtro = true; },
+  tiempoFijo(v) { const [a, x] = v.split('|'); S.tiempoOtro = false; (TEMP_ACC[a] || ADAPTA_ACC[a])(x); },
+  // la parte «Planificación» de Entrenamiento, haya plan o no
   tempVer() {
     S.tempFinConf = false; S.planSem = null; S.planBl = null; window.scrollTo(0, 0);
-    if (S.temporada) Object.assign(S, { pag: null, tab: 'hoy', home: true, atrasLista: false, entVer: 'plan', rutVer: null }); else INICIO_ACC.pag('temporada');
+    Object.assign(S, { pag: null, tab: 'hoy', home: true, atrasLista: false, entVer: 'plan', rutVer: null });
   },
   entVer(v) { S.entVer = v || null; S.planSem = null; S.planBl = null; S.tempFinConf = false; },
   planSem(v) { S.planSem = S.planSem === +v ? null : +v; },
@@ -436,11 +451,12 @@ const TEMP_ACC = {
   },
   tempVuelta(v) {
     const l = lunesHoy(); if (v !== 'si') return semPonerTipo('normal');
-    semPonerTipo('vuelta2', l + 7); semPonerTipo('vuelta1', l);
+    semPonerTipo('vuelta2', l + 7); semPonerTipo('vuelta1', l); avisoBreve('Listo: esta semana, la mitad de las series');
   },
   tempSuma(v) {
     const ms = tempSubir(), t = S.temporada; if (!t) return;
     const mas = { ...(t.mas || {}) }; // lo que se ha ido sumando, para no perderlo si se rehacen las rutinas
+    if (v !== 'no') avisoBreve(`Sumada 1 serie de ${lista(ms.map(m => MUS[m].toLowerCase()))}`);
     if (v !== 'no') ms.forEach(m => { const d = tempSlot(m); if (d) { d.sets++; mas[m] = (mas[m] || 0) + 1; } });
     tempGuardar({ ...t, mas, subida: claveDia(lunesHoy()) }); rehacerPend();
   },
@@ -456,7 +472,7 @@ const TEMP_ACC = {
     tempGuardar({ ...t, lugar: lugarBase() }); rehacerPend();
   },
   tempTerminar(v) {
-    if (!v) { S.tempFinConf = true; return; }
+    if (!v || v === 'no') { S.tempFinConf = !v; return; }
     const t = S.temporada, semanas = tempFijar(), sube = { temporada: null, semanas }; if (!t) return;
     if (v === 'antes' && t.semAntes) {
       S.semana = semNorm(t.semAntes); sube.semana = S.semana;

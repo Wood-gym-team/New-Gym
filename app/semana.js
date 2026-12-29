@@ -54,7 +54,7 @@ function semHtml() {
   const auto = RUT.find(x => x.auto && !x.adap);
   // caben dos líneas de nombres. El Comodín siempre se ve: desde ahí se arrastra a otro día
   const lineas = (d, ids, rec) => {
-    const mueve = !RUT.some(x => x.adap && ids.includes(x.id)), chip = id => `<span class="sem-chip"${mueve ? ` data-chip="${d},${id}"` : ''}>${esc(nom(id))}</span>`, mas = t => `<span class="sem-mas">${t}</span>`;
+    const mueve = !RUT.some(x => x.adap && ids.includes(x.id)), chip = id => `<span class="sem-chip"${mueve ? ` data-chip="${d},${id}"` : ''}>${mueve ? esc(nom(id)) : esc(nom(id)).replace(' · ', ' ·<br>')}</span>`, mas = t => `<span class="sem-mas">${t}</span>`;
     const l = rec ? [ids.length > 1 ? mas(`${ids.length} rutinas`) : ids.map(chip).join(''), `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>`]
       : ids.length > 2 ? [chip(ids[0]), mas(`+${ids.length - 1} más`)] : ids.map(chip);
     const con = l.filter(Boolean); return `<span class="sem-lista${con.length > 1 ? ' dos' : ''}">${con.join('')}</span>`;
@@ -116,12 +116,12 @@ function viewInicio() {
   const vacia = !lista.some((t, k) => t && RUT[k].id !== S.edNueva);
   return `
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/paginas/entrenamiento.webp')}
-    ${enCurso(S.rut) && RUT[S.rut] ? '' : empLibreBoton('primary madera')}
     ${planTabs()}
-    ${S.entVer === 'plan' && S.temporada ? `<section class="inicio-seccion temp-pag">${tempContenido()}</section>` : `${exCarrusel()}
+    ${S.entVer === 'plan' || enCurso(S.rut) && RUT[S.rut] ? '' : empLibreBoton('primary madera')}
+    ${S.entVer === 'plan' ? `<section class="inicio-seccion temp-pag">${tempContenido()}</section>` : `${exCarrusel()}
     <div class="sec-t"><span class="eyebrow">Rutinas</span><button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></div>
     ${semHtml()}
-    ${adaptaLinea()}
+    ${semanaLinea()}
     <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
     ${semVacio(sel) ? `<button class="btn ghost block sem-agregar" data-a="semAgrega" data-v="${sel}">+ Agregar entrenamiento</button>` : ''}

@@ -60,12 +60,12 @@ function baseSheet() {
       </div>` : ''}
     </div>`;
   return `<div class="sheet-bg" data-a="baseCerrar"><div class="sheet emp-sheet base-sheet" data-a="noop">
-    <span class="eyebrow">Según mi objetivo</span><h2>${B.listos ? 'Planes listos' : 'Arma tu plan'}</h2>
+    <span class="eyebrow">Según mi objetivo</span><h2>${B.listos ? 'Rutinas listas' : 'Arma tus rutinas'}</h2>
     ${B.listos ? `
-      <p class="small muted arm-ayuda">Elige un plan para ver qué incluye antes de guardarlo.</p>
+      <p class="small muted arm-ayuda">Elige una opción para ver qué incluye antes de guardarla.</p>
       <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
-      <button class="btn ghost block" data-a="baseListos">Volver a mi plan</button>` : `
-    <p class="small muted arm-ayuda">Cuéntanos cómo quieres entrenar y revisa el plan antes de guardarlo.${conAyuda('peso') ? ' Si no sabes qué peso usar, te guiamos al abrir el ejercicio.' : ''}</p>
+      <button class="btn ghost block" data-a="baseListos">Volver</button>` : `
+    <p class="small muted arm-ayuda">Cuéntanos cómo quieres entrenar y revisa las rutinas antes de guardarlas.${conAyuda('peso') ? ' Si no sabes qué peso usar, te guiamos al abrir el ejercicio.' : ''}</p>
     <div class="arm">
       <div class="arm-q"><span class="eyebrow">¿Cuántos días por semana?</span>${seg('baseDias', B.dias, [2, 3, 4, 5, 6].map(n => [n, n]))}</div>
       <div class="arm-q"><span class="eyebrow">¿Cuánto dura cada sesión?</span>${seg('baseMin', B.min, [45, 60, 75].map(n => [n, n + ' min']))}</div>
@@ -75,16 +75,16 @@ function baseSheet() {
         <p class="small muted arm-ayuda">${B.foco.length === 2 ? 'Seleccionaste 2 zonas. Quita una para cambiarla.' : B.foco.length === 1 ? 'Puedes elegir una zona más.' : 'Elige hasta 2 zonas o déjalo equilibrado.'}</p>
       </div>
     </div>
-    <button class="btn ${p ? 'ghost' : 'primary'} block" data-a="basePrev" aria-expanded="${!!p}">${p ? 'Ocultar vista previa' : 'Ver mi plan'}</button>
+    <button class="btn ${p ? 'ghost' : 'primary'} block" data-a="basePrev" aria-expanded="${!!p}">${p ? 'Ocultar vista previa' : 'Ver mis rutinas'}</button>
     ${p ? `<div class="arm-res">
       <div class="arm-sem">${rutFoco(todas)}<span style="min-width:0"><b>${esc(p.n)}</b><span class="rut-meta small muted"><span>${p.rutinas.length === 1 ? '1 rutina' : `${p.rutinas.length} rutinas`}</span><span>${total} series a la semana</span></span></span></div>
       <p class="small muted arm-ayuda">${esc(prioridad)} Toca una rutina para ver sus ejercicios; puedes hacerlas en el orden que prefieras.</p>
       ${p.rutinas.some(r => r.slots.length < 3) ? '<div class="note warn"><b>Alcanza para pocos ejercicios.</b><span>Elige menos días o suma otro equipo.</span></div>' : ''}
       <div class="rut-list">${baseRutinas(p, 'arm')}</div>
-      <details class="small"><summary>Cómo leer el plan</summary><p>3 × 8–12 significa 3 series de 8 a 12 repeticiones. Hay hasta 2 alternativas según el ejercicio, por si un equipo está ocupado. Los minutos son estimados.</p></details>
+      <details class="small"><summary>Cómo leer las rutinas</summary><p>3 × 8–12 significa 3 series de 8 a 12 repeticiones. Hay hasta 2 alternativas según el ejercicio, por si un equipo está ocupado. Los minutos son estimados.</p></details>
       ${p.rutinas.every(r => r.slots.length) ? '<button class="btn primary block" data-a="baseUsar" data-v="armado">Guardar en mis rutinas</button>' : ''}
     </div>` : ''}
-    <button class="btn ghost block" data-a="baseListos">Prefiero un plan listo</button>`}
+    <button class="btn ghost block" data-a="baseListos">Prefiero rutinas listas</button>`}
     <button class="btn ghost block" data-a="baseCerrar">Cerrar</button>
   </div></div>`;
 }

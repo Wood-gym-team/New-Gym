@@ -12,7 +12,8 @@ const MISMO_EJ = 5;     // series de un mismo ejercicio en un día (criterio)
 const adaptaHoy = () => S.adapta && S.adapta.l === claveDia(lunesHoy()) ? S.adapta : null;
 const rutAdap = d => RUT.filter(r => r.adap && r.adap.d === d && r.slots.length);
 // rutinas de un día de esta semana: en una semana adaptada, de hoy en adelante mandan las repartidas
-const semDe = d => adaptaHoy() && d >= hoyDia() && d < 7 ? rutAdap(d).map(r => r.id) : semIds(d);
+// (parte: el plan se creó ese día, así que antes no había nada que hacer)
+const semDe = d => adaptaHoy() && d >= hoyDia() && d < 7 ? rutAdap(d).map(r => r.id) : adaptaHoy()?.parte > d ? [] : semIds(d);
 
 // ---------- Qué falta ----------
 // Los ejercicios de tus rutinas de esta semana con las series que quedan. dia: el que tenían; k: dónde se hacen.
@@ -89,7 +90,6 @@ function adaptaMinHoy() {
   }));
   return t;
 }
-const musTop = (slots, n = 3) => { const t = {}; slots.forEach(d => { const e = EX[d.alts[0]]; if (e) e.p.forEach(m => t[m] = (t[m] || 0) + d.sets); }); return Object.keys(t).sort((a, b) => t[b] - t[a]).slice(0, n); };
 // Las rutinas de la semana adaptada: una por día y, si ese día hay músculos que van en otro lugar, una por lugar.
 // Viven solo en el celular, como Series pendientes. La que estás haciendo no cambia hasta terminarla.
 function armarAdapta() {
@@ -108,8 +108,16 @@ function armarAdapta() {
   ids.forEach(([x, id]) => { if (id == null) return; const i = RUT.findIndex(r => r.id === id); S[x] = i >= 0 ? i : x === 'rutVer' ? null : Math.max(0, Math.min(S[x], RUT.length - 1)); });
   if (!S.logs.length && !S.startAt && RUT.length) useDay(S.edSheet ? S.edRut : S.rut);
 }
-const adaptaNombre = slots => { const t = lista(musTop(slots).map(m => MUS[m].toLowerCase())); return t.charAt(0).toUpperCase() + t.slice(1); };
+// por zona, las dos con más series («Pierna · Pecho»): con el nombre de cada músculo no cabía en la semana
+const adaptaNombre = (slots, n = 2) => {
+  const t = {}; slots.forEach(d => (EX[d.alts[0]]?.p || []).forEach(m => { const g = GRUPOS_MUS.find(x => x[1].includes(m)); if (g) t[g[0]] = (t[g[0]] || 0) + d.sets; }));
+  return Object.keys(t).sort((a, b) => t[b] - t[a]).slice(0, n).join(' · ');
+};
 function adaptaPoner(v) { S.adapta = v; enCola(() => DB.ajustes.guardar({ adapta: v })); rehacerPend(); }
+function adaptaCon(dias, min, mas = {}) {
+  const ids = {}; dias.forEach(d => LUGARES.forEach(l => { ids[`${d}:${l.k}`] = nuevoId(); }));
+  S.semDia = null; adaptaPoner({ l: claveDia(lunesHoy()), dias, min, ids, ...mas });
+}
 
 // ---------- La ventana ----------
 const adaptaPuede = () => PEND_LISTO && !sinRutinas() && adaptaFalta().length > 0;
@@ -126,7 +134,7 @@ function adaptaSheet() {
   const f = S.adF, hoy = hoyDia(), p = adaptaReparto(f.dias, f.min), dias = p.dias.filter(y => y.items.length), baja = p.mus.filter(x => x.va < x.meta - .25), piso = baja.filter(x => x.va < Math.min(PISO_SEM, x.meta) - .25);
   const varios = new Set(p.dias.flatMap(y => y.items.map(i => i.k))).size > 1;
   const filaDia = y => { const n = y.items.reduce((a, i) => a + i.n, 0), ks = [...new Set(y.items.map(i => i.k))];
-    return `<li><b>${y.d === hoy ? 'Hoy' : SEM_L[y.d]}</b><span class="small muted">${ks.map(k => `${varios ? `${lugarDe(k).n}: ` : ''}${esc(adaptaNombre(y.items.filter(i => i.k === k).map(i => ({ ...i.d, sets: i.n }))))}`).join('<br>')}</span><span class="small nw">${n} series<br>~${Math.round(y.t)}&nbsp;min</span></li>`; };
+    return `<li><b>${y.d === hoy ? 'Hoy' : SEM_L[y.d]}</b><span class="small muted">${ks.map(k => `${varios ? `${lugarDe(k).n}: ` : ''}${esc(adaptaNombre(y.items.filter(i => i.k === k).map(i => ({ ...i.d, sets: i.n })), 3))}`).join('<br>')}</span><span class="small nw">${n} series<br>~${Math.round(y.t)}&nbsp;min</span></li>`; };
   const barra = x => { const w = v => Math.min(100, Math.round(v / x.meta * 100)), falta = x.va < x.meta - .25;
     return `<div class="ad-m" role="img" aria-label="${MUS[x.m]}: llevas ${fmt(x.ya)}, terminas con ${fmt(x.va)} de ${fmt(x.meta)}"><span>${MUS[x.m]}</span><i><b style="width:${w(x.va)}%"></b><b class="ya" style="width:${w(x.ya)}%"></b></i><span class="nw${falta ? ' ad-falta' : ''}">${fmt(Math.round(x.va * 2) / 2)}/${fmt(Math.round(x.meta * 2) / 2)}</span></div>`; };
   const res = !f.dias.length ? 'Elige al menos un día.' : !dias.length ? 'Ya no queda nada por repartir esta semana.'
@@ -145,14 +153,11 @@ function adaptaSheet() {
     ${fuentesHtml(['pedersen2024', 'pelland2026', 'yang2018', 'remmert2025', 'schoenfeld_sesion', 'iversen2021', 'feigenbaum_perdido', 'sbs_adaptar'])}
   </div></div>`;
 }
-// En Inicio y en Entrenamiento: una línea que dice cómo va la semana y abre la ventana
-function adaptaLinea() {
-  const a = adaptaHoy(); if (!a && !adaptaPuede()) return '';
-  const quedan = a ? a.dias.filter(d => rutAdap(d).length) : [], salto = a ? [] : rutSaltadas().map(x => x.r.name);
-  const [t, sub] = a ? ['Semana adaptada', quedan.length ? `Te queda ${diasTxt(quedan)}` : 'Hiciste lo que cabía. El lunes partes normal']
-    : salto.length ? [`Te saltaste ${salto.length > 1 ? `${salto.length} rutinas` : esc(salto[0])}`, 'Reparte lo que falta en los días que puedas']
-    : ['¿Puedes menos días esta semana?', 'Repartimos lo que te falta'];
-  return `<section class="inicio-seccion ad-linea"><button class="temp-mini" data-a="adAbrir" aria-haspopup="dialog"><span><b>${t}</b><span class="small muted">${sub}</span></span><span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span></button></section>`;
+// lo que dice la línea de la semana (semanaLinea, en temporada.js) cuando está adaptada
+function adaptaTxt() {
+  const quedan = adaptaHoy().dias.filter(d => rutAdap(d).length);
+  if (adaptaHoy().parte != null && quedan.length) return ['Tu plan parte esta semana', `Entrenas ${diasTxt(quedan)}. Toca para cambiar los días`];
+  return ['Semana adaptada', quedan.length ? `Te queda ${diasTxt(quedan)}` : 'Hiciste lo que cabía. El lunes partes normal'];
 }
 
 // ---------- Una rutina siempre en el mismo lugar ----------
@@ -178,16 +183,15 @@ function rutLista(r) {
 }
 
 const ADAPTA_ACC = {
-  adAbrir() { adaptaAbrir(); },
+  adAbrir() { S.tiempoOtro = false; adaptaAbrir(); },
   adCerrar() { S.adF = null; },
   adDia(v) { const f = S.adF, d = +v; if (!f || d < hoyDia()) return; f.dias = f.dias.includes(d) ? f.dias.filter(x => x !== d) : [...f.dias, d].sort((a, b) => a - b); },
   adMin(v) { if (S.adF) S.adF.min = tiempoOk(v); },
   adPoner() {
     const f = S.adF; if (!f || !f.dias.length) return;
-    const ids = {}; f.dias.forEach(d => LUGARES.forEach(l => { ids[`${d}:${l.k}`] = nuevoId(); }));
-    S.adF = null; S.semDia = null; adaptaPoner({ l: claveDia(lunesHoy()), dias: f.dias, min: f.min, ids });
+    S.adF = null; adaptaCon(f.dias, f.min);
     avisoBreve('Semana adaptada', () => { adaptaPoner(null); render(); });
   },
   adQuitar() { S.adF = null; adaptaPoner(null); },
-  lugRut(v) { const [id, k] = v.split(':'); if (RUT.some(r => r.id === id)) rutLugarPoner(id, lugarDe(k).k); },
+  lugRut(v) { const [id, k] = v.split(':'); if (RUT.some(r => r.id === id)) { rutLugarPoner(id, lugarDe(k).k); avisoBreve(`${RUT.find(r => r.id === id).name}: siempre en ${lugarDe(k).n.toLowerCase()}`); } },
 };
