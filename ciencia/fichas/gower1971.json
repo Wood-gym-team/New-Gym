@@ -1,0 +1,27 @@
+{
+ "clave": "gower1971",
+ "titulo": "A General Coefficient of Similarity and Some of Its Properties",
+ "autores": [
+  "J. C. Gower"
+ ],
+ "anio": 1971,
+ "revista": "Biometrics",
+ "cita": "Biometrics, 1971",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://mathematics.foi.hr/Rprojekti/BDP%20concept/Gover_metric.pdf",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "método estadístico",
+ "muestra": null,
+ "resultado": [
+  "El parecido entre dos cosas es el promedio de sus criterios, cada uno de 0 a 1: 1 si son iguales y, en una escala, 1 menos la distancia dividida por el rango.",
+  "Lo que ninguno de los dos tiene no se cuenta.",
+  "Cada criterio puede llevar un peso; el método no dice cuál."
+ ],
+ "limites": "Es un método general de estadística, no de ejercicio. Leído con un lector de páginas.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

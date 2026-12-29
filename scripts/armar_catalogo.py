@@ -4,7 +4,7 @@
     python3 scripts/armar_catalogo.py
 
 La app publicada solo ve la carpeta app/, así que el catálogo se copia ahí.
-Correrlo cada vez que cambie data/ejercicios.json, data/musculos.json, data/sustitutos.json, data/filtros.json, data/estudios.json, data/fuerza.json o data/rutinas-base.json.
+Correrlo cada vez que cambie data/ejercicios.json, data/musculos.json, data/sustitutos.json, data/parecido.json, data/filtros.json, data/estudios.json, data/fuerza.json o data/rutinas-base.json.
 verificar.sh avisa si quedó desactualizado.
 """
 import json
@@ -50,6 +50,14 @@ def main():
     for r in json.loads((RAIZ / "data/evidencia-musculos.json").read_text(encoding="utf-8"))["reglas"]:
         for f in r["familias"]:
             EVID.setdefault(f, {})[CORTO[r["musculo"]]] = {"n": r["nivel"], "t": r["texto"], "f": r["fuentes"]}
+    # cómo se hace cada uno, para medir cuánto se parecen dos (app/parecido.js; Francois 2026-12-29)
+    PAR = json.loads((RAIZ / "data/parecido.json").read_text(encoding="utf-8"))
+
+    def como_se_hace(i):
+        d = {**PAR["familias"][FAMILIA[i]], **PAR["ejercicios"].get(i, {})}
+        return {"a": d["articulaciones"], "g": d["angulo"], "p": d["postura"], "t": d["apoyo"], "c": d["carga"],
+                **({"v": d["variante"]} if d.get("variante") else {}), **({"u": 1} if d.get("un_lado") or i in sus["un_lado"] else {})}
+
     MOVIMIENTO = {f["id"]: f["movimiento"] for f in sus["familias"]}
     EX = {}
     for e in ej:
@@ -63,6 +71,7 @@ def main():
             "pat": e["patron"],
             # familia de sustitutos; liviano (la carga puede quedar corta), avanzado (pide mucha técnica o fuerza), de a un lado
             "g": FAMILIA[e["id"]],
+            "m": como_se_hace(e["id"]),
             **({"fac": 1} if e["id"] in sus["livianos"] else {}),
             **({"dif": 1} if e["id"] in sus["avanzados"] else {}),
             **({"pu": PUESTO[e["id"]]} if e["id"] in PUESTO else {}),

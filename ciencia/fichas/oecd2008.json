@@ -1,0 +1,27 @@
+{
+ "clave": "oecd2008",
+ "titulo": "Handbook on Constructing Composite Indicators: Methodology and User Guide",
+ "autores": [
+  "OECD",
+  "European Commission, Joint Research Centre"
+ ],
+ "anio": 2008,
+ "revista": "OECD",
+ "cita": "OECD, 2008",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://knowledge-for-policy.ec.europa.eu/sites/default/files/jrc47008_handbook_final.pdf",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "manual de método",
+ "muestra": null,
+ "resultado": [
+  "La mayoría de los índices usa pesos iguales, lo que puede esconder que no hay base para otros.",
+  "Pide probar otros pesos posibles y ver si el orden cambia."
+ ],
+ "limites": "Es sobre índices en general, no de ejercicio. Leído con un lector de páginas, sin las últimas.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

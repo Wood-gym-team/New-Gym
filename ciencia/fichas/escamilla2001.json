@@ -15,14 +15,17 @@
  "tipo": "estudio con personas",
  "muestra": null,
  "resultado": [
-  "Comparó pies altos y bajos en la prensa"
+  "Comparó pies altos y bajos en la prensa",
+  "Según una tesis que lo cita (Korak 2017), con 10 levantadores la sentadilla activó más el cuádriceps (20 a 60 %) y los isquios (90 a 225 %) que la prensa"
  ],
- "limites": "Se leyó el resumen.",
+ "limites": "Se leyó el resumen; los porcentajes vienen de la tesis que lo cita, no del original.",
  "lectura": "resumen",
  "texto": null,
  "mapa_postura": [
   "prensa_pies"
  ],
- "otros_enlaces": [],
+ "otros_enlaces": [
+  "https://jewlscholar.mtsu.edu/server/api/core/bitstreams/039afd05-3876-4403-a4d7-446686c2be32/content"
+ ],
  "sin_copia": "2026-12-28"
 }

@@ -423,6 +423,37 @@
    },
    "nota": "El músculo crece parecido con poco peso si llegas cerca del fallo. La fuerza máxima mejora más con pesos altos.",
    "en_app": true
+  },
+  {
+   "id": "parecido",
+   "que": "Cuánto se parecen dos ejercicios",
+   "valor": "Promedio de 5 criterios",
+   "estado": "criterio",
+   "fuentes": [
+    "gower1971",
+    "stone2000",
+    "maeo2023",
+    "kinoshita2023",
+    "haugen2023",
+    "saeterbakken2011"
+   ],
+   "codigo": {
+    "app/parecido.js": "const PESO = { art: 2, mus: 2, ang: 2, pos: 1, eq: 1, lado: 1, liv: 1, seg: 1 };"
+   },
+   "nota": "Los criterios salen de estudios: articulaciones, músculos, ángulo, postura y equipo. Los tres primeros cuentan doble porque cambiarlos cambia qué músculo crece. Cuánto cuenta cada uno lo decidimos nosotros: ningún estudio da un porcentaje.",
+   "en_app": true
+  },
+  {
+   "id": "parecido_bueno",
+   "que": "Desde cuándo un reemplazo es bueno",
+   "valor": "70 %",
+   "estado": "criterio",
+   "fuentes": [],
+   "codigo": {
+    "app/parecido.js": "const BUENO = 70;"
+   },
+   "nota": "Es criterio nuestro. Con menos, sale aparte como «Parecidos, no iguales».",
+   "en_app": false
   }
  ]
 }

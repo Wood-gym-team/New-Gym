@@ -826,7 +826,7 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => [document.querySelectorAll('.ed-pagina .opt').length, document.querySelector('.ed-pagina .slot-line').textContent, document.querySelector('.ej-pas').textContent, document.querySelectorAll('.ed-pagina .btn.primary').length]), [1, '1. Press de banca con barra', 'Elegir un sustituto', 1], 'un solo recuadro');
     await pg.click('[data-a="edSus"]');
     const p = await pg.evaluate(() => [...document.querySelectorAll('.cambia-sheet .alt-par')].map(x => x.innerText.replace(/\s+/g, ' ')));
-    igual([p.length > 2, p.every(t => /^Mismo (ejercicio|movimiento)/.test(t)), p.some(t => t.includes('%'))], [true, true, false], 'dicen qué tan iguales son, sin porcentaje');
+    igual([p.length > 2, p.every(t => /^\d+\s%/.test(t))], [true, true], 'dicen cuánto se parecen');
     await pg.click('.cambia-sheet [data-v="press_banca_maquina"]'); igual(await pg.evaluate(() => document.querySelectorAll('.cambia-det .pq-parte').length), 2, 'explica el parecido');
     await pg.click('[data-a="edSusMas"]'); igual(await pg.evaluate(() => [DAY[0].alts, !!document.querySelector('.cambia-sheet')]), [['press_banca_barra', 'press_banca_maquina'], true], 'se agrega y la lista sigue abierta');
     await pg.click('.cambia-sheet [data-v="press_banca_maquina"]'); await pg.click('[data-a="edSusPpal"]');
@@ -1350,7 +1350,7 @@ const PRUEBAS = {
     igual(await pg.locator(`${carta} .ej-cambia`).innerText(), '¿Está ocupado o no puedes hacer este ejercicio?\nCambiar a un ejercicio sustituto', 'el botón se explica solo');
     igual((await pg.locator(`${carta} .ej-cambia`).boundingBox()).height >= 44, true, 'cabe el dedo');
     await marcar(pg, { w: 40, r: 8 }); await pg.locator(`${carta} .ej-cambia`).tap();
-    igual(await pg.evaluate(() => [...document.querySelectorAll('.cambia-sheet .alts:first-of-type [data-a="cambiaVe"] .name')].map(e => e.textContent)), await pg.evaluate(a => a.slice(1).map(id => EX[id].n), alts), 'los reemplazos, con nombre');
+    igual(await pg.evaluate(() => [...document.querySelectorAll('.cambia-sheet .alts:first-of-type [data-a="cambiaVe"] .name')].map(e => e.textContent)), await pg.evaluate(a => { const l = [...document.querySelectorAll('.cambia-sheet .alts:first-of-type [data-a="cambiaVe"]')].map(x => x.dataset.v); return a.slice(1).every(id => l.includes(id)) ? l.map(id => EX[id].n) : []; }, alts), 'los reemplazos, con nombre');
     await cambiarPor(pg);
     igual(await pg.evaluate(si => [exIdOf(si), S.cambia ?? null, S.logs[0].ex, DAY[si].alts], si), [alts[1], null, alts[0], alts], 'cambiado; la serie hecha y la rutina quedan igual');
     // y se puede volver al de siempre
@@ -1429,7 +1429,7 @@ const PRUEBAS = {
     // en todos los pares que la app puede sugerir: dice si el movimiento y los músculos son iguales, y se lee rápido (Franco 2026-12-28: «no quiero que tenga tanto texto»)
     igual(await pg.evaluate(() => { const caja = document.createElement('div'); return Object.keys(EX).flatMap(id => { const d = { alts: [id] }; return [...sugAlts(d, 9), ...sugCerca(d, 9).ids].filter(x => {
       caja.innerHTML = porqueHtml(id, x).replace(/<details[\s\S]*<\/details>|<svg[\s\S]*?<\/svg>/g, '');
-      const v = [...caja.querySelectorAll('.pq-chip')].map(i => i.textContent); return v.length !== 2 || (v[0] === 'Igual') !== (EX[id].g === EX[x].g) || (v[1] === 'Los mismos') !== !musCuenta(EX[id], EX[x]).distintos || /undefined|NaN|null/.test(caja.innerHTML) || caja.textContent.trim().split(/\s+/).length > 95;
+      const v = [...caja.querySelectorAll('.pq-crit b')].map(i => i.textContent); return v.length < 5 || (v[1] === 'Igual') !== !musCuenta(EX[id], EX[x]).distintos || /undefined|NaN|null/.test(caja.innerHTML) || caja.textContent.trim().split(/\s+/).length > 115;
     }).map(x => `${id} y ${x}`); }); }), [], 'pares que no cuadran o con mucho texto');
     igual(await pg.evaluate(() => [['gemelos_sentado', 'gemelos_de_pie'], ['gemelos_sentado', 'gemelos_smith'], ['press_banca_barra', 'press_banca_mancuernas'], ['press_banca_barra', 'press_banca_maquina']].map(x => estudioDe(...x))),
       ['kinoshita2023', null, null, 'schanke2012'], 'un estudio solo si midió justo esos dos');
@@ -1440,7 +1440,7 @@ const PRUEBAS = {
     await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('press_banca_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); });
     const filas = pg.locator('.cambia-sheet [data-a="cambiaVe"]'), n = await filas.count(); await filas.first().tap();
     const id = await filas.first().getAttribute('data-v');
-    igual(await pg.evaluate(id => { const d = document.querySelector('.cambia-det'), s = d.closest('.sheet'); return [exIdOf(0), d.querySelector('.pq-tit').textContent === `Mismo ejercicioque ${EX.press_banca_barra.n}`, s.scrollWidth <= s.clientWidth, d.querySelector('details').open, d.querySelectorAll('.pq-dos figure img').length, d.querySelectorAll('.pq-dos .bf-fig').length]; }, id), ['press_banca_barra', true, true, false, 2, 4], 'explica sin cambiar todavía');
+    igual(await pg.evaluate(id => { const d = document.querySelector('.cambia-det'), s = d.closest('.sheet'); return [exIdOf(0), d.querySelector('.pq-tit').textContent === `${Parecido.parecido(EX.press_banca_barra, EX[id])}\u00a0% parecidoa ${EX.press_banca_barra.n}`, s.scrollWidth <= s.clientWidth, d.querySelector('details').open, d.querySelectorAll('.pq-dos figure img').length, d.querySelectorAll('.pq-dos .bf-fig').length]; }, id), ['press_banca_barra', true, true, false, 2, 4], 'explica sin cambiar todavía');
     await pg.locator('.cambia-det .pq-tit').tap(); igual(await pg.locator('.cambia-det').count(), 1, 'tocar el texto no lo cierra');
     await pg.locator('.cambia-sheet [data-v="press_banca_maquina"]').tap(); const a = pg.locator('.cambia-det .pq-est a');
     igual([await a.getAttribute('target'), /^https:/.test(await a.getAttribute('href')), (await a.boundingBox()).height >= 44], ['_blank', true, true], 'el estudio se abre aparte y cabe el dedo');
@@ -1451,7 +1451,7 @@ const PRUEBAS = {
     await cambiarPor(pg); igual(await pg.evaluate(id => [exIdOf(0) === id, S.cambia], id), [true, null], 'y el botón cambia');
     // en la ficha de un sustituto abierta desde otro ejercicio, la misma explicación
     await pg.evaluate(() => { act('exVer', 'gemelos_sentado'); }); igual(await pg.locator('.exa .pq').count(), 0, 'la primera ficha no se compara con nada');
-    await pg.evaluate(() => act('exVerSus', 'gemelos_de_pie')); igual(/Parecido[\s\S]*a Gemelos sentado[\s\S]*1,7[\s\S]*12,4/.test(await pg.locator('.exa .pq').innerText()), true, 'la del sustituto, sí');
+    await pg.evaluate(() => act('exVerSus', 'gemelos_de_pie')); igual(/67\s% parecido[\s\S]*a Gemelos sentado[\s\S]*1,7[\s\S]*12,4/.test(await pg.locator('.exa .pq').innerText()), true, 'la del sustituto, sí');
   },
   // Sustitutos con el mismo movimiento (Franco 2026-12-27): data/sustitutos.json y docs/sustitutos.md
   async 'los sustitutos hacen el mismo movimiento y no son la misma máquina'({ pg }) {
@@ -1461,17 +1461,19 @@ const PRUEBAS = {
     await hay('gemelos_de_pie', ['gemelos_smith'], ['gemelos_sentado', 'gemelos_sentado_mancuerna']);
     await hay('prensa', ['hack_smith'], ['extension_cuadriceps', 'prensa_horizontal']);
     await hay('press_banca_barra', ['press_banca_mancuernas', 'press_banca_maquina'], ['flexiones_pared', 'press_cerrado_barra']);
-    await hay('jalon_pecho', ['dominadas_asistidas'], ['muscle_up', 'dominada_arquera']);
-    igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const a = EX[id]; return sugAlts({ alts: [id] }, 9).some(x => EX[x].g !== a.g || EX[x].p[0] !== a.p[0] || EX[x].dif && !a.dif); })), [], 'ninguno se sale de su familia');
-    // por pasos y sin pesos inventados (Franco 2026-12-28): cada uno decide solo si el anterior empata
-    igual(await pg.evaluate(() => [['press_banca_barra', 'press_banca_mancuernas'], ['bulgara', 'zancadas'], ['extension_cuadriceps', 'sissy'], ['bulgara', 'curl_barra']].map(([a, b]) => nivelPar(EX[a], EX[b]))), [0, 1, 2, 3], 'niveles');
+    await hay('jalon_pecho', ['jalon_arrodillado'], ['muscle_up', 'dominada_arquera']);
+    await hay('sentadilla', ['sentadilla_smith', 'sentadilla_frontal'], ['prensa', 'hack_smith']);
+    igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const a = EX[id]; return sugAlts({ alts: [id] }, 9).some(x => ![a.g, ...(CERCA[a.g]?.f || [])].includes(EX[x].g) || Parecido.exacto(a, EX[x]) < Parecido.BUENO || EX[x].dif && !a.dif); })), [], 'ninguno baja de 70 % ni se sale de su familia o las parecidas');
     igual(await pg.evaluate(() => Object.keys(EX).filter(id => { const s = sugAlts({ alts: [id] }, 9).filter(x => !mismaMaquina(EX[id], EX[x])); return s.some((x, i) => i && ordenPar(id, x) < ordenPar(id, s[i - 1])); })), [], 'siempre del más al menos parecido');
     const orden = async (id, ids) => igual(await sug(id), ids, `orden de ${id}`);
-    await orden('bulgara', ['bulgara_smith', 'zancadas', 'zancada_pie_elevado']);
+    await orden('sentadilla', ['sentadilla_smith', 'sentadilla_frontal', 'sentadilla_zercher']);
     await orden('press_cerrado_mancuernas', ['press_cerrado_barra', 'press_cerrado_smith', 'flexiones_diamante']);
     igual(await pg.evaluate(() => sugAlts({ alts: ['plancha'] }, 3)[0]), 'bicho_muerto', 'plancha: antes el quieto que los escaladores');
-    // los de la rutina también van en ese orden, y el orden guardado no cambia
-    igual(await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('bulgara')); DAY[0].alts = ['bulgara', 'zancada_barra', 'bulgara_smith']; S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return [[...document.querySelector('.cambia-sheet .alts').querySelectorAll('[data-a="cambiaVe"]')].map(x => [x.dataset.v, x.querySelector('.alt-par').textContent]), DAY[0].alts]; }), [[['bulgara_smith', 'Mismoejercicio'], ['zancada_barra', 'Mismomovimiento']], ['bulgara', 'zancada_barra', 'bulgara_smith']], 'los míos, ordenados');
+    // Una prensa guardada en la rutina quedaba sobre la Smith para la sentadilla (Francois 2026-12-29): van todos juntos por parecido
+    igual(await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('sentadilla')); DAY[0].alts = ['sentadilla', 'prensa', 'sentadilla_mancuernas']; S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return [[...document.querySelectorAll('.cambia-sheet .alts')].map(b => [...b.querySelectorAll('[data-a="cambiaVe"]')].map(x => `${x.dataset.v} ${x.querySelector('.alt-par').innerText.replace(/\s+/g, ' ')}`)), DAY[0].alts]; }),
+      [[['sentadilla_smith 91 %', 'sentadilla_frontal 88 %', 'sentadilla_mancuernas 87 % en tu rutina'], ['prensa 49 % en tu rutina']], ['sentadilla', 'prensa', 'sentadilla_mancuernas']], 'los míos y los sugeridos, juntos y en orden');
+    // en todos los ejercicios, con cualquier reemplazo guardado, nada menos parecido queda más arriba
+    igual(await pg.evaluate(() => { const ids = Object.keys(EX), mal = []; ids.forEach((id, i) => { DAY[0].alts = [id, ids[(i * 7 + 3) % ids.length], ids[(i * 13 + 5) % ids.length]].filter((x, j, l) => l.indexOf(x) === j); S.alt = {}; const c = document.createElement('div'); c.innerHTML = cambiaSheet(); const xs = [...c.querySelectorAll('[data-a="cambiaVe"]')].map(x => x.dataset.v).filter(x => !mismaMaquina(EX[id], EX[x])); if (xs.some((x, j) => j && Parecido.exacto(EX[id], EX[x]) > Parecido.exacto(EX[id], EX[xs[j - 1]]) + 1e-9)) mal.push(id); }); return mal; }), [], 'orden en los 361');
     // pocos iguales: se ofrecen parecidos aparte, y dice qué cambia; con ninguno, también lo dice
     const hoja = id => pg.evaluate(id => { act('empLibre'); S.cambia = null; DAY.length = 0; DAY.push(nuevoSlot(id)); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); return document.querySelector('.cambia-sheet').innerText; }, id);
     igual(/Parecidos, no iguales\s+Sostienes el cuerpo y cuesta más graduarlo\./.test(await hoja('extension_cuadriceps')), true, 'parecidos con su diferencia');

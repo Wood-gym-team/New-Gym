@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Woodgym basada en ciencia: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-28, PR 261). Para mirar juntos: las metas por músculo de Italo siguen (glúteos e isquios ahora tienen 10 a 12 cada uno), y el porcentaje de los sustitutos se sacó.
+- [ ] **Woodgym basada en ciencia: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-28, PR 261). Para mirar juntos: las metas por músculo de Italo siguen (glúteos e isquios ahora tienen 10 a 12 cada uno), y el porcentaje de los sustitutos se rehízo con método (`docs/parecido.md`).
 - [ ] **Técnica de 30 ejercicios sin fuente** (2026-12-28, lista en `docs/ciencia.md`): hace falta un libro, como el de la NSCA. Decidir también si se redibuja el rodillo de muñeca. Y que un kinesiólogo revise los músculos de apoyo y los reemplazos.
 - [ ] **Conector de IA: desplegar la función y que vea la temporada** (2026-12-28). El código ya tiene glúteos aparte y la fuerza nueva, pero falta publicarlo.
 - [ ] **Norma científica: contarle a Italo** (Franco, 2026-12-28), porque rige también para su IA y toca cosas suyas, como las metas por músculo y la fuerza estimada.
@@ -107,6 +107,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Reemplazos en orden y porcentaje de parecido con método
+
+- **Francois preguntó por qué la prensa salía como más parecida que la Smith para la sentadilla.** La cuenta ya ponía primero la Smith, pero la ventana mostraba arriba los reemplazos guardados, y la rutina de ejemplo traía prensa y hack. Las rutinas base y las que arma la app tenían el mismo problema en otros ejercicios.
+- **Porcentaje nuevo** (`app/parecido.js`, `data/parecido.json`): ecuación de Gower con criterios de estudios. Los pesos son criterio y se dice. Se comprueba con 16 comparaciones y pesos al azar. Método, fuentes y límites: `docs/parecido.md`.
+- La ventana junta guardados y sugeridos del más al menos parecido, y al tocar uno se ve criterio por criterio qué es igual. Rutinas base, rutinas armadas y datos de ejemplo corregidos.
+- **Queda pendiente:** que Francois vea los ejemplos y dé el método por definitivo, y que un kinesiólogo revise `data/parecido.json`.
 
 ## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido por Franco) · Planificación de entrenamiento: que se entienda
 

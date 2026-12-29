@@ -1,6 +1,6 @@
 # Sustitutos: qué ejercicio reemplaza a cuál
 
-Pedido de Franco (2026-12-27): que los sustitutos tengan el mismo movimiento, trabajen los mismos músculos y tengan respaldo científico. Los datos están en `data/sustitutos.json`; el orden lo da `mejoresCambios` en `app/editar-rutina.js`.
+Pedido de Franco (2026-12-27): que los sustitutos tengan el mismo movimiento, trabajen los mismos músculos y tengan respaldo científico. Los datos están en `data/sustitutos.json`; el orden lo da `app/parecido.js`.
 
 ## Qué estaba mal
 
@@ -8,10 +8,11 @@ Bastaba con el mismo «patrón» y el mismo músculo principal, y después se el
 
 ## Cómo se elige ahora
 
-1. **Misma familia.** Misma articulación que manda, mismo músculo principal y posición parecida del cuerpo. Hay 92 familias y cada ejercicio está en una sola.
-2. **Dentro de la familia van del más al menos parecido** (Franco, 2026-12-28). Cómo se ordenan está abajo. La misma máquina va al final, y lo dice, porque ocupada no sirve.
-3. Un ejercicio avanzado no se sugiere para uno que no lo es.
-4. **Si hay pocos**, se muestran aparte los «Parecidos, no iguales», y se dice qué cambia. Si no hay ninguno, también se dice.
+1. **Del más al menos parecido, por porcentaje** (Francois, 2026-12-29). Cómo se calcula y se comprobó: `docs/parecido.md`.
+2. **Salen los de su familia y los de las familias parecidas, desde 70 %.** Hay 92 familias y cada ejercicio está en una sola. Con menos de 70 % van aparte, en «Parecidos, no iguales».
+3. **Los que la persona tiene en su rutina van mezclados en ese orden**, con la marca «en tu rutina». Antes iban siempre arriba, y una prensa guardada quedaba sobre la Smith para la sentadilla. En la rutina guardada no se mueven.
+4. La misma máquina va al final, y lo dice, porque ocupada no sirve. Un ejercicio avanzado no se sugiere para uno que no lo es.
+5. **Las rutinas que arma la app y las rutinas base** guardan los dos más parecidos que se hacen con otro equipo (`Parecido.guardar`).
 
 ## Qué ve la persona
 
@@ -50,17 +51,6 @@ Al tocar un sustituto se compara con el principal (Franco, 2026-12-28), en `app/
 | [Zancada, búlgara y a una pierna](https://pubmed.ncbi.nlm.nih.gov/29870422/) | Activación parecida, según una revisión que lo cita | Familias parecidas entre sí |
 | [Abdominales](https://pubmed.ncbi.nlm.nih.gov/16649890/) (Escamilla 2006) | Cambia cuánto trabaja el músculo que dobla la cadera | Crunch y elevación de piernas van separados |
 
-## Cómo se ordenan (2026-12-28, sin porcentaje)
-
-El porcentaje era una fórmula sin estudio y se sacó. `ordenPar` compara en este orden, y cada paso solo desempata el anterior:
-
-1. **Movimiento** (`nivelPar`): mismo ejercicio con otro equipo, mismo movimiento, parecido u otro.
-2. Si uno es mucho más liviano que el otro.
-3. Cuántos músculos no comparten.
-4. Se aguanta o se repite; un lado o los dos; se mueve el cuerpo o la carga; tipo de equipo.
-
-Los estudios de la tabla dicen que esas diferencias importan. El orden entre ellas es criterio y en pantalla no se muestra como un número.
-
 ## Lo que no está probado
 
 - **Qué es «el mismo ejercicio con otro equipo»** lo decidió Claude mirando cómo se hace cada uno; no sale de un estudio.
@@ -68,7 +58,7 @@ Los estudios de la tabla dicen que esas diferencias importan. El orden entre ell
 - **No hay un estudio por cada par.** Los estudios respaldan los criterios; asignar cada ejercicio a su familia es un juicio biomecánico, según cómo se hace. Lo más débil: tronco, antebrazo, encogimientos y oblicuos.
 - **Sentadilla y prensa:** hay [uno que las compara](https://pubmed.ncbi.nlm.nih.gov/27735888/) (Rossi 2018), pero solo se pudo confirmar lo de fuerza: la sentadilla mejora más la sentadilla. No se encontró uno que mida el tamaño de cada músculo. Van separadas porque en la prensa la espalda va apoyada.
 - **La activación (EMG) no asegura crecimiento.** Varios estudios de la tabla solo midieron eso, con pocas personas.
-- **El orden es criterio nuestro**: los estudios dicen qué diferencias importan, no cuál pesa más.
+- **Cuánto cuenta cada diferencia es criterio nuestro**: los estudios dicen cuáles importan, no cuánto (`docs/parecido.md`).
 - **El agarre puede estar castigado de más:** en [siete variantes de jalón](https://pmc.ncbi.nlm.nih.gov/articles/PMC12452428/) (2025, 40 hombres) la activación del dorsal no cambió.
 - **Depende de las fichas:** si a una le falta un músculo secundario, queda más abajo. No se cambiaron, porque mueven el volumen semanal y piden un estudio (`DECISIONES.md`, 2026-12-25).
 - **De los enlaces de PubMed de la tabla se leyó solo el resumen, o menos** (los de `data/estudios.json` sí se abrieron el 2026-12-28). Falta que los revise alguien que sepa de biomecánica.

@@ -99,13 +99,9 @@ function altSoltar(d, src, t) {
 }
 
 // ---------- Sustitutos (Franco 2026-12-27) ----------
-// Cada ejercicio está en una familia (data/sustitutos.json): misma articulación que manda, mismo músculo principal y posición
-// parecida. No llevan un porcentaje de parecido (Franco 2026-12-28): ningún estudio dice cuánto vale cada diferencia. Se
-// ordenan por pasos, y al tocar uno se ve qué es igual y qué cambia. Criterio, estudios y lo que no está probado: docs/sustitutos.md.
+// Cada ejercicio está en una familia (data/sustitutos.json) y cada par tiene un porcentaje de parecido con método (Francois
+// 2026-12-29): app/parecido.js hace la cuenta y docs/parecido.md dice de dónde sale. Todo se ordena por ese porcentaje.
 const CERCA = CATALOGO.CERCA;
-const EQ_TIPO = { Barra: 'libre', Mancuernas: 'libre', Smith: 'guiado', 'Máquina': 'guiado', Polea: 'guiado', 'Sin máquina': 'cuerpo', 'Banda elástica': 'banda' };
-// 0 el mismo; 1 del mismo tipo (la Smith también se parece a la barra); 2 otro; 3 banda, que cambia la resistencia en el recorrido
-const eqDist = (a, b) => a === b ? 0 : a === 'Banda elástica' || b === 'Banda elástica' ? 3 : (EQ_TIPO[a] || a) === (EQ_TIPO[b] || b) || (a === 'Smith' && b === 'Barra') || (a === 'Barra' && b === 'Smith') ? 1 : 2;
 const mueveCuerpo = e => e.eq === 'Sin máquina' || !!e.cuerpo;
 // Qué cambia del movimiento. Los nombres también eligen la explicación (porque.js).
 function movCambia(a, b) {
@@ -124,40 +120,28 @@ function musCuenta(a, b) {
   const todos = [...new Set([...Object.keys(x), ...Object.keys(y)])];
   return { x, y, distintos: todos.filter(m => x[m] !== y[m]).length, liviano: (a.fac || 0) !== (b.fac || 0), comunes: todos.filter(m => x[m] && y[m]).sort((m, n) => x[n] - x[m]), soloA: todos.filter(m => !y[m]), soloB: todos.filter(m => !x[m]) };
 }
-const nivelPar = (a, b) => mismoEj(a, b) ? 0 : a.g === b.g ? 1 : (CERCA[a.g]?.f || []).includes(b.g) ? 2 : 3;
-const NIVEL_PAR = ['Mismo ejercicio', 'Mismo movimiento', 'Parecido', 'Otro movimiento'];
-// En qué orden van: cada paso decide solo si el anterior empata, así ninguno necesita un peso inventado. Menor va antes.
-// 1) el mismo ejercicio, la misma familia, una parecida u otra; 2) si la carga puede quedar corta; 3) cuántos músculos no
-// comparten; 4) repetir o aguantar; 5) uno o dos lados; 6) mover el cuerpo o una carga; 7) qué tan distinto es el equipo.
-function ordenPar(idA, idB) {
-  const a = EX[idA], b = EX[idB], c = musCuenta(a, b), n = nivelPar(a, b);
-  return [Math.max(n, c.liviano && n < 2 ? 1 : 0), +c.liviano, c.distintos, +(!a.seg !== !b.seg), +(!a.lado !== !b.lado), +(mueveCuerpo(a) !== mueveCuerpo(b)), eqDist(a.eq, b.eq)].reduce((t, x) => t * 10 + Math.min(9, x), 0);
-}
-const mismaMaquina = (a, b) => !!a.pu && a.pu === b.pu;
-// Lo que se ve a la derecha de cada sustituto. Con la misma máquina lo dice, porque esa va al final aunque se parezca más.
-const parecidoHtml = (idA, id) => `<span class="alt-par">${idA === id ? 'Principal' : NIVEL_PAR[nivelPar(EX[idA], EX[id])].replace(' ', '<br>')}${idA !== id && mismaMaquina(EX[idA], EX[id]) ? '<small>misma máquina</small>' : ''}</span>`;
-// Los n mejores de esas familias, en ese orden. La misma máquina va solo si no alcanza con los demás: ocupada no sirve.
-// Si empatan, van antes los que no repiten equipo y los más comunes.
-function mejoresCambios(d, familias, n, fuera = []) {
-  const a = EX[d.alts[0]]; if (!a) return [];
-  const no = [...d.alts, ...(d.noSug || []), ...fuera], eqs = d.alts.map(x => EX[x] && EX[x].eq), res = [];
-  const xs = Object.entries(EX).filter(([id, e]) => !no.includes(id) && familias.includes(e.g) && [...a.p, ...a.s].includes(e.p[0]) && [...e.p, ...e.s].includes(a.p[0]) && (!e.dif || a.dif))
-    .map(([id, e]) => ({ id, eq: e.eq, c: (mismaMaquina(a, e) ? 1e10 : 0) + ordenPar(d.alts[0], id) * 100 + familias.indexOf(e.g) * 10 - (e.b ? 1 : 0) }));
-  while (res.length < n && xs.length) {
-    const pt = x => x.c + eqs.filter(q => q === x.eq).length * 2; let k = 0;
-    xs.forEach((x, i) => { if (pt(x) < pt(xs[k])) k = i; });
-    const [x] = xs.splice(k, 1); res.push(x.id); eqs.push(x.eq);
-  }
-  return res;
-}
-// Sustitutos de verdad: solo de la misma familia. Si no hay, no se rellena con otros (Italo 2026-11-30: hay que confirmarlos)
+// Menor va antes. Si empatan, antes el más común.
+const ordenPar = (idA, idB) => 100 - Parecido.exacto(EX[idA], EX[idB]) - (EX[idB].b ? 0.001 : 0);
+const mismaMaquina = Parecido.mismaMaquina;
+// El orden de una lista para elegir con qué cambiar: la misma máquina al final aunque se parezca más, porque ocupada no sirve
+const ordenCambio = (idA, idB) => ordenPar(idA, idB) + (mismaMaquina(EX[idA], EX[idB]) ? 1000 : 0);
+const buenCambio = (idA, idB) => Parecido.exacto(EX[idA], EX[idB]) >= Parecido.BUENO;
+// Lo que se ve a la derecha de cada sustituto
+const parecidoHtml = (idA, id, mio) => { const p = Parecido.parecido(EX[idA], EX[id]), nota = idA !== id && (mismaMaquina(EX[idA], EX[id]) ? 'misma máquina' : mio && 'en tu rutina');
+  return `<span class="alt-par">${idA === id ? 'Principal' : p ? `${p}&nbsp;%` : 'Distinto'}${nota ? `<small>${nota}</small>` : ''}</span>`; };
+const cambiosDe = (d, familias) => EX[d.alts[0]] ? Parecido.reemplazos(EX, d.alts[0], familias, [...d.alts, ...(d.noSug || [])]) : [];
+const famCerca = d => { const g = (EX[d.alts[0]] || {}).g; return [g, ...(CERCA[g]?.f || [])]; };
+// Sustitutos de verdad: desde 70 % de parecido. Si no hay, no se rellena con otros (Italo 2026-11-30: hay que confirmarlos)
 function sugAlts(d, n) {
-  const a = EX[d.alts[0]], falta = n ?? Math.max(0, 3 - d.alts.length);
-  return a && falta ? mejoresCambios(d, [a.g], falta) : [];
+  const falta = n ?? Math.max(0, 3 - d.alts.length);
+  return cambiosDe(d, famCerca(d)).filter(x => x.par >= Parecido.BUENO).slice(0, falta).map(x => x.id);
 }
 // Parecidos: sirven si no hay más, y siempre se dice qué cambia. Un sustituto que usa el mismo equipo ocupado no cuenta.
 const sirvenOcupado = (d, ids) => { const a = EX[d.alts[0]]; return ids.filter(id => EX[id].eq !== a.eq && !(a.pu && EX[id].pu === a.pu)).length; };
-function sugCerca(d, n) { const c = CERCA[(EX[d.alts[0]] || {}).g]; return c && n > 0 ? { ids: mejoresCambios(d, c.f, n), d: c.d } : { ids: [], d: '' }; }
+function sugCerca(d, n) {
+  const c = CERCA[(EX[d.alts[0]] || {}).g], ids = n > 0 ? cambiosDe(d, famCerca(d)).filter(x => x.par && x.par < Parecido.BUENO).slice(0, n).map(x => x.id) : [];
+  return { ids, d: c && ids.every(id => c.f.includes(EX[id].g)) ? c.d : '' };
+}
 // El ejercicio como se ve en la sesión: uno solo, y los sustitutos detrás de un botón (Franco 2026-12-28; antes iban siempre a
 // la vista en tres recuadros). Se ven y se eligen en la misma ventana de la sesión, cambiaSheet (sesion.js).
 function edFila(d, i) {

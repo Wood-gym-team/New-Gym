@@ -138,6 +138,19 @@ def main():
             errores.append(f"estudios: {k} necesita al menos dos ejercicios")
         errores += [f"estudios: {k} mide un ejercicio desconocido: {i}" for i in e.get("valores", {}) if i not in catalogo]
 
+    # cómo se hace cada ejercicio, para medir el parecido (Francois, 2026-12-29)
+    par = cargar("parecido.json")
+    POSTURAS = {"pie", "sentado", "boca_arriba", "boca_abajo", "inclinado", "de_lado", "colgado", "suspendido", "plancha", "rodillas", "cuatro_apoyos", "invertido"}
+    CAMPOS = {"articulaciones", "angulo", "postura", "apoyo", "carga", "variante", "un_lado"}
+    if set(par["familias"]) != set(familias):
+        errores.append(f"parecido: familias que faltan o sobran {sorted(set(par['familias']) ^ set(familias))}")
+    errores += [f"parecido: ejercicio desconocido {i}" for i in par["ejercicios"] if i not in catalogo]
+    for fam, k, d in [*((True, *x) for x in par["familias"].items()), *((False, *x) for x in par["ejercicios"].items())]:
+        if set(d) - CAMPOS or d.get("postura", "pie") not in POSTURAS or d.get("apoyo", 0) not in (0, 1):
+            errores.append(f"parecido: {k} tiene un dato que no se usa o una postura desconocida")
+        if fam and not CAMPOS - {"variante", "un_lado"} <= set(d):
+            errores.append(f"parecido: a la familia {k} le falta un dato")
+
     ruta_base = DATA / "rutinas-base.json"
     if ruta_base.exists():
         for plan in cargar("rutinas-base.json")["planes"]:

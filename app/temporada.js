@@ -104,14 +104,13 @@ function rangoLugar(d, id) {
   const si = S.hoyEx ? DAY.indexOf(d) : -1;
   return si >= 0 && S.hoyEx[si] === id && sinCarga(id) ? [d.reps[0], Math.max(d.reps[1], LIVIANO_HASTA)] : null;
 }
-// El mejor reemplazo con lo que hay: primero el mismo movimiento, después uno parecido y al final otro del mismo músculo principal
+// El mejor reemplazo con lo que hay: de los que la persona puso, el más parecido; si ninguno sirve, el más parecido de todos con el mismo músculo principal
 function lugarMejor(d, k, usados) {
   const a = EX[d.alts[0]]; if (!a) return null;
   const sirve = id => !usados.has(id) && lugarOk(k, EX[id]) && (!EX[id].dif || a.dif);
-  const mio = d.alts.find(sirve); if (mio) return mio;
-  const cerca = CERCA[a.g]?.f || [];
-  const lista = Object.keys(EX).filter(id => sirve(id) && EX[id].p.includes(a.p[0])).map(id => ({ id, n: EX[id].g === a.g ? 0 : cerca.includes(EX[id].g) ? 1 : 2, o: ordenPar(d.alts[0], id), b: EX[id].b ? 0 : 1 }));
-  return lista.sort((x, y) => x.n - y.n || x.b - y.b || x.o - y.o)[0]?.id || null;
+  const mio = d.alts.filter(sirve).sort((x, y) => ordenPar(d.alts[0], x) - ordenPar(d.alts[0], y))[0]; if (mio) return mio;
+  const lista = Object.keys(EX).filter(id => sirve(id) && EX[id].p.includes(a.p[0])).map(id => ({ id, o: ordenPar(d.alts[0], id) }));
+  return lista.sort((x, y) => x.o - y.o)[0]?.id || null;
 }
 // Pone los ejercicios de hoy según el lugar. Lo que ya tiene series no se toca. Si no hay cómo trabajar un ejercicio, sus series
 // pasan a otro de hoy con el mismo músculo principal; si tampoco hay, queda fuera y se avisa.

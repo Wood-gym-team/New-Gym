@@ -205,25 +205,32 @@ function cambiaFila(si, mueve) {
 }
 // En la sesión cambia el ejercicio de hoy; en Editar rutina (ed) elige los sustitutos que quedan guardados
 function cambiaSheet() {
-  const ed = S.edSheet, si = S.cambia, d = DAY[si], k = ed ? 0 : altIdx(si), ppal = d.alts[0], par = id => parecidoHtml(ppal, id);
+  const ed = S.edSheet, si = S.cambia, d = DAY[si], k = ed ? 0 : altIdx(si), ppal = d.alts[0];
   // tocar uno muestra por qué se parece, con el botón para cambiar (Franco 2026-12-28; antes un toque cambiaba al tiro)
   const boton = (id, a, v) => !ed ? `<button class="btn primary block" data-a="${a}" data-v="${v}">Cambiar por este</button>`
     : a === 'cambiaPor' ? `<button class="btn primary block" data-a="edSusMas" data-v="${si},${id}">Agregar a mis sustitutos</button>`
     : `<button class="btn primary block" data-a="edSusPpal" data-v="${si},${id}">Usar como principal</button><button class="btn ghost block" data-a="edSusNo" data-v="${si},${id}">Quitar de mis sustitutos</button>`;
-  const fila = (id, a, v) => { const va = S.cambiaAbre === id;
-    return altFila(id, null, 'cambiaVe', id, '', par(id), '', va) + (va ? `<div class="cambia-det">${boton(id, a, v)}${id === ppal ? '<p class="small muted cambia-dif">Es tu ejercicio principal: los demás se comparan con él.</p>' : porqueHtml(ppal, id)}</div>` : '');
+  const fila = (id, a, v, mio) => { const va = S.cambiaAbre === id;
+    return altFila(id, null, 'cambiaVe', id, '', parecidoHtml(ppal, id, mio), '', va) + (va ? `<div class="cambia-det">${boton(id, a, v)}${id === ppal ? '<p class="small muted cambia-dif">Es tu ejercicio principal: los demás se comparan con él.</p>' : porqueHtml(ppal, id)}</div>` : '');
   };
-  // de mayor a menor parecido; en la rutina quedan como la persona los puso
-  const mios = d.alts.map((id, j) => [id, j]).filter(([, j]) => j !== k).sort((x, y) => (x[1] ? ordenPar(ppal, x[0]) : -1) - (y[1] ? ordenPar(ppal, y[0]) : -1));
-  const otros = d.alts.length < MAXALT ? sugAlts(d, Math.max(2, 4 - mios.length)) : [];
+  // Todos juntos, del más al menos parecido: antes los de la rutina iban siempre arriba y una prensa quedaba sobre la Smith
+  // para la sentadilla (Francois 2026-12-29). En la rutina guardada conservan el orden que les puso la persona.
+  const porPar = (x, y) => (x.id === ppal ? -1 : ordenCambio(ppal, x.id)) - (y.id === ppal ? -1 : ordenCambio(ppal, y.id)), cabe = d.alts.length < MAXALT;
+  const mios = d.alts.map((id, j) => ({ id, j })).filter(x => x.j !== k).sort(porPar);
+  // al menos cuatro; y siguen hasta que haya dos con otro equipo, por si lo ocupado es la barra
+  const sug = cabe ? sugAlts(d, 12) : [], sirven = n => sirvenOcupado(d, [...mios.map(x => x.id), ...sug.slice(0, n)].filter(id => buenCambio(ppal, id)));
+  let n = Math.max(2, 4 - mios.length); while (n < Math.min(sug.length, 6) && sirven(n) < 2) n++;
+  const otros = sug.slice(0, n).map(id => ({ id }));
   // los parecidos salen solo si hay pocos sustitutos de verdad
-  const cerca = d.alts.length < MAXALT ? sugCerca(d, 2 - sirvenOcupado(d, [...mios.map(x => x[0]), ...otros])) : { ids: [] };
+  const cerca = cabe ? sugCerca(d, 2 - sirven(n)) : { ids: [], d: '' };
+  const una = x => fila(x.id, x.j == null ? 'cambiaPor' : 'cambiaA', x.j ?? x.id, !ed && x.j != null), bloque = (t, xs, nota = '') => xs.length ? `${t ? `<span class="eyebrow alt-sec">${t}</span>` : ''}${nota}<div class="alts">${xs.map(una).join('')}</div>` : '';
+  const todos = ed ? [...otros] : [...mios, ...otros].sort(porPar), menos = [...(ed ? [] : mios.filter(x => !buenCambio(ppal, x.id))), ...cerca.ids.map(id => ({ id }))].sort(porPar);
   return `<div class="sheet-bg" data-a="cambiaNo"><div class="sheet pick cambia-sheet" data-a="noop">
     <span class="eyebrow">${ed ? `Si está ocupado ${esc(EX[ppal].n)}` : `En vez de ${esc(exOf(si).n)}`}</span><h2>${ed ? 'Sustitutos' : 'Cámbialo por'}</h2>
-    ${mios.length + otros.length + cerca.ids.length ? `<p class="small muted cambia-dif">${k ? `Se comparan con ${esc(EX[ppal].n)}, tu ejercicio principal. ` : ''}Toca uno para ver qué es igual y qué cambia.</p>` : ''}
-    ${mios.length ? `${ed ? '<span class="eyebrow alt-sec">Los tuyos</span>' : ''}<div class="alts">${mios.map(([id, j]) => fila(id, 'cambiaA', j)).join('')}</div>` : ''}
-    ${otros.length ? `${mios.length || ed ? `<span class="eyebrow alt-sec">${mios.length ? 'También sirven' : 'Te sugerimos'}</span>` : ''}<div class="alts">${otros.map(id => fila(id, 'cambiaPor', id)).join('')}</div>` : ''}
-    ${cerca.ids.length ? `<span class="eyebrow alt-sec">Parecidos, no iguales</span><p class="small muted cambia-dif">${cerca.d}</p><div class="alts">${cerca.ids.map(id => fila(id, 'cambiaPor', id)).join('')}</div>` : ''}
+    ${mios.length + otros.length + cerca.ids.length ? `<p class="small muted cambia-dif">${k ? `Se comparan con ${esc(EX[ppal].n)}, tu ejercicio principal. ` : ''}El porcentaje es cuánto se parece. Toca uno para ver qué cambia.</p>` : ''}
+    ${ed ? bloque('Los tuyos', mios) : ''}
+    ${bloque(ed ? mios.length ? 'También sirven' : 'Te sugerimos' : '', todos.filter(x => buenCambio(ppal, x.id)))}
+    ${bloque('Parecidos, no iguales', menos, cerca.d && menos.every(x => x.j == null) ? `<p class="small muted cambia-dif">${cerca.d}</p>` : '')}
     ${mios.length + otros.length + cerca.ids.length ? '' : '<p class="small muted cambia-dif">Ningún otro ejercicio hace este mismo movimiento.</p>'}
     ${ed ? (d.alts.length < MAXALT ? `<button class="btn ghost block" data-a="altAddHoy" data-v="${si}">Buscar otro ejercicio</button>` : `<p class="small muted cambia-dif">Tienes el máximo de ${MAXALT - 1} sustitutos. Quita uno para agregar otro.</p>`) : `<button class="btn ghost block" data-a="cambiaMas">${d.alts.length < MAXALT ? 'Buscar otro ejercicio' : 'Editar mis opciones'}</button>`}
     ${!ed && d.alts.length > 1 && d.alts.length < MAXALT ? '<button class="sec-link small cambia-orden" data-a="altSheet">Ordenar mis opciones</button>' : ''}

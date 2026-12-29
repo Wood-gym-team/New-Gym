@@ -261,6 +261,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4592763/",
 "c": "texto completo"
 },
+"gower1971": {
+"a": "J. C. Gower 1971",
+"t": "método estadístico",
+"m": "",
+"r": "El parecido entre dos cosas es el promedio de sus criterios, cada uno de 0 a 1: 1 si son iguales y, en una escala, 1 menos la distancia dividida por el rango.",
+"l": "Es un método general de estadística, no de ejercicio. Leído con un lector de páginas.",
+"u": "https://mathematics.foi.hr/Rprojekti/BDP%20concept/Gover_metric.pdf",
+"c": "texto completo, con un lector de páginas"
+},
 "grgic2017": {
 "a": "Grgic et al. 2017",
 "t": "metaanálisis",
@@ -268,6 +277,15 @@ const FUENTES = {
 "r": "Para crecer, la periodización lineal y la ondulante diaria dan lo mismo (d −0,02).",
 "l": "Casi todo en gente sin experiencia.",
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5571788/",
+"c": "texto completo"
+},
+"haugen2023": {
+"a": "Haugen Markus et al. 2023",
+"t": "metaanálisis",
+"m": "13 estudios",
+"r": "Peso libre y máquina hacen crecer igual. La fuerza mejora más en el equipo que se entrena.",
+"l": "",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10426227/",
 "c": "texto completo"
 },
 "henselmans_sesion": {
@@ -774,6 +792,15 @@ const FUENTES = {
 "u": "https://pubmed.ncbi.nlm.nih.gov/33629972/",
 "c": "solo el resumen"
 },
+"stone2000": {
+"a": "Stone M. H. 2000",
+"t": "revisión",
+"m": "",
+"r": "Recoge los criterios de Siff y Verkhoshansky (1998) para ver cuánto se parece un ejercicio a otro gesto: amplitud y dirección del movimiento, zona donde se hace la fuerza, dinámica del esfuerzo, rapidez de la fuerza y tipo de trabajo muscular.",
+"l": "Pensado para elegir ejercicios que sirvan a un deporte. El libro de Siff y Verkhoshansky no se abrió: se cita a través de esta revisión. Leído con un lector de páginas.",
+"u": "https://paulogentil.com/pdf/Evaluation%20of%20modes%20and%20methods%20of%20RT.pdf",
+"c": "texto completo, con un lector de páginas"
+},
 "tsartsapakis2024": {
 "a": "Tsartsapakis et al. 2024",
 "t": "estudio",
@@ -1083,6 +1110,20 @@ const NUMEROS = {
 "lopez2020",
 "wei2023",
 "iversen2021"
+]
+},
+"parecido": {
+"q": "Cuánto se parecen dos ejercicios",
+"v": "Promedio de 5 criterios",
+"e": "criterio",
+"n": "Los criterios salen de estudios: articulaciones, músculos, ángulo, postura y equipo. Los tres primeros cuentan doble porque cambiarlos cambia qué músculo crece. Cuánto cuenta cada uno lo decidimos nosotros: ningún estudio da un porcentaje.",
+"f": [
+"gower1971",
+"stone2000",
+"maeo2023",
+"kinoshita2023",
+"haugen2023",
+"saeterbakken2011"
 ]
 }
 };

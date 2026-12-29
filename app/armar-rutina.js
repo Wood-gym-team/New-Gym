@@ -17,6 +17,7 @@
 // las rutinas se nombran por lo que trabajan, sin días numerados ni orden.
 (function (raiz) {
   'use strict';
+  const Parecido = raiz.Parecido || require('./parecido.js');
 
   // tipos de slot: qué patrones del catálogo sirven para cada uno
   const TIPOS = {
@@ -82,13 +83,12 @@
       .sort(([ia, a], [ib, b]) => lugar(ia) - lugar(ib) || (b.b ? 1 : 0) - (a.b ? 1 : 0) || eqOrden.indexOf(a.eq) - eqOrden.indexOf(b.eq) || (b.comp - a.comp));
   }
 
-  // A/B/C: la primera opción y hasta dos más de su misma familia (data/sustitutos.json); "vez" rota la A entre variantes
+  // A/B/C: la primera opción y las dos más parecidas de su misma familia (parecido.js); "vez" rota la A entre variantes
   function alternativas(tipo, EX, eqOrden, vez, pref) {
     const ops = opciones(tipo, EX, eqOrden, pref);
     if (!ops.length) return null;
     const a = ops[vez % Math.min(ops.length, 2)];
-    const mismas = ops.filter(([id, e]) => id !== a[0] && e.g === a[1].g && !e.dif);
-    return [a[0], ...mismas.slice(0, 2).map(([id]) => id)];
+    return [a[0], ...Parecido.guardar(EX, a[0], [a[1].g])];
   }
 
   function armar(pref0, cat) {

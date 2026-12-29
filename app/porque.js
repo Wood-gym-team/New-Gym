@@ -1,7 +1,7 @@
 // ---------- Por qué se parece un sustituto (Franco 2026-12-28) ----------
 // «no quiero que tenga tanto texto… más explicación visual». Hubo un radar, pero sus variables no se entendían a la primera.
-// Ahora son dos partes, movimiento y músculos: si es igual o cambia, los dos ejercicios lado a lado y una frase. Hubo también
-// un porcentaje, que se sacó porque sus pesos no salían de un estudio. Todo sale de movCambia y musCuenta (editar-rutina.js). Se carga antes que el código principal: usa S, EX, etc. solo dentro de funciones.
+// Arriba va el porcentaje y, criterio por criterio, qué es igual y qué cambia (Francois 2026-12-29; la cuenta es de parecido.js).
+// Después movimiento y músculos: los dos ejercicios lado a lado y una frase, de movCambia y musCuenta (editar-rutina.js). Se carga antes que el código principal: usa S, EX, etc. solo dentro de funciones.
 const EST = CATALOGO.ESTUDIOS, MOVIMIENTO = CATALOGO.MOVIMIENTO;
 const minus = t => t[0].toLowerCase() + t.slice(1), eqTxt = e => e.eq === 'Smith' ? 'Smith' : minus(e.eq);
 const listaY = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0] || '';
@@ -34,15 +34,18 @@ function estudioHtml(k, idA, idB) {
     <span class="pq-chico">${crece ? `Cuánto creció ${e.musculo}${e.nota ? `, ${e.nota}` : ''}` : `Tu ejercicio vale 100`}</span>${fila(idA, x, 'tuyo')}${fila(idB, y, '')}
     <a href="${esc(e.url)}" target="_blank" rel="noopener">Ver estudio: ${esc(e.autor)}, ${e.anio}</a></div>`;
 }
+const CRITERIO = { art: 'Articulaciones', mus: 'Músculos', ang: 'Ángulo y agarre', pos: 'Postura', eq: 'Equipo', lado: 'Un lado o dos', liv: 'Carga', seg: 'Repetir o aguantar' };
+const critTxt = v => v > 0.99 ? 'Igual' : v >= 0.5 ? 'Parecido' : 'Distinto';
 function porqueHtml(idA, idB) {
-  const a = EX[idA], b = EX[idB], c = musCuenta(a, b), est = estudioDe(idA, idB);
-  const parte = (t, v, igual, dibujo, frase) => `<div class="pq-parte"><p class="pq-cab"><b>${t}</b><b class="pq-chip${igual ? ' igual' : ''}">${v}</b></p>${dibujo}<p>${frase}</p></div>`;
+  const a = EX[idA], b = EX[idB], est = estudioDe(idA, idB), p = Parecido.parecido(a, b), crit = Object.entries(Parecido.criterios(a, b));
+  const parte = (t, dibujo, frase) => `<div class="pq-parte"><b class="pq-cab">${t}</b>${dibujo}<p>${frase}</p></div>`;
   const dos = f => `<div class="pq-dos">${f(idA, a)}${f(idB, b)}</div>`;
   return `<section class="pq" aria-label="Por qué se parece">
-    <h3 class="pq-tit"><span>${NIVEL_PAR[nivelPar(a, b)]}<small>${['que', 'que', 'a', 'distinto a'][nivelPar(a, b)]} ${esc(a.n)}</small></span></h3>
-    ${parte('Movimiento', a.g === b.g ? 'Igual' : 'Cambia', a.g === b.g, dos((id, e) => `<figure>${IMG[id] ? exMov(id) : ''}<figcaption><small>${id === idA ? 'Tu ejercicio' : 'Sustituto'}</small>${esc(e.n)}</figcaption></figure>`), porqueMov(a, b))}
-    ${parte('Músculos', c.distintos ? `${c.comunes.length} en común` : 'Los mismos', !c.distintos, dos((id, e) => `<div class="exi-fig">${exFoco(e)}</div>`) + `<p class="pq-ley" aria-hidden="true"><i></i>Principal${a.s.length + b.s.length ? '<i class="sec"></i>De apoyo' : ''}</p>`, porqueMus(a, b))}
+    <h3 class="pq-tit"><span>${p ? `${p}&nbsp;% parecido` : 'Es otro movimiento'}<small>${p ? 'a' : 'distinto a'} ${esc(a.n)}</small></span></h3>
+    <ul class="pq-crit">${crit.map(([k, v]) => `<li class="${critTxt(v).toLowerCase()}"><span>${CRITERIO[k]}</span><i class="pq-barra" aria-hidden="true"><i style="width:${Math.round(100 * v)}%"></i></i><b>${critTxt(v)}</b></li>`).join('')}</ul>
+    ${parte('Movimiento', dos((id, e) => `<figure>${IMG[id] ? exMov(id) : ''}<figcaption><small>${id === idA ? 'Tu ejercicio' : 'Sustituto'}</small>${esc(e.n)}</figcaption></figure>`), porqueMov(a, b))}
+    ${parte('Músculos', dos((id, e) => `<div class="exi-fig">${exFoco(e)}</div>`) + `<p class="pq-ley" aria-hidden="true"><i></i>Principal${a.s.length + b.s.length ? '<i class="sec"></i>De apoyo' : ''}</p>`, porqueMus(a, b))}
     ${est ? estudioHtml(est, idA, idB) : ''}
-    <details class="pq-como"><summary>En qué orden salen</summary><p>Primero el mismo ejercicio con otro equipo, después el mismo movimiento y al final los parecidos. No llevan porcentaje: ningún estudio dice cuánto vale cada diferencia.</p></details>
+    <details class="pq-como"><summary>Cómo sale el porcentaje</summary><p>Es el promedio de lo que ves arriba. Articulaciones, músculos y ángulo cuentan doble: los estudios muestran que son los que cambian qué músculo crece. Cuánto cuenta cada uno lo decidimos nosotros, porque ningún estudio da un porcentaje.</p></details>
   </section>`;
 }

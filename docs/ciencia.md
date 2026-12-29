@@ -28,7 +28,7 @@ De más fuerte a más débil. Se usa la mejor que exista:
 - **Se anota** autor, año, enlace, qué midió, en cuántas personas y qué número se usa. Va en el documento del tema (`docs/sustitutos.md`, `docs/fuentes-de-datos.md`, `docs/auditoria.md`, `herramientas/muneco-3d/rangos.py`) y, si sale en pantalla, en `data/estudios.json`.
 - **Lo de Jeff Nippard se enlaza a dónde lo dice él** y se presenta como «recomendación de Jeff Nippard», nunca como estudio. Tampoco se cita de memoria. Si solo se encontró en una nota de otro sitio, se dice.
 - **No se le hace decir más de lo que dice.** Activación (EMG) no es crecimiento; un estudio en principiantes no vale solo por eso para avanzados; que apoye un criterio no significa que dé el número exacto.
-- **Una fórmula o un peso también necesita fuente.** Juntar varios estudios en una fórmula propia es inventar, aunque cada estudio sea real.
+- **Una fórmula o un peso también necesita fuente.** Juntar varios estudios en una fórmula propia es inventar, aunque cada estudio sea real. La excepción es el porcentaje de parecido, que Francois pidió el 2026-12-29 (`docs/parecido.md`).
 - **Una estimación** se acepta solo con una fórmula publicada, y en pantalla se dice que es estimada.
 - **Si los estudios no coinciden**, se dice y no se elige el que conviene.
 - **Si no hay fuente a mano, se busca en internet**, en el orden de la lista de arriba. Si después de buscar no aparece, no se rellena: se le dice a la persona que lo pidió qué se buscó y qué falta, y ella decide.
@@ -39,7 +39,7 @@ Revisión del 2026-12-28. Franco pidió corregirlos el mismo día («dale con la
 
 | # | Qué | Cómo quedó |
 |---|---|---|
-| 1 | Porcentaje de parecido de los sustitutos | **Se sacó.** Ahora se dice qué es igual y qué cambia, sin número (`nivelPar`, `ordenPar` en `app/editar-rutina.js`) |
+| 1 | Porcentaje de parecido de los sustitutos | **Se sacó y se rehízo con método el 2026-12-29**, a pedido de Francois: una ecuación publicada, criterios de estudios y comprobado con 16 comparaciones. Los pesos son criterio nuestro y así se dice (`docs/parecido.md`) |
 | 2 | Peso al pasar de barra a mancuernas | **Corregido.** Solo se sugiere donde se midió: 83 % en press de banca y 93 % en press militar de pie (Saeterbakken 2011 y 2013) |
 | 3 | Metas de series de cada músculo | **Siguen las de Italo**, y se dice que las eligió una persona. Al lado se pueden elegir los rangos de Jeff Nippard según la experiencia |
 | 4 | Fuerza estimada | **Corregido.** Usa las tablas de Nuzzo 2023 (general, press de banca y prensa). Sin RIR no se calcula. Sumar el RIR a las repeticiones es una aproximación |

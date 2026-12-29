@@ -1251,8 +1251,11 @@ main.app.pasando { opacity: 0; }
 .pq { display: flex; flex-direction: column; gap: var(--e3); font-size: var(--t-texto); line-height: 1.35; }
 .pq p, .pq ul { margin: 0; }
 .pq-tit { margin: 0; text-align: center; }
-.pq-chip { color: var(--muted); }
-.pq-chip.igual { color: var(--ok); }
+.pq-crit { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--e2); }
+.pq-crit li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 68px; align-items: center; gap: var(--e2); font-size: var(--t-chico); }
+.pq-crit b { text-align: right; font-weight: 600; color: var(--muted); }
+.pq-crit .pq-barra > i { background: var(--muted); }
+.pq-crit .igual b { color: var(--ok); } .pq-crit .igual .pq-barra > i { background: var(--ok); }
 .pq-tit > span { font-size: var(--t-tarjeta); font-weight: 600; min-width: 0; }
 .pq-tit small { display: block; font-size: var(--t-chico); font-weight: 400; color: var(--muted); }
 .pq-parte { display: flex; flex-direction: column; gap: var(--e2); padding-top: var(--e3); border-top: 1px solid var(--line); }
@@ -2165,6 +2168,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="muneco.js"></script>
 <script src="muneco-3d-datos.js?v=__VERSION__"></script>
 <script src="muneco-3d.js?v=__VERSION__"></script>
+<script src="parecido.js?v=__VERSION__"></script>
 <script src="armar-rutina.js"></script>
 <script src="instalar.js"></script>
 <script src="fuentes.js?v=__VERSION__"></script>

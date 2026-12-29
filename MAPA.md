@@ -28,7 +28,8 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   comodin.js           Comodín (planComodin, armarComodin, comodinQuitar = no mostrarlo por esta semana) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, calcPend, rutSemana = qué rutinas se saltaron y cuáles vienen, rehacerPend al cambiar la semana, planDia = qué se suma a la rutina del día comodín, aplicarPend, recupSug, recupHtml, pendResumen = lo pendiente y su tiempo al final del resumen de una rutina)
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
   semana.js            pantalla de Entrenamiento (viewInicio): pizarra de los días de la semana (semHtml, semCump), agregar a un día vacío (semAgregaSheet) y lista de rutinas
-  editar-rutina.js     Editar rutina (edPagina, viewRutina, edFila), sustitutos (parecido, mejoresCambios, sugAlts, sugCerca) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
+  parecido.js          cuánto se parecen dos ejercicios, de 0 a 100 (criterios, exacto, parecido), y cuáles reemplazan a otro (reemplazos, guardar). Lógica pura; método en docs/parecido.md
+  editar-rutina.js     Editar rutina (edPagina, viewRutina, edFila), sustitutos (ordenPar, sugAlts, sugCerca) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
   porque.js            compara un sustituto con el principal: porqueHtml (todo), porqueMov y porqueMus (las frases) y estudioDe (qué estudio midió a los dos)
   sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, cambiaFila y cambiaSheet (el ejercicio y su lista de reemplazos), rirPideHtml (el RIR al marcar), malDe/casillaVal/malHtml (casilla con un número imposible), foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
@@ -95,6 +96,7 @@ supabase/
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
+  parecido.json        cómo se hace cada ejercicio, para el porcentaje: articulaciones, ángulo, postura, apoyo y carga, por familia, y lo que cambia en cada uno
   sustitutos.json      qué ejercicio reemplaza a cuál: 92 familias, los que son el mismo con otro equipo (mismo_ejercicio), sus parecidas y qué cambia (criterio en docs/sustitutos.md)
   fuerza.json          repeticiones y porcentaje del máximo (Nuzzo 2023) y barra a mancuernas
   evidencia-musculos.json  por familia y músculo: si creció, se activó o no hay estudio
