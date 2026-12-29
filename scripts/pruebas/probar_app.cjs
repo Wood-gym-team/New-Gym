@@ -1502,14 +1502,15 @@ const PRUEBAS = {
     await pg.evaluate(() => act('libGuardarNo')); igual(await propias(), n, 'cerrar el aviso no guarda');
     await pg.locator('main [data-a="libPedir"]').tap(); await pg.fill('#libNombre', 'Mi primera'); await pg.locator('[data-a="libGuardarSi"]').tap();
     igual(await pg.evaluate(() => { const r = RUT.find(r => r.name === 'Mi primera'); return [r.slots.map(d => [d.alts[0], d.sets]), !!r.libre, document.querySelectorAll('main [data-a="libPedir"]').length]; }), [[['press_banca_barra', 4], ['curl_martillo', 3]], false, 0], 'guardada desde el resumen');
+    // la última hecha sin rutina: la de ejemplo de hoy es de las 8:10, y antes de esa hora quedaba después en la lista
     // se cierra la app sin guardarlo: queda en Entrenamientos anteriores
     await pg.evaluate(() => act('pagCerrar')); const antes = new Set(s.T.series.keys()); await anotar(['press_banca_barra']); await pg.evaluate(() => { act('finish'); }); await hasta(() => nuevas(s, antes).length === 1, 'subir'); await pg.evaluate(() => cola);
     await pg.reload(); await abrir(); igual(await propias(), n + 1, 'todavía sin guardar');
-    await pg.evaluate(() => CUENTA_ACC.hsAbrir(HIST[HIST.length - 1].id)); await pg.locator('main [data-a="libPedir"]').tap(); await pg.fill('#libNombre', 'La de ayer'); await pg.locator('[data-a="libGuardarSi"]').tap();
+    await pg.evaluate(() => CUENTA_ACC.hsAbrir(HIST.filter(h => NOMBRES_LIBRE.includes(h.nombre)).at(-1).id)); await pg.locator('main [data-a="libPedir"]').tap(); await pg.fill('#libNombre', 'La de ayer'); await pg.locator('[data-a="libGuardarSi"]').tap();
     igual(await pg.evaluate(() => [RUT.find(r => r.name === 'La de ayer').slots.map(d => [d.alts, d.sets]), document.querySelectorAll('main [data-a="libPedir"]').length]), [[[['press_banca_barra'], 1]], 0], 'guardada después');
     await hasta(() => [...s.T.rutinas.values()].some(r => r.nombre === 'La de ayer'), 'subir la rutina'); const id = [...s.T.rutinas.values()].find(r => r.nombre === 'La de ayer').id;
     await hasta(() => [...s.T.sesiones.values()].some(x => x.rutina_id === id), 'la sesión queda unida a su rutina');
-    await pg.reload(); await abrir(); await pg.evaluate(() => CUENTA_ACC.hsAbrir(HIST[HIST.length - 1].id)); igual(await pg.locator('[data-a="libPedir"]').count(), 0, 'no se ofrece dos veces');
+    await pg.reload(); await abrir(); await pg.evaluate(() => CUENTA_ACC.hsAbrir(HIST.find(h => RUT[h.k]?.name === 'La de ayer').id)); igual(await pg.locator('[data-a="libPedir"]').count(), 0, 'no se ofrece dos veces');
     // un entrenamiento de una rutina no lo ofrece
     await pg.evaluate(() => CUENTA_ACC.hsAbrir(HIST[0].id)); igual(await pg.locator('[data-a="libPedir"]').count(), 0, 'solo sin rutina');
   },
