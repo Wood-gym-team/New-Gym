@@ -80,7 +80,7 @@ function cardioDetalle() {
   const tit = pgTitulo('cardio', 'Cardio', { valor: String(hoy), unidad: ' min', sub: 'Esta semana', graf: miniBarras(sems.map(x => x.m)) });
   if (pgPlegada('cardio')) return tit;
   return `${tit}<div class="pg-datos"><div class="cardio-sems" role="img" aria-label="Minutos por semana: ${sems.map(x => `${fechaCorta(x.l)}, ${x.m}`).join('; ')}">${sems.map(x => `<span class="${x.l === l ? 'hoy' : ''}"><b class="small">${x.m || ''}</b><i style="height:${Math.round(70 * x.m / max)}px"></i><small>${fechaCorta(x.l)}</small></span>`).join('')}</div>
-    <p class="small muted">Para la salud se recomiendan ${CARDIO_OMS.join(' a ')} minutos por semana, o ${CARDIO_OMS_INTENSO.join(' a ')} si es intenso. ${fuenteLink('bull2020')}</p></div>`;
+    <p class="small muted">La Organización Mundial de la Salud recomienda ${CARDIO_OMS.join(' a ')} minutos por semana, o ${CARDIO_OMS_INTENSO.join(' a ')} si es intenso. ${fuenteLink('bull2020')}</p></div>`;
 }
 
 const CARDIO_ACC = {
