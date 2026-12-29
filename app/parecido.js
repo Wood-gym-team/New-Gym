@@ -42,6 +42,7 @@
   // Sin decimales. 100 es solo el mismo ejercicio; sin una articulación o un músculo en común es 0.
   function exacto(a, b) {
     if (a === b) return 100;
+    if (!a.m || !b.m) return 0; // el cardio no se compara
     const c = criterios(a, b), k = Object.keys(c); if (!c.art || !c.mus) return 0;
     return Math.round(1e6 * k.reduce((n, x) => n + c[x] * PESO[x], 0) / k.reduce((n, x) => n + PESO[x], 0)) / 1e4; // redondeado para que un empate sea empate
   }
@@ -50,7 +51,7 @@
   // más medir y subir la carga (Iversen 2021: el equipo convencional si lo hay; Jeff Nippard: que sea fácil progresar). Por eso
   // van después de los que sí, en su propio grupo, cuando el ejercicio de la persona sí usa carga (Francois 2026-12-29).
   // Dominadas y fondos se cargan con lastre o con ayuda: esos cuentan como los demás.
-  const seCarga = e => !!e.cuerpo || !!e.m.k || !(e.eq === 'Banda elástica' || e.fac || e.m.c === 'cuerpo' && ['Sin máquina', 'Otro', 'Barra'].includes(e.eq));
+  const seCarga = e => !!e.m && (!!e.cuerpo || !!e.m.k || !(e.eq === 'Banda elástica' || e.fac || e.m.c === 'cuerpo' && ['Sin máquina', 'Otro', 'Barra'].includes(e.eq)));
   const cuestaSubir = (a, b) => seCarga(a) && !seCarga(b);
   // En qué grupo va: 0 reemplaza bien, 1 reemplaza bien pero cuesta subirle el peso, 2 parecido, no igual
   const grupo = (a, b) => exacto(a, b) < BUENO ? 2 : +cuestaSubir(a, b);

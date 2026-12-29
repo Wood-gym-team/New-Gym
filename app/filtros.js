@@ -15,10 +15,10 @@ const FIL_EQ = [
   { k: 'maquina', n: 'Máquinas', ok: e => e.eq === 'Máquina' || e.eq === 'Smith', i: '<path d="M5 21V3h14v18M3 21h18"/><rect x="9" y="11" width="6" height="7" rx="1"/><path d="M12 3v8M9 14.5h6"/>' },
   { k: 'polea', n: 'Poleas', ok: e => e.eq === 'Polea', i: '<path d="M3 3h18M12 3v2"/><circle cx="12" cy="8" r="3"/><path d="M15 8v7M15 15l-4 5h8z"/>' },
   { k: 'banda', n: 'Bandas', ok: e => e.eq === 'Banda elástica', i: '<path d="M12 12C9.5 8.5 8 7 6 7a5 5 0 0 0 0 10c2 0 3.5-1.5 6-5s4-5 6-5a5 5 0 0 1 0 10c-2 0-3.5-1.5-6-5z"/>' },
-  { k: 'otro', n: 'Otros', ok: e => e.eq === 'Otro' || (e.eq === 'Sin máquina' && !e.casa && !e.cal), i: '<path d="M9 9.5C7.5 6 9 3.5 12 3.5S16.5 6 15 9.5"/><circle cx="12" cy="14.5" r="6"/>' },
+  { k: 'otro', n: 'Otros', ok: e => e.eq === 'Otro' || e.eq === 'Aire libre' || (e.eq === 'Sin máquina' && !e.casa && !e.cal), i: '<path d="M9 9.5C7.5 6 9 3.5 12 3.5S16.5 6 15 9.5"/><circle cx="12" cy="14.5" r="6"/>' },
 ];
 const FIL_GYM = '<path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9.5 14h5"/><path d="M9.5 11.5v5M14.5 11.5v5"/>';
-const FIL_TIPO = [['comp', 'Compuestos', 'Varios músculos'], ['iso', 'Aislados', 'Un músculo']];
+const FIL_TIPO = [['comp', 'Compuestos', 'Varios músculos'], ['iso', 'Aislados', 'Un músculo'], ['cardio', 'Cardio', 'Por minutos']];
 const FIL_MAS = [['comun', 'Los más comunes', e => e.b], ['facil', 'Sin los avanzados', e => !e.dif]];
 const FIL_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>';
 const FIL_X = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>';
@@ -32,18 +32,19 @@ function filOlvida() { const f = fil(); f.tipo = null; f.mas = []; S.filVer = fa
 const filCual = () => S.pick || S.altSheet ? 'pk' : 'ex';
 const filZona = () => S[filCual() + 'Grupo'] || null, filMusculos = () => S[filCual() + 'Mus'] || [];
 
-const filEquipoOk = e => { const f = fil(); return (!f.eq.length || FIL_EQ.some(x => f.eq.includes(x.k) && x.ok(e))) && !(f.banco && e.banco); };
+// el cardio que no pide máquina se ve igual al entrar a Cardio: para trotar no importa si marcaste «Mancuernas»
+const filEquipoOk = e => { const f = fil(); return (e.cardio && e.eq !== 'Máquina' && filZona() === 'Cardio' || !f.eq.length || FIL_EQ.some(x => f.eq.includes(x.k) && x.ok(e))) && !(f.banco && e.banco); };
 // todo menos los músculos, que los ve exzOrden
 function filOk(id) {
   const e = EX[id], f = fil();
-  return filEquipoOk(e) && (!f.tipo || (f.tipo === 'comp') === !!e.comp) && FIL_MAS.every(([k, , ok]) => !f.mas.includes(k) || ok(e));
+  return filEquipoOk(e) && (!f.tipo || f.tipo === (e.cardio ? 'cardio' : e.comp ? 'comp' : 'iso')) && FIL_MAS.every(([k, , ok]) => !f.mas.includes(k) || ok(e));
 }
 const filHay = () => { const f = fil(); return !!(f.eq.length || f.banco || f.tipo || f.mas.length || filZona() || filMusculos().length); };
 const filCuantos = () => { const f = fil(); return f.eq.length + (f.banco ? 1 : 0) + (f.tipo ? 1 : 0) + f.mas.length + (filMusculos().length || (filZona() ? 1 : 0)); };
 // cuántos ejercicios quedan en la lista que está atrás
 function filTotal() {
   const pk = filCual() === 'pk', q = ((pk ? S.pick && S.q : S.exQ) || '').trim(), usados = pk ? pkUsados() : [];
-  const { prin, apoyo } = exzOrden(filZona(), filMusculos(), id => !usados.includes(id) && filOk(id) && (!q || exCoincide(EX[id], q)));
+  const { prin, apoyo } = exzOrden(filZona(), filMusculos(), id => !usados.includes(id) && (!pk || pkMismo(EX[id])) && filOk(id) && (!q || exCoincide(EX[id], q)));
   return prin.length + apoyo.length;
 }
 
@@ -89,10 +90,12 @@ function filCongela(html) {
   return FIL_ATRAS ??= html();
 }
 
+// El armador reparte series por músculo: el cardio se agrega aparte (cardioSlot)
+const sinCardio = () => Object.fromEntries(Object.entries(EX).filter(([, e]) => !e.cardio));
 // Plan a la medida: solo con lo que la persona tiene, y sin los ejercicios que piden mucha técnica
 function filCatalogo() {
-  const f = fil(); if (!f.eq.length && !f.banco) return EX;
-  return Object.fromEntries(Object.entries(EX).filter(([, e]) => filEquipoOk(e) && (e.b || !e.dif)));
+  const f = fil(); if (!f.eq.length && !f.banco) return sinCardio();
+  return Object.fromEntries(Object.entries(EX).filter(([, e]) => !e.cardio && filEquipoOk(e) && (e.b || !e.dif)));
 }
 
 const filPon = (l, v) => l.includes(v) ? l.filter(x => x !== v) : [...l, v];

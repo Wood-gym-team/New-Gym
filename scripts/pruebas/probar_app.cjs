@@ -1898,6 +1898,61 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => [DAY[0].seg, DAY[0].reps]), [[15, 45], reps], 'cambia solo los segundos');
     await pg.evaluate(() => { DAY[0].alts = ['plancha']; render(); }); igual([await et(), await pg.evaluate(() => document.querySelector('.card.ed.open .ed-title .small').textContent.split('× ')[1])], [['Series', 'Seg. mín.', 'Seg. máx.'], '15-45 s'], 'solo por tiempo');
   },
+  // Cardio: un ejercicio más, en minutos (Francois 2026-12-29)
+  async 'el cardio se busca en su zona y se agrega como cualquier ejercicio, en minutos'({ pg }) {
+    await pg.evaluate(() => { act('tab', 'hoy'); act('exZona', 'Cardio'); });
+    const lista = await pg.evaluate(() => [...document.querySelectorAll('#exLista [data-a="exVer"]')].map(e => e.dataset.v));
+    igual([lista.length, lista.every(x => x), await pg.evaluate(() => Object.keys(EX).filter(esCardio).length)], [12, true, 12], 'los 12 en la zona Cardio');
+    await pg.evaluate(() => { fil().eq = ['mancuernas']; render(); }); igual(await pg.evaluate(() => !!document.querySelector('#exLista [data-v="trote"]')), true, 'con el equipo en Mancuernas igual se puede trotar'); await pg.evaluate(() => { fil().eq = []; });
+    await pg.evaluate(() => { act('exVer', 'trotadora'); }); igual(await pg.evaluate(() => [!!document.querySelector('.exa .exi-l'), !!document.querySelector('.exa-mus')]), [true, false], 'ficha con la técnica y sin músculos');
+    await pg.evaluate(() => { act('exAccRutGo', '0'); }); igual(await pg.evaluate(() => { const d = DAY.at(-1); return [d.alts, d.sets, d.min, dosisTxt(d), rutMins([d]) >= 20]; }), [['trotadora'], 1, 20, '20\u00a0min', true], 'en la rutina, 20 minutos');
+    await pg.evaluate(() => act('edOpen', String(DAY.length - 1))); const ab = '.card.ed.open ';
+    igual(await pg.evaluate(() => document.querySelectorAll('.card.ed.open .stepper').length), 0, 'sin series ni repeticiones');
+    await pg.locator(ab + '[data-a="edMin"][data-v="1"]').tap(); igual(await pg.evaluate(() => DAY.at(-1).min), 25, 'de 5 en 5');
+    await pg.locator(ab + '[data-cmin]').fill('42'); await pg.evaluate(() => document.activeElement.blur()); igual(await pg.evaluate(() => DAY.at(-1).min), 42, 'o el número que sea');
+    await pg.evaluate(() => act('edSus', String(DAY.length - 1))); await pg.locator('.cambia-sheet [data-v$=",eliptica"]').tap(); igual(await pg.evaluate(() => [DAY.at(-1).alts, DAY.at(-1).name, DAY.at(-1).min]), [['eliptica'], await pg.evaluate(() => EX.eliptica.n), 42], 'cambiar por otro cardio');
+    // un cardio no reemplaza a uno de fuerza ni al revés
+    await pg.evaluate(() => { S.ed = 0; act('edCambiar', '0'); S.q = 'trote'; render(); }); igual(await pg.evaluate(() => document.querySelectorAll('#pickList [data-v="trote"]').length), 0, 'no sale para reemplazar pesas');
+  },
+  async 'el cardio se mide con cronómetro o temporizador, o se anotan los minutos'({ pg, s }) {
+    const antes = new Set(s.T.series.keys());
+    await pg.evaluate(() => { act('empLibre', 'trote'); }); await hasta(() => pg.evaluate(() => !S.home && !!document.querySelector('.cur-card .cardio')), 'entrar');
+    igual(await pg.evaluate(() => [S.draft.r, S.draft.w, document.querySelectorAll('.cur-card .setlist, .cur-card .pico').length]), [1200, 0, 0], '20 minutos, sin tabla de series');
+    await pg.evaluate(() => { window.avisos = 0; avisoDescanso = () => { avisos++; }; }); await pg.locator('[data-a="cardioGo"]').tap();
+    const t = () => pg.evaluate(() => document.getElementById('cardioT').textContent.trim()), pasa = m => pg.evaluate(m => { S.crono.at -= m * 60e3; cronoTick(); }, m);
+    await pasa(12); igual((await t()).slice(0, 3), '12:', 'el cronómetro cuenta lo que lleva');
+    await pg.locator('[data-a="cardioModo"][data-v="cuenta"]').tap(); igual(/^(8:00|7:5\d)$/.test(await t()), true, 'el temporizador, lo que falta');
+    await pg.locator('[data-a="cardioPausa"]').tap(); await pasa(5); igual(/^(8:00|7:5\d)$/.test(await t()), true, 'en pausa no avanza'); await pg.locator('[data-a="cardioPausa"]').tap();
+    igual(await pg.evaluate(() => avisos), 0, 'sin aviso antes de tiempo'); await pasa(9); await pasa(0); igual([await pg.evaluate(() => avisos), (await t())[0]], [1, '+'], 'avisa una vez y sigue contando');
+    await pg.evaluate(() => { S.lastAct = Date.now() - 40 * 60e3; }); igual(await pg.evaluate(() => revisarSalida()), false, 'con el cronómetro andando no pregunta si saliste');
+    await pg.locator('.cardio [data-a="log"]').tap(); igual(await pg.evaluate(() => [S.logs.length, minutosDe(S.logs[0].r), S.logs[0].rir, S.logs[0].w, S.crono, S.restEnd, !!document.querySelector('.cardio-ok')]), [1, 21, null, 0, null, null, true], 'Terminar anota lo medido, sin descanso');
+    await pg.locator('.cardio-ok [data-cmin]').fill('30'); await pg.evaluate(() => document.activeElement.blur()); igual(await pg.evaluate(() => S.logs[0].r), 1800, 'se puede corregir');
+    // otro, escribiendo los minutos sin medir nada
+    await pg.evaluate(() => { act('addToday', ''); act('pickEx', 'bici_estatica'); }); const dos = '[data-slot="1"] ';
+    await pg.locator(dos + '[data-cmin]').fill('45'); await pg.locator(dos + '[data-a="log"]').tap(); igual(await pg.evaluate(() => S.logs.map(l => l.r)), [1800, 2700], '«Ya lo hice» con el número escrito, de un toque');
+    await pg.evaluate(() => act('finSi')); await hasta(() => nuevas(s, antes).length === 2, 'subir'); igual(nuevas(s, antes).map(f => [f.reps, f.rir]).sort(), [[1800, null], [2700, null]], 'en la nube');
+    igual(await pg.evaluate(() => [S.finRes.cardio, S.finRes.hechas, S.finRes.recs.length, document.querySelector('[data-pag]').textContent.includes('75\u00a0min')]), [4500, 0, 0, true], 'resumen en minutos, sin series ni récords');
+    await hasta(() => pg.evaluate(() => cardioSem(lunesHoy()) === 75), 'minutos de la semana'); await pg.evaluate(() => { act('pagCerrar'); act('libGuardarNo'); act('tab', 'progreso'); act('pgFold', 'cardio'); });
+    igual(await pg.evaluate(() => document.querySelector('#pg-cardio .cardio-sems .hoy b').textContent), '75', 'en Progreso');
+    await pg.evaluate(() => { act('empLibre', 'trote'); }); await hasta(() => pg.evaluate(() => !S.home && !S.logs.length && !!document.querySelector('.cardio-antes')), 'otra vez'); igual(await pg.evaluate(() => [S.draft.r, document.querySelector('.cardio-antes b').textContent]), [1200, '30\u00a0min'], 'la meta es la de la rutina; lo de antes se ve al lado');
+  },
+  async 'terminar la sesión con el cardio andando anota sus minutos, y sigue al recargar'({ pg }) {
+    await pg.evaluate(() => { act('empLibre', 'eliptica'); }); await hasta(() => pg.evaluate(() => !!document.querySelector('[data-a="cardioGo"]')), 'entrar');
+    await pg.locator('[data-a="cardioGo"]').tap(); await pg.evaluate(() => { S.crono.at -= 11 * 60e3; guardarTodo(); });
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO && !!S.crono && !!DAY[0]), 'volver'); igual(await pg.evaluate(() => minutosDe(cronoSeg(S.crono))), 11, 'sigue contando');
+    await pg.evaluate(() => { act('sesSeguir'); act('finPedir'); }); igual(await pg.evaluate(() => [S.logs.length, minutosDe(S.logs[0].r), !!S.finConf, !!document.querySelector('[data-a="finSi"]')]), [1, 11, true, true], 'anotado');
+  },
+  async 'el plan puede llevar cardio al final, y no cambia las series ni los pendientes'({ pg }) {
+    const r = await pg.evaluate(async () => {
+      act('tempAbrir'); for (const v of ['modo:app', 'obj:musculo', 'nivel:intermedio', 'min:60']) act('tempPon', v); S.tempF.ds = [0, 2, 4];
+      const sin = tempArmar(S.tempF); act('tempPon', 'cardio:20'); const con = tempArmar(S.tempF), largo = Math.max(...con.rutinas.map(minsArmado));
+      act('tempCrear'); await cola; const rs = S.temporada.rut.map(id => RUT.find(x => x.id === id));
+      rutLugarPoner(rs[0].id, 'casa'); const casa = Object.values(rutCambios(rs[0])).at(-1);
+      const falta = adaptaFalta().filter(x => x.e.cardio).length, p = adaptaReparto([6], 0).dias[0];
+      return [sin.rutinas.some(r => r.slots.some(slotCardio)), rs.every(x => slotCardio(x.slots.at(-1)) && x.slots.filter(slotCardio).length === 1 && x.slots.at(-1).min === 20), largo <= 66, casa, serSem(1, 'suave'), falta > 0 === p.items.some(i => slotCardio(i.d)), !p.items.length || slotCardio(p.items.at(-1).d), S.temporada.cardio, rs.some(x => tempTocada(x.id))];
+    });
+    igual(r, [false, true, true, 'trote', 1, true, true, 20, false], 'plan con cardio');
+  },
   // Una serie con lastre, otra solo con el cuerpo y otra con banda, o al revés (Franco 2026-12-25)
   async 'en dominadas y fondos se elige la carga de cada serie, y la próxima vez viene igual'({ pg, s }) {
     const ver = () => pg.evaluate(() => { const c = document.querySelector('[data-slot="0"]'); return [...c.querySelectorAll('input.cell[data-set][data-f="w"]')].map((e, i) => `${e.value}${c.querySelectorAll('.carga')[i - logsFor(0).length]?.querySelector('.on')?.textContent || ''}`); });

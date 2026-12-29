@@ -20,7 +20,7 @@ import { z } from 'npm:zod@^4.3.6'
 
 import catalogo from './catalogo.json' with { type: 'json' }
 
-type Ej = { n: string; eq: string; p: string[]; s: string[]; comp: boolean; b?: number; g?: string; pat: string; tec: string; cuerpo?: number; seg?: number }
+type Ej = { n: string; eq: string; p: string[]; s: string[]; comp: boolean; b?: number; g?: string; pat: string; tec: string; cuerpo?: number; seg?: number; cardio?: number }
 const MUS = catalogo.MUS as Record<string, string>
 const EX = catalogo.EX as Record<string, Ej>
 
@@ -63,6 +63,7 @@ Las rutinas no tienen días numerados ni orden: la persona elige qué rutina hac
 Fuerza estimada (1RM estimado): sale de cuántas repeticiones se logran al fallo con cada parte del máximo (Nuzzo 2023). Sin RIR no se calcula.
 Todo lo que digas sobre entrenar tiene que salir de un estudio o un libro reconocido; si no lo hay, dilo y no lo inventes.
 Ejercicios por tiempo (por_tiempo en ver_ejercicios: plancha, plancha lateral, pinza de discos, paseo del granjero y escaladores): se anotan segundos y no llevan RIR ni fuerza estimada. La meta es un rango de segundos que pone la persona (puede no tener); al llegar al tope en la última serie se sube el peso si llevan peso, o los segundos si no.
+Cardio (cardio en ver_ejercicios: trote, bicicleta, caminata, natación…): es un ejercicio más de la rutina, en minutos. Se pone con minutos, series 1 y reps 1; no lleva peso ni RIR, no suma series a ningún músculo y sus reemplazos también son cardio.
 Usa solo ejercicios del catálogo (ver_ejercicios) y sus ids. Habla simple, sin jerga, en español de Chile.
 No inventes datos de entrenamiento: si no hay registros, dilo. No das consejo médico.
 Rutinas y metas: la persona tiene una meta de series duras por semana para cada músculo (ver_metas). Cada vez que armes, crees o edites una rutina, antes de guardarla revisa con revisar_volumen cómo queda la semana completa (todas sus rutinas, con la nueva o la editada en vez de la anterior) contra esas metas. Si la persona eligió cumplir sus metas sin su día comodín (revisar_volumen lo indica), lo que va ese día no cuenta y las metas se tienen que cumplir con los otros días. Si algún músculo queda bajo su mínimo, o claramente sobre su máximo, díselo en simple (músculo, series que quedarían y su meta) y pregúntale qué prefiere: ajustar la rutina (propón cambios concretos: más o menos series, o un ejercicio para ese músculo), ajustar sus metas (con cambiar_metas) o dejarlo así. No decidas por la persona ni cambies sus metas sin que lo pida. Si todo calza, dilo en una línea y sigue.`
@@ -171,14 +172,17 @@ const EJERCICIOS = z.array(z.object({
   series: z.number().int().min(1).max(8),
   reps_min: z.number().int().min(1).max(50),
   reps_max: z.number().int().min(1).max(50),
+  minutos: z.number().int().min(1).max(360).optional().describe('Solo en cardio: cuántos minutos (sin esto, 20). Con cardio, series y reps van en 1'),
   seg_min: z.number().int().min(5).max(300).optional().describe('Solo si alguna alternativa es por_tiempo: segundos mínimos (sin esto, no hay meta)'),
   seg_max: z.number().int().min(5).max(300).optional().describe('Solo si alguna alternativa es por_tiempo: segundos máximos (sin esto, no hay meta)'),
 })).min(1).max(15)
 type EjRutina = z.infer<typeof EJERCICIOS>[number]
-type Slot = { id: string; name: string; sets: number; reps: [number, number]; seg?: [number, number]; prio: string; type: string; alts: string[]; [k: string]: unknown }
+type Slot = { id: string; name: string; sets: number; reps: [number, number]; seg?: [number, number]; min?: number; prio: string; type: string; alts: string[]; [k: string]: unknown }
 
 const idsMalos = (ejercicios: EjRutina[]) => {
   const malos = ejercicios.flatMap((x) => x.alternativas).filter((id) => !EX[id])
+  const mezcla = ejercicios.find((x) => x.alternativas.some((id) => EX[id]?.cardio) && x.alternativas.some((id) => EX[id] && !EX[id].cardio))
+  if (mezcla) return texto(`${mezcla.alternativas.map(nombreEj).join(', ')}: un ejercicio de cardio solo puede tener reemplazos de cardio.`)
   return malos.length ? texto(`Estos ids no están en el catálogo: ${[...new Set(malos)].join(', ')}. Búscalos con ver_ejercicios.`) : null
 }
 
@@ -186,6 +190,8 @@ const idsMalos = (ejercicios: EjRutina[]) => {
 // conserva su id y lo demás que la app le haya puesto: las series ya anotadas apuntan a ese id.
 function armarSlot(x: EjRutina, antes?: Slot): Slot {
   const alts = [...new Set(x.alternativas)], e = EX[alts[0]]
+  // cardio: una sola «serie» en minutos, igual que nuevoSlot() en la app
+  if (e.cardio) return { id: antes?.id ?? crypto.randomUUID(), name: e.n, sets: 1, reps: [1, 1], min: x.minutos ?? antes?.min ?? 20, prio: 'media', type: 'cardio', alts: alts.slice(0, 1) }
   const s0 = x.seg_min ?? antes?.seg?.[0] ?? x.seg_max ?? 0, s1 = x.seg_max ?? antes?.seg?.[1] ?? x.seg_min ?? 0
   return {
     ...(antes ?? {}),
@@ -236,7 +242,7 @@ Deno.serve(
                 .filter(([, e]) => !m || e.p.includes(m) || e.s.includes(m))
                 .filter(([id, e]) => !b || sinTilde(e.n).includes(b) || id.includes(b))
                 .map(([id, e]) => ({
-                  id, nombre: e.n, equipo: e.eq, tipo: e.comp ? 'compuesto' : 'aislado', ...(e.seg ? { por_tiempo: true } : {}),
+                  id, nombre: e.n, equipo: e.eq, tipo: e.cardio ? 'cardio' : e.comp ? 'compuesto' : 'aislado', ...(e.cardio ? { cardio: true } : e.seg ? { por_tiempo: true } : {}),
                   principal: e.p.map((k) => MUS[k]), secundarios: e.s.map((k) => MUS[k]), tecnica: e.tec,
                 }))
               return json({ musculos: Object.values(MUS), ejercicios: lista })
@@ -258,7 +264,7 @@ Deno.serve(
               const rutinas = (data ?? []).map((r: { id: string; nombre: string; slots: Array<Record<string, unknown>> }) => ({
                 id: r.id, nombre: r.nombre,
                 ejercicios: (r.slots || []).map((d) => ({
-                  series: d.sets, reps: d.reps, ...(((d.alts as string[]) || []).some((id) => EX[id]?.seg) ? { segundos: d.seg ?? 'sin meta' } : {}),
+                  ...(EX[(d.alts as string[])?.[0]]?.cardio ? { minutos: d.min ?? 20 } : { series: d.sets, reps: d.reps }), ...(!EX[(d.alts as string[])?.[0]]?.cardio && ((d.alts as string[]) || []).some((id) => EX[id]?.seg) ? { segundos: d.seg ?? 'sin meta' } : {}),
                   alternativas: ((d.alts as string[]) || []).map((id, k) => ({ opcion: 'ABC'[k] || '', id, nombre: nombreEj(id) })),
                 })),
               }))

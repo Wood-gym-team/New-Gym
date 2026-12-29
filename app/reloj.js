@@ -132,14 +132,14 @@ function empezarDescanso(si) {
   S.restLog = S.logs.length ? S.logs[S.logs.length - 1].id : null;
 }
 // Minutos que le quedan a un ejercicio, con los tiempos reales de la persona (ritmo.js)
-const slotMins = (si, setsLeft) => { const van = logsFor(si).length; return serMins(DAY[si], setsLeft ?? nS(si) - van, van, restSecs(si), exIdOf(si)) + (van ? 0 : cambioMins()); };
+const slotMins = (si, setsLeft) => { if (esCardio(exIdOf(si)) && setsLeft !== 0) { const c = cronoDe(si), m = (preDe(si, 0).r ?? minSlot(DAY[si]) * 60) / 60; return c ? Math.max(1, (c.meta - cronoSeg(c)) / 60) : m + cambioMins(); } const van = logsFor(si).length; return serMins(DAY[si], setsLeft ?? nS(si) - van, van, restSecs(si), exIdOf(si)) + (van ? 0 : cambioMins()); };
 
 // Minutos que faltan. Lo que ya pasó desde la última serie se descuenta, hasta lo que se demora la que viene: así la hora de
 // término no se corre mientras descansa, y solo se atrasa si se pasa de lo habitual.
 function faltaMins() {
   const cut = cutSet(), faltan = viewOrder().filter(si => !isDone(si) && !cut.has(si)), van = si => logsFor(si).length;
   const total = faltan.reduce((a, si) => a + slotMins(si, nS(si) - van(si)), 0);
-  if (!faltan.length || !S.startAt || S.pausedAt || !S.lastAct) return total;
+  if (!faltan.length || !S.startAt || S.pausedAt || !S.lastAct || cardioAnda()) return total;
   const r = S.restEnd ? restDonde() : S.si, sig = faltan.includes(r) ? r : faltan[0];
   const una = serMins(DAY[sig], 1, van(sig), restSecs(sig), exIdOf(sig)) + (van(sig) ? 0 : cambioMins());
   return Math.max(1, total - Math.min(una, Math.max(0, Date.now() - S.lastAct) / 60e3)); // con una serie pendiente nunca llega a 0
@@ -204,7 +204,7 @@ function barraHtml() {
 function revisarSalida() {
   if (revisarLimite()) return true;
   if (S.limite) return false;
-  if (S.salidaProp || !S.startAt || S.pausedAt || !S.lastAct || !S.logs.length || S.salidaNo === S.lastAct) return false;
+  if (cardioAnda() || S.salidaProp || !S.startAt || S.pausedAt || !S.lastAct || !S.logs.length || S.salidaNo === S.lastAct) return false;
   if (Date.now() - S.lastAct < SALIDA_PAUSA) return false;
   S.salidaProp = S.lastAct + SALIDA_EXTRA; return true;
 }

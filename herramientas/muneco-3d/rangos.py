@@ -539,3 +539,31 @@ RANGOS={
  'buenos_dias_banda':R_(junta(RECTA,todo(columna=(-3,28)),{1:{'cadera_flex':(70,82),'rodilla':(15,26),'tronco':(50,75)}}),['buenos_dias','banda_fuerza'],[NEU,'el estudio lo midió con barra, no con banda','la rodilla se dobla poco y la cadera va atrás']),
  'face_pull_banda':R_(junta(PIE,todo(hombro_abre=(75,100)),{0:{'codo':(0,20),'hombro_plano':(70,95)},1:{'codo':(85,120),'hombro_plano':(-20,10)}}),['banda_separar','remo_apertura'],['sin estudio propio: las fuentes midieron un ejercicio parecido con banda y el remo sentado','codos a la altura del hombro']),
 }
+FUENTES.update({
+ 'andar_subida':('Caminar en trotadora plana y con 5 y 10% de subida, 16 personas: con la subida la cadera se dobla más (29, 35 y 43 grados) y la rodilla de apoyo también (21, 25 y 34); en el aire la rodilla llega a unos 68','Silder et al. 2012',pmc(4504736)),
+ 'correr':('28 corredores a 2,5, 3,5 y 4,5 m/s: en el aire la rodilla se dobla 94, 109 y 119 grados y la cadera 44, 53 y 61','Fukuchi et al. 2017',pmc(5426356)),
+ 'pedaleo':('31 adultos sanos en bicicleta: la rodilla va de 34±10 a 109±4 grados y la cadera llega a 87±4','Yum et al. 2021','https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-021-04905-2'),
+ 'subir_escalera':('Al subir una escalera de verdad la rodilla se dobla entre 83 y 102 grados y casi se estira al final; resumen de 8 estudios','tabla 7 de la revisión PMC7160724','https://pmc.ncbi.nlm.nih.gov/articles/PMC7160724/table/tab7'),
+ 'eliptica':('En la elíptica cadera, rodilla y tobillo se doblan más que al caminar; el resumen no dice los grados','Lu et al. 2007','https://pubmed.ncbi.nlm.nih.gov/17805099/'),
+ 'remar':('13 remeras de élite: parten con el tronco inclinado 33 a 36 grados y 56 a 61 grados entre muslo y canilla (rodilla doblada unos 120), y terminan con 167 a 169, casi estirada, y el tronco hacia atrás','Penichet-Tomas et al. 2025',pmc(12289236)),
+ 'crol':('Crol: el codo más cerrado bajo el agua se espera entre 90 y 120 grados (doblado 60 a 90) y el cuerpo rola entre 40 y 50; midió a 11 niños que aprendían','Jerszyński et al. 2013',pmc(3796834)),
+ 'escalar':('11 escaladores con experiencia, un movimiento en muralla: cadera hasta 65 a 72 grados, rodilla 81 a 85 y codo 130; el codo parte en unos 45','Abe et al. 2008','https://ojs.ub.uni-konstanz.de/cpa/article/view/1864/1733'),
+})
+_AND={0:{'cadera_flex_l':(18,36),'rodilla_l':(0,25),'cadera_flex_r':(-20,12)},.5:{'cadera_flex_r':(18,36),'rodilla_r':(0,25)}}
+_TRO={0:{'rodilla_l':(10,30),'rodilla_r':(60,112)},.5:{'rodilla_r':(10,30),'rodilla_l':(60,112)}}
+_PED={0:{'rodilla_l':(100,118),'rodilla_r':(20,45)},.5:{'rodilla_r':(100,118),'rodilla_l':(20,45)}}
+RANGOS.update({
+# ---------- cardio (Francois 2026-12-29)
+ 'caminata':R_(junta(todo(columna=(-6,6),tronco=(0,8)),_AND),['andar_subida'],['el talón toca primero y los brazos van al revés de las piernas']),
+ 'caminata_inclinada':R_(junta(todo(columna=(-6,6),tronco=(2,14)),{0:{'cadera_flex_l':(30,50),'rodilla_l':(15,42)},.5:{'cadera_flex_r':(30,50),'rodilla_r':(15,42)}}),['andar_subida'],['el tronco se inclina apenas y no se cuelga de las barandas']),
+ 'trote':R_(junta(todo(columna=(-6,6),tronco=(2,14),codo=(70,110)),_TRO),['correr'],['hay un momento con los dos pies en el aire','el tronco se inclina entero, sin doblar la cintura']),
+ 'trotadora':R_(junta(todo(columna=(-6,6),tronco=(2,14),codo=(70,110)),_TRO),['correr'],['no se toma de las barandas']),
+ 'bicicleta':R_(junta(todo(columna=(0,25),tronco=(35,58)),_PED),['pedaleo'],['abajo la rodilla no se estira del todo','la rodilla sigue la línea del pie']),
+ 'bici_estatica':R_(junta(todo(columna=(0,25),tronco=(18,42)),_PED),['pedaleo'],['abajo la rodilla no se estira del todo','la rodilla sigue la línea del pie']),
+ 'eliptica':R_(todo(columna=(-6,6),tronco=(0,14),rodilla=(20,90),cadera_flex=(15,65)),['eliptica'],['los pies no se despegan del pedal','sin grados en la fuente: la rodilla no pasa del ángulo recto']),
+ 'escaladora':R_(todo(columna=(-6,10),tronco=(5,22),rodilla=(8,102),cadera_flex=(15,95)),['subir_escalera'],['la mano va apoyada en la baranda sin cargar el peso','la fuente es una escalera de verdad: en la máquina la rodilla no alcanza a estirarse del todo']),
+ 'remo_ergometro':R_({0:{'rodilla':(110,126),'tronco':(28,42),'codo':(0,30)},1:{'rodilla':(5,16),'codo':(100,135),'tronco':(15,45)}},['remar'],['primero empujan las piernas, después se abre el tronco y al final llegan las manos','a la vuelta, al revés']),
+ 'saltar_cuerda':R_(todo(columna=(-6,6),tronco=(0,10),rodilla=(5,35)),[],['saltos bajos, en la punta de los pies','la cuerda gira con las muñecas','se buscó y ningún estudio abierto da los grados de la rodilla: técnica usual']),
+ 'natacion':R_(junta(todo(rodilla=(0,45),cadera_flex=(-20,20)),{0:{'hombro_abre_l':(145,180),'codo_l':(0,25)},.5:{'hombro_abre_r':(145,180),'codo_r':(0,25)}}),['crol'],['el cuerpo rola con los brazos','la fuente midió a niños que aprendían']),
+ 'escalada':R_(todo(columna=(-8,8),rodilla=(40,135),codo=(25,130)),['escalar'],['empujan las piernas y los brazos acompañan','aquí los pasos son más altos que en el estudio: la rodilla se dobla más']),
+})

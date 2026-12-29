@@ -1,0 +1,29 @@
+{
+ "clave": "silder2015",
+ "titulo": "Predicting the Metabolic Cost of Incline Walking from Muscle Activity and Walking Mechanics",
+ "autores": [
+  "Silder Amy",
+  "Besier Thor",
+  "Delp Scott L."
+ ],
+ "anio": 2015,
+ "revista": "J Biomech",
+ "cita": "J Biomech. Author manuscript; Available in PMC 2015 Jul 16.",
+ "doi": "10.1016/j.jbiomech.2012.03.032",
+ "pmid": "22578744",
+ "pmcid": "PMC4504736",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4504736/",
+ "licencia": "TDM",
+ "tipo": "estudio",
+ "muestra": "16 personas",
+ "resultado": [
+  "Caminar plano y con 5 y 10 % de subida: con la subida la cadera se dobla más (29, 35 y 43 grados) y la rodilla de apoyo también (21, 25 y 34)."
+ ],
+ "limites": "Pocas personas.",
+ "lectura": "texto",
+ "texto": null,
+ "mapa_postura": [
+  "andar_subida"
+ ],
+ "otros_enlaces": []
+}

@@ -1,0 +1,31 @@
+{
+ "clave": "yum2021",
+ "titulo": "Cycling kinematics in healthy adults for musculoskeletal rehabilitation guidance",
+ "autores": [
+  "Yum H.",
+  "Kim H.",
+  "Lee T.",
+  "Park M.S.",
+  "Lee S.Y."
+ ],
+ "anio": 2021,
+ "revista": "BMC Musculoskelet Disord",
+ "cita": "BMC Musculoskelet Disord. 2021;22:1044",
+ "doi": "10.1186/s12891-021-04905-2",
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-021-04905-2",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": "31 adultos sanos",
+ "resultado": [
+  "Al pedalear la rodilla va de unos 34 a 109 grados y recorre 75; la cadera recorre 44."
+ ],
+ "limites": "Bicicleta estática y ritmo tranquilo. Leído con un lector de páginas.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "pedaleo"
+ ],
+ "otros_enlaces": []
+}

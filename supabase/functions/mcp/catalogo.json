@@ -5235,6 +5235,138 @@
 "g": "tiron_cara",
 "pat": "abduccion_horizontal",
 "tec": "Codos altos y manos que se separan al llegar a la cara. No te eches hacia atrás para tirar."
+},
+"caminata": {
+"n": "Caminata",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Pasos cómodos y parejos. Si puedes, elige un camino plano para empezar.",
+"seg": 1,
+"cardio": 1
+},
+"caminata_inclinada": {
+"n": "Caminata inclinada en trotadora",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Con más inclinación cuesta más: baja la velocidad antes de colgarte de las barandas.",
+"seg": 1,
+"cardio": 1
+},
+"trote": {
+"n": "Trote",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Pasos cortos y suaves. Si es tu primera vez, alterna minutos de trote con minutos de caminata.",
+"seg": 1,
+"cardio": 1
+},
+"trotadora": {
+"n": "Trotadora",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Corre al centro de la cinta, sin tomarte de las barandas.",
+"seg": 1,
+"cardio": 1
+},
+"bicicleta": {
+"n": "Bicicleta",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Sillín a una altura en que, con el pedal abajo, la rodilla quede apenas doblada.",
+"seg": 1,
+"cardio": 1
+},
+"bici_estatica": {
+"n": "Bicicleta estática",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Asiento a una altura en que, con el pedal abajo, la rodilla quede apenas doblada.",
+"seg": 1,
+"cardio": 1
+},
+"eliptica": {
+"n": "Elíptica",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Los pies no se despegan de los pedales y el tronco va derecho.",
+"seg": 1,
+"cardio": 1
+},
+"escaladora": {
+"n": "Escaladora",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Apoya las manos solo para el equilibrio: el peso va en las piernas.",
+"seg": 1,
+"cardio": 1
+},
+"remo_ergometro": {
+"n": "Remo en máquina de cardio",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Primero empujan las piernas, después se abre el tronco y al final llegan las manos.",
+"seg": 1,
+"cardio": 1
+},
+"saltar_cuerda": {
+"n": "Saltar la cuerda",
+"eq": "Otro",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Saltos bajos, en la punta de los pies: basta con que pase la cuerda.",
+"seg": 1,
+"cardio": 1
+},
+"natacion": {
+"n": "Natación",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Nada en el estilo que te acomode. El dibujo muestra el crol.",
+"seg": 1,
+"cardio": 1
+},
+"escalada": {
+"n": "Escalada",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"tec": "Empuja con las piernas y usa los brazos para no separarte de la muralla.",
+"seg": 1,
+"cardio": 1
 }
 }
 }

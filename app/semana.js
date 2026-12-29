@@ -8,7 +8,7 @@ function semFig(ids) {
   const t = {};
   ids.forEach(id => { const r = RUT.find(x => x.id === id); if (!r) return;
     r.slots.forEach(d => { const e = EX[d.alts[0]]; if (!e) return; e.p.forEach(m => t[m] = (t[m] || 0) + d.sets); e.s.forEach(m => t[m] = (t[m] || 0) + d.sets * .5); }); });
-  const max = Math.max(0, ...Object.values(t)); if (!max) return '';
+  const max = Math.max(0, ...Object.values(t)); if (!max) return ids.some(id => RUT.find(x => x.id === id)?.slots.some(slotCardio)) ? `<span class="sem-fig sem-cardio" aria-hidden="true">${CARDIO_ICO}</span>` : '';
   const lv = {}; let fr = 0, es = 0;
   Object.keys(t).forEach(m => { lv[m] = { v: Math.max(.3, t[m] / max) }; if (MUS_ESPALDA.has(m)) es += t[m]; else fr += t[m]; });
   return `<span class="sem-fig" aria-hidden="true">${window.MUNECO.html(lv, es > fr ? 'espalda' : 'frente')}</span>`;

@@ -1,0 +1,27 @@
+{
+ "clave": "lu2007",
+ "titulo": "Joint loading in the lower extremities during elliptical exercise",
+ "autores": [
+  "Lu et al."
+ ],
+ "anio": 2007,
+ "revista": "Med Sci Sports Exerc",
+ "cita": "Med Sci Sports Exerc. 2007 Sep;39(9):1651-8",
+ "doi": "10.1249/mss.0b013e3180dc9970",
+ "pmid": "17805099",
+ "pmcid": null,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/17805099/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": "15 hombres",
+ "resultado": [
+  "En la elíptica la cadera, la rodilla y el tobillo se doblan más que al caminar en plano."
+ ],
+ "limites": "Se leyó solo el resumen, que no da los grados.",
+ "lectura": "resumen",
+ "texto": null,
+ "mapa_postura": [
+  "eliptica"
+ ],
+ "otros_enlaces": []
+}

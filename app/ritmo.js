@@ -36,7 +36,8 @@ function ritmo() {
   if (RITMO && RITMO.de === HISTORIA && RITMO.sid === sid) return RITMO;
   const porSes = new Map(), porEx = new Map(), veces = { comp: [], iso: [] }, cambios = [];
   HISTORIA.filter(x => !x.drop_de && x.sesion_id !== sid && EX[x.ejercicio_id])
-    .map(x => ({ ex: x.ejercicio_id, sid: x.sesion_id, n: x.numero, pos: x.posicion, bi: !!x.biserie_con, t: Date.parse(x.hecha_en) / 1000 }))
+    .map(x => ({ ex: x.ejercicio_id, sid: x.sesion_id, n: x.numero, pos: x.posicion, bi: !!x.biserie_con || esCardio(x.ejercicio_id), // el cardio dura lo que dura: no enseña cuánto descansa
+     t: Date.parse(x.hecha_en) / 1000 }))
     .sort((a, b) => a.t - b.t || a.n - b.n)
     .forEach(x => { const l = porSes.get(x.sid); if (l) l.push(x); else porSes.set(x.sid, [x]); });
   const metas = {}; RUT.forEach(r => r.slots.forEach(d => { if (d.descanso) d.alts.forEach(a => { metas[a] = d.descanso; }); }));
@@ -62,6 +63,7 @@ function serSeg(tipo, desc, ex, n = 0) {
 }
 // Minutos de n series de un ejercicio de la rutina, cuando ya van «hechas»; y los de cambiar de ejercicio
 function serMins(d, n, hechas = 0, desc = d.descanso || descTipo(d.type), ex = d.alts[0]) {
+  if (esCardio(ex)) return n * minSlot(d);
   let s = 0; for (let i = 1; i <= n; i++) s += serSeg(d.type, desc, ex, hechas + i);
   return s / 60;
 }

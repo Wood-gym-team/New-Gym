@@ -81,6 +81,15 @@ const FUENTES = {
 "u": "https://pubmed.ncbi.nlm.nih.gov/32149887/",
 "c": "texto completo"
 },
+"bull2020": {
+"a": "Bull Fiona et al. 2020",
+"t": "postura oficial",
+"m": "postura oficial de la Organización Mundial de la Salud",
+"r": "Adultos: al menos 150 a 300 minutos por semana de actividad aeróbica moderada, o 75 a 150 si es intensa, o una mezcla. Cualquier duración suma: ya no se piden tramos de 10 minutos.",
+"l": "Es para la salud en general, no para rendir ni para ganar músculo.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/",
+"c": "texto completo"
+},
 "cabral2022": {
 "a": "Cabral et al. 2022",
 "t": "estudio con personas",
@@ -549,6 +558,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/",
 "c": "texto completo, con un lector de páginas"
 },
+"nippard_cardio": {
+"a": "Jeff Nippard 2023",
+"t": "recomendación de Jeff Nippard",
+"m": "",
+"r": "Si van el mismo día, primero las pesas: un cardio de más de unos 10 minutos va después o en otro momento. El cardio suave, de 20 a 40 minutos por sesión.",
+"l": "Es recomendación suya, no un estudio, y habla de bajar grasa. Leído con un lector de páginas.",
+"u": "https://jeffnippard.com/blogs/news/the-worst-cardio-mistakes-most-people-make-for-fat-loss-avoid-these",
+"c": "texto completo, con un lector de páginas"
+},
 "nippard_descarga": {
 "a": "Jeff Nippard",
 "t": "recomendación de Jeff Nippard",
@@ -620,6 +638,15 @@ const FUENTES = {
 "l": "El 0,5 es una simplificación, dicen los autores: no dice cuánto trabaja cada músculo en cada ejercicio. Estudios de unas 10 semanas, y pocos con más de 25 series. Es una versión previa a la revista. Leído con un lector de páginas.",
 "u": "https://sportrxiv.org/index.php/server/preprint/view/460",
 "c": "texto completo, con un lector de páginas"
+},
+"petre2021": {
+"a": "Petré et al. 2021",
+"t": "metaanálisis",
+"m": "27 estudios",
+"r": "La fuerza máxima de piernas subió menos con cardio solo en personas entrenadas (-0,35), y solo si iba en la misma sesión que las pesas (-0,66; en otra sesión, -0,10). En principiantes no hubo diferencia.",
+"l": "Mide solo sentadilla y prensa a una repetición, en personas de 18 a 40 años.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8053170/",
+"c": "texto completo"
 },
 "piering1993": {
 "a": "Piering et al. 1993",
@@ -782,6 +809,15 @@ const FUENTES = {
 "l": "Es su recomendación en una entrevista, leída en el resumen de otro sitio.",
 "u": "https://fitguide.blog/training/podcast-brad-schoenfeld-2/",
 "c": "a través de otro sitio"
+},
+"schumann2021": {
+"a": "Schumann et al. 2021",
+"t": "metaanálisis",
+"m": "43 estudios, 1.090 personas",
+"r": "Hacer pesas y cardio en vez de solo pesas no frenó el tamaño del músculo (-0,01) ni la fuerza máxima (-0,06). La fuerza explosiva sí bajó algo (-0,28), más si va en la misma sesión.",
+"l": "La mayoría de los estudios es con bicicleta o trote.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8891239/",
+"c": "texto completo"
 },
 "sdal2023": {
 "a": "Sødal Lena et al. 2023",
@@ -1201,6 +1237,26 @@ const NUMEROS = {
 "f": [
 "rauch2020",
 "bazvalle2019"
+]
+},
+"cardio_oms": {
+"q": "Minutos de cardio por semana",
+"v": "150 a 300, o 75 a 150 si es intenso",
+"e": "fuente",
+"n": "Es para la salud, de la Organización Mundial de la Salud. La app la muestra como referencia, no como meta.",
+"f": [
+"bull2020"
+]
+},
+"cardio_plan": {
+"q": "Cardio al final de las rutinas del plan",
+"v": "0, 10, 20 o 30 minutos, tú eliges",
+"e": "persona",
+"n": "Después de las pesas, como recomienda Jeff Nippard. Sumar cardio no frena el crecimiento del músculo; si ya entrenas hace tiempo y buscas fuerza de piernas, conviene hacerlo en otro momento. Las opciones de minutos las eligió el equipo de Woodgym.",
+"f": [
+"nippard_cardio",
+"schumann2021",
+"petre2021"
 ]
 }
 };

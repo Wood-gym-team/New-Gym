@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-29 | Hilo Claude "Agregar cardio a toda la app" | `claude/project-thread-yab2z6` | `app/cardio.js` (nuevo) y su paso por sesión, rutinas, plan, resumen y Progreso; 12 ejercicios nuevos |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
@@ -21,6 +22,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Cardio: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-29). Mirar que el temporizador avise con la pantalla apagada o la app atrás, y que los minutos queden bien al volver. Falta la versión mujer de las 12 animaciones: por ahora ella ve la del hombre. No se encontró un estudio abierto con los grados de rodilla al saltar la cuerda.
 - [ ] **Woodgym basada en ciencia: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-28, PR 261). Para mirar juntos: las metas por músculo de Italo siguen (glúteos e isquios ahora tienen 10 a 12 cada uno), y el porcentaje de los sustitutos se rehízo con método (`docs/parecido.md`).
 - [ ] **Técnica de 30 ejercicios sin fuente** (2026-12-28, lista en `docs/ciencia.md`): hace falta un libro, como el de la NSCA. Decidir también si se redibuja el rodillo de muñeca. Y que un kinesiólogo revise los músculos de apoyo y los reemplazos.
 - [ ] **Conector de IA: desplegar la función y que vea la temporada** (2026-12-28). El código ya tiene glúteos aparte y la fuerza nueva, pero falta publicarlo.
@@ -107,6 +109,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-29 · Claude (hilo "Agregar cardio a toda la app") · Cardio como un ejercicio más
+
+- **Qué pidió Francois:** cardio en toda la app, con animaciones y temporizador, de todo tipo. Vio un primer plan y lo encontró complicado: tiene que ser un ejercicio normal, «20 minutos de trotar». Después pidió poder darle play en tiempo real, con cronómetro o temporizador, y también escribir los minutos.
+- **12 ejercicios** con su animación, técnica y postura medida. Zona Cardio en Ejercicios, tipo Cardio en los filtros y «Aire libre» como lugar.
+- **Al entrenar:** minutos, Cronómetro o Temporizador, Empezar, Pausa y Terminar; o «Ya lo hice». Sigue contando si se recarga la app. Terminar la sesión con el cardio andando lo anota.
+- **En lo demás:** rutinas y entrenamiento rápido en minutos, «¿Cardio al final?» en el plan, adaptar la semana, resumen, sesiones anteriores, Progreso y el conector de IA. No toca series, metas, récords ni fuerza. La base de datos no cambia: es una serie en segundos con el RIR vacío.
+- **Pendiente:** el visto bueno de Francois para publicar, probarlo en iPhone y Android, y la versión mujer de las animaciones.
 
 ## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Se publica Woodgym basada en ciencia
 

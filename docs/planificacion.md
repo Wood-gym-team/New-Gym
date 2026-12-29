@@ -50,6 +50,10 @@ Un año es el largo clásico de un macrociclo (Evans 2019), como marco y no como
 - **Lo que tocó la persona no se rehace.** La app guarda cómo dejó cada rutina (`temporada.hue`). Al cambiar el objetivo rehace solo las que nadie tocó. Al cambiar de lugar, en las tocadas cambia solo lo que ahí no se puede hacer. Hay «Deshacer».
 - **Elegir uno mismo rinde parecido** (Rauch 2020, 17 personas, solo resumen; Baz-Valle 2019, 19 personas, donde rotar los ejercicios también subió la motivación). Que en la mezcla cada día de la app trabaje la mitad del cuerpo que más falta es criterio.
 
+## Cardio al final (Francois, 2026-12-29)
+
+«¿Cardio al final?»: No, 10, 20 o 30 minutos. Va después de las pesas en cada rutina que arma la app, dentro del tiempo por sesión que elegiste, y no suma series. En el gimnasio es trotadora y en los demás lugares, trote; se cambia como cualquier ejercicio. Que las pesas vayan primero es recomendación de Jeff Nippard. Sumar cardio no frena el crecimiento del músculo (Schumann 2021); en gente entrenada, la fuerza de piernas sube menos si va en la misma sesión (Petré 2021).
+
 ## Consejos
 
 Avisan, dicen de dónde salen y **nunca bloquean**. Se ven al crear el plan, en «Tu plan» y al editar una rutina. «Lo quiero así» los esconde.

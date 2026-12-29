@@ -6,7 +6,7 @@ let MARCADA = 0; // cuándo se marcó la última: el segundo toque de un doble t
 function marcarSerie(si) {
   const seg = enSeg(exIdOf(si)), n = logsFor(si).length, casilla = f => `[data-slot="${si}"] input.cell[data-set="${n}"][data-f="${f}"]`;
   if (malDe(si, n)) { S.enfocar = casilla(S.mal.f); return; }
-  if (seg) { cronoParar(si); S.draft.rir = null; if (!(S.draft.r > 0)) { S.msg = { cls: 'info', t: 'Faltan los segundos.', s: 'Anota cuántos segundos aguantaste o mídelos con el cronómetro.' }; return; } }
+  if (seg) { cronoParar(si); S.draft.rir = null; if (!(S.draft.r > 0)) { S.msg = { cls: 'info', t: 'Faltan los segundos.', s: 'Anota cuántos segundos aguantaste o mídelos con el cronómetro.' }; return; } if (esCardio(exIdOf(si))) S.draft.w = 0; }
   if (S.draft.w == null) {
     const carga = faltaCarga(si, n);
     S.msg = carga ? { cls: 'info', t: 'Faltan los kilos.', s: carga === 'lastre' ? 'Anota cuánto lastre usaste.' : 'Anota cuántos kilos te ayudó la banda.' } : null;
@@ -27,12 +27,14 @@ function marcarSerie(si) {
     }
   }
   if (!S.order.includes(si)) S.order.push(si);
-  audioListo(); anotarDescanso(si, nl); render.parcial = true; MARCADA = Date.now();
+  audioListo(); if (!esCardio(nl.ex) || S.restFin) anotarDescanso(si, nl); // sin cronómetro, el rato antes fue el cardio y no un descanso
+  render.parcial = true; MARCADA = Date.now();
+  if (esCardio(nl.ex)) delete S.pre[`${si}-${n}`]; // la próxima vez parte con los minutos de la rutina
   S.rirPide = null; if (S.pre[`${si}-${n}`]) delete S.pre[`${si}-${n}`].rir; // si después se borra, la que ocupe su lugar no lo hereda
   S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, rir: nl.rir, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
   S.msg = !conAyuda('mensajes') ? null : seg ? mensajeSeg(si) : feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
   const pn = conAyuda('mensajes') && !seg ? progressionNote(si) : null; if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
-  empezarDescanso(si);
+  if (esCardio(nl.ex)) { S.restEnd = null; S.restAt = null; S.restFin = null; avisoCallar(); } else empezarDescanso(si); // del cardio se pasa directo a lo que sigue
   S.draft = makeDraft(si); S.swap = null;
   const pb = biPartner(si);
   if (pb != null && !isDone(pb) && !cutSet().has(pb)) {
@@ -68,7 +70,7 @@ function deshacerSerie(si) {
     const volver = paraVolver(l); sacarSerie(l);
     // lo anotado queda en su fila: volver a marcarla es un toque
     if (l.ex === exIdOf(si)) ['w', 'r', 'rir'].forEach(f => { if (l[f] != null) preGuardar(si, logsFor(si).length, f, l[f]); });
-    avisoBreve('Serie desmarcada', volver);
+    avisoBreve(esCardio(l.ex) ? 'Desmarcado' : 'Serie desmarcada', volver);
   }
   S.draft = makeDraft(si);
 }
@@ -196,6 +198,7 @@ document.addEventListener('change', ev => {
   if (t.dataset && t.dataset.hs && S.hsVer) {
     const x = S.hsVer.series.find(y => y.id === t.dataset.hs), f = t.dataset.f, raw = t.value.trim();
     const v = raw === '' ? null : numeroIngresado(raw);
+    if (x && esCardio(x.ejercicio_id)) { const n = cardioOk(raw); if (n) { x.reps = n * 60; S.hsVer.cambio = true; enCola(() => DB.series.cambiar(x.id, { reps: x.reps })); } else render(); return; }
     if (!x || (v != null && (!Number.isFinite(v) || (v < 0 && (f !== 'peso' || !usaCuerpo(x.ejercicio_id)))))) { render(); return; }
     if (f === 'rir' && v == null && enSeg(x.ejercicio_id)) { render(); return; } // sin RIR se leería como segundos
     const que = v == null || f === 'rir' ? '' : fueraDeRango(f === 'peso' ? 'w' : 'r', f === 'peso' ? kgDe(v, x.unidad) : v, !x.drop_de && serieEnSeg(x.ejercicio_id, x.rir), x.unidad || 'kg');

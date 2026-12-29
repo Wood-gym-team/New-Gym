@@ -94,7 +94,7 @@ const LUGARES = [
 const LIVIANO_DESDE = 15, LIVIANO_HASTA = 40; // cargas livianas: 15 a 40 repeticiones cerca del fallo (Iversen 2021)
 const lugarDe = k => LUGARES.find(x => x.k === k) || LUGARES[0];
 const lugarEq = k => { const l = lugarDe(k), x = (S.lugares || {})[l.k]; return { eq: x ? x.eq : l.eq, banco: x?.banco === true }; };
-const lugarOk = (k, e) => { const { eq, banco } = lugarEq(k); return (!eq.length || FIL_EQ.some(x => eq.includes(x.k) && x.ok(e))) && !(banco && e.banco); };
+const lugarOk = (k, e) => { const { eq, banco } = lugarEq(k); return (e.eq === 'Aire libre' || !eq.length || FIL_EQ.some(x => eq.includes(x.k) && x.ok(e))) && !(banco && e.banco); };
 const lugarBase = () => lugarDe(S.lugarBase).k, lugarHoy = () => S.lugar || lugarBase();
 const lugarTxt = k => { const { eq, banco } = lugarEq(k); return (eq.length ? FIL_EQ.filter(x => eq.includes(x.k)).map(x => x.k === 'casa' ? 'Sin equipo' : x.n).join(', ') : 'Todo el equipo') + (banco ? ', sin banco' : ''); };
 const sinCarga = id => ['Sin máquina', 'Banda elástica'].includes(EX[id]?.eq) && !usaCuerpo(id) && !enSeg(id);
@@ -110,6 +110,7 @@ function lugarMejor(d, k, usados) {
   const a = EX[d.alts[0]]; if (!a) return null;
   const sirve = id => !usados.has(id) && lugarOk(k, EX[id]) && (!EX[id].dif || a.dif);
   const mio = d.alts.filter(sirve).sort((x, y) => ordenPar(d.alts[0], x) - ordenPar(d.alts[0], y))[0]; if (mio) return mio;
+  if (a.cardio) return [a.fuera, ...Object.keys(EX).filter(esCardio)].find(id => id && sirve(id)) || null; // la trotadora pasa a trote
   const lista = Object.keys(EX).filter(id => sirve(id) && EX[id].p.includes(a.p[0])).map(id => ({ id, o: ordenPar(d.alts[0], id) }));
   return lista.sort((x, y) => x.o - y.o)[0]?.id || null;
 }
@@ -126,6 +127,7 @@ function lugarPoner(k) {
     const id = lugarMejor(d, k, usados); if (id) { S.hoyEx[si] = id; usados.add(id); } else faltan.push(si);
   });
   faltan.forEach(si => {
+    if (slotCardio(DAY[si])) { S.sinLugar.push(si); return; }
     const m = exOf(si).p[0], n = nS(si), a = DAY.map((_, j) => j).filter(j => !faltan.includes(j) && !isDone(j) && exOf(j).p.includes(m) && nS(j) + n <= 6).sort((x, y) => nS(x) - nS(y))[0];
     S.sinLugar.push(si); if (a != null) { S.extra[a] = (S.extra[a] || 0) + n; S.lugMas[a] = (S.lugMas[a] || 0) + n; }
   });
@@ -147,10 +149,10 @@ function aplicarSemana() {
 function sesionAvisos() {
   const r = RUT[S.rut]; if (!r || r.libre || !DAY.length) return '';
   const l = lugarDe(lugarHoy()), tipo = S.semPuesta || 'normal', fuera = (S.sinLugar || []).filter(si => DAY[si]);
-  const solos = fuera.filter(si => !Object.keys(S.lugMas || {}).some(a => exOf(+a).p.includes(exOf(si).p[0])));
+  const solos = fuera.filter(si => !slotCardio(DAY[si]) && !Object.keys(S.lugMas || {}).some(a => exOf(+a).p.includes(exOf(si).p[0])));
   return `<div class="ses-lugar"><button class="lug-b" data-a="lugAbrir" aria-haspopup="dialog" aria-label="Hoy entrenas en: ${l.n}. Cambiar"><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg><b>${l.n}</b><span class="fold-chev" aria-hidden="true">›</span></button>
     ${tipo === 'normal' ? '' : `<button class="lug-b" data-a="semAbrir" aria-haspopup="dialog"><i class="tsem" aria-hidden="true"></i><b>${SEM_TIPOS[tipo].s}</b><span class="fold-chev" aria-hidden="true">›</span></button>`}</div>
-    ${Object.keys(S.hoyEx || {}).length && !S.logs.length ? `<p class="small muted ses-lugar-t">Cambiamos ${plural(Object.keys(S.hoyEx).length, 'ejercicio', 'ejercicios')} por otros para los mismos músculos, ${S.lugar === rutLugarDe(r) && S.lugar !== lugarBase() ? `porque esta rutina la haces en ${l.n.toLowerCase()}` : 'solo por hoy'}. Sin pesas, llega cerca del fallo: así rinden parecido.</p>` : ''}
+    ${Object.keys(S.hoyEx || {}).some(si => !slotCardio(DAY[si])) && !S.logs.length ? `<p class="small muted ses-lugar-t">Cambiamos ${plural(Object.keys(S.hoyEx).filter(si => !slotCardio(DAY[si])).length, 'ejercicio', 'ejercicios')} por otros para los mismos músculos, ${S.lugar === rutLugarDe(r) && S.lugar !== lugarBase() ? `porque esta rutina la haces en ${l.n.toLowerCase()}` : 'solo por hoy'}. Sin pesas, llega cerca del fallo: así rinden parecido.</p>` : ''}
     ${!r.auto && lugarHoy() !== rutLugarDe(r) ? `<button class="btn ghost block" data-a="lugRut" data-v="${r.id}:${lugarHoy()}">Hacer siempre «${esc(r.name)}» en ${l.n.toLowerCase()}</button>` : ''}
     ${solos.length ? `<div class="note warn"><b>Aquí no hay cómo entrenar ${esc([...new Set(solos.map(si => MUS[exOf(si).p[0]].toLowerCase()))].join(', '))}.</b><span>Queda pendiente para otro día de esta semana.</span></div>` : ''}`;
 }
@@ -182,9 +184,11 @@ const TEMP_DIAS = { 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 3, 4, 5]
 const tempSeries = f => f.obj === 'mantener' ? SERIES_MANTENER : SERIES_NIVEL[f.nivel];
 const tempMetas = f => Object.fromEntries(Object.keys(META_BASE).map(m => [m, [...tempSeries(f)]]));
 function tempArmar(f) {
-  const k = lugarBase(), cat = Object.fromEntries(Object.entries(EX).filter(([, e]) => lugarOk(k, e) && (k === 'gym' && !lugarEq(k).eq.length || e.b || !e.dif)));
-  const p = ArmarRutina.armar({ dias: Math.min(6, f.ds?.length || f.dias), minutos: f.min || SIN_TOPE, objetivo: f.obj === 'mantener' ? 'forma' : f.obj, series: tempSeries(f)[0], foco: f.foco || [], ondula: f.obj === 'fuerza', ...(f.modo === 'mix' ? { ya: tempPlan(tempMias(f)) } : {}), ...armarRitmo() }, { EX: cat, META: tempMetas(f) });
+  const k = lugarBase(), cat = Object.fromEntries(Object.entries(EX).filter(([, e]) => !e.cardio && lugarOk(k, e) && (k === 'gym' && !lugarEq(k).eq.length || e.b || !e.dif)));
+  const conCardio = f.cardio || 0, min = f.min && Math.max(TIEMPO_MIN, f.min - conCardio); // el cardio cabe en el tiempo que puso la persona
+  const p = ArmarRutina.armar({ dias: Math.min(6, f.ds?.length || f.dias), minutos: min || SIN_TOPE, objetivo: f.obj === 'mantener' ? 'forma' : f.obj, series: tempSeries(f)[0], foco: f.foco || [], ondula: f.obj === 'fuerza', ...(f.modo === 'mix' ? { ya: tempPlan(tempMias(f)) } : {}), ...armarRitmo() }, { EX: cat, META: tempMetas(f) });
   if (k !== 'gym') p.rutinas.forEach(r => r.slots.forEach(d => { if (sinCarga(d.alts[0])) d.liv = true; }));
+  if (conCardio) p.rutinas.forEach(r => { if (r.slots.length) r.slots.push(cardioSlot(conCardio, k)); });
   return p;
 }
 // ---------- Cuánto dura la sesión ----------
@@ -202,6 +206,10 @@ function tiempoHtml(n, a, p = '') {
 // Acorta una rutina propia hasta que quepa: saca una serie a la vez, del ejercicio cuyo músculo queda mejor cubierto en la semana.
 // El orden es criterio; que cada músculo no baje del mínimo antes que los demás viene de Iversen 2021.
 function tempAcortar(slots, max, plan) {
+  if (slots.some(slotCardio)) { // el cardio no se toca: se acortan las series
+    const pesas = slots.filter(d => !slotCardio(d)), fijo = rutMins(slots) - rutMins(pesas), q = tempAcortar(pesas, Math.max(1, max - fijo), plan);
+    return slots.map(d => slotCardio(d) ? { ...d } : q.find(x => x.id === d.id)).filter(Boolean);
+  }
   let xs = slots.map(d => ({ ...d }));
   const cubre = d => Math.min(...EX[d.alts[0]].p.map(m => (plan[m] || 0) / (META[m]?.[0] || PISO_SEM)));
   while (rutMins(xs) > max && xs.reduce((a, d) => a + d.sets, 0) > 1) {
@@ -275,7 +283,7 @@ const semanaEn7 = xs => Array.from({ length: 7 }, (_, d) => xs.filter(x => x.d =
 function tempSemanaHtml(f, xs) {
   return xs.map((x, i) => { const on = f.ver === i, mins = x.app ? minsArmado(x) : rutMins(x.slots);
     return `<div class="temp-dia"><button class="base-go" data-a="tempPon" data-v="ver:${i}" aria-expanded="${on}"><b class="temp-d">${SEM_L[x.d].slice(0, 3)}</b><span style="min-width:0"><b>${esc(x.n)}</b><span class="rut-meta small muted"><span>${plural(x.slots.length, 'ejercicio', 'ejercicios')}</span><span>~${mins}&nbsp;min</span>${f.modo === 'mix' ? `<span>${x.app ? 'De la app' : 'Tuya'}</span>` : ''}</span></span><span class="base-fl" aria-hidden="true">›</span></button>
-      ${on ? `<ol class="rut-exs">${x.slots.map(d => `<li><span>${esc(EX[d.alts[0]]?.n || d.name)}</span><span class="small muted nw">${d.sets} × ${rangoTxt(d, d.alts[0])}</span></li>`).join('')}</ol>` : ''}</div>`; }).join('');
+      ${on ? `<ol class="rut-exs">${x.slots.map(d => `<li><span>${esc(EX[d.alts[0]]?.n || d.name)}</span><span class="small muted nw">${dosisTxt(d)}</span></li>`).join('')}</ol>` : ''}</div>`; }).join('');
 }
 // por qué todavía no se puede crear
 const tempFalta = (f, xs) => f.modo !== 'app' && !tempAsig(f).some(l => l.length) ? (f.modo === 'mix' ? 'Pon al menos una rutina tuya en un día, o elige que la arme la app.' : 'Pon al menos una rutina en un día.') : f.modo !== 'yo' && !f.ds.length ? 'Elige al menos un día para la app.' : !xs.length ? 'No alcanza para armar una rutina. Suma minutos o equipo.' : '';
@@ -296,6 +304,7 @@ function tempNueva() {
       <section class="temp-q"><h2>¿Dónde entrenas?</h2><button class="lug-b" data-a="lugAbrir" data-v="base" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true">${lugarDe(lugarBase()).i}</svg><b>${lugarDe(lugarBase()).n}</b><span class="fold-chev" aria-hidden="true">›</span></button></section>` : ''}`}
     ${foco}
     ${edita && !app ? '' : `<section class="temp-q"><h2>¿Cuánto tiempo tienes por sesión?</h2>${tiempoHtml(f.min, 'tempPon', 'min:')}<p class="small muted" aria-live="polite">${edita ? '' : tempTiempoTxt(f)}</p></section>`}
+    ${app ? q('¿Cardio al final?', CARDIO_PLAN.map(n => filChip('tempPon', `cardio:${n}`, n ? `${n} min` : 'No', (f.cardio || 0) === n)).join(''), f.cardio ? `Después de las pesas, en las rutinas que arma la app. Lo cambias por el que quieras.` : '') : ''}
     ${q('¿Cuánto dura el plan?', [[8, '2 meses'], [12, '3 meses', 'Recomendado'], [24, '6 meses'], [52, '1 año']].filter(([k]) => k >= act).map(([k, n, s]) => chip('sem', k, n, s)).join(''), `Termina el ${fechaTxt(numDia(l + 7 * f.sem - 1))}.${largo}`)}
     ${edita ? tempEditaTxt(f) : `<section class="temp-q"><h2>Semanas de descarga</h2>${descHtml(t, 'tempPon', 'desc:')}</section>
     <div class="temp-res"><b>Así queda tu semana</b>${tempSemanaHtml(f, xs)}${cubre ? '<p class="small muted">Tus rutinas ya cubren lo que necesitas: la app no agrega nada.</p>' : ''}
@@ -312,7 +321,7 @@ function tempNueva() {
 
 // ---------- Cambiar el plan sin perder lo que la persona tocó ----------
 // Cómo dejó la app cada rutina que armó: si ya no calza, la persona la cambió y no se rehace
-const tempHuella = r => r.slots.map(d => [d.alts.join('/'), d.sets, d.reps.join('-')].join(':')).join('|');
+const tempHuella = r => r.slots.map(d => [d.alts.join('/'), d.sets, d.reps.join('-'), ...(d.min ? [d.min] : [])].join(':')).join('|');
 const tempTocada = id => { const r = RUT.find(x => x.id === id), h = S.temporada?.hue?.[id]; return !!r && h != null && h !== tempHuella(r); };
 const tempHuellas = (ids, antes = {}) => Object.fromEntries(ids.map(id => { const r = RUT.find(x => x.id === id); return [id, antes[id] ?? (r ? tempHuella(r) : '')]; }));
 // Rehace las que la app armó y nadie tocó. Las tocadas se quedan; con «lugar», solo cambian los ejercicios que ahí no se pueden hacer
@@ -333,7 +342,7 @@ function tempEditaTxt(f) {
   const t = S.temporada, noms = ids => lista(ids.map(id => esc(RUT.find(r => r.id === id).name))), hay = (t.rut || []).filter(id => RUT.some(r => r.id === id)), si = tempCambia(f) ? hay.filter(id => !tempTocada(id)) : [], no = hay.filter(id => tempTocada(id));
   return `<div class="temp-res"><b>Qué cambia</b><ul class="small">${si.length ? `<li>La app rehace ${noms(si)}.</li>` : ''}${no.length ? `<li>${noms(no)} ${no.length > 1 ? 'quedan' : 'queda'} como ${no.length > 1 ? 'las' : 'la'} dejaste.</li>` : ''}<li>${hay.length && !si.length ? 'Tus rutinas no cambian. ' : ''}Sigues en la semana ${tempActual()?.n || 1} (${rangoSem(lunesHoy())}), con tus mismos días y tu avance.</li></ul></div>`;
 }
-const tempCambia = f => { const t = S.temporada; return ['obj', 'nivel', 'min'].some(k => f[k] !== t[k]) || (f.foco || []).join() !== (t.foco || []).join(); };
+const tempCambia = f => { const t = S.temporada; return ['obj', 'nivel', 'min'].some(k => f[k] !== t[k]) || (f.cardio || 0) !== (t.cardio || 0) || (f.foco || []).join() !== (t.foco || []).join(); };
 // Para deshacer: rutinas, plan y metas como estaban
 function tempCopia() {
   const ruts = RUT.filter(r => !interna(r)).map(r => [r.id, JSON.stringify(r.slots)]), t = S.temporada, metas = metasPropias();
@@ -521,7 +530,7 @@ function tempInicio() {
 // ---------- Botones ----------
 const tempGuardar = t => { S.temporada = t; enCola(() => DB.ajustes.guardar({ temporada: t })); };
 // Los ejercicios de una rutina armada, listos para guardar
-const slotsDe = r => r.slots.map(d => ({ ...nuevoSlot(d.alts[0]), sets: d.sets, reps: [...d.reps], alts: d.alts.filter(x => EX[x]), ...(d.liv ? { liv: true } : {}) }));
+const slotsDe = r => r.slots.map(d => ({ ...nuevoSlot(d.alts[0]), sets: d.sets, reps: [...d.reps], alts: d.alts.filter(x => EX[x]), ...(d.min ? { min: d.min } : {}), ...(d.liv ? { liv: true } : {}) }));
 // Cada ejercicio nuevo hereda el lugar (id) de uno del mismo músculo: así lo que ya hiciste esta semana sigue contando
 function ponerSlots(r, nuevos) {
   const viejos = [...r.slots], saca = f => { const i = viejos.findIndex(f); return i < 0 ? null : viejos.splice(i, 1)[0].id; };
@@ -545,7 +554,7 @@ const TEMP_ACC = {
     else if (c === 'modo' && TEMP_MODOS[x] && x !== f.modo) { f.modo = x; f.ver = null; f.ds = x === 'mix' ? tempLibres(f, Math.max(1, Math.min(3, 4 - tempAsig(f).filter(l => l.length).length))) : [...TEMP_DIAS[3]]; if (x !== 'yo' && !f.min && !S.tiempoOtro) f.min = 60; }
     else if (c === 'dia') { f.ds = f.ds.includes(+x) ? f.ds.filter(d => d !== +x) : [...f.ds, +x].sort((a, b) => a - b); f.ver = null; }
     else if (c === 'foco') { f.foco = f.foco.includes(x) ? f.foco.filter(z => z !== x) : f.foco.length < 2 ? [...f.foco, x] : f.foco; if (f.foco.length === 2 && !f.foco.includes(x)) avisoBreve('Puedes elegir hasta 2'); f.ver = null; }
-    else if (c === 'ver') f.ver = f.ver === +x ? null : +x; else if (c === 'todas') f.todas = true; else if (c === 'sem') f.sem = +x; else if (c === 'min') f.min = tiempoOk(x);
+    else if (c === 'ver') f.ver = f.ver === +x ? null : +x; else if (c === 'todas') f.todas = true; else if (c === 'sem') f.sem = +x; else if (c === 'min') f.min = tiempoOk(x); else if (c === 'cardio' && CARDIO_PLAN.includes(+x)) f.cardio = +x;
     else if (c === 'desc' && DESCARGA_CADA.includes(+x)) f.desc = +x;
   },
   tempDia(v) { const f = S.tempF, i = v.lastIndexOf(':'), id = v.slice(0, i), d = +v.slice(i + 1); if (!f) return; f.asig = tempAsig(f); f.asig[d] = f.asig[d].includes(id) ? f.asig[d].filter(x => x !== id) : [...f.asig[d], id]; if (f.modo === 'mix' && f.asig[d].length) f.ds = f.ds.filter(x => x !== d); f.ver = null; },
@@ -558,7 +567,7 @@ const TEMP_ACC = {
   tempAjustar() { const t = S.temporada; if (!t) return; S.tempF = { ...t, modo: t.modo || (t.rut ? 'app' : 'yo'), foco: [...(t.foco || [])], min: t.min || 0, edita: true }; S.tiempoOtro = false; S.pag = 'temporada'; window.scrollTo(0, 0); },
   tempGuardaCambios() {
     const f = S.tempF, t = S.temporada; if (!f?.edita || !t) return;
-    const volver = tempCopia(), cambia = tempCambia(f), u = { ...t, obj: f.obj, nivel: f.nivel, sem: f.sem, min: f.min, foco: f.foco }, semanas = tempFijar(), sube = { semanas };
+    const volver = tempCopia(), cambia = tempCambia(f), u = { ...t, obj: f.obj, nivel: f.nivel, sem: f.sem, min: f.min, foco: f.foco, cardio: f.cardio || 0 }, semanas = tempFijar(), sube = { semanas };
     if (cambia && t.rut) { META = tempMetas(u); sube.metas = metasPropias(); u.mas = {}; const tocadas = tempRearmar(u); u.hue = tempHuellas(t.rut, tocadas); useDay(S.rut); }
     sube.temporada = S.temporada = u; S.tempF = null; enCola(() => DB.ajustes.guardar(sube)); rehacerPend(); armarComodin(); planVer(); avisoBreve('Plan actualizado', volver);
   },
@@ -590,7 +599,7 @@ const TEMP_ACC = {
     }
     if (p?.rutinas.some(r => r.slots.length)) {
       const con = p.rutinas.map((r, k) => ({ r, k })).filter(x => x.r.slots.length), ids = guardarRutinas(con.map(x => x.r), true), idDe = Object.fromEntries(con.map((x, i) => [x.k, ids[i]]));
-      Object.assign(t, { rut: ids, k: con.map(x => x.k), ds: f.ds, foco: f.foco, lugar: lugarBase(), metasAntes: metasPropias(), semAntes: antes, hue: tempHuellas(ids) });
+      Object.assign(t, { rut: ids, k: con.map(x => x.k), ds: f.ds, foco: f.foco, ...(f.cardio ? { cardio: f.cardio } : {}), lugar: lugarBase(), metasAntes: metasPropias(), semAntes: antes, hue: tempHuellas(ids) });
       f.ds.forEach((d, i) => { const id = idDe[i % p.rutinas.length]; if (id) S.semana[d].push(id); });
       META = tempMetas(f); sube.metas = metasPropias(); sube.semana = S.semana;
     }
