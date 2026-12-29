@@ -92,7 +92,7 @@ Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporad
 
 ## Adaptar la semana (Franco, 2026-12-29)
 
-«¿Puedes menos días esta semana?», en Inicio y en Entrenamiento, cualquier día. Se eligen los días que quedan y los minutos, y la app reparte lo que falta (`app/adaptar.js`). Vale hasta el domingo y las rutinas guardadas no cambian.
+«¿Puedes menos días esta semana?», en Entrenamiento, cualquier día. Se eligen los días que quedan y los minutos, y la app reparte lo que falta (`app/adaptar.js`). Vale hasta el domingo y las rutinas guardadas no cambian.
 
 | Regla | Respaldo |
 |---|---|
@@ -105,7 +105,7 @@ Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporad
 
 - **No hay acuerdo entre los expertos:** Barbell Logic prefiere mover o saltar la sesión perdida antes que apretar la semana. Por eso el tiempo por día lo pone la persona y parte en el de siempre: no arma sesiones dobles.
 - **La fuerza** mejora algo más con más días: una semana corta no la frena, pero no conviene como costumbre.
-- **La meta de la semana no baja.** Si no se alcanza a cubrir, Cumplimiento lo muestra tal cual. Para bajarla está la semana corta.
+- **La meta de la semana no baja.** Si no se alcanza a cubrir, Cumplimiento lo muestra tal cual. Solo baja en una semana de descarga.
 - **Se rearma sola:** se guardan los días y los minutos, no el reparto. Lo que no se hizo el viernes pasa al sábado.
 - Usa los ejercicios de tus rutinas, para seguir desde tu último peso. Si ese día hay rutinas de dos lugares, salen dos sesiones y comparten el tiempo.
 

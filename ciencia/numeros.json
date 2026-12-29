@@ -220,7 +220,7 @@
   },
   {
    "id": "minima",
-   "que": "La semana corta",
+   "que": "La semana con poco tiempo",
    "valor": "1 serie por ejercicio, con el mismo peso",
    "estado": "fuente",
    "fuentes": [

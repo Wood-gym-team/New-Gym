@@ -1096,8 +1096,6 @@ main.app.pasando { opacity: 0; }
 .ruta .fin::before { background: none; border: 2px solid var(--muted); box-sizing: border-box; }
 .ruta .fin::after { display: none; }
 .ruta-ir { position: absolute; inset: -6px 0 6px; border: 0; background: none; }
-.temp-barra { height: 6px; margin-top: var(--e3); border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--neutro) 45%, transparent); }
-.temp-barra i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
 .temp-cab { display: grid; gap: var(--e1); }
 .temp-que { margin: var(--e3) 0; padding-left: 1.2em; font-size: var(--t-texto); line-height: 1.45; }
 .temp-que li + li { margin-top: var(--e1); }
@@ -1132,10 +1130,7 @@ main.app.pasando { opacity: 0; }
 .desc-fs span { display: flex; align-items: center; gap: var(--e2); }
 .sem-op { width: 100%; border-top: 1px solid var(--line); }
 .sem-op.on { background: var(--accent-soft); border-radius: 12px; }
-.lug-e.sem-op > .sem-pts, .lug-e.sem-op > .fold-chev { flex: none; }
-.sem-pts { display: flex; gap: var(--e1); }
-.sem-pts i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
-.sem-pts i.on { background: var(--accent); border-color: var(--accent); }
+.lug-e.sem-op > .fold-chev { flex: none; }
 .pl-cab { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; scroll-margin-top: 128px; }
 .pl-cab.sola { grid-template-columns: 1fr; padding-bottom: var(--e2); }
 .pl-tipo { color: var(--warn); }
@@ -2820,7 +2815,7 @@ const confirmarSalida = () => confirm('Tienes una sesión en curso. Si sales, se
 // ejercicio activo, y al volver guarda y dibuja. Devuelven true si llamaron a otro botón, que ya lo hizo.
 const NAV_ACC = {
   // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-  tab(v) { S.pag = null; S.planSem = null; S.semVer = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
+  tab(v) { S.pag = null; S.planSem = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
   home() { S.home = true; window.scrollTo(0, 0); },
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
@@ -3201,7 +3196,6 @@ function render() {
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.cambia != null && (vista === 'sesion' || editando) && DAY[S.cambia] ? cambiaSheet() : ''}
   ${S.lugVer ? lugarSheet() : ''}
-  ${S.semVer != null ? semSheet() : ''}
   ${S.adF ? adaptaSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.semAgrega != null ? semAgregaSheet() : ''}
