@@ -113,6 +113,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Por qué:** Francois vio raro que para el jalón al pecho saliera el jalón con banda antes que las dominadas. El porcentaje mide el gesto y la banda lo copia mejor; no miraba si se le puede ir subiendo el peso.
 - **Qué:** regla aparte en `app/parecido.js` (`seCarga`, `cuestaSubir`, `grupo`), sin tocar los pesos de la ecuación. En la ventana salen en «Con banda o tu propio cuerpo». Cambió el orden en 87 ejercicios. También en rutinas base, las que arma la app y el lugar de hoy.
 - **Matiz:** la idea de que la banda estimula muy poco la espalda no calza con los estudios encontrados, a igual esfuerzo. El motivo del cambio es la progresión. Fuentes y lo que es criterio: `docs/parecido.md`.
+- **También:** al escribir los minutos por sesión dos veces seguidas, un dibujo pendiente podía borrar el segundo número. Lo encontró una prueba en GitHub que a veces fallaba.
 - **Pendiente:** que Francois decida si se publica el PR 261. PR 261.
 
 ## 2026-12-29 · Hilo Claude "Planificar Woodgym basada en ciencia" · Auditoría de la interfaz del PR 261

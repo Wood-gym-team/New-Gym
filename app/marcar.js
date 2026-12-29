@@ -164,6 +164,7 @@ function selSlot(ev) {
   const j = +c.dataset.slot; if (j === S.si) return;
   S.si = j; S.draft = makeDraft(j); S.swap = null; S.msg = null; S.showWhy = false;
 }
+let tminDibujo; // el dibujo pendiente de la casilla de minutos; si sigue escribiendo se cancela, para no borrarle el número
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.id === 'guiaReserva') {
@@ -171,7 +172,7 @@ document.addEventListener('change', ev => {
     return;
   }
   // se anota sin dibujar todavía: si salió de la casilla tocando un botón, dibujar ahora se comería ese toque
-  if (t.dataset && t.dataset.tmin) { const [a, p] = t.dataset.tmin.split(','); (TEMP_ACC[a] || ADAPTA_ACC[a])(p + tiempoOk(t.value)); setTimeout(render, 250); return; }
+  if (t.dataset && t.dataset.tmin) { const [a, p] = t.dataset.tmin.split(','); (TEMP_ACC[a] || ADAPTA_ACC[a])(p + tiempoOk(t.value)); clearTimeout(tminDibujo); tminDibujo = setTimeout(render, 250); return; }
   if (t.id === 'avisoVol') { avisoGuardar({ volumen: +t.value }); audioListo(); avisoDescanso(); return; }
   if (t.id === 'temaCuenta') {
     aplicarTema(t.value);
@@ -273,6 +274,7 @@ document.addEventListener('focusout', ev => {
   if (renderPendiente && !esCasilla(ev.relatedTarget)) setTimeout(() => { if (renderPendiente && !esCasilla(document.activeElement)) { renderPendiente = false; render(); } }, 0);
 });
 document.addEventListener('input', ev => {
+  if (ev.target.dataset?.tmin) { clearTimeout(tminDibujo); return; }
   const fila = ev.target.dataset && ev.target.dataset.set != null && ev.target.closest('.sl-row.cur');
   if (fila) {
     const box = fila.querySelector('.pct-box'), sc = ev.target.closest('[data-slot]'); if (!box || !sc) return;
