@@ -1057,7 +1057,7 @@ const NUMEROS = {
 ]
 },
 "minima": {
-"q": "La semana corta",
+"q": "La semana con poco tiempo",
 "v": "1 serie por ejercicio, con el mismo peso",
 "e": "fuente",
 "n": "Mantiene hasta 32 semanas en adultos jóvenes. En personas mayores hacen falta 2 a 3 series y 2 sesiones.",

@@ -109,6 +109,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Un plan que no recordaba y «semana corta»
+
+- Francois vio en la app publicada un plan que no recordaba y «semana corta». Revisado el código: un plan se guarda solo al tocar «Empezar mi plan», y esa semana, al elegir «Casi sin tiempo». La vista previa de un PR usa la misma cuenta y la misma base que la app publicada: lo que se prueba ahí queda guardado.
+- Ahora el plan dice cuándo se creó, «Quitar este plan» está a la vista, y una semana distinta dice qué haces, por qué y se deshace con un toque.
+- Pendiente: que Francois lo vea.
+
 ## 2026-12-29 · Claude (hilo "Agregar cardio a toda la app") · Cardio como un ejercicio más
 
 - **Qué pidió Francois:** cardio en toda la app, con animaciones y temporizador, de todo tipo. Vio un primer plan y lo encontró complicado: tiene que ser un ejercicio normal, «20 minutos de trotar». Después pidió poder darle play en tiempo real, con cronómetro o temporizador, y también escribir los minutos.

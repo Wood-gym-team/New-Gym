@@ -1071,6 +1071,13 @@ const PRUEBAS = {
     igual([await ver('suave'), await ver('minima')], [['221112', 6, '2-4', 0, false, true, true], ['111111', 4, '1-2', 0, false, true, true]], 'series, meta, reserva, pendientes, peso');
     igual(await pg.evaluate(() => { act('tempTipo', 'normal'); return [semTipo(), musSemana(lunesDe(new Date())).find(x => x.m === 'pecho').b]; }), ['normal', 12], 'vuelve a lo normal');
   },
+  async 'plan: nadie lo crea por la persona, se quita sin abrir los detalles, y una semana con poco tiempo se entiende y se deshace'({ pg }) {
+    igual(await pg.evaluate(async () => {
+      const sin = S.temporada; act('tempTipo', 'minima'); act('tab', 'hoy'); const l = () => document.querySelector('.sem-lin').textContent, x = [sin, S.temporada, /1 serie por ejercicio.*Casi sin tiempo/.test(l()), /semana corta/i.test(document.body.textContent)];
+      document.querySelector('[data-a="semNormal"]').click(); await cola; x.push(semTipo(), /Cambió tu semana/.test(l()));
+      act('tempAbrir'); act('tempCrear'); await cola; const n = RUT.length; x.push(/Lo creaste el/.test(document.querySelector('.temp-pag').textContent), !!document.querySelector('[data-a="tempTerminar"]')); act('tempTerminar'); act('tempTerminar', 'si'); await cola; return [...x, S.temporada, RUT.length === n];
+    }), [null, null, true, false, 'normal', true, true, true, null, true], 'plan y semana');
+  },
   async 'temporada: la descarga llega cada 8, se adelanta y se posterga; quien empieza no la tiene'({ pg }) {
     igual(await pg.evaluate(() => {
       const t = (nivel, semanas = {}) => { S.semanas = Object.fromEntries(Object.entries(semanas).map(([n, v]) => [claveDia(lunesHoy() + 7 * (n - 1)), v])); return tempSemanas({ obj: 'musculo', nivel, sem: 17, inicio: claveDia(lunesHoy()) }).map(x => x.tipo[0]).join(''); };
@@ -1127,7 +1134,7 @@ const PRUEBAS = {
   async 'temporada: el botón atrás del celular vuelve del formulario al plan, y terminar pregunta y se puede cancelar'({ pg }) {
     await pg.evaluate(() => { act('tempAbrir'); }); await espera(200); await pg.goBack(); await espera(300);
     igual(await pg.evaluate(() => [S.tab, S.pag ?? null]), ['hoy', null], 'vuelve a Entrenamiento');
-    igual(await pg.evaluate(() => { act('tempAbrir'); act('tempCrear'); act('planMas'); act('tempTerminar'); const a = !!document.querySelector('[data-a="tempTerminar"][data-v="no"]'); act('tempTerminar', 'no'); return [a, !!S.temporada, document.querySelectorAll('[data-a="tempTerminar"]').length]; }), [true, true, 1], 'seguir con el plan');
+    igual(await pg.evaluate(() => { act('tempAbrir'); act('tempCrear'); act('tempTerminar'); const a = !!document.querySelector('[data-a="tempTerminar"][data-v="no"]'); act('tempTerminar', 'no'); return [a, !!S.temporada, document.querySelectorAll('[data-a="tempTerminar"]').length]; }), [true, true, 1], 'seguir con el plan');
   },
   async 'al bajar en una ventana, la ✕ no queda encima de un botón'({ pg }) {
     await pg.evaluate(() => { act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot('sentadilla')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); act('cambia', '0'); }); await espera(500);
