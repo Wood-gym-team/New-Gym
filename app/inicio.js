@@ -5,12 +5,11 @@
 function viewInicioApp() {
   // siempre esta semana: mirar otra, en su página, no cambia el número de Inicio (Franco 2026-12-26)
   const d = cumpDatos(11, 1), { W, musR, col } = d, nueva = sinEntrenar();
+  // nada del plan ni de la semana: eso va en Entrenamiento (Francois 2026-12-29: «el inicio es solamente cosas más generales»)
   // Inicio muestra solo los resúmenes; cada recuadro abre su propia página con ‹ para volver (Italo 2026-12-21;
   // antes llevaba a la pestaña Progreso o abría una ventana encima)
   return `
     ${hoyTarjeta()}
-    ${semanaLinea()}
-    ${tempInicio()}
     ${fuerzaMini()}
     <section class="inicio-seccion">
       <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">

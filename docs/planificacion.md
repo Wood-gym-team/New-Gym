@@ -92,7 +92,7 @@ Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporad
 
 ## Adaptar la semana (Franco, 2026-12-29)
 
-«¿Puedes menos días esta semana?», en Inicio y en Entrenamiento, cualquier día. Se eligen los días que quedan y los minutos, y la app reparte lo que falta (`app/adaptar.js`). Vale hasta el domingo y las rutinas guardadas no cambian.
+«¿Puedes menos días esta semana?», en Entrenamiento, cualquier día. Se eligen los días que quedan y los minutos, y la app reparte lo que falta (`app/adaptar.js`). Vale hasta el domingo y las rutinas guardadas no cambian.
 
 | Regla | Respaldo |
 |---|---|

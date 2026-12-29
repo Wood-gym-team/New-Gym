@@ -152,6 +152,7 @@ function sesionAvisos() {
   const solos = fuera.filter(si => !slotCardio(DAY[si]) && !Object.keys(S.lugMas || {}).some(a => exOf(+a).p.includes(exOf(si).p[0])));
   return `<div class="ses-lugar"><button class="lug-b" data-a="lugAbrir" aria-haspopup="dialog" aria-label="Hoy entrenas en: ${l.n}. Cambiar"><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg><b>${l.n}</b><span class="fold-chev" aria-hidden="true">›</span></button>
     ${tipo === 'normal' ? '' : `<span class="lug-b"><i class="tsem" aria-hidden="true"></i><b>${SEM_TIPOS[tipo].s}</b></span>`}</div>
+    ${r.auto || S.logs.length ? '' : vueltaHtml()}
     ${Object.keys(S.hoyEx || {}).some(si => !slotCardio(DAY[si])) && !S.logs.length ? `<p class="small muted ses-lugar-t">Cambiamos ${plural(Object.keys(S.hoyEx).filter(si => !slotCardio(DAY[si])).length, 'ejercicio', 'ejercicios')} por otros para los mismos músculos, ${S.lugar === rutLugarDe(r) && S.lugar !== lugarBase() ? `porque esta rutina la haces en ${l.n.toLowerCase()}` : 'solo por hoy'}. Sin pesas, llega cerca del fallo: así rinden parecido.</p>` : ''}
     ${!r.auto && lugarHoy() !== rutLugarDe(r) ? `<button class="btn ghost block" data-a="lugRut" data-v="${r.id}:${lugarHoy()}">Hacer siempre «${esc(r.name)}» en ${l.n.toLowerCase()}</button>` : ''}
     ${solos.length ? `<div class="note warn"><b>Aquí no hay cómo entrenar ${esc([...new Set(solos.map(si => MUS[exOf(si).p[0]].toLowerCase()))].join(', '))}.</b><span>Queda pendiente para otro día de esta semana.</span></div>` : ''}`;
@@ -405,10 +406,11 @@ const fuentesHtml = ks => `<details class="small fte"><summary>¿De dónde sale?
 
 // ---------- Esta semana ----------
 const flechaMini = '<span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>';
-// Una sola línea en Inicio y en Rutinas para todo lo que cambia una semana: antes había dos parecidas y no se
+// Una sola línea, en Rutinas, para todo lo que cambia una semana: antes había dos parecidas y no se
 // sabía cuál tocar (2026-12-29)
 function semanaLinea() {
-  if (sinRutinas() || hayVuelta()) return '';
+  if (sinRutinas()) return '';
+  if (hayVuelta()) return vueltaHtml();
   const T = SEM_TIPOS[semTipo()], salto = semTipo() === 'normal' && !adaptaHoy() && adaptaPuede() ? rutSaltadas().map(x => x.r.name) : [];
   // se dice qué haces y por qué, y se vuelve con un toque: «esta es una semana corta» no se entendía (Francois 2026-12-29)
   if (semTipo() !== 'normal' && !adaptaHoy()) return `<section class="inicio-seccion temp-aviso sem-lin"><b>${T.h}</b><span class="small muted">${T.p}</span>
@@ -438,12 +440,6 @@ function tempRuta(t = S.temporada) {
   const quedan = ini + ver.length < ts.length;
   return `<ol class="ruta">${ver.map(fila).join('')}<li class="fin"><b>${quedan ? `Hasta la semana ${t.sem}` : 'Fin del plan'}</b><small>${fechaCorta(tempFin(t))}</small></li></ol>
     ${largo ? `<button class="btn ghost block" data-a="tempRutaVer" aria-expanded="${!!S.rutaTodo}">${S.rutaTodo ? 'Ver menos' : `Ver las ${t.sem} semanas`}</button>` : ''}`;
-}
-// En Inicio, solo cuánto llevas: el título de arriba ya dice «semana 3 de 12»
-const tempBarra = (a, t) => `<div class="temp-barra" aria-hidden="true"><i style="width:${Math.round(100 * a.n / t.sem)}%"></i></div>`;
-function tempProxima(t) { // cuánto falta para la descarga que viene
-  const x = tempDescargas(t).find(x => x.l > lunesHoy()), n = x && (x.l - lunesHoy()) / 7;
-  return !x ? '' : n === 1 ? 'la próxima semana es de descarga' : `descarga del ${rangoSem(x.l)}`;
 }
 // ---------- El plan dentro de Rutinas (Francois 2026-12-29: «que uno las vea ahí mismo y poder modificar ahí mismo») ----------
 // La semana que se está mirando en la pizarra: con un plan se pasa a otras con las flechas; sin plan, siempre esta
@@ -489,7 +485,7 @@ function planTarjeta() {
   return `<section class="inicio-seccion temp-pag"><div class="temp-cab"><b class="temp-n">${a ? 'Tu plan' : 'Terminaste tu plan'}</b>
       <span class="small muted">${TEMP_OBJ[t.obj][0]} · ${a ? (falta ? `${falta > 1 ? 'quedan' : 'queda'} ${plural(falta, 'semana', 'semanas')}` : 'última semana') : `fue hasta el ${fechaTxt(numDia(tempFin(t)))}`}</span>
       <span class="small muted">${t.creado ? `Lo creaste el ${fechaCorta(numClave(t.creado))}` : `Empezó el ${fechaCorta(numClave(t.inicio))}`}</span></div>
-    ${a ? tempSubirHtml() : ''}${tempOtroLugar(t) ? tempRehacerHtml() : ''}
+    ${a && !hayVuelta() ? tempSubirHtml() : ''}${tempOtroLugar(t) ? tempRehacerHtml() : ''}
     ${tempRuta()}
     ${a ? consejosHtml(consejosDelPlan(), 'plan') : ''}
     <button class="btn block" data-a="${a ? 'tempAjustar' : 'tempAbrir'}">${a ? 'Cambiar mi plan' : 'Crear otro plan'}</button>
@@ -509,14 +505,11 @@ function tempSubirHtml() {
 }
 const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
 const lista = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${/^h?i(?!e)/i.test(xs.at(-1)) ? 'e' : 'y'} ${xs.at(-1)}`;
-// En Inicio: lo que pide una decisión y, debajo, la temporada en una línea
-function tempInicio() {
-  const t = S.temporada, a = tempActual(), v = hayVuelta(), tipo = semTipo();
-  const vuelta = v ? `<section class="inicio-seccion temp-aviso"><b>Llevas ${v} días sin entrenar</b><span class="small muted">Lo más seguro es volver con la mitad de las series esta semana y un 30 % menos la próxima.</span>
-      <div class="temp-bs"><button class="btn" data-a="tempVuelta" data-v="si">Volver de a poco</button><button class="btn ghost" data-a="tempVuelta" data-v="no">Hacerla completa</button></div>${fuentesHtml(['caterisano2019'])}</section>` : '';
-  return `${vuelta}${t && a && tempOtroLugar(t) ? tempRehacerHtml() : ''}${v ? '' : tempSubirHtml()}
-    <section class="inicio-seccion"><button class="temp-mini" data-a="tempVer"><span><b>${!t ? 'Planificación de entrenamiento' : a ? `Tu plan: semana ${a.n} de ${t.sem}` : 'Terminaste tu plan'}</b><span class="small muted">${!t ? (tipo === 'normal' ? 'Rutinas y calendario según lo que buscas' : SEM_TIPOS[tipo].h) : a ? `${[rangoSem(lunesHoy()), tipo === 'normal' ? tempProxima(t) : SEM_TIPOS[tipo].n.toLowerCase()].filter(Boolean).join(' · ')}` : 'Mira cómo te fue y crea otro'}</span></span>${flechaMini}</button>
-    ${t && a ? tempBarra(a, t) : ''}</section>`;
+// Después de parar 14 días o más. Sale en Entrenamiento y al abrir la rutina, para que nadie empiece sin verlo
+function vueltaHtml() {
+  const v = hayVuelta(); if (!v) return '';
+  return `<section class="inicio-seccion temp-aviso"><b>Llevas ${v} días sin entrenar</b><span class="small muted">Lo más seguro es volver con la mitad de las series esta semana y un 30 % menos la próxima.</span>
+      <div class="temp-bs"><button class="btn" data-a="tempVuelta" data-v="si">Volver de a poco</button><button class="btn ghost" data-a="tempVuelta" data-v="no">Hacerla completa</button></div>${fuentesHtml(['caterisano2019'])}</section>`;
 }
 
 // ---------- Botones ----------
@@ -609,8 +602,6 @@ const TEMP_ACC = {
   semNormal() { TEMP_ACC.tempTipo('normal'); },
   tiempoOtro() { S.tiempoOtro = true; },
   tiempoFijo(v) { const [a, x] = v.split('|'); S.tiempoOtro = false; (TEMP_ACC[a] || ADAPTA_ACC[a])(x); },
-  // con plan, va a sus rutinas; sin plan, a crearlo
-  tempVer() { if (S.temporada) planVer(); else TEMP_ACC.tempAbrir(); },
   planSem(v) { S.planSem = +v === lunesHoy() ? null : +v; S.semDia = null; S.rutVer = null; },
   planIr(v) { TEMP_ACC.planSem(v); planSubir(); },
   planMas() { S.planMas = !S.planMas; S.tempFinConf = false; },

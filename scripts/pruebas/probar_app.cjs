@@ -1029,7 +1029,7 @@ const PRUEBAS = {
       const meta = JSON.stringify(META);
       // dos semanas después: la misma temporada, que partió hace 14 días, y ahora entrena en el gimnasio
       S.temporada = { ...t, inicio: claveDia(lunesHoy() - 14) }; const n = tempActual().n, antes = suyas().map(r => r.id).join();
-      act('lugAbrir', 'base'); act('lugIr', 'gym'); act('lugCerrar'); S.pag = null; act('tab', 'inicio');
+      act('lugAbrir', 'base'); act('lugIr', 'gym'); act('lugCerrar'); S.pag = null; act('tab', 'hoy');
       const ofrece = !!document.querySelector('[data-a="tempRehacer"]'); act('tempRehacer');
       const gym = suyas().some(r => r.slots.some(d => !EX[d.alts[0]].casa)), queda = !document.querySelector('[data-a="tempRehacer"]');
       await cola; const a = await DB.ajustes.leer();
@@ -1086,8 +1086,8 @@ const PRUEBAS = {
   },
   async 'temporada: después de parar 14 días propone volver de a poco, y al cumplir propone sumar una serie'({ pg }) {
     igual(await pg.evaluate(() => {
-      const A = ACTIV, hoy = diaNum(new Date()); ACTIV = { ...A, dias: new Map([[hoy - 20, { n: 5, ex: new Set(), mus: {} }]]), sem: new Map() }; act('tab', 'inicio');
-      const ve = !!document.querySelector('[data-a="tempVuelta"]'); act('tempVuelta', 'si'); const x = [ve, semTipo(), semTipo(lunesHoy() + 7), semTipo(lunesHoy() + 14), !document.querySelector('[data-a="tempVuelta"]')];
+      const A = ACTIV, hoy = diaNum(new Date()); ACTIV = { ...A, dias: new Map([[hoy - 20, { n: 5, ex: new Set(), mus: {} }]]), sem: new Map() }; act('tab', 'inicio'); const ini = !document.querySelector('[data-a="tempVuelta"]'); act('tab', 'hoy');
+      const ve = ini && !!document.querySelector('[data-a="tempVuelta"]'); act('tempVuelta', 'si'); const x = [ve, semTipo(), semTipo(lunesHoy() + 7), semTipo(lunesHoy() + 14), !document.querySelector('[data-a="tempVuelta"]')];
       ACTIV = { ...A, dias: new Map([[hoy - 13, { n: 5, ex: new Set(), mus: {} }]]) }; S.semanas = {}; render(); x.push(!document.querySelector('[data-a="tempVuelta"]')); ACTIV = A; return x;
     }), [true, 'vuelta1', 'vuelta2', 'normal', true, true], 'volver');
     igual(await pg.evaluate(() => {
@@ -1096,11 +1096,17 @@ const PRUEBAS = {
       act('tempSuma'); const mas = tempRuts().reduce((a, r) => a + r.slots.reduce((x, d) => x + d.sets, 0), 0) - n; ACTIV = A; return [ms.length > 0 && ms.length <= 3, boton, mas === ms.length, tempSubir().length];
     }), [true, true, true, 0], 'subir una serie, una vez por semana');
   },
+  async 'temporada: tras una pausa, empezar desde Inicio pregunta en la rutina y ajusta las series de hoy'({ pg }) {
+    igual(await pg.evaluate(async () => {
+      ACTIV = { ...ACTIV, dias: new Map([[diaNum(new Date()) - 20, { n: 5, ex: new Set(), mus: {} }]]), sem: new Map() }; act('tab', 'inicio'); act('empGo', String(RUT.findIndex(r => r.name === 'Pierna'))); while (S.home) await new Promise(r => setTimeout(r, 50)); render();
+      const antes = DAY.map((d, si) => nS(si)), b = document.querySelector('[data-a="tempVuelta"][data-v="si"]'), ve = !!b; b?.click(); return [ve, DAY.every((d, si) => nS(si) === Math.ceil(antes[si] / 2)), !document.querySelector('[data-a="tempVuelta"]')];
+    }), [true, true, true], 'en la rutina');
+  },
   // Lo que pidió Franco el 2026-12-29 al ver la planificación
   async 'temporada: el formulario muestra las descargas con fecha, el tiempo que sea y lleva a Planificación en Entrenamiento'({ pg }) {
     const f = await pg.evaluate(() => {
-      act('tab', 'inicio'); const tarjeta = document.querySelector('[data-a="tempVer"]').textContent; act('tempVer'); act('tempAbrir'); act('tempPon', 'modo:app'); S.tempF.ds = [...TEMP_DIAS[4]];
-      const fechas = () => document.querySelectorAll('.desc-fs > span').length, x = [/Planificación de entrenamiento/.test(tarjeta), document.querySelector('h1').textContent, S.tempF.min, fechas()];
+      act('tab', 'hoy'); const tarjeta = document.querySelector('main [data-a="tempAbrir"]').textContent; act('tempAbrir'); act('tempPon', 'modo:app'); S.tempF.ds = [...TEMP_DIAS[4]];
+      const fechas = () => document.querySelectorAll('.desc-fs > span').length, x = [/Crear mi plan/.test(tarjeta), document.querySelector('h1').textContent, S.tempF.min, fechas()];
       act('tempPon', 'nivel:intermedio'); act('tempPon', 'sem:52'); x.push(fechas()); act('tempPon', 'desc:4'); x.push(fechas(), (act('tempRutaVer'), document.querySelectorAll('.temp-res .ruta .otra').length), /Bloque|Normal/.test(document.querySelector('.temp-res .ruta').textContent)); act('tempRutaVer'); return x;
     });
     igual(f, [true, 'Planificación de entrenamiento', 60, 0, 6, 12, 12, false], 'nombre, sin máximo, y descargas a la vista');
@@ -1125,9 +1131,9 @@ const PRUEBAS = {
     await pg.clock.setFixedTime(f); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO && HIST.length > 10), 'leer');
     igual(await pg.evaluate(async () => {
       for (const x of [...HISTORIA]) await DB.series.borrar(x.id); await recargarRegistro(); RUT.splice(0, RUT.length); S.semana = [[], [], [], [], [], [], []]; rehacerPend(); act('tab', 'inicio');
-      return [!!document.querySelector('[data-a="tempVer"]'), !!document.querySelector('.sem-lin')];
-    }), [true, false], 'Inicio ofrece el plan y no pregunta por la semana');
-    await pg.locator('[data-a="tempVer"]').tap(); igual(await pg.evaluate(() => [S.tab, S.pag, document.querySelectorAll('main .btn.primary').length]), ['hoy', 'temporada', 1], 'directo a crearlo');
+      const ini = document.querySelectorAll('.temp-aviso, .temp-mini').length; act('tab', 'hoy'); return [ini, !!document.querySelector('main [data-a="tempAbrir"]'), !!document.querySelector('.sem-lin')];
+    }), [0, true, false], 'el plan se ofrece en Entrenamiento, no en Inicio');
+    await pg.locator('main [data-a="tempAbrir"]').tap(); igual(await pg.evaluate(() => [S.tab, S.pag, document.querySelectorAll('main .btn.primary').length]), ['hoy', 'temporada', 1], 'directo a crearlo');
     await pg.locator('[data-a="tempCrear"]').tap();
     igual(await pg.evaluate(() => { const r = [semDe(0).length, semDe(1).length > 0, RUT.filter(r => r.adap).every(r => rutMins(r.slots) <= 62), RUT.some(r => r.auto && !r.adap)]; act('tab', 'inicio'); return [...r, !!document.querySelector('.hoy-c [data-a="empGo"].primary')]; }), [0, true, true, false, true], 'el lunes no es falta, hoy hay algo que hacer y cabe en una hora');
   },
@@ -1174,7 +1180,7 @@ const PRUEBAS = {
     const r = await semanaDe5(pg, 4, 2, [4, 5], 60); igual([r.dias, r.tiempo, r.tope], ['4,5', true, true], 'el reparto');
     const x = await pg.evaluate(async () => {
       const ids = () => rutAdap(5).flatMap(r => r.slots.map(d => d.id)), n = () => rutAdap(5).reduce((a, r) => a + setsRut(RUT.indexOf(r)), 0), antes = n();
-      act('tab', 'inicio'); const linea = document.querySelector('.sem-lin').textContent.includes('Te queda hoy y sábado');
+      act('tab', 'inicio'); const ini = !document.querySelector('.sem-lin'); act('tab', 'hoy'); const linea = ini && document.querySelector('.sem-lin').textContent.includes('Te queda hoy y sábado');
       const k = RUT.indexOf(rutAdap(4)[0]); act('empGo', String(k)); while (S.home) await new Promise(r => setTimeout(r, 50));
       const plan = DAY.reduce((a, d, si) => a + nS(si), 0), propia = DAY[0].id;
       Object.assign(S.draft, { rir: 1, w: 20 }); act('log'); act('finPedir'); act('finSi'); await cola; await recargarRegistro(); render();

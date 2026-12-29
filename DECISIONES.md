@@ -28,6 +28,7 @@
 
 - **Planificación por temporada** (Franco: "planificar por temporada… macrociclo, mesociclo, microciclo y sesiones"): objetivo, experiencia, duración, días, tiempo y lugar. Cada semana es completa, de descarga, corta o de vuelta. Usar las rutinas propias no cambia nada de ellas; armar nuevas guarda las de antes y se puede volver.
 - **Cambiar de lugar cambia los ejercicios de hoy, nunca la rutina guardada.** Mismos músculos y series.
+- **Inicio lleva solo lo más importante** (Francois, 2026-12-29: «el inicio es solamente cosas más generales, más importantes que el usuario debe ver apenas entra… si no hay demasiada información, demasiado ruido»): Hoy, Avance de fuerza, Cumplimiento y Músculos de la semana. Todo lo del plan y de la semana va en Entrenamiento. El aviso de volver después de 14 días sale en Entrenamiento y al abrir la rutina (propuesto por Claude), para que nadie empiece sin verlo. Vale para todo lo que se agregue: antes de sumar algo a Inicio, ponlo en su sección.
 - **La app no pregunta cómo te sientes** (Francois, 2026-12-29: «eso de bien, cansado o eso no me gusta»): «¿Cambió tu semana?» abre directo los días y el tiempo que quedan, y ahí mismo se puede pedir una descarga. En una semana que viene hay un solo botón: «Hacerla de descarga» o «Hacerla completa». Ya no se ofrece la semana de 1 serie por ejercicio; quien la tenga puesta vuelve con «Hacer mi semana completa».
 - **Una semana distinta se explica por lo que haces, y se deshace con un toque** (Francois, 2026-12-29: «lo de está semana corta no me gustó para nada, no entiendo qué es»): «Esta semana haces 1 serie por ejercicio», por qué y «Hacer mi semana completa». No se dice «semana corta».
 - **El plan dice cuándo se creó y «Quitar este plan» está a la vista** (Francois, 2026-12-29: no recordaba haber definido uno). La app nunca crea un plan sola.
@@ -47,7 +48,7 @@
   - **El plan se ve y se cambia en Rutinas, sin parte aparte** (Francois, 2026-12-29: "es mucho más simple e intuitivo y para eso está la parte de rutinas"; reemplaza la sub sección que pidió antes ese día). La pizarra pasa de semana con flechas y debajo va «Tu plan».
   - Los nombres nuevos, los 3 meses recomendados y las copias acortadas los propuso Claude.
 - **Auditoría de la interfaz con UX/UI Pro Max** (Franco, 2026-12-29: "que no genere confusiones, que no haya bugs y que sea fácil de usar"). Lo que quedó, propuesto por Claude:
-  - **Una sola línea para cambiar la semana**, «¿Cambió tu semana?», en Inicio y en Rutinas. Antes había dos preguntas parecidas.
+  - **Una sola línea para cambiar la semana**, «¿Cambió tu semana?», en Rutinas (desde el 2026-12-29 ya no en Inicio). Antes había dos preguntas parecidas.
   - **Un plan creado a mitad de semana parte ese día**: lo de los días que ya pasaron se reparte en los que quedan, sin faltas ni Series pendientes. Quien no tiene rutinas parte con 1 hora elegida.
   - Lo que cambia la semana o el plan avisa abajo, y la semana se puede deshacer.
 - **Una rutina siempre en el mismo lugar** (Franco, 2026-12-29: "entrenar piernas solo en casa"): se fija en su tarjeta; el resto sigue en el lugar de siempre.
