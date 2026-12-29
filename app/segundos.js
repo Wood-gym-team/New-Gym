@@ -5,23 +5,24 @@
 const enSeg = id => !!EX[id]?.seg;
 // ¿Esta serie está en segundos? Una serie vieja del mismo ejercicio (con RIR) está en repeticiones
 const serieEnSeg = (id, rir) => enSeg(id) && rir == null;
-// Meta de segundos de un slot: la suya (slot.seg) o la de partida. Va aparte de reps porque A, B y C pueden ser de distinto tipo.
-const SEG_BASE = [20, 40], SEG_PASO = 5, SEG_MAX = 300;
-const rangoDe = (d, id = d.alts[0]) => enSeg(id) ? d.seg || SEG_BASE : d.reps;
-const rangoTxt = (d, id = d.alts[0], largo = false) => `${rangoDe(d, id).join('-')}${enSeg(id) ? ' s' : largo ? ' reps' : ''}`;
+// Meta de segundos de un slot: la que pone la persona (slot.seg). No hay una de partida, porque ningún estudio dice cuánto hay que
+// aguantar (Franco 2026-12-28; antes salía 20 a 40). Va aparte de reps porque A, B y C pueden ser de distinto tipo.
+const SEG_LIBRE = [0, 0], SEG_PASO = 5, SEG_MAX = 300; // sin meta; de a cuántos segundos se ajusta y el tope de la casilla
+const rangoDe = (d, id = d.alts[0]) => enSeg(id) ? d.seg || SEG_LIBRE : rangoLugar(d, id) || d.reps;
+const sinMeta = (d, id = d.alts[0]) => enSeg(id) && !rangoDe(d, id)[1];
+const rangoTxt = (d, id = d.alts[0], largo = false) => sinMeta(d, id) ? 'por tiempo' : `${rangoDe(d, id).join('-')}${enSeg(id) ? ' s' : largo ? ' reps' : ''}`;
 // En los que llevan peso (pinza, paseo) se sube el peso; en los que usan el cuerpo, los segundos
 const segConPeso = id => EX[id].eq !== 'Sin máquina';
-const segSubePeso = (id, w) => Math.max(w + stepOf(EX[id]), roundTo(w * 1.06, stepOf(EX[id])));
 
 // Lo mismo que plan() de index.html, en segundos
 function planSeg(si, inicio) {
-  const id = exIdOf(si), [lo, hi] = rangoDe(DAY[si], id), n = nS(si), L = EX[id].last, parejo = Array.from({ length: n }, () => lo);
+  const id = exIdOf(si), [lo, hi] = rangoDe(DAY[si], id), n = nS(si), L = EX[id].last, parejo = Array.from({ length: n }, () => lo || null);
   if (!L) return { why: 'nuevo', w: inicio, reps: parejo };
   if (!L.rir?.every(x => x == null)) return { why: 'nuevo', w: S.pesosIniciales[id] ?? L.w, reps: parejo }; // la última vez se anotó en repeticiones: solo sirve el peso
-  const conPeso = segConPeso(id) && L.w > 0, k = L.r.length - 1, st = stepOf(EX[id]);
-  if (conPeso && L.jump && L.r.some(x => x < lo)) return { why: 'grande', w: Math.max(st, Math.min(L.w - st, roundTo(L.w * .95, st))), reps: parejo, from: L.w };
-  if (conPeso && L.r[k] >= hi) return { why: 'peso', w: segSubePeso(id, L.w), reps: parejo, from: L.w };
-  return { why: 'rep', w: L.w, reps: parejo.map((_, i) => { const b = L.r[i] ?? L.r[k]; return !conPeso ? b + SEG_PASO : b >= hi ? b : Math.min(hi, b + SEG_PASO); }) };
+  const conPeso = segConPeso(id) && L.w > 0, k = L.r.length - 1;
+  if (conPeso && L.jump && L.r.some(x => x < lo)) return { why: 'grande', w: pesoMenor(id, L.w, 0, null, lo), reps: parejo, from: L.w };
+  if (conPeso && hi && L.r[k] >= hi) return { why: 'peso', w: pesoMayor(id, L.w), reps: parejo, from: L.w };
+  return { why: 'rep', w: L.w, reps: parejo.map((_, i) => { const b = L.r[i] ?? L.r[k]; return Math.max(lo, b); }) }; // lo de la vez anterior: es la marca que hay que pasar
 }
 // % frente a la misma serie de la vez anterior: solo con el mismo peso, porque no hay una cuenta que junte peso y tiempo
 const pctSeg = (w0, r0, w, r) => (w0 || 0) === (w || 0) && r0 > 0 && r > 0 ? Math.round((r / r0 - 1) * 100) : null;
@@ -29,10 +30,10 @@ const pctSeg = (w0, r0, w, r) => (w0 || 0) === (w || 0) && r0 > 0 && r > 0 ? Mat
 function mensajeSeg(si) {
   const id = exIdOf(si), [lo, hi] = rangoDe(DAY[si], id), ls = logsFor(si), l = ls.at(-1), L = EX[id].last;
   if (L && segConPeso(id) && l.w > L.w && l.r < lo) return { cls: 'warn', t: 'El salto de peso fue muy grande.', s: `No llegaste a ${lo} segundos. Baja un poco el peso en la próxima serie.` };
-  if (ls.length < nS(si) || l.r < hi) return null;
+  if (ls.length < nS(si) || !hi || l.r < hi) return null;
   return segConPeso(id) && l.w > 0
-    ? { cls: 'info', t: 'Sube el peso la próxima vez.', s: `Aguantaste ${l.r} segundos en la última serie. La próxima vez prueba con ${fmt(toU(segSubePeso(id, l.w)))} ${S.unit}, desde ${lo} segundos.` }
-    : { cls: 'info', t: 'La próxima vez, más segundos.', s: `Llegaste a ${l.r} segundos en la última serie. La próxima vez busca ${l.r + SEG_PASO}.` };
+    ? { cls: 'info', t: 'Sube el peso la próxima vez.', s: `Aguantaste ${l.r} segundos en la última serie. La próxima vez prueba con ${fmt(toU(pesoMayor(id, l.w)))} ${S.unit}, desde ${lo} segundos.` }
+    : { cls: 'info', t: 'La próxima vez, más segundos.', s: `Llegaste a ${l.r} segundos en la última serie. La próxima vez aguanta un poco más, o sube la meta en Editar rutina.` };
 }
 
 // ---------- Cronómetro de la serie ----------
@@ -71,7 +72,8 @@ const SEG_ACC = {
     S.crono = { si, i: logsFor(si).length, ex: exIdOf(si), at: Date.now(), meta: S.draft.r, aviso: false };
   },
   edSeg(v) {
-    const [k, n] = v.split(',').map(Number), d = DAY[S.ed], [lo, hi] = d.seg || SEG_BASE;
-    d.seg = k ? [lo, Math.max(lo, Math.min(SEG_MAX, hi + n))] : [Math.max(SEG_PASO, Math.min(hi, lo + n)), hi];
+    const [k, n] = v.split(',').map(Number), d = DAY[S.ed], [lo, hi] = d.seg || SEG_LIBRE;
+    d.seg = k ? [lo, Math.max(lo, Math.min(SEG_MAX, hi + n))] : [Math.max(0, Math.min(SEG_MAX, lo + n)), Math.max(hi, Math.min(SEG_MAX, lo + n))];
+    if (!d.seg[1]) delete d.seg; // en cero vuelve a quedar sin meta
   },
 };

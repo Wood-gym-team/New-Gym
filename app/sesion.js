@@ -34,13 +34,13 @@ function sesionGuiadaHtml() {
         <div class="sesion-guia-serie">
           ${S.restEnd ? restHtml() : ''}
           <h3>Serie ${i + 1} de ${total}</h3>
-          <p class="small muted">Meta: ${target(si, i).r} ${seg ? 'segundos' : 'repeticiones'}${lo === hi ? '' : ` · Rango: ${lo}–${hi}`}</p>
+          <p class="small muted">${target(si, i).r ? `Meta: ${target(si, i).r} ${seg ? 'segundos' : 'repeticiones'}` : 'Aguanta lo que puedas con buena técnica'}${lo === hi ? '' : ` · Rango: ${lo}–${hi}`}</p>
           ${puedeGuiarPeso(si) ? `<button class="btn ghost block" data-a="pesoGuia">${S.pesosIniciales[id] == null ? 'Ayúdame a elegir el peso' : 'Cambiar peso inicial'}</button>` : ''}
           ${dom ? cargaHtml(si, i, S.draft.w) : ''}
           ${parecidoTxt(si)}${saltoTxt(si)}
           <div class="sesion-guia-campos">
             <label>Peso (${u})<input class="txt cell" inputmode="decimal" data-set="${i}" data-f="w" ${dom && modoCarga(S.draft.w, faltaCarga(si, i)) === 'banda' ? 'data-neg="1"' : ''} value="${esc(S.draft.w == null ? '' : dom ? conSigno(enUnidad(S.draft.w, u)) : enUnidad(S.draft.w, u))}"></label>
-            <label>${seg ? 'Segundos' : 'Repeticiones hechas'}<input class="txt cell" inputmode="numeric" data-set="${i}" data-f="r" value="${esc(S.draft.r)}"></label>
+            <label>${seg ? 'Segundos' : 'Repeticiones hechas'}<input class="txt cell" inputmode="numeric" data-set="${i}" data-f="r" value="${esc(S.draft.r ?? '')}"></label>
           </div>
           ${seg ? cronoHtml(si, true) : `<label for="guiaReserva">¿Cuántas repeticiones más podías hacer bien?
             <select class="txt" id="guiaReserva">${[['', 'Selecciona una opción'], ['0', 'Ninguna'], ['1', 'Una'], ['2', 'Dos'], ['3', 'Tres o más']].map(([v, l]) => `<option value="${v}" ${esfuerzo === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -58,10 +58,11 @@ const sesionVaciaHtml = () => `<section class="ses-vacia"><span class="ses-vacia
       <button class="btn primary block" data-a="addToday" data-v="">+ Agregar ejercicio</button></section>`;
 function viewHoy() {
   if (S.home) return viewInicio();
-  aplicarPend();
+  aplicarSemana(); aplicarPend();
   if (S.guiaSesion && conAyuda('sesion')) return sesionGuiadaHtml();
   const lib = !!(RUT[S.rut] || {}).libre;
   return `
+    ${sesionAvisos()}
     ${conAyuda('sesion') && DAY.length && !interna(RUT[S.rut]) ? '<button class="guia-entrada" data-a="sesionVistaGuiada">Guíame en esta sesión <span aria-hidden="true">›</span></button>' : ''}
     <!-- sin barra "‹ Rutinas · Editar" (Italo 2026-12-01): se vuelve con el gesto atrás o tocando Sesión, y se edita con las opciones de cada ejercicio -->
     ${S.returnTo != null ? `<div class="banner"><span>Haciendo esto mientras esperas <b>${DAY[S.returnTo].name.toLowerCase()}</b>.</span><button class="btn" data-a="back">Se liberó</button></div>` : ''}
@@ -123,9 +124,9 @@ function pesoInicialSheet() {
   return `<div class="sheet-bg" data-a="pesoCerrar"><div class="sheet peso-inicial" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="pesoInicialTitulo">
     <span class="eyebrow">${esc(e.n)}</span>
     <h2 id="pesoInicialTitulo">${probar ? 'Prueba una carga' : 'Elige tu peso inicial'}</h2>
-    <p><b>Tu plan para este ejercicio:</b> ${series} ${series === 1 ? 'serie' : 'series'} de ${rango} ${un}. En la primera, apunta a ${reps}.</p>
+    <p><b>Tu plan para este ejercicio:</b> ${series} ${series === 1 ? 'serie' : 'series'}${reps ? ` de ${rango} ${un}. En la primera, apunta a ${reps}` : ' por tiempo'}.</p>
     ${!probar && !manual ? `
-      <p>No necesitas saber tu máximo. ${seg ? `Busca una carga con la que aguantes ${reps} segundos con buena técnica y todavía te quede un poco.` : `Busca una carga con la que puedas hacer las ${reps} repeticiones de tu primera serie y todavía te queden 2 o 3 más.`}</p>
+      <p>No necesitas saber tu máximo. ${seg ? `Busca una carga con la que aguantes ${reps ? `${reps} segundos` : 'un rato'} con buena técnica y todavía te quede un poco.` : `Busca una carga con la que puedas hacer las ${reps} repeticiones de tu primera serie y todavía te queden 2 o 3 más.`}</p>
       <button class="btn primary block" data-a="pesoPaso" data-v="probar">No sé qué peso usar</button>
       <button class="btn ghost block" data-a="pesoPaso" data-v="manual">Ya sé qué peso usar</button>` : ''}
     ${probar ? `
@@ -188,7 +189,7 @@ const malHtml = (si, k) => { const m = malDe(si, k); return m ? `<p class="cell-
 // El número es el lugar en que se hace hoy. Si no le pusiste nombre propio, el título es el ejercicio de ahora (Franco 2026-12-27)
 const nombrePropio = d => d.name !== (EX[d.alts[0]] || {}).n && !d.alts.some(a => EX[a].n === d.name);
 const ejTitulo = si => `${viewOrder().indexOf(si) + 1}. ${nombrePropio(DAY[si]) ? DAY[si].name : exOf(si).n}`;
-const ejCap = si => nombrePropio(DAY[si]) ? exOf(si).n : altIdx(si) ? `En vez de ${EX[DAY[si].alts[0]].n}` : '';
+const ejCap = si => nombrePropio(DAY[si]) ? exOf(si).n : exIdOf(si) !== DAY[si].alts[0] ? `En vez de ${EX[DAY[si].alts[0]].n}` : '';
 // ---------- Cambiar el ejercicio (Franco 2026-12-27) ----------
 // Antes estaban siempre a la vista las opciones A, B y C, y quien abría la app por primera vez no sabía qué eran. Ahora se ve
 // el ejercicio y un botón que dice para qué sirve; los reemplazos, con foto y nombre, están adentro.
@@ -204,25 +205,36 @@ function cambiaFila(si, mueve) {
 }
 // En la sesión cambia el ejercicio de hoy; en Editar rutina (ed) elige los sustitutos que quedan guardados
 function cambiaSheet() {
-  const ed = S.edSheet, si = S.cambia, d = DAY[si], k = ed ? 0 : altIdx(si), ppal = d.alts[0], par = id => parecidoHtml(ppal, id);
+  const ed = S.edSheet, si = S.cambia, d = DAY[si], k = ed ? 0 : altIdx(si), ppal = d.alts[0];
   // tocar uno muestra por qué se parece, con el botón para cambiar (Franco 2026-12-28; antes un toque cambiaba al tiro)
   const boton = (id, a, v) => !ed ? `<button class="btn primary block" data-a="${a}" data-v="${v}">Cambiar por este</button>`
     : a === 'cambiaPor' ? `<button class="btn primary block" data-a="edSusMas" data-v="${si},${id}">Agregar a mis sustitutos</button>`
     : `<button class="btn primary block" data-a="edSusPpal" data-v="${si},${id}">Usar como principal</button><button class="btn ghost block" data-a="edSusNo" data-v="${si},${id}">Quitar de mis sustitutos</button>`;
-  const fila = (id, a, v) => { const va = S.cambiaAbre === id;
-    return altFila(id, null, 'cambiaVe', id, '', par(id), '', va) + (va ? `<div class="cambia-det">${boton(id, a, v)}${id === ppal ? '<p class="small muted cambia-dif">Es tu ejercicio principal: los demás se comparan con él.</p>' : porqueHtml(ppal, id)}</div>` : '');
+  const fila = (id, a, v, mio) => { const va = S.cambiaAbre === id;
+    return altFila(id, null, 'cambiaVe', id, '', parecidoHtml(ppal, id, mio), '', va) + (va ? `<div class="cambia-det">${boton(id, a, v)}${id === ppal ? '<p class="small muted cambia-dif">Es tu ejercicio principal: los demás se comparan con él.</p>' : porqueHtml(ppal, id)}</div>` : '');
   };
-  // de mayor a menor parecido; en la rutina quedan como la persona los puso
-  const mios = d.alts.map((id, j) => [id, j]).filter(([, j]) => j !== k).sort((x, y) => (x[1] ? parecido(ppal, x[0]) : 999) < (y[1] ? parecido(ppal, y[0]) : 999) ? 1 : -1);
-  const otros = d.alts.length < MAXALT ? sugAlts(d, Math.max(2, 4 - mios.length)) : [];
+  // Todos juntos, del más al menos parecido: antes los de la rutina iban siempre arriba y una prensa quedaba sobre la Smith
+  // para la sentadilla (Francois 2026-12-29). En la rutina guardada conservan el orden que les puso la persona.
+  const porPar = (x, y) => (x.id === ppal ? -1 : ordenCambio(ppal, x.id)) - (y.id === ppal ? -1 : ordenCambio(ppal, y.id)), cabe = d.alts.length < MAXALT;
+  const mios = d.alts.map((id, j) => ({ id, j })).filter(x => x.j !== k).sort(porPar);
+  // al menos cuatro; y siguen hasta que haya dos con otro equipo, por si lo ocupado es la barra
+  const sug = cabe ? sugAlts(d, 12) : [], sirven = n => sirvenOcupado(d, [...mios.map(x => x.id), ...sug.slice(0, n)].filter(id => buenCambio(ppal, id)));
+  let n = Math.max(2, 4 - mios.length); while (n < Math.min(sug.length, 6) && sirven(n) < 2) n++;
+  // y siempre uno con banda o sin equipo, si lo hay, por si es lo único a mano
+  const lista = sug.slice(0, n), facil = id => Parecido.cuestaSubir(EX[ppal], EX[id]);
+  if (cabe && ![...mios.map(x => x.id), ...lista].some(facil)) lista.push(...sugAlts(d, 99).filter(facil).slice(0, 1));
+  const otros = lista.map(id => ({ id }));
   // los parecidos salen solo si hay pocos sustitutos de verdad
-  const cerca = d.alts.length < MAXALT ? sugCerca(d, 2 - sirvenOcupado(d, [...mios.map(x => x[0]), ...otros])) : { ids: [] };
+  const cerca = cabe ? sugCerca(d, 2 - sirven(n)) : { ids: [], d: '' };
+  const una = x => fila(x.id, x.j == null ? 'cambiaPor' : 'cambiaA', x.j ?? x.id, !ed && x.j != null), bloque = (t, xs, nota = '') => xs.length ? `${t ? `<span class="eyebrow alt-sec">${t}</span>` : ''}${nota}<div class="alts">${xs.map(una).join('')}</div>` : '';
+  const todos = ed ? [...otros] : [...mios, ...otros].sort(porPar), suave = x => facil(x.id), buenos = todos.filter(x => buenCambio(ppal, x.id)), suaves = buenos.filter(suave), menos = [...(ed ? [] : mios.filter(x => !buenCambio(ppal, x.id))), ...cerca.ids.map(id => ({ id }))].sort(porPar);
   return `<div class="sheet-bg" data-a="cambiaNo"><div class="sheet pick cambia-sheet" data-a="noop">
     <span class="eyebrow">${ed ? `Si está ocupado ${esc(EX[ppal].n)}` : `En vez de ${esc(exOf(si).n)}`}</span><h2>${ed ? 'Sustitutos' : 'Cámbialo por'}</h2>
-    ${mios.length + otros.length + cerca.ids.length ? `<p class="small muted cambia-dif">${k ? `% de parecido con ${esc(EX[ppal].n)}, tu ejercicio principal. Toca uno para ver por qué.` : 'Por parecido en movimiento y músculos. Toca uno para ver por qué.'}</p>` : ''}
-    ${mios.length ? `${ed ? '<span class="eyebrow alt-sec">Los tuyos</span>' : ''}<div class="alts">${mios.map(([id, j]) => fila(id, 'cambiaA', j)).join('')}</div>` : ''}
-    ${otros.length ? `${mios.length || ed ? `<span class="eyebrow alt-sec">${mios.length ? 'También sirven' : 'Te sugerimos'}</span>` : ''}<div class="alts">${otros.map(id => fila(id, 'cambiaPor', id)).join('')}</div>` : ''}
-    ${cerca.ids.length ? `<span class="eyebrow alt-sec">Parecidos, no iguales</span><p class="small muted cambia-dif">${cerca.d}</p><div class="alts">${cerca.ids.map(id => fila(id, 'cambiaPor', id)).join('')}</div>` : ''}
+    ${mios.length + otros.length + cerca.ids.length ? `<p class="small muted cambia-dif">${k ? `Se comparan con ${esc(EX[ppal].n)}, tu ejercicio principal. ` : ''}El porcentaje es cuánto se parece. Toca uno para ver qué cambia.</p>` : ''}
+    ${ed ? bloque('Los tuyos', mios) : ''}
+    ${bloque(ed ? mios.length ? 'También sirven' : 'Te sugerimos' : '', buenos.filter(x => !suave(x)))}
+    ${bloque('Con banda o tu propio cuerpo', suaves, '<p class="small muted cambia-dif">Sirven si no tienes otro equipo, pero cuesta más ir subiendo el peso.</p>')}
+    ${bloque('Parecidos, no iguales', menos, cerca.d && menos.every(x => x.j == null) ? `<p class="small muted cambia-dif">${cerca.d}</p>` : '')}
     ${mios.length + otros.length + cerca.ids.length ? '' : '<p class="small muted cambia-dif">Ningún otro ejercicio hace este mismo movimiento.</p>'}
     ${ed ? (d.alts.length < MAXALT ? `<button class="btn ghost block" data-a="altAddHoy" data-v="${si}">Buscar otro ejercicio</button>` : `<p class="small muted cambia-dif">Tienes el máximo de ${MAXALT - 1} sustitutos. Quita uno para agregar otro.</p>`) : `<button class="btn ghost block" data-a="cambiaMas">${d.alts.length < MAXALT ? 'Buscar otro ejercicio' : 'Editar mis opciones'}</button>`}
     ${!ed && d.alts.length > 1 && d.alts.length < MAXALT ? '<button class="sec-link small cambia-orden" data-a="altSheet">Ordenar mis opciones</button>' : ''}
@@ -233,7 +245,7 @@ function cambiaSheet() {
 function ponerOpcion(si, k) {
   // el sustituto puede necesitar otra carga: en la guiada no se reutiliza lo que se digitó para el anterior
   if (S.guiaSesion && k !== altIdx(si) && !logsFor(si).length) for (const x of Object.keys(S.pre)) if (x.startsWith(`${si}-`)) delete S.pre[x];
-  S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[DAY[si].alts[k]]; S.alt[si] = k; S.draft = makeDraft(S.si); S.swap = null; S.showWhy = false;
+  if (S.hoyEx) delete S.hoyEx[si]; S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[DAY[si].alts[k]]; S.alt[si] = k; S.draft = makeDraft(S.si); S.swap = null; S.showWhy = false;
 }
 
 function slotCard(si) {
@@ -286,7 +298,7 @@ function slotCard(si) {
             const pre = preDe(si, i);
             const w = l ? l.w : cur ? DR.w : faltaCarga(si, i) ? null : pre.w ?? target(si, i).w, r = l ? l.r : cur ? DR.r : pre.r ?? target(si, i).r;
             const tg = target(si, i), ph = [toU(tg.w), tg.r];
-            return `<label class="cellw"><input class="cell" inputmode="${dom && l ? 'text' : 'decimal'}" aria-label="Peso serie ${i+1}" data-set="${i}" data-f="w" ${dom && modoCarga(w, !l && faltaCarga(si, i)) === 'banda' ? 'data-neg="1"' : ''} ${casillaVal(si, i, 'w', pesoCasilla(exIdOf(si), w))} placeholder="${dom ? 'kg' : ph[0] ?? S.unit}"></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="${seg ? 'Segundos' : 'Repeticiones'} serie ${i+1}" data-set="${i}" data-f="r" ${casillaVal(si, i, 'r', r ?? '')} placeholder="${ph[1]}"></label>${seg && l?.rir == null ? cur ? cronoHtml(si) : '<span></span>' : `<label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones en reserva serie ${i+1}" data-set="${i}" data-f="rir" value="${(l ? l.rir : cur ? DR.rir : pre.rir) ?? ''}" placeholder="${metaRir(si, i)}"></label>`}`;
+            return `<label class="cellw"><input class="cell" inputmode="${dom && l ? 'text' : 'decimal'}" aria-label="Peso serie ${i+1}" data-set="${i}" data-f="w" ${dom && modoCarga(w, !l && faltaCarga(si, i)) === 'banda' ? 'data-neg="1"' : ''} ${casillaVal(si, i, 'w', pesoCasilla(exIdOf(si), w))} placeholder="${dom ? 'kg' : ph[0] ?? S.unit}"></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="${seg ? 'Segundos' : 'Repeticiones'} serie ${i+1}" data-set="${i}" data-f="r" ${casillaVal(si, i, 'r', r ?? '')} placeholder="${ph[1] ?? 's'}"></label>${seg && l?.rir == null ? cur ? cronoHtml(si) : '<span></span>' : `<label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones en reserva serie ${i+1}" data-set="${i}" data-f="rir" value="${(l ? l.rir : cur ? DR.rir : pre.rir) ?? ''}" placeholder="${metaRir(si, i)}"></label>`}`;
           })()}</span><span class="antes">${pend && !l ? '<span class="sl-pend">Pendiente</span>' : ''}<span class="ant-v">${pend && !l && prev === '–' ? '' : prev}${l && recDeLog(l).length ? `<span class="rec-m" title="${esc(recTexto({ si, t: recDeLog(l), w: l.w, r: l.r, rir: l.rir, ex: l.ex }))}" aria-label="Récord personal">★</span>` : ''}</span>${cur ? `<span class="pct-box">${pctHtml(malDe(si, i) ? null : pctVivo(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${malHtml(si, i)}${cur ? rirPideHtml(si, i) : ''}${dom && !l ? cargaHtml(si, i, cur ? DR.w : faltaCarga(si, i) ? null : preDe(si, i).w ?? target(si, i).w) : ''}${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" ${usaCuerpo(l.ex) && dp.w < 0 ? 'data-neg="1"' : ''} ${casillaVal(si, `${i},${k}`, 'w', pesoCasilla(l.ex, dp.w))}></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" ${casillaVal(si, `${i},${k}`, 'r', dp.r ?? '')} placeholder="–"></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>${malHtml(si, `${i},${k}`)}`).join('') + (i === ls.length - 1 && act0 && !serieEnSeg(l.ex, l.rir) ? `<div class="sl-dropadd"><button data-a="dropAdd">↓ Bajar peso y seguir (drop set)</button></div>` : '') : ''}`;
         }).join('')}${done && descansa ? restHtml() : ''}
         <div class="sl-add"><button data-a="addSet">+ Agregar serie</button>${act0 && !isDone(si) && !seg ? `<button class="drop-now" data-a="dropNow">↓ Drop set en la serie ${ls.length + 1}</button>` : ''}</div>
@@ -320,17 +332,17 @@ function pctInfoSheet(si) {
   const L = exOf(si).last, ex = exIdOf(si), p = pctSlot(si), u = S.unit;
   const sv = (w, r, rir) => {
     const peso = usaCuerpo(ex) ? pesoCuerpoTxt(toU(w), u) : w > 0 ? `${fmt(toU(w))} ${u}` : '';
-    return `${peso ? peso + ' × ' : ''}${serieEnSeg(ex, rir) ? `${r} segundos` : `${r} reps · ${rir ?? 2} RIR`}`;
+    return `${peso ? peso + ' × ' : ''}${serieEnSeg(ex, rir) ? `${r} segundos` : `${r} reps${rir == null ? '' : ` · ${rir} RIR`}`}`;
   };
   const filas = logsFor(si).map((l, i) => {
     const q = l.ex === ex ? pctSerie(si, i, l.w, l.r, l.rir, l.corporal ?? null) : null; if (q == null) return '';
     const w0 = L.ws ? L.ws[i] : L.w;
-    return `<div class="pi-row"><span class="pi-n">${i + 1}</span><span class="pi-c"><span>${sv(l.w, l.r, l.rir)}</span><span class="small muted">antes ${sv(w0, L.r[i], L.rir ? L.rir[i] : 2)}</span></span>${pctHtml(q)}</div>`;
+    return `<div class="pi-row"><span class="pi-n">${i + 1}</span><span class="pi-c"><span>${sv(l.w, l.r, l.rir)}</span><span class="small muted">antes ${sv(w0, L.r[i], L.rir?.[i])}</span></span>${pctHtml(q)}</div>`;
   }).join('');
   return `<div class="sheet-bg" data-a="pctInfo"><div class="sheet" data-a="noop"><span class="eyebrow">${esc(exOf(si).n)}</span><h2>${p === 0 ? 'Igual que la vez anterior' : `${pctSigno(p)} ${p > 0 ? 'mejor' : 'peor'} que la vez anterior`}</h2>
     <p class="small">Cada serie de hoy contra la misma serie de la última vez que hiciste este ejercicio. El número de arriba es el promedio.</p>
     <div class="pi-list">${filas}</div>
-    <p class="small muted">${enSeg(ex) ? 'Se comparan los segundos que aguantaste con el mismo peso. Si cambiaste el peso, esa serie no lleva porcentaje.' : `Se compara la fuerza estimada: peso × (1 + (reps + RIR) / 30). Sube si levantas más peso, haces más reps o te queda más reserva.${usaCuerpo(ex) ? ' Aquí se usa tu peso corporal de cada día, más el lastre o menos la ayuda. Si falta el peso corporal, se comparan reps + RIR al mismo ajuste.'
+    <p class="small muted">${enSeg(ex) ? 'Se comparan los segundos que aguantaste con el mismo peso. Si cambiaste el peso, esa serie no lleva porcentaje.' : `Se compara tu máximo estimado: el peso que podrías levantar una sola vez, según cuántas repeticiones logra la gente con cada parte de su máximo (Nuzzo, 2023). Sube si levantas más peso, haces más reps o te queda más reserva.${usaCuerpo(ex) ? ' Aquí se usa tu peso corporal de cada día, más el lastre o menos la ayuda. Si falta el peso corporal, se comparan reps + RIR al mismo ajuste.'
       : !(L.ws ? L.ws.some(w => w > 0) : L.w > 0) ? ' Sin peso se comparan reps + RIR.' : ''}`}</p>
     <button class="btn primary block" data-a="pctInfo">Entendido</button></div></div>`;
 }
@@ -342,17 +354,17 @@ function pctInfoSheet(si) {
 function intensidad(l) {
   const kg = cargaEfectiva(l.ex, l.w, l.corporal), hist = FZA.ex[l.ex];
   if (enSeg(l.ex) || usaCuerpo(l.ex) && l.corporal == null) return 1;
-  const hoy = S.logs.filter(x => x.ex === l.ex).map(x => fuerzaSerie(cargaEfectiva(x.ex, x.w, x.corporal), x.r, x.rir) || 0);
+  const hoy = S.logs.filter(x => x.ex === l.ex).map(x => maxEstimado(x.ex, cargaEfectiva(x.ex, x.w, x.corporal), x.r, x.rir) || 0);
   const mejor = Math.max(0, ...(hist ? hist.pts.map(p => p.v) : []), ...hoy);
   if (!mejor) return 1;
   if (!kg || !l.r) return 0;
-  return Math.min(1, e1rm(kg, l.r, l.rir) / mejor);
+  return Math.min(1, (maxEstimado(l.ex, kg, l.r, l.rir) ?? mejor) / mejor);
 }
 function bodyLevels(mode) {
   const lv = {};
   if (mode === 'semana') {
-    const w = weekly(false);
-    Object.keys(META).forEach(m => lv[m] = { v: Math.min(1, w[m] / META[m][0]), a: w[m], b: META[m][0] });
+    const w = weekly(false), parte = semMeta(lunesHoy());
+    Object.keys(META).forEach(m => { const b = Math.round(META[m][0] * parte * 10) / 10; lv[m] = { v: Math.min(1, w[m] / b), a: w[m], b }; });
     if (!lv.front) lv.front = lv.lat && lv.pecho ? { ...lv.lat, v: lv.pecho.v } : null;
     return lv;
   }

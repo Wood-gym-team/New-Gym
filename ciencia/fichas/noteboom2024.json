@@ -1,0 +1,32 @@
+{
+ "clave": "noteboom2024",
+ "titulo": "Effects of bench press technique variations on musculoskeletal shoulder loads and potential injury risk",
+ "autores": [
+  "Noteboom L.",
+  "Belli I.",
+  "Hoozemans M. J. M.",
+  "Seth A.",
+  "Veeger H. E. J.",
+  "Van Der Helm F. C. T."
+ ],
+ "anio": 2024,
+ "revista": "Front Physiol",
+ "cita": "Front Physiol. 2024 Jun 21;15:1393235. doi: 10.3389/fphys.2024.1393235",
+ "doi": "10.3389/fphys.2024.1393235",
+ "pmid": "38974522",
+ "pmcid": "PMC11224528",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224528/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Se compararon agarres de 1 a 2 veces el ancho de hombros y brazos abiertos 45, 70 y 90 grados; cerca de 90 con agarre ancho preocupa el espacio del hombro"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC11224528.txt",
+ "mapa_postura": [
+  "banca_apertura"
+ ],
+ "otros_enlaces": []
+}

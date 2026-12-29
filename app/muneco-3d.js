@@ -4,7 +4,10 @@
 // Si la persona es mujer se ve su versión (muneco-3d-mujer.js, que se baja solo entonces): los mismos músculos, con su forma, su ropa y su pelo.
 window.MUNECO3D = (() => {
   // En el mismo orden que ZONAS en mapa.py. La primera es el cuerpo sin músculo propio (cabeza, manos, rodillas, pies, serrato y tibial)
-  const ZONAS = [[], ['pecho'], ['front', 'lat'], ['post'], ['bi'], ['tri'], ['ante'], ['abs'], ['obl', 'abs'], ['trap', 'espalda'], ['espalda'], ['lumbar'], ['cuad'], ['adu'], ['isq'], ['pant']];
+  const ZONAS = [[], ['pecho'], ['front', 'lat'], ['post'], ['bi'], ['tri'], ['ante'], ['abs'], ['obl', 'abs'], ['trap', 'espalda'], ['espalda'], ['lumbar'], ['cuad'], ['adu'], ['isq'], ['pant'], ['glu']];
+  // Glúteo e isquiotibial vienen juntos en los datos (zona 14): se separan por altura, en el pliegue bajo el glúteo (Franco 2026-12-28).
+  // La tarjeta de video acepta 16 pesos por punto: el del glúteo ocupa el lugar 0 y el cuerpo sin músculo es lo que falta para 1.
+  const ISQ = 14, GLUTEO = 16, PLIEGUE = .8;
   // Medidas en pantalla (px) y a cuántos metros corresponden. El cuerpo mide 200 px, como quedó el muñeco de Inicio
   const ANCHO = 114, ALTO = 206, K = Math.min(3, Math.max(2, window.devicePixelRatio || 2));
   const NARANJA = [223, 109, 47], CLAVE = 'gym-giro', ARCHIVO_MUJER = 'muneco-3d-mujer.js?v=10a7357d'; // la marca del final la pone mapa.py
@@ -53,8 +56,9 @@ window.MUNECO3D = (() => {
     const T = 7 + 16 + 1, v = new Float32Array(sale.length * T);
     sale.forEach(([p, x, y, z], q) => {
       const o = q * T, l = Math.hypot(x, y, z) || 1, [z1, otra, peso, sombra] = puntos.subarray(p * 4, p * 4 + 4), z2 = p < piel ? otra : 0;
+      const lugar = z => z === 0 ? -1 : z === ISQ && (p >= piel || pos[p * 3 + 2] > PLIEGUE) ? 0 : z;
       v.set([pos[p * 3], pos[p * 3 + 1], pos[p * 3 + 2], x / l, y / l, z / l, sombra / 255], o);
-      v[o + 7 + z1] += peso / 255; v[o + 7 + z2] += 1 - peso / 255; v[o + 23] = p < piel ? 0 : otra / 40;
+      for (const [z, w] of [[z1, peso / 255], [z2, 1 - peso / 255]]) if (lugar(z) >= 0) v[o + 7 + lugar(z)] += w; v[o + 23] = p < piel ? 0 : otra / 40;
     });
     return { v, indices, T };
   }
@@ -65,7 +69,7 @@ window.MUNECO3D = (() => {
     void main() { vr = p; vp = gira(p); vn = gira(n); vs = s; vh = h; va = a; vb = b; vc = c; vd = d; float w = 1. - vp.z / 6.; gl_Position = vec4(vp.x * k.x, (vp.y - k.z) * k.y, -vp.z * .5, w); }`;
   // La madera (anillos y veta) y las luces son las de herramientas/muneco-3d/escena.py. El color de cada zona llega en t: rgb y cuánto tapa
   // la madera. Con un color de base elegido por la persona la tapa siempre, y ahí se le suman 2 para no perder cuánta carga hay
-  const PIXELES = `precision highp float; varying vec3 vp, vn, vr; varying float vs, vh; varying vec4 va, vb, vc, vd; uniform vec4 t[16];
+  const PIXELES = `precision highp float; varying vec3 vp, vn, vr; varying float vs, vh; varying vec4 va, vb, vc, vd; uniform vec4 t[17];
     float azar(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
     float ruido(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
       return mix(mix(mix(azar(i), azar(i + vec3(1,0,0)), f.x), mix(azar(i + vec3(0,1,0)), azar(i + vec3(1,1,0)), f.x), f.y),
@@ -83,9 +87,9 @@ window.MUNECO3D = (() => {
         + luz(n, vec3(2.3, 1.95, -1.22), 2.6, vec3(1., .9, .76), brillo) + luz(n, vec3(-2.3, 1.95, -1.22), 2.6, vec3(1., .9, .76), brillo) + vec3(.16, .144, .13);
       vec3 c = pow(madera * l * s + brillo * s * .055, vec3(1. / 2.2));
       // cada músculo toma la luz y la sombra de la madera; donde da más luz se aclara un poco. Elevar los pesos deja el borde fino y sin dientes
-      float lum = dot(c, vec3(.3, .59, .11)) * 1.723, suma = 0.; vec4 z = vec4(0.);
+      float lum = dot(c, vec3(.3, .59, .11)) * 1.723, nada = pow(max(0., 1. - dot(va + vb + vc + vd, vec4(1.))), 14.), suma = nada; vec4 z = t[0] * nada;
       for (int i = 0; i < 4; i++) { vec4 w = vec4(i == 0 ? va[0] : i == 1 ? va[1] : i == 2 ? va[2] : va[3], i == 0 ? vb[0] : i == 1 ? vb[1] : i == 2 ? vb[2] : vb[3], i == 0 ? vc[0] : i == 1 ? vc[1] : i == 2 ? vc[2] : vc[3], i == 0 ? vd[0] : i == 1 ? vd[1] : i == 2 ? vd[2] : vd[3]);
-        w = pow(max(w, 0.), vec4(14.)); z += t[i] * w.x + t[i + 4] * w.y + t[i + 8] * w.z + t[i + 12] * w.w; suma += dot(w, vec4(1.)); }
+        w = pow(max(w, 0.), vec4(14.)); z += (i == 0 ? t[16] : t[i]) * w.x + t[i + 4] * w.y + t[i + 8] * w.z + t[i + 12] * w.w; suma += dot(w, vec4(1.)); }
       z /= max(suma, 1e-9);
       // la ropa y el pelo no toman el color de base: solo se tiñen con la carga del músculo que tapan, y más oscuro que la piel para que
       // la prenda siempre se note, como en las animaciones

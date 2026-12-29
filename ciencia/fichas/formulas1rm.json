@@ -1,0 +1,25 @@
+{
+ "clave": "formulas1rm",
+ "titulo": "Fórmulas para estimar el máximo de una repetición",
+ "autores": [
+  "Preprint de 2026"
+ ],
+ "anio": 2026,
+ "revista": "arXiv",
+ "cita": "arXiv",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://arxiv.org/pdf/2603.17495",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "preprint",
+ "muestra": "303.494 series de una app",
+ "resultado": [
+  "Explica que la fórmula de Epley viene de una tabla de 1985 y no de un estudio."
+ ],
+ "limites": "Compara qué tan estables son las fórmulas, no si aciertan. Sin revisión de pares. Leído con un lector de páginas.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

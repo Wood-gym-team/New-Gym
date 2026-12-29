@@ -1,0 +1,30 @@
+{
+ "clave": "rodriguezridao2020",
+ "titulo": "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise",
+ "autores": [
+  "Rodríguez-Ridao David",
+  "Antequera-Vique José A.",
+  "Martín-Fuentes Isabel",
+  "Muyor José M."
+ ],
+ "anio": 2020,
+ "revista": "Int J Environ Res Public Health",
+ "cita": "Int J Environ Res Public Health. 2020 Oct 8;17(19):7339. doi: 10.3390/ijerph17197339",
+ "doi": "10.3390/ijerph17197339",
+ "pmid": "33049982",
+ "pmcid": "PMC7579505",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "30 grados de inclinación activa más la parte alta del pecho; sobre 45 trabaja más el hombro"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC7579505.txt",
+ "mapa_postura": [
+  "inclinado_30"
+ ],
+ "otros_enlaces": []
+}

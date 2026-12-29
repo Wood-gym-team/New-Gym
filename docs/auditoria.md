@@ -69,7 +69,7 @@ Unirlos ordena la lista, pero hay que pasar el historial de uno al otro para que
 ### Músculos que la app no cuenta por separado
 
 - [ ] Glúteo medio, cuello, tibial y flexores de la cadera no tienen grupo. La rotación externa cuenta como hombro posterior.
-- [ ] Isquios y glúteos van juntos: hoy no se ve si a alguien le falta uno de los dos.
+- [x] Isquios y glúteos van separados desde el 2026-12-28.
 
 ### Archivos que nadie usa
 

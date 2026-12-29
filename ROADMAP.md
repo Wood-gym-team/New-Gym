@@ -36,7 +36,7 @@ Estado al 2026-12-25. Plan por etapas. Lo inmediato (y quién está en qué) viv
 ## Después
 
 - [ ] Gráficos de progresión por ejercicio y por músculo.
-- [ ] Semana liviana cada 5-6 semanas.
+- [x] Semana suave y planificación por temporada (2026-12-28).
 - [ ] Peso corporal y % de grasa (balanza Fitdays).
 - [x] Animación propia para los 341 ejercicios (2026-12-25).
 - [x] No depender de fotos de afuera (2026-12-25).

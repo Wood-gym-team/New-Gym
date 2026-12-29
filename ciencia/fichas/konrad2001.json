@@ -1,0 +1,27 @@
+{
+ "clave": "konrad2001",
+ "titulo": null,
+ "autores": [
+  "Konrad, Schmitz y Denner 2001"
+ ],
+ "anio": 2001,
+ "revista": null,
+ "cita": "Konrad, Schmitz y Denner 2001",
+ "doi": null,
+ "pmid": null,
+ "pmcid": "PMC155519",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC155519/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": "10 personas",
+ "resultado": [
+  "Subir derecho activa más el recto (52 %) que el oblicuo (29 %). Llevando el codo a la rodilla contraria, 56 y 36 %."
+ ],
+ "limites": "Mide activación, no crecimiento. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "curl_cruzado"
+ ],
+ "otros_enlaces": []
+}

@@ -28,28 +28,34 @@ De más fuerte a más débil. Se usa la mejor que exista:
 - **Se anota** autor, año, enlace, qué midió, en cuántas personas y qué número se usa. Va en el documento del tema (`docs/sustitutos.md`, `docs/fuentes-de-datos.md`, `docs/auditoria.md`, `herramientas/muneco-3d/rangos.py`) y, si sale en pantalla, en `data/estudios.json`.
 - **Lo de Jeff Nippard se enlaza a dónde lo dice él** y se presenta como «recomendación de Jeff Nippard», nunca como estudio. Tampoco se cita de memoria. Si solo se encontró en una nota de otro sitio, se dice.
 - **No se le hace decir más de lo que dice.** Activación (EMG) no es crecimiento; un estudio en principiantes no vale solo por eso para avanzados; que apoye un criterio no significa que dé el número exacto.
-- **Una fórmula o un peso también necesita fuente.** Juntar varios estudios en una fórmula propia es inventar, aunque cada estudio sea real.
+- **Una fórmula o un peso también necesita fuente.** Juntar varios estudios en una fórmula propia es inventar, aunque cada estudio sea real. La excepción es el porcentaje de parecido, que Francois pidió el 2026-12-29 (`docs/parecido.md`).
 - **Una estimación** se acepta solo con una fórmula publicada, y en pantalla se dice que es estimada.
 - **Si los estudios no coinciden**, se dice y no se elige el que conviene.
 - **Si no hay fuente a mano, se busca en internet**, en el orden de la lista de arriba. Si después de buscar no aparece, no se rellena: se le dice a la persona que lo pidió qué se buscó y qué falta, y ella decide.
 
-## Lo que hoy no cumple
+## Los 9 puntos que no cumplían
 
-Revisión del 2026-12-28 (Claude, a pedido de Franco), mirando el código y los documentos. **Nada de esto se ha cambiado: qué hacer con cada punto lo deciden Franco e Italo.** No se usa como base para algo nuevo.
+Revisión del 2026-12-28. Franco pidió corregirlos el mismo día («dale con la B y hace todo lo que planificamos»).
 
-| # | Qué | Qué tiene y qué le falta | Dónde |
-|---|---|---|---|
-| 1 | **Porcentaje de parecido de los sustitutos** | El 60/40, las restas (30, 50, 20, 15, 10, 3/6/12) y los cortes «Casi idéntico», «Muy parecido»… los propuso Claude. Los estudios apoyan qué diferencias importan, no cuánto restan | `parecido`, `movCambia` en `app/editar-rutina.js`; `docs/sustitutos.md` |
-| 2 | **Peso sugerido al pasar de barra a mancuernas** | Supone que dos mancuernas suman lo mismo que la barra. En press de banca, [un estudio](https://read.qxmd.com/read/21225489/a-comparison-of-muscle-activity-and-1-rm-strength-of-three-chest-press-exercises-with-different-stability-requirements) midió 17 % menos con mancuernas (se leyó el resumen): la app puede sugerir de más | `pesoParecido` en `app/index.html` |
-| 3 | **Metas de series de cada músculo** (espalda 14-16, pecho 12-14, pantorrilla 6-8…) | Más series dan más crecimiento, cada vez con menos ganancia ([Pelland 2024](https://sportrxiv.org/index.php/server/preprint/view/460), preprint). El número distinto para cada músculo no tiene estudio. **Encontrado:** [Jeff Nippard](https://jeffnippard.com/blogs/news/how-many-sets-do-you-need) recomienda por nivel: 8-12 al avanzar como principiante, 8-15 intermedio y 12-20 avanzado; dice que espalda, hombros, glúteos y cuádriceps suelen aguantar más. Casi todas las metas caen en su rango intermedio; pantorrilla (6-8) queda bajo él y espalda llega a 16 | `META_BASE` en `app/index.html` y `supabase/functions/mcp` |
-| 4 | **Fuerza estimada** | La fórmula de Epley es muy usada, pero viene de una tabla de 1985 y no de un estudio ([lo explica este preprint](https://arxiv.org/pdf/2603.17495)). No se encontró un estudio que valide sumarle el RIR a las repeticiones como hace la app, ni suponer RIR 2 si falta. De ella salen Avance de fuerza, los récords, el % de cada serie y cuánto pinta el muñeco | `e1rm` en `app/progreso.js`, `fuerzaSerie` en `app/index.html`, `intensidad` en `app/sesion.js` |
-| 5 | **Rutinas que arma la app** | Cuánto de la meta cubre cada objetivo (85, 70 y 60 %), series por sesión según los minutos (13, 17 y 21), series y repeticiones por objetivo, reparto de días, y los topes y preferencias de Series pendientes: sin fuente anotada. **Encontrado:** [Iversen 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772), revisión: desde 4 series por músculo a la semana, 10 o más si se busca más músculo, y 6 a 15 repeticiones. Falta comparar los planes con eso; los porcentajes y las series por sesión siguen sin fuente | `app/armar-rutina.js`, `app/comodin.js`, `data/rutinas-base.json` |
-| 6 | **Ejercicios por tiempo** | La meta de 20 a 40 segundos y subir de a 5: se buscó y no apareció. [Un estudio de la plancha](https://pmc.ncbi.nlm.nih.gov/articles/PMC9365105) (2022, 15 personas) probó 1, 2 y 3 minutos y dice que la duración adecuada no está bien definida | `app/segundos.js` |
-| 7 | **Fichas de los ejercicios** | La familia de cada ejercicio (92) y su fatiga (baja, media, alta) son criterio. De los músculos secundarios, solo los grupos revisados el 2026-12-25 tienen estudio | `data/sustitutos.json`, `data/ejercicios.json`; `docs/auditoria.md` |
-| 8 | **Técnica de unos 50 ejercicios** | No se encontró un estudio de su ejecución: se apoyan en la técnica usual | `herramientas/muneco-3d/PLAN.md`, «Falta ciencia» |
-| 9 | **Detalles al anotar** | Bajar 5 % si el salto de peso fue grande: sin fuente anotada. **El 20 % del drop set sí tiene:** es lo que usó la mayoría de los estudios de [esta revisión](https://pmc.ncbi.nlm.nih.gov/articles/PMC10390395/) (2023, 6 estudios). Jeff Nippard recomienda 30 a 50 %, según [una nota de BarBend](https://barbend.com/news/jeff-nippard-3-time-saving-tips-for-efficient-workouts/) | `dropW` y `plan` en `app/index.html` |
+| # | Qué | Cómo quedó |
+|---|---|---|
+| 1 | Porcentaje de parecido de los sustitutos | **Se sacó y se rehízo con método el 2026-12-29**, a pedido de Francois: una ecuación publicada, criterios de estudios y comprobado con 16 comparaciones. Los pesos son criterio nuestro y así se dice (`docs/parecido.md`) |
+| 2 | Peso al pasar de barra a mancuernas | **Corregido.** Solo se sugiere donde se midió: 83 % en press de banca y 93 % en press militar de pie (Saeterbakken 2011 y 2013) |
+| 3 | Metas de series de cada músculo | **Siguen las de Italo**, y se dice que las eligió una persona. Al lado se pueden elegir los rangos de Jeff Nippard según la experiencia |
+| 4 | Fuerza estimada | **Corregido.** Usa las tablas de Nuzzo 2023 (general, press de banca y prensa). Sin RIR no se calcula. Sumar el RIR a las repeticiones es una aproximación |
+| 5 | Rutinas que arma la app | **Corregido.** Series, repeticiones y rangos de ACSM 2026, Iversen 2021 y Roth 2022. El reparto de días y los topes de Series pendientes son criterio y así se dice |
+| 6 | Ejercicios por tiempo | **Corregido.** Sin meta de partida: la persona la pone si quiere |
+| 7 | Fichas de los ejercicios | **En parte.** Glúteos e isquios van separados, se sacó la fatiga y cada músculo dice si hay estudio (`data/evidencia-musculos.json`). Las 92 familias siguen siendo criterio |
+| 8 | Técnica de 46 ejercicios | **En parte.** 16 ya tienen una fuente que dice cómo se hacen (extractos gratis de libros de la NSCA y otros, estudios y Jeff Nippard). Quedan 30: lista abajo |
+| 9 | Detalles al anotar | **Corregido.** El peso a bajar sale de tus repeticiones; el drop set sigue en 20 % (Sødal 2023) |
 
-«Sin fuente anotada» quiere decir que el repo no dice de dónde sale, no que esté mal: puede existir un estudio y falta buscarlo.
+**Técnica que sigue sin fuente (30):** pec deck, press cerrado con mancuernas, encogimiento inclinado, aperturas en polea a un brazo, tríceps en máquina, press Tate, curl y extensión de muñeca con barra, curl de muñeca en polea y por detrás, curl de dedos, rodillo de muñeca, patada de glúteo en polea y en el suelo, extensión de espalda, leñador (los dos), inclinación lateral (las tres), crunch en polea sentado y de pie, crunch oblicuo, escaladores, giro ruso, Pallof con giro, giro landmine, plancha con toque de hombros, toques de talón y bandera del dragón.
+
+- El [manual de técnica de la NSCA](https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video) trae varios en su índice: pec deck, curl y extensión de muñeca, extensión en silla romana, leñador y giro ruso.
+- El rodillo de muñeca no calza con lo que muestra Jeff Nippard: él dobla los codos y los pega al cuerpo; la app lo dibuja con los brazos estirados. Falta decidir si se redibuja.
+- Las fuentes de esas 16 dicen cómo se hace el ejercicio, no los grados: esos siguen saliendo de los límites de cada articulación.
+
+Cada número de entrenamiento está en `ciencia/numeros.json` con su fuente o dicho como criterio. `verificar.sh` avisa si uno cambia o aparece sin registrar. En la app se lee en Cuenta → La ciencia de Woodgym.
 
 ## Lo que sí tiene respaldo
 
@@ -58,7 +64,7 @@ Revisión del 2026-12-28 (Claude, a pedido de Franco), mirando el código y los 
 | Subir el peso cerca de 5-8 % al llegar al tope del rango | [ACSM 2009](https://pubmed.ncbi.nlm.nih.gov/19204579/): 2 a 10 % cuando se hacen 1 o 2 repeticiones más de las buscadas (resumen). El número de la app cae dentro; mirar solo la última serie es criterio |
 | Series a 1-2 repeticiones del fallo | [Robinson 2024](https://rke.abertay.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/) y Refalo 2023, en `docs/fuentes-de-datos.md`. Separar compuestos y aislados es aplicación práctica, no resultado directo |
 | Descansar más de 1 minuto | [Singer 2024](https://www.frontiersin.org/articles/10.3389/fspor.2024.1429789/full): leve ventaja sobre 60 s y sin diferencia clara pasados los 90 s. Los 2:30 y 1:15 exactos son criterio |
-| Principal cuenta 1 y secundario 0,5 | [Pelland 2024](https://sportrxiv.org/index.php/server/preprint/view/460): fue la forma de contar con mejor evidencia de las tres que comparó. Es un preprint |
+| Principal cuenta 1 y secundario 0,5 | Pelland 2026 (`ciencia/fichas/pelland2026.json`): fue la forma de contar con mejor evidencia de las tres que comparó. Es un promedio: en sentadilla y prensa el glúteo crece más de lo que sugiere el 0,5 |
 | Cambiar de equipo dentro del mismo movimiento | Haugen 2023 y los demás de `docs/sustitutos.md` |
 
-Cuando un punto de la primera tabla se resuelva, pasa a la segunda con su fuente, o sale de la app.
+| Temporada, semanas y lugares | `docs/planificacion.md` |

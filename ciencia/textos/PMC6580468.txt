@@ -1,0 +1,280 @@
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: BMC Musculoskelet Disord
+Journal ID: BMC Musculoskelet Disord
+NLM Journal ID: 100968565
+
+BMC Musculoskeletal Disorders
+
+EISSN: 1471-2474
+Publisher: BMC
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC6580468
+PMID: 31208400
+DOI: 10.1186/s12891-019-2658-1
+Article ID: 2658
+Article version: 1
+Subjects: Research Article
+
+The effect of high-intensity resistance exercise on lumbar musculature in patients with low back pain: a preliminary study
+
+Berry David B. 1 2
+Padwal Jennifer 3
+Johnson Seth 4
+Englund Erin K. 4
+Ward Samuel R. 1 4 5
+http://orcid.org/0000-0002-7532-6940 Shahidi Bahar (858) 822-0439
+4
+1 0000 0001 2107 4242 grid.266100.3 Departments of Bioengineering, University of California San Diego, La Jolla, California USA
+2 0000 0001 2107 4242 grid.266100.3 Departments of Nanoengineering, University of California San Diego, La Jolla, California USA
+3 0000 0001 2107 4242 grid.266100.3 Departments of Medicine, University of California San Diego, La Jolla, California USA
+4 0000 0001 2107 4242 grid.266100.3 Departments of Orthopaedic Surgery, University of California San Diego, La Jolla, California USA
+5 0000 0001 2107 4242 grid.266100.3 Departments of Radiology, University of California San Diego, La Jolla, California USA
+Electronic publication date: 2019 Jun 18
+Publication date: 2019
+Volume: 20
+Electronic Location ID: 290
+Received 2019 Mar 12; Accepted 2019 May 28
+Copyright: © The Author(s). 2019
+License: Open AccessThis article is distributed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits unrestricted use, distribution, and reproduction in any medium, provided you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license, and indicate if changes were made. The Creative Commons Public Domain Dedication waiver (http://creativecommons.org/publicdomain/zero/1.0/) applies to the data made available in this article, unless otherwise stated.
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Keywords: Low back pain, MRI, Lumbar muscle, Resistance based exercise, Rehabilitation
+
+Funding: 2018 Magistro Family Foundation Research Grant
+issue-copyright-statement: © The Author(s) 2019
+
+==============================
+Background
+
+Muscle atrophy and fatty infiltration of the lumbar extensors is associated with LBP. Exercise-based rehabilitation targets strengthening these muscles, but few studies show consistent changes in muscle quality with standard-of-care rehabilitation. The goal of this study was to assess the effect of high-intensity resistance exercise on lumbar extensor muscle size (cross sectional area) and quality (fat fraction) in individuals with low back pain (LBP).
+
+Methods
+
+Fourteen patients with LBP were recruited from a local rehabilitation clinic. Patients underwent MRI scanning before and after a standardized 10-week high-intensity machine-based, resistance exercise program. Patient pain, disability, anxiety/depression, satisfaction, strength, and range of motion was compared pre- and post-rehabilitation using analysis of covariance (covariates: age, gender). Exercise-induced changes in MRI, and patient functional outcome measures were correlated using Pearson’s correlation test.
+
+Results
+
+No significant differences were found in muscle size or fatty infiltration of the lumbar extensors over the course of rehabilitation (p > 0.31). However, patients reported reduced pain (p = 0.002) and were stronger (p = 0.03) at the conclusion of the program. Improvements in muscle size and quality for both multifidus and erector spinae correlated with improvements in disability, anxiety/depression, and strength.
+
+Conclusion
+
+While average muscle size and fatty infiltration levels did not change with high-intensity exercise, the results suggest that a subgroup of patients who demonstrate improvements in muscle health demonstrate the largest functional improvements. Future research is needed to identify which patients are most likely to respond to this type of treatment.
+
+Background
+
+Low back pain (LBP) is a debilitating condition, and is highly prevalent in the United States, affecting 65–85% of the population during their lifetime [1, 2]. Although acute LBP is thought to be self-limiting, recurrence and progression to chronic LBP is common, even when early treatment is sought [3]. Improving strength and stability of the trunk musculature through therapeutic exercise is a common physical rehabilitation goal for patients with LBP [4–7]. Success rates of therapeutic strategies vary, likely due to the high variability in exercise protocols and dosing prescriptions [7]. As such, there is a significant need for standardized dosing in studies involving exercise-based rehabilitation and controlled trials demonstrating differences in pain and functional outcomes after these interventions [8, 9].
+
+Lumbar muscular atrophy and fatty infiltration (a measure of muscle quality) is closely correlated with LBP [10–13]. The lumbar extensors, which are thought to provide muscular stability to the vertebral column in order to prevent injury [14, 15], undergo accelerated atrophy and fatty infiltration in individuals with LBP as compared to age-matched healthy counterparts [10, 11]. Therefore, physiologic changes in muscle, such as hypertrophy and reversal of fatty infiltration, should be considered when assessing the effectiveness of physical rehabilitation. However, when comparing therapeutic strategies to target increasing trunk muscular strength, evidence is conflicting as to whether currently utilized exercise doses or modalities are sufficient to elicit a physiologic response of the muscle in the form of hypertrophy or reduction in fatty infiltration in the presence of LBP. In fact, changes in muscle size and reversal of fatty infiltration in this population are rarely observed in response to most exercise programs [3, 16–18]. The only studies reporting consistent increases in muscle cross sectional area (mCSA) utilize high intensity strengthening protocols [16, 19–22]. However, these studies did not assess whether high intensity strengthening protocols can reverse lumbar fatty infiltration.
+
+Given the potential benefit of high-intensity rehabilitation, which may activate the lumbar extensor muscle groups to a degree required for muscle hypertrophy, successful implementation could result in better outcomes for patients with LBP. Therefore, the goal of this preliminary study was to evaluate mCSA and fatty infiltration in patients with LBP before and after undergoing a standardized, high-intensity, resistance-based exercise program. A secondary goal of this study was to correlate changes in mCSA or fatty infiltration with psychosocial and functional changes before and after rehabilitation. We hypothesized that mCSA of the lumbar muscles would increase and fatty infiltration would decrease in patients with LBP over the course of high-intensity, resistance-based physical rehabilitation. Additionally, we hypothesized that improvements in psychosocial and functional outcome measures over the course of rehabilitation would positively correlate with increases in mCSA and decreased fatty infiltration in the lumbar musculature.
+
+Methods
+
+Participants
+
+The University of California, San Diego Institutional Review Board approved this study. All subjects provided oral and written consent to participate. Patients were recruited from an outpatient rehabilitation center, for which they were undergoing a standardized 10-week, high-intensity, resistance-based physical therapy program targeting increasing lumbar extensor strength as part of their prescribed care for a diagnosis of degenerative disc disease, stenosis, spondylosis, or nonspecific low back pain. After completion of the standard rehabilitation program, patients were recruited for this study if they had undergone a pre-treatment magnetic resonance imaging (MRI) scan as part of their prescribed care, were 18 or over, and had completed the entire rehabilitation protocol (20 visits). All patients were undergoing conservative care for their LBP symptoms. Patients did not receive financial compensation for participation in this study. Patients were included regardless of prior exercise experience or comorbidity. Patients who were not cleared by their physician to initiate an exercise rehabilitation program due to fracture or other spine pathology considered to be a contraindication to exercise or range of motion were not eligible for screening or recruitment. Patients were excluded if they had previously undergone surgery for a LBP related injury, or if they did not have a pre-rehabilitation MRI for comparison. An a priori power analysis to determine sample size was not performed. Rather, a convenience sampling approach was used to enroll eligible patients within the study timeframe (August 2016 – March 2018).
+
+Resistance-based exercise protocol
+
+Upon initiating the program, a physical examination was performed including measurements of lumbar strength and range of motion (ROM) using an isokinetic dynamometer (MedX Holdings Inc., Cheyenne WI; Fig. 1). This device allows for isolation of the lumbar extensors through pelvic stabilization in conjunction with measurements of torque across a monitored patient-tolerated range of motion. The patients were then individually prescribed lumbar extension resistance exercises on the MedX machine based on a maximal voluntary contraction. The exercises were performed throughout the maximum available range of motion that a patient was able to perform under supervision of a trained physical therapist. Each patient was assigned to a single physical therapist who supervised all of their training sessions for the duration of the program. Treatment exercise doses were prescribed at 60–80% of that maximal effort for 15–20 repetitions [24, 25]. Patients were instructed by the physical therapist to perform exercises throughout their available range of motion unless their symptoms increased with the exercise. Exercise was advanced in subsequent visits by 5–10% of the exercise load once they were able to tolerate > 20 repetitions without an increase in pain. If they were able to reach > 10 repetitions but < 20 repetitions, their exercise load remained the same at their next visit. If they were unable to reach 10 repetitions, their exercise load was decreased 5–10% at their next visit. Strength and ROM were measured from the machine-based torque measurements during lumbar extension exercises at each visit. Twenty visits over ten weeks was considered the standard regimen to complete the rehabilitation protocol. All patients were also provided with a copy of the, “Take Back Control” book upon initiation of care, which provides guidance on healthy lifestyle modifications such as remaining active and maintaining a healthy diet [26]. Any adverse event such as an increase in symptoms in response to treatment was reported to the treating physician for follow up.Fig. 1 Schematic of the MedX isokinetic dynamometer. A patient is secured to the machine using pelvic, thigh, and femur restraints, and presses backwards against a resistance pad. This configuration isolates the lumbar musculature in extension. Image adapted from Fisher et al. with permissions [23]
+
+Image acquisition
+
+Prior to rehabilitation, all subjects received pre-rehabilitation MRIs at an outpatient imaging facility as part of their medical care. This resulted in different magnet strengths and pulse sequence parameters used for each patient. In order to standardize musculoskeletal measurements across patients acquired at different facilities, T1-weighted images were used for all analysis.
+
+Upon completing the rehabilitation protocol, post-rehabilitation MRIs of the lumbar spine (L1-S1) were acquired using a 3 T scanner (Discovery 750; GE Healthcare, Waukesha, WI) and a cardiac coil. The imaging protocol consisted of 1) a localizer scan and 2) an axial T1-weighted scan. The localizer was a fast spoiled-gradient echo with the following scanning parameters: TR, 5 milliseconds; TE, 2.3 milliseconds; FoV, 32 cm; acquisition matrix, 512 × 512; pixel size, 0.625 × 0.625 mm2; slice thickness, 1 mm; no gap; number of averages, 3. The axial T1-weighted scan was a fast spin echo with the following scanning parameters: TR, 849 milliseconds; TE, 12.3 milliseconds; FoV, 25.6 cm; acquisition matrix, 512 × 512; pixel size, 0.5 × 0.5 mm2; slice thickness, 4 mm; no gap; number of averages, 1.
+
+Muscle physiology measurements
+
+Regions of interest (ROI) from T1-weighted axial MRIs were manually drawn around the multifidus and erector spinae (ES) muscles on a single slice estimated to be closest to the midlevel of the L4 vertebrae (Fig. 2) by an investigator blinded to patient group (pre- or post-rehabilitation) using OsiriX [27]. This method has been previously described, and has an inter-rater agreement > 0.928 [28]. If the plane of post-rehabilitation MRI’s were rotated compared to pre-rehabilitation MRI’s, post-rehabilitation MRI’s were registered to match the pre-rehabilitation MRI using the multi-planar reconstruction tool in OsiriX by a separate investigator. Similar registration techniques for MRI scans taken on separate days have been used and found excellent agreement between ROI based measures [29].Fig. 2 Example pre- (a) and post-rehabilitation (b) MR images of the lumbar musculature. The erector spinae (ES) and multifidus (M) muscles have been manually defined for the left side of the patient in A
+
+Muscle cross sectional area (mCSA) and fat fraction (FF; a measure of fatty infiltration) were measured within each ROI with custom written Matlab (Mathworks, Natick MA) software, which has been previously described [30]. Briefly, pixels were identified as muscle or fat by fitting a two term Gaussian model to the histogram of pixel intensities from within the segmented ROIs. The intersection of the two Gaussian curves was considered the threshold; pixel intensities above the threshold were classified as fat, pixel values below the threshold were classified as muscle. FF was calculated from the following equation:FF=#pixels,fat#pixels,fat+#pixels,muscle
+
+mCSA was calculated from the total cross-sectional area (tCSA) of the ROI [28]:mCSA=tCSA∗1−FF
+
+FF and mCSA data were averaged across sides for all subsequent analyses.
+
+Functional outcome measures
+
+A 100 mm visual analog scale (VAS) was used to assess a patient’s perceived LBP at the beginning and end of rehabilitation, with higher values indicating more pain [31–33]. LBP related disability was assessed using the Oswestry Disability Index (ODI) questionnaire at the beginning and end of the program [34]. The Patient Health Questionnaire-4 (PHQ4) was used to assess patient depression/anxiety at the beginning and end of the program [35, 36]. Maximum lumbar extension strength was measured on the MedX isokinetic dynamometer at the beginning and end of the program, and was monitored throughout the program for verification of exercise intensity. ROM was measured in degrees as the maximum range of motion through which the patient was able to perform the resistance exercise.
+
+Statistical analysis
+
+Demographic measures collected for each patient included gender, age, and weight. The primary outcome measures of muscle health were mCSA and FF. The primary functional outcome measures from this study were VAS, ODI, PHQ4, strength, and ROM. Normality of all variables was checked using a Shapiro-Wilk test. Each outcome measure was compared using a 1-way analysis of covariance (covariates: age, gender), to identify the effect of treatment on each outcome measure (factor: treatment). Pearson’s correlation test for normally distributed data or Spearman rank correlation test for non-normally distributed data was used to determine the strength of association between changes in muscle health, and functional (Strength, VAS, ODI) or psychosocial (PHQ4) improvements with the program. Statistical analysis was performed using SPSS version 25.0 (IBM Corporation, Armonk NY).
+
+Results
+
+Demographics
+
+Fourteen patients volunteered for this study (Table 1). The majority of patients (N = 13) participating in this study were being seen for a primary diagnosis of degenerative disc disease, with secondary diagnoses of stenosis (N = 8) or spondylosis (N = 2). One subject was diagnosed as having nonspecific LBP. As a group, on average a 1.1 kg loss in weight was observed over the course of rehabilitation (p = 0.711).Table 1 Mean ± standard deviation of the demographic measures of patients included in this study
+
+N = 14	Pre-rehab	Post-Rehab
+Age (years)	52.8 ± 14.8
+Gender (M:F)	7:7
+Weight (kg)	82.4 ± 15.81	81.3 ± 14.3
+Visual Analog Scale (mm)	47.9 ± 22.2	20.7 ± 18.2
+Strength (Nm)	196.8 ± 78.7	283.7 ± 131.9
+ODI (%)	28.7 ± 12.4	26.4 ± 16.5
+PHQ4	2.9 ± 5.0	1.9 ± 3.2
+Range of Motion (°)	61.0 ± 10.9	66.0 ± 8.2
+M male, F female, kg kilogram, ODI Oswestry Disability Index, PHQ4 Patient Health Questionaire-4
+
+Effect of high-intensity resistance exercise on MRI-based measures of muscle health
+
+Small changes were observed for mCSA of the erector spinae (− 7.9 mm2; F(1,23) = 0.063; p = 0.804) and multifidus (+ 41.6 mm2; F(1,23) = 0.026; p = 0.873) when controlling for age and gender, which were likely to be observed by chance (Fig. 3A, B). Additionally, small changes were observed for FF of the erector spinae (− 0.013; F(1,23) = 1.079; p = 0.310) and multifidus (− 0.007; F(1,23) = 0.331; p = 0.570) when controlling for age and gender, which were also likely to be observed by chance (Fig. 3C, D). The covariate of age predicted FF for both muscles and mCSA for only multifidus (p < 0.01); older patients had smaller mCSA and higher FF. Males had a greater multifidus mCSA (p = 0.008).Fig. 3 Muscle cross sectional area (mCSA) (a, b) and fat fraction (FF) (c, d) measures of the erector spinae (a, c) and multifidus (b, d) muscles. No significant differences in muscle physiology assessed by magnetic resonance imaging were found between pre- and post-rehabilitation measurements. Data reported as mean ± standard deviation
+
+Effect of high-intensity resistance exercise on functional outcomes
+
+On a group level, a 27.2 mm decrease in pain (p = 0.002), a 86.9 Nm increase in strength (p = 0.03) was observed (Table 1; Fig. 4A,B) . Additionally, a 2.3% decrease in ODI assessed disability (p = 0.689), a 1.0 point decrease in PHQ4 assessed anxiety/depression (p = 0.518) and a 5.0 ° increase in ROM (p = 0.173) was observed over the course of treatment (Table 1; Fig. 4C-E). At the conclusion of the standard rehabilitation period (20 visits), 7 patients decided to continue with a high-intensity, resistance based maintenance exercise program.Fig. 4 Functional outcome measures pre- and post-rehabilitation. VAS (a) was measured to assess pain. Strength (b) and ROM (e) were measured using a MedX isometric dynamometer. ODI (c) was used to assess low back pain related disability. PHQ4 (d) was used to assess anxiety/depression related to low back pain. * indicates p < 0.05. ** indicates p < 0.01. Data reported as mean ± standard deviation
+
+Relationships between functional outcomes and MRI-based measures of muscle health
+
+All functional outcome and MRI-based measures of muscle health were normally distributed except for PHQ4 (p < 0.001) and ROM (p = 0.005). Correlations were observed between improvements in functional outcomes and both FF and mCSA. Reductions in ES FF were associated with decreased depression/anxiety with the program (p = 0.009; r = − 0.666; Fig. 5A) as well as decreased LBP related disability (p = 0.011; r = − 0.658; Fig. 5B). Larger improvements in multifidus mCSA in response to the program were associated with increased isometric lumbar strength (p = 0.003; r = 0.738; Fig. 5C). However, the observed change in strength was not found to correlate with the change in pain (r = − 0.253; p = 0.382), disability (r = 0.345; p = 0.228), or depression/anxiety (r = − 0.329; p = 0.251) over the course of rehabilitation.Fig. 5 Significant correlations between patient reported outcome measures (x-axis) and muscle health measured with MRI (y-axis)
+
+Discussion
+
+This was a preliminary study, evaluating changes in mCSA and FF in response to a standardized, high-intensity, machine-based resistance exercise program in patients with LBP. We hypothesized that increased mCSA and decreased FF would be observed after this program in conjunction with improvements in patient functional outcomes. These data demonstrate that on average, patients did not demonstrate improvements in muscle size or quality as measured by T1-weighted MRI in response to this program, despite improvements in strength and reduced pain. Correlations were found between functional and MRI measured outcomes, in that patients who demonstrated improvements in muscle health also demonstrated the largest functional improvements in LBP related disability, strength, and depression/anxiety. These findings, although limited by a small sample size, suggest that while resistance based exercise may not result in improvement in muscle health and functional improvements for all patients with LBP, there are some patients who demonstrate the largest improvements in muscle health and are also the most responsive to treatment and vice versa.
+
+The magnitude of change in muscle health and functional outcomes is similar to prior studies on the effects of exercise on individuals with LBP for pain-specific outcomes, but not for outcomes of disability or depression/anxiety [37–39]. The cohort’s average pain reduction was 27.1 mm ± 20.9 mm, which exceeds the minimal clinically important difference (MCID) of 20 mm for VAS in patients with LBP [37]. Previous exercise trials in these populations report improvements in pain ranging from 7 to 13 points, and reductions in LBP related disability of between 6.9 to 20 points [38, 39]. The smaller treatment effects for LBP related disability and anxiety/depression may be due to the low initial scores for levels of LBP related disability and depression/anxiety in this cohort as compared to other studies [37–39]. Interestingly, while the rehabilitation protocol made patients stronger, and muscle health was related to treatment-related strength gains, the amount of strength gained did not correlate directly with functional improvements.
+
+The muscle-specific changes that have been reported in response to various exercise programs demonstrate conflicting results, and have largely been based on measures of muscle size. To our knowledge, only two other studies have investigated changes in multifidus fatty infiltration in response to an exercise program. One study only included males in their cohort, and found similar results using an isolated lumbar extension protocol with variable frequency [17]. A study by Welch et al. did find decreases in lumbar paraspinal muscle FF by 2.5% [40]. However their patient cohort was young with lower baseline FF, so their rehabilitation protocol may not exhibit muscle physiological changes in the average patient population with LBP. A systematic review by Shahtahmassebi et al. reported that only one of 7 exercise intervention studies reported significant improvements in multifidus size after a machine-based resistance exercise program [19, 41]. Even when these studies were expanded to include other exercise modalities such as motor control or aerobic exercises, only two of 18 studies reported improvements in multifidus CSA after the program [20]. Our study is consistent with the prior literature in that there is no strong evidence of a mean change in muscle size or quality. However, our data may provide preliminary evidence that the lack of an appreciable effect size in response to exercise when averaged across the whole study population may be because treatment outcomes are combined across responder and non-responder patient subgroups, whose distinguishing characteristics have yet to be identified or well-defined. When we further examined patients who demonstrated improvements in muscle health parameters, we found patients who had lower levels of baseline disability and anxiety/depression had larger improvements in muscle physiology for ES only, however no such trend was observed for multifidus. This suggests that patents with less anxiety/depression initially are more likely to experience significant physiologic changes from high-intensity, resistance based exercise.
+
+There are several limitations to this study. First, as this was a preliminary study, our sample size was small. However, we observed similar results to a similar study with a larger sample size by Welch et al., highlighting the potential importance of identifying patient subgroups [40]. Additionally, as patients were only enrolled in this study if they had pre-rehabilitation MR imaging, the pre-rehabilitation MRIs were acquired at outside facilities. This resulted in different MR field strengths, MR acquisition parameters, and patient positioning in the scanner. We attempted to minimize error by measuring the spine at the same location (L4), in both pre- and post-rehabilitation images. The L4 level was chosen as L4 fat signal fraction correlates highly (R2 > 0.92) with whole lumbar fat fraction [42]. Furthermore, we registered post-rehabilitation MR images to precisely match slice orientations across acquisitions in 3D, in order to ensure that the same area of the muscles was being analyzed in both the pre- and post-rehabilitation images. Standard T1-weighted MRI of the lumbar musculature may be too crude a technique to assess early muscle adaptation to resistance based training, as it only has the ability to detect changes on a whole muscle level. Chemical shift imaging techniques such as Dixon or IDEAL MRI allow for intravoxel quantification of fat, and may be more sensitive to changes in the muscle fat content [43, 44]. Furthermore, diffusion tensor imaging (DTI) - a MRI based technique sensitive to muscle microstructure - may provide more sensitivity to changes in muscle microstructure associated with exercise such as fiber hypertrophy. Previous studies have shown differences in DTI derived measures before and after strenuous exercise that were not detected with routine T1- and T2-weighted MRI [45, 46]. Therefore, future studies may consider incorporating chemical shift imaging or DTI based techniques to better assess microstructural changes associated with resistance-based exercise in patients with LBP.
+
+In addition to registering pre- and post-rehabilitation images, we took several additional steps to minimize bias and error in this study. We attempted to minimize bias introduced with manual thresholding techniques by using an automated technique to determine the fat/muscle pixel intensity threshold. Additionally, due to the fact that this study employed convenience sampling, we were unable to control for patient-specific factors such as LBP duration, method of injury, previous treatments, etc. Without controlling for these characteristics, it is more difficult to understand which population may benefit most from this resistance based physical rehabilitation program. A future prospective study with a well-characterized patient population could address these issues.
+
+A unique feature of this study was the standardization of the exercise dosing across all patients. While resistance based exercise is generally associated with good outcomes, dosing and protocol variations make it difficult to compare across studies. The rehabilitation exercise protocol used in this study was found to significantly reduce pain and increase strength across patients. Most importantly, we observed that patients who demonstrate changes in muscle physiology respond better to a high-intensity resistance based exercise program, which must be more closely investigated in future experiments.
+
+This exercise program followed in this study was developed by the SpineZone Rehabilitation Center (San Diego, CA). The exercise protocol and progression as based on prior literature using machine-based resistance exercise to strengthen the posterior lumbar musculature, as well as modifications made by trained physical therapists to accommodate individuals with pain and pathology for safety in concordance with the ACSM guidelines for older or more fragile populations [24, 47–49]. A single set was utilized because in prior research on lumbar extension-specific exercise, it was demonstrated to induce the largest changes at a 2x per week frequency when compared to a higher number of sets [47]. Although the modifications used in this study have not been rigorously studied in the literature, it was found that in order for patients to achieve a perceived exertion of greater than 7 without exacerbation of symptoms, a higher number of repetitions at a submaximal intensity was required. We recognize this as a potential limitation, however this program aimed to optimize strength training with symptom reduction without risking patient safety.
+
+Conclusions
+
+In this study, we assessed mCSA and FF of the lumbar paraspinal muscles over the course of high-intensity resistance rehabilitation in patients with LBP. Although only slight group wide changes in average muscle size or fatty infiltration were observed, overall patients experienced large improvements in pain and strength. Improvements in disability, anxiety/depression, and strength were found to correlate with increased mCSA and decreased FF, which suggests that high-intensity, resistance exercise elicits a physiologic response in the lumbar muscles of a subgroup patients with LBP. These preliminary findings may suggest that there are some patients who experience a more robust response to this intervention strategy, although the sample size of this study precludes this conclusion. Future research is needed to identify whether these subgroups exist, and which patients may benefit most from this rehabilitation approach.
+
+Abbreviations
+
+ES Erector Spinae
+
+FF Fat fraction
+
+LBP Low back pain
+
+MCID Minimal clinically important difference
+
+mCSA Muscle cross sectional area
+
+MRI Magnetic resonance imaging
+
+ODI Oswestry disability index
+
+PHQ4 Patient health questionnaire – 4
+
+ROI Region of interest
+
+ROM Range of motion
+
+VAS visual analog score
+
+Acknowledgements
+
+We would like to thank Dr. Kamshad Raiszadeh, Dr. Kian Raiszadeh, Jonathan Wu, Jonathan Tapicer, and all of the staff at SpineZone in San Diego, CA for providing equipment and patients for this study.
+
+Author’s contributions
+
+DB designed the experiment, analyzed the MRI data, and was a major contributor in writing the manuscript. JP was a major contributor in writing the manuscript and analyzed the MRI data. SJ analyzed the MRI data. EKE analyzed the MRI data and contributed to writing the manuscript. SRW designed the experiment and revised the manuscript. BS designed the experiment, analyzed the MRI data, and revised the manuscript. All authors read and approved the final manuscript.
+
+Funding
+
+This study was funded by the 2018 Magistro Family Foundation Research Grant, from the Foundation for Physical Therapy Research. These funding bodies provided funding for data acquisition and collection only, with no contribution to analysis, study design, interpretation, or manuscript preparation.
+
+Availability of data and materials
+
+The datasets used and/or analyzed during the current study are available from the corresponding author on reasonable request.
+
+Ethics approval and consent to participate
+
+This experiment was conducted with approval from the UC San Diego Institutional Review Board. All subjects provided oral and written consent to participate.
+
+Consent for publication
+
+Not applicable.
+
+Competing interests
+
+The authors declare that they have no competing interests.
+
+Publisher’s Note
+
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+David B. Berry and Jennifer Padwal contributed equally to this work.
+
+
+References
+
+1. Murray CJ Atkinson C Bhalla K Birbeck G Burstein R Chou D The state of US health, 1990-2010: burden of diseases, injuries, and risk factors Jama. 2013 310 591 608 10.1001/jama.2013.13805 23842577 PMC5436627
+2. Andersson GB Epidemiological features of chronic low-back pain Lancet. 1999 354 581 585 10.1016/S0140-6736(99)01312-4 10470716
+3. Danneels LA Cools AM Vanderstraeten GG Cambier DC Witvrouw EE Bourgois J The effects of three different training modalities on the cross-sectional area of the paravertebral muscles Scand J Med Sci Sport 2001 11 335 341 10.1034/j.1600-0838.2001.110604.x 11782265
+4. Chou Roger Qaseem Amir Snow Vincenza Casey Donald Cross J. Thomas Shekelle Paul Owens Douglas K. Diagnosis and Treatment of Low Back Pain: A Joint Clinical Practice Guideline from the American College of Physicians and the American Pain Society Annals of Internal Medicine 2007 147 7 478 10.7326/0003-4819-147-7-200710020-00006 17909209
+5. Chou R Huffman LH Nonpharmacologic therapies for acute and chronic low back pain: a review of the evidence for an American pain society/American College of Physicians clinical practice guideline Ann Intern Med 2007 147 492 504 10.7326/0003-4819-147-7-200710020-00007 17909210
+6. Rundell SD Sherman KJ Heagerty PJ Mock CN Jarvik JG The clinical course of pain and function in older adults with a new primary care visit for back pain J Am Geriatr Soc 2015 63 524 530 10.1111/jgs.13241 25754841
+7. Hayden JA van Tulder MW Tomlinson G Systematic review: strategies for using exercise therapy to improve outcomes in chronic low back pain Ann Intern Med 2005 142 776 785 10.7326/0003-4819-142-9-200505030-00014 15867410
+8. Slade SC Dionne CE Underwood M Buchbinder R Beck B Bennell K Consensus on exercise reporting template (CERT): modified Delphi study Phys Ther 2016 96 1514 1524 10.2522/ptj.20150668 27149962
+9. Slade SC Dionne CE Underwood M Buchbinder R Consensus on exercise reporting template (CERT): explanation and elaboration statement Br J Sports Med 2016 50 1428 1437 10.1136/bjsports-2016-096651 27707738
+10. Parkkola R Rytokoski U Kormano M Magnetic resonance imaging of the discs and trunk muscles in patients with chronic low back pain and healthy control subjects. Spine (Phila pa 1976) 1993 830 836 10.1097/00007632-199306000-00004 8316880
+11. Mattila M Hurme M Alaranta H Paljarvi L Kalimo H Falck B The multifidus muscle in patients with lumbar disc herniation. A histochemical and morphometric analysis of intraoperative biopsies Spine (Phila Pa 1976) 1986 11 732 738 10.1097/00007632-198609000-00013 3787345
+12. Alaranta H Tallroth K Soukka A Heliovaara M Fat content of lumbar extensor muscles and low back disability: a radiographic and clinical comparison J Spinal Disord 1993 6 137 140 10.1097/00002517-199304000-00007 8504225
+13. Kjaer P, Bendix T, Sorensen JS, Korsholm L, Leboeuf-Yde C. Are MRI-defined fat infiltrations in the multifidus muscles associated with low back pain. BMC Med. 2007;5(2).10.1186/1741-7015-5-2 PMC1796893 17254322
+14. Jeon K Kim T Lee SH Effects of muscle extension strength exercise on trunk muscle strength and stability of patients with lumbar herniated nucleus pulposus J Phys Ther Sci 2016 28 1418 1421 10.1589/jpts.28.1418 27313342 PMC4905881
+15. Yaprak Y The effects of back extension training on back muscle strength and spinal range of motion in young females Biol Sport 2013 30 201 206 10.5604/20831862.1047500 24744489 PMC3944566
+16. Danneels L Vanderstraeten G Cambier D Witvrouw E Bourgois J Dankaerts W Effects of three different training modalities on the cross sectional area of the lumbar multifidus muscle in patients with chronic low back pain Br J Sport Med 2001 35 186 191 10.1136/bjsm.35.3.186 PMC1724339 11375879
+17. Willemink MJ van Es HW Helmhout PH Diederik AL Kelder JC van Heesewijk JP The effects of dynamic isolated lumbar extensor training on lumbar multifidus functional cross-sectional area and functional status of patients with chronic nonspecific low back pain Spine (Phila Pa 1976) 2012 37 E1651 E1658 10.1097/BRS.0b013e318274fb2f 23023592
+18. Mooney V Gulick J Perlman M Levy D Pozos R Leggett S Relationships between myoelectric activity, strength, and MRI of lumbar extensor muscles in back pain patients and normal subjects J Spinal Disord 1997 10 348 356 10.1097/00002517-199708000-00011 9278921
+19. Shahtahmassebi B Hebert JJ Stomski NJ Hecimovich M Fairchild TJ The effect of exercise training on lower trunk muscle morphology Sport Med 2014 44 1439 1458 10.1007/s40279-014-0213-7 25015476
+20. Kliziene I Sipaviciene S Klizas S Imbrasiene D Effects of core stability exercises on multifidus muscles in healthy women and women with chronic low-back pain J Back Musculoskelet Rehabil 2015 28 841 847 10.3233/bmr-150596 25881694
+21. Woodham M Woodham AW Skeate JW Freeman MD Long-term lumbar Multifidus muscle atrophy changes documented with magnetic resonance imaging: a case series J Radiol Case Rep 2014 8 27 34 25426227 10.3941/jrcr.v8i5.1401 PMC4242062
+22. O’leary S Jull G Van Wyk L Pedler A Elliott J Morphological changes in the cervical muscles of women with chronic whiplash can be modified with exercise-a pilot study Muscle Nerve 2015 52 772 779 10.1002/mus.24612 25702919 PMC4545448
+23. Fisher J Bruce-Low S Smith D A randomized trial to consider the effect of Romanian deadlift exercise on the development of lumbar extension strength Phys Ther Sport 2013 14 3 139 145 10.1016/j.ptsp.2012.04.001 23867152
+24. Pollock ML Leggett SH Graves JE Jones A Fulton M Cirulli J Effect of resistance training on lumbar extension strength Am J Sports Med 1989 17 624 629 10.1177/036354658901700506 2532867
+25. Nelson BW O’Reilly E Miller M Hogan M Wegner JA Kelly C The clinical effects of intensive, specific exercise on chronic low back pain: a controlled study of 895 consecutive patients with 1-year follow up Orthopedics. 1995 18 971 981 8584467 10.3928/0147-7447-19951001-05
+26. Raiszadeh K. Take Back control - a Surgeon’s guide to healing your spine without medications or surgery: OptiFit Publishers; 2016.
+27. Rosset A Spadola L Ratib O OsiriX: an open-source software for navigating in multidimensional DICOM images J Digit Imaging 2004 17 205 216 10.1007/s10278-004-1014-6 15534753 PMC3046608
+28. Berry DB Padwal J Johnson S Parra CL Ward SR Shahidi B Methodological considerations in region of interest definitions for paraspinal muscles in axial MRIs of the lumbar spine BMC Musculoskelet Disord 2018 19 135 10.1186/s12891-018-2059-x 29734942 PMC5938809
+29. Heemskerk AM Sinha TK Wilson KJ Ding Z Damon BM Repeatability of DTI-based skeletal muscle fiber tracking NMR Biomed 2010 23 294 303 20099372 10.1002/nbm.1463 PMC4416059
+30. Shahidi B Parra CL Berry DB Hubbard JC Gombatto S Zlomislic V Contribution of lumbar spine pathology and age to Paraspinal muscle size and fatty infiltration Spine (Phila Pa 1976) 2017 42 616 623 10.1097/BRS.0000000000001848 27517512 PMC5303569
+31. McCormack HM Horne DJ Sheather S Clinical applications of visual analogue scales: a critical review Psychol Med 1988 18 1007 1019 10.1017/S0033291700009934 3078045
+32. Ogon M Krismer M Sollner W Kantner-Rumplmair W Lampe A Chronic low back pain measurement with visual analogue scales in different settings Pain. 1996 64 425 428 10.1016/0304-3959(95)00208-1 8783305
+33. Olaogun MOB Adedoyin RA Ikem IC Anifaloba OR Reliability of rating low back pain with a visual analogue scale and a semantic differential scale Physiother Theory Pract 2004 20 135 142 10.1080/09593980490453048
+34. Fairbank Jeremy C. T. Pynsent Paul B. The Oswestry Disability Index Spine 2000 25 22 2940 2953 10.1097/00007632-200011150-00017 11074683
+35. Kroenke K Spitzer RL Williams JB Lowe B An ultra-brief screening scale for anxiety and depression: the PHQ4 Psychosomatics. 2009 50 613 621 10.1176/appi.psy.50.6.613 19996233
+36. Lowe B Wahl I Rose M Spitzer C Glaesmer H Wingenfeld K A 4-item measure of depression and anxiety: validation and standardization of the patient health Questionnaire-4 (PHQ4) in the general population J Affect Disord 2010 122 86 95 10.1016/j.jad.2009.06.019 19616305
+37. Bombardier C Hayden J Beaton DE Minimal clinically important difference J Rheumatol 2001 28 431 438 11246692
+38. Hayden JA, van Tulder MW, Malmivaara A, Koes BW. Exercise therapy for treatment of non-specific low back pain. Cochrane Database Syst Rev. 2005:Cd000335. 10.1002/14651858.CD000335.pub2.10.1002/14651858.CD000335.pub2 PMC10068907 16034851
+39. Weinstein JN Lurie JD Tosteson TD Skinner JS Hanscom B Tosteson ANA Surgical vs nonoperative treatment for lumbar disk herniation: the spine patient outcomes research trial (SPORT) observational cohort Jama. 2006 296 2451 2459 10.1001/jama.296.20.2451 17119141 PMC2562254
+40. Welch N Moran K Antony J Richter C Marshall B Coyle J The effects of a free-weight-based resistance training intervention on pain, squat biomechanics and MRI-defined lumbar fat infiltration and functional cross-sectional area in those with chronic low back BMJ Open Sport Exerc Med 2015 1 e000050 10.1136/bmjsem-2015-000050 27900136 PMC5117021
+41. Choi Hea-Kyung Gwon Hak-ju Kim Seon-Rye Park Chan-Seok Cho Byung-Jun Effects of active rehabilitation therapy on muscular back strength and subjective pain degree in chronic lower back pain patients Journal of Physical Therapy Science 2016 28 10 2700 2702 10.1589/jpts.28.2700 27821917 PMC5088108
+42. Crawford RJ Cornwall J Abbott R Elliott JM Manually defining regions of interest when quantifying paravertebral muscles fatty infiltration from axial magnetic resonance imaging: a proposed method for the lumbar spine with anatomical cross-reference BMC Musculoskelet Disord 2017 18 25 10.1186/s12891-016-1378-z 28103921 PMC5247810
+43. Dixon WT Simple proton spectroscopic imaging Radiology. 1984 153 189 194 10.1148/radiology.153.1.6089263 6089263
+44. Reeder SB Pineda AR Wen Z Shimakawa A Yu H Brittain JH Iterative decomposition of water and fat with echo asymmetry and least-squares estimation (IDEAL): application with fast spin-echo imaging Magn Reson Med 2005 54 636 644 10.1002/mrm.20624 16092103
+45. Froeling M Oudeman J Strijkers GJ Maas M Drost MR Nicolay K Muscle changes detected with diffusion-tensor imaging after long-distance running Radiology. 2015 274 548 562 10.1148/radiol.14140702 25279435
+46. Cermak NM Noseworthy MD Bourgeois JM Tarnopolsky MA Gibala MJ Diffusion tensor MRI to assess skeletal muscle disruption following eccentric exercise Muscle Nerve 2012 46 42 50 10.1002/mus.23276 22644795
+47. Graves JE Pollock ML Foster D Leggett SH Carpenter DM Vuoso R Effect of training frequency and specificity on isometric lumbar extension strength. Spine (Phila pa 1976) 1990 504 509 10.1097/00007632-199006000-00014 2144914
+48. Starkey DB Pollock ML Ishida Y Welsch MA Brechue WF Graves JE Effect of resistance training volume on strength and muscle thickness Med Sci Sports Exerc 1996 28 1311 1320 10.1097/00005768-199610000-00016 8897390
+49. Swain DP American College of Sports Medicine’s resource manual for guidelines for exercise testing and prescription 2014 7 Baltimore Wolters Kluwer Health/Lippincott Williams & Wilkins
+
+TABLAS
+==============================
+
+### Table 1 Mean ± standard deviation of the demographic measures of patients included in this study
+| N = 14 | Pre-rehab | Post-Rehab |
+| Age (years) | 52.8 ± 14.8 |
+| Gender (M:F) | 7:7 |
+| Weight (kg) | 82.4 ± 15.81 | 81.3 ± 14.3 |
+| Visual Analog Scale (mm) | 47.9 ± 22.2 | 20.7 ± 18.2 |
+| Strength (Nm) | 196.8 ± 78.7 | 283.7 ± 131.9 |
+| ODI (%) | 28.7 ± 12.4 | 26.4 ± 16.5 |
+| PHQ4 | 2.9 ± 5.0 | 1.9 ± 3.2 |
+| Range of Motion (°) | 61.0 ± 10.9 | 66.0 ± 8.2 |

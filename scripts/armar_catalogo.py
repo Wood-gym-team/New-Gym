@@ -4,7 +4,7 @@
     python3 scripts/armar_catalogo.py
 
 La app publicada solo ve la carpeta app/, así que el catálogo se copia ahí.
-Correrlo cada vez que cambie data/ejercicios.json, data/musculos.json, data/sustitutos.json, data/filtros.json, data/estudios.json o data/rutinas-base.json.
+Correrlo cada vez que cambie data/ejercicios.json, data/musculos.json, data/sustitutos.json, data/parecido.json, data/filtros.json, data/estudios.json, data/fuerza.json o data/rutinas-base.json.
 verificar.sh avisa si quedó desactualizado.
 """
 import json
@@ -18,7 +18,7 @@ SALIDA_MCP = RAIZ / "supabase" / "functions" / "mcp" / "catalogo.json"
 
 # claves cortas que usa la interfaz (las mismas del prototipo y del muñeco)
 CORTO = {
-    "espalda": "espalda", "pecho": "pecho", "cuadriceps": "cuad", "isquios_gluteos": "isq",
+    "espalda": "espalda", "pecho": "pecho", "cuadriceps": "cuad", "isquiotibiales": "isq", "gluteos": "glu",
     "hombro_lateral": "lat", "hombro_posterior": "post", "triceps": "tri", "biceps": "bi",
     "pantorrillas": "pant", "hombro_anterior": "front", "abdomen": "abs", "lumbar": "lumbar",
     "antebrazo": "ante", "aductores": "adu", "trapecio": "trap",
@@ -44,6 +44,22 @@ def main():
     est = json.loads((RAIZ / "data/estudios.json").read_text(encoding="utf-8"))
     ESTUDIOS = est["estudios"]
     FIL = json.loads((RAIZ / "data/filtros.json").read_text(encoding="utf-8"))  # con qué se puede hacer (Francois 2026-12-28)
+    FUERZA = {k: v for k, v in json.loads((RAIZ / "data/fuerza.json").read_text(encoding="utf-8")).items() if k != "_nota"}  # repeticiones por % del máximo (Nuzzo 2023)
+    # qué estudio respalda cada músculo en cada familia (Franco 2026-12-28)
+    EVID = {}
+    for r in json.loads((RAIZ / "data/evidencia-musculos.json").read_text(encoding="utf-8"))["reglas"]:
+        for f in r["familias"]:
+            EVID.setdefault(f, {})[CORTO[r["musculo"]]] = {"n": r["nivel"], "t": r["texto"], "f": r["fuentes"]}
+    # cómo se hace cada uno, para medir cuánto se parecen dos (app/parecido.js; Francois 2026-12-29)
+    PAR = json.loads((RAIZ / "data/parecido.json").read_text(encoding="utf-8"))
+
+    def como_se_hace(i):
+        d = {**PAR["familias"][FAMILIA[i]], **PAR["ejercicios"].get(i, {})}
+        return {"a": d["articulaciones"], "g": d["angulo"], "p": d["postura"], "t": d["apoyo"], "c": d["carga"],
+                **({"v": d["variante"]} if d.get("variante") else {}), **({"u": 1} if d.get("un_lado") or i in sus["un_lado"] else {}),
+                # se hace con el cuerpo, pero se le agrega peso: cuenta como los que se cargan
+                **({"k": 1} if d.get("con_peso") else {})}
+
     MOVIMIENTO = {f["id"]: f["movimiento"] for f in sus["familias"]}
     EX = {}
     for e in ej:
@@ -54,10 +70,10 @@ def main():
             "p": [CORTO[e["principal"]]],
             "s": [CORTO[m] for m in e["secundarios"]],
             "comp": e["mecanica"] == "compuesto",
-            "fat": e["fatiga"],
             "pat": e["patron"],
             # familia de sustitutos; liviano (la carga puede quedar corta), avanzado (pide mucha técnica o fuerza), de a un lado
             "g": FAMILIA[e["id"]],
+            "m": como_se_hace(e["id"]),
             **({"fac": 1} if e["id"] in sus["livianos"] else {}),
             **({"dif": 1} if e["id"] in sus["avanzados"] else {}),
             **({"pu": PUESTO[e["id"]]} if e["id"] in PUESTO else {}),
@@ -76,7 +92,7 @@ def main():
             # de los 61 de partida, los más comunes: el armador de rutinas y Series pendientes los prefieren
             **({"b": 1} if e.get("basico") else {}),
             # peso con mancuernas (Italo 2026-12-23): se anota una. "una": se usa una sola con las dos manos;
-            # "par": mismo movimiento con barra y con dos mancuernas, para sugerir un peso al cambiar
+            # "par": se midió cuánto se levanta con barra y con dos mancuernas (data/fuerza.json), para sugerir un peso al cambiar
             **({"una": 1} if e.get("una_mancuerna") else {}),
             # se mueve el cuerpo entero: cada serie va con banda, solo el cuerpo o lastre (Franco 2026-12-25)
             **({"cuerpo": 1} if e.get("carga_cuerpo") else {}),
@@ -95,9 +111,9 @@ def main():
                                                       for d in r["slots"]]} for r in p["rutinas"]]} for p in base]
     salida = (
         "// Generado por scripts/armar_catalogo.py desde data/. No editar a mano.\n"
-        "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE, "CERCA": CERCA, "MOVIMIENTO": MOVIMIENTO, "ESTUDIOS": ESTUDIOS}, ensure_ascii=False, indent=0) + ";\n"
+        "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE, "CERCA": CERCA, "MOVIMIENTO": MOVIMIENTO, "ESTUDIOS": ESTUDIOS, "FUERZA": FUERZA, "EVID": EVID}, ensure_ascii=False, indent=0) + ";\n"
     )
-    MCP = {"MUS": MUS, "EX": {k: {c: v[c] for c in ("n", "eq", "p", "s", "comp", "fat", "pat", "tec", "cuerpo", "seg") if c in v} for k, v in EX.items()}}
+    MCP = {"MUS": MUS, "FUERZA": FUERZA, "EX": {k: {c: v[c] for c in ("n", "eq", "p", "s", "comp", "b", "g", "pat", "tec", "cuerpo", "seg") if c in v} for k, v in EX.items()}}
     salida_mcp = json.dumps(MCP, ensure_ascii=False, indent=0) + "\n"
     if "--revisar" in sys.argv:
         for ruta, texto in ((SALIDA, salida), (SALIDA_MCP, salida_mcp)):

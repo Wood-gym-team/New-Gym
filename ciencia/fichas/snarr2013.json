@@ -1,0 +1,28 @@
+{
+ "clave": "snarr2013",
+ "titulo": "Electromyographic Comparison of Traditional and Suspension Push-Ups",
+ "autores": [
+  "Snarr Ronald L.",
+  "Esco Michael R."
+ ],
+ "anio": 2013,
+ "revista": "J Hum Kinet",
+ "cita": "J Hum Kinet. 2013 Dec 31;39:75–83. doi: 10.2478/hukin-2013-0070",
+ "doi": "10.2478/hukin-2013-0070",
+ "pmid": "24511343",
+ "pmcid": "PMC3916913",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3916913/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Flexiones en correas y en el suelo: en las correas trabajan más el pecho, el hombro anterior y el tríceps; el pecho baja hasta la altura de las manos"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC3916913.txt",
+ "mapa_postura": [
+  "suspension"
+ ],
+ "otros_enlaces": []
+}

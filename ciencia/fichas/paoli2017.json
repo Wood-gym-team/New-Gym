@@ -1,0 +1,29 @@
+{
+ "clave": "paoli2017",
+ "titulo": "Resistance Training with Single vs. Multi-joint Exercises at Equal Total Load Volume: Effects on Body Composition, Cardiorespiratory Fitness, and Muscle Strength",
+ "autores": [
+  "Paoli Antonio",
+  "Gentil Paulo",
+  "Moro Tatiana",
+  "Marcolin Giuseppe",
+  "Bianco Antonino"
+ ],
+ "anio": 2017,
+ "revista": "Front Physiol",
+ "cita": "Front Physiol. 2017 Dec 22;8:1105. doi: 10.3389/fphys.2017.01105",
+ "doi": "10.3389/fphys.2017.01105",
+ "pmid": "29312007",
+ "pmcid": "PMC5744434",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5744434/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "36 hombres, 8 semanas",
+ "resultado": [
+  "Con el mismo trabajo total, los ejercicios de varias articulaciones subieron más la fuerza y el fondo; la composición del cuerpo cambió igual."
+ ],
+ "limites": "No midió cada músculo por separado.",
+ "lectura": "texto",
+ "texto": "textos/PMC5744434.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

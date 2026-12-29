@@ -1,0 +1,312 @@
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: Sports (Basel)
+Journal ID: Sports (Basel)
+NLM Journal ID: 101722684
+Journal ID: sports
+
+Sports
+
+EISSN: 2075-4663
+Publisher: Multidisciplinary Digital Publishing Institute (MDPI)
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC5968970
+PMID: 29910406
+DOI: 10.3390/sports5030046
+Article ID: sports-05-00046
+Article version: 1
+Subjects: Article
+
+An Investigation of the Mechanics and Sticking Region of a One-Repetition Maximum Close-Grip Bench Press versus the Traditional Bench Press
+
+Lockie Robert G. 1 * †
+Callaghan Samuel J. 2 †
+Moreno Matthew R. 1 †
+Risso Fabrice G. 1 †
+Liu Tricia M. 3 †
+Stage Alyssa A. 3 †
+Birmingham-Babauta Samantha A. 3 †
+Stokes John J. 3 †
+Giuliano Dominic V. 3 †
+Lazar Adrina 3 †
+Davis DeShaun L. 1 †
+Orjalo Ashley J. 1 †
+1 Department of Kinesiology, California State University, Fullerton, CA 92831, USA; (M.R.M.); (F.G.R.); (D.L.D.); (A.J.O.)
+2 Centre for Exercise and Sport Science, School of Exercise and Health Sciences, Edith Cowan University, Joondalup 6027, Australia;
+3 Department of Kinesiology, California State University, Northridge, CA 91330, USA; (T.M.L.); (A.A.S.); (S.A.B.-B.); (J.J.S.); (D.V.G.); (A.L.)
+* Correspondence:; Tel.: +1-657-278-4971† These authors contributed equally to this work.
+
+Electronic publication date: 2017 Jun 24
+Publication date: 2017 Sep
+Volume: 5
+Issue: 3
+Electronic Location ID: 46
+Received 2017 May 4; Accepted 2017 Jun 21
+Copyright: © 2017 by the authors.
+Copyright year: 2017
+License: Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (http://creativecommons.org/licenses/by/4.0/).
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Keywords: bar velocity, peak power, mean force, upper-body strength, sticking point, linear position transducer
+
+==============================
+The close-grip bench press (CGBP) is a variation of the traditional bench press (TBP) that uses a narrower grip (~95% of biacromial distance (BAD)) and has potential application for athletes performing explosive arm actions from positions where the hands are held close to the torso. Limited research has investigated CGBP mechanics compared to the TBP. Twenty-seven resistance-trained individuals completed a one-repetition maximum TBP and CGBP. The TBP was performed with the preferred grip; the CGBP with a grip width of 95% BAD. A linear position transducer measured lift distance and duration; peak and mean power, velocity, and force; distance and time when peak power occurred; and work. Pre-sticking region (PrSR), sticking region, and post-sticking region distance and duration for each lift was measured. A repeated measures ANOVA was used to derive differences between TBP and CGBP mechanics (p < 0.01); effect sizes (d) were also calculated. A greater load was lifted in the TBP, thus mean force was greater (d = 0.16–0.17). Peak power and velocity were higher in the CGBP, which had a longer PrSR distance (d = 0.49–1.32). The CGBP could emphasize power for athletes that initiate explosive upper-body actions with the hands positioned close to the torso.
+
+1. Introduction
+
+The bench press is one of the foundation exercises used to develop upper-body pushing strength [1,2,3]. This exercise is customarily performed from a supine position on a bench, with a barbell held above the chest with extended arms. The bar is then lowered to the chest such that it contacts just above the xiphoid process, before the bar is forcefully pressed upwards until the elbows are extended [1,2]. The traditional bench press (TBP) is performed with a barbell, however, variations include the bench press being performed with a Smith machine or with dumbbells [4]. The grip width adopted in the TBP with a barbell is usually a preferred width where the individual feels they can lift the greatest load. This will generally mean that the hands are positioned on the bar in a position that is wider than the shoulders, such that when the bar contacts the chest, the elbows will form an approximate 90° angle at the bottom position [5]. The preferred TBP grip width should generally fall within a range of 165–200% of biacromial distance (BAD) [6]. However, there are issues associated with the extremes of this grip width range position that could potentially increase the risk of shoulder injury for the individual [7,8,9].
+
+Green and Comfort [9] noted that the TBP, especially one that features a hand spacing of ≥200% BAD, can place the shoulder joint in a position approaching 90° of abduction. This has been described as an ‘at-risk’ position for shoulder joint injuries [10]. The TBP can be manipulated by adjusting the grip width, which should alter the stress placed on the shoulders [8]. For example, using a grip width of ≥150% BAD has been said to decrease the risk of injury from the bench press exercise [7,8]. What should also be noted is that changes to grip width in the bench press will also change the biomechanics and muscle activation patterns of the lift [1,3,5,6]. Coaches should be conscious of these changes, whether they are adjusting the bench press to reduce excessive abduction of the shoulders, or attempting to induce a sport-specific adaptation.
+
+One variation of the TBP that could be used for sport-specific adaptations is the close-grip bench press (CGBP). The CGBP is typically performed to place greater emphasis on the triceps brachii versus other prime movers such as pectoralis major or deltoids [3,11], as there is less shoulder abduction during this exercise which keeps the hands closer to the torso [1]. Adaptations from this exercise also have the potential for crossover into athletic performance. There are many upper-body pushing actions required in sports where the arms are positioned close to the frame of the torso prior to an extension of the elbows. Some examples include fending in rugby union or league [12,13], blocking in American football [14], or performing a chest pass in basketball and netball [15,16]. The CGBP has been performed with a grip width of 95% BAD within the literature [6], and this places the hands in a position that could relate to these sport-specific actions. However, there has been relatively little analysis of the CGBP, especially with a grip width that places the hands within the torso frame. This means that the arms are adducted at the shoulders and extended at the elbows to keep the hands relatively level with the chest. If strength and conditioning coaches wish to program an exercise such as the CGBP for their athletes, they should have information as to what the resultant power, velocity, force, and work may be for this type of exercise. There is currently no information that illustrates this in the scientific literature.
+
+Another important component of the CGBP that has not been investigated in great detail is the sticking region (SR). The SR has been defined as the section of the lift where the upward velocity of the bar is momentarily decreased [17], and has been recognized as the period from peak barbell velocity until the first local minimum velocity [18,19]. The first local minimum velocity occurs when the upward barbell movement decelerates or even stops completely for a short time during the lift [19]. Several studies that have investigated the bench press have located the SR using this operational definition [1,4,18,19]. Understanding the SR of maximal lifts is important for strength and conditioning coaches for the avoidance of injury and continued progress in strength adaptations for their athletes [20]. Gomo and Van Den Tillaar [1] found that the peak velocity, and local minimum velocity, occurred at a higher position above the chest for a maximal bench press performed with a narrow grip (0.39 ± 0.04 m) by male powerlifters. However, no research has documented whether a grip width of 95% BAD in a CGBP will lead to changes in the SR for this exercise compared to the TBP. In addition to this, the relative distance (bar height as a percentage of lift distance or bar displacement) of the SR for a maximal close-grip bench press has not been described, nor has the relative time.
+
+Therefore, this study investigated the mechanics and SR of the CGBP versus that of the TBP during a one-repetition maximum (1RM) lift. The TBP was performed with the preferred grip width for the individual. The CGBP was performed with a grip width of 95% BAD [6]. Resistance-trained individuals performed 1RM lifts for both the TBP and CGBP, and each lift was measured with a linear position transducer. The data that was recorded for this study included: lift distance (i.e., bar displacement) and duration; peak and mean power, velocity, and force; the timing and location of peak power; work; and the distance and duration of the pre-sticking region (PrSR), SR, and post-sticking region (PoSR), relative to lift distance and duration, respectively. The use of a linear position transducer to measure each lift was conducted to ensure the data would have practical value to the strength and conditioning coach, due to the use of this equipment within the field [21,22,23,24,25]. It was hypothesized that the CGBP would have a longer lift distance and lift time compared to the TBP, and this would lead to a lower 1RM and force. However, power and velocity would be higher because the load will be lighter in the CGBP [1]. Furthermore, it was hypothesized that the SR in the CGBP would be longer, both in distance and duration, when compared to the TBP.
+
+2. Materials and Methods
+
+2.1. Subjects
+
+Twenty-seven resistance-trained individuals (age = 23.7 ± 3.9 years; height = 1.72 ± 0.09 m; body mass = 77.5 ± 16.5 kg), including 21 males (age = 24.1 ± 4.3 years; height = 1.75 ± 0.06 m; body mass = 81.8 ± 15.8 kg) and 6 females (age = 22.7 ± 1.4 years; height = 1.58 ± 0.06 m; body mass = 62.3 ± 7.4 kg), volunteered to participate in this study. Subjects were recruited from the student population at the university. Data was combined for males and females, which has been done in previous maximal strength research [25,26,27,28]. Preliminary analysis of the TBP and CGBP also indicated similar patterns of lift mechanics for each exercise between genders. All subjects were required: to be currently resistance training (≥three hours per week) with a focus on either hypertrophy or maximal strength development; have a resistance training history (≥two times per week) of at least two years, and be experienced with completing maximal lifts; be experienced with the TBP and CGBP; and free from any musculoskeletal disorders that would influence their ability to complete the study. G*Power software (v3.1.9.2, Universität Kiel, Kiel, Germany) was used post hoc to confirm that the sample size of 27 was sufficient for a repeated measures analysis of variance (ANOVA), within factors analysis, and ensured the data could be interpreted with a small effect level of 0.10 [29], and a power of 0.80 when significance was set at 0.01 [30]. The institutional ethics committee approved the procedures used in this study. All subjects received a clear explanation of the study, including the risks and benefits of participation, and written informed consent was obtained prior to testing.
+
+2.2. Procedures
+
+Subjects completed one testing session, and all assessments were conducted in the teaching gym at the university. Prior to data collection, the subject’s age, height, body mass, and BAD were recorded. Height was measured barefoot using a portable stadiometer (seca, Hamburg, Germany), while body mass was recorded by electronic digital scales (Tanita Corporation, Tokyo, Japan). BAD was measured as the distance between the acromion processes for each shoulder. These landmarks were palpated and marked with a makeup pencil, and then measured with a handheld tape measure (Lufkin, Sparks, MD, USA). The measurement was taken as a straight line between these landmarks, such that the musculature of the upper back and shoulders did not influence the distance. The 1RM for the TBP and CGBP were both assessed within the one session, the procedures of which will be described. The exercise that was completed first was randomized amongst the sample via the randomization function in a Microsoft Excel spreadsheet (Microsoft Corporation, Redmond, DC, USA). Subjects refrained from intensive upper-body exercise and maintained a standardized dietary intake in the 24-h period prior to testing, and were permitted to consume water as required throughout the testing session. No bench press suits, weightlifting belts, or other supportive garments were permitted.
+
+2.3. 1RM TBP and CGBP Strength Testing
+
+The 1RM was measured for both the TBP and CGBP, and as stated the testing order for these lifts was randomized amongst the sample. A standard Olympic bar and weight plates (American Barbell, San Diego, CA, USA) were used for both tests, which were conducted within a power rack (American Barbell, San Diego, CA, USA). Free weights were used in this study as they have greater application in the training of strength-trained individuals as muscle activation is increased [31], and greater loads can be lifted when compared to a guided bench press performed on equipment such as a Smith machine [32]. Indeed, Cotterman et al. [32] noted that the Smith machine is actually restrictive on the required movement patterns for a maximal TBP. The methods here will describe the process if the 1RM for the TBP was completed first, and the procedures for the lifts were adapted from the literature [1,2,33,34,35]. When performing the TBP, subjects laid supine on a flat bench (American Barbell, San Diego, CA) with their feet flat on the floor, and their head, shoulders, and buttocks flat to the bench. Subjects self-selected the hand position for the 1RM TBP [1,36,37,38,39], and used a pronated grip. Following instructions used by Young et al. [36], subjects were told to select their ‘strongest position’ for the grip width in the TBP. The distance between the index fingers on the bar was measured, such that this could be made relative to the subject’s BAD. The distance was marked on the Olympic barbell with thin strips of athletic tape to ensure subjects placed their hands on the bar at the same position for each repetition. The subject unracked the bar with assistance from a spotter if required, and began the lift with the arms extended and elbows locked [1,2]. The ‘touch-and-go’ procedure was adopted, in that the bar was required to touch the chest before being pressed to full arm extension [33]. A repetition was deemed to be successful when the bar was moved from the chest to a position of full elbow extension [34]. Failure to do this, or bouncing the bar on the chest, disqualified a repetition. A spotter was positioned behind the bar for assistance with lift-off if required and for safety, but did not touch the bar except in the event of a failed lift [5]. To warm-up for the 1RM, procedures were adapted from Stock et al. [35], and rest periods of two minutes were provided between sets. Subjects initially completed 8–10 repetitions at 50% of their estimated 1RM, followed by 3–5 repetitions at 85% of the estimated 1RM. Subjects then completed a single repetition with 90% of the estimated 1RM, before attempting their first 1RM attempt. If the subject was successful, loads would increase by increments of 2.5 kg until the subject failed to complete a repetition. No more than five attempts were needed before the 1RM was reached. Three minutes of rest was provided between the 1RM efforts.
+
+After a 10-min recovery period, subjects then completed the CGBP. The body position and parameters that determined a successful lift were the same as that for the TBP, except for the difference in grip width. The grip width used was 95% of BAD [6], as this placed the hands in a position inside the shoulders. This hand position is similar to that required in upper-body pushing motions in sports [14,15,16], and thus was adopted in the current study. As for the TBP, the grip width was marked on the barbell with athletic tape, and a pronated grip was used. Following the methods of Gomo and Van Den Tillaar [1], the warm-up for the second strength test began by completing 3–5 repetitions at 85% of the subjects’ estimated 1RM, and then one repetition with 90% 1RM. Subjects then attempted their first 1RM attempt following a 3-min recovery period, and this process continued until the 1RM was attained. For both the TBP and CGBP, absolute strength was taken as the maximum load lifted for one repetition. The 1RM was also scaled relative to body mass for both lifts according to the formula: relative 1RM (kg·BM−1) = 1RM∙body mass−1.
+
+Data was recorded during each TBP and CGBP 1RM attempt by a GymAware Powertool linear position transducer (Kinetic Performance Technology, Canberra, Australia). This equipment was used in this study as it is more practical for the strength and conditioning coach to measure lifting data in this manner [21,22,23,24,25], as opposed to using motion capture. The GymAware Powertool features a spring-loaded retractable cable that passes around a spool integrated with an optical encoder [40]. The external end of the cable was attached on the inside of the barbell (i.e., inside the plates, and on the outer part of the grip section of the bar) for both the TBP and CGBP, and provided no additional resistance to the bar. The unit was then placed on the floor directly underneath the bar, with the magnetic bottom positioned on top of a weight plate to ensure it did not move during each lift. The linear position transducer recorded velocity and the movement of the bar at 50 Hertz (Hz); barbell load was entered into the software to calculate power and force for every 3 millimeters of bar movement [40]. Data for each 1RM attempt was collected and stored on an iPad handheld device (Apple Inc., Cupertino, CA, USA) before being uploaded to an online database. The data was then exported from this database and entered into Microsoft Excel (Microsoft CorporationTM, Redmond, WA, USA) prior to statistical analyses.
+
+Several variables were measured for the TBP and CGBP, and only concentric variables were considered for this study. These included: lift distance (i.e., displacement of the bar from lift initiation to lockout) and duration in seconds (s); peak and mean power (watts; w) and the actual (measured in m and s, respectively) and relative (both measured as a percentage; %) distance and time when it occurred during the lift; peak and mean velocity (meters per second; m·s−1); peak and mean force (Newtons; N); and work (joules; J). Power and force variables were derived relative to the load on the bar, which was entered into the GymAware software. The GymAware Powertool has been shown to produce reliable and valid data [22,41,42]. Furthermore, Lockie et al. [25] reviewed the research documenting reliability data for the GymAware Powertool. For instance, Black [41] found typical errors of measurements for distance of 0.00 m, duration of 0.01–0.02 s, and velocity of 0.01 m·s−1. Hori and Andrews [42] reported high reliability for peak velocity (coefficient of variation (CV) = 1.1–4.6%), with peak force being slightly less reliable (CV = 4.1–7.9%). Concentric power has been found to have coefficients of variation of 1.0–3.02% across different strength exercises [22]. Similar to Lockie et al. [25], all variables measured in this research were considered to have acceptable reliability.
+
+Procedures were adapted from the literature to determine the SR for the TBP and CGBP [19]. The velocity and displacement curves for each 1RM lift was analyzed within the GymAware software to determine when peak velocity occurred within each lift, and the SR was defined as the period from the first peak barbell velocity until the first local minimum velocity [17,19]. As stated, three periods were assigned to each bench press, which were the:PrSR: time from lowest barbell point until maximal barbell velocity.
+
+SR: time from maximal barbell velocity until first local minimum barbell velocity.
+
+PoSR: time from the instant vertical acceleration of the barbell became positive again until the completion of the lift.
+
+The required landmarks were estimated visually from the velocity curve calculated from the 1RM [25,43,44], and are shown in Figure 1. The distance and duration of each of these regions were expressed as a percentage relative to lift distance and duration, respectively.
+
+2.4. Statistical Analysis
+
+Data analysis procedures were adapted from Lockie et al. [25]. All statistics were computed using the Statistics Package for Social Sciences Version 24.0 (IBM, Armonk, NY, USA). Descriptive statistics (mean ± standard deviation (SD); 95% confidence intervals (CI)) were used to provide the profile for each measured parameter. Several statistical approaches were used in this study. Stem-and-leaf plots were used to ascertain whether there were any outliers in the data for each variable, and any outliers were treated via a winsorization method [45,46,47]. Similar to Lockie et al. [25], a repeated measures ANOVA was used to compare differences in the bench press variables, with significance set at p < 0.01. Although p < 0.05 is often used as the significance level in sport science research, the more stringent significance level was used due to the number of variables analyzed in this study [25,48]. The within-subjects measure (i.e., which bench press was completed) represented the TBP and CGBP conditions. As only two repeated measures were employed, the assumption of sphericity, determined by Mauchly’s test of sphericity, was not applicable. All other repeated measures ANOVA assumptions were considered. Effect sizes (d) were also calculated for the between-lift comparison, where the difference between the means was divided by the pooled SD [49]. The formula used was: (Mean1 − Mean2) ÷ ((SD1 + SD2) ÷ 2)−1/2. A d less than 0.2 was considered a trivial effect; 0.2 to 0.6 a small effect; 0.6 to 1.2 a moderate effect; 1.2 to 2.0 a large effect; 2.0 to 4.0 a very large effect; and 4.0 and above an extremely large effect [29]. Additionally, 95% CI were derived for the d calculations.
+
+3. Results
+
+The data for grip width, 1RM and relative strength values, and lift distance and duration are shown in Table 1. There was a very large, significant difference in the grip width adopted between the TBP and CGBP, which was to be expected. The mean preferred grip width adopted by subjects in this study was equivalent to 175% BAD. A 5% significantly greater load was lifted in the TBP compared to the CGBP, although the effect was trivial. Subjects recorded a 6% greater relative strength measure for the TBP compared to the CGBP, and this effect was small. There were no significant differences in lift distance or duration between the TBP and CGBP.
+
+The power, velocity, and force data is displayed in Table 2. Peak power was 20% greater in the CGBP, although the effect was small. Peak power also occurred at a significantly further distance away from the bottom position of the lift for the CGBP. However, the relative percentage of lift distance when peak power occurred was not significantly different between the TBP and CGBP, nor was the timing of peak power. Mean power was not significantly different between the TBP and CGBP. A 23% greater peak velocity was achieved in the CGBP, which had a large effect. There were no significant differences between the two 1RM bench press exercises for mean velocity, peak force, and work. Mean force was 5% greater for the TBP, although the effect was trivial.
+
+Figure 2 displays the distances for the three regions in the TBP and CGBP. There was a significantly (p < 0.001) greater relative PrSR distance for the CGBP compared to the TBP, which had a large effect (d = 1.32). There were no significant differences between the bench press exercises for the SR (p = 0.805; d = 0.06) or PoSR (p = 0.440; d = 0.19) distances. As shown in Figure 3, there were no significant differences in the relative duration of the PrSR (p = 0.137; d = 0.31), SR (p = 0.636; d = 0.10), or PoSR (p = 0.372; d = 0.20) between the TBP and CGBP.
+
+4. Discussion
+
+This is the first study to provide a detailed analysis of the mechanics of the CGBP as measured by a linear position transducer compared to the TBP in resistance-trained men and women. The results indicated that in addition to a greater load being lifted in the TBP, there were select mechanical differences between this exercise and the CGBP. A higher peak power and velocity were achieved in the 1RM CGBP, which would likely relate to the lighter load lifted. The PrSR was longer in the CGBP, but the SR and PoSR distance did not vary between the two bench press exercises. Given these results, there could be some advantages to programming the CGBP regularly in an athlete’s training regimen, especially for those athletes (e.g., athletes from contact sports such as rugby and American football, and court sports such as basketball and netball) who perform actions similar to that required in the CGBP during match-play.
+
+It was hypothesized that a greater load would be lifted in the TBP, and this was the case in this study. Gomo and Van Den Tillaar [1] found that a TBP performed with both a wide (0.75 ± 0.10 m; 131.5 ± 22.9 kg) and medium grip width (0.57 ± 0.06 m; 126.5 ± 21.6 kg) resulted in a significantly greater load lifted when compared to a narrow grip width (0.39 ± 0.04 m; 122.1 ± 19.4 kg) in male powerlifters. Wagner et al. [6] also found resistance-trained male college students generated less force in a maximal bench press performed with a grip width of 95% BAD (1098.19 ± 137.10 N) when compared to grips widths of 165% (1165.87 ± 154.66 N) and 200% (1176.06 ± 165.15 N) BAD. The heavier load lifted in the TBP would likely relate to a superior mechanical advantage gained from the preferred grip width position adopted in this lift [1], as well as greater activation of the pectoralis major [3,5,11]. The mean grip width adopted by subjects in this study (175% BAD) was below that considered to place the shoulders at risk of injury (i.e., ≥200% BAD) [9]. Furthermore, this grip width falls within the range of 165–200% BAD found by Wagner et al. [6] where the strongest grip widths occurred for male college students.
+
+There was a significant difference between the 1RM loads for the TBP and CGBP in this research. However, lift distance and duration were not significantly different between the TBP and CGBP. This was counter to the study’s hypothesis, as it was expected that the grip position for the CGBP would result in further bar displacement as there is less shoulder abduction and greater shoulder flexion [1]. However, any technical changes may have influenced the resulting bar path, which could have affected the resultant lift distance and duration for the CGBP compared to the TBP [6]. Limited differences in lift times for bench press variations have been previously documented in the literature. When considering a 1RM bench press completed with a barbell, on a Smith machine, and with dumbbells by resistance-trained males, van den Tillaar and Saeterbakken [4] found no significant differences between lift times. Future research could investigate the CGBP performed with a grip width of 95% BAD using three-dimensional motion capture for a more detailed analysis of technique and bar path. Nonetheless, the results from the study indicated that although the 1RM loads were different, there were minimal differences between the lift distance and duration of the 1RM TBP and CGBP when measured by a linear position transducer.
+
+Greater peak power and peak velocity was achieved in the CGBP compared to the TBP. Gomo and Van Den Tillaar [1] also found that male powerlifters generated a higher bar velocity with a 1RM bench press performed with a narrow grip compared to lifts with wider hand positions. This would relate to the lighter 1RM load lifted for the CGBP both in the current study, and in the research conducted by Gomo and Van Den Tillaar [1]. These results have clear application for training in the athletic field. As noted earlier, fending in rugby [12,13], blocking in American football [14], or performing a chest pass in basketball and netball [15,16] are all explosive upper-body actions. In order to perform these actions effectively on the field or court, the athlete must extend the elbows with high velocity and power. The CGBP could be used as an exercise to develop the underlying strength capacity specific to these movements. In addition to this, those individuals who need to use a narrower grip due to shoulder issues [7,8] can do so with the knowledge that they could still experience positive adaptations with regards to power and speed of movement. Although future research is required to confirm any potential training effects from the long-term use of the CGBP, this exercise could be programmed to emphasize sport-specific upper-body power in athletes.
+
+Greater mean force was generated in the TBP when compared to the CGBP, which supports the findings from Wagner et al. [6]. These results were also expected, given that a greater 1RM load was lifted in the 1RM TBP compared to the CGBP. Indeed, mean force was likely greater because more force was needed throughout the concentric phase of the lift in order to move the heavier load. Furthermore, a TBP performed with the preferred grip should optimize the moment arms at the shoulder and elbow specific to the individual [1]. This should result in greater torque generation at these joints, which in turn should increase the force that can be generated against the bar. However, there were no significant differences in the work produced between the work done in the TBP and CGBP. As work equates to force multiplied by distance, the ratio between these two variables was conceivably similar for the TBP and CGBP, even if the actual force and distance data were different. This also has implications for individuals who select a narrower grip for the bench press. During maximal lifting, it could be expected that even if the mean force is lower due to a lighter load, the work completed in a CGBP would still be comparable to the TBP.
+
+A SR was clearly identified for the TBP and CGBP for all subjects, which was in agreement with the literature [1,4,18,39]. There were no significant differences between the PrSR, SR, and PoSR durations relative to lift time in TBP and CGBP, nor were there differences in the SR and PoSR distance. However, there was a significant difference, with a large effect, between the PrSR duration in the TBP and CGBP. The CGBP had a longer PrSR, which would have also influenced when peak power occurred during this lift, which was a significantly further distance away from the bottom position when compared to the TBP. Gomo and Van Den Tillaar [1] also found that a bench press performed with a narrow grip resulted in peak velocity occurring further away from the chest when compared with medium- and wide-grip bench presses in male powerlifters. The longer PrSR distance for the CGBP could relate to the mechanics of the lift, which as stated, features more shoulder flexion and less shoulder abduction [1]. As this reduces the moment arms for the shoulder and elbow [1], the work done during the PrSR may be relatively more important for the CGBP in order to move the bar. Indeed, as the PrSR immediately precedes the SR, it can add to force generation capabilities through the difficult region of the lift [22,50]. What these results highlight is that the SR for the maximal CGBP will start further away from the chest when compared to the TBP.
+
+There were several limitations for this study that should be acknowledged. Data for men and women were combined to increase the statistical power of this study. Even though this approach has been used in previous research investigating strength exercises [25,26,27,28], this could be problematic given the established strength differences that generally exist between men and women [51,52]. Future studies should analyze whether there are gender-specific responses to a 1RM CGBP. A non-guided free weight Olympic bar was used for both the TBP and CGBP, which may have influenced the vertical displacement achieved for both lifts. However, this equipment was used due to greater practical application, especially for strength-trained individuals [31,32]. In addition to this, although the subjects were resistance-trained, they may not necessarily have been ‘strong’. For example, the 1RM for the TBP for the males and females in this study was 87.35 ± 27.23 kg; the male powerlifters in the study conducted by Gomo and Van Den Tillaar [1] had a wide-grip bench press of 131.5 ± 22.9 kg. Future research could investigate the mechanics of the CGBP in stronger populations, such as elite athletes involved in pushing sports (e.g., American football and rugby), and male and female powerlifters. As previously stated, further investigations of the CGBP could utilize motion capture to provide a more detailed analysis of the bar path and movement kinematics. Indeed, bar mechanics was measured by a linear position transducer recording data at 50 Hz, which is lower than most motion capture systems. Nonetheless, the linear position transducer used in this study records reliable and valid data [22,41,42], and was adopted because of its practical application, ease of use in the field, and provision of useful information for the strength and conditioning coach [21,22,23,24,25].
+
+5. Conclusions
+
+This study found that when compared to the TBP, a 1RM CGBP resulted in a lighter maximal load, greater peak power and velocity, lower mean force, and greater PrSR distance in resistance-trained men and women. Thus, strength and conditioning coaches could program the CGBP for sport-specific adaptations in explosive arm actions. This could be of particular value for those athletes that need to initiate this explosive elbow extension from a position that begins with the hands held close to the frame of the torso. Furthermore, individuals who need to use a narrower grip due to shoulder issues could still experience positive adaptations from the CGBP, due to the higher power generated, and relative similarities in work performed when compared to the TBP. The PrSR will have a longer distance in the CGBP, so individuals who either complete or spot the CGBP should be cognizant of this technical difference when compared to the TBP. Lastly, it must be stated that the results from this study do not suggest that the TBP should be eliminated from the training regimes of athletes. Rather, the CGBP could be used for variation when programming upper-body pushing strength exercises for athletes.
+
+Acknowledgments
+
+We would like to acknowledge our subjects for their contribution to this study. Thanks also to Victoria Amran, Ibett Torne, Megan Beiley, Jillian Hurley, Michael Silva, and Karisha Mae Rosure for assisting with data collection. This research project received no external financial assistance. None of the authors have any conflict of interest.
+
+Author Contributions
+
+Robert G. Lockie was involved in study design, data collection, data interpretation, and manuscript writing. Samuel J. Callaghan, Matthew R. Moreno, Fabrice G. Risso, Tricia M. Liu, Alyssa A. Stage, Samantha A. Birmingham-Babauta, John J. Stokes, Dominic V. Giuliano, Adrina Lazar, DeShaun L. Davis, and Ashley J. Orjalo were involved in data collection, data interpretation, and manuscript editing.
+
+Conflicts of Interest
+
+The authors declare no conflict of interest.
+
+Abbreviations
+
+The following abbreviations are used in this manuscript: TBP	Traditional bench press
+BAD	Biacromial distance
+CGBP	Close-grip bench press
+SR	Sticking region
+m	Meters
+1RM	One-repetition maximum
+PrSR	Pre-sticking region
+PoSR	Post-sticking region
+kg	Kilograms
+ANOVA	Analysis of variance
+BM	Body mass
+s	Seconds
+w	Watts
+m·s−1	Meters per second
+N	Newtons
+J	Joules
+CV	Coefficient of variation
+SD	Standard deviation
+CI	Confidence intervals
+p	Significance
+d	Effect size
+PP	Peak power
+MP	Mean power
+PV	Peak velocity
+MV	Mean velocity
+
+Figure 1 Example velocity curve for a bench press exercise indicating the pre-sticking region (PrSR), sticking region (SR), and post-sticking region (PoSR).
+
+Figure 2 Distances of the pre-sticking region, sticking region, and post-sticking region relative to lift distance in a maximal traditional and close-grip bench press in resistance-trained men and women (n = 27); * Significant (p < 0.01) difference between the CGBP and the TBP.
+
+Figure 3 Durations of the pre-sticking region, sticking region, and post-sticking region relative to lift duration in a maximal traditional and close-grip bench press in resistance-trained men and women (n = 27).
+
+sports-05-00046-t001_Table 1 Table 1 Descriptive statistics (mean ± standard deviation (SD); 95% Confidence Intervals (CI)) for absolute and relative strength, lift distance, and lift duration for the one-repetition maximum (1RM) traditional bench press (TBP) and close-grip bench press (CGBP) in resistance-trained individuals (n = 27).
+
+Variable	TBP	CGBP	p Value	d	d Strength
+Grip Width (m)	0.60 ± 0.11	0.34 ± 0.04 *	<0.001	3.14	Very Large
+(0.56–0.65)	(0.32–0.35)	(2.31–3.89)
+1RM Load (kg)	87.35 ± 27.23	83.03 ± 24.67 *	<0.001	0.17	Trivial
+(75.12–96.93)	(73.07–93.00)	(−0.37–0.70)
+Relative Strength (kg·BM−1)	1.12 ± 0.27	1.06 ± 0.24 *	<0.001	0.23	Small
+(1.00–1.21)	(0.97–1.16)	(−0.30–0.77)
+Lift Distance (m)	0.41 ± 0.04	0.43 ± 0.05	0.018	0.44	Small
+(0.40–0.43)	(0.41–0.45)	(−0.10–0.98)
+Lift Duration (s)	3.47 ± 1.43	2.98 ± 1.03	0.044	0.39	Small
+(2.91–4.02)	(2.56–3.39)	(−0.15–0.93)
+kg: kilograms; kg·BM−1: kilograms lifted per kilogram body mass; * Significantly (p < 0.01) different.
+
+sports-05-00046-t002_Table 2 Table 2 Descriptive statistics (mean ± SD; 95% CI) for peak (PP) and mean (MP) power, time at when peak power occurred in the lift, peak (PV) and mean (MV) velocity, time at when peak velocity occurred in the lift, peak and mean force, and work characteristics for the one-repetition maximum traditional bench press (TBP) and close-grip bench press (CGBP) in resistance-trained individuals (n = 27).
+
+Variable	TBP	CGBP	p Value	d	d Strength
+PP (w)	313.18 ± 105.94	376.48 ± 149.66 *	0.001	0.49	Small
+(265.26–350.36)	(316.03–436.93)	(−0.06–1.02)
+PP Distance (m)	0.024 ± 0.010	0.035 ± 0.016 *	0.006	0.82	Moderate
+(0.021–0.029)	(0.028–0.041)	(0.26–1.37)
+PP Distance (%)	6.28 ± 3.02	8.15 ± 3.99	0.068	0.53	Small
+(5.22–7.66)	(6.53–9.76)	(−0.02–1.06)
+Time at PP (s)	0.17 ± 0.06	0.17 ± 0.05	0.784	<0.01	Trivial
+(0.15–0.20)	(0.15–0.20)	(−0.53–0.53)
+Time at PP (%)	6.16 ± 3.90	6.74 ± 3.34	0.412	0.16	Trivial
+(4.69–7.72)	(5.40–8.09)	(−0.38–0.69)
+MP (w)	168.71 ± 70.33	190.81 ± 87.82	0.088	0.28	Small
+(136.96–193.41)	(155.34–226.28)	(−0.26–0.81)
+PV (m·s−1)	0.35 ± 0.06	0.43 ± 0.07 *	<0.001	1.23	Large
+(0.32–0.37)	(0.40–0.46)	(0.63–1.79)
+MV (m·s−1)	0.20 ± 0.06	0.23 ± 0.07	0.023	0.46	Small
+(0.17–0.22)	(0.20–0.26)	(−0.09–0.99)
+Peak Force (N)	1124.24 ± 378.37	1107.39 ± 394.63	0.579	0.04	Trivial
+(949.75–1256.10)	(948.00–1266.79)	(−0.49–0.58)
+Mean Force (N)	861.74 ± 269.48	820.03 ± 240.36 *	<0.001	0.16	Trivial
+(740.72–956.59)	(722.95–917.12)	(−0.37–0.70)
+Work (J)	265.64 ± 150.31	239.87 ± 128.94	0.288	0.18	Trivial
+(204.93–326.36)	(188.86–290.88)	(−0.35–0.72)
+w: watts; %: percent; m·s−1: meters per second; N: Newtons; J: joules; * Significantly (p < 0.01) different from the TBP.
+
+
+References
+
+1. Gomo O. Van Den Tillaar R. The effects of grip width on sticking region in bench press J. Sports Sci. 2016 34 232 238 10.1080/02640414.2015.1046395 26055260
+2. Algra B. A in-depth analysis of the bench press Natl. Strength Coach. Assoc. J. 1982 4 6 13 10.1519/0199-610X(1982)004<0006:AIDAOT>2.3.CO;2
+3. Lehman G.J. The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press J. Strength Cond. Res. 2005 19 587 591 16095407 10.1519/R-15024.1
+4. van den Tillaar R. Saeterbakken A. The sticking region in three chest-press exercises with increasing degrees of freedom J. Strength Cond. Res. 2012 26 2962 2969 10.1519/JSC.0b013e3182443430 22158100
+5. Clemons J.M. Aaron C. Effect of grip width on the myoelectric activity of the prime movers in the bench press J. Strength Cond. Res. 1997 11 82 87 10.1519/00124278-199705000-00005
+6. Wagner L.L. Evans S.A. Weir J.P. Housh T.J. Johnson G.O. The effect of grip width on bench press performance Int. J. Sport Biomech. 1992 8 1 10 10.1123/ijsb.8.1.1
+7. Fees M. Decker T. Snyder-Mackler L. Axe M.J. Upper extremity weight-training modifications for the injured athlete. A clinical perspective Am. J. Sports Med. 1998 26 732 742 9784824 10.1177/03635465980260052301
+8. Haupt H.A. Upper extremity injuries associated with strength training Clin. Sports Med. 2001 20 481 490 10.1016/S0278-5919(05)70264-7 11494836
+9. Green C.M. Comfort P. The affect of grip width on bench press performance and risk of injury Strength Cond. J. 2007 29 10 14 10.1519/00126548-200710000-00001
+10. Gross M.L. Brenner S.L. Esformes I. Sonzogni J.J. Anterior shoulder instability in weight lifters Am. J. Sports Med. 1993 21 599 603 10.1177/036354659302100419 8368423
+11. Barnett C. Kippers V. Turner P. Effects of variations of the bench press exercise on the EMG activity of five shoulder muscles J. Strength Cond. Res. 1995 9 222 227 10.1519/00124278-199511000-00003
+12. Wheeler K. Sayers M. Contact skills predicting tackle-breaks in rugby union Int. J. Sports Sci. Coach. 2009 4 535 544 10.1260/174795409790291420
+13. Wheeler K.W. Sayers M.G.L. Rugby union contact skills alter evasive agility performance during attacking ball carries Int. J. Sports Sci. Coach. 2011 6 419 432 10.1260/1747-9541.6.3.419
+14. Stokes J.V. Luiselli J.K. Reed D.D. Fleming R.K. Behavioral coaching to improve offensive line pass-blocking skills of high school football athletes J. Appl. Behav. Anal. 2010 43 463 472 10.1901/jaba.2010.43-463 21358905 PMC2938948
+15. Cronin J.B. Owen G.J. Upper-body strength and power assessment in women using a chest pass J. Strength Cond. Res. 2004 18 401 404 10.1519/00124278-200408000-00001 15320652
+16. Delextrat A. Cohen D. Strength, power, speed, and agility of women basketball players according to playing position J. Strength Cond. Res. 2009 23 1974 1981 10.1519/JSC.0b013e3181b86a7e 19855320
+17. McGuigan M.R.M. Wilson B.D. Biomechanical analysis of the deadlift J. Strength Cond. Res. 1996 10 250 255 10.1519/00124278-199611000-00008
+18. Elliott B.C. Wilson G.J. Kerr G.K. A biomechanical analysis of the sticking region in the bench press Med. Sci. Sports Exerc. 1989 21 450 462 10.1249/00005768-198908000-00018 2779404
+19. Van den Tillaar R. Ettema G. The “sticking period” in a maximum bench press J. Sports Sci. 2010 28 529 535 10.1080/02640411003628022 20373201
+20. Kompf J. Arandjelovic O. Understanding and overcoming the sticking point in resistance exercise Sports Med. 2016 46 751 762 10.1007/s40279-015-0460-2 26758462 PMC4887540
+21. Ball N. Nolan E. Wheeler K. Anthropometrical, physiological, and tracked power profiles of elite taekwondo athletes 9 weeks before the Olympic competition phase J. Strength Cond. Res. 2011 25 2752 2763 10.1519/JSC.0b013e31820d9f3f 21912340
+22. Drinkwater E.J. Galna B. McKenna M.J. Hunt P.H. Pyne D.B. Validation of an optical encoder during free weight resistance movements and analysis of bench press sticking point power during fatigue J. Strength Cond. Res. 2007 21 510 517 10.1519/00124278-200705000-00039 17530976
+23. Harris N.K. Cronin J. Taylor K.-L. Boris J. Sheppard J. Understanding position transducer technology for strength and conditioning practitioners Strength Cond. J. 2010 32 66 79 10.1519/SSC.0b013e3181eb341b
+24. Buttifant D. Hrysomallis C. Effect of various practical warm-up protocols on acute lower-body power J. Strength Cond. Res. 2015 29 656 660 10.1519/JSC.0000000000000690 25226313
+25. Lockie R.G. Moreno M.R. Lazar A. Risso F.G. Tomita T.M. Stage A.A. Birmingham-Babauta S.A. Torne I.A. Stokes J.J. Giuliano D.V. The one-repetition maximum mechanics of a high-handle hexagonal bar deadlift compared to a conventional deadlift as measured by a linear position transducer J. Strength Cond. Res. 2017 10.1519/JSC.0000000000001781 28394830
+26. Thompson B.J. Stock M.S. Shields J.E. Luera M.J. Munayer I.K. Mota J.A. Carrillo E.C. Olinghouse K.D. Barbell deadlift training increases the rate of torque development and vertical jump performance in novices J. Strength Cond. Res. 2015 29 1 10 10.1519/JSC.0000000000000691 25226322
+27. Berning J.M. Coker C.A. Briggs D. The biomechanical and perceptual influence of chain resistance on the performance of the olympic clean J. Strength Cond. Res. 2008 22 390 395 10.1519/JSC.0b013e31816344e6 18550952
+28. Cholewicki J. McGill S.M. Norman R.W. Lumbar spine loads during the lifting of extremely heavy weights Med. Sci. Sports Exerc. 1991 23 1179 1186 10.1249/00005768-199110000-00012 1758295
+29. Hopkins W.G. How to interpret changes in an athletic performance test Sportscience 2004 8 1 7
+30. Faul F. Erdfelder E. Lang A.G. Buchner A. G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences Behav. Res. Methods 2007 39 175 191 10.3758/BF03193146 17695343
+31. Schick E.E. Coburn J.W. Brown L.E. Judelson D.A. Khamoui A.V. Tran T.T. Uribe B.P. A comparison of muscle activation between a Smith machine and free weight bench press J. Strength Cond. Res. 2010 24 779 784 10.1519/JSC.0b013e3181cc2237 20093960
+32. Cotterman M.L. Darby L.A. Skelly W.A. Comparison of muscle force production using the Smith machine and free weights for bench press and squat exercises J. Strength Cond. Res. 2005 19 169 176 15705030 10.1519/14433.1
+33. Ware J.S. Clemens C.T. Mayhew J.L. Johnston T.J. Muscular endurance repetitions to predict bench press and squat strength in college football players J. Strength Cond. Res. 1995 9 99 103 10.1519/00124278-199505000-00008
+34. Robbins D.W. Young W.B. Behm D.G. The effect of an upper-body agonist-antagonist resistance training protocol on volume load and efficiency J. Strength Cond. Res. 2010 24 2632 2640 10.1519/JSC.0b013e3181e3826e 20847705
+35. Stock M.S. Beck T.W. Defreitas J.M. Dillon M.A. Relationships among peak power output, peak bar velocity, and mechanomyographic amplitude during the free-weight bench press exercise J. Sports Sci. 2010 28 1309 1317 10.1080/02640414.2010.499440 20845222
+36. Young K.P. Haff G.G. Newton R.U. Gabbett T.J. Sheppard J.M. Assessment and monitoring of ballistic and maximal upper-body strength qualities in athletes Int. J. Sports Physiol. Perform. 2015 10 232 237 10.1123/ijspp.2014-0073 25115146
+37. Van den Tillaar R. Saeterbakken A.H. Fatigue effects upon sticking region and electromyography in a six-repetition maximum bench press J. Sports Sci. 2013 31 1823 1830 10.1080/02640414.2013.803593 23879709
+38. Billich R. Štvrtňa J. Jelen K. Optimal velocity to achieve maximum power output—Bench press for trained footballers AUC Kinanthropol. 2014 50 37 45 10.14712/23366052.2015.4
+39. Lander J.E. Bates B.T. Sawhill J.A. Hamill J. A comparison between free-weight and isokinetic bench pressing Med. Sci. Sports Exerc. 1985 17 344 353 10.1249/00005768-198506000-00008 4021780
+40. Drinkwater E.J. Moore N.R. Bird S.P. Effects of changing from full range of motion to partial range of motion on squat kinetics J. Strength Cond. Res. 2012 26 890 896 10.1519/JSC.0b013e318248ad2e 22222322
+41. Black M. Reliability and Validity of the GymAware Optical Encoder to Measure Displacement Data 2010 Available online: http://www.kinetic.com.au/pdf/GA-Report2.pdf (accessed on 3 August 2016)
+42. Hori N. Andrews W.A. Reliability of velocity, force and power obtained from the GymAware optical encoder during countermovement jump with and without external loads J. Aust. Strength Cond. 2009 17 12 17
+43. Bradshaw E.J. Maulder P.S. Keogh J.W. Biological movement variability during the sprint start: Performance enhancement or hindrance? Sports Biomech. 2007 6 246 260 10.1080/14763140701489660 17933190
+44. Lockie R.G. Murphy A.J. Knight T.J. Janse de Jonge X.A.K. Factors that differentiate acceleration ability in field sport athletes J. Strength Cond. Res. 2011 25 2704 2714 10.1519/JSC.0b013e31820d9f17 21878822
+45. Lien D. Balakrishnan N. On regression analysis with data cleaning via trimming, winsorization, and dichotomization Commun. Stat. Simul. Comput. 2005 34 839 849 10.1080/03610910500307695
+46. Jeffriess M.D. Schultz A.B. McGann T.S. Callaghan S.J. Lockie R.G. Effects of preventative ankle taping on planned change-of-direction and reactive agility performance and ankle muscle activity in basketballers J. Sports Sci. Med. 2015 14 864 876 26664285 PMC4657431
+47. Callaghan S.J. Lockie R.G. Jeffriess M.D. The acceleration kinematics of cricket-specific starts when completing a quick single Sports Tech. 2014 7 39 51 10.1080/19346182.2014.893353
+48. Feise R.J. Do multiple outcome measures require p-value adjustment? BMC Med. Res. Methodol. 2002 2 10.1186/1471-2288-2-8 PMC117123 12069695
+49. Cohen J. Statistical Power Analysis for the Behavioral Sciences 2nd ed. Lawrence Earlbaum Associates Hillsdale, NJ, USA 1988
+50. Cronin J.B. McNair P.J. Marshall R.N. The role of maximal strength and load on initial power production Med. Sci. Sports Exerc. 2000 32 1763 1769 10.1097/00005768-200010000-00016 11039650
+51. Lindle R.S. Metter E.J. Lynch N.A. Fleg J.L. Fozard J.L. Tobin J. Roy T.A. Hurley B.F. Age and gender comparisons of muscle strength in 654 women and men aged 20–93 year J. Appl. Physiol. 1997 83 1581 1587 9375323 10.1152/jappl.1997.83.5.1581
+52. Miller A.E.J. MacDougall J.D. Tarnopolsky M.A. Sale D.G. Gender differences in strength and muscle fiber characteristics Eur. J. Appl. Physiol. Occup. Physiol. 1993 66 254 262 10.1007/BF00235103 8477683
+
+TABLAS
+==============================
+
+### Table 1 Descriptive statistics (mean ± standard deviation (SD); 95% Confidence Intervals (CI)) for absolute and relative strength, lift distance, and lift duration for the one-repetition maximum (1RM) traditional bench press (TBP) and close-grip bench press (CGBP) in resistance-trained individuals ( n = 27).
+| Variable | TBP | CGBP | p Value | d | d Strength |
+| Grip Width (m) | 0.60 ± 0.11 | 0.34 ± 0.04 * | <0.001 | 3.14 | Very Large |
+| (0.56–0.65) | (0.32–0.35) | (2.31–3.89) |
+| 1RM Load (kg) | 87.35 ± 27.23 | 83.03 ± 24.67 * | <0.001 | 0.17 | Trivial |
+| (75.12–96.93) | (73.07–93.00) | (−0.37–0.70) |
+| Relative Strength (kg·BM −1 ) | 1.12 ± 0.27 | 1.06 ± 0.24 * | <0.001 | 0.23 | Small |
+| (1.00–1.21) | (0.97–1.16) | (−0.30–0.77) |
+| Lift Distance (m) | 0.41 ± 0.04 | 0.43 ± 0.05 | 0.018 | 0.44 | Small |
+| (0.40–0.43) | (0.41–0.45) | (−0.10–0.98) |
+| Lift Duration (s) | 3.47 ± 1.43 | 2.98 ± 1.03 | 0.044 | 0.39 | Small |
+| (2.91–4.02) | (2.56–3.39) | (−0.15–0.93) |
+
+### Table 2 Descriptive statistics (mean ± SD; 95% CI) for peak (PP) and mean (MP) power, time at when peak power occurred in the lift, peak (PV) and mean (MV) velocity, time at when peak velocity occurred in the lift, peak and mean force, and work characteristics for the one-repetition maximum traditional bench press (TBP) and close-grip bench press (CGBP) in resistance-trained individuals ( n = 27).
+| Variable | TBP | CGBP | p Value | d | d Strength |
+| PP (w) | 313.18 ± 105.94 | 376.48 ± 149.66 * | 0.001 | 0.49 | Small |
+| (265.26–350.36) | (316.03–436.93) | (−0.06–1.02) |
+| PP Distance (m) | 0.024 ± 0.010 | 0.035 ± 0.016 * | 0.006 | 0.82 | Moderate |
+| (0.021–0.029) | (0.028–0.041) | (0.26–1.37) |
+| PP Distance (%) | 6.28 ± 3.02 | 8.15 ± 3.99 | 0.068 | 0.53 | Small |
+| (5.22–7.66) | (6.53–9.76) | (−0.02–1.06) |
+| Time at PP (s) | 0.17 ± 0.06 | 0.17 ± 0.05 | 0.784 | <0.01 | Trivial |
+| (0.15–0.20) | (0.15–0.20) | (−0.53–0.53) |
+| Time at PP (%) | 6.16 ± 3.90 | 6.74 ± 3.34 | 0.412 | 0.16 | Trivial |
+| (4.69–7.72) | (5.40–8.09) | (−0.38–0.69) |
+| MP (w) | 168.71 ± 70.33 | 190.81 ± 87.82 | 0.088 | 0.28 | Small |
+| (136.96–193.41) | (155.34–226.28) | (−0.26–0.81) |
+| PV (m·s −1 ) | 0.35 ± 0.06 | 0.43 ± 0.07 * | <0.001 | 1.23 | Large |
+| (0.32–0.37) | (0.40–0.46) | (0.63–1.79) |
+| MV (m·s −1 ) | 0.20 ± 0.06 | 0.23 ± 0.07 | 0.023 | 0.46 | Small |
+| (0.17–0.22) | (0.20–0.26) | (−0.09–0.99) |
+| Peak Force (N) | 1124.24 ± 378.37 | 1107.39 ± 394.63 | 0.579 | 0.04 | Trivial |
+| (949.75–1256.10) | (948.00–1266.79) | (−0.49–0.58) |
+| Mean Force (N) | 861.74 ± 269.48 | 820.03 ± 240.36 * | <0.001 | 0.16 | Trivial |
+| (740.72–956.59) | (722.95–917.12) | (−0.37–0.70) |
+| Work (J) | 265.64 ± 150.31 | 239.87 ± 128.94 | 0.288 | 0.18 | Trivial |
+| (204.93–326.36) | (188.86–290.88) | (−0.35–0.72) |

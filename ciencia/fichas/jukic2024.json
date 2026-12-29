@@ -1,0 +1,28 @@
+{
+ "clave": "jukic2024",
+ "titulo": "Modeling the repetitions‐in‐reserve‐velocity relationship: a valid method for resistance training monitoring and prescription, and fatigue management",
+ "autores": [
+  "Jukic Ivan",
+  "Prnjak Katarina",
+  "Helms Eric R.",
+  "McGuigan Michael R."
+ ],
+ "anio": 2024,
+ "revista": "Physiol Rep",
+ "cita": "Physiol Rep. 2024 Feb 28;12(5):e15955. doi: 10.14814/phy2.15955",
+ "doi": "10.14814/phy2.15955",
+ "pmid": "38418370",
+ "pmcid": "PMC10901726",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10901726/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "46 personas entrenadas",
+ "resultado": [
+  "La velocidad de la barra predice las repeticiones que quedan, si se calcula para cada persona."
+ ],
+ "limites": "La app no mide velocidad: no se usa.",
+ "lectura": "texto",
+ "texto": "textos/PMC10901726.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

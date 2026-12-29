@@ -1,0 +1,31 @@
+{
+ "clave": "gao2022",
+ "titulo": "Influence of Different Load Conditions on Lower Extremity Biomechanics during the Lunge Squat in Novice Men",
+ "autores": [
+  "Gao Lidong",
+  "Lu Zhenghui",
+  "Liang Minjun",
+  "Baker Julien S.",
+  "Gu Yaodong"
+ ],
+ "anio": 2022,
+ "revista": "Bioengineering (Basel)",
+ "cita": "Bioengineering (Basel). 2022 Jun 22;9(7):272. doi: 10.3390/bioengineering9070272",
+ "doi": "10.3390/bioengineering9070272",
+ "pmid": "35877323",
+ "pmcid": "PMC9311947",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9311947/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Zancada al frente con barra, mancuernas y chaleco: tronco derecho, canilla vertical y rodilla de atrás cerca del suelo sin tocarlo; la cadera recorrió entre 84 y 102 grados"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC9311947.txt",
+ "mapa_postura": [
+  "zancada"
+ ],
+ "otros_enlaces": []
+}

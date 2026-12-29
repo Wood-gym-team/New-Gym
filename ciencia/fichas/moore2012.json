@@ -1,0 +1,27 @@
+{
+ "clave": "moore2012",
+ "titulo": null,
+ "autores": [
+  "Moore et al. 2012"
+ ],
+ "anio": 2012,
+ "revista": null,
+ "cita": "Moore et al. 2012",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://digitalcommons.wku.edu/ijes/vol5/iss4/3",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": "21 hombres",
+ "resultado": [
+  "Cuatro flexiones con salto en 21 hombres: con aplauso el codo recorre más y el golpe contra el suelo es el más fuerte"
+ ],
+ "limites": "Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "flexion_salto"
+ ],
+ "otros_enlaces": []
+}

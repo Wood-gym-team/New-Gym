@@ -1,0 +1,27 @@
+{
+ "clave": "swinton2011",
+ "titulo": "A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads",
+ "autores": [
+  "Swinton et al."
+ ],
+ "anio": 2011,
+ "revista": "J Strength Cond Res",
+ "cita": "J Strength Cond Res 2011",
+ "doi": "10.1519/JSC.0b013e3181e73f87",
+ "pmid": "21659894",
+ "pmcid": null,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": "19 levantadores",
+ "resultado": [
+  "Con barra hexagonal baja la carga en la zona lumbar y la cadera, sobre todo con pesos livianos y medios, y sube en la rodilla con todos los pesos."
+ ],
+ "limites": "Con 70 a 80 % del máximo ya no hubo diferencia clara en la zona lumbar. Leído con un lector de páginas.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "hexagonal"
+ ],
+ "otros_enlaces": []
+}

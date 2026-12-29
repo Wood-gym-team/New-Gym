@@ -1,0 +1,30 @@
+{
+ "clave": "brazil2021",
+ "titulo": "A comprehensive biomechanical analysis of the barbell hip thrust",
+ "autores": [
+  "Brazil Adam",
+  "Needham Laurie",
+  "Palmer Jac L.",
+  "Bezodis Ian N."
+ ],
+ "anio": 2021,
+ "revista": "PLoS One",
+ "cita": "PLoS One. 2021 Mar 29;16(3):e0249307. doi: 10.1371/journal.pone.0249307",
+ "doi": "10.1371/journal.pone.0249307",
+ "pmid": "33780488",
+ "pmcid": "PMC8006986",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8006986/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Hip thrust: la cadera recorre 75±19 grados y la rodilla 21±7; la pelvis queda casi neutra"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC8006986.txt",
+ "mapa_postura": [
+  "empuje_cadera"
+ ],
+ "otros_enlaces": []
+}

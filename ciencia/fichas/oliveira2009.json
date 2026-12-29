@@ -1,0 +1,27 @@
+{
+ "clave": "oliveira2009",
+ "titulo": null,
+ "autores": [
+  "Oliveira et al. 2009"
+ ],
+ "anio": 2009,
+ "revista": null,
+ "cita": "Oliveira et al. 2009",
+ "doi": null,
+ "pmid": null,
+ "pmcid": null,
+ "url": "https://jssm.org/jssm-08-24.xml-abst",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": "22 hombres",
+ "resultado": [
+  "Curl inclinado, normal y en banco Scott: el inclinado y el normal mantienen el bíceps activo en todo el recorrido; el Scott, sobre todo con el brazo casi estirado"
+ ],
+ "limites": "Mide activación, no crecimiento. Con 40 % del máximo. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "curl_banco"
+ ],
+ "otros_enlaces": []
+}

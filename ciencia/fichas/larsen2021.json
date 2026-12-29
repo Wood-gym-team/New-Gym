@@ -1,0 +1,29 @@
+{
+ "clave": "larsen2021",
+ "titulo": "A Biomechanical Analysis of Wide, Medium, and Narrow Grip Width Effects on Kinematics, Horizontal Kinetics, and Muscle Activity on the Sticking Region in Recreationally Trained Males During 1-RM Bench Pressing",
+ "autores": [
+  "Larsen Stian",
+  "Gomo Olav",
+  "van den Tillaar Roland"
+ ],
+ "anio": 2021,
+ "revista": "Front Sports Act Living",
+ "cita": "Front Sports Act Living. 2021 Jan 22;2:637066. doi: 10.3389/fspor.2020.637066",
+ "doi": "10.3389/fspor.2020.637066",
+ "pmid": "33554113",
+ "pmcid": "PMC7862765",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7862765/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Banca con agarre angosto (igual al ancho de hombros), medio (1,4 veces) y ancho (1,7 veces): con el angosto el brazo queda más pegado al cuerpo y trabaja más el tríceps"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC7862765.txt",
+ "mapa_postura": [
+  "banca_agarre"
+ ],
+ "otros_enlaces": []
+}

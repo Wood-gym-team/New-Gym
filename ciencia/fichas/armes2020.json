@@ -1,0 +1,34 @@
+{
+ "clave": "armes2020",
+ "titulo": "“Just One More Rep!” – Ability to Predict Proximity to Task Failure in Resistance Trained Persons",
+ "autores": [
+  "Armes Cedrik",
+  "Standish-Hunt Henry",
+  "Androulakis-Korakakis Patroklos",
+  "Michalopoulos Nick",
+  "Georgieva Tsvetelina",
+  "Hammond Alex",
+  "Fisher James P.",
+  "Gentil Paulo",
+  "Giessing Jürgen",
+  "Steele James"
+ ],
+ "anio": 2020,
+ "revista": "Front Psychol",
+ "cita": "Front Psychol. 2020 Dec 23;11:565416. doi: 10.3389/fpsyg.2020.565416",
+ "doi": "10.3389/fpsyg.2020.565416",
+ "pmid": "33424678",
+ "pmcid": "PMC7785525",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7785525/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "personas con más de 1 año de entrenamiento",
+ "resultado": [
+  "Tampoco quien ya entrena acierta bien cuán cerca está del fallo."
+ ],
+ "limites": "Los autores piden cautela al generalizar.",
+ "lectura": "texto",
+ "texto": "textos/PMC7785525.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

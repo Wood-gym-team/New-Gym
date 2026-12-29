@@ -28,7 +28,8 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   comodin.js           Comodín (planComodin, armarComodin, comodinQuitar = no mostrarlo por esta semana) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, calcPend, rutSemana = qué rutinas se saltaron y cuáles vienen, rehacerPend al cambiar la semana, planDia = qué se suma a la rutina del día comodín, aplicarPend, recupSug, recupHtml, pendResumen = lo pendiente y su tiempo al final del resumen de una rutina)
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
   semana.js            pantalla de Entrenamiento (viewInicio): pizarra de los días de la semana (semHtml, semCump), agregar a un día vacío (semAgregaSheet) y lista de rutinas
-  editar-rutina.js     Editar rutina (edPagina, viewRutina, edFila), sustitutos (parecido, mejoresCambios, sugAlts, sugCerca) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
+  parecido.js          cuánto se parecen dos ejercicios, de 0 a 100 (criterios, exacto, parecido), y cuáles reemplazan a otro (reemplazos, guardar). Lógica pura; método en docs/parecido.md
+  editar-rutina.js     Editar rutina (edPagina, viewRutina, edFila), sustitutos (ordenPar, sugAlts, sugCerca) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
   porque.js            compara un sustituto con el principal: porqueHtml (todo), porqueMov y porqueMus (las frases) y estudioDe (qué estudio midió a los dos)
   sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, cambiaFila y cambiaSheet (el ejercicio y su lista de reemplazos), rirPideHtml (el RIR al marcar), malDe/casillaVal/malHtml (casilla con un número imposible), foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
@@ -60,6 +61,10 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arma scripts/dibujar_fondos.py
+  adaptar.js           adaptar la semana a los días que quedan y el lugar fijo de cada rutina (docs/planificacion.md)
+  temporada.js         temporada, tipos de semana, lugares y la vuelta después de parar (docs/planificacion.md)
+  ciencia.js           cálculos que salen de un estudio: fuerza estimada, peso sugerido, series por experiencia; y la página «La ciencia de Woodgym»
+  fuentes.js           GENERADO por scripts/ciencia.py desde ciencia/; no editar a mano
   mov/                 cada ejercicio con el modelo 3D: <id>.webp quieto (IMG) y <id>.avif en movimiento (exMov). En mov/mujer/, los 25 que tienen además la versión mujer; cuál se ve lo decide movDe según ELLA
   fotos/               fotos chicas de free-exercise-db; ya no se usan (las reemplaza mov/)
   muneco.js            separa y colorea las zonas del mapa según la carga por músculo (vista frente/espalda/ambas o un recorte "x,y,ancho,alto")
@@ -82,6 +87,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
     prueba.html        página para probar cuenta, series y sincronización
 disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
 multimedia/            galería de todas las imágenes del proyecto (capturas, mapa de calor, íconos de prueba) y muneco-3d/ para los prototipos de Blender; la app no usa nada de acá
+ciencia/               biblioteca: fichas, textos completos con licencia abierta, INDICE.md y numeros.json (ver LEEME.md); se busca con scripts/ciencia.py
 supabase/
   cambios/             cambios de la base numerados, cortos, para pegar solo lo nuevo en Supabase (ver su LEEME.md)
   esquema.sql          la base completa: tablas rutinas/sesiones/series/ajustes, admins/config_app, comentarios y errores; triggers y permisos (RLS)
@@ -90,7 +96,10 @@ supabase/
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
+  parecido.json        cómo se hace cada ejercicio, para el porcentaje: articulaciones, ángulo, postura, apoyo y carga, por familia, y lo que cambia en cada uno
   sustitutos.json      qué ejercicio reemplaza a cuál: 92 familias, los que son el mismo con otro equipo (mismo_ejercicio), sus parecidas y qué cambia (criterio en docs/sustitutos.md)
+  fuerza.json          repeticiones y porcentaje del máximo (Nuzzo 2023) y barra a mancuernas
+  evidencia-musculos.json  por familia y músculo: si creció, se activó o no hay estudio
   filtros.json         qué ejercicios se hacen en casa sin equipo, cuáles son de calistenia y cuáles piden banco
   estudios.json        lo que midió cada estudio, por ejercicio; sale al comparar dos que estén en el mismo
   ejercicios.json      catálogo curado: 361 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
@@ -104,6 +113,7 @@ data/
     lista-150-ejercicios.csv     150 ejercicios para dibujar íconos (UTF-8 con BOM)
 docs/
   ciencia.md           la norma científica: qué fuentes valen, cómo se citan, y qué partes de la app tienen respaldo y cuáles no (2026-12-28)
+  planificacion.md     temporada, semanas, lugares y cómo se mide el avance (2026-12-28)
   auditoria.md         todo lo que falta en la app y los ejercicios, con quién lo decide (2026-12-25)
   contexto-app-entrenamiento.md  requisitos originales (2026-11-23)
   conector-ia.md                 conector para usar Woodgym desde Claude o ChatGPT: cómo funciona y pasos para activarlo

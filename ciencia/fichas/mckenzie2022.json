@@ -1,0 +1,31 @@
+{
+ "clave": "mckenzie2022",
+ "titulo": "Bench, Bar, and Ring Dips: Do Kinematics and Muscle Activity Differ?",
+ "autores": [
+  "McKenzie Alec",
+  "Crowley-McHattan Zachary",
+  "Meir Rudi",
+  "Whitting John",
+  "Volschenk Wynand"
+ ],
+ "anio": 2022,
+ "revista": "Int J Environ Res Public Health",
+ "cita": "Int J Environ Res Public Health. 2022 Oct 14;19(20):13211. doi: 10.3390/ijerph192013211",
+ "doi": "10.3390/ijerph192013211",
+ "pmid": "36293792",
+ "pmcid": "PMC9603242",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "En fondos en barras el hombro llega a 78 grados hacia atrás; en banco, a 88, que es el máximo de la persona"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC9603242.txt",
+ "mapa_postura": [
+  "fondos"
+ ],
+ "otros_enlaces": []
+}

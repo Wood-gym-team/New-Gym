@@ -1,0 +1,30 @@
+{
+ "clave": "hammond2019",
+ "titulo": "The effects of a 4-week mesocycle of barbell back squat or barbell hip thrust strength training upon isolated lumbar extension strength",
+ "autores": [
+  "Hammond Alexander",
+  "Perrin Craig",
+  "Steele James",
+  "Giessing Jürgen",
+  "Gentil Paulo",
+  "Fisher James P."
+ ],
+ "anio": 2019,
+ "revista": "PeerJ",
+ "cita": "PeerJ. 2019 Jul 26;7:e7337. doi: 10.7717/peerj.7337",
+ "doi": "10.7717/peerj.7337",
+ "pmid": "31388473",
+ "pmcid": "PMC6662562",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6662562/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "14 hombres entrenados, 4 semanas",
+ "resultado": [
+  "Ni la sentadilla ni el hip thrust subieron la fuerza de la zona lumbar medida aislada."
+ ],
+ "limites": "Cuatro semanas y no midió tamaño.",
+ "lectura": "texto",
+ "texto": "textos/PMC6662562.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

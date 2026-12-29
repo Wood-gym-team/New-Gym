@@ -1,0 +1,27 @@
+{
+ "clave": "neto2020",
+ "titulo": null,
+ "autores": [
+  "revisión de Neto et al. 2020"
+ ],
+ "anio": 2020,
+ "revista": null,
+ "cita": "revisión de Neto et al. 2020",
+ "doi": null,
+ "pmid": null,
+ "pmcid": "PMC7039033",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio",
+ "muestra": "16 estudios, 231 personas",
+ "resultado": [
+  "La subida al cajón, la zancada y la sentadilla dividida están entre los ejercicios que más activan el glúteo mayor."
+ ],
+ "limites": "Mide activación, no crecimiento. La cifra más alta, la de la subida al cajón, sale de un solo estudio con 15 personas. Leído con un lector de páginas. Falta copiar el título y los autores completos.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "gluteo_revision"
+ ],
+ "otros_enlaces": []
+}

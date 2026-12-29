@@ -1,0 +1,31 @@
+{
+ "clave": "moromizato2016",
+ "titulo": "Whole-body patterns of the range of joint motion in young adults: masculine type and feminine type",
+ "autores": [
+  "Moromizato Keiichi",
+  "Kimura Ryosuke",
+  "Fukase Hitoshi",
+  "Yamaguchi Kyoko",
+  "Ishida Hajime"
+ ],
+ "anio": 2016,
+ "revista": "J Physiol Anthropol",
+ "cita": "J Physiol Anthropol. 2016 Oct 1;35:23. doi: 10.1186/s40101-016-0112-8",
+ "doi": "10.1186/s40101-016-0112-8",
+ "pmid": "27716348",
+ "pmcid": "PMC5045662",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5045662/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Movimiento normal en 78 adultos sanos de 20 a 29 años: codo 143, rodilla 148, cadera 128 adelante y 17 atrás, punta del pie 52, muñeca 81, tronco 35 adelante, 28 atrás, 23 de lado y 48 de giro"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC5045662.txt",
+ "mapa_postura": [
+  "articulaciones"
+ ],
+ "otros_enlaces": []
+}

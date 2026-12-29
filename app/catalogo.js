@@ -4,7 +4,8 @@ window.CATALOGO = {
 "espalda": "Espalda",
 "pecho": "Pecho",
 "cuad": "Cuádriceps",
-"isq": "Isquios y glúteos",
+"glu": "Glúteos",
+"isq": "Isquiotibiales",
 "lat": "Hombro lateral",
 "post": "Hombro posterior",
 "tri": "Tríceps",
@@ -29,9 +30,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "pu": 3,
 "mej": 1,
 "banco": 1,
@@ -50,7 +60,7 @@ window.CATALOGO = {
 "Empuja hacia arriba hasta estirar los brazos y repite. Al terminar, devuélvela al soporte."
 ],
 "b": 1,
-"par": "press_plano"
+"par": "press_banca"
 },
 "press_banca_mancuernas": {
 "n": "Press plano con mancuernas",
@@ -63,9 +73,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 1,
 "banco": 1,
 "tec": "Codos a unos 45° del cuerpo. Baja hasta sentir estiramiento en el pecho y sube juntando un poco las mancuernas.",
@@ -81,7 +100,7 @@ window.CATALOGO = {
 "Empuja hacia arriba hasta estirar los brazos, sin chocar las mancuernas, y repite."
 ],
 "b": 1,
-"par": "press_plano"
+"par": "press_banca"
 },
 "press_banca_maquina": {
 "n": "Press de pecho en máquina",
@@ -94,9 +113,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 1,
 "tec": "Ajusta el asiento para que las manillas queden a la altura media del pecho. Espalda pegada al respaldo.",
 "alias": [
@@ -124,9 +152,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y arriba",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 3,
 "banco": 1,
 "tec": "Banco a unos 30°: mientras más parado el respaldo, más trabaja el hombro y menos el pecho. Baja en control hasta la parte alta del pecho.",
@@ -141,8 +179,7 @@ window.CATALOGO = {
 "Bájalas hacia la parte alta del pecho, con los codos algo abiertos pero no en cruz.",
 "Súbelas de nuevo hasta estirar los brazos y repite."
 ],
-"b": 1,
-"par": "press_inclinado"
+"b": 1
 },
 "press_inclinado_smith": {
 "n": "Press inclinado en Smith",
@@ -155,9 +192,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y arriba",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 3,
 "banco": 1,
 "tec": "Banco a unos 30°. Ubícalo para que la barra baje a la parte alta del pecho, bajo las clavículas.",
@@ -184,9 +231,19 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo",
+"k": 1
+},
 "tec": "Cuerpo recto como una tabla. Suma peso de a poco: lo primero es que la cadera no se hunda.",
 "alias": [
 "weighted push up",
@@ -212,9 +269,17 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"m": {
+"a": [
+"aduh_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 4,
 "tec": "Codos levemente doblados y fijos, como si abrazaras un árbol.",
 "alias": [
@@ -244,9 +309,17 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"m": {
+"a": [
+"aduh_hombro"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 4,
 "tec": "Asiento a la altura en que los brazos quedan paralelos al suelo. No dejes que los hombros se vayan hacia adelante.",
 "alias": [
@@ -276,9 +349,17 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"m": {
+"a": [
+"aduh_hombro"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 4,
 "banco": 1,
 "tec": "Abre los brazos con los codos un poco doblados hasta sentir estiramiento. No bajes más de lo cómodo para el hombro.",
@@ -305,9 +386,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"m": {
+"a": [
+"abd_hombro"
+],
+"g": "brazo al lado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 10,
 "tec": "Sube hasta la altura del hombro, guiando con los codos y sin balanceo. Mejor menos peso y más control.",
 "alias": [
@@ -333,9 +422,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"m": {
+"a": [
+"abd_hombro"
+],
+"g": "brazo al lado",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "mej": 10,
 "lado": 1,
 "tec": "Polea baja, cable por delante o detrás del cuerpo. Sube el brazo hacia el lado hasta la altura del hombro.",
@@ -360,9 +458,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"m": {
+"a": [
+"abd_hombro"
+],
+"g": "brazo al lado",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 10,
 "tec": "El eje de la máquina va a la altura del hombro. Empuja con los codos, no con las manos.",
 "alias": [
@@ -388,9 +494,18 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 7,
 "tec": "Respaldo casi vertical. Baja las mancuernas a la altura de las orejas y empuja hacia arriba sin arquear la espalda.",
 "alias": [
@@ -405,8 +520,7 @@ window.CATALOGO = {
 "Empuja hacia arriba hasta casi estirar los brazos.",
 "Baja controlado hasta la altura de las orejas y repite."
 ],
-"b": 1,
-"par": "press_hombro"
+"b": 1
 },
 "press_hombro_maquina": {
 "n": "Press de hombro en máquina",
@@ -419,9 +533,18 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 7,
 "tec": "Asiento a la altura en que las manillas quedan a la altura de los hombros al empezar.",
 "alias": [
@@ -448,9 +571,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "sentado",
+"t": 1,
+"c": "manos",
+"v": "giro"
+},
 "tec": "Empieza con palmas hacia ti y gíralas hacia adelante mientras subes. Movimiento lento y continuo.",
 "alias": [
 "arnold press",
@@ -472,9 +605,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_costado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "pu": 4,
 "tec": "Codos pegados al cuerpo y quietos: solo se mueven los antebrazos.",
 "alias": [
@@ -504,9 +645,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical_abajo",
 "g": "fondos_triceps",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "suspendido",
+"t": 0,
+"c": "cuerpo"
+},
 "tec": "Torso vertical para cargar el tríceps. Baja hasta que el codo quede a unos 90°.",
 "alias": [
 "fondos",
@@ -530,9 +680,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_tumbado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 14,
 "banco": 1,
 "tec": "Codos quietos y apuntando al techo: solo se mueve el antebrazo.",
@@ -548,8 +706,7 @@ window.CATALOGO = {
 "Para cuando la barra llegue cerca de la frente.",
 "Estira los codos para volver arriba y repite."
 ],
-"b": 1,
-"par": "rompecraneos"
+"b": 1
 },
 "dominadas": {
 "n": "Dominadas",
@@ -562,9 +719,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo"
+},
 "pu": 7,
 "mej": 15,
 "cal": 1,
@@ -596,9 +762,18 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "sentado",
+"t": 0,
+"c": "manos"
+},
 "pu": 5,
 "mej": 15,
 "tec": "Agarre un poco más ancho que los hombros. Baja la barra a la parte alta del pecho llevando los codos hacia abajo y atrás.",
@@ -628,9 +803,19 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "sentado",
+"t": 0,
+"c": "manos",
+"v": "neutro"
+},
 "pu": 5,
 "mej": 16,
 "tec": "Palmas enfrentadas. Lleva el agarre al pecho inclinando apenas el torso hacia atrás.",
@@ -662,9 +847,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos"
+},
 "mej": 19,
 "tec": "Torso inclinado unos 45°, espalda recta. Lleva la barra al ombligo sin levantar el torso.",
 "alias": [
@@ -679,8 +874,7 @@ window.CATALOGO = {
 "Tira la barra hacia el ombligo llevando los codos hacia atrás.",
 "Bájala en control hasta estirar los brazos, sin enderezarte, y repite."
 ],
-"b": 1,
-"par": "remo"
+"b": 1
 },
 "remo_mancuerna": {
 "n": "Remo con mancuerna a un brazo",
@@ -694,9 +888,20 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 1,
+"c": "manos",
+"u": 1
+},
 "mej": 18,
 "lado": 1,
 "tec": "Mano y rodilla en el banco. Lleva la mancuerna hacia la cadera, no hacia el hombro.",
@@ -728,9 +933,20 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos",
+"v": "neutro"
+},
 "tec": "Espalda recta y rodillas algo dobladas. Si el torso se levanta en cada repetición, baja el peso.",
 "alias": [
 "t bar row",
@@ -757,9 +973,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 0,
+"c": "manos"
+},
 "tec": "Torso quieto y espalda recta. Tira hacia el abdomen y deja que los omóplatos se separen al volver.",
 "alias": [
 "remo sentado",
@@ -788,9 +1014,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "boca_abajo",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Con el pecho en el banco descansa la espalda baja: sirve aunque ya vengas con cansancio.",
 "alias": [
@@ -804,8 +1040,7 @@ window.CATALOGO = {
 "Tíralas hacia la cadera llevando los codos atrás.",
 "Bájalas lento hasta estirar los brazos y repite sin despegar el pecho."
 ],
-"b": 1,
-"par": "remo_apoyado"
+"b": 1
 },
 "remo_maquina": {
 "n": "Remo en máquina",
@@ -819,9 +1054,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "tec": "Ajusta el apoyo del pecho para llegar a las manillas con los brazos estirados. No despegues el pecho al tirar.",
 "alias": [
 "machine row",
@@ -845,9 +1090,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_hombro",
 "g": "pullover",
+"m": {
+"a": [
+"ext_hombro"
+],
+"g": "brazo sobre la cabeza",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 20,
 "tec": "Brazos casi rectos y codos fijos: el movimiento sale del hombro.",
 "alias": [
@@ -871,9 +1124,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_hombro",
 "g": "pullover",
+"m": {
+"a": [
+"ext_hombro"
+],
+"g": "brazo sobre la cabeza",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Igual que el pullover en polea, pero con barra. Codos fijos: el movimiento sale del hombro.",
 "alias": [
 "tirón brazos rectos",
@@ -897,9 +1158,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_hombro",
 "g": "pullover",
+"m": {
+"a": [
+"ext_hombro"
+],
+"g": "brazo sobre la cabeza",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 20,
 "banco": 1,
 "tec": "Codos apenas doblados y fijos. Baja solo hasta donde el hombro esté cómodo.",
@@ -926,9 +1195,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "tiron_cara",
+"m": {
+"a": [
+"abdh_hombro",
+"flex_codo",
+"rot_ext_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Codos altos y manos que se separan al llegar a la cara. Peso liviano y sin echarte hacia atrás.",
 "alias": [
 "tirón a la cara",
@@ -953,9 +1232,17 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"m": {
+"a": [
+"abdh_hombro"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 21,
 "tec": "Mirando a la máquina, abre los brazos hacia atrás con codos levemente doblados. Sin juntar fuerte los omóplatos.",
 "alias": [
@@ -984,9 +1271,17 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"m": {
+"a": [
+"abdh_hombro"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos"
+},
 "mej": 21,
 "tec": "El pecho queda cerca de los muslos todo el recorrido. Peso liviano.",
 "alias": [
@@ -1015,9 +1310,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 24,
 "tec": "Codos quietos al costado. Sube sin balancear el cuerpo y baja lento.",
 "alias": [
@@ -1032,8 +1335,7 @@ window.CATALOGO = {
 "Dobla los codos y sube la barra hacia los hombros.",
 "Bájala lento hasta estirar los brazos y repite."
 ],
-"b": 1,
-"par": "curl"
+"b": 1
 },
 "curl_polea": {
 "n": "Curl en polea",
@@ -1045,9 +1347,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 24,
 "tec": "Codos quietos al costado. El cable sigue tirando cuando los brazos están abajo: no sueltes el peso.",
 "alias": [
@@ -1073,9 +1383,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_martillo",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado, palmas enfrentadas",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 26,
 "tec": "Palmas enfrentadas todo el recorrido. Trabaja el bíceps y también el antebrazo.",
 "alias": [
@@ -1098,14 +1416,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "lumbar",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "espalda"
+},
 "mej": 30,
 "tec": "Pies al ancho de los hombros y rodillas en la dirección de las puntas. Baja todo lo que puedas mantener la espalda firme y los talones en el suelo.",
 "alias": [
@@ -1130,13 +1457,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "prensa",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "cadera doblada, espalda apoyada",
+"p": "sentado",
+"t": 1,
+"c": "pies"
+},
 "pu": 1,
 "tec": "Baja hasta donde la espalda baja no se despegue del respaldo.",
 "alias": [
@@ -1160,13 +1496,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "prensa",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "cadera doblada, espalda apoyada",
+"p": "pie",
+"t": 1,
+"c": "hombros",
+"v": "cadera más estirada"
+},
 "pu": 2,
 "tec": "Espalda pegada al respaldo y talones siempre apoyados. Baja en control.",
 "alias": [
@@ -1189,12 +1535,21 @@ window.CATALOGO = {
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 36,
 "tec": "Rodillas apenas dobladas y barra pegada a las piernas. Baja solo hasta donde la espalda siga recta.",
 "alias": [
@@ -1210,20 +1565,27 @@ window.CATALOGO = {
 "Cuando sientas tirantez atrás de los muslos, sube llevando la cadera adelante y repite."
 ],
 "b": 1,
-"par": "rumano",
 "mj": 1
 },
 "hip_thrust": {
 "n": "Hip thrust",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "rodilla doblada",
+"p": "boca_arriba",
+"t": 1,
+"c": "cadera"
+},
 "mej": 38,
 "banco": 1,
 "tec": "Sube hasta alinear el torso con los muslos y aprieta los glúteos arriba, sin arquear la espalda.",
@@ -1247,12 +1609,21 @@ window.CATALOGO = {
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "extension_cadera_banco",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "boca_abajo",
+"t": 1,
+"c": "tronco"
+},
 "tec": "El cojín va bajo la cadera, para doblarte desde ahí. Sube hasta quedar en línea recta, no más.",
 "alias": [
 "hiperextensiones",
@@ -1276,13 +1647,24 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "pie atrás elevado",
+"u": 1
+},
 "mej": 31,
 "tec": "El pie de adelante hace el trabajo; el de atrás solo ayuda al equilibrio.",
 "alias": [
@@ -1307,13 +1689,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "mej": 32,
 "tec": "Paso largo y torso recto. Baja hasta que las dos rodillas queden a unos 90°.",
 "alias": [
@@ -1329,7 +1721,6 @@ window.CATALOGO = {
 "Empuja con el pie de adelante para volver y alterna las piernas."
 ],
 "b": 1,
-"par": "zancada",
 "mv": 2,
 "mj": 1
 },
@@ -1340,12 +1731,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "subida",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie arriba",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "mej": 35,
 "tec": "Sube al cajón empujando solo con la pierna de arriba, sin impulsarte con la de abajo.",
 "alias": [
@@ -1360,7 +1761,6 @@ window.CATALOGO = {
 "Baja lento con la otra pierna. Haz todas antes de cambiar."
 ],
 "b": 1,
-"par": "step_up",
 "mv": 2,
 "mj": 1
 },
@@ -1372,9 +1772,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_rodilla",
 "g": "extension_rodilla",
+"m": {
+"a": [
+"ext_rodilla"
+],
+"g": "cadera doblada",
+"p": "sentado",
+"t": 1,
+"c": "tobillo"
+},
 "pu": 6,
 "tec": "Rodilla alineada con el eje de la máquina. Estira completo arriba y baja lento.",
 "alias": [
@@ -1400,9 +1808,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_rodilla",
 "g": "sissy",
+"m": {
+"a": [
+"ext_rodilla"
+],
+"g": "cadera estirada",
+"p": "pie",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Tómate de algo firme. El cuerpo va en línea recta de la rodilla a la cabeza, sin quebrar la cadera.",
@@ -1429,9 +1845,19 @@ window.CATALOGO = {
 "adu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "extension_rodilla",
 "g": "prensa",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "cadera doblada, espalda apoyada",
+"p": "sentado",
+"t": 1,
+"c": "pies",
+"v": "pies bajos"
+},
 "pu": 1,
 "tec": "Peso moderado y recorrido completo. Con los pies abajo la rodilla se dobla más: si se levantan los talones, súbelos un poco.",
 "alias": [
@@ -1458,9 +1884,17 @@ window.CATALOGO = {
 "pant"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_rodilla",
 "g": "curl_femoral",
+"m": {
+"a": [
+"flex_rodilla"
+],
+"g": "cadera doblada",
+"p": "sentado",
+"t": 1,
+"c": "tobillo"
+},
 "tec": "Rodilla en línea con el eje de la máquina. En esta posición los isquios trabajan más estirados que en la versión tumbado.",
 "alias": [
 "femoral sentado",
@@ -1488,9 +1922,17 @@ window.CATALOGO = {
 "pant"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_rodilla",
 "g": "curl_femoral",
+"m": {
+"a": [
+"flex_rodilla"
+],
+"g": "cadera estirada",
+"p": "boca_abajo",
+"t": 1,
+"c": "tobillo"
+},
 "tec": "Cadera pegada al banco todo el recorrido. Sube el rodillo hacia los glúteos y baja lento.",
 "alias": [
 "femoral acostado",
@@ -1515,12 +1957,21 @@ window.CATALOGO = {
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 36,
 "tec": "Mancuernas pegadas a las piernas y rodillas apenas dobladas. Baja solo hasta donde la espalda siga recta.",
 "alias": [
@@ -1535,7 +1986,6 @@ window.CATALOGO = {
 "Cuando sientas tirantez atrás de los muslos, sube llevando la cadera adelante y repite."
 ],
 "b": 1,
-"par": "rumano",
 "mj": 1
 },
 "gemelos_de_pie": {
@@ -1546,9 +1996,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "pie",
+"t": 0,
+"c": "hombros"
+},
 "mej": 40,
 "tec": "Recorrido completo: pausa de un segundo abajo, con el talón bien bajo, y sube a la punta de los pies.",
 "alias": [
@@ -1573,9 +2031,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_sentado",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla doblada",
+"p": "sentado",
+"t": 0,
+"c": "rodillas"
+},
 "mej": 42,
 "tec": "Recorrido completo, con pausa abajo. Con las rodillas dobladas trabaja sobre todo el sóleo.",
 "alias": [
@@ -1599,9 +2065,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "sentado",
+"t": 1,
+"c": "pies"
+},
 "pu": 1,
 "tec": "Solo la punta de los pies en la plataforma y las rodillas casi rectas y quietas.",
 "alias": [
@@ -1625,9 +2099,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "crunch",
+"m": {
+"a": [
+"flex_tronco"
+],
+"g": "se mueve el tronco",
+"p": "rodillas",
+"t": 0,
+"c": "manos"
+},
 "mej": 43,
 "tec": "Enrolla la espalda y deja la cadera quieta: los brazos solo sostienen la cuerda.",
 "alias": [
@@ -1651,9 +2133,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "elevacion_piernas",
+"m": {
+"a": [
+"flex_cadera",
+"flex_tronco"
+],
+"g": "se mueven las piernas",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo"
+},
 "cal": 1,
 "tec": "Sin balancearte. Al final enrolla la cadera hacia adelante: ahí trabaja más el abdomen.",
 "alias": [
@@ -1677,9 +2168,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "anti_extension",
 "g": "rueda",
+"m": {
+"a": [
+"resiste_ext_tronco",
+"flex_hombro"
+],
+"g": "cuerpo estirado",
+"p": "rodillas",
+"t": 0,
+"c": "cuerpo"
+},
 "tec": "Que la espalda baja no se hunda. Al principio, avanza poco.",
 "alias": [
 "ab wheel",
@@ -1703,9 +2203,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "anti_rotacion",
 "g": "anti_rotacion",
+"m": {
+"a": [
+"resiste_giro_tronco"
+],
+"g": "brazos al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "De lado a la polea, empuja el agarre al frente y no dejes que el tronco gire hacia la máquina.",
 "alias": [
 "press pallof",
@@ -1732,9 +2240,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "rotacion_tronco",
 "g": "giro_carga",
+"m": {
+"a": [
+"giro_tronco"
+],
+"g": "giro de pie",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "arriba abajo"
+},
 "tec": "El giro sale del tronco y la cadera acompaña; los brazos casi estirados solo guían el agarre.",
 "alias": [
 "wood chop",
@@ -1761,9 +2278,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_lateral",
 "g": "inclinacion_lateral",
+"m": {
+"a": [
+"incl_tronco"
+],
+"g": "hacia un lado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 45,
 "tec": "Muévete solo hacia el lado, sin echar el tronco adelante ni atrás. Sube con el costado contrario a la mancuerna.",
 "alias": [
@@ -1791,9 +2316,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_lateral",
 "g": "plancha_lateral",
+"m": {
+"a": [
+"resiste_incl_tronco"
+],
+"g": "hacia un lado",
+"p": "de_lado",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Cuerpo en línea recta de la cabeza a los pies; que la cadera no se caiga hacia el suelo.",
@@ -1824,9 +2357,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"m": {
+"a": [
+"elev_escapula"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 22,
 "tec": "Sube los hombros derecho hacia las orejas, sin hacer círculos.",
 "alias": [
@@ -1840,8 +2381,7 @@ window.CATALOGO = {
 "Con los brazos estirados, sube los hombros lo más alto que puedas.",
 "Aprieta un segundo arriba sin doblar los codos.",
 "Baja lento hasta sentir el cuello estirado y repite."
-],
-"par": "encogimientos"
+]
 },
 "encogimientos_mancuernas": {
 "n": "Encogimientos con mancuernas",
@@ -1853,9 +2393,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"m": {
+"a": [
+"elev_escapula"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 22,
 "tec": "Mancuernas a los costados y brazos muertos: el movimiento sale solo de los hombros.",
 "alias": [
@@ -1868,8 +2416,7 @@ window.CATALOGO = {
 "Deja los brazos estirados a los costados y la mirada al frente.",
 "Sube los hombros hacia las orejas y aguanta un segundo.",
 "Bájalos lento hasta sentir el cuello estirado y repite."
-],
-"par": "encogimientos"
+]
 },
 "encogimientos_polea": {
 "n": "Encogimientos en polea",
@@ -1881,9 +2428,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"m": {
+"a": [
+"elev_escapula"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 22,
 "tec": "El cable sigue tirando abajo: no sueltes de golpe.",
 "alias": [
@@ -1908,9 +2463,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"m": {
+"a": [
+"elev_escapula"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 22,
 "tec": "Ajusta la altura para partir con los hombros bien abajo y el pecho alto.",
 "alias": [
@@ -1935,9 +2498,17 @@ window.CATALOGO = {
 "post"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"m": {
+"a": [
+"elev_escapula"
+],
+"g": "brazo atrás",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 23,
 "tec": "Con la barra atrás, lleva los hombros hacia arriba y un poco hacia atrás.",
 "alias": [
@@ -1963,9 +2534,17 @@ window.CATALOGO = {
 "post"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"m": {
+"a": [
+"elev_escapula"
+],
+"g": "brazo atrás",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 23,
 "tec": "Parte con poco peso: tomar la barra por detrás es más incómodo.",
 "alias": [
@@ -1988,9 +2567,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "encogimiento",
 "g": "encogimientos",
+"m": {
+"a": [
+"elev_escapula"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "hombros"
+},
 "tec": "Sirve si la máquina de encogimientos está ocupada. Las manos solo acompañan.",
 "alias": [
 "shrug en gemelos",
@@ -2014,9 +2601,17 @@ window.CATALOGO = {
 "espalda"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "encogimiento",
 "g": "dominada_escapular",
+"m": {
+"a": [
+"depr_escapula"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo"
+},
 "cal": 1,
 "tec": "Los codos no se doblan: solo bajas los hombros y te elevas unos centímetros.",
 "alias": [
@@ -2042,9 +2637,17 @@ window.CATALOGO = {
 "post"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "retraccion_escapular",
 "g": "retraccion_escapular",
+"m": {
+"a": [
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "boca_abajo",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Piensa en juntar los omóplatos, no en doblar los codos.",
 "alias": [
@@ -2071,9 +2674,18 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "remo_al_menton",
 "g": "remo_menton",
+"m": {
+"a": [
+"abd_hombro",
+"flex_codo"
+],
+"g": "brazo al lado, codo doblado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 12,
 "tec": "Agarre al ancho de hombros o más y sube solo hasta que los codos queden a la altura de los hombros.",
 "alias": [
@@ -2087,8 +2699,7 @@ window.CATALOGO = {
 "Sube la barra pegada al cuerpo llevando los codos hacia arriba y afuera.",
 "Detente cuando los codos lleguen a la altura de los hombros.",
 "Baja lento hasta estirar los brazos y repite."
-],
-"par": "remo_menton"
+]
 },
 "remo_menton_mancuernas": {
 "n": "Remo al mentón con mancuernas",
@@ -2101,9 +2712,18 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "remo_al_menton",
 "g": "remo_menton",
+"m": {
+"a": [
+"abd_hombro",
+"flex_codo"
+],
+"g": "brazo al lado, codo doblado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 12,
 "tec": "Las mancuernas dejan que cada brazo siga su camino: más cómodo para el hombro que la barra.",
 "alias": [
@@ -2116,8 +2736,7 @@ window.CATALOGO = {
 "Sube las mancuernas llevando los codos hacia los lados y arriba.",
 "Para cuando los codos queden a la altura de los hombros.",
 "Baja lento hasta estirar los brazos y repite."
-],
-"par": "remo_menton"
+]
 },
 "remo_menton_polea": {
 "n": "Remo al mentón en polea",
@@ -2130,9 +2749,18 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "remo_al_menton",
 "g": "remo_menton",
+"m": {
+"a": [
+"abd_hombro",
+"flex_codo"
+],
+"g": "brazo al lado, codo doblado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 12,
 "tec": "Párate cerca de la polea para que el cable suba recto y no te tire hacia adelante.",
 "alias": [
@@ -2158,9 +2786,18 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "remo_al_menton",
 "g": "remo_menton",
+"m": {
+"a": [
+"abd_hombro",
+"flex_codo"
+],
+"g": "brazo al lado, codo doblado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 12,
 "tec": "La guía lleva la barra: preocúpate de subir los codos, no las manos.",
 "alias": [
@@ -2183,9 +2820,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_muneca",
 "g": "flexion_muneca",
+"m": {
+"a": [
+"flex_muneca"
+],
+"g": "antebrazo apoyado",
+"p": "rodillas",
+"t": 1,
+"c": "manos"
+},
 "mej": 28,
 "tec": "Solo se mueve la muñeca; los antebrazos quedan quietos sobre el banco.",
 "alias": [
@@ -2199,8 +2844,7 @@ window.CATALOGO = {
 "Toma la barra con las palmas hacia arriba.",
 "Deja bajar la barra doblando la muñeca hacia el suelo.",
 "Súbela cerrando la muñeca lo más arriba posible y repite."
-],
-"par": "curl_muneca"
+]
 },
 "curl_muneca_mancuerna": {
 "n": "Curl de muñeca con mancuernas",
@@ -2210,9 +2854,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_muneca",
 "g": "flexion_muneca",
+"m": {
+"a": [
+"flex_muneca"
+],
+"g": "antebrazo apoyado",
+"p": "rodillas",
+"t": 1,
+"c": "manos"
+},
 "mej": 28,
 "tec": "Recorrido completo: deja que las mancuernas rueden hacia los dedos y vuelve a cerrar.",
 "alias": [
@@ -2225,8 +2877,7 @@ window.CATALOGO = {
 "Toma una mancuerna en cada mano con las palmas hacia arriba.",
 "Baja las mancuernas doblando la muñeca.",
 "Súbelas cerrando la muñeca y repite."
-],
-"par": "curl_muneca"
+]
 },
 "curl_muneca_polea": {
 "n": "Curl de muñeca en polea",
@@ -2236,9 +2887,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_muneca",
 "g": "flexion_muneca",
+"m": {
+"a": [
+"flex_muneca"
+],
+"g": "antebrazo apoyado",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 28,
 "tec": "Se mueve solo la muñeca. El cable tira parejo todo el recorrido.",
 "alias": [
@@ -2261,9 +2920,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_muneca",
 "g": "flexion_muneca",
+"m": {
+"a": [
+"flex_muneca"
+],
+"g": "brazo atrás",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "El recorrido es corto. Brazos estirados y quietos.",
 "alias": [
 "wrist curl detrás",
@@ -2285,9 +2952,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_muneca",
 "g": "extension_muneca",
+"m": {
+"a": [
+"ext_muneca"
+],
+"g": "antebrazo apoyado",
+"p": "rodillas",
+"t": 1,
+"c": "manos"
+},
 "mej": 29,
 "tec": "Usa poco peso: hacia este lado la muñeca tiene menos fuerza.",
 "alias": [
@@ -2301,8 +2976,7 @@ window.CATALOGO = {
 "Toma la barra con las palmas hacia abajo.",
 "Sube el dorso de las manos hacia el techo, doblando solo las muñecas.",
 "Baja lento y repite."
-],
-"par": "extension_muneca"
+]
 },
 "extension_muneca_mancuerna": {
 "n": "Extensión de muñeca con mancuernas",
@@ -2312,9 +2986,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_muneca",
 "g": "extension_muneca",
+"m": {
+"a": [
+"ext_muneca"
+],
+"g": "antebrazo apoyado",
+"p": "rodillas",
+"t": 1,
+"c": "manos"
+},
 "mej": 29,
 "tec": "Antebrazos apoyados y quietos; mueve solo la mano.",
 "alias": [
@@ -2327,8 +3009,7 @@ window.CATALOGO = {
 "Toma las mancuernas con las palmas hacia abajo.",
 "Levanta las manos doblando la muñeca hacia arriba.",
 "Baja lento y repite."
-],
-"par": "extension_muneca"
+]
 },
 "curl_invertido_barra": {
 "n": "Curl invertido con barra",
@@ -2340,9 +3021,17 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_invertido",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado, palmas abajo",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 27,
 "tec": "Palmas hacia abajo y muñecas firmes, sin doblarlas. Se usa menos peso que en el curl normal.",
 "alias": [
@@ -2356,8 +3045,7 @@ window.CATALOGO = {
 "Pega los codos a los costados y deja las muñecas rectas.",
 "Sube la barra doblando los codos hasta la parte alta del pecho.",
 "Baja lento hasta estirar los brazos y repite."
-],
-"par": "curl_invertido"
+]
 },
 "curl_invertido_polea": {
 "n": "Curl invertido en polea",
@@ -2369,9 +3057,17 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_invertido",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado, palmas abajo",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 27,
 "tec": "Codos quietos y muñecas rectas. El cable sigue tirando cuando los brazos están abajo.",
 "alias": [
@@ -2396,9 +3092,17 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_invertido",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado, palmas abajo",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 27,
 "tec": "Los nudillos miran al techo durante toda la subida.",
 "alias": [
@@ -2411,8 +3115,7 @@ window.CATALOGO = {
 "Pega los codos a los costados y deja las muñecas rectas.",
 "Sube las mancuernas doblando los codos, sin girar las manos.",
 "Baja lento hasta estirar los brazos y repite."
-],
-"par": "curl_invertido"
+]
 },
 "rodillo_muneca": {
 "n": "Rodillo de muñeca",
@@ -2424,9 +3127,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_muneca",
 "g": "rodillo_muneca",
+"m": {
+"a": [
+"flex_muneca",
+"ext_muneca"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Giros cortos y parejos. Si se te cansan antes los hombros, apoya los brazos.",
 "alias": [
 "wrist roller",
@@ -2448,9 +3160,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "agarre",
 "g": "pinza",
+"m": {
+"a": [
+"flex_dedos"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Los discos lisos hacia afuera obligan a apretar con los dedos. Cuidado con los pies.",
 "alias": [
 "plate pinch",
@@ -2477,9 +3197,18 @@ window.CATALOGO = {
 "abs"
 ],
 "comp": true,
-"fat": "media",
 "pat": "acarreo",
 "g": "acarreo",
+"m": {
+"a": [
+"flex_dedos",
+"marcha"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Pasos cortos, espalda recta y hombros atrás. No dejes que el peso te incline.",
 "alias": [
 "farmer walk",
@@ -2504,9 +3233,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "agarre",
 "g": "curl_dedos",
+"m": {
+"a": [
+"flex_dedos"
+],
+"g": "antebrazo apoyado",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "tec": "Se mueven los dedos, no la muñeca ni el codo.",
 "alias": [
 "finger curl",
@@ -2527,12 +3264,22 @@ window.CATALOGO = {
 "lumbar"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "extension_lumbar",
 "g": "extension_lumbar",
+"m": {
+"a": [
+"ext_tronco",
+"ext_cadera"
+],
+"g": "boca abajo",
+"p": "boca_abajo",
+"t": 1,
+"c": "cuerpo",
+"v": "en el suelo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Sube poco y aguanta: no se trata de arquear al máximo.",
@@ -2555,12 +3302,21 @@ window.CATALOGO = {
 "lumbar"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "extension_lumbar",
 "g": "extension_lumbar",
+"m": {
+"a": [
+"ext_tronco",
+"ext_cadera"
+],
+"g": "boca abajo",
+"p": "boca_abajo",
+"t": 1,
+"c": "cuerpo"
+},
 "banco": 1,
 "tec": "Necesitas algo o alguien que te sujete firme los tobillos.",
 "alias": [
@@ -2582,12 +3338,22 @@ window.CATALOGO = {
 "lumbar"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "extension_lumbar",
 "g": "extension_lumbar",
+"m": {
+"a": [
+"ext_tronco",
+"ext_cadera"
+],
+"g": "boca abajo",
+"p": "boca_abajo",
+"t": 1,
+"c": "cuerpo",
+"v": "balón"
+},
 "tec": "Apoya los pies contra la pared si te resbalas.",
 "alias": [
 "hiperextensión fitball",
@@ -2608,12 +3374,21 @@ window.CATALOGO = {
 "lumbar"
 ],
 "s": [
-"isq"
+"isq",
+"glu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "bisagra_cadera",
 "g": "buenos_dias",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "espalda"
+},
 "tec": "Parte con poco peso. Baja solo hasta donde puedas mantener la espalda recta.",
 "alias": [
 "good morning",
@@ -2634,12 +3409,21 @@ window.CATALOGO = {
 "lumbar"
 ],
 "s": [
-"isq"
+"isq",
+"glu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "extension_lumbar",
 "g": "buenos_dias",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "sentado",
+"t": 0,
+"c": "espalda"
+},
 "tec": "Usa poco peso y baja solo hasta donde la espalda siga recta.",
 "alias": [
 "seated good morning",
@@ -2660,14 +3444,24 @@ window.CATALOGO = {
 ],
 "s": [
 "isq",
+"glu",
 "trap",
 "espalda",
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "bisagra_cadera",
 "g": "rack_pull",
+"m": {
+"a": [
+"ext_cadera",
+"ext_rodilla"
+],
+"g": "cadera a media altura",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Termina de pie, sin echarte hacia atrás.",
 "alias": [
 "rack pull",
@@ -2689,12 +3483,22 @@ window.CATALOGO = {
 "lumbar"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "extension_lumbar",
 "g": "extension_lumbar",
+"m": {
+"a": [
+"ext_tronco",
+"ext_cadera"
+],
+"g": "boca abajo",
+"p": "boca_abajo",
+"t": 1,
+"c": "cuerpo",
+"v": "suben las piernas"
+},
 "tec": "Sube con los glúteos, sin impulso: si las piernas se balancean, baja más lento.",
 "alias": [
 "reverse hyper",
@@ -2716,9 +3520,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_cadera",
 "g": "aduccion_cadera",
+"m": {
+"a": [
+"adu_cadera"
+],
+"g": "pierna al lado",
+"p": "sentado",
+"t": 1,
+"c": "tobillo"
+},
 "tec": "Abre hasta sentir estiramiento, no dolor, y cierra sin golpear los cojines.",
 "alias": [
 "aductor",
@@ -2743,9 +3555,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_cadera",
 "g": "aduccion_cadera",
+"m": {
+"a": [
+"adu_cadera"
+],
+"g": "pierna al lado",
+"p": "pie",
+"t": 0,
+"c": "tobillo"
+},
 "tec": "Tronco quieto: si te inclinas para ayudarte, baja el peso.",
 "alias": [
 "cable adduction",
@@ -2768,9 +3588,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_cadera",
 "g": "aduccion_cadera",
+"m": {
+"a": [
+"adu_cadera"
+],
+"g": "pierna al lado",
+"p": "pie",
+"t": 0,
+"c": "tobillo"
+},
 "tec": "Mientras más te alejas, más cuesta. Revisa que la banda esté bien firme.",
 "alias": [
 "band adduction",
@@ -2792,12 +3620,22 @@ window.CATALOGO = {
 ],
 "s": [
 "cuad",
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "sentadilla_sumo",
 "g": "sentadilla_sumo",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera",
+"adu_cadera"
+],
+"g": "piernas abiertas",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Pies bien abiertos. Las rodillas siguen la dirección de las puntas.",
 "alias": [
 "sumo squat",
@@ -2821,12 +3659,23 @@ window.CATALOGO = {
 ],
 "s": [
 "cuad",
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "sentadilla_sumo",
 "g": "zancada_lateral",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera",
+"adu_cadera"
+],
+"g": "piernas abiertas",
+"p": "pie",
+"t": 0,
+"c": "espalda",
+"u": 1
+},
 "tec": "El pie de la pierna que se dobla queda entero en el suelo y la otra pierna se estira por dentro.",
 "alias": [
 "side lunge",
@@ -2846,13 +3695,21 @@ window.CATALOGO = {
 "n": "Abductores en máquina",
 "eq": "Máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_cadera",
 "g": "abduccion_cadera",
+"m": {
+"a": [
+"abd_cadera"
+],
+"g": "pierna al lado",
+"p": "sentado",
+"t": 1,
+"c": "rodillas"
+},
 "tec": "Trabaja el glúteo medio, al costado de la cadera. Empuja con las rodillas, no con los pies.",
 "alias": [
 "abductor",
@@ -2873,13 +3730,22 @@ window.CATALOGO = {
 "n": "Caminata lateral con banda",
 "eq": "Banda elástica",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_cadera",
 "g": "abduccion_cadera",
+"m": {
+"a": [
+"abd_cadera"
+],
+"g": "pierna al lado",
+"p": "pie",
+"t": 0,
+"c": "tobillo",
+"v": "caminando"
+},
 "tec": "Rodillas apenas dobladas, pies hacia adelante y la banda siempre tensa.",
 "alias": [
 "monster walk",
@@ -2906,9 +3772,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 1,
 "banco": 1,
 "tec": "Ubica el banco para que la barra caiga en la parte baja del pecho.",
@@ -2935,9 +3810,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 1,
 "tec": "Es la máquina que se carga con discos. Pon el mismo peso en cada lado y no despegues la espalda.",
 "alias": [
@@ -2964,9 +3848,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 1,
 "tec": "Un pie adelante para tener base y que el cuerpo no se vaya hacia atrás.",
 "alias": [
@@ -2993,9 +3886,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_declinado",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y abajo",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 2,
 "banco": 1,
 "tec": "Traba bien los pies antes de sacar la barra. Si vas con mucho peso, pide que alguien te ayude.",
@@ -3009,8 +3911,7 @@ window.CATALOGO = {
 "Toma la barra un poco más ancho que los hombros y sácala del soporte con los brazos estirados.",
 "Bájala en control hasta la parte baja del pecho, con los codos un poco hacia el cuerpo.",
 "Empuja hacia arriba hasta estirar los brazos y repite. Al final, devuélvela al soporte."
-],
-"par": "press_declinado"
+]
 },
 "press_declinado_mancuernas": {
 "n": "Press declinado con mancuernas",
@@ -3023,9 +3924,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_declinado",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y abajo",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 2,
 "banco": 1,
 "tec": "Pide que te pasen las mancuernas o recuéstate con ellas pegadas al pecho.",
@@ -3039,8 +3949,7 @@ window.CATALOGO = {
 "Parte con los brazos estirados sobre el pecho y las palmas mirando hacia tus pies.",
 "Baja las mancuernas a los lados de la parte baja del pecho, despacio.",
 "Empuja hasta estirar los brazos, sin chocarlas, y repite."
-],
-"par": "press_declinado"
+]
 },
 "press_banca_neutro": {
 "n": "Press plano con mancuernas agarre neutro",
@@ -3053,9 +3962,19 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos",
+"v": "neutro"
+},
 "banco": 1,
 "tec": "Palmas enfrentadas y codos cerca del cuerpo: puede ser más cómodo si te molesta el hombro.",
 "alias": [
@@ -3069,8 +3988,7 @@ window.CATALOGO = {
 "Baja las mancuernas con los codos cerca del cuerpo.",
 "Para cuando queden a los lados del pecho y sientas que se estira.",
 "Empuja hacia arriba hasta estirar los brazos y repite."
-],
-"par": "press_plano"
+]
 },
 "press_banca_ancho": {
 "n": "Press de banca agarre ancho",
@@ -3083,9 +4001,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos",
+"v": "ancho"
+},
 "pu": 3,
 "banco": 1,
 "tec": "Un agarre muy ancho pide más al hombro. Si te molesta, junta un poco las manos.",
@@ -3099,8 +4027,7 @@ window.CATALOGO = {
 "Sácala del soporte con los brazos estirados y las escápulas juntas.",
 "Bájala en control hasta tocar la parte media del pecho.",
 "Empuja hacia arriba hasta estirar los brazos y repite. Al terminar, devuélvela al soporte."
-],
-"par": "press_plano"
+]
 },
 "fondos_pecho": {
 "n": "Fondos para pecho",
@@ -3113,9 +4040,19 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical_abajo",
 "g": "fondos_pecho",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al costado, tronco inclinado",
+"p": "suspendido",
+"t": 0,
+"c": "cuerpo"
+},
 "cal": 1,
 "tec": "Inclina el torso hacia adelante y abre un poco los codos para cargar el pecho.",
 "alias": [
@@ -3142,9 +4079,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y arriba",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Mientras más alto el apoyo de los pies, más cuesta. Cuerpo recto como una tabla.",
@@ -3172,9 +4119,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y abajo",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo"
+},
 "fac": 1,
 "casa": 1,
 "cal": 1,
@@ -3203,9 +4159,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y arriba",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 3,
 "banco": 1,
 "tec": "Banco a unos 30°: mientras más parado el respaldo, más trabaja el hombro y menos el pecho.",
@@ -3219,8 +4185,7 @@ window.CATALOGO = {
 "Toma la barra un poco más ancho que los hombros y sácala del soporte.",
 "Bájala en control hasta la parte alta del pecho, bajo las clavículas.",
 "Empuja hasta estirar los brazos y repite. Al terminar, devuélvela al soporte."
-],
-"par": "press_inclinado"
+]
 },
 "press_inclinado_maquina": {
 "n": "Press inclinado en máquina",
@@ -3233,9 +4198,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y arriba",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 3,
 "tec": "Asiento a la altura en que las manillas parten frente a la parte alta del pecho.",
 "alias": [
@@ -3261,9 +4236,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y arriba",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 3,
 "banco": 1,
 "tec": "Los cables tiran hacia los lados: no dejes que te abran los brazos de golpe.",
@@ -3290,9 +4275,20 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_inclinado",
 "g": "press_inclinado",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y arriba",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos",
+"v": "neutro"
+},
 "banco": 1,
 "tec": "Palmas enfrentadas y codos cerca del cuerpo al bajar. Banco a unos 30°.",
 "alias": [
@@ -3305,8 +4301,7 @@ window.CATALOGO = {
 "Parte con los brazos estirados sobre la parte alta del pecho y las palmas mirándose.",
 "Baja las mancuernas a los lados del pecho, con los codos cerca del cuerpo.",
 "Empuja hacia arriba hasta estirar los brazos y repite."
-],
-"par": "press_inclinado"
+]
 },
 "aperturas_inclinadas": {
 "n": "Aperturas inclinadas con mancuernas",
@@ -3318,9 +4313,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_inclinada",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro"
+],
+"g": "brazo al frente y arriba",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Los codos quedan apenas doblados y fijos. Abre hasta sentir estiramiento, no más.",
 "alias": [
@@ -3345,9 +4349,17 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"m": {
+"a": [
+"aduh_hombro"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 4,
 "banco": 1,
 "tec": "A diferencia de las mancuernas, el cable sigue tirando también cuando las manos se juntan arriba.",
@@ -3373,9 +4385,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_inclinada",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro"
+],
+"g": "brazo al frente y arriba",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Es un abrazo, no un press: los codos no se doblan ni se estiran.",
 "alias": [
@@ -3400,9 +4421,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_inclinada",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro"
+],
+"g": "brazo al frente y arriba",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Sube las manos en arco, sin convertirlo en un curl de bíceps.",
 "alias": [
 "low cable crossover",
@@ -3426,9 +4456,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"m": {
+"a": [
+"aduh_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "lado": 1,
 "tec": "Con un brazo a la vez puedes cruzar la mano más allá del centro del cuerpo.",
 "alias": [
@@ -3453,9 +4492,17 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_horizontal",
 "g": "apertura_plana",
+"m": {
+"a": [
+"aduh_hombro"
+],
+"g": "brazo al frente y abajo",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Usa peso moderado y traba bien los pies antes de recostarte.",
 "alias": [
@@ -3482,9 +4529,17 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "media",
 "pat": "extension_hombro",
 "g": "pullover_pecho",
+"m": {
+"a": [
+"ext_hombro"
+],
+"g": "brazo sobre la cabeza",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Costillas abajo y cadera firme. Baja solo hasta donde el hombro esté cómodo.",
 "alias": [
@@ -3511,9 +4566,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_suelo",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente, recorrido corto",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 6,
 "tec": "El suelo corta el recorrido: el hombro se estira menos que en el banco.",
 "alias": [
@@ -3526,8 +4590,7 @@ window.CATALOGO = {
 "Parte con los brazos estirados sobre el pecho.",
 "Baja despacio hasta que la parte de atrás de los brazos toque el suelo, sin golpear los codos.",
 "Haz una pausa corta, empuja hasta estirar los brazos y repite."
-],
-"par": "press_suelo"
+]
 },
 "press_suelo_barra": {
 "n": "Press en el suelo con barra",
@@ -3540,9 +4603,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_suelo",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente, recorrido corto",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 6,
 "tec": "Haz una pausa corta con los brazos en el suelo: sin rebotar.",
 "alias": [
@@ -3555,8 +4627,7 @@ window.CATALOGO = {
 "Tómala un poco más ancho que los hombros, sácala y sostenla sobre el pecho.",
 "Bájala despacio hasta que la parte de atrás de los brazos toque el suelo.",
 "Empuja hasta estirar los brazos y repite. Al final, devuélvela a los soportes."
-],
-"par": "press_suelo"
+]
 },
 "press_militar_barra": {
 "n": "Press militar con barra de pie",
@@ -3569,9 +4640,18 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 8,
 "tec": "Aprieta glúteos y abdomen para no arquear la espalda.",
 "alias": [
@@ -3586,7 +4666,7 @@ window.CATALOGO = {
 "Empuja hacia arriba pasando cerca de la cara, hasta que la barra quede sobre la cabeza con los brazos estirados.",
 "Bájala en control hasta la parte alta del pecho y repite."
 ],
-"par": "press_hombro"
+"par": "press_militar_pie"
 },
 "press_militar_sentado": {
 "n": "Press militar con barra sentado",
@@ -3599,9 +4679,18 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 7,
 "banco": 1,
 "tec": "Respaldo casi vertical. Si despegas la espalda para empujar, baja el peso.",
@@ -3615,8 +4704,7 @@ window.CATALOGO = {
 "Toma la barra apenas más ancho que los hombros y sácala del soporte.",
 "Bájala en control hasta el mentón, con los codos un poco por delante de la barra.",
 "Empuja hacia arriba hasta estirar los brazos y repite. Al terminar, devuélvela al soporte."
-],
-"par": "press_hombro"
+]
 },
 "press_hombro_smith": {
 "n": "Press de hombro en Smith",
@@ -3629,9 +4717,18 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 7,
 "banco": 1,
 "tec": "Ubica el banco para que la barra baje por delante de la cara, sin tocarla.",
@@ -3658,9 +4755,18 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 7,
 "tec": "Es la máquina que se carga con discos. Pon el mismo peso en cada lado.",
 "alias": [
@@ -3686,9 +4792,18 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 7,
 "banco": 1,
 "tec": "El cable tira parejo de arriba a abajo: baja igual de lento que subes.",
@@ -3716,9 +4831,18 @@ window.CATALOGO = {
 "abs"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 8,
 "tec": "De pie, el abdomen trabaja para que no arquees la espalda.",
 "alias": [
@@ -3732,7 +4856,7 @@ window.CATALOGO = {
 "Empuja las mancuernas hacia arriba hasta estirar los brazos.",
 "Baja en control hasta la altura de las orejas y repite."
 ],
-"par": "press_hombro"
+"par": "press_militar_pie"
 },
 "press_hombro_un_brazo": {
 "n": "Press de hombro a un brazo con mancuerna",
@@ -3746,9 +4870,19 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "lado": 1,
 "tec": "Un lado a la vez exige al abdomen y deja ver si un brazo es más débil.",
 "alias": [
@@ -3772,9 +4906,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_hombro",
 "g": "elevacion_frontal",
+"m": {
+"a": [
+"flex_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 9,
 "tec": "Sube sin echar el cuerpo hacia atrás. Si te balanceas, baja el peso.",
 "alias": [
@@ -3788,8 +4930,7 @@ window.CATALOGO = {
 "Aprieta el abdomen y dobla apenas los codos.",
 "Sube los brazos al frente hasta la altura de los ojos (también puedes alternarlos).",
 "Baja lento hasta los muslos y repite."
-],
-"par": "elevacion_frontal"
+]
 },
 "elevacion_frontal_polea": {
 "n": "Elevación frontal en polea",
@@ -3799,9 +4940,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_hombro",
 "g": "elevacion_frontal",
+"m": {
+"a": [
+"flex_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 9,
 "tec": "De espaldas a la polea, el cable tira también cuando el brazo está abajo.",
 "alias": [
@@ -3824,9 +4973,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_hombro",
 "g": "elevacion_frontal",
+"m": {
+"a": [
+"flex_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 9,
 "tec": "Toma el disco por los lados, como un volante.",
 "alias": [
@@ -3849,9 +5006,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_hombro",
 "g": "elevacion_frontal",
+"m": {
+"a": [
+"flex_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 9,
 "tec": "Peso liviano y cuerpo quieto: no te eches hacia atrás.",
 "alias": [
@@ -3864,8 +5029,7 @@ window.CATALOGO = {
 "Aprieta el abdomen y dobla apenas los codos.",
 "Sube la barra al frente hasta la altura de los ojos.",
 "Baja lento hasta los muslos y repite sin impulso."
-],
-"par": "elevacion_frontal"
+]
 },
 "lateral_sentado": {
 "n": "Elevaciones laterales sentado",
@@ -3875,9 +5039,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"m": {
+"a": [
+"abd_hombro"
+],
+"g": "brazo al lado",
+"p": "sentado",
+"t": 0,
+"c": "manos"
+},
 "tec": "En el banco no puedes ayudarte con las piernas: usa menos peso que de pie.",
 "alias": [
 "seated lateral raise",
@@ -3899,9 +5071,19 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"m": {
+"a": [
+"abd_hombro"
+],
+"g": "brazo al lado",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "agarrado",
+"u": 1
+},
 "mej": 11,
 "lado": 1,
 "tec": "Agarrarte de algo firme evita el balanceo: el hombro hace todo el trabajo.",
@@ -3925,9 +5107,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"m": {
+"a": [
+"abd_hombro"
+],
+"g": "desde abajo",
+"p": "de_lado",
+"t": 1,
+"c": "manos",
+"u": 1
+},
 "lado": 1,
 "banco": 1,
 "tec": "Al revés que de pie, acá cuesta más al partir y casi nada arriba. Usa poco peso.",
@@ -3952,9 +5143,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"m": {
+"a": [
+"abd_hombro"
+],
+"g": "brazo al lado",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "mej": 11,
 "lado": 1,
 "tec": "El cable pasa por delante de las piernas y tira también cuando el brazo está abajo.",
@@ -3982,9 +5182,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "rotacion_externa",
 "g": "press_cubano",
+"m": {
+"a": [
+"rot_ext_hombro",
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo al lado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Peso muy liviano: son tres movimientos seguidos y manda el más difícil, el giro.",
 "alias": [
 "cuban press",
@@ -4008,9 +5218,17 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"m": {
+"a": [
+"abdh_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 21,
 "tec": "Cruza los cables: la mano derecha toma la polea izquierda y al revés.",
 "alias": [
@@ -4036,9 +5254,17 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"m": {
+"a": [
+"abdh_hombro"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Con la frente apoyada no hay balanceo: si no te sale, usa menos peso.",
 "alias": [
@@ -4064,9 +5290,17 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"m": {
+"a": [
+"abdh_hombro"
+],
+"g": "brazo al frente",
+"p": "boca_abajo",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Con el pecho en el banco, la espalda baja descansa. Peso liviano.",
 "alias": [
@@ -4094,9 +5328,17 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"m": {
+"a": [
+"abdh_hombro"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos"
+},
 "tec": "Mientras más horizontal el torso, más trabaja la parte de atrás del hombro. Espalda recta.",
 "alias": [
 "reverse flyes",
@@ -4122,9 +5364,19 @@ window.CATALOGO = {
 "espalda"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "tiron_cara",
+"m": {
+"a": [
+"abdh_hombro",
+"flex_codo",
+"rot_ext_hombro"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 0,
+"c": "manos"
+},
 "tec": "Codos altos, a la altura de los hombros.",
 "alias": [
 "rear delt row",
@@ -4150,9 +5402,18 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "abduccion_horizontal",
 "g": "remo_posterior",
+"m": {
+"a": [
+"abdh_hombro",
+"flex_codo"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos"
+},
 "tec": "Codos abiertos y barra hacia la parte alta del pecho, no hacia el ombligo.",
 "alias": [
 "rear delt row barbell",
@@ -4174,9 +5435,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "rotacion_externa",
 "g": "rotacion_externa",
+"m": {
+"a": [
+"rot_ext_hombro"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 13,
 "tec": "Peso muy liviano. Una toalla enrollada entre el codo y el cuerpo ayuda a no despegarlo.",
 "alias": [
@@ -4200,9 +5469,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "rotacion_externa",
 "g": "rotacion_externa",
+"m": {
+"a": [
+"rot_ext_hombro"
+],
+"g": "brazo al costado",
+"p": "de_lado",
+"t": 1,
+"c": "manos"
+},
 "mej": 13,
 "tec": "Muy liviano y lento: se mueve solo el antebrazo.",
 "alias": [
@@ -4225,9 +5502,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_costado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "pu": 4,
 "tec": "Codos pegados al cuerpo y quietos: solo se mueven los antebrazos.",
 "alias": [
@@ -4251,9 +5536,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_costado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "pu": 4,
 "tec": "La barra en V deja las muñecas menos dobladas que la recta.",
 "alias": [
@@ -4278,9 +5571,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_costado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "supino"
+},
 "pu": 4,
 "tec": "Con las palmas hacia arriba se usa menos peso que con el agarre normal. Muñecas rectas.",
 "alias": [
@@ -4303,9 +5605,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_costado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "pu": 4,
 "lado": 1,
 "tec": "Parte por el brazo más débil y haz las mismas repeticiones con el otro.",
@@ -4329,9 +5640,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo_arriba",
 "g": "triceps_arriba",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo sobre la cabeza",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Con los brazos arriba el tríceps trabaja más estirado. Codos apuntando al frente.",
 "alias": [
 "overhead rope extension",
@@ -4354,9 +5673,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo_arriba",
 "g": "triceps_arriba",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo sobre la cabeza",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Codos cerca de la cabeza y mirando al frente. No arquees la espalda.",
 "alias": [
 "overhead dumbbell extension",
@@ -4380,9 +5707,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo_arriba",
 "g": "triceps_arriba",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo sobre la cabeza",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "tec": "El respaldo ayuda a no arquear la espalda.",
 "alias": [
 "seated triceps press",
@@ -4405,9 +5740,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo_arriba",
 "g": "triceps_arriba",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo sobre la cabeza",
+"p": "sentado",
+"t": 1,
+"c": "manos",
+"u": 1
+},
 "lado": 1,
 "tec": "La otra mano puede sujetar el brazo para que el codo no se abra.",
 "alias": [
@@ -4430,9 +5774,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "patada_triceps",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo atrás",
+"p": "inclinado",
+"t": 1,
+"c": "manos",
+"u": 1
+},
 "lado": 1,
 "tec": "El brazo queda paralelo al suelo y quieto: solo se mueve el antebrazo.",
 "alias": [
@@ -4455,9 +5808,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_costado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "tec": "El codo va en línea con el eje de la máquina.",
 "alias": [
 "triceps machine",
@@ -4482,9 +5843,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical_abajo",
 "g": "fondos_triceps",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "tec": "Torso recto y hombros abajo: que no se suban a las orejas al empujar.",
 "alias": [
 "dip machine",
@@ -4509,9 +5879,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical_abajo",
 "g": "fondos_banco",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo atrás",
+"p": "suspendido",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "La espalda baja rozando el banco. Si te molesta el hombro, baja menos o elige otro ejercicio.",
@@ -4538,9 +5917,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical_abajo",
 "g": "fondos_triceps",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "suspendido",
+"t": 0,
+"c": "cuerpo"
+},
 "cal": 1,
 "tec": "Cuerpo vertical y codos hacia atrás para cargar el tríceps.",
 "alias": [
@@ -4567,9 +5955,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_cerrado",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente, manos juntas",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "pu": 3,
 "mej": 5,
 "banco": 1,
@@ -4584,8 +5981,7 @@ window.CATALOGO = {
 "Sácala del soporte con los brazos estirados sobre el pecho.",
 "Bájala hasta la parte baja del pecho, con los codos cerca del cuerpo.",
 "Empuja hasta estirar los brazos por completo y repite. Al terminar, devuélvela al soporte."
-],
-"par": "press_cerrado"
+]
 },
 "press_cerrado_smith": {
 "n": "Press cerrado en Smith",
@@ -4598,9 +5994,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_cerrado",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente, manos juntas",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 5,
 "banco": 1,
 "tec": "La guía mantiene la barra en su camino: preocúpate solo de los codos.",
@@ -4627,9 +6032,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_cerrado",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente, manos juntas",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 5,
 "banco": 1,
 "tec": "Aprieta una mancuerna contra la otra durante todo el recorrido.",
@@ -4643,8 +6057,7 @@ window.CATALOGO = {
 "Parte con los brazos estirados y las mancuernas tocándose.",
 "Bájalas juntas hasta el pecho, con los codos cerca del cuerpo.",
 "Empuja hacia arriba hasta estirar los brazos, sin separarlas, y repite."
-],
-"par": "press_cerrado"
+]
 },
 "rompecraneos_mancuernas": {
 "n": "Rompecráneos con mancuernas",
@@ -4654,9 +6067,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_tumbado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 14,
 "banco": 1,
 "tec": "Codos apuntando al techo y quietos. Parte liviano: las mancuernas bajan cerca de la cara.",
@@ -4670,8 +6091,7 @@ window.CATALOGO = {
 "Deja los brazos verticales y quietos.",
 "Dobla los codos y baja las mancuernas a los lados de la cabeza.",
 "Estira los codos hasta volver arriba y repite."
-],
-"par": "rompecraneos"
+]
 },
 "triceps_polea_tumbado": {
 "n": "Extensión de tríceps en polea acostado",
@@ -4681,9 +6101,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_tumbado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 14,
 "banco": 1,
 "tec": "Como el press francés, pero el cable tira también cuando los brazos están arriba.",
@@ -4710,9 +6138,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_cerrado",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente, manos juntas",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Si te molestan las muñecas, separa un poco las manos.",
@@ -4739,9 +6176,18 @@ window.CATALOGO = {
 "pecho"
 ],
 "comp": false,
-"fat": "media",
 "pat": "extension_codo",
 "g": "press_jm",
+"m": {
+"a": [
+"ext_codo",
+"flex_hombro"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Mezcla de press cerrado y press francés. Pide ayuda o usa los topes del rack: la barra baja cerca del cuello.",
 "alias": [
@@ -4766,9 +6212,19 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo",
+"v": "supino"
+},
 "pu": 7,
 "mej": 17,
 "cal": 1,
@@ -4799,9 +6255,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo"
+},
 "mej": 15,
 "tec": "Más peso en la máquina es más ayuda: anota cuántos kilos te ayuda.",
 "alias": [
@@ -4829,9 +6294,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo"
+},
 "dif": 1,
 "pu": 7,
 "mej": 15,
@@ -4859,9 +6333,19 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "sentado",
+"t": 0,
+"c": "manos",
+"v": "cerrado"
+},
 "pu": 5,
 "tec": "Palmas hacia adelante y manos al ancho de los hombros.",
 "alias": [
@@ -4886,9 +6370,19 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "sentado",
+"t": 0,
+"c": "manos",
+"v": "supino"
+},
 "pu": 5,
 "mej": 17,
 "tec": "Palmas hacia ti. Lleva los codos hacia las costillas, sin echarte hacia atrás.",
@@ -4915,9 +6409,20 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "sentado",
+"t": 0,
+"c": "manos",
+"v": "neutro",
+"u": 1
+},
 "pu": 5,
 "lado": 1,
 "tec": "Tira con el codo hacia la cadera, sin inclinarte hacia el lado.",
@@ -4943,9 +6448,18 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "rodillas",
+"t": 0,
+"c": "manos"
+},
 "tec": "Sirve si la máquina de jalón está ocupada. Si el peso te levanta, aléjate menos o baja la carga.",
 "alias": [
 "kneeling pulldown",
@@ -4973,9 +6487,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos"
+},
 "mej": 19,
 "tec": "Espalda recta y torso quieto: los codos van hacia atrás.",
 "alias": [
@@ -4989,7 +6513,6 @@ window.CATALOGO = {
 "Tira las mancuernas hacia la cintura juntando los omóplatos.",
 "Baja en control hasta estirar los brazos y repite sin enderezarte."
 ],
-"par": "remo",
 "mv": 2
 },
 "remo_barra_supino": {
@@ -5005,9 +6528,20 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos",
+"v": "supino"
+},
 "tec": "Con las palmas hacia arriba el bíceps puede ayudar más. Codos cerca del cuerpo.",
 "alias": [
 "reverse grip row",
@@ -5021,7 +6555,6 @@ window.CATALOGO = {
 "Tira la barra hacia el ombligo juntando los omóplatos.",
 "Bájala en control hasta estirar los brazos y repite sin enderezarte."
 ],
-"par": "remo",
 "mv": 2
 },
 "remo_smith": {
@@ -5037,9 +6570,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos"
+},
 "mej": 19,
 "tec": "La barra solo sube y baja: párate cerca para que quede bajo tus hombros.",
 "alias": [
@@ -5068,9 +6611,21 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos",
+"v": "neutro",
+"u": 1
+},
 "lado": 1,
 "tec": "La mano libre puede apoyarse en el muslo para cuidar la espalda baja.",
 "alias": [
@@ -5099,9 +6654,20 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "mej": 18,
 "lado": 1,
 "tec": "Deja que el hombro se vaya un poco adelante y luego tira con el codo.",
@@ -5129,9 +6695,19 @@ window.CATALOGO = {
 "post"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_vertical",
 "g": "remo_alto",
+"m": {
+"a": [
+"adu_hombro",
+"ext_hombro",
+"flex_codo"
+],
+"g": "brazo en diagonal",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "tec": "Tiras desde arriba y adelante: es una mezcla de jalón y remo.",
 "alias": [
 "high row",
@@ -5157,9 +6733,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "boca_abajo",
+"t": 1,
+"c": "manos"
+},
 "tec": "Pecho siempre pegado al cojín: así no hay impulso y descansa la espalda baja.",
 "alias": [
 "chest supported t bar",
@@ -5186,9 +6772,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 0,
+"c": "cuerpo"
+},
 "cal": 1,
 "tec": "Mientras más horizontal el cuerpo, más cuesta. Para hacerlo más fácil, sube la barra.",
 "alias": [
@@ -5217,9 +6813,20 @@ window.CATALOGO = {
 "post"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 0,
+"c": "manos",
+"v": "codos arriba"
+},
 "tec": "Al quedar más alto que la polea, el cable tira desde abajo. Mantén el torso quieto.",
 "alias": [
 "elevated cable row",
@@ -5245,9 +6852,17 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "media",
 "pat": "extension_hombro",
 "g": "pullover",
+"m": {
+"a": [
+"ext_hombro"
+],
+"g": "brazo sobre la cabeza",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "mej": 20,
 "banco": 1,
 "tec": "Codos doblados y fijos: el movimiento sale solo del hombro.",
@@ -5276,9 +6891,20 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos",
+"v": "neutro"
+},
 "tec": "Palmas enfrentadas y codos rozando el cuerpo.",
 "alias": [
 "neutral grip row",
@@ -5291,7 +6917,6 @@ window.CATALOGO = {
 "Tira las mancuernas hacia la cintura, con los codos pegados al cuerpo.",
 "Baja en control hasta estirar los brazos y repite sin enderezarte."
 ],
-"par": "remo",
 "mv": 2
 },
 "remo_banco_barra": {
@@ -5306,9 +6931,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "boca_abajo",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Con el pecho en el banco, la espalda baja no carga el peso. No despegues el pecho para llegar más arriba.",
 "alias": [
@@ -5323,7 +6958,6 @@ window.CATALOGO = {
 "Tira hacia el banco llevando los codos atrás y juntando los omóplatos.",
 "Baja en control hasta estirar los brazos y repite."
 ],
-"par": "remo_apoyado",
 "mv": 2
 },
 "curl_barra": {
@@ -5336,9 +6970,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 24,
 "tec": "Codos quietos al costado. Si balanceas el cuerpo, baja el peso.",
 "alias": [
@@ -5351,8 +6993,7 @@ window.CATALOGO = {
 "Pega los codos al cuerpo y estira los brazos.",
 "Sube la barra doblando los codos hasta la parte alta del pecho.",
 "Baja lento hasta estirar los brazos y repite."
-],
-"par": "curl"
+]
 },
 "curl_mancuernas": {
 "n": "Curl con mancuernas",
@@ -5364,9 +7005,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 24,
 "tec": "Gira la palma hacia arriba mientras subes: el bíceps también hace ese giro.",
 "alias": [
@@ -5379,8 +7028,7 @@ window.CATALOGO = {
 "Pega los codos a los costados.",
 "Sube las dos a la vez, girando las palmas hacia arriba, hasta la altura de los hombros.",
 "Baja lento hasta estirar los brazos y repite."
-],
-"par": "curl"
+]
 },
 "curl_alterno": {
 "n": "Curl alterno con mancuernas",
@@ -5392,9 +7040,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Un brazo baja mientras el otro sube, con el torso quieto.",
 "alias": [
 "alternate curl",
@@ -5406,8 +7062,7 @@ window.CATALOGO = {
 "Sube una girando la palma hacia arriba, con el codo pegado al cuerpo.",
 "Bájala lento mientras subes la otra.",
 "Sigue alternando. Cada brazo hace todas las repeticiones de la serie."
-],
-"par": "curl"
+]
 },
 "curl_inclinado": {
 "n": "Curl en banco inclinado",
@@ -5419,9 +7074,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_atras",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo atrás",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Los brazos cuelgan detrás del cuerpo: el bíceps trabaja más estirado.",
 "alias": [
@@ -5447,9 +7110,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo adelante",
+"p": "sentado",
+"t": 1,
+"c": "manos",
+"u": 1
+},
 "lado": 1,
 "tec": "Con el brazo contra el muslo no hay cómo hacer trampa.",
 "alias": [
@@ -5475,9 +7147,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo adelante",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 25,
 "banco": 1,
 "tec": "Brazos pegados al cojín. Abajo frena: no estires los codos de golpe.",
@@ -5505,9 +7185,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo adelante",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 25,
 "tec": "El codo va en línea con el eje de la máquina.",
 "alias": [
@@ -5533,9 +7221,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo adelante",
+"p": "sentado",
+"t": 1,
+"c": "manos",
+"u": 1
+},
 "mej": 25,
 "lado": 1,
 "banco": 1,
@@ -5563,9 +7260,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo adelante",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 25,
 "banco": 1,
 "tec": "Con el cable cuesta también arriba, donde con la barra casi no pesa.",
@@ -5592,9 +7297,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo adelante",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "tec": "Codos en línea con el eje de la máquina y espalda apoyada.",
 "alias": [
 "machine curl",
@@ -5619,9 +7332,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_martillo",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado, palmas enfrentadas",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 26,
 "tec": "Palmas enfrentadas todo el recorrido y codos quietos.",
 "alias": [
@@ -5646,9 +7367,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_martillo",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado, palmas enfrentadas",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "cruzado"
+},
 "tec": "La mancuerna cruza por delante, sin girar la muñeca ni el torso.",
 "alias": [
 "cross body hammer curl",
@@ -5673,9 +7403,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo adelante",
+"p": "boca_abajo",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Los brazos cuelgan rectos: el codo no se mueve.",
 "alias": [
@@ -5700,9 +7438,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_adelante",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo adelante",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Codos a la altura de los hombros y quietos, como mostrando el bíceps.",
 "alias": [
 "high cable curl",
@@ -5727,9 +7473,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "giro"
+},
 "tec": "Sube con las palmas hacia arriba y baja con las palmas hacia abajo: el peso lo limita la bajada.",
 "alias": [
 "zottman curl",
@@ -5753,9 +7508,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "cerrado"
+},
 "tec": "Manos más juntas que los hombros, en la parte de adentro de la barra.",
 "alias": [
 "close grip ez curl",
@@ -5776,14 +7540,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "abs",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "hombros_adelante"
+},
 "tec": "Codos altos para que la barra no ruede. El torso va más vertical que en la sentadilla con la barra atrás.",
 "alias": [
 "front squat",
@@ -5805,13 +7578,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "espalda"
+},
 "mej": 30,
 "tec": "Pies un poco adelante de la barra, para bajar sin inclinarte tanto.",
 "alias": [
@@ -5834,14 +7616,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "abs",
 "adu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "pecho"
+},
 "tec": "El peso va pegado al pecho y los codos bajan entre las rodillas.",
 "alias": [
 "goblet squat",
@@ -5865,13 +7656,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 30,
 "tec": "Mancuernas a los costados y espalda recta. Los talones no se levantan.",
 "alias": [
@@ -5894,13 +7694,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "espalda",
+"v": "con cajón"
+},
 "tec": "Siéntate en control, sin dejarte caer, y sube sin rebotar.",
 "alias": [
 "box squat",
@@ -5921,13 +7731,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "cuerpo"
+},
 "fac": 1,
 "casa": 1,
 "cal": 1,
@@ -5953,14 +7772,24 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "ante",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "barra atrás"
+},
 "tec": "La barra va detrás de las piernas y sube rozándolas.",
 "alias": [
 "barbell hack squat",
@@ -5982,13 +7811,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "prensa",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "cadera doblada, espalda apoyada",
+"p": "boca_arriba",
+"t": 1,
+"c": "pies"
+},
 "dif": 1,
 "tec": "Pon los topes de seguridad antes de partir: la barra queda sobre tus pies. Empieza con poco peso.",
 "alias": [
@@ -6012,13 +7850,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "prensa",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "cadera doblada, espalda apoyada",
+"p": "sentado",
+"t": 1,
+"c": "pies",
+"v": "pies juntos"
+},
 "pu": 1,
 "tec": "Juntar los pies cambia la comodidad de rodillas y caderas; no está claro que trabaje más el cuádriceps.",
 "alias": [
@@ -6041,13 +7889,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "prensa",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "cadera doblada, espalda apoyada",
+"p": "pie",
+"t": 1,
+"c": "hombros",
+"v": "cadera más estirada y pies juntos"
+},
 "pu": 2,
 "tec": "Las rodillas siguen la dirección de las puntas. Juntar los pies es cosa de comodidad: no está claro que trabaje más el cuádriceps.",
 "alias": [
@@ -6070,13 +7928,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "prensa",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "cadera doblada, espalda apoyada",
+"p": "boca_arriba",
+"t": 1,
+"c": "hombros",
+"v": "cadera más estirada"
+},
 "tec": "Espalda pegada al carro todo el recorrido.",
 "alias": [
 "lying squat machine",
@@ -6100,9 +7968,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_rodilla",
 "g": "extension_rodilla",
+"m": {
+"a": [
+"ext_rodilla"
+],
+"g": "cadera doblada",
+"p": "sentado",
+"t": 1,
+"c": "tobillo",
+"u": 1
+},
 "pu": 6,
 "lado": 1,
 "tec": "Parte por la pierna más débil y haz las mismas repeticiones con la otra.",
@@ -6125,12 +8002,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "hacia atrás",
+"u": 1
+},
 "mej": 34,
 "tec": "El paso hacia atrás suele ser más fácil de controlar que el paso adelante. Torso recto.",
 "alias": [
@@ -6153,12 +8041,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "espalda",
+"u": 1
+},
 "mej": 32,
 "tec": "Primero el equilibrio y después el peso. Torso recto.",
 "alias": [
@@ -6171,8 +8069,7 @@ window.CATALOGO = {
 "Da un paso largo adelante.",
 "Baja hasta que las dos rodillas queden a unos 90°, sin golpear el suelo con la de atrás.",
 "Empuja con el pie de adelante para volver y alterna las piernas."
-],
-"par": "zancada"
+]
 },
 "zancada_caminando": {
 "n": "Zancadas caminando",
@@ -6181,12 +8078,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "espalda",
+"v": "caminando",
+"u": 1
+},
 "mej": 33,
 "tec": "Avanza en línea recta, con los pies al ancho de la cadera para no perder el equilibrio.",
 "alias": [
@@ -6208,12 +8116,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "espalda",
+"v": "pie atrás elevado",
+"u": 1
+},
 "mej": 31,
 "tec": "El equilibrio lo pone la guía, pero la pierna de adelante hace el trabajo.",
 "alias": [
@@ -6235,12 +8154,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "subida",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie arriba",
+"p": "pie",
+"t": 0,
+"c": "espalda",
+"u": 1
+},
 "mej": 35,
 "tec": "Sube empujando con la pierna de arriba, sin impulsarte con la de abajo.",
 "alias": [
@@ -6254,7 +8183,6 @@ window.CATALOGO = {
 "Sube empujando con esa pierna hasta quedar de pie arriba.",
 "Baja lento con la otra pierna. Haz todas antes de cambiar."
 ],
-"par": "step_up",
 "mv": 2
 },
 "sentadilla_pistola_smith": {
@@ -6264,12 +8192,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "una_pierna",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "una pierna",
+"p": "pie",
+"t": 0,
+"c": "espalda",
+"v": "pierna adelante",
+"u": 1
+},
 "tec": "Baja solo hasta donde mantengas el control y el talón en el suelo.",
 "alias": [
 "smith pistol squat",
@@ -6290,12 +8229,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "una_pierna",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "una pierna",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"v": "con cajón",
+"u": 1
+},
 "casa": 1,
 "cal": 1,
 "tec": "El cajón marca la profundidad: siéntate suave. Mientras más bajo, más cuesta.",
@@ -6318,12 +8268,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "una_pierna",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "una pierna",
+"p": "sentado",
+"t": 1,
+"c": "pies",
+"u": 1
+},
 "pu": 1,
 "tec": "Empieza con menos de la mitad del peso que usas con las dos piernas. El otro pie descansa en el suelo.",
 "alias": [
@@ -6342,9 +8302,10 @@ window.CATALOGO = {
 "n": "Peso muerto con barra",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "lumbar",
 "espalda",
 "trap",
@@ -6352,9 +8313,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "bisagra_cadera",
 "g": "peso_muerto",
+"m": {
+"a": [
+"ext_cadera",
+"ext_rodilla"
+],
+"g": "cadera y rodilla dobladas",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Barra pegada a las piernas y espalda recta. Empuja el suelo, no tires con los brazos.",
 "alias": [
 "deadlift",
@@ -6373,18 +8343,29 @@ window.CATALOGO = {
 "n": "Peso muerto sumo",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "adu",
 "cuad",
 "lumbar",
 "trap"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "bisagra_cadera",
 "g": "peso_muerto",
+"m": {
+"a": [
+"ext_cadera",
+"ext_rodilla"
+],
+"g": "cadera y rodilla dobladas",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "pies abiertos"
+},
 "tec": "Rodillas hacia afuera, en la dirección de las puntas de los pies.",
 "alias": [
 "sumo deadlift",
@@ -6401,18 +8382,29 @@ window.CATALOGO = {
 "n": "Peso muerto con barra hexagonal",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "cuad",
 "trap",
 "lumbar",
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "bisagra_cadera",
 "g": "peso_muerto",
+"m": {
+"a": [
+"ext_cadera",
+"ext_rodilla"
+],
+"g": "cadera y rodilla dobladas",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "manos al lado"
+},
 "tec": "El peso queda a los lados y no adelante: el torso va más vertical que con la barra recta.",
 "alias": [
 "trap bar deadlift",
@@ -6434,12 +8426,22 @@ window.CATALOGO = {
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "rodilla recta"
+},
 "tec": "Rodillas casi rectas, más que en el rumano. Baja solo hasta donde la espalda siga recta.",
 "alias": [
 "stiff leg deadlift",
@@ -6461,12 +8463,21 @@ window.CATALOGO = {
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 36,
 "tec": "La barra sube y baja en línea recta: párate para que quede rozando las piernas.",
 "alias": [
@@ -6488,12 +8499,22 @@ window.CATALOGO = {
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "más recorrido"
+},
 "tec": "La plataforma solo da más recorrido. Si la espalda se redondea, no la necesitas todavía.",
 "alias": [
 "deficit rdl",
@@ -6511,16 +8532,26 @@ window.CATALOGO = {
 "n": "Peso muerto en polea",
 "eq": "Polea",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "cuad",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "peso_muerto",
+"m": {
+"a": [
+"ext_cadera",
+"ext_rodilla"
+],
+"g": "cadera y rodilla dobladas",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Con poco peso sirve para aprender a mover la cadera antes de pasar a la barra.",
 "alias": [
 "cable deadlift",
@@ -6538,15 +8569,24 @@ window.CATALOGO = {
 "n": "Pull through en polea",
 "eq": "Polea",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "pull_through",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "atras"
+},
 "tec": "Empuja con la cadera: los brazos solo sostienen la cuerda.",
 "alias": [
 "pull through",
@@ -6564,13 +8604,22 @@ window.CATALOGO = {
 "n": "Puente de glúteo con barra",
 "eq": "Barra",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "rodilla doblada",
+"p": "boca_arriba",
+"t": 1,
+"c": "cadera",
+"v": "en el suelo"
+},
 "mej": 39,
 "tec": "Como el hip thrust, pero desde el suelo: el recorrido es más corto.",
 "alias": [
@@ -6589,13 +8638,23 @@ window.CATALOGO = {
 "n": "Puente de glúteo a una pierna",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "rodilla doblada",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo",
+"v": "en el suelo",
+"u": 1
+},
 "lado": 1,
 "casa": 1,
 "cal": 1,
@@ -6616,13 +8675,22 @@ window.CATALOGO = {
 "n": "Patada de glúteo en polea",
 "eq": "Polea",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_cadera",
 "g": "patada_gluteo",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "una pierna atrás",
+"p": "pie",
+"t": 0,
+"c": "tobillo",
+"u": 1
+},
 "tec": "El recorrido es corto. Si arqueas la espalda para llegar más atrás, te pasaste.",
 "alias": [
 "cable kickback",
@@ -6641,13 +8709,22 @@ window.CATALOGO = {
 "n": "Patada de glúteo en cuadrupedia",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_cadera",
 "g": "patada_gluteo",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "una pierna atrás",
+"p": "cuatro_apoyos",
+"t": 0,
+"c": "cuerpo",
+"u": 1
+},
 "fac": 1,
 "casa": 1,
 "cal": 1,
@@ -6676,9 +8753,18 @@ window.CATALOGO = {
 "pant"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_rodilla",
 "g": "curl_femoral",
+"m": {
+"a": [
+"flex_rodilla"
+],
+"g": "cadera estirada",
+"p": "pie",
+"t": 1,
+"c": "tobillo",
+"u": 1
+},
 "lado": 1,
 "tec": "Cadera quieta contra el cojín: que no se vaya hacia atrás.",
 "alias": [
@@ -6705,9 +8791,17 @@ window.CATALOGO = {
 "pant"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_rodilla",
 "g": "curl_femoral_suelo",
+"m": {
+"a": [
+"flex_rodilla"
+],
+"g": "cadera en el aire",
+"p": "boca_arriba",
+"t": 0,
+"c": "cuerpo"
+},
 "tec": "La cadera queda arriba todo el tiempo. Los brazos abiertos en el suelo ayudan al equilibrio.",
 "alias": [
 "ball leg curl",
@@ -6731,9 +8825,17 @@ window.CATALOGO = {
 "pant"
 ],
 "comp": false,
-"fat": "media",
 "pat": "flexion_rodilla",
 "g": "curl_nordico",
+"m": {
+"a": [
+"flex_rodilla"
+],
+"g": "cadera estirada",
+"p": "boca_abajo",
+"t": 0,
+"c": "cuerpo"
+},
 "tec": "Muy exigente: al principio ayúdate con las manos o baja solo una parte.",
 "alias": [
 "ghr",
@@ -6756,9 +8858,17 @@ window.CATALOGO = {
 "pant"
 ],
 "comp": false,
-"fat": "media",
 "pat": "flexion_rodilla",
 "g": "curl_nordico",
+"m": {
+"a": [
+"flex_rodilla"
+],
+"g": "cadera estirada",
+"p": "rodillas",
+"t": 0,
+"c": "cuerpo"
+},
 "dif": 1,
 "casa": 1,
 "cal": 1,
@@ -6781,16 +8891,25 @@ window.CATALOGO = {
 "n": "Swing con pesa rusa",
 "eq": "Otro",
 "p": [
-"isq"
+"glu"
 ],
 "s": [
+"isq",
 "lumbar",
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "swing",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "El golpe es de cadera: no es una sentadilla ni una elevación de brazos.",
 "alias": [
 "kettlebell swing",
@@ -6811,12 +8930,23 @@ window.CATALOGO = {
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "una pierna",
+"u": 1
+},
 "mej": 37,
 "lado": 1,
 "tec": "Cadera pareja, mirando al suelo. La pierna libre sube en línea con el torso.",
@@ -6838,13 +8968,21 @@ window.CATALOGO = {
 "n": "Hip thrust en Smith",
 "eq": "Smith",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "rodilla doblada",
+"p": "boca_arriba",
+"t": 1,
+"c": "cadera"
+},
 "mej": 38,
 "banco": 1,
 "tec": "En el Smith la barra no rueda. Pon un cojín sobre la cadera.",
@@ -6869,9 +9007,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "pie",
+"t": 0,
+"c": "espalda"
+},
 "mej": 40,
 "tec": "Pon un disco o un step bajo las puntas para que el talón pueda bajar más.",
 "alias": [
@@ -6894,9 +9040,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "mej": 41,
 "lado": 1,
 "tec": "Una pierna a la vez. La mano libre es solo para el equilibrio.",
@@ -6920,9 +9075,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "inclinado",
+"t": 1,
+"c": "cadera"
+},
 "tec": "El peso va sobre la cadera, no sobre la espalda. Rodillas casi estiradas.",
 "alias": [
 "donkey calf raise",
@@ -6944,9 +9107,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "pie",
+"t": 0,
+"c": "espalda"
+},
 "mej": 40,
 "tec": "Rodillas estiradas, sin trabarlas. Si pierdes el equilibrio, hazlo en el Smith.",
 "alias": [
@@ -6969,9 +9140,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_sentado",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla doblada",
+"p": "sentado",
+"t": 0,
+"c": "rodillas"
+},
 "mej": 42,
 "tec": "Con la rodilla doblada trabaja sobre todo el sóleo. Sirve si no hay máquina.",
 "alias": [
@@ -6994,9 +9173,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "sentado",
+"t": 1,
+"c": "pies"
+},
 "tec": "Solo se mueven los tobillos: las rodillas quedan quietas.",
 "alias": [
 "calf press",
@@ -7018,9 +9205,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "crunch",
+"m": {
+"a": [
+"flex_tronco"
+],
+"g": "se mueve el tronco",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 43,
 "tec": "Enrolla la espalda; los brazos solo sostienen.",
 "alias": [
@@ -7043,9 +9238,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "crunch",
+"m": {
+"a": [
+"flex_tronco"
+],
+"g": "se mueve el tronco",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Despega solo los hombros: la espalda baja queda en el suelo.",
@@ -7070,9 +9273,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "crunch",
+"m": {
+"a": [
+"flex_tronco"
+],
+"g": "se mueve el tronco",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo",
+"v": "declinado"
+},
 "banco": 1,
 "tec": "Cuesta más que en el suelo. Para sumar peso, sostén un disco en el pecho.",
 "alias": [
@@ -7095,9 +9307,19 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "elevacion_piernas",
+"m": {
+"a": [
+"flex_cadera",
+"flex_tronco"
+],
+"g": "se mueven las piernas",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo",
+"v": "rodillas dobladas"
+},
 "mej": 44,
 "casa": 1,
 "cal": 1,
@@ -7122,9 +9344,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "elevacion_piernas",
+"m": {
+"a": [
+"flex_cadera",
+"flex_tronco"
+],
+"g": "se mueven las piernas",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo"
+},
 "cal": 1,
 "banco": 1,
 "tec": "Espalda baja pegada al banco. Si se despega, dobla un poco las rodillas o baja menos.",
@@ -7148,9 +9379,19 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "elevacion_piernas",
+"m": {
+"a": [
+"flex_cadera",
+"flex_tronco"
+],
+"g": "se mueven las piernas",
+"p": "colgado",
+"t": 1,
+"c": "cuerpo",
+"v": "rodillas dobladas"
+},
 "cal": 1,
 "tec": "Al final enrolla la cadera hacia adelante: ahí trabaja más el abdomen.",
 "alias": [
@@ -7174,9 +9415,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "crunch",
+"m": {
+"a": [
+"flex_tronco"
+],
+"g": "se mueve el tronco",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "La cadera queda quieta: se dobla la espalda, no las piernas.",
 "alias": [
 "standing cable crunch",
@@ -7198,9 +9447,19 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "elevacion_piernas",
+"m": {
+"a": [
+"flex_cadera",
+"flex_tronco"
+],
+"g": "se mueven las piernas",
+"p": "boca_arriba",
+"t": 1,
+"c": "tobillo",
+"v": "rodillas dobladas"
+},
 "mej": 44,
 "tec": "Parte con muy poco peso: el cable tira de las piernas todo el tiempo.",
 "alias": [
@@ -7222,9 +9481,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "anti_extension",
 "g": "plancha",
+"m": {
+"a": [
+"resiste_ext_tronco"
+],
+"g": "cuerpo estirado",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "La cadera no sube ni se hunde. Respira normal.",
@@ -7252,9 +9519,19 @@ window.CATALOGO = {
 "lumbar"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "anti_extension",
 "g": "rueda",
+"m": {
+"a": [
+"resiste_ext_tronco",
+"flex_hombro"
+],
+"g": "cuerpo estirado",
+"p": "rodillas",
+"t": 0,
+"c": "cuerpo",
+"v": "barra"
+},
 "tec": "Usa discos redondos que rueden bien. Avanza solo hasta donde la espalda no se hunda.",
 "alias": [
 "barbell rollout",
@@ -7276,9 +9553,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "anti_extension",
 "g": "plancha",
+"m": {
+"a": [
+"resiste_ext_tronco"
+],
+"g": "cuerpo estirado",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "La espalda baja no se despega del suelo. Si se despega, estira menos.",
@@ -7301,9 +9586,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "rotacion_tronco",
 "g": "giro_suelo",
+"m": {
+"a": [
+"giro_tronco",
+"flex_tronco"
+],
+"g": "giro en el suelo",
+"p": "sentado",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Gira desde el torso, no solo con los brazos. Para sumar peso, sostén un disco.",
@@ -7330,9 +9624,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "rotacion_tronco",
 "g": "giro_carga",
+"m": {
+"a": [
+"giro_tronco"
+],
+"g": "giro de pie",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Brazos estirados y quietos: solo guían el agarre.",
 "alias": [
 "cable twist",
@@ -7357,9 +9659,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_lateral",
 "g": "oblicuo_suelo",
+"m": {
+"a": [
+"incl_tronco",
+"flex_tronco"
+],
+"g": "hacia un lado",
+"p": "de_lado",
+"t": 1,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Acerca las costillas a la cadera del mismo lado. El recorrido es corto.",
@@ -7386,9 +9697,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_lateral",
 "g": "inclinacion_lateral",
+"m": {
+"a": [
+"incl_tronco"
+],
+"g": "hacia un lado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 45,
 "tec": "Muévete solo de lado, sin girar ni inclinarte hacia adelante.",
 "alias": [
@@ -7414,9 +9733,19 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "anti_rotacion",
 "g": "anti_rotacion",
+"m": {
+"a": [
+"resiste_giro_tronco",
+"giro_tronco"
+],
+"g": "brazos al frente",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "con giro"
+},
 "tec": "Los brazos quedan estirados al frente: el que gira es el tronco.",
 "alias": [
 "pallof rotation",
@@ -7442,9 +9771,17 @@ window.CATALOGO = {
 "lumbar"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_lateral",
 "g": "inclinacion_lateral",
+"m": {
+"a": [
+"incl_tronco"
+],
+"g": "hacia un lado",
+"p": "pie",
+"t": 0,
+"c": "espalda"
+},
 "mej": 45,
 "tec": "Peso moderado y sin rebote: la barra larga tiende a balancearse.",
 "alias": [
@@ -7471,9 +9808,17 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "rotacion_tronco",
 "g": "giro_carga",
+"m": {
+"a": [
+"giro_tronco"
+],
+"g": "giro de pie",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "La barra dibuja un arco de lado a lado. Parte con la barra sola.",
 "alias": [
 "landmine 180",
@@ -7498,9 +9843,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "crunch",
+"m": {
+"a": [
+"flex_tronco"
+],
+"g": "se mueve el tronco",
+"p": "sentado",
+"t": 0,
+"c": "manos"
+},
 "tec": "Los brazos solo sostienen la cuerda: enrolla la espalda.",
 "alias": [
 "seated cable crunch",
@@ -7521,9 +9874,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "abdominal_completo",
+"m": {
+"a": [
+"flex_tronco",
+"flex_cadera"
+],
+"g": "se mueve el tronco",
+"p": "boca_arriba",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Sube enrollando la espalda, sin impulso. En la última parte trabajan también los músculos de adelante de la cadera.",
@@ -7550,9 +9912,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo",
+"v": "ancho"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Manos más anchas que en la flexión normal, con el cuerpo recto como una tabla.",
@@ -7580,9 +9952,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_declinado",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y abajo",
+"p": "sentado",
+"t": 1,
+"c": "manos"
+},
 "mej": 2,
 "tec": "Empuja hacia adelante y un poco hacia abajo, con la espalda pegada.",
 "alias": [
@@ -7608,9 +9989,18 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical",
 "g": "press_landmine",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al frente y arriba",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "La barra sube en diagonal: es útil si te molesta empujar derecho sobre la cabeza.",
 "alias": [
 "landmine press",
@@ -7636,9 +10026,20 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical",
 "g": "push_press",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo",
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "brazo hacia arriba",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "El impulso sale de las piernas y los brazos terminan el trabajo.",
 "alias": [
 "push press",
@@ -7664,9 +10065,18 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_y",
+"m": {
+"a": [
+"abd_hombro",
+"flex_hombro"
+],
+"g": "brazo en Y",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Brazos en diagonal, entre el frente y el lado, con los pulgares hacia arriba.",
 "alias": [
 "scaption",
@@ -7690,9 +10100,17 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"m": {
+"a": [
+"abdh_hombro"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos"
+},
 "tec": "El cable pasa por debajo del cuerpo. Que no gire el torso.",
 "alias": [
 "low pulley rear delt",
@@ -7714,9 +10132,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_tumbado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos",
+"v": "codos afuera"
+},
 "banco": 1,
 "tec": "Codos hacia los lados. Las mancuernas bajan hacia el centro del pecho.",
 "alias": [
@@ -7738,9 +10165,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo_arriba",
 "g": "triceps_arriba",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo sobre la cabeza",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "Con el banco inclinado, el tríceps trabaja más estirado que en el plano.",
 "alias": [
@@ -7763,9 +10198,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo_arriba",
 "g": "triceps_arriba",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo sobre la cabeza",
+"p": "boca_arriba",
+"t": 1,
+"c": "manos"
+},
 "banco": 1,
 "tec": "La barra baja por detrás de la cabeza, no hacia la frente.",
 "alias": [
@@ -7788,9 +10231,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "patada_triceps",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo atrás",
+"p": "inclinado",
+"t": 0,
+"c": "manos"
+},
 "tec": "Espalda recta y brazos quietos junto al cuerpo.",
 "alias": [
 "two arm kickback",
@@ -7815,9 +10266,19 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo",
+"v": "neutro"
+},
 "pu": 7,
 "mej": 16,
 "cal": 1,
@@ -7845,9 +10306,20 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "rodillas",
+"t": 0,
+"c": "manos",
+"v": "neutro",
+"u": 1
+},
 "lado": 1,
 "tec": "Lleva el codo hacia la cadera, sin girar el torso.",
 "alias": [
@@ -7873,9 +10345,20 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 0,
+"c": "cuerpo",
+"v": "neutro"
+},
 "cal": 1,
 "tec": "Mientras más adelante los pies, más cuesta. Cuerpo recto todo el tiempo.",
 "alias": [
@@ -7905,9 +10388,20 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_horizontal",
 "g": "remo_inclinado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 0,
+"c": "manos",
+"v": "neutro"
+},
 "tec": "La versión sin máquina: una barra en una esquina y una manilla en V. Discos chicos dan más recorrido.",
 "alias": [
 "t bar row",
@@ -7932,9 +10426,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_martillo",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado, palmas enfrentadas",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Palmas enfrentadas, un brazo a la vez y el torso quieto.",
 "alias": [
 "alternate hammer curl",
@@ -7958,9 +10460,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "sentado",
+"t": 0,
+"c": "manos"
+},
 "tec": "Al estar en el banco cuesta más ayudarse con el cuerpo.",
 "alias": [
 "seated curl",
@@ -7973,7 +10483,6 @@ window.CATALOGO = {
 "Sube las dos girando las palmas hacia arriba, hasta la altura de los hombros.",
 "Baja lento hasta estirar los brazos y repite."
 ],
-"par": "curl",
 "mv": 2
 },
 "curl_arrastre": {
@@ -7986,9 +10495,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo atrás",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Los codos van hacia atrás y la barra sube rozando el cuerpo.",
 "alias": [
 "drag curl",
@@ -8011,9 +10528,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "lado": 1,
 "tec": "Codo fijo al costado y torso quieto.",
 "alias": [
@@ -8039,9 +10565,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_martillo",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado, palmas enfrentadas",
+"p": "sentado",
+"t": 1,
+"c": "manos",
+"v": "brazo atrás"
+},
 "banco": 1,
 "tec": "Los brazos cuelgan detrás del cuerpo, con las palmas enfrentadas.",
 "alias": [
@@ -8065,9 +10600,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "ancho"
+},
 "tec": "Manos más abiertas que los hombros. Si te molestan las muñecas, júntalas un poco.",
 "alias": [
 "wide grip curl",
@@ -8089,12 +10633,22 @@ window.CATALOGO = {
 ],
 "s": [
 "adu",
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "espalda",
+"v": "pies abiertos"
+},
 "tec": "Con los pies más abiertos trabajan más los aductores. Las rodillas siguen las puntas de los pies.",
 "alias": [
 "wide stance squat",
@@ -8115,14 +10669,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "abs",
 "adu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "codos"
+},
 "tec": "La barra va en el pliegue de los codos: una toalla o un cojín la hace más cómoda.",
 "alias": [
 "zercher squat",
@@ -8143,14 +10706,24 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "pant",
 "adu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "dominante_rodilla",
 "g": "sentadilla_salto",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera",
+"flex_plantar"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Aterriza suave, con las rodillas dobladas. Si aterrizas fuerte, salta menos.",
@@ -8174,12 +10747,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"u": 1
+},
 "fac": 1,
 "mej": 33,
 "casa": 1,
@@ -8201,13 +10784,22 @@ window.CATALOGO = {
 "n": "Puente de glúteo sin peso",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "rodilla doblada",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo",
+"v": "en el suelo"
+},
 "fac": 1,
 "mej": 39,
 "casa": 1,
@@ -8236,9 +10828,17 @@ window.CATALOGO = {
 "pant"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_rodilla",
 "g": "curl_femoral_suelo",
+"m": {
+"a": [
+"flex_rodilla"
+],
+"g": "cadera en el aire",
+"p": "boca_arriba",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Si cuesta mucho, haz solo la parte de estirar las piernas y vuelve con la cadera abajo.",
@@ -8263,9 +10863,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_sentado",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla doblada",
+"p": "sentado",
+"t": 0,
+"c": "rodillas"
+},
 "mej": 42,
 "tec": "Pon una toalla o un cojín bajo la barra. Trabaja sobre todo el sóleo.",
 "alias": [
@@ -8287,9 +10895,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "mej": 40,
 "tec": "Pausa corta arriba y abajo, sin rebotar.",
 "alias": [
@@ -8311,9 +10927,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "rotacion_tronco",
 "g": "giro_suelo",
+"m": {
+"a": [
+"giro_tronco",
+"flex_tronco"
+],
+"g": "giro en el suelo",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Lento: gira el tronco hasta que el hombro se acerque a la rodilla contraria.",
@@ -8340,9 +10965,19 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "abdominal_completo",
+"m": {
+"a": [
+"flex_tronco",
+"flex_cadera"
+],
+"g": "se mueve el tronco",
+"p": "boca_arriba",
+"t": 0,
+"c": "cuerpo",
+"v": "piernas también"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Brazos y piernas se encuentran arriba, sin tirones. Si cuesta mucho, dobla las rodillas.",
@@ -8369,9 +11004,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "rotacion_tronco",
 "g": "giro_carga",
+"m": {
+"a": [
+"giro_tronco"
+],
+"g": "giro de pie",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "abajo arriba"
+},
 "tec": "El giro sale del tronco. El pie de atrás gira para acompañar a la cadera.",
 "alias": [
 "cable lift",
@@ -8399,9 +11043,19 @@ window.CATALOGO = {
 "cuad"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "anti_extension",
 "g": "plancha",
+"m": {
+"a": [
+"resiste_ext_tronco",
+"flex_cadera"
+],
+"g": "cuerpo estirado",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo",
+"v": "moviendo piernas"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Cadera baja y abdomen firme. Mejor parejo que rápido.",
@@ -8425,9 +11079,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_tronco",
 "g": "crunch",
+"m": {
+"a": [
+"flex_tronco"
+],
+"g": "se mueve el tronco",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo",
+"v": "balón"
+},
 "tec": "El balón deja que el abdomen se estire antes de subir.",
 "alias": [
 "ball crunch",
@@ -8452,9 +11115,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Cuerpo recto de la cabeza a los talones: que no se hunda la cadera.",
@@ -8483,9 +11155,19 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo",
+"v": "rodillas"
+},
 "fac": 1,
 "casa": 1,
 "cal": 1,
@@ -8513,9 +11195,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "cuerpo"
+},
 "fac": 1,
 "casa": 1,
 "cal": 1,
@@ -8542,9 +11233,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "anti_rotacion",
 "g": "plancha_hombros",
+"m": {
+"a": [
+"resiste_giro_tronco",
+"resiste_ext_tronco"
+],
+"g": "cuerpo estirado",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "La gracia es que la cadera no gire. Con los pies más separados es más fácil.",
@@ -8567,12 +11267,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"v": "hacia atrás",
+"u": 1
+},
 "fac": 1,
 "mej": 34,
 "casa": 1,
@@ -8597,13 +11308,24 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"v": "pie atrás elevado",
+"u": 1
+},
 "fac": 1,
 "mej": 31,
 "casa": 1,
@@ -8628,12 +11350,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "unilateral_pierna",
 "g": "subida",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie arriba",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"u": 1
+},
 "fac": 1,
 "mej": 35,
 "casa": 1,
@@ -8659,13 +11391,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "sentadilla_sumo",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"v": "pies abiertos"
+},
 "fac": 1,
 "casa": 1,
 "cal": 1,
@@ -8689,12 +11431,23 @@ window.CATALOGO = {
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"v": "una pierna",
+"u": 1
+},
 "fac": 1,
 "mej": 37,
 "lado": 1,
@@ -8717,13 +11470,22 @@ window.CATALOGO = {
 "n": "Puente de glúteo con pies elevados",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "rodilla doblada",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo",
+"v": "pies elevados"
+},
 "fac": 1,
 "casa": 1,
 "cal": 1,
@@ -8748,9 +11510,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "pie",
+"t": 0,
+"c": "cuerpo"
+},
 "fac": 1,
 "mej": 40,
 "casa": 1,
@@ -8776,9 +11546,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_plantar",
 "g": "gemelos_rodilla_recta",
+"m": {
+"a": [
+"flex_plantar"
+],
+"g": "rodilla estirada",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"u": 1
+},
 "mej": 41,
 "lado": 1,
 "casa": 1,
@@ -8802,13 +11581,22 @@ window.CATALOGO = {
 "lumbar"
 ],
 "s": [
-"isq",
+"glu",
 "post"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "extension_lumbar",
 "g": "pajaro_perro",
+"m": {
+"a": [
+"ext_cadera",
+"flex_hombro"
+],
+"g": "cuatro apoyos",
+"p": "cuatro_apoyos",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Estira, no levantes de más: la espalda queda quieta como una mesa.",
@@ -8832,9 +11620,18 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_lateral",
 "g": "oblicuo_suelo",
+"m": {
+"a": [
+"incl_tronco",
+"flex_tronco"
+],
+"g": "hacia un lado",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Los hombros quedan despegados del suelo todo el rato y el tronco se dobla solo hacia el lado.",
@@ -8865,9 +11662,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "sentado",
+"t": 0,
+"c": "manos"
+},
 "tec": "Pasa los codos cerca del cuerpo y no te eches hacia atrás para tirar.",
 "alias": [
 "band row",
@@ -8893,9 +11700,18 @@ window.CATALOGO = {
 "bi"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "rodillas",
+"t": 0,
+"c": "manos"
+},
 "tec": "Engancha la banda bien arriba y revisa que esté firme antes de tirar.",
 "alias": [
 "band lat pulldown",
@@ -8920,9 +11736,18 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "La banda pasa por detrás de la espalda, a la altura de los omóplatos, sin quedar doblada.",
 "alias": [
 "band chest press",
@@ -8947,9 +11772,18 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Aprieta el abdomen para no arquear la espalda al empujar.",
 "alias": [
 "band overhead press",
@@ -8971,9 +11805,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_hombro",
 "g": "elevacion_lateral",
+"m": {
+"a": [
+"abd_hombro"
+],
+"g": "brazo al lado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Sube hasta la altura de los hombros, no más, y baja frenando la banda.",
 "alias": [
 "band lateral raise",
@@ -8997,9 +11839,17 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "vuelo_posterior",
+"m": {
+"a": [
+"abdh_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Piensa en separar las manos, no en llevarlas atrás a la fuerza.",
 "alias": [
 "band pull apart",
@@ -9024,9 +11874,17 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_costado",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Los codos quedan pegados al cuerpo; si se van adelante, usa una banda más liviana.",
 "alias": [
 "band curl",
@@ -9049,9 +11907,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_codo",
 "g": "triceps_costado",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Los codos no se mueven: solo se estira el antebrazo.",
 "alias": [
 "band triceps pushdown",
@@ -9072,13 +11938,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "hombros_adelante"
+},
 "tec": "La banda cuesta más arriba que abajo: baja lento para trabajar todo el recorrido.",
 "alias": [
 "band squat",
@@ -9100,12 +11975,21 @@ window.CATALOGO = {
 "isq"
 ],
 "s": [
+"glu",
 "lumbar"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "bisagra_cadera",
 "g": "rumano",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "La cadera va atrás y la espalda queda recta. Mientras más corta tomes la banda, más cuesta.",
 "alias": [
 "band deadlift",
@@ -9130,9 +12014,17 @@ window.CATALOGO = {
 "pant"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_rodilla",
 "g": "curl_femoral",
+"m": {
+"a": [
+"flex_rodilla"
+],
+"g": "cadera estirada",
+"p": "boca_abajo",
+"t": 1,
+"c": "tobillo"
+},
 "tec": "Deja la cadera pegada al suelo mientras doblas las rodillas.",
 "alias": [
 "band leg curl",
@@ -9158,9 +12050,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo"
+},
 "pu": 7,
 "tec": "Mientras más gruesa la banda, más ayuda. Anota más o menos cuántos kilos te ayuda.",
 "alias": [
@@ -9189,9 +12090,19 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo",
+"v": "solo bajada"
+},
 "dif": 1,
 "pu": 7,
 "cal": 1,
@@ -9222,9 +12133,20 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "boca_arriba",
+"t": 0,
+"c": "cuerpo",
+"v": "pies elevados"
+},
 "dif": 1,
 "cal": 1,
 "tec": "Con los pies arriba cuesta más que con los talones en el suelo. Mantén el cuerpo recto.",
@@ -9252,9 +12174,19 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo",
+"v": "ancho"
+},
 "dif": 1,
 "pu": 7,
 "cal": 1,
@@ -9284,9 +12216,18 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "La cabeza baja un poco por delante de las manos, no entre ellas.",
@@ -9314,9 +12255,20 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical_abajo",
 "g": "fondos_pecho",
+"m": {
+"a": [
+"aduh_hombro",
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al costado, tronco inclinado",
+"p": "suspendido",
+"t": 0,
+"c": "cuerpo",
+"v": "anillas"
+},
 "dif": 1,
 "cal": 1,
 "tec": "Las anillas se mueven: domina primero los fondos en paralelas. Mantenlas cerca del cuerpo.",
@@ -9343,9 +12295,19 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "media",
 "pat": "flexion_tronco",
 "g": "elevacion_piernas",
+"m": {
+"a": [
+"flex_cadera",
+"flex_tronco"
+],
+"g": "se mueven las piernas",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo",
+"v": "hasta la barra"
+},
 "dif": 1,
 "cal": 1,
 "tec": "Sube enrollando la cadera y sin balancearte. Si no llegas, dobla un poco las rodillas.",
@@ -9372,9 +12334,19 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo",
+"v": "arquera"
+},
 "dif": 1,
 "casa": 1,
 "cal": 1,
@@ -9398,12 +12370,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "unilateral_pierna",
 "g": "una_pierna",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "una pierna",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"v": "pierna atrás",
+"u": 1
+},
 "dif": 1,
 "casa": 1,
 "cal": 1,
@@ -9426,12 +12409,23 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq"
+"glu"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "unilateral_pierna",
 "g": "una_pierna",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "una pierna",
+"p": "pie",
+"t": 0,
+"c": "cuerpo",
+"v": "pierna adelante",
+"u": 1
+},
 "dif": 1,
 "casa": 1,
 "cal": 1,
@@ -9459,9 +12453,19 @@ window.CATALOGO = {
 "tri"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo",
+"v": "adelantada"
+},
 "dif": 1,
 "casa": 1,
 "cal": 1,
@@ -9490,9 +12494,18 @@ window.CATALOGO = {
 "lat"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical",
 "g": "press_hombro",
+"m": {
+"a": [
+"abd_hombro",
+"ext_codo"
+],
+"g": "brazo hacia arriba",
+"p": "invertido",
+"t": 0,
+"c": "cuerpo"
+},
 "dif": 1,
 "casa": 1,
 "cal": 1,
@@ -9522,9 +12535,19 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "tiron_vertical",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo",
+"v": "arquera"
+},
 "dif": 1,
 "pu": 7,
 "cal": 1,
@@ -9552,9 +12575,18 @@ window.CATALOGO = {
 "espalda"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "anti_extension",
 "g": "rueda",
+"m": {
+"a": [
+"resiste_ext_tronco"
+],
+"g": "cuerpo estirado",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo",
+"v": "piernas"
+},
 "dif": 1,
 "cal": 1,
 "banco": 1,
@@ -9583,9 +12615,19 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "tiron_vertical",
 "g": "muscle_up",
+"m": {
+"a": [
+"adu_hombro",
+"flex_codo",
+"ext_codo"
+],
+"g": "brazo desde arriba",
+"p": "colgado",
+"t": 0,
+"c": "cuerpo"
+},
 "dif": 1,
 "cal": 1,
 "tec": "Domina antes las dominadas al pecho y los fondos en barra. Sube con fuerza y pasa los codos por encima en un solo movimiento.",
@@ -9614,9 +12656,17 @@ window.CATALOGO = {
 "abs"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "aduccion_cadera",
 "g": "copenhague",
+"m": {
+"a": [
+"adu_cadera"
+],
+"g": "pierna al lado",
+"p": "de_lado",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Es dura: si cuesta mucho, apoya la rodilla en el banco en vez del pie. Sube de a poco las repeticiones.",
@@ -9641,9 +12691,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "extension_rodilla",
 "g": "sissy",
+"m": {
+"a": [
+"ext_rodilla"
+],
+"g": "cadera estirada",
+"p": "rodillas",
+"t": 0,
+"c": "cuerpo"
+},
 "dif": 1,
 "casa": 1,
 "cal": 1,
@@ -9668,9 +12726,17 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_cadera",
 "g": "flexion_cadera",
+"m": {
+"a": [
+"flex_cadera"
+],
+"g": "pierna al frente",
+"p": "pie",
+"t": 0,
+"c": "pies"
+},
 "tec": "Trabaja los músculos que levantan la pierna: el psoas y la parte del cuádriceps que cruza la cadera.",
 "alias": [
 "hip flexion",
@@ -9690,13 +12756,21 @@ window.CATALOGO = {
 "n": "Abducción de cadera de lado en el suelo",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_cadera",
 "g": "abduccion_cadera",
+"m": {
+"a": [
+"abd_cadera"
+],
+"g": "pierna al lado",
+"p": "de_lado",
+"t": 1,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Trabaja el glúteo medio. La punta del pie mira al frente, no al techo, y la cadera no se va hacia atrás.",
@@ -9717,13 +12791,21 @@ window.CATALOGO = {
 "n": "Abducción de cadera de pie con banda",
 "eq": "Banda elástica",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_cadera",
 "g": "abduccion_cadera",
+"m": {
+"a": [
+"abd_cadera"
+],
+"g": "pierna al lado",
+"p": "pie",
+"t": 0,
+"c": "tobillo"
+},
 "tec": "Tronco derecho: si te inclinas hacia el lado, usa una banda más suave. La pierna de apoyo también trabaja.",
 "alias": [
 "standing hip abduction",
@@ -9745,13 +12827,22 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "dominante_rodilla",
 "g": "sentadilla",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "tronco casi derecho",
+"p": "pie",
+"t": 0,
+"c": "cadera"
+},
 "tec": "El peso cuelga de la cadera, así que la espalda baja descansa. Sirve si la barra te molesta en la espalda.",
 "alias": [
 "belt squat",
@@ -9776,9 +12867,20 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo",
+"prot_escapula"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo",
+"v": "plus"
+},
 "casa": 1,
 "cal": 1,
 "tec": "El empujón final trabaja el serrato, que mantiene el omóplato en su lugar. Los codos no se doblan en esa parte.",
@@ -9807,9 +12909,19 @@ window.CATALOGO = {
 "abs"
 ],
 "comp": true,
-"fat": "media",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo",
+"v": "anillas"
+},
 "dif": 1,
 "cal": 1,
 "tec": "Cuestan más que en el suelo porque las anillas se mueven. Para partir, súbelas: mientras más altas, más fácil.",
@@ -9836,9 +12948,18 @@ window.CATALOGO = {
 "ante"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "flexion_codo",
 "g": "curl_atras",
+"m": {
+"a": [
+"flex_codo"
+],
+"g": "brazo atrás",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"u": 1
+},
 "lado": 1,
 "tec": "El codo se queda detrás del cuerpo todo el tiempo. Si se adelanta, baja el peso.",
 "alias": [
@@ -9858,13 +12979,22 @@ window.CATALOGO = {
 "n": "Hip thrust a una pierna",
 "eq": "Sin máquina",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "media",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "rodilla doblada",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo",
+"u": 1
+},
 "lado": 1,
 "casa": 1,
 "cal": 1,
@@ -9888,13 +13018,24 @@ window.CATALOGO = {
 "cuad"
 ],
 "s": [
-"isq",
+"glu",
 "adu"
 ],
 "comp": true,
-"fat": "media",
 "pat": "unilateral_pierna",
 "g": "zancada",
+"m": {
+"a": [
+"ext_rodilla",
+"ext_cadera"
+],
+"g": "un pie adelante",
+"p": "pie",
+"t": 0,
+"c": "manos",
+"v": "pie adelante elevado",
+"u": 1
+},
 "tec": "El escalón deja bajar más. Parte con uno bajo, de unos 10 cm, y sin peso.",
 "alias": [
 "front foot elevated split squat",
@@ -9918,9 +13059,17 @@ window.CATALOGO = {
 "pecho"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "rotacion_interna",
 "g": "rotacion_interna",
+"m": {
+"a": [
+"rot_int_hombro"
+],
+"g": "brazo al costado",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Trabaja el subescapular, un músculo que va bajo el omóplato y no se ve. Usa peso muy liviano.",
 "alias": [
 "internal rotation",
@@ -9939,13 +13088,21 @@ window.CATALOGO = {
 "n": "Hip thrust con banda",
 "eq": "Banda elástica",
 "p": [
-"isq"
+"glu"
 ],
 "s": [],
 "comp": true,
-"fat": "baja",
 "pat": "bisagra_cadera",
 "g": "empuje_cadera",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "rodilla doblada",
+"p": "boca_arriba",
+"t": 1,
+"c": "cadera"
+},
 "tec": "La banda aprieta más arriba, así que haz una pausa ahí. Revisa que las puntas queden bien firmes.",
 "alias": [
 "band hip thrust",
@@ -9972,9 +13129,20 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": true,
-"fat": "media",
 "pat": "tiron_horizontal",
 "g": "remo_apoyado",
+"m": {
+"a": [
+"ext_hombro",
+"flex_codo",
+"retr_escapula"
+],
+"g": "brazo al frente",
+"p": "inclinado",
+"t": 1,
+"c": "manos",
+"u": 1
+},
 "fac": 1,
 "lado": 1,
 "casa": 1,
@@ -10003,9 +13171,17 @@ window.CATALOGO = {
 "abs"
 ],
 "comp": true,
-"fat": "media",
 "pat": "extension_codo",
 "g": "flexion_esfinge",
+"m": {
+"a": [
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo"
+},
 "casa": 1,
 "cal": 1,
 "tec": "Los codos apuntan hacia atrás y no se abren. Si cuesta mucho, apoya las rodillas.",
@@ -10033,9 +13209,19 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_horizontal",
 "g": "press_plano",
+"m": {
+"a": [
+"aduh_hombro",
+"ext_codo"
+],
+"g": "brazo al frente",
+"p": "plancha",
+"t": 0,
+"c": "cuerpo",
+"v": "explosiva"
+},
 "dif": 1,
 "casa": 1,
 "cal": 1,
@@ -10064,9 +13250,19 @@ window.CATALOGO = {
 "front"
 ],
 "comp": true,
-"fat": "alta",
 "pat": "empuje_vertical_abajo",
 "g": "fondos_triceps",
+"m": {
+"a": [
+"flex_hombro",
+"ext_codo"
+],
+"g": "brazo al costado",
+"p": "suspendido",
+"t": 0,
+"c": "cuerpo",
+"v": "barra"
+},
 "dif": 1,
 "cal": 1,
 "tec": "Es la parte final del muscle-up. El tronco se inclina para no perder el equilibrio.",
@@ -10091,9 +13287,19 @@ window.CATALOGO = {
 ],
 "s": [],
 "comp": false,
-"fat": "media",
 "pat": "rotacion_tronco",
 "g": "giro_suelo",
+"m": {
+"a": [
+"giro_tronco",
+"flex_tronco"
+],
+"g": "giro en el suelo",
+"p": "boca_arriba",
+"t": 1,
+"c": "cuerpo",
+"v": "piernas"
+},
 "dif": 1,
 "casa": 1,
 "cal": 1,
@@ -10120,12 +13326,21 @@ window.CATALOGO = {
 "lumbar"
 ],
 "s": [
-"isq"
+"isq",
+"glu"
 ],
 "comp": true,
-"fat": "baja",
 "pat": "bisagra_cadera",
 "g": "buenos_dias",
+"m": {
+"a": [
+"ext_cadera"
+],
+"g": "cadera doblada, rodilla casi recta",
+"p": "pie",
+"t": 0,
+"c": "espalda"
+},
 "tec": "La cadera va atrás y la espalda queda recta. La banda pesa más arriba, al terminar de pararte.",
 "alias": [
 "band good morning",
@@ -10149,9 +13364,19 @@ window.CATALOGO = {
 "trap"
 ],
 "comp": false,
-"fat": "baja",
 "pat": "abduccion_horizontal",
 "g": "tiron_cara",
+"m": {
+"a": [
+"abdh_hombro",
+"flex_codo",
+"rot_ext_hombro"
+],
+"g": "brazo al frente",
+"p": "pie",
+"t": 0,
+"c": "manos"
+},
 "tec": "Codos altos y manos que se separan al llegar a la cara. No te eches hacia atrás para tirar.",
 "alias": [
 "band face pull",
@@ -10180,7 +13405,7 @@ window.CATALOGO = {
 "alts": [
 "prensa",
 "hack_smith",
-"sentadilla"
+"sentadilla_maquina_acostado"
 ],
 "sets": 3,
 "reps": [
@@ -10191,7 +13416,7 @@ window.CATALOGO = {
 {
 "alts": [
 "press_banca_maquina",
-"press_banca_mancuernas",
+"press_banca_smith",
 "press_banca_barra"
 ],
 "sets": 3,
@@ -10203,8 +13428,8 @@ window.CATALOGO = {
 {
 "alts": [
 "jalon_pecho",
-"jalon_neutro",
-"dominadas"
+"dominadas",
+"dominadas_asistidas"
 ],
 "sets": 3,
 "reps": [
@@ -10238,7 +13463,8 @@ window.CATALOGO = {
 {
 "alts": [
 "press_hombro_maquina",
-"press_hombro_mancuernas"
+"press_hombro_smith",
+"press_hombro_polea"
 ],
 "sets": 2,
 "reps": [
@@ -10249,7 +13475,8 @@ window.CATALOGO = {
 {
 "alts": [
 "crunch_polea",
-"elevacion_piernas"
+"crunch_polea_cuerda_pie",
+"crunch_maquina"
 ],
 "sets": 2,
 "reps": [
@@ -10272,7 +13499,7 @@ window.CATALOGO = {
 {
 "alts": [
 "press_banca_maquina",
-"press_banca_mancuernas",
+"press_banca_smith",
 "press_banca_barra"
 ],
 "sets": 3,
@@ -10296,6 +13523,7 @@ window.CATALOGO = {
 {
 "alts": [
 "press_inclinado_mancuernas",
+"press_inclinado_barra",
 "press_inclinado_smith"
 ],
 "sets": 2,
@@ -10307,8 +13535,8 @@ window.CATALOGO = {
 {
 "alts": [
 "jalon_pecho",
-"jalon_neutro",
-"dominadas"
+"dominadas",
+"dominadas_asistidas"
 ],
 "sets": 3,
 "reps": [
@@ -10319,8 +13547,8 @@ window.CATALOGO = {
 {
 "alts": [
 "lateral_mancuernas",
-"lateral_polea",
-"lateral_maquina"
+"lateral_maquina",
+"lateral_polea"
 ],
 "sets": 2,
 "reps": [
@@ -10331,7 +13559,8 @@ window.CATALOGO = {
 {
 "alts": [
 "triceps_polea",
-"press_frances"
+"triceps_maquina",
+"triceps_banda"
 ],
 "sets": 2,
 "reps": [
@@ -10343,7 +13572,7 @@ window.CATALOGO = {
 "alts": [
 "curl_polea",
 "curl_barra_z",
-"curl_martillo"
+"curl_mancuernas"
 ],
 "sets": 2,
 "reps": [
@@ -10360,7 +13589,7 @@ window.CATALOGO = {
 "alts": [
 "prensa",
 "hack_smith",
-"sentadilla"
+"sentadilla_maquina_acostado"
 ],
 "sets": 3,
 "reps": [
@@ -10394,6 +13623,7 @@ window.CATALOGO = {
 {
 "alts": [
 "curl_femoral_tumbado",
+"curl_femoral_de_pie",
 "curl_femoral_sentado"
 ],
 "sets": 2,
@@ -10405,8 +13635,8 @@ window.CATALOGO = {
 {
 "alts": [
 "gemelos_de_pie",
-"gemelos_prensa",
-"gemelos_smith"
+"gemelos_smith",
+"gemelos_barra"
 ],
 "sets": 2,
 "reps": [
@@ -10417,7 +13647,8 @@ window.CATALOGO = {
 {
 "alts": [
 "crunch_polea",
-"elevacion_piernas"
+"crunch_polea_cuerda_pie",
+"crunch_maquina"
 ],
 "sets": 2,
 "reps": [
@@ -10440,7 +13671,7 @@ window.CATALOGO = {
 {
 "alts": [
 "press_banca_maquina",
-"press_banca_mancuernas",
+"press_banca_smith",
 "press_banca_barra"
 ],
 "sets": 3,
@@ -10452,8 +13683,8 @@ window.CATALOGO = {
 {
 "alts": [
 "press_hombro_maquina",
-"press_hombro_mancuernas",
-"press_arnold"
+"press_hombro_smith",
+"press_hombro_polea"
 ],
 "sets": 3,
 "reps": [
@@ -10464,6 +13695,7 @@ window.CATALOGO = {
 {
 "alts": [
 "press_inclinado_mancuernas",
+"press_inclinado_barra",
 "press_inclinado_smith"
 ],
 "sets": 2,
@@ -10475,8 +13707,8 @@ window.CATALOGO = {
 {
 "alts": [
 "lateral_mancuernas",
-"lateral_polea",
-"lateral_maquina"
+"lateral_maquina",
+"lateral_polea"
 ],
 "sets": 3,
 "reps": [
@@ -10487,7 +13719,7 @@ window.CATALOGO = {
 {
 "alts": [
 "pec_deck",
-"cruce_polea",
+"aperturas_polea_plano",
 "aperturas_mancuernas"
 ],
 "sets": 2,
@@ -10499,7 +13731,8 @@ window.CATALOGO = {
 {
 "alts": [
 "triceps_polea",
-"press_frances"
+"triceps_maquina",
+"triceps_banda"
 ],
 "sets": 2,
 "reps": [
@@ -10515,8 +13748,8 @@ window.CATALOGO = {
 {
 "alts": [
 "jalon_pecho",
-"jalon_neutro",
-"dominadas"
+"dominadas",
+"dominadas_asistidas"
 ],
 "sets": 3,
 "reps": [
@@ -10528,7 +13761,7 @@ window.CATALOGO = {
 "alts": [
 "remo_polea_baja",
 "remo_maquina",
-"remo_barra"
+"remo_pecho_apoyado"
 ],
 "sets": 3,
 "reps": [
@@ -10539,8 +13772,8 @@ window.CATALOGO = {
 {
 "alts": [
 "remo_pecho_apoyado",
-"remo_mancuerna",
-"remo_t"
+"remo_banco_barra",
+"remo_t_pecho_apoyado"
 ],
 "sets": 2,
 "reps": [
@@ -10551,8 +13784,8 @@ window.CATALOGO = {
 {
 "alts": [
 "face_pull",
-"pec_deck_inverso",
-"vuelos_posteriores"
+"remo_cara_cuerda",
+"face_pull_banda"
 ],
 "sets": 2,
 "reps": [
@@ -10563,6 +13796,7 @@ window.CATALOGO = {
 {
 "alts": [
 "curl_barra_z",
+"curl_mancuernas",
 "curl_polea"
 ],
 "sets": 2,
@@ -10574,7 +13808,8 @@ window.CATALOGO = {
 {
 "alts": [
 "curl_martillo",
-"curl_polea"
+"curl_martillo_alterno",
+"curl_martillo_cuerda"
 ],
 "sets": 2,
 "reps": [
@@ -10591,7 +13826,7 @@ window.CATALOGO = {
 "alts": [
 "prensa",
 "hack_smith",
-"sentadilla"
+"sentadilla_maquina_acostado"
 ],
 "sets": 3,
 "reps": [
@@ -10625,6 +13860,7 @@ window.CATALOGO = {
 {
 "alts": [
 "curl_femoral_tumbado",
+"curl_femoral_de_pie",
 "curl_femoral_sentado"
 ],
 "sets": 2,
@@ -10636,8 +13872,8 @@ window.CATALOGO = {
 {
 "alts": [
 "gemelos_de_pie",
-"gemelos_prensa",
-"gemelos_smith"
+"gemelos_smith",
+"gemelos_barra"
 ],
 "sets": 2,
 "reps": [
@@ -10648,7 +13884,8 @@ window.CATALOGO = {
 {
 "alts": [
 "crunch_polea",
-"elevacion_piernas"
+"crunch_polea_cuerda_pie",
+"crunch_maquina"
 ],
 "sets": 2,
 "reps": [
@@ -11422,6 +14659,844 @@ window.CATALOGO = {
 "curl_polea_atras": 9
 },
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/"
+}
+},
+"FUERZA": {
+"porcentaje": [
+100,
+95,
+90,
+85,
+80,
+75,
+70,
+65,
+60,
+55,
+50,
+45,
+40,
+35,
+30,
+25,
+20,
+15
+],
+"general": [
+1,
+3.28,
+4.94,
+7.15,
+9.75,
+12.37,
+14.8,
+17.11,
+19.53,
+22.43,
+25.99,
+30.37,
+35.75,
+42.37,
+50.5,
+60.48,
+72.75,
+87.79
+],
+"banca": [
+1,
+2.59,
+4.11,
+6.23,
+8.82,
+11.51,
+14.08,
+16.59,
+19.34,
+22.79,
+27.25,
+33.01,
+40.45,
+50.1,
+62.62,
+78.88,
+100.02,
+127.49
+],
+"prensa": [
+1,
+7.04,
+8.69,
+10.69,
+13.05,
+15.79,
+18.96,
+22.59,
+26.74,
+31.47,
+36.86,
+42.96,
+49.87,
+57.67,
+66.47,
+76.41,
+87.62,
+100.3
+],
+"familias": {
+"press_plano": "banca",
+"prensa": "prensa"
+},
+"mancuernas": {
+"press_banca": 0.83,
+"press_militar_pie": 0.93
+}
+},
+"EVID": {
+"press_plano": {
+"pecho": {
+"n": "crecio",
+"t": "Creció 9,1 % en el press de banca",
+"f": [
+"brandao2020"
+]
+},
+"tri": {
+"n": "crecio",
+"t": "Creció 4,8 %, cerca de la mitad que con un ejercicio de tríceps (9,5 %)",
+"f": [
+"brandao2020"
+]
+},
+"front": {
+"n": "activo",
+"t": "Se activó menos que en el press de hombro: 21 contra 33 % de su máximo",
+"f": [
+"campos2020"
+]
+}
+},
+"press_declinado": {
+"pecho": {
+"n": "activo",
+"t": "Se midió activo con el banco declinado",
+"f": [
+"lauver2016"
+]
+}
+},
+"press_inclinado": {
+"pecho": {
+"n": "activo",
+"t": "Con 30 grados se activa más la parte alta",
+"f": [
+"rodriguezridao2020",
+"cabral2022"
+]
+},
+"front": {
+"n": "activo",
+"t": "Con más de 45 grados trabaja más que con 30",
+"f": [
+"rodriguezridao2020"
+]
+}
+},
+"fondos_triceps": {
+"tri": {
+"n": "activo",
+"t": "Se midió activo en los fondos en barra",
+"f": [
+"mckenzie2022"
+]
+},
+"pecho": {
+"n": "activo",
+"t": "Se midió activo en los fondos",
+"f": [
+"mckenzie2022"
+]
+}
+},
+"fondos_banco": {
+"tri": {
+"n": "activo",
+"t": "Se midió activo; menos que en los fondos en barra",
+"f": [
+"mckenzie2022"
+]
+},
+"pecho": {
+"n": "activo",
+"t": "Se midió activo en los fondos",
+"f": [
+"mckenzie2022"
+]
+}
+},
+"fondos_pecho": {
+"pecho": {
+"n": "activo",
+"t": "Se midió activo en los fondos",
+"f": [
+"mckenzie2022"
+]
+}
+},
+"apertura_plana": {
+"pecho": {
+"n": "activo",
+"t": "Activo, algo menos que en el press de banca",
+"f": [
+"solstad2020",
+"schanke2012"
+]
+},
+"front": {
+"n": "activo",
+"t": "Se activó menos que en el press de banca",
+"f": [
+"campos2020",
+"solstad2020"
+]
+}
+},
+"pullover": {
+"espalda": {
+"n": "activo",
+"t": "El jalón con brazos rectos activa más el dorsal que el pullover con barra",
+"f": [
+"muyor2022"
+]
+}
+},
+"press_cerrado": {
+"tri": {
+"n": "activo",
+"t": "62 si la flexión diamante es 100",
+"f": [
+"boehler2011"
+]
+}
+},
+"press_hombro": {
+"front": {
+"n": "activo",
+"t": "33 % de su máximo, lo más alto de los cuatro ejercicios medidos",
+"f": [
+"campos2020"
+]
+},
+"lat": {
+"n": "activo",
+"t": "Casi igual que en la elevación lateral: 28 contra 30 % de su máximo",
+"f": [
+"campos2020"
+]
+},
+"tri": {
+"n": "activo",
+"t": "Trabaja sobre todo en la parte final de la subida",
+"f": [
+"evangelista2025"
+]
+}
+},
+"elevacion_frontal": {
+"front": {
+"n": "activo",
+"t": "Es el que más se activa",
+"f": [
+"coratella2020"
+]
+}
+},
+"elevacion_lateral": {
+"lat": {
+"n": "crecio",
+"t": "El hombro creció entre 3,3 y 4,6 %",
+"f": [
+"larsen2025"
+]
+}
+},
+"remo_menton": {
+"lat": {
+"n": "activo",
+"t": "Con las manos más abiertas trabaja más",
+"f": [
+"mcallister2013"
+]
+},
+"trap": {
+"n": "activo",
+"t": "Con las manos más abiertas trabaja más",
+"f": [
+"mcallister2013"
+]
+},
+"bi": {
+"n": "activo",
+"t": "Con las manos más juntas trabaja más",
+"f": [
+"mcallister2013"
+]
+}
+},
+"rotacion_externa": {
+"post": {
+"n": "activo",
+"t": "Se midió activo al rotar hacia afuera",
+"f": [
+"reinold2004"
+]
+}
+},
+"triceps_costado": {
+"tri": {
+"n": "crecio",
+"t": "Creció, aunque menos que con el brazo sobre la cabeza",
+"f": [
+"maeo2023"
+]
+}
+},
+"triceps_arriba": {
+"tri": {
+"n": "crecio",
+"t": "Creció más que con el brazo al costado",
+"f": [
+"maeo2023"
+]
+}
+},
+"triceps_tumbado": {
+"tri": {
+"n": "crecio",
+"t": "Creció 9,5 %",
+"f": [
+"brandao2020"
+]
+}
+},
+"patada_triceps": {
+"tri": {
+"n": "activo",
+"t": "87 si la flexión diamante es 100",
+"f": [
+"boehler2011"
+]
+}
+},
+"tiron_vertical": {
+"espalda": {
+"n": "activo",
+"t": "Activo en dominadas y jalones",
+"f": [
+"edelburg2017",
+"dickie2017",
+"lehman2004"
+]
+},
+"bi": {
+"n": "crecio",
+"t": "Los músculos que doblan el codo crecieron 6,1 %, casi igual que con curl (5,8 %)",
+"f": [
+"gentil2015"
+]
+}
+},
+"remo_apoyado": {
+"bi": {
+"n": "crecio",
+"t": "Los músculos que doblan el codo crecieron 5,2 %, cerca de la mitad que con curl (11,1 %)",
+"f": [
+"mannarino2019"
+]
+},
+"espalda": {
+"n": "activo",
+"t": "Con el brazo pegado al cuerpo trabaja más el dorsal",
+"f": [
+"difonza2026"
+]
+},
+"post": {
+"n": "activo",
+"t": "Con el brazo más abierto trabaja más",
+"f": [
+"difonza2026"
+]
+},
+"trap": {
+"n": "activo",
+"t": "Con el brazo más abierto trabaja más",
+"f": [
+"difonza2026"
+]
+}
+},
+"remo_inclinado": {
+"bi": {
+"n": "crecio",
+"t": "Los músculos que doblan el codo crecieron 5,2 %, cerca de la mitad que con curl (11,1 %)",
+"f": [
+"mannarino2019"
+]
+},
+"espalda": {
+"n": "activo",
+"t": "Con el brazo pegado al cuerpo trabaja más el dorsal",
+"f": [
+"difonza2026"
+]
+},
+"post": {
+"n": "activo",
+"t": "Con el brazo más abierto trabaja más",
+"f": [
+"difonza2026"
+]
+},
+"trap": {
+"n": "activo",
+"t": "Con el brazo más abierto trabaja más",
+"f": [
+"difonza2026"
+]
+},
+"lumbar": {
+"n": "activo",
+"t": "Sostiene el tronco: se midió su carga en los remos de pie",
+"f": [
+"fenwick2009"
+]
+}
+},
+"muscle_up": {
+"espalda": {
+"n": "activo",
+"t": "Se midió activo durante la subida",
+"f": [
+"walker2023"
+]
+}
+},
+"vuelo_posterior": {
+"post": {
+"n": "activo",
+"t": "Trabaja más que en el remo sentado",
+"f": [
+"franke2015",
+"schoenfeld2013"
+]
+},
+"trap": {
+"n": "activo",
+"t": "Abrir los brazos hacia atrás es de lo que más activa su parte media",
+"f": [
+"ekstrom2003"
+]
+}
+},
+"encogimientos": {
+"trap": {
+"n": "activo",
+"t": "Trabaja su parte de arriba",
+"f": [
+"pizzari2014"
+]
+}
+},
+"curl_costado": {
+"bi": {
+"n": "crecio",
+"t": "Creció 11,1 %",
+"f": [
+"mannarino2019"
+]
+}
+},
+"curl_adelante": {
+"bi": {
+"n": "crecio",
+"t": "Creció, sobre todo la parte baja",
+"f": [
+"kassiano2025b",
+"attarieh2025"
+]
+}
+},
+"curl_atras": {
+"bi": {
+"n": "crecio",
+"t": "Creció, sobre todo la parte alta",
+"f": [
+"kassiano2025b",
+"attarieh2025"
+]
+}
+},
+"curl_martillo": {
+"bi": {
+"n": "activo",
+"t": "Trabaja menos que con la palma hacia arriba",
+"f": [
+"coratella2023"
+]
+}
+},
+"curl_invertido": {
+"bi": {
+"n": "activo",
+"t": "Trabaja menos que con la palma hacia arriba",
+"f": [
+"coratella2023"
+]
+}
+},
+"sentadilla": {
+"cuad": {
+"n": "crecio",
+"t": "Creció 4,9 % (el recto femoral, no)",
+"f": [
+"kubo2019"
+]
+},
+"glu": {
+"n": "crecio",
+"t": "Creció 6,7 % bajando profundo y 2,2 % a la mitad",
+"f": [
+"kubo2019",
+"plotkin2023"
+]
+},
+"adu": {
+"n": "crecio",
+"t": "Creció 6,2 % bajando profundo y 2,7 % a la mitad",
+"f": [
+"kubo2019",
+"plotkin2023"
+]
+}
+},
+"prensa": {
+"cuad": {
+"n": "crecio",
+"t": "Creció 5 % (el recto femoral, no)",
+"f": [
+"kinoshita2026"
+]
+},
+"glu": {
+"n": "crecio",
+"t": "Creció 15 %",
+"f": [
+"kinoshita2026"
+]
+},
+"adu": {
+"n": "crecio",
+"t": "El aductor mayor creció 6 %",
+"f": [
+"kinoshita2026"
+]
+}
+},
+"extension_rodilla": {
+"cuad": {
+"n": "crecio",
+"t": "Creció 7 %, y el recto femoral 13 %",
+"f": [
+"kinoshita2026"
+]
+}
+},
+"zancada": {
+"cuad": {
+"n": "activo",
+"t": "Parecido en la zancada, la búlgara y la sentadilla a una pierna",
+"f": [
+"mausehund2019"
+]
+},
+"glu": {
+"n": "activo",
+"t": "Entre los ejercicios que más lo activan",
+"f": [
+"neto2020"
+]
+}
+},
+"una_pierna": {
+"cuad": {
+"n": "activo",
+"t": "Parecido en la zancada, la búlgara y la sentadilla a una pierna",
+"f": [
+"mausehund2019"
+]
+},
+"glu": {
+"n": "activo",
+"t": "Parecido a la zancada y la búlgara",
+"f": [
+"mausehund2019"
+]
+}
+},
+"subida": {
+"glu": {
+"n": "activo",
+"t": "Entre los ejercicios que más lo activan",
+"f": [
+"neto2020"
+]
+}
+},
+"aduccion_cadera": {
+"adu": {
+"n": "activo",
+"t": "Activos con la máquina y con la banda",
+"f": [
+"serner2014"
+]
+}
+},
+"copenhague": {
+"adu": {
+"n": "activo",
+"t": "Subió su fuerza y su activación",
+"f": [
+"schaber2021"
+]
+}
+},
+"abduccion_cadera": {
+"glu": {
+"n": "activo",
+"t": "Trabaja el glúteo medio, el del costado",
+"f": [
+"distefano2009",
+"paz2022"
+]
+}
+},
+"empuje_cadera": {
+"glu": {
+"n": "crecio",
+"t": "Creció igual que con la sentadilla",
+"f": [
+"plotkin2023"
+]
+}
+},
+"rumano": {
+"isq": {
+"n": "activo",
+"t": "Activos en el peso muerto rumano",
+"f": [
+"coratella2022",
+"martinfuentes2020"
+]
+},
+"glu": {
+"n": "activo",
+"t": "Activo en el peso muerto rumano",
+"f": [
+"coratella2022"
+]
+},
+"lumbar": {
+"n": "activo",
+"t": "Sostiene la espalda",
+"f": [
+"coratella2022"
+]
+}
+},
+"peso_muerto": {
+"glu": {
+"n": "activo",
+"t": "Activo, menos que la espalda baja y el cuádriceps",
+"f": [
+"martinfuentes2020"
+]
+},
+"isq": {
+"n": "activo",
+"t": "Activos, menos que la espalda baja y el cuádriceps",
+"f": [
+"martinfuentes2020"
+]
+},
+"lumbar": {
+"n": "activo",
+"t": "De los que más se activan",
+"f": [
+"martinfuentes2020"
+]
+},
+"cuad": {
+"n": "activo",
+"t": "De los que más se activan",
+"f": [
+"martinfuentes2020"
+]
+}
+},
+"buenos_dias": {
+"isq": {
+"n": "activo",
+"t": "Se midieron activos",
+"f": [
+"vigotsky2015"
+]
+},
+"lumbar": {
+"n": "activo",
+"t": "Se midió activo",
+"f": [
+"vigotsky2015"
+]
+}
+},
+"curl_femoral": {
+"isq": {
+"n": "crecio",
+"t": "Crecieron, más sentado que tumbado",
+"f": [
+"maeo2020"
+]
+},
+"pant": {
+"n": "activo",
+"t": "El gemelo ayuda a doblar la rodilla",
+"f": [
+"gemelo_curl"
+]
+}
+},
+"curl_femoral_suelo": {
+"pant": {
+"n": "activo",
+"t": "El gemelo ayuda a doblar la rodilla",
+"f": [
+"gemelo_curl"
+]
+},
+"isq": {
+"n": "activo",
+"t": "Activos, menos que en el curl nórdico",
+"f": [
+"monajati2017"
+]
+}
+},
+"curl_nordico": {
+"pant": {
+"n": "activo",
+"t": "El gemelo ayuda a doblar la rodilla",
+"f": [
+"gemelo_curl"
+]
+},
+"isq": {
+"n": "crecio",
+"t": "Crecieron tres de sus cuatro partes",
+"f": [
+"maeo2024"
+]
+}
+},
+"gemelos_rodilla_recta": {
+"pant": {
+"n": "crecio",
+"t": "El gemelo creció mucho más de pie que sentado",
+"f": [
+"kinoshita2023"
+]
+}
+},
+"gemelos_sentado": {
+"pant": {
+"n": "crecio",
+"t": "El gemelo creció mucho más de pie que sentado",
+"f": [
+"kinoshita2023"
+]
+}
+},
+"extension_lumbar": {
+"lumbar": {
+"n": "activo",
+"t": "Activos, pero en el estudio en máquina no crecieron",
+"f": [
+"mcgill1998",
+"berry2019"
+]
+}
+},
+"pajaro_perro": {
+"lumbar": {
+"n": "activo",
+"t": "El multífido, un músculo profundo de la espalda, se engruesa más",
+"f": [
+"dafkou2021"
+]
+}
+},
+"crunch": {
+"abs": {
+"n": "activo",
+"t": "Se midió activo en cuatro abdominales comunes",
+"f": [
+"piering1993"
+]
+}
+},
+"elevacion_piernas": {
+"abs": {
+"n": "activo",
+"t": "Se midió activo",
+"f": [
+"escamilla2006"
+]
+}
+},
+"rueda": {
+"abs": {
+"n": "activo",
+"t": "Se midió activo",
+"f": [
+"escamilla2006"
+]
+}
+},
+"oblicuo_suelo": {
+"abs": {
+"n": "activo",
+"t": "Se midió activo al llevar el codo a la rodilla contraria",
+"f": [
+"konrad2001"
+]
+}
+},
+"plancha": {
+"abs": {
+"n": "activo",
+"t": "Se midió activo",
+"f": [
+"tsartsapakis2024"
+]
+}
+},
+"giro_carga": {
+"abs": {
+"n": "activo",
+"t": "Se midió activo al girar con banda y en máquina",
+"f": [
+"vinstrup2015"
+]
+}
 }
 }
 };

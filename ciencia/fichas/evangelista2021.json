@@ -1,0 +1,35 @@
+{
+ "clave": "evangelista2021",
+ "titulo": "Split or full-body workout routine: which is best to increase muscle strength and hypertrophy?",
+ "autores": [
+  "Evangelista Alexandre Lopes",
+  "Braz Tiago Volpi",
+  "La Scala Teixeira Cauê Vazquez",
+  "Rica Roberta Luksevicius",
+  "Alonso Angélica Castilho",
+  "Barbosa Welmo Alcântara",
+  "Reis Victor Machado",
+  "Baker Julien Steven",
+  "Schoenfeld Brad Jon",
+  "Bocalini Danilo Sales",
+  "Greve Julia Maria D’Andréa"
+ ],
+ "anio": 2021,
+ "revista": "Einstein (Sao Paulo)",
+ "cita": "Einstein (Sao Paulo). 2021 Aug 18;19:eAO5781. doi: 10.31744/einstein_journal/2021AO5781",
+ "doi": "10.31744/einstein_journal/2021AO5781",
+ "pmid": "34468591",
+ "pmcid": "PMC8372753",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8372753/",
+ "licencia": "CC BY",
+ "tipo": "experimento",
+ "muestra": "67 personas sin entrenamiento, 8 semanas",
+ "resultado": [
+  "Con las mismas series por semana, trabajar cada músculo 2 o 4 veces dio fuerza y grosor parecidos."
+ ],
+ "limites": "Principiantes y solo 8 semanas. El texto está abierto; se leyeron el resumen y las conclusiones.",
+ "lectura": "resumen",
+ "texto": "textos/PMC8372753.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

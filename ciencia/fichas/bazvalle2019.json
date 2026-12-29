@@ -1,0 +1,29 @@
+{
+ "clave": "bazvalle2019",
+ "titulo": "The effects of exercise variation in muscle thickness, maximal strength and motivation in resistance trained men",
+ "autores": [
+  "Baz-Valle Eneko",
+  "Schoenfeld Brad J.",
+  "Torres-Unda Jon",
+  "Santos-Concejero Jordan",
+  "Balsalobre-Fernández Carlos"
+ ],
+ "anio": 2019,
+ "revista": "PLoS One",
+ "cita": "PLoS One. 2019 Dec 27;14(12):e0226989. doi: 10.1371/journal.pone.0226989",
+ "doi": "10.1371/journal.pone.0226989",
+ "pmid": "31881066",
+ "pmcid": "PMC6934277",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6934277/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "19 hombres entrenados, 8 semanas",
+ "resultado": [
+  "Cambiar los ejercicios en cada sesión dio las mismas ganancias que mantenerlos fijos, y subió la motivación."
+ ],
+ "limites": "Pocas semanas y solo hombres.",
+ "lectura": "texto",
+ "texto": "textos/PMC6934277.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

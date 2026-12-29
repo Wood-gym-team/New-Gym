@@ -1,0 +1,32 @@
+{
+ "clave": "lee2018",
+ "titulo": "An electromyographic and kinetic comparison of conventional and Romanian deadlifts",
+ "autores": [
+  "Lee Sangwoo",
+  "Schultz Jacob",
+  "Timgren Joseph",
+  "Staelgraeve Katelyn",
+  "Miller Michael",
+  "Liu Yuanlong"
+ ],
+ "anio": 2018,
+ "revista": "J Exerc Sci Fit",
+ "cita": "J Exerc Sci Fit. 2018 Aug 11;16(3):87–93. doi: 10.1016/j.jesf.2018.08.001",
+ "doi": "10.1016/j.jesf.2018.08.001",
+ "pmid": "30662500",
+ "pmcid": "PMC6323186",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323186/",
+ "licencia": "CC BY-NC-ND",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Peso muerto rumano: se pide 15 grados de rodilla y en la práctica se midieron 34±13; cadera 80±16"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": null,
+ "mapa_postura": [
+  "rumano"
+ ],
+ "otros_enlaces": []
+}

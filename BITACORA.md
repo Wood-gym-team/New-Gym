@@ -21,7 +21,9 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Lo que no cumple la norma científica: decidir punto por punto** (Franco e Italo, 2026-12-28). Son 9, en `docs/ciencia.md`. Conviene partir por el peso sugerido de barra a mancuernas, porque puede sugerir de más.
+- [ ] **Woodgym basada en ciencia: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-28, PR 261). Para mirar juntos: las metas por músculo de Italo siguen (glúteos e isquios ahora tienen 10 a 12 cada uno), y el porcentaje de los sustitutos se rehízo con método (`docs/parecido.md`).
+- [ ] **Técnica de 30 ejercicios sin fuente** (2026-12-28, lista en `docs/ciencia.md`): hace falta un libro, como el de la NSCA. Decidir también si se redibuja el rodillo de muñeca. Y que un kinesiólogo revise los músculos de apoyo y los reemplazos.
+- [ ] **Conector de IA: desplegar la función y que vea la temporada** (2026-12-28). El código ya tiene glúteos aparte y la fuerza nueva, pero falta publicarlo.
 - [ ] **Norma científica: contarle a Italo** (Franco, 2026-12-28), porque rige también para su IA y toca cosas suyas, como las metas por músculo y la fuerza estimada.
 - [ ] **Filtros para elegir ejercicios: probarlos en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). Reemplaza su filtro de un solo equipo del 2026-12-09.
 - [ ] **Logo oficial: contarle a Italo y ver el ícono en iPhone y Android** (Franco, 2026-12-28). Cambia su mascota del 2026-11-30. Quien ya instaló la app: en Android Chrome lo ofrece solo en su menú o al actualizar; en iPhone hay que quitarla y volver a agregarla (antes, revisar que esté todo sincronizado).
@@ -32,7 +34,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Barra del entrenamiento en curso y aviso a las 5 horas: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia que la app cerrara sola una sesión tras 12 horas sin movimiento. Mirar en Android que la barra no destelle al deslizar.
 - [ ] **Entrenamiento rápido y borrar el que está en curso: contarle a Italo y probarlo en iPhone y Android** (Franco, 2026-12-27). Cambia el nombre y el lugar de su «Entrenar sin rutina».
 - [ ] **Sustitutos: que Italo o alguien que sepa de biomecánica revise las 92 familias** (2026-12-27, `docs/sustitutos.md`), y pasar el conector de IA a esas familias.
-- [ ] **Sustitutos por porcentaje y su comparación visual: probarlo en iPhone y Android y contarle a Italo** (Franco, 2026-12-28, `docs/sustitutos.md`). Los pesos (60 % movimiento, 40 % músculos) se publicaron como los propuso Claude; Franco no habló de ellos en particular.
+- [ ] **Sustitutos por porcentaje y su comparación visual: probarlo en iPhone y Android y contarle a Italo** (Franco, 2026-12-28). El 60/40 lo reemplaza el método de `docs/parecido.md` (PR 261); falta que Franco lo dé por definitivo.
 - [ ] **Sustitutos, músculos secundarios** (Franco, 2026-12-27, va en otro PR): el movimiento y el principal son obligatorios, los secundarios solo ordenan (hecho el 2026-12-28) y no hay terciarios. Revisar las 36 sugerencias (de 888) que no comparten ningún secundario, las fichas que no calzan (la búlgara lista aductores y la búlgara en Smith no) y si plancha y escaladores se separan. Cambiar secundarios mueve el volumen semanal.
 - [ ] **Series pendientes: contarle a Italo** (Franco, 2026-12-27) que ya no sale sin rutinas propias y que se puede quitar por la semana. Franco decidió el mismo día que se queda prendida, como la hizo Italo.
 - [ ] **Seis errores de Entrenamiento: contarle a Italo y probarlos en iPhone y Android** (Franco, 2026-12-27). Lo que más se nota: el RIR ya no viene en 2, así que marcar una serie son dos toques (✓ y el RIR). Mirar en el celular que, al tocar una casilla, quede elegido lo que tenía.
@@ -105,6 +107,99 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Se publica Woodgym basada en ciencia
+
+- Francois aprobó publicar el PR 261 («Si publícalo»). Lleva todo lo anotado desde el 2026-12-28 en este hilo.
+- Pendiente: probarlo en iPhone y Android, contarle a Italo y desplegar el conector de IA (ver «Pendientes abiertos»).
+
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Fechas reales en cada semana
+
+- A pedido de Francois: la pizarra de Rutinas muestra las fechas de la semana y de cada día, con o sin plan. También en «Tu plan», en Inicio, en la lista de descargas y al cambiar una semana.
+- Pendiente: que Francois lo vea en su iPhone. PR 261, en borrador.
+
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · El plan se entiende sin leyenda
+
+- Francois no entendió los cuadritos de «Así queda tu plan» ni las palabras «Normal» y «bloque». Se cambiaron por un camino con palabras y fechas (`tempRuta`), igual al crear el plan y en «Tu plan». Si es largo, muestra 4 tramos y un botón para ver todo.
+- El plan pasó a la parte Rutinas de Entrenamiento, a pedido de Francois, y se sacó la parte «Planificación» con su calendario: la pizarra de los días pasa de semana con flechas y debajo está «Tu plan».
+- Las rutinas del plan ya no quedan como copias («Cuerpo completo A 2»): si el nombre existe, dicen «· plan».
+- Inicio muestra una barra de avance y cuánto falta para la descarga.
+- Pendiente: que Francois lo vea. PR 261, en borrador.
+
+## 2026-12-29 · Claude (hilo "Planificar Woodgym basada en ciencia") · Plan a la medida: la app, tú o entre los dos
+
+- **Por qué:** Francois quiere que la planificación sea según cada persona: armar sus rutinas, que las arme la app o una mezcla, cambiarlas a gusto y recibir un aviso si algo está mal.
+- **Qué:** al crear el plan se elige quién arma las rutinas, qué días y qué priorizar, y se ve la semana antes de empezar. Desde Planificación se cambian rutinas, días y objetivo sin partir de cero, y no se rehace lo que tocó la persona. Consejos con fuente que no bloquean, también al editar una rutina.
+- **Corregido:** cambiar de lugar rehacía todas las rutinas de la app y borraba los cambios de la persona.
+- **Pendiente:** que Francois lo pruebe y decida si se publica el PR 261. El largo del formulario se podría revisar con uso real.
+
+## 2026-12-29 · Claude (hilo "Planificar Woodgym basada en ciencia") · Reemplazos: los de banda y sin carga van después
+
+- **Por qué:** Francois vio raro que para el jalón al pecho saliera el jalón con banda antes que las dominadas. El porcentaje mide el gesto y la banda lo copia mejor; no miraba si se le puede ir subiendo el peso.
+- **Qué:** regla aparte en `app/parecido.js` (`seCarga`, `cuestaSubir`, `grupo`), sin tocar los pesos de la ecuación. En la ventana salen en «Con banda o tu propio cuerpo». Cambió el orden en 87 ejercicios. También en rutinas base, las que arma la app y el lugar de hoy.
+- **Matiz:** la idea de que la banda estimula muy poco la espalda no calza con los estudios encontrados, a igual esfuerzo. El motivo del cambio es la progresión. Fuentes y lo que es criterio: `docs/parecido.md`.
+- **También:** al escribir los minutos por sesión dos veces seguidas, un dibujo pendiente podía borrar el segundo número. Lo encontró una prueba en GitHub que a veces fallaba.
+- **Pendiente:** que Francois decida si se publica el PR 261. PR 261.
+
+## 2026-12-29 · Hilo Claude "Planificar Woodgym basada en ciencia" · Auditoría de la interfaz del PR 261
+
+- Franco pidió auditar con UX/UI Pro Max todo lo nuevo y corregirlo. Se miraron 19 pantallas en 320 y 393 px, en temas claros y oscuros, y como alguien sin datos.
+- Corregido: dos preguntas parecidas para cambiar la semana (ahora una); el plan no se ofrecía a quien no tiene rutinas; un plan creado a mitad de semana partía con una falta; sin máximo de tiempo, quien empieza recibía sesiones de hasta 95 min; la ✕ tapaba botones al bajar; «Cambiar esta semana» en semanas futuras; terminar el plan no se podía cancelar; atrás desde el formulario salía a Inicio; varios botones no avisaban que habían hecho algo; nombres cortados en la semana; días de la rutina de 30 px, ahora de 44.
+- Pruebas nuevas: partir de cero a mitad de semana, atrás y cancelar, y la ✕ al bajar. `revisar_cortes`: sin cortes nuevos.
+- Queda: que Franco lo vea, y probarlo en iPhone y Android. PR 261, sin fusionar.
+
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Reemplazos en orden y porcentaje de parecido con método
+
+- **Francois preguntó por qué la prensa salía como más parecida que la Smith para la sentadilla.** La cuenta ya ponía primero la Smith, pero la ventana mostraba arriba los reemplazos guardados, y la rutina de ejemplo traía prensa y hack. Las rutinas base y las que arma la app tenían el mismo problema en otros ejercicios.
+- **Porcentaje nuevo** (`app/parecido.js`, `data/parecido.json`): ecuación de Gower con criterios de estudios. Los pesos son criterio y se dice. Se comprueba con 16 comparaciones y pesos al azar. Método, fuentes y límites: `docs/parecido.md`.
+- La ventana junta guardados y sugeridos del más al menos parecido, y al tocar uno se ve criterio por criterio qué es igual. Rutinas base, rutinas armadas y datos de ejemplo corregidos.
+- **Queda pendiente:** que Francois vea los ejemplos y dé el método por definitivo, y que un kinesiólogo revise `data/parecido.json`.
+
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido por Franco) · Planificación de entrenamiento: que se entienda
+
+- **Qué:** Franco vio la planificación y no se entendía. Ahora se llama «Planificación de entrenamiento»; «Esta semana» es una pregunta («¿Cansado o con poco tiempo?») con lo que cambia dibujado; las semanas de descarga se ven con su fecha y se elige cada cuánto; el tiempo por sesión es libre o con cualquier máximo; y Entrenamiento tiene una parte Planificación con calendario, detalle por día y datos.
+- **De paso:** el aviso de la semana dentro de la sesión no abría nada; ahora abre la pregunta y ajusta las series de hoy.
+- **Fuentes nuevas:** Rogerson 2024 y Bloch-Ibenfeldt 2024. Un año sirve como marco; se recomiendan 3 meses. Detalle en `docs/planificacion.md`.
+- **Pendiente:** probarlo en iPhone y Android, y que Franco diga si se publica. «Arma tu plan» de Rutinas base sigue con 45, 60 y 75 minutos.
+- **PR:** #261.
+
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido por Franco) · Adaptar la semana y lugar fijo por rutina
+
+- **Adaptar la semana:** cualquier día se dice qué días quedan y cuánto tiempo, y la app reparte las series que faltan (`app/adaptar.js`). Se rearma sola si algo no se hizo y se puede deshacer.
+- **Lugar fijo:** una rutina puede quedar siempre en la casa y el resto en el gimnasio.
+- **Fuentes:** 12 nuevas, entre estudios y expertos. El tope de 10 series por músculo en un día viene de los expertos. Ningún estudio ni experto da una fórmula para el orden del reparto: es criterio y así se dice en la app. Los expertos no están todos de acuerdo en recuperar lo perdido (detalle en `docs/planificacion.md`).
+- **Se trajo `main`** (íconos de Codex, PR 262 a 264), sin cruces.
+- **Queda pendiente:** probarlo en celulares de verdad y que el conector de IA lo vea.
+- **Commit:** los de la rama `claude/project-thread-i7eez8` (PR 261).
+
+## 2026-12-28 · Claude (hilo «Planificar Woodgym basada en ciencia») · Repaso completo del PR 261
+
+- **Fuentes:** se terminó de buscar. De 205, 154 están leídas enteras, 44 no tienen copia abierta (solo el resumen) y 7 quedaron a medias por otra razón, que dice su ficha. `ciencia/INDICE.md` las separa y `sin_copia` guarda la fecha en que se buscó. Corrige la entrada de abajo: de las 99 que faltaban, ya son 48 leídas.
+- **Historial:** se comparó la app con `main` con los mismos datos, también con metas propias, metas quitadas y series sin RIR. Rutinas, series, días y rachas quedan iguales. Se encontró y corrigió un error: separar glúteos e isquiotibiales bajaba el cumplimiento de las semanas pasadas y apagaba rachas ya ganadas. Las semanas anteriores al 2026-12-28 se siguen midiendo con los dos juntos (`GLU_DESDE`).
+- **Los dos casos de Franco:** se recorrieron a mano, además de sus pruebas. Se corrigió: una temporada armada para la casa pedía 8 a 12 repeticiones sin peso y ahora llega a 40, cerca del fallo; rehacer las rutinas al cambiar de lugar perdía las series que se habían ido sumando; y ya no se ofrece rehacerlas con una sesión en curso.
+- **Números:** los 21 llevan a su fuente o dicen que son criterio. Se agregó el enlace en Series por semana y en Músculos.
+- **Pruebas nuevas:** 3. `revisar_cortes.cjs` sin cortes nuevos.
+- **Commit:** los de la rama `claude/project-thread-i7eez8` (PR 261).
+
+## 2026-12-28 · Claude (hilo «Planificar Woodgym basada en ciencia») · Se leyeron completas las fuentes que se pudieron abrir
+
+- De las 99 fuentes que no se habían leído enteras, 43 ya se leyeron completas, empezando por las que sostienen números. Las otras 56 dicen en su ficha cómo se leyeron. Varias se leyeron con un lector de páginas y así queda dicho (`lector`).
+- **Errores corregidos:** dos enlaces llevaban a otro estudio (la bajada del envión y los pasos de lado con banda), una ficha decía muslo y el estudio era de bíceps (Zabaleta-Korta 2023), el curl inclinado y Scott duró 8 semanas y no 9, y tres frases decían más que su estudio (hip thrust con banda, hip thrust a una pierna y barra hexagonal).
+- **En la app cambia** el texto del curl nórdico (crecieron tres de las cuatro partes del femoral) y lo que muestra «La ciencia de Woodgym». Ningún número de entrenamiento cambió: lo leído los apoya.
+- **Técnica:** 16 de los 46 ejercicios sin fuente ya tienen una. Quedan 30.
+- **Commit:** los de la rama `claude/project-thread-i7eez8` (PR 261).
+
+## 2026-12-28 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido por Franco) · La app basada en ciencia, en 6 etapas
+
+- **Qué pidió Franco:** una biblioteca con las fuentes completas, músculos reales por ejercicio, planificación por temporada y que cambiar de rutina, lugar o ejercicio no rompa el progreso. Aprobó la lista y pidió hacerla entera, corrigiendo también los pesos.
+- **Biblioteca:** `ciencia/`, 189 fuentes, buscador y revisión automática. En la app, Cuenta → «La ciencia de Woodgym».
+- **Los 9 puntos sin respaldo:** 6 corregidos, 1 en parte (las fichas), 1 pendiente (la técnica) y las metas por músculo, que siguen siendo las de Italo. Cómo quedó cada uno, en `docs/ciencia.md`.
+- **Músculos:** glúteos e isquiotibiales separados, también en el muñeco 3D. Cada músculo de una ficha dice «Creció», «Se activó» o «Sin estudio».
+- **Progreso:** los ejercicios sin peso cuentan por sus repeticiones, y uno nuevo ya no baja el promedio.
+- **Temporada y lugares:** `app/temporada.js`, explicado en `docs/planificacion.md`.
+- **Pruebas:** la app completa y los dos casos que dio Franco (de la casa al gimnasio, y pierna sin gimnasio en la semana 24). Falta probarla en celulares de verdad.
+- **Queda pendiente:** lo anotado arriba, en «Pendientes abiertos».
+- **Commit:** los de la rama `claude/project-thread-i7eez8` (PR 261).
 
 ## 2026-12-28 · Codex (pedido de Italo) · Flecha de Progreso en perspectiva a 30°
 

@@ -89,6 +89,7 @@ def main():
     errores += [f"sustitutos: {i} está en más de un grupo de mismo_ejercicio" for i in sorted({i for i in iguales if iguales.count(i) > 1})]
     errores += [f"sustitutos: mismo_ejercicio junta familias distintas: {g}" for g in sus["mismo_ejercicio"] if len({familia.get(i) for i in g}) != 1]
     principal = {}
+    trabajan = {f["id"]: {m for i in f["ejercicios"] if i in catalogo for m in [catalogo[i]["principal"], *catalogo[i]["secundarios"]]} for f in sus["familias"]}
     for f in sus["familias"]:
         ms = {catalogo[i]["principal"] for i in f["ejercicios"] if i in catalogo}
         principal[f["id"]] = ms
@@ -98,7 +99,8 @@ def main():
             errores.append(f"sustitutos: a {f['id']} le faltan las parecidas o la diferencia")
     for f in sus["familias"]:
         for c in f.get("parecidas", []):
-            if c == f["id"] or principal.get(c) != principal[f["id"]]:
+            # en las bisagras de cadera manda el glúteo o el isquiotibial: valen si el principal de cada una trabaja también en la otra
+            if c == f["id"] or not (principal.get(c, set()) <= trabajan[f["id"]] and principal[f["id"]] <= trabajan.get(c, set())):
                 errores.append(f"sustitutos: {c} no puede ser parecida de {f['id']}")
 
     errores += [f"sustitutos: a {f['id']} le falta el movimiento" for f in sus["familias"] if not f.get("movimiento")]
@@ -109,6 +111,19 @@ def main():
     errores += [f"filtros: ejercicio desconocido {i}" for i in [*lugares, *fil["banco"]] if i not in catalogo]
     errores += [f"filtros: {i} está en más de una lista" for i in sorted({i for i in lugares if lugares.count(i) > 1})]
     errores += [f"filtros: falta poner {e['id']} en casa, calistenia o aparato" for e in catalogo.values() if e["equipo"] == "peso_corporal" and e["id"] not in lugares]
+
+    # qué respalda cada músculo (Franco 2026-12-28): que la familia y el músculo existan, sin repetir, y con su fuente en ciencia/
+    ev, vistas = cargar("evidencia-musculos.json"), set()
+    for r in ev["reglas"]:
+        for f in r["familias"]:
+            if f not in familias or r["musculo"] not in trabajan.get(f, set()):
+                errores.append(f"evidencia: {r['musculo']} no es un músculo de la familia {f}")
+            if (f, r["musculo"]) in vistas:
+                errores.append(f"evidencia: {r['musculo']} está dos veces en {f}")
+            vistas.add((f, r["musculo"]))
+        if r["nivel"] not in ev["niveles"] or r["nivel"] == "sin_fuente" or not r["texto"] or not r["fuentes"]:
+            errores.append(f"evidencia: a {r['musculo']} en {r['familias']} le falta el nivel, el texto o la fuente")
+        errores += [f"evidencia: no existe la ficha {k}" for k in r["fuentes"] if not (DATA.parent / "ciencia" / "fichas" / f"{k}.json").exists()]
 
     # estudios que se muestran al comparar dos ejercicios (Franco 2026-12-28)
     for k, e in cargar("estudios.json")["estudios"].items():
@@ -122,6 +137,19 @@ def main():
         if len(e.get("valores", {})) < 2:
             errores.append(f"estudios: {k} necesita al menos dos ejercicios")
         errores += [f"estudios: {k} mide un ejercicio desconocido: {i}" for i in e.get("valores", {}) if i not in catalogo]
+
+    # cómo se hace cada ejercicio, para medir el parecido (Francois, 2026-12-29)
+    par = cargar("parecido.json")
+    POSTURAS = {"pie", "sentado", "boca_arriba", "boca_abajo", "inclinado", "de_lado", "colgado", "suspendido", "plancha", "rodillas", "cuatro_apoyos", "invertido"}
+    CAMPOS = {"articulaciones", "angulo", "postura", "apoyo", "carga", "variante", "un_lado", "con_peso"}
+    if set(par["familias"]) != set(familias):
+        errores.append(f"parecido: familias que faltan o sobran {sorted(set(par['familias']) ^ set(familias))}")
+    errores += [f"parecido: ejercicio desconocido {i}" for i in par["ejercicios"] if i not in catalogo]
+    for fam, k, d in [*((True, *x) for x in par["familias"].items()), *((False, *x) for x in par["ejercicios"].items())]:
+        if set(d) - CAMPOS or d.get("postura", "pie") not in POSTURAS or d.get("apoyo", 0) not in (0, 1):
+            errores.append(f"parecido: {k} tiene un dato que no se usa o una postura desconocida")
+        if fam and not CAMPOS - {"variante", "un_lado", "con_peso"} <= set(d):
+            errores.append(f"parecido: a la familia {k} le falta un dato")
 
     ruta_base = DATA / "rutinas-base.json"
     if ruta_base.exists():

@@ -4,7 +4,10 @@
 //   ArmarRutina.armar({ dias, minutos, objetivo, foco }, { EX, META })
 //     dias: 2 a 6 (cuántas veces a la semana entrena: define cuántas rutinas y el volumen, no "Día 1, Día 2")
 //     minutos: 45, 60 o 75 por sesión
-//     objetivo: 'musculo' | 'fuerza' | 'forma'
+//     objetivo: 'musculo' | 'fuerza' | 'forma' | 'peso'
+//     series: series semanales por músculo a las que apunta; si no viene, las del objetivo
+//     ondula: true alterna días pesados y medios entre rutinas del mismo tipo (para fuerza)
+//     ya: { músculo: series } que la persona ya hace en sus propias rutinas; se arma solo lo que falta (Francois 2026-12-29)
 //     foco: zonas a priorizar, [] = equilibrado ('Pecho', 'Espalda', 'Pierna', 'Gluteo', 'Hombros', 'Brazos', 'Abdomen')
 //     costo, cambio: minutos de una serie de un ejercicio (función) y de cambiar de ejercicio; si no vienen, los de partida
 //     EX: catálogo (CATALOGO.EX), META: mínimo y máximo de series semanales por músculo
@@ -15,6 +18,7 @@
 // las rutinas se nombran por lo que trabajan, sin días numerados ni orden.
 (function (raiz) {
   'use strict';
+  const Parecido = raiz.Parecido || require('./parecido.js');
 
   // tipos de slot: qué patrones del catálogo sirven para cada uno
   const TIPOS = {
@@ -43,23 +47,38 @@
     5: ['torso', 'pierna', 'empuje', 'tiron', 'pierna'],
     6: ['empuje', 'tiron', 'pierna', 'empuje', 'tiron', 'pierna'],
   };
+  // Con rutinas propias, cada día que arma la app trabaja la mitad del cuerpo a la que más series le faltan. Es criterio.
+  const ARRIBA = ['pecho', 'espalda', 'lat', 'post', 'bi', 'tri'], ABAJO = ['cuad', 'glu', 'isq', 'pant'], EMPUJE = ['pecho', 'lat', 'tri'], TIRON = ['espalda', 'post', 'bi'];
+  function clasesPara(dias, falta0, objetivo) {
+    const falta = { ...falta0 }, res = [];
+    const pide = ms => { const xs = ms.filter(m => objetivo[m]); return xs.reduce((a, m) => a + Math.max(0, falta[m]) / objetivo[m], 0) / (xs.length || 1); };
+    for (let i = 0; i < dias; i++) {
+      const a = pide(ARRIBA), b = pide(ABAJO), e = pide(EMPUJE), t = pide(TIRON);
+      const [c, ms] = i === dias - 1 && a > .3 && b > .3 ? ['completo', [...ARRIBA, ...ABAJO]] : b >= a ? ['pierna', ABAJO] : e - t > .4 ? ['empuje', EMPUJE] : t - e > .4 ? ['tiron', TIRON] : ['torso', ARRIBA];
+      ms.forEach(m => falta[m] -= 5); res.push(c);
+    }
+    return res;
+  }
   // zonas del foco → músculos (las mismas claves cortas del catálogo)
   const ZONAS = {
-    Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'isq', 'pant'], Gluteo: ['isq'],
+    Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'glu', 'isq', 'pant'], Gluteo: ['glu'],
     Hombros: ['lat', 'post', 'front'], Brazos: ['bi', 'tri'], Abdomen: ['abs'],
   };
   const OBJETIVOS = {
-    // reps de compuestos y aislados, cuánto del mínimo semanal apunta a cubrir y series por slot
-    musculo: { comp: [8, 12], iso: [10, 15], vol: 0.85, setsComp: 3, setsIso: 2 },
-    fuerza: { comp: [5, 8], iso: [8, 12], vol: 0.7, setsComp: 3, setsIso: 2, pesado: true },
-    forma: { comp: [10, 12], iso: [12, 15], vol: 0.6, setsComp: 2, setsIso: 2 },
+    // reps de compuestos y aislados, series semanales por músculo a las que apunta y series por slot (Franco 2026-12-28).
+    // series: cerca de 10 para crecer (ACSM 2026) y 4 como mínimo que sirve cuando hay poco tiempo (Iversen 2021).
+    // reps: entre 6 y 15 sirven para crecer (Iversen 2021). En fuerza, cerca del 80 % del máximo (ACSM 2026): son hasta 10
+    // repeticiones al fallo (Nuzzo 2023), o sea 5 a 8 si se dejan 1 o 2 en reserva. 2 a 3 series por ejercicio (ACSM 2026).
+    // peso: bajar de peso. 10 o más series semanales cuidan el músculo al comer menos (Roth 2022).
+    musculo: { comp: [8, 12], iso: [10, 15], series: 10, setsComp: 3, setsIso: 2 },
+    fuerza: { comp: [5, 8], iso: [8, 12], series: 10, setsComp: 3, setsIso: 2, pesado: true },
+    forma: { comp: [10, 12], iso: [12, 15], series: 4, setsComp: 2, setsIso: 2 },
+    peso: { comp: [8, 12], iso: [10, 15], series: 10, setsComp: 3, setsIso: 2 },
   };
   // quien parte aprende más fácil en máquinas y poleas; para fuerza, los básicos con barra
   const EQ_PARTE = ['Máquina', 'Polea', 'Smith', 'Mancuernas', 'Sin máquina', 'Barra', 'Banda elástica', 'Otro'];
   const EQ_FUERZA = ['Barra', 'Smith', 'Máquina', 'Mancuernas', 'Polea', 'Sin máquina', 'Banda elástica', 'Otro'];
-  // series que caben en una sesión (compuestos 2-3 min de descanso, aislados 60-90 s)
-  const SERIES_SESION = { 45: 13, 60: 17, 75: 21 };
-  // músculos sin meta en la app que igual conviene cubrir un poco
+  // músculos sin meta en la app que igual conviene cubrir: el mínimo de Iversen 2021
   const EXTRA = { abs: [4, 6] };
 
   // ejercicios que conviene poner primero en algunos tipos (si existen en el catálogo)
@@ -77,13 +96,12 @@
       .sort(([ia, a], [ib, b]) => lugar(ia) - lugar(ib) || (b.b ? 1 : 0) - (a.b ? 1 : 0) || eqOrden.indexOf(a.eq) - eqOrden.indexOf(b.eq) || (b.comp - a.comp));
   }
 
-  // A/B/C: la primera opción y hasta dos más de su misma familia (data/sustitutos.json); "vez" rota la A entre variantes
+  // A/B/C: la primera opción y las dos más parecidas de su misma familia (parecido.js); "vez" rota la A entre variantes
   function alternativas(tipo, EX, eqOrden, vez, pref) {
     const ops = opciones(tipo, EX, eqOrden, pref);
     if (!ops.length) return null;
     const a = ops[vez % Math.min(ops.length, 2)];
-    const mismas = ops.filter(([id, e]) => id !== a[0] && e.g === a[1].g && !e.dif);
-    return [a[0], ...mismas.slice(0, 2).map(([id]) => id)];
+    return [a[0], ...Parecido.guardar(EX, a[0], [a[1].g])];
   }
 
   function armar(pref0, cat) {
@@ -95,28 +113,22 @@
     const pref = { ...(obj.pesado ? {} : PREFIERE), ...((pref0.foco || []).includes('Gluteo') ? PREFIERE_GLUTEO : {}) };
     const minutos = +pref0.minutos || 60;
     const costoSerie = pref0.costo || (e => (45 + (e.comp ? 150 : 75)) / 60), cambio = pref0.cambio ?? 2;
-    let tope = SERIES_SESION[minutos] || SERIES_SESION[60];
-    if (obj.pesado) tope -= 2; // más descanso entre series
 
-    // lo que la semana debería sumar por músculo (series ponderadas)
-    const falta = {};
+    // lo que la semana debería sumar por músculo (series ponderadas), sin pasar de la meta de la persona. Una zona priorizada
+    // apunta al máximo de su meta y se cubre antes que el resto: el tiempo que toma sale de los demás músculos.
+    const series = pref0.series || obj.series, objetivo = {}, falta = {};
     Object.entries({ ...EXTRA, ...META }).forEach(([m, r]) => {
-      if (!r) return;
-      let f = obj.vol;
-      if (foco.length) f *= foco.includes(m) ? 1.35 : 0.9;
-      falta[m] = r[0] * f;
+      if (r) falta[m] = objetivo[m] = foco.includes(m) ? Math.max(r[0], r[1] || 0) : Math.min(r[0], series);
     });
-    // Normaliza contra la meta sin foco. Así el peso del foco no se cancela al comparar candidatos.
-    const objetivo = Object.fromEntries(Object.entries({ ...EXTRA, ...META }).filter(([, r]) => r)
-      .map(([m, r]) => [m, r[0] * obj.vol]));
 
-    const clases = REPARTO[dias];
+    const ya = pref0.ya; if (ya) Object.keys(falta).forEach(m => falta[m] -= ya[m] || 0);
+    const clases = ya ? clasesPara(dias, falta, objetivo) : REPARTO[dias];
     const veces = {}; // cuántas rutinas de cada clase van, para nombrarlas A, B…
     clases.forEach(c => veces[c] = (veces[c] || 0) + 1);
     const visto = {};
     const rutinas = clases.map(c => {
       const k = visto[c] = (visto[c] || 0) + 1;
-      return { clase: c, vez: k - 1, n: CLASES[c].n + (veces[c] > 1 ? ' ' + 'ABC'[k - 1] : ''), slots: [], series: 0, minutos: 0 };
+      return { clase: c, vez: k - 1, n: CLASES[c].n + (veces[c] > 1 ? ' ' + 'ABCDEF'[k - 1] : ''), slots: [], series: 0, minutos: 0 };
     });
     // cuántas veces se usó cada tipo en la semana, para variar el ejercicio entre rutinas parecidas
     const usosTipo = {};
@@ -127,10 +139,11 @@
       e.s.forEach(m => t[m] = (t[m] || 0) + sets * 0.5);
       return t;
     };
-    const ganancia = id => {
+    const ganancia = (id, solo) => {
       const e = EX[id]; let g = 0;
-      e.p.forEach(m => g += Math.max(0, falta[m] || 0) / ((objetivo[m] || 1)));
-      e.s.forEach(m => g += 0.5 * Math.max(0, falta[m] || 0) / ((objetivo[m] || 1)));
+      const va = m => solo && !solo.includes(m) ? 0 : Math.max(0, falta[m] || 0) / (objetivo[m] || 1);
+      e.p.forEach(m => g += va(m));
+      e.s.forEach(m => g += 0.5 * va(m));
       return g;
     };
     const poner = (r, tipo) => {
@@ -138,10 +151,11 @@
       if (!alts) return false;
       const e = EX[alts[0]];
       let sets = e.comp ? obj.setsComp : obj.setsIso;
-      sets = Math.min(sets, tope - r.series, Math.floor((minutos - r.minutos - cambio) / costoSerie(e)));
+      sets = Math.min(sets, Math.floor((minutos - r.minutos - cambio) / costoSerie(e)));
       if (sets < 2) return false;
       usosTipo[tipo] = (usosTipo[tipo] || 0) + 1;
-      r.slots.push({ tipo, alts, sets, reps: [...(e.comp ? obj.comp : obj.iso)] });
+      const medio = pref0.ondula && r.vez % 2 === 1; // fuerza ondulante: un día pesado y otro medio (Moesgaard 2022)
+      r.slots.push({ tipo, alts, sets, reps: [...(e.comp ? (medio ? OBJETIVOS.musculo.comp : obj.comp) : obj.iso)] });
       r.series += sets; r.minutos += cambio + sets * costoSerie(e);
       Object.entries(aporte(alts[0], sets)).forEach(([m, v]) => { if (m in falta) falta[m] -= v; });
       return true;
@@ -150,40 +164,41 @@
     // 1) los básicos de cada rutina
     rutinas.forEach(r => {
       const c = CLASES[r.clase];
-      (c.variantes ? c.variantes[r.vez % c.variantes.length] : c.tipos.slice(0, c.fijos)).forEach(t => poner(r, t));
+      (c.variantes ? c.variantes[r.vez % c.variantes.length] : c.tipos.slice(0, c.fijos)).forEach(t => { if (ya) { const a = alternativas(t, EX, eqOrden, usosTipo[t] || 0, pref); if (!a || ganancia(a[0]) < .15) return; } poner(r, t); });
     });
     // 2) rondas: cada rutina suma el slot que más cubre lo que falta, mientras quepa
-    for (let ronda = 0; ronda < 12; ronda++) {
+    //    (con zonas priorizadas, primero lo que cubre esas y después el resto)
+    const rondas = solo => { for (let ronda = 0; ronda < 12; ronda++) {
       let puso = false;
       rutinas.forEach(r => {
-        if (tope - r.series < 2) return;
         const libres = CLASES[r.clase].tipos.filter(t => !r.slots.some(s => s.tipo === t));
         let mejor = null, gMejor = 0.15;
         libres.forEach(t => {
           const alts = alternativas(t, EX, eqOrden, usosTipo[t] || 0, pref);
           if (!alts || r.minutos + cambio + 2 * costoSerie(EX[alts[0]]) > minutos) return;
-          const g = ganancia(alts[0]);
+          const g = ganancia(alts[0], solo);
           if (g > gMejor) { gMejor = g; mejor = t; }
         });
         if (mejor && poner(r, mejor)) puso = true;
       });
       if (!puso) break;
-    }
+    } };
     // 3) si sobra tiempo y todavía falta, una serie más donde más rinde (máximo 4 por slot)
-    for (let i = 0; i < 40; i++) {
+    const masSeries = solo => { for (let i = 0; i < 40; i++) {
       let mejor = null, gMejor = 0.25;
       rutinas.forEach(r => {
-        if (r.series >= tope) return;
-        r.slots.forEach(s => { if (s.sets < 4 && r.minutos + costoSerie(EX[s.alts[0]]) <= minutos) { const g = ganancia(s.alts[0]); if (g > gMejor) { gMejor = g; mejor = [r, s]; } } });
+        r.slots.forEach(s => { if (s.sets < 4 && r.minutos + costoSerie(EX[s.alts[0]]) <= minutos) { const g = ganancia(s.alts[0], solo); if (g > gMejor) { gMejor = g; mejor = [r, s]; } } });
       });
       if (!mejor) break;
       const [r, s] = mejor;
       s.sets++; r.series++; r.minutos += costoSerie(EX[s.alts[0]]);
       Object.entries(aporte(s.alts[0], 1)).forEach(([m, v]) => { if (m in falta) falta[m] -= v; });
-    }
+    } };
+    if (foco.length) { rondas(foco); masSeries(foco); }
+    rondas(); masSeries();
 
     // compuestos pesados primero, aislados al final (el orden de la lista; se puede cambiar)
-    const peso = s => { const e = EX[s.alts[0]]; return (e.comp ? 0 : 2) + (e.fat === 'alta' ? 0 : 1) + (s.tipo === 'abdomen' ? 3 : 0); };
+    const peso = s => { const e = EX[s.alts[0]]; return (e.comp ? 0 : 2) + (e.b ? 0 : 1) + (s.tipo === 'abdomen' ? 3 : 0); };
     rutinas.forEach(r => r.slots.sort((a, b) => peso(a) - peso(b)));
 
     const semana = {};

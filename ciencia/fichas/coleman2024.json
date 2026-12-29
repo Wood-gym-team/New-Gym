@@ -1,0 +1,35 @@
+{
+ "clave": "coleman2024",
+ "titulo": "Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations",
+ "autores": [
+  "Coleman Max",
+  "Burke Ryan",
+  "Augustin Francesca",
+  "Piñero Alec",
+  "Maldonado Jaime",
+  "Fisher James P.",
+  "Israetel Michael",
+  "Androulakis Korakakis Patroklos",
+  "Swinton Paul",
+  "Oberlin Douglas",
+  "Schoenfeld Brad J."
+ ],
+ "anio": 2024,
+ "revista": "PeerJ",
+ "cita": "PeerJ. 2024 Jan 22;12:e16777. doi: 10.7717/peerj.16777",
+ "doi": "10.7717/peerj.16777",
+ "pmid": "38274324",
+ "pmcid": "PMC10809978",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10809978/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "39 personas entrenadas, 9 semanas",
+ "resultado": [
+  "Parar una semana completa a la mitad dio el mismo crecimiento y menos fuerza que seguir."
+ ],
+ "limites": "Fue parar del todo, no una semana de descarga.",
+ "lectura": "texto",
+ "texto": "textos/PMC10809978.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

@@ -1,0 +1,27 @@
+{
+ "clave": "martinfuentes2020",
+ "titulo": "Electromyographic activity in deadlift exercise and its variants. A systematic review",
+ "autores": [
+  "Martín-Fuentes Isabel",
+  "Oliva-Lozano José M.",
+  "Muyor José M."
+ ],
+ "anio": 2020,
+ "revista": "PLoS One",
+ "cita": "PLoS One. 2020 Feb 27;15(2):e0229507. doi: 10.1371/journal.pone.0229507",
+ "doi": "10.1371/journal.pone.0229507",
+ "pmid": "32107499",
+ "pmcid": "PMC7046193",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046193/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": "19 estudios",
+ "resultado": [
+  "En el peso muerto y sus variantes, la espalda baja y el cuádriceps se activan más que el glúteo mayor y el femoral. En el rumano, el femoral trabaja más que la espalda baja."
+ ],
+ "limites": "Mide activación.",
+ "lectura": "texto",
+ "texto": "textos/PMC7046193.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

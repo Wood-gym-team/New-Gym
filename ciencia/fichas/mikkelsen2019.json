@@ -1,0 +1,33 @@
+{
+ "clave": "mikkelsen2019",
+ "titulo": "Pragmatic Home-Based Exercise after Total Hip Arthroplasty - Silkeborg: Protocol for a prospective cohort study (PHETHAS-1)",
+ "autores": [
+  "Mikkelsen Lone Ramer",
+  "Madsen Merete Nørgaard",
+  "Rathleff Michael Skovdal",
+  "Thorborg Kristian",
+  "Rossen Camilla Blach",
+  "Kallemose Thomas",
+  "Bandholm Thomas"
+ ],
+ "anio": 2019,
+ "revista": "F1000Res",
+ "cita": "F1000Res. 2019 Jun 25;8:965. [Version 1] doi: 10.12688/f1000research.19570.1",
+ "doi": "10.12688/f1000research.19570.1",
+ "pmid": "31448107",
+ "pmcid": "PMC6694449",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6694449/",
+ "licencia": "no indicada",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Flexión de cadera de pie con la banda bajo el pie de apoyo y en el tobillo del otro: sube con la cadera y la rodilla dobladas todo lo posible, con el tronco derecho y tomándose de una mesa"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": null,
+ "mapa_postura": [
+  "cadera_banda"
+ ],
+ "otros_enlaces": []
+}

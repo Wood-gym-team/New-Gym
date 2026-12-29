@@ -1,0 +1,27 @@
+{
+ "clave": "svensson2022",
+ "titulo": "Textile electromyography electrodes reveal differences in lower limb muscle activation during loaded squats when comparing fixed and free barbell movement paths",
+ "autores": [
+  "Svensson Felicia",
+  "Aasa Ulrika",
+  "Strong Andrew"
+ ],
+ "anio": 2022,
+ "revista": "Front Sports Act Living",
+ "cita": "Front Sports Act Living. 2022 Nov 29;4:1021323. doi: 10.3389/fspor.2022.1021323",
+ "doi": "10.3389/fspor.2022.1021323",
+ "pmid": "36524056",
+ "pmcid": "PMC9745169",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9745169/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "estudio con electrodos en el short",
+ "resultado": [
+  "En la sentadilla libre el muslo trabaja algo más que en la Smith; el glúteo, igual."
+ ],
+ "limites": "Mide activación, no crecimiento.",
+ "lectura": "texto",
+ "texto": "textos/PMC9745169.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

@@ -1,0 +1,27 @@
+{
+ "clave": "dill2014",
+ "titulo": "Altered knee and ankle kinematics during squatting in those with limited weight-bearing-lunge ankle-dorsiflexion range of motion",
+ "autores": [
+  "Dill et al."
+ ],
+ "anio": 2014,
+ "revista": "J Athl Train",
+ "cita": "J Athl Train 2014",
+ "doi": "10.4085/1062-6050-49.3.29",
+ "pmid": "25144599",
+ "pmcid": "PMC4264643",
+ "url": "https://pubmed.ncbi.nlm.nih.gov/25144599/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": "40 adultos jóvenes",
+ "resultado": [
+  "Con más movilidad de tobillo la rodilla se dobla más: 113 contra 97 grados en la sentadilla con los brazos arriba, y 89 contra 77 en la de una pierna."
+ ],
+ "limites": "No midió músculos ni fuerza. Leído con un lector de páginas.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "tobillo_una_pierna"
+ ],
+ "otros_enlaces": []
+}

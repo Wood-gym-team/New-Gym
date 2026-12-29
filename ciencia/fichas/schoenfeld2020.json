@@ -1,0 +1,28 @@
+{
+ "clave": "schoenfeld2020",
+ "titulo": "Effects of range of motion on muscle development during resistance training interventions: A systematic review",
+ "autores": [
+  "Schoenfeld Brad J",
+  "Grgic Jozo"
+ ],
+ "anio": 2020,
+ "revista": "SAGE Open Med",
+ "cita": "SAGE Open Med. 2020 Jan 21;8:2050312120901559. doi: 10.1177/2050312120901559",
+ "doi": "10.1177/2050312120901559",
+ "pmid": "32030125",
+ "pmcid": "PMC6977096",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6977096/",
+ "licencia": "CC BY-NC",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Recorridos estudiados: sentadilla de 0 a 120 grados de rodilla, ejercicios de rodilla de 0 a 90"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": null,
+ "mapa_postura": [
+  "rodilla_recorrido"
+ ],
+ "otros_enlaces": []
+}

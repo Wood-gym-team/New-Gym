@@ -1,0 +1,29 @@
+{
+ "clave": "solstad2020",
+ "titulo": "A comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males",
+ "autores": [
+  "Solstad et al."
+ ],
+ "anio": 2020,
+ "revista": "J Sports Sci Med",
+ "cita": "J Sports Sci Med 2020",
+ "doi": null,
+ "pmid": "33239937",
+ "pmcid": null,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/33239937/",
+ "licencia": "con derechos o sin revisar",
+ "tipo": "estudio con personas",
+ "muestra": "17 hombres",
+ "resultado": [
+  "En el press trabajan más que en las aperturas con mancuernas: el pecho 16 %, el hombro 25 % y el tríceps 75 %. En las aperturas trabaja más el bíceps (76 %)."
+ ],
+ "limites": "Mide activación, no crecimiento. Leído con un lector de páginas.",
+ "lectura": "lector",
+ "texto": null,
+ "mapa_postura": [
+  "aperturas"
+ ],
+ "otros_enlaces": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7675616/"
+ ]
+}

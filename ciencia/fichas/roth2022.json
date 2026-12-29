@@ -1,0 +1,27 @@
+{
+ "clave": "roth2022",
+ "titulo": "Lean mass sparing in resistance-trained athletes during caloric restriction: the role of resistance training volume",
+ "autores": [
+  "Roth C.",
+  "Schoenfeld B. J.",
+  "Behringer M."
+ ],
+ "anio": 2022,
+ "revista": "Eur J Appl Physiol",
+ "cita": "Eur J Appl Physiol. 2022 Feb 11;122(5):1129–51. doi: 10.1007/s00421-022-04896-5",
+ "doi": "10.1007/s00421-022-04896-5",
+ "pmid": "35146569",
+ "pmcid": "PMC9012799",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9012799/",
+ "licencia": "CC BY",
+ "tipo": "revisión",
+ "muestra": "15 estudios",
+ "resultado": [
+  "Comiendo menos, los programas con 10 o más series semanales por músculo perdieron poco o nada de músculo; subir el volumen fue mejor que bajarlo."
+ ],
+ "limites": "Solo 4 de 15 estudios permitían contar series: los autores dicen que la evidencia no alcanza para concluir.",
+ "lectura": "texto",
+ "texto": "textos/PMC9012799.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

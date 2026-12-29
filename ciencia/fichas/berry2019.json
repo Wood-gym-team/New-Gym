@@ -1,0 +1,30 @@
+{
+ "clave": "berry2019",
+ "titulo": "The effect of high-intensity resistance exercise on lumbar musculature in patients with low back pain: a preliminary study",
+ "autores": [
+  "Berry David B.",
+  "Padwal Jennifer",
+  "Johnson Seth",
+  "Englund Erin K.",
+  "Ward Samuel R.",
+  "Shahidi Bahar"
+ ],
+ "anio": 2019,
+ "revista": "BMC Musculoskelet Disord",
+ "cita": "BMC Musculoskelet Disord. 2019 Jun 18;20:290. doi: 10.1186/s12891-019-2658-1",
+ "doi": "10.1186/s12891-019-2658-1",
+ "pmid": "31208400",
+ "pmcid": "PMC6580468",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6580468/",
+ "licencia": "CC BY",
+ "tipo": "estudio con personas",
+ "muestra": "14 pacientes con dolor lumbar, 10 semanas",
+ "resultado": [
+  "Extensión lumbar en máquina: mejoró la fuerza, pero los músculos lumbares no cambiaron de tamaño en promedio."
+ ],
+ "limites": "Son pacientes con dolor, no personas sanas.",
+ "lectura": "texto",
+ "texto": "textos/PMC6580468.txt",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

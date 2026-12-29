@@ -14,7 +14,7 @@ const enCola = f => { cola = cola.then(f).catch(e => { console.error(e); S.error
 const guardados = {};
 const filaRut = (r, k) => { r.slots.forEach(d => { if (!d.id) d.id = nuevoId(); }); return { id: r.id, nombre: r.name, orden: k, slots: r.slots.filter(d => !d.recup) }; };
 // Sesión en curso: queda en el celular (localStorage) para seguirla si el teléfono cierra la app.
-const SNAP = ['sesionId','logs','order','alt','chosen','extra','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','limiteNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','restDe','descansos','crono'];
+const SNAP = ['sesionId','logs','order','alt','chosen','extra','lugar','hoyEx','lugMas','sinLugar','semMas','semPuesta','view','startAt','pausedAt','pausedTotal','salidaAt','salidaNo','limiteNo','bi','units','restPref','si','fold','minutes','busy','pre','pesosIniciales','guiaSesion','lastAct','home','recupNo','pend','pendDia','pendListo','comDia','restAt','restEnd','restLen','restSlot','restEx','restFin','restAviso','restLog','restDe','descansos','crono'];
 // el modo ejemplo guarda su sesión en curso aparte, para no pisar la de la cuenta o el invitado
 // el modo pruebas también: su sesión en curso no pisa la real
 const claveSes = () => `gym-sesion-${PRUEBAS ? 'pruebas-' : ''}${DB && DB.cuenta.usuario() ? DB.cuenta.usuario().id : 'invitado'}`;
@@ -32,7 +32,7 @@ function guardarTodo() {
       if (RUT[S.rut]) { o.slots = RUT[S.rut].slots; o.rutNombre = RUT[S.rut].name; }
       if (RUT[S.rut] && RUT[S.rut].libre) o.libreRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots };
       if (RUT[S.rut] && RUT[S.rut].slots.some(d => d.recup)) o.recupSlots = RUT[S.rut].slots.filter(d => d.recup);
-      if (RUT[S.rut] && RUT[S.rut].auto) o.autoRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots };
+      if (RUT[S.rut] && RUT[S.rut].auto) o.autoRut = { id: RUT[S.rut].id, name: RUT[S.rut].name, slots: RUT[S.rut].slots, adap: RUT[S.rut].adap };
       localStorage.setItem(claveSes(), JSON.stringify(o));
     } else localStorage.removeItem(claveSes());
   } catch (e) { console.warn(e); }
@@ -117,7 +117,7 @@ async function leerRegistro() {
     // con las sesiones de ejemplo sumadas manda la regla de esa capa (lo real antes que lo de ejemplo)
     const u = EJEMPLO ? (await DB.series.ultimaVez(id, { sinSesion: sid }))?.series : ultimaDe(porEj.get(id), sid);
     const ss = (u || []).filter(x => !x.drop_de);
-    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => serieEnSeg(id, x.rir) ? null : x.rir ?? 2), corporal: usaCuerpo(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
+    EX[id].last = ss.length ? { w: kgDe(ss[ss.length - 1].peso, ss[ss.length - 1].unidad) ?? 0, ws: ss.map(x => kgDe(x.peso, x.unidad) ?? 0), r: ss.map(x => x.reps ?? 0), rir: ss.map(x => x.rir ?? null), corporal: usaCuerpo(id) ? ss.map(x => x.peso_corporal_kg) : undefined, pos: ss[0].posicion ?? null, jump: false } : null;
     if (ss.length) EX[id].last.jump = esSalto(id, EX[id].last.w, porEj.get(id).filter(x => x.sesion_id !== ss[0].sesion_id && x.hecha_en < ss[0].hecha_en), sid);
   }));
   const lunes = lunesDe(new Date()), desde = new Date(lunes); desde.setDate(desde.getDate() - 7 * 12);
@@ -128,11 +128,11 @@ async function leerRegistro() {
   calcActividad(historia); // rachas y calendario de Progreso
   const porSes = {};
   ser.forEach(x => { if (!x.drop_de) (porSes[x.sesion_id] = porSes[x.sesion_id] || []).push(x); });
-  BASE = {};
+  BASE = {}; BASE_DIR = {};
   ser.forEach(x => {
     if (x.drop_de || x.sesion_id === sid || new Date(x.hecha_en) < lunes) return;
     const e = EX[x.ejercicio_id]; if (!e) return;
-    e.p.forEach(m => BASE[m] = (BASE[m] || 0) + 1); e.s.forEach(m => BASE[m] = (BASE[m] || 0) + .5);
+    e.p.forEach(m => { BASE[m] = (BASE[m] || 0) + 1; BASE_DIR[m] = (BASE_DIR[m] || 0) + 1; }); e.s.forEach(m => BASE[m] = (BASE[m] || 0) + .5);
   });
   PEND = pendientesSemana(ses, ser, lunes, sid); PEND_LISTO = true;
   armarComodin();
@@ -175,7 +175,7 @@ async function cargarRutinas() {
   const idRut = RUT[S.rut] && RUT[S.rut].id; // se mira después de leer: puede haber cambiado mientras tanto
   const enSesion = (S.startAt || S.logs.length) && RUT[S.rut] ? RUT[S.rut].slots : null;
   const ed = S.edSheet && RUT[S.edRut], edId = ed && S.ed != null && ed.slots[S.ed] ? ed.slots[S.ed].id : null;
-  const lib = RUT.find(r => r.libre), aut = RUT.find(r => r.auto), borr = S.edNueva && RUT.find(r => r.id === S.edNueva);
+  const lib = RUT.find(r => r.libre), aut = RUT.filter(r => r.auto), borr = S.edNueva && RUT.find(r => r.id === S.edNueva);
   RUT.length = 0; Object.keys(guardados).forEach(k => delete guardados[k]);
   filas.forEach(f => {
     const slots = (f.slots || []).map(d => ({ ...d, alts: (d.alts || []).filter(a => EX[a]) })).filter(d => d.alts.length);
@@ -187,7 +187,7 @@ async function cargarRutinas() {
   if (borr && !RUT.some(r => r.id === borr.id)) RUT.push(borr);
   if (borr && S.edSheet) S.edRut = RUT.indexOf(borr);
   if (lib) RUT.push(lib);
-  if (aut) RUT.push(aut);
+  RUT.push(...aut);
   if (idRut) S.rut = Math.max(0, RUT.findIndex(r => r.id === idRut));
   if (enSesion) {
     if (RUT[S.rut] && RUT[S.rut].id === idRut) {
@@ -212,6 +212,7 @@ async function cargarAjustes() {
   if (!S.metasVer) META = metasDe(a.metas);
   ponerPerfil(a.perfil); S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {}; S.racha = a.racha || {}; if (!S.filVer) ponerFiltro(a.filtro);
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true; S.comodinNo = a.comodinNo || null;
+  S.temporada = a.temporada || null; S.semanas = a.semanas || {}; S.lugarBase = a.lugar || null; S.lugares = a.lugares || {}; S.rutLugar = a.rutLugar || {}; S.adapta = a.adapta || null;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
@@ -265,7 +266,7 @@ function restaurarSesion() {
   let o = null; try { o = JSON.parse(localStorage.getItem(claveSes())); } catch { o = null; }
   if (!o) return;
   if (o.libreRut && !RUT.some(r => r.id === o.libreRut.id)) RUT.push({ ...o.libreRut, libre: true, last: null });
-  if (o.autoRut && !RUT.some(r => r.id === o.autoRut.id)) { for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].auto) RUT.splice(i, 1); RUT.push({ ...o.autoRut, auto: true, last: null }); }
+  if (o.autoRut && !RUT.some(r => r.id === o.autoRut.id)) { for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].auto && !RUT[i].adap === !o.autoRut.adap) RUT.splice(i, 1); RUT.push({ ...o.autoRut, auto: true, last: null }); }
   let k = RUT.findIndex(r => r.id === o.rutId);
   // la rutina se borró desde otro dispositivo en pleno entrenamiento: con series marcadas se sigue, como un entrenamiento sin rutina
   if (k < 0 && o.slots && o.slots.length && (o.logs || []).length) k = RUT.push({ id: o.rutId, name: o.rutNombre, slots: o.slots, libre: true, last: null }) - 1;

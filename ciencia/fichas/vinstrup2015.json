@@ -1,0 +1,32 @@
+{
+ "clave": "vinstrup2015",
+ "titulo": "Core Muscle Activity, Exercise Preference, and Perceived Exertion during Core Exercise with Elastic Resistance versus Machine",
+ "autores": [
+  "Vinstrup Jonas",
+  "Sundstrup Emil",
+  "Brandt Mikkel",
+  "Jakobsen Markus D.",
+  "Calatayud Joaquin",
+  "Andersen Lars L."
+ ],
+ "anio": 2015,
+ "revista": "Scientifica (Cairo)",
+ "cita": "Scientifica (Cairo). 2015 Oct 18;2015:403068. doi: 10.1155/2015/403068",
+ "doi": "10.1155/2015/403068",
+ "pmid": "26557405",
+ "pmcid": "PMC4628648",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4628648/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": null,
+ "resultado": [
+  "Giro del tronco de pie con banda elástica y sentado en máquina, de un lado al otro y en forma controlada"
+ ],
+ "limites": "",
+ "lectura": "texto",
+ "texto": "textos/PMC4628648.txt",
+ "mapa_postura": [
+  "giro_pie"
+ ],
+ "otros_enlaces": []
+}
