@@ -20,6 +20,7 @@
 
 - **Planificación por temporada** (Franco: "planificar por temporada… macrociclo, mesociclo, microciclo y sesiones"): objetivo, experiencia, duración, días, tiempo y lugar. Bloques de 4 semanas, y semana normal, de descarga, corta o de vuelta. Usar las rutinas propias no cambia nada de ellas; armar nuevas guarda las de antes y se puede volver.
 - **Cambiar de lugar cambia los ejercicios de hoy, nunca la rutina guardada.** Mismos músculos y series.
+- **La persona elige quién arma el plan** (Francois, 2026-12-29: "lo más personalizado posible… que sea un mix de construcción de la app y del usuario"): la app, ella o entre los dos, y después cambia lo que quiera sin perder el plan. Lo que ella tocó no se rehace solo. La app da consejos con fuente y nunca bloquea; "Lo quiero así" los esconde. Detalle: `docs/planificacion.md`.
 - **Nada baja solo por cambiar:** un ejercicio nuevo entra al avance con lo que ya llevabas, y en una semana suave o mínima la meta también baja. Reemplaza que un ejercicio nuevo contara 0 % desde el principio (Franco, 2026-12-26).
 - **La app propone y la persona decide:** sumar series, volver de a poco o rehacer rutinas son tarjetas que se pueden rechazar.
 - «Bajar de peso» planifica solo el entrenamiento, no la comida (lo propuso Claude; falta que Franco lo confirme).

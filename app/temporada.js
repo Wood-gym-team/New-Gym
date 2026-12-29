@@ -74,10 +74,11 @@ function tempSubir() {
   return Object.keys(META).filter(m => plan[m] > 0 && (antes[m] || 0) >= Math.min(META[m][0], plan[m]) && plan[m] + 1 <= tope && !(avanceDe([m])?.pct < -.5) && tempSlot(m))
     .sort((a, b) => plan[a] - plan[b]).slice(0, 3);
 }
-const tempRuts = () => [0, 1, 2, 3, 4, 5, 6].flatMap(d => semIds(d)).map(id => RUT.find(r => r.id === id)).filter(Boolean);
+// sem: 7 listas de rutinas; sin ella, la semana guardada
+const tempRuts = sem => [0, 1, 2, 3, 4, 5, 6].flatMap(d => sem ? sem[d] : semIds(d)).map(id => RUT.find(r => r.id === id)).filter(Boolean);
 // series por músculo que pide la semana completa
-function tempPlan() {
-  const t = {}; tempRuts().forEach(r => r.slots.forEach(d => { const e = EX[d.alts[0]]; if (!e || d.recup) return; e.p.forEach(m => t[m] = (t[m] || 0) + d.sets); e.s.forEach(m => t[m] = (t[m] || 0) + d.sets * .5); }));
+function tempPlan(ruts = tempRuts()) {
+  const t = {}; ruts.forEach(r => r.slots.forEach(d => { const e = EX[d.alts[0]]; if (!e || d.recup) return; e.p.forEach(m => t[m] = (t[m] || 0) + d.sets); e.s.forEach(m => t[m] = (t[m] || 0) + d.sets * .5); }));
   return t;
 }
 const tempSlot = m => tempRuts().flatMap(r => r.slots).filter(d => EX[d.alts[0]]?.p.includes(m) && d.sets < 5).sort((a, b) => a.sets - b.sets)[0];
@@ -182,7 +183,7 @@ const tempSeries = f => f.obj === 'mantener' ? SERIES_MANTENER : SERIES_NIVEL[f.
 const tempMetas = f => Object.fromEntries(Object.keys(META_BASE).map(m => [m, [...tempSeries(f)]]));
 function tempArmar(f) {
   const k = lugarBase(), cat = Object.fromEntries(Object.entries(EX).filter(([, e]) => lugarOk(k, e) && (k === 'gym' && !lugarEq(k).eq.length || e.b || !e.dif)));
-  const p = ArmarRutina.armar({ dias: f.dias, minutos: f.min || SIN_TOPE, objetivo: f.obj === 'mantener' ? 'forma' : f.obj, series: tempSeries(f)[0], foco: [], ondula: f.obj === 'fuerza', ...armarRitmo() }, { EX: cat, META: tempMetas(f) });
+  const p = ArmarRutina.armar({ dias: Math.min(6, f.ds?.length || f.dias), minutos: f.min || SIN_TOPE, objetivo: f.obj === 'mantener' ? 'forma' : f.obj, series: tempSeries(f)[0], foco: f.foco || [], ondula: f.obj === 'fuerza', ...(f.modo === 'mix' ? { ya: tempPlan(tempMias(f)) } : {}), ...armarRitmo() }, { EX: cat, META: tempMetas(f) });
   if (k !== 'gym') p.rutinas.forEach(r => r.slots.forEach(d => { if (sinCarga(d.alts[0])) d.liv = true; }));
   return p;
 }
@@ -210,18 +211,20 @@ function tempAcortar(slots, max, plan) {
   return xs;
 }
 // las rutinas propias que pasan del máximo: [{ r, slots, antes, dps }]
-function tempLargas(max) {
+function tempLargas(max, sem) {
   if (!max) return [];
-  const plan = tempPlan();
-  return [...new Set(tempRuts())].filter(r => rutMins(r.slots) > max && r.slots.every(d => EX[d.alts[0]])).map(r => { const slots = tempAcortar(r.slots, max, plan); return { r, slots, antes: rutMins(r.slots), dps: rutMins(slots) }; });
+  const plan = tempPlan(tempRuts(sem));
+  return [...new Set(tempRuts(sem))].filter(r => rutMins(r.slots) > max && r.slots.every(d => EX[d.alts[0]])).map(r => { const slots = tempAcortar(r.slots, max, plan); return { r, slots, antes: rutMins(r.slots), dps: rutMins(slots) }; });
 }
 const entreTxt = ns => { const a = Math.min(...ns), b = Math.max(...ns); return a === b ? `${a} min` : `entre ${a} y ${b} min`; };
 function tempTiempoTxt(f) {
-  if (!f.nuevas) {
-    const xs = tempLargas(f.min), ns = tempRuts().map(r => rutMins(r.slots));
+  if (f.modo === 'yo') {
+    const xs = tempLargas(f.min, tempAsig(f)), ns = tempRuts(tempAsig(f)).map(r => rutMins(r.slots)); if (!ns.length) return '';
     return xs.length ? `Acortamos ${lista(xs.map(x => `${esc(x.r.name)} (de ${x.antes} a ${x.dps} min)`))}. Las originales quedan guardadas.` : `Tus rutinas duran ${entreTxt(ns)}.${f.min ? ' Ya caben.' : ''}`;
   }
-  const p = tempArmar(f), txt = `Tus sesiones durarían ${entreTxt(p.rutinas.map(minsArmado))}.`; if (!f.min) return txt;
+  if (!f.ds.length) return '';
+  const p = tempArmar(f); if (!p.rutinas.some(r => r.slots.length)) return '';
+  const txt = `${f.modo === 'mix' ? 'Las sesiones que arma la app' : 'Tus sesiones'} durarían ${entreTxt(p.rutinas.filter(r => r.slots.length).map(minsArmado))}.`; if (!f.min || f.modo === 'mix') return txt;
   const libre = tempArmar({ ...f, min: 0 }), bajo = Object.keys(META).filter(m => (p.semana[m] || 0) < Math.min(PISO_SEM, libre.semana[m] || 0));
   return bajo.length ? `${txt} <b class="ad-falta">Es poco tiempo: ${esc(lista(bajo.map(m => MUS[m].toLowerCase())))} ${bajo.length > 1 ? 'quedan' : 'queda'} con menos de ${PISO_SEM} series por semana. Suma minutos o días.</b>` : txt;
 }
@@ -239,26 +242,156 @@ function descHtml(t, a, p = '') {
 const fechaCorta = l => { const f = numDia(l); return `${f.getDate()} ${MESES_C[f.getMonth()]}`; };
 const rangoSem = l => { const a = numDia(l), b = numDia(l + 6); return `${a.getDate()}${a.getMonth() === b.getMonth() ? '' : ` ${MESES_C[a.getMonth()]}`} al ${b.getDate()} ${MESES_C[b.getMonth()]}`; };
 
+// ---------- Quién arma las rutinas ----------
+// La app, la persona o entre los dos (Francois 2026-12-29: «lo más personalizado posible»). Con todo se puede cambiar después.
+const TEMP_MODOS = {
+  app: ['La app', 'Te arma la semana. Después cambias lo que quieras.'],
+  yo: ['Yo', 'Usas tus rutinas o creas nuevas. La app te aconseja.'],
+  mix: ['Entre los dos', 'Pones tus rutinas y la app completa lo que falta.'],
+};
+// las 7 listas con las rutinas que la persona pone en el plan, y sus días
+const tempAsig = f => Array.from({ length: 7 }, (_, d) => ((f.asig || [])[d] || []).filter(id => RUT.some(r => r.id === id && !interna(r) && r.slots.length)));
+// las propias: en el formulario, las que puso; en un plan andando, las que no armó la app
+const tempMias = f => f.asig ? tempRuts(tempAsig(f)) : tempRuts().filter(r => !(f.rut || []).includes(r.id));
+const DIAS_ORDEN = [0, 2, 4, 1, 3, 5, 6];
+const tempLibres = (f, n) => { const a = tempAsig(f); return DIAS_ORDEN.filter(d => !a[d].length).slice(0, n).sort((x, y) => x - y); };
+function tempAsignaNueva(id) { const f = S.tempF, d = tempLibres(f, 1)[0]; if (d == null || !RUT.some(r => r.id === id && r.slots.length)) return; f.asig = tempAsig(f); f.asig[d].push(id); f.ds = f.modo === 'mix' ? f.ds.filter(x => x !== d) : f.ds; }
+const diasBtns = (a, p, on, quien, no = () => false) => `<div class="ad-dias" role="group" aria-label="${quien}">${DIAS_1.map((n, d) => `<button class="fil-chip${on(d) ? ' on' : ''}" data-a="${a}" data-v="${p}${d}" aria-pressed="${on(d)}" aria-label="${SEM_L[d]}${no(d) ? ', ya tienes una rutina' : ''}"${no(d) ? ' disabled' : ''}>${n}</button>`).join('')}</div>`;
+function tempMiasHtml(f) {
+  const a = tempAsig(f), todas = RUT.filter(r => !interna(r) && r.slots.length), va = r => a.some(l => l.includes(r.id)), ver = f.todas || !todas.some(va) ? todas : todas.filter(va), mas = todas.length - ver.length;
+  return `<section class="temp-q"><h2>${todas.length ? '¿Qué días haces cada una?' : 'Tus rutinas'}</h2>
+    ${todas.length ? '' : '<p class="small muted">Todavía no tienes rutinas. Crea la primera y vuelves aquí.</p>'}
+    ${ver.map(r => `<div class="temp-mia"><b>${esc(r.name)}</b> <span class="small muted">${plural(r.slots.length, 'ejercicio', 'ejercicios')} · ~${rutMins(r.slots)}&nbsp;min</span>${diasBtns('tempDia', `${r.id}:`, d => a[d].includes(r.id), `Días de ${esc(r.name)}`)}</div>`).join('')}
+    ${mas ? `<button class="btn ghost block" data-a="tempPon" data-v="todas:1">Ver ${mas > 1 ? `mis otras ${mas} rutinas` : 'mi otra rutina'}</button>` : ''}
+    <button class="btn block" data-a="tempRutNueva">${todas.length ? 'Crear otra rutina' : 'Crear mi primera rutina'}</button></section>`;
+}
+// La semana como queda: [{ d, n, slots, app }], con lo que pone la persona y lo que arma la app
+function tempSemanaDe(f) {
+  const xs = f.modo === 'app' ? [] : tempAsig(f).flatMap((l, d) => l.map(id => { const r = RUT.find(x => x.id === id); return { d, n: r.name, slots: r.slots }; }));
+  if (f.modo !== 'yo' && f.ds.length) { const p = tempArmar(f); f.ds.forEach((d, i) => { const r = p.rutinas[i % p.rutinas.length]; if (r.slots.length) xs.push({ d, n: r.n, slots: r.slots, app: true }); }); }
+  return xs.sort((a, b) => a.d - b.d);
+}
+const semanaEn7 = xs => Array.from({ length: 7 }, (_, d) => xs.filter(x => x.d === d));
+function tempSemanaHtml(f, xs) {
+  return xs.map((x, i) => { const on = f.ver === i, mins = x.app ? minsArmado(x) : rutMins(x.slots);
+    return `<div class="temp-dia"><button class="base-go" data-a="tempPon" data-v="ver:${i}" aria-expanded="${on}"><b class="temp-d">${SEM_L[x.d].slice(0, 3)}</b><span style="min-width:0"><b>${esc(x.n)}</b><span class="rut-meta small muted"><span>${plural(x.slots.length, 'ejercicio', 'ejercicios')}</span><span>~${mins}&nbsp;min</span>${f.modo === 'mix' ? `<span>${x.app ? 'De la app' : 'Tuya'}</span>` : ''}</span></span><span class="base-fl" aria-hidden="true">›</span></button>
+      ${on ? `<ol class="rut-exs">${x.slots.map(d => `<li><span>${esc(EX[d.alts[0]]?.n || d.name)}</span><span class="small muted nw">${d.sets} × ${rangoTxt(d, d.alts[0])}</span></li>`).join('')}</ol>` : ''}</div>`; }).join('');
+}
+// por qué todavía no se puede crear
+const tempFalta = (f, xs) => f.modo !== 'app' && !tempAsig(f).some(l => l.length) ? (f.modo === 'mix' ? 'Pon al menos una rutina tuya en un día, o elige que la arme la app.' : 'Pon al menos una rutina en un día.') : f.modo !== 'yo' && !f.ds.length ? 'Elige al menos un día para la app.' : !xs.length ? 'No alcanza para armar una rutina. Suma minutos o equipo.' : '';
+
 function tempNueva() {
-  const f = S.tempF, chip = (c, v, n, sub) => filChip('tempPon', `${c}:${v}`, n, String(f[c]) === String(v), sub), ruts = tempRuts().length, pausa = diasSinEntrenar();
+  const f = S.tempF, chip = (c, v, n, sub) => filChip('tempPon', `${c}:${v}`, n, String(f[c]) === String(v), sub), ruts = tempRuts().length, pausa = diasSinEntrenar(), edita = f.edita, act = tempActual()?.n || 1;
   const q = (t, cont, ayuda = '') => `<section class="temp-q"><h2>${t}</h2><div class="fil-chips">${cont}</div>${ayuda ? `<p class="small muted">${ayuda}</p>` : ''}</section>`;
-  const [lo, hi] = tempSeries(f), l = lunesHoy(), t = { ...f, inicio: claveDia(l) };
+  const [lo, hi] = tempSeries(f), l = edita ? numClave(S.temporada.inicio) : lunesHoy(), t = { ...f, inicio: claveDia(l) }, app = f.modo !== 'yo';
   const largo = f.sem <= 12 ? '' : f.nivel === 'principiante' ? ' Si estás empezando, te conviene hacer 3 meses y renovar.' : ' Es un marco: lo puedes cambiar cuando quieras.';
+  const xs = edita ? [] : tempSemanaDe(f), falta = edita ? '' : tempFalta(f, xs), ocupado = d => f.modo === 'mix' && tempAsig(f)[d].length > 0;
+  const cubre = f.modo === 'mix' && f.ds.length && !falta && !xs.some(x => x.app);
+  const foco = app ? `<section class="temp-q"><h2>¿Quieres priorizar algo?</h2><p class="small muted">Opcional, hasta 2. Suman series; con poco tiempo, salen de los demás músculos.</p><div class="fil-chips">${FOCO_GRUPOS.map(g => filChip('tempPon', `foco:${g.n}`, g.n, f.foco.includes(g.n))).join('')}</div></section>` : '';
   return `${q('¿Qué buscas?', Object.entries(TEMP_OBJ).map(([k, x]) => chip('obj', k, x[0])).join(''), TEMP_OBJ[f.obj][1])}
     ${q('¿Hace cuánto entrenas?', Object.entries(TEMP_NIVEL).map(([k, n]) => chip('nivel', k, n)).join(''))}
-    ${q('¿Cuánto dura el plan?', [[8, '2 meses'], [12, '3 meses', 'Recomendado'], [24, '6 meses'], [52, '1 año']].map(([k, n, s]) => chip('sem', k, n, s)).join(''), `Termina el ${fechaTxt(numDia(l + 7 * f.sem - 1))}.${largo}`)}
-    ${ruts ? q('¿Con qué rutinas?', chip('nuevas', 'false', 'Las mías') + chip('nuevas', 'true', 'Armar nuevas')) : ''}
-    ${f.nuevas ? `${q('¿Cuántos días por semana?', [2, 3, 4, 5, 6].map(n => chip('dias', n, String(n))).join(''))}
-      <section class="temp-q"><h2>¿Dónde entrenas?</h2><button class="lug-b" data-a="lugAbrir" data-v="base" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true">${lugarDe(lugarBase()).i}</svg><b>${lugarDe(lugarBase()).n}</b><span class="fold-chev" aria-hidden="true">›</span></button></section>` : ''}
-    <section class="temp-q"><h2>¿Cuánto tiempo tienes por sesión?</h2>${tiempoHtml(f.min, 'tempPon', 'min:')}<p class="small muted" aria-live="polite">${tempTiempoTxt(f)}</p></section>
-    <section class="temp-q"><h2>Semanas de descarga</h2>${descHtml(t, 'tempPon', 'desc:')}</section>
+    ${edita ? '' : `<section class="temp-q"><h2>¿Quién arma tus rutinas?</h2>${Object.entries(TEMP_MODOS).map(([k, [n, d]]) => `<button class="lug-e sem-op${f.modo === k ? ' on' : ''}" data-a="tempPon" data-v="modo:${k}" aria-pressed="${f.modo === k}"><span><b>${n}</b><small>${d}</small></span>${f.modo === k ? '<span class="lug-ok" aria-hidden="true">✓</span>' : ''}</button>`).join('')}</section>
+    ${f.modo === 'app' ? '' : tempMiasHtml(f)}
+    ${app ? `<section class="temp-q"><h2>${f.modo === 'mix' ? '¿Qué días completa la app?' : '¿Qué días puedes entrenar?'}</h2>${diasBtns('tempPon', 'dia:', d => f.ds.includes(d), 'Días', ocupado)}</section>
+      <section class="temp-q"><h2>¿Dónde entrenas?</h2><button class="lug-b" data-a="lugAbrir" data-v="base" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true">${lugarDe(lugarBase()).i}</svg><b>${lugarDe(lugarBase()).n}</b><span class="fold-chev" aria-hidden="true">›</span></button></section>` : ''}`}
+    ${foco}
+    ${edita && !app ? '' : `<section class="temp-q"><h2>¿Cuánto tiempo tienes por sesión?</h2>${tiempoHtml(f.min, 'tempPon', 'min:')}<p class="small muted" aria-live="polite">${edita ? '' : tempTiempoTxt(f)}</p></section>`}
+    ${q('¿Cuánto dura el plan?', [[8, '2 meses'], [12, '3 meses', 'Recomendado'], [24, '6 meses'], [52, '1 año']].filter(([k]) => k >= act).map(([k, n, s]) => chip('sem', k, n, s)).join(''), `Termina el ${fechaTxt(numDia(l + 7 * f.sem - 1))}.${largo}`)}
+    ${edita ? tempEditaTxt(f) : `<section class="temp-q"><h2>Semanas de descarga</h2>${descHtml(t, 'tempPon', 'desc:')}</section>
+    <div class="temp-res"><b>Así queda tu semana</b>${tempSemanaHtml(f, xs)}${cubre ? '<p class="small muted">Tus rutinas ya cubren lo que necesitas: la app no agrega nada.</p>' : ''}
+      ${xs.length ? '<p class="small muted">Nada queda fijo: después cambias ejercicios, series y días sin perder tu avance.</p>' : ''}</div>
+    ${f.modo === 'app' ? '' : consejosHtml(consejos(semanaEn7(xs), { ...f, min: 0 }), 'form')}
     <div class="temp-res"><b>Así queda tu plan</b>${tempTira(false, t)}${tempLeyenda(tempSemanas(t))}<ul class="small">
       <li>${plural(f.sem, 'semana', 'semanas')}, en bloques de ${BLOQUE}.</li>
-      <li>${f.nuevas ? `${plural(f.dias, 'día', 'días')} por semana. Tu meta parte en ${lo} series por músculo a la semana${f.obj === 'mantener' ? '' : ` y puede subir hasta ${hi}`}.` : 'Tus rutinas y tus metas siguen igual.'}</li>
+      <li>${app ? `Tu meta parte en ${lo} series por músculo a la semana${f.obj === 'mantener' ? '' : ` y puede subir hasta ${hi}`}.` : 'Tus rutinas y tus metas siguen igual.'}</li>
       ${pausa >= PAUSA_DIAS ? `<li>Llevas ${pausa} días sin entrenar: partes con dos semanas de vuelta.</li>` : ''}
-      ${f.nuevas && ruts ? '<li>Tus rutinas de ahora quedan guardadas. Si terminas el plan, puedes volver a tu semana anterior.</li>' : ''}</ul></div>
-    <button class="btn primary block" data-a="tempCrear">Empezar mi plan</button>
-    ${fuentesHtml(TEMP_OBJ[f.obj][2].concat('evans2019', 'nippard_series', 'nippard_descarga', 'rogerson2024'))}`;
+      ${f.modo === 'app' && ruts ? '<li>Tus rutinas de ahora quedan guardadas. Si terminas el plan, puedes volver a tu semana anterior.</li>' : ''}</ul></div>`}
+    ${falta ? `<p class="small ad-falta" role="status">${falta}</p>` : ''}
+    <button class="btn primary block" data-a="${edita ? 'tempGuardaCambios' : 'tempCrear'}"${falta ? ' disabled' : ''}>${edita ? 'Guardar cambios' : 'Empezar mi plan'}</button>
+    ${fuentesHtml(TEMP_OBJ[f.obj][2].concat('evans2019', 'nippard_series', 'nippard_descarga', 'rogerson2024', 'rauch2020', 'bazvalle2019'))}`;
+}
+
+// ---------- Cambiar el plan sin perder lo que la persona tocó ----------
+// Cómo dejó la app cada rutina que armó: si ya no calza, la persona la cambió y no se rehace
+const tempHuella = r => r.slots.map(d => [d.alts.join('/'), d.sets, d.reps.join('-')].join(':')).join('|');
+const tempTocada = id => { const r = RUT.find(x => x.id === id), h = S.temporada?.hue?.[id]; return !!r && h != null && h !== tempHuella(r); };
+const tempHuellas = (ids, antes = {}) => Object.fromEntries(ids.map(id => { const r = RUT.find(x => x.id === id); return [id, antes[id] ?? (r ? tempHuella(r) : '')]; }));
+// Rehace las que la app armó y nadie tocó. Las tocadas se quedan; con «lugar», solo cambian los ejercicios que ahí no se pueden hacer
+function tempRearmar(t, lugar) {
+  const p = tempArmar(t), tocadas = Object.fromEntries((t.rut || []).filter(tempTocada).map(id => [id, t.hue[id]]));
+  (t.rut || []).forEach((id, i) => {
+    const k = RUT.findIndex(r => r.id === id); if (k < 0 || enCurso(k)) return;
+    if (id in tocadas) {
+      if (!lugar) return;
+      const usados = new Set(RUT[k].slots.map(d => d.alts[0])); RUT[k].slots.forEach(d => { if (!EX[d.alts[0]] || lugarOk(lugarBase(), EX[d.alts[0]])) return; const x = lugarMejor(d, lugarBase(), usados); if (!x) return; usados.add(x); const propio = nombrePropio(d); d.alts = [x, ...d.alts.filter(y => y !== x)].slice(0, MAXALT); if (!propio) d.name = EX[x].n; });
+      return;
+    }
+    const r = p.rutinas[(t.k || [])[i] ?? i]; if (r?.slots.length) ponerSlots(RUT[k], slotsDe(r));
+  });
+  return tocadas;
+}
+function tempEditaTxt(f) {
+  const t = S.temporada, noms = ids => lista(ids.map(id => esc(RUT.find(r => r.id === id).name))), hay = (t.rut || []).filter(id => RUT.some(r => r.id === id)), si = tempCambia(f) ? hay.filter(id => !tempTocada(id)) : [], no = hay.filter(id => tempTocada(id));
+  return `<div class="temp-res"><b>Qué cambia</b><ul class="small">${si.length ? `<li>La app rehace ${noms(si)}.</li>` : ''}${no.length ? `<li>${noms(no)} ${no.length > 1 ? 'quedan' : 'queda'} como ${no.length > 1 ? 'las' : 'la'} dejaste.</li>` : ''}<li>${hay.length && !si.length ? 'Tus rutinas no cambian. ' : ''}Sigues en la semana ${tempActual()?.n || 1}, con tus mismos días y tu avance.</li></ul></div>`;
+}
+const tempCambia = f => { const t = S.temporada; return ['obj', 'nivel', 'min'].some(k => f[k] !== t[k]) || (f.foco || []).join() !== (t.foco || []).join(); };
+// Para deshacer: rutinas, plan y metas como estaban
+function tempCopia() {
+  const ruts = RUT.filter(r => !interna(r)).map(r => [r.id, JSON.stringify(r.slots)]), t = S.temporada, metas = metasPropias();
+  return () => { ruts.forEach(([id, s]) => { const k = RUT.findIndex(r => r.id === id); if (k >= 0 && !enCurso(k)) { const x = JSON.parse(s); RUT[k].slots.splice(0, RUT[k].slots.length, ...x); } }); META = metasDe(metas); S.temporada = t; enCola(() => DB.ajustes.guardar({ temporada: t, metas })); useDay(S.rut); rehacerPend(); guardarTodo(); render(); };
+}
+
+// ---------- Consejos ----------
+// Avisan con su fuente y nunca bloquean: la persona decide (Francois 2026-12-29: «si está haciendo algo mal, que la app le dé un
+// aviso o un consejo»). dias: 7 listas de { n | name, slots }. Dos días seguidos no se avisa: dieron lo mismo (Yang 2018).
+const TOPE_DIA = 11; // series de un músculo en un día: sobre unas 11 ya no se nota una mejora clara (Remmert 2025)
+// foco: zonas que pidió priorizar; esas pueden pasar del rango. De los rangos altos cuentan solo las series directas: las de apoyo
+// también suman, pero avisar por ellas sería exagerado (y contradiría lo que arma la app). Es criterio.
+function consejos(dias, { nivel, obj, min, foco = [] }) {
+  const suma = rs => tempPlan(rs), directas = rs => { const t = {}; rs.forEach(r => r.slots.forEach(d => { if (!d.recup) EX[d.alts[0]]?.p.forEach(m => t[m] = (t[m] || 0) + d.sets); })); return t; }, dir = directas(dias.flat());
+  const pedidos = new Set(FOCO_GRUPOS.filter(g => foco.includes(g.n)).flatMap(g => g.m)), plan = suma(dias.flat()), out = [], nom = ms => lista(ms.map(m => MUS[m].toLowerCase())), n = v => fmt(Math.round(v * 2) / 2);
+  if (!dias.flat().length) return out;
+  const poco = Object.keys(META).filter(m => (plan[m] || 0) < PISO_SEM);
+  if (poco.length) out.push({ k: 'falta', ms: poco, t: `Poco trabajo de ${nom(poco)}`, d: `${poco.length > 1 ? 'Tienen' : 'Tiene'} menos de ${PISO_SEM} series a la semana, el mínimo recomendado para crecer.`, f: 'iversen2021' });
+  dias.forEach((rs, d) => { const x = directas(rs), ms = Object.keys(x).filter(m => x[m] > TOPE_DIA); if (!ms.length) return;
+    const ya = out.find(c => c.k === 'dia' && c.ms.join() === ms.join()); if (ya) { ya.dias.push(d); ya.t = `${mayus(lista(ya.dias.map(y => SEM_L[y].toLowerCase())))}: mucho de ${nom(ms)}`; return; } // la misma rutina en dos días es un solo consejo
+    out.push({ k: 'dia', ms, dia: d, dias: [d], t: `${SEM_L[d]}: mucho de ${nom(ms)}`, d: `Son ${lista(ms.map(m => n(x[m])))} series. Sobre unas ${TOPE_DIA} en un mismo día casi no suman más: puedes pasar algunas a otro día.`, f: 'remmert2025' }); });
+  if (SERIES_NIVEL[nivel]) { const tope = m => Math.max(SERIES_NIVEL[nivel][1], META[m]?.[1] || 0), ms = Object.keys(dir).filter(m => META[m] && !pedidos.has(m) && dir[m] > tope(m)); if (ms.length) out.push({ k: 'tope', ms, t: `Muchas series de ${nom(ms)}`, d: `${lista(ms.map(m => `${n(dir[m])}`))} a la semana. Para tu experiencia bastan ${lista([...new Set(ms.map(tope))].map(x => `hasta ${x}`))}: más cansa y suma poco.`, f: 'nippard_series' }); }
+  if (obj === 'fuerza' && !dias.flat().some(r => r.slots.some(d => EX[d.alts[0]]?.comp && d.reps[1] <= 8))) out.push({ k: 'fuerza', ms: [], t: 'Ningún ejercicio pesado', d: 'Para ganar fuerza conviene hacer los ejercicios grandes con más peso, de 5 a 8 repeticiones.', f: 'acsm2026' });
+  if (min) dias.forEach((rs, d) => { const m = rutMins(rs.flatMap(r => r.slots)); if (rs.length && m > min + 5) out.push({ k: 'min', ms: [], dia: d, t: `${SEM_L[d]} dura más que tu máximo`, d: `Son unos ${m} min y pusiste ${horasTxt(min)}. Quita series o pasa ejercicios a otro día.` }); });
+  return out;
+}
+const consejoId = c => [c.k, c.dia ?? '', ...c.ms].join(':');
+const consejosDelPlan = () => { const t = S.temporada; return t ? consejos([0, 1, 2, 3, 4, 5, 6].map(d => semIds(d).map(id => RUT.find(r => r.id === id))), t).filter(c => !(t.oculta || []).includes(consejoId(c))) : []; };
+const consejoIr = c => { const id = semIds(c.dia).find(id => { const x = tempPlan([RUT.find(r => r.id === id)]); return !c.ms.length || x[c.ms[0]]; }); return RUT.findIndex(r => r.id === id); };
+// donde: 'form' (al crear el plan), 'plan' (Planificación) o 'ed' (Editar rutina)
+function consejosHtml(cs, donde) {
+  if (!cs.length) return '';
+  const bs = c => { const x = []; const b = (a, v, t) => x.push(`<button class="btn" data-a="${a}" data-v="${v}">${t}</button>`);
+    if (donde === 'form') { if (c.k === 'falta' && S.tempF.modo === 'yo') b('tempPon', 'modo:mix', 'Que la app complete'); }
+    else if (donde === 'plan') { if (c.k === 'falta') b('consPon', c.ms.join(), 'Agregarlo'); if (c.k === 'fuerza') b('consFuerza', '', 'Ajustar repeticiones'); if (c.dia != null && consejoIr(c) >= 0) b('rutEdit', consejoIr(c), 'Editar la rutina'); }
+    if (donde !== 'form' && S.temporada) x.push(`<button class="btn ghost" data-a="consNo" data-v="${consejoId(c)}">Lo quiero así</button>`);
+    return x.length ? `<div class="temp-bs">${x.join('')}</div>` : ''; };
+  return `<section class="temp-q cons"><h2>${cs.length > 1 ? 'Consejos' : 'Un consejo'}</h2>${donde === 'ed' ? '' : '<p class="small muted">Tú decides: el plan funciona igual.</p>'}${cs.map(c => `<div class="cons-1"><b>${c.t}</b><span class="small muted">${c.d}${c.f ? ` ${fuenteLink(c.f)}` : ''}</span>${bs(c)}</div>`).join('')}</section>`;
+}
+// Mientras edita: solo lo que tiene que ver con esa rutina. Sin día puesto, se mira sola
+function consejosRutHtml(r) {
+  if (!r?.slots.length || interna(r)) return '';
+  const ds = semDiasDe(r.id), t = S.temporada, nivel = t?.nivel || S.guia?.experiencia, suyos = new Set(Object.keys(tempPlan([r])));
+  const cs = ds.length ? consejos([0, 1, 2, 3, 4, 5, 6].map(d => semIds(d).map(id => RUT.find(x => x.id === id))), { nivel, obj: t?.obj, min: t?.min }) : consejos([[r], [], [], [], [], [], []], {}).filter(c => c.k === 'dia').map(c => ({ ...c, t: c.t.replace(/^Lunes: m/, 'M') }));
+  return consejosHtml(cs.filter(c => !(t?.oculta || []).includes(consejoId(c))).filter(c => c.dia != null ? !ds.length || (c.dias || [c.dia]).some(d => ds.includes(d)) : c.k === 'tope' && c.ms.some(m => suyos.has(m))), 'ed');
+}
+// Agrega lo que falta: primero una serie más donde ya se trabaja y, si no hay, un ejercicio en la rutina más corta
+function consejoAgregar(ms) {
+  const hechos = [];
+  ms.forEach(m => { for (let i = 0; i < 6 && (tempPlan()[m] || 0) < PISO_SEM; i++) {
+    const libres = [...new Set(tempRuts())].filter(r => !enCurso(RUT.indexOf(r))), d = libres.flatMap(r => r.slots).filter(d => EX[d.alts[0]]?.p.includes(m) && d.sets < 4).sort((a, b) => a.sets - b.sets)[0];
+    if (d) { d.sets++; continue; }
+    const r = [...libres].sort((a, b) => rutMins(a.slots) - rutMins(b.slots))[0]; if (!r) return;
+    const k = rutLugarDe(r), id = Object.keys(EX).filter(x => EX[x].p[0] === m && !EX[x].dif && !enSeg(x) && lugarOk(k, EX[x]) && !r.slots.some(d => d.alts.includes(x))).sort((x, y) => (EX[y].b ? 1 : 0) - (EX[x].b ? 1 : 0) || Parecido.seCarga(EX[y]) - Parecido.seCarga(EX[x]))[0]; if (!id) return;
+    r.slots.push({ ...nuevoSlot(id), sets: 2, alts: [id, ...Parecido.guardar(EX, id, [EX[id].g]).filter(x => lugarOk(k, EX[x]))] }); hechos.push([id, r.name]);
+  } });
+  return hechos;
 }
 const fuentesHtml = ks => `<details class="small fte"><summary>¿De dónde sale?</summary>${[...new Set(ks)].map(fuenteLink).join('')}</details>`;
 
@@ -327,6 +460,13 @@ function planCalendario() {
     ${b.map(planSemana1).join('')}
     <div class="legend pl-leg"><span><i class="pl-d ya"></i>Entrenaste</span><span><i class="pl-d va"></i>Toca entrenar</span></div></section>`;
 }
+// Las rutinas del plan, para cambiarlas desde aquí
+function planRutinas(t) {
+  const rs = [...new Set(tempRuts())], de = r => !(t.rut || []).includes(r.id) ? 'Tuya' : tempTocada(r.id) ? 'De la app, con tus cambios' : 'De la app';
+  return `<section class="temp-q"><h2>Tus rutinas</h2><p class="small muted">Cambia ejercicios, series o días cuando quieras. El plan sigue y tu avance no se pierde.</p>
+    ${rs.map(r => `<button class="lug-e sem-op" data-a="rutEdit" data-v="${RUT.indexOf(r)}" aria-label="Editar ${esc(r.name)}"><span><b>${esc(r.name)}</b><small>${mayus(lista(semDiasDe(r.id).map(d => SEM_L[d].toLowerCase())))} · ${de(r)}</small></span><span class="fold-chev" aria-hidden="true">›</span></button>`).join('')}
+    <div class="temp-bs"><button class="btn" data-a="tempRutNueva">Crear otra</button><button class="btn" data-a="entVer">Cambiar los días</button></div></section>`;
+}
 function planDatos(t) {
   const [lo, hi] = tempSeries(t), ruts = tempRuts(), ns = ruts.map(r => rutMins(r.slots)), dias = [0, 1, 2, 3, 4, 5, 6].filter(d => semIds(d).length), plan = tempPlan();
   const f = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
@@ -335,15 +475,17 @@ function planDatos(t) {
       ${f('Desde y hasta', `${fechaCorta(numClave(t.inicio))} al ${fechaCorta(tempFin(t))}`)}
       ${f('Días', dias.length ? mayus(lista(dias.map(d => SEM_L[d].toLowerCase()))) : 'Sin días puestos')}
       ${ns.length ? f('Cada sesión', `${mayus(entreTxt(ns))}${t.min ? `<br>Máximo ${horasTxt(t.min)}` : ''}`) : ''}
+      ${f('Rutinas', !t.rut ? 'Tuyas' : t.modo === 'mix' ? 'Tuyas y de la app' : 'De la app')}${t.foco?.length ? f('Prioridad', lista(t.foco)) : ''}
       ${f('Lugar', lugarDe(lugarBase()).n)}${t.rut ? f('Series por músculo', `De ${lo} a ${hi} por semana`) : ''}
       ${f('Al entrenar', { fuerza: 'Días pesados de 5 a 8 repeticiones y medios de 8 a 12', mantener: 'Mismo peso, pocas series' }[t.obj] || 'Primero más repeticiones, después más peso')}</dl></section>
     <details class="pl-mus"><summary>Series por músculo cada semana</summary><dl class="pl-dl">${Object.keys(MUS).filter(m => plan[m]).sort((a, b) => plan[b] - plan[a]).map(m => f(MUS[m], `${fmt(plan[m])}${META[m] ? ` <span class="muted">de ${META[m][0]}</span>` : ''}`)).join('')}</dl></details>
+    ${tempActual() ? '<button class="btn block" data-a="tempAjustar">Cambiar objetivo, duración o tiempo</button>' : ''}
     <section class="temp-q"><h2>Semanas de descarga</h2>${descHtml(t, 'tempDesc')}</section>`;
 }
 function tempContenido() {
   if (S.tempF) return tempNueva();
   const t = S.temporada;
-  if (!t) return `<div class="temp-cab"><b class="temp-n">Tu plan de entrenamiento</b></div><ul class="temp-que"><li>Dices qué buscas, cuántos días y cuánto rato.</li><li>La app te arma las rutinas o usa las tuyas.</li><li>Ves en un calendario qué toca cada día y cuándo recuperarte.</li></ul><button class="btn primary block" data-a="tempAbrir">Crear mi plan</button>`;
+  if (!t) return `<div class="temp-cab"><b class="temp-n">Tu plan de entrenamiento</b></div><ul class="temp-que"><li>Dices qué buscas, qué días y cuánto rato.</li><li>Las rutinas las arma la app, tú, o entre los dos.</li><li>Ves en un calendario qué toca cada día y cuándo recuperarte.</li></ul><button class="btn primary block" data-a="tempAbrir">Crear mi plan</button>`;
   const a = tempActual(), dif = tempOtroLugar(t), xs = tempSemanas(), falta = xs.filter(x => x.l > lunesHoy()).length;
   return `<div class="temp-cab"><span class="small muted">${TEMP_OBJ[t.obj][0]}</span><b class="temp-n">${a ? `Semana ${a.n} <small>de ${t.sem}</small>` : 'Plan terminado'}</b>
       <span class="small muted">${a ? `${SEM_TIPOS[a.tipo].s} · ${falta ? `quedan ${plural(falta, 'semana', 'semanas')}` : 'última semana'}` : `Fue hasta el ${fechaTxt(numDia(tempFin(t)))}`}</span></div>
@@ -351,7 +493,8 @@ function tempContenido() {
     ${a ? tempSubirHtml() + semanaLinea() : ''}
     ${dif ? tempRehacerHtml() : ''}
     ${a ? '' : '<button class="btn primary block" data-a="tempAbrir">Crear otro plan</button>'}
-    ${planCalendario()}${planDatos(t)}
+    ${a ? consejosHtml(consejosDelPlan(), 'plan') : ''}
+    ${planCalendario()}${a ? planRutinas(t) : ''}${planDatos(t)}
     ${fuentesHtml(TEMP_OBJ[t.obj][2].concat('evans2019', 'nippard_descarga', 'rogerson2024', 'coleman2024'))}
     ${S.tempFinConf ? `<div class="note warn"><b>¿Terminar el plan?</b><span>Tus entrenamientos y rutinas se conservan.</span></div><button class="btn block" data-a="tempTerminar" data-v="no">Seguir con mi plan</button>${t.semAntes ? '<button class="btn block" data-a="tempTerminar" data-v="antes">Terminar y volver a mi semana anterior</button>' : ''}<button class="btn block" data-a="tempTerminar" data-v="si">${t.semAntes ? 'Terminar y dejar mi semana así' : 'Terminar'}</button>` : '<button class="btn ghost block" data-a="tempTerminar">Terminar el plan</button>'}`;
 }
@@ -359,7 +502,7 @@ function tempContenido() {
 const planTabs = () => `<div class="seg ent-seg" role="group" aria-label="Qué ver">${[[null, 'Rutinas'], ['plan', 'Planificación']].map(([k, n]) => `<button class="${S.entVer === k || !k && !S.entVer ? 'on' : ''}" data-a="entVer" data-v="${k || ''}" aria-pressed="${k ? S.entVer === k : !S.entVer}">${n}</button>`).join('')}</div>`;
 // Las rutinas de la temporada se armaron para otro lugar. Con una de ellas en curso se espera: no se cambia a mitad de camino
 const tempOtroLugar = t => !!t.rut && t.lugar !== lugarBase() && !t.rut.some(id => enCurso(RUT.findIndex(r => r.id === id)));
-const tempRehacerHtml = () => `<section class="inicio-seccion temp-aviso"><b>Ahora entrenas en ${lugarDe(lugarBase()).n.toLowerCase()}</b><span class="small muted">Tus rutinas se armaron para ${lugarDe(S.temporada.lugar).n.toLowerCase()}. Rehacerlas cambia sus ejercicios por otros para tu equipo; tus días, tus series y tu avance siguen.</span>
+const tempRehacerHtml = () => `<section class="inicio-seccion temp-aviso"><b>Ahora entrenas en ${lugarDe(lugarBase()).n.toLowerCase()}</b><span class="small muted">Tus rutinas se armaron para ${lugarDe(S.temporada.lugar).n.toLowerCase()}. Rehacerlas cambia sus ejercicios por otros para tu equipo; tus días, tus series y tu avance siguen.${S.temporada.rut.some(tempTocada) ? ' En las que tú cambiaste, solo lo que ahí no se puede hacer.' : ''}</span>
     <div class="temp-bs"><button class="btn" data-a="tempRehacer">Rehacer mis rutinas</button><button class="btn ghost" data-a="tempRehacer" data-v="no">Dejarlas así</button></div></section>`;
 function tempSubirHtml() {
   const ms = tempSubir(); if (!ms.length) return '';
@@ -392,38 +535,66 @@ function ponerSlots(r, nuevos) {
 const TEMP_ACC = {
   tempAbrir() {
     const ex = S.guia?.experiencia;
-    S.tempF = { obj: 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, dias: 3, min: tempRuts().length ? 0 : 60, desc: null, nuevas: !tempRuts().length }; S.tiempoOtro = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.entVer = 'plan'; S.pag = 'temporada'; window.scrollTo(0, 0);
+    const hay = tempRuts().length; S.tempF = { obj: 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, ds: [...TEMP_DIAS[3]], min: hay ? 0 : 60, desc: null, modo: hay ? 'yo' : 'app', foco: [], asig: Array.from({ length: 7 }, (_, d) => semIds(d)) }; S.tiempoOtro = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.entVer = 'plan'; S.pag = 'temporada'; window.scrollTo(0, 0);
   },
   tempPon(v) {
     const [c, x] = v.split(':'), f = S.tempF; if (!f) return;
     if (c === 'obj' && TEMP_OBJ[x]) f.obj = x; else if (c === 'nivel' && TEMP_NIVEL[x]) f.nivel = x;
-    else if (c === 'nuevas') f.nuevas = x === 'true'; else if (['sem', 'dias'].includes(c)) f[c] = +x; else if (c === 'min') f.min = tiempoOk(x);
+    else if (c === 'modo' && TEMP_MODOS[x] && x !== f.modo) { f.modo = x; f.ver = null; f.ds = x === 'mix' ? tempLibres(f, Math.max(1, Math.min(3, 4 - tempAsig(f).filter(l => l.length).length))) : [...TEMP_DIAS[3]]; if (x !== 'yo' && !f.min && !S.tiempoOtro) f.min = 60; }
+    else if (c === 'dia') { f.ds = f.ds.includes(+x) ? f.ds.filter(d => d !== +x) : [...f.ds, +x].sort((a, b) => a - b); f.ver = null; }
+    else if (c === 'foco') { f.foco = f.foco.includes(x) ? f.foco.filter(z => z !== x) : f.foco.length < 2 ? [...f.foco, x] : f.foco; if (f.foco.length === 2 && !f.foco.includes(x)) avisoBreve('Puedes elegir hasta 2'); f.ver = null; }
+    else if (c === 'ver') f.ver = f.ver === +x ? null : +x; else if (c === 'todas') f.todas = true; else if (c === 'sem') f.sem = +x; else if (c === 'min') f.min = tiempoOk(x);
     else if (c === 'desc' && DESCARGA_CADA.includes(+x)) f.desc = +x;
   },
+  tempDia(v) { const f = S.tempF, i = v.lastIndexOf(':'), id = v.slice(0, i), d = +v.slice(i + 1); if (!f) return; f.asig = tempAsig(f); f.asig[d] = f.asig[d].includes(id) ? f.asig[d].filter(x => x !== id) : [...f.asig[d], id]; if (f.modo === 'mix' && f.asig[d].length) f.ds = f.ds.filter(x => x !== d); f.ver = null; },
+  // crear una rutina propia sin salir del plan: al volver ya tiene un día puesto
+  tempRutNueva() {
+    RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); const libre = [...DIAS_ORDEN].find(d => !semIds(d).length);
+    S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.edNueva = RUT[S.edRut].id; S.edNuevaDia = S.tempF ? null : libre ?? 5;
+  },
+  tempAjustar() { const t = S.temporada; if (!t) return; S.tempF = { ...t, modo: t.modo || (t.rut ? 'app' : 'yo'), foco: [...(t.foco || [])], min: t.min || 0, edita: true }; S.tiempoOtro = false; S.pag = 'temporada'; window.scrollTo(0, 0); },
+  tempGuardaCambios() {
+    const f = S.tempF, t = S.temporada; if (!f?.edita || !t) return;
+    const volver = tempCopia(), cambia = tempCambia(f), u = { ...t, obj: f.obj, nivel: f.nivel, sem: f.sem, min: f.min, foco: f.foco }, semanas = tempFijar(), sube = { semanas };
+    if (cambia && t.rut) { META = tempMetas(u); sube.metas = metasPropias(); u.mas = {}; const tocadas = tempRearmar(u); u.hue = tempHuellas(t.rut, tocadas); useDay(S.rut); }
+    sube.temporada = S.temporada = u; S.tempF = null; enCola(() => DB.ajustes.guardar(sube)); rehacerPend(); armarComodin(); TEMP_ACC.tempVer(); avisoBreve('Plan actualizado', volver);
+  },
+  consNo(v) { const t = S.temporada; if (t) tempGuardar({ ...t, oculta: [...new Set([...(t.oculta || []), v])] }); },
+  consPon(v) {
+    const volver = tempCopia(), ms = v.split(',').filter(m => MUS[m]), antes = tempPlan(), xs = consejoAgregar(ms), dps = tempPlan(); useDay(S.rut); rehacerPend();
+    if (!ms.some(m => (dps[m] || 0) > (antes[m] || 0))) return avisoBreve('Con tu equipo no hay un ejercicio para eso');
+    avisoBreve(xs.length ? `Agregado: ${lista(xs.map(([id]) => EX[id].n))}` : 'Series agregadas', volver);
+  },
+  // el primer ejercicio grande de cada rutina pasa a ser el pesado
+  consFuerza() { const volver = tempCopia(); [...new Set(tempRuts())].forEach(r => { const d = r.slots.find(d => EX[d.alts[0]]?.comp && !enSeg(d.alts[0]) && Parecido.seCarga(EX[d.alts[0]])); if (d) { d.reps = [5, 8]; delete d.liv; } }); useDay(S.rut); rehacerPend(); avisoBreve('Repeticiones ajustadas', volver); },
   tempCrear() {
-    const f = S.tempF; if (!f) return;
-    const l = lunesHoy(), pausa = diasSinEntrenar(), semanas = tempFijar(), t = { obj: f.obj, nivel: f.nivel, sem: f.sem, min: f.min, desc: descCada(f), inicio: claveDia(l) }, sube = { semanas };
+    const f = S.tempF; if (!f || f.edita || tempFalta(f, tempSemanaDe(f))) return;
+    const l = lunesHoy(), pausa = diasSinEntrenar(), semanas = tempFijar(), t = { obj: f.obj, nivel: f.nivel, sem: f.sem, min: f.min, desc: descCada(f), inicio: claveDia(l), modo: f.modo }, sube = { semanas };
     if (pausa >= PAUSA_DIAS) { semanas[claveDia(l)] = 'vuelta1'; semanas[claveDia(l + 7)] = 'vuelta2'; }
-    if (f.nuevas) {
-      const p = tempArmar(f), ids = guardarRutinas(p.rutinas);
-      Object.assign(t, { rut: ids, dias: f.dias, lugar: lugarBase(), metasAntes: metasPropias() });
-      t.semAntes = S.semana || [];
-      S.semana = Array.from({ length: 7 }, () => []); TEMP_DIAS[f.dias].forEach((d, i) => S.semana[d].push(ids[i % ids.length]));
-      META = tempMetas(f); sube.metas = metasPropias(); sube.semana = S.semana;
-    } else if (tempLargas(f.min).length) {
+    // lo que arma la app se calcula antes de tocar la semana: en la mezcla mira qué cubren las rutinas propias
+    const p = f.modo === 'yo' ? null : tempArmar(f), asig = f.modo === 'app' ? Array.from({ length: 7 }, () => []) : tempAsig(f), antes = S.semana || [];
+    if (JSON.stringify(asig) !== JSON.stringify(semNorm(antes).map((_, d) => semIds(d)))) { t.semAntes = antes; sube.semana = asig; }
+    S.semana = asig;
+    if (f.modo !== 'app' && tempLargas(f.min).length) {
       // copias más cortas de las rutinas que pasan del máximo; las originales no cambian y se puede volver a la semana de antes
       const nuevo = {}, lug = { ...(S.rutLugar || {}) };
       tempLargas(f.min).forEach(({ r, slots }) => {
         const id = nuevoId(), at = RUT.findIndex(interna), i = at < 0 ? RUT.length : at; nuevo[r.id] = id; if (lug[r.id]) lug[id] = lug[r.id];
         RUT.splice(i, 0, { id, name: `${r.name} · ${f.min} min`, last: null, slots: slots.map(d => ({ ...d, id: nuevoId(), alts: [...d.alts], reps: [...d.reps] })) }); if (S.rut >= i) S.rut++;
       });
-      t.semAntes = S.semana || []; S.semana = Array.from({ length: 7 }, (_, d) => semIds(d).map(id => nuevo[id] || id));
+      t.semAntes = antes; S.semana = Array.from({ length: 7 }, (_, d) => semIds(d).map(id => nuevo[id] || id));
       sube.semana = S.semana; sube.rutLugar = S.rutLugar = lug;
+    }
+    if (p?.rutinas.some(r => r.slots.length)) {
+      const con = p.rutinas.map((r, k) => ({ r, k })).filter(x => x.r.slots.length), ids = guardarRutinas(con.map(x => x.r)), idDe = Object.fromEntries(con.map((x, i) => [x.k, ids[i]]));
+      Object.assign(t, { rut: ids, k: con.map(x => x.k), ds: f.ds, foco: f.foco, lugar: lugarBase(), metasAntes: metasPropias(), semAntes: antes, hue: tempHuellas(ids) });
+      f.ds.forEach((d, i) => { const id = idDe[i % p.rutinas.length]; if (id) S.semana[d].push(id); });
+      META = tempMetas(f); sube.metas = metasPropias(); sube.semana = S.semana;
     }
     sube.temporada = S.temporada = t; S.semanas = semanas; S.tempF = null;
     enCola(() => DB.ajustes.guardar(sube)); rehacerPend(); armarComodin(); TEMP_ACC.tempVer();
     // creado a mitad de semana, sin haber entrenado: los días que ya pasaron no quedan como faltas, se reparten en los que quedan
-    const hoy = hoyDia(), ds = f.nuevas ? TEMP_DIAS[f.dias] : [], quedan = ds.filter(d => d >= hoy);
+    const hoy = hoyDia(), ds = t.rut ? [0, 1, 2, 3, 4, 5, 6].filter(d => semIds(d).length) : [], quedan = ds.filter(d => d >= hoy);
     if (quedan.length < ds.length && !ACTIV.sem.has(l)) { adaptaCon([...new Set([hoy, ...quedan])], f.min || 60, { parte: hoy }); avisoBreve('Tu plan está listo. Esta semana parte hoy.'); } else avisoBreve('Tu plan está listo');
   },
   tempTipo(v) {
@@ -457,17 +628,17 @@ const TEMP_ACC = {
     const ms = tempSubir(), t = S.temporada; if (!t) return;
     const mas = { ...(t.mas || {}) }; // lo que se ha ido sumando, para no perderlo si se rehacen las rutinas
     if (v !== 'no') avisoBreve(`Sumada 1 serie de ${lista(ms.map(m => MUS[m].toLowerCase()))}`);
+    const tocadas = Object.fromEntries((t.rut || []).filter(tempTocada).map(id => [id, t.hue[id]]));
     if (v !== 'no') ms.forEach(m => { const d = tempSlot(m); if (d) { d.sets++; mas[m] = (mas[m] || 0) + 1; } });
-    tempGuardar({ ...t, mas, subida: claveDia(lunesHoy()) }); rehacerPend();
+    tempGuardar({ ...t, mas, ...(t.rut ? { hue: tempHuellas(t.rut, tocadas) } : {}), subida: claveDia(lunesHoy()) }); rehacerPend();
   },
   // Cambió el lugar de siempre: las mismas rutinas (mismo id, mismos días), con ejercicios para el equipo nuevo
   tempRehacer(v) {
     const t = S.temporada; if (!t?.rut) return;
     if (v !== 'no') {
-      const p = tempArmar(t);
-      t.rut.forEach((id, i) => { const k = RUT.findIndex(r => r.id === id), r = p.rutinas[i]; if (k < 0 || !r || !r.slots.length || enCurso(k)) return; ponerSlots(RUT[k], slotsDe(r)); });
+      const tocadas = tempRearmar(t, true);
       Object.entries(t.mas || {}).forEach(([m, n]) => { for (; n > 0; n--) { const d = tempSlot(m); if (d) d.sets++; } });
-      useDay(S.rut);
+      useDay(S.rut); tempGuardar({ ...t, lugar: lugarBase(), hue: tempHuellas(t.rut, tocadas) }); rehacerPend(); return;
     }
     tempGuardar({ ...t, lugar: lugarBase() }); rehacerPend();
   },

@@ -36,6 +36,34 @@ Un año es el largo clásico de un macrociclo (Evans 2019), como marco y no como
 
 «Lo que dure», sin máximo, o cualquier máximo entre 15 minutos y 5 horas. Al armar rutinas se muestra cuánto durarían y se avisa si algún músculo queda con menos de 4 series semanales (Iversen 2021). Con rutinas propias que pasan del máximo se crean **copias más cortas**: sale primero la serie del músculo mejor cubierto en la semana (el orden es criterio). Las originales no cambian y al terminar el plan se puede volver.
 
+## Quién arma las rutinas (Francois, 2026-12-29)
+
+«Lo más personalizado posible»: al crear el plan se elige, y después todo se puede cambiar.
+
+| Opción | Qué pone la persona | Qué pone la app |
+|---|---|---|
+| La app | Días, minutos, lugar y hasta 2 zonas a priorizar | Las rutinas |
+| Yo | Sus rutinas y qué día va cada una; puede crear una sin salir | Calendario, descargas y consejos |
+| Entre los dos | Sus rutinas y los días que completa la app | Rutinas con lo que falta, contando lo que las propias ya cubren |
+
+- **Cambiar después no rompe el plan.** Desde Planificación se editan rutinas y días, y se cambia objetivo, experiencia, tiempo, prioridad y duración sin volver a la semana 1.
+- **Lo que tocó la persona no se rehace.** La app guarda cómo dejó cada rutina (`temporada.hue`). Al cambiar el objetivo rehace solo las que nadie tocó. Al cambiar de lugar, en las tocadas cambia solo lo que ahí no se puede hacer. Hay «Deshacer».
+- **Elegir uno mismo rinde parecido** (Rauch 2020, 17 personas, solo resumen; Baz-Valle 2019, 19 personas, donde rotar los ejercicios también subió la motivación). Que en la mezcla cada día de la app trabaje la mitad del cuerpo que más falta es criterio.
+
+## Consejos
+
+Avisan, dicen de dónde salen y **nunca bloquean**. Se ven al crear el plan, en Planificación y al editar una rutina. «Lo quiero así» los esconde.
+
+| Consejo | Cuándo | Fuente |
+|---|---|---|
+| Poco trabajo de un músculo | Menos de 4 series por semana. «Agregarlo» lo suma | Iversen 2021 |
+| Mucho en un día | Más de 11 series directas | Remmert 2025 |
+| Muchas en la semana | Más del rango de tu experiencia, o de tu propia meta si es más alta. No sale en lo que pediste priorizar | Jeff Nippard |
+| Ningún ejercicio pesado | Objetivo fuerza y nada de 5 a 8 repeticiones | ACSM 2026 |
+| El día pasa de tu máximo | Más de 5 minutos sobre lo que pusiste | Tu propio dato |
+
+Los dos de «mucho» cuentan solo series directas: es criterio, para no avisar de más. No se avisa por entrenar días seguidos, porque dio lo mismo (Yang 2018).
+
 ## Dónde se ve
 
 Al empezar un plan, Entrenamiento tiene dos partes: **Rutinas** y **Planificación** (Franco, 2026-12-29). Ahí están la semana en curso, el calendario por bloques, lo que toca cada día, los datos del plan y las descargas. «¿Cansado o con poco tiempo esta semana?» reemplaza los botones Normal, Suave y Mínima.

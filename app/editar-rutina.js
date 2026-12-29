@@ -196,6 +196,7 @@ function viewRutina() {
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}
     ${DAY.length ? '<button class="btn ghost block" data-a="pickOpen" data-v="new">+ Agregar ejercicio</button>' : edVaciaHtml()}
+    ${consejosRutHtml(RUT[S.edRut])}
     <!-- Listo va abajo, donde queda el dedo al terminar, y lejos de Eliminar (Italo 2026-12-14). Sin ejercicios no hay nada que aceptar -->
     ${DAY.length ? '<button class="btn primary block ed-listo" data-a="edClose">Listo</button>' : ''}
     ${S.edNueva && RUT[S.edRut] && RUT[S.edRut].id === S.edNueva ? (S.rutCancConf ? `<div class="note warn ed-quitar"><b>¿Seguro que quieres cancelar?</b> Se borra esta rutina nueva con lo que le agregaste.</div>
@@ -221,7 +222,7 @@ const EDITAR_ACC = {
     // rutina recién creada que se cierra sin ejercicios (Listo, ✕ o atrás): no se guarda (Italo 2026-12-14)
     if (S.edNueva) { const k = RUT.findIndex(r => r.id === S.edNueva); S.edNueva = null;
       if (k >= 0 && !RUT[k].slots.length) { S.empNueva = null; quitarRutina(k); return; }
-      if (k >= 0 && S.edNuevaDia != null) { semPoner(RUT[k].id, S.edNuevaDia); semGuardar(); } S.edNuevaDia = null; }
+      if (k >= 0 && S.edNuevaDia != null) { semPoner(RUT[k].id, S.edNuevaDia); semGuardar(); } S.edNuevaDia = null; if (k >= 0 && S.tempF) tempAsignaNueva(RUT[k].id); }
     // rutina creada desde "Empezar entrenamiento": al cerrar Editar se entra a la sesión si ya tiene ejercicios
     if (S.empNueva) { const k = RUT.findIndex(r => r.id === S.empNueva); S.empNueva = null;
       if (k >= 0 && RUT[k].slots.length) { guardarTodo(); act('empGo', k); return true; } }

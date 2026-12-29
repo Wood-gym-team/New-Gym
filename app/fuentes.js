@@ -27,6 +27,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/",
 "c": "texto completo"
 },
+"bazvalle2019": {
+"a": "Baz-Valle et al. 2019",
+"t": "estudio con personas",
+"m": "19 hombres entrenados, 8 semanas",
+"r": "Cambiar los ejercicios en cada sesión dio las mismas ganancias que mantenerlos fijos, y subió la motivación.",
+"l": "Pocas semanas y solo hombres.",
+"u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6934277/",
+"c": "texto completo"
+},
 "bell2023": {
 "a": "Bell et al. 2023",
 "t": "consenso de expertos",
@@ -639,6 +648,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/",
 "c": "texto completo"
 },
+"rauch2020": {
+"a": "Rauch Jacob T. 2020",
+"t": "experimento",
+"m": "17 hombres entrenados, 9 semanas, 3 veces por semana",
+"r": "Quienes eligieron sus ejercicios subieron 2,47 % de masa magra y los del plan fijo, 1,37 %. La fuerza subió parecido en los dos.",
+"l": "Pocas personas y solo hombres con experiencia. La ficha nombra a 3 de los 10 autores. La diferencia entre grupos es chica.",
+"u": "https://pubmed.ncbi.nlm.nih.gov/29016481/",
+"c": "solo el resumen"
+},
 "refalo2022": {
 "a": "Refalo Martin et al. 2022",
 "t": "metaanálisis",
@@ -1163,6 +1181,26 @@ const NUMEROS = {
 "nippard_espalda",
 "iversen2017",
 "lopes2019"
+]
+},
+"tope_dia_consejo": {
+"q": "Cuándo avisa que son muchas series en un día",
+"v": "Más de 11 de un músculo",
+"e": "fuente",
+"n": "Sobre unas 11 ya no se nota una mejora clara. Es un consejo, no un límite. Contar solo las directas para avisar es criterio.",
+"f": [
+"remmert2025",
+"schoenfeld_sesion"
+]
+},
+"elegir": {
+"q": "Elegir tus ejercicios o que los elija la app",
+"v": "Resultados parecidos",
+"e": "fuente",
+"n": "En gente entrenada, elegir los ejercicios dio fuerza y músculo parecidos a un plan fijo. Son estudios chicos y de pocas semanas.",
+"f": [
+"rauch2020",
+"bazvalle2019"
 ]
 }
 };

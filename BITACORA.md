@@ -108,6 +108,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-29 · Claude (hilo "Planificar Woodgym basada en ciencia") · Plan a la medida: la app, tú o entre los dos
+
+- **Por qué:** Francois quiere que la planificación sea según cada persona: armar sus rutinas, que las arme la app o una mezcla, cambiarlas a gusto y recibir un aviso si algo está mal.
+- **Qué:** al crear el plan se elige quién arma las rutinas, qué días y qué priorizar, y se ve la semana antes de empezar. Desde Planificación se cambian rutinas, días y objetivo sin partir de cero, y no se rehace lo que tocó la persona. Consejos con fuente que no bloquean, también al editar una rutina.
+- **Corregido:** cambiar de lugar rehacía todas las rutinas de la app y borraba los cambios de la persona.
+- **Pendiente:** que Francois lo pruebe y decida si se publica el PR 261. El largo del formulario se podría revisar con uso real.
+
 ## 2026-12-29 · Claude (hilo "Planificar Woodgym basada en ciencia") · Reemplazos: los de banda y sin carga van después
 
 - **Por qué:** Francois vio raro que para el jalón al pecho saliera el jalón con banda antes que las dominadas. El porcentaje mide el gesto y la banda lo copia mejor; no miraba si se le puede ir subiendo el peso.

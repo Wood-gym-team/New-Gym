@@ -471,6 +471,51 @@
    },
    "nota": "Con el mismo esfuerzo activan y dan fuerza parecida, pero cuesta más medir y subir la carga. Que vayan en un grupo aparte lo decidimos nosotros.",
    "en_app": true
+  },
+  {
+   "id": "tope_dia_consejo",
+   "que": "Cuándo avisa que son muchas series en un día",
+   "valor": "Más de 11 de un músculo",
+   "estado": "fuente",
+   "fuentes": [
+    "remmert2025",
+    "schoenfeld_sesion"
+   ],
+   "codigo": {
+    "app/temporada.js": "const TOPE_DIA = 11;"
+   },
+   "nota": "Sobre unas 11 ya no se nota una mejora clara. Es un consejo, no un límite. Contar solo las directas para avisar es criterio.",
+   "en_app": true
+  },
+  {
+   "id": "elegir",
+   "que": "Elegir tus ejercicios o que los elija la app",
+   "valor": "Resultados parecidos",
+   "estado": "fuente",
+   "fuentes": [
+    "rauch2020",
+    "bazvalle2019"
+   ],
+   "codigo": {
+    "app/temporada.js": "const TEMP_MODOS = {"
+   },
+   "nota": "En gente entrenada, elegir los ejercicios dio fuerza y músculo parecidos a un plan fijo. Son estudios chicos y de pocas semanas.",
+   "en_app": true
+  },
+  {
+   "id": "dias_orden",
+   "que": "Qué días propone la app para completar tu semana",
+   "valor": "Los libres, partiendo por lunes, miércoles y viernes",
+   "estado": "criterio",
+   "fuentes": [
+    "pelland2026",
+    "yang2018"
+   ],
+   "codigo": {
+    "app/temporada.js": "const DIAS_ORDEN = [0, 2, 4, 1, 3, 5, 6];"
+   },
+   "nota": "Con las mismas series, qué días entrenas casi no cambia el resultado. Es solo un punto de partida: los eliges tú.",
+   "en_app": false
   }
  ]
 }
