@@ -68,7 +68,7 @@ Los dos de «mucho» cuentan solo series directas: es criterio, para no avisar d
 
 En **Entrenamiento, en la parte Rutinas** (Francois, 2026-12-29: «que uno las vea ahí mismo y poder modificar ahí mismo»). Ya no hay una parte aparte.
 
-- **La pizarra de los días** dice «Semana 3 de 12» y se pasa de semana con las flechas. En una que viene se ve qué toca y con cuántas series; en una que pasó, lo que se hizo.
+- **La pizarra de los días** dice las fechas de la semana («28 dic al 3 ene», y debajo «Semana 3 de 12»), cada día lleva la suya y se pasa de semana con las flechas. En una que viene se ve qué toca y con cuántas series; en una que pasó, lo que se hizo.
 - **Debajo**, las rutinas del día, para editarlas ahí mismo, y «Tu plan»: el camino de semanas (tocar un tramo lleva a esa semana), los consejos, «Cambiar mi plan» y los detalles, con las descargas y las series por músculo.
 - Una rutina del plan que se llamaría igual que otra se guarda como «Torso A · plan», y no como «Torso A 2».
 

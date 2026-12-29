@@ -66,8 +66,8 @@ function semHtml() {
   };
   const dia = d => {
     const ids = dias[d], hizo = esta ? 0 : actSeries(planLunes() + d), mueve = esta && !RUT.some(x => x.adap && ids.includes(x.id)), rec = d === semRecup() && auto ? auto : null, nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])], cump = esta ? semCump(d) : hizo ? 'ok' : null;
-    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${nombres.length ? '' : ' vacio'}${cump ? ` cump-${cump}` : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]}${d === hoy ? ', hoy' : ''}${cump ? (cump === 'ok' ? ', cumplido' : ', cumplido en parte') : ''}: ${nombres.length ? nombres.map(esc).join(', ') : hizo ? plural(hizo, 'serie', 'series') : 'libre'}">
-      <span class="sem-n">${SEM_L[d]}</span>${cump ? `<svg class="sem-chk" viewBox="0 0 12 12" aria-hidden="true"><path d="${SEM_CHK[cump]}"/></svg>` : ''}
+    return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${nombres.length ? '' : ' vacio'}${cump ? ` cump-${cump}` : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]} ${fechaCorta(planLunes() + d)}${d === hoy ? ', hoy' : ''}${cump ? (cump === 'ok' ? ', cumplido' : ', cumplido en parte') : ''}: ${nombres.length ? nombres.map(esc).join(', ') : hizo ? plural(hizo, 'serie', 'series') : 'libre'}">
+      <span class="sem-n">${SEM_L[d]}</span><span class="sem-f">${fechaCorta(planLunes() + d)}</span>${cump ? `<svg class="sem-chk" viewBox="0 0 12 12" aria-hidden="true"><path d="${SEM_CHK[cump]}"/></svg>` : ''}
       ${nombres.length ? `<span class="sem-arr"${mueve ? ` data-chip="${d},${SEM_TODO}"` : ''} data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])]) || `<span class="sem-pesa" aria-hidden="true">${ICONS.hoy}</span>`}</span>${lineas(d, ids, rec)}` : `<span class="sem-nada">${hizo ? plural(hizo, 'serie', 'series') : cump ? 'Entrenado' : planLunes() < lunesHoy() ? '–' : 'Libre'}</span>`}
     </button>`;
   };
@@ -128,7 +128,7 @@ function viewInicio() {
     ${planCabecera()}
     ${semHtml()}
     ${planLinea()}
-    <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]}${!esta ? ` ${fechaCorta(l + sel)}` : sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
+    <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]} ${fechaCorta(l + sel)}${esta && sel === hoyDia() ? ' · hoy' : ''}`}</span></div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : !esta && actSeries(l + sel) ? `Entrenaste ${plural(actSeries(l + sel), 'serie', 'series')}` : l < lunesHoy() ? 'Sin entrenar' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${lista.join('')}</div>
     ${esta && semVacio(sel) ? `<button class="btn ghost block sem-agregar" data-a="semAgrega" data-v="${sel}">+ Agregar entrenamiento</button>` : ''}
     ${planTarjeta()}
