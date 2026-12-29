@@ -108,6 +108,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Se publica Woodgym basada en ciencia
+
+- Francois aprobó publicar el PR 261 («Si publícalo»). Lleva todo lo anotado desde el 2026-12-28 en este hilo.
+- Pendiente: probarlo en iPhone y Android, contarle a Italo y desplegar el conector de IA (ver «Pendientes abiertos»).
+
 ## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Fechas reales en cada semana
 
 - A pedido de Francois: la pizarra de Rutinas muestra las fechas de la semana y de cada día, con o sin plan. También en «Tu plan», en Inicio, en la lista de descargas y al cambiar una semana.
