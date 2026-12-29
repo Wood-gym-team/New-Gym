@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-29 | Hilo Claude "Agregar cardio a toda la app" | `claude/project-thread-yab2z6` | `app/cardio.js` (nuevo) y su paso por sesión, rutinas, plan, resumen y Progreso; 12 ejercicios nuevos |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
@@ -116,7 +115,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **12 ejercicios** con su animación, técnica y postura medida. Zona Cardio en Ejercicios, tipo Cardio en los filtros y «Aire libre» como lugar.
 - **Al entrenar:** minutos, Cronómetro o Temporizador, Empezar, Pausa y Terminar; o «Ya lo hice». Sigue contando si se recarga la app. Terminar la sesión con el cardio andando lo anota.
 - **En lo demás:** rutinas y entrenamiento rápido en minutos, «¿Cardio al final?» en el plan, adaptar la semana, resumen, sesiones anteriores, Progreso y el conector de IA. No toca series, metas, récords ni fuerza. La base de datos no cambia: es una serie en segundos con el RIR vacío.
-- **Pendiente:** el visto bueno de Francois para publicar, probarlo en iPhone y Android, y la versión mujer de las animaciones.
+- **Publicado** con el visto bueno de Francois el mismo día («Dale publica»), en el PR 265.
+- **Pendiente:** probarlo en iPhone y Android, y la versión mujer de las animaciones.
 
 ## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · Se publica Woodgym basada en ciencia
 
