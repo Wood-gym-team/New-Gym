@@ -34,6 +34,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   sesion.js            sesión abierta, lo que se ve: viewHoy, slotCard, cambiaFila y cambiaSheet (el ejercicio y su lista de reemplazos), rirPideHtml (el RIR al marcar), malDe/casillaVal/malHtml (casilla con un número imposible), foldedCard, sesionGuiadaHtml, pesoInicialSheet, bodyFab, bodyLevels, kaching, fiestaRecord
   notas.js             notas propias de cada ejercicio: ícono y línea en la tarjeta, ventana para escribirlas (ajustes.datos.notas)
   segundos.js          ejercicios por tiempo (enSeg, serieEnSeg, rangoDe, rangoTxt, planSeg, mensajeSeg) y el cronómetro de la serie (cronoHtml, cronoParar, cronoTick, SEG_ACC)
+  cardio.js            cardio como un ejercicio más, en minutos (esCardio, slotCardio, dosisTxt): cronómetro, temporizador o minutos a mano (cardioHtml, cardioTick), cardioSlot para el plan y cardioDetalle en Progreso (CARDIO_ACC)
   ritmo.js             tiempos reales de la persona (ritmo, serSeg, serMins, cambioMins) y cuánto descansó la última vez (descansoAntes)
   reloj.js             descanso y su aviso (restDonde, restHtml, restSheet, RELOJ_ACC, avisoDescanso), cronómetro (clockTxt, swElapsed), lo que falta y la hora de término (faltaMins, faltaTxt), llegada y salida (revisarSalida, horaGuardar), aviso a las 5 horas (revisarLimite, limiteSheet) y barra del entrenamiento en curso (barraVa, barraHtml)
   resumen.js           resumenSesion, resumenHtml, paraRetomar y retomarSesion (volver a la sesión recién terminada), guardar como rutina un entrenamiento sin rutina (libPorGuardar, slotsDeSeries, guardarLibre), borrar el que está en curso (borrarSesion), informeSesion y entrenamientos anteriores (sesionesAnteriores, hsSheet)
@@ -102,7 +103,7 @@ data/
   evidencia-musculos.json  por familia y músculo: si creció, se activó o no hay estudio
   filtros.json         qué ejercicios se hacen en casa sin equipo, cuáles son de calistenia y cuáles piden banco
   estudios.json        lo que midió cada estudio, por ejercicio; sale al comparar dos que estén en el mismo
-  ejercicios.json      catálogo curado: 361 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
+  ejercicios.json      catálogo curado: 373 ejercicios, músculos, fedb_id, pasos (texto propio), equivalencias
   musculos.json        grupos musculares, pesos del conteo, metas (null = las pone el usuario)
   rutinas-base.json    planes listos para principiantes (se copian a las rutinas propias; van a catalogo.js como BASE)
                        La variante a la medida se genera con app/armar-rutina.js.
@@ -140,7 +141,7 @@ scripts/
   publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html
   artefacto/           armar.py: app/ → un HTML con datos de ejemplo (app/datos-demo.js) para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
-herramientas/muneco-3d/ el modelo 3D de Italo haciendo los 361 ejercicios del catálogo (Blender como librería → PNG), con la postura medida contra estudios; plan en PLAN.md; la app los muestra desde app/mov/. mujer.py esculpe la versión mujer desde el mismo cuerpo, para 25 ejercicios y el muñeco de Inicio
+herramientas/muneco-3d/ el modelo 3D de Italo haciendo los 373 ejercicios del catálogo (Blender como librería → PNG), con la postura medida contra estudios; plan en PLAN.md; la app los muestra desde app/mov/. mujer.py esculpe la versión mujer desde el mismo cuerpo, para 25 ejercicios y el muñeco de Inicio
 .github/workflows/      publicar.yml (GitHub Pages) y despertar-supabase.yml (lectura cada 3 días para que Supabase gratis no se pause) y desplegar-conector.yml (sube el conector de IA a Supabase)
 ```
 

@@ -132,7 +132,7 @@ const recNuevo = id => ({ id, seg: enSeg(id), kg: 0, kgR: 0, kgF: null, fz: 0, f
 const recCopia = s => ({ ...s, reps: { ...s.reps } });
 function recTipos(s, kg, r, rir, carga = kg) {
   const t = [];
-  if (!r) return t;
+  if (!r || esCardio(s.id)) return t; // en cardio no hay récords: más rato no es la meta
   if (kg > 0 && kg > s.kg + 1e-6) t.push('peso'); // de 0 (sin peso) a con lastre también cuenta
   const enS = s.seg && rir == null;
   if (!s.seg && carga > 0 && s.fz > 0 && maxEstimado(s.id, carga, r, rir) > s.fz + 0.05) t.push('fuerza');
@@ -147,7 +147,7 @@ function recAplicar(s, kg, r, rir, f, carga = kg) {
   const c = recClave(kg) + (enS ? 's' : ''); if (!s.reps[c] || r > s.reps[c].r) s.reps[c] = { kg, r, f, enS };
 }
 function calcRecords(ser, sid) {
-  const filas = ser.filter(x => !x.drop_de && EX[x.ejercicio_id] && x.reps)
+  const filas = ser.filter(x => !x.drop_de && EX[x.ejercicio_id] && !esCardio(x.ejercicio_id) && x.reps)
     .sort((a, b) => a.hecha_en < b.hecha_en ? -1 : a.hecha_en > b.hecha_en ? 1 : (a.numero || 0) - (b.numero || 0));
   const st = {}, base = {}, ses1 = {}, ev = {};
   filas.forEach(x => {
@@ -573,6 +573,7 @@ function viewProgreso() {
     ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/paginas/progreso.webp')}
     <section class="inicio-seccion" id="pg-racha">${rachasDetalle()}</section>
     <section class="inicio-seccion" id="pg-act">${actividadDetalle()}</section>
+    ${(h => h && `<section class="inicio-seccion" id="pg-cardio">${h}</section>`)(cardioDetalle())}
     <section class="inicio-seccion" id="pg-fza">${fuerzaDetalle()}</section>
     <section class="inicio-seccion" id="pg-rec">${recordsDetalle()}</section>
     <section class="inicio-seccion" id="pg-cump">${cumpDetalle(d)}</section>

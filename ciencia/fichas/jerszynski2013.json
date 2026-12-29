@@ -1,0 +1,31 @@
+{
+ "clave": "jerszynski2013",
+ "titulo": "Changes in Selected Parameters of Swimming Technique in the Back Crawl and the Front Crawl in Young Novice Swimmers",
+ "autores": [
+  "Jerszyński Damian",
+  "Antosiak-Cyrak Katarzyna",
+  "Habiera Małgorzata",
+  "Wochna Krystian",
+  "Rostkowska Elżbieta"
+ ],
+ "anio": 2013,
+ "revista": "J Hum Kinet",
+ "cita": "J Hum Kinet. 2013 Jul 5;37:161–71. doi: 10.2478/hukin-2013-0037",
+ "doi": "10.2478/hukin-2013-0037",
+ "pmid": "24146717",
+ "pmcid": "PMC3796834",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3796834/",
+ "licencia": "CC BY",
+ "tipo": "estudio",
+ "muestra": "11 niños de 8 a 13 años que aprendían",
+ "resultado": [
+  "Crol: el codo más cerrado bajo el agua se espera entre 90 y 120 grados y el cuerpo rola entre 40 y 50."
+ ],
+ "limites": "Niños que aprendían, no nadadores adultos.",
+ "lectura": "texto",
+ "texto": "textos/PMC3796834.txt",
+ "mapa_postura": [
+  "crol"
+ ],
+ "otros_enlaces": []
+}

@@ -310,6 +310,34 @@ button.sw-t { border: 0; background: none; padding: 0; font: inherit; font-weigh
 @media (max-width: 350px) { .crono.on svg { display: none; } }
 .crono-ancho { display: flex; align-items: center; justify-content: center; gap: var(--e2); margin-block: var(--e2); }
 .crono-ancho.on { border-color: var(--accent); color: var(--accent); }
+/* Cardio: minutos, cronómetro o temporizador (cardio.js) */
+.ico-cardio { fill: none !important; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cardio { display: grid; gap: var(--e3); }
+.meta-ctl.cardio-ctl { grid-template-columns: 52px auto 52px; justify-content: center; gap: var(--e2); }
+.meta-ctl.cardio-ctl button { height: 48px; border-radius: var(--r-control); }
+.cardio-min { display: flex; align-items: center; justify-content: center; gap: var(--e1); }
+.cardio-min .cell { width: 76px; height: 48px; text-align: center; font-size: var(--t-pagina); font-weight: 600; }
+.cardio-antes { margin: 0; text-align: center; }
+.cardio .seg button { min-height: 44px; }
+.btn.cardio-go { display: flex; align-items: center; justify-content: center; gap: var(--e2); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.cardio-go svg { width: 12px; height: 12px; fill: currentColor; }
+.cardio-reloj { display: grid; justify-items: center; gap: var(--e1); }
+.cardio-reloj b { font-family: var(--display); font-size: calc(var(--t-numero) * 2); line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cardio.pausa .cardio-reloj b { opacity: .55; }
+.cardio-barra { height: 8px; border-radius: 4px; overflow: hidden; background: var(--surface-2); }
+.cardio-barra i { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform 1s linear; }
+.cardio > .sec-link { justify-self: center; min-height: 44px; }
+.cardio.cardio-ok { grid-template-columns: 44px 1fr 44px; align-items: center; }
+.exz-cardio .exz-ico, .exz-cardio .exz-circ { background: none; }
+.exz-ico .ico-cardio, .exz-cardio .ico-cardio { width: 30px; height: 30px; }
+.sem-cardio { display: grid; place-items: center; color: var(--muted); }
+.sem-cardio svg { width: 26px; height: 26px; }
+.cardio-sems { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; gap: var(--e1); min-height: 112px; }
+.cardio-sems span { display: grid; justify-items: center; gap: var(--e1); }
+.cardio-sems i { width: 70%; min-height: 2px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.cardio-sems .hoy i { background: var(--accent); }
+.cardio-sems small { color: var(--muted); font-size: var(--t-chico); line-height: 1.2; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .cardio-barra i { transition: none; } }
 .sl-add { display: flex; padding: 0 var(--e2); border-top: 1px solid var(--line); }
 .sl-add { justify-content: space-between; }
 .sl-add .drop-now { color: var(--muted); }
@@ -1924,7 +1952,7 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .exz .exc-fig { height: 54px; }
 .exz .exc-fig .bodyfig { max-height: 54px; }
 .exz .exc-n { font-size: var(--t-etiqueta); letter-spacing: -.1px; }
-.exz { gap: var(--e1); }
+.exz { gap: 1px; grid-auto-columns: minmax(min-content, 1fr); } /* con Cardio son seis: «Tren inferior» toma el ancho que necesita */
 .exz-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); }
 .exz-ico svg { width: 18px; height: 18px; fill: currentColor; }
 .exz-sheet { gap: var(--e2); }
@@ -2196,6 +2224,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="ritmo.js?v=__VERSION__"></script>
 <script src="reloj.js?v=__VERSION__"></script>
 <script src="segundos.js?v=__VERSION__"></script>
+<script src="cardio.js?v=__VERSION__"></script>
 <script src="resumen.js?v=__VERSION__"></script>
 <script src="notas.js?v=__VERSION__"></script>
 <script src="guardar.js?v=__VERSION__"></script>
@@ -2284,7 +2313,7 @@ const PRANK = { alta:3, media:2, baja:1 };
 // slot nuevo con un solo ejercicio (A) y valores de partida según si es compuesto o aislado
 // qué se recorta primero si falta tiempo: antes los aislados y al final los básicos, que trabajan varios músculos (ACSM 2009: primero los de varias articulaciones)
 const prioDe = e => e.comp ? e.b ? 'alta' : 'media' : 'baja';
-function nuevoSlot(v) { const e = EX[v]; return { id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: prioDe(e), type: e.comp ? 'comp' : 'iso', alts: [v] }; }
+function nuevoSlot(v) { const e = EX[v]; if (e.cardio) return { id: nuevoId(), name: e.n, sets: 1, reps: [1, 1], min: CARDIO_MIN, prio: 'media', type: 'cardio', alts: [v] }; return { id: nuevoId(), name: e.n, sets: 3, reps: e.comp ? [8,10] : [12,15], prio: prioDe(e), type: e.comp ? 'comp' : 'iso', alts: [v] }; }
 const viewOrder = () => { const v = (S.view || []).filter(j => j < DAY.length); DAY.forEach((d, j) => { if (!v.includes(j)) v.push(j); }); return v; };
 function reorderCheck(oldV, newV, j) {
   // ¿quedó algo de menor prioridad antes de uno más importante que usa los mismos músculos?
@@ -2354,7 +2383,7 @@ const numeroCasilla = c => { const n = numeroIngresado(c.value); return c.datase
 const conSigno = w => { if (w == null || w === '') return ''; const t = String(Math.abs(w)).replace('.', ','); return w > 0 ? `+${t}` : w < 0 ? `−${t}` : '0'; };
 // Una serie en pocas letras: «75×9», «+10×8», «−20×8» o, sin peso, «9 reps» (antes salía «0×9»)
 // En los ejercicios por tiempo, «10×40 s» o «40 s» (ver segundos.js): por eso hay que pasarle el RIR de la serie
-const serieTxt = (id, w, r, rir) => { const s = serieEnSeg(id, rir); return w ? `${(usaCuerpo(id) ? conSigno : fmt)(toU(w))}×${r}${s ? ' s' : ''}` : `${r} ${s ? 's' : 'reps'}`; };
+const serieTxt = (id, w, r, rir) => { if (esCardio(id)) return minTxt(r); const s = serieEnSeg(id, rir); return w ? `${(usaCuerpo(id) ? conSigno : fmt)(toU(w))}×${r}${s ? ' s' : ''}` : `${r} ${s ? 's' : 'reps'}`; };
 const pesoCasilla = (id, w) => usaCuerpo(id) ? conSigno(toU(w)) : toU(w) ?? '';
 const pesoDelPerfil = () => S.perfil?.pesoKg ?? null;
 function cargaEfectiva(id, peso, corporal) {
@@ -2393,6 +2422,7 @@ function pctSerie(si, i, w, r, rir, corporal = pesoDelPerfil()) {
 }
 // % de una serie frente a la misma serie de la vez anterior (también lo usa el informe de un entrenamiento anterior)
 function pctEntre(id, w0, r0, rir0, cor0, w, r, rir, corporal) {
+  if (esCardio(id)) return null; // más minutos no es mejor ni peor: depende de lo que tocaba hoy
   if (enSeg(id) && (rir0 == null || rir == null)) return rir0 == null && rir == null ? pctSeg(w0, r0, w, r) : null; // segundos contra segundos
   if (rir0 == null || rir == null) return null;
   if (usaCuerpo(id)) {
@@ -2450,6 +2480,7 @@ function pesoParecido(si) {
 const pideKilos = id => !usaCuerpo(id) && !['Sin máquina', 'Banda elástica'].includes(EX[id].eq);
 function plan(si) {
   const d = DAY[si], e = exOf(si), n = nS(si);
+  if (esCardio(exIdOf(si))) return { why: 'cardio', w: 0, reps: Array.from({ length: n }, () => minSlot(d) * 60) }; // los minutos de la rutina, no los de la última vez
   const id = exIdOf(si), [lo, hi] = rangoDe(d, id), dom = usaCuerpo(id);
   const inicio = S.pesosIniciales[id] ?? (dom ? 0 : e.sugW ?? pesoParecido(si)?.w ?? (pideKilos(id) ? null : 0));
   if (enSeg(id)) return planSeg(si, inicio);
@@ -2794,7 +2825,7 @@ const NAV_ACC = {
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
-const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
+const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
@@ -2852,7 +2883,7 @@ const diaKey = f => `${f.getFullYear()}-${f.getMonth() + 1}-${f.getDate()}`;
 function nombreSugerido(slots) {
   const z = [];
   slots.forEach(d => { const e = EX[d.alts[0]]; if (!e) return; e.p.forEach(m => { const g = GRUPOS_MUS.find(([, ms]) => ms.includes(m)); if (g && !z.includes(g[0])) z.push(g[0]); }); });
-  return z.slice(0, 3).join(' · ') || 'Rutina nueva';
+  return z.slice(0, 3).join(' · ') || (slots.some(slotCardio) ? 'Cardio' : 'Rutina nueva');
 }
 // El Comodín y lo pendiente de la semana están en comodin.js (2026-12-23)
 function libGuardarSheet() {

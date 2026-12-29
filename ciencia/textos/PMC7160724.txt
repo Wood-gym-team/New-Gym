@@ -1,0 +1,794 @@
+JOURNAL INFORMATION
+==============================
+NLM Title Abbreviation: Appl Bionics Biomech
+Journal ID: Appl Bionics Biomech
+NLM Journal ID: 101208624
+Journal ID: ABB
+
+Applied Bionics and Biomechanics
+
+ISSN: 1176-2322
+EISSN: 1754-2103
+Publisher: Wiley
+
+ARTICLE INFORMATION
+==============================
+PMCID: PMC7160724
+PMID: 32322301
+DOI: 10.1155/2020/7451683
+Article version: 1
+Subjects: Review Article
+
+Knee Joint Biomechanics in Physiological Conditions and How Pathologies Can Affect It: A Systematic Review
+
+https://orcid.org/0000-0002-2535-3668 Zhang Li 1
+https://orcid.org/0000-0003-1940-1253 Liu Geng 1
+https://orcid.org/0000-0001-5820-8013 Han Bing 1
+https://orcid.org/0000-0003-2503-9270 Wang Zhe 1
+https://orcid.org/0000-0001-8671-1089 Yan Yuzhou 1
+https://orcid.org/0000-0001-8065-0262 Ma Jianbing 2
+Wei Pingping 3
+1 Shaanxi Engineering Laboratory for Transmissions and Controls, Northwestern Polytechnical University, Xi'an 710072, China
+2 Hong-Hui hospital, Xi'an Jiaotong University College of Medicine, Xi'an 710054, China
+3 State Key Laboratory for Manufacturing Systems Engineering, Xi'an Jiaotong University, Xi'an 710054, China
+Academic Editor: Stefano Zaffagnini
+
+Publication date: 2020
+Electronic publication date: 2020 Apr 3
+Volume: 2020
+Electronic Location ID: 7451683
+Received 2019 Nov 8; Accepted 2020 Feb 1
+Copyright: Copyright © 2020 Li Zhang et al.
+Copyright year: 2020
+License: This is an open access article distributed under the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Funding: 111 Project B13044 Fundamental Research Funds for the Central Universities 31020190503004
+
+==============================
+The knee joint, as the main lower limb motor joint, is the most vulnerable and susceptible joint. The knee injuries considerably impact the normal living ability and mental health of patients. Understanding the biomechanics of a normal and diseased knee joint is in urgent need for designing knee assistive devices and optimizing a rehabilitation exercise program. In this paper, we systematically searched electronic databases (from 2000 to November 2019) including ScienceDirect, Web of Science, PubMed, Google Scholar, and IEEE/IET Electronic Library for potentially relevant articles. After duplicates were removed and inclusion criteria applied to the titles, abstracts, and full text, 138 articles remained for review. The selected articles were divided into two groups to be analyzed. Firstly, the real movement of a normal knee joint and the normal knee biomechanics of four kinds of daily motions in the sagittal and coronal planes, which include normal walking, running, stair climbing, and sit-to-stand, were discussed and analyzed. Secondly, an overview of the current knowledge on the movement biomechanical effects of common knee musculoskeletal disorders and knee neurological disorders were provided. Finally, a discussion of the existing problems in the current studies and some recommendation for future research were presented. In general, this review reveals that there is no clear assessment about the biomechanics of normal and diseased knee joints at the current state of the art. The biomechanics properties could be significantly affected by knee musculoskeletal or neurological disorders. Deeper understanding of the biomechanics of the normal and diseased knee joint will still be an urgent need in the future.
+
+1. Introduction
+
+Since the number of the old and obese worldwide has been increasing yearly, the research on human motion dysfunction is getting more and more attention. The knee joint, as the main lower limb motor joint, is the most vulnerable and susceptible joint [1]. Knee impairments are the common physical problems which impact the normal living ability and mental health of these patients [2]. The influences mainly contain the supporting body weight, the assisting lower limb swing, and the absorbing strike shock [3]. The movement biomechanics, as an important branch of biomechanics, studies the coordination of the bones, muscles, ligament, and tendons in various human movements [4]. The complex interaction of these structures allows the knee to withstand tremendous forces during various normal movements [1]. Therefore, it is an urgent need to study the movement biomechanics of the normal and diseased knee joint for the assistance or rehabilitation of human locomotor function.
+
+In the last decade, several related review papers appeared and could be divided into two aspects, normal knee biomechanics and diseased knee biomechanics. For the former, Masouros et al. [5] analyzed the knee kinematics and mechanic and surrounding soft tissue in detail. The research pointed out that the knowledge of these structures was very useful for the diagnosis and evaluations of treatment. Wang et al. [6] reviewed the modeling and simulation methods of human musculoskeletal systems. The knee kinematics and kinetics in six common motions including walking, jogging, stair ascent, stair descent, squatting, and kneeling were discussed. Chhabra et al. [1] reported the anatomic structures and their relationships in the uninjured knee joint, which provided the critical guidance for the reconstruction of the multiple ligament injured knee joint. Madeti et al. [4] discussed various model formulations of the knee joint, including mathematical, two-dimensional, and three-dimensional models. And the forces acting on the knee joint had also been compared. For the latter, Flandry et al. [7] provided an overview of the surgical anatomy of the knee joint and emphasized connective tissue structures and common injury patterns. Woo et al. [8] reviewed the biological and biomechanical knowledge of normal knee ligaments, as well as the anatomical, biological, and functional perspectives of the current reconstruction knowledge following knee ligament injuries. The research also provided guidance for improving the treatment of knee ligament injuries. Louw et al. [9] assessed the effects of the occluded vision on the knee kinematics and kinetics during functional activities, such as squatting, stepping down, drop landing, hopping, and cutting movements in healthy individuals and the individuals with anterior cruciate ligament injury or reconstruction. Sosdian et al. [10] discussed the effects of knee arthroplasty on the kinematics and kinetic properties of the frontal plane and sagittal plane during the stance phase of normal walking. The results showed that the peak knee adduction angle and moment were decreased, but the peak knee flexion moment was increased after knee arthroplasty. However, to our knowledge, there is no review that synthesized the literature discussing the movement biomechanics of both the normal and the diseased knee joint.
+
+Understanding the knee biomechanics is a prerequisite for designing knee assistive devices and optimizing rehabilitation exercises. This paper provides an overview of the current biomechanical knowledge on normal and injured knee joints. For better assessment of the function of the knee joint, the biomechanical parameters including angle, moment, power, and stiffness from various researchers in different daily motions are reviewed and compared. For better understanding the kinematics and kinetics of real knee movement, the polycentric rotation in the sagittal plane and biomechanics in the coronal plane are also discussed. Further, the common knee disorders including musculoskeletal and neurological disorders and their influences on the knee biomechanics are also reviewed and discussed. We hypothesized that the comprehensive understanding of the knee joint biomechanics in physiological and pathological conditions could significantly improve the design of knee assistive devices and rehabilitation exercise programs.
+
+The rest of this paper is organized as follows. In Section 2, the search strategies adopted for the literature review are provided. In Section 3, the selected literatures including the biomechanical properties of normal knee joint and the knee diseased effects on the biomechanics are summarized. In Section 4, the limitations of the current studies are briefly discussed and the recommendations for future research are provided.
+
+2. Methods
+
+This review was conducted in accordance with Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) [11]. We systematically searched electronic databases including ScienceDirect, Web of Science, PubMed, Google Scholar, and IEEE/IET Electronic Library for potentially relevant articles. The following terms were used as keywords (identical for all databases): “knee joint,” “gait,” “knee biomechanics,” “knee disease,” and “sports biomechanics.” Given the fast advancement in acquisition equipment and theoretical research of knee biomechanics, the search time range was set from 2000 to November 2019. A total of 1787 articles were retrieved initially. The daily life activities were mainly considered in this review, the articles about more complex activities, such as squats, hops, cut manoeuvres, were excluded. After 679 articles were excluded, 1108 articles about daily life activities were selected. In addition, review of all references cited by the selected articles and more insight into other relevant authors' studies yielded an additional 35 articles for possible inclusion. Then, all selected articles were input into Excel to eliminate duplicates. After 511 duplicates were removed, 632 articles were assessed for inclusion.
+
+Studies were considered eligible if they met the following inclusion criteria: normal knee kinematics related, normal knee dynamics related, diseased knee kinematics related, diseased knee dynamics related, English, and full-text articles. Two reviewers (LZ and ZW) independently assessed the title and abstracts of the potential studies. After an initial decision, the full text of the studies that potentially met the inclusion criteria were assessed before a final decision was made. A senior reviewer (GL) was consulted in cases involving disagreement. After exclusion of irrelevant titles and screening of abstracts, 203 articles remained. Subsequently, detailed full-text screening based on the inclusion criteria was carried out, and 65 articles were excluded. Finally, 138 full-text articles were examined for full review. The search process is demonstrated using the following diagram shown in Figure 1.
+
+3. Results
+
+We divided the 138 selected articles, which fulfilled the literature search inclusion criteria, into two groups: biomechanical properties of normal knee joint and biomechanical properties of diseased knee joint. For the former, the real movement of a normal knee joint and the normal knee biomechanics of four kinds of daily motions in the sagittal and coronal planes, which include normal walking, running, stair climbing, and sit-to-stand, were discussed and analyzed. For the latter, an overview of the current knowledge on the movement biomechanical effects of common knee musculoskeletal disorders (KOA) and knee neurological disorders (SCI, stroke, and CP) were provided.
+
+3.1. Biomechanical Properties of Normal Knee Joint
+
+3.1.1. Knee Biomechanics of Daily Motions in Sagittal Plane
+
+Walking, running, stair climbing, and sit-to-stand are very frequent motions in human's daily life. In all of the motions, the main functions of the knee joint include supporting the body weight (BW), absorbing shock of heel strikes, and assisting lower limbs swing [3]. According to the previous researches, the passive knee flexion could reach 160 deg in the sagittal plane [1, 5, 12]. The peak load through the knee joint is 2-3 BW during walking, 2-5 BW during sit-stand-sit, 4-6 BW during stair climbing, and 7-12 BW during running [12–14]. In this section, the ROM, maximum moment, maximum power, and stiffness of the knee joint are mainly discussed because they are the key indexes for the design of knee assistive device and optimization of rehabilitation exercises.
+
+As shown in Figure 2(a), the walking gait can be divided into two main phases: stance (about 0-65% of gait) and swing phases (about 65-100% of gait) [15, 16]. The stance phase consists of three subphases: initial (heel strike to foot flat), middle (foot flat to opposite heel strike), and terminal stance (opposite heel strike to toe off) [16, 17]. The knee joint in the stance phase is regarded as a shock damping mechanism to accept the BW [18]. The swing phase consists of two subphases: initial (toe off to knee maximum flexion) and terminal swing (knee maximum flexion to heel strike) [16, 17]. The main function of the knee in the swing phase is assisting flexion-extension for toe clearance, foot placement, and taking over the load in the next step [19, 20]. Zheng [21] reported that the knee biomechanics is affected mainly by walking speed. With the speed increased, the ROM, maximum extension moment, and maximum absorption power would increase. Figure 2(b) shows the typical knee angle-time curve. There are two peak flexion (A and C) and extension (B and D) angles. Points A and B occur in the stance phase, and C and D occur in the swing phase. Comparing the two peak flexion angles, the value in the swing phase is always greater than that in the stance phase. Table 1 gives the values of these points from 18 studies. The ranges of points A, B, C, and D are from 6 to 28 deg, -2 to 5 deg, 53 to 78 deg, and -5 to 16 deg, respectively. In general, the ROM is around 53 to 75 deg for normal walking. Figure 2(c) shows the typical knee moment-time curve. There are two peak extension (E and G) and flexion (F and H) moments. Point H occurs in the swing phase and the others occur in the stance phase. Table 2 gives the values of these points from 11 studies. The values of these points vary considerably between different studies. The ranges of points E, F, G, and H are from 0.129 to 0.945 Nm/kg, -0.675 to 0.067 Nm/kg, 0.101 to 0.466 Nm/kg, and -0.420 to 0.086 Nm/kg, respectively. The first peak extension moment is always greater than the second. But it is hard to determine who is bigger between the two peak flexion moments. In general, the range of moment is about 0.458 to 1.265 Nm/kg for normal walking. Figure 2(d) shows the typical knee power-time curve. It includes one peak generation power (J) and three peak absorption powers (I, K, and L). Point L occurs in the swing phase and the others occur in the stance phase. For the knee joint, there is only absorption power in the swing phase. And in the whole gait cycle, knee absorption powers are much larger than generation powers. Mooney and Herr [22] found that the mean net knee power is about -18 W (mean generation and absorption power is about 18 W and -36 W, respectively). Table 3 gives the values of these points from 10 studies. The ranges of points I, J, K, and L are from -1.736 to -0.116 W/kg, 0.286 to 0.834 W/kg, -1.935 to -0.403 W/kg, and -2.712 to -0.321 W/kg, respectively. In general, the range of power is about 1.035 to 3.214 W/kg for normal walking.
+
+As shown in Figure 3(a), the running cycle can be divided into four main phases: stance (heel strike to toe off), first float (toe off to opposite heel strike), swing (opposite heel strike to opposite toe off), and second float phases (opposite toe off to heel strike) [14]. The knee main function in running is similar to that in walking. Comparing Figures 2 and 3, it can be observed that the curves of angle, moment, and power in running are also similar to that in walking. Hamner and Delp [23] reported that the knee biomechanics is mainly affected by running speed. With increasing speed, the ROM, maximum extension moment, and maximum absorption power would increase. Figure 3(b) shows the typical knee angle-time curve in a gait cycle and Table 4 gives the angles of points A, B, C, and D from 7 studies. The ranges of points A, B, C, and D are from 36 to 60 deg, 13 to 29 deg, 80 to 129 deg, and 10 to 21 deg, respectively. In general, the ROM of the knee joint is around 60 to 115 deg for running. Figure 3(c) shows the typical knee moment-time curve in a running cycle and Table 5 gives the moments of points E, F, G, and H from 5 studies. The ranges of points E, F, G, and H are from 1.157 to 2.574 Nm/kg, -0.259 to 0.320 Nm/kg, 0.135 to 0.585 Nm/kg, and -1.474 to -0.277 Nm/kg, respectively. The range of moment is about 1.434 to 3.904 Nm/kg for running. Figure 3(d) shows the typical knee power-time curve in a running cycle and Table 6 gives the powers of points I, J, K, and L from 6 studies. The ranges of points I, J, K, and L are from -1.706 to -12.567 W/kg, 2.739 to 9.405 W/kg, -3.456 to -1.525 W/kg, and -3.456 to -6.732 W/kg, respectively. The range of power is about 8.724 to 21.972 W/kg. This emphasizes that the ranges of knee angle, moment, and power in running are far more than those in normal walking.
+
+As shown in Figure 4(a), the stair climbing cycle (including stair ascent and descent) can be divided into two main phases: stance phase (about 0-62% of the cycle) and swing phase (about 62-100% of the cycle) [24, 25]. The stance phase consists of three subphases: initial (foot contact to opposite toe off), middle (opposite toe off to opposite foot contact), and terminal stance (opposite foot contact to toe off) [24, 26, 27]. Riener et al. [24] indicated that the knee biomechanics is mainly affected by the rate of leg length and stair height. Figure 4(b) shows the typical knee angle-time curves in a stair ascent and stair descent cycle. They all include one peak flexion (A) and extension (B) angle. For stair ascent, point A occurs in the swing phase and B occurs in the terminal stance phase. And for stair descent, point A occurs in the terminal stance phase and B occurs in the swing phase. Table 7 gives the values of these points from 7 studies. The ranges of points A and B are from 83 to 102 deg and 0 to 11 deg for stair ascent and from 83 to 105 deg and 1 to 19 deg for stair descent, respectively. In general, the ROM of the knee joint is around 78 to 94 deg for stair ascent and 76 to 90 deg for stair descent. Figure 4(c) shows the typical knee moment-time curves in a stair ascent and descent cycle. They all include two peak extension (E and G) and flexion (F and H) moments. For stair ascent, points E and F occur in the stance phase and G and H occur in the swing phase. And for stair descent, points E, F, and G occur in the stance phase and H occurs in the swing phase. Table 8 gives the values of these points from 7 studies. The ranges of points E, F, G, and H are from 0.454 to 1.409 Nm/kg, -0.556 to -0.145 Nm/kg, 0.027 to 0.144 Nm/kg, and -0.314 to -0.121 Nm/kg for stair ascent and from 0.007 to 1.512 Nm/kg, -0.070 to 0.662 Nm/kg, 0.365 to 1.620 Nm/kg, and -0.266 to 0.040 Nm/kg for stair descent, respectively. In general, the range of moment is about 1.010 to 1.815 Nm/kg for stair ascent and 0.435 to 1.815 Nm/kg for stair descent. Figure 4(d) shows the typical knee power-time curves in a stair ascent and descent cycle. They all include two peak generation (I and K) and absorption (J and L) powers. For stair ascent, the whole curve lies in the generation area mostly. And for stair descent, the whole curve lies in the absorption area mostly. Table 9 gives the values of these points from 4 studies. The ranges of points I, J, K, and L are from -1.044 to 2.887 W/kg, -0.228 to 0.071 W/kg, 0.447 to 1.020 W/kg, and -0.739 to -0.265 W/kg for stair ascent and from -0.212 to 0.569 Nm/kg, -3.621 to -0.248 Nm/kg, -1.326 to -0.429, and -5.485 to -2.077 Nm/kg for stair descent, respectively. In general, the range of power is about 1.309 to 3.481 W/kg for stair ascent and 2.114 to 6.054 W/kg for stair descent.
+
+As shown in Figure 5(a), the sit-to-stand begins in a sit posture and ends in a stand posture. Figures 5(b)–5(d) show the typical knee angle-time, moment-time, and power-time curves in sit-to-stand cycle, respectively. For the knee joint, there are only extension angle, extension moment, and generation power in the whole sit-to-stand movement. The maximum angle, moment, and power occur in nearly the same time that the buttocks leave the chair. Hurley et al. [28] represented that the biomechanics of knee joint is mainly affected by the rate of leg length and chair height. Table 10 gives the experimental results of knee angle from 6 studies. The ranges of points A and B are from 82 to 96 deg and -3 to 22 deg, respectively. In general, the ROM of the knee joint is around 60 to 87 deg for sit-to-stand cycle. Table 11 gives the experimental results of knee moment from 9 studies. The ranges of points E and F are from 0.619 to 2.187 Nm/kg and -0.198 to 0.609 Nm/kg, respectively. In general, the range of moment is about 0.619 to 1.578 Nm/kg for sit-to-stand cycle. The researchers about knee power in sit-to-stand is rare, and only two researchers have been found. Spyropoulos et al. [29] reported that the knee power was about 1.973 W/kg for sit-to-stand. But Kamali et al. [30] pointed out that the value was about 0.560 W/kg for sit-to-stand.
+
+Because of the complicated interaction of the underlying biological mechanisms, the knee joint demonstrates a spring-like behavior in common motions [31–33]. Figure 6 shows the typical knee moment-angle curves in the sagittal plane. A linear relationship can be seen during the sit-to-stand, and the weight acceptance and swing phase of walking, running, and stair climbing. Quasistiffness refers to the slope of the linear fit to the knee moment-angle curve [33]. During walking, running, and stair climbing, a high stiffness in the weight acceptance phase and a low stiffness in the swing phase can be observed. For walking, Zhu et al. [20] and Wang [12] found that the knee quasistiffness was around 3.0 and 2.27 Nm/deg in the stand phase. Sridar et al. [34] indicated that the knee quasistiffness was around 1.07 Nm/deg in the swing phase. For running, Elliott et al. [35, 36] found that the knee quasistiffness was around 0.38 Nm/deg in the swing phase and 6.6 Nm/deg in the stand phase. For stair climbing, Riener et al. [24] reported that the knee quasistiffness was around 2.37 Nm/deg and 2.42 Nm/deg in the weight acceptance phase of stair ascent and stair descent and 0.19 Nm/deg and 0.04 Nm/deg in the swing phase of stair ascent and stair descent, respectively. For sit-to-stand, Wu et al. [37] reported that the knee quasistiffness was around 1.1 Nm/deg.
+
+3.1.2. The Real Motion and Coronal Plane Biomechanics of Knee Joint
+
+Since the nonuniform shape of the knee articular surface and the complicated physical structure of the femur and tibia, the knee motion cannot be modeled as simple as a perfect hinge [38–40]. The real knee joint moves with a polycentric motion, whereby the center of rotation changes during the rotation [41]. The femur and tibia can be approximated as a bielliptical structure, so the tibia rolls on the femur resulting in anterior-posterior (A-P) translation during the flexion-extension motion [40]. When the rotation angle is less than 20 deg, there would be a small A-P translation. Thus, the movement of a real knee joint can be approximated as pure rolling around the fixed center. But when the rotation angle is more than 20 deg, the A-P translation begins to increase, the amplitude of which can exceed 19 mm. Thus, the knee motion can be approximated as a gradual transition from pure rolling, the coupled motion of rolling, and sliding to pure sliding [38, 40, 42]. Smidt [43] reported that the trajectory of the center of knee seems to be a J-shaped curve in the sagittal plane.
+
+In addition to the motion in the sagittal plane, the knee joint also has internal-external rotation in the horizontal plane [44]. During the last 10-15 deg before complete extension, the medial femoral condyle is internally rotated and the tibia is externally rotated. At the same time, the lateral meniscus is anteriorly translated and the medial meniscus is posteriorly translated. Because of the larger contact surface of the medial tibiofemoral joint, the length of the medial femoral condyle is longer than that of the lateral, and because of the limitations of cruciate-collateral ligaments and quadriceps femoris on knee motion, the knee joint is self-locking as an eccentric wheel to maintain the stability of the joint during the knee extension motion [44, 45]. Blankevoort et al. [46], Churchill et al. [47], and Hollister et al. [48] found that the flexion-extension and internal-external rotation cause the trajectory of the knee center seem to be a spiral curve.
+
+In the coronal plane, the knee adduction moment and the loads of knee medial and lateral compartments are key parameters of biomechanics. For the former, Gaasbeek et al. [49], Russell [50], and Briggs et al. [51] found that the maximum adduction moment is about 0.31, 0.36, and 0.26 Nm/(kg·m) in walking, respectively. Ferber et al. [52], Sinclair [53], and Gehring et al. [54] reported that the maximum adduction moment is about 0.52, 0.53, and 0.58 Nm/(kg·m) in running, respectively. Law [26] and Musselman [27] represented that the maximum adduction moment is about 0.44 and 0.34 Nm/kg in stair climbing, respectively. Trepczynski et al. [55] reported that the maximum adduction moment is about 0.45 Nm/kg in sit-to-stand. For the latter, Russell [50] found that the normal knee joint always had a little varus, in other words, the medial compartment bears more load than the lateral compartment. Specogna et al. [56] reported that the weight-bearing line (WBL) was different in each phase of the gait. Cao [57] reported that the medial compartment bears 60-80% of the load. Pagani et al. [58] found that about 70% joint force pass through the medial compartment to the ground.
+
+3.2. Biomechanical Properties of Diseased Knee Joint
+
+According to the pathogeny, the knee disorders can be mainly divided into musculoskeletal and neurological disorders. For the former, the pathogeny is inside the knee joint, but the neural control system of these patients is normal. Knee osteoarthritis (KOA), knee ligament injury, and meniscus injury are the most common forms of these disorders and will be mainly discussed in this section. Some evidences showed that the partial assistance from an external mechanism can alleviate the symptoms [59]. For the latter, the actuator of the knee is normal, but the knee control system or more advanced control system is injured. Although it is not considered a knee joint disease in the medical field, the neurological disorders can influence the knee movement biomechanics. Spinal cord injury (SCI), stroke, and cerebral palsy (CP) are the most common forms of these disorders and will be mainly discussed in this section. Some researchers pointed out that the partial or entire assistance from an external mechanism and rehabilitation training can recover the ambulatory ability of this patients [60, 61].
+
+3.2.1. Knee Musculoskeletal Disorders and Its Biomechanical Effects
+
+KOA, one of the major health problems, affects 7-17% of individuals especially for the elder, obese, and previous limb injury people [62–65]. Nearly 46% of adults will develop painful KOA in at least one knee joint over their lifetime [66]. By 2020, the KOA is predicted to become the fourth leading cause of disability globally [67]. The etiology and progression of KOA are multifactorial, which includes the increasing tibiofemoral force, the femoral shaft curvature changes, enlarging bone marrow lesions, compartment cartilage loss, joint space narrowing, and tibial plateau compression. [63, 68]. From the biomechanical view, these causes will change the tibiofemoral alignment and influence the load distribution, and then result in the deterioration of KOA [69]. Due to the medial compartment bearing about 70% of the total force, KOA is more commonly observed in the medial compartment (MKOA) than the lateral compartment with a ratio of up to 4 times [58, 59].
+
+Medical radiological assessment, kinematics analysis, kinetics analysis, and knee muscle analysis are the common biomechanical methods for KOA, as shown in Table 12. In the medical radiological assessment aspect, the hip-knee-ankle angle (HKAA) on the full-0limb radiograph is regarded as the gold standard of alignment measurement, as shown in Figure 7(a) [63, 69]. Chao et al. [70] reported that the normal HKAA was about 178.8 deg and the angle is less than the value represented by genu varum. Russell [50] found that the HKAA of normal and MKOA were about 177.7 deg and 174.2 deg, respectively. As shown in Figure 7(a), mechanical-lateral-distal-femoral angle (mLDFA), medial-proximal-tibial angle (MPTA), and joint-line-convergence angle (JLCA) are also commonly used as the measurement parameters [68]. The normal values of these angles are 85-90 deg, 85-90 deg, and 0-2 deg, respectively. The mLDFA greater than 90 deg, MPTA less than 85 deg, or JLCA greater than 2 deg represent genu varum [71]. The mechanical axis deviation (MAD) is another measurement method. The normal MAD is about 8 mm in the medial, and the value greater than the normal MAD represents genu varum [71]. Besides, the WBL ratio and medial or lateral joint space also used to characterize the KOA. Russell [50] pointed out that the WBL ratio, medial joint space, and lateral joint space were about 41.4%, 4.5 mm, and 5.5 mm for normal individuals and 24.2%, 2.8 mm and 7.9 mm for MKOA, respectively. In the knee kinematics aspect, Russell [50] reported that the knee flexion pattern was similar, but the magnitude was lower for MKOA patients compared to that for normal subjects, as shown in Figure 7(b). Zhu et al. [72] found that the KOA patients presented a longer gait time, a smaller stride length and ROM, a greater knee flexion angle at heel strike, and an unobvious fluctuation of knee flexion angle in the stand phase of walking. Alzahrani [73] indicated that the MKOA patients presented slower walking speeds, shorter step lengths, longer stance and double support time, and smaller cadence, stride length, and knee ROM. In the knee kinetics aspect, Russell [50] described that the knee adduction moment pattern was similar, but the magnitude was higher for MKOA patients compared to that for normal subjects in walking, as shown in Figure 7(c). Astephen et al. [74] observed that the knee adduction moment in MKOA patients was greater than that in the normal in mid-stance. Guo et al. [75] found that the MKOA patients possessed a greater peak adduction moment during stair climbing. Rudolph et al. [76] and Schmitt and Rudolph [77] pointed out that the peak knee flexion moment in KOA patients was smaller than that in the normal during early and late stance phases. Fitzgerald et al. [78] reported that a 4-6 deg increase in varus alignment could increase around 70-90% medial compartment load during single limb bearing. Lim et al. [79] indicated that genu varum exceeding 5 deg at baseline was associated with greater functional deterioration over 18 months than the value of 5 deg or less. Kemp et al. [80] observed that a 20% increase in the peak adduction moment could increase the KOA progression risk. In the knee muscle aspect, Slemenda et al. [81], Hurley et al. [82], and Oreilly et al. [83] found that the KOA patients had smaller quadriceps strength and muscle activation. Lim et al. [79] indicated that there was no significant relationship between the varus malalignment and the EMG ratio of VM and VL. Russell [50] reported that the medial muscle (VM-ST and VM-MG) and lateral muscle (VL-BF and VL-LG) cocontraction indices were not significantly different between MKOA patients and normal person, but the quadriceps strength was significantly lower for MKOA patients. Alzahrani [73] and Hubley-Kozey et al. [84] represented that the medial and lateral muscle cocontraction was increased for the KOA patients.
+
+Knee ligament injury is a common and serious disease in sport injuries and can significantly change the biomechanics. According to where the injury hits, the knee ligament injury can be divided into the ACL, PCL, TCL, FCL, and PL injuries. Many researchers pointed out that the secondary injuries, e.g., cartilage injury, meniscus injury, and KOA, can occur if not treated in time. And the ligament reconstruction, as a recognized effective treatment, can dramatically recover the knee biomechanics [85–88]. In the five types of injures, nearly half of ligament injuries are isolated injuries to the ACL [89]. So, ACL injury will be mainly discussed in this section.
+
+The biomechanical effects of ACL were shown in Table 13. In the knee kinematics aspect, Zhao et al. [90] reported that the knee ROM was lower for ACL-injured patients in stair climbing. Slater et al. [91] pointed out that the peak knee flexion angle was smaller and the peak knee adduction angle was greater for the ACL injury patients in walking. Cronstrom et al. [92] represented that the knee adduction degree during weight-bearing activities for ACL-injured patients was greater in walking. Gao and Zheng [93] indicated that the ACL-injured patients had slower speed and smaller stride length during walking. In the knee kinetics aspect, Alexander and Schwameder [94] observed a 430% and 475% increase in the patella-femur contact force for ACL-injured patients during upslope and downslope, respectively. Goerger et al. [95] found that the peak knee adduction moment during weight-bearing activities was greater in patients after ACL than before injury. Slater et al. [91] reported that a smaller peak external knee flexion and adduction moment can be found in the ACL-injured patients during walking. Thomas and Palmieri-Smith [96] illustrated no difference in the external knee adduction moment among individuals with ACL injury and those who are healthy. Norcross et al. [85] demonstrated that the ACL-injured patients had a greater knee energy adsorption during landing.
+
+Meniscus injury, as a sport-induced injury, is common among athletes and general population [86, 89]. The meniscus-injured patients are often coupled with traumatic ACL injury and can increase the stress and reduce the stability of the knee joint during extension and flexion motions [89]. Many studies described that the secondary diseases, e.g., cartilage wear and KOA, can occur if not treated in time [87, 88, 97]. According to the injured degree, different treatments including conservative treatment, meniscus suture, and meniscectomy, can be selected.
+
+To our knowledge, there are rare research that study the biomechanical effects of meniscus injury, as shown in Table 13. Magyar et al. [87] represented that the walking speed and knee ROM of meniscus-injured patients were significantly smaller, and the cadence, step length, duration of support, and double support phase of meniscus-injured patients were remarkably larger in walking. Zhou [86] indicated that the maximum flexion angle and maximum abduction-adduction angle between meniscus injury patients and healthy subjects have no apparent difference. The meniscus-injured patients had a larger minimum flexion angle and a smaller maximum internal-external rotation angles in walking. And the knee stressed area was smaller and the knee pressure was larger for the meniscus-injured patients in walking.
+
+3.2.2. Knee Neurological Disorders and Its Biomechanical Effects
+
+SCI, one of the main causes of mobility disorders, affects around 0.25-0.5 million people every year around the world especially the young [98]. Approximately 43% of SCI patients turn out to have paraplegia and the number is increasing year by year [99]. The SCI patients are at an increasing risk of many secondary medical complications, including muscle atrophy, pressure ulcer, bone density reduction, and osteoporosis [100, 101]. Standing and walking, as the most prevalent desires of these patients, can stimulate blood circulation, ease muscle spasm, and increase the bone mineral density [98, 102]. Some evidences showed that the SCI patients can reduce the secondary medical complications risk and recover motion capabilities by standing or walking for several hours per day [98, 99, 102, 103]. The biomechanical effects of SCI were shown in Table 14. Barbeau et al. [104] pointed out that the knee ROM and peak knee-swing-flexion angle were lower, and peak knee moment was larger for SCI patients in walking. Desrosiers et al. [105] found that the knee power was lower for SCI patients in uphill and downhill walking. Pepin et al. [106] indicated that the SCI patients presented a longer flexed knee at good contact and maintain the longer flexion throughout the stance phase of walking.
+
+Stroke, a common cerebrovascular disease, has a high mortality and disability rate [107, 108]. There are about 7.0 million stroke survivals in China and 6.6 million in the United States [109, 110]. Stroke is known as the cause of paralysis, loss of motor function, paresis-weakness of muscle, plegia-complete loss of muscle action, and muscle atrophy [34, 108, 109]. Impaired walking and sit-stand transition are the main reason that poststroke patients cannot live independently [107, 108]. And about 30% of poststroke patients have difficulty in ambulation without assistance [109]. Some evidences showed that 70% of poststroke patients can recover their walking capabilities by rehabilitation [108, 111]. The biomechanical effects of stroke were shown in Table 14. Sridar et al. [109] indicated that the kinematic and kinetic performance of the poststroke patients will degrade, such as reduced walking speed, quadriceps muscle moment, and quadriceps muscle power. Chen et al. [112] revealed that the poststroke patients had lower knee flexion in the swing phase of walking. Stanhope et al. [113] found that the poststroke patients can compensate their poor knee flexion in walking through faster speed. Marrocco et al. [114] reported a greater dynamic medical knee joint loading in stroke subjects in walking. However, the external knee adduction and flexion moments in walking were not significantly different between the stroke patients and healthy subjects. Novak et al. [115] observed that less energy was transferred concentrically via knee extensor muscles of stroke patients in mid-stance of walking. And the stroke patients presented lower energy absorption by the knee extensors in the late stance of walking.
+
+CP, the most common pediatric neuromotor disorder, affects around 0.2-0.3% live births [19, 116]. The injury in the central nervous system of the developing fetus or infant is the pathogenesis of CP, which effects the control of movement, balance, and posture [116, 117]. The person with CP always has a variety of characteristics including rigidity, spasticity, abnormal aerobic and anaerobic capacity, decreased muscle strength and endurance, abnormal muscle tone, deformities, and muscle weakness [19, 118, 119]. The biomechanical effects of CP were shown in Table 14. Crouch gait, characterized by excessive knee flexion in stance phase, is a frequent gait deviation in CP patients [19, 117, 118]. Hicks et al. [120] reported the minimum knee flexion angle during the stance phase exceed 40 deg for the CP patients. Compared with the normal gait, crouch gait is inefficient and consumes much more energy [19, 116]. For maintaining the excessive knee flexion posture in walking, the stress of the knee and surrounding muscles are increasing, which can lead to bony deformities, degenerative arthritis, joint pain, and patellar stress fractures and then result in the severity of crouch gait [19, 118, 121]. Some evidences showed that the mobility function can be preserved and the complications can be reduced by limiting excessive knee flexion in walking [118].
+
+4. Discussion and Conclusions
+
+Knee disorders, including musculoskeletal and neurological disorders, have serious influences on knee biomechanics. A number of researches related with the biomechanics of normal and diseased knee joint have been done during the last decades. Many advances have been made to understand the kinematics and kinetics of normal and diseased knee during different common motions. In the aspect of normal knee biomechanics, there is no clear assessment at the current state-of-the-art. The difference between the results of different researches is significant. In the aspect of diseased knee biomechanics, a lower knee flexion angle, walking speed, muscles strength, and a higher knee contact pressure were always observed. Understanding how pathologies affect the knee joint biomechanics is important for designing knee assistive devices and optimizing rehabilitation exercise program. However, the current understanding still has not met the requirement of a designer and rehabilitative physician. And it is hard to find a research that can systematic study all aspects of knee biomechanics completely. Thus, deeper understanding of the biomechanics of normal and diseased knee joint will still be an urgent need in the future.
+
+Some limitations of the current studies must be noted. First, the current understanding on the knee biomechanics is not enough. Many research about the theoretical analysis of knee biomechanics are based on the mathematical modeling. Whether a link model or a simulation model, there is a difference between the model and the reality. And some simplification should always be made, such as the mechanical property, geometry, and relative motion of the bone, muscle, cartilage, etc. Thus, the current computational knee biomechanics cannot describe the real knee biomechanics completely. Second, the kinematics and kinetics results from different research are vastly different. The results are hard to apply in the designing knee assistive devices and optimizing rehabilitation exercise program directly. Therefore, the kinematics and kinetics analyses must be redone in actual use. Third, the studies about the biomechanical influences of knee disorders are mainly concentrated in walking. Little research has been done on other daily life activities, such as running, stair climbing, and sit-to-stand. Fourth, there is an insufficient recognition of the influence of disorders on the knee biomechanics. The influence will always be obtained by patients-normal comparative experiments. And there is severe shortage of deeper rational analyses of the influence.
+
+There are several limitations of our review. First, only articles published in English were included posing a language bias to article selection. Second, the review findings are limited to the articles identified by the set search strategy. Third, the quality of evidence for each study was very low because of the study designs and high heterogeneity.
+
+In the future, the biomechanics of the normal and diseased knee joint will constitute a key research direction. More realistic biomechanical models and computing methods will be further developed for a deeper understanding of the kinematics and kinetics of the knee joint. And more rational analyses about the biomechanical influences of knee disorders will be further established to design better assistive mechanisms.
+
+Acknowledgments
+
+The research is supported by the Fundamental Research Funds for the Central Universities (Grant No. 31020190503004) and the 111 Project (Grant No. B13044).
+
+Conflicts of Interest
+
+The authors have no conflicts of interest to declare.
+
+Figure 1 The PRISMA flow diagram of study selection process.
+
+Figure 2 A sketch map of motion and the typical curves of knee angle, moment, and power in the sagittal plane for a walking gait cycle. (a) Sketch map of walking motion [14]. (b) Knee angle-time curve ((A) first peak knee flexion angle, (B) first peak knee extension angle, (C) second peak knee flexion angle, and (D) second peak knee extension angle). (c) Knee moment-time curve ((E) first peak knee extension moment, (F) first peak knee flexion moment, (G) second peak knee extension moment, and (H) second peak knee flexion moment). (d) Knee power-time curve ((I) first peak knee absorption power, (J) first peak knee generation power, (K) second peak knee absorption power, and (L) third peak knee absorption power) [16, 17].
+
+Figure 3 A sketch map of motion and the typical curves of knee angle, moment, and power in the sagittal plane for a running cycle. (a) Sketch map of running motion [14]. (b) Knee angle-time curve ((A) first peak knee flexion angle, (B) first peak knee extension angle, (C) second peak knee flexion angle, and (D) second peak knee extension angle). (c) Knee moment-time curve ((E) first peak knee extension moment, (F) first peak knee flexion moment, (G) second peak knee extension moment, and (H) second peak knee flexion moment). (d) Knee power-time curve ((I) first peak knee absorption power, (J) first peak knee generation power, (K) second peak knee absorption power, and (L) third peak knee absorption power) [23, 122, 123].
+
+Figure 4 A sketch map of motion and the typical curves of knee angle, moment, and power in sagittal plane for stair ascent and stair descent. (a) Sketch map of the stair ascent and stair descent motion. (b) Knee angle-time curve ((A) peak knee flexion angle and (B) peak knee extension angle. (c) Knee moment-time curve ((E) first peak knee extension moment, (F) first peak knee flexion moment, (G) second peak knee extension moment, and (H) second peak knee flexion moment). (d) Knee power-time curve ((I) first peak knee generation power, (J) first peak knee absorption power, (K) second peak knee generation power, and (L) second peak knee absorption power) [24, 25].
+
+Figure 5 A sketch map of motion and the typical curves of knee angle, moment, and power in the sagittal plane for sit-to-stand. (a) Sketch map of sit-to-stand cycle [28]. (b) Knee angle-time curve ((A) peak knee flexion angle and (B) peak knee extension angle). (c) Knee moment-time curve ((E) peak knee extension moment and (F) peak knee flexion moment). (d) knee power-time curve ((I) peak knee generation power) [37, 124].
+
+Figure 6 The moment-angle (stiffness) curves of the knee joint for normal walking, running, stair climbing, and sit-to-stand. (a) Normal walking [20, 34]. (b) Running [35, 36]. (c) Stair ascent and stair descent [24]. (d) Sit-to-stand [37].
+
+Figure 7 The knee alignment measurement methods and the effect of KOA on flexion angle and adduction moment. (a) Sketch map of HKAA, mLDFA, MPTA, and MAD [61]. (b) Knee flexion angles of health and KOA individuals [48]. (c) Knee adduction moments of health and KOA subjects [48].
+
+Table 1 Overview over the experimental results of knee angle for normal walking.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	Speed (m/s)	A (°)	B (°)	C (°)	D (°)	C-A (°)	ROM (°)	
+Collins et al. [125]	9 (1.84 ± 0.10, 77.4 ± 9.2)	1.25	12	3	61	-5	49	66	
+Zheng [21]	1 (1.78, 70)	1.2	22	10	66	6	44	60	
+Wang [126], Lee et al. [17]	1 (1.69, 63.5)	1.5	7	3	53	-2	46	55	
+Mooney and Herr [22]	6 (1.83 ± 0.06, 89 ± 8)	1.4	28	5	78	4	50	74	
+Shamaei et al. [3, 127]	3 (1.76 ± 0.75, 68.6 ± 2.2)	1.25	26	15	69	6	43	63	
+Blazkiewicz [128]	1 (1.85, 80)	—	10	-2	53	0	43	55	
+Sridar et al. [34]	3 (1.70 ± 0.05, 74.7 ± 8.4)	1.0	22	11	62	2	40	60	
+Knaepen et al. [129]	10 (1.82 ± 0.10, 77.5 ± 11.7)	0.69	14	8	62	8	48	54	
+Shirota et al. [130]	4 (1.80 ± 0.08, 74 ± 6.8)	1.24	13	5	65	1	52	64	
+Gordon et al. [131]	3 (1.80 ± 0.01, 96 ± 9)	1.0	6	0	55	16	49	55	
+Ding et al. [132]	8 (1.76 ± 0.06, 78.5 ± 9.9)	1.25	24	7	75	0	51	75	
+Winter [133], Li et al. [134]	1 (—, 58)	1.3	16	5	67	-2	51	69	
+Beyl et al. [135]	—	—	22	8	64	1	42	63	
+Baliunas et al. [136]	15 (1.68 ± 0.12, 74 ± 16)	0.98	17	3	60	-2	43	62	
+Yang et al. [137]	1 (1.75, 70)	1.0	14	3	56	6	42	53	
+A: first peak knee flexion angle; B: first peak knee extension angle; C: second peak knee flexion angle; D: second peak knee extension angle.
+
+Table 2 Overview over the experimental results of knee moment for normal walking.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD(kg))	Speed (m/s)	E (Nm/kg)	F (Nm/kg)	G (Nm/kg)	H (Nm/kg)	E-G (Nm/kg)	F-H (Nm/kg)	Range (Nm/kg)	
+Collins et al. [125]	9 (1.84 ± 0.10, 77.4 ± 9.2)	1.25	0.556	-0.245	0.207	-0.388	0.349	0.143	0.944	
+Shamaei et al. [3]	3 (1.76 ± 0.75, 68.6 ± 2.2)	1.25	0.335	-0.248	0.102	-0.379	0.233	0.131	0.714	
+Zheng [21]	1 (1.78, 70)	1.2	0.571	-0.171	0.114	0.086	0.457	-0.257	0.742	
+Mooney and Herr [22]	6 (1.83 ± 0.06, 89 ± 8)	1.4	0.766	-0.344	0.189	-0.378	0.577	0.034	1.144	
+Blazkiewicz [128]	1 (1.85, 80)	—	0.263	-0.675	0.225	-0.063	0.038	-0.612	0.938	
+Ding et al. [132]	8 (1.76 ± 0.06, 78.5 ± 9.9)	1.25	0.777	-0.204	0.204	-0.420	0.573	0.198	1.197	
+Winter [133], Li et al. [134]	1 (—, 58)	1.3	0.517	-0.155	0.189	-0.224	0.328	0.069	0.741	
+Yang et al. [137]	1 (1.75, 70)	1.0	0.129	-0.329	0.101	-0.257	0.028	-0.072	0.458	
+Dijk et al. [138]	8 (1.79 ± 0.04, 75.1 ± 6.5)	1.11	0.945	0.067	0.466	-0.320	0.479	-0.387	1.265	
+Briggs et al. [51]	20 (1.67 ± 0.11, 58.0 ± 12.6)	—	0.534	-0.276	0.190	—	0.344	—	—	
+E: first peak knee extension moment; F: first peak knee flexion moment; G: second peak knee extension moment; H: second peak knee flexion moment.
+
+Table 3 Overview over the experimental results of knee power for normal walking.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	Speed (m/s)	I (W/kg)	J (W/kg)	K (W/kg)	L (W/kg)	Range (W/kg)	
+Collins et al. [125]	9 (1.84 ± 0.10, 77.4 ± 9.2)	1.25	-0.571	0.286	-1.057	-1.457	1.743	
+Zheng [21]	1 (1.78, 70)	1.2	-0.489	0.591	-0.469	-0.321	1.080	
+Mooney et al. [22]	6 (1.83 ± 0.06, 89 ± 8)	1.4	-0.889	0.834	-1.334	-1.639	2.473	
+Malcolm et al. [16]	8 (1.67 ± 0.02, 60 ± 1)	1.38	-1.736	0.502	-0.763	-2.712	3.214	
+Ding et al. [132]	8 (1.76 ± 0.06, 78.5 ± 9.9)	1.25	-0.968	0.606	-1.290	-1.677	2.283	
+Winter [133], Li et al. [134]	1 (—, 58)	1.3	-0.755	0.324	-0.924	-1.247	1.571	
+Yang et al. [137]	1 (1.75, 70)	1.0	-0.116	0.296	-0.403	-0.739	1.035	
+Dijk et al. [138]	8 (1.79 ± 0.04, 75.1 ± 6.5)	1.1	-1.242	0.586	-1.509	-1.329	2.095	
+Walsh et al. [139]	1 (—, 60)	0.8	-0.828	0.667	-1.935	-1.410	2.602	
+I: first peak knee absorption power; J: first peak knee generation power; K: second peak knee absorption power; L: third peak knee absorption power.
+
+Table 4 Overview over the experimental results of knee angle for running.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	Speed (m/s)	A (°)	B (°)	C (°)	D (°)	C-A (°)	ROM (°)	
+Zheng [21]	1 (1.78, 70)	2.1	36	22	80	20	44	60	
+2.8	49	20	90	17	41	73	
+	
+Hamner and Delp [23]	10 (1.77 ± 0.04, 70.9 ± 7.0)	2.0	42	18	85	11	43	74	
+3.0	44	16	103	12	59	91	
+4.0	46	15	119	13	73	106	
+5.0	47	15	129	14	82	115	
+	
+Dollar et and Herr[122]	1 (—, 85)	3.2	43	23	89	21	46	68	
+	
+Elliott [123]	6 (1.81 ± 0.08, 69 ± 11)	3.5	44	15	105	13	61	92	
+	
+Sobhani et al. [140]	16 (1.77 ± 0.09, 69.8 ± 11)	2.48	48	17	86	10	38	76	
+	
+Miller et al. [141]	12 (1.66 ± 0.05, 61 ± 4.7)	3.8	60	29	96	16	36	80	
+	
+Ferber et al. [52]	20 (1.81 ± 0.06, 82.3 ± 11.8)	3.65	46	13	—	—	—	—	
+A: first peak knee flexion angle; B: first peak knee extension angle; C: second peak knee flexion angle; D: second peak knee extension angle.
+
+Table 5 Overview over the experimental results of knee moment for running.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	Speed (m/s)	E (Nm/kg)	F (Nm/kg)	G (Nm/kg)	H (Nm/kg)	E-G (Nm/kg)	F-H (Nm/kg)	Range (Nm/kg)	
+Zheng [21]	1 (1.78, 70)	2.1	1.157	-0.030	0.274	-0.277	0.883	0.247	1.434	
+2.8	1.749	0.320	0.320	-0.351	1.429	0.671	2.100	
+	
+Hamner and Delp [23]	10 (1.77 ± 0.04, 70.9 ± 7.0)	2.0	1.798	-0.205	0.135	-0.697	1.663	0.492	2.495	
+3.0	2.159	-0.226	0.269	-0.925	1.890	0.699	3.084	
+4.0	2.402	-0.233	0.405	-1.147	1.997	0.914	3.549	
+5.0	2.430	-0.259	0.585	-1.474	1.845	1.215	3.904	
+	
+Dollar and Herr [122]	1 (—, 85)	3.2	1.571	0.175	0.175	-0.591	1.396	0.766	2.162	
+	
+Elliott [123]	6 (1.81 ± 0.08, 69 ± 11)	3.5	2.196	-0.249	0.248	-0.775	1.948	0.526	2.971	
+	
+Sobhani et al. [140]	16 (1.77 ± 0.09, 69.8 ± 11)	2.48	2.574	-0.221	0.307	-0.649	2.267	0.428	3.223	
+E: first peak knee extension moment; F: first peak knee flexion moment; G: second peak knee extension moment; H: second peak knee flexion moment.
+
+Table 6 Overview over the experimental results of knee power for running.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	Speed (m/s)	I (W/kg)	J (W/kg)	K (W/kg)	L (W/kg)	Range (W/kg)	
+Zheng [21]	1 (1.78, 70)	2.1	-5.859	4.336	-2.231	-3.521	10.195	
+2.8	-8.008	7.386	-3.456	-3.456	15.394	
+Dollar and Herr [122]	1 (—, 85)	3.2	-1.706	4.766	-1.525	-3.958	8.724	
+Elliott [123]	6 (1.81 ± 0.08, 69 ± 11)	3.5	-9.013	4.539	-2.439	-6.732	13.552	
+Sobhani et al. [140]	16 (1.77 ± 0.09, 69.8 ± 11)	2.48	-12.567	9.405	-2.371	-4.473	21.972	
+Ferber et al. [52]	20 (1.81 ± 0.06, 82.3 ± 11.8)	3.65	-5.462	2.739	—	—	—	
+Heiderscheit et al. [62]	45 (1.76 ± 0.10, 69.5 ± 13.1)	2.9	-6.948	5.422	—	—	—	
+I: first peak knee absorption power; J: first peak knee generation power; K: second peak knee absorption power; L: third peak knee absorption power.
+
+Table 7 Overview over the experimental results of knee angle for stair ascent and stair descent.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	Riser × tread (cm × cm)	Type	A (°)	B (°)	ROM (°)	
+Riener et al. [24], Joudzadeh et al. [25]	10 (1.79 ± 0.05, 82.2 ± 8.5)	13.8 × 31.0	Ascent	91	9	82	
+Descent	89	13	76	
+17.0 × 29.0	Ascent	95	9	86	
+Descent	93	15	78	
+22.5 × 25.0	Ascent	102	10	92	
+Descent	102	13	89	
+	
+Mcfadyen and Winter [142]	3 (—, —)	22.0 × 28.0	Ascent	99	11	88	
+Descent	105	19	86	
+	
+Zhang et al. [143]	10 (1.74 ± 0.05, 72.7 ± 8.6)	18.0 × 28.0	Ascent	89	7	82	
+Descent	96	10	86	
+	
+Musselman [27]	17 (1.85 ± 0.12, 82 ± 14)	15.0 × 26.0	Ascent	83	5	78	
+Descent	83	6	77	
+	
+Protopapadaki et al. [144]	33 (1.69 ± 0.08, 67.5 ± 12.1)	18.0 × 28.5	Ascent	94	0	94	
+Descent	91	1	90	
+	
+Law [26]	19 (1.64 ± 0.08, 59.5 ± 7.8)	17.0 × 28.0	Ascent	95	11	84	
+Descent	93	3	90	
+A: peak knee flexion angle; B: peak knee extension angle.
+
+Table 8 Overview over the experimental results of knee moment for stair ascent and stair descent.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	Riser × tread (cm × cm)	Type	E (Nm/kg)	F (Nm/kg)	G (Nm/kg)	H (Nm/kg)	E-G (Nm/kg)	F-H (Nm/kg)	Range (Nm/kg)	
+Riener et al. [24] and Joudzadeh et al. [25]	10 (1.79 ± 0.05, 82.2 ± 8.5)	13.8 × 31.0	Ascent	1.055	-0.179	0.027	-0.183	1.028	0.004	1.238	
+Descent	0.916	0.587	1.247	-0.096	-0.331	0.683	1.343	
+17.0 × 29.0	Ascent	1.093	-0.218	0.042	-0.177	1.051	-0.041	1.311	
+Descent	1.006	0.662	1.345	-0.091	-0.339	0.753	1.436	
+22.5 × 25.0	Ascent	1.164	-0.247	0.037	-0.172	1.127	0.075	1.411	
+Descent	0.991	0.653	1.470	-0.088	-0.479	0.741	1.558	
+	
+Mcfadyen and Winter[142]	3 (—, —)	22.0 × 28.0	Ascent	1.409	-0.406	0.164	-0.314	1.245	-0.092	1.815	
+Descent	1.512	0.405	1.620	-0.266	-0.108	0.671	1.886	
+	
+Zhang et al. [143]	10 (1.74 ± 0.05, 72.7 ± 8.6)	18.0 × 28.0	Ascent	0.588	-0.493	0.144	-0.256	0.444	-0.237	1.081	
+Descent	0.338	0.152	1.106	-0.201	-0.768	0.353	1.307	
+	
+Musselman [27]	17 (1.85 ± 0.12, 82 ± 14)	15.0 × 26.0	Ascent	0.921	-0.456	0.043	-0.206	0.878	-0.250	1.377	
+Descent	0.448	0.263	1.012	-0.167	-0.564	0.430	1.179	
+	
+Protopapadaki et al. [144]	33 (1.69 ± 0.08, 67.5 ± 12.1)	18.0 × 28.5	Ascent	0.454	-0.556	0.032	-0.121	0.422	-0.435	1.010	
+Descent	0.007	-0.070	0.365	-0.040	-0.358	-0.030	0.435	
+	
+Law [26]	19 (1.64 ± 0.08, 59.5 ± 7.8)	17.0 × 28.0	Ascent	0.899	-0.145	0.046	-0.147	0.085	0.002	1.036	
+Descent	0.603	0.439	1.006	-0.076	-0.403	0.515	1.082	
+E: first peak knee extension moment; F: first peak knee flexion moment; G: second peak knee extension moment; H: second peak knee flexion moment.
+
+Table 9 Overview over the experimental results of knee power for stair ascent and stair descent.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	Riser × tread (cm × cm)	Type	I (W/kg)	J (W/kg)	K (W/kg)	L (W/kg)	Range (W/kg0	
+Riener et al. [24] and Joudzadeh et al. [25]	10 (1.79 ± 0.05, 82.2 ± 8.5)	13.8 × 31.0	Ascent	2.322	0.071	0.647	-0.309	2.631	
+Descent	0.256	-0.678	-0.429	-3.788	4.044	
+17.0 × 29.0	Ascent	2.538	0.055	0.696	-0.312	2.850	
+Descent	0.305	-1.029	-0.453	-4.141	4.446	
+22.5 × 25.0	Ascent	2.887	0.049	0.811	-0.288	3.175	
+Descent	-0.212	-1.255	-0.472	-4.843	4.631	
+	
+Mcfadyen and Winter [142]	3 (—, —)	22.0 × 28.0	Ascent	2.742	-0.228	1.020	-0.739	3.481	
+Descent	0.569	-3.621	-1.326	-5.485	6.054	
+	
+Musselman [27]	17 (1.85 ± 0.12, 82 ± 14)	15.0 × 26.0	Ascent	1.044	-0.223	0.447	-0.265	1.309	
+Descent	0.037	-0.248	-0.558	-2.077	2.114	
+I: first peak knee generation power; J: first peak knee absorption power; K: second peak knee generation power; L: second peak knee absorption power.
+
+Table 10 Overview over the experimental results of knee angle for sit-to-stand.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	A (°)	B (°)	ROM (°)	
+Wu et al. [37]	1 (—, 75)	96	9	87	
+Hurley et al. [28]	10 (1.77 ± 0.08, 77 ± 13)	90	12	78	
+Spyropoulos et al. [29]	17 (1.65 ± 0.07, 54.6 ± 5)	86	-1	87	
+Karavas et al. [124]	1 (1.85, 82.5)	86	5	81	
+Yu et al. [145]	10 (1.65 ± 0.05, 46.2 ± 0.8)	82	22	60	
+Bowser et al. [146]	12 (1.66 ± 0.08, 74.2 ± 19.5)	83	-3	86	
+A: peak knee flexion angle; B: peak knee extension angle.
+
+Table 11 Overview over the experimental results of knee moment for running.
+
+Study	Subjects (mean height ± SD (m), mean weight ± SD (kg))	E (Nm/kg)	F (Nm/kg)	Range (Nm/kg)	
+Wu et al. [37]	1 (—, 75)	2.187	0.609	1.578	
+Hurley et al. [28]	10 (1.77 ± 0.08, 77 ± 13)	0.619	0	0.619	
+Yoshioka et al. [147]	1 (—, 73.8)	1.087	-0.038	1.125	
+Spyropoulos et al. [29]	17 (1.65 ± 0.07, 54.6 ± 5)	1.132	-0.157	1.289	
+Karavas et al. [124]	1 (1.85, 82.5)	1.293	0.168	1.125	
+Bowser et al. [146]	12 (1.66 ± 0.08, 74.2 ± 19.5)	0.901	0	0.901	
+Kamali et al. [30]	1 (1.72, 70)	1.126	0.136	0.990	
+Schofield et al. [148]	10 (1.77 ± 0.09, 70.5 ± 8.7)	0.679	0.038	0.641	
+Robert et al. [149]	7 (1.75 ± 0.06, 66 ± 8)	1.136	-0.198	1.334	
+E: peak knee extension moment; F: peak knee flexion moment.
+
+Table 12 Overview over the biomechanical effects of KOA.
+
+Study	Analysis	Effects	
+Chao et al. [70]	Medical radiology	HKAA: ~178.8 deg for normal knee; <178 deg for MKOA patients	
+	
+Paley [71]	Medical radiology	mLDFA: 85-90 deg for normal knee; >90 deg for MKOA patients
+MPTA: 85-90 deg for normal knee; <85 deg for MKOA patients
+JLCA: 0-2 deg for normal knee; >2 deg for MKOA patients
+MAD: ~8 mm for normal knee; >8 mm for MKOA patients	
+	
+Russell [50]	Medical radiology	HKAA: ~177.7 deg for normal knee; ~174.2 deg for MKOA patients
+WBL ratio: ~41.4% for normal knee; ~24.2% for MKOA patients
+Medial joint apace: ~4.5 mm for normal knee; ~2.8 mm for MKOA patients
+Lateral joint apace: ~5.5 mm for normal knee; ~7.9 mm for MKOA patients	
+Kinematics	A lower knee flexion angle for MKOA patients	
+Kinetics	A higher knee adduction moment for MKOA patients	
+Muscles	A lower quadriceps strength for MKOA patients	
+	
+Zhu et al. [72]	Kinematics	A longer gait time, a smaller stride length and ROM, a greater knee flexion angle at heel strike, and an unobvious fluctuation of knee flexion angle in stand phase of walking for MKOA patients	
+	
+Alzahrani [73]	Kinematics	A slower walking speed, a shorter step length, a longer stance, and double support time, and smaller cadence, stride length, and knee ROM for MKOA patients	
+Muscles	The medial and lateral muscle cocontraction was increased for KOA patients	
+	
+Astephen et al. [74]	Kinetics	A greater knee adduction moment in mid-stance for MKOA patients	
+	
+Guo et al. [75]	Kinetics	A greater peak adduction moment during stair climbing for MKOA patients	
+	
+Rudolph et al. [76] and Schmitt and Rudolph [77]	Kinetics	A smaller peak knee flexion moment during early and late stance phases for MKOA patients	
+	
+Fitzgerald [78]	Kinetics	A 4-6 deg increase in varus alignment could increase around 70-90% medial compartment load during single limb bearing	
+	
+Lim et al. [79]	Kinetics	Genu varum exceeding 5 deg was associated with greater functional deterioration over 18 months than the value of 5 deg or less	
+Muscles	No significant relationship between the varus malalignment and the EMG ratio of VM and VL	
+	
+Kemp et al. [80]	Kinetics	A 20% increase in the peak adduction moment could increase the KOA progression risk	
+	
+Slemenda et al. [81], Hurley et al. [82], and Oreilly et al. [83]	Muscles	A smaller quadriceps strength and muscle activation for KOA patients	
+	
+Hubley-Kozey et al. [84]	Muscles	The medial and lateral muscle cocontraction was increased for KOA patients	
+
+Table 13 Overview over the biomechanical effects of ACL and meniscus injury.
+
+Study	Knee disorders	Analysis	Effects	
+Zhao et al. [90]	ACL	Kinematics	A lower knee ROM during stair climbing for ACL-injured patients	
+	
+Gronstrom et al. [92]	ACL	Kinematics	A greater knee adduction angle during weight-bearing activities for ACL-injured patients	
+	
+Gao and Zheng[93]	ACL	Kinematics	A slower speed and smaller stride length during walking for ACL-injured patients	
+	
+Alexander and Schwameder[94]	ACL	Kinetics	A 430% and 475% increase in the patella-femur contact force during upslope and downslope, respectively, for ACL-injured patients.	
+	
+Goerger et al. [95]	ACL	Kinetics	A greater peak knee adduction moment during weight-bearing activities for ACL-injured patients	
+	
+Slater et al. [91]	ACL	Kinematics	A smaller peak knee flexion angle and a greater peak knee adduction angle during walking for ACL-injured patients	
+Kinetics	A smaller peak E-KFM and E-KAM for ACL-injured patients	
+	
+Thomas et al. [96]	ACL	Kinetics	No difference in the E-KAM among individuals with ACL injury and those who are healthy	
+	
+Norcross et al. [85]	ACL	Kinetics	A greater knee energy adsorption for ACL-injured patients	
+	
+Magyar et al. [87]	Meniscus injury	Kinematics	A smaller walking speed and knee ROM and a larger cadence, step length, duration of support, and double support phase for meniscus injured patients	
+	
+Zhou [86]	Meniscus injury	Kinematics	A larger minimum flexion angle and a smaller maximum internal-external rotation angle for meniscus-injured patients	
+Kinetics	A larger knee pressure and a smaller knee stressed area for meniscus-injured patients	
+
+Table 14 Overview over the biomechanical effects of SCI, stroke, and CP.
+
+Study	Knee disorders	Analysis	Effects	
+Barbeau et al. [102]	SCI	Kinematics	A lower knee ROM and peak knee-swing-flexion angle for SCI patients	
+Kinetics	A larger peak knee moment for SCI patients	
+	
+Desrosiers et al. [103]	SCI	Kinetics	A lower knee power during uphill and downhill walking for SCI patients	
+	
+Pepin et al. [104]	SCI	Kinematics	A longer knee flexion at good contact and maintain the longer flexion throughout the stance phase of walking for SCI patients.	
+	
+Sridar et al. [109]	Stroke	Kinematics	A lower walking speed for stroke patients	
+Muscles	A lower quadriceps muscle moment and power for stroke patients	
+	
+Chen et al. [112]	Stroke	Kinematics	A lower knee flexion in the swing phase of walking for poststroke patients	
+	
+Stanhope et al. [113]	Stroke	Kinematics	Post-stroke patients can compensate their poor knee flexion in walking through faster speed	
+	
+Marrocco et al. [114]	Stroke	Kinetics	A greater dynamic knee joint loading for stroke patients and no significant difference between the E-KFM/E-KAM of stroke and healthy subjects.	
+	
+Novak et al. [115]	Stroke	Kinetics	A less energy transference in mid-stance of walking and a lower energy absorption in the late stance of walking for stroke patients	
+	
+Lerner [19] and Thapa et al. [116]	CP	Kinetics	Crouch gait (characterized by excessive knee flexion in stance phase), walking inefficiency, and consumes much more energy	
+	
+Hicks et al. [120]	CP	Kinematics	Minimum knee flexion angle during the stance phase exceeding 40 deg for CP patients	
+
+
+1 Chhabra A. Elliott C. C. Miller M. D. Normal anatomy and biomechanics of the knee Sports Medicine and Arthroscopy Review 2001 9 3 166 177 10.1097/00132585-200107000-00002 2-s2.0-0035741873
+2 Wehbi F. E. Z. Huo W. Amirat Y. El Rafei M. Khalil M. Mohammed S. Active impedance control of a knee-joint orthosis during swing phase 2017 International Conference on Rehabilitation Robotics (ICORR) 2017 London, UK 435 440 10.1109/icorr.2017.8009286 2-s2.0-85034854529 28813858
+3 Shamaei K. Cenciarini M. Adams A. A. Gregorczyk K. N. Schiffman J. M. Dollar A. M. Design and evaluation of a quasi-passive knee exoskeleton for investigation of motor adaptation in lower extremity Joints IEEE Transactions on Biomedical Engineering 2014 61 6 1809 1821 10.1109/TBME.2014.2307698 2-s2.0-84901267140 24845291
+4 Madeti B. K. Chalamalasetti S. R. Bolla Pragada S. K. S. Biomechanics of knee joint — a review Frontiers of Mechanical Engineering 2015 10 2, article 306 176 186 10.1007/s11465-014-0306-x 2-s2.0-84937514899
+5 Masouros S. D. Bull A. M. J. Amis A. A. (i) Biomechanics of the knee joint Orthopaedics and Traumatology 2010 24 2 84 91 10.1016/j.mporth.2010.03.005 2-s2.0-77952873879
+6 Wang C. T. Wang D. M. Bai X. L. Wang J. P. Tang G. Human Musculoskeletal Biomechanics 2015 Beijing, China Science Press
+7 Flandry F. Hommel G. Normal anatomy and biomechanics of the knee Sports Medicine and Arthroscopy Review 2011 19 2 82 92 10.1097/JSA.0b013e318210c0aa 2-s2.0-79955846306 21540705
+8 Woo S. L. Y. Abramowitch S. D. Kilger R. Liang R. Biomechanics of knee ligaments: injury, healing, and repair Journal of Biomechanics 2006 39 1 1 20 10.1016/j.jbiomech.2004.10.025 2-s2.0-27744484398 16271583
+9 Louw Q. Gillion N. van Niekerk S. M. Morris L. Baumeister J. The effect of vision on knee biomechanics during functional activities – A systematic review Journal of Science and Medicine in Sport 2015 18 4 469 474 10.1016/j.jsams.2014.06.009 2-s2.0-84946475829 25035122
+10 Sosdian L. Dobson F. Wrigley T. V. Longitudinal changes in knee kinematics and moments following knee arthroplasty: a systematic review The Knee 2014 21 6 994 1008 10.1016/j.knee.2014.09.009 2-s2.0-84926208063 25311517
+11 Moher D. Liberati A. Tetzlaff J. Altman D. G. PRISMA Group Preferred reporting items for systematic reviews and meta-analyses: the PRISMA statement PLoS Medicine 2009 6 7, article e1000097 10.1371/journal.pmed.1000097 2-s2.0-68049122102 19621072 PMC2707599
+12 Wang Y. M. Experimental Research and Design Reference on Comfort System of Exoskeleton Equipment 2015 Zhejiang University
+13 Taylor W. R. Heller M. O. Bergmann G. Duda G. N. Tibio-femoral loading during human gait and stair climbing Journal of Orthopaedic Research 2004 22 3 625 632 10.1016/j.orthres.2003.09.003 2-s2.0-1842864934 15099644
+14 Herman I. R. Physics of Human Body 2016 2nd New York, NY, USA Springer
+15 Wang D. Lee K.-M. Ji J. A passive gait-based weight-support lower extremity exoskeleton with compliant joints IEEE Transactions on Robotics 2016 32 4 933 942 10.1109/TRO.2016.2572692 2-s2.0-84976517147
+16 Malcolm P. Derave W. Galle S. de Clercq D. A simple exoskeleton that assists plantarflexion can reduce the metabolic cost of human walking PLoS One 2013 8 2, article e56137 10.1371/journal.pone.0056137 2-s2.0-84873925118 23418524 PMC3571952
+17 Lee K.-M. Wang D. Design analysis of a passive weight-support lower-extremity-exoskeleton with compliant knee-joint 2015 IEEE International Conference on Robotics and Automation (ICRA) 2015 Seattle, WA, USA 5572 5577 10.1109/icra.2015.7139978 2-s2.0-84938220932
+18 Jose L. P. Wearable Robots: Biomechatronic Exoskeleton 2008 New York, NY, USA Wiley
+19 Lerner Z. F. Damiano D. L. Park H. S. Gravunder A. J. Bulea T. C. A robotic exoskeleton for treatment of crouch gait in children with cerebral palsy: design and initial application IEEE Transactions on Neural Systems and Rehabilitation Engineering 2017 25 6 650 659 10.1109/TNSRE.2016.2595501 2-s2.0-85021256221 27479974 PMC7995637
+20 Zhu J. Wang Y. Jiang J. Sun B. Cao H. Unidirectional variable stiffness hydraulic actuator for load-carrying knee exoskeleton International Journal of Advanced Robotic Systems 2017 14 1 10.1177/1729881416686955 2-s2.0-85014439779
+21 Zheng C. Study on Low Energy Consumption Driven Joint of Lower Exoskeleton Based on Energy Flow Characteristics of Human Body 2016 Harbin Institute of Technology
+22 Mooney L. M. Herr H. M. Biomechanical walking mechanisms underlying the metabolic reduction caused by an autonomous exoskeleton Journal of NeuroEngineering and Rehabilitation 2016 13 1 p. 4 10.1186/s12984-016-0111-3 2-s2.0-84955304893 PMC4730720 26817449
+23 Hamner S. R. Delp S. L. Muscle contributions to fore-aft and vertical body mass center accelerations over a range of running speeds Journal of Biomechanics 2013 46 4 780 787 10.1016/j.jbiomech.2012.11.024 2-s2.0-84878662946 23246045 PMC3979434
+24 Riener R. Rabuffetti M. Frigo C. Stair ascent and descent at different inclinations Gait & Posture 2002 15 1 32 44 10.1016/s0966-6362(01)00162-x 2-s2.0-0036141182 11809579
+25 Joudzadeh P. Hadi A. Alipour K. Conceptual design of a lower limb exoskeleton actuated by shape memory alloys for assisting elderly people in stair climbing 2016 4th International Conference on Robotics and Mechatronics (ICROM) 2016 Tehran, Iran 530 535 10.1109/icrom.2016.7886798 2-s2.0-85017519676
+26 Law N. H. Kinematics and Kinetics Analysis of the Lower Extremity of Normal Weight, Overweight, and Obese Individuals during Stair Ascent and Descent 2013 University of Ottawa
+27 Musselman R. P. Knee Biomechanics of Alternate Stair Climbing Patterns 2003 Queen’s University
+28 Hurley S. T. Rutherford D. J. Hubley-Kozey C. The effect of age and seat height on sit-to-stand transfer biomechanics and muscle activation Physical & Occupational Therapy In Geriatrics 2016 34 4 169 185 10.1080/02703181.2016.1267293 2-s2.0-85010635852
+29 Spyropoulos G. Tsatalas T. Tsaopoulos D. E. Sideris V. Giakas G. Biomechanics of sit-to-stand transition after muscle damage Gait & Posture 2013 38 1 62 67 10.1016/j.gaitpost.2012.10.013 2-s2.0-84878367140 23164757
+30 Kamali K. Akbari A. A. Akbarzadeh A. Trajectory generation and control of a knee exoskeleton based on dynamic movement primitives for sit-to-stand assistance Advanced Robotics 2016 30 13 846 860 10.1080/01691864.2016.1154800 2-s2.0-84963904048
+31 Shamaei K. Dollar A. On the mechanics of the knee during the stance phase of the gait 2011 IEEE International Conference on Rehabilitation Robotics 2011 Zurich, Switzerland 1 7 10.1109/icorr.2011.5975478 2-s2.0-80055053453 22275676
+32 Shamaei K. Sawicki G. S. Dollar A. M. Estimation of quasi-stiffness of the human knee in the stance phase of walking PLoS One 2013 8 3, article e59993 10.1371/journal.pone.0059993 2-s2.0-84875345772 PMC3606171 23533662
+33 Rouse E. J. Gregg R. D. Hargrove L. J. Sensinger J. W. The difference between stiffness and quasi-stiffness in the context of biomechanical modeling IEEE Transactions on Biomedical Engineering 2013 60 2 562 568 10.1109/TBME.2012.2230261 2-s2.0-84872537687 23212310 PMC4266141
+34 Sridar S. Nguyen P. H. Zhu M. Lam Q. P. Polygerinos P. Development of a soft-inflatable exosuit for knee rehabilitation 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2017 Vancouver, BC, Canada 3722 3727 10.1109/iros.2017.8206220 2-s2.0-85041955339
+35 Elliott G. Marecki A. Herr H. Design of a clutch–spring knee exoskeleton for running Journal of Medical Devices 2014 8 3 10.1115/1.4027841 2-s2.0-84940907438
+36 Elliott G. Sawicki G. S. Andrew M. Herr H. The biomechanics and energetics of human running using an elastic knee exoskeleton 2013 IEEE 13th International Conference on Rehabilitation Robotics (ICORR) 2013 Seattle, WA, USA 1 6 10.1109/icorr.2013.6650418 2-s2.0-84891141532 24187237
+37 Wu M. Haque M. R. Shen X. Obtaining natural sit-to-stand motion with a biomimetic controller for powered knee prostheses Journal of Healthcare Engineering 2017 2017 6 10.1155/2017/3850351 2-s2.0-85030778007 3850351 29075428 PMC5624172
+38 Chaichaowarat R. Granados D. F. P. Kinugawa J. Kosuge K. Passive knee exoskeleton using torsion spring for cycling assistance 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2017 Vancouver, BC, Canada 3069 3074 10.1109/iros.2017.8206146 2-s2.0-85041957894
+39 Wang D. H. Guo J. Lee K. M. Yang C.-j. Yu H. An adaptive knee joint exoskeleton based on biological geometries 2011 IEEE International Conference on Robotics and Automation 2011 Shanghai, China 10.1109/icra.2011.5979761 2-s2.0-84871672787
+40 Lyu M. Chen W. Ding X. Wang J. Bai S. Ren H. Design of a biologically inspired lower limb exoskeleton for human gait rehabilitation Review of Scientific Instruments 2016 87 10 104301 104304 10.1063/1.4964136 2-s2.0-84994052311 27802730
+41 Kim J.-H. Shim M. Ahn D. H. Design of a knee exoskeleton using foot pressure and knee torque sensors International Journal of Advanced Robotic Systems 2015 12 8 p. 112 10.5772/60782 2-s2.0-84994508627
+42 Xu M. F. Design and evaluation of an overall unloading knee brace 2013 Shanghai Jiao Tong University
+43 Smidt G. L. Biomechanical analysis of knee flexion and extension Journal of Biomechanics 1973 6 1 79 92 10.1016/0021-9290(73)90040-7 2-s2.0-0015534166 4693870
+44 Celebi B. Yalcin M. Patoglu V. Assiston-knee a self-aligning knee exoskeleton 2013 IEEE/RSJ International Conference on Intelligent Robots and Systems November 2013 Tokyo, Japan 996 1002 10.1109/IROS.2013.6696472 2-s2.0-84893739841
+45 Tang R. G. Zang K. R. The basic biomechanical concepts of knee International Journal of Orthopaedics 1981 4 205 210
+46 Blankevoort L. Huiskes R. de Lange A. Helical axes of passive knee joint motions Journal of Biomechanics 1990 23 12 1219 1229 10.1016/0021-9290(90)90379-h 2-s2.0-0025687556 2292601
+47 Churchill D. L. Incavo S. J. Johnson C. C. Beynnon B. D. The transepicondylar axis Approximates the optimal flexion axis of the knee Clinical Orthopaedics and Related Research 1998 356 111 118 10.1097/00003086-199811000-00016 2-s2.0-0032418242 9917674
+48 Hollister A. M. Jatana S. Singh A. K. Sullivan W. W. Lupichuk A. G. The axes of rotation of the knee Clinical Orthopaedics and Related Research 1993 290 259 268 8472457
+49 Gaasbeek R. D. A. Groen B. E. Hampsink B. van Heerwaarden R. J. Duysens J. Valgus bracing in patients with medial compartment osteoarthritis of the knee: a gait analysis study of a new brace Gait and Posture 2007 26 1 3 10 10.1016/j.gaitpost.2006.07.007 2-s2.0-34247387575 16962329
+50 Russell M. E. Unloader Braces for Medial Compartment Knee Osteoarthritis: Implications on Mediating Progression 2009 The University at Buffalo, State University of New York 10.1177/1941738109343157 PMC3445170 23015902
+51 Briggs M. S. Bout-Tabaku S. McNally M. P. Chaudhari A. M. W. Best T. M. Schmitt L. C. Relationships between standing frontal-plane knee alignment and dynamic knee joint loading during walking and jogging in youth who are obese Physical Therapy 2017 97 5 571 580 10.1093/ptj/pzx011 2-s2.0-85022188020 28339815
+52 Ferber R. McClay Davis I. Williams III D. S. Gender differences in lower extremity mechanics during running Clinical Biomechanics 2003 18 4 350 357 10.1016/S0268-0033(03)00025-1 2-s2.0-0037402416 12689785
+53 Sinclair J. Mechanical effects of medial and lateral wedged orthoses during running Physical Therapy in Sport 2018 32 48 53 10.1016/j.ptsp.2018.04.020 2-s2.0-85046663399 29747079
+54 Gehring D. Mornieux G. Fleischmann J. Gollhofer A. Knee and hip joint biomechanics are gender-specific in runners with high running mileage International Journal of Sports Medicine 2014 35 2 153 158 10.1055/s-0033-1343406 2-s2.0-84892916853 23868680
+55 Trepczynski A. Kutzner I. Bergmann G. Taylor W. R. Heller M. O. Modulation of the relationship between external knee adduction moments and medial joint contact forces across subjects and activities Arthritis & Rheumatology 2014 66 5 1218 1227 10.1002/art.38374 2-s2.0-84899727905 24470261 PMC4158863
+56 Specogna A. V. Birmingham T. B. Hunt M. A. Radiographic measures of knee alignment in patients with varus gonarthrosis: effect of weightbearing status and associations with dynamic joint load The American Journal of Sports Medicine 2007 35 1 65 70 10.1177/0363546506293024 2-s2.0-33845901787 16998083
+57 Cao J. M. Design of a lower extremity exoskeleton to increase knee ROM during valgus bracing for osteoarthritic gait 2017 University of North Texas
+58 Fantini Pagani C. H. Potthast W. Bruggemann G. P. The effect of valgus bracing on the knee adduction moment during gait and running in male subjects with varus alignment Clinical biomechanics 2010 25 1 70 76 10.1016/j.clinbiomech.2009.08.010 2-s2.0-71649114153 19758735
+59 Reeves N. D. Bowling F. L. Conservative biomechanical strategies for knee osteoarthritis Nature Reviews Rheumatology 2011 7 2 113 122 10.1038/nrrheum.2010.212 2-s2.0-79551713398 21289615
+60 Louie D. R. Eng J. J. Powered robotic exoskeletons in post-stroke rehabilitation of gait: a scoping review Journal of Neuro Engineering and Rehabilitation 2016 13 1 p. 53 10.1186/s12984-016-0162-5 2-s2.0-84975885777 27278136 PMC4898381
+61 Chang S. R. Kobetic R. Audu M. L. Quinn R. D. Triolo R. J. Powered lower-limb exoskeletons to restore gait for individuals with paraplegia: a review Case Orthopaedic Journal 2015 12 1 75 80 28004009 PMC5166705
+62 Heiderscheit B. C. Chumanov E. S. Michalski M. P. Wille C. M. Ryan M. B. Effects of step rate manipulation on joint mechanics during running Medicine & Science in Sports & Exercise 2011 43 2 296 302 10.1249/MSS.0b013e3181ebedf4 2-s2.0-78751650409 20581720 PMC3022995
+63 Iranpour-Boroujeni T. Li J. Lynch J. A. Nevitt M. Duryea J. OAI Investigators A new method to measure anatomic knee alignment for large studies of OA: data from the osteoarthritis initiative Osteoarthritis and Cartilage 2014 22 10 1668 1674 10.1016/j.joca.2014.06.011 2-s2.0-84908220139 25278076
+64 Peat G. Duncan R. C. Wood L. R. J. Thomas E. Muller S. Clinical features of symptomatic patellofemoral joint osteoarthritis Arthritis Research and Therapy 2012 14 2 R63 R63 10.1186/ar3779 2-s2.0-84858019567 22417687 PMC3446431
+65 Friel N. A. Chu C. R. The role of ACL injury in the development of posttraumatic knee osteoarthritis Clinics in Sports Medicine 2013 32 1 1 12 10.1016/j.csm.2012.08.017 2-s2.0-84869839461 23177457 PMC6548436
+66 Murphy L. Schwartz T. A. Helmick C. G. Lifetime risk of symptomatic knee osteoarthritis Arthritis and Rheumatism 2008 59 9 1207 1213 10.1002/art.24021 2-s2.0-55049138091 18759314 PMC4516049
+67 Helmick C. G. Felson D. T. Lawrence R. C. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I Arthritis and Rheumatism 2008 58 1 15 25 10.1002/art.23177 2-s2.0-38149138096 18163481
+68 Yazdanpanah O. Mobarakeh M. K. Nakhaei M. Baneshi M. R. Comparison of double and single leg weight bearing radiography in determining knee alignment Archives of Bone and Joint Surgery 2017 5 3 174 180 28656165 PMC5466862
+69 Goulston L. M. Sanchez-Santos M. T. D'Angelo S. A comparison of radiographic anatomic axis knee alignment measurements and cross-sectional associations with knee osteoarthritis Osteoarthritis and Cartilage 2016 24 4 612 622 10.1016/j.joca.2015.11.009 2-s2.0-84960426882 26700504 PMC4819520
+70 Chao E. Y. Neluheni E. V. Hsu R. W. Paley D. Biomechanics of malalignment The Orthopedic Clinics of North America 1994 25 3 379 386 8028881
+71 Paley D. Priciples of Deformity Correction 2014 Berlin Springer
+72 Zhu Z. Wang L. Li D. Motion analysis on patients with knee osteoarthritis merged with varus deformity Journal of Biomedical Engineering 2018 35 1 38 44 10.7507/1001-5515.201702049 29745598 PMC10307552
+73 Alzahrani Y. Effectiveness of a valgus knee brace on biomechanical and clinical outcomes during walking and stair climbing in individuals with knee osteoarthritis 2014 University of Salford
+74 Astephen J. L. Deluzio K. J. Caldwell G. E. Dunbar M. J. Biomechanical changes at the hip, knee, and ankle joints during gait are associated with knee osteoarthritis severity Journal of Orthopaedic Research 2008 26 3 332 341 10.1002/jor.20496 2-s2.0-40949103156 17960658
+75 Guo M. Axe M. J. Manal K. The influence of foot progression angle on the knee adduction moment during walking and stair climbing in pain free individuals with knee osteoarthritis Gait and Posture 2007 26 3 436 441 10.1016/j.gaitpost.2006.10.008 2-s2.0-34547843687 17134902
+76 Rudolph K. S. Schmitt L. C. Lewek M. D. Age-related changes in strength, joint laxity, and walking patterns: are they related to knee osteoarthritis? Physical Therapy 2007 87 11 1422 1432 10.2522/ptj.20060137 2-s2.0-35948957450 17785376 PMC2217585
+77 Schmitt L. C. Rudolph K. S. Influences on knee movement strategies during walking in persons with medial knee osteoarthritis Arthritis Care and Research 2007 57 6 1018 1026 10.1002/art.22889 2-s2.0-34547796803 17665469 PMC2213278
+78 Fitzgerald G. K. Therapeutic exercise for knee osteoarthritis: considering factors that may influence outcome Europa Medicophysica 2005 41 2 163 171 16200033
+79 Lim S. H. Hong B. Y. Oh J. H. Lee J. I. Relationship between knee alignment and the electromyographic activity of quadriceps muscles in patients with knee osteoarthritis Journal of Physical Therapy Science 2015 27 4 1261 1265 10.1589/jpts.27.1261 2-s2.0-84981316224 25995602 PMC4434023
+80 Kemp G. Crossley K. M. Wrigley T. V. Metcalf B. R. Hinman R. S. Reducing joint loading in medial knee osteoarthritis: shoes and canes Arthritis and Rheumatism 2010 59 5 609 614 10.1002/art.23578 2-s2.0-43549090913 18438932
+81 Slemenda C. Brandt K. D. Heilman D. K. Quadriceps weakness and osteoarthritis of the knee Annals of Internal Medicine 1997 127 2 97 104 10.7326/0003-4819-127-2-199707150-00001 2-s2.0-0030852268 9230035
+82 Hurley S. T. Hatfield Murdock G. L. Stanish W. D. Hubley-Kozey C. L. Is there a dose response for valgus unloader brace usage on knee pain, function, and muscle strength? Archives of Physical Medicine and Rehabilitation 2012 93 3 496 502 10.1016/j.apmr.2011.09.002 2-s2.0-84859947932 22244248
+83 O'Reilly S. C. Jones A. Muir K. R. Doherty M. Quadriceps weakness in knee osteoarthritis: the effect on pain and disability Annals of the Rheumatic Diseases 1998 57 10 588 594 10.1136/ard.57.10.588 2-s2.0-0031733235 9893569 PMC1752483
+84 Hubley-Kozey C. L. Hill N. A. Rutherford D. J. Dunbar M. J. Stanish W. D. Co-activation differences in lower limb muscles between asymptomatic controls and those with varying degrees of knee osteoarthritis during walking Clinical biomechanics 2009 24 5 407 414 10.1016/j.clinbiomech.2009.02.005 2-s2.0-64949150517 19303179
+85 Norcross M. F. Blackburn J. T. Goerger B. M. Padua D. A. The association between lower extremity energy absorption and biomechanical factors related to anterior cruciate ligament injury Clinical Biomechanics 2010 25 10 1031 1036 10.1016/j.clinbiomech.2010.07.013 2-s2.0-78650181675 20797812
+86 Zhou T. Analysis of the biomechanical characteristics of the knee joint with a meniscus injury Healthcare Technology Letters 2018 5 6 247 249 10.1049/htl.2018.5048 2-s2.0-85057798031 30568803 PMC6275133
+87 Magyar M. O. Knoll Z. Kiss R. M. The influence of medial meniscus injury and meniscectomy on the variability of gait parameters Knee Surgery Sports Traumatology Arthroscopy 2012 20 2 290 297 10.1007/s00167-011-1612-z 2-s2.0-84856099600 21748392
+88 Kawamura S. Lotito K. Rodeo S. A. Biomechanics and healing response of the meniscus Operative Techniques in Sports Medicine 2003 11 2 68 76 10.1053/otsm.2003.35899 2-s2.0-0038683268
+89 Senter C. Hame S. L. Biomechanical analysis of tibial torque and knee flexion angle: implications for understanding knee injury Sports Medicine 2006 36 8 635 641 10.2165/00007256-200636080-00001 2-s2.0-33746769951 16869706
+90 Zhao C. Lin C. Wang W. Kinematics of anterior cruciate ligament-deficient knees in a Chinese population during stair ascent Journal of Orthopaedic Surgery and Research 2016 11 1, article 423 p. 89 10.1186/s13018-016-0423-9 2-s2.0-84981244386 27503229 PMC4977608
+91 Slater L. V. Hart J. M. Kelly A. R. Kuenze C. M. Progressive changes in walking kinematics and kinetics after anterior cruciate ligament injury and reconstruction: a review and meta-analysis Journal of Athletic Training 2017 52 9 847 860 10.4085/1062-6050-52.6.06 2-s2.0-85046049423 28985125 PMC5634233
+92 Cronström A. Ageberg E. Franettovich Smith M. M. Blackmore T. Nae J. Creaby M. W. Factors affecting knee abduction during weight-bearing activities in individuals with anterior cruciate ligament reconstruction Physical Therapy in Sport 2019 38 8 15 10.1016/j.ptsp.2019.04.006 2-s2.0-85064478430 31005032
+93 Gao B. Zheng N. N. Alterations in three-dimensional joint kinematics of anterior cruciate ligament-deficient and -reconstructed knees during walking Clinical biomechanics 2010 25 3 222 229 10.1016/j.clinbiomech.2009.11.006 2-s2.0-76349108043 20005613
+94 Alexander N. Schwameder H. Lower limb joint forces during walking on the level and slopes at different inclinations Gait & Posture 2016 45 137 142 10.1016/j.gaitpost.2016.01.022 2-s2.0-84960443443 26979896
+95 Goerger B. M. Marshall S. W. Beutler A. I. Blackburn J. T. Wilckens J. H. Padua D. A. Anterior cruciate ligament injury alters preinjury lower extremity biomechanics in the injured and uninjured leg: the JUMP-ACL study British Journal of Sports Medicine 2015 49 3 188 195 10.1136/bjsports-2013-092982 2-s2.0-84921436660 24563391
+96 Thomas A. C. Palmieri-Smith R. M. Knee frontal-plane biomechanics in adults with or without bone marrow edema-like lesions after anterior cruciate ligament injury Journal of Athletic Training 2017 52 6 581 586 10.4085/1062-6050-51.12.08 2-s2.0-85021364850 28653868 PMC5488849
+97 Hosseini A. Li J.-S. Gill T. J. IV Li G. Meniscus injuries alter the kinematics of knees with anterior cruciate ligament deficiency Orthopaedic Journal of Sports Medicine 2014 2 8, article 232596711454734 10.1177/2325967114547346 2-s2.0-84951787797 26535357 PMC4555577
+98 Chen B. Zhong C. H. Ma H. Sit-to-stand and stand-to-sit assistance for paraplegic patients with cuhk-exo exoskeleton Robotica 2018 36 4 535 551 10.1017/S0263574717000546 2-s2.0-85038251528
+99 Tung W. Y. W. Mckinley M. Pillai M. V. Reid J. Kazerooni H. Design of a minimally actuated medical exoskeleton with mechanical swing-phase gait generation and sit-stand assistance ASME 2013 Dynamic Systems and Control Conference October 2013 Palo Alto, CA, USA 1 9 10.1115/DSCC2013-4038 2-s2.0-84902370369
+100 Brown-Triolo D. L. Roach M. J. Nelson K. Triolo R. J. Consumer perspectives on mobility: implications for neuroprosthesis design Journal of Rehabilitation Research and Development 2002 39 6 659 669 17943668
+101 McKinley W. O. Jackson A. B. Cardenas D. D. de Vivo M. J. Long-term medical complications after traumatic spinal cord injury: a regional model systems analysis Archives of Physical Medicine and Rehabilitation 1999 80 11 1402 1410 10.1016/s0003-9993(99)90251-4 2-s2.0-0032743904 10569434
+102 Wu C. Zhang T. Liao Y. Wang C. Wu G. Wu X. Self-adaptive control strategy for exoskeleton to help paraplegic patients stand up and sit down 2016 35th Chinese Control Conference (CCC) July 2016 Chengdu, China 6189 6194 10.1109/chicc.2016.7554328 2-s2.0-84987899799
+103 Beyl P. van Damme M. van Ham R. Vanderborght B. Lefeber D. Design and control of a lower limb exoskeleton for robot-assisted gait training Applied Bionics and Biomechanics 2009 6 2 229 243 10.1155/2009/580734
+104 Barbeau H. Nadeau S. Garneau C. Physical determinants, emerging concepts, and training approaches in gait of individuals with spinal cord injury Journal of Neurotrauma 2006 23 3-4 571 585 10.1089/neu.2006.23.571 2-s2.0-33646577131 16629638
+105 Desrosiers E. Duclos C. Nadeau S. Gait adaptation during walking on an inclined pathway following spinal cord injury Clinical biomechanics 2014 29 5 500 505 10.1016/j.clinbiomech.2014.04.004 2-s2.0-84902073504 24805009
+106 Pepin A. Norman K. E. Barbeau H. Treadmill walking in incomplete spinal-cord-injured subjects: 1. Adaptation to changes in speed Spinal Cord 2003 41 5 257 270 10.1038/sj.sc.3101452 2-s2.0-0037987898 12714988
+107 Wu X.-J. Zheng J.-J. Xia W. Liu C.-X. Qu B. Advance in biomechanical analysis of sit to stand movement in hemiplegic stroke patients Chinese Journal of Rehabilitation Theory and Practice 2018 24 3 290 295
+108 Zhu Y. L. Effects of modified constraint induced movement therapy on walking ability and gait in stroke patients with hemiplegia 2016 Shanghai University of Sport
+109 Sridar S. Qiao Z. Muthukrishnan N. Zhang W. Polygerinos P. A soft-inflatable exosuit for knee rehabilitation: assisting swing phase during walking Frontiers in Robotics and AI 2018 5 44 1 8 10.3389/frobt.2018.00044 2-s2.0-85050078855 PMC7805964 33500930
+110 Shepherd M. K. Rouse E. J. Design and validation of a Torque-Controllable knee exoskeleton for Sit-to-Stand assistance IEEE/ASME Transactions on Mechatronics 2017 22 4 1695 1704 10.1109/TMECH.2017.2704521 2-s2.0-85029486616
+111 Liu P. Wang Y. J. Mao Y. R. Huang D. F. Li L. Effects of body weight support treadmill training on the architectural and motor function of calf muscles in stroke survivors: a biomechanical study Chinese Journal of Rehabilitation Medicine 2014 27 9 792 796
+112 Chen G. Patten C. Kothari D. H. Zajac F. E. Gait differences between individuals with post-stroke hemiparesis and non-disabled controls at matched speeds Gait and Posture 2005 22 1 51 56 10.1016/j.gaitpost.2004.06.009 2-s2.0-21644444008 15996592
+113 Stanhope V. A. Knarr B. A. Reisman D. S. Higginson J. S. Frontal plane compensatory strategies associated with self-selected walking speed in individuals post-stroke Clinical Biomechanics 2014 29 5 518 522 10.1016/j.clinbiomech.2014.03.013 2-s2.0-84902120813 24768223 PMC4367535
+114 Marrocco S. Crosby L. D. Jones I. C. Moyer R. F. Birmingham T. B. Patterson K. K. Knee loading patterns of the non-paretic and paretic legs during post-stroke gait Gait and Posture 2016 49 297 302 10.1016/j.gaitpost.2016.07.019 2-s2.0-84979742326 27475619
+115 Novak A. C. Li Q. Yang S. Brouwer B. Energy flow analysis of the lower extremity during gait in persons with chronic stroke Gait and Posture 2015 41 2 580 585 10.1016/j.gaitpost.2014.12.018 2-s2.0-84933676508 25582805
+116 Thapa R. Symptom recognition and diagnosis of cerebral palsy in Nepal Journal of Autism and Developmental Disorders 2017 47 6 1739 1748 10.1007/s10803-017-3090-8 2-s2.0-85015149208 28299509
+117 Lerner Z. F. Damiano D. L. Bulea T. C. A lower-extremity exoskeleton improves knee extension in children with crouch gait from cerebral palsy Science Translational Medicine 2017 9 404, article eaam9145 10.1126/scitranslmed.aam9145 2-s2.0-85028016321 PMC9993999 28835518
+118 Parent A. Raison M. Pouliot-Laforte A. Marois P. Maltais D. B. Ballaz L. Impact of a short walking exercise on gait kinematics in children with cerebral palsy who walk in a crouch gait Clinical biomechanics 2016 34 18 21 10.1016/j.clinbiomech.2016.03.003 2-s2.0-84961956849 27038653
+119 Lase T. Three dimensional gait analysis following the adeli treatment for cerebral palsy: a case report 2001 Grand Valley State University
+120 Hicks J. L. Schwartz M. H. Arnold A. S. Delp S. L. Crouched postures reduce the capacity of muscles to extend the hip and knee during the single limb stance phase of gait Journal of Biomechanics 2008 41 5 960 967 10.1016/j.jbiomech.2008.01.002 2-s2.0-40449096802 18291404 PMC2443703
+121 Jeng S. C. Yeh K. K. Liu W. Y. A physical fitness follow-up in children with cerebral palsy receiving 12-week individualized exercise training Research in Developmental Disabilities 2013 34 11 4017 4024 10.1016/j.ridd.2013.08.032 2-s2.0-84884126591 24036390
+122 Dollar A. M. Herr H. Design of a quasi-passive knee exoskeleton to assist running 2008 IEEE/RSJ International Conference on Intelligent Robots and Systems 2008 Nice, France 747 754 10.1109/iros.2008.4651202 2-s2.0-69549095936
+123 Elliott G. A. Design and evaluation of a quasi-passive robotic knee brace: on the effects of parallel elasticity on human running Applications of Advanced Technologies in Transportation Engineering 2012 75 2 341 345
+124 Karavas N. C. Tsagarakis N. G. Caldwell D. G. Design, modeling and control of a series elastic actuator for an assistive knee exoskeleton 2012 4th IEEE RAS & EMBS International Conference on Biomedical Robotics and Biomechatronics (BioRob) 2012 Rome, Italy 1813 1819 10.1109/biorob.2012.6290757 2-s2.0-84867429275
+125 Collins S. H. Wiggin M. B. Sawicki G. S. Reducing the energy cost of human walking using an unpowered exoskeleton Nature 2015 522 7555 212 215 10.1038/nature14288 2-s2.0-84930943586 25830889 PMC4481882
+126 Wang D. H. A Passive Gait Based Weight Support Compliant Lower Extremity Exoskeleton 2016 Zhejiang University
+127 Shamaei K. Napolitano P. C. Dollar A. M. A quasi-passive compliant stance control knee-ankle-foot orthosis 2013 IEEE 13th International Conference on Rehabilitation Robotics (ICORR) 2013 Seattle, WA, USA 1 6 10.1109/icorr.2013.6650471 2-s2.0-84891051945 24187288
+128 Blazkiewicz M. Muscle force distribution during forward and backward locomotion Acta of Bioengineering and Biomechanics 2013 15 3 1 9 24215105
+129 Knaepen K. Beyl P. Duerinck S. Hagman F. Lefeber D. Meeusen R. Human–robot interaction: kinematics and muscle activity inside a powered compliant knee exoskeleton IEEE Transactions on Neural Systems and Rehabilitation Engineering 2014 22 6 1128 1137 10.1109/TNSRE.2014.2324153 2-s2.0-84912123206 24846650
+130 Shirota C. Tucker M. R. Lambercy O. Gassert R. Kinematic effects of inertia and friction added by a robotic knee exoskeleton after prolonged walking 2017 International Conference on Rehabilitation Robotics (ICORR) 2017 London, UK 430 434 10.1109/icorr.2017.8009285 2-s2.0-85034828045 28813857
+131 Gordon K. E. Sawicki G. S. Ferris D. P. Mechanical performance of artificial pneumatic muscles to power an ankle–foot orthosis Journal of Biomechanics 2006 39 10 1832 1841 10.1016/j.jbiomech.2005.05.018 2-s2.0-33745366113 16023126
+132 Ding Y. Galiana I. Asbeck A. T. Biomechanical and physiological evaluation of multi-joint assistance with soft exosuits IEEE Transactions on Neural Systems and Rehabilitation Engineering 2017 25 2 119 130 10.1109/TNSRE.2016.2523250 2-s2.0-85015730320 26849868
+133 Winter D. A. Biomechanics and Motor Control of Human Movement 2009 4th University of Waterloo Press
+134 Li Q. Naing V. Donelan J. M. Development of a biomechanical energy harvester Journal of NeuroEngineering and Rehabilitation 2009 6 1 p. 22 10.1186/1743-0003-6-22 2-s2.0-68349092621 PMC2709631 19549313
+135 Beyl P. Knaepen K. Duerinck S. Safe and compliant guidance by a powered knee exoskeleton for Robot-Assisted rehabilitation of gait Advanced Robotics 2012 25 5 513 535 10.1163/016918611X558225 2-s2.0-79953074497
+136 Baliunas A. J. Hurwitz D. E. Ryals A. B. Increased knee joint loads during walking are present in subjects with knee osteoarthritis Osteoarthritis and Cartilage 2002 10 7 573 579 10.1053/joca.2002.0797 2-s2.0-0036638516 12127838
+137 Yang Z. Y. Gu W. J. Zhang J. Gui L. Force Control Theory and Method of Soldier Load Carrying Exoskeleton Suit 2013 Beijing, China National Defense Industry Press
+138 van Dijk W. van der Kooij H. Hekman E. A passive exoskeleton with artificial tendons: design and experimental evaluation 2011 IEEE International Conference on Rehabilitation Robotics 2011 Zurich, Switzerland 1 6 10.1109/icorr.2011.5975470 2-s2.0-80055047314 22275668
+139 Walsh C. J. Paluska D. Pasch K. Grand W. Valiente A. Herr H. Development of a lightweight, underactuated exoskeleton for load-carrying augmentation Proceedings 2006 IEEE International Conference on Robotics and Automation, 2006. ICRA 2006 2006 Orlando, FL, USA 3485 3491 10.1109/robot.2006.1642234 2-s2.0-33845603657
+140 Sobhani S. Hijmans J. van den Heuvel E. Zwerver J. Dekker R. Postema K. Biomechanics of slow running and walking with a rocker shoe Gait & Posture 2013 38 4 998 1004 10.1016/j.gaitpost.2013.05.008 2-s2.0-84884983376 23770233
+141 Miller R. H. Umberger B. R. Hamill J. Caldwell G. E. Evaluation of the minimum energy hypothesis and other potential optimality criteria for human running Proceedings of the Royal Society B: Biological Sciences 2011 279 1733 1498 1505 10.1098/rspb.2011.2015 2-s2.0-84863263244 22072601 PMC3282349
+142 Mcfadyen B. J. Winter D. A. An integrated biomechanical analysis of normal stair ascent and descent Journal of Biomechanics 1988 21 9 733 744 10.1016/0021-9290(88)90282-5 2-s2.0-0023764557 3182877
+143 Zhang J. X. Dou S. F. Su H. L. Cao L. Variation characteristics of gait parameters during stair ascent and descent Journal of Medical Biomechanics 2016 3 3 266 271 10.3871/j.1004-7220.2016.03.266 2-s2.0-84978500077
+144 Protopapadaki A. Drechsler W. I. Cramp M. C. Coutts F. J. Scott O. M. Hip, knee, ankle kinematics and kinetics during stair ascent and descent in healthy young individuals Clinical Biomechanics 2007 22 2 203 210 10.1016/j.clinbiomech.2006.09.010 2-s2.0-33845942965 17126461
+145 Yu L. Q. Du L. Z. Rao C. Comparative analysis of the biomechanics of sit-to-stand movement in normal and obese teenagers 2009 3rd International Conference on Bioinformatics and Biomedical Engineering 2009 Beijing, China 1 4 10.1109/icbbe.2009.5162529 2-s2.0-72749119715
+146 Bowser B. O'Rourke S. Brown C. N. White L. Simpson K. J. Sit-to-stand biomechanics of individuals with multiple sclerosis Clinical Biomechanics 2015 30 8 788 794 10.1016/j.clinbiomech.2015.06.012 2-s2.0-84941421245 26144661
+147 Yoshioka S. Nagano A. Hay D. C. Fukashiro S. The minimum required muscle force for a sit-to-stand task Journal of Biomechanics 2012 45 4 699 705 10.1016/j.jbiomech.2011.11.054 2-s2.0-84856696578 22236523
+148 Schofield J. S. Parent E. C. Lewicke J. Carey J. P. el-Rich M. Adeeb S. Characterizing asymmetry across the whole sit to stand movement in healthy participants Journal of Biomechanics 2013 46 15 2730 2735 10.1016/j.jbiomech.2013.07.046 2-s2.0-84884986568 24016681
+149 Robert T. Causse J. Wang X. Dynamics of sit-to-stand motions: effect of seat height, handle use and asymmetrical motions Computer Methods in Biomechanics and Biomedical Engineering 2011 14 191 192 10.1080/10255842.2011.594720 2-s2.0-84872971732
+150 Hart J. M. Ko J. W. K. Konold T. Pietrosimione B. Sagittal plane knee joint moments following anterior cruciate ligament injury and reconstruction: a systematic review Clinical biomechanics 2010 25 4 277 283 10.1016/j.clinbiomech.2009.12.004 2-s2.0-77949571691 20097459
+151 Asaeda K. Deie M. Kono Y. Mikami Y. Kimura H. Adachi N. The relationship between knee muscle strength and knee biomechanics during running at 6 and 12 months after anterior cruciate ligament reconstruction Asia-Pacific Journal of Sports Medicine, Arthroscopy, Rehabilitation and Technology 2019 16 14 18 10.1016/j.asmart.2018.11.004 2-s2.0-85058374397 30984558 PMC6445434
+
+TABLAS
+==============================
+
+### Table 1 Overview over the experimental results of knee angle for normal walking.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | Speed (m/s) | A (°) | B (°) | C (°) | D (°) | C-A (°) | ROM (°) |
+| Collins et al. [ 125 ] | 9 (1.84 ± 0.10, 77.4 ± 9.2) | 1.25 | 12 | 3 | 61 | -5 | 49 | 66 |
+| Zheng [ 21 ] | 1 (1.78, 70) | 1.2 | 22 | 10 | 66 | 6 | 44 | 60 |
+| Wang [ 126 ], Lee et al. [ 17 ] | 1 (1.69, 63.5) | 1.5 | 7 | 3 | 53 | -2 | 46 | 55 |
+| Mooney and Herr [ 22 ] | 6 (1.83 ± 0.06, 89 ± 8) | 1.4 | 28 | 5 | 78 | 4 | 50 | 74 |
+| Shamaei et al. [ 3 , 127 ] | 3 (1.76 ± 0.75, 68.6 ± 2.2) | 1.25 | 26 | 15 | 69 | 6 | 43 | 63 |
+| Blazkiewicz [ 128 ] | 1 (1.85, 80) | — | 10 | -2 | 53 | 0 | 43 | 55 |
+| Sridar et al. [ 34 ] | 3 (1.70 ± 0.05, 74.7 ± 8.4) | 1.0 | 22 | 11 | 62 | 2 | 40 | 60 |
+| Knaepen et al. [ 129 ] | 10 (1.82 ± 0.10, 77.5 ± 11.7) | 0.69 | 14 | 8 | 62 | 8 | 48 | 54 |
+| Shirota et al. [ 130 ] | 4 (1.80 ± 0.08, 74 ± 6.8) | 1.24 | 13 | 5 | 65 | 1 | 52 | 64 |
+| Gordon et al. [ 131 ] | 3 (1.80 ± 0.01, 96 ± 9) | 1.0 | 6 | 0 | 55 | 16 | 49 | 55 |
+| Ding et al. [ 132 ] | 8 (1.76 ± 0.06, 78.5 ± 9.9) | 1.25 | 24 | 7 | 75 | 0 | 51 | 75 |
+| Winter [ 133 ], Li et al. [ 134 ] | 1 (—, 58) | 1.3 | 16 | 5 | 67 | -2 | 51 | 69 |
+| Beyl et al. [ 135 ] | — | — | 22 | 8 | 64 | 1 | 42 | 63 |
+| Baliunas et al. [ 136 ] | 15 (1.68 ± 0.12, 74 ± 16) | 0.98 | 17 | 3 | 60 | -2 | 43 | 62 |
+| Yang et al. [ 137 ] | 1 (1.75, 70) | 1.0 | 14 | 3 | 56 | 6 | 42 | 53 |
+
+### Table 2 Overview over the experimental results of knee moment for normal walking.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD(kg)) | Speed (m/s) | E (Nm/kg) | F (Nm/kg) | G (Nm/kg) | H (Nm/kg) | E-G (Nm/kg) | F-H (Nm/kg) | Range (Nm/kg) |
+| Collins et al. [ 125 ] | 9 (1.84 ± 0.10, 77.4 ± 9.2) | 1.25 | 0.556 | -0.245 | 0.207 | -0.388 | 0.349 | 0.143 | 0.944 |
+| Shamaei et al. [ 3 ] | 3 (1.76 ± 0.75, 68.6 ± 2.2) | 1.25 | 0.335 | -0.248 | 0.102 | -0.379 | 0.233 | 0.131 | 0.714 |
+| Zheng [ 21 ] | 1 (1.78, 70) | 1.2 | 0.571 | -0.171 | 0.114 | 0.086 | 0.457 | -0.257 | 0.742 |
+| Mooney and Herr [ 22 ] | 6 (1.83 ± 0.06, 89 ± 8) | 1.4 | 0.766 | -0.344 | 0.189 | -0.378 | 0.577 | 0.034 | 1.144 |
+| Blazkiewicz [ 128 ] | 1 (1.85, 80) | — | 0.263 | -0.675 | 0.225 | -0.063 | 0.038 | -0.612 | 0.938 |
+| Ding et al. [ 132 ] | 8 (1.76 ± 0.06, 78.5 ± 9.9) | 1.25 | 0.777 | -0.204 | 0.204 | -0.420 | 0.573 | 0.198 | 1.197 |
+| Winter [ 133 ], Li et al. [ 134 ] | 1 (—, 58) | 1.3 | 0.517 | -0.155 | 0.189 | -0.224 | 0.328 | 0.069 | 0.741 |
+| Yang et al. [ 137 ] | 1 (1.75, 70) | 1.0 | 0.129 | -0.329 | 0.101 | -0.257 | 0.028 | -0.072 | 0.458 |
+| Dijk et al. [ 138 ] | 8 (1.79 ± 0.04, 75.1 ± 6.5) | 1.11 | 0.945 | 0.067 | 0.466 | -0.320 | 0.479 | -0.387 | 1.265 |
+| Briggs et al. [ 51 ] | 20 (1.67 ± 0.11, 58.0 ± 12.6) | — | 0.534 | -0.276 | 0.190 | — | 0.344 | — | — |
+
+### Table 3 Overview over the experimental results of knee power for normal walking.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | Speed (m/s) | I (W/kg) | J (W/kg) | K (W/kg) | L (W/kg) | Range (W/kg) |
+| Collins et al. [ 125 ] | 9 (1.84 ± 0.10, 77.4 ± 9.2) | 1.25 | -0.571 | 0.286 | -1.057 | -1.457 | 1.743 |
+| Zheng [ 21 ] | 1 (1.78, 70) | 1.2 | -0.489 | 0.591 | -0.469 | -0.321 | 1.080 |
+| Mooney et al. [ 22 ] | 6 (1.83 ± 0.06, 89 ± 8) | 1.4 | -0.889 | 0.834 | -1.334 | -1.639 | 2.473 |
+| Malcolm et al. [ 16 ] | 8 (1.67 ± 0.02, 60 ± 1) | 1.38 | -1.736 | 0.502 | -0.763 | -2.712 | 3.214 |
+| Ding et al. [ 132 ] | 8 (1.76 ± 0.06, 78.5 ± 9.9) | 1.25 | -0.968 | 0.606 | -1.290 | -1.677 | 2.283 |
+| Winter [ 133 ], Li et al. [ 134 ] | 1 (—, 58) | 1.3 | -0.755 | 0.324 | -0.924 | -1.247 | 1.571 |
+| Yang et al. [ 137 ] | 1 (1.75, 70) | 1.0 | -0.116 | 0.296 | -0.403 | -0.739 | 1.035 |
+| Dijk et al. [ 138 ] | 8 (1.79 ± 0.04, 75.1 ± 6.5) | 1.1 | -1.242 | 0.586 | -1.509 | -1.329 | 2.095 |
+| Walsh et al. [ 139 ] | 1 (—, 60) | 0.8 | -0.828 | 0.667 | -1.935 | -1.410 | 2.602 |
+
+### Table 4 Overview over the experimental results of knee angle for running.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | Speed (m/s) | A (°) | B (°) | C (°) | D (°) | C-A (°) | ROM (°) |
+| Zheng [ 21 ] | 1 (1.78, 70) | 2.1 | 36 | 22 | 80 | 20 | 44 | 60 |
+| 2.8 | 49 | 20 | 90 | 17 | 41 | 73 |
+| Hamner and Delp [ 23 ] | 10 (1.77 ± 0.04, 70.9 ± 7.0) | 2.0 | 42 | 18 | 85 | 11 | 43 | 74 |
+| 3.0 | 44 | 16 | 103 | 12 | 59 | 91 |
+| 4.0 | 46 | 15 | 119 | 13 | 73 | 106 |
+| 5.0 | 47 | 15 | 129 | 14 | 82 | 115 |
+| Dollar et and Herr[ 122 ] | 1 (—, 85) | 3.2 | 43 | 23 | 89 | 21 | 46 | 68 |
+| Elliott [ 123 ] | 6 (1.81 ± 0.08, 69 ± 11) | 3.5 | 44 | 15 | 105 | 13 | 61 | 92 |
+| Sobhani et al. [ 140 ] | 16 (1.77 ± 0.09, 69.8 ± 11) | 2.48 | 48 | 17 | 86 | 10 | 38 | 76 |
+| Miller et al. [ 141 ] | 12 (1.66 ± 0.05, 61 ± 4.7) | 3.8 | 60 | 29 | 96 | 16 | 36 | 80 |
+| Ferber et al. [ 52 ] | 20 (1.81 ± 0.06, 82.3 ± 11.8) | 3.65 | 46 | 13 | — | — | — | — |
+
+### Table 5 Overview over the experimental results of knee moment for running.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | Speed (m/s) | E (Nm/kg) | F (Nm/kg) | G (Nm/kg) | H (Nm/kg) | E-G (Nm/kg) | F-H (Nm/kg) | Range (Nm/kg) |
+| Zheng [ 21 ] | 1 (1.78, 70) | 2.1 | 1.157 | -0.030 | 0.274 | -0.277 | 0.883 | 0.247 | 1.434 |
+| 2.8 | 1.749 | 0.320 | 0.320 | -0.351 | 1.429 | 0.671 | 2.100 |
+| Hamner and Delp [ 23 ] | 10 (1.77 ± 0.04, 70.9 ± 7.0) | 2.0 | 1.798 | -0.205 | 0.135 | -0.697 | 1.663 | 0.492 | 2.495 |
+| 3.0 | 2.159 | -0.226 | 0.269 | -0.925 | 1.890 | 0.699 | 3.084 |
+| 4.0 | 2.402 | -0.233 | 0.405 | -1.147 | 1.997 | 0.914 | 3.549 |
+| 5.0 | 2.430 | -0.259 | 0.585 | -1.474 | 1.845 | 1.215 | 3.904 |
+| Dollar and Herr [ 122 ] | 1 (—, 85) | 3.2 | 1.571 | 0.175 | 0.175 | -0.591 | 1.396 | 0.766 | 2.162 |
+| Elliott [ 123 ] | 6 (1.81 ± 0.08, 69 ± 11) | 3.5 | 2.196 | -0.249 | 0.248 | -0.775 | 1.948 | 0.526 | 2.971 |
+| Sobhani et al. [ 140 ] | 16 (1.77 ± 0.09, 69.8 ± 11) | 2.48 | 2.574 | -0.221 | 0.307 | -0.649 | 2.267 | 0.428 | 3.223 |
+
+### Table 6 Overview over the experimental results of knee power for running.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | Speed (m/s) | I (W/kg) | J (W/kg) | K (W/kg) | L (W/kg) | Range (W/kg) |
+| Zheng [ 21 ] | 1 (1.78, 70) | 2.1 | -5.859 | 4.336 | -2.231 | -3.521 | 10.195 |
+| 2.8 | -8.008 | 7.386 | -3.456 | -3.456 | 15.394 |
+| Dollar and Herr [ 122 ] | 1 (—, 85) | 3.2 | -1.706 | 4.766 | -1.525 | -3.958 | 8.724 |
+| Elliott [ 123 ] | 6 (1.81 ± 0.08, 69 ± 11) | 3.5 | -9.013 | 4.539 | -2.439 | -6.732 | 13.552 |
+| Sobhani et al. [ 140 ] | 16 (1.77 ± 0.09, 69.8 ± 11) | 2.48 | -12.567 | 9.405 | -2.371 | -4.473 | 21.972 |
+| Ferber et al. [ 52 ] | 20 (1.81 ± 0.06, 82.3 ± 11.8) | 3.65 | -5.462 | 2.739 | — | — | — |
+| Heiderscheit et al. [ 62 ] | 45 (1.76 ± 0.10, 69.5 ± 13.1) | 2.9 | -6.948 | 5.422 | — | — | — |
+
+### Table 7 Overview over the experimental results of knee angle for stair ascent and stair descent.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | Riser × tread (cm × cm) | Type | A (°) | B (°) | ROM (°) |
+| Riener et al. [ 24 ], Joudzadeh et al. [ 25 ] | 10 (1.79 ± 0.05, 82.2 ± 8.5) | 13.8 × 31.0 | Ascent | 91 | 9 | 82 |
+| Descent | 89 | 13 | 76 |
+| 17.0 × 29.0 | Ascent | 95 | 9 | 86 |
+| Descent | 93 | 15 | 78 |
+| 22.5 × 25.0 | Ascent | 102 | 10 | 92 |
+| Descent | 102 | 13 | 89 |
+| Mcfadyen and Winter [ 142 ] | 3 (—, —) | 22.0 × 28.0 | Ascent | 99 | 11 | 88 |
+| Descent | 105 | 19 | 86 |
+| Zhang et al. [ 143 ] | 10 (1.74 ± 0.05, 72.7 ± 8.6) | 18.0 × 28.0 | Ascent | 89 | 7 | 82 |
+| Descent | 96 | 10 | 86 |
+| Musselman [ 27 ] | 17 (1.85 ± 0.12, 82 ± 14) | 15.0 × 26.0 | Ascent | 83 | 5 | 78 |
+| Descent | 83 | 6 | 77 |
+| Protopapadaki et al. [ 144 ] | 33 (1.69 ± 0.08, 67.5 ± 12.1) | 18.0 × 28.5 | Ascent | 94 | 0 | 94 |
+| Descent | 91 | 1 | 90 |
+| Law [ 26 ] | 19 (1.64 ± 0.08, 59.5 ± 7.8) | 17.0 × 28.0 | Ascent | 95 | 11 | 84 |
+| Descent | 93 | 3 | 90 |
+
+### Table 8 Overview over the experimental results of knee moment for stair ascent and stair descent.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | Riser × tread (cm × cm) | Type | E (Nm/kg) | F (Nm/kg) | G (Nm/kg) | H (Nm/kg) | E-G (Nm/kg) | F-H (Nm/kg) | Range (Nm/kg) |
+| Riener et al. [ 24 ] and Joudzadeh et al. [ 25 ] | 10 (1.79 ± 0.05, 82.2 ± 8.5) | 13.8 × 31.0 | Ascent | 1.055 | -0.179 | 0.027 | -0.183 | 1.028 | 0.004 | 1.238 |
+| Descent | 0.916 | 0.587 | 1.247 | -0.096 | -0.331 | 0.683 | 1.343 |
+| 17.0 × 29.0 | Ascent | 1.093 | -0.218 | 0.042 | -0.177 | 1.051 | -0.041 | 1.311 |
+| Descent | 1.006 | 0.662 | 1.345 | -0.091 | -0.339 | 0.753 | 1.436 |
+| 22.5 × 25.0 | Ascent | 1.164 | -0.247 | 0.037 | -0.172 | 1.127 | 0.075 | 1.411 |
+| Descent | 0.991 | 0.653 | 1.470 | -0.088 | -0.479 | 0.741 | 1.558 |
+| Mcfadyen and Winter[ 142 ] | 3 (—, —) | 22.0 × 28.0 | Ascent | 1.409 | -0.406 | 0.164 | -0.314 | 1.245 | -0.092 | 1.815 |
+| Descent | 1.512 | 0.405 | 1.620 | -0.266 | -0.108 | 0.671 | 1.886 |
+| Zhang et al. [ 143 ] | 10 (1.74 ± 0.05, 72.7 ± 8.6) | 18.0 × 28.0 | Ascent | 0.588 | -0.493 | 0.144 | -0.256 | 0.444 | -0.237 | 1.081 |
+| Descent | 0.338 | 0.152 | 1.106 | -0.201 | -0.768 | 0.353 | 1.307 |
+| Musselman [ 27 ] | 17 (1.85 ± 0.12, 82 ± 14) | 15.0 × 26.0 | Ascent | 0.921 | -0.456 | 0.043 | -0.206 | 0.878 | -0.250 | 1.377 |
+| Descent | 0.448 | 0.263 | 1.012 | -0.167 | -0.564 | 0.430 | 1.179 |
+| Protopapadaki et al. [ 144 ] | 33 (1.69 ± 0.08, 67.5 ± 12.1) | 18.0 × 28.5 | Ascent | 0.454 | -0.556 | 0.032 | -0.121 | 0.422 | -0.435 | 1.010 |
+| Descent | 0.007 | -0.070 | 0.365 | -0.040 | -0.358 | -0.030 | 0.435 |
+| Law [ 26 ] | 19 (1.64 ± 0.08, 59.5 ± 7.8) | 17.0 × 28.0 | Ascent | 0.899 | -0.145 | 0.046 | -0.147 | 0.085 | 0.002 | 1.036 |
+| Descent | 0.603 | 0.439 | 1.006 | -0.076 | -0.403 | 0.515 | 1.082 |
+
+### Table 9 Overview over the experimental results of knee power for stair ascent and stair descent.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | Riser × tread (cm × cm) | Type | I (W/kg) | J (W/kg) | K (W/kg) | L (W/kg) | Range (W/kg0 |
+| Riener et al. [ 24 ] and Joudzadeh et al. [ 25 ] | 10 (1.79 ± 0.05, 82.2 ± 8.5) | 13.8 × 31.0 | Ascent | 2.322 | 0.071 | 0.647 | -0.309 | 2.631 |
+| Descent | 0.256 | -0.678 | -0.429 | -3.788 | 4.044 |
+| 17.0 × 29.0 | Ascent | 2.538 | 0.055 | 0.696 | -0.312 | 2.850 |
+| Descent | 0.305 | -1.029 | -0.453 | -4.141 | 4.446 |
+| 22.5 × 25.0 | Ascent | 2.887 | 0.049 | 0.811 | -0.288 | 3.175 |
+| Descent | -0.212 | -1.255 | -0.472 | -4.843 | 4.631 |
+| Mcfadyen and Winter [ 142 ] | 3 (—, —) | 22.0 × 28.0 | Ascent | 2.742 | -0.228 | 1.020 | -0.739 | 3.481 |
+| Descent | 0.569 | -3.621 | -1.326 | -5.485 | 6.054 |
+| Musselman [ 27 ] | 17 (1.85 ± 0.12, 82 ± 14) | 15.0 × 26.0 | Ascent | 1.044 | -0.223 | 0.447 | -0.265 | 1.309 |
+| Descent | 0.037 | -0.248 | -0.558 | -2.077 | 2.114 |
+
+### Table 10 Overview over the experimental results of knee angle for sit-to-stand.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | A (°) | B (°) | ROM (°) |
+| Wu et al. [ 37 ] | 1 (—, 75) | 96 | 9 | 87 |
+| Hurley et al. [ 28 ] | 10 (1.77 ± 0.08, 77 ± 13) | 90 | 12 | 78 |
+| Spyropoulos et al. [ 29 ] | 17 (1.65 ± 0.07, 54.6 ± 5) | 86 | -1 | 87 |
+| Karavas et al. [ 124 ] | 1 (1.85, 82.5) | 86 | 5 | 81 |
+| Yu et al. [ 145 ] | 10 (1.65 ± 0.05, 46.2 ± 0.8) | 82 | 22 | 60 |
+| Bowser et al. [ 146 ] | 12 (1.66 ± 0.08, 74.2 ± 19.5) | 83 | -3 | 86 |
+
+### Table 11 Overview over the experimental results of knee moment for running.
+| Study | Subjects (mean height ± SD (m), mean weight ± SD (kg)) | E (Nm/kg) | F (Nm/kg) | Range (Nm/kg) |
+| Wu et al. [ 37 ] | 1 (—, 75) | 2.187 | 0.609 | 1.578 |
+| Hurley et al. [ 28 ] | 10 (1.77 ± 0.08, 77 ± 13) | 0.619 | 0 | 0.619 |
+| Yoshioka et al. [ 147 ] | 1 (—, 73.8) | 1.087 | -0.038 | 1.125 |
+| Spyropoulos et al. [ 29 ] | 17 (1.65 ± 0.07, 54.6 ± 5) | 1.132 | -0.157 | 1.289 |
+| Karavas et al. [ 124 ] | 1 (1.85, 82.5) | 1.293 | 0.168 | 1.125 |
+| Bowser et al. [ 146 ] | 12 (1.66 ± 0.08, 74.2 ± 19.5) | 0.901 | 0 | 0.901 |
+| Kamali et al. [ 30 ] | 1 (1.72, 70) | 1.126 | 0.136 | 0.990 |
+| Schofield et al. [ 148 ] | 10 (1.77 ± 0.09, 70.5 ± 8.7) | 0.679 | 0.038 | 0.641 |
+| Robert et al. [ 149 ] | 7 (1.75 ± 0.06, 66 ± 8) | 1.136 | -0.198 | 1.334 |
+
+### Table 12 Overview over the biomechanical effects of KOA.
+| Study | Analysis | Effects |
+| Chao et al. [ 70 ] | Medical radiology | HKAA: ~178.8 deg for normal knee; <178 deg for MKOA patients |
+| Paley [ 71 ] | Medical radiology | mLDFA: 85-90 deg for normal knee; >90 deg for MKOA patients MPTA: 85-90 deg for normal knee; <85 deg for MKOA patients JLCA: 0-2 deg for normal knee; >2 deg for MKOA patients MAD: ~8 mm for normal knee; >8 mm for MKOA patients |
+| Russell [ 50 ] | Medical radiology | HKAA: ~177.7 deg for normal knee; ~174.2 deg for MKOA patients WBL ratio: ~41.4% for normal knee; ~24.2% for MKOA patients Medial joint apace: ~4.5 mm for normal knee; ~2.8 mm for MKOA patients Lateral joint apace: ~5.5 mm for normal knee; ~7.9 mm for MKOA patients |
+| Kinematics | A lower knee flexion angle for MKOA patients |
+| Kinetics | A higher knee adduction moment for MKOA patients |
+| Muscles | A lower quadriceps strength for MKOA patients |
+| Zhu et al. [ 72 ] | Kinematics | A longer gait time, a smaller stride length and ROM, a greater knee flexion angle at heel strike, and an unobvious fluctuation of knee flexion angle in stand phase of walking for MKOA patients |
+| Alzahrani [ 73 ] | Kinematics | A slower walking speed, a shorter step length, a longer stance, and double support time, and smaller cadence, stride length, and knee ROM for MKOA patients |
+| Muscles | The medial and lateral muscle cocontraction was increased for KOA patients |
+| Astephen et al. [ 74 ] | Kinetics | A greater knee adduction moment in mid-stance for MKOA patients |
+| Guo et al. [ 75 ] | Kinetics | A greater peak adduction moment during stair climbing for MKOA patients |
+| Rudolph et al. [ 76 ] and Schmitt and Rudolph [ 77 ] | Kinetics | A smaller peak knee flexion moment during early and late stance phases for MKOA patients |
+| Fitzgerald [ 78 ] | Kinetics | A 4-6 deg increase in varus alignment could increase around 70-90% medial compartment load during single limb bearing |
+| Lim et al. [ 79 ] | Kinetics | Genu varum exceeding 5 deg was associated with greater functional deterioration over 18 months than the value of 5 deg or less |
+| Muscles | No significant relationship between the varus malalignment and the EMG ratio of VM and VL |
+| Kemp et al. [ 80 ] | Kinetics | A 20% increase in the peak adduction moment could increase the KOA progression risk |
+| Slemenda et al. [ 81 ], Hurley et al. [ 82 ], and Oreilly et al. [ 83 ] | Muscles | A smaller quadriceps strength and muscle activation for KOA patients |
+| Hubley-Kozey et al. [ 84 ] | Muscles | The medial and lateral muscle cocontraction was increased for KOA patients |
+
+### Table 13 Overview over the biomechanical effects of ACL and meniscus injury.
+| Study | Knee disorders | Analysis | Effects |
+| Zhao et al. [ 90 ] | ACL | Kinematics | A lower knee ROM during stair climbing for ACL-injured patients |
+| Gronstrom et al. [ 92 ] | ACL | Kinematics | A greater knee adduction angle during weight-bearing activities for ACL-injured patients |
+| Gao and Zheng[ 93 ] | ACL | Kinematics | A slower speed and smaller stride length during walking for ACL-injured patients |
+| Alexander and Schwameder[ 94 ] | ACL | Kinetics | A 430% and 475% increase in the patella-femur contact force during upslope and downslope, respectively, for ACL-injured patients. |
+| Goerger et al. [ 95 ] | ACL | Kinetics | A greater peak knee adduction moment during weight-bearing activities for ACL-injured patients |
+| Slater et al. [ 91 ] | ACL | Kinematics | A smaller peak knee flexion angle and a greater peak knee adduction angle during walking for ACL-injured patients |
+| Kinetics | A smaller peak E-KFM and E-KAM for ACL-injured patients |
+| Thomas et al. [ 96 ] | ACL | Kinetics | No difference in the E-KAM among individuals with ACL injury and those who are healthy |
+| Norcross et al. [ 85 ] | ACL | Kinetics | A greater knee energy adsorption for ACL-injured patients |
+| Magyar et al. [ 87 ] | Meniscus injury | Kinematics | A smaller walking speed and knee ROM and a larger cadence, step length, duration of support, and double support phase for meniscus injured patients |
+| Zhou [ 86 ] | Meniscus injury | Kinematics | A larger minimum flexion angle and a smaller maximum internal-external rotation angle for meniscus-injured patients |
+| Kinetics | A larger knee pressure and a smaller knee stressed area for meniscus-injured patients |
+
+### Table 14 Overview over the biomechanical effects of SCI, stroke, and CP.
+| Study | Knee disorders | Analysis | Effects |
+| Barbeau et al. [ 102 ] | SCI | Kinematics | A lower knee ROM and peak knee-swing-flexion angle for SCI patients |
+| Kinetics | A larger peak knee moment for SCI patients |
+| Desrosiers et al. [ 103 ] | SCI | Kinetics | A lower knee power during uphill and downhill walking for SCI patients |
+| Pepin et al. [ 104 ] | SCI | Kinematics | A longer knee flexion at good contact and maintain the longer flexion throughout the stance phase of walking for SCI patients. |
+| Sridar et al. [ 109 ] | Stroke | Kinematics | A lower walking speed for stroke patients |
+| Muscles | A lower quadriceps muscle moment and power for stroke patients |
+| Chen et al. [ 112 ] | Stroke | Kinematics | A lower knee flexion in the swing phase of walking for poststroke patients |
+| Stanhope et al. [ 113 ] | Stroke | Kinematics | Post-stroke patients can compensate their poor knee flexion in walking through faster speed |
+| Marrocco et al. [ 114 ] | Stroke | Kinetics | A greater dynamic knee joint loading for stroke patients and no significant difference between the E-KFM/E-KAM of stroke and healthy subjects. |
+| Novak et al. [ 115 ] | Stroke | Kinetics | A less energy transference in mid-stance of walking and a lower energy absorption in the late stance of walking for stroke patients |
+| Lerner [ 19 ] and Thapa et al. [ 116 ] | CP | Kinetics | Crouch gait (characterized by excessive knee flexion in stance phase), walking inefficiency, and consumes much more energy |
+| Hicks et al. [ 120 ] | CP | Kinematics | Minimum knee flexion angle during the stance phase exceeding 40 deg for CP patients |

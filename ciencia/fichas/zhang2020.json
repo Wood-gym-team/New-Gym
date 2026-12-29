@@ -1,0 +1,33 @@
+{
+ "clave": "zhang2020",
+ "titulo": "Knee Joint Biomechanics in Physiological Conditions and How Pathologies Can Affect It: A Systematic Review",
+ "autores": [
+  "Zhang Li",
+  "Liu Geng",
+  "Han Bing",
+  "Wang Zhe",
+  "Yan Yuzhou",
+  "Ma Jianbing",
+  "Wei Pingping"
+ ],
+ "anio": 2020,
+ "revista": "Appl Bionics Biomech",
+ "cita": "Appl Bionics Biomech. 2020 Apr 3;2020:7451683. doi: 10.1155/2020/7451683",
+ "doi": "10.1155/2020/7451683",
+ "pmid": "32322301",
+ "pmcid": "PMC7160724",
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7160724/",
+ "licencia": "CC BY",
+ "tipo": "revisión",
+ "muestra": "138 artículos",
+ "resultado": [
+  "Al subir una escalera de verdad la rodilla se dobla entre 83 y 102 grados y casi se estira al final (tabla 7, 8 estudios)."
+ ],
+ "limites": "Es una escalera de verdad, no una escaladora.",
+ "lectura": "texto",
+ "texto": "textos/PMC7160724.txt",
+ "mapa_postura": [
+  "subir_escalera"
+ ],
+ "otros_enlaces": []
+}

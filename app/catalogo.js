@@ -13390,6 +13390,301 @@ window.CATALOGO = {
 "Tira hacia la cara separando las manos, con los codos altos.",
 "Vuelve lento hasta estirar los brazos y repite."
 ]
+},
+"caminata": {
+"n": "Caminata",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"casa": 1,
+"cal": 1,
+"tec": "Pasos cómodos y parejos. Si puedes, elige un camino plano para empezar.",
+"alias": [
+"caminar",
+"walking",
+"paseo"
+],
+"como": [
+"Párate con el tronco derecho y la mirada al frente.",
+"Apoya primero el talón y pasa el peso hacia la punta del pie.",
+"Mueve los brazos sueltos, cada uno al revés de la pierna de su lado.",
+"Mantén un ritmo parejo hasta completar los minutos."
+],
+"seg": 1
+},
+"caminata_inclinada": {
+"n": "Caminata inclinada en trotadora",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"fuera": "caminata",
+"tec": "Con más inclinación cuesta más: baja la velocidad antes de colgarte de las barandas.",
+"alias": [
+"caminadora con inclinación",
+"cinta inclinada",
+"incline walk",
+"12-3-30"
+],
+"como": [
+"Sube a la trotadora con la cinta detenida y engancha la llave de seguridad.",
+"Parte caminando en plano y sube la inclinación de a poco.",
+"Camina con pasos cortos, el tronco apenas inclinado y los brazos sueltos.",
+"Al terminar, baja la inclinación y la velocidad antes de detener la cinta."
+],
+"seg": 1
+},
+"trote": {
+"n": "Trote",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"casa": 1,
+"cal": 1,
+"tec": "Pasos cortos y suaves. Si es tu primera vez, alterna minutos de trote con minutos de caminata.",
+"alias": [
+"trotar",
+"correr",
+"running",
+"carrera",
+"jogging"
+],
+"como": [
+"Parte caminando un par de minutos y pasa al trote de a poco.",
+"Inclina el cuerpo entero apenas hacia adelante, sin doblar la cintura.",
+"Dobla los codos y mueve los brazos adelante y atrás, sin cruzarlos.",
+"Sigue a un ritmo parejo y termina caminando."
+],
+"seg": 1
+},
+"trotadora": {
+"n": "Trotadora",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"fuera": "trote",
+"tec": "Corre al centro de la cinta, sin tomarte de las barandas.",
+"alias": [
+"cinta de correr",
+"caminadora",
+"treadmill",
+"trotar en máquina",
+"correr en cinta"
+],
+"como": [
+"Sube con la cinta detenida, pon los pies a los lados y engancha la llave de seguridad.",
+"Parte caminando y sube la velocidad de a poco hasta trotar.",
+"Mira al frente y mueve los brazos sueltos, con los codos doblados.",
+"Al terminar, baja la velocidad hasta caminar y recién ahí detén la cinta."
+],
+"seg": 1
+},
+"bicicleta": {
+"n": "Bicicleta",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"tec": "Sillín a una altura en que, con el pedal abajo, la rodilla quede apenas doblada.",
+"alias": [
+"bici",
+"ciclismo",
+"cycling",
+"pedalear"
+],
+"como": [
+"Ajusta el sillín y ponte el casco antes de salir.",
+"Apoya la parte ancha del pie en el pedal y toma el manubrio con los codos sueltos.",
+"Pedalea parejo, con las rodillas en la misma línea de los pies.",
+"Usa los cambios para no perder el ritmo en las subidas."
+],
+"seg": 1
+},
+"bici_estatica": {
+"n": "Bicicleta estática",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"fuera": "bicicleta",
+"tec": "Asiento a una altura en que, con el pedal abajo, la rodilla quede apenas doblada.",
+"alias": [
+"bici fija",
+"spinning",
+"indoor cycling",
+"bicicleta de gimnasio",
+"stationary bike"
+],
+"como": [
+"Ajusta la altura del asiento y del manubrio.",
+"Apoya la parte ancha del pie en el pedal y asegura la correa.",
+"Pedalea parejo, con las rodillas en la misma línea de los pies.",
+"Sube la resistencia de a poco y bájala antes de terminar."
+],
+"seg": 1
+},
+"eliptica": {
+"n": "Elíptica",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"fuera": "trote",
+"tec": "Los pies no se despegan de los pedales y el tronco va derecho.",
+"alias": [
+"elíptico",
+"elliptical",
+"máquina elíptica"
+],
+"como": [
+"Sube a los pedales y toma los brazos de la máquina.",
+"Empuja un pedal hacia adelante y abajo mientras el otro vuelve por atrás.",
+"Empuja y tira con los brazos al mismo ritmo que las piernas.",
+"Mantén un ritmo parejo y baja la velocidad antes de detenerte."
+],
+"seg": 1
+},
+"escaladora": {
+"n": "Escaladora",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"fuera": "caminata",
+"tec": "Apoya las manos solo para el equilibrio: el peso va en las piernas.",
+"alias": [
+"máquina de escalada",
+"escalera",
+"stairmaster",
+"stair climber",
+"máquina de escaleras",
+"escalera sin fin"
+],
+"como": [
+"Sube a los peldaños, toma las barandas y elige una velocidad baja.",
+"Apoya el pie en el peldaño y empuja para subir el cuerpo.",
+"Sigue subiendo peldaño a peldaño, con el tronco apenas inclinado.",
+"Baja la velocidad y espera a que se detenga antes de bajar."
+],
+"seg": 1
+},
+"remo_ergometro": {
+"n": "Remo en máquina de cardio",
+"eq": "Máquina",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"fuera": "trote",
+"tec": "Primero empujan las piernas, después se abre el tronco y al final llegan las manos.",
+"alias": [
+"remoergómetro",
+"remo ergómetro",
+"remadora",
+"concept2",
+"rowing machine",
+"rower"
+],
+"como": [
+"Asegura los pies y toma la manilla con los brazos estirados y las rodillas dobladas.",
+"Empuja con las piernas hasta dejarlas casi estiradas.",
+"Lleva el tronco un poco atrás y la manilla bajo el pecho.",
+"Vuelve al revés: brazos, tronco y rodillas, y repite."
+],
+"seg": 1
+},
+"saltar_cuerda": {
+"n": "Saltar la cuerda",
+"eq": "Otro",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"casa": 1,
+"cal": 1,
+"tec": "Saltos bajos, en la punta de los pies: basta con que pase la cuerda.",
+"alias": [
+"cuerda",
+"jump rope",
+"comba",
+"skipping",
+"saltar lazo"
+],
+"como": [
+"Toma una punta en cada mano, con los codos cerca del cuerpo y la cuerda detrás.",
+"Gira la cuerda con las muñecas, no con los brazos enteros.",
+"Salta apenas cuando la cuerda llega a los pies y cae suave, con las rodillas sueltas.",
+"Si te cansas, para unos segundos y sigue hasta completar los minutos."
+],
+"seg": 1
+},
+"natacion": {
+"n": "Natación",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"tec": "Nada en el estilo que te acomode. El dibujo muestra el crol.",
+"alias": [
+"nadar",
+"crol",
+"swimming",
+"piscina"
+],
+"como": [
+"Estira el cuerpo en el agua, con la mirada hacia el fondo.",
+"Entra una mano adelante y empuja el agua hacia los pies.",
+"Gira el cuerpo con cada brazada y saca la cara de lado para respirar.",
+"Patea corto y parejo hasta completar los minutos."
+],
+"seg": 1
+},
+"escalada": {
+"n": "Escalada",
+"eq": "Aire libre",
+"p": [],
+"s": [],
+"comp": true,
+"pat": "cardio",
+"cardio": 1,
+"tec": "Empuja con las piernas y usa los brazos para no separarte de la muralla.",
+"alias": [
+"escalar",
+"climbing",
+"boulder",
+"muro de escalada",
+"muralla"
+],
+"como": [
+"Revisa el equipo y la colchoneta o la cuerda con quien te acompaña.",
+"Toma dos agarres y apoya la punta de los pies.",
+"Sube un pie, empuja con esa pierna y alcanza el agarre siguiente.",
+"Sigue subiendo, baja con cuidado y descansa entre subidas."
+],
+"seg": 1
 }
 },
 "BASE": [

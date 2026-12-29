@@ -7,18 +7,18 @@
 // avance frente a la última vez, descansos y músculos trabajados. Se arma antes de cerrar la sesión.
 function resumenSesion() {
   const r = RUT[S.rut] || {}, orden = viewOrder().filter(j => !cutSet().has(j) || logsFor(j).length);
-  const plan = orden.reduce((t, j) => t + nS(j), 0), ejs = [], mus = {};
+  const plan = orden.reduce((t, j) => t + (slotCardio(DAY[j]) ? 0 : nS(j)), 0), ejs = [], mus = {};
   let vol = 0;
   S.logs.forEach(l => {
     vol += kilosMovidos(l.ex, l.w, l.r, l.rir); (l.drops || []).forEach(dp => { vol += kilosMovidos(l.ex, dp.w, dp.r, 0); });
     const e = EX[l.ex]; if (!e) return; e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5);
   });
-  orden.forEach(j => { const ls = logsFor(j); if (ls.length) ejs.push({ n: exOf(j).n, nuevo: !exOf(j).last, series: ls.length, de: nS(j), pct: pctSlot(j), sets: ls.map(l => serieTxt(l.ex, l.w, l.r, l.rir)).join(' · ') }); });
+  orden.forEach(j => { const ls = logsFor(j); if (ls.length) ejs.push({ n: exOf(j).n, cardio: slotCardio(DAY[j]), nuevo: !exOf(j).last, series: ls.length, de: nS(j), pct: pctSlot(j), sets: ls.map(l => serieTxt(l.ex, l.w, l.r, l.rir)).join(' · ') }); });
   // lo que quedó sin hacer, en el orden de hoy: cada fila lleva su botón para volver a ese ejercicio (Italo 2026-12-23)
-  const faltan = orden.map(j => ({ j, n: exOf(j).n, series: logsFor(j).length, de: nS(j) })).filter(x => x.series < x.de);
+  const faltan = orden.map(j => ({ j, n: exOf(j).n, cardio: slotCardio(DAY[j]) && dosisTxt(DAY[j]), series: logsFor(j).length, de: nS(j) })).filter(x => x.series < x.de);
   const recs = S.logs.map(l => { const t = recDeLog(l); return t.length ? { n: (EX[l.ex] || {}).n, t: recTexto({ si: l.si, t, w: l.w, r: l.r, rir: l.rir, ex: l.ex }) } : null; }).filter(Boolean);
   const ds = S.descansos || [], prom = t => { const x = ds.filter(d => d.tipo === t); return x.length ? Math.round(x.reduce((a, d) => a + d.s, 0) / x.length) : null; };
-  return { nombre: r.name || 'Entrenamiento', fecha: fechaTxt(new Date(S.startAt || Date.now())), dur: swElapsed(), hechas: S.logs.length, plan, ejs, faltan, vol, unidad: S.unit, recs,
+  return { nombre: r.name || 'Entrenamiento', fecha: fechaTxt(new Date(S.startAt || Date.now())), dur: swElapsed(), hechas: S.logs.filter(l => !esCardio(l.ex)).length, cardio: S.logs.reduce((t, l) => t + (esCardio(l.ex) ? l.r : 0), 0), plan, ejs, faltan, vol, unidad: S.unit, recs,
     desc: { serie: prom('serie'), ejercicio: prom('ejercicio'), total: ds.reduce((a, d) => a + d.s, 0), aprox: ds.some(d => d.aprox), n: ds.length },
     mus: Object.entries(mus).sort((a, b) => b[1] - a[1]).slice(0, 6) };
 }
@@ -61,11 +61,11 @@ function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerr
   const max = R.mus.length ? R.mus[0][1] : 1, faltan = R.faltan || [], nFalta = faltan.reduce((t, x) => t + x.de - x.series, 0);
   const deSer = n => `${n} serie${n === 1 ? '' : 's'}`;
   return `<div class="card res-cab"><span class="eyebrow">${esc(R.fecha)}</span><h2>${esc(R.nombre)}</h2>
-      <div class="res-datos">${dato(h, 'Duración')}${dato(R.plan ? `${R.hechas}<small>/${R.plan}</small>` : R.hechas, 'Series', nFalta ? 'mal' : '')}${dato(R.ejs.length, 'Ejercicios')}${R.vol ? dato(`${Math.round(toU(R.vol)).toLocaleString('es-CL')}<small> ${S.unit}</small>`, 'Peso movido') : ''}</div></div>
+      <div class="res-datos">${dato(h, 'Duración')}${R.plan || R.hechas ? dato(R.plan ? `${R.hechas}<small>/${R.plan}</small>` : R.hechas, 'Series', faltan.some(x => !x.cardio) ? 'mal' : '') : ''}${R.cardio ? dato(minTxt(R.cardio), 'Cardio') : ''}${dato(R.ejs.length, 'Ejercicios')}${R.vol ? dato(`${Math.round(toU(R.vol)).toLocaleString('es-CL')}<small> ${S.unit}</small>`, 'Peso movido') : ''}</div></div>
     ${arriba}
-    ${nFalta ? `<span class="eyebrow cuenta-eyebrow">Series pendientes · ${nFalta}</span><section class="card res-lista res-falta">${faltan.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small">${x.series ? `Falta${x.de - x.series === 1 ? '' : 'n'} ${deSer(x.de - x.series)}` : `Sin hacer · ${deSer(x.de)}`}</span></span><button class="btn" data-a="resRetomar" data-v="${x.j}" aria-label="Retomar ${esc(x.n)}">Retomar</button></div>`).join('')}</section>` : ''}
+    ${nFalta ? `<span class="eyebrow cuenta-eyebrow">${faltan.some(x => x.cardio) ? 'Pendiente' : `Series pendientes · ${nFalta}`}</span><section class="card res-lista res-falta">${faltan.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small">${x.series ? `Falta${x.de - x.series === 1 ? '' : 'n'} ${deSer(x.de - x.series)}`   : `Sin hacer · ${x.cardio || deSer(x.de)}`}</span></span><button class="btn" data-a="resRetomar" data-v="${x.j}" aria-label="Retomar ${esc(x.n)}">Retomar</button></div>`).join('')}</section>` : ''}
     ${R.recs.length ? `<span class="eyebrow cuenta-eyebrow">Récords</span><section class="card res-lista res-recs">${R.recs.map(x => `<div class="res-fila res-rec"><b>★ ${esc(x.n)}</b><span class="small">${esc(x.t)}</span></div>`).join('')}</section>` : ''}
-    <span class="eyebrow cuenta-eyebrow">Ejercicios</span><section class="card res-lista">${R.ejs.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${x.de ? `<em class="res-n ${x.series < x.de ? 'mal' : ''}">${x.series < x.de ? '' : '✓ '}${x.series}/${x.de}</em>` : x.series} serie${!x.de && x.series === 1 ? '' : 's'} · ${esc(x.sets)}</span></span>${x.pct != null ? pctHtml(x.pct) : x.nuevo !== false ? '<span class="small muted">Nuevo</span>' : ''}</div>`).join('')}</section>
+    <span class="eyebrow cuenta-eyebrow">Ejercicios</span><section class="card res-lista">${R.ejs.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${x.cardio ? esc(x.sets) : `${x.de ? `<em class="res-n ${x.series < x.de ? 'mal' : ''}">${x.series < x.de ? '' : '✓ '}${x.series}/${x.de}</em>` : x.series} serie${!x.de && x.series === 1 ? '' : 's'} · ${esc(x.sets)}`}</span></span>${x.pct != null ? pctHtml(x.pct) : x.nuevo !== false ? '<span class="small muted">Nuevo</span>' : ''}</div>`).join('')}</section>
     ${R.desc.n ? `<span class="eyebrow cuenta-eyebrow">Descansos</span><section class="card"><div class="res-datos">${dato(R.desc.serie == null ? '–' : ax + mmss(R.desc.serie), 'Entre series')}${dato(R.desc.ejercicio == null ? '–' : ax + mmss(R.desc.ejercicio), 'Entre ejercicios')}${dato(ax + mmss(R.desc.total), 'En total')}</div></section>` : ''}
     ${R.mus.length ? `<span class="eyebrow cuenta-eyebrow">Músculos trabajados</span><section class="card res-lista">${R.mus.map(([m, n]) => `<div class="res-fila res-mus"><span>${MUS[m]}</span><i><b style="width:${Math.round(n / max * 100)}%"></b></i><span class="small muted">${fmt(n)} serie${n === 1 ? '' : 's'}</span></div>`).join('')}</section>` : ''}
     ${pie}`;
@@ -76,7 +76,7 @@ function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerr
 const NOMBRES_LIBRE = ['Entrenamiento rápido', 'Sin rutina']; // «Sin rutina» se llamó hasta el 2026-12-27
 const libBoton = '<button class="btn ghost block" data-a="libPedir">Guardar como rutina</button>';
 // los ejercicios como quedaron hoy: [id, series], en el orden en que se ven
-const libOrden = () => viewOrder().map(j => [DAY[j].id, nS(j)]);
+const libOrden = () => viewOrder().map(j => [DAY[j].id, nS(j), slotCardio(DAY[j]) && minutosDe(logsFor(j)[0]?.r ?? makeDraft(j).r)]);
 function libPorGuardar() {
   if (S.pag === 'resumen') { const g = S.finRes && S.finRes.lib; return g && RUT.some(r => r.libre && r.id === g.id) ? g : null; }
   const V = S.pag === 'informe' && S.hsVer; if (!V || !NOMBRES_LIBRE.includes(V.nombre) || RUT.some(r => !interna(r) && r.id === V.rid)) return null;
@@ -89,7 +89,7 @@ function slotsDeSeries(series) {
     const k = x.slot_id || `${x.ejercicio_id}-${x.posicion}`; let d = g.get(k);
     if (!d) g.set(k, d = { ...nuevoSlot(x.ejercicio_id), sets: 0 });
     if (!d.alts.includes(x.ejercicio_id) && d.alts.length < MAXALT) d.alts.push(x.ejercicio_id);
-    d.sets++;
+    if (slotCardio(d)) { d.sets = 1; d.min = minutosDe(x.reps || CARDIO_MIN * 60); } else d.sets++;
   });
   return [...g.values()];
 }
@@ -106,7 +106,7 @@ function guardarLibre(g, nom) {
     // la misma rutina deja de ser interna: conserva su id y el de sus ejercicios, así la sesión ya hecha queda unida a ella
     r = RUT[k]; delete r.libre; r.name = nom; RUT.splice(k, 1);
     const pos = id => { const i = g.orden.findIndex(o => o[0] === id); return i < 0 ? 99 : i; };
-    r.slots.sort((a, b) => pos(a.id) - pos(b.id)).forEach(d => { const o = g.orden.find(o => o[0] === d.id); if (o) d.sets = Math.max(1, o[1]); });
+    r.slots.sort((a, b) => pos(a.id) - pos(b.id)).forEach(d => { const o = g.orden.find(o => o[0] === d.id); if (o && !slotCardio(d)) d.sets = Math.max(1, o[1]); if (o?.[2]) d.min = o[2]; });
   }
   const at = RUT.findIndex(interna); RUT.splice(at < 0 ? RUT.length : at, 0, r);
   const en = id => Math.max(0, RUT.findIndex(x => x.id === id));
@@ -168,27 +168,29 @@ function informeSesion(V) {
       if (rec) { const p = usaCuerpo(g.ex) ? pesoCuerpoTxt(toU(rec.w), S.unit).toLowerCase() : rec.w > 0 ? `${fmt(toU(rec.w))} ${S.unit}` : 'sin peso';
         recs.push({ n: e.n, t: rec.t.includes('peso') ? `Récord de peso · ${p}` : rec.t.includes('fuerza') ? 'Récord de fuerza' : rec.s ? `Récord · ${rec.r} segundos${rec.w > 0 ? ` con ${p}` : ''}` : `Récord · ${rec.r} reps con ${p}` }); }
     }
-    return { n: e.n, nuevo: !prev.length, series: g.filas.length, pct: ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, sets: g.filas.map(x => serieTxt(g.ex, kg(x), x.reps ?? 0, x.rir)).join(' · ') };
+    return { n: e.n, cardio: !!e.cardio, nuevo: !prev.length, series: g.filas.length, pct: ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, sets: g.filas.map(x => serieTxt(g.ex, kg(x), x.reps ?? 0, x.rir)).join(' · ') };
   });
   let ds = [];
   try { ds = (JSON.parse(V.notas || '{}').descansos) || []; } catch {}
   if (!ds.length) {
     const ord = [...xs].sort((a, b) => new Date(a.hecha_en) - new Date(b.hecha_en));
-    ord.forEach((x, i) => { if (!i || x.biserie_con) return; const s = Math.round((new Date(x.hecha_en) - new Date(ord[i - 1].hecha_en)) / 1000) - SERIE_SEG; if (s > 0 && s < 3600) ds.push({ s, tipo: x.ejercicio_id === ord[i - 1].ejercicio_id ? 'serie' : 'ejercicio', aprox: true }); });
+    ord.forEach((x, i) => { if (!i || x.biserie_con || esCardio(x.ejercicio_id)) return; const s = Math.round((new Date(x.hecha_en) - new Date(ord[i - 1].hecha_en)) / 1000) - SERIE_SEG; if (s > 0 && s < 3600) ds.push({ s, tipo: x.ejercicio_id === ord[i - 1].ejercicio_id ? 'serie' : 'ejercicio', aprox: true }); });
   }
   const prom = t => { const x = ds.filter(d => d.tipo === t); return x.length ? Math.round(x.reduce((a, d) => a + d.s, 0) / x.length) : null; };
-  return { nombre: V.nombre, fecha: fechaTxt(V.f), dur: V.fin && V.fin > V.f ? Math.round((V.fin - V.f) / 1000) : null, hechas: xs.length, plan: null, ejs, vol, recs,
+  return { nombre: V.nombre, fecha: fechaTxt(V.f), dur: V.fin && V.fin > V.f ? Math.round((V.fin - V.f) / 1000) : null, hechas: xs.filter(x => !esCardio(x.ejercicio_id)).length, cardio: xs.reduce((t, x) => t + (esCardio(x.ejercicio_id) ? x.reps || 0 : 0), 0), plan: null, ejs, vol, recs,
     desc: { serie: prom('serie'), ejercicio: prom('ejercicio'), total: ds.reduce((a, d) => a + d.s, 0), aprox: ds.some(d => d.aprox), n: ds.length },
     mus: Object.entries(mus).sort((a, b) => b[1] - a[1]).slice(0, 6) };
 }
 // los descansos van como JSON en sesiones.notas (sin cambiar la base): {"descansos":[{de, a, s, tipo, aprox}]}
 const notasDescansos = ds => ds && ds.length ? JSON.stringify({ descansos: ds.map(({ de, a, s, tipo, aprox }) => ({ de, a, s, tipo, ...(aprox ? { aprox } : {}) })) }) : null;
 
+// «12 series», «12 series · 20 min» o, si fue solo cardio, «20 min»
+const hechoTxt = (series, cardio) => [series || !cardio ? plural(series, 'serie', 'series') : '', cardio ? `${minTxt(cardio)}${series ? ' de cardio' : ''}` : ''].filter(Boolean).join(' · ');
 // Entrenamientos anteriores: abajo y discretos en Entrenamiento (Italo 2026-12-16; antes en Cuenta desde el 2026-12-03)
 function sesionesAnteriores() {
   const todas = HIST.filter(h => h.id !== S.sesionId).reverse(), lista = todas.slice(0, S.histTodas ? 200 : 3);
   return `<div class="sec-t"><span class="eyebrow">Entrenamientos anteriores</span>${todas.length > lista.length ? `<button class="sec-link small" data-a="hsTodas">Ver todos (${todas.length})</button>` : ''}</div>
-  <section class="hs-bajo">${lista.length ? `<div class="hs-list">${lista.map(h => `<button class="hs-row" data-a="hsAbrir" data-v="${h.id}"><span><b>${fechaTxt(h.f)}</b> · ${esc(h.nombre)}</span><span class="small muted">${h.n} serie${h.n === 1 ? '' : 's'} ›</span></button>`).join('')}</div>`
+  <section class="hs-bajo">${lista.length ? `<div class="hs-list">${lista.map(h => `<button class="hs-row" data-a="hsAbrir" data-v="${h.id}"><span><b>${fechaTxt(h.f)}</b> · ${esc(h.nombre)}</span><span class="small muted">${hechoTxt(h.n - h.nc, h.cardio)} ›</span></button>`).join('')}</div>`
     : '<p class="small muted">Todavía no hay entrenamientos. Los que termines aparecen aquí y los puedes revisar, corregir o borrar.</p>'}</section>`;
 }
 function hsSheet() {
@@ -196,7 +198,9 @@ function hsSheet() {
   const grupos = [];
   V.series.filter(x => !x.drop_de).forEach(x => { let g = grupos.find(g => g.ex === x.ejercicio_id && g.pos === x.posicion); if (!g) grupos.push(g = { ex: x.ejercicio_id, pos: x.posicion, filas: [] }); g.filas.push(x); });
   const enS = x => !x.drop_de && serieEnSeg(x.ejercicio_id, x.rir);
-  const fila = (x, drop) => `<div class="hs-set ${drop ? 'drop' : ''}"><span class="hs-n">${drop ? '↳' : x.numero}</span>
+  // el cardio se corrige en minutos (marcar.js los pasa a segundos)
+  const filaCardio = x => `<div class="hs-set"><span class="hs-n">✓</span><label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="reps" ${casillaVal('hs', x.id, 'reps', minutosDe(x.reps || 0))} aria-label="Minutos"><span class="u">min</span></label><span></span><span></span><button class="hs-del" data-a="hsDel" data-v="${x.id}" aria-label="Borrar">✕</button></div>${malHtml('hs', x.id)}`;
+  const fila = (x, drop) => esCardio(x.ejercicio_id) ? filaCardio(x) : `<div class="hs-set ${drop ? 'drop' : ''}"><span class="hs-n">${drop ? '↳' : x.numero}</span>
       <label class="cellw"><input class="cell" inputmode="${usaCuerpo(x.ejercicio_id) ? 'text' : 'decimal'}" data-hs="${x.id}" data-f="peso" ${casillaVal('hs', x.id, 'peso', usaCuerpo(x.ejercicio_id) ? conSigno(x.peso) : x.peso ?? '')} aria-label="Peso"><span class="u">${x.unidad || 'kg'}</span></label>
       <label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="reps" ${casillaVal('hs', x.id, 'reps', x.reps ?? '')} aria-label="${enS(x) ? 'Segundos' : 'Repeticiones'}"><span class="u">${enS(x) ? 'seg' : 'reps'}</span></label>
       ${drop || enS(x) ? '<span></span>' : `<label class="cellw"><input class="cell" inputmode="numeric" data-hs="${x.id}" data-f="rir" value="${x.rir ?? ''}" aria-label="RIR"><span class="u">RIR</span></label>`}
@@ -217,7 +221,8 @@ function hsSheet() {
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const RESUMEN_ACC = {
   // el stop de la lista pregunta antes de terminar (Italo 2026-12-05)
-  finPedir() { S.finConf = true; },
+  // con el cronómetro del cardio andando, terminar la sesión también lo termina: sus minutos quedan anotados
+  finPedir() { const c = cardioAnda(); if (c && cronoSeg(c) >= 60) { S.si = c.si; S.draft = makeDraft(c.si); marcarSerie(c.si); render.parcial = false; } S.finConf = true; },
   finNo() { S.finConf = false; },
   finSi() { S.finConf = false; act('finish'); return true; },
   finish() {

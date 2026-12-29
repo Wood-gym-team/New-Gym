@@ -48,7 +48,7 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 
 | Archivo | Qué hace |
 |---|---|
-| `ej_*.py` (empuje, tirón, hombro, tríceps, bíceps, bisagra, sentadilla, pierna, core, abdomen, casa, banda, calistenia y nuevos) | una función por ejercicio, con el mismo nombre que su `id`: pose, equipo y cámara, para cualquier momento `k` entre 0 (inicio) y 1 (final). **Acá se agregan los nuevos** |
+| `ej_*.py` (empuje, tirón, hombro, tríceps, bíceps, bisagra, sentadilla, pierna, core, abdomen, casa, banda, calistenia, cardio y nuevos) | una función por ejercicio, con el mismo nombre que su `id`: pose, equipo y cámara, para cualquier momento `k` entre 0 (inicio) y 1 (final). **Acá se agregan los nuevos** |
 | `apoyo.py` | lo que comparten: bancos, respaldos, poleas, pilas de peso, manillas, direcciones de brazos y piernas. Los músculos en rojo salen de `data/ejercicios.json`; `PRECISO` los corrige donde el dato es muy general |
 | `ejercicios.py` | junta todos y los dibuja. Los de `CICLO` (caminar, escaladores, bicicleta…) vuelven solos al inicio, sin rebobinar |
 | `biomecanica.py`, `rangos.py` | miden el esqueleto al inicio, a la mitad y al final. Revisan que ninguna articulación pase lo que puede moverse una persona sana, que el cuerpo no se meta en el equipo ni en el suelo, y los rangos propios de cada ejercicio, con su estudio o anotados como criterio sin estudio todavía. **Un ejercicio nuevo no se da por listo hasta que `python3 biomecanica.py <ejercicio>` termina en `BIOMECÁNICA OK`** |

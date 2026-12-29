@@ -16,6 +16,14 @@
   - Que no se aplique a colores, orden o nombres, y el orden de las fuentes, lo propuso Claude.
   - **Cada número de entrenamiento está en `ciencia/numeros.json`** con su fuente, o dice que lo decidió una persona. La persona lo lee en Cuenta → «La ciencia de Woodgym» (Franco pidió la biblioteca, 2026-12-28; la forma la propuso Claude).
 
+## Cardio (Francois, 2026-12-29)
+
+- **El cardio es un ejercicio más, en minutos** (Francois: «que el cardio sea como un ejercicio normal, como cuando uno agrega un press banca a la rutina, pero agregáis, no sé, 20 minutos de trotar»). Se agrega igual a una rutina, al entrenamiento rápido o al plan. Sin prueba de «¿puedes hablar?» ni zonas de esfuerzo: la encontró complicada.
+- **Se mide en tiempo real o se anota a mano** (Francois: «poner un play y que sea como un cronómetro del cardio, o un temporizador también… y también poner tú el número»).
+- 12 ejercicios de partida: caminata, caminata inclinada en trotadora, trote, trotadora, bicicleta, bicicleta estática, elíptica, escaladora, remo, cuerda, natación y escalada. La lista la propuso Claude a partir de los que nombró.
+- No suma series a ningún músculo y no cambia las metas. Progreso muestra los minutos por semana junto a la recomendación de la OMS, que no es una meta de la app (lo propuso Claude).
+- En el plan va al final, después de las pesas, y es opcional: «¿Cardio al final?» parte en No (lo propuso Claude; Jeff Nippard recomienda las pesas primero). Fuentes en `ciencia/numeros.json`.
+
 ## Temporada y lugares (Franco, 2026-12-28; detalle en `docs/planificacion.md`)
 
 - **Planificación por temporada** (Franco: "planificar por temporada… macrociclo, mesociclo, microciclo y sesiones"): objetivo, experiencia, duración, días, tiempo y lugar. Cada semana es completa, de descarga, corta o de vuelta. Usar las rutinas propias no cambia nada de ellas; armar nuevas guarda las de antes y se puede volver.

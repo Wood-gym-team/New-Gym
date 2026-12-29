@@ -13,6 +13,7 @@ function sesionGuiadaHtml() {
   const [lo, hi] = rangoDe(DAY[si], id), seg = enSeg(id);
   const esfuerzo = S.guiaEsfuerzo?.si === si && S.guiaEsfuerzo?.i === i ? S.guiaEsfuerzo.v : '';
   const ajuste = TEC[id]?.como?.[0];
+  const cardio = esCardio(id);
   const mensaje = S.msg ? `<div class="note ${S.msg.cls}" role="status"><b>${esc(S.msg.t)}</b><span>${esc(S.msg.s)}</span></div>` : '';
   return `<section class="card cur-card sesion-guia" data-slot="${si}" aria-labelledby="sesionGuiaNombre">
       <span class="eyebrow">Sesión guiada · ${hechas} de ${orden.length} ejercicios listos</span>
@@ -23,15 +24,15 @@ function sesionGuiadaHtml() {
       ${done && S.restEnd ? restHtml() : ''}
       ${mensaje}
       ${done ? `
-        <p><b>Ejercicio listo.</b> Registraste ${i} de ${total} series.</p>
+        ${cardio ? cardioHtml(si) : `<p><b>Ejercicio listo.</b> Registraste ${i} de ${total} series.</p>`}
         ${otra == null ? '<button class="btn primary block" data-a="finPedir">Terminar sesión</button>'
           : `<button class="btn primary block" data-a="next">Siguiente: ${esc(exOf(otra).n)}</button>`}
-        <button class="btn ghost block" data-a="undo">Deshacer última serie</button>
+        ${cardio ? '' : '<button class="btn ghost block" data-a="undo">Deshacer última serie</button>'}
       ` : `
         ${!i && ajuste ? `<p class="small">${esc(ajuste)}</p>` : ''}
         <button class="btn ghost block" data-a="exInfo" data-v="${id}">Cómo hacer el ejercicio</button>
-        ${!i ? `<button class="btn ghost block" data-a="cambia" data-v="${si}">Cambiar a un ejercicio sustituto</button>` : ''}
-        <div class="sesion-guia-serie">
+        ${!i ? `<button class="btn ghost block" data-a="cambia" data-v="${si}">${cardio ? 'Cambiar por otro cardio' : 'Cambiar a un ejercicio sustituto'}</button>` : ''}
+        ${cardio ? `<div class="sesion-guia-serie">${S.restEnd ? restHtml() : ''}${cardioHtml(si)}</div>` : `<div class="sesion-guia-serie">
           ${S.restEnd ? restHtml() : ''}
           <h3>Serie ${i + 1} de ${total}</h3>
           <p class="small muted">${target(si, i).r ? `Meta: ${target(si, i).r} ${seg ? 'segundos' : 'repeticiones'}` : 'Aguanta lo que puedas con buena técnica'}${lo === hi ? '' : ` · Rango: ${lo}–${hi}`}</p>
@@ -46,7 +47,7 @@ function sesionGuiadaHtml() {
             <select class="txt" id="guiaReserva">${[['', 'Selecciona una opción'], ['0', 'Ninguna'], ['1', 'Una'], ['2', 'Dos'], ['3', 'Tres o más']].map(([v, l]) => `<option value="${v}" ${esfuerzo === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
           </label>`}
           <button class="btn primary block" data-a="sesionGuiaRegistrar">Registrar serie ${i + 1}</button>
-        </div>
+        </div>`}
       `}
     </section>
     ${salida}`;
@@ -73,7 +74,7 @@ function viewHoy() {
 }
 
 function puedeGuiarPeso(si) {
-  if (!conAyuda('peso') || !DAY[si] || !exOf(si) || exOf(si).last) return false;
+  if (!conAyuda('peso') || !DAY[si] || !exOf(si) || exOf(si).last || esCardio(exIdOf(si))) return false;
   const id = exIdOf(si);
   return !logsFor(si).length && !S.logs.some(l => l.ex === id);
 }
@@ -200,11 +201,12 @@ const cambiaFlechas = si => `<button class="ej-flechas" data-a="cambia" data-v="
 function cambiaFila(si, mueve) {
   const id = exIdOf(si), n = EX[id].n, boton = conAyuda('cambiar'); // apagado: se cambia con las flechas o desde «Cómo se hace»
   return `<div class="ej-fila ${boton ? '' : 'solo'}"><button class="opt on" data-a="pick" data-v="${altIdx(si)}" aria-label="Cómo se hace ${esc(n)}">
-      <span class="opt-pic">${IMG[id] ? (mueve ? exMov(id) : `<img src="${IMG[id]}" alt="">`) : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="ej-tipo">${DAY[si].type === 'comp' ? 'Compuesto' : 'Aislado'}</span><span class="opt-info" role="button" tabindex="0" data-a="pick" data-v="${altIdx(si)}" aria-label="Técnica de ${n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span></button>
-      ${boton ? `<div class="ej-lado"><button class="ej-cambia" data-a="cambia" data-v="${si}"><span class="small muted">¿Está ocupado o no puedes hacer este ejercicio?</span><span class="ej-pas">${CAMBIA_ICO}<b>Cambiar a un ejercicio sustituto</b></span></button>${mueve ? '<button class="sec-link ej-ocultar" data-a="cambiaVer">Ocultar mensaje</button>' : ''}</div>` : cambiaFlechas(si)}</div>`;
+      <span class="opt-pic">${IMG[id] ? (mueve ? exMov(id) : `<img src="${IMG[id]}" alt="">`) : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="ej-tipo">${tipoTxt(DAY[si])}</span><span class="opt-info" role="button" tabindex="0" data-a="pick" data-v="${altIdx(si)}" aria-label="Técnica de ${n}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></span></span></button>
+      ${boton ? `<div class="ej-lado"><button class="ej-cambia" data-a="cambia" data-v="${si}"><span class="small muted">${slotCardio(DAY[si]) ? '¿Prefieres otro?' : '¿Está ocupado o no puedes hacer este ejercicio?'}</span><span class="ej-pas">${CAMBIA_ICO}<b>${slotCardio(DAY[si]) ? 'Cambiar por otro cardio' : 'Cambiar a un ejercicio sustituto'}</b></span></button>${mueve ? '<button class="sec-link ej-ocultar" data-a="cambiaVer">Ocultar mensaje</button>' : ''}</div>` : cambiaFlechas(si)}</div>`;
 }
 // En la sesión cambia el ejercicio de hoy; en Editar rutina (ed) elige los sustitutos que quedan guardados
 function cambiaSheet() {
+  if (slotCardio(DAY[S.cambia])) return cardioCambiaSheet();
   const ed = S.edSheet, si = S.cambia, d = DAY[si], k = ed ? 0 : altIdx(si), ppal = d.alts[0];
   // tocar uno muestra por qué se parece, con el botón para cambiar (Franco 2026-12-28; antes un toque cambiaba al tiro)
   const boton = (id, a, v) => !ed ? `<button class="btn primary block" data-a="${a}" data-v="${v}">Cambiar por este</button>`
@@ -276,17 +278,17 @@ function slotCard(si) {
   return `
     <section data-slot="${si}" class="card ${act0 ? 'cur-card' : ''} ${S.fold[si]?'folded':''} ${biPartner(si) != null ? (biFirst(si) ? 'bi-a' : 'bi-b') : ''}">
       <div class="slot-head">
-        <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">${ejTitulo(si)}${S.fold[si] ? ` <span class="muted slot-type">· ${d.type==='comp'?'Compuesto':'Aislado'}</span>` : ''}</h2></button>
-        <span class="slot-r">${pctSlot(si) == null ? '' : `<button class="pct-btn" data-a="pctInfo" data-v="${si}" aria-label="De dónde sale este porcentaje">${pctHtml(pctSlot(si))}</button>`}${notaBoton(si)}${prioIcon(d.prio)}</span>
+        <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">${ejTitulo(si)}${S.fold[si] ? ` <span class="muted slot-type">· ${tipoTxt(d)}</span>` : ''}</h2></button>
+        <span class="slot-r">${pctSlot(si) == null ? '' : `<button class="pct-btn" data-a="pctInfo" data-v="${si}" aria-label="De dónde sale este porcentaje">${pctHtml(pctSlot(si))}</button>`}${notaBoton(si)}${slotCardio(d) ? '' : prioIcon(d.prio)}</span>
       </div>
       ${S.fold[si] || !(ejCap(si) || faltanPend(si)) ? '' : `<p class="opt-cap">${ejCap(si) ? `<span class="cap-n">${ejCap(si)}</span>` : ''}${faltanPend(si) ? `<span class="cap-pend">${faltanPend(si)} pendiente${faltanPend(si) > 1 ? 's' : ''}</span>` : ''}</p>`}
-      ${S.fold[si] ? `<button class="fold-sub" data-a="fold"><span>${e.n}</span><span class="muted"> · ${ls.length}/${nS(si)} series${faltanPend(si) ? ` · <span class="cap-pend">${faltanPend(si)} pendiente${faltanPend(si) > 1 ? 's' : ''}</span>` : ''}${ls.length ? ' · ' + ls.map(l => serieTxt(l.ex, l.w, l.r, l.rir)).join(', ') : ''}</span></button>` : `
+      ${S.fold[si] ? `<button class="fold-sub" data-a="fold"><span>${e.n}</span><span class="muted"> · ${slotCardio(d) ? dosisTxt(d) : `${ls.length}/${nS(si)} series`}${faltanPend(si) ? ` · <span class="cap-pend">${faltanPend(si)} pendiente${faltanPend(si) > 1 ? 's' : ''}</span>` : ''}${ls.length ? ' · ' + ls.map(l => serieTxt(l.ex, l.w, l.r, l.rir)).join(', ') : ''}</span></button>` : `
       ${cambiaFila(si, act0)}
       ${notaLinea(si)}
       ${act0 ? swapHtml : ''}
       ${puedeGuiarPeso(si) ? `<button class="btn ghost peso-inicial-entrada" data-a="pesoGuia">${S.pesosIniciales[exIdOf(si)] == null ? 'Elegir peso inicial' : 'Cambiar peso inicial'}</button>` : ''}
       ${parecidoTxt(si)}${saltoTxt(si)}
-      ${chosen ? `<div class="setlist">
+      ${slotCardio(d) ? `${descansa ? restHtml() : ''}${cardioHtml(si)}${act0 ? actions : ''}` : chosen ? `<div class="setlist">
         ${dom ? `${pesoDelPerfil() == null ? '<button class="btn ghost peso-corporal-entrada" data-a="perfilAbrir">Agregar peso corporal</button>'
           : `<button class="peso-registrado small" data-a="perfilAbrir" aria-label="Cambiar tu peso corporal">Tu peso registrado: <b>${fmt(toU(pesoDelPerfil()))} ${S.unit}</b></button>`}` : ''}
         <div class="sl-row sl-h"><span></span><span class="cells"><button class="unit-sw" data-a="unit" aria-label="Cambiar a ${S.unit==='kg'?'libras':'kilos'}"><span class="${S.unit==='kg'?'on':''}">kg</span><span class="${S.unit==='lb'?'on':''}">lb</span></button><span>${seg ? 'Seg' : 'Reps'}</span><span>${seg ? '' : 'RIR'}</span></span><span class="antes">Última vez</span></div>
@@ -311,11 +313,11 @@ function foldedCard(j) {
   unitSlot = j;
   const x = DAY[j], ex = exOf(j), lg = logsFor(j), dn = isDone(j), ct = cutSet().has(j);
   const kg = l => serieTxt(l.ex, l.w, l.r, l.rir);
-  const st = dn ? `✓ ${lg.map(kg).join(', ')}` : ct ? 'Se recorta hoy' : lg.length ? `${lg.length}/${nS(j)} series · ${lg.map(kg).join(', ')}` : `${nS(j)} series · ${rangoTxt(x, exIdOf(j), true)}`;
+  const st = dn ? `✓ ${lg.map(kg).join(', ')}` : ct ? 'Se recorta hoy' : lg.length ? `${lg.length}/${nS(j)} series · ${lg.map(kg).join(', ')}` : slotCardio(x) ? dosisTxt(x) : `${nS(j)} series · ${rangoTxt(x, exIdOf(j), true)}`;
   return `<section class="card fold-card ${dn?'done':''} ${ct?'cut':''} ${biPartner(j) != null ? (biFirst(j) ? 'bi-a' : 'bi-b') : ''}" data-slot="${j}" data-a="fold">
       <div class="slot-head">
-        <button class="fold-btn" data-a="fold" aria-expanded="false"><span class="fold-chev" aria-hidden="true">›</span><h2 class="slot-line">${ejTitulo(j)} <span class="muted slot-type">· ${x.type==='comp'?'Compuesto':'Aislado'}</span></h2></button>
-        <span class="slot-r">${notaBoton(j)}${prioIcon(x.prio)}</span>
+        <button class="fold-btn" data-a="fold" aria-expanded="false"><span class="fold-chev" aria-hidden="true">›</span><h2 class="slot-line">${ejTitulo(j)} <span class="muted slot-type">· ${tipoTxt(x)}</span></h2></button>
+        <span class="slot-r">${notaBoton(j)}${slotCardio(x) ? '' : prioIcon(x.prio)}</span>
       </div>
       <button class="fold-sub" data-a="fold"><span>${ex.n}</span><span class="muted"> · ${st}</span></button>
       ${restDonde() === j ? restHtml() : ''}
@@ -324,7 +326,8 @@ function foldedCard(j) {
 
 function biLink(a, b) {
   if (S.bi[biKey(a, b)]) return `<div class="bi-link on"><span class="bi-tag">⇅ Biserie · sin descanso entre los dos</span><button data-a="biOff" data-v="${biKey(a, b)}">Separar</button></div>`;
-  return `<div class="bi-link"><button data-a="biOn" data-v="${a},${b}" aria-label="Hacer ${DAY[a].name} y ${DAY[b].name} en biserie">⇅ Unir en biserie</button><span class="bi-sep" aria-hidden="true">·</span><button data-a="addToday" data-v="${a}" aria-label="Agregar un ejercicio después de ${DAY[a].name}">+ Agregar ejercicio</button></div>`;
+  const cardio = slotCardio(DAY[a]) || slotCardio(DAY[b]); // con cardio no hay biserie
+  return `<div class="bi-link">${cardio ? '' : `<button data-a="biOn" data-v="${a},${b}" aria-label="Hacer ${DAY[a].name} y ${DAY[b].name} en biserie">⇅ Unir en biserie</button><span class="bi-sep" aria-hidden="true">·</span>`}<button data-a="addToday" data-v="${a}" aria-label="Agregar un ejercicio después de ${DAY[a].name}">+ Agregar ejercicio</button></div>`;
 }
 
 // Detalle del % del encabezado del slot: serie por serie, hoy contra la vez anterior (Italo 2026-12-08).

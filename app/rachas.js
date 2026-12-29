@@ -18,9 +18,10 @@ function calcActividad(historia) {
   ser.forEach(x => { const v = partio.get(x.sesion_id); if (!v || x.hecha_en < v) partio.set(x.sesion_id, x.hecha_en); });
   ser.forEach(x => {
     const n = diaNum(new Date(partio.get(x.sesion_id))), l = lunesNum(n), e = EX[x.ejercicio_id];
-    if (!dias.has(n)) dias.set(n, { n: 0, ex: new Set(), mus: {} });
-    if (!sem.has(l)) sem.set(l, { dias: new Set(), mus: {}, junto: 0 });
+    if (!dias.has(n)) dias.set(n, { n: 0, nc: 0, cardio: 0, ex: new Set(), mus: {} });
+    if (!sem.has(l)) sem.set(l, { dias: new Set(), mus: {}, junto: 0, cardio: 0 });
     const d = dias.get(n), s = sem.get(l); d.n++; d.ex.add(x.ejercicio_id); s.dias.add(n);
+    if (e?.cardio) { d.nc++; d.cardio += x.reps || 0; s.cardio += x.reps || 0; }
     if (e) { e.p.forEach(m => { d.mus[m] = (d.mus[m] || 0) + 1; s.mus[m] = (s.mus[m] || 0) + 1; }); e.s.forEach(m => { s.mus[m] = (s.mus[m] || 0) + .5; }); s.junto += serieJunta(e); }
   });
   ACTIV = { dias, sem, desde: dias.size ? Math.min(...dias.keys()) : null };
@@ -154,7 +155,7 @@ function actDetalle() {
   const n = S.actDia, d = ACTIV.dias.get(n), f = numDia(n);
   if (!d) return `<div class="act-det"><b>${fechaTxt(f)}</b><p class="small muted">Sin entrenamiento.</p></div>`;
   const mus = Object.entries(d.mus).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([m]) => MUS[m] || m).join(', ');
-  return `<div class="act-det"><b>${fechaTxt(f)} · ${plural(d.n, 'serie', 'series')} · ${plural(d.ex.size, 'ejercicio', 'ejercicios')}</b>${mus ? `<p class="small muted">${mus}</p>` : ''}
+  return `<div class="act-det"><b>${fechaTxt(f)} · ${hechoTxt(d.n - d.nc, d.cardio)} · ${plural(d.ex.size, 'ejercicio', 'ejercicios')}</b>${mus ? `<p class="small muted">${mus}</p>` : ''}
     ${HIST.filter(h => h.id !== S.sesionId && diaNum(h.f) === n).map(h => `<button class="hs-row pg-enlace" data-a="hsAbrir" data-v="${h.id}"><span>${esc(h.nombre)}</span><span class="fold-chev" aria-hidden="true">›</span></button>`).join('')}</div>`;
 }
 // Mini calendario del recuadro plegado: las últimas 16 semanas

@@ -42,7 +42,7 @@ const sumaMus = (t, e, n) => { e.p.forEach(m => t[m] = (t[m] || 0) + n); e.s.for
 // Límites: el tiempo que tienes y 10 series de un músculo por sesión. Los días seguidos valen igual (Yang 2018).
 // El orden exacto y el día de cada ejercicio son criterio: ningún estudio lo fija.
 function adaptaReparto(dias, min, cerrados = new Set()) {
-  const xs = adaptaFalta(), ya = { ...weekly(enCursoAhora()) }, hoy = hoyDia(), cargaHoy = {}, usado = {};
+  const todo = adaptaFalta(), xs = todo.filter(x => !x.e.cardio), cs = todo.filter(x => x.e.cardio), ya = { ...weekly(enCursoAhora()) }, hoy = hoyDia(), cargaHoy = {}, usado = {};
   if (PEND_DATOS) { const inicio = +new Date(new Date().setHours(0, 0, 0, 0)); PEND_DATOS.ser.forEach(x => { if (!x.drop_de && +new Date(x.hecha_en) >= inicio && EX[x.ejercicio_id]) sumaMus(cargaHoy, EX[x.ejercicio_id], 1); }); }
   const D = dias.filter(d => d >= hoy).map(d => ({ d, t: 0, mus: d === hoy ? { ...cargaHoy } : {}, items: [] }));
   // si hoy ya se hizo la parte de un lugar, lo que tomó se descuenta del tiempo del otro
@@ -76,16 +76,22 @@ function adaptaReparto(dias, min, cerrados = new Set()) {
     if (it) it.n++; else y.items.push({ d: x.d, k: x.k, n: 1, dia: x.dia });
   } };
   vuelta(m => Math.min(PISO_SEM, adaptaMeta(m))); vuelta(adaptaMeta); vuelta(null);
-  const orden = i => PRANK[i.d.prio] ?? 0;
+  // el cardio va al final, con lo que quede de tiempo: en su día si cabe, o en el que tenga más espacio
+  cs.forEach(x => {
+    const y = D.filter(y => !cerrados.has(`${y.d}:${x.k}`) && !y.items.some(i => i.d.alts[0] === x.d.alts[0]) && y.t + minutos(x, null, 1) <= (min || SIN_TOPE) + .5).sort((a, b) => (b.d === x.dia) - (a.d === x.dia) || a.t - b.t)[0];
+    if (y) { y.t += minutos(x, null, 1); y.items.push({ d: x.d, k: x.k, n: 1, dia: x.dia }); x.n--; }
+  });
+  const orden = i => slotCardio(i.d) ? -1 : PRANK[i.d.prio] ?? 0;
   D.forEach(y => { y.items.sort((a, b) => orden(b) - orden(a)); });
   const mus = Object.keys(META).filter(m => META[m]).map(m => ({ m, ya: ya[m] || 0, va: va[m] || 0, meta: adaptaMeta(m) }));
-  return { dias: D, mus, queda: xs.reduce((a, x) => a + x.n, 0) };
+  return { dias: D, mus, queda: todo.reduce((a, x) => a + x.n, 0) };
 }
 // minutos de las sesiones adaptadas que ya se hicieron hoy
 function adaptaMinHoy() {
   const ids = new Set(Object.values(adaptaHoy()?.ids || {})), hoy = diaKey(new Date()), vistos = {}; let t = 0;
   if (PEND_DATOS) PEND_DATOS.ses.filter(s => ids.has(s.rutina_id) && diaKey(new Date(s.inicio)) === hoy).forEach(s => PEND_DATOS.ser.forEach(x => {
     if (x.sesion_id !== s.id || x.drop_de || !EX[x.ejercicio_id]) return;
+    if (esCardio(x.ejercicio_id)) { t += (x.reps || 0) / 60 + cambioMins(); return; }
     const d = { alts: [x.ejercicio_id], type: EX[x.ejercicio_id].comp ? 'comp' : 'iso' }, n = vistos[x.ejercicio_id] || 0; t += serMins(d, 1, n) + (n ? 0 : cambioMins()); vistos[x.ejercicio_id] = n + 1;
   }));
   return t;
@@ -111,7 +117,7 @@ function armarAdapta() {
 // por zona, las dos con más series («Pierna · Pecho»): con el nombre de cada músculo no cabía en la semana
 const adaptaNombre = (slots, n = 2) => {
   const t = {}; slots.forEach(d => (EX[d.alts[0]]?.p || []).forEach(m => { const g = GRUPOS_MUS.find(x => x[1].includes(m)); if (g) t[g[0]] = (t[g[0]] || 0) + d.sets; }));
-  return Object.keys(t).sort((a, b) => t[b] - t[a]).slice(0, n).join(' · ');
+  return Object.keys(t).sort((a, b) => t[b] - t[a]).slice(0, n).join(' · ') || (slots.some(slotCardio) ? 'Cardio' : '');
 };
 function adaptaPoner(v) { S.adapta = v; enCola(() => DB.ajustes.guardar({ adapta: v })); rehacerPend(); }
 function adaptaCon(dias, min, mas = {}) {
@@ -133,8 +139,8 @@ const diasTxt = ds => lista(ds.map(d => d === hoyDia() ? 'hoy' : SEM_L[d].toLowe
 function adaptaSheet() {
   const f = S.adF, hoy = hoyDia(), p = adaptaReparto(f.dias, f.min), dias = p.dias.filter(y => y.items.length), baja = p.mus.filter(x => x.va < x.meta - .25), piso = baja.filter(x => x.va < Math.min(PISO_SEM, x.meta) - .25);
   const varios = new Set(p.dias.flatMap(y => y.items.map(i => i.k))).size > 1;
-  const filaDia = y => { const n = y.items.reduce((a, i) => a + i.n, 0), ks = [...new Set(y.items.map(i => i.k))];
-    return `<li><b>${y.d === hoy ? 'Hoy' : SEM_L[y.d]}</b><span class="small muted">${ks.map(k => `${varios ? `${lugarDe(k).n}: ` : ''}${esc(adaptaNombre(y.items.filter(i => i.k === k).map(i => ({ ...i.d, sets: i.n })), 3))}`).join('<br>')}</span><span class="small nw">${n} series<br>~${Math.round(y.t)}&nbsp;min</span></li>`; };
+  const filaDia = y => { const n = y.items.reduce((a, i) => a + (slotCardio(i.d) ? 0 : i.n), 0), car = y.items.reduce((a, i) => a + (slotCardio(i.d) ? minSlot(i.d) * 60 : 0), 0), ks = [...new Set(y.items.map(i => i.k))];
+    return `<li><b>${y.d === hoy ? 'Hoy' : SEM_L[y.d]}</b><span class="small muted">${ks.map(k => `${varios ? `${lugarDe(k).n}: ` : ''}${esc(adaptaNombre(y.items.filter(i => i.k === k).map(i => ({ ...i.d, sets: i.n })), 3))}`).join('<br>')}</span><span class="small nw">${hechoTxt(n, car)}<br>~${Math.round(y.t)}&nbsp;min</span></li>`; };
   const barra = x => { const w = v => Math.min(100, Math.round(v / x.meta * 100)), falta = x.va < x.meta - .25;
     return `<div class="ad-m" role="img" aria-label="${MUS[x.m]}: llevas ${fmt(x.ya)}, terminas con ${fmt(x.va)} de ${fmt(x.meta)}"><span>${MUS[x.m]}</span><i><b style="width:${w(x.va)}%"></b><b class="ya" style="width:${w(x.ya)}%"></b></i><span class="nw${falta ? ' ad-falta' : ''}">${fmt(Math.round(x.va * 2) / 2)}/${fmt(Math.round(x.meta * 2) / 2)}</span></div>`; };
   const res = !f.dias.length ? 'Elige al menos un día.' : !dias.length ? 'Ya no queda nada por repartir esta semana.'
@@ -180,7 +186,7 @@ const rutLugarHtml = r => r.auto ? (r.adap && r.adap.k !== lugarBase() ? `<p cla
 function rutLista(r, tipo = 'normal') {
   const x = r.auto && !r.adap ? {} : rutCambios(r);
   return r.slots.map((d, i) => { const id = x[i] || d.alts[0], falta = x[i] === null;
-    return `<li><span>${esc((EX[id] || {}).n || d.name)}${falta ? ' <span class="muted">(ahí no hay cómo)</span>' : ''}</span><span class="small muted nw">${serSem(d.sets, tipo)} × ${rangoTxt(x[i] && sinCarga(id) ? { ...d, liv: true } : d, id)}</span></li>`; }).join('');
+    return `<li><span>${esc((EX[id] || {}).n || d.name)}${falta ? ' <span class="muted">(ahí no hay cómo)</span>' : ''}</span><span class="small muted nw">${dosisTxt(x[i] && sinCarga(id) ? { ...d, liv: true } : d, serSem(d.sets, tipo), id)}</span></li>`; }).join('');
 }
 
 const ADAPTA_ACC = {

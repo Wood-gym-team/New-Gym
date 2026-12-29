@@ -42,7 +42,7 @@ def revisar_texto(e):
             mal.append(f"{e['id']}: texto en masculino o con espacios de más: «{x}»")
     if e["tecnica"] in e["pasos"] or len(set(e["pasos"])) != len(e["pasos"]):
         mal.append(f"{e['id']}: hay un texto repetido")
-    if e["principal"] in e["secundarios"]:
+    if not e.get("cardio") and e["principal"] in e["secundarios"]:
         mal.append(f"{e['id']}: el músculo principal está también en secundarios")
     return mal
 
@@ -55,7 +55,13 @@ def main():
     errores = []
 
     for e in catalogo.values():
-        for m in [e["principal"], *e["secundarios"]]:
+        # cardio (Francois 2026-12-29): va en minutos y no suma series de ningún músculo
+        if e.get("cardio"):
+            if e.get("principal") or e.get("secundarios") or not e.get("por_tiempo"):
+                errores.append(f"{e['id']}: el cardio va por tiempo y sin músculos")
+            if (e["equipo"] == "maquina") != bool(e.get("sin_maquina")) or not catalogo.get(e.get("sin_maquina") or e["id"], {}).get("cardio"):
+                errores.append(f"{e['id']}: 'sin_maquina' dice qué cardio lo reemplaza, y va solo en los de máquina")
+        for m in [] if e.get("cardio") else [e["principal"], *e["secundarios"]]:
             if m not in grupos:
                 errores.append(f"{e['id']}: músculo desconocido '{m}'")
         if e["fedb_id"] and e["fedb_id"] not in fedb:
@@ -80,7 +86,7 @@ def main():
     familias = {f["id"]: f for f in sus["familias"]}
     familia = {i: f["id"] for f in sus["familias"] for i in f["ejercicios"]}
     en_familias = [i for f in sus["familias"] for i in f["ejercicios"]]
-    errores += [f"sustitutos: falta poner {i} en una familia" for i in catalogo if i not in familia]
+    errores += [f"sustitutos: falta poner {i} en una familia" for i, e in catalogo.items() if i not in familia and not e.get("cardio")]
     errores += [f"sustitutos: {i} está en más de una familia" for i in sorted({i for i in en_familias if en_familias.count(i) > 1})]
     for i in [*en_familias, *sus["livianos"], *sus["avanzados"], *sus["un_lado"], *sum(sus["mismo_puesto"], []), *sum(sus["mismo_ejercicio"], [])]:
         if i not in catalogo:

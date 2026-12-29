@@ -22,7 +22,7 @@ const ASA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h1
 // De más a menos parecido con el principal, el mismo orden de «Cámbialo por»
 function altOtros(d) {
   const { prin, apoyo } = filZona() || filMusculos().length ? exzOrden(filZona(), filMusculos(), () => true) : {}, mus = prin && new Set([...prin, ...apoyo]);
-  const ppal = d.alts[0], pt = {}; for (const id in EX) if (!d.alts.includes(id) && filOk(id) && (!mus || mus.has(id))) pt[id] = EX[ppal] ? ordenPar(ppal, id) : 0;
+  const ppal = d.alts[0], pt = {}; for (const id in EX) if (!d.alts.includes(id) && !EX[id].cardio && filOk(id) && (!mus || mus.has(id))) pt[id] = EX[ppal] ? ordenPar(ppal, id) : 0;
   return Object.keys(pt).map(id => [id, EX[id]]).sort((x, y) => pt[x[0]] - pt[y[0]] || x[1].n.localeCompare(y[1].n, 'es'));
 }
 // La lista de abajo parte con S.altN ejercicios y crece al bajar: dibujar los 300 de una vez demoraba la ventana (2026-12-24)
@@ -47,7 +47,7 @@ function altFilas(r, nuevo) {
   }
   return true;
 }
-const altFila = (id, l, a, v, asa, extra, det, va = !!det) => `<div class="alt alt-f${va ? ' abierta' : ''}" data-a="${a}" data-v="${v}" role="button" tabindex="0" aria-expanded="${va}"${asa ? ` data-arr="${asa}"` : ''}>${l != null ? `<span class="alt-pic-l">${exFoto(id, 'alt-pic')}<span class="alt-l">${l}</span></span>` : `${exFoto(id, 'alt-pic')}`}<span style="min-width:0"><span class="name">${esc(EX[id].n)}</span><br><span class="sub">${EX[id].eq} · ${EX[id].p.map(m => MUS[m]).join(', ')}</span></span>${extra || ''}${asa ? `<span class="alt-asa" aria-label="Arrastrar">${ASA}</span>` : '<span></span>'}${det || ''}</div>`;
+const altFila = (id, l, a, v, asa, extra, det, va = !!det) => `<div class="alt alt-f${va ? ' abierta' : ''}" data-a="${a}" data-v="${v}" role="button" tabindex="0" aria-expanded="${va}"${asa ? ` data-arr="${asa}"` : ''}>${l != null ? `<span class="alt-pic-l">${exFoto(id, 'alt-pic')}<span class="alt-l">${l}</span></span>` : `${exFoto(id, 'alt-pic')}`}<span style="min-width:0"><span class="name">${esc(EX[id].n)}</span><br><span class="sub">${EX[id].eq} · ${queTrabaja(EX[id])}</span></span>${extra || ''}${asa ? `<span class="alt-asa" aria-label="Arrastrar">${ASA}</span>` : '<span></span>'}${det || ''}</div>`;
 // Detalle compacto al tocar una fila: fotos, músculos, el consejo clave y el botón para cambiarla o agregarla.
 function altDet(id, btn, a, v) {
   const e = EX[id], tip = (TEC[id] && (TEC[id].ojo[0] || TEC[id].como[0])) || '';
@@ -147,8 +147,8 @@ function sugCerca(d, n) {
 function edFila(d, i) {
   const id = d.alts[0], n = EX[id].n, sus = d.alts.length - 1;
   return `<div class="ej-fila"><button class="opt" data-a="exInfo" data-v="${id}" aria-label="Cómo se hace ${esc(n)}">
-      <span class="opt-pic">${IMG[id] ? `<img src="${IMG[id]}" alt="" draggable="false">` : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="ej-tipo">${d.type === 'comp' ? 'Compuesto' : 'Aislado'}</span></span></button>
-      <div class="ej-lado"><button class="ej-cambia" data-a="edSus" data-v="${i}"><span class="small muted">${sus ? `Tienes ${sus} ${sus > 1 ? 'sustitutos' : 'sustituto'} por si está ocupado` : 'Por si está ocupado'}</span><span class="ej-pas">${CAMBIA_ICO}<b>${sus ? 'Ver sustitutos' : 'Elegir un sustituto'}</b></span></button></div></div>`;
+      <span class="opt-pic">${IMG[id] ? `<img src="${IMG[id]}" alt="" draggable="false">` : `<span class="opt-n">${SHORT[id] || n}</span>`}<span class="ej-tipo">${tipoTxt(d)}</span></span></button>
+      <div class="ej-lado"><button class="ej-cambia" data-a="edSus" data-v="${i}"><span class="small muted">${esCardio(id) ? '¿Prefieres otro?' : sus ? `Tienes ${sus} ${sus > 1 ? 'sustitutos' : 'sustituto'} por si está ocupado` : 'Por si está ocupado'}</span><span class="ej-pas">${CAMBIA_ICO}<b>${esCardio(id) ? 'Cambiar por otro cardio' : sus ? 'Ver sustitutos' : 'Elegir un sustituto'}</b></span></button></div></div>`;
 }
 // Cambia las opciones de un ejercicio de la rutina. Si no tiene nombre propio, el nombre sigue al principal; y con la rutina
 // en curso, la opción de hoy sigue elegida aunque cambie de lugar.
@@ -169,7 +169,7 @@ function viewRutina() {
     const open = S.ed === i;
     const cap = nombrePropio(d) ? `${esc(EX[d.alts[0]].n)} · ` : '';
     const head = `<div class="ed-head">
-        <button class="ed-title" data-a="edOpen" data-v="${i}" aria-expanded="${open}"><span class="fold-chev ${open ? 'open' : ''}" aria-hidden="true">›</span><span style="min-width:0"><b class="slot-line">${i + 1}. ${esc(nombrePropio(d) ? d.name : EX[d.alts[0]].n)}</b><br><span class="small muted">${cap}${d.sets} series × ${rangoTxt(d, d.alts[0], true)}</span></span></button>
+        <button class="ed-title" data-a="edOpen" data-v="${i}" aria-expanded="${open}"><span class="fold-chev ${open ? 'open' : ''}" aria-hidden="true">›</span><span style="min-width:0"><b class="slot-line">${i + 1}. ${esc(nombrePropio(d) ? d.name : EX[d.alts[0]].n)}</b><br><span class="small muted">${cap}${slotCardio(d) ? dosisTxt(d) : `${d.sets} series × ${rangoTxt(d, d.alts[0], true)}`}</span></span></button>
         <span class="ed-move"><button class="ed-more" data-a="edMenu" data-v="${i}" aria-label="Más opciones de ${esc(d.name)}" aria-expanded="${S.slotMenu === i}"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/></svg></button>${S.slotMenu === i ? `<span class="ed-menu" role="menu">${S.edNo === i ? `<span class="ed-menu-no" role="status">${ED_NO}</span>` : `<button role="menuitem" data-a="edCambiar" data-v="${i}">Cambiar ejercicio</button><button role="menuitem" class="bad" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Sí, eliminar ejercicio' : 'Eliminar ejercicio'}</button>`}</span>` : ''}</span>
       </div>`;
     const fila = edFila(d, i);
@@ -181,9 +181,9 @@ function viewRutina() {
     return `<section class="card ed open" data-ed="${i}" data-id="${d.id}">${head}${fila}
       <label class="small muted" for="edName">Nombre en la rutina</label>
       <input id="edName" class="txt" data-in="edName" value="${d.name.replace(/"/g,'&quot;')}">
-      <div class="steppers ed3">${step('Series','edSets',d.sets)}${deReps ? step('Reps mín.','edLo',(rangoLugar(d, d.alts[0]) || d.reps)[0]) + step('Reps máx.','edHi',(rangoLugar(d, d.alts[0]) || d.reps)[1]) : ''}${deSeg ? `${deReps ? '<span></span>' : ''}${step('Seg. mín.', 'edSeg', sg[0] || '–', '0,', SEG_PASO)}${step('Seg. máx.', 'edSeg', sg[1] || '–', '1,', SEG_PASO)}` : ''}</div>
+      ${slotCardio(d) ? `<div class="ed-field"><span class="small muted">¿Cuántos minutos?</span>${minCtl(minSlot(d), 'edMin', 'Minutos')}</div>` : `<div class="steppers ed3">${step('Series','edSets',d.sets)}${deReps ? step('Reps mín.','edLo',(rangoLugar(d, d.alts[0]) || d.reps)[0]) + step('Reps máx.','edHi',(rangoLugar(d, d.alts[0]) || d.reps)[1]) : ''}${deSeg ? `${deReps ? '<span></span>' : ''}${step('Seg. mín.', 'edSeg', sg[0] || '–', '0,', SEG_PASO)}${step('Seg. máx.', 'edSeg', sg[1] || '–', '1,', SEG_PASO)}` : ''}</div>
       <div class="ed-field"><span class="small muted">Prioridad (qué se recorta primero si falta tiempo)</span>${seg('edPrio', d.prio, [['alta','Alta'],['media','Media'],['baja','Baja']])}</div>
-      <div class="ed-field"><span class="small muted">Tipo (define qué tan cerca del fallo ir)</span>${seg('edType', d.type, [['comp','Compuesto'],['iso','Aislado']])}</div>
+      <div class="ed-field"><span class="small muted">Tipo (define qué tan cerca del fallo ir)</span>${seg('edType', d.type, [['comp','Compuesto'],['iso','Aislado']])}</div>`}
       ${tag('armar tu rutina a tu manera, con plan B y C listos antes de llegar al gimnasio')}
       ${S.edNo === i ? `<div class="note warn" role="status">${ED_NO}</div>` : `<button class="btn danger block" data-a="edDel" data-v="${i}">${S.edDelConf === i ? 'Toca de nuevo para eliminarlo' : 'Eliminar ejercicio'}</button>`}
     </section>`;

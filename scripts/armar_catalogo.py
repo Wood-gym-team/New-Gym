@@ -26,6 +26,7 @@ CORTO = {
 EQUIPO = {
     "barra": "Barra", "mancuernas": "Mancuernas", "maquina": "Máquina", "polea": "Polea",
     "peso_corporal": "Sin máquina", "smith": "Smith", "banda": "Banda elástica", "otro": "Otro",
+    "aire_libre": "Aire libre",
 }
 
 
@@ -67,13 +68,15 @@ def main():
         EX[e["id"]] = {
             "n": e["nombre"],
             "eq": EQUIPO.get(e["equipo"], e["equipo"]),
-            "p": [CORTO[e["principal"]]],
-            "s": [CORTO[m] for m in e["secundarios"]],
+            "p": [CORTO[e["principal"]]] if e.get("principal") else [],
+            "s": [CORTO[m] for m in e.get("secundarios", [])],
             "comp": e["mecanica"] == "compuesto",
             "pat": e["patron"],
             # familia de sustitutos; liviano (la carga puede quedar corta), avanzado (pide mucha técnica o fuerza), de a un lado
-            "g": FAMILIA[e["id"]],
-            "m": como_se_hace(e["id"]),
+            **({} if e.get("cardio") else {"g": FAMILIA[e["id"]], "m": como_se_hace(e["id"])}),
+            # cardio (Francois 2026-12-29): va en minutos y no suma series; "fuera" lo reemplaza donde no hay máquina
+            **({"cardio": 1} if e.get("cardio") else {}),
+            **({"fuera": e["sin_maquina"]} if e.get("sin_maquina") else {}),
             **({"fac": 1} if e["id"] in sus["livianos"] else {}),
             **({"dif": 1} if e["id"] in sus["avanzados"] else {}),
             **({"pu": PUESTO[e["id"]]} if e["id"] in PUESTO else {}),
@@ -81,7 +84,7 @@ def main():
             **({"lado": 1} if e["id"] in sus["un_lado"] else {}),
             # para los filtros: se hace en casa sin equipo, es de calistenia, pide un banco
             **({"casa": 1} if e["id"] in FIL["casa"] else {}),
-            **({"cal": 1} if e["id"] in FIL["calistenia"] or (e["id"] in FIL["casa"] and e["equipo"] == "peso_corporal") else {}),
+            **({"cal": 1} if e["id"] in FIL["calistenia"] or (e["id"] in FIL["casa"] and (e["equipo"] == "peso_corporal" or e.get("cardio"))) else {}),
             **({"banco": 1} if e["id"] in FIL["banco"] else {}),
             "tec": e["tecnica"],
             # otras formas de decirlo, para el buscador (Italo 2026-12-09): sinónimos y el nombre en inglés
@@ -113,7 +116,7 @@ def main():
         "// Generado por scripts/armar_catalogo.py desde data/. No editar a mano.\n"
         "window.CATALOGO = " + json.dumps({"MUS": MUS, "EX": EX, "BASE": BASE, "CERCA": CERCA, "MOVIMIENTO": MOVIMIENTO, "ESTUDIOS": ESTUDIOS, "FUERZA": FUERZA, "EVID": EVID}, ensure_ascii=False, indent=0) + ";\n"
     )
-    MCP = {"MUS": MUS, "FUERZA": FUERZA, "EX": {k: {c: v[c] for c in ("n", "eq", "p", "s", "comp", "b", "g", "pat", "tec", "cuerpo", "seg") if c in v} for k, v in EX.items()}}
+    MCP = {"MUS": MUS, "FUERZA": FUERZA, "EX": {k: {c: v[c] for c in ("n", "eq", "p", "s", "comp", "b", "g", "pat", "tec", "cuerpo", "seg", "cardio") if c in v} for k, v in EX.items()}}
     salida_mcp = json.dumps(MCP, ensure_ascii=False, indent=0) + "\n"
     if "--revisar" in sys.argv:
         for ruta, texto in ((SALIDA, salida), (SALIDA_MCP, salida_mcp)):
