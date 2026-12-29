@@ -137,6 +137,24 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - **Queda pendiente:** lo anotado arriba, en «Pendientes abiertos».
 - **Commit:** los de la rama `claude/project-thread-i7eez8` (PR 261).
 
+## 2026-12-28 · Codex (pedido de Italo) · Flecha de Progreso en perspectiva a 30°
+
+- Italo aprobó la opción A de 30° con menos brillo en la punta, los extremos rectos y los cuatro remaches. Reemplaza a Bisel profundo del #263. Se mantiene el WebP transparente de 132 × 132 px y el tamaño del encabezado.
+- Se guardó [Bisel profundo](disenos/iconos/respaldo-2026-12-28/bisel-profundo/progreso.webp) sin tocar los respaldos anteriores. Para recuperarlo, copiar el archivo a `app/iconos/paginas/progreso.webp` y publicar otra versión.
+- Se comprobó el ícono sobre fondos claro y oscuro y la actualización de la caché sin conexión en una simulación. Sin pendientes. Commit `0d19a7c`.
+
+## 2026-12-28 · Codex (pedido de Italo) · Bisel profundo en Progreso
+
+- Se aplicó la opción 1 a la flecha del encabezado de Progreso. Conserva cuatro remaches, extremos rectos, transparencia y 132 × 132 px. Las pruebas en perspectiva quedan fuera de la app.
+- Se guardó la [versión anterior del PR #262](disenos/iconos/respaldo-2026-12-28/antes-bisel-profundo/progreso.webp) sin sobrescribir el primer respaldo. Para recuperarla, copiarla a `app/iconos/paginas/progreso.webp` y publicar de nuevo.
+- Sin cambios en Entrenamiento ni en la lógica. Sin pendientes de implementación. Commit `0f5002c`.
+
+## 2026-12-28 · Codex (pedido de Italo) · Madera del logo en Entrenamiento y Progreso
+
+- Se actualizaron las mancuernas y la flecha con cuatro remaches para combinar con la escultura de Inicio. Se mantienen las rutas, la transparencia, los 132 × 132 píxeles y el tamaño de los encabezados.
+- Los dos WebP anteriores están en [el respaldo](disenos/iconos/respaldo-2026-12-28/). Para volver a ellos, copiar los dos archivos a `app/iconos/paginas/` y publicar una versión nueva.
+- Sin cambios en Inicio, Cuenta ni la lógica de la app. Sin pendientes de diseño. Commit `32c0eba`.
+
 ## 2026-12-28 · Claude (hilo «Definir la ciencia como regla general», pedido por Franco) · Si no hay fuente, se busca; también vale Jeff Nippard
 
 - **Qué pidió Franco:** que si falta una fuente se busque en internet o se use lo que dice y recomienda Jeff Nippard. Completa la entrada de abajo.
