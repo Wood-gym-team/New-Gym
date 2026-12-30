@@ -12,6 +12,7 @@
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
+  wood: { nombre: 'Wood', barra: '#191C22', madera: '#301F18' }, // el principal (Francois 2026-12-30)
   charcoal: { nombre: 'Carbón', barra: '#191C22', madera: '#301F18' },
   dark: { nombre: 'Roble oscuro', barra: '#211711', madera: '#3A210B' },
   light: { nombre: 'Roble claro', barra: '#F3E4D0' },
@@ -19,7 +20,7 @@ const TEMAS = {
   forest: { nombre: 'Verde bosque', barra: '#15251D', madera: '#232D1C' },
 };
 function aplicarTema(tema) {
-  const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'charcoal';
+  const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'wood';
   document.documentElement.dataset.theme = elegido;
   pintarBarra();
 }
@@ -87,7 +88,7 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --display: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --body: var(--display);
 }
-/* Roble oscuro, y base de los otros temas oscuros. El tema por defecto es Carbón (aplicarTema); el selector de Cuenta aplica data-theme. */
+/* Roble oscuro, y base de los otros temas oscuros. El tema por defecto es Wood (aplicarTema); el selector de Cuenta aplica data-theme. */
 :root:not([data-theme="light"], [data-theme="ash"]) {
   color-scheme: dark;
   --bg: #211711;
@@ -1515,8 +1516,8 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
   --roble-foco: #BFD197;
 }
 
-/* Carbón */
-:root[data-theme="charcoal"] {
+/* Carbón, y base de Wood */
+:root:is([data-theme="charcoal"], [data-theme="wood"]) {
   --bg: #191C22;
   --surface: #232831;
   --surface-2: #2D3541;
@@ -1532,6 +1533,19 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
   --roble-veta: rgba(191, 208, 233, .055);
   --roble-cromo: #22262D;
   --roble-foco: #B5CAEA;
+}
+
+/* Wood, el tema principal (Francois 2026-12-30): el fondo de Carbón con la madera del logo donde Carbón va celeste.
+   Son dos tonos a propósito: el café (--lleno) es solo del botón que manda, y lo elegido, los enlaces y la serie actual van
+   en madera clara. Así no se confunden con el naranjo de los músculos ni con el ámbar de los avisos (--warn). */
+:root[data-theme="wood"] {
+  --accent: #E0B597;
+  --accent-soft: #4B3429;
+  --roble-foco: #E0B597;
+  --lleno: #9A5830; --lleno-tinta: #FFF7EE;
+  --marca-ambar: var(--lleno); --marca-tinta: var(--lleno-tinta);
+  /* detrás del muñeco, un gris azulado y nunca café: con madera se confunde (Francois 2026-12-30) */
+  --foto-fondo: radial-gradient(circle at 50% 38%, #4E5D70, #2F3946 80%);
 }
 
 /* la veta va fija detrás de todo y del alto de la pantalla: así no se corta en páginas cortas ni se estira en las largas */
@@ -1681,7 +1695,7 @@ body::before {
   --vidrio-sombra: 0 -10px 34px rgba(70, 45, 20, .14);
   --vidrio-barra: rgba(255, 253, 249, .70);
 }
-:root:is([data-theme="forest"], [data-theme="charcoal"]) { --vidrio-barra: color-mix(in srgb, var(--surface) 70%, transparent); }
+:root:is([data-theme="forest"], [data-theme="charcoal"], [data-theme="wood"]) { --vidrio-barra: color-mix(in srgb, var(--surface) 70%, transparent); }
 /* encabezado de la sesión: vidrio a todo el ancho */
 .top {
   background: var(--vidrio-cromo);
@@ -1725,6 +1739,7 @@ body::before {
 .sheet-bg > .sheet.entrando { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 /* las fotos de los ejercicios esperan sobre un fondo apagado, no blanco: al redibujar no destellan */
 .opt-pic:has(img) { background: var(--surface-2); }
+:root[data-theme="wood"] .opt-pic:has(img) { background: var(--foto-fondo); } /* el mismo en todas, elegida o no */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .top { background: var(--roble-cromo, var(--bg)); }
   .tabs { background: var(--surface); }
@@ -1760,7 +1775,7 @@ body::before {
   --vidrio-panel: linear-gradient(165deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .45) 60%);
   --vidrio-panel-sombra: 0 8px 22px rgba(70, 45, 20, .08);
 }
-:root:is([data-theme="forest"], [data-theme="charcoal"]) {
+:root:is([data-theme="forest"], [data-theme="charcoal"], [data-theme="wood"]) {
   --vidrio-panel: linear-gradient(165deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02) 60%), color-mix(in srgb, var(--surface) 42%, transparent);
 }
 .inicio-seccion, .cuenta > .card {
@@ -2049,7 +2064,7 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 :root[data-theme] { --line: color-mix(in srgb, var(--ink) 14%, transparent); --linea-campo: color-mix(in srgb, var(--ink) 34%, transparent); }
 .txt, .sheet select, main select, textarea, .ex-filtro { border-color: var(--linea-campo); }
 .chk { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
-:root:is([data-theme="forest"], [data-theme="charcoal"]) { --vidrio-panel: var(--liso-tarjeta); --vidrio-barra: color-mix(in srgb, var(--surface) 90%, transparent); }
+:root:is([data-theme="forest"], [data-theme="charcoal"], [data-theme="wood"]) { --vidrio-panel: var(--liso-tarjeta); --vidrio-barra: color-mix(in srgb, var(--surface) 90%, transparent); }
 body:not(:has(.app.lg))::before { background: var(--bg); }
 .top { box-shadow: 0 0 0 100vmax var(--vidrio-cromo); }
 /* Inicio: el logo va directo sobre el fondo, sin franja, y se va con la página al bajar (Franco 2026-12-28) */
@@ -2059,14 +2074,14 @@ body:not(:has(.app.lg))::before { background: var(--bg); }
 main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, transparent); }
 /* botones */
 .btn, .sec-t .btn.sec-btn { border-color: transparent; background: var(--liso-control); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary { background: var(--lleno, var(--accent)); color: var(--lleno-tinta, var(--accent-ink)); }
 .btn.primary.curso { background: var(--ok); color: var(--bg); }
 /* Entrenamiento rápido: el botón que manda en Entrenamiento, del ámbar madera de la marca en todos los temas (Franco 2026-12-28) */
 .btn.primary.madera { background: var(--marca-ambar); color: var(--marca-tinta); }
 .btn.danger { background: var(--bad-soft); color: var(--bad); }
 .btn.block { min-height: 48px; font-size: var(--t-tarjeta); }
 .btn:not(:disabled):active { background: color-mix(in srgb, var(--ink) 14%, transparent); box-shadow: none; }
-.btn.primary:not(:disabled):active { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+.btn.primary:not(:disabled):active { background: color-mix(in srgb, var(--lleno, var(--accent)) 86%, var(--ink)); }
 .btn.primary.madera:not(:disabled):active { background: color-mix(in srgb, var(--marca-ambar) 86%, var(--ink)); }
 .rut-play:not(.curso), .rut-ed { background: var(--liso-control); border-color: transparent; }
 /* la pestaña elegida se marca con color, sin relleno: el relleno queda para el botón que manda */
@@ -2229,6 +2244,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 :root[data-acabado="vidrio"] .opt:not(.on) .opt-l { background: var(--entero); }
 :root[data-acabado="vidrio"] .sl-swipe:not(.open) .sl-del { visibility: hidden; transition: visibility 0s .2s; }
 :root[data-acabado="vidrio"] :is(.alt-top, .ex-sheet-top, .sheet.pick .pk-top) { background: color-mix(in srgb, var(--bg) 92%, var(--ink)); }
+:root[data-theme="wood"] :is(.exc-it.on, #x) { background: color-mix(in srgb, var(--ink) 13%, transparent); } /* el grupo elegido lleva un muñeco: sin café detrás */
 @media (prefers-reduced-transparency: reduce) {
   :root[data-acabado="vidrio"][data-theme] { --liso-tarjeta: var(--entero); --vidrio-hoja: var(--bg); --vidrio-cromo: var(--bg); --vidrio-barra: var(--entero); --vidrio-desenfoque: none; --vidrio-tarjeta-desenfoque: none; }
 }
