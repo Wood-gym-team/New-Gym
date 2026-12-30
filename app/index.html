@@ -2125,32 +2125,46 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .sl-row.done { background: color-mix(in srgb, var(--ok) 13%, transparent); }
 /* con Liso va entero: translúcido, se asomaba una franja roja del «Eliminar» que está detrás */
 :root:not([data-acabado="vidrio"]) .sl-swipe .sl-row.done { background: color-mix(in srgb, var(--ok) 13%, var(--surface)); }
-/* Diseño «Foco» de la tabla (Francois 2026-12-30): las medidas de siempre y sin cajas, salvo en la serie que toca, que va sobre un panel
-   de vidrio (sin desenfoque: hacía destellar Android). Las listas, en verde suave de borde a borde; el récord, solo con su trofeo. */
+/* Diseño «Limpia» de la tabla (opción A; Francois 2026-12-30): números sin caja, salvo en la serie que toca, con casillas de vidrio
+   (sin desenfoque: hacía destellar Android) y un tinte suave. Las listas, en verde de borde a borde, y el récord, en dorado.
+   La tabla anterior y la opción C están guardadas en disenos/tabla-series/. */
 main.app > .card > .setlist { margin-inline: calc(-1 * var(--e3)); }
-main.app > .card > .setlist .sl-row { padding-inline: calc(var(--e2) + var(--e3)) var(--e3); }
+main.app > .card > .setlist .sl-row { grid-template-columns: 28px minmax(0, 1fr) 96px; padding-inline: var(--e3); min-height: 50px; }
+main.app > .card > .setlist .sl-h { min-height: 32px; }
 main.app > .card > .setlist > :is(.sl-add, .rest, .peso-registrado, .peso-corporal-entrada, .rir-pide, .cell-mal) { margin-inline: var(--e3); }
+.setlist .cells { grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; }
+.setlist .ant-v b { font-size: var(--t-texto); }
+.setlist .sl-h .unit-sw, main.app > .card > .setlist .sl-h .unit-sw span.on { background: none; border-color: transparent; box-shadow: none; }
+.setlist .sl-h .unit-sw span { padding-inline: 3px; font-weight: 400; }
+.setlist .sl-h .unit-sw span.on { color: var(--ink); font-weight: 600; }
+.setlist .sl-h > .cells > span, .setlist .sl-h .antes { font-weight: 400; }
 .setlist .sl-swipe { border-top-color: transparent; }
 .setlist .sl-swipe .sl-row .cell { background: none; border-color: transparent; }
-:root[data-acabado="vidrio"] .setlist .sl-swipe .sl-row:not(.done, .pend) { background: none; }
+:root[data-acabado="vidrio"] .setlist .sl-swipe .sl-row:not(.done, .pend, .cur) { background: none; }
 .setlist .sl-row.done .cell { color: color-mix(in srgb, var(--ok) 85%, var(--ink)); }
-.setlist .sl-swipe .sl-row.cur { background: none; isolation: isolate; }
-.setlist .sl-row.cur::before { content: ""; position: absolute; z-index: -1; inset: 1px var(--e2); border-radius: 14px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 15%, transparent), color-mix(in srgb, var(--ink) 4%, transparent) 65%), color-mix(in srgb, var(--accent) 9%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent); }
-:root:not([data-acabado="vidrio"]) .setlist .sl-swipe .sl-row.cur { background: var(--surface); }
-.setlist .sl-swipe .sl-row.cur .cell { background: color-mix(in srgb, var(--bg) 62%, transparent); border-color: color-mix(in srgb, var(--ink) 12%, transparent); font-weight: 600; }
+.setlist .sl-swipe .sl-row.done:has(.chk.rec) { background: color-mix(in srgb, var(--oro) 14%, transparent); }
+:root:not([data-acabado="vidrio"]) .setlist .sl-swipe .sl-row.done:has(.chk.rec) { background: color-mix(in srgb, var(--oro) 14%, var(--surface)); }
+.setlist .sl-row.done:has(.chk.rec) .cell { color: var(--oro); }
+.setlist .sl-swipe .sl-row.cur { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, transparent), transparent 85%); }
+:root:not([data-acabado="vidrio"]) .setlist .sl-swipe .sl-row.cur { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--surface)), var(--surface) 85%); }
+.setlist .sl-swipe .sl-row.cur .cell { border-color: color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 12px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 15%, transparent), color-mix(in srgb, var(--ink) 5%, transparent)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 13%, transparent); }
 .setlist .sl-swipe .sl-row .cell:focus { background: var(--bg); }
-.setlist .chk { border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--muted); font-weight: 500; }
+.setlist .sl-swipe .sl-row.pend:not(.done):not(.cur) .cell { border-color: transparent; }
+.setlist .chk { width: 28px; height: 28px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); font-weight: 500; }
 .setlist .chk:disabled { opacity: 1; }
 .setlist .chk svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.setlist .chk.on { background: color-mix(in srgb, var(--ok) 20%, transparent); color: var(--ok); }
-.setlist .chk.cur { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); font-weight: 600; }
-.setlist .chk.rec { background: color-mix(in srgb, var(--oro) 20%, transparent); color: var(--oro); }
+.setlist .chk.on { background: var(--ok); color: var(--bg); }
+.setlist .chk.cur { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+.setlist .chk.rec { background: var(--oro); color: var(--bg); }
 .setlist .chk .trofeo { width: 16px; height: 16px; stroke-width: 2; }
-.setlist .sl-add { border-top: 0; padding: var(--e1) 0 2px; }
+.setlist .sl-add { border-top: 0; padding: var(--e2) 0 var(--e1); }
 .setlist .sl-add button::after { inset: -5px 0; }
-.setlist .sl-swipe .sl-row.pend:not(.done):not(.cur) .cell { border-color: transparent; }
-.setlist .sl-add button { min-height: 36px; padding: 0 var(--e3); white-space: nowrap; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); font-weight: 500; }
+.setlist .sl-add button { min-height: 36px; padding: 0 var(--e3); white-space: nowrap; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); font-weight: 500; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent); }
+@media (max-width: 350px) {
+  main.app > .card > .setlist .sl-row { grid-template-columns: 28px minmax(0, 1fr) 84px; padding-inline: var(--e2); }
+  .setlist .cells { gap: 2px; }
+}
 /* Hoy, arriba en Inicio */
 .hoy-c { display: flex; align-items: center; gap: var(--e3); padding: var(--e3) var(--e3) var(--e3) var(--e4); border-radius: var(--r-tarjeta); background: var(--liso-tarjeta); }
 .hoy-t { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: var(--e3); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }

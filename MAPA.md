@@ -88,6 +88,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
     remoto.js          cliente mínimo de Supabase por HTTP
     prueba.html        página para probar cuenta, series y sincronización
 disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
+  tabla-series/        diseños anteriores de la tabla de series, guardados por si se retoman
 multimedia/            galería de todas las imágenes del proyecto (capturas, mapa de calor, íconos de prueba) y muneco-3d/ para los prototipos de Blender; la app no usa nada de acá
 ciencia/               biblioteca: fichas, textos completos con licencia abierta, INDICE.md y numeros.json (ver LEEME.md); se busca con scripts/ciencia.py
 supabase/

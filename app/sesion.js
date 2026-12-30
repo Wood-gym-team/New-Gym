@@ -436,7 +436,7 @@ function fiestaRecord(k) {
   const c = document.querySelector(`[data-slot="${k.si}"] [data-row="${k.i}"] .chk.rec`); if (!c) return;
   try { navigator.vibrate && navigator.vibrate([30, 50, 70]); } catch {}
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const oro = getComputedStyle(c).color, sombra = (px, a) => `0 0 0 ${px}px color-mix(in srgb, ${oro} ${a}%, transparent)`;
+  const oro = getComputedStyle(c).getPropertyValue('--oro'), sombra = (px, a) => `0 0 0 ${px}px color-mix(in srgb, ${oro} ${a}%, transparent)`;
   c.animate([{ boxShadow: sombra(0, 80) }, { boxShadow: sombra(12, 0) }], { duration: 700, iterations: 2, easing: 'ease-out' });
   c.querySelector('svg').animate([
     { transform: 'scale(.3) rotate(-25deg)', opacity: 0 }, { transform: 'scale(1.7) rotate(12deg)', opacity: 1, offset: .22 },
