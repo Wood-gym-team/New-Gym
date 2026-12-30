@@ -974,6 +974,7 @@ const PRUEBAS = {
     await pg.click('[data-a="baseUsar"][data-v="armado"]');
     igual(await pg.evaluate(() => RUT.filter(r => !interna(r)).length), n + plan.length, 'quedan en la app');
     igual(await pg.evaluate(() => S.semana.map(d => d.length)), [0, 0, 1, 0, 0, 0, 0], 'solo en el miércoles');
+    await pg.waitForTimeout(900); igual(await pg.evaluate(() => { const r = RUT.find(x => x.name === 'Torso'), cab = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cab-alto')); return document.querySelector(`.rut-item[data-id="${r.id}"]`).getBoundingClientRect().top >= cab; }), true, 'el nombre no queda detrás del encabezado');
     await hasta(() => [...s.T.rutinas.keys()].filter(k => !antes.has(k)).length === plan.length, 'suben a la nube');
     // la segunda de la misma clase trae otros ejercicios, y desde «Todas» no toca ningún día
     igual(await pg.evaluate(() => { const una = RUT.find(r => r.name === 'Torso').slots.map(d => d.alts[0]).join(); act('semVer', '7'); act('rutNew'); act('crearObjetivo'); S.base.clase = 'torso'; const otra = baseArmado().rutinas[0].slots.map(d => d.alts[0]).join(); act('baseUsar', 'armado'); return [una !== otra, S.semana.flat().length]; }), [true, 1], 'otra de torso');
