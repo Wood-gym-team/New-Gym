@@ -52,6 +52,10 @@ La app se basa **100 % en la ciencia del deporte y la biomecánica** (Franco, 20
 23. **Si no tienes una fuente, búscala en internet.** Si no hay estudio ni libro, vale lo que dice y recomienda **Jeff Nippard** (Franco, 2026-12-28), con enlace a dónde lo dice y presentado como recomendación suya, no como estudio. Si tampoco hay, **no lo rellenes**: dile al usuario qué buscaste y que decida. Tampoco armes una fórmula propia juntando estudios.
 24. **Lo que ya está en la app sin respaldo** está en la lista de `docs/ciencia.md`. No lo uses como base para algo nuevo ni lo cambies por tu cuenta.
 
+## El vidrio, siempre transparente
+
+25. **El efecto de vidrio (glassmorphism) es elegante, minimalista y translúcido, en toda la app y en los seis temas** (Francois, 2026-12-30). No tiene color propio: el tono lo pone el fondo que hay detrás. Sus rellenos van solo en blanco o negro translúcidos, con las variables `--vidrio-…` de `app/index.html`, **nunca** con `--bg`, `--surface` ni otro color del tema (así salió el azul marino que hubo que corregir). Una pantalla o ventana nueva usa esas variables, y se mira en un tema oscuro y uno claro antes de darla por lista. `probar_app.cjs` lo revisa.
+
 ## La bitácora es de solo agregar
 
 Nunca se edita ni se borra una entrada vieja, ni siquiera la propia. Si algo quedó mal, se agrega una entrada nueva que lo corrige. Las únicas secciones que sí se editan son **"En curso"** y **"Pendientes abiertos"**, porque son estado actual, no historia.

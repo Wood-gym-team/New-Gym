@@ -113,7 +113,7 @@ def ondas(tema):
 
 def suaves(tema):
     """Los mismos listones, fuera de foco: van detrás de la sesión, donde las tarjetas no pueden llevar desenfoque (Francois 2026-12-30)."""
-    i = Image.fromarray(np.clip(listones('charcoal' if tema == 'wood' else tema), 0, 255).astype('uint8'))
+    i = Image.fromarray(np.clip(listones(tema), 0, 255).astype('uint8'))
     return np.asarray(i.filter(ImageFilter.GaussianBlur(13))).astype(float)
 
 
@@ -140,7 +140,7 @@ def guardar(o, ruta):
 DIBUJOS = {'tablillas': listones, 'ondas': ondas, 'suaves': suaves}  # nombre del archivo → dibujo («listones» fue el primer dibujo publicado)
 
 if __name__ == '__main__':
-    pedidos = sys.argv[1:] or [f'{n}-{t}' for n in ('tablillas', 'ondas') for t in (*OSCUROS, *CLAROS) if (n, t) != ('tablillas', 'wood')] + ['suaves-wood']  # Wood usa los listones de Carbón
+    pedidos = sys.argv[1:] or [f'{n}-{t}' for n in ('tablillas', 'ondas') for t in (*OSCUROS, *CLAROS) if (n, t) != ('tablillas', 'wood')] + [f'suaves-{t}' for t in MADERAS]  # Wood usa los listones de Carbón
     os.makedirs(SALIDA, exist_ok=True)
     for p in pedidos:
         nombre, tema = p.split('-')

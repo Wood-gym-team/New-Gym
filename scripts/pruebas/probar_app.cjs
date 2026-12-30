@@ -2164,7 +2164,7 @@ const PRUEBAS = {
     await pg.evaluate(() => { S.exInfo = null; act('tab', 'hoy'); }); await entrenar(pg); await pg.waitForSelector('.opt.on .opt-pic img'); uno.push(...await fondos('.opt-pic'));
     igual([...new Set(uno)], ['radial-gradient(circle at 50% 30%, rgb(67, 54, 42), rgb(43, 34, 25) 80%)'], 'un solo fondo');
   },
-  async 'en Wood nada va azulado: el vidrio no tiene color propio y toda animación lleva el fondo original'({ pg }) {
+  async 'en Wood nada va azulado y toda animación lleva el fondo original'({ pg }) {
     const mira = donde => pg.evaluate(() => {
       const malos = new Set(), i = document.body.appendChild(document.createElement('i')); i.style.background = 'var(--foto-fondo)'; const bueno = getComputedStyle(i).backgroundImage; i.remove();
       document.querySelectorAll('img[src*="mov/"]').forEach(e => { let x = e, n = 0; while (x && n++ < 4 && getComputedStyle(x).backgroundImage !== bueno) x = x.parentElement; if (!x || n > 4) malos.add('sin fondo: ' + e.className); });
@@ -2177,6 +2177,22 @@ const PRUEBAS = {
     await pg.evaluate(() => { S.exZona = null; act('exInfo', 'press_banca_barra'); }); await pg.waitForSelector('.exi-pics img'); await mira('ficha');
     await pg.evaluate(() => { S.exInfo = null; act('rutEdit', '0'); }); await pg.waitForSelector('.opt-pic img'); await mira('Editar rutina');
     await pg.evaluate(() => { S.edSheet = null; S.pag = null; act('tab', 'hoy'); }); await entrenar(pg); await pg.waitForSelector('.opt.on .opt-pic img'); await mira('la sesión');
+  },
+  async 'el vidrio es translúcido y sin color propio en los seis temas'({ pg }) {
+    // cada relleno tiene que ser blanco, negro o gris con transparencia: nunca el color del tema (REGLAS.md 25)
+    const mira = (tema, donde, sel) => pg.evaluate(([t, q]) => { aplicarTema(t); return q.split(', ').map(s => {
+      const e = document.querySelector(s); if (!e) return s + ' no está';
+      const c = getComputedStyle(e), n = [...(c.backgroundColor + c.backgroundImage).matchAll(/rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/g)].map(m => m.slice(1).map(x => x === undefined ? 1 : +x)).filter(m => m[3] > 0);
+      if (!n.length) return s + ' sin relleno';
+      if (n.some(m => m[3] >= .8)) return s + ' no deja ver lo de atrás';
+      return n.some(m => Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) > 4) ? s + ' tiene color' : null;
+    }).filter(Boolean); }, [tema, sel]).then(m => igual(m, [], donde + ', tema ' + tema));
+    const todos = async (donde, sel) => { for (const t of await pg.evaluate(() => Object.keys(TEMAS))) await mira(t, donde, sel); await pg.evaluate(() => aplicarTema('wood')); };
+    await todos('Inicio', '.hoy-c, .inicio-seccion, .tabs');
+    await pg.evaluate(() => act('tab', 'hoy')); await todos('Entrenamiento', '.exc, .rut-list, .top, .tabs');
+    await pg.evaluate(() => { act('exZona', EXZ[0].n); act('exMus', ''); }); await pg.waitForSelector('.sheet:not(.entrando) img[src*="mov/"]'); await todos('lista de ejercicios', '.sheet, .sheet .exc');
+    await pg.evaluate(() => { S.exZona = null; act('tab', 'hoy'); }); await entrenar(pg); await todos('la sesión', 'main.app > .card, .tabs');
+    await pg.evaluate(() => act('tab', 'cuenta')); await todos('Cuenta', '.cuenta > .card, .ses-barra');
   },
   // Vidrio viene puesto, se elige aparte del color del fondo y se guarda en la cuenta (Franco 2026-12-24 y 25)
   async 'el acabado Vidrio se elige en Opciones de diseño y vale para cualquier fondo'({ pg }) {
