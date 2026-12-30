@@ -166,9 +166,9 @@ function cargaEscrita(si, i, m) {
   const n = Math.abs(numeroIngresado(c.value)), nuevo = c.value !== c.defaultValue && n > 0;
   if (m === 'cuerpo' || !nuevo) { c.value = c.defaultValue; c.blur(); return false; }
   if (fueraDeRango('w', fromU(n))) return true; // lo dice la casilla al salir de ella
-  const antes = faltaCarga(si, i) ? S.pre[`${si}-${i}`].antes : pesoFila(si, i), w = (m === 'banda' ? -1 : 1) * fromU(n);
+  const w = (m === 'banda' ? -1 : 1) * fromU(n);
   preGuardar(si, i, 'w', w); if (i === logsFor(si).length && si === S.si) S.draft.w = w;
-  bajarPeso(si, i, antes, w); c.value = pesoCasilla(exIdOf(si), w); c.blur(); if (malDe(si, i, 'w')) quitarMal();
+  c.value = pesoCasilla(exIdOf(si), w); c.blur(); if (malDe(si, i, 'w')) quitarMal();
   return true;
 }
 // Cambia la carga de una serie que aún no marcas. Los kilos parten de los últimos que usaste así; si no hay, se piden.
@@ -179,7 +179,7 @@ function ponerCarga(si, i, m) {
   const usados = [guardado[m], ...Array.from({ length: nS(si) }, (_, j) => j === i ? null : pesoFila(si, j)), ...(exOf(si).last?.ws || [])];
   const w = m === 'cuerpo' ? 0 : usados.find(x => x * s > 0) ?? null;
   preGuardar(si, i, 'w', w ?? undefined); Object.assign(S.pre[`${si}-${i}`], { falta: w == null ? m : null, antes, kilos: guardado });
-  if (w == null) S.enfocar = `[data-slot="${si}"] input.cell[data-set="${i}"][data-f="w"]`; else bajarPeso(si, i, antes, w);
+  if (w == null) S.enfocar = `[data-slot="${si}"] input.cell[data-set="${i}"][data-f="w"]`;
   if (si === S.si) S.draft = { ...S.draft, w: makeDraft(si).w };
 }
 
@@ -263,6 +263,12 @@ function ponerOpcion(si, k) {
   if (S.hoyEx) delete S.hoyEx[si]; S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[DAY[si].alts[k]]; S.alt[si] = k; S.draft = makeDraft(S.si); S.swap = null; S.showWhy = false;
 }
 
+// El único ejercicio con su serie destacada: el activo o, si ya está listo, el que sigue (Francois 2026-12-30: con la primera
+// serie de cada ejercicio destacada no se sabía cuál tocaba)
+function ejVa() {
+  const cut = cutSet(), libre = j => !isDone(j) && !cut.has(j), o = viewOrder();
+  return libre(S.si) ? S.si : o.slice(o.indexOf(S.si) + 1).find(libre) ?? o.find(libre) ?? null;
+}
 function slotCard(si) {
   unitSlot = si;
   const act0 = si === S.si, DR = act0 ? S.draft : makeDraft(si);
@@ -289,7 +295,7 @@ function slotCard(si) {
     ? `${msgH}${S.returnTo != null ? `<div><button class="btn primary block" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button></div>` : ''}`
     : msgH;
   return `
-    <section data-slot="${si}" class="card ${act0 ? 'cur-card' : ''} ${S.fold[si]?'folded':''} ${biPartner(si) != null ? (biFirst(si) ? 'bi-a' : 'bi-b') : ''}">
+    <section data-slot="${si}" class="card ${act0 ? 'cur-card' : ''} ${si === ejVa() ? 'va' : ''} ${S.fold[si]?'folded':''} ${biPartner(si) != null ? (biFirst(si) ? 'bi-a' : 'bi-b') : ''}">
       <div class="slot-head">
         <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">${ejTitulo(si)}${S.fold[si] ? ` <span class="muted slot-type">· ${tipoTxt(d)}</span>` : ''}</h2></button>
         <span class="slot-r">${pctSlot(si) == null ? '' : `<button class="pct-btn" data-a="pctInfo" data-v="${si}" aria-label="De dónde sale este porcentaje">${pctHtml(pctSlot(si))}</button>`}${notaBoton(si)}${slotCardio(d) ? '' : prioIcon(d.prio)}</span>
@@ -309,7 +315,7 @@ function slotCard(si) {
           const l = ls[i], prev = e.last && e.last.r[i] != null ? `<b>${antesTxt(serieTxt(exIdOf(si), e.last.ws ? e.last.ws[i] : e.last.w, e.last.r[i], e.last.rir?.[i]))}</b>${e.last.rir?.[i] != null ? `<span>${e.last.rir[i] === 3 ? '3+' : e.last.rir[i]} RIR</span>` : ''}` : '–';
           const cur = i === ls.length;
           const pend = esPend(si, i), rec = l && recDeLog(l).length ? recTexto({ si, t: recDeLog(l), w: l.w, r: l.r, rir: l.rir, ex: l.ex }) : '';
-          return `${cur && descansa ? restHtml() : ''}<div class="sl-swipe ${S.swiped === `${si}-${i}` ? 'open' : ''}" data-row="${i}"><div class="sl-row ${l ? 'done' : ''} ${cur ? 'cur' : ''} ${pend ? 'pend' : ''}"><button class="chk ${l ? 'on' : ''} ${rec ? 'rec' : ''} ${cur ? 'cur' : ''}" data-a="${l ? (i === ls.length - 1 ? 'undo' : 'noop') : cur ? 'log' : 'noop'}" ${!l && !cur ? 'disabled' : ''} aria-label="Serie ${i+1} completa${rec ? `. ${esc(rec)}` : ''}" aria-pressed="${!!l}">${rec ? TROFEO : l ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>' : i + 1}</button><span class="cells">${(() => {
+          return `${cur && descansa ? restHtml() : ''}<div class="sl-swipe ${S.swiped === `${si}-${i}` ? 'open' : ''}" data-row="${i}"><div class="sl-row ${l ? 'done' : ''} ${cur ? 'cur' : ''} ${pend ? 'pend' : ''}"><button class="chk ${l ? 'on' : ''} ${rec ? 'rec' : ''} ${cur ? 'cur' : ''}" data-a="${l ? (i === ls.length - 1 ? 'undo' : 'noop') : cur ? 'log' : 'noop'}" ${!l && !cur ? 'disabled' : ''} aria-label="${cur ? `Terminar la serie ${i+1}` : `Serie ${i+1} completa`}${rec ? `. ${esc(rec)}` : ''}" aria-pressed="${!!l}">${rec ? TROFEO : `${l ? '' : `<span>${i + 1}</span>`}${l || cur ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>' : ''}`}</button><span class="cells">${(() => {
             const pre = preDe(si, i);
             const w = l ? l.w : cur ? DR.w : faltaCarga(si, i) ? null : pre.w ?? target(si, i).w, r = l ? l.r : cur ? DR.r : pre.r ?? target(si, i).r;
             const tg = target(si, i), ph = [toU(tg.w), tg.r];

@@ -25,7 +25,8 @@ function restDonde() {
 }
 function restHtml() {
   const t = restPasado(), sobre = S.restLen && t >= S.restLen, p = S.restLen ? Math.min(1, t / S.restLen) : 0, antes = descansoAntes();
-  return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}">${antes ? `<span class="rest-ult">Última vez ${antes.ult}</span>` : ''}<span class="rest-barra" aria-hidden="true"></span><span class="rest-t"><span class="solo-lector">Descanso </span><b id="restT">${mmss(t)}</b> / ${mmss(S.restLen)}</span><button class="rest-mas" data-a="restAbrir" aria-label="Cambiar el tiempo de descanso"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.2"/><circle cx="6" cy="6" r="1.2"/><circle cx="10" cy="6" r="1.2"/></svg></button></div>`;
+  // fila con el tiempo grande, la meta y «Seguir» a la vista (Francois 2026-12-30: «el descanso es infinito, no puedo frenarlo»)
+  return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-info"><span class="rest-que"><span class="rest-va">Descansa</span><span class="rest-ya">Ya puedes seguir</span>${antes ? `<span class="rest-ult">Última vez ${antes.ult}</span>` : ''}</span><span class="rest-t"><b id="restT">${mmss(t)}</b> de ${mmss(S.restLen)}</span></span><button class="rest-mas" data-a="restAbrir" aria-label="Cambiar el tiempo de descanso"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.2"/><circle cx="6" cy="6" r="1.2"/><circle cx="10" cy="6" r="1.2"/></svg></button><button class="rest-sigue" data-a="restFin" aria-label="Terminar el descanso y seguir">Seguir</button><span class="rest-barra" aria-hidden="true"></span></div>`;
 }
 // Ventana de los tres puntos: S.restF = { s: meta en segundos, siempre }. «Siempre» queda en el ejercicio de la rutina
 // (slot.descanso); en Sin rutina, Comodín y lo agregado solo por hoy no hay dónde guardarlo y no se ofrece.

@@ -565,19 +565,22 @@ a.hs-row { text-decoration: none; }
 .rir button.on .tiny { color: var(--accent-ink); opacity: .85; }
 
 /* descanso: una línea fina sobre la serie que viene (Italo 2026-12-23) */
-.rest { display: flex; align-items: center; gap: var(--e2); height: 18px; padding: 0 var(--e1) 0 var(--e2); color: var(--muted); font-size: var(--t-etiqueta); line-height: 1; position: relative; z-index: 2; }
-.setlist .rest { border-top: 1px solid var(--line); }
+.rest { display: flex; align-items: center; gap: var(--e1); min-height: 60px; padding: var(--e1) 0; color: var(--muted); font-size: var(--t-etiqueta); position: relative; z-index: 2; }
+.rest-info { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.rest-que { display: flex; flex-wrap: wrap; column-gap: var(--e2); }
+.rest-ya, .rest.over .rest-va { display: none; }
+.rest.over .rest-ya { display: inline; color: var(--ok); font-weight: 600; }
 .rest-ult { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rest-antes { margin: 0; text-align: center; font-variant-numeric: tabular-nums; }
-.rest-barra { flex: 1; height: 2px; border-radius: 1px; overflow: hidden; background: var(--surface-2); }
+.rest-barra { position: absolute; inset: auto 0 0; height: 3px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--ink) 12%, transparent); }
 .rest-barra::before { content: ""; display: block; height: 100%; width: calc(100% * var(--p, 0)); border-radius: inherit; background: var(--accent); transition: width 1s linear; }
-.rest-t { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.rest-t b { color: var(--ink); font-size: var(--t-chico); font-weight: 600; }
-.rest.over .rest-barra::before { background: var(--bad); }
-.rest.over .rest-t b { color: var(--bad); }
-.rest-mas { flex: none; display: grid; place-items: center; width: 28px; height: 18px; padding: 0; border: 0; background: none; color: var(--muted); position: relative; }
-.rest-mas::after { content: ""; position: absolute; inset: -13px -4px -13px -12px; } /* se toca fácil aunque se vea chico */
-.rest-mas svg { width: 13px; height: 13px; fill: currentColor; }
+.rest-t { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--t-chico); }
+.rest-t b { color: var(--ink); font-size: var(--t-numero); font-weight: 600; line-height: 1.25; }
+.rest.over .rest-barra::before { background: var(--ok); }
+.rest-mas { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); }
+.rest-mas svg { width: 16px; height: 16px; fill: currentColor; }
+.rest-sigue { flex: none; min-height: 44px; padding: 0 var(--e3); border-radius: 99px; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); font-size: var(--t-chico); font-weight: 600; }
+.rest.over .rest-sigue { background: var(--ok); border-color: transparent; color: var(--bg); }
 .rest-ctl { display: grid; grid-template-columns: 56px 110px 56px; align-items: center; justify-content: center; margin: var(--e3) 0; }
 .rest-ctl button { height: 48px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: var(--t-numero); font-weight: 600; }
 .rest-ctl button:disabled { opacity: .35; }
@@ -2166,6 +2169,17 @@ main.app > .card > .setlist > :is(.sl-add, .rest, .peso-registrado, .peso-corpor
 .setlist .chk.on { background: var(--ok); color: var(--bg); }
 .setlist .chk.cur { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
 .setlist .chk.rec { background: var(--oro); color: var(--bg); }
+/* Con todo anotado, el número de la serie que toca pasa a ser un botón ✓ lleno: tocarlo la termina (Francois 2026-12-30: la anotó
+   entera, no vio que faltaba tocar el 1 y creyó que no se guardaba). Es solo CSS para que cambie mientras se escribe. */
+.setlist .chk.cur svg { display: none; }
+.setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur { width: 36px; height: 36px; margin-inline: -4px; background: var(--accent); color: var(--bg); box-shadow: none; }
+.setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur > span { display: none; }
+.setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur svg { display: block; width: 18px; height: 18px; }
+/* Solo se destaca la serie que toca; la primera de los demás ejercicios se ve como las otras */
+main.app > .card:not(.va) > .setlist .sl-swipe .sl-row.cur { background: none; }
+:root:not([data-acabado="vidrio"]) main.app > .card:not(.va) > .setlist .sl-swipe .sl-row.cur { background: var(--surface); }
+main.app > .card:not(.va) > .setlist .sl-swipe .sl-row.cur .cell:not(:focus) { background: none; border-color: transparent; box-shadow: none; }
+main.app > .card:not(.va) > .setlist .sl-row.cur:has(.cell:placeholder-shown) .chk.cur { background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: none; color: var(--muted); }
 .setlist .chk .trofeo { width: 16px; height: 16px; stroke-width: 2; }
 .setlist .sl-add { border-top: 0; padding: var(--e2) 0 var(--e1); }
 .setlist .sl-add button::after { inset: -5px 0; }
@@ -2695,7 +2709,8 @@ function makeDraft(si) {
   if (!DAY[si]) return { w: 0, r: 0, rir: 2 };
   // el peso de la serie anterior solo sirve si fue del mismo ejercicio: 24 kg de mancuerna no son 24 de barra (Italo 2026-12-23)
   const n = logsFor(si).length, prev = logsFor(si).filter(l => l.ex === exIdOf(si)).pop(), t = target(si, n);
-  const w = prev && !(usaCuerpo(exIdOf(si)) && exOf(si).last) ? prev.w : t.w;
+  // con el cuerpo cada serie repite su carga de la vez anterior, salvo que en la que terminó la haya cambiado
+  const w = prev && !(usaCuerpo(exIdOf(si)) && exOf(si).last && prev.w === target(si, n - 1).w) ? prev.w : t.w;
   const r = t.r;
   const pre = preDe(si, n);
   return { w: faltaCarga(si, n) ? null : pre.w ?? w, r: pre.r ?? r, rir: enSeg(exIdOf(si)) ? null : pre.rir ?? null };

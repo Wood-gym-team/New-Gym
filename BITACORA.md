@@ -115,6 +115,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-30 · Claude (sesión "Encontrar el fondo ideal para Woodgym") · Terminar una serie se entiende
+
+- Francois, entrenando, anotó 0 × 20 con RIR 2 y la serie no se puso verde: faltaba tocar el 1, y el diseño «Limpia» no lo dejaba claro. Además la primera serie de cada ejercicio se veía destacada.
+- Con todo anotado, el número pasa a ser un botón ✓ lleno (solo CSS, cambia mientras se escribe). Solo se destaca la serie que toca: la del ejercicio activo o, si ya está listo, la del que sigue (`ejVa`, clase `va`).
+- El descanso dice cuánto descansar, va grande y se corta con «Seguir»; al cumplirse, verde en vez de rojo.
+- Cambiar los kilos de una serie ya no se copia a las de abajo (`bajarPeso` se sacó): la que sigue parte con el peso recién usado (`makeDraft`). Cambia dos decisiones de Italo (2026-12-22 y 23): hay que contarle.
+- Pendiente: que lo pruebe en su iPhone.
+- Commit: el de este PR.
+
 ## 2026-12-30 · Claude (sesión "Encontrar el fondo ideal para Woodgym") · «Según mi objetivo» arma un solo entrenamiento
 
 - Francois vio que crear una rutina en un día y elegir «Según mi objetivo» armaba un plan de varios días. Venía de antes del plan de entrenamiento (Italo, 2026-12-09) y quedó repetido con él.
