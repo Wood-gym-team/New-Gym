@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Tabla limpia de dominadas y fondos: probarla en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que, con el teclado abierto, Banda, Corporal y Lastre se alcancen a tocar.
 - [ ] **Tema Wood: verlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su Carbón por defecto del 2026-12-23. El conector de IA ya lo nombra en el código, pero falta publicar la función.
 - [ ] **Carpetas de rutinas: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que arrastrar una rutina a una carpeta no destelle en Android.
 - [ ] **Cardio: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-29). Mirar que el temporizador avise con la pantalla apagada o la app atrás, y que los minutos queden bien al volver. Falta la versión mujer de las 12 animaciones: por ahora ella ve la del hombre. No se encontró un estudio abierto con los grados de rodilla al saltar la cuerda.
@@ -110,6 +111,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-30 · Claude (hilo «Mejorar la tabla de series») · Dominadas, fondos y muscle-up sin botones fijos
+
+- A Francois los tres botones bajo cada serie le parecieron mucho ruido y propuso volver a 0 = peso corporal y un número = lastre, sin saber cómo marcar la banda.
+- Ahora cada serie es una fila. Al tocar sus kilos aparecen Banda, Corporal y Lastre flotando debajo, sin mover la tabla, y se van al elegir o al salir. Con banda, la casilla dice «banda» (en máquina, «ayuda»). Se guarda igual que antes. La sesión guiada no cambia: ahí se ve una serie a la vez.
+- Pendiente: probarlo en celulares con el teclado de verdad.
 
 ## 2026-12-30 · Claude (hilo «Probar botones color madera») · Tema Wood, el principal
 

@@ -151,12 +151,25 @@ function pesoInicialSheet() {
   </div></div>`;
 }
 
-// Con qué va cada serie donde se mueve el cuerpo entero: banda, solo el cuerpo o lastre (Franco 2026-12-25)
+// Con qué va cada serie donde se mueve el cuerpo entero: banda, solo el cuerpo o lastre (Franco 2026-12-25). En la tabla sale
+// solo mientras se corrige el peso de esa serie, flotando bajo ella: fijo en cada fila era mucho ruido (Francois 2026-12-30).
+// 0 es solo el cuerpo, +10 lastre y −20 banda, con su nombre chico en la casilla (.carga-flota y .cellw::after en index.html).
 const modoCarga = (w, falta) => falta || (w < 0 ? 'banda' : w > 0 ? 'lastre' : 'cuerpo');
 function cargaHtml(si, i, w) {
   const falta = faltaCarga(si, i), m = modoCarga(w, falta), maq = exOf(si).eq === 'Máquina';
   return `<div class="carga"><div class="seg" role="group" aria-label="Con qué haces la serie ${i + 1}">${[['banda', maq ? 'Ayuda' : 'Banda'], ['cuerpo', 'Corporal'], ['lastre', 'Lastre']].map(([k, n]) =>
     `<button class="${m === k ? 'on' : ''}" aria-pressed="${m === k}" data-a="carga" data-v="${i},${k}">${n}</button>`).join('')}</div>${falta ? `<p class="small muted">${falta === 'lastre' ? 'Anota los kilos que agregas.' : maq ? 'Anota los kilos que te ayuda la máquina.' : 'Anota más o menos cuántos kilos te ayuda la banda.'}</p>` : ''}</div>`;
+}
+// Elegida mientras se escribe el peso: vale el número que está en la casilla, aunque todavía no se haya guardado. Al elegir se cierra
+function cargaEscrita(si, i, m) {
+  const c = document.activeElement; if (!c?.matches?.(`[data-slot="${si}"] .setlist input.cell[data-set="${i}"][data-f="w"]`)) return false;
+  const n = Math.abs(numeroIngresado(c.value)), nuevo = c.value !== c.defaultValue && n > 0;
+  if (m === 'cuerpo' || !nuevo) { c.value = c.defaultValue; c.blur(); return false; }
+  if (fueraDeRango('w', fromU(n))) return true; // lo dice la casilla al salir de ella
+  const antes = faltaCarga(si, i) ? S.pre[`${si}-${i}`].antes : pesoFila(si, i), w = (m === 'banda' ? -1 : 1) * fromU(n);
+  preGuardar(si, i, 'w', w); if (i === logsFor(si).length && si === S.si) S.draft.w = w;
+  bajarPeso(si, i, antes, w); c.value = pesoCasilla(exIdOf(si), w); c.blur(); if (malDe(si, i, 'w')) quitarMal();
+  return true;
 }
 // Cambia la carga de una serie que aún no marcas. Los kilos parten de los últimos que usaste así; si no hay, se piden.
 function ponerCarga(si, i, m) {
@@ -288,7 +301,7 @@ function slotCard(si) {
       ${act0 ? swapHtml : ''}
       ${puedeGuiarPeso(si) ? `<button class="btn ghost peso-inicial-entrada" data-a="pesoGuia">${S.pesosIniciales[exIdOf(si)] == null ? 'Elegir peso inicial' : 'Cambiar peso inicial'}</button>` : ''}
       ${parecidoTxt(si)}${saltoTxt(si)}
-      ${slotCardio(d) ? `${descansa ? restHtml() : ''}${cardioHtml(si)}${act0 ? actions : ''}` : chosen ? `<div class="setlist">
+      ${slotCardio(d) ? `${descansa ? restHtml() : ''}${cardioHtml(si)}${act0 ? actions : ''}` : chosen ? `<div class="setlist"${dom && e.eq === 'Máquina' ? ' data-ayuda' : ''}>
         ${dom ? `${pesoDelPerfil() == null ? '<button class="btn ghost peso-corporal-entrada" data-a="perfilAbrir">Agregar peso corporal</button>'
           : `<button class="peso-registrado small" data-a="perfilAbrir" aria-label="Cambiar tu peso corporal">Tu peso registrado: <b>${fmt(toU(pesoDelPerfil()))} ${S.unit}</b></button>`}` : ''}
         <div class="sl-row sl-h"><span></span><span class="cells"><button class="unit-sw" data-a="unit" aria-label="Cambiar a ${S.unit==='kg'?'libras':'kilos'}"><span class="${S.unit==='kg'?'on':''}">kg</span><span class="${S.unit==='lb'?'on':''}">lb</span></button><span>${seg ? 'Seg' : 'Reps'}</span><span>${seg ? '' : 'RIR'}</span></span><span class="antes">Última vez</span></div>
@@ -301,7 +314,7 @@ function slotCard(si) {
             const w = l ? l.w : cur ? DR.w : faltaCarga(si, i) ? null : pre.w ?? target(si, i).w, r = l ? l.r : cur ? DR.r : pre.r ?? target(si, i).r;
             const tg = target(si, i), ph = [toU(tg.w), tg.r];
             return `<label class="cellw"><input class="cell" inputmode="${dom && l ? 'text' : 'decimal'}" aria-label="Peso serie ${i+1}" data-set="${i}" data-f="w" ${dom && modoCarga(w, !l && faltaCarga(si, i)) === 'banda' ? 'data-neg="1"' : ''} ${casillaVal(si, i, 'w', pesoCasilla(exIdOf(si), w))} placeholder="${dom ? 'kg' : ph[0] ?? S.unit}"></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="${seg ? 'Segundos' : 'Repeticiones'} serie ${i+1}" data-set="${i}" data-f="r" ${casillaVal(si, i, 'r', r ?? '')} placeholder="${ph[1] ?? 's'}"></label>${seg && l?.rir == null ? cur ? cronoHtml(si) : '<span></span>' : `<label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones en reserva serie ${i+1}" data-set="${i}" data-f="rir" value="${(l ? l.rir : cur ? DR.rir : pre.rir) ?? ''}" placeholder="${metaRir(si, i)}"></label>`}`;
-          })()}</span><span class="antes">${pend && !l ? '<span class="sl-pend">Pendiente</span>' : ''}<span class="ant-v">${pend && !l && prev === '–' ? '' : prev}${l && recDeLog(l).length ? `<span class="rec-m" title="${esc(recTexto({ si, t: recDeLog(l), w: l.w, r: l.r, rir: l.rir, ex: l.ex }))}" aria-label="Récord personal">★</span>` : ''}</span>${cur ? `<span class="pct-box">${pctHtml(malDe(si, i) ? null : pctVivo(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${malHtml(si, i)}${cur ? rirPideHtml(si, i) : ''}${dom && !l ? cargaHtml(si, i, cur ? DR.w : faltaCarga(si, i) ? null : preDe(si, i).w ?? target(si, i).w) : ''}${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" ${usaCuerpo(l.ex) && dp.w < 0 ? 'data-neg="1"' : ''} ${casillaVal(si, `${i},${k}`, 'w', pesoCasilla(l.ex, dp.w))}></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" ${casillaVal(si, `${i},${k}`, 'r', dp.r ?? '')} placeholder="–"></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>${malHtml(si, `${i},${k}`)}`).join('') + (i === ls.length - 1 && act0 && !serieEnSeg(l.ex, l.rir) ? `<div class="sl-dropadd"><button data-a="dropAdd">↓ Bajar peso y seguir (drop set)</button></div>` : '') : ''}`;
+          })()}</span><span class="antes">${pend && !l ? '<span class="sl-pend">Pendiente</span>' : ''}<span class="ant-v">${pend && !l && prev === '–' ? '' : prev}${l && recDeLog(l).length ? `<span class="rec-m" title="${esc(recTexto({ si, t: recDeLog(l), w: l.w, r: l.r, rir: l.rir, ex: l.ex }))}" aria-label="Récord personal">★</span>` : ''}</span>${cur ? `<span class="pct-box">${pctHtml(malDe(si, i) ? null : pctVivo(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${malHtml(si, i)}${cur ? rirPideHtml(si, i) : ''}${dom && !l ? `<div class="carga-flota">${cargaHtml(si, i, cur ? DR.w : faltaCarga(si, i) ? null : preDe(si, i).w ?? target(si, i).w)}</div>` : ''}${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" ${usaCuerpo(l.ex) && dp.w < 0 ? 'data-neg="1"' : ''} ${casillaVal(si, `${i},${k}`, 'w', pesoCasilla(l.ex, dp.w))}></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" ${casillaVal(si, `${i},${k}`, 'r', dp.r ?? '')} placeholder="–"></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>${malHtml(si, `${i},${k}`)}`).join('') + (i === ls.length - 1 && act0 && !serieEnSeg(l.ex, l.rir) ? `<div class="sl-dropadd"><button data-a="dropAdd">↓ Bajar peso y seguir (drop set)</button></div>` : '') : ''}`;
         }).join('')}${done && descansa ? restHtml() : ''}
         <div class="sl-add"><button data-a="addSet">+ Agregar serie</button>${act0 && !isDone(si) && !seg ? `<button class="drop-now" data-a="dropNow">↓ Drop set en la serie ${ls.length + 1}</button>` : ''}</div>
       </div>
@@ -501,7 +514,7 @@ const SESION_ACC = {
   r(v) { S.draft.r = Math.max(0, S.draft.r + (+v)); },
   rir(v) { const drop = S.rirPide?.drop; S.rirPide = null; S.draft.rir = +v; act(drop ? 'dropNow' : 'log'); return true; },
   log(v, si) { marcarSerie(si); },
-  carga(v, si) { const [i, m] = v.split(','); ponerCarga(si, +i, m); },
+  carga(v, si) { const [i, m] = v.split(','); if (!cargaEscrita(si, +i, m)) ponerCarga(si, +i, m); },
   next() {
     S.msg = null; // el descanso sigue corriendo al cambiar de ejercicio (Italo 2026-12-22)
     if (S.returnTo != null) { act('back'); return true; }

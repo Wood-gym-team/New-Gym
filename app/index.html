@@ -926,6 +926,18 @@ html:has(.sheet-bg) { overflow: hidden; }
 .carga .seg { margin: 0; justify-content: stretch; }
 .carga p { margin: var(--e1) 0 0; }
 .sesion-guia .carga { padding: 0; }
+/* en la tabla: flota bajo la serie solo mientras se escribe su peso, sin mover las filas (Francois 2026-12-30) */
+.carga-flota { display: none; position: relative; z-index: 3; height: 0; }
+.sl-swipe:has(input[data-f="w"]:focus) + .carga-flota, .sl-swipe:has(input[data-f="w"]:focus) + .cell-mal + .carga-flota { display: block; }
+.carga-flota .carga { position: absolute; inset: var(--e1) var(--e1) auto; display: block; padding: var(--e1); border-radius: 12px; background: var(--entero, var(--surface)); box-shadow: 0 10px 26px rgba(0, 0, 0, .4); }
+.carga-flota .seg { background: none; padding: 0; }
+.carga-flota .seg button { min-height: 44px; }
+.carga-flota .carga p { margin: var(--e1) var(--e2) var(--e2); text-align: center; }
+/* la serie con banda lleva su nombre chico dentro de la casilla; sin nada es peso, y 0 es solo el cuerpo */
+.setlist .cellw:has(input[data-neg]) { position: relative; }
+.setlist .cellw:has(input[data-neg])::after { content: "banda"; position: absolute; inset: auto 0 8px; text-align: center; font-size: var(--t-grafico); line-height: 1; color: var(--muted); pointer-events: none; }
+.setlist[data-ayuda] .cellw:has(input[data-neg])::after { content: "ayuda"; }
+.setlist .cell[data-neg] { height: 36px; padding-block: 0 12px; line-height: 1.25; }
 /* inicio de Rutina: elegir qué rutina hacer */
 
 .rut-fig svg { height: 70px; width: auto; display: block; }
