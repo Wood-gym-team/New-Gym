@@ -64,6 +64,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
   fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arman scripts/dibujar_fondos.py y dibujar_vetas.py
   adaptar.js           adaptar la semana a los días que quedan y el lugar fijo de cada rutina (docs/planificacion.md)
+  reparto.js           en qué día va cada rutina: una por día y con descanso entre las que trabajan lo mismo (ordenar, cuantosQuedan). Lógica pura
   temporada.js         temporada, tipos de semana, lugares y la vuelta después de parar (docs/planificacion.md)
   ciencia.js           cálculos que salen de un estudio: fuerza estimada, peso sugerido, series por experiencia; y la página «La ciencia de Woodgym»
   fuentes.js           GENERADO por scripts/ciencia.py desde ciencia/; no editar a mano
@@ -130,7 +131,8 @@ scripts/
   sincronizar.sh       trae main al día y muestra qué llegó
   probar_armar_rutina.cjs  regresión del foco y duración estimada (node)
   pruebas/medir_pantallas.cjs  fotos y medidas de las pantallas principales en tamaño de celular (node)
-  pruebas/revisar_cortes.cjs  compara unas 60 pantallas con otra versión y avisa si algo se corta (node)
+  pruebas/revisar_cortes.cjs  compara unas 80 pantallas con otra versión y avisa si algo se corta o se encima (node)
+  pruebas/medir_textos.cjs  mide los textos de una pantalla: lo usan revisar_cortes y probar_app
   verificar.sh         datos + sintaxis del prototipo y de app/ + secretos → "TODO OK"
   validar_datos.py     coherencia de data/
   armar_miniaturas.py  baja y achica a 320 px las fotos del catálogo que falten en app/fotos/

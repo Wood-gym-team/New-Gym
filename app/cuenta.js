@@ -557,7 +557,6 @@ const CUENTA_ACC = {
   },
   hsEditar() { S.hsEditar = true; S.mal = null; render(); },
   async hsSalir() { const V = S.hsVer; S.hsVer = null; S.hsEditar = false; S.pag = null; if (V && V.cambio) await enCola(recargarRegistro); render(); },
-  hsTodas() { S.histTodas = true; render(); },
   hsFold() { S.hsFold = !S.hsFold; render(); },
   async hsDel(id) {
     const V = S.hsVer; if (!V) return;

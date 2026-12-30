@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
-<meta name="theme-color" content="#161514">
+<meta name="theme-color" content="#2A1003">
 <link rel="preload" as="image" href="iconos/logo-madera.webp">
 <link rel="preload" as="image" href="iconos/logo-wood.png">
 <link rel="preload" as="image" href="iconos/paginas/entrenamiento.webp">
@@ -992,7 +992,7 @@ main.app.pasando { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .rut-play.curso::before, .rut-play.curso::after { animation: none; opacity: 0; } }
 .rut-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--e2); align-items: center; border-bottom: 1px solid var(--line); padding: var(--e1) var(--e1) var(--e1) 0; }
 .rut-go { display: grid; grid-template-columns: auto minmax(0,1fr); gap: var(--e2); align-items: center; border: 0; background: none; padding: 2px 0; text-align: left; min-width: 0; }
-.rut-go b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: var(--t-texto); line-height: 1.25; }
+.rut-go b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: var(--t-texto); line-height: 1.25; }
 /* filas del mismo alto (Italo 2026-12-02): nombre en máx. 2 líneas y datos en 2 líneas fijas, así manda el alto del muñeco */
 .rut-meta { display: block; margin-top: 2px; line-height: 1.3; }
 .rut-meta > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1051,6 +1051,9 @@ main.app.pasando { opacity: 0; }
 .sem-fant.fuera::before { content: "✕ "; }
 .sem-libre { padding: var(--e3) 2px; border-bottom: 1px solid var(--line); }
 .sem-libre:has(~ .sem-agregar) { padding-block: 0 var(--e2); border-bottom: 0; }
+.rut-hace { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--e2); padding: var(--e1) 0 var(--e2); }
+.rut-hace .btn { min-height: 44px; padding: 0 var(--e2); font-size: var(--t-texto); }
+.mueve-l { margin: var(--e2) 0; }
 .rut-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--e1); margin: 2px 0 var(--e2); }
 .rut-dias button { height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: var(--t-chico); font-weight: 600; }
 .rut-dias button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -1129,13 +1132,29 @@ main.app.pasando { opacity: 0; }
 .temp-mini > span:first-child, .temp-aviso { display: grid; gap: var(--e1); }
 .temp-bs { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e1); }
 .temp-bs .btn { flex: 1 1 auto; }
-.temp-mia { padding: var(--e2) 0; border-top: 1px solid var(--line); }
-.temp-mia .ad-dias { margin-bottom: 0; }
+.lug-e.temp-mia { width: 100%; padding-inline: 0; border-top: 1px solid var(--line); }
+/* la marca de lo que se puede elegir más de uno */
+.marca { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--linea-campo); border-radius: 8px; font-size: var(--t-chico); font-style: normal; font-weight: 700; line-height: 1; }
+.on > .marca, [aria-pressed="true"] > .marca { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.cuantos { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--e2); }
+.cuantos .fil-chip { min-height: 52px; padding: 0; border-radius: 12px; font-size: var(--t-pagina); font-weight: 600; }
 .temp-q > .btn { margin-top: var(--e3); }
 .temp-dia { border-bottom: 1px solid var(--line); }
-.temp-dia .base-go { min-height: 48px; }
+.temp-dia { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--e2); }
+.temp-dia .base-go { flex: 1 1 165px; min-width: 0; min-height: 56px; }
+.temp-dia .rut-exs { flex-basis: 100%; }
 .temp-dia .rut-meta { display: flex; flex-wrap: wrap; gap: 0 var(--e2); }
 .temp-d { min-width: 2.4em; }
+.plan-fs { margin-top: var(--e2); }
+.plan-fs > *, .plan-fs > .plan-lug > .plan-f, .plan-fs > .cons > .plan-f { border-top: 1px solid var(--line); }
+.plan-fs > :is(.plan-lug, .cons) { border-top: 0; }
+.temp-mini.plan-f { min-height: 60px; padding: var(--e2) 0; }
+.plan-f .fold-chev { flex: none; margin-left: auto; }
+.plan-f .small { display: block; line-height: 1.35; }
+.plan-ab { padding: var(--e1) 0 var(--e3); }
+.plan-fs > .plan-ab { border-top: 0; }
+.temp-res .cons, .temp-q.cons { margin-top: 0; }
+.cons .cons-1:last-child { margin-bottom: var(--e3); }
 .cons-1 { display: grid; gap: var(--e1); padding: var(--e3); border-radius: 12px; background: var(--surface-2); }
 .cons-1 + .cons-1 { margin-top: var(--e2); }
 /* tiempo, descargas y calendario del plan (Franco 2026-12-29) */
@@ -1160,7 +1179,7 @@ main.app.pasando { opacity: 0; }
 .temp-lug > span { min-width: 0; }
 .temp-lug > span small { display: block; font-size: var(--t-chico); }
 .temp-lug > .lug-b { flex: none; }
-.plan-lug { display: grid; gap: var(--e2); margin: var(--e3) 0; }
+.plan-lug { display: grid; gap: var(--e2); }
 .lug-nuevo { display: flex; gap: var(--e2); margin-top: var(--e3); }
 .lug-nuevo input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--e3); border: 1.5px solid var(--linea-campo); border-radius: 12px; background: var(--surface); color: inherit; font: inherit; font-size: var(--t-tarjeta); }
 .plan-crear { display: grid; gap: var(--e2); }
@@ -1191,13 +1210,16 @@ section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
 .ses-lugar-t { margin: 0 0 var(--e2); }
 .lug-b { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; padding: 0 var(--e3); border: 1.5px solid var(--linea-campo); border-radius: 999px; background: var(--surface); color: inherit; font-size: var(--t-chico); }
 .lug-b svg, .lug-e svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.lug-f { display: flex; align-items: center; gap: var(--e2); border: 1.5px solid var(--linea-campo); border-radius: 12px; margin-top: var(--e2); padding-right: var(--e2); }
+.lug-f { border: 1.5px solid var(--linea-campo); border-radius: 12px; margin-top: var(--e2); }
+.lug-c { display: flex; align-items: center; gap: var(--e2); }
+.lug-c > .sec-link { flex: none; min-height: 44px; padding-inline: var(--e2) var(--e3); }
 .lug-f.on { border-color: var(--accent); background: var(--accent-soft); }
 .lug-e { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e3); min-height: 60px; padding: var(--e2) var(--e3); border: 0; background: none; color: inherit; text-align: left; font-size: var(--t-texto); }
 .lug-e > span:not(.lug-ok) { flex: 1; min-width: 0; }
 .lug-e small { display: block; font-size: var(--t-chico); color: var(--muted); }
 .lug-ok { color: var(--accent); }
-.lug-eq { margin: var(--e2) 0 var(--e3); }
+.lug-eq { display: grid; gap: var(--e2); padding: 0 var(--e3) var(--e3); }
+.lug-eq .sec-link { justify-self: start; min-height: 44px; }
 .rut-lug { margin-bottom: var(--e2); }
 /* carpetas de rutinas (Francois 2026-12-30): todo en la misma tarjeta, para que arrastrar una rutina pase por encima */
 .rut-chips { display: flex; flex-wrap: wrap; gap: 0 var(--e2); }
@@ -1229,6 +1251,8 @@ section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
 .ad-plan { list-style: none; margin: var(--e3) 0 0; padding: 0; }
 .ad-plan li { display: grid; grid-template-columns: minmax(68px, auto) 1fr auto; gap: var(--e2); align-items: baseline; padding: var(--e2) 0; border-bottom: 1px solid var(--line); }
 .ad-plan .nw { text-align: right; }
+.ad-plan small { display: block; font-size: var(--t-chico); }
+.ad-m u { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
 .ad-res { margin: var(--e3) 0; line-height: 1.4; }
 .ad-falta { color: var(--warn); font-weight: 600; }
 .ad-mus { display: grid; gap: var(--e1); }
@@ -1419,11 +1443,26 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
   .flash { animation: pop .35s ease-out; }
   @keyframes pop { from { transform: translateY(4px); opacity: .4; } to { transform: none; opacity: 1; } }
 }
-.hs-list { display: flex; flex-direction: column; }
+.hs-list { display: grid; gap: var(--e2); }
+.hs-bajo > .btn { margin-top: var(--e3); }
 .hs-bajo { margin-top: 2px; }
 .sec-link { border: 0; background: none; padding: var(--e1) 0; font: 500 var(--t-chico)/1.2 var(--body); color: var(--accent); cursor: pointer; }
 .hs-row { display: flex; justify-content: space-between; gap: var(--e2); align-items: center; padding: var(--e2) 2px; border: 0; border-bottom: 1px solid var(--surface-2); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
 .hs-row:last-child { border-bottom: 0; }
+/* entrenamientos anteriores: el muñeco, el nombre y tres datos (Francois 2026-12-30) */
+.hs-row.hs-card { width: 100%; justify-content: flex-start; gap: var(--e3); padding: var(--e3); border: 1px solid transparent; border-radius: var(--r-tarjeta); background: var(--liso-tarjeta); transition: transform 160ms var(--ease-out); }
+.hs-card:active { transform: scale(.985); }
+.hs-card .rut-fig { flex: none; }
+.hs-card .rut-fig .bodyfig { height: 84px; }
+.hs-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.hs-t > small { font-size: var(--t-chico); }
+.hs-nom { font-size: var(--t-tarjeta); line-height: 1.25; overflow-wrap: anywhere; }
+.hs-d { display: flex; flex-wrap: wrap; gap: var(--e1) var(--e3); margin-top: var(--e1); }
+.hs-d span { display: grid; white-space: nowrap; }
+.hs-d b { font-size: var(--t-texto); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hs-d small { font-size: var(--t-etiqueta); color: var(--muted); }
+.hs-rec { display: inline-flex; align-items: center; gap: var(--e1); margin-top: var(--e1); color: var(--oro); font-size: var(--t-chico); font-weight: 600; }
+.trofeo { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* Cuenta: un perfil arriba, accesos en filas y acciones de cuenta al pie. */
 .cuenta { display: flex; flex-direction: column; }
 .cuenta .card { padding: var(--e2) 0; gap: var(--e1); }
@@ -1440,7 +1479,47 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
 .cuenta-eyebrow { margin: var(--e2) var(--e1) calc(-1 * var(--e1)); }
 /* resumen al terminar (Italo 2026-12-22) */
 .res-pag { display: flex; flex-direction: column; gap: var(--e2); }
-.res-cab h2 { margin: 2px 0 var(--e2); }
+.res-pag h3 { margin: 0 0 var(--e1); font: 600 var(--t-tarjeta)/1.3 var(--display); }
+.res-pag .card > p { margin: 0; line-height: 1.4; }
+.res-cab h2 { margin: 2px 0; font: 700 var(--t-numero)/1.2 var(--display); text-wrap: balance; }
+.res-cab.oro h2 { color: var(--oro); }
+/* el cuerpo con lo que trabajó y, al lado, cuánto (Francois 2026-12-30: «dashboard, gráficos, el muñeco con los músculos marcados») */
+.res-cuerpo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e3); align-items: center; margin: var(--e3) 0 var(--e2); }
+.res-figs { display: flex; gap: var(--e1); }
+.res-figs .bodyfig { display: block; width: auto; height: 176px; }
+.res-mus { display: grid; gap: var(--e2); margin: 0; padding: 0; list-style: none; }
+.res-mus li { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--e2); font-size: var(--t-texto); line-height: 1.3; }
+.res-mus b { font-variant-numeric: tabular-nums; }
+.res-mus i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 12%, transparent); overflow: hidden; }
+.res-mus u { display: block; height: 100%; border-radius: 3px; background: var(--mus); transform-origin: left; }
+.res-pag .card > .res-nota { margin-bottom: var(--e3); }
+.res-copa { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: color-mix(in srgb, var(--oro) 20%, transparent); color: var(--oro); }
+.res-copa .trofeo { width: 24px; height: 24px; }
+.res-cols { display: flex; align-items: flex-end; gap: var(--e2); margin-top: var(--e3); }
+.res-cols > span { flex: 1 1 0; max-width: 72px; min-width: 0; display: grid; justify-items: center; gap: var(--e1); }
+.res-cols small { font-size: var(--t-etiqueta); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.res-cols i { width: 24px; max-width: 100%; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--neutro) 65%, transparent); transform-origin: bottom; }
+.res-cols .hoy i { background: var(--accent); }
+.res-cols .hoy small { color: var(--ink); font-weight: 600; }
+.res-dias { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: var(--e3); }
+.res-dias span { display: grid; justify-items: center; gap: var(--e1); }
+.res-dias i { display: grid; place-items: center; box-sizing: border-box; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); font-size: var(--t-texto); font-style: normal; font-weight: 700; }
+.res-dias .ya i { background: var(--ok); color: var(--entero, var(--surface)); }
+.res-dias .toca i { background: none; border: 2px solid var(--ok); }
+.res-dias small { font-size: var(--t-etiqueta); color: var(--muted); }
+.res-fila.res-ej > span:nth-of-type(1) { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.res-ej .pk-pic { flex: none; }
+.res-1a { flex: none; }
+@media (max-width: 350px) { .res-cuerpo { gap: var(--e2); } .res-figs .bodyfig { height: 140px; } .res-ej .pk-pic { width: 54px; height: 36px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .res-pag.entra .res-mus u { animation: resX .7s var(--ease-out) backwards .15s; }
+  .res-pag.entra .res-cols i { animation: resY .6s var(--ease-out) backwards .15s; }
+  .res-pag.entra .res-cab h2 { animation: pop .45s var(--ease-out); }
+  .res-pag.entra .res-copa { animation: resCopa .7s var(--ease-out) backwards .2s; }
+  @keyframes resX { from { transform: scaleX(0); } }
+  @keyframes resY { from { transform: scaleY(0); } }
+  @keyframes resCopa { 0% { transform: scale(.4) rotate(-20deg); opacity: 0; } 60% { transform: scale(1.18) rotate(8deg); opacity: 1; } }
+}
 .res-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: var(--e2); }
 .res-dato { display: flex; flex-direction: column; gap: 2px; background: var(--surface-2); border-radius: 10px; padding: var(--e2) var(--e2); }
 .res-dato b { font: 600 var(--t-tarjeta)/1.25 var(--display); font-variant-numeric: tabular-nums; }
@@ -1449,21 +1528,15 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
 .res-fila { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); padding: var(--e2) 0; border-bottom: 1px solid var(--line); }
 .res-fila:last-child { border-bottom: 0; }
 .res-fila > span:first-child { display: flex; flex-direction: column; gap: 2px; }
-.res-rec { color: var(--ok); }
-.res-rec .small { color: var(--ink); text-align: right; }
+.res-rec { display: flex; align-items: center; gap: var(--e3); padding: var(--e1) 0; }
+.res-rec > span:last-child { min-width: 0; display: grid; }
 /* color del resumen (Italo 2026-12-23): rojo lo que faltó, verde los récords; lo completo va sin color */
 .res-dato.mal { background: var(--bad-soft); } .res-dato.mal b, .res-dato.mal b small, .res-n.mal { color: var(--bad); }
 .res-n { font-style: normal; font-weight: 600; }
 .res-pag > .card.res-falta { background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); }
-.res-pag > .card.res-recs { background: var(--ok-soft); border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); }
-.res-pag > .card:is(.res-falta, .res-recs) { padding: var(--e1) var(--e3); border-radius: var(--r-tarjeta); }
-.res-pag > :is(.res-falta, .res-recs) .res-fila { border-bottom-color: color-mix(in srgb, var(--ink) 14%, transparent); }
+.res-pag > .res-falta .res-fila { border-bottom-color: color-mix(in srgb, var(--ink) 14%, transparent); }
 .res-falta .small { color: var(--bad); font-weight: 600; }
 .res-falta .btn { flex: none; --boton-tinte: var(--bad); --boton-intensidad: 15%; }
-.res-mus { display: grid; grid-template-columns: minmax(0, 1fr) 34% 68px; }
-.res-mus i { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-.res-mus i b { display: block; height: 100%; border-radius: 99px; background: var(--mus); }
-.res-mus .small { text-align: right; }
 .cuenta-pie { display: flex; justify-content: space-between; align-items: center; gap: var(--e2) var(--e3); flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: var(--e3); }
 .hs-ex { display: flex; flex-direction: column; gap: var(--e1); padding: var(--e2) 0; border-bottom: 1px solid var(--surface-2); }
 .hs-set { display: grid; grid-template-columns: 22px 1fr 1fr 1fr 32px; gap: var(--e1); align-items: center; }
@@ -2086,6 +2159,9 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 :root:is([data-theme="forest"], [data-theme="charcoal"], [data-theme="wood"]) { --vidrio-panel: var(--liso-tarjeta); --vidrio-barra: color-mix(in srgb, var(--surface) 90%, transparent); }
 body:not(:has(.app.lg))::before { background: var(--bg); }
 .top { box-shadow: 0 0 0 100vmax var(--vidrio-cromo); }
+/* el iPhone toma el color de la franja de la hora de lo que está pegado arriba, pero solo si es entero: con el encabezado de vidrio la dejaba
+   gris (capturas de Francois 2026-12-30). Esta línea fina del color de la veta se lo da, y se funde con la franja */
+body:has(.top:not(.top-inicio))::after { content: ""; position: fixed; inset: 0 0 auto; z-index: 13; height: 4px; background: var(--cabeza, transparent); pointer-events: none; }
 /* Inicio: el logo va directo sobre el fondo, sin franja, y se va con la página al bajar (Franco 2026-12-28) */
 .top.top-inicio { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; clip-path: none; }
 .top-inicio > * { --hp: 0; }
@@ -2114,7 +2190,9 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .alt-nueva { border-color: var(--linea-campo); }
 .exz-grid .exz-card { background: var(--surface); border-color: transparent; }
 /* resumen: rojo lo que faltó y verde los récords (Italo 2026-12-23), sin contorno */
-.res-pag > .card:is(.res-falta, .res-recs) { border-color: transparent; }
+.res-pag > .card { display: block; padding: var(--e3) var(--e4); border-radius: var(--r-tarjeta); }
+/* un enlace nunca sale con el azul o el morado del navegador (Francois 2026-12-30) */
+:where(main.app, .sheet) :where(a:not(.btn)) { color: var(--accent); }
 .res-cab { border-top: 0; }
 .res-cab .eyebrow { display: block; }
 .res-cab .eyebrow::first-letter { text-transform: uppercase; }
@@ -2312,9 +2390,9 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 /* adentro de la página, los controles y los tonos son un velo sobre el vidrio */
 :root[data-acabado="vidrio"] main.app { --surface: rgba(255, 255, 255, .10); --surface-2: rgba(255, 255, 255, .13); }
 :root[data-acabado="vidrio"]:is([data-theme="light"], [data-theme="ash"]) main.app { --surface: rgba(255, 255, 255, .50); --surface-2: color-mix(in srgb, var(--ink) 8%, transparent); }
-:root[data-acabado="vidrio"] :is(.hoy-c, .inicio-seccion, .exc, .rut-list, .recup, .cuenta-grupo, .cuenta > .card, main.app > .card, .sem-dia:not(.sel), #x) { border: 1px solid var(--vidrio-borde); }
-:root[data-acabado="vidrio"] :is(.hoy-c, .inicio-seccion, .exc, .rut-list, .recup, .cuenta-grupo, .cuenta > .card, main.app > .card, .sem-dia) { box-shadow: var(--vidrio-brillo), var(--vidrio-panel-sombra); }
-:root[data-acabado="vidrio"] :is(.hoy-c, .inicio-seccion, .exc, .rut-list, .recup, .cuenta > .card, .sem-dia) {
+:root[data-acabado="vidrio"] :is(.hoy-c, .inicio-seccion, .exc, .rut-list, .recup, .cuenta-grupo, .cuenta > .card, main.app > .card, .hs-card, .res-pag > .card, .sem-dia:not(.sel), #x) { border: 1px solid var(--vidrio-borde); }
+:root[data-acabado="vidrio"] :is(.hoy-c, .inicio-seccion, .exc, .rut-list, .recup, .cuenta-grupo, .cuenta > .card, main.app > .card, .hs-card, .res-pag > .card, .sem-dia) { box-shadow: var(--vidrio-brillo), var(--vidrio-panel-sombra); }
+:root[data-acabado="vidrio"] :is(.hoy-c, .inicio-seccion, .exc, .rut-list, .recup, .cuenta > .card, .hs-card, .res-pag > .card, .sem-dia) {
   -webkit-backdrop-filter: var(--vidrio-tarjeta-desenfoque);
   backdrop-filter: var(--vidrio-tarjeta-desenfoque);
 }
@@ -2394,6 +2472,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="muneco-3d-datos.js?v=__VERSION__"></script>
 <script src="muneco-3d.js?v=__VERSION__"></script>
 <script src="parecido.js?v=__VERSION__"></script>
+<script src="reparto.js?v=__VERSION__"></script>
 <script src="armar-rutina.js"></script>
 <script src="instalar.js"></script>
 <script src="fuentes.js?v=__VERSION__"></script>
@@ -3095,7 +3174,7 @@ const empLibreBoton = (clase = 'ghost') => `<button class="btn ${clase} block em
 function empSheet() {
   // agrupadas por día de la semana desde hoy, con el día como título (Italo 2026-12-13: puede haber más de una rutina por día);
   // una rutina de varios días sale en cada uno; las que no tienen día van al final, en «Sin día»
-  const hoy = hoyDia(), dias = x => x.adap ? [x.adap.d] : x.auto ? [semRecup()] : semDiasDe(x.id).filter(d => semIds(d).includes(x.id));
+  const hoy = hoyDia(), dias = x => x.adap ? [x.adap.d] : x.auto ? [semRecup()] : [0, 1, 2, 3, 4, 5, 6].filter(d => semDe(d).includes(x.id));
   const conEx = RUT.map((x, k) => [x, k]).filter(([x, k]) => x.slots.length && !x.libre && !(x.auto && comDiaConRut() && !enCurso(k)));
   const grupos = [...Array.from({ length: 7 }, (_, i) => (hoy + i) % 7).map(d => [d === hoy ? `Hoy · ${SEM_L[d]}` : SEM_L[d], conEx.filter(([x]) => dias(x).includes(d)), d]),
     ['Sin día', conEx.filter(([x]) => !dias(x).length)]].filter(([, xs]) => xs.length);
@@ -3400,6 +3479,7 @@ function render() {
   ${S.carDe && RUT.some(r => r.id === S.carDe) ? carElegirSheet() : ''}
   ${S.carF ? carSheet() : ''}
   ${S.adF ? adaptaSheet() : ''}
+  ${S.semMueve ? semMueveSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.semAgrega != null ? semAgregaSheet() : ''}
   ${S.empVer ? empSheet() : ''}

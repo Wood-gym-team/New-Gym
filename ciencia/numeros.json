@@ -8,7 +8,8 @@
   "app/segundos.js",
   "app/cardio.js",
   "app/rachas.js",
-  "app/adaptar.js"
+  "app/adaptar.js",
+  "app/reparto.js"
  ],
  "no_son_ciencia": [
   "SEG_LIBRE",
@@ -22,7 +23,8 @@
   "TIEMPO_MIN",
   "TIEMPO_MAX",
   "SIN_TOPE",
-  "TIEMPOS"
+  "TIEMPOS",
+  "APP_NOMBRE"
  ],
  "numeros": [
   {
@@ -310,17 +312,37 @@
   },
   {
    "id": "dias",
-   "que": "En qué días van las rutinas",
-   "valor": "Repartidos en la semana",
-   "estado": "persona",
+   "que": "En qué día va cada rutina",
+   "valor": "Una por día, y piernas nunca dos días seguidos si se puede evitar",
+   "estado": "criterio",
    "fuentes": [
+    "sousa2024",
+    "yang2018",
+    "pelland2026",
+    "dosveces2022",
+    "bartolomei2023"
+   ],
+   "codigo": {
+    "app/temporada.js": "const TEMP_DIAS = { 1: [0], 2: [0, 3]",
+    "app/reparto.js": "const PESA = { piernas: 100, resto: 12, junto: 2, orden: 1, fuera: 6, hoy: 4, mover: 3 };"
+   },
+   "nota": "Las piernas piden de 48 a 72 horas de descanso; el tren superior suele estar listo en 24. Entrenar dos veces en un día no da más músculo, así que la app nunca lo propone. Cuánto pesa cada regla es criterio, y puedes mover los días.",
+   "en_app": true
+  },
+  {
+   "id": "dias_max",
+   "que": "Cuántos días por semana ofrece el plan",
+   "valor": "De 2 a 6; siempre queda uno libre",
+   "estado": "criterio",
+   "fuentes": [
+    "acsm2026",
     "pelland2026"
    ],
    "codigo": {
-    "app/temporada.js": "const TEMP_DIAS = { 2: [0, 3]"
+    "app/temporada.js": "const DIAS_MAX = 6;"
    },
-   "nota": "Con las mismas series, cuántos días entrenas casi no cambia el tamaño. Qué días son es criterio; puedes moverlos.",
-   "en_app": true
+   "nota": "La ACSM recomienda trabajar cada músculo al menos 2 veces por semana, y con las mismas series más días no dan más músculo.",
+   "en_app": false
   },
   {
    "id": "racha",
@@ -392,7 +414,8 @@
     "pelland2026"
    ],
    "codigo": {
-    "app/adaptar.js": "const PISO_SEM = 4;"
+    "app/adaptar.js": "const PISO_SEM = 4;",
+    "app/armar-rutina.js": "const MINIMO = 4;"
    },
    "nota": "Es el mínimo recomendado para quien tiene poco tiempo, no un ideal.",
    "en_app": true
@@ -502,21 +525,6 @@
    },
    "nota": "En gente entrenada, elegir los ejercicios dio fuerza y músculo parecidos a un plan fijo. Son estudios chicos y de pocas semanas.",
    "en_app": true
-  },
-  {
-   "id": "dias_orden",
-   "que": "Qué días propone la app para completar tu semana",
-   "valor": "Los libres, partiendo por lunes, miércoles y viernes",
-   "estado": "criterio",
-   "fuentes": [
-    "pelland2026",
-    "yang2018"
-   ],
-   "codigo": {
-    "app/temporada.js": "const DIAS_ORDEN = [0, 2, 4, 1, 3, 5, 6];"
-   },
-   "nota": "Con las mismas series, qué días entrenas casi no cambia el resultado. Es solo un punto de partida: los eliges tú.",
-   "en_app": false
   },
   {
    "id": "cardio_oms",

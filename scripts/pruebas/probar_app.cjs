@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 const { crear, USUARIO } = require('./servidor.cjs');
+const { medir, malos } = require('./medir_textos.cjs');
 const APP = path.resolve(process.env.APP || path.join(__dirname, '../../app'));
 const igual = (a, b, que) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${que}: se esperaba ${JSON.stringify(b)} y dio ${JSON.stringify(a)}`); };
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -49,7 +50,7 @@ const semanaDe5 = async (pg, dia, hechas, dias, min, casa) => {
   await pg.clock.setFixedTime(f); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO), 'leer');
   return pg.evaluate(async ([hechas, dias, min, casa]) => {
     for (const s of await DB.sesiones.listar({ desde: lunesDe(new Date()).toISOString() })) for (const x of HISTORIA.filter(x => x.sesion_id === s.id)) await DB.series.borrar(x.id);
-    act('tempAbrir'); for (const v of ['modo:app', 'obj:musculo', 'nivel:intermedio', 'sem:24', 'min:60']) act('tempPon', v); S.tempF.ds = [...TEMP_DIAS[5]]; act('tempCrear'); await cola;
+    await recargarRegistro(); act('tempAbrir'); for (const v of ['modo:app', 'obj:musculo', 'nivel:intermedio', 'sem:24', 'min:60']) act('tempPon', v); S.tempF.n = 5; act('tempCrear'); await cola; adaptaPoner(null);
     const dd = [0, 1, 2, 3, 4, 5, 6].filter(d => semIds(d).length), base = lunesDe(new Date());
     for (const d of dd.slice(0, hechas)) { const r = RUT.find(x => x.id === semIds(d)[0]), t = new Date(+base + d * 864e5 + 9 * 36e5), ses = await DB.sesiones.iniciar({ rutina_id: r.id, rutina_nombre: r.name, inicio: t.toISOString() }); let i = 0;
       for (const d of r.slots) for (let n = 1; n <= d.sets; n++) await DB.series.agregar({ id: nuevoId(), sesion_id: ses.id, ejercicio_id: d.alts[0], slot_id: d.id, posicion: 1, numero: n, peso: 20, unidad: 'kg', reps: 10, rir: 1, hecha_en: new Date(+t + i++ * 18e4).toISOString() }); }
@@ -57,7 +58,7 @@ const semanaDe5 = async (pg, dia, hechas, dias, min, casa) => {
     const guardadas = () => JSON.stringify(RUT.filter(r => !interna(r)).map(r => r.slots)), antes = guardadas(), pool = adaptaFalta(), w = weekly(false);
     act('adAbrir'); S.adF.dias = dias; S.adF.min = min; render(); const p = adaptaReparto(dias, min); act('adPoner'); await cola;
     const rs = RUT.filter(r => r.adap), series = rs.flatMap(r => r.slots).reduce((a, d) => { a[d.id] = (a[d.id] || 0) + d.sets; return a; }, {}); act('tab', 'inicio'); render();
-    return { dias: [...new Set(rs.map(r => r.adap.d))].join(), tiempo: p.dias.every(y => y.t <= min + 1), tope: p.dias.every(y => Object.values(y.mus).every(v => v <= 10)), piso: p.mus.every(x => x.va >= Math.min(4, x.meta)), igual: guardadas() === antes,
+    return { dias: [0, 1, 2, 3, 4, 5, 6].filter(d => adaptaLibre(d) && semDe(d).length).join(), uno: [0, 1, 2, 3, 4, 5, 6].every(d => semDe(d).length < 2), tiempo: p.dias.every(y => y.t <= min + 1), tope: p.dias.every(y => Object.values(y.mus).every(v => v <= 10)), piso: p.mus.every(x => x.va >= Math.min(4, x.meta)), igual: guardadas() === antes,
       sinPend: !RUT.some(r => r.auto && !r.adap) && !Object.keys(PEND).length, hoy: document.querySelector('.hoy-c h2').textContent.length > 3 && !!document.querySelector('.hoy-c [data-a="empGo"]'),
       deMas: rs.flatMap(r => r.slots).reduce((a, d) => a + d.sets, 0) > pool.reduce((a, x) => a + x.n, 0), atrasados: p.mus.filter(x => (w[x.m] || 0) < 1 && pool.some(q => q.e.p.includes(x.m))).every(x => x.va > 0), lugares: [...new Set(rs.map(r => r.adap.k))].sort().join(),
       det: p.dias.map(y => [y.d, Math.round(y.t), y.items.map(i => i.d.alts[0] + ':' + i.n).join(' ')]), mus: p.mus.map(x => `${x.m} ${x.ya}>${x.va}/${x.meta}`).join(' '), queda: p.queda };
@@ -526,15 +527,21 @@ const PRUEBAS = {
     await pg.locator('.car[data-car="b"] [data-a="rutNew"]').tap(); await pg.locator('[data-a="crearManual"]').tap(); igual(await pg.locator('.ed-pagina [data-a="carElegir"] b').textContent(), 'Fuerza', 'la nueva ya dice su carpeta');
     await pg.evaluate(() => { act('rutCancelar'); }); igual([await ver(), await pg.evaluate(() => Object.keys(S.rutCarpeta).length)], [[0, n], n], 'cancelarla no deja nada');
   },
-  async 'la semana: cada ficha muestra sus rutinas en dos líneas y se puede arrastrar cada nombre'({ pg }) {
+  async 'la semana: el nombre cabe en su ficha, con varias rutinas dice cuántas, y se mueve arrastrando o con «Mover»'({ pg }) {
     await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes');
     const ficha = d => pg.evaluate(d => { const e = document.querySelector(`.sem-dia[data-sem="${d}"]`); return [...e.querySelectorAll('.sem-chip, .sem-mas, .sem-nada')].map(x => x.textContent); }, d);
     const [a, b] = await pg.evaluate(() => { RUT.push({ id: 'vacia', name: 'Rutina nueva', last: null, slots: [] }); const r = RUT.filter(x => !interna(x)); semCump = d => d === 5 ? 'ok' : null;
-      S.semana = [[r[0].id, r[1].id], r.slice(0, 3).map(x => x.id), [], ['vacia'], [], [], [r[0].id, r[1].id]]; S.semRecup = 6; act('tab', 'hoy'); act('semVer', '7'); return r.map(x => x.name); });
-    igual([await ficha(0), await ficha(1), await ficha(2), await ficha(5), await ficha(6)], [[a, b], [a, '+2 más'], ['Libre'], ['Entrenado'], ['2 rutinas', 'Series pendientes']], 'nombres de cada ficha');
+      S.semana = [[r[0].id], [r[1].id], [], ['vacia'], [], [], [r[0].id, r[1].id]]; S.semRecup = 6; act('tab', 'hoy'); act('semVer', '7'); return r.map(x => x.name); });
+    igual([await ficha(0), await ficha(1), await ficha(2), await ficha(5), await ficha(6)], [[a], [b], ['Libre'], ['Entrenado'], ['2 rutinas', 'Pendientes']], 'nombres de cada ficha');
     igual(await pg.evaluate(() => [0, 3].map(d => { const e = document.querySelector(`.sem-dia[data-sem="${d}"]`); return [!!e.querySelector('.sem-fig'), !!e.querySelector('.sem-pesa')]; })), [[true, false], [false, true]], 'una rutina sin ejercicios muestra la pesa');
-    const id = await pg.evaluate(() => semIds(0)[1]);
-    await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="0,${id}"]`), await centro(pg, '.sem-dia[data-sem="2"]')); igual([await ficha(0), await ficha(2)], [[a], [b]], 'se lleva solo la segunda');
+    const id = await pg.evaluate(() => semIds(0)[0]);
+    await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="0,${id}"]`), await centro(pg, '.sem-dia[data-sem="2"]')); igual([await ficha(0), await ficha(2)], [['Libre'], [a]], 'pasa al día libre');
+    await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="2,${id}"]`), await centro(pg, '.sem-dia[data-sem="1"]')); igual([await ficha(1), await ficha(2)], [[a], [b]], 'si el día tiene otra, se cambian: nunca quedan dos');
+    await pg.click('#avisoBreve button'); igual([await ficha(1), await ficha(2)], [[b], [a]], 'y se deshace');
+    // lo mismo sin arrastrar: Mover, Editar y Quitar con palabras
+    await pg.click('.sem-dia[data-sem="2"]'); igual(await pg.evaluate(() => [...document.querySelectorAll('.rut-hace .btn')].map(b => b.textContent)), ['Mover', 'Editar', 'Quitar'], 'a la vista');
+    await pg.click('.rut-hace [data-a="semMueve"]'); await espera(400); await pg.click('[data-a="semMueveA"][data-v="4"]'); igual([await ficha(2), await ficha(4), await pg.evaluate(() => S.semDia)], [['Libre'], [a], 4], 'con el botón');
+    await pg.click('.rut-hace [data-a="semSaca"]'); igual([await ficha(4), await pg.evaluate(id => RUT.some(r => r.id === id), id)], [['Libre'], true], 'quitarla del día no la borra');
     await arrastrar(pg, await centro(pg, '.sem-rec'), await centro(pg, '.sem-dia[data-sem="4"]')); igual(await pg.evaluate(() => semRecup()), 4, 'Series pendientes cambia de día');
   },
   // Franco 2026-12-24: al tocar un día vacío se puede agregar un entrenamiento
@@ -1118,7 +1125,7 @@ const PRUEBAS = {
   async 'temporada: parte en la casa y a las dos semanas pasa al gimnasio sin perder nada'({ pg }) {
     const r = await pg.evaluate(async () => {
       act('tempAbrir'); act('lugAbrir', 'base'); act('lugIr', 'casa'); act('lugCerrar');
-      for (const v of ['modo:app', 'obj:musculo', 'nivel:intermedio', 'sem:24']) act('tempPon', v); S.tempF.ds = [...TEMP_DIAS[3]];
+      for (const v of ['modo:app', 'obj:musculo', 'nivel:intermedio', 'sem:24']) act('tempPon', v); S.tempF.n = 3;
       act('tempCrear'); const t = S.temporada, suyas = () => t.rut.map(id => RUT.find(r => r.id === id));
       const enCasa = suyas().every(r => r.slots.length > 2 && r.slots.every(d => EX[d.alts[0]].casa)), dias = S.semana.map(x => x.length).join('');
       const meta = JSON.stringify(META);
@@ -1170,7 +1177,7 @@ const PRUEBAS = {
     igual(await pg.evaluate(async () => {
       const sin = S.temporada; act('tempTipo', 'minima'); act('tab', 'hoy'); const l = () => document.querySelector('.sem-lin').textContent, x = [sin, S.temporada, /1 serie por ejercicio.*falta de tiempo/.test(l()), /semana corta/i.test(document.body.textContent)];
       document.querySelector('[data-a="semNormal"]').click(); await cola; x.push(semTipo(), /Cambió tu semana/.test(l())); document.querySelector('.sem-lin button').click(); x.push(!!document.querySelector('.ad-sheet .ad-dias'), /cansad|casi sin tiempo/i.test(document.body.textContent)); document.querySelector('.ad-sheet [data-v="suave"]').click(); x.push(semTipo(), !document.querySelector('.ad-sheet')); act('semNormal');
-      act('tempAbrir'); act('tempCrear'); await cola; const n = RUT.length; x.push(/Lo creaste el/.test(document.querySelector('.temp-pag').textContent), !!document.querySelector('[data-a="tempTerminar"]')); act('tempTerminar'); act('tempTerminar', 'si'); await cola; return [...x, S.temporada, RUT.length === n];
+      act('tempAbrir'); act('tempCrear'); await cola; const n = RUT.length; x.push(/Semana 1 de/.test(document.querySelector('.temp-pag').textContent), !!document.querySelector('[data-a="tempTerminar"]')); act('tempTerminar'); act('tempTerminar', 'si'); await cola; return [...x, S.temporada, RUT.length === n];
     }), [null, null, true, false, 'normal', true, true, false, 'suave', true, true, true, null, true], 'plan y semana');
   },
   async 'temporada: la descarga llega cada 8, se adelanta y se posterga; quien empieza no la tiene'({ pg }) {
@@ -1210,10 +1217,10 @@ const PRUEBAS = {
   },
   async 'temporada: cada rutina en su lugar, todas a otro de un toque, y de vuelta tal como estaban'({ pg }) {
     const crea = n => pg.evaluate(async n => {
-      act('tempAbrir'); act('tempPon', 'modo:app'); act('tempPon', 'nivel:intermedio'); act('lugAbrir', 'base'); act('lugIr', 'parque'); act('lugCerrar'); S.tempF.ds = [...TEMP_DIAS[n]]; render();
-      const uno = document.querySelectorAll('.temp-lug').length; act('tempPon', 'lugVer:1'); return [uno, document.querySelectorAll('.temp-lug').length];
+      act('tempAbrir'); act('tempPon', 'modo:app'); act('tempPon', 'nivel:intermedio'); act('lugAbrir', 'base'); act('lugIr', 'parque'); act('lugCerrar'); S.tempF.n = n; render();
+      const uno = document.querySelectorAll('.temp-dia .lug-b').length; act('tempPon', 'lugar:casa'); const dos = [document.querySelectorAll('.temp-dia .lug-b').length, new Set(tempSemanaDe(S.tempF).map(x => x.lug)).size]; act('tempPon', 'lugar:casa'); return [uno, ...dos];
     }, n);
-    igual(await crea(3), [0, 4], 'con 3 días también se puede, una fila por rutina'); igual(await crea(4), [0, 5], 'con 4');
+    igual(await crea(3), [0, 3, 2], 'con dos lugares, cada rutina dice el suyo y se usan los dos'); igual(await crea(4), [0, 4, 2], 'con 4');
     igual(await pg.evaluate(async () => {
       for (const n of ['Pierna A', 'Pierna B']) { act('lugAbrir', `nva:${n}`); act('lugIr', 'casa'); act('lugCerrar'); }
       act('tempCrear'); await cola; const mias = () => S.temporada.rut.map(id => RUT.find(r => r.id === id)), pie = () => mias().filter(r => /^Pierna/.test(r.name)), foto = () => JSON.stringify([mias().map(r => r.slots), mias().map(rutLugarDe)]);
@@ -1230,9 +1237,9 @@ const PRUEBAS = {
     }), Array(12).fill(true), 'ida y vuelta');
   },
   async 'lugar: la persona agrega el suyo con su equipo, lo usa en el plan y no lo puede quitar mientras lo usa'({ pg }) {
-    await pg.evaluate(() => { act('tempAbrir'); act('tempPon', 'modo:app'); act('lugAbrir', 'base'); act('lugOtro'); }); await pg.fill('#lugNom', 'Hotel <b>'); await pg.locator('[data-a="lugCrear"]').tap();
+    await pg.evaluate(() => { act('tempAbrir'); act('tempPon', 'modo:app'); act('lugOtro'); }); igual(await pg.evaluate(() => /hotel|trabajo/i.test(document.querySelector('.temp-pag').innerHTML)), false, 'sin ejemplos ajenos'); await pg.fill('#lugNom', 'Hotel <b>'); await pg.locator('[data-a="lugCrear"]').tap();
     igual(await pg.evaluate(async () => {
-      const k = Object.keys(S.lugares).find(k => S.lugares[k].n), x = [lugarDe(k).n]; act('lugEq', `${k}:mancuernas`); x.push(S.lugares[k].n, S.lugares[k].eq.join()); act('lugIr', k); act('lugCerrar'); act('tempCrear'); await cola;
+      const k = Object.keys(S.lugares).find(k => S.lugares[k].n), x = [lugarDe(k).n]; act('lugEq', `${k}:mancuernas`); x.push(S.lugares[k].n, S.lugares[k].eq.join()); act('lugAbrir', 'base'); act('lugIr', k); act('lugCerrar'); act('tempCrear'); await cola;
       const rs = tempRuts(); x.push(rs.every(r => rutLugarDe(r) === k && r.slots.every(d => lugarOk(k, EX[d.alts[0]]))), rs.some(r => r.slots.some(d => EX[d.alts[0]].eq === 'Mancuernas')));
       act('lugQuitar', k); x.push(!!S.lugares[k]); act('tab', 'hoy'); act('planLug'); act('lugAbrir', 'todas'); act('lugIr', 'casa'); act('lugQuitar', k); await cola; const a = await DB.ajustes.leer(); x.push(!a.lugares[k]); act('tempVolver'); x.push(tempRuts().length); return x;
     }), ['Hotel b', 'Hotel b', 'casa,mancuernas', true, true, true, true, 3], 'lugar propio');
@@ -1247,7 +1254,7 @@ const PRUEBAS = {
   // Lo que pidió Franco el 2026-12-29 al ver la planificación
   async 'temporada: el formulario muestra las descargas con fecha, el tiempo que sea y lleva a Planificación en Entrenamiento'({ pg }) {
     const f = await pg.evaluate(() => {
-      act('tab', 'hoy'); const tarjeta = document.querySelector('main [data-a="tempAbrir"]').textContent; act('tempAbrir'); act('tempPon', 'modo:app'); S.tempF.ds = [...TEMP_DIAS[4]];
+      act('tab', 'hoy'); const tarjeta = document.querySelector('main [data-a="tempAbrir"]').textContent; act('tempAbrir'); act('tempPon', 'modo:app'); S.tempF.n = 4;
       const fechas = () => document.querySelectorAll('.desc-fs > span').length, x = [/Crear mi plan/.test(tarjeta), document.querySelector('h1').textContent, S.tempF.min, fechas()];
       act('tempPon', 'nivel:intermedio'); act('tempPon', 'sem:52'); x.push(fechas()); act('tempPon', 'desc:4'); x.push(fechas(), (act('tempRutaVer'), document.querySelectorAll('.temp-res .ruta .otra').length), /Bloque|Normal/.test(document.querySelector('.temp-res .ruta').textContent)); act('tempRutaVer'); return x;
     });
@@ -1260,7 +1267,7 @@ const PRUEBAS = {
     // si vuelve a escribir al tiro, el dibujo que quedó pendiente no borra el número nuevo
     await pg.evaluate(() => { const c = document.querySelector('[data-tmin]'); c.value = '35'; c.dispatchEvent(new Event('change', { bubbles: true })); c.focus(); c.value = '4'; c.dispatchEvent(new Event('input', { bubbles: true })); }); await pg.waitForTimeout(400); igual(await pg.locator('[data-tmin]').inputValue(), '4', 'lo que se está escribiendo no se borra');
     await pg.fill('[data-tmin]', '40'); await pg.click('[data-a="tempCrear"]'); // el toque al botón no se pierde por salir de la casilla
-    igual(await pg.evaluate(() => [S.tab, S.pag ?? null, S.temporada.min, S.temporada.desc, /^\d+ .*al \d+ \w+Esta semana · Semana 1 de 52/.test(document.querySelector('.pl-cab').textContent), document.querySelectorAll('.sem-dia:not(.vacio)').length > 1, !!document.querySelector('.ruta')]), ['hoy', null, 40, 4, true, true, true], 'queda en Entrenamiento con su calendario');
+    igual(await pg.evaluate(() => [S.tab, S.pag ?? null, S.temporada.min, S.temporada.desc, /^\d+ .*al \d+ \w+Esta semana · Semana 1 de 52/.test(document.querySelector('.pl-cab').textContent), document.querySelectorAll('.sem-dia:not(.vacio)').length > 1, (act('planAbrir', 'cal'), !!document.querySelector('.ruta'))]), ['hoy', null, 40, 4, true, true, true], 'queda en Entrenamiento con su calendario');
     igual(await pg.evaluate(() => {
       const antes = rutMins(tempRuts()[0].slots), camino = document.querySelector('.ruta .aqui').textContent, txt = () => document.querySelector('.pl-cab').textContent;
       act('planIr', String(lunesHoy() + 21)); const x = [/Semanas 1 a 3.*Esta semana: \d+ .*al \d+/.test(camino), /Descarga · Semana 4/.test(txt()), /Hacerla completa/.test(document.querySelector('[data-a="tempTipo"]').textContent), +document.querySelector('.rut-meta').textContent.match(/~(\d+)/)[1] < antes, !!document.querySelector('.rut-list [data-a="rutEdit"]')];
@@ -1308,6 +1315,61 @@ const PRUEBAS = {
       const uno = DAY.map((d, si) => nS(si)).join(''); const abre = /poco tiempo/.test(document.querySelector('.ses-lugar').textContent); act('tempTipo', 'normal'); return [uno, abre, DAY.every((d, si) => nS(si) >= d.sets)];
     }), ['111111', true, true], 'desde la sesión');
   },
+  // ---------- Los errores que vio Francois entrenando (2026-12-30): propiedades del plan, no un caso ----------
+  async 'plan: nunca dos entrenamientos el mismo día, cabe en el tiempo, en un solo lugar y sin consejos contra lo que armó la app'({ pg }) {
+    for (const dia of [0, 2, 5]) { // creado un lunes, a mitad de semana y casi al final
+      const f = await pg.evaluate(d => +lunesDe(new Date()) + d * 864e5 + 10 * 36e5, dia); await pg.clock.setFixedTime(f);
+      igual(await pg.evaluate(() => {
+        const guarda = JSON.stringify([RUT, S.semana, S.lugares || {}, S.rutLugar || {}]), mal = [];
+        for (const min of [0, 45, 90]) for (const n of [2, 3, 4, 5, 6]) for (const lugs of [['gym'], ['parque', 'casa']]) for (const modo of ['app', 'mix']) {
+          const [r, sm, l, rl] = JSON.parse(guarda); RUT.splice(0, RUT.length, ...r); Object.assign(S, { semana: sm, lugares: l, rutLugar: rl, lugarBase: 'gym', temporada: null, adapta: null, tempF: null, semanas: {} });
+          act('tempAbrir'); Object.assign(S.tempF, { modo, min, n, obj: 'musculo', nivel: 'intermedio', lugs: [...lugs], mias: modo === 'app' ? [] : [RUT.find(x => !interna(x)).id] });
+          const id = [modo, min, n, lugs].join(' '), xs = tempSemanaDe(S.tempF);
+          if (xs.length !== n || new Set(xs.map(x => x.d)).size !== n) mal.push(`${id}: ${xs.length} sesiones`);
+          if (xs.some(x => x.app && x.slots.some(d => !lugarOk(x.lug, EX[d.alts[0]])))) mal.push(`${id}: un ejercicio que ahí no se puede`);
+          act('tempCrear'); const mira = (d, de) => { const ids = de(d); if (ids.length > 1) mal.push(`${id}: ${ids.length} el ${SEM_L[d]}`); if (min && modo === 'app' && ids.some(i => rutMins(RUT.find(r => r.id === i).slots) > min + 5)) mal.push(`${id}: dura más de ${min}`); };
+          for (let d = 0; d < 7; d++) { mira(d, semDe); mira(d, semIds); }
+          const cs = consejosDelPlan(); if (modo === 'app' && cs.some(c => c.k !== 'falta' || min !== 45 || n > 2)) mal.push(`${id}: se critica sola (${cs.map(c => c.t)})`);
+        }
+        return mal.slice(0, 5);
+      }), [], `creado el día ${dia}`);
+    }
+  },
+  async 'ningún texto se corta ni queda encima de otro en el plan, la semana, el resumen y los entrenamientos anteriores'({ pg }) {
+    const mal = [], mira = async que => { for (const width of [320, 390]) { await pg.setViewportSize({ width, height: 800 }); await pg.evaluate(() => render()); await espera(60); mal.push(...malos(await pg.evaluate(medir)).map(x => `${que} ${width}: ${x}`)); } };
+    const paso = async (que, f) => { await pg.evaluate(f); await mira(que); };
+    await paso('nombres largos', () => { RUT[0].name = 'Pecho · Hombro anterior · Tríceps largo'; RUT[1].name = 'Entrenamientoextralargosinespacios'; const [a, b, c] = RUT.map(r => r.id); S.semana = [[a, b], [b], [a, b, c], [a], [], [], [c]]; act('tab', 'hoy'); });
+    await paso('crear el plan', () => { act('tempAbrir'); act('tempPon', 'modo:app'); act('tempPon', 'n:5'); act('tempPon', 'lugar:casa'); act('tempPon', 'lugar:parque'); });
+    await paso('la semana del plan', () => act('tempCrear')); await paso('semanas y descargas', () => act('planAbrir', 'cal')); await paso('series por músculo', () => act('planAbrir', 'mus'));
+    await paso('adaptar', () => { act('adAbrir'); }); await paso('semana adaptada', () => { act('adPoner'); });
+    await paso('resumen', () => { S.logs = DAY.map((d, si) => ({ si, ex: exIdOf(si), w: 1000, r: 12, rir: 2 })); S.startAt = Date.now() - 75 * 60e3; act('finish'); });
+    igual(mal, [], 'textos');
+  },
+  async 'reparto: las piernas descansan un día entre medio y lo que ya hiciste cuenta'({ pg }) {
+    igual(await pg.evaluate(() => {
+      const P = { mus: { cuad: 6, isq: 4 } }, T = { mus: { pecho: 6, espalda: 6 } }, o = (rs, dias, x = {}) => Reparto.ordenar(rs, dias, x), junto = v => [0, 2].some(i => [0, 2].some(j => i !== j && Math.abs(v[i] - v[j]) === 1));
+      const a = o([P, T, P, T], [0, 1, 3, 4]), b = o([T, P], [3, 4, 5], { previas: { 2: { cuad: 8 } }, hoy: 2 });
+      return [new Set(a).size, junto(a), b[1] >= 4, o([T, P, T], [5]).filter(x => x != null).length];
+    }), [4, false, true, 1], 'reparto');
+  },
+  async 'plan: el formulario no pide qué días, solo cuántos, y cada lugar muestra su equipo'({ pg }) {
+    igual(await pg.evaluate(() => {
+      act('tempAbrir'); act('tempPon', 'modo:app'); const t = () => document.querySelector('.temp-pag, .pagina'), x = [document.querySelectorAll('.cuantos .fil-chip').length, /¿Qué días/.test(t().textContent)];
+      act('tempPon', 'n:5'); act('tempPon', 'lugar:parque'); act('tempPon', 'lugar:casa'); act('lugEq', 'casa:mancuernas');
+      const casa = [...document.querySelectorAll('.lug-f.on')].find(e => e.querySelector('b').textContent === 'Casa'); return [...x, S.tempF.n, S.tempF.lugs.includes('casa') && S.tempF.lugs.includes('parque'), casa.querySelector('[data-v="casa:mancuernas"]').getAttribute('aria-pressed'), lugarEq('parque').eq.includes('mancuernas')];
+    }), [5, false, 5, true, 'true', false], 'simple');
+  },
+  async 'el resumen compara con la vez anterior, celebra solo lo que pasó y las tarjetas de antes traen muñeco y duración'({ pg }) {
+    const k = await pg.evaluate(() => [...HIST].reverse().find(h => h.k >= 0).k);
+    const fin = async (mas, series) => { await pg.evaluate(([k, mas, series]) => { act('empGo', String(k)); }, [k]); await hasta(() => pg.evaluate(() => !S.home), 'entrar');
+      await pg.evaluate(([mas, series]) => { S.startAt = Date.now() - 40 * 60e3; DAY.forEach((d, j) => { for (let i = 0; i < Math.min(series, nS(j)); i++) { const L = EX[exIdOf(j)].last; S.si = j; S.draft = makeDraft(j); Object.assign(S.draft, { w: Math.max(0, (L?.w || 10) + mas), r: L?.r[0] || 10, rir: 2 }); marcarSerie(j); } }); act('finish'); }, [mas, series]); await espera(400);
+      return pg.evaluate(() => ({ t: document.querySelector('.res-cab h2').textContent, n: S.finRes.recs.length, cuerpo: document.querySelectorAll('.res-figs canvas').length, cols: document.querySelectorAll('.res-cols > span').length, comp: document.querySelector('.res-comp p')?.textContent, dias: document.querySelectorAll('.res-dias .ya').length > 0 })); };
+    const a = await fin(5, 9); igual([/récord/i.test(a.t), a.n > 0, a.cuerpo, a.cols > 1, /más/.test(a.comp), a.dias], [true, true, 2, true, true, true], 'mejor que antes');
+    await pg.evaluate(async () => { act('pagCerrar'); await cola; await recargarRegistro(); render(); });
+    const b = await fin(-5, 1); igual([b.n, /récord|superaste|subiste/i.test(b.t), /menos/.test(b.comp)], [0, false, true], 'peor que antes: no inventa');
+    await pg.evaluate(async () => { act('pagCerrar'); await cola; await recargarRegistro(); act('tab', 'hoy'); });
+    igual(await pg.evaluate(() => { const c = document.querySelectorAll('.hs-card'), ds = [...HIST].reverse(), t = c[1].textContent; return [c.length, c[0].querySelectorAll('canvas').length, /40 min.*Duración/.test(t), /récord/.test(t), /récord/.test(c[0].textContent)]; }), [3, 2, true, true, false], 'tarjetas');
+  },
   // ---------- Adaptar la semana y rutina con lugar fijo (Franco 2026-12-29) ----------
   async 'adaptar: de 5 días a 3, el lunes: reparte todo, respeta el tiempo y el tope por músculo, y no toca las rutinas'({ pg }) {
     const r = await semanaDe5(pg, 0, 0, [0, 2, 4], 75);
@@ -1339,9 +1401,9 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => [DAY.map(d => d.id + d.sets).join(), RUT[S.rut].adap.d, rutAdap(4).length, rutAdap(5).length]), [antes, 4, 1, 1], 'la misma sesión, y el sábado sigue');
     igual(await pg.evaluate(() => { S.adapta = { ...S.adapta, l: claveDia(lunesHoy() - 7) }; resetSession(true); rehacerPend(); return [!!adaptaHoy(), RUT.some(r => r.adap)]; }), [false, false], 'otra semana');
   },
-  async 'adaptar: con piernas siempre en la casa, el mismo día quedan separadas del gimnasio'({ pg }) {
+  async 'adaptar: con piernas siempre en la casa y un solo día, es una sola sesión en un solo lugar'({ pg }) {
     const r = await semanaDe5(pg, 4, 2, [4], 90, 'Pierna');
-    igual([r.tiempo, r.tope, r.lugares], [true, true, 'casa,gym'], 'una por lugar');
+    igual([r.tiempo, r.tope, r.uno, r.lugares.includes(',')], [true, true, true, false], 'un solo lugar y una sola sesión');
   },
   async 'lugar: una rutina siempre en la casa parte ahí sola, y un día se puede cambiar'({ pg }) {
     const r = await pg.evaluate(async () => {
@@ -1373,15 +1435,15 @@ const PRUEBAS = {
     }), [40, true, '0-1', true, true, 39, false, 39, false, 'casa', 39], 'rango; lo que cambió la persona vuelve con su lugar');
   },
   // Lo que pidió Francois el 2026-12-29: que arme la app, la persona o los dos, y poder cambiarlo sin perder nada
-  async 'plan: con mis rutinas elijo los días, creo una sin salir y los consejos no bloquean'({ pg }) {
+  async 'plan: marco mis rutinas, creo una sin salir y los consejos no bloquean'({ pg }) {
     igual(await pg.evaluate(async () => {
-      const nom = n => RUT.find(r => r.name === n).id; S.semana = semNorm([]); act('tempAbrir'); act('tempPon', 'modo:yo');
-      const sin = document.querySelector('[data-a="tempCrear"]').disabled; act('tempDia', `${nom('Pierna')}:1`); act('tempDia', `${nom('Pierna')}:4`);
+      for (const x of [...HISTORIA]) if (diaNum(new Date(x.hecha_en)) >= lunesHoy()) await DB.series.borrar(x.id); await recargarRegistro(); const nom = n => RUT.find(r => r.name === n).id; S.semana = semNorm([]); act('tempAbrir'); act('tempPon', 'modo:yo');
+      const sin = document.querySelector('[data-a="tempCrear"]').disabled; act('tempMia', nom('Pierna')); act('tempPon', 'n:2'); act('consAbrir', 'form');
       const consejo = document.querySelector('.cons')?.textContent.includes('pecho'), puede = !document.querySelector('[data-a="tempCrear"]').disabled;
       act('tempRutNueva'); act('pickOpen', 'new'); act('pickEx', 'press_banca_barra'); act('edClose'); const nueva = RUT.find(r => !interna(r) && r.slots.length === 1 && r.slots[0].alts[0] === 'press_banca_barra');
-      const sigue = S.pag === 'temporada' && !!S.tempF && tempAsig(S.tempF)[0].includes(nueva.id), real = JSON.stringify(S.semana.map((_, d) => semIds(d).length)); act('tempCrear'); await cola;
+      const sigue = S.pag === 'temporada' && !!S.tempF && S.tempF.mias.includes(nueva.id), real = JSON.stringify(S.semana.map((_, d) => semIds(d).length)); act('tempCrear'); await cola;
       const a = await DB.ajustes.leer(); return [sin, consejo, puede, sigue, real, S.semana.map(l => l.length).join(''), a.temporada.modo, a.temporada.rut ?? null, consejosDelPlan().some(c => c.k === 'falta')];
-    }), [true, true, true, true, '[0,0,0,0,0,0,0]', '1100100', 'yo', null, true], 'mis rutinas');
+    }), [true, true, true, true, '[0,0,0,0,0,0,0]', '1001000', 'yo', null, true], 'mis rutinas');
     // «Agregarlo» suma lo que falta, se puede deshacer, y «Lo quiero así» no vuelve a salir
     igual(await pg.evaluate(async () => {
       const c = consejosDelPlan().find(c => c.k === 'falta'), foto = () => JSON.stringify(tempRuts().map(r => r.slots.map(d => [d.alts[0], d.sets]))), antes = foto(); act('consPon', c.ms.join());
@@ -1392,10 +1454,10 @@ const PRUEBAS = {
   async 'plan: entre los dos, la app completa solo lo que falta y mis rutinas no cambian'({ pg }) {
     igual(await pg.evaluate(async () => {
       const id = RUT.find(r => r.name === 'Pierna').id, mia = JSON.stringify(RUT.find(r => r.id === id).slots); S.semana = semNorm([[id], [], [], [id]]); act('tempAbrir'); act('tempPon', 'modo:mix'); act('tempPon', 'min:0');
-      const ocupado = document.querySelector('[data-a="tempPon"][data-v="dia:0"]').disabled, libres = S.tempF.ds.every(d => ![0, 3].includes(d)); act('tempCrear'); await cola;
-      act('planMas'); const t = S.temporada, app = t.rut.map(i => RUT.find(r => r.id === i)), mus = tempPlan(app), plan = tempPlan();
-      return [ocupado, libres, JSON.stringify(RUT.find(r => r.id === id).slots) === mia, semIds(0)[0] === id && semIds(3)[0] === id, (mus.pecho || 0) >= 4 && (mus.espalda || 0) >= 4, (mus.cuad || 0) < 4, ['pecho', 'espalda', 'cuad'].every(m => plan[m] >= 4), document.body.textContent.includes('Tuyas y de la app')];
-    }), [true, true, true, true, true, true, true, true], 'mezcla');
+      act('tempPon', 'n:4'); const marcada = S.tempF.mias.join() === id, xs = tempSemanaDe(S.tempF), una = new Set(xs.map(x => x.d)).size === 4 && xs.length === 4; act('tempCrear'); await cola;
+      const t = S.temporada, app = t.rut.map(i => RUT.find(r => r.id === i)), mus = tempPlan(app), plan = tempPlan();
+      return [marcada, una, JSON.stringify(RUT.find(r => r.id === id).slots) === mia, tempRuts().filter(r => r.id === id).length === 1, (mus.pecho || 0) >= 4 && (mus.espalda || 0) >= 4, ['pecho', 'espalda', 'cuad'].every(m => plan[m] >= 4), [0, 1, 2, 3, 4, 5, 6].every(d => semDe(d).length < 2)];
+    }), [true, true, true, true, true, true, true], 'mezcla');
   },
   async 'plan: cambiar el objetivo rehace lo de la app, respeta lo que cambié yo y se deshace'({ pg }) {
     igual(await pg.evaluate(async () => {
@@ -1415,11 +1477,11 @@ const PRUEBAS = {
         ks(pon({ 0: [r(s('press_banca_barra', 8))], 2: [r(s('press_banca_barra', 8))], 4: [r(s('press_banca_barra', 8))] }), { nivel: 'principiante' }).includes('tope'), ks(pon({ 0: [r(s('press_banca_barra', 3))] }), { obj: 'fuerza' }).includes('fuerza'), ks(pon({ 0: [r(s('press_banca_barra', 3, [5, 8]))] }), { obj: 'fuerza' }).includes('fuerza')];
     }), ['', '', true, true, true, false], 'reglas');
     // al editar una rutina, el consejo sale ahí mismo
-    igual(await pg.evaluate(() => { const k = RUT.findIndex(r => r.name === 'Pierna'); act('rutEdit', String(k)); const antes = !!document.querySelector('.ed-pagina .cons'); act('edOpen', '0'); for (let i = 0; i < 5; i++) act('edSets', '1'); act('pickOpen', 'new'); act('pickEx', 'hack_smith'); act('edOpen', String(DAY.length - 1)); for (let i = 0; i < 5; i++) act('edSets', '1'); return [antes, document.querySelector('.ed-pagina .cons')?.textContent.includes('cuádriceps')]; }), [false, true], 'editando');
+    igual(await pg.evaluate(() => { const k = RUT.findIndex(r => r.name === 'Pierna'); act('rutEdit', String(k)); const antes = !!document.querySelector('.ed-pagina .cons'); act('edOpen', '0'); for (let i = 0; i < 5; i++) act('edSets', '1'); act('pickOpen', 'new'); act('pickEx', 'hack_smith'); act('edOpen', String(DAY.length - 1)); for (let i = 0; i < 5; i++) act('edSets', '1'); const cerrado = document.querySelector('.ed-pagina .cons')?.textContent; act('consAbrir', 'ed'); return [antes, /1 consejo/.test(cerrado) && !/cuádriceps/.test(cerrado), document.querySelector('.ed-pagina .cons').textContent.includes('cuádriceps')]; }), [false, true, true], 'editando: cerrado hasta tocarlo');
   },
   async 'temporada: rehacer las rutinas conserva las series sumadas y espera si hay una en curso'({ pg }) {
     igual(await pg.evaluate(async () => {
-      act('tempAbrir'); act('lugAbrir', 'base'); act('lugIr', 'casa'); act('lugCerrar'); for (const v of ['modo:app', 'nivel:intermedio', 'sem:24']) act('tempPon', v); S.tempF.ds = [...TEMP_DIAS[3]]; act('tempCrear');
+      act('tempAbrir'); act('lugAbrir', 'base'); act('lugIr', 'casa'); act('lugCerrar'); for (const v of ['modo:app', 'nivel:intermedio', 'sem:24']) act('tempPon', v); S.tempF.n = 3; act('tempCrear');
       const t = S.temporada; tempGuardar({ ...t, inicio: claveDia(lunesHoy() - 21) }); const A = ACTIV; ACTIV = { ...A, sem: new Map([[lunesHoy() - 7, { dias: new Set(), mus: { ...tempPlan() } }]]) };
       const ms = tempSubir(); act('tempSuma'); ACTIV = A; const mas = S.temporada.mas, series = () => tempRuts().reduce((a, r) => a + r.slots.reduce((x, d) => x + d.sets, 0), 0);
       S.lugarBase = 'gym'; const k = RUT.findIndex(r => r.id === t.rut[0]), antes = [S.rut, S.startAt]; S.rut = k; S.startAt = Date.now(); const espera = !tempOtroLugar(S.temporada); [S.rut, S.startAt] = antes;
@@ -2107,7 +2169,7 @@ const PRUEBAS = {
   },
   async 'el plan puede llevar cardio al final, y no cambia las series ni los pendientes'({ pg }) {
     const r = await pg.evaluate(async () => {
-      act('tempAbrir'); for (const v of ['modo:app', 'obj:musculo', 'nivel:intermedio', 'min:60']) act('tempPon', v); S.tempF.ds = [0, 2, 4];
+      act('tempAbrir'); for (const v of ['modo:app', 'obj:musculo', 'nivel:intermedio', 'min:60']) act('tempPon', v); S.tempF.n = 3;
       const sin = tempArmar(S.tempF); act('tempPon', 'cardio:20'); const con = tempArmar(S.tempF), largo = Math.max(...con.rutinas.map(minsArmado));
       act('tempCrear'); await cola; const rs = S.temporada.rut.map(id => RUT.find(x => x.id === id));
       rutLugarPoner(rs[0].id, 'casa'); const casa = Object.values(rutCambios(rs[0])).at(-1);

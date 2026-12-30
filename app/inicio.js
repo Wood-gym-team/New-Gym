@@ -49,8 +49,8 @@ function diasSemana() {
 // los días que tenían rutina, ya pasaron y no se entrenó. Si la rutina se hizo otro día no cuenta (rutSaltadas), ni si ese día se
 // entrenó otra cosa. Con la semana adaptada la persona ya lo resolvió: no se avisa.
 function diasSaltados() {
-  if (adaptaHoy()) return [];
-  const l = lunesHoy(), hoy = hoyDia(), xs = rutSaltadas().flatMap(({ r, n }) => semDiasDe(r.id).filter(d => d < hoy && !ACTIV.dias.has(l + d)).sort((a, b) => a - b).slice(-n));
+  const w = adaptaHoy(), l = lunesHoy(), hoy = hoyDia(); if (w) return w.mapa ? [0, 1, 2, 3, 4, 5, 6].filter(d => d < hoy && semDe(d).length && !ACTIV.dias.has(l + d)) : [];
+  const xs = rutSaltadas().flatMap(({ r, n }) => semDiasDe(r.id).filter(d => d < hoy && !ACTIV.dias.has(l + d)).sort((a, b) => a - b).slice(-n));
   return [...new Set(xs)].sort((a, b) => a - b);
 }
 const saltadosTxt = ds => !ds.length ? '' : ds.length === 1 ? `Te saltaste el ${SEM_L[ds[0]].toLowerCase()}` : `Te saltaste ${ds.length} días`;
@@ -73,9 +73,9 @@ function hoySiguiente(d) {
 // Qué ofrece «Hoy» (Franco 2026-12-26): las rutinas del día y, en su día, Series pendientes (si ese día tiene rutinas propias, va
 // dentro de ellas). Si ya entrenaste: la rutina del día que queda (x, queda) o la que dejaste a medias, bajo el 80 % de sus series.
 function hoyPlan(d) {
-  if (adaptaHoy()) { const x = rutAdap(d)[0], hecho = !!semCump(d); return { x, queda: hecho, hecho, medias: null }; }
+  if (adaptaHoy() && !adaptaHoy().mapa) { const x = rutAdap(d)[0], hecho = !!semCump(d); return { x, queda: hecho, hecho, medias: null }; }
   const auto = !comDiaConRut() && RUT.find(r => r.auto && r.slots.length);
-  const plan = semIds(d).map(id => RUT.find(r => r.id === id)).filter(r => r.slots.length);
+  const plan = semDe(d).map(id => RUT.find(r => r.id === id)).filter(r => r.slots.length);
   if (auto && d === semRecup()) plan.push(auto);
   if (!semCump(d)) return { x: plan[0] };
   const hoy = diaKey(new Date()), ses = HIST.filter(h => diaKey(h.f) === hoy), hechas = ses.map(h => RUT[h.k]);
@@ -209,7 +209,7 @@ function pagInicio() {
     : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
     : k === 'aviso' ? `<section class="inicio-seccion perfil-pag">${avisoContenido()}</section>`
     : k === 'guia' ? `<section class="inicio-seccion perfil-pag">${guiaContenido()}</section>`
-    : k === 'resumen' ? `<section class="res-pag">${resumenHtml(S.finRes, undefined, libPorGuardar() ? libBoton : '')}</section>`
+    : k === 'resumen' ? `<section class="res-pag${Date.now() - (S.resAbre || 0) < 1500 ? ' entra' : ''}">${resumenHtml(S.finRes, undefined, libPorGuardar() ? libBoton : '')}</section>`
     : k === 'informe' ? `<section class="res-pag">${S.hsVer ? resumenHtml(informeSesion(S.hsVer), '<button class="btn primary block" data-a="hsEditar">Ver detalle y editar</button>', libPorGuardar() ? libBoton : '') : ''}</section>`
     : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
   return `<header class="top top-sesion ed-cab">

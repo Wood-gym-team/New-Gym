@@ -27,6 +27,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/",
 "c": "texto completo"
 },
+"bartolomei2023": {
+"a": "Bartolomei Sandro 2023",
+"t": "experimento",
+"m": "24 hombres entrenados según el texto (12 y 10 en las tablas); press de banca, 8 series de 10",
+"r": "Las mismas 8 series en dos sesiones con 4 horas entre ellas: a los 15 minutos la potencia bajó 13 % y no 22 %, y a las 24 horas ya no había baja (con una sola sesión seguía 6,6 % abajo).",
+"l": "Mide la recuperación de 48 horas, no el crecimiento ni la fuerza a la larga. Pocas personas y un solo ejercicio.",
+"u": "https://doi.org/10.1080/02701367.2021.1939848",
+"c": "texto completo, con un lector de páginas"
+},
 "bazvalle2019": {
 "a": "Baz-Valle et al. 2019",
 "t": "estudio con personas",
@@ -187,6 +196,15 @@ const FUENTES = {
 "r": "De los ejercicios que comparó, la abducción acostado de lado fue el que más activó el glúteo medio (81% del máximo)",
 "l": "Se leyó el resumen.",
 "u": "https://pubmed.ncbi.nlm.nih.gov/19574661/",
+"c": "solo el resumen"
+},
+"dosveces2022": {
+"a": "J Sports Med Phys Fitness 2022",
+"t": "experimento",
+"m": "23 hombres entrenados, 8 semanas",
+"r": "Repartir las series en dos sesiones del mismo día dio un crecimiento parecido al de una sola sesión.",
+"l": "Solo se leyó el resumen, y no se encontraron los autores: la ficha nombra la revista. Hay que confirmarlos antes de citarlo por nombre.",
+"u": "https://pubmed.ncbi.nlm.nih.gov/33634677/",
 "c": "solo el resumen"
 },
 "edelburg2017": {
@@ -1126,12 +1144,16 @@ const NUMEROS = {
 ]
 },
 "dias": {
-"q": "En qué días van las rutinas",
-"v": "Repartidos en la semana",
-"e": "persona",
-"n": "Con las mismas series, cuántos días entrenas casi no cambia el tamaño. Qué días son es criterio; puedes moverlos.",
+"q": "En qué día va cada rutina",
+"v": "Una por día, y piernas nunca dos días seguidos si se puede evitar",
+"e": "criterio",
+"n": "Las piernas piden de 48 a 72 horas de descanso; el tren superior suele estar listo en 24. Entrenar dos veces en un día no da más músculo, así que la app nunca lo propone. Cuánto pesa cada regla es criterio, y puedes mover los días.",
 "f": [
-"pelland2026"
+"sousa2024",
+"yang2018",
+"pelland2026",
+"dosveces2022",
+"bartolomei2023"
 ]
 },
 "racha": {

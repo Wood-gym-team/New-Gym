@@ -56,6 +56,17 @@ La app se basa **100 % en la ciencia del deporte y la biomecánica** (Franco, 20
 
 25. **El efecto de vidrio (glassmorphism) es elegante, minimalista y translúcido, en toda la app y en los seis temas** (Francois, 2026-12-30). No tiene color propio: el tono lo pone el fondo que hay detrás. Sus rellenos van solo en blanco o negro translúcidos, con las variables `--vidrio-…` de `app/index.html`, **nunca** con `--bg`, `--surface` ni otro color del tema (así salió el azul marino que hubo que corregir). Una pantalla o ventana nueva usa esas variables, y se mira en un tema oscuro y uno claro antes de darla por lista. `probar_app.cjs` lo revisa.
 
+## Los errores que no se repiten
+
+El 2026-12-30 Francois creó un plan de verdad y encontró siete errores que ninguna prueba vio. Lo que falló y lo que se hace desde ahora:
+
+26. **Antes de escribir una regla de entrenamiento, pregúntate si un entrenador la recomendaría.** La app puso dos rutinas distintas en un día porque el código calzaba, no porque tuviera sentido, y una prueba lo daba por correcto. Si el resultado le parecería raro a un entrenador, está mal aunque todo pase.
+27. **Lo que arma rutinas o semanas se prueba con cientos de combinaciones**, no con un caso: días, minutos, lugares, quién arma y **qué día de la semana se crea**. Lo que se comprueba son reglas que nunca se rompen: una sesión por día, dentro del tiempo, ningún músculo olvidado, piernas con descanso.
+28. **Úsala como una persona antes de entregarla:** haz el recorrido completo en un celular de 390 y de 320 px, con nombres largos, a mitad de semana y con historial. Mira la captura: ¿se lee?, ¿se entiende qué hace cada botón?, ¿se puede deshacer?
+29. **El ejemplo de la persona no es el texto de la pantalla.** Si cuenta su caso, resuelve el problema general y que el suyo quepa dentro.
+30. **Pregunta lo mínimo y no hagas ruido.** Lo que cambia cada semana no se pide al principio. Los consejos y detalles van cerrados. Cada botón dice con palabras qué pasa al tocarlo.
+31. **No digas que algo quedó arreglado si no lo pudiste ver.** Lo que solo se comprueba en un iPhone o un Android se anota en «Pendientes abiertos» y se le dice a la persona.
+
 ## La bitácora es de solo agregar
 
 Nunca se edita ni se borra una entrada vieja, ni siquiera la propia. Si algo quedó mal, se agrega una entrada nueva que lo corrige. Las únicas secciones que sí se editan son **"En curso"** y **"Pendientes abiertos"**, porque son estado actual, no historia.

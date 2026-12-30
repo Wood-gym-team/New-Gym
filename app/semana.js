@@ -43,7 +43,7 @@ function semCump(d) {
   const k = diaKey(f), ses = HIST.filter(h => diaKey(h.f) === k); if (!ses.length) return null;
   const queda = semDe(d).reduce((a, id) => a + setsRut(RUT.findIndex(r => r.id === id)), 0);
   // en una semana adaptada, lo de hoy que ya se hizo no vuelve a salir: el plan es lo hecho más lo que queda
-  const plan = queda + (adaptaHoy() && d === hoyDia() ? ses.reduce((a, h) => a + (h.n || 0), 0) : 0);
+  const plan = queda + (adaptaHoy() && !adaptaHoy().mapa && d === hoyDia() ? ses.reduce((a, h) => a + (h.n || 0), 0) : 0);
   const pct = plan ? Math.min(1, ses.reduce((a, h) => a + (h.n || 0), 0) / plan) : ses.reduce((a, h) => a + h.sd, 0) / ses.length;
   return pct >= .8 ? 'ok' : 'mid';
 }
@@ -57,18 +57,20 @@ function semHtml() {
   const nom = id => { const r = RUT.find(x => x.id === id); return r ? sinPlan(r.name) : ''; };
   // el Comodín (lo que falta de la semana) va en su día, que parte en el domingo (Italo 2026-12-10)
   const auto = esta && RUT.find(x => x.auto && !x.adap);
-  // caben dos líneas de nombres. El Comodín siempre se ve: desde ahí se arrastra a otro día
+  // un nombre en hasta dos líneas; con más de una rutina se dice cuántas (dos nombres se encimaban, Francois 2026-12-30). El Comodín
+  // siempre se ve: desde ahí se arrastra a otro día
+  const mueve = d => esta && !(adaptaHoy() && d < hoyDia());
   const lineas = (d, ids, rec) => {
-    const mueve = esta && !RUT.some(x => x.adap && ids.includes(x.id)), chip = id => `<span class="sem-chip"${mueve ? ` data-chip="${d},${id}"` : ''}>${mueve ? esc(nom(id)) : esc(nom(id)).replace(' · ', ' ·<br>')}</span>`, mas = t => `<span class="sem-mas">${t}</span>`;
-    const l = rec ? [ids.length > 1 ? mas(`${ids.length} rutinas`) : ids.map(chip).join(''), `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${esc(rec.name)}</span>`]
-      : ids.length > 2 ? [chip(ids[0]), mas(`+${ids.length - 1} más`)] : ids.map(chip);
+    const chip = id => `<span class="sem-chip"${mueve(d) ? ` data-chip="${d},${id}"` : ''}>${esc(nom(id))}</span>`, mas = t => `<span class="sem-mas">${t}</span>`;
+    const l = rec ? [ids.length > 1 ? mas(`${ids.length} rutinas`) : ids.map(chip).join(''), `<span class="sem-chip sem-rec" data-chip="${d},${SEM_COMODIN}">${ids.length ? 'Pendientes' : esc(rec.name)}</span>`]
+      : ids.length > 1 ? [mas(`${ids.length} rutinas`)] : ids.map(chip);
     const con = l.filter(Boolean); return `<span class="sem-lista${con.length > 1 ? ' dos' : ''}">${con.join('')}</span>`;
   };
   const dia = d => {
-    const ids = dias[d], hizo = esta ? 0 : actSeries(planLunes() + d), mueve = esta && !RUT.some(x => x.adap && ids.includes(x.id)), rec = d === semRecup() && auto ? auto : null, nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])], cump = esta ? semCump(d) : hizo ? 'ok' : null;
+    const ids = dias[d], hizo = esta ? 0 : actSeries(planLunes() + d), rec = d === semRecup() && auto ? auto : null, nombres = [...ids.map(nom), ...(rec ? [rec.name] : [])], cump = esta ? semCump(d) : hizo ? 'ok' : null;
     return `<button class="sem-dia${d === hoy ? ' hoy' : ''}${d === sel ? ' sel' : ''}${nombres.length ? '' : ' vacio'}${cump ? ` cump-${cump}` : ''}" data-a="semVer" data-v="${d}" data-sem="${d}" aria-pressed="${d === sel}" aria-label="${SEM_L[d]} ${fechaCorta(planLunes() + d)}${d === hoy ? ', hoy' : ''}${cump ? (cump === 'ok' ? ', cumplido' : ', cumplido en parte') : ''}: ${nombres.length ? nombres.map(esc).join(', ') : hizo ? plural(hizo, 'serie', 'series') : 'libre'}">
       <span class="sem-n">${SEM_L[d]}</span><span class="sem-f">${fechaCorta(planLunes() + d)}</span>${cump ? `<svg class="sem-chk" viewBox="0 0 12 12" aria-hidden="true"><path d="${SEM_CHK[cump]}"/></svg>` : ''}
-      ${nombres.length ? `<span class="sem-arr"${mueve ? ` data-chip="${d},${SEM_TODO}"` : ''} data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])]) || `<span class="sem-pesa" aria-hidden="true">${ICONS.hoy}</span>`}</span>${lineas(d, ids, rec)}` : `<span class="sem-nada">${hizo ? plural(hizo, 'serie', 'series') : cump ? 'Entrenado' : planLunes() < lunesHoy() ? '–' : 'Libre'}</span>`}
+      ${nombres.length ? `<span class="sem-arr"${mueve(d) ? ` data-chip="${d},${SEM_TODO}"` : ''} data-nom="${esc(nombres.join(' · '))}">${semFig([...ids, ...(rec ? [rec.id] : [])]) || `<span class="sem-pesa" aria-hidden="true">${ICONS.hoy}</span>`}</span>${lineas(d, ids, rec)}` : `<span class="sem-nada">${hizo ? plural(hizo, 'serie', 'series') : cump ? 'Entrenado' : planLunes() < lunesHoy() ? '–' : 'Libre'}</span>`}
     </button>`;
   };
   const n = RUT.filter(r => !interna(r) && r.id !== S.edNueva).length;
@@ -92,19 +94,34 @@ function semAgregaSheet() {
     <button class="btn ${xs.length ? 'ghost' : 'primary'} block" data-a="rutNew">+ Crear rutina</button>
   </div></div>`;
 }
+// A qué día se pasa una rutina. Dice qué hay en cada uno: con otra rutina, se cambian entre ellas
+function semMueveSheet() {
+  const { d: de, id } = S.semMueve, solo = semSolo(), n = semNombre(id);
+  const fila = d => { const xs = semDe(d), ido = solo && !adaptaLibre(d); if (d === de || ido) return '';
+    return `<button class="lug-e sem-op" data-a="semMueveA" data-v="${d}"><span><b>${SEM_L[d]}${d === hoyDia() ? ', hoy' : ''}</b><small>${xs.length ? `Se cambia con ${esc(xs.map(semNombre).join(' y '))}` : 'Libre'}</small></span><span class="fold-chev" aria-hidden="true">›</span></button>`; };
+  return `<div class="sheet-bg" data-a="semMueveNo"><div class="sheet" data-a="noop" role="dialog" aria-label="Mover ${esc(n)}">
+    <h2>¿A qué día pasa ${esc(n)}?</h2><p class="small muted">${solo ? 'Solo por esta semana.' : 'Queda así todas las semanas.'} También puedes arrastrarla en el calendario.</p>
+    <div class="mueve-l">${[0, 1, 2, 3, 4, 5, 6].map(fila).join('')}</div>
+    <button class="btn ghost block" data-a="semMueveNo">Cancelar</button>
+  </div></div>`;
+}
+// Lo que se hace con la rutina de un día, con palabras y a la vista (Francois 2026-12-30: «eliminarla o editarla de manera fácil»)
+const semHace = (x, k, d) => `<div class="rut-hace"><button class="btn" data-a="semMueve" data-v="${d},${x.id}" aria-haspopup="dialog">Mover</button>${x.auto ? '' : `<button class="btn" data-a="rutEdit" data-v="${k}">Editar</button>`}<button class="btn" data-a="semSaca" data-v="${d},${x.id}">Quitar</button></div>`;
 // Eliminar una rutina con el basurero, siempre a la vista en su tarjeta (Franco 2026-12-27). Pregunta ahí mismo.
 const rutBorraHtml = x => `<div class="rut-borra"><div class="note warn" role="alert"><b>¿Eliminar «${esc(x.name)}»?</b> Tus entrenamientos anteriores se mantienen.</div>
         <div class="btn-row"><button class="btn ghost" data-a="rutBorrarNo">Cancelar</button><button class="btn danger" data-a="rutBorrar" data-v="${x.id}">Sí, eliminar</button></div></div>`;
 function viewInicio() {
+  const diasDe = id => [0, 1, 2, 3, 4, 5, 6].filter(d => (planEsta() ? semDe(d) : semIds(d)).includes(id));
   // Todas las rutinas en una sola lista, en el orden de la rotación; la que toca va marcada (Italo 2026-11-30).
   // sin "Día N" ni "Te toca" (Italo 2026-12-02): la persona decide qué entrena cada día
   const item = (x, k) => x.libre && !enCurso(k) ? '' : `<div class="rut-item${x.auto ? ' auto' : ''}${x.id === S.edNueva ? ' recien' : ''}" data-rut="${k}" data-id="${x.id}">
-      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${todas ? x.name : sinPlan(x.name)}</b><span class="rut-meta small muted">${x.auto && !x.adap && pendExTotal() ? `<span class="rut-pend-rojo">${pendExTotal()} serie${pendExTotal() > 1 ? 's' : ''} sin hacer</span>` : ''}<span>${x.slots.length ? `${x.slots.length} ejercicio${x.slots.length === 1 ? '' : 's'} · ~${rutMins(slotsDeSem(x))}\u00a0min` : 'Sin ejercicios'}</span>${todas && semDiasDe(x.id).length || enCurso(k) ? `<span>${todas ? semDiasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ') : ''}${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}${comDia(x, sel) && !enCurso(k) && comDiaN(x) ? `<span class="rut-com">${comDiaN(x)} serie${comDiaN(x) > 1 ? 's' : ''} pendiente${comDiaN(x) > 1 ? 's' : ''}</span>` : ''}</span></span></button>
-      <span class="rut-acts">${x.auto ? (x.adap || enCurso(k) ? '' : `<button class="rut-ed" data-a="comodinQuitar" aria-label="Quitar ${esc(x.name)} por esta semana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>`) : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${rutBorrable(k) && !enCurso(k) ? `<button class="rut-ed rut-bas" data-a="rutBorrar" data-v="${x.id}" aria-label="Eliminar ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5"/></svg></button>` : ''}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length && (esta || todas || enCurso(k)) ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
+      <button class="rut-go" data-a="${x.slots.length ? 'rutVer' : 'rutEdit'}" data-v="${k}" aria-expanded="${S.rutVer === k}">${rutFoco(x)}<span style="min-width:0"><b>${todas ? x.name : sinPlan(x.name)}</b><span class="rut-meta small muted">${x.auto && !x.adap && pendExTotal() ? `<span class="rut-pend-rojo">${pendExTotal()} serie${pendExTotal() > 1 ? 's' : ''} sin hacer</span>` : ''}<span>${x.slots.length ? `${x.slots.length} ejercicio${x.slots.length === 1 ? '' : 's'} · ~${rutMins(slotsDeSem(x))}\u00a0min` : 'Sin ejercicios'}</span>${todas && diasDe(x.id).length || enCurso(k) ? `<span>${todas ? diasDe(x.id).map(d => SEM_L[d].slice(0, 3)).join(', ') : ''}${enCurso(k) ? '<span class="rut-tag ok">En curso</span>' : ''}</span>` : ''}${comDia(x, sel) && !enCurso(k) && comDiaN(x) ? `<span class="rut-com">${comDiaN(x)} serie${comDiaN(x) > 1 ? 's' : ''} pendiente${comDiaN(x) > 1 ? 's' : ''}</span>` : ''}</span></span></button>
+      <span class="rut-acts">${enDia(x) ? '' : x.auto ? (x.adap || enCurso(k) ? '' : `<button class="rut-ed" data-a="comodinQuitar" aria-label="Quitar ${esc(x.name)} por esta semana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>`) : `<button class="rut-ed" data-a="rutEdit" data-v="${k}" aria-label="Editar ${x.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`}${rutBorrable(k) && !enCurso(k) && !enDia(x) ? `<button class="rut-ed rut-bas" data-a="rutBorrar" data-v="${x.id}" aria-label="Eliminar ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5"/></svg></button>` : ''}${enCurso(k) ? `<button class="rut-stop" data-a="finPedir" aria-label="Terminar ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/></svg></button>` : ''}${x.slots.length && (esta || todas || enCurso(k)) ? `<button class="rut-play${enCurso(k) ? ' curso' : ''}" data-a="rutGo" data-v="${k}" aria-label="${enCurso(k) ? 'Seguir' : 'Empezar'} ${x.name}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></button>` : ''}</span>
       ${S.rutBorra && S.rutBorra.id === x.id ? rutBorraHtml(x) : ''}
+      ${enDia(x) && !enCurso(k) && !(adaptaHoy() && !adaptaLibre(sel)) ? semHace(x, k, sel) : ''}
       ${S.rutVer === k && x.slots.length ? `<div class="rut-det">
-        ${x.adap ? '<p class="small muted rut-porque">Lo que te falta esta semana, repartido en los días que elegiste.</p>' : x.auto && !enCurso(k) ? `<p class="small muted rut-porque">La app la arma sola con lo que te falta esta semana para llegar a tus metas. Si no la quieres, quítala con la ✕.</p>` : ''}
-        ${x.adap ? '' : x.auto ? `<div class="rut-dias" role="group" aria-label="Día de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semRecup" data-v="${d}" aria-pressed="${semRecup() === d}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>` : x.libre ? '' : `<div class="rut-dias" role="group" aria-label="Días de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semTog" data-v="${d},${x.id}" aria-pressed="${semDiasDe(x.id).includes(d)}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>`}
+        ${x.adap ? '<p class="small muted rut-porque">Junta lo que te falta esta semana, en los días y el tiempo que elegiste.</p>' : x.auto && !enCurso(k) ? `<p class="small muted rut-porque">La app la arma sola con lo que te falta esta semana para llegar a tus metas. Si no la quieres, quítala con la ✕.</p>` : ''}
+        ${x.adap ? '' : x.auto ? `<div class="rut-dias" role="group" aria-label="Día de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semRecup" data-v="${d}" aria-pressed="${semRecup() === d}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>` : x.libre || !todas || adaptaHoy() ? '' : `<div class="rut-dias" role="group" aria-label="Días de ${esc(x.name)}">${DIAS_1.map((l, d) => `<button data-a="semTog" data-v="${d},${x.id}" aria-pressed="${semDiasDe(x.id).includes(d)}" aria-label="${SEM_L[d]}">${l}</button>`).join('')}</div>`}
         ${x.auto && !x.adap && pendExTotal() ? `<span class="eyebrow rut-pend-t rut-pend-rojo">Sin hacer en tus rutinas</span><ol class="rut-exs rut-pend rut-pend-rojo">${Object.entries(PEND_EX).map(([id, n]) => `<li><span>${esc((EX[id] || {}).n || id)}</span><span class="small nw">${n} serie${n > 1 ? 's' : ''}</span></li>`).join('')}</ol><span class="eyebrow rut-pend-t">Para recuperarlas</span>` : ''}
         ${x.libre ? '' : x.auto ? rutLugarHtml(x) : `<div class="rut-chips">${rutLugarHtml(x)}${carBtn(x)}</div>`}
         <ol class="rut-exs">${rutLista(x, tipoDe(x))}</ol>
@@ -113,6 +130,8 @@ function viewInicio() {
       </div>` : ''}
     </div>`;
   const esta = planEsta(), l = planLunes(), sel = semVista(), todas = sel === 7, delDia = todas ? null : new Set(semDelPlan()[sel]);
+  // en un día de esta semana, su rutina lleva Mover, Editar y Quitar; el lápiz y el basurero quedan en «Todas»
+  const enDia = x => esta && !todas && delDia.has(x.id) && (!x.auto || !!x.adap);
   const tipoDe = x => todas || x.auto ? 'normal' : semTipo(l), slotsDeSem = x => x.slots.map(d => ({ ...d, sets: serSem(d.sets, tipoDe(x)) }));
   // en un día: sus rutinas, más la que está en curso aunque no sea de ese día
   // el Comodín va en el domingo (o donde sea, si está en curso); no está entre "Todas" porque no es una rutina guardada
@@ -143,7 +162,11 @@ const SEMANA_ACC = {
   semVer(v) { S.semDia = +v; S.rutVer = null; if (planEsta() && semVacio(+v) && !semCump(+v)) S.semAgrega = +v; },
   semAgrega(v) { S.semDia = +v; S.semAgrega = +v; },
   semAgregaNo() { S.semAgrega = null; },
-  semAgregaPon(v) { const [d, id] = v.split(','); S.semAgrega = null; semPoner(id, +d); semGuardar(); },
+  semAgregaPon(v) { const [d, id] = v.split(','); S.semAgrega = null; if (semSolo()) { semMover(id, 7, +d); return; } semPoner(id, +d); semGuardar(); },
+  semMueve(v) { const [d, id] = v.split(','); S.semMueve = { d: +d, id }; },
+  semMueveNo() { S.semMueve = null; },
+  semMueveA(v) { const m = S.semMueve; S.semMueve = null; if (m) semMover(m.id, m.d, +v); },
+  semSaca(v) { const [d, id] = v.split(','); semSacar(id, +d); },
   semRecup(v) { semRecupPoner(+v); },
   semTog(v) { const [d, id] = v.split(','); if (semDiasDe(id).includes(+d)) semQuitar(id, +d); else semPoner(id, +d); semGuardar(); },
   rutBorrar(id) {

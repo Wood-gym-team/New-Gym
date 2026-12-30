@@ -9,18 +9,21 @@ function resumenSesion() {
   const r = RUT[S.rut] || {}, orden = viewOrder().filter(j => !cutSet().has(j) || logsFor(j).length);
   const plan = orden.reduce((t, j) => t + (slotCardio(DAY[j]) ? 0 : nS(j)), 0), ejs = [], mus = {};
   let vol = 0;
+  let reps = 0; const f0 = new Date(S.startAt || Date.now());
   S.logs.forEach(l => {
+    if (!esCardio(l.ex) && !serieEnSeg(l.ex, l.rir)) reps += l.r || 0;
     vol += kilosMovidos(l.ex, l.w, l.r, l.rir); (l.drops || []).forEach(dp => { vol += kilosMovidos(l.ex, dp.w, dp.r, 0); });
     const e = EX[l.ex]; if (!e) return; e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5);
   });
-  orden.forEach(j => { const ls = logsFor(j); if (ls.length) ejs.push({ n: exOf(j).n, cardio: slotCardio(DAY[j]), nuevo: !exOf(j).last, series: ls.length, de: nS(j), pct: pctSlot(j), sets: ls.map(l => serieTxt(l.ex, l.w, l.r, l.rir)).join(' · ') }); });
+  orden.forEach(j => { const ls = logsFor(j); if (ls.length) ejs.push({ id: exIdOf(j), n: exOf(j).n, cardio: slotCardio(DAY[j]), nuevo: !exOf(j).last, series: ls.length, de: nS(j), pct: pctSlot(j), sets: ls.map(l => serieTxt(l.ex, l.w, l.r, l.rir)).join(' · ') }); });
+  const dur = swElapsed(), hechas = S.logs.filter(l => !esCardio(l.ex)).length;
   // lo que quedó sin hacer, en el orden de hoy: cada fila lleva su botón para volver a ese ejercicio (Italo 2026-12-23)
   const faltan = orden.map(j => ({ j, n: exOf(j).n, cardio: slotCardio(DAY[j]) && dosisTxt(DAY[j]), series: logsFor(j).length, de: nS(j) })).filter(x => x.series < x.de);
   const recs = S.logs.map(l => { const t = recDeLog(l); return t.length ? { n: (EX[l.ex] || {}).n, t: recTexto({ si: l.si, t, w: l.w, r: l.r, rir: l.rir, ex: l.ex }) } : null; }).filter(Boolean);
   const ds = S.descansos || [], prom = t => { const x = ds.filter(d => d.tipo === t); return x.length ? Math.round(x.reduce((a, d) => a + d.s, 0) / x.length) : null; };
-  return { nombre: r.name || 'Entrenamiento', fecha: fechaTxt(new Date(S.startAt || Date.now())), dur: swElapsed(), hechas: S.logs.filter(l => !esCardio(l.ex)).length, cardio: S.logs.reduce((t, l) => t + (esCardio(l.ex) ? l.r : 0), 0), plan, ejs, faltan, vol, unidad: S.unit, recs,
+  return { nombre: r.name || 'Entrenamiento', fecha: fechaTxt(new Date(S.startAt || Date.now())), dur, hechas, final: true, antes: resAntes({ rid: r.id, nombre: r.name, f: f0, sid: S.sesionId || hilo.id, vol, reps }), semana: resSemana(), cardio: S.logs.reduce((t, l) => t + (esCardio(l.ex) ? l.r : 0), 0), plan, ejs, faltan, vol, unidad: S.unit, recs,
     desc: { serie: prom('serie'), ejercicio: prom('ejercicio'), total: ds.reduce((a, d) => a + d.s, 0), aprox: ds.some(d => d.aprox), n: ds.length },
-    mus: Object.entries(mus).sort((a, b) => b[1] - a[1]).slice(0, 6) };
+    mus: Object.entries(mus).sort((a, b) => b[1] - a[1]) };
 }
 // Copia de la sesión justo antes de terminarla, para poder retomarla desde el resumen. Lleva sus ejercicios enteros
 // (los de solo por hoy salen de la rutina al terminar) y la vez anterior de cada uno, que después pasa a ser la de hoy.
@@ -55,19 +58,20 @@ function retomarSesion(si) {
 }
 function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerrar">Listo</button>', arriba = '') {
   if (!R) return '';
-  const h = R.dur == null ? '–' : R.dur >= 3600 ? `${Math.floor(R.dur / 3600)} h ${Math.round(R.dur % 3600 / 60)} min` : `${Math.round(R.dur / 60)} min`;
+  const h = R.dur == null ? '–' : R.dur >= 3600 ? `${Math.floor(R.dur / 3600)} h ${Math.floor(R.dur % 3600 / 60)} min` : `${Math.round(R.dur / 60)} min`;
   const dato = (v, l, c = '') => `<div class="res-dato ${c}"><b>${v}</b><span class="small muted">${l}</span></div>`;
-  const ax = R.desc.aprox ? '≈' : '';
-  const max = R.mus.length ? R.mus[0][1] : 1, faltan = R.faltan || [], nFalta = faltan.reduce((t, x) => t + x.de - x.series, 0);
-  const deSer = n => `${n} serie${n === 1 ? '' : 's'}`;
-  return `<div class="card res-cab"><span class="eyebrow">${esc(R.fecha)}</span><h2>${esc(R.nombre)}</h2>
-      <div class="res-datos">${dato(h, 'Duración')}${R.plan || R.hechas ? dato(R.plan ? `${R.hechas}<small>/${R.plan}</small>` : R.hechas, 'Series', faltan.some(x => !x.cardio) ? 'mal' : '') : ''}${R.cardio ? dato(minTxt(R.cardio), 'Cardio') : ''}${dato(R.ejs.length, 'Ejercicios')}${R.vol ? dato(`${Math.round(toU(R.vol)).toLocaleString('es-CL')}<small> ${S.unit}</small>`, 'Peso movido') : ''}</div></div>
+  const ax = R.desc.aprox ? '≈' : '', deSer = n => plural(n, 'serie', 'series');
+  const faltan = R.faltan || [], nFalta = faltan.reduce((t, x) => t + x.de - x.series, 0), [t, sub] = resFrase(R), max = R.mus[0]?.[1] || 1, W = R.semana;
+  return `<section class="card res-cab${R.recs.length ? ' oro' : ''}"><span class="eyebrow">${esc(R.fecha)} · ${esc(R.nombre)}</span><h2>${t}</h2><p>${sub}</p>
+      ${R.mus.length ? `<div class="res-cuerpo"><div class="res-figs" aria-hidden="true">${musFigs(R.mus)}</div><ul class="res-mus" aria-label="Series por músculo">${R.mus.slice(0, 5).map(([m, n]) => `<li><span>${MUS[m]}</span><b>${fmt(n)}</b><i><u style="width:${Math.round(n / max * 100)}%"></u></i></li>`).join('')}</ul></div><p class="small muted res-nota">Series por músculo. Las de apoyo cuentan la mitad.</p>` : ''}
+      <div class="res-datos">${dato(h, 'Duración')}${R.plan || R.hechas ? dato(R.plan ? `${R.hechas}<small>/${R.plan}</small>` : R.hechas, 'Series', faltan.some(x => !x.cardio) ? 'mal' : '') : ''}${R.cardio ? dato(minTxt(R.cardio), 'Cardio') : ''}${R.vol ? dato(`${milTxt(toU(R.vol))}<small> ${S.unit}</small>`, 'Peso movido') : dato(R.ejs.length, R.ejs.length === 1 ? 'Ejercicio' : 'Ejercicios')}</div></section>
     ${arriba}
-    ${nFalta ? `<span class="eyebrow cuenta-eyebrow">${faltan.some(x => x.cardio) ? 'Pendiente' : `Series pendientes · ${nFalta}`}</span><section class="card res-lista res-falta">${faltan.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small">${x.series ? `Falta${x.de - x.series === 1 ? '' : 'n'} ${deSer(x.de - x.series)}`   : `Sin hacer · ${x.cardio || deSer(x.de)}`}</span></span><button class="btn" data-a="resRetomar" data-v="${x.j}" aria-label="Retomar ${esc(x.n)}">Retomar</button></div>`).join('')}</section>` : ''}
-    ${R.recs.length ? `<span class="eyebrow cuenta-eyebrow">Récords</span><section class="card res-lista res-recs">${R.recs.map(x => `<div class="res-fila res-rec"><b>★ ${esc(x.n)}</b><span class="small">${esc(x.t)}</span></div>`).join('')}</section>` : ''}
-    <span class="eyebrow cuenta-eyebrow">Ejercicios</span><section class="card res-lista">${R.ejs.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${x.cardio ? esc(x.sets) : `${x.de ? `<em class="res-n ${x.series < x.de ? 'mal' : ''}">${x.series < x.de ? '' : '✓ '}${x.series}/${x.de}</em>` : x.series} serie${!x.de && x.series === 1 ? '' : 's'} · ${esc(x.sets)}`}</span></span>${x.pct != null ? pctHtml(x.pct) : x.nuevo !== false ? '<span class="small muted">Nuevo</span>' : ''}</div>`).join('')}</section>
-    ${R.desc.n ? `<span class="eyebrow cuenta-eyebrow">Descansos</span><section class="card"><div class="res-datos">${dato(R.desc.serie == null ? '–' : ax + mmss(R.desc.serie), 'Entre series')}${dato(R.desc.ejercicio == null ? '–' : ax + mmss(R.desc.ejercicio), 'Entre ejercicios')}${dato(ax + mmss(R.desc.total), 'En total')}</div></section>` : ''}
-    ${R.mus.length ? `<span class="eyebrow cuenta-eyebrow">Músculos trabajados</span><section class="card res-lista">${R.mus.map(([m, n]) => `<div class="res-fila res-mus"><span>${MUS[m]}</span><i><b style="width:${Math.round(n / max * 100)}%"></b></i><span class="small muted">${fmt(n)} serie${n === 1 ? '' : 's'}</span></div>`).join('')}</section>` : ''}
+    ${R.recs.length ? `<section class="card res-recs"><h3>${R.recs.length > 1 ? 'Tus récords' : 'Tu récord'}</h3>${R.recs.map(x => `<div class="res-rec"><span class="res-copa">${TROFEO}</span><span><b>${esc(x.n)}</b><span class="small">${esc(x.t)}</span></span></div>`).join('')}</section>` : ''}
+    ${nFalta ? `<section class="card res-lista res-falta"><h3>${faltan.some(x => x.cardio) ? 'Pendiente' : `Series pendientes · ${nFalta}`}</h3>${faltan.map(x => `<div class="res-fila"><span style="min-width:0"><b>${esc(x.n)}</b><span class="small">${x.series ? `Falta${x.de - x.series === 1 ? '' : 'n'} ${deSer(x.de - x.series)}` : `Sin hacer · ${x.cardio || deSer(x.de)}`}</span></span><button class="btn" data-a="resRetomar" data-v="${x.j}" aria-label="Retomar ${esc(x.n)}">Retomar</button></div>`).join('')}</section>` : ''}
+    ${R.antes ? resBarras(R.antes, R.final ? 'Hoy' : R.fecha.replace(/^\S+ /, '')) : ''}
+    ${W ? `<section class="card res-sem"><h3>Tu semana</h3><p class="small">${!W.de ? `<b>${plural(W.n, 'día entrenado', 'días entrenados')}</b> esta semana` : W.n >= W.de ? `<b>Completa:</b> ${plural(W.n, 'día entrenado', 'días entrenados')}` : `<b>${W.n} de ${W.de}</b> días entrenados. Te queda${W.de - W.n === 1 ? ' 1' : `n ${W.de - W.n}`}`}</p><div class="res-dias" aria-hidden="true">${W.dias.map((x, d) => `<span class="${x}"><i>${x === 'ya' ? '✓' : ''}</i><small>${'LMMJVSD'[d]}</small></span>`).join('')}</div></section>` : ''}
+    <section class="card res-lista"><h3>Ejercicios</h3>${R.ejs.map(x => `<div class="res-fila res-ej">${x.id ? exFoto(x.id, 'pk-pic') : ''}<span><b>${esc(x.n)}</b><span class="small muted">${x.cardio ? esc(x.sets) : `${x.de ? `<em class="res-n ${x.series < x.de ? 'mal' : ''}">${x.series < x.de ? '' : '✓ '}${x.series}/${x.de}</em>` : deSer(x.series)}${x.de ? ' series' : ''} · ${esc(x.sets)}`}</span></span>${x.pct != null ? pctHtml(x.pct) : x.nuevo !== false ? '<span class="small muted res-1a">Primera vez</span>' : ''}</div>`).join('')}</section>
+    ${R.desc.n ? `<section class="card"><h3>Descansos</h3><div class="res-datos">${dato(R.desc.serie == null ? '–' : ax + mmss(R.desc.serie), 'Entre series')}${dato(R.desc.ejercicio == null ? '–' : ax + mmss(R.desc.ejercicio), 'Entre ejercicios')}${dato(ax + mmss(R.desc.total), 'En total')}</div></section>` : ''}
     ${pie}`;
 }
 // ---------- Guardar como rutina un entrenamiento sin rutina (Franco 2026-12-27) ----------
@@ -143,8 +147,8 @@ function borrarSesion() {
 // si no tiene (sesiones antiguas), se estiman con la hora de cada serie menos lo que dura una serie (≈).
 function informeSesion(V) {
   const xs = V.series.filter(x => !x.drop_de && !x.borrado), kg = x => kgDe(x.peso, x.unidad) ?? 0, mus = {}, grupos = [];
-  let vol = 0;
-  V.series.forEach(x => { vol += kilosMovidos(x.ejercicio_id, kg(x), x.reps, x.rir); });
+  let vol = 0, reps = 0;
+  V.series.forEach(x => { vol += kilosMovidos(x.ejercicio_id, kg(x), x.reps, x.rir); if (!x.drop_de && !x.borrado && !esCardio(x.ejercicio_id) && !serieEnSeg(x.ejercicio_id, x.rir)) reps += x.reps || 0; });
   xs.forEach(x => {
     let g = grupos.find(g => g.ex === x.ejercicio_id && g.pos === x.posicion); if (!g) grupos.push(g = { ex: x.ejercicio_id, pos: x.posicion, filas: [] }); g.filas.push(x);
     const e = EX[x.ejercicio_id]; if (e) { e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5); }
@@ -168,7 +172,7 @@ function informeSesion(V) {
       if (rec) { const p = usaCuerpo(g.ex) ? pesoCuerpoTxt(toU(rec.w), S.unit).toLowerCase() : rec.w > 0 ? `${fmt(toU(rec.w))} ${S.unit}` : 'sin peso';
         recs.push({ n: e.n, t: rec.t.includes('peso') ? `Récord de peso · ${p}` : rec.t.includes('fuerza') ? 'Récord de fuerza' : rec.s ? `Récord · ${rec.r} segundos${rec.w > 0 ? ` con ${p}` : ''}` : `Récord · ${rec.r} reps con ${p}` }); }
     }
-    return { n: e.n, cardio: !!e.cardio, nuevo: !prev.length, series: g.filas.length, pct: ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, sets: g.filas.map(x => serieTxt(g.ex, kg(x), x.reps ?? 0, x.rir)).join(' · ') };
+    return { id: g.ex, n: e.n, cardio: !!e.cardio, nuevo: !prev.length, series: g.filas.length, pct: ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, sets: g.filas.map(x => serieTxt(g.ex, kg(x), x.reps ?? 0, x.rir)).join(' · ') };
   });
   let ds = [];
   try { ds = (JSON.parse(V.notas || '{}').descansos) || []; } catch {}
@@ -177,22 +181,82 @@ function informeSesion(V) {
     ord.forEach((x, i) => { if (!i || x.biserie_con || esCardio(x.ejercicio_id)) return; const s = Math.round((new Date(x.hecha_en) - new Date(ord[i - 1].hecha_en)) / 1000) - SERIE_SEG; if (s > 0 && s < 3600) ds.push({ s, tipo: x.ejercicio_id === ord[i - 1].ejercicio_id ? 'serie' : 'ejercicio', aprox: true }); });
   }
   const prom = t => { const x = ds.filter(d => d.tipo === t); return x.length ? Math.round(x.reduce((a, d) => a + d.s, 0) / x.length) : null; };
-  return { nombre: V.nombre, fecha: fechaTxt(V.f), dur: V.fin && V.fin > V.f ? Math.round((V.fin - V.f) / 1000) : null, hechas: xs.filter(x => !esCardio(x.ejercicio_id)).length, cardio: xs.reduce((t, x) => t + (esCardio(x.ejercicio_id) ? x.reps || 0 : 0), 0), plan: null, ejs, vol, recs,
+  return { antes: resAntes({ rid: V.rid, nombre: V.nombre, f: V.f, sid: V.id, vol, reps }), nombre: V.nombre, fecha: fechaTxt(V.f), dur: V.fin && V.fin > V.f ? Math.round((V.fin - V.f) / 1000) : null, hechas: xs.filter(x => !esCardio(x.ejercicio_id)).length, cardio: xs.reduce((t, x) => t + (esCardio(x.ejercicio_id) ? x.reps || 0 : 0), 0), plan: null, ejs, vol, recs,
     desc: { serie: prom('serie'), ejercicio: prom('ejercicio'), total: ds.reduce((a, d) => a + d.s, 0), aprox: ds.some(d => d.aprox), n: ds.length },
-    mus: Object.entries(mus).sort((a, b) => b[1] - a[1]).slice(0, 6) };
+    mus: Object.entries(mus).sort((a, b) => b[1] - a[1]) };
 }
+// ---------- Lo que se compara y se celebra (Francois 2026-12-30) ----------
+// De cada sesión guardada: peso movido, repeticiones y ejercicios con récord, con el mismo cálculo de siempre (recTipos). Se recorre
+// la historia una sola vez y se guarda hasta que cambie (HISTORIA se reemplaza entera).
+let datosSes = { de: null, xs: new Map() };
+function datosSesiones() {
+  if (datosSes.de === HISTORIA) return datosSes.xs;
+  const xs = new Map(), st = {}, vista = {};
+  [...HISTORIA].sort((a, b) => a.hecha_en < b.hecha_en ? -1 : a.hecha_en > b.hecha_en ? 1 : (a.numero || 0) - (b.numero || 0)).forEach(x => {
+    const id = x.ejercicio_id, d = xs.get(x.sesion_id) || { vol: 0, reps: 0, recs: new Set() }, kg = kgDe(x.peso, x.unidad) ?? 0; xs.set(x.sesion_id, d);
+    d.vol += kilosMovidos(id, kg, x.reps, x.rir);
+    if (x.drop_de || !x.reps || !EX[id] || esCardio(id)) return;
+    if (!serieEnSeg(id, x.rir)) d.reps += x.reps;
+    const c = cargaEfectiva(id, kg, x.peso_corporal_kg); st[id] = st[id] || recNuevo(id); vista[id] = vista[id] || x.sesion_id;
+    if (vista[id] !== x.sesion_id && recTipos(st[id], kg, x.reps, x.rir, c).length) d.recs.add(id); // la primera vez no hay qué superar
+    recAplicar(st[id], kg, x.reps, x.rir, null, c);
+  });
+  datosSes = { de: HISTORIA, xs }; return xs;
+}
+// La semana con el día de hoy ya contado: ya, toca (queda por hacer) o libre
+function resSemana() {
+  const l = lunesHoy(), hoy = hoyDia(), dias = [0, 1, 2, 3, 4, 5, 6].map(d => d === hoy || ACTIV.dias.has(l + d) ? 'ya' : d > hoy && semDe(d).length ? 'toca' : ''), n = dias.filter(x => x === 'ya').length, w = diasSemana();
+  return { dias, n, de: w.de ? Math.max(w.de, n) : 0 };
+}
+// La misma rutina, las últimas veces: peso movido o, si alguna fue sin peso, repeticiones. Con otra rutina no se compara: no son
+// los mismos ejercicios. null si es la primera vez.
+function resAntes({ rid, nombre, f, sid, vol, reps }) {
+  const xs = HIST.filter(h => h.id !== sid && h.f < f && (rid && h.rid === rid || h.nombre === nombre && !NOMBRES_LIBRE.includes(nombre))).slice(-5); if (!xs.length) return null;
+  const D = datosSesiones(), ds = xs.map(h => ({ f: h.f, vol: 0, reps: 0, ...D.get(h.id) })), kilos = vol > 0 && ds.every(d => d.vol > 0);
+  if (!kilos && !(reps > 0 && ds.every(d => d.reps > 0))) return null;
+  return { kilos, v: kilos ? vol : reps, xs: ds.map(d => ({ f: fechaCorta(diaNum(d.f)), v: kilos ? d.vol : d.reps })) };
+}
+const milTxt = n => Math.round(n).toLocaleString('es-CL', { useGrouping: 'always' });
+// Lo primero que se lee: lo mejor que pasó, siempre con un dato real. Nada de felicitar por algo que no ocurrió
+function resFrase(R) {
+  const con = R.ejs.filter(x => x.pct != null), suben = con.filter(x => x.pct > 0).length, falta = (R.faltan || []).length, n = R.recs.length;
+  const hizo = hechoTxt(R.hechas, R.cardio), dif = R.antes ? R.antes.v - R.antes.xs.at(-1).v : 0, u = R.antes?.kilos ? S.unit : 'repeticiones', mas = dif > 0 ? `${milTxt(R.antes.kilos ? toU(dif) : dif)} ${u} más que la vez anterior` : '';
+  if (n) return [n > 1 ? `¡${n} récords nuevos!` : '¡Récord nuevo!', suben ? `Y mejoraste en ${suben} de ${plural(con.length, 'ejercicio', 'ejercicios')}.` : 'Nunca lo habías hecho mejor.'];
+  if (mas) return ['¡Superaste tu última vez!', `${mas}.`];
+  if (suben) return [suben === con.length && suben > 1 ? '¡Subiste en todo!' : `¡Subiste en ${plural(suben, 'ejercicio', 'ejercicios')}!`, `${hizo} hechas.`.replace(/(min|1 serie) hechas/, '$1')];
+  if (!con.length && !R.antes && R.hechas && R.ejs.some(x => x.nuevo)) return [R.final && !falta ? '¡Entrenamiento completo!' : '¡Buen comienzo!', 'Ya tienes tu punto de partida. La próxima vez verás cuánto subes.'];
+  return [R.final && !falta ? '¡Entrenamiento completo!' : '¡Buen trabajo!', `Sumaste ${hizo} a tu semana.`];
+}
+const musFigs = (mus, v = ['frente', 'espalda']) => { const max = Math.max(1, ...mus.map(x => x[1])), lv = Object.fromEntries(mus.map(([m, n]) => [m, { v: Math.max(.3, n / max) }])); return v.map(x => `<span class="bf-fig">${window.MUNECO.html(lv, x)}</span>`).join(''); };
+// Las últimas veces como columnas desde cero; la de ahora, con el color del tema
+function resBarras(A, fecha) {
+  const xs = [...A.xs, { f: fecha, v: A.v, hoy: true }], max = Math.max(...xs.map(x => x.v)), t = v => milTxt(A.kilos ? toU(v) : v), dif = A.v - A.xs.at(-1).v, pct = Math.round(100 * dif / A.xs.at(-1).v);
+  return `<section class="card res-comp"><h3>${A.kilos ? 'Peso movido' : 'Repeticiones'}, vez a vez</h3>
+    <p class="small">${dif ? `<b>${t(Math.abs(dif))}${A.kilos ? ` ${S.unit}` : ''} ${dif > 0 ? 'más' : 'menos'}</b> que el ${A.xs.at(-1).f}${pct ? ` (${dif > 0 ? '+' : '−'}${Math.abs(pct)}&nbsp;%)` : ''}` : `<b>Lo mismo</b> que el ${A.xs.at(-1).f}`}</p>
+    <div class="res-cols" role="img" aria-label="${xs.map(x => `${x.f}: ${t(x.v)}`).join(', ')}">${xs.map(x => `<span class="${x.hoy ? 'hoy' : ''}"><small>${t(x.v)}</small><i style="height:${Math.max(4, Math.round(100 * x.v / max))}px"></i><small>${x.f}</small></span>`).join('')}</div></section>`;
+}
+
 // los descansos van como JSON en sesiones.notas (sin cambiar la base): {"descansos":[{de, a, s, tipo, aprox}]}
 const notasDescansos = ds => ds && ds.length ? JSON.stringify({ descansos: ds.map(({ de, a, s, tipo, aprox }) => ({ de, a, s, tipo, ...(aprox ? { aprox } : {}) })) }) : null;
 
 // «12 series», «12 series · 20 min» o, si fue solo cardio, «20 min»
 const hechoTxt = (series, cardio) => [series || !cardio ? plural(series, 'serie', 'series') : '', cardio ? `${minTxt(cardio)}${series ? ' de cardio' : ''}` : ''].filter(Boolean).join(' · ');
-// Entrenamientos anteriores: abajo y discretos en Entrenamiento (Italo 2026-12-16; antes en Cuenta desde el 2026-12-03)
+// Entrenamientos anteriores: tarjetas de vidrio con los músculos de ese día, cuánto duró y si hubo récords (Francois 2026-12-30;
+// antes una línea discreta, Italo 2026-12-16)
 function sesionesAnteriores() {
-  const todas = HIST.filter(h => h.id !== S.sesionId).reverse(), lista = todas.slice(0, S.histTodas ? 200 : 3);
-  return `<div class="sec-t"><span class="eyebrow">Entrenamientos anteriores</span>${todas.length > lista.length ? `<button class="sec-link small" data-a="hsTodas">Ver todos (${todas.length})</button>` : ''}</div>
-  <section class="hs-bajo">${lista.length ? `<div class="hs-list">${lista.map(h => `<button class="hs-row" data-a="hsAbrir" data-v="${h.id}"><span><b>${fechaTxt(h.f)}</b> · ${esc(h.nombre)}</span><span class="small muted">${hechoTxt(h.n - h.nc, h.cardio)} ›</span></button>`).join('')}</div>`
+  const todas = HIST.filter(h => h.id !== S.sesionId).reverse(), lista = todas.slice(0, S.histN || 3), D = lista.length ? datosSesiones() : null;
+  const tarj = h => { const mus = {}, d = D.get(h.id) || { vol: 0, recs: new Set() }, seg = h.fin && h.fin > h.f ? Math.round((h.fin - h.f) / 1000) : 0, n = d.recs.size;
+    h.ser.forEach(({ ex }) => { const e = EX[ex]; if (!e) return; e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5); });
+    const dato = (v, l) => `<span><b>${v}</b><small>${l}</small></span>`;
+    return `<button class="hs-row hs-card" data-a="hsAbrir" data-v="${h.id}"><span class="rut-fig" aria-hidden="true">${musFigs(Object.entries(mus))}</span>
+      <span class="hs-t"><small class="muted">${hsCuando(h.f)}</small><b class="hs-nom">${esc(h.nombre)}</b>
+      <span class="hs-d">${seg ? dato(seg >= 3600 ? `${Math.floor(seg / 3600)} h ${Math.floor(seg % 3600 / 60)} min` : `${Math.max(1, Math.round(seg / 60))} min`, 'Duración') : ''}${h.n - h.nc || !h.cardio ? dato(h.n - h.nc, h.n - h.nc === 1 ? 'Serie' : 'Series') : ''}${h.cardio ? dato(minTxt(h.cardio), 'Cardio') : d.vol ? dato(`${milTxt(toU(d.vol))} ${S.unit}`, 'Peso movido') : ''}</span>
+      ${n ? `<span class="hs-rec">${TROFEO}${plural(n, 'récord', 'récords')}</span>` : ''}</span><span class="fold-chev" aria-hidden="true">›</span></button>`; };
+  return `<div class="sec-t"><span class="eyebrow">Entrenamientos anteriores</span>${todas.length ? `<span class="small muted">${todas.length}</span>` : ''}</div>
+  <section class="hs-bajo">${lista.length ? `<div class="hs-list">${lista.map(tarj).join('')}</div>${todas.length > lista.length ? '<button class="btn ghost block" data-a="hsMas">Ver más entrenamientos</button>' : ''}`
     : '<p class="small muted">Todavía no hay entrenamientos. Los que termines aparecen aquí y los puedes revisar, corregir o borrar.</p>'}</section>`;
 }
+const hsCuando = f => { const n = diaNum(new Date()) - diaNum(f); return n === 0 ? 'Hoy' : n === 1 ? 'Ayer' : mayus(fechaTxt(f)); };
 function hsSheet() {
   const V = S.hsVer; if (!V) return '';
   const grupos = [];
@@ -220,6 +284,7 @@ function hsSheet() {
 // Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const RESUMEN_ACC = {
+  hsMas() { S.histN = (S.histN || 3) + 10; },
   // el stop de la lista pregunta antes de terminar (Italo 2026-12-05)
   // con el cronómetro del cardio andando, terminar la sesión también lo termina: sus minutos quedan anotados
   finPedir() { const c = cardioAnda(); if (c && cronoSeg(c) >= 60) { S.si = c.si; S.draft = makeDraft(c.si); marcarSerie(c.si); render.parcial = false; } S.finConf = true; },
