@@ -21,6 +21,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Plan, semana y resumen nuevos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su resumen del 2026-12-22 y 23 y su lista discreta de entrenamientos anteriores del 2026-12-16. Mirar que arrastrar una rutina a otro día no destelle en Android y que la franja de la hora ya no salga gris en iPhone.
+- [ ] **¿Una IA que ayude a adaptar la semana?** (Francois, 2026-12-30: «estoy a favor de invertir»). Propuesto: la IA entiende lo que la persona escribe y las reglas arman y revisan el plan, para que nunca salga algo sin respaldo. Falta decidirlo, y ver el costo.
+- [ ] **Coma o punto en los kilos** (2026-12-30): el resumen muestra 62,5 y las casillas de la serie, 62.5. Elegir uno.
+- [ ] **Estudio de dos sesiones en un día** (`dosveces2022`): faltan sus autores y leerlo entero.
 - [ ] **Sesión en curso: probar en iPhone y Android el botón ✓, la barra del descanso (también con el teclado abierto) y los kilos por serie, y contarle a Italo** (Francois, 2026-12-30). Cambia sus decisiones del 2026-12-22 y 23.
 - [ ] **«Según mi objetivo» arma un solo entrenamiento: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su plan a la medida del 2026-12-09.
 - [ ] **Diseño «Limpia» de la tabla de series: verlo en iPhone y Android y mostrárselo a Italo** (Francois, 2026-12-30). Cambia su placa dorada y su ★ de récord por una fila dorada con trofeo. Mirar que el trofeo no destelle en Android.
@@ -115,6 +119,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-30 · Claude (sesión "Corregir errores y auditar la app") · Siete errores del plan y del resumen
+
+- Francois creó un plan un miércoles, entrenó y encontró siete errores. Los siete están corregidos; lo decidido, en `DECISIONES.md`.
+- **Dos rutinas el mismo día:** al crear el plan a mitad de semana, la semana entera se apretaba en los días que quedaban. Ahora reparte `app/reparto.js`: una por día y con descanso para las piernas. Una prueba vieja daba por bueno lo anterior; se cambió.
+- **Plan más fácil de crear:** cuántos días en vez de cuáles, y lugares que se marcan con su equipo. Con varios lugares la semana se arma en conjunto.
+- **La semana:** nombres que caben, arrastrar, y «Mover», «Editar» y «Quitar» por cada rutina. «Tu plan» en filas, con los consejos cerrados.
+- **Resumen y entrenamientos anteriores** nuevos, con muñeco, récords y comparación.
+- **Encontrado en la auditoría:** 323 de 900 planes dejaban algún músculo con menos de 4 series semanales. Ahora son 23 de 675, todos de 2 días de 45 minutos sin equipo, y el formulario lo avisa. La app criticaba su propio plan. Un lugar elegido para una sola rutina se ignoraba.
+- **Pruebas que faltaban:** ninguna creaba el plan a mitad de semana en muchas combinaciones ni miraba si los textos del plan se cortaban. Están las dos, y las reglas nuevas son `REGLAS.md` 26 a 31.
+- La franja gris de la hora en iPhone se cambió de nuevo, pero solo se puede comprobar en un iPhone.
+- Pendiente: probarlo en iPhone y Android, contarle a Italo y decidir si una IA ayuda a adaptar la semana.
+- Commit: el de este PR.
 
 ## 2026-12-30 · Claude (sesión "Encontrar el fondo ideal para Woodgym") · Terminar una serie se entiende
 

@@ -1,17 +1,18 @@
-// Compara la app de esta carpeta con otra versión de git: abre unas 60 pantallas y ventanas en cuatro anchos de celular y
+// Compara la app de esta carpeta con otra versión de git: abre unas 80 pantallas y ventanas en cuatro anchos de celular y
 // avisa si un texto queda cortado, se sale, ocupa más líneas, o si un campo baja de 16 px. Tarda cerca de un minuto.
 // Uso: node scripts/pruebas/revisar_cortes.cjs [versión=origin/main] [anchos=320,360,390,430] [tema] [carpeta para fotos]
 //   node scripts/pruebas/revisar_cortes.cjs                              # contra main, en los cuatro anchos
 //   node scripts/pruebas/revisar_cortes.cjs HEAD 390 light /tmp/fotos    # contra el último commit, tema claro, con fotos
+//   TODO=1 node scripts/pruebas/revisar_cortes.cjs                       # además, lo que ya estaba cortado en main
 //   node scripts/pruebas/revisar_cortes.cjs origin/main 390 light+vidrio # tema claro con el acabado Vidrio
 const fs = require('fs'), os = require('os'), path = require('path'), { execSync } = require('child_process');
 const { chromium } = require('playwright');
-const { crear, USUARIO } = require('./servidor.cjs');
+const { crear, USUARIO } = require('./servidor.cjs'), { medir, malos } = require('./medir_textos.cjs');
 const RAIZ = path.join(__dirname, '../..'), [, , REF = 'origin/main', ANCHOS = '320,360,390,430', TEMA = '', FOTOS = ''] = process.argv;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // Cierra todas las ventanas antes de abrir la siguiente
-const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','filVer','edSheet','pgDetalle','pag','empVer','rachaInfo','carF','carDe'])S[k]=null;S.hsEditar=false;`;
-const SIGUE = ['cardioAnda', 'cardioListo', 'drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'actMes', 'actSemana', 'listo1', 'crearCta', 'sesion1025', 'normal']; // parten de la anterior
+const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','filVer','edSheet','pgDetalle','pag','empVer','rachaInfo','carF','carDe','lugVer','adF','tempF','semMueve'])S[k]=null;S.hsEditar=false;`;
+const SIGUE = ['cardioAnda', 'cardioListo', 'drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'planLugar', 'planSemana', 'planMover', 'planAjustar', 'adaptada', 'actMes', 'actSemana', 'listo1', 'crearCta', 'sesion1025', 'normal']; // parten de la anterior
 const PANTALLAS = {
  inicio:()=>{act('tab','inicio')},
  insFuerza:()=>{act('tab','inicio');act('pag','fza')}, insCump:()=>{act('tab','inicio');act('pag','cump')}, insMus:()=>{act('tab','inicio');act('pag','mus')}, metas:()=>act('metasAbrir'),
@@ -33,7 +34,7 @@ const PANTALLAS = {
  resumen:()=>{act('finish')},
  progreso:()=>{act('tab','progreso')}, pgF:()=>act('pgFold','fza'), pgR:()=>{act('pgFold','fza');act('pgFold','rec')}, pgC:()=>{act('pgFold','rec');act('pgFold','cump')}, pgK:()=>{act('pgFold','cump');act('pgFold','const')}, pgM:()=>act('pgDetalle','cumpMusculo'), pgM2:()=>act('pgDetalle','fzaMusculo'), pgFin:()=>act('pgDetalle',''),
  rachas:()=>{act('tab','progreso');S.pgFold={racha:false};render()}, rachaInfo:()=>act('rachaInfo'), actAnio:()=>{S.pgFold={act:false};S.actVista=null;render()}, actMes:()=>{act('actVista','mes');act('actDia',String(diaNum(HOY)))}, actSemana:()=>act('actVista','semana'),
- cuenta:()=>act('tab','cuenta'), diseno:()=>act('disAbrir','menu'), disMuneco:()=>act('disAbrir','muneco'), perfil:()=>act('perfilAbrir'), aviso:()=>act('avisoAbrir'), guia:()=>act('guiaAbrir'), admin:()=>act('cuentaAdmin'), comentarios:()=>{S.comVer=true;render()}, borrar:()=>{S.borrarF={};render()}, ia:()=>act('iaAbrir'), historial:()=>{act('tab','hoy');act('hsTodas')}, hsEditar:()=>{act('hsAbrir',String(HIST[HIST.length-1].id));act('hsEditar')}, libre:()=>{S.hsVer=null;S.pag=null;act('empLibre')}, guardarRut:()=>{act('tab','hoy');S.libGuardar={id:RUT[0].id,nombre:'Pecho · Hombro · Tríceps'};render()}, login:()=>act('lgIr'), crearCta:()=>act('lgModo','crear'),
+ cuenta:()=>act('tab','cuenta'), diseno:()=>act('disAbrir','menu'), disMuneco:()=>act('disAbrir','muneco'), perfil:()=>act('perfilAbrir'), aviso:()=>act('avisoAbrir'), guia:()=>act('guiaAbrir'), admin:()=>act('cuentaAdmin'), comentarios:()=>{S.comVer=true;render()}, borrar:()=>{S.borrarF={};render()}, ia:()=>act('iaAbrir'), historial:()=>{act('tab','hoy');if(BOTONES.hsMas)act('hsMas')}, hsEditar:()=>{act('hsAbrir',String(HIST[HIST.length-1].id));act('hsEditar')}, libre:()=>{S.hsVer=null;S.pag=null;act('empLibre')}, guardarRut:()=>{act('tab','hoy');S.libGuardar={id:RUT[0].id,nombre:'Pecho · Hombro · Tríceps'};render()}, login:()=>act('lgIr'), crearCta:()=>act('lgModo','crear'),
  // carpetas (2026-12-30): lo mismo
  carpetas:()=>{act('tab','hoy');if(BOTONES.carVer){carGuardar({a:{n:'Mis rutinas de vacaciones',o:0},b:{n:'Fuerza',o:1}},{[RUT[0].id]:'a'});S.carAb={a:true};act('semVer','7')}},
  carEditar:()=>{if(BOTONES.carVer)act('carEditar','a')}, carElegir:()=>{if(BOTONES.carVer){act('carCerrar');act('carElegir',RUT[0].id)}},
@@ -42,29 +43,15 @@ const PANTALLAS = {
  cardioAnda:()=>{if(BOTONES.cardioGo){act('cardioGo');S.crono.at-=4e6;S.cardioModo='cuenta';render()}},
  cardioListo:()=>{if(BOTONES.cardioGo)act('log')},
  cardioEditar:()=>{act('rutEdit','0');if(BOTONES.cardioGo){DAY.push(cardioSlot(20,'gym'));act('edOpen',String(DAY.length-1))}},
-};
-const medir = () => {
- const cv=window.__cv||(window.__cv=document.createElement('canvas').getContext('2d'));
- const hojas=document.querySelectorAll('.sheet-bg'),caja=hojas[hojas.length-1]||document.getElementById('root');
- const out=[],w=document.createTreeWalker(caja,NodeFilter.SHOW_TEXT);
- for(let n;(n=w.nextNode());){const t=n.textContent.trim(),p=n.parentElement;if(!t||!p||/^(STYLE|SCRIPT|OPTION|SELECT)$/.test(p.tagName)||p.closest('.solo-lector'))continue;
-  const r=document.createRange();r.selectNodeContents(n);const rs=[...r.getClientRects()].filter(x=>x.width>0.5);if(!rs.length)continue;
-  const cs=getComputedStyle(p);if(cs.visibility==='hidden'||p.closest('svg')&&0)continue;
-  const tops=rs.map(x=>x.top).sort((a,b)=>a-b),lineas=1+tops.filter((x,i)=>i&&x-tops[i-1]>5).length;const o={t:t.slice(0,60),l:lineas,f:parseFloat(cs.fontSize),c:p.className&&String(p.className.baseVal??p.className)||p.tagName};
-  if(!p.closest('svg')){cv.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const T=cs.textTransform==='uppercase'?t.toUpperCase():t,m=cv.measureText(T);
-   const top=rs[0].top+(m.fontBoundingBoxAscent-m.actualBoundingBoxAscent),bot=rs[rs.length-1].bottom-(m.fontBoundingBoxDescent-m.actualBoundingBoxDescent);
-   const izq=Math.min(...rs.map(x=>x.left)),der=Math.max(...rs.map(x=>x.right));
-   for(let a=p;a&&a!==document.body;a=a.parentElement){const s=getComputedStyle(a);if(s.overflowX==='visible'&&s.overflowY==='visible')continue;const b=a.getBoundingClientRect(),bt=b.top+a.clientTop,bb=bt+a.clientHeight,bi=b.left+a.clientLeft,bd=bi+a.clientWidth;
-    const desl=/(auto|scroll)/.test(s.overflowY)||/(auto|scroll)/.test(s.overflowX);if(desl)break;
-    if(top<bt-0.6)o.arriba=+(bt-top).toFixed(1);if(bot>bb+0.6)o.abajo=+(bot-bb).toFixed(1);if(izq<bi-0.6||der>bd+0.6)o.lado=+Math.max(bi-izq,der-bd).toFixed(1);
-    if(o.arriba||o.abajo||o.lado){o.en=String(a.className||a.tagName);break}if(s.position==='fixed')break}
-   const bo=p.closest('button,.pct,.exz-chip,.tag');if(bo&&!o.lado){const b=bo.getBoundingClientRect();if(der>b.right+0.6||izq<b.left-0.6)o.sale=+Math.max(der-b.right,b.left-izq).toFixed(1)}
-   if(der>innerWidth+0.6&&!p.closest('.exc,.exz-chips,.pk-top,[class*=chips],[class*=carr]'))o.fuera=+(der-innerWidth).toFixed(1)}
-  out.push(o)}
- const campos=[...caja.querySelectorAll('input,select,textarea')].filter(e=>e.offsetParent&&!/checkbox|range|radio|color/.test(e.type)).map(e=>({n:e.dataset.f||e.id||e.dataset.in||e.type,f:parseFloat(getComputedStyle(e).fontSize),v:e.value,no:e.scrollWidth>e.clientWidth+1}));
- // Lo que se toca, con el borde invisible que agranda la zona (::after)
- const toques=[...caja.querySelectorAll('button,a,summary,[role=button],label')].filter(e=>e.offsetParent||getComputedStyle(e).position==='fixed').map(e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e,'::after'),x=s.content!=='none'&&s.position==='absolute'&&s.pointerEvents!=='none'?['top','bottom'].reduce((n,l)=>n+Math.max(0,-parseFloat(s[l])||0),0):0;return {c:String(e.className||e.tagName).slice(0,40),a:e.dataset.a||'',h:Math.round(b.height+x)}}).filter(o=>o.h>0);
- return {out,campos,toques,alto:document.documentElement.scrollHeight,ladoPag:document.documentElement.scrollWidth-innerWidth,hoja:hojas.length?Math.round(hojas[hojas.length-1].querySelector('.sheet')?.scrollHeight||0):0};
+ // el plan (2026-12-31): no estaba en esta lista, y por eso nadie vio los nombres encimados de la semana
+ planCrear:()=>{act('tab','hoy');act('tempAbrir');act('tempPon','modo:app');if(BOTONES.tempMia){act('tempPon','n:5');act('tempPon','lugar:casa');act('tempPon','lugar:parque')}},
+ planMezcla:()=>{act('tab','hoy');act('tempAbrir');act('tempPon','modo:mix')},
+ planLugar:()=>act('lugAbrir','base'),
+ planSemana:()=>{S.lugVer=null;act('tempPon','modo:app');act('tempCrear')},
+ planFilas:()=>{act('tab','hoy');if(BOTONES.planAbrir)act('planAbrir','cal')}, planMus:()=>{act('tab','hoy');if(BOTONES.planAbrir)act('planAbrir','mus')}, planDonde:()=>{act('tab','hoy');act('planLug')}, planDejar:()=>{act('tab','hoy');act('tempTerminar')},
+ planMover:()=>{act('tempTerminar','no');act('tab','hoy');const d=[0,1,2,3,4,5,6].find(d=>semDe(d).length);if(BOTONES.semMueve&&d!=null)act('semMueve',`${d},${semDe(d)[0]}`)},
+ planAjustar:()=>{S.semMueve=null;act('tempAjustar')}, adaptar:()=>{S.tempF=null;act('tab','hoy');act('adAbrir')}, adaptada:()=>{if(!S.adF){act('adAbrir')}act('adPoner');act('tab','hoy')},
+ semLarga:()=>{S.adapta=null;S.temporada=null;RUT[0].name='Pecho · Hombro anterior · Tríceps largo';RUT[1].name='Entrenamientoextralargosinespacios';S.semana=[[RUT[0].id,RUT[1].id],[RUT[1].id],[RUT[0].id,RUT[1].id,RUT[2].id],[RUT[0].id],[],[],[RUT[2].id]];act('tab','hoy')},
 };
 async function recorrer(br, app, ancho, fotos) {
   const s = await crear(app), R = {}, errores = [];
@@ -97,6 +84,8 @@ function comparar(A, B) {
     for (const c of B[k].campos) { if (c.f < 16) nuevo(k, `CAMPO bajo 16 px: ${c.n} ${c.f}`); if (c.no && !A[k].campos.some(z => z.n === c.n && z.no)) nuevo(k, `CAMPO cortado: ${c.n} «${c.v}»`); }
     const alto = new Map(); A[k].toques.forEach(o => { const c = `${o.c}|${o.a}`; alto.set(c, Math.min(alto.get(c) ?? 999, o.h)); });
     for (const o of B[k].toques) { const v = alto.get(`${o.c}|${o.a}`); if (o.h < 44 && (v === undefined ? o.h < 36 : o.h < v - 1)) nuevo(k, `TOQUE ${v ?? 'nuevo'} → ${o.h} px .${o.c} [${o.a}]`); }
+    for (const x of B[k].encima) if (!A[k].encima.includes(x)) nuevo(k, `CORTE: textos encimados ${x}`);
+    if (process.env.TODO) malos(B[k]).forEach(x => nuevo(k, `YA ESTABA ${x}`));
     if (B[k].ladoPag > 0) nuevo(k, `CORTE: la página se sale ${B[k].ladoPag} px de lado`);
   }
   return L;

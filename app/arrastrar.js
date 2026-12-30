@@ -180,14 +180,16 @@ function semSoltar(id, de, a) {
   // el muñeco lleva todo el día: sus rutinas y, si está ahí, el Comodín
   if (id === SEM_TODO) {
     if (a < 7 && semRecup() === de && RUT.some(x => x.auto)) semRecupPoner(a);
+    const suyas = semDe(de); if (navigator.vibrate) navigator.vibrate(10);
+    if (suyas.length === 1) { if (a < 7) semMover(suyas[0], de, a); else semSacar(suyas[0], de); render(); return; }
     semIds(de).forEach(r => { semQuitar(r, de); if (a < 7) semPoner(r, a); });
-    semGuardar(); if (navigator.vibrate) navigator.vibrate(10); render(); return;
+    semGuardar(); render(); return;
   }
   // el Comodín no se saca de la semana: solo cambia de día
   if (id === SEM_COMODIN) { if (a < 7) semRecupPoner(a); if (navigator.vibrate) navigator.vibrate(10); render(); return; }
-  if (a === 7) semQuitar(id, de);
-  else { if (de < 7) semQuitar(id, de); semPoner(id, a); }
-  semGuardar(); if (navigator.vibrate) navigator.vibrate(10); render();
+  if (navigator.vibrate) navigator.vibrate(10);
+  if (a === 7) semSacar(id, de); else semMover(id, de, a);
+  render();
 }
 // mantener apretado el nombre de una rutina en un día del calendario para llevarla a otro día
 const sc = { timer: null, active: false, el: null, de: null, id: null, x0: 0, y0: 0, dia: null, fant: null, fuera: false };

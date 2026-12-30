@@ -42,13 +42,28 @@ Un año es el largo clásico de un macrociclo (Evans 2019), como marco y no como
 
 | Opción | Qué pone la persona | Qué pone la app |
 |---|---|---|
-| La app | Días, minutos, lugar y hasta 2 zonas a priorizar | Las rutinas |
-| Yo | Sus rutinas y qué día va cada una; puede crear una sin salir | Calendario, descargas y consejos |
+| La app | Cuántos días, minutos, lugares con su equipo y hasta 2 zonas a priorizar | Las rutinas |
+| Yo | Sus rutinas; puede crear una sin salir | Calendario, descargas y consejos |
 | Entre los dos | Sus rutinas y los días que completa la app | Rutinas con lo que falta, contando lo que las propias ya cubren |
 
 - **Cambiar después no rompe el plan.** Desde Rutinas se editan rutinas y días, y se cambia objetivo, experiencia, tiempo, prioridad y duración sin volver a la semana 1.
 - **Lo que tocó la persona no se rehace.** La app guarda cómo dejó cada rutina (`temporada.hue`). Al cambiar el objetivo rehace solo las que nadie tocó. Al cambiar de lugar, en las tocadas cambia solo lo que ahí no se puede hacer. Hay «Deshacer».
 - **Elegir uno mismo rinde parecido** (Rauch 2020, 17 personas, solo resumen; Baz-Valle 2019, 19 personas, donde rotar los ejercicios también subió la motivación). Que en la mezcla cada día de la app trabaje la mitad del cuerpo que más falta es criterio.
+
+## En qué día va cada rutina (Francois, 2026-12-30)
+
+Al crear el plan se elige **cuántos días**, de 2 a 6, y no cuáles: «hoy martes, el jueves, el viernes y el sábado» se dice al adaptar una semana. El reparto lo hace `app/reparto.js`, el mismo para crear, cambiar y adaptar.
+
+| Regla | Respaldo |
+|---|---|
+| **Una rutina por día, siempre.** Si hay menos días que rutinas, alguna queda fuera; nunca se junta con otra | Decisión de Francois. Dos sesiones en un día no hacen daño, pero tampoco dan más músculo (estudio de 2022, 23 hombres, solo el resumen: `dosveces2022`). Quien quiera puede poner dos a mano |
+| Piernas dos días seguidos es lo último que se acepta | Sousa 2024: el tren inferior puede pedir de 48 a 72 horas y el superior, 24 o menos |
+| Otro músculo dos días seguidos se evita si se puede | Yang 2018 no vio diferencia entre días seguidos y separados |
+| Cuenta lo que ya entrenaste esta semana y el domingo pasado | Lo mismo de arriba |
+| Cada músculo llega primero a 4 series semanales y después a su meta | Iversen 2021 |
+| Cuánto pesa cada regla | **Criterio** (`PESA`) |
+
+**De dónde salían las dos rutinas el mismo día:** un plan creado a mitad de semana metía la semana entera en los días que quedaban, y si eran de lugares distintos, dos sesiones en uno. No era azar: era una regla mal pensada, y una prueba la daba por buena. Ahora los días que pasaron no se recuperan: con 4 por semana y 5 días por delante tocan 3.
 
 ## Cardio al final (Francois, 2026-12-29)
 
@@ -56,7 +71,7 @@ Un año es el largo clásico de un macrociclo (Evans 2019), como marco y no como
 
 ## Consejos
 
-Avisan, dicen de dónde salen y **nunca bloquean**. Se ven al crear el plan, en «Tu plan» y al editar una rutina. «Lo quiero así» los esconde.
+Avisan, dicen de dónde salen y **nunca bloquean**. Van siempre en una fila cerrada («2 consejos») que se abre al tocarla, al crear el plan, en «Tu plan» y al editar una rutina (Francois, 2026-12-30). No critican un plan que la app acaba de armar. «Lo quiero así» los esconde.
 
 | Consejo | Cuándo | Fuente |
 |---|---|---|
@@ -73,7 +88,8 @@ Los dos de «mucho» cuentan solo series directas: es criterio, para no avisar d
 En **Entrenamiento, en la parte Rutinas** (Francois, 2026-12-29: «que uno las vea ahí mismo y poder modificar ahí mismo»). Ya no hay una parte aparte.
 
 - **La pizarra de los días** dice las fechas de la semana («28 dic al 3 ene», y debajo «Semana 3 de 12»), cada día lleva la suya y se pasa de semana con las flechas. En una que viene se ve qué toca y con cuántas series; en una que pasó, lo que se hizo.
-- **Debajo**, las rutinas del día, para editarlas ahí mismo, y «Tu plan»: el camino de semanas (tocar un tramo lleva a esa semana), los consejos, «Cambiar mi plan» y los detalles, con las descargas y las series por músculo.
+- **Debajo**, las rutinas del día con «Mover», «Editar» y «Quitar» (mover y quitar valen solo por esa semana), y «Tu plan»: una barra de avance y filas que dicen lo que abren: «Objetivo, días y tiempo», «Dónde entrenas», «Semanas y descargas», «Series por músculo» y «Dejar de seguir este plan».
+- **Mover** también es arrastrar en la pizarra. Si el día de destino ya tiene una rutina, se cambian.
 - Una rutina del plan que se llamaría igual que otra se guarda como «Torso A · plan», y no como «Torso A 2».
 
 ## Lugares
@@ -88,7 +104,7 @@ Sin pesas el rango llega a 40 repeticiones cerca del fallo (Iversen 2021; Lopez 
 
 Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporada para ese equipo. Conservan su nombre, sus días y lo hecho en la semana. Las rutinas del lugar anterior quedan guardadas en el plan y vuelven tal como estaban. 
 
-**Dónde entrenas, a gusto de cada persona** (Francois, 2026-12-30): al crear el plan, «Entreno en más de un lugar» deja elegir uno por rutina. En «Tu plan» › «Dónde entrenas» se cambia una rutina o todas, a cualquier lugar, y un botón vuelve a como iban antes. Cada rutina que armó la app recuerda cómo quedó en cada lugar; las propias no se tocan y ese día usan reemplazos. Se pueden agregar lugares, como un hotel, con su equipo. Cambiar el objetivo borra lo guardado.
+**Dónde entrenas, a gusto de cada persona** (Francois, 2026-12-30): al crear el plan se marcan uno o varios lugares y, bajo cada uno, qué equipo hay ahí. La app arma la semana completa entre todos, y tocando el lugar de una rutina se cambia. En «Tu plan» › «Dónde entrenas» se cambia una rutina o todas, a cualquier lugar, y un botón vuelve a como iban antes. Cada rutina que armó la app recuerda cómo quedó en cada lugar; las propias no se tocan y ese día usan reemplazos. Se pueden agregar lugares propios con su equipo. Cambiar el objetivo borra lo guardado.
 
 **Una rutina siempre en el mismo lugar** (Franco, 2026-12-29): en la tarjeta de la rutina, el botón del lugar la deja, por ejemplo, siempre en la casa y el resto en el gimnasio (`S.rutLugar`). Parte ahí sola cada vez y un día suelto se puede cambiar igual. Va por rutina, no por músculo: una sesión se hace en un solo lugar.
 
@@ -107,11 +123,11 @@ En Inicio hay un solo bloque (`planInicio`): resume el plan o invita a crearlo.
 | Lo que no cabe se suelta: el lunes parte normal y no quedan Series pendientes | Stronger by Science |
 | Qué serie va en qué día y hasta 5 series de un mismo ejercicio | **Criterio.** Nadie da una fórmula |
 
-- **No hay acuerdo entre los expertos:** Barbell Logic prefiere mover o saltar la sesión perdida antes que apretar la semana. Por eso el tiempo por día lo pone la persona y parte en el de siempre: no arma sesiones dobles.
+- **No hay acuerdo entre los expertos:** Barbell Logic prefiere mover o saltar la sesión perdida antes que apretar la semana. Por eso el tiempo por día lo pone la persona y parte en el de siempre: no arma sesiones dobles, y si faltan días suelta lo que no cabe.
 - **La fuerza** mejora algo más con más días: una semana corta no la frena, pero no conviene como costumbre.
 - **La meta de la semana no baja.** Si no se alcanza a cubrir, Cumplimiento lo muestra tal cual. Solo baja en una semana de descarga.
 - **Se rearma sola:** se guardan los días y los minutos, no el reparto. Lo que no se hizo el viernes pasa al sábado.
-- Usa los ejercicios de tus rutinas, para seguir desde tu último peso. Si ese día hay rutinas de dos lugares, salen dos sesiones y comparten el tiempo.
+- Usa los ejercicios de tus rutinas, para seguir desde tu último peso. Un día es una sola sesión, en un solo lugar.
 
 ## Cómo se mide el avance
 
