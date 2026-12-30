@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **«Última vez» en dos líneas: verla en iPhone y Android y mostrársela a Italo** (Francois, 2026-12-30), que no quería la de una línea.
 - [ ] **Tabla limpia de dominadas y fondos: probarla en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que, con el teclado abierto, Banda, Corporal y Lastre se alcancen a tocar.
 - [ ] **Tema Wood: verlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su Carbón por defecto del 2026-12-23. El conector de IA ya lo nombra en el código, pero falta publicar la función.
 - [ ] **Carpetas de rutinas: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que arrastrar una rutina a una carpeta no destelle en Android.
@@ -111,6 +112,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-30 · Claude (sesión "Mejorar la tabla de series") · «Última vez» en dos líneas
+
+- Francois contó que a Italo no le gustaba «Última vez» en una línea (etapa 3 del rediseño, PR 209). Vuelve su forma de leerla: peso × reps grande arriba y RIR abajo, ahora con el % al lado.
+- Francois pidió una letra más elegante y profesional: números más finos, × y unidades suaves, y la columna sin relleno, línea ni recuadro en el %.
+- Las filas pasan de 44 a 48 px. No cambia ningún dato ni cálculo.
+- Pendiente: verlo en iPhone y Android y mostrárselo a Italo.
+- Commit: el de este PR (270).
 
 ## 2026-12-30 · Claude (hilo «Mejorar la tabla de series») · Dominadas, fondos y muscle-up sin botones fijos
 

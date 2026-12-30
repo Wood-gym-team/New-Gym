@@ -1889,15 +1889,21 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 .hs-row { min-height: 44px; }
 .cell { min-height: 44px; }
 /* Tabla de series (etapa 3 del rediseño, Franco 2026-12-24; guía: Hevy y Strong): kg, reps y RIR una sola vez, en la cabecera;
-   «Última vez» en una línea; filas de 44 px. La casilla se ve de 36, pero su etiqueta ocupa la fila entera: se toca en 44. */
-.setlist .sl-row { grid-template-columns: 26px minmax(0, 1fr) 92px; gap: var(--e2); min-height: 44px; padding: 0 0 0 var(--e2); }
+   filas de 48 px. La casilla se ve de 36, pero su etiqueta ocupa la fila entera: se toca en 44 o más.
+   «Última vez» en dos líneas, como la tenía Italo (Franco 2026-12-30): peso × reps arriba; RIR y % abajo, sin relleno ni recuadro. */
+.setlist .sl-row { grid-template-columns: 26px minmax(0, 1fr) 92px; gap: var(--e2); min-height: 48px; padding: 0 0 0 var(--e2); }
 .setlist .cells { grid-template-columns: 1.35fr 1fr .9fr; gap: var(--e1); }
 .setlist .cellw { padding-block: var(--e1); }
 .setlist .cell { min-height: 36px; padding-inline: 0; }
-.setlist .antes { margin: 0; padding: 2px var(--e1); }
-.ant-v { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: var(--e1); }
-.setlist .rec-m { line-height: 1; }
-.setlist .pct { margin-top: 0; font-size: var(--t-etiqueta); line-height: 1.35; }
+.setlist .antes { margin: 0; padding: 2px var(--e1); flex-flow: row wrap; align-content: center; align-items: baseline; column-gap: 6px; font-variant-numeric: tabular-nums; }
+.setlist .antes, :root[data-acabado="vidrio"] .setlist .antes { background: none; border-left-color: transparent; }
+.ant-v { display: contents; }
+.ant-v b { flex: 0 0 100%; text-align: center; white-space: nowrap; font-size: var(--t-tarjeta); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
+.ant-v i { font-style: normal; font-weight: 400; font-size: var(--t-chico); letter-spacing: 0; color: var(--muted); }
+.ant-v .por { margin-inline: 3px; }
+.setlist .sl-pend { flex: 0 0 100%; text-align: center; }
+.setlist .rec-m { margin-left: 0; line-height: 1; }
+.setlist .pct { margin-top: 0; padding: 0; gap: 2px; background: none; font-size: var(--t-etiqueta); font-weight: 500; line-height: 1.35; }
 .setlist .sl-h { min-height: 32px; }
 .sl-h .cells { align-items: center; justify-items: center; letter-spacing: 0; text-transform: none; }
 .setlist .sl-h .antes { font-size: var(--t-etiqueta); letter-spacing: 0; text-transform: none; }
@@ -1959,6 +1965,9 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
   .card[data-slot] > .opt-cap { margin-left: 0; }
   .setlist .sl-row { grid-template-columns: 26px minmax(0, 1fr) 80px; gap: var(--e1); padding-left: var(--e1); }
   .setlist .cells { grid-template-columns: 1.6fr 1fr .85fr; gap: 2px; }
+  .setlist .antes { padding-inline: 2px; column-gap: 3px; }
+  .ant-v b { font-size: var(--t-texto); }
+  .ant-v .por { margin-inline: 2px; }
   .cells:not(.setlist *) { grid-template-columns: 53px minmax(0, 1.4fr) minmax(0, 1fr); gap: 2px; }
   .cell, .sl-drop .cell { padding-inline: 0; }
   .cells:not(.setlist *) .cellw:first-child .u { display: none; }

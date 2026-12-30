@@ -306,7 +306,7 @@ function slotCard(si) {
           : `<button class="peso-registrado small" data-a="perfilAbrir" aria-label="Cambiar tu peso corporal">Tu peso registrado: <b>${fmt(toU(pesoDelPerfil()))} ${S.unit}</b></button>`}` : ''}
         <div class="sl-row sl-h"><span></span><span class="cells"><button class="unit-sw" data-a="unit" aria-label="Cambiar a ${S.unit==='kg'?'libras':'kilos'}"><span class="${S.unit==='kg'?'on':''}">kg</span><span class="${S.unit==='lb'?'on':''}">lb</span></button><span>${seg ? 'Seg' : 'Reps'}</span><span>${seg ? '' : 'RIR'}</span></span><span class="antes">Última vez</span></div>
         ${Array.from({length: nS(si)}, (_, i) => {
-          const l = ls[i], prev = e.last && e.last.r[i] != null ? `<b>${serieTxt(exIdOf(si), e.last.ws ? e.last.ws[i] : e.last.w, e.last.r[i], e.last.rir?.[i])}</b>${e.last.rir?.[i] != null ? `<span>${e.last.rir[i] === 3 ? '3+' : e.last.rir[i]} RIR</span>` : ''}` : '–';
+          const l = ls[i], prev = e.last && e.last.r[i] != null ? `<b>${antesTxt(serieTxt(exIdOf(si), e.last.ws ? e.last.ws[i] : e.last.w, e.last.r[i], e.last.rir?.[i]))}</b>${e.last.rir?.[i] != null ? `<span>${e.last.rir[i] === 3 ? '3+' : e.last.rir[i]} RIR</span>` : ''}` : '–';
           const cur = i === ls.length;
           const pend = esPend(si, i);
           return `${cur && descansa ? restHtml() : ''}<div class="sl-swipe ${S.swiped === `${si}-${i}` ? 'open' : ''}" data-row="${i}"><div class="sl-row ${l ? 'done' : ''} ${cur ? 'cur' : ''} ${pend ? 'pend' : ''}"><button class="chk ${l ? 'on' : ''} ${cur ? 'cur' : ''}" data-a="${l ? (i === ls.length - 1 ? 'undo' : 'noop') : cur ? 'log' : 'noop'}" ${!l && !cur ? 'disabled' : ''} aria-label="Serie ${i+1} completa" aria-pressed="${!!l}">${l ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>' : i + 1}</button><span class="cells">${(() => {
@@ -321,6 +321,9 @@ function slotCard(si) {
       ${act0 ? actions : ''}` : ''}`}
     </section>`;
 }
+
+// En «Última vez» mandan los números: el × y la unidad van más chicos y suaves (Franco, 2026-12-30)
+const antesTxt = t => t.replace('×', '<i class="por">×</i>').replace(/ (reps|s|min)$/, ' <i>$1</i>');
 
 function foldedCard(j) {
   unitSlot = j;
