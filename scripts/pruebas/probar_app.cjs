@@ -173,9 +173,14 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => { const t = document.querySelector('.cur-card .setlist'); return [[...t.querySelectorAll('.sl-h .cells > *')].map(e => e.textContent), t.querySelectorAll('.cellw .u').length]; }), [['kglb', 'Reps', 'RIR'], 0], 'cabecera y unidades por fila');
     // tocar el borde de la fila, fuera de lo que se ve de la casilla, abre esa casilla
     await pg.evaluate(() => document.querySelector('.cur-card .sl-row.cur').scrollIntoView({ block: 'center' }));
+    // la tarjeta entra con una animación: hasta que se queda quieta, el toque caía en la fila de abajo y pasaba igual (2026-12-30)
+    let antes = null, veces = 0; await hasta(async () => {
+      const [y, anda] = await pg.evaluate(() => { const f = document.querySelector('.cur-card .sl-row.cur'); return [f.getBoundingClientRect().bottom, document.getAnimations().some(a => a.playState === 'running' && a.effect.target?.contains?.(f) && a.effect.getComputedTiming().endTime !== Infinity)]; });
+      veces = !anda && y === antes ? veces + 1 : 0; antes = y; await espera(80); return veces >= 4;
+    }, 'la fila quieta');
     for (const f of ['w', 'r', 'rir']) {
       const [x, y] = await pg.evaluate(f => { const c = document.querySelector(`.cur-card .sl-row.cur .cell[data-f="${f}"]`), r = c.closest('.sl-row').getBoundingClientRect(), b = c.getBoundingClientRect(); return [b.left + b.width / 2, r.bottom - 2]; }, f);
-      await pg.touchscreen.tap(x, y); igual(await pg.evaluate(() => document.activeElement?.dataset.f), f, `tocar bajo la casilla ${f}`);
+      await pg.touchscreen.tap(x, y); igual(await pg.evaluate(() => [document.activeElement?.dataset.f, document.activeElement?.dataset.set]), [f, '0'], `tocar bajo la casilla ${f}`);
     }
   },
   async 'con mancuernas se anota una: el resumen cuenta las dos y al cambiar de ejercicio no copia su peso'({ pg }) {
@@ -977,7 +982,11 @@ const PRUEBAS = {
     igual(await pista(), ['Al terminar la serie, toca el 1'], 'una sola, en la que toca');
     await pg.locator('.cur-card .sl-row.cur [data-f="rir"]').fill('2'); igual(await pista(), ['Toca el ✓ para terminar la serie'], 'con todo anotado');
     await pg.locator('.cur-card .chk.cur').tap(); igual([await pg.evaluate(() => S.logs.length), await pista()], [1, ['Al terminar la serie, toca el 2']], 'pasa a la segunda');
-    await pg.evaluate(() => { localStorage['gym-pista-serie'] = 5; }); await marcar(pg); igual(await pista(), [], 'tras seis series ya no sale');
+    await espera(4000); igual(await pista(), ['Al terminar la serie, toca el 2'], 'a los 4 segundos sigue');
+    await hasta(async () => !(await pista()).length, 'se va sola'); await pg.evaluate(() => render()); igual(await pista(), [], 'y no vuelve al redibujar');
+    await marcar(pg); igual(await pista(), [], 'desde la tercera no dice nada mientras se hace la serie');
+    await pg.locator('.cur-card .sl-row.cur [data-f="rir"]').fill('2'); igual(await pista(), ['Toca el ✓ para terminar la serie'], 'y con todo anotado, sí');
+    await pg.evaluate(() => { S.extra = { 0: 3 }; localStorage['gym-pista-serie'] = 5; }); await marcar(pg); igual(await pista(), [], 'tras seis series ya no sale');
   },
   // Francois, entrenando (2026-12-30): puso 58 en la serie 2 y se copió a las de abajo; y no encontraba cómo cortar el descanso
   async 'cambiar los kilos de una serie no toca las otras, y el descanso se corta con «Seguir»'({ pg }) {

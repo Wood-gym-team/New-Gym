@@ -2174,8 +2174,11 @@ main.app > .card > .setlist > :is(.sl-add, .peso-registrado, .peso-corporal-entr
 .setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur svg { display: block; width: 18px; height: 18px; }
 /* La indicación bajo el círculo, con la flecha en su misma columna */
 .sl-pista { display: none; margin: 0; padding: 0 var(--e3) var(--e1); align-items: center; gap: var(--e2); color: var(--accent); font-size: var(--t-chico); font-weight: 500; }
-.card.va .sl-pista { display: flex; }
+.card.va .sl-pista:not(.solo-ok) { display: flex; }
 .sl-pista svg { flex: none; width: 28px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sl-pista.solo-ok { display: none; }
+.sl-swipe:has(.sl-row.cur):not(:has(.cell:placeholder-shown, .cell[aria-invalid])) ~ .sl-pista.solo-ok { display: flex; }
+.card:not(.va) .sl-pista.sl-pista.sl-pista.sl-pista { display: none; }
 .pi-ok, .sl-swipe:has(.sl-row.cur):not(:has(.cell:placeholder-shown, .cell[aria-invalid])) ~ .sl-pista .pi-num { display: none; }
 .sl-swipe:has(.sl-row.cur):not(:has(.cell:placeholder-shown, .cell[aria-invalid])) ~ .sl-pista .pi-ok { display: inline; }
 @media (max-width: 350px) { .sl-pista { padding-inline: var(--e2); } }
@@ -3604,7 +3607,7 @@ setInterval(() => {
   const ck = document.getElementById('swT'); if (ck && S.startAt && !S.pausedAt) { const e = swElapsed(); ck.textContent = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; }
   const st = document.getElementById('sesT'); if (st && S.startAt && !S.pausedAt) st.textContent = barraTiempo();
   const fl = document.getElementById('swFalta'); if (fl && !S.pausedAt) { const h = faltaTxt(); if (fl.innerHTML !== h) fl.innerHTML = h; }
-  cronoTick();
+  cronoTick(); pistaTick();
   if (!S.restEnd) return;
   const t = restPasado(), sobre = S.restLen && t >= S.restLen;
   if (sobre && !S.restAviso) { S.restAviso = true; avisoDescanso(); }
