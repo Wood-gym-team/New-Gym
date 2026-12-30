@@ -212,7 +212,7 @@ async function cargarAjustes() {
   if (!S.metasVer) META = metasDe(a.metas);
   ponerPerfil(a.perfil); S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {}; S.racha = a.racha || {}; if (!S.filVer) ponerFiltro(a.filtro);
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true; S.comodinNo = a.comodinNo || null;
-  S.temporada = a.temporada || null; S.semanas = a.semanas || {}; S.lugarBase = a.lugar || null; S.lugares = a.lugares || {}; S.rutLugar = a.rutLugar || {}; S.adapta = a.adapta || null;
+  S.temporada = a.temporada || null; S.semanas = a.semanas || {}; S.lugarBase = a.lugar || null; S.lugares = a.lugares || {}; S.rutLugar = a.rutLugar || {}; S.carpetas = a.carpetas || {}; S.rutCarpeta = a.rutCarpeta || {}; S.adapta = a.adapta || null;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {

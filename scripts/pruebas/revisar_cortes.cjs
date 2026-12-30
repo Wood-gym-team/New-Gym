@@ -10,7 +10,7 @@ const { crear, USUARIO } = require('./servidor.cjs');
 const RAIZ = path.join(__dirname, '../..'), [, , REF = 'origin/main', ANCHOS = '320,360,390,430', TEMA = '', FOTOS = ''] = process.argv;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // Cierra todas las ventanas antes de abrir la siguiente
-const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','filVer','edSheet','pgDetalle','pag','empVer','rachaInfo'])S[k]=null;S.hsEditar=false;`;
+const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','filVer','edSheet','pgDetalle','pag','empVer','rachaInfo','carF','carDe'])S[k]=null;S.hsEditar=false;`;
 const SIGUE = ['cardioAnda', 'cardioListo', 'drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'actMes', 'actSemana', 'listo1', 'crearCta', 'sesion1025', 'normal']; // parten de la anterior
 const PANTALLAS = {
  inicio:()=>{act('tab','inicio')},
@@ -34,6 +34,9 @@ const PANTALLAS = {
  progreso:()=>{act('tab','progreso')}, pgF:()=>act('pgFold','fza'), pgR:()=>{act('pgFold','fza');act('pgFold','rec')}, pgC:()=>{act('pgFold','rec');act('pgFold','cump')}, pgK:()=>{act('pgFold','cump');act('pgFold','const')}, pgM:()=>act('pgDetalle','cumpMusculo'), pgM2:()=>act('pgDetalle','fzaMusculo'), pgFin:()=>act('pgDetalle',''),
  rachas:()=>{act('tab','progreso');S.pgFold={racha:false};render()}, rachaInfo:()=>act('rachaInfo'), actAnio:()=>{S.pgFold={act:false};S.actVista=null;render()}, actMes:()=>{act('actVista','mes');act('actDia',String(diaNum(HOY)))}, actSemana:()=>act('actVista','semana'),
  cuenta:()=>act('tab','cuenta'), diseno:()=>act('disAbrir','menu'), disMuneco:()=>act('disAbrir','muneco'), perfil:()=>act('perfilAbrir'), aviso:()=>act('avisoAbrir'), guia:()=>act('guiaAbrir'), admin:()=>act('cuentaAdmin'), comentarios:()=>{S.comVer=true;render()}, borrar:()=>{S.borrarF={};render()}, ia:()=>act('iaAbrir'), historial:()=>{act('tab','hoy');act('hsTodas')}, hsEditar:()=>{act('hsAbrir',String(HIST[HIST.length-1].id));act('hsEditar')}, libre:()=>{S.hsVer=null;S.pag=null;act('empLibre')}, guardarRut:()=>{act('tab','hoy');S.libGuardar={id:RUT[0].id,nombre:'Pecho · Hombro · Tríceps'};render()}, login:()=>act('lgIr'), crearCta:()=>act('lgModo','crear'),
+ // carpetas (2026-12-30): lo mismo
+ carpetas:()=>{act('tab','hoy');if(BOTONES.carVer){carGuardar({a:{n:'Mis rutinas de vacaciones',o:0},b:{n:'Fuerza',o:1}},{[RUT[0].id]:'a'});S.carAb={a:true};act('semVer','7')}},
+ carEditar:()=>{if(BOTONES.carVer)act('carEditar','a')}, carElegir:()=>{if(BOTONES.carVer){act('carCerrar');act('carElegir',RUT[0].id)}},
  // cardio: la versión con que se compara puede no tenerlo
  cardio:()=>{act('sesBorrar');act('sesBorrarSi');act('tab','hoy');if(EX.caminata_inclinada)act('empLibre','caminata_inclinada')},
  cardioAnda:()=>{if(BOTONES.cardioGo){act('cardioGo');S.crono.at-=4e6;S.cardioModo='cuenta';render()}},

@@ -295,6 +295,7 @@ document.addEventListener('input', ev => {
   if (k === 'edName') { DAY[S.ed].name = ev.target.value; }
   if (k === 'rutName') { RUT[S.edRut].name = ev.target.value; }
   if (k === 'edName' || k === 'rutName') guardarLuego();
+  if (k === 'carNom') { if (S.carF) S.carF.n = ev.target.value; return; }
   if (k === 'avisoVol') { document.getElementById('avisoVolN').textContent = `${ev.target.value} %`; return; }
   if (k === 'dis') { disMover(ev.target.dataset.k); return; }
   if (k === 'prQ') { S.prQ = ev.target.value; const l = document.getElementById('prLista'); if (l) l.innerHTML = prItems(); return; }

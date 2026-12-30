@@ -108,7 +108,7 @@ document.addEventListener('pointercancel', eaSoltar);
 const rp = { timer: null, active: false, el: null, k: null, y0: 0, x0: 0, target: null, tipo: null, caja: null, s0: 0 };
 const RP_SEL = { rut: '.rut-item[data-rut]:not(.auto)', ed: '.ed-sheet .card.ed[data-ed]' };
 const rpKey = x => +(rp.tipo === 'rut' ? x.dataset.rut : x.dataset.ed);
-function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after')); }
+function rpLimpiar() { clearTimeout(rp.timer); rp.timer = null; document.querySelectorAll('.drop-before,.drop-after,.car-drop').forEach(x => x.classList.remove('drop-before', 'drop-after', 'car-drop')); }
 document.addEventListener('pointerdown', ev => {
   let c = ev.target.closest(RP_SEL.rut), tipo = 'rut';
   if (c && ev.target.closest('.rut-acts, .rut-det')) return;
@@ -123,8 +123,8 @@ document.addEventListener('pointermove', ev => {
   ev.preventDefault();
   if (rp.caja) { const r = rp.caja.getBoundingClientRect(); if (ev.clientY < r.top + 90) rp.caja.scrollTop -= 12; else if (ev.clientY > r.bottom - 70) rp.caja.scrollTop += 12; }
   rp.el.style.transform = `translate(${rp.tipo === 'rut' ? ev.clientX - rp.x0 : 0}px, ${ev.clientY - rp.y0 + (rp.caja ? rp.caja.scrollTop - rp.s0 : 0)}px)`;
-  const items = [...document.querySelectorAll(RP_SEL[rp.tipo])].filter(x => x !== rp.el);
-  document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
+  let items = [...document.querySelectorAll(RP_SEL[rp.tipo])].filter(x => x !== rp.el);
+  document.querySelectorAll('.drop-before,.drop-after,.car-drop').forEach(x => x.classList.remove('drop-before', 'drop-after', 'car-drop'));
   // rutina sobre un día de la semana: se suelta ahí (Italo 2026-12-10)
   const dia = rp.tipo === 'rut' ? semBajo(ev.clientX, ev.clientY) : null;
   rp.el.classList.toggle('hacia-dia', dia != null);
@@ -133,9 +133,12 @@ document.addEventListener('pointermove', ev => {
   if (dia == null && rp.fant) { rp.fant.remove(); rp.fant = null; }
   if (rp.fant) { rp.fant.style.left = ev.clientX + 'px'; rp.fant.style.top = ev.clientY + 'px'; }
   if (dia != null) { rp.target = { dia }; return; }
+  // con carpetas, se suelta en la que está bajo el dedo: abierta, entre sus rutinas; cerrada, solo se guarda ahí (2026-12-30)
+  const cajas = [...document.querySelectorAll('.car')], caja = cajas.filter(x => x.getBoundingClientRect().top <= ev.clientY).pop() || cajas[0], car = caja ? caja.dataset.car : null;
+  if (caja) { items = items.filter(x => caja.contains(x)); if (car !== carDeRut(rp.el.dataset.id)) caja.classList.add('car-drop'); rp.target = { car }; }
   const t = items.find(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
-  if (t) { t.classList.add('drop-before'); rp.target = { k: rpKey(t), after: false }; }
-  else if (items.length) { const l = items[items.length - 1]; l.classList.add('drop-after'); rp.target = { k: rpKey(l), after: true }; }
+  if (t) { t.classList.add('drop-before'); rp.target = { k: rpKey(t), after: false, car }; }
+  else if (items.length) { const l = items[items.length - 1]; l.classList.add('drop-after'); rp.target = { k: rpKey(l), after: true, car }; }
 }, { passive: false });
 document.addEventListener('touchmove', ev => { if (rp.active) ev.preventDefault(); }, { passive: false });
 document.addEventListener('contextmenu', ev => { if (ev.target.closest('.rut-item, .card.ed')) ev.preventDefault(); });
@@ -148,6 +151,8 @@ function rpSoltar() {
   semMarcar(null); if (el) el.classList.remove('hacia-dia'); if (rp.fant) { rp.fant.remove(); rp.fant = null; }
   if (!tg) { render(); deslizar(antes, sel); return; }
   if (tg.dia != null) { semSoltar(RUT[k] && RUT[k].id, semVista(), tg.dia); return; }
+  if (tg.car != null && RUT[k] && tg.car !== carDeRut(RUT[k].id)) { carPoner([RUT[k].id], tg.car); if (tg.car) avisoBreve(`Guardada en «${S.carpetas[tg.car].n}»`); }
+  if (tg.k == null) { render(); deslizar(antes, sel); return; }
   const at = (tg.k > k ? tg.k - 1 : tg.k) + (tg.after ? 1 : 0);
   if (tipo === 'ed') {
     if (S.edRut === S.rut && S.logs.length) { S.edMsg = 'Hay una sesión en curso con esta rutina. Termínala para mover o borrar ejercicios.'; render(); deslizar(antes, sel); return; }

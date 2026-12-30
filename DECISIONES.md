@@ -24,13 +24,20 @@
 - No suma series a ningún músculo y no cambia las metas. Progreso muestra los minutos por semana junto a la recomendación de la OMS, que no es una meta de la app (lo propuso Claude).
 - En el plan va al final, después de las pesas, y es opcional: «¿Cardio al final?» parte en No (lo propuso Claude; Jeff Nippard recomienda las pesas primero). Fuentes en `ciencia/numeros.json`.
 
+## Carpetas de rutinas (Francois, 2026-12-30)
+
+- **Cada persona ordena sus rutinas en carpetas con el nombre que quiera** (Francois: «que uno le pueda crear el nombre a la carpeta y agregar rutinas a esas carpetas… o también guardar las mismas que me crea al final la aplicación… igual que lo hace Hevy»). La app no trae carpetas hechas ni sugiere nombres: sus ejemplos no son literales. Cambia el «no hay carpetas» de ese mismo día.
+- **Son opcionales** (Francois, 2026-12-30: «no es obligatorio guardar en carpetas, es solo una opción y facilidad»), y se puede crear una rutina directo dentro de una. Quien no tiene carpetas ve su lista como siempre, con un botón para crear la primera.
+- Lo propuesto por Claude: van en Entrenamiento › «Todas» (la vista de un día sigue igual, con un botón «Carpetas»). Una rutina va en una sola carpeta o en ninguna. Se mueve arrastrándola, desde la rutina o eligiéndolas en la carpeta. Lo que se crea desde una carpeta, a mano o según el objetivo, queda en ella. Eliminar una carpeta no borra sus rutinas y se puede deshacer.
+- Las carpetas solo ordenan: no cambian los días, el plan ni dónde se entrena (eso son los lugares).
+
 ## Temporada y lugares (Franco, 2026-12-28; detalle en `docs/planificacion.md`)
 
 - **Planificación por temporada** (Franco: "planificar por temporada… macrociclo, mesociclo, microciclo y sesiones"): objetivo, experiencia, duración, días, tiempo y lugar. Cada semana es completa, de descarga, corta o de vuelta. Usar las rutinas propias no cambia nada de ellas; armar nuevas guarda las de antes y se puede volver.
 - **Cambiar de lugar cambia los ejercicios de hoy, nunca la rutina guardada.** Mismos músculos y series.
 - **Cada persona combina y cambia los lugares de su plan como quiera** (Francois, 2026-12-30: «que sea más personalizada y según necesidades de cada usuario pero que tenga las posibilidades que yo necesito»; su caso es calistenia arriba, piernas en la casa, pasar al gimnasio «sin perder mis progresos» y volver). La app no pregunta por el gimnasio ni supone un caso. Cómo, propuesto por Claude:
   - Un lugar por rutina, al crear el plan o después en «Tu plan» › «Dónde entrenas», de a una o todas, en cualquier dirección. Una sesión sigue siendo en un solo lugar.
-  - Cada rutina recuerda cómo quedó en cada lugar, con lo que la persona le cambió. No hay carpetas: Francois las pidió solo si no se podía volver.
+  - Cada rutina recuerda cómo quedó en cada lugar, con lo que la persona le cambió. Para volver no hacen falta carpetas; las carpetas (abajo) son solo para ordenar.
   - Si la persona cambió una rutina y todo lo que tiene se puede hacer en el lugar nuevo, la app la arma igual para ese equipo: la suya queda guardada.
   - Se agregan lugares propios con su equipo, además de Gimnasio, Casa y Parque.
   - No se calcula el peso de una máquina desde un ejercicio de calistenia: no hay fuente. Sale del historial de ese ejercicio o de la guía de peso inicial.
