@@ -30,21 +30,31 @@ function viewInicioApp() {
 // un día sin rutina es libre: dice cuál es la próxima y el botón deja elegir cualquiera (2026-12-26).
 function hoyTarjeta() {
   const d = hoyDia(), curso = enCurso(S.rut) && RUT[S.rut], { x, queda, hecho, medias } = curso ? { x: curso } : hoyPlan(d);
-  const k = RUT.indexOf(x), ser = medias && `Hiciste ${medias.n} de ${medias.de} series.`;
+  if (medias && !x) return hoyFalta(medias, d);
+  const k = RUT.indexOf(x);
   const libre = !x && !hecho, sig = libre && hoySiguiente(d), crear = libre && sinRutinas();
   // un nombre largo ocupa todo el ancho, con el muñeco y los botones debajo: así se lee completo (Franco 2026-12-26)
   const largo = x && (innerWidth <= 350 ? x.name.length > 24 || /\S{8}/.test(x.name) : x.name.length > 30 || /\S{12}/.test(x.name));
   const dato = x ? `${x.slots.length} ejercicio${x.slots.length > 1 ? 's' : ''}${largo ? ' · ' : '<br>'}~${rutMins(x.slots, true)}&nbsp;min`
-    : medias ? ser + (medias.auto ? ' Lo que falta quedó en Series pendientes.' : medias.dia != null ? ` Lo que falta se suma el ${SEM_L[medias.dia].toLowerCase()}.` : '')
     : hecho ? 'Tu sesión ya quedó guardada.' : sig ? `Lo próximo: ${sig.dia}, ${esc(sig.x.name).replace(/ · /g, '&nbsp;· ')}` : crear ? 'A mano o según tu objetivo.' : RUT.some(r => r.slots.length) ? 'No tienes una rutina puesta para hoy.' : 'Elige una rutina o entrena sin una.';
   // todo en una fila: texto, muñeco y los botones en columna a la derecha, para que no ocupe tanto (Franco 2026-12-24)
   return `<section class="hoy-c${largo ? ' largo' : ''}"><span class="hoy-x"><span class="small muted">${curso ? 'En curso' : queda ? 'Hoy te queda' : `Hoy, ${SEM_L[d].toLowerCase()}`}</span>
-      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : medias ? 'Quedó a medias' : hecho ? 'Ya entrenaste' : sig ? 'Día libre' : crear ? 'Arma una rutina' : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}
+      <h2>${x ? esc(x.name).replace(/ · /g, '&nbsp;· ') : hecho ? 'Ya entrenaste' : sig ? 'Día libre' : crear ? 'Arma una rutina' : '¿Qué entrenas hoy?'}</h2><span class="small muted">${dato}</span></span>${x ? rutFoco(x) : ''}
     <span class="hoy-b">${curso ? '<button class="btn primary curso" data-a="empAbrir">Seguir</button>'
       : x ? `<button class="btn primary" data-a="empGo" data-v="${k}">Empezar</button><button class="btn" data-a="empAbrir">Elegir otra</button>`
-      : medias && medias.auto ? `<button class="btn" data-a="empGo" data-v="${RUT.indexOf(medias.auto)}">Series pendientes</button><button class="btn" data-a="empAbrir">Elegir otra</button>`
       : crear ? '<button class="btn primary" data-a="rutNew">Crear rutina</button>'
       : `<button class="btn ${hecho || sig ? '' : 'primary'}" data-a="empAbrir">${hecho ? 'Entrenar de nuevo' : sig ? 'Entrenar igual' : 'Elegir'}</button>`}</span></section>`;
+}
+// Entrenaste hoy y faltó parte de la rutina (Francois 2026-12-30: «Quedó a medias» no se entendía): cuál fue, cuánto llevas en
+// una barra y un solo paso. El botón abre Series pendientes, que puede traer más que lo de hoy (otros días, o lo que falta para la
+// meta): entonces lo dice, para que los minutos no parezcan solo de esta rutina.
+function hoyFalta({ r, n, de, auto, dia }, d) {
+  const mas = auto && setsRut(RUT.indexOf(auto)) > de - n, que = auto ? `${mas ? 'Todo lo pendiente de tu semana toma' : 'Completa lo que falta en'} <b>~${rutMins(auto.slots, true)}&nbsp;min</b>.` : dia != null ? `Lo que falta se suma a tu rutina del ${SEM_L[dia].toLowerCase()}.` : '';
+  return `<section class="hoy-c hoy-falta"><span class="hoy-ft"><span class="hoy-x"><span class="small muted">Hoy, ${SEM_L[d].toLowerCase()}</span><h2>${esc(r.name).replace(/ · /g, '&nbsp;· ')}</h2></span>
+      <span class="hoy-fn num"><b>${n}</b> de ${de} series</span></span>
+    <span class="plan-barra" aria-hidden="true"><i style="width:${Math.round(100 * n / de)}%"></i></span>
+    ${que ? `<p>${que}</p>` : ''}
+    <span class="hoy-fb">${auto ? `<button class="btn primary" data-a="empGo" data-v="${RUT.indexOf(auto)}">${mas ? 'Hacer lo pendiente' : 'Completar'}</button>` : ''}<button class="btn" data-a="empAbrir">${auto ? 'Elegir otra' : 'Entrenar de nuevo'}</button></span></section>`;
 }
 // En un día libre, lo próximo que toca en la semana (Franco 2026-12-26). Si ninguna rutina tiene día, no se sabe: devuelve null y se pregunta.
 function hoySiguiente(d) {
@@ -72,7 +82,7 @@ function hoyPlan(d) {
   const series = r => ses.reduce((t, h) => t + (RUT[h.k] === r ? h.n : 0), 0), total = r => r.slots.reduce((a, d) => a + serSem(d.sets), 0);
   const r = hechas.find(r => r && !interna(r) && series(r) < total(r) * .8);
   // si no quedó nada pendiente (ya llegaste al mínimo de esos músculos), no hay nada que completar
-  const medias = r && Object.keys(faltaDe(PEND)).length && { n: series(r), de: total(r), auto, dia: !auto && comDiaConRut() && semRecup() > d ? semRecup() : null };
+  const medias = r && Object.keys(faltaDe(PEND)).length && { r, n: series(r), de: total(r), auto, dia: !auto && comDiaConRut() && semRecup() > d ? semRecup() : null };
   return { hecho: true, medias: medias || null };
 }
 // Inicio: el muñeco con lo que llevas en la semana. Se gira con el dedo (muneco-3d.js) y al tocarlo se abre el detalle por músculo

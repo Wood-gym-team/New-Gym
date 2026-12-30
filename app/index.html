@@ -2090,6 +2090,12 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .hoy-c .rut-fig .bodyfig { height: 88px; }
 .hoy-b { flex: none; display: grid; gap: var(--e2); width: 100px; }
 .hoy-b .btn { min-height: 44px; padding: var(--e1) var(--e2); font-size: var(--t-texto); line-height: 1.2; }
+.hoy-c.hoy-falta { display: grid; gap: var(--e3); padding: var(--e4); }
+.hoy-falta p { margin: 0; }
+.hoy-ft { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--e3); }
+.hoy-fn { flex: none; font-size: var(--t-texto); line-height: 1.25; } .hoy-fn b { font-size: var(--t-numero); }
+.hoy-falta .plan-barra { height: 10px; border-radius: 5px; } .hoy-falta .plan-barra i { border-radius: 5px; }
+.hoy-fb { display: flex; gap: var(--e2); } .hoy-fb .btn { flex: 1; min-height: 44px; }
 @media (max-width: 350px) { .hoy-c { gap: var(--e2); padding-left: var(--e3); } .hoy-c h2 { font-size: var(--t-tarjeta); } .hoy-c .rut-fig .bodyfig { height: 72px; } .hoy-b { width: 88px; } .hoy-b .btn { padding-inline: var(--e1); } }
 /* Entrenamiento en curso, sobre las pestañas (Franco 2026-12-27). En una página con ‹ no hay pestañas y baja a su lugar (.sola) */
 .ses-barra { --ses-alto: 60px; position: fixed; z-index: 19; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); max-width: 456px; min-height: var(--ses-alto); margin-inline: auto; padding: var(--e1); display: flex; align-items: center; gap: var(--e1); border: 1px solid var(--vidrio-borde); border-radius: 30px; background: color-mix(in srgb, var(--entero, var(--surface)) 84%, transparent); -webkit-backdrop-filter: var(--vidrio-desenfoque); backdrop-filter: var(--vidrio-desenfoque); box-shadow: var(--vidrio-brillo), 0 10px 30px rgba(0, 0, 0, .30); }
@@ -2947,7 +2953,7 @@ function rutFoco(x) {
 let LLAMADO_TAB = null;
 function llamarEntrenar() {
   const antes = LLAMADO_TAB; LLAMADO_TAB = S.tab; if (S.tab !== 'inicio' || antes === 'inicio') return;
-  const ico = document.querySelector('#root .hoy-c .btn.primary:not(.curso)');
+  const ico = document.querySelector('#root .hoy-c:not(.hoy-falta) .btn.primary:not(.curso)');
   if (!ico || !ico.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const brillo = 'color-mix(in srgb, var(--accent) 55%, transparent)';
   ico.animate([

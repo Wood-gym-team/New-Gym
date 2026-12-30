@@ -109,6 +109,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · «Quedó a medias» en Inicio, más simple
+
+- Pedido de Francois. `hoyFalta` (`app/inicio.js`) reemplaza ese texto: nombre de la rutina, barra de series, minutos y un botón. El botón abre Series pendientes, como antes.
+- Pendiente: que Francois diga si prefiere que siga la rutina de hoy donde quedó. Cambiaría la decisión de Italo del 2026-12-23 (solo se retoma desde el resumen). Commit: el de este PR.
+
 ## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · Los lugares del plan, a gusto de cada persona
 
 - Francois no quiso preguntas escritas para el gimnasio, sino algo que sirva a cualquiera. Reemplaza lo de la entrada de abajo (tren superior y piernas, `tempMudar`): ahora hay un lugar por rutina, se cambia una o todas, se vuelve a lo anterior y se agregan lugares propios (`tempMover`, `lugares()`, `planLugaresHtml` en `app/temporada.js`).
