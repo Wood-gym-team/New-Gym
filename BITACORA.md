@@ -114,6 +114,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-30 · Claude (sesión "Mejorar la tabla de series") · Fondo original en las animaciones de Wood
+
+- Francois preguntó por qué las animaciones llevaban un fondo gris azulado en Wood y mandó una imagen del original. Claude lo había leído mal: había pedido ese fondo desde el principio.
+- `--foto-fondo` de Wood pasa al degradado casi negro de esa imagen, con sus colores medidos. Los otros temas no cambian.
+- Antes de publicar, Francois pidió además que el vidrio fuera transparente y no azul marino. La causa: Wood compartía los grises azulados de Carbón, y el vidrio se teñía con ellos. Ahora lleva grises neutros y casi nada de relleno, también en las ventanas, y la luz de los fondos «Luz de estudio» y «Ondas talladas» es cálida.
+- Prueba nueva: nada azulado y el fondo original en cada animación, en Inicio, Entrenamiento, la lista, la ficha, Editar rutina y la sesión.
+- Francois aprobó cómo se ve y pidió llevarlo a toda la app y dejarlo como instrucción general: el mismo vidrio en los seis temas y todas las ventanas, el fondo original de las animaciones también en los otros cinco, regla 25 en `REGLAS.md` y una prueba que revisa los seis temas.
+- Pendiente: verlo en iPhone y Android, y contarle a Italo, porque cambian también sus temas.
+- Commit: el de este PR.
+
 ## 2026-12-30 · Claude (sesión "Mejorar la tabla de series") · Diseño «Limpia» de la tabla
 
 - Francois pidió opciones más minimalistas y elegantes, con aire de startup de IA y vidrio, a partir de capturas de otra app. Probó la C («Foco») con cambios, la comparó con la A («Limpia») y se decidió por la A.
