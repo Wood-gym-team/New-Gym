@@ -109,6 +109,43 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · «Hoy» en una fila: la rutina, los días y lo que te saltaste
+
+- Francois pidió que lo principal sea la rutina que toca, el anillo cuente días (2/5) y avise si se saltó uno. `hoyTarjeta` es una sola para todos los casos; `hoyFalta` ya no existe. Nuevas: `diasSemana`, `diasSaltados`, `faltanTxt` (`app/inicio.js`). El bloque del plan deja de repetir los días.
+- Pendiente: que Francois apruebe publicar, verlo en iPhone y Android, y contarle a Italo, porque salen el muñeco y los botones escritos. Commit: el de este PR.
+
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · «¿Qué te toca hoy?» en Inicio
+
+- Francois eligió el anillo y cambió los textos: series semanales y grupos musculares en vez de la rutina de hoy. El anillo cuenta las series hechas en la semana de esos grupos sobre esas más las pendientes (`hoyFalta`).
+- Pendiente: que Francois apruebe publicar el PR. Commit: el de este PR.
+
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · La rutina sin terminar, en una tarjeta chica
+
+- La versión de abajo todavía tenía mucha información para Francois. `hoyFalta` queda en una fila, con un anillo, sin minutos ni botones. Se le mostraron tres formas (anillo, barra, un tramo por ejercicio).
+- Pendiente: que Francois elija. Commit: el de este PR.
+
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · «Quedó a medias» en Inicio, más simple
+
+- Pedido de Francois. `hoyFalta` (`app/inicio.js`) reemplaza ese texto: nombre de la rutina, barra de series, minutos y un botón. El botón abre Series pendientes, como antes.
+- Pendiente: que Francois diga si prefiere que siga la rutina de hoy donde quedó. Cambiaría la decisión de Italo del 2026-12-23 (solo se retoma desde el resumen). Commit: el de este PR.
+
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · Los lugares del plan, a gusto de cada persona
+
+- Francois no quiso preguntas escritas para el gimnasio, sino algo que sirva a cualquiera. Reemplaza lo de la entrada de abajo (tren superior y piernas, `tempMudar`): ahora hay un lugar por rutina, se cambia una o todas, se vuelve a lo anterior y se agregan lugares propios (`tempMover`, `lugares()`, `planLugaresHtml` en `app/temporada.js`).
+- Pendiente: que Francois lo apruebe y verlo en un celular real. Commit: el de este PR.
+
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · Dos lugares en el plan, y cambiar todo de lugar
+
+- Pedido de Francois: calistenia arriba y piernas en la casa, pasar después al gimnasio y poder volver. Hecho en `app/temporada.js` (`tempLugaresHtml`, `tempMudar`, `tempGuardaLugar`).
+- Antes, «Rehacer mis rutinas» reemplazaba las del otro lugar y se perdía lo que la persona les había cambiado: ahora quedan guardadas.
+- Pendiente: que Francois lo apruebe. Commit: el de este PR.
+
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · El plan en un solo bloque de Inicio
+
+- Pedido de Francois: `planInicio` (`app/temporada.js`) resume el plan y lleva a Entrenamiento; sin plan, invita a crearlo. Sin rutinas reemplaza la tarjeta «Arma tu primera rutina». Fuente nueva: `peng2022`.
+- Lo anterior (PR 266) ya está publicado.
+- Pendiente: que Francois lo vea y decida si se publica. Commit: el de este PR.
+
 ## 2026-12-29 · Claude (hilo «Planificar Woodgym basada en ciencia») · El plan sale de Inicio
 
 - A pedido de Francois, Inicio queda con Hoy, Avance de fuerza, Cumplimiento y Músculos de la semana. «¿Cambió tu semana?», el plan y sus avisos quedan solo en Entrenamiento; volver después de una pausa se pregunta también al abrir la rutina.

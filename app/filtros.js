@@ -18,6 +18,7 @@ const FIL_EQ = [
   { k: 'otro', n: 'Otros', ok: e => e.eq === 'Otro' || e.eq === 'Aire libre' || (e.eq === 'Sin máquina' && !e.casa && !e.cal), i: '<path d="M9 9.5C7.5 6 9 3.5 12 3.5S16.5 6 15 9.5"/><circle cx="12" cy="14.5" r="6"/>' },
 ];
 const FIL_GYM = '<path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9.5 14h5"/><path d="M9.5 11.5v5M14.5 11.5v5"/>';
+const LUG_PIN = '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/>', LUG_MAX = 20; // un lugar que agregó la persona: ícono y letras del nombre
 const FIL_TIPO = [['comp', 'Compuestos', 'Varios músculos'], ['iso', 'Aislados', 'Un músculo'], ['cardio', 'Cardio', 'Por minutos']];
 const FIL_MAS = [['comun', 'Los más comunes', e => e.b], ['facil', 'Sin los avanzados', e => !e.dif]];
 const FIL_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>';

@@ -559,6 +559,20 @@
    },
    "nota": "Es solo el punto de partida; pones los que quieras.",
    "en_app": false
+  },
+  {
+   "id": "plan_invita",
+   "que": "Lo que ayuda planificar el ejercicio",
+   "valor": "35 estudios: quienes planificaron se movieron más",
+   "estado": "fuente",
+   "fuentes": [
+    "peng2022"
+   ],
+   "codigo": {
+    "app/temporada.js": "En 35 estudios, quienes planificaron cuándo hacer ejercicio se movieron más que quienes no."
+   },
+   "nota": "Mide cuánto ejercicio hace la gente, no cuánto músculo o fuerza gana. El efecto es entre chico y mediano, y por internet fue menor.",
+   "en_app": true
   }
  ]
 }
