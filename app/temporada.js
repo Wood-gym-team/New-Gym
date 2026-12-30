@@ -589,14 +589,13 @@ function planInicio(sola) {
     return `<section class="${sola ? 'hoy-c' : 'inicio-seccion'} plan-crear"><h2>${t ? 'Terminaste tu plan' : 'Crea tu plan de entrenamiento'}</h2><p>${txt}</p>${dato}
       <div class="temp-bs"><button class="btn${sola ? ' primary' : ''}" data-a="tempAbrir">${t ? 'Crear otro plan' : 'Crear mi plan'}</button>${sola ? '<button class="btn ghost" data-a="rutNew">Solo una rutina</button>' : ''}</div>${t ? '' : fuentesHtml(['peng2022'])}</section>`;
   }
-  const l = lunesHoy(), siete = [0, 1, 2, 3, 4, 5, 6], hechos = siete.filter(d => ACTIV.dias.has(l + d)), tocan = siete.filter(d => semDe(d).length);
-  const total = adaptaHoy() ? new Set([...hechos, ...tocan]).size : Math.max(hechos.length, tocan.length), tipo = semTipo(), desc = tempDescargas(t).find(x => x.l > l);
+  const l = lunesHoy(), tipo = semTipo(), desc = tempDescargas(t).find(x => x.l > l);
   const dato = (n, v) => `<span><small class="muted">${n}</small><b>${v}</b></span>`;
   return `<section class="inicio-seccion"><button class="plan-ini" data-a="planIni" aria-label="Ver tu plan en Entrenamiento">
       <span class="plan-t"><span><h2>Tu plan: ${TEMP_OBJ[t.obj][0].toLowerCase()}</h2><span class="small muted">Semana ${a.n} de ${t.sem} · ${rangoSem(l)}</span></span>${flechaMini}</span>
       <span class="plan-barra" aria-hidden="true"><i style="width:${Math.round(100 * a.n / t.sem)}%"></i></span>
       ${tipo !== 'normal' ? `<span class="small plan-hoy">${SEM_TIPOS[tipo].h}</span>` : adaptaHoy() ? '<span class="small plan-hoy">Esta semana está adaptada a tus días</span>' : ''}
-      <span class="plan-d">${dato('Esta semana', total ? `${hechos.length} de ${plural(total, 'día', 'días')}` : 'Sin días')}${desc ? dato('Descarga', rangoSem(desc.l)) : ''}${dato('Termina', fechaCorta(tempFin(t)))}</span>
+      <span class="plan-d">${desc ? dato('Descarga', rangoSem(desc.l)) : ''}${dato('Termina', fechaCorta(tempFin(t)))}</span>
     </button></section>`;
 }
 
