@@ -278,6 +278,11 @@ document.addEventListener('focusout', ev => {
 });
 document.addEventListener('input', ev => {
   if (ev.target.dataset?.tmin) { clearTimeout(tminDibujo); return; }
+  // sobre un peso sin carga, un número es lastre: se marca mientras se escribe
+  if (ev.target.dataset?.f === 'w') {
+    const n = numeroCasilla(ev.target), fl = ev.target.closest('.sl-swipe')?.parentElement.querySelector(`.carga-flota:has([data-v="${ev.target.dataset.set},banda"])`);
+    if (fl && Number.isFinite(n) && ev.target.value.trim()) fl.querySelectorAll('button').forEach(b => { const si = b.dataset.v.endsWith(modoCarga(n)); b.classList.toggle('on', si); b.setAttribute('aria-pressed', si); });
+  }
   const fila = ev.target.dataset && ev.target.dataset.set != null && ev.target.closest('.sl-row.cur');
   if (fila) {
     const box = fila.querySelector('.pct-box'), sc = ev.target.closest('[data-slot]'); if (!box || !sc) return;
@@ -309,3 +314,5 @@ document.addEventListener('click', ev => {
   quitarDeshacer(); selSlot(ev);
   act(b.dataset.a, b.dataset.v);
 });
+// Banda, Corporal o Lastre se tocan con el teclado abierto: la casilla no pierde el foco, que es lo que los tiene a la vista
+document.addEventListener('mousedown', e => { if (e.target.closest?.('.carga-flota')) e.preventDefault(); });

@@ -926,6 +926,18 @@ html:has(.sheet-bg) { overflow: hidden; }
 .carga .seg { margin: 0; justify-content: stretch; }
 .carga p { margin: var(--e1) 0 0; }
 .sesion-guia .carga { padding: 0; }
+/* en la tabla: flota bajo la serie solo mientras se escribe su peso, sin mover las filas (Francois 2026-12-30) */
+.carga-flota { display: none; position: relative; z-index: 3; height: 0; }
+.sl-swipe:has(input[data-f="w"]:focus) + .carga-flota, .sl-swipe:has(input[data-f="w"]:focus) + .cell-mal + .carga-flota { display: block; }
+.carga-flota .carga { position: absolute; inset: var(--e1) var(--e1) auto; display: block; padding: var(--e1); border-radius: 12px; background: var(--entero, var(--surface)); box-shadow: 0 10px 26px rgba(0, 0, 0, .4); }
+.carga-flota .seg { background: none; padding: 0; }
+.carga-flota .seg button { min-height: 44px; }
+.carga-flota .carga p { margin: var(--e1) var(--e2) var(--e2); text-align: center; }
+/* la serie con banda lleva su nombre chico dentro de la casilla; sin nada es peso, y 0 es solo el cuerpo */
+.setlist .cellw:has(input[data-neg]) { position: relative; }
+.setlist .cellw:has(input[data-neg])::after { content: "banda"; position: absolute; inset: auto 0 8px; text-align: center; font-size: var(--t-grafico); line-height: 1; color: var(--muted); pointer-events: none; }
+.setlist[data-ayuda] .cellw:has(input[data-neg])::after { content: "ayuda"; }
+.setlist .cell[data-neg] { height: 36px; padding-block: 0 12px; line-height: 1.25; }
 /* inicio de Rutina: elegir qué rutina hacer */
 
 .rut-fig svg { height: 70px; width: auto; display: block; }
@@ -1877,15 +1889,21 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 .hs-row { min-height: 44px; }
 .cell { min-height: 44px; }
 /* Tabla de series (etapa 3 del rediseño, Franco 2026-12-24; guía: Hevy y Strong): kg, reps y RIR una sola vez, en la cabecera;
-   «Última vez» en una línea; filas de 44 px. La casilla se ve de 36, pero su etiqueta ocupa la fila entera: se toca en 44. */
-.setlist .sl-row { grid-template-columns: 26px minmax(0, 1fr) 92px; gap: var(--e2); min-height: 44px; padding: 0 0 0 var(--e2); }
+   filas de 48 px. La casilla se ve de 36, pero su etiqueta ocupa la fila entera: se toca en 44 o más.
+   «Última vez» en dos líneas, como la tenía Italo (Franco 2026-12-30): peso × reps arriba; RIR y % abajo, sin relleno ni recuadro, y una línea que la separa del RIR. */
+.setlist .sl-row { grid-template-columns: 26px minmax(0, 1fr) 92px; gap: var(--e2); min-height: 48px; padding: 0 0 0 var(--e2); }
 .setlist .cells { grid-template-columns: 1.35fr 1fr .9fr; gap: var(--e1); }
 .setlist .cellw { padding-block: var(--e1); }
 .setlist .cell { min-height: 36px; padding-inline: 0; }
-.setlist .antes { margin: 0; padding: 2px var(--e1); }
-.ant-v { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: var(--e1); }
-.setlist .rec-m { line-height: 1; }
-.setlist .pct { margin-top: 0; font-size: var(--t-etiqueta); line-height: 1.35; }
+.setlist .antes { margin: 0; padding: 2px var(--e1); flex-flow: row wrap; align-content: center; align-items: baseline; column-gap: 6px; font-variant-numeric: tabular-nums; }
+.setlist .antes, :root[data-acabado="vidrio"] .setlist .antes { background: none; }
+.ant-v { display: contents; }
+.ant-v b { flex: 0 0 100%; text-align: center; white-space: nowrap; font-size: var(--t-tarjeta); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
+.ant-v i { font-style: normal; font-weight: 400; font-size: var(--t-chico); letter-spacing: 0; color: var(--muted); }
+.ant-v .por { margin-inline: 3px; }
+.setlist .sl-pend { flex: 0 0 100%; text-align: center; }
+.setlist .rec-m { margin-left: 0; line-height: 1; }
+.setlist .pct { margin-top: 0; padding: 0; gap: 2px; background: none; font-size: var(--t-etiqueta); font-weight: 500; line-height: 1.35; }
 .setlist .sl-h { min-height: 32px; }
 .sl-h .cells { align-items: center; justify-items: center; letter-spacing: 0; text-transform: none; }
 .setlist .sl-h .antes { font-size: var(--t-etiqueta); letter-spacing: 0; text-transform: none; }
@@ -1947,6 +1965,9 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
   .card[data-slot] > .opt-cap { margin-left: 0; }
   .setlist .sl-row { grid-template-columns: 26px minmax(0, 1fr) 80px; gap: var(--e1); padding-left: var(--e1); }
   .setlist .cells { grid-template-columns: 1.6fr 1fr .85fr; gap: 2px; }
+  .setlist .antes { padding-inline: 2px; column-gap: 3px; }
+  .ant-v b { font-size: var(--t-texto); }
+  .ant-v .por { margin-inline: 2px; }
   .cells:not(.setlist *) { grid-template-columns: 53px minmax(0, 1.4fr) minmax(0, 1fr); gap: 2px; }
   .cell, .sl-drop .cell { padding-inline: 0; }
   .cells:not(.setlist *) .cellw:first-child .u { display: none; }
@@ -2442,7 +2463,7 @@ const conSigno = w => { if (w == null || w === '') return ''; const t = String(M
 // Una serie en pocas letras: «75×9», «+10×8», «−20×8» o, sin peso, «9 reps» (antes salía «0×9»)
 // En los ejercicios por tiempo, «10×40 s» o «40 s» (ver segundos.js): por eso hay que pasarle el RIR de la serie
 const serieTxt = (id, w, r, rir) => { if (esCardio(id)) return minTxt(r); const s = serieEnSeg(id, rir); return w ? `${(usaCuerpo(id) ? conSigno : fmt)(toU(w))}×${r}${s ? ' s' : ''}` : `${r} ${s ? 's' : 'reps'}`; };
-const pesoCasilla = (id, w) => usaCuerpo(id) ? conSigno(toU(w)) : toU(w) ?? '';
+const pesoCasilla = (id, w) => usaCuerpo(id) ? conSigno(toU(w)).replace(',', '.') : toU(w) ?? '';
 const pesoDelPerfil = () => S.perfil?.pesoKg ?? null;
 function cargaEfectiva(id, peso, corporal) {
   if (!usaCuerpo(id)) return peso;
