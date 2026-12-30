@@ -61,9 +61,12 @@ function carSheet() {
   </div></div>`;
 }
 
+// Las carpetas están en «Todas». Espera a que se cierre la ventana: en el iPhone, cerrarla devuelve la página a donde estaba
+function carIr() { S.semDia = 7; S.rutVer = null; setTimeout(() => document.getElementById('rutTodas')?.scrollIntoView({ block: 'start' }), 120); }
 const CAR_ACC = {
   carVer(v) { S.carAb = { ...(S.carAb || {}), [v]: !(S.carAb || {})[v] }; S.rutVer = null; },
-  carTodas() { S.semDia = 7; S.rutVer = null; },
+  // el ícono de carpeta, junto a «+ Crear rutina» (Francois 2026-12-30): lleva a tus carpetas o, si no hay, a crear la primera
+  carAbrir() { if (carpetas().length) carIr(); else { CAR_ACC.carNueva(); S.carF.ir = true; } },
   // v: la rutina con que parte (desde «¿En qué carpeta va?»)
   carNueva(v) { S.carDe = null; S.carF = { id: null, n: '', r: v ? [v] : [], pos: 0, mal: '' }; S.enfocar = '#carNom'; },
   carEditar(v) { if (S.carpetas?.[v]) S.carF = { id: v, n: S.carpetas[v].n, r: carRuts(v).map(r => r.id), pos: carpetas().findIndex(c => c.id === v), mal: '' }; },
@@ -80,6 +83,7 @@ const CAR_ACC = {
     const x = { ...(S.rutCarpeta || {}) }; RUT.forEach(r => { if (interna(r)) return; if (f.r.includes(r.id)) x[r.id] = id; else if (x[r.id] === id && r.id !== S.edNueva) delete x[r.id]; });
     carGuardar(Object.fromEntries(otras.map((c, o) => [c.id, { n: c.n, o }])), x);
     S.carF = null; S.carAb = { ...(S.carAb || {}), [id]: true };
+    if (f.ir) carIr();
     if (!f.id) avisoBreve(`Carpeta «${n}» creada`);
   },
   // las rutinas quedan sin carpeta y nada más: por eso se hace de una, con «Deshacer»

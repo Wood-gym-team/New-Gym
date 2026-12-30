@@ -500,6 +500,13 @@ const PRUEBAS = {
     const n = await pg.evaluate(() => RUT.length); await pg.evaluate(() => { act('tab', 'hoy'); act('semVer', '7'); }); await pg.locator('.car-h [data-a="carEditar"]').first().tap(); await t('[data-a="carQuitar"]');
     igual([await ver(), await pg.evaluate(() => RUT.length)], [[['Pierna <b>', []]], n], 'se va solo la carpeta'); await t('#avisoBreve button'); igual(await ver(), [['Casa', [0, 1]], ['Pierna <b>', []]], 'deshacer');
   },
+  async 'carpetas: el ícono de Entrenamiento crea la primera y después lleva a ellas'({ pg }) {
+    await pg.evaluate(() => { act('tab', 'hoy'); act('semVer', String(hoyDia())); S.semAgrega = null; render(); });
+    const ve = () => pg.evaluate(() => { const r = document.querySelector('#rutTodas + .rut-list .car')?.getBoundingClientRect(); return !!r && r.top > 50 && r.bottom < innerHeight; });
+    await pg.locator('[data-a="carAbrir"]').tap(); await pg.fill('#carNom', 'Mía'); await pg.locator('[data-a="carListo"]').tap(); await hasta(ve, 'quedar a la vista la recién creada');
+    await pg.evaluate(() => { act('semVer', String(hoyDia())); S.semAgrega = null; render(); scrollTo(0, 0); }); igual(await pg.evaluate(() => document.querySelectorAll('.car').length), 0, 'un día no muestra carpetas');
+    await pg.locator('[data-a="carAbrir"]').tap(); await hasta(ve, 'llegar a las carpetas'); igual(await pg.evaluate(() => !!S.carF), false, 'sin abrir otra ventana');
+  },
   async 'carpetas: arrastrar una rutina la guarda, y crear desde una carpeta la deja ahí'({ pg }) {
     const ver = () => pg.evaluate(() => carpetas().map(c => carRuts(c.id).length));
     const id = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '7'); carGuardar({ a: { n: 'Casa', o: 0 }, b: { n: 'Fuerza', o: 1 } }, {}); render(); document.querySelector('.rut-list').scrollIntoView({ block: 'start' }); scrollBy(0, -120); return RUT[0].id; });

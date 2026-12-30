@@ -124,11 +124,11 @@ function viewInicio() {
     ${cabeceraPestana('Entrenamiento', LEMA_ENTRENAMIENTO, 'iconos/paginas/entrenamiento.webp')}
     ${enCurso(S.rut) && RUT[S.rut] ? '' : empLibreBoton('primary madera')}
     ${exCarrusel()}
-    <div class="sec-t"><span class="eyebrow">Rutinas</span><button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></div>
+    <div class="sec-t"><span class="eyebrow">Rutinas</span><span class="sec-bts">${hay ? `<button class="btn ghost sec-btn car-btn" data-a="carAbrir" aria-label="${carpetas().length ? 'Ver mis carpetas' : 'Crear una carpeta'}">${CAR_ICO}</button>` : ''}<button class="btn ghost sec-btn" data-a="rutNew">+ Crear rutina</button></span></div>
     ${planCabecera()}
     ${semHtml()}
     ${planLinea()}
-    <div class="sec-t"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]} ${fechaCorta(l + sel)}${esta && sel === hoyDia() ? ' · hoy' : ''}`}</span>${!hay ? '' : todas ? '<button class="btn ghost sec-btn" data-a="carNueva">+ Nueva carpeta</button>' : '<button class="btn ghost sec-btn" data-a="carTodas">Carpetas</button>'}</div>
+    <div class="sec-t" id="rutTodas"><span class="eyebrow">${todas ? 'Todas' : `${SEM_L[sel]} ${fechaCorta(l + sel)}${esta && sel === hoyDia() ? ' · hoy' : ''}`}</span>${hay && todas ? '<button class="btn ghost sec-btn" data-a="carNueva">+ Nueva carpeta</button>' : ''}</div>
     ${vacia ? `<p class="sem-libre small muted rut-sin">${todas ? 'Sin rutinas' : !esta && actSeries(l + sel) ? `Entrenaste ${plural(actSeries(l + sel), 'serie', 'series')}` : l < lunesHoy() ? 'Sin entrenar' : 'Libre'}</p>` : ''}<div class="rut-list${vacia ? ' rut-vacia' : ''}">${todas ? carListaHtml(lista) : lista.join('')}</div>
     ${esta && semVacio(sel) ? `<button class="btn ghost block sem-agregar" data-a="semAgrega" data-v="${sel}">+ Agregar entrenamiento</button>` : ''}
     ${planTarjeta()}

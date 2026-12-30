@@ -28,7 +28,7 @@
 
 - **Cada persona ordena sus rutinas en carpetas con el nombre que quiera** (Francois: «que uno le pueda crear el nombre a la carpeta y agregar rutinas a esas carpetas… o también guardar las mismas que me crea al final la aplicación… igual que lo hace Hevy»). La app no trae carpetas hechas ni sugiere nombres: sus ejemplos no son literales. Cambia el «no hay carpetas» de ese mismo día.
 - **Son opcionales** (Francois, 2026-12-30: «no es obligatorio guardar en carpetas, es solo una opción y facilidad»), y se puede crear una rutina directo dentro de una. Quien no tiene carpetas ve su lista como siempre, con un botón para crear la primera.
-- Lo propuesto por Claude: van en Entrenamiento › «Todas» (la vista de un día sigue igual, con un botón «Carpetas»). Una rutina va en una sola carpeta o en ninguna. Se mueve arrastrándola, desde la rutina o eligiéndolas en la carpeta. Lo que se crea desde una carpeta, a mano o según el objetivo, queda en ella. Eliminar una carpeta no borra sus rutinas y se puede deshacer.
+- Lo propuesto por Claude: van en Entrenamiento › «Todas» (la vista de un día sigue igual). Se llega con el ícono de carpeta junto a «+ Crear rutina», que Francois pidió ver en la pantalla normal (2026-12-30); sin carpetas, abre directo «Nueva carpeta». Una rutina va en una sola carpeta o en ninguna. Se mueve arrastrándola, desde la rutina o eligiéndolas en la carpeta. Lo que se crea desde una carpeta, a mano o según el objetivo, queda en ella. Eliminar una carpeta no borra sus rutinas y se puede deshacer.
 - Las carpetas solo ordenan: no cambian los días, el plan ni dónde se entrena (eso son los lugares).
 
 ## Temporada y lugares (Franco, 2026-12-28; detalle en `docs/planificacion.md`)

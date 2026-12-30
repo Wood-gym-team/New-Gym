@@ -1189,6 +1189,10 @@ section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
 .car + .car { border-top: 1px solid var(--vidrio-borde, var(--line)); }
 .car.car-drop { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); border-radius: 12px; }
 .car-ico { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linejoin: round; }
+#rutTodas { scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
+.sec-bts { display: flex; align-items: stretch; gap: var(--e3); }
+.sec-t .car-btn { display: grid; place-items: center; min-width: 40px; }
+.car-btn .car-ico { width: 20px; height: 20px; }
 .car-h { display: flex; align-items: center; gap: var(--e2); padding-right: var(--e1); }
 .car-go { flex: 1; min-width: 0; min-height: 60px; display: flex; align-items: center; gap: var(--e3); padding: var(--e2) 0; border: 0; background: none; color: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
 .car-go > span:not(.fold-chev) { flex: 1; min-width: 0; }
