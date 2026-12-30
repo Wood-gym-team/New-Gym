@@ -305,11 +305,12 @@ function viewCuenta() {
   return `${cabeceraPestana('Cuenta', 'Tus datos y la nube', '')}
   <div class="cuenta">
     <section class="card cuenta-perfil">
-      <h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
+      <div class="cuenta-quien"><h2>${u ? esc(u.nombre || u.email || '') : 'Sin cuenta'}</h2>
       ${u && u.nombre ? `<p class="small muted">${esc(u.email || '')}</p>` : ''}
       ${u && S.plan && S.plan.pro ? `<p class="small cuenta-pro">Woodgym Pro${S.plan.hasta ? ` · hasta el ${fechaTxt(new Date(S.plan.hasta))}` : ''}</p>` : ''}
       <p class="small muted">${est}${e.error && u ? ` (${esc(e.error)})` : ''}${S.errorGuardar ? ` · Error al guardar: ${esc(S.errorGuardar)}` : ''}</p>
-      ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}
+      ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
+      ${fotoBoton()}
     </section>
     ${cuentaGrupo('Tú', [perfilFila(), guiaFila(), iaFila()])}
     ${cuentaGrupo('La app', [avisoFila(), disenoFila(), cuentaFila('pag', 'La ciencia de Woodgym', 'De dónde sale cada número', { v: 'ciencia' }), comentariosFila()])}

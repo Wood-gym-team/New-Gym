@@ -5,7 +5,7 @@
 // Solo usa la clave pública (anon o publishable). Nunca pongas acá la clave secreta.
 
 // Versión de la política de privacidad y términos (app/privacidad.html) que acepta quien crea cuenta.
-const PRIVACIDAD = '2026-12-26';
+const PRIVACIDAD = '2026-12-31';
 const ESPERA_MAX_MS = 30000; // con mala señal un pedido puede quedar colgado: se corta y se reintenta después
 const MARGEN_RENOVAR = 60; // segundos antes de que venza el pase para renovarlo
 

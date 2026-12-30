@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Foto de perfil: probarla en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que se abran las fotos y la cámara, las fotos HEIC del iPhone y acercar con dos dedos. Que Italo mire también el cambio en la política de privacidad, donde figura como responsable.
 - [ ] **Plan, semana y resumen nuevos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su resumen del 2026-12-22 y 23 y su lista discreta de entrenamientos anteriores del 2026-12-16. Mirar que arrastrar una rutina a otro día no destelle en Android y que la franja de la hora ya no salga gris en iPhone.
 - [ ] **¿Una IA que ayude a adaptar la semana?** (Francois, 2026-12-30: «estoy a favor de invertir»). Propuesto: la IA entiende lo que la persona escribe y las reglas arman y revisan el plan, para que nunca salga algo sin respaldo. Falta decidirlo, y ver el costo.
 - [ ] **Coma o punto en los kilos** (2026-12-30): el resumen muestra 62,5 y las casillas de la serie, 62.5. Elegir uno.
@@ -119,6 +120,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (sesión "Agregar foto de perfil") · Foto de perfil en Cuenta
+
+- Francois pidió una foto de perfil redonda en el espacio vacío a la derecha del correo, que invite a poner una entrenando.
+- Nuevo `app/foto-perfil.js`: elegir, acomodar en el círculo (arrastrar, dos dedos, barra o flechas), cambiar y quitar con «Deshacer».
+- Se guarda achicada en los ajustes de la cuenta: no hay cambios en la base y llega a los otros celulares.
+- La política de privacidad la nombra (versión del 31 de diciembre).
+- Pendiente: probarla en iPhone y Android. Commit: el de este PR.
 
 ## 2026-12-31 · Claude (sesión "Corregir errores y auditar la app") · La semana muestra lo que hiciste y se cambia desde sus bloques
 

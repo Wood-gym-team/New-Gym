@@ -493,6 +493,31 @@ const PRUEBAS = {
     const p = await centro(pg, `.sem-chip[data-chip="3,${id}"]`); await arrastrar(pg, p, [p[0], (await pg.evaluate(() => document.querySelector('.sem').getBoundingClientRect().bottom)) + 40]); igual(await dias(), [], 'fuera del calendario se saca');
     igual(await pg.evaluate(() => document.querySelectorAll('.sem-fant, .sem-drop').length), 0, 'no quedan restos');
   },
+  // Francois 2026-12-31: un círculo con la foto de la persona a la derecha del correo, en Cuenta
+  async 'foto de perfil: se elige, se acomoda en el círculo, queda en la nube y se puede quitar'({ pg, s }) {
+    await pg.evaluate(() => act('tab', 'cuenta'));
+    // 300 × 600: arriba roja, abajo azul
+    const png = Buffer.from(await pg.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 600; const g = c.getContext('2d'); g.fillStyle = '#f00'; g.fillRect(0, 0, 300, 300); g.fillStyle = '#00f'; g.fillRect(0, 300, 300, 300); return c.toDataURL().split(',')[1]; }), 'base64');
+    const elegir = async (sel, f) => { const [ch] = await Promise.all([pg.waitForEvent('filechooser'), pg.locator(sel).tap()]); await ch.setFiles(f); };
+    const nube = () => [...s.T.ajustes.values()].map(a => a.datos?.foto)[0], foto = { name: 'yo.png', mimeType: 'image/png', buffer: png };
+    igual(await pg.evaluate(() => { const c = document.querySelector('.foto-yo .foto-circ').getBoundingClientRect(), t = document.querySelector('.cuenta-quien').getBoundingClientRect(); return [document.querySelector('.foto-yo').innerText.trim(), Math.round(c.width) === Math.round(c.height), c.left >= t.right]; }), ['Pon tu mejor foto en el gym', true, true], 'sin foto invita, redonda y a la derecha del correo');
+    await elegir('.foto-yo', { name: 'nota.png', mimeType: 'image/png', buffer: Buffer.from('no soy una foto') }); await hasta(() => pg.evaluate(() => /No se pudo abrir/.test(document.getElementById('avisoBreve')?.textContent)), 'avisar que no es una foto');
+    await elegir('.foto-yo', foto); await pg.waitForSelector('.foto-recorte img'); const F = () => pg.evaluate(() => ({ x: S.fotoF.x, y: S.fotoF.y, z: S.fotoF.z }));
+    const [x, y] = await centro(pg, '.foto-recorte'), c = await pg.context().newCDPSession(pg), t = (type, ...p) => c.send('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y], id) => ({ x, y, id })) });
+    await t('touchStart', [x, y - 100]); for (let i = 1; i <= 8; i++) await t('touchMove', [x, y - 100 + i * 60]); await t('touchEnd');
+    igual(await F(), { x: 150, y: 150, z: 1 }, 'arrastrada hacia abajo llega al borde y no se pasa');
+    await t('touchStart', [x - 30, y], [x + 30, y]); for (let i = 1; i <= 6; i++) await t('touchMove', [x - 30 - i * 5, y], [x + 30 + i * 5, y]); await t('touchEnd'); const z = (await F()).z;
+    igual([z > 1.7 && z < 2.3, await pg.evaluate(() => Math.abs(document.getElementById('fotoZoom').value - S.fotoF.z) < .02)], [true, true], `dos dedos acercan y la barra lo sigue (${z})`);
+    await pg.locator('.foto-recorte').focus(); const y0 = (await F()).y; await pg.keyboard.press('ArrowUp'); igual((await F()).y > y0, true, 'también con las flechas');
+    await pg.evaluate(() => { const r = document.getElementById('fotoZoom'); r.value = 1; r.dispatchEvent(new Event('input', { bubbles: true })); fotoPoner(150, 0); });
+    await pg.locator('[data-a="fotoGuardar"]').tap(); await hasta(() => nube(), 'subir a la nube');
+    const mira = () => pg.evaluate(async () => { const im = document.querySelector('.foto-yo img'); await im.decode(); const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d'); g.drawImage(im, 0, 0); const [r, , b] = g.getImageData(160, 300, 1, 1).data; return [c.width, c.height, r > 200 && b < 60, im.src.length < 60000]; });
+    igual(await mira(), [320, 320, true, true], 'guardada chica, con lo que se eligió (la parte roja)');
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => !!S.foto), 'leerla'); await pg.evaluate(() => act('tab', 'cuenta')); igual(await mira(), [320, 320, true, true], 'sigue al volver a abrir');
+    await pg.locator('.foto-yo').tap(); await pg.locator('[data-a="fotoQuitar"]').tap(); await hasta(() => nube() === null, 'quitarla de la nube');
+    await pg.locator('#avisoBreve button').tap(); await hasta(() => nube(), 'deshacer'); igual(await mira(), [320, 320, true, true], 'vuelve igual');
+    igual(await pg.evaluate(() => ['data:image/svg+xml;base64,AAAA', 'https://otro.cl/x.jpg', 'data:image/png;base64,AA" onerror="x', 5, null].map(fotoValida)), [null, null, null, null, null], 'de la nube solo se acepta una imagen');
+  },
   // Francois 2026-12-30: carpetas con el nombre que uno quiera para ordenar las rutinas
   async 'carpetas: se crean, se les cambia el nombre, se mueven rutinas y quedan en la nube'({ pg, s }) {
     const t = sel => pg.locator(sel).tap(), ver = () => pg.evaluate(() => carpetas().map(c => [c.n, carRuts(c.id).map(r => RUT.indexOf(r))]));
