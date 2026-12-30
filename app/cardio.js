@@ -68,7 +68,7 @@ function cardioCambiaSheet() {
 // ---------- Al planificar ----------
 // «¿Cardio al final?»: los minutos que la app agrega al final de cada rutina que arma. En el gimnasio, trotadora; en los demás, trote.
 const CARDIO_PLAN = [0, 10, 20, 30];
-const cardioSlot = (min, lugar) => ({ ...nuevoSlot(lugar === 'gym' ? 'trotadora' : 'trote'), min });
+const cardioSlot = (min, lugar) => ({ ...nuevoSlot(lugarOk(lugar, EX.trotadora) ? 'trotadora' : 'trote'), min });
 
 // ---------- En Progreso ----------
 // Minutos por semana. La referencia es de la Organización Mundial de la Salud (Bull 2020) y es para la salud, no una meta de la app.

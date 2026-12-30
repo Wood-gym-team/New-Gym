@@ -1140,7 +1140,12 @@ main.app.pasando { opacity: 0; }
 .pl-ir svg { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
 .pl-ir:disabled { opacity: .3; }
 .temp-lug { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); min-height: 48px; }
-.temp-gym { margin: var(--e3) 0; }
+.temp-lug > span { min-width: 0; }
+.temp-lug > span small { display: block; font-size: var(--t-chico); }
+.temp-lug > .lug-b { flex: none; }
+.plan-lug { display: grid; gap: var(--e2); margin: var(--e3) 0; }
+.lug-nuevo { display: flex; gap: var(--e2); margin-top: var(--e3); }
+.lug-nuevo input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--e3); border: 1.5px solid var(--linea-campo); border-radius: 12px; background: var(--surface); color: inherit; font: inherit; font-size: var(--t-tarjeta); }
 .plan-crear { display: grid; gap: var(--e2); }
 .plan-crear :is(h2, p) { margin: 0; }
 section.plan-crear.hoy-c { display: grid; padding: var(--e4); }

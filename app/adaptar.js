@@ -121,7 +121,7 @@ const adaptaNombre = (slots, n = 2) => {
 };
 function adaptaPoner(v) { S.adapta = v; enCola(() => DB.ajustes.guardar({ adapta: v })); rehacerPend(); }
 function adaptaCon(dias, min, mas = {}) {
-  const ids = {}; dias.forEach(d => LUGARES.forEach(l => { ids[`${d}:${l.k}`] = nuevoId(); }));
+  const ids = {}; dias.forEach(d => lugares().forEach(l => { ids[`${d}:${l.k}`] = nuevoId(); }));
   S.semDia = null; adaptaPoner({ l: claveDia(lunesHoy()), dias, min, ids, ...mas });
 }
 
@@ -181,7 +181,7 @@ function rutCambios(r) {
 const rutLugarBtn = r => { const l = lugarDe(rutLugarDe(r)); return `<button class="lug-b rut-lug" data-a="lugAbrir" data-v="rut:${r.id}" aria-haspopup="dialog" aria-label="${esc(r.name)} se entrena en: ${l.n}. Cambiar"><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg><b>${l.n}</b><span class="fold-chev" aria-hidden="true">›</span></button>`; };
 
 // en la tarjeta de la rutina: dónde se hace y sus ejercicios como saldrán ahí
-const rutLugarHtml = r => r.auto ? (r.adap && r.adap.k !== lugarBase() ? `<p class="small muted">En ${lugarDe(r.adap.k).n.toLowerCase()}</p>` : '') : rutLugarBtn(r);
+const rutLugarHtml = r => r.auto ? (r.adap && r.adap.k !== lugarBase() ? `<p class="small muted">En ${lugarDe(r.adap.k).m}</p>` : '') : rutLugarBtn(r);
 // tipo: cómo es la semana que se mira; en una de descarga salen las series que de verdad tocan
 function rutLista(r, tipo = 'normal') {
   const x = r.auto && !r.adap ? {} : rutCambios(r);
@@ -200,5 +200,5 @@ const ADAPTA_ACC = {
     avisoBreve('Semana adaptada', () => { adaptaPoner(null); render(); });
   },
   adQuitar() { S.adF = null; adaptaPoner(null); },
-  lugRut(v) { const [id, k] = v.split(':'); if (RUT.some(r => r.id === id)) { rutLugarPoner(id, lugarDe(k).k); avisoBreve(`${RUT.find(r => r.id === id).name}: siempre en ${lugarDe(k).n.toLowerCase()}`); } },
+  lugRut(v) { const [id, k] = v.split(':'); if (RUT.some(r => r.id === id)) { lugarRutina(id, lugarDe(k).k); avisoBreve(`${RUT.find(r => r.id === id).name}: siempre en ${lugarDe(k).m}`); } },
 };

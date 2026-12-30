@@ -86,7 +86,9 @@ En **Entrenamiento, en la parte Rutinas** (Francois, 2026-12-29: «que uno las v
 
 Sin pesas el rango llega a 40 repeticiones cerca del fallo (Iversen 2021; Lopez 2020), tanto en un cambio de lugar por hoy como en las rutinas de una temporada armada para la casa o el parque (`liv` en cada ejercicio); al cambiar las repeticiones a mano, manda lo que ponga la persona. **La fuerza máxima mejora más con cargas altas:** semanas enteras sin pesas cuidan el músculo, pero no hacen subir igual tu fuerza.
 
-Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporada para ese equipo. Conservan su nombre, sus días y lo hecho en la semana. Las rutinas del lugar anterior quedan guardadas en el plan y vuelven tal como estaban. En «Tu plan» se pasa todo al gimnasio, o de vuelta, con un botón.
+Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporada para ese equipo. Conservan su nombre, sus días y lo hecho en la semana. Las rutinas del lugar anterior quedan guardadas en el plan y vuelven tal como estaban. 
+
+**Dónde entrenas, a gusto de cada persona** (Francois, 2026-12-30): al crear el plan, «Entreno en más de un lugar» deja elegir uno por rutina. En «Tu plan» › «Dónde entrenas» se cambia una rutina o todas, a cualquier lugar, y un botón vuelve a como iban antes. Cada rutina que armó la app recuerda cómo quedó en cada lugar; las propias no se tocan y ese día usan reemplazos. Se pueden agregar lugares, como un hotel, con su equipo. Cambiar el objetivo borra lo guardado.
 
 **Una rutina siempre en el mismo lugar** (Franco, 2026-12-29): en la tarjeta de la rutina, el botón del lugar la deja, por ejemplo, siempre en la casa y el resto en el gimnasio (`S.rutLugar`). Parte ahí sola cada vez y un día suelto se puede cambiar igual. Va por rutina, no por músculo: una sesión se hace en un solo lugar.
 

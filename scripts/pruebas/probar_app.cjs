@@ -1113,23 +1113,41 @@ const PRUEBAS = {
     await pg.locator('.plan-ini').tap(); igual(await pg.evaluate(() => [S.tab, S.pag, !!document.querySelector('.temp-pag')]), ['hoy', null, true], 'lleva al plan');
     igual(await pg.evaluate(() => { tempGuardar({ ...S.temporada, inicio: claveDia(lunesHoy() - 84) }); act('tab', 'inicio'); return document.querySelector('.plan-crear h2').textContent; }), 'Terminaste tu plan', 'terminado');
   },
-  async 'temporada: calistenia arriba y piernas en la casa, todo al gimnasio de un toque, y de vuelta tal como estaba'({ pg }) {
+  async 'temporada: cada rutina en su lugar, todas a otro de un toque, y de vuelta tal como estaban'({ pg }) {
     const crea = n => pg.evaluate(async n => {
       act('tempAbrir'); act('tempPon', 'modo:app'); act('tempPon', 'nivel:intermedio'); act('lugAbrir', 'base'); act('lugIr', 'parque'); act('lugCerrar'); S.tempF.ds = [...TEMP_DIAS[n]]; render();
-      const dos = !!document.querySelector('[data-a="lugAbrir"][data-v="pie"]'); if (dos) { act('lugAbrir', 'pie'); act('lugIr', 'casa'); act('lugCerrar'); } return dos;
+      const uno = document.querySelectorAll('.temp-lug').length; act('tempPon', 'lugVer:1'); return [uno, document.querySelectorAll('.temp-lug').length];
     }, n);
-    igual(await crea(3), false, 'con 3 días cada rutina mezcla todo: un solo lugar'); igual(await crea(4), true, 'con 4, las piernas aparte');
+    igual(await crea(3), [0, 4], 'con 3 días también se puede, una fila por rutina'); igual(await crea(4), [0, 5], 'con 4');
     igual(await pg.evaluate(async () => {
+      for (const n of ['Pierna A', 'Pierna B']) { act('lugAbrir', `nva:${n}`); act('lugIr', 'casa'); act('lugCerrar'); }
       act('tempCrear'); await cola; const mias = () => S.temporada.rut.map(id => RUT.find(r => r.id === id)), pie = () => mias().filter(r => /^Pierna/.test(r.name)), foto = () => JSON.stringify([mias().map(r => r.slots), mias().map(rutLugarDe)]);
       const x = [pie().length === 2 && pie().every(r => rutLugarDe(r) === 'casa' && r.slots.every(d => lugarOk('casa', EX[d.alts[0]]))), mias().filter(r => !pie().includes(r)).every(r => rutLugarDe(r) === 'parque')];
-      const d = pie()[0].slots[0]; d.sets = 4; d.reps = [12, 25]; guardarTodo(); const antes = foto(), sem = JSON.stringify(S.semana), n = HISTORIA.length;
-      const boton = v => { act('tab', 'hoy'); document.querySelector(`[data-a="tempMudar"][data-v="${v}"]`).click(); return cola; };
-      await boton('gym'); x.push(mias().every(r => rutLugarDe(r) === 'gym') && mias().some(r => r.slots.some(d => EX[d.alts[0]].eq === 'Máquina')), JSON.stringify(S.semana) === sem);
+      const d = pie()[0].slots[0]; d.sets = 4; d.reps = [12, 25]; guardarTodo(); const antes = foto(), sem = JSON.stringify(S.semana), n = HISTORIA.length, maq = r => r.slots.some(d => EX[d.alts[0]].eq === 'Máquina');
+      const todas = async k => { act('tab', 'hoy'); if (!S.planLug) act('planLug'); document.querySelector('.plan-lug [data-v="todas"]').click(); act('lugIr', k); await cola; }, volver = async () => { document.querySelector('[data-a="tempVolver"]').click(); await cola; };
+      await todas('gym'); x.push(mias().every(r => rutLugarDe(r) === 'gym') && mias().some(maq) && maq(pie()[0]), JSON.stringify(S.semana) === sem);
       const g = mias().find(r => /^Torso/.test(r.name)).slots[0]; g.sets = 5; guardarTodo(); const gym = foto();
-      await boton('vuelta'); x.push(foto() === antes, HISTORIA.length === n); await boton('gym'); x.push(foto() === gym);
+      await volver(); x.push(foto() === antes, HISTORIA.length === n); await todas('gym'); x.push(foto() === gym);
       document.querySelector('#avisoBreve button').click(); await cola; x.push(foto() === antes);
+      // al revés y de a una: una rutina del parque a la casa y de vuelta, sin tocar las demás
+      const t0 = mias().find(r => /^Torso/.test(r.name)), otras = () => JSON.stringify(mias().filter(r => r !== t0).map(r => r.slots)), o = otras(); act('lugAbrir', `rut:${t0.id}`); act('lugIr', 'casa'); x.push(rutLugarDe(t0) === 'casa' && otras() === o); act('lugIr', 'parque'); act('lugCerrar'); await cola; x.push(foto() === antes);
       act('lugAbrir', 'base'); act('lugIr', 'gym'); act('lugCerrar'); act('tab', 'hoy'); const a = await DB.ajustes.leer(); x.push(!!document.querySelector('[data-a="tempRehacer"]'), !!a.temporada.guar); return x;
-    }), [true, true, true, true, true, true, true, true, true, true], 'ida y vuelta');
+    }), Array(12).fill(true), 'ida y vuelta');
+  },
+  async 'lugar: la persona agrega el suyo con su equipo, lo usa en el plan y no lo puede quitar mientras lo usa'({ pg }) {
+    await pg.evaluate(() => { act('tempAbrir'); act('tempPon', 'modo:app'); act('lugAbrir', 'base'); act('lugOtro'); }); await pg.fill('#lugNom', 'Hotel <b>'); await pg.locator('[data-a="lugCrear"]').tap();
+    igual(await pg.evaluate(async () => {
+      const k = Object.keys(S.lugares).find(k => S.lugares[k].n), x = [lugarDe(k).n]; act('lugEq', `${k}:mancuernas`); x.push(S.lugares[k].n, S.lugares[k].eq.join()); act('lugIr', k); act('lugCerrar'); act('tempCrear'); await cola;
+      const rs = tempRuts(); x.push(rs.every(r => rutLugarDe(r) === k && r.slots.every(d => lugarOk(k, EX[d.alts[0]]))), rs.some(r => r.slots.some(d => EX[d.alts[0]].eq === 'Mancuernas')));
+      act('lugQuitar', k); x.push(!!S.lugares[k]); act('tab', 'hoy'); act('planLug'); act('lugAbrir', 'todas'); act('lugIr', 'casa'); act('lugQuitar', k); await cola; const a = await DB.ajustes.leer(); x.push(!a.lugares[k]); act('tempVolver'); x.push(tempRuts().length); return x;
+    }), ['Hotel b', 'Hotel b', 'casa,mancuernas', true, true, true, true, 3], 'lugar propio');
+  },
+  async 'lugar: con rutinas propias en el plan, cambiar de lugar no toca lo guardado'({ pg }) {
+    igual(await pg.evaluate(async () => {
+      const l = lunesHoy(); S.semana = semNorm([[RUT[0].id], [], [RUT[1].id], [], [], [], []]); tempGuardar({ obj: 'musculo', nivel: 'avanzado', sem: 12, inicio: claveDia(l), modo: 'yo' }); render();
+      const foto = () => JSON.stringify(RUT.slice(0, 2).map(r => r.slots)), f = foto(); act('tab', 'hoy'); act('planLug'); act('lugAbrir', 'todas'); act('lugIr', 'casa'); await cola; const x = [planRuts().every(r => rutLugarDe(r) === 'casa'), foto() === f];
+      act('tempVolver'); await cola; x.push(planRuts().every(r => rutLugarDe(r) === 'gym'), foto() === f, lugarBase()); return x;
+    }), [true, true, true, true, 'gym'], 'propias');
   },
   // Lo que pidió Franco el 2026-12-29 al ver la planificación
   async 'temporada: el formulario muestra las descargas con fecha, el tiempo que sea y lleva a Planificación en Entrenamiento'({ pg }) {
@@ -1256,8 +1274,8 @@ const PRUEBAS = {
       const k = RUT.findIndex(r => r.id === S.temporada.rut[0]); S.rut = k; useDay(k); const si = DAY.findIndex(d => d.liv), d = DAY[si], id = d.alts[0], antes = [...d.reps]; EX[id].last = null;
       const x = [rangoDe(d)[1], plan(si).reps[0] >= 15, metaRir(si, 0), rangoDe(d, 'sentadilla')[1] === antes[1], JSON.parse(guardados[RUT[k].id] || '{"slots":[{"liv":true}]}').slots.some(y => y.liv)];
       S.ed = si; EDITAR_ACC.edHi('-1'); x.push(d.reps[1], 'liv' in d, rangoDe(d)[1]);
-      S.lugarBase = 'gym'; act('tempRehacer'); x.push(tempRuts().some(r => r.id !== RUT[k].id && r.slots.some(y => y.liv)), RUT[k].slots[si].reps[1]); return x;
-    }), [40, true, '0-1', true, true, 39, false, 39, false, 39], 'rango; la que cambió la persona no se rehace');
+      S.lugarBase = 'gym'; act('tempRehacer'); x.push(tempRuts().some(r => r.slots.some(y => y.liv))); act('tempVolver'); x.push(lugarBase(), RUT[k].slots[si].reps[1]); return x;
+    }), [40, true, '0-1', true, true, 39, false, 39, false, 'casa', 39], 'rango; lo que cambió la persona vuelve con su lugar');
   },
   // Lo que pidió Francois el 2026-12-29: que arme la app, la persona o los dos, y poder cambiarlo sin perder nada
   async 'plan: con mis rutinas elijo los días, creo una sin salir y los consejos no bloquean'({ pg }) {
