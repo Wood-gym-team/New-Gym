@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
-<meta name="theme-color" content="#191C22">
+<meta name="theme-color" content="#161514">
 <link rel="preload" as="image" href="iconos/logo-madera.webp">
 <link rel="preload" as="image" href="iconos/logo-wood.png">
 <link rel="preload" as="image" href="iconos/paginas/entrenamiento.webp">
@@ -12,7 +12,7 @@
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
-  wood: { nombre: 'Wood', barra: '#191C22', madera: '#301F18' }, // el principal (Francois 2026-12-30)
+  wood: { nombre: 'Wood', barra: '#161514', madera: '#301F18' }, // el principal (Francois 2026-12-30)
   charcoal: { nombre: 'Carbón', barra: '#191C22', madera: '#301F18' },
   dark: { nombre: 'Roble oscuro', barra: '#211711', madera: '#3A210B' },
   light: { nombre: 'Roble claro', barra: '#F3E4D0' },
@@ -1537,10 +1537,15 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
   --roble-foco: #B5CAEA;
 }
 
-/* Wood, el tema principal (Francois 2026-12-30): el fondo de Carbón con la madera del logo donde Carbón va celeste.
+/* Wood, el tema principal (Francois 2026-12-30): oscuro como Carbón, con la madera del logo donde Carbón va celeste.
    Son dos tonos a propósito: el café (--lleno) es solo del botón que manda, y lo elegido, los enlaces y la serie actual van
    en madera clara. Así no se confunden con el naranjo de los músculos ni con el ámbar de los avisos (--warn). */
 :root[data-theme="wood"] {
+  /* grises neutros: los de Carbón son azulados y teñían todo el vidrio (Francois 2026-12-30) */
+  --bg: #161514; --surface: #252321; --surface-2: #32302D;
+  --ink: #F2F0ED; --muted: #C5C1BC; --line: #716D68; --accent-ink: #1B1714;
+  --mus-off: #32302D; --mus-dim: #77726C;
+  --roble-luz: #2A2725; --roble-tono: #37322E; --roble-veta: rgba(232, 214, 196, .055); --roble-cromo: #242220;
   --accent: #E0B597;
   --accent-soft: #4B3429;
   --roble-foco: #E0B597;
@@ -2294,6 +2299,26 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 :root[data-acabado="vidrio"] .sl-swipe:not(.open) .sl-del { visibility: hidden; transition: visibility 0s .2s; }
 :root[data-acabado="vidrio"] :is(.alt-top, .ex-sheet-top, .sheet.pick .pk-top) { background: color-mix(in srgb, var(--bg) 92%, var(--ink)); }
 :root[data-theme="wood"] :is(.exc-it.on, #x) { background: color-mix(in srgb, var(--ink) 13%, transparent); } /* el grupo elegido lleva un muñeco: sin café detrás */
+/* Vidrio de Wood: transparente y sin color propio; el tono lo pone lo que hay detrás (Francois 2026-12-30, con una imagen de ejemplo).
+   La sesión sigue sin desenfoque (hace destellar Android): el que va fuera de foco es el dibujo del fondo, ya guardado así. */
+:root[data-acabado="vidrio"][data-theme="wood"] {
+  --luz-1: #6B5542; --luz-2: #5C4027; --f-ondas: url("fondos/ondas-wood.webp");
+  --tinte: rgba(0, 0, 0, .20);
+  --liso-tarjeta: linear-gradient(168deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .05) 42%, rgba(255, 255, 255, .03)), var(--tinte);
+  --vidrio-cromo: rgba(0, 0, 0, .30);
+  --vidrio-barra: rgba(20, 19, 18, .46);
+  --vidrio-hoja: linear-gradient(170deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02) 40%), rgba(18, 17, 16, .60);
+  --vidrio-desenfoque: blur(22px) saturate(120%);
+  --vidrio-tarjeta-desenfoque: blur(10px) saturate(120%);
+}
+:root[data-acabado="vidrio"][data-theme="wood"] main.app > .card { --liso-tarjeta: linear-gradient(165deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .035) 55%), rgba(0, 0, 0, .26); }
+:root[data-acabado="vidrio"][data-theme="wood"][data-fondo="listones"] body:has(main.app > .card)::before { background-image: url("fondos/suaves-wood.webp"); }
+/* las ventanas también: adentro, las filas y los controles son un velo y no un relleno */
+:root[data-acabado="vidrio"][data-theme="wood"] .sheet { --surface: rgba(255, 255, 255, .07); --surface-2: rgba(255, 255, 255, .11); }
+:root[data-acabado="vidrio"][data-theme="wood"] .sheet:not([data-bajada]) :is(.alt-top, .ex-sheet-top, .pk-top) { background: none; } /* solo tapa cuando algo pasa por debajo */
+:root[data-acabado="vidrio"][data-theme="wood"] .sem-dia { --surface: rgba(255, 255, 255, .07); }
+:root[data-theme="wood"] .sheet-bg { background: rgba(0, 0, 0, .42); }
+:root[data-theme="wood"] .ej-tipo { background: rgba(18, 17, 16, .62); }
 @media (prefers-reduced-transparency: reduce) {
   :root[data-acabado="vidrio"][data-theme] { --liso-tarjeta: var(--entero); --vidrio-hoja: var(--bg); --vidrio-cromo: var(--bg); --vidrio-barra: var(--entero); --vidrio-desenfoque: none; --vidrio-tarjeta-desenfoque: none; }
 }

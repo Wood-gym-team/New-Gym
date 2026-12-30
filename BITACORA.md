@@ -118,6 +118,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - Francois preguntó por qué las animaciones llevaban un fondo gris azulado en Wood y mandó una imagen del original. Claude lo había leído mal: había pedido ese fondo desde el principio.
 - `--foto-fondo` de Wood pasa al degradado casi negro de esa imagen, con sus colores medidos. Los otros temas no cambian.
+- Antes de publicar, Francois pidió además que el vidrio fuera transparente y no azul marino. La causa: Wood compartía los grises azulados de Carbón, y el vidrio se teñía con ellos. Ahora lleva grises neutros y casi nada de relleno, también en las ventanas, y la luz de los fondos «Luz de estudio» y «Ondas talladas» es cálida.
+- Prueba nueva: nada azulado y el fondo original en cada animación, en Inicio, Entrenamiento, la lista, la ficha, Editar rutina y la sesión.
 - Pendiente: verlo en iPhone y Android, junto con lo demás de Wood.
 - Commit: el de este PR.
 

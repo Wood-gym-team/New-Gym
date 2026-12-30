@@ -2164,6 +2164,20 @@ const PRUEBAS = {
     await pg.evaluate(() => { S.exInfo = null; act('tab', 'hoy'); }); await entrenar(pg); await pg.waitForSelector('.opt.on .opt-pic img'); uno.push(...await fondos('.opt-pic'));
     igual([...new Set(uno)], ['radial-gradient(circle at 50% 30%, rgb(67, 54, 42), rgb(43, 34, 25) 80%)'], 'un solo fondo');
   },
+  async 'en Wood nada va azulado: el vidrio no tiene color propio y toda animación lleva el fondo original'({ pg }) {
+    const mira = donde => pg.evaluate(() => {
+      const malos = new Set(), i = document.body.appendChild(document.createElement('i')); i.style.background = 'var(--foto-fondo)'; const bueno = getComputedStyle(i).backgroundImage; i.remove();
+      document.querySelectorAll('img[src*="mov/"]').forEach(e => { let x = e, n = 0; while (x && n++ < 4 && getComputedStyle(x).backgroundImage !== bueno) x = x.parentElement; if (!x || n > 4) malos.add('sin fondo: ' + e.className); });
+      document.querySelectorAll('body, body *').forEach(e => { const c = getComputedStyle(e); for (const m of (c.backgroundColor + c.backgroundImage).matchAll(/(rgba?\(|srgb )([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)([^)]*)/g)) { const k = m[1] === 'srgb ' ? 255 : 1, [r, g, b] = [m[2] * k, m[3] * k, m[4] * k]; if (r < 160 && b > r + 6 && b >= g && !/[,/] 0$/.test(m[5])) malos.add((e.className.baseVal ?? e.className) + ' ' + m[0]); } });
+      return [...malos];
+    }).then(m => igual(m, [], donde));
+    for (const f of ['luz', 'listones', 'ondas']) { await pg.evaluate(x => aplicarFondo(x), f); await mira('Inicio con ' + f); }
+    await pg.evaluate(() => act('tab', 'hoy')); await mira('Entrenamiento');
+    await pg.evaluate(() => { act('exZona', EXZ[0].n); act('exMus', ''); }); await pg.waitForSelector('img[src*="mov/"]'); await mira('lista de ejercicios');
+    await pg.evaluate(() => { S.exZona = null; act('exInfo', 'press_banca_barra'); }); await pg.waitForSelector('.exi-pics img'); await mira('ficha');
+    await pg.evaluate(() => { S.exInfo = null; act('rutEdit', '0'); }); await pg.waitForSelector('.opt-pic img'); await mira('Editar rutina');
+    await pg.evaluate(() => { S.edSheet = null; S.pag = null; act('tab', 'hoy'); }); await entrenar(pg); await pg.waitForSelector('.opt.on .opt-pic img'); await mira('la sesión');
+  },
   // Vidrio viene puesto, se elige aparte del color del fondo y se guarda en la cuenta (Franco 2026-12-24 y 25)
   async 'el acabado Vidrio se elige en Opciones de diseño y vale para cualquier fondo'({ pg }) {
     const como = () => pg.evaluate(() => { const d = document.documentElement.dataset; return [d.theme, d.acabado, getComputedStyle(document.querySelector('.hoy-c')).backdropFilter.includes('blur')]; });

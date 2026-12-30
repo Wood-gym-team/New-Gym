@@ -11,7 +11,7 @@ Si cambias un dibujo, cámbiale también el nombre al archivo: los celulares gua
 """
 import os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ANCHO, ALTO = 786, 1704  # un celular de 393 × 852 al doble
 SALIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'fondos')
@@ -19,6 +19,7 @@ SALIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', '
 # claros: color del fondo, luz, tono de la tabla y sombra entre tablas
 OSCUROS = {
     'charcoal': ('#191C22', '#5C7FAE', '#C98436'),
+    'wood': ('#171513', '#8A6E57', '#C98436'),  # sin azul (Francois 2026-12-30)
     'dark': ('#1A110B', '#B4752F', '#E09A42'),
     'forest': ('#0F1C16', '#5E9670', '#B79A45'),
 }
@@ -110,6 +111,12 @@ def ondas(tema):
     }, tema)
 
 
+def suaves(tema):
+    """Los mismos listones, fuera de foco: van detrás de la sesión, donde las tarjetas no pueden llevar desenfoque (Francois 2026-12-30)."""
+    i = Image.fromarray(np.clip(listones('charcoal' if tema == 'wood' else tema), 0, 255).astype('uint8'))
+    return np.asarray(i.filter(ImageFilter.GaussianBlur(13))).astype(float)
+
+
 def tenir(d, tema):
     """Le pone los colores del tema a un dibujo hecho por capas."""
     if tema in OSCUROS:  # la madera aparece donde le da la luz
@@ -130,10 +137,10 @@ def guardar(o, ruta):
     Image.fromarray(np.clip(o, 0, 255).astype('uint8')).save(ruta, quality=93, method=6)
 
 
-DIBUJOS = {'tablillas': listones, 'ondas': ondas}  # nombre del archivo → dibujo («listones» fue el primer dibujo publicado)
+DIBUJOS = {'tablillas': listones, 'ondas': ondas, 'suaves': suaves}  # nombre del archivo → dibujo («listones» fue el primer dibujo publicado)
 
 if __name__ == '__main__':
-    pedidos = sys.argv[1:] or [f'{n}-{t}' for n in DIBUJOS for t in (*OSCUROS, *CLAROS)]
+    pedidos = sys.argv[1:] or [f'{n}-{t}' for n in ('tablillas', 'ondas') for t in (*OSCUROS, *CLAROS) if (n, t) != ('tablillas', 'wood')] + ['suaves-wood']  # Wood usa los listones de Carbón
     os.makedirs(SALIDA, exist_ok=True)
     for p in pedidos:
         nombre, tema = p.split('-')
