@@ -195,7 +195,7 @@ function semSoltar(id, de, a) {
 const sc = { timer: null, active: false, el: null, de: null, id: null, x0: 0, y0: 0, dia: null, fant: null, fuera: false };
 function scFin() { clearTimeout(sc.timer); sc.timer = null; if (sc.fant) sc.fant.remove(); sc.fant = null; semMarcar(null); }
 document.addEventListener('pointerdown', ev => {
-  const c = ev.target.closest && ev.target.closest('.sem-chip[data-chip], .sem-arr[data-chip]'); if (!c) return;
+  const c = ev.target.closest && ev.target.closest('.sem-chip[data-chip], .sem-arr[data-chip], .sem-dia[data-chip]'); if (!c) return;
   const [de, id] = c.dataset.chip.split(',');
   Object.assign(sc, { el: c, de: +de, id, x0: ev.clientX, y0: ev.clientY, active: false, dia: null });
   sc.timer = setTimeout(() => {

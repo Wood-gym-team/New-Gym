@@ -243,17 +243,19 @@ const notasDescansos = ds => ds && ds.length ? JSON.stringify({ descansos: ds.ma
 const hechoTxt = (series, cardio) => [series || !cardio ? plural(series, 'serie', 'series') : '', cardio ? `${minTxt(cardio)}${series ? ' de cardio' : ''}` : ''].filter(Boolean).join(' · ');
 // Entrenamientos anteriores: tarjetas de vidrio con los músculos de ese día, cuánto duró y si hubo récords (Francois 2026-12-30;
 // antes una línea discreta, Italo 2026-12-16)
-function sesionesAnteriores() {
-  const todas = HIST.filter(h => h.id !== S.sesionId).reverse(), lista = todas.slice(0, S.histN || 3), D = lista.length ? datosSesiones() : null;
-  const tarj = h => { const mus = {}, d = D.get(h.id) || { vol: 0, recs: new Set() }, seg = h.fin && h.fin > h.f ? Math.round((h.fin - h.f) / 1000) : 0, n = d.recs.size;
+function hsTarjeta(h, D) {
+  const mus = {}, d = D.get(h.id) || { vol: 0, recs: new Set() }, seg = h.fin && h.fin > h.f ? Math.round((h.fin - h.f) / 1000) : 0, n = d.recs.size;
     h.ser.forEach(({ ex }) => { const e = EX[ex]; if (!e) return; e.p.forEach(m => mus[m] = (mus[m] || 0) + 1); e.s.forEach(m => mus[m] = (mus[m] || 0) + .5); });
     const dato = (v, l) => `<span><b>${v}</b><small>${l}</small></span>`;
     return `<button class="hs-row hs-card" data-a="hsAbrir" data-v="${h.id}"><span class="rut-fig" aria-hidden="true">${musFigs(Object.entries(mus))}</span>
       <span class="hs-t"><small class="muted">${hsCuando(h.f)}</small><b class="hs-nom">${esc(h.nombre)}</b>
       <span class="hs-d">${seg ? dato(seg >= 3600 ? `${Math.floor(seg / 3600)} h ${Math.floor(seg % 3600 / 60)} min` : `${Math.max(1, Math.round(seg / 60))} min`, 'Duración') : ''}${h.n - h.nc || !h.cardio ? dato(h.n - h.nc, h.n - h.nc === 1 ? 'Serie' : 'Series') : ''}${h.cardio ? dato(minTxt(h.cardio), 'Cardio') : d.vol ? dato(`${milTxt(toU(d.vol))} ${S.unit}`, 'Peso movido') : ''}</span>
-      ${n ? `<span class="hs-rec">${TROFEO}${plural(n, 'récord', 'récords')}</span>` : ''}</span><span class="fold-chev" aria-hidden="true">›</span></button>`; };
+      ${n ? `<span class="hs-rec">${TROFEO}${plural(n, 'récord', 'récords')}</span>` : ''}</span><span class="fold-chev" aria-hidden="true">›</span></button>`;
+}
+function sesionesAnteriores() {
+  const todas = HIST.filter(h => h.id !== S.sesionId).reverse(), lista = todas.slice(0, S.histN || 3), D = lista.length ? datosSesiones() : null;
   return `<div class="sec-t"><span class="eyebrow">Entrenamientos anteriores</span>${todas.length ? `<span class="small muted">${todas.length}</span>` : ''}</div>
-  <section class="hs-bajo">${lista.length ? `<div class="hs-list">${lista.map(tarj).join('')}</div>${todas.length > lista.length ? '<button class="btn ghost block" data-a="hsMas">Ver más entrenamientos</button>' : ''}`
+  <section class="hs-bajo">${lista.length ? `<div class="hs-list">${lista.map(h => hsTarjeta(h, D)).join('')}</div>${todas.length > lista.length ? '<button class="btn ghost block" data-a="hsMas">Ver más entrenamientos</button>' : ''}`
     : '<p class="small muted">Todavía no hay entrenamientos. Los que termines aparecen aquí y los puedes revisar, corregir o borrar.</p>'}</section>`;
 }
 const hsCuando = f => { const n = diaNum(new Date()) - diaNum(f); return n === 0 ? 'Hoy' : n === 1 ? 'Ayer' : mayus(fechaTxt(f)); };

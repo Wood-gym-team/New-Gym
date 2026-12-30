@@ -265,7 +265,7 @@ function armarComodinSolo() {
 // Botones de esta parte: act() (index.html) los llama con data-v y el ejercicio activo; al volver guarda y dibuja.
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const PEND_ACC = {
-  comodinQuitar() {
+  comodinQuitar() { S.semHoja = null;
     if (enCurso(RUT.findIndex(r => r.auto && !r.adap))) return;
     comodinQuitar(semanaDeHoy()); avisoBreve('Series pendientes ya no sale esta semana', () => { comodinQuitar(null); render(); });
   },
