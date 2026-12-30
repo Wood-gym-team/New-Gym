@@ -62,7 +62,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        versiones de prueba de los PR: prCargar, prLimpiar, prCard, prItems (2 recientes + búsqueda) (en la tarjeta de administrador), EN_PRUEBA
   privacidad.html      política de privacidad y términos (se enlaza desde el login y Cuenta → Tus datos)
   catalogo.js          GENERADO por scripts/armar_catalogo.py desde data/; no editar a mano
-  fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arma scripts/dibujar_fondos.py
+  fondos/              dibujos del fondo del acabado Vidrio, uno por diseño y color; los arman scripts/dibujar_fondos.py y dibujar_vetas.py
   adaptar.js           adaptar la semana a los días que quedan y el lugar fijo de cada rutina (docs/planificacion.md)
   temporada.js         temporada, tipos de semana, lugares y la vuelta después de parar (docs/planificacion.md)
   ciencia.js           cálculos que salen de un estudio: fuerza estimada, peso sugerido, series por experiencia; y la página «La ciencia de Woodgym»
@@ -135,6 +135,7 @@ scripts/
   validar_datos.py     coherencia de data/
   armar_miniaturas.py  baja y achica a 320 px las fotos del catálogo que falten en app/fotos/
   dibujar_fondos.py    dibuja los listones (tablillas-…) y las ondas de app/fondos/ (acabado Vidrio)
+  dibujar_vetas.py     dibuja el fondo oficial (miel-…), Tronco suave (tronco-…) y Tronco intenso (intenso-…) de app/fondos/
   dibujar_montanas.py  dibuja un paisaje para los fondos con imagen (todavía no está en la app)
   armar_logo.py        disenos/logo/oficial/ → íconos, favicon y nombre en app/iconos/ (necesita Pillow y numpy)
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)

@@ -2171,7 +2171,7 @@ const PRUEBAS = {
       document.querySelectorAll('body, body *').forEach(e => { const c = getComputedStyle(e); for (const m of (c.backgroundColor + c.backgroundImage).matchAll(/(rgba?\(|srgb )([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)([^)]*)/g)) { const k = m[1] === 'srgb ' ? 255 : 1, [r, g, b] = [m[2] * k, m[3] * k, m[4] * k]; if (r < 160 && b > r + 6 && b >= g && !/[,/] 0$/.test(m[5])) malos.add((e.className.baseVal ?? e.className) + ' ' + m[0]); } });
       return [...malos];
     }).then(m => igual(m, [], donde));
-    for (const f of ['luz', 'listones', 'ondas']) { await pg.evaluate(x => aplicarFondo(x), f); await mira('Inicio con ' + f); }
+    for (const f of ['luz', 'listones', 'ondas', 'tronco', 'intenso', 'miel']) { await pg.evaluate(x => aplicarFondo(x), f); await mira('Inicio con ' + f); }
     await pg.evaluate(() => act('tab', 'hoy')); await mira('Entrenamiento');
     await pg.evaluate(() => { act('exZona', EXZ[0].n); act('exMus', ''); }); await pg.waitForSelector('img[src*="mov/"]'); await mira('lista de ejercicios');
     await pg.evaluate(() => { S.exZona = null; act('exInfo', 'press_banca_barra'); }); await pg.waitForSelector('.exi-pics img'); await mira('ficha');
@@ -2203,18 +2203,21 @@ const PRUEBAS = {
     await pg.evaluate(() => { act('tab', 'cuenta'); act('disAbrir', 'menu'); });
     await pg.click('[data-a="disAcabado"][data-v="vidrio"]');
     igual(await pg.evaluate(() => [...document.querySelectorAll('[data-a="disAcabado"]')].map(b => [b.dataset.v, b.getAttribute('aria-pressed')].join())), ['vidrio,true', 'liso,false'], 'queda marcado');
-    // el fondo parte en luz de estudio, que no usa imagen; listones y ondas se eligen (Franco 2026-12-25)
+    // el fondo parte en «Woodgym» (miel); los otros cinco se eligen (Francois 2026-12-30)
     const fondo = () => pg.evaluate(() => (getComputedStyle(document.body, '::before').backgroundImage.match(/fondos\/([\w-]+)\.webp|gradient/) || []).slice(0, 2).map(x => x || '').pop());
     const barra = () => pg.evaluate(() => { const c = document.querySelector('meta[name="theme-color"]').content; return Object.entries(TEMAS[document.documentElement.dataset.theme]).find(x => x[1] === c)?.[0]; });
-    igual(await pg.evaluate(() => getComputedStyle(document.body, '::before').backgroundImage.startsWith('radial-gradient')), true, 'parte en luz de estudio'); igual(await barra(), 'barra', 'con la franja de la hora de siempre');
-    igual(await pg.evaluate(() => [...document.querySelectorAll('[data-a="disFondo"]')].map(b => [b.dataset.v, b.getAttribute('aria-pressed')].join())), ['luz,true', 'listones,false', 'ondas,false'], 'los tres fondos');
+    igual(await fondo(), 'miel-wood', 'parte en el fondo oficial'); igual(await barra(), 'veta', 'con la franja de la hora de su color');
+    igual(await pg.evaluate(() => [...document.querySelectorAll('[data-a="disFondo"]')].map(b => [b.dataset.v, b.getAttribute('aria-pressed')].join())), ['miel,true', 'tronco,false', 'intenso,false', 'luz,false', 'listones,false', 'ondas,false'], 'los seis fondos');
+    await pg.click('[data-a="disFondo"][data-v="luz"]'); igual(await pg.evaluate(() => getComputedStyle(document.body, '::before').backgroundImage.startsWith('radial-gradient')), true, 'la luz de estudio no usa imagen'); igual(await barra(), 'barra', 'con la franja de la hora de siempre');
+    await pg.click('[data-a="disFondo"][data-v="tronco"]'); igual(await fondo(), 'tronco-wood', 'Tronco suave');
     await pg.click('[data-a="disFondo"][data-v="listones"]'); igual(await fondo(), 'tablillas-charcoal', 'los listones del color elegido'); igual(await barra(), 'madera', 'la franja de la hora sigue a la madera');
     await pg.click('[data-a="disFondo"][data-v="ondas"]');
     await pg.selectOption('#temaCuenta', 'light'); await pg.evaluate(() => { act('disCerrar'); act('tab', 'inicio'); });
     igual(await como(), ['light', 'vidrio', true], 'cambiar el color no lo saca'); igual(await fondo(), 'ondas-light', 'el dibujo sigue al color');
     igual(await pg.evaluate(async () => { await cola; const { tema, acabado, fondo } = (await DB.ajustes.leer()).diseno; return [tema, acabado, fondo]; }), ['light', 'vidrio', 'ondas'], 'los tres van a los ajustes de la persona');
-    // cada color tiene sus dos imágenes y existen (Wood usa las de Carbón)
-    igual(await pg.evaluate(async () => { const mal = []; for (const t of Object.keys(TEMAS)) for (const f of ['tablillas', 'ondas']) if (!(await fetch(`fondos/${f}-${t === 'wood' ? 'charcoal' : t}.webp`)).ok) mal.push(`${f}-${t}`); return mal; }), [], 'no falta ninguna imagen');
+    // cada color tiene sus imágenes y existen (Wood usa los listones de Carbón)
+    igual(await pg.evaluate(async () => { const mal = []; for (const t of Object.keys(TEMAS)) for (const f of ['tablillas', 'ondas']) if (!(await fetch(`fondos/${f}-${t === 'wood' ? 'charcoal' : t}.webp`)).ok) mal.push(`${f}-${t}`);
+      for (const t of Object.keys(TEMAS)) for (const f of VETAS) for (const c of ['', '-foco']) if (!(await fetch(`fondos/${f}-${t}${c}.webp`)).ok) mal.push(f + t + c); return mal; }), [], 'no falta ninguna imagen');
     await pg.evaluate(() => { localStorage.removeItem('gym-acabado'); localStorage.removeItem('gym-fondo'); }); await pg.reload(); await pg.waitForSelector('.hoy-c'); await pg.waitForFunction(() => document.documentElement.dataset.fondo === 'ondas');
     igual(await como(), ['light', 'vidrio', true], 'en otro celular llega desde la cuenta'); igual(await fondo(), 'ondas-light', 'con su fondo');
     // lo que tapa a otra cosa no puede ser translúcido: «Eliminar» no se asoma detrás de una serie sin deslizar

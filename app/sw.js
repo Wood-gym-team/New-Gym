@@ -19,6 +19,7 @@ const BASE = [
   'fuentes/google-sans.woff2',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo-madera.webp', 'iconos/logo-wood.png', 'iconos/logo-apilado-madera.webp', 'iconos/logo-apilado-wood.png', 'iconos/paginas/progreso.webp',
   'iconos/paginas/entrenamiento.webp',
+  'fondos/miel-wood.webp', 'fondos/miel-wood-foco.webp', // el fondo que viene puesto
 ];
 
 // En el computador (sin publicar) no hay versión: se pide siempre a la red para ver los cambios.
