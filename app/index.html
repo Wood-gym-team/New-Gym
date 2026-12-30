@@ -12,30 +12,31 @@
 <script>
 const CLAVE_TEMA = 'gym-tema';
 const TEMAS = {
-  wood: { nombre: 'Wood', barra: '#161514', madera: '#301F18' }, // el principal (Francois 2026-12-30)
-  charcoal: { nombre: 'Carbón', barra: '#191C22', madera: '#301F18' },
-  dark: { nombre: 'Roble oscuro', barra: '#211711', madera: '#3A210B' },
+  wood: { nombre: 'Wood', barra: '#161514', madera: '#301F18', veta: '#2A1003' }, // el principal (Francois 2026-12-30)
+  charcoal: { nombre: 'Carbón', barra: '#191C22', madera: '#301F18', veta: '#14171C' },
+  dark: { nombre: 'Roble oscuro', barra: '#211711', madera: '#3A210B', veta: '#221309' },
   light: { nombre: 'Roble claro', barra: '#F3E4D0' },
   ash: { nombre: 'Fresno claro', barra: '#E9E6DB' },
-  forest: { nombre: 'Verde bosque', barra: '#15251D', madera: '#232D1C' },
+  forest: { nombre: 'Verde bosque', barra: '#15251D', madera: '#232D1C', veta: '#0E1D15' },
 };
 function aplicarTema(tema) {
   const elegido = Object.hasOwn(TEMAS, tema) ? tema : 'wood';
   document.documentElement.dataset.theme = elegido;
   pintarBarra();
 }
-// Con los listones, la franja de la hora y los encabezados sólidos (--cabeza) toman el tono de la madera (Franco 2026-12-25)
+// La franja de la hora y los encabezados sólidos (--cabeza) toman el tono del fondo: el de los listones (Franco 2026-12-25) o el de las vetas (Francois 2026-12-30)
+const VETAS = ['miel', 'tronco', 'intenso'];
 function pintarBarra() {
-  const h = document.documentElement, t = TEMAS[h.dataset.theme], madera = h.dataset.acabado === 'vidrio' && h.dataset.fondo === 'listones' && t.madera;
+  const h = document.documentElement, t = TEMAS[h.dataset.theme], f = h.dataset.fondo, madera = h.dataset.acabado === 'vidrio' && (f === 'listones' ? t.madera : VETAS.includes(f) && t.veta);
   document.querySelector('meta[name="theme-color"]').content = madera || t.barra;
   if (madera) h.style.setProperty('--cabeza', madera); else h.style.removeProperty('--cabeza');
 }
 // Acabado (Franco 2026-12-24): vidrio, el que viene puesto (2026-12-25), o liso. Se combina con cualquier color del fondo.
 const CLAVE_ACABADO = 'gym-acabado';
 function aplicarAcabado(a) { document.documentElement.dataset.acabado = a === 'liso' ? 'liso' : 'vidrio'; pintarBarra(); }
-// Diseño del fondo con Vidrio (Franco 2026-12-25): luz de estudio, el que viene puesto por ahora, listones de madera u ondas talladas.
+// Diseño del fondo con Vidrio: «Woodgym» (miel), el oficial y el que viene puesto (Francois 2026-12-30), Tronco suave o intenso; o los de antes: luz de estudio, listones y ondas (Franco 2026-12-25).
 const CLAVE_FONDO = 'gym-fondo';
-function aplicarFondo(f) { document.documentElement.dataset.fondo = f === 'listones' || f === 'ondas' ? f : 'luz'; pintarBarra(); }
+function aplicarFondo(f) { document.documentElement.dataset.fondo = [...VETAS, 'luz', 'listones', 'ondas'].includes(f) ? f : 'miel'; pintarBarra(); }
 let temaInicial, acabadoInicial, fondoInicial;
 try { temaInicial = localStorage.getItem(CLAVE_TEMA); acabadoInicial = localStorage.getItem(CLAVE_ACABADO); fondoInicial = localStorage.getItem(CLAVE_FONDO); } catch {}
 aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInicial);
@@ -2210,9 +2211,9 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ses-barra { background: var(--entero, var(--surface)); } }
 /* ===== Acabado Vidrio (Franco 2026-12-24) =====
    Es el que viene puesto (Franco 2026-12-25) y vale para los cinco fondos; el liso se elige en Opciones de diseño. Tarjetas translúcidas con
-   desenfoque real y borde de luz. Detrás va un dibujo del mismo color, porque sobre un color plano el vidrio no se nota: luz de
-   estudio (el que viene puesto por ahora, solo degradados), listones de madera con luz desde arriba u ondas talladas (Franco
-   2026-12-25). Los dos últimos son imágenes de app/fondos/. El fondo va sutil y oscuro a propósito: lo que tiene que lucirse es el vidrio.
+   desenfoque real y borde de luz. Detrás va un dibujo del mismo color, porque sobre un color plano el vidrio no se nota: «Woodgym», el
+   oficial (luz con la veta apenas insinuada), Tronco suave o intenso (Francois 2026-12-30), luz de estudio (solo degradados),
+   listones u ondas talladas (Franco 2026-12-25). Son imágenes de app/fondos/, menos la luz de estudio. El fondo va sutil y oscuro a propósito: lo que tiene que lucirse es el vidrio.
    El desenfoque va en Inicio, Entrenamiento, Progreso y Cuenta; la sesión y Editar rutina (muchas filas, fotos y arrastres)
    llevan solo el relleno translúcido. */
 :root[data-acabado="vidrio"] {
@@ -2260,6 +2261,16 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 :root[data-acabado="vidrio"][data-fondo="ondas"] { --f-elegido: var(--f-ondas); }
 :root[data-acabado="vidrio"][data-fondo="luz"] { --f-elegido: var(--f-luz); }
 :root[data-acabado="vidrio"] body::before { background: var(--bg) center top / cover no-repeat; background-image: var(--f-elegido); }
+/* las vetas (Francois 2026-12-30): cada una y, fuera de foco, la que va detrás de la sesión, que no lleva desenfoque */
+:root[data-acabado="vidrio"][data-theme="wood"] { --f-miel: url("fondos/miel-wood.webp"); --f-miel-foco: url("fondos/miel-wood-foco.webp"); --f-tronco: url("fondos/tronco-wood.webp"); --f-tronco-foco: url("fondos/tronco-wood-foco.webp"); --f-intenso: url("fondos/intenso-wood.webp"); --f-intenso-foco: url("fondos/intenso-wood-foco.webp"); }
+:root[data-acabado="vidrio"][data-theme="charcoal"] { --f-miel: url("fondos/miel-charcoal.webp"); --f-miel-foco: url("fondos/miel-charcoal-foco.webp"); --f-tronco: url("fondos/tronco-charcoal.webp"); --f-tronco-foco: url("fondos/tronco-charcoal-foco.webp"); --f-intenso: url("fondos/intenso-charcoal.webp"); --f-intenso-foco: url("fondos/intenso-charcoal-foco.webp"); }
+:root[data-acabado="vidrio"][data-theme="dark"] { --f-miel: url("fondos/miel-dark.webp"); --f-miel-foco: url("fondos/miel-dark-foco.webp"); --f-tronco: url("fondos/tronco-dark.webp"); --f-tronco-foco: url("fondos/tronco-dark-foco.webp"); --f-intenso: url("fondos/intenso-dark.webp"); --f-intenso-foco: url("fondos/intenso-dark-foco.webp"); }
+:root[data-acabado="vidrio"][data-theme="light"] { --f-miel: url("fondos/miel-light.webp"); --f-miel-foco: url("fondos/miel-light-foco.webp"); --f-tronco: url("fondos/tronco-light.webp"); --f-tronco-foco: url("fondos/tronco-light-foco.webp"); --f-intenso: url("fondos/intenso-light.webp"); --f-intenso-foco: url("fondos/intenso-light-foco.webp"); }
+:root[data-acabado="vidrio"][data-theme="ash"] { --f-miel: url("fondos/miel-ash.webp"); --f-miel-foco: url("fondos/miel-ash-foco.webp"); --f-tronco: url("fondos/tronco-ash.webp"); --f-tronco-foco: url("fondos/tronco-ash-foco.webp"); --f-intenso: url("fondos/intenso-ash.webp"); --f-intenso-foco: url("fondos/intenso-ash-foco.webp"); }
+:root[data-acabado="vidrio"][data-theme="forest"] { --f-miel: url("fondos/miel-forest.webp"); --f-miel-foco: url("fondos/miel-forest-foco.webp"); --f-tronco: url("fondos/tronco-forest.webp"); --f-tronco-foco: url("fondos/tronco-forest-foco.webp"); --f-intenso: url("fondos/intenso-forest.webp"); --f-intenso-foco: url("fondos/intenso-forest-foco.webp"); }
+:root[data-acabado="vidrio"][data-fondo="miel"] { --f-elegido: var(--f-miel); }
+:root[data-acabado="vidrio"][data-fondo="tronco"] { --f-elegido: var(--f-tronco); }
+:root[data-acabado="vidrio"][data-fondo="intenso"] { --f-elegido: var(--f-intenso); }
 /* las muestras de Opciones de diseño son el fondo de verdad, en chico */
 .dis-fondos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e2); }
 .dis-fondos button { display: flex; flex-direction: column; gap: var(--e1); padding: 0; border: 0; background: none; color: var(--muted); font-size: var(--t-chico); font-weight: 600; text-align: center; }
@@ -2324,6 +2335,9 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 :root[data-acabado="vidrio"][data-theme="ash"] { --f-suaves: url("fondos/suaves-ash.webp"); }
 :root[data-acabado="vidrio"][data-theme] main.app > .card { --liso-tarjeta: var(--vidrio-sesion); --vidrio-panel: var(--vidrio-sesion); }
 :root[data-acabado="vidrio"][data-fondo="listones"] body:has(main.app > .card)::before { background-image: var(--f-suaves); }
+:root[data-acabado="vidrio"][data-fondo="miel"] body:has(main.app > .card)::before { background-image: var(--f-miel-foco); }
+:root[data-acabado="vidrio"][data-fondo="tronco"] body:has(main.app > .card)::before { background-image: var(--f-tronco-foco); }
+:root[data-acabado="vidrio"][data-fondo="intenso"] body:has(main.app > .card)::before { background-image: var(--f-intenso-foco); }
 /* las ventanas también: adentro, las filas y los controles son un velo y no un relleno */
 :root[data-acabado="vidrio"] :is(.sheet, .fb-menu, .fb-card) { --surface: var(--vidrio-velo); --surface-2: var(--vidrio-velo-2); }
 :root[data-acabado="vidrio"] :is(.fb-menu, .fb-card) { background: var(--vidrio-hoja); border-color: var(--vidrio-borde); -webkit-backdrop-filter: var(--vidrio-desenfoque); backdrop-filter: var(--vidrio-desenfoque); }
