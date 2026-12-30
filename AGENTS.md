@@ -29,7 +29,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 - **La base es la ciencia** (Franco, 2026-12-28): nada sobre entrenar se inventa ni se estima; sale de un estudio o un libro reconocido, abierto y anotado. Si no hay, se busca en internet y vale Jeff Nippard. `REGLAS.md` 20 a 24 y `docs/ciencia.md`.
 - **Todo en español**: UI, comentarios, commits, docs. Lenguaje simple, sin jerga, pensando también en principiantes.
 - **Celular primero**: una columna de máx. 480 px, operable con el pulgar.
-- **Carbón por defecto** (Italo, 2026-12-23), con **Vidrio y luz de estudio** (Franco, 2026-12-25, hasta que se decida el fondo definitivo). La paleta se elige en Cuenta → Opciones de diseño. La preferencia queda en el dispositivo.
+- **Wood por defecto** (Francois, 2026-12-30; antes Carbón, Italo, 2026-12-23), con **Vidrio y luz de estudio** (Franco, 2026-12-25, hasta que se decida el fondo definitivo). La paleta se elige en Cuenta → Opciones de diseño. La preferencia queda en el dispositivo.
 - **El prototipo es un archivo único a propósito** (se publica tal cual como página). Todo inline, sin dependencias externas salvo Google Fonts.
 - Colores como variables CSS en `:root` (`--accent`, `--ok`, `--bad`, `--heat-0/1`…). No metas colores sueltos.
 - Letra y espacios también son variables (`--t-…` y `--e1` a `--e5`, 2026-12-24): 7 tamaños y 5 espacios, nada suelto. Lo revisa `verificar.sh`.
@@ -95,6 +95,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 | `app/sw.js` entrega la copia guardada (2026-12-22) | Un archivo nuevo que la app necesita para abrir va en `BASE`. Los de `BASE` solo cambian en el celular al publicar una versión nueva, y si falta uno la versión no se instala. |
 | `app/privacidad.html` copia los colores de los temas (2026-12-22) | Si cambias o agregas un tema en `app/index.html`, copia sus colores también ahí. |
 | `lista-150-ejercicios.csv` lleva BOM | Consérvalo, si no Excel muestra mal los acentos. |
+| Wood, el tema principal (`data-theme="wood"`, 2026-12-30) | Es Carbón con madera: comparte su bloque de colores y sus imágenes de `app/fondos/`, así que lo que cambies en Carbón también cambia Wood. Lleva dos tonos: `--lleno`, el café, solo para `.btn.primary`; y `--accent`, madera clara, para lo elegido, los enlaces y la serie actual. Los otros temas no definen `--lleno` y siguen usando `--accent`. Detrás de un muñeco nunca va café: las animaciones usan `--foto-fondo`, el mismo en todas. |
 | El repo es público | Nada personal ni secreto. |
 
 ## 5. Vocabulario

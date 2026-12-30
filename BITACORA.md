@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Tema Wood: verlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su Carbón por defecto del 2026-12-23. El conector de IA ya lo nombra en el código, pero falta publicar la función.
 - [ ] **Carpetas de rutinas: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que arrastrar una rutina a una carpeta no destelle en Android.
 - [ ] **Cardio: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-29). Mirar que el temporizador avise con la pantalla apagada o la app atrás, y que los minutos queden bien al volver. Falta la versión mujer de las 12 animaciones: por ahora ella ve la del hombre. No se encontró un estudio abierto con los grados de rodilla al saltar la cuerda.
 - [ ] **Woodgym basada en ciencia: probarla en iPhone y Android y contarle a Italo** (Franco, 2026-12-28, PR 261). Para mirar juntos: las metas por músculo de Italo siguen (glúteos e isquios ahora tienen 10 a 12 cada uno), y el porcentaje de los sustitutos se rehízo con método (`docs/parecido.md`).
@@ -109,6 +110,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-30 · Claude (hilo «Probar botones color madera») · Tema Wood, el principal
+
+- Francois pidió ver los botones en el café del logo en vez de celeste. Vio dos versiones en capturas y eligió cambiar todo lo celeste, pero en un tema nuevo que sea el principal, sin tocar los demás.
+- `wood` en `TEMAS` (`app/index.html`), por defecto en `aplicarTema`. Comparte el bloque de Carbón y cambia el color de acento, `--lleno` (el botón principal) y `--foto-fondo`.
+- Francois vio café detrás del muñeco en una captura y pidió un solo fondo, sin café. Los dibujos son transparentes: el color lo ponía la app, y era distinto si el ejercicio estaba elegido, en la lista o en su ficha. En Wood es uno solo.
+- También en `app/privacidad.html` y en el conector de IA (falta publicarlo).
+- Pendiente: verlo en celulares y contarle a Italo.
 
 ## 2026-12-30 · Claude (hilo «Organizar rutinas en carpetas») · Carpetas para las rutinas
 

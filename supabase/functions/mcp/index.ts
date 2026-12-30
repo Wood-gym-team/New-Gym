@@ -123,12 +123,12 @@ type Serie = {
 }
 
 // Opciones de diseño, iguales a TEMAS y a los colores originales de app/index.html.
-const TEMAS: Record<string, string> = { dark: 'Roble oscuro', light: 'Roble claro', ash: 'Fresno claro', forest: 'Verde bosque', charcoal: 'Carbón' }
+const TEMAS: Record<string, string> = { wood: 'Wood', dark: 'Roble oscuro', light: 'Roble claro', ash: 'Fresno claro', forest: 'Verde bosque', charcoal: 'Carbón' }
 const COLOR_CIEN_ORIGINAL = '#de2b2b'
 const color = z.string().trim().regex(/^(#[0-9a-fA-F]{6}|original)$/, 'Usa un color #RRGGBB (por ejemplo #2b6cde) o "original"')
 type Diseno = { tema?: string; coral?: string; cero?: string }
 const describirDiseno = (d: Diseno) => ({
-  tema: d.tema && TEMAS[d.tema] ? { id: d.tema, nombre: TEMAS[d.tema] } : { id: null, nombre: 'el de cada dispositivo (Carbón si nunca se eligió)' },
+  tema: d.tema && TEMAS[d.tema] ? { id: d.tema, nombre: TEMAS[d.tema] } : { id: null, nombre: 'el de cada dispositivo (Wood si nunca se eligió)' },
   color_cien: d.coral || `${COLOR_CIEN_ORIGINAL} (original)`,
   color_cero: d.cero || 'original (la madera natural)',
 })

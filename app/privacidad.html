@@ -8,8 +8,9 @@
 <script>try { const t = localStorage.getItem('gym-tema'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
   @font-face { font-family: "Google Sans"; src: url("fuentes/google-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-  :root { color-scheme: dark; --bg: #191C22; --surface: #232831; --ink: #EDF0F4; --muted: #BAC2CD; --line: #606B7A; --accent: #B5CAEA; } /* Carbón, el tema por defecto */
+  :root { color-scheme: dark; --bg: #191C22; --surface: #232831; --ink: #EDF0F4; --muted: #BAC2CD; --line: #606B7A; --accent: #E0B597; } /* Wood, el tema por defecto (Francois 2026-12-30) */
   /* mismo tema que eligió la persona en la app (gym-tema; colores copiados de app/index.html, Italo 2026-12-22) */
+  :root[data-theme="charcoal"] { --accent: #B5CAEA; } /* lo demás, igual a Wood */
   :root[data-theme="dark"] { --bg: #211711; --surface: #2D2119; --ink: #F4E8D6; --muted: #CBB7A0; --line: #735641; --accent: #E5A94B; }
   :root[data-theme="light"] { color-scheme: light; --bg: #F3E4D0; --surface: #FFFAF3; --ink: #16243A; --muted: #4E5867; --line: #B8AA98; --accent: #192E49; }
   :root[data-theme="ash"] { color-scheme: light; --bg: #E9E6DB; --surface: #FAF8F0; --ink: #292D25; --muted: #52594D; --line: #A9AA98; --accent: #435842; }
