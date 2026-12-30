@@ -2157,12 +2157,12 @@ const PRUEBAS = {
     await pg.evaluate(() => localStorage.setItem('gym-tema', 'dark')); await pg.reload(); await pg.waitForSelector('nav.tabs');
     igual(await tema(), 'dark', 'quien eligió Roble oscuro lo conserva');
   },
-  async 'en Wood todos los ejercicios van sobre el mismo fondo, que no es café'({ pg }) {
+  async 'en Wood todos los ejercicios van sobre el mismo fondo, el original de las animaciones'({ pg }) {
     const fondos = sel => pg.evaluate(q => [...new Set([...document.querySelectorAll(q)].map(e => getComputedStyle(e).backgroundImage))], sel), uno = [];
     await pg.evaluate(() => act('rutEdit', '0')); await pg.waitForSelector('.opt-pic img'); uno.push(...await fondos('.opt-pic'));
     await pg.evaluate(() => { S.edSheet = null; S.pag = null; act('exInfo', 'press_banca_barra'); }); await pg.waitForSelector('.exi-pics img'); uno.push(...await fondos('.exi-pics img'));
     await pg.evaluate(() => { S.exInfo = null; act('tab', 'hoy'); }); await entrenar(pg); await pg.waitForSelector('.opt.on .opt-pic img'); uno.push(...await fondos('.opt-pic'));
-    igual([...new Set(uno)], ['radial-gradient(circle at 50% 38%, rgb(78, 93, 112), rgb(47, 57, 70) 80%)'], 'un solo fondo');
+    igual([...new Set(uno)], ['radial-gradient(circle at 50% 30%, rgb(67, 54, 42), rgb(43, 34, 25) 80%)'], 'un solo fondo');
   },
   // Vidrio viene puesto, se elige aparte del color del fondo y se guarda en la cuenta (Franco 2026-12-24 y 25)
   async 'el acabado Vidrio se elige en Opciones de diseño y vale para cualquier fondo'({ pg }) {

@@ -114,6 +114,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-30 · Claude (sesión "Mejorar la tabla de series") · Fondo original en las animaciones de Wood
+
+- Francois preguntó por qué las animaciones llevaban un fondo gris azulado en Wood y mandó una imagen del original. Claude lo había leído mal: había pedido ese fondo desde el principio.
+- `--foto-fondo` de Wood pasa al degradado casi negro de esa imagen, con sus colores medidos. Los otros temas no cambian.
+- Pendiente: verlo en iPhone y Android, junto con lo demás de Wood.
+- Commit: el de este PR.
+
 ## 2026-12-30 · Claude (sesión "Mejorar la tabla de series") · Diseño «Limpia» de la tabla
 
 - Francois pidió opciones más minimalistas y elegantes, con aire de startup de IA y vidrio, a partir de capturas de otra app. Probó la C («Foco») con cambios, la comparó con la A («Limpia») y se decidió por la A.
