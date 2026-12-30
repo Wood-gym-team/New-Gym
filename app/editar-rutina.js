@@ -217,7 +217,7 @@ const ea = { timer: null, activo: false, pendiente: false, el: null, els: [], to
 // Al cambiar las repeticiones a mano, el rango largo de los ejercicios sin peso (d.liv) pasa a ser el de la persona
 const edSinLiv = d => { if (d.liv) { d.reps = [...(rangoLugar(d, d.alts[0]) || d.reps)]; delete d.liv; } return d; };
 const EDITAR_ACC = {
-  rutEdit(v) { S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; },
+  rutEdit(v) { S.semHoja = null; S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; },
   edClose() {
     S.edSheet = false; S.ed = null; S.edMsg = null; S.cambia = null;
     // rutina recién creada que se cierra sin ejercicios (Listo, ✕ o atrás): no se guarda (Italo 2026-12-14)

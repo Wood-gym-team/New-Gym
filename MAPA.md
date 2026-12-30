@@ -28,7 +28,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   comodin.js           Comodín (planComodin, armarComodin, comodinQuitar = no mostrarlo por esta semana) y lo pendiente de la semana dentro de otra rutina (PEND, PEND_EX, calcPend, rutSemana = qué rutinas se saltaron y cuáles vienen, rehacerPend al cambiar la semana, planDia = qué se suma a la rutina del día comodín, aplicarPend, recupSug, recupHtml, pendResumen = lo pendiente y su tiempo al final del resumen de una rutina)
   rutinas-base.js      crear rutina (crearSheet), armar un plan con armar-rutina.js y los planes listos (baseSheet, baseArmado)
   carpetas.js          carpetas para ordenar las rutinas: carpetas, carDeRut, carPoner, carListaHtml (en «Todas»), carBtn (cambiar la de una rutina), carSheet (crear y editar), CAR_ACC
-  semana.js            pantalla de Entrenamiento (viewInicio): pizarra de los días de la semana (semHtml, semCump), agregar a un día vacío (semAgregaSheet) y lista de rutinas
+  semana.js            pantalla de Entrenamiento (viewInicio): pizarra de los días de la semana (semHtml, semHechos, semCump), la ventana de un día (semHojaSheet), agregar a un día vacío (semAgregaSheet) y lista de rutinas
   parecido.js          cuánto se parecen dos ejercicios, de 0 a 100 (criterios, exacto, parecido), y cuáles reemplazan a otro (reemplazos, guardar). Lógica pura; método en docs/parecido.md
   editar-rutina.js     Editar rutina (edPagina, viewRutina, edFila), sustitutos (ordenPar, sugAlts, sugCerca) y «Ordena tus opciones» (altSheetHtml, altPoner, altSoltar)
   porque.js            compara un sustituto con el principal: porqueHtml (todo), porqueMov y porqueMus (las frases) y estudioDe (qué estudio midió a los dos)

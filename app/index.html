@@ -1017,6 +1017,14 @@ main.app.pasando { opacity: 0; }
 .sem-n { max-width: 100%; font-size: var(--t-chico); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; white-space: nowrap; }
 .sem-arr { flex: 1; min-height: 0; align-self: stretch; display: grid; place-items: center; }
 .sem-fig, .sem-fig .bodyfig, .sem-fig svg { display: block; width: auto; height: 54px; }
+/* la ventana de un día: cada rutina con sus botones */
+.hoja-dia .hs-list { margin: var(--e2) 0; }
+.hoja-b { padding: var(--e3) 0; border-top: 1px solid var(--line); }
+.hoja-dia h2 + .hoja-b { border-top: 0; }
+.hoja-r { display: flex; align-items: center; gap: var(--e3); margin-bottom: var(--e2); }
+.hoja-r b, .hoja-r .small { display: block; overflow-wrap: anywhere; }
+.hoja-b .btn.block { margin-bottom: var(--e2); }
+.sem-hecho { margin-bottom: var(--e2); }
 .sem-pesa svg { display: block; width: 30px; height: 30px; color: var(--muted); }
 /* una rutina: hasta 2 líneas; dos: una línea cada una, para tomarlas por separado */
 .sem-lista { align-self: stretch; height: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: var(--t-etiqueta); }
@@ -3092,7 +3100,7 @@ const confirmarSalida = () => confirm('Tienes una sesión en curso. Si sales, se
 // ejercicio activo, y al volver guarda y dibuja. Devuelven true si llamaron a otro botón, que ya lo hizo.
 const NAV_ACC = {
   // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-  tab(v) { S.pag = null; S.planSem = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
+  tab(v) { S.pag = null; S.planSem = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.semHoja = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
   home() { S.home = true; window.scrollTo(0, 0); },
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
@@ -3479,6 +3487,7 @@ function render() {
   ${S.carDe && RUT.some(r => r.id === S.carDe) ? carElegirSheet() : ''}
   ${S.carF ? carSheet() : ''}
   ${S.adF ? adaptaSheet() : ''}
+  ${S.semHoja != null ? semHojaSheet() : ''}
   ${S.semMueve ? semMueveSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.semAgrega != null ? semAgregaSheet() : ''}

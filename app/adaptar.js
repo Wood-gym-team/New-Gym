@@ -162,9 +162,20 @@ function adaptaCon(dias, min) {
 // Lo mismo arrastrando que con los botones (Francois 2026-12-30). Si el día de llegada ya tiene una, se cambian entre ellas: así nunca
 // quedan dos el mismo día. En una semana adaptada vale solo por esta semana; si no, queda así todas las semanas.
 const semSolo = () => planEsta() && !!adaptaHoy();
-const semNombre = id => { const r = RUT.find(x => x.id === id); return r ? sinPlan(r.name) : ''; };
+const semNombre = id => { if (id === SEM_COMODIN) return 'Series pendientes'; const r = RUT.find(x => x.id === id); return r ? sinPlan(r.name) : ''; };
 function semAntes() { const sem = semNorm(S.semana), a = S.adapta || null; return () => { S.semana = sem; semGuardar(); adaptaPoner(a); render(); }; }
+// cambia solo esta semana, aunque no estuviera adaptada: lo que quedó sin hacer un día no cambia las semanas que vienen
+function semEsta(id, de, a) {
+  const w = adaptaHoy(), mapa = [0, 1, 2, 3, 4, 5, 6].map(d => [...semDe(d)]); mapa[de] = mapa[de].filter(x => x !== id); if (a != null) mapa[a] = [id];
+  adaptaPoner({ ...(w || { l: claveDia(lunesHoy()), min: S.temporada?.min || 0 }), dias: [...new Set([...(w ? w.dias : [0, 1, 2, 3, 4, 5, 6].filter(d => mapa[d].length)), ...(a != null ? [a] : [])])].sort((p, q) => p - q), mapa });
+}
 function semMover(id, de, a) {
+  // lo que quedó sin hacer un día que ya pasó va a un día libre, solo por esta semana: no se cambia por otra, que quedaría en el pasado
+  if (a < 7 && de < 7 && semIdo(de)) {
+    if (semIdo(a) || semDe(a).length) { avisoBreve(semIdo(a) ? 'Ese día ya pasó' : `El ${SEM_L[a].toLowerCase()} ya tiene ${semNombre(semDe(a)[0])}. Elige un día libre`); return; }
+    const volver = semAntes(); semEsta(id, de, a);
+    S.semDia = a; S.rutVer = null; avisoBreve(`${semNombre(id)}: esta semana, el ${SEM_L[a].toLowerCase()}`, volver); return;
+  }
   const w = adaptaHoy(), solo = semSolo(), volver = semAntes(), otra = semDe(a)[0], n = semNombre(id), n2 = otra && otra !== id ? semNombre(otra) : '';
   if (solo && !w.mapa) { // sesiones juntadas: se cambian los días, y el contenido se calcula igual
     const x = { ...w, ids: { ...w.ids } }; if (rutAdap(a).length) x.cambio = [...(w.cambio || []), [de, a]]; else { x.dias = [...w.dias.filter(d => d !== de && d !== a), a].sort((p, q) => p - q); x.ids[a] = nuevoId(); }
@@ -179,9 +190,9 @@ function semMover(id, de, a) {
 }
 function semSacar(id, d) {
   const w = adaptaHoy(), solo = semSolo(), volver = semAntes(), n = semNombre(id);
-  if (solo) adaptaPoner(w.mapa ? { ...w, mapa: w.mapa.map((l, i) => i === d ? l.filter(x => x !== id) : l) } : { ...w, dias: w.dias.filter(x => x !== d) });
+  if (semIdo(d) && !w) semEsta(id, d); else if (solo) adaptaPoner(w.mapa ? { ...w, mapa: w.mapa.map((l, i) => i === d ? l.filter(x => x !== id) : l) } : { ...w, dias: w.dias.filter(x => x !== d) });
   else { semQuitar(id, d); semGuardar(); }
-  avisoBreve(`${n} ya no va el ${SEM_L[d].toLowerCase()}${solo ? ' esta semana' : ''}`, volver);
+  avisoBreve(`${n} ya no va el ${SEM_L[d].toLowerCase()}${solo || semSolo() ? ' esta semana' : ''}`, volver);
 }
 
 // ---------- La ventana ----------

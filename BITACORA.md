@@ -120,6 +120,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-31 · Claude (sesión "Corregir errores y auditar la app") · La semana muestra lo que hiciste y se cambia desde sus bloques
+
+- Francois entrenó Pierna el miércoles y la semana decía «Empuje» con el visto verde: el bloque mostraba siempre el plan y el visto solo miraba si ese día se entrenó algo. Ahora sale lo hecho, y el avance se mide con esa rutina.
+- Tocar un bloque abre la ventana del día: Empezar, Mover, Editar y Quitar, o el entrenamiento hecho para verlo o borrarlo. Se arrastra desde cualquier parte del bloque; antes, solo del muñeco o del nombre.
+- Lo que quedó sin hacer se pasa a un día libre. Con un plan, solo por esa semana.
+- Corrige la entrada anterior: mover una rutina en una semana que no está adaptada queda para todas las semanas, y la ventana lo dice.
+- Pruebas: 196 semanas distintas con un entrenamiento que no era el planeado.
+- Pendiente: probar el arrastre en el iPhone de Francois.
+- Commit: el de este PR.
+
 ## 2026-12-30 · Claude (sesión "Corregir errores y auditar la app") · Siete errores del plan y del resumen
 
 - Francois creó un plan un miércoles, entrenó y encontró siete errores. Los siete están corregidos; lo decidido, en `DECISIONES.md`.
