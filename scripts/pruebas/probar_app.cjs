@@ -2075,7 +2075,7 @@ const PRUEBAS = {
     for (const width of [390, 320]) { await pg.setViewportSize({ width, height: 844 });
       igual(await pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); const id = exIdOf(0); EX[id].last = { w: 102.5, ws: [102.5, 102.5], r: [12, 12], rir: [2, 1] }; S.draft = makeDraft(0); Object.assign(S.draft, { w: 105, r: 12, rir: 2 }); render();
         const c = document.querySelector('.cur-card .sl-row.cur .antes'), b = c.querySelector('b'), [rir, pct] = [c.querySelector('.ant-v > span'), c.querySelector('.pct')].map(x => x.getBoundingClientRect()), t = document.createRange(); t.selectNodeContents(b);
-        const n = t.getBoundingClientRect(), q = c.getBoundingClientRect(); return [b.textContent, n.bottom <= rir.top + 2, Math.abs(rir.top - pct.top) < 6, n.left >= q.left && n.right <= q.right]; }), ['102,5×12', true, true, true], `a ${width} px`); }
+        const n = t.getBoundingClientRect(), q = c.getBoundingClientRect(); return [b.textContent, n.bottom <= rir.top + 2, Math.abs(rir.top - pct.top) < 6, n.left >= q.left && n.right <= q.right]; }), ['102.5×12', true, true, true], `a ${width} px`); }
   },
   async 'en dominadas y fondos se elige la carga de cada serie, y la próxima vez viene igual'({ pg, s }) {
     const ver = () => pg.evaluate(() => { const c = document.querySelector('[data-slot="0"]'); return [...c.querySelectorAll('input.cell[data-set][data-f="w"]')].map((e, i) => `${e.value}${c.querySelectorAll('.carga')[i - logsFor(0).length]?.querySelector('.on')?.textContent || ''}`); });

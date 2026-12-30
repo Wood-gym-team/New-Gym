@@ -116,7 +116,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-30 · Claude (sesión "Mejorar la tabla de series") · «Última vez» en dos líneas
 
 - Francois contó que a Italo no le gustaba «Última vez» en una línea (etapa 3 del rediseño, PR 209). Vuelve su forma de leerla: peso × reps grande arriba y RIR abajo, ahora con el % al lado.
-- Francois pidió una letra más elegante y profesional: números más finos, × y unidades suaves, y la columna sin relleno, línea ni recuadro en el %.
+- Francois pidió una letra más elegante y profesional: números más finos, × y unidades suaves, y la columna sin relleno ni recuadro en el %. Al verla pidió conservar la línea que la separa del RIR y los decimales con punto, como en las casillas (62.5); fuera de la tabla siguen con coma.
 - Las filas pasan de 44 a 48 px. No cambia ningún dato ni cálculo.
 - Pendiente: verlo en iPhone y Android y mostrárselo a Italo.
 - Commit: el de este PR (270).

@@ -322,8 +322,8 @@ function slotCard(si) {
     </section>`;
 }
 
-// En «Última vez» mandan los números: el × y la unidad van más chicos y suaves (Franco, 2026-12-30)
-const antesTxt = t => t.replace('×', '<i class="por">×</i>').replace(/ (reps|s|min)$/, ' <i>$1</i>');
+// En «Última vez» mandan los números: el × y la unidad van más chicos y suaves, y los decimales con punto, como en las casillas (Franco, 2026-12-30)
+const antesTxt = t => t.replace(',', '.').replace('×', '<i class="por">×</i>').replace(/ (reps|s|min)$/, ' <i>$1</i>');
 
 function foldedCard(j) {
   unitSlot = j;
