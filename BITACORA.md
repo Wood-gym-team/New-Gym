@@ -109,6 +109,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · «¿Qué te toca hoy?» en Inicio
+
+- Francois eligió el anillo y cambió los textos: series semanales y grupos musculares en vez de la rutina de hoy. El anillo cuenta las series hechas en la semana de esos grupos sobre esas más las pendientes (`hoyFalta`).
+- Pendiente: que Francois apruebe publicar el PR. Commit: el de este PR.
+
 ## 2026-12-30 · Claude (hilo «Planificar Woodgym basada en ciencia») · La rutina sin terminar, en una tarjeta chica
 
 - La versión de abajo todavía tenía mucha información para Francois. `hoyFalta` queda en una fila, con un anillo, sin minutos ni botones. Se le mostraron tres formas (anillo, barra, un tramo por ejercicio).

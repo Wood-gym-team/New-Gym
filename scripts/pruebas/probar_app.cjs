@@ -684,8 +684,10 @@ const PRUEBAS = {
     await poner([0], [[0, 1]]); igual((await hoy())[1], 'Ya entrenaste', 'la única del día, completa');
     await poner([], [[0, 1]], 0); igual((await hoy())[1], 'Ya entrenaste', 'en el día de Series pendientes, después de entrenar');
     await poner([0], [[0, .4]]); await pg.evaluate(() => { faltaDe = () => ({ pecho: 3 }); });
-    igual(await pg.evaluate(() => { render(); const c = document.querySelector('.hoy-falta'), n = setsRut(RUT.indexOf(A[0])), h = Math.round(n * .4); return [c.querySelector('h2').textContent.replace(/\u00a0/g, ' ') === A[0].name, c.querySelector('.hoy-an').textContent === `${h}/${n}`, c.querySelector('.small').textContent === `Te faltan ${n - h} series`, !!RUT[+c.dataset.v].auto, c.offsetHeight >= 44 && c.offsetHeight < 100]; }), Array(5).fill(true), 'a medias: cuál, cuánto lleva, cuánto falta, a dónde lleva y chica');
-    for (const width of [320, 393]) { await pg.setViewportSize({ width, height: 800 }); igual(await pg.evaluate(() => { const n = A[0].name; A[0].name = 'Torso y brazos con mancuernas · 60 min'; render(); const ok = document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.hoy-falta *')].every(e => e.scrollWidth <= e.clientWidth + 1 || !e.clientWidth); A[0].name = n; render(); return ok; }), true, `sin cortes en ${width}`); }
+    igual(await pg.evaluate(() => { const au = RUT.find(r => r.auto); au.slots.splice(2); au.slots.forEach(d => { d.sets = 3; }); render();
+      const c = document.querySelector('.hoy-falta'), [n, de] = c.querySelector('.hoy-an').textContent.split('/').map(Number), t = [...c.querySelectorAll('.small')].map(x => x.textContent), gs = GRUPOS_MUS.filter(([, xs]) => au.slots.some(d => EX[d.alts[0]].p.some(m => xs.includes(m)))).map(([g]) => g.toLowerCase());
+      return [t[0], c.querySelector('h2').textContent, de - n, t[1] === `Para ${lista(gs)}`, RUT[+c.dataset.v] === au, c.offsetHeight >= 44 && c.offsetHeight < 110]; }), ['¿Qué te toca hoy?', 'Te faltan 6 series semanales', 6, true, true, true], 'a medias: el número, el anillo y los músculos son los de lo pendiente');
+    for (const width of [320, 393]) { await pg.setViewportSize({ width, height: 800 }); igual(await pg.evaluate(() => { render(); return document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.hoy-falta *')].every(e => e.scrollWidth <= e.clientWidth + 1 || !e.clientWidth); }), true, `sin cortes en ${width}`); }
     await pg.evaluate(() => { faltaDe = () => ({}); }); igual((await hoy())[1], 'Ya entrenaste', 'a medias, pero sin nada que completar');
     await poner([], [], 0); await hoy(); await pg.click('.hoy-c .btn.primary'); await pg.waitForSelector('.setlist'); igual(await pg.evaluate(() => !!RUT[S.rut].auto), true, 'Empezar entra a Series pendientes');
   },
@@ -1459,7 +1461,8 @@ const PRUEBAS = {
   // Los seis errores de Entrenamiento (Franco 2026-12-27)
   async '«Elegir otra» abre la ventana en Inicio, y Entrenamiento lleva un solo botón para empezar, color madera'({ pg }) {
     const hay = () => pg.evaluate(() => [...document.querySelectorAll('.sheet h2')].map(h => h.textContent));
-    await pg.evaluate(() => act('tab', 'inicio')); await pg.locator('.hoy-c [data-a="empAbrir"]').tap(); igual(await hay(), ['¿Qué entrenas hoy?'], 'en Inicio');
+    // los datos de ejemplo traen una rutina de hoy sin terminar, que tiene su propia tarjeta sin botones: aquí, un día sin entrenar
+    await pg.evaluate(() => { semCump = () => null; act('tab', 'inicio'); }); await pg.locator('.hoy-c [data-a="empAbrir"]').tap(); igual(await hay(), ['¿Qué entrenas hoy?'], 'en Inicio');
     igual(await pg.locator('.sheet [data-a="empLibre"].primary').count(), 0, 'en la ventana va plano'); await pg.evaluate(() => act('empCerrar')); igual(await hay(), [], 'se cierra');
     // Franco 2026-12-28: sin «Entrenar» arriba a la derecha
     await pg.evaluate(() => act('tab', 'hoy')); await hasta(() => pg.evaluate(() => !S.irRutina), 'llegar');
