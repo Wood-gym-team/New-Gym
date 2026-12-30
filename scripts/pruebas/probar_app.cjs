@@ -971,6 +971,14 @@ const PRUEBAS = {
     await pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); });
     igual(await pg.evaluate(() => { const va = () => [...document.querySelectorAll('main .card.va')].map(c => +c.dataset.slot), antes = va(); while (!isDone(0)) { Object.assign(S.draft, { rir: 2, w: S.draft.w ?? 20 }); act('log'); } return [antes, va()]; }), [[0], [1]], 'uno solo (Francois 2026-12-30)');
   },
+  async 'la serie que toca dice cómo se termina, y deja de decirlo cuando ya se sabe'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const pista = () => pg.evaluate(() => [...document.querySelectorAll('.sl-pista span')].filter(e => e.offsetParent).map(e => e.textContent));
+    igual(await pista(), ['Al terminar la serie, toca el 1'], 'una sola, en la que toca');
+    await pg.locator('.cur-card .sl-row.cur [data-f="rir"]').fill('2'); igual(await pista(), ['Toca el ✓ para terminar la serie'], 'con todo anotado');
+    await pg.locator('.cur-card .chk.cur').tap(); igual([await pg.evaluate(() => S.logs.length), await pista()], [1, ['Al terminar la serie, toca el 2']], 'pasa a la segunda');
+    await pg.evaluate(() => { localStorage['gym-pista-serie'] = 5; }); await marcar(pg); igual(await pista(), [], 'tras seis series ya no sale');
+  },
   // Francois, entrenando (2026-12-30): puso 58 en la serie 2 y se copió a las de abajo; y no encontraba cómo cortar el descanso
   async 'cambiar los kilos de una serie no toca las otras, y el descanso se corta con «Seguir»'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');

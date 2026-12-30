@@ -2172,6 +2172,13 @@ main.app > .card > .setlist > :is(.sl-add, .peso-registrado, .peso-corporal-entr
 .setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur { width: 36px; height: 36px; margin-inline: -4px; background: var(--accent); color: var(--bg); box-shadow: none; }
 .setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur > span { display: none; }
 .setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur svg { display: block; width: 18px; height: 18px; }
+/* La indicación bajo el círculo, con la flecha en su misma columna */
+.sl-pista { display: none; margin: 0; padding: 0 var(--e3) var(--e1); align-items: center; gap: var(--e2); color: var(--accent); font-size: var(--t-chico); font-weight: 500; }
+.card.va .sl-pista { display: flex; }
+.sl-pista svg { flex: none; width: 28px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pi-ok, .sl-swipe:has(.sl-row.cur):not(:has(.cell:placeholder-shown, .cell[aria-invalid])) ~ .sl-pista .pi-num { display: none; }
+.sl-swipe:has(.sl-row.cur):not(:has(.cell:placeholder-shown, .cell[aria-invalid])) ~ .sl-pista .pi-ok { display: inline; }
+@media (max-width: 350px) { .sl-pista { padding-inline: var(--e2); } }
 /* Solo se destaca la serie que toca; la primera de los demás ejercicios se ve como las otras */
 main.app > .card:not(.va) > .setlist .sl-swipe .sl-row.cur { background: none; }
 :root:not([data-acabado="vidrio"]) main.app > .card:not(.va) > .setlist .sl-swipe .sl-row.cur { background: var(--surface); }

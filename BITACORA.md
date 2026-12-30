@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Sesión en curso: probar en iPhone y Android el botón ✓, la barra del descanso (también con el teclado abierto) y los kilos por serie, y contarle a Italo** (Francois, 2026-12-30). Cambia sus decisiones del 2026-12-22 y 23.
 - [ ] **«Según mi objetivo» arma un solo entrenamiento: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su plan a la medida del 2026-12-09.
 - [ ] **Diseño «Limpia» de la tabla de series: verlo en iPhone y Android y mostrárselo a Italo** (Francois, 2026-12-30). Cambia su placa dorada y su ★ de récord por una fila dorada con trofeo. Mirar que el trofeo no destelle en Android.
 - [ ] **«Última vez» en dos líneas: verla en iPhone y Android y mostrársela a Italo** (Francois, 2026-12-30), que no quería la de una línea.
@@ -119,6 +120,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - Francois, entrenando, anotó 0 × 20 con RIR 2 y la serie no se puso verde: faltaba tocar el 1, y el diseño «Limpia» no lo dejaba claro. Además la primera serie de cada ejercicio se veía destacada.
 - Con todo anotado, el número pasa a ser un botón ✓ lleno (solo CSS, cambia mientras se escribe). Solo se destaca la serie que toca: la del ejercicio activo o, si ya está listo, la del que sigue (`ejVa`, clase `va`).
+- Bajo el círculo de la serie que toca, una línea dice cómo terminarla; deja de salir tras seis series (`pistaHtml`, en el celular).
 - El descanso pasó abajo, sobre las pestañas, como la barra del entrenamiento en curso (`.des-barra`, sale de `barraHtml`). Conserva la línea y el tiempo; «Ajustar» y «Seguir» reemplazan los tres puntos. Al cumplirse, verde en vez de rojo.
 - Cambiar los kilos de una serie ya no se copia a las de abajo (`bajarPeso` se sacó): la que sigue parte con el peso recién usado (`makeDraft`). Cambia dos decisiones de Italo (2026-12-22 y 23): hay que contarle.
 - Pendiente: que lo pruebe en su iPhone.
