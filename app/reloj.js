@@ -8,8 +8,8 @@ const restSecs = si => (S.restPref && S.restPref[si]) || DAY[si].descanso || res
 
 // Descanso como cronómetro (Italo 2026-12-22): cuenta hacia arriba desde que marcas la serie, con una meta (2:30
 // compuesto, 1:15 aislado). Al llegar a la meta suena un aviso y vibra; el tiempo sigue corriendo en rojo.
-// Va como una barrita arriba de la serie que viene y no se mueve al tocar otro ejercicio (Italo 2026-12-23). Los tres
-// puntos abren la ventana para cambiar la meta o terminarlo; si no, se cierra al marcar la serie siguiente.
+// Va en una barra sobre las pestañas mientras se está en la sesión (Francois 2026-12-30; antes, arriba de la serie que viene).
+// «Ajustar» abre la ventana para cambiar la meta y «Seguir» lo termina; si no, se cierra al marcar la serie siguiente.
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const restIni = () => S.restAt || (S.restEnd ? S.restEnd - S.restLen * 1000 : null);
 const restPasado = () => { const a = restIni(); return a ? Math.max(0, Math.round((Date.now() - a) / 1000)) : 0; };
@@ -25,8 +25,9 @@ function restDonde() {
 }
 function restHtml() {
   const t = restPasado(), sobre = S.restLen && t >= S.restLen, p = S.restLen ? Math.min(1, t / S.restLen) : 0, antes = descansoAntes();
-  // fila con el tiempo grande, la meta y «Seguir» a la vista (Francois 2026-12-30: «el descanso es infinito, no puedo frenarlo»)
-  return `<div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-info"><span class="rest-que"><span class="rest-va">Descansa</span><span class="rest-ya">Ya puedes seguir</span>${antes ? `<span class="rest-ult">Última vez ${antes.ult}</span>` : ''}</span><span class="rest-t"><b id="restT">${mmss(t)}</b> de ${mmss(S.restLen)}</span></span><button class="rest-mas" data-a="restAbrir" aria-label="Cambiar el tiempo de descanso"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1.2"/><circle cx="6" cy="6" r="1.2"/><circle cx="10" cy="6" r="1.2"/></svg></button><button class="rest-sigue" data-a="restFin" aria-label="Terminar el descanso y seguir">Seguir</button><span class="rest-barra" aria-hidden="true"></span></div>`;
+  // abajo y siempre a la vista, como el entrenamiento en curso, con botones escritos (Francois 2026-12-30: con los tres puntos
+  // «el usuario tiene que adivinar»)
+  return `<div class="ses-barra des-barra" role="region" aria-label="Descanso"><div class="rest ${S.restIn ? 'enter' : ''}${sobre ? ' over' : ''}" id="restBox" style="--p:${p.toFixed(3)}"><span class="rest-x"><span class="rest-fila"><span class="rest-barra" aria-hidden="true"></span><span class="rest-t"><b id="restT">${mmss(t)}</b> / ${mmss(S.restLen)}</span></span><span class="rest-que"><span class="rest-va">Descanso</span><span class="rest-ya">Ya puedes seguir</span>${antes ? `<span class="rest-ult">Última vez ${antes.ult}</span>` : ''}</span></span><button class="rest-mas" data-a="restAbrir" aria-label="Ajustar el tiempo de descanso">Ajustar</button><button class="rest-sigue" data-a="restFin" aria-label="Terminar el descanso y seguir">Seguir</button></div></div>`;
 }
 // Ventana de los tres puntos: S.restF = { s: meta en segundos, siempre }. «Siempre» queda en el ejercicio de la rutina
 // (slot.descanso); en Sin rutina, Comodín y lo agregado solo por hoy no hay dónde guardarlo y no se ofrece.
@@ -194,7 +195,9 @@ function limiteSheet() {
 // Editar rutina y en Datos personales (ahí el teclado la subiría sobre lo que se escribe). Lleva el tiempo, el ejercicio y el basurero.
 const barraVa = () => enCurso(S.rut) && !!RUT[S.rut] && !(S.tab === 'hoy' && !S.home) && !S.edSheet && S.pag !== 'perfil';
 function barraTiempo() { const s = swElapsed(), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return `${h ? `${h} h ` : ''}${h || m ? `${m} min ` : ''}${s % 60} s`; }
+const descansoVa = () => !!S.restEnd && S.tab === 'hoy' && !S.home && !S.edSheet && !S.pag && !!DAY.length;
 function barraHtml() {
+  if (descansoVa()) return restHtml();
   if (!barraVa()) return '';
   const pausa = !!S.pausedAt;
   return `<div class="ses-barra${S.pag ? ' sola' : ''}${pausa ? ' pausa' : ''}" role="region" aria-label="Entrenamiento en curso">

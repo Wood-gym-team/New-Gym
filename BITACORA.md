@@ -119,7 +119,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 - Francois, entrenando, anotó 0 × 20 con RIR 2 y la serie no se puso verde: faltaba tocar el 1, y el diseño «Limpia» no lo dejaba claro. Además la primera serie de cada ejercicio se veía destacada.
 - Con todo anotado, el número pasa a ser un botón ✓ lleno (solo CSS, cambia mientras se escribe). Solo se destaca la serie que toca: la del ejercicio activo o, si ya está listo, la del que sigue (`ejVa`, clase `va`).
-- El descanso dice cuánto descansar, va grande y se corta con «Seguir»; al cumplirse, verde en vez de rojo.
+- El descanso pasó abajo, sobre las pestañas, como la barra del entrenamiento en curso (`.des-barra`, sale de `barraHtml`). Conserva la línea y el tiempo; «Ajustar» y «Seguir» reemplazan los tres puntos. Al cumplirse, verde en vez de rojo.
 - Cambiar los kilos de una serie ya no se copia a las de abajo (`bajarPeso` se sacó): la que sigue parte con el peso recién usado (`makeDraft`). Cambia dos decisiones de Italo (2026-12-22 y 23): hay que contarle.
 - Pendiente: que lo pruebe en su iPhone.
 - Commit: el de este PR.

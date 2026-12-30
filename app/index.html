@@ -565,22 +565,19 @@ a.hs-row { text-decoration: none; }
 .rir button.on .tiny { color: var(--accent-ink); opacity: .85; }
 
 /* descanso: una línea fina sobre la serie que viene (Italo 2026-12-23) */
-.rest { display: flex; align-items: center; gap: var(--e1); min-height: 60px; padding: var(--e1) 0; color: var(--muted); font-size: var(--t-etiqueta); position: relative; z-index: 2; }
-.rest-info { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.rest-que { display: flex; flex-wrap: wrap; column-gap: var(--e2); }
+.rest { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e1); color: var(--muted); font-size: var(--t-etiqueta); }
+.rest-x { flex: 1; min-width: 0; display: grid; gap: 2px; padding-left: var(--e3); }
+.rest-fila { display: flex; align-items: center; gap: var(--e2); }
+.rest-que { display: flex; gap: var(--e2); overflow: hidden; white-space: nowrap; line-height: 1.3; }
 .rest-ya, .rest.over .rest-va { display: none; }
 .rest.over .rest-ya { display: inline; color: var(--ok); font-weight: 600; }
-.rest-ult { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rest-ult { overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .rest-antes { margin: 0; text-align: center; font-variant-numeric: tabular-nums; }
-.rest-barra { position: absolute; inset: auto 0 0; height: 3px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.rest-barra { flex: 1; min-width: 24px; height: 3px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .rest-barra::before { content: ""; display: block; height: 100%; width: calc(100% * var(--p, 0)); border-radius: inherit; background: var(--accent); transition: width 1s linear; }
 .rest-t { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--t-chico); }
-.rest-t b { color: var(--ink); font-size: var(--t-numero); font-weight: 600; line-height: 1.25; }
+.rest-t b { color: var(--ink); font-size: var(--t-tarjeta); font-weight: 600; line-height: 1.25; }
 .rest.over .rest-barra::before { background: var(--ok); }
-.rest-mas { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); }
-.rest-mas svg { width: 16px; height: 16px; fill: currentColor; }
-.rest-sigue { flex: none; min-height: 44px; padding: 0 var(--e3); border-radius: 99px; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); font-size: var(--t-chico); font-weight: 600; }
-.rest.over .rest-sigue { background: var(--ok); border-color: transparent; color: var(--bg); }
 .rest-ctl { display: grid; grid-template-columns: 56px 110px 56px; align-items: center; justify-content: center; margin: var(--e3) 0; }
 .rest-ctl button { height: 48px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: var(--t-numero); font-weight: 600; }
 .rest-ctl button:disabled { opacity: .35; }
@@ -2143,7 +2140,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 main.app > .card > .setlist { margin-inline: calc(-1 * var(--e3)); }
 main.app > .card > .setlist .sl-row { grid-template-columns: 28px minmax(0, 1fr) 96px; padding-inline: var(--e3); min-height: 50px; }
 main.app > .card > .setlist .sl-h { min-height: 32px; }
-main.app > .card > .setlist > :is(.sl-add, .rest, .peso-registrado, .peso-corporal-entrada, .rir-pide, .cell-mal) { margin-inline: var(--e3); }
+main.app > .card > .setlist > :is(.sl-add, .peso-registrado, .peso-corporal-entrada, .rir-pide, .cell-mal) { margin-inline: var(--e3); }
 .setlist .cells { grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; }
 .setlist .ant-v b { font-size: var(--t-texto); }
 .setlist .sl-h .unit-sw, main.app > .card > .setlist .sl-h .unit-sw span.on { background: none; border-color: transparent; box-shadow: none; }
@@ -2220,6 +2217,13 @@ main.app > .card:not(.va) > .setlist .sl-row.cur:has(.cell:placeholder-shown) .c
 .ses-l b { font-weight: 600; }
 .ses-l i { display: inline-block; width: 8px; height: 8px; margin-right: var(--e1); border-radius: 50%; background: var(--ok); vertical-align: 1px; }
 .ses-barra.pausa .ses-l i { background: var(--warn); }
+/* el descanso, en la misma barra y dentro de la sesión (Francois 2026-12-30) */
+.des-barra .rest-mas, .des-barra .rest-sigue { flex: none; min-height: 48px; border-radius: 99px; font-size: var(--t-chico); font-weight: 600; }
+.des-barra .rest-mas { padding: 0 var(--e2); color: var(--ink); background: none; }
+.des-barra .rest-sigue { padding: 0 var(--e3); color: var(--ink); background: var(--liso-control); }
+.des-barra .rest.over .rest-sigue { background: var(--ok); color: var(--bg); }
+@media (max-width: 350px) { .rest-x { padding-left: var(--e2); } .des-barra .rest-mas { padding: 0 var(--e1); } .rest.over .rest-ult { display: none; } }
+body:has(.des-barra) .rir-pide { scroll-margin-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
 body:has(.ses-barra) .app { padding-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
 body:has(.ses-barra.sola) .app { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 body:has(.ses-barra) .rut-borra { scroll-margin-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
@@ -3292,11 +3296,14 @@ function cambiarPartes(r, antes, ahora) {
   if (!antes) return false;
   const a = partesAntes.html === antes ? partesAntes.xs : partes(antes), b = partes(ahora), vivos = [...r.children];
   // con una ventana abierta, o si se agregó o quitó algo, se rehace todo
-  if ([a, b, vivos].some(x => x.length !== 2 || x[0].tagName !== 'MAIN') || a[0].className !== b[0].className) return false;
+  // tras el contenido van la barra del descanso, si hay, y las pestañas
+  if ([a, b, vivos].some(x => x.length < 2 || x.length > 3 || x[0].tagName !== 'MAIN' || x.at(-1).tagName !== 'NAV' || (x[2] && !x[1].matches('.ses-barra'))) || a.length !== vivos.length || a[0].className !== b[0].className) return false;
   const [ma, mb, mv] = [a, b, vivos].map(x => [...x[0].children]);
   if (ma.length !== mb.length || ma.length !== mv.length) return false;
   mb.forEach((n, i) => { if (!n.isEqualNode(ma[i])) mv[i].replaceWith(n); });
-  if (!b[1].isEqualNode(a[1])) vivos[1].replaceWith(b[1]);
+  if (!b.at(-1).isEqualNode(a.at(-1))) vivos.at(-1).replaceWith(b.at(-1));
+  const [ba, bb, bv] = [a, b, vivos].map(x => x[2] ? x[1] : null);
+  if (bb && !bv) vivos[0].after(bb); else if (bv && !bb) bv.remove(); else if (bb && !bb.isEqualNode(ba)) bv.replaceWith(bb);
   return true;
 }
 // Ventanas que siguen donde estaban al tocar algo adentro o al volver de otra que se abrió encima

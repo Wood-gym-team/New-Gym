@@ -319,15 +319,17 @@ const PRUEBAS = {
     const dice = () => pg.evaluate(() => document.querySelector('.rest-ult')?.textContent ?? null);
     await marcar(pg); igual(await dice(), 'Última vez ≈2:30', 'antes de la segunda');
     await marcar(pg); igual(await dice(), 'Última vez ≈3:00', 'antes de la tercera, con más cansancio');
-    await pg.evaluate(() => act('restAbrir')); igual(await pg.evaluate(() => document.querySelector('.rest-antes').textContent), 'Última vez ≈3:00 · Promedio ≈2:45', 'en los tres puntos'); await pg.evaluate(() => act('restNo'));
-    await pg.setViewportSize({ width: 320, height: 700 }); igual(await pg.evaluate(() => { const b = document.getElementById('restBox'); const s = b.querySelector('.rest-sigue').getBoundingClientRect(); return [b.offsetHeight <= 80, b.scrollWidth <= b.clientWidth, s.height >= 44 && s.right <= innerWidth]; }), [true, true, true], 'cabe en 320 px, con «Seguir» a la vista');
+    await pg.evaluate(() => act('restAbrir')); igual(await pg.evaluate(() => document.querySelector('.rest-antes').textContent), 'Última vez ≈3:00 · Promedio ≈2:45', 'en «Ajustar»'); await pg.evaluate(() => act('restNo'));
+    await pg.setViewportSize({ width: 320, height: 700 }); igual(await pg.evaluate(() => { const b = document.getElementById('restBox'); const s = b.querySelector('.rest-sigue').getBoundingClientRect(); return [b.offsetHeight <= 60, b.scrollWidth <= b.clientWidth, s.height >= 44 && s.right <= innerWidth]; }), [true, true, true], 'cabe en 320 px, con «Seguir» a la vista');
     await pg.evaluate(() => { while (!isDone(0)) { Object.assign(S.draft, { rir: 2, w: S.draft.w ?? 20 }); act('log'); } }); igual(await dice(), 'Última vez ≈5:00', 'al pasar al ejercicio siguiente');
   },
   async 'el descanso va sobre la serie que viene y no cambia al tocar otro ejercicio'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
-    const donde = () => pg.evaluate(() => { const b = document.getElementById('restBox'); return b && [+b.closest('[data-slot]').dataset.slot, b.nextElementSibling?.dataset.row ?? null]; });
+    const donde = () => pg.evaluate(() => { const b = document.getElementById('restBox'); return b && !b.closest('[data-slot]') && [restDonde(), String(logsFor(restDonde()).length)]; });
     const reloj = () => pg.evaluate(() => [S.restAt, S.restLen, S.restSlot]);
-    await marcar(pg); const r0 = await reloj(); igual(await donde(), [0, '1'], 'arriba de la segunda serie');
+    await marcar(pg); const r0 = await reloj(); igual(await donde(), [0, '1'], 'antes de la segunda serie');
+    // abajo, sobre las pestañas y a la vista aunque se deslice (Francois 2026-12-30)
+    igual(await pg.evaluate(() => { scrollTo(0, 0); const b = document.querySelector('.des-barra').getBoundingClientRect(), n = document.querySelector('nav.tabs').getBoundingClientRect(); return [document.querySelectorAll('.ses-barra').length, b.bottom <= n.top, b.top > innerHeight / 2, [...document.querySelectorAll('.des-barra button')].map(x => x.textContent)]; }), [1, true, true, ['Ajustar', 'Seguir']], 'su lugar y sus botones');
     // editar, abrir y desarmar otro ejercicio con el dedo: ni el tiempo ni su lugar cambian
     const otro = '[data-slot="1"] input.cell[data-set="0"][data-f="w"]';
     await pg.fill(otro, '33'); await pg.press(otro, 'Tab'); await pg.click('[data-slot="1"] .sl-add [data-a="addSet"]'); await espera(200);
@@ -404,7 +406,7 @@ const PRUEBAS = {
     for (let i = 0; i < 5; i++) {
       await marcar(pg); await espera(350);
       const [a, b] = await pg.evaluate(() => {
-        const ver = () => sinReloj(document.getElementById('root').innerHTML).replace(/ style="[^"]*"/g, '').replace(/ (pulse|enter|kaching|on-rec)\b/g, '') + [...document.querySelectorAll('.bodyfab canvas')].map(c => c.toDataURL()).join();
+        const ver = () => sinReloj(document.getElementById('root').innerHTML).replace(/ style="[^"]*"/g, '').replace(/ (pulse|enter|kaching|on-rec)\b/g, '').replace(/>\s+</g, '><') + [...document.querySelectorAll('.bodyfab canvas')].map(c => c.toDataURL()).join();
         const x = ver(); render(); return [x, ver()];
       });
       igual(a === b, true, `serie ${i + 1} igual`);
@@ -1915,7 +1917,7 @@ const PRUEBAS = {
   },
   // Franco 2026-12-27: como en Hevy, el entrenamiento en curso se ve en toda la app
   async 'la barra del entrenamiento en curso sale fuera de la sesión, vuelve a ella y deja eliminarlo'({ pg }) {
-    const hay = () => pg.evaluate(() => { const b = document.querySelector('.ses-barra'); return b && b.querySelector('.ses-x').textContent.replace(/\s+/g, ' '); }), t = Date.now();
+    const hay = () => pg.evaluate(() => { const b = document.querySelector('.ses-barra:not(.des-barra)'); return b && b.querySelector('.ses-x').textContent.replace(/\s+/g, ' '); }), t = Date.now();
     igual(await hay(), null, 'sin entrenamiento no sale'); await pg.clock.setFixedTime(t); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); igual(await hay(), null, 'dentro de la sesión no sale'); await marcar(pg);
     const n = await pg.evaluate(() => exOf(S.si).n);
     for (const v of ['inicio', 'progreso', 'cuenta']) { await pg.evaluate(v => act('tab', v), v); igual((await hay()).includes(n), true, `en ${v}`); }
