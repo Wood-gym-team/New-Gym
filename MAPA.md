@@ -48,7 +48,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   burbuja.js           burbuja de comentarios y la ventana de comentarios (se carga DESPUÉS de index.html: registra toques)
                        fuerza estimada: calcFuerza (en recargarRegistro), avanceDe, fuerzaMini (Inicio), fuerzaDetalle (Progreso), fuerzaHoy + progresoGlobal (al lado del muñeco en la sesión abierta)
                        récords: calcRecords (en recargarRegistro, toda la historia) → REC_BASE / REC; recDeLog (récords de una serie de hoy), fiestaRecord (placa al marcar), recordsDetalle (Progreso)
-                       rutinas guiadas: BASE_RUT, baseSheet, acciones crearObjetivo/basePrev/baseVer/baseUsar
+                       «Según mi objetivo», un solo entrenamiento: ARM_CLASES, baseSheet, baseArmado, acciones crearObjetivo/baseClase/basePrev/baseUsar; las listas, baseListas
                        carga inicial en sesión: pesoInicialSheet, acciones pesoGuia/pesoPaso/pesoAjuste/pesoAplicar, borrador por ejercicio en pesosIniciales
                        sesión guiada opcional: sesionGuiadaHtml, acciones sesionVistaGuiada/Normal y sesionGuiaRegistrar (mismo registro y descanso)
                        aviso de descanso: avisoDescanso, tonoDescanso, avisoCfg; su página en Cuenta: avisoContenido, acciones avisoAbrir/avisoSw/avisoDur/avisoProbar

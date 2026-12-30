@@ -21,7 +21,6 @@ function sesionGuiadaHtml() {
         <span class="small muted">${esc(e.eq)}</span><h2 id="sesionGuiaNombre">${esc(e.n)}</h2>
       </div>${notaBoton(si)}</div>
       ${notaLinea(si)}
-      ${done && S.restEnd ? restHtml() : ''}
       ${mensaje}
       ${done ? `
         ${cardio ? cardioHtml(si) : `<p><b>Ejercicio listo.</b> Registraste ${i} de ${total} series.</p>`}
@@ -32,8 +31,7 @@ function sesionGuiadaHtml() {
         ${!i && ajuste ? `<p class="small">${esc(ajuste)}</p>` : ''}
         <button class="btn ghost block" data-a="exInfo" data-v="${id}">Cómo hacer el ejercicio</button>
         ${!i ? `<button class="btn ghost block" data-a="cambia" data-v="${si}">${cardio ? 'Cambiar por otro cardio' : 'Cambiar a un ejercicio sustituto'}</button>` : ''}
-        ${cardio ? `<div class="sesion-guia-serie">${S.restEnd ? restHtml() : ''}${cardioHtml(si)}</div>` : `<div class="sesion-guia-serie">
-          ${S.restEnd ? restHtml() : ''}
+        ${cardio ? `<div class="sesion-guia-serie">${cardioHtml(si)}</div>` : `<div class="sesion-guia-serie">
           <h3>Serie ${i + 1} de ${total}</h3>
           <p class="small muted">${target(si, i).r ? `Meta: ${target(si, i).r} ${seg ? 'segundos' : 'repeticiones'}` : 'Aguanta lo que puedas con buena técnica'}${lo === hi ? '' : ` · Rango: ${lo}–${hi}`}</p>
           ${puedeGuiarPeso(si) ? `<button class="btn ghost block" data-a="pesoGuia">${S.pesosIniciales[id] == null ? 'Ayúdame a elegir el peso' : 'Cambiar peso inicial'}</button>` : ''}
@@ -166,9 +164,9 @@ function cargaEscrita(si, i, m) {
   const n = Math.abs(numeroIngresado(c.value)), nuevo = c.value !== c.defaultValue && n > 0;
   if (m === 'cuerpo' || !nuevo) { c.value = c.defaultValue; c.blur(); return false; }
   if (fueraDeRango('w', fromU(n))) return true; // lo dice la casilla al salir de ella
-  const antes = faltaCarga(si, i) ? S.pre[`${si}-${i}`].antes : pesoFila(si, i), w = (m === 'banda' ? -1 : 1) * fromU(n);
+  const w = (m === 'banda' ? -1 : 1) * fromU(n);
   preGuardar(si, i, 'w', w); if (i === logsFor(si).length && si === S.si) S.draft.w = w;
-  bajarPeso(si, i, antes, w); c.value = pesoCasilla(exIdOf(si), w); c.blur(); if (malDe(si, i, 'w')) quitarMal();
+  c.value = pesoCasilla(exIdOf(si), w); c.blur(); if (malDe(si, i, 'w')) quitarMal();
   return true;
 }
 // Cambia la carga de una serie que aún no marcas. Los kilos parten de los últimos que usaste así; si no hay, se piden.
@@ -179,7 +177,7 @@ function ponerCarga(si, i, m) {
   const usados = [guardado[m], ...Array.from({ length: nS(si) }, (_, j) => j === i ? null : pesoFila(si, j)), ...(exOf(si).last?.ws || [])];
   const w = m === 'cuerpo' ? 0 : usados.find(x => x * s > 0) ?? null;
   preGuardar(si, i, 'w', w ?? undefined); Object.assign(S.pre[`${si}-${i}`], { falta: w == null ? m : null, antes, kilos: guardado });
-  if (w == null) S.enfocar = `[data-slot="${si}"] input.cell[data-set="${i}"][data-f="w"]`; else bajarPeso(si, i, antes, w);
+  if (w == null) S.enfocar = `[data-slot="${si}"] input.cell[data-set="${i}"][data-f="w"]`;
   if (si === S.si) S.draft = { ...S.draft, w: makeDraft(si).w };
 }
 
@@ -263,6 +261,30 @@ function ponerOpcion(si, k) {
   if (S.hoyEx) delete S.hoyEx[si]; S.chosen[si] = true; S.guiaEsfuerzo = null; delete S.busy[DAY[si].alts[k]]; S.alt[si] = k; S.draft = makeDraft(S.si); S.swap = null; S.showWhy = false;
 }
 
+// Cómo se termina una serie, dicho junto a su círculo (Francois 2026-12-30: «los usuarios no pueden adivinar eso»). Sale en la
+// serie que toca hasta que la persona termina PISTA_SERIES en este celular; con todo anotado, el número ya es un ✓ y el texto cambia.
+const CLAVE_PISTA = 'gym-pista-serie', PISTA_SERIES = 6, PISTA_NUM = 2; // «toca el 1» solo en las dos primeras: «si no, va a generar ruido» (Francois 2026-12-30)
+const pistaVan = () => { try { return +localStorage.getItem(CLAVE_PISTA) || 0; } catch { return PISTA_SERIES; } };
+const pistaSuma = () => { const n = pistaVan(); if (n < PISTA_SERIES) try { localStorage.setItem(CLAVE_PISTA, n + 1); } catch {} };
+// «Toca el 1» además se va solo a los PISTA_SEG segundos («que dure un tiempo determinado»): pistaTick, cada segundo desde index.html
+const PISTA_SEG = 6, PISTA = { k: null, t: 0, vista: new Set() };
+function pistaTick() {
+  const p = document.querySelector('.card.va .sl-pista:not(.solo-ok)'); if (!p) return;
+  const k = p.dataset.k; if (PISTA.k !== k) { PISTA.k = k; PISTA.t = Date.now(); return; }
+  if (Date.now() - PISTA.t < PISTA_SEG * 1000) return;
+  PISTA.vista.add(k); const fin = () => p.classList.add('solo-ok');
+  // si ya dice «Toca el ✓», se queda; si no, se cierra suave para que las filas de abajo no salten
+  if (!p.querySelector('.pi-num').offsetParent || matchMedia('(prefers-reduced-motion: reduce)').matches) return fin();
+  p.style.overflow = 'hidden'; p.animate([{ height: `${p.offsetHeight}px`, opacity: 1 }, { height: `${p.offsetHeight}px`, opacity: 0, offset: .5 }, { height: 0, paddingBottom: 0, opacity: 0 }], { duration: 450, easing: 'ease-out' }).onfinish = fin;
+}
+const pistaClave = (si, i) => `${S.startAt || 0}-${si}-${i}`;
+const pistaHtml = (si, i) => pistaVan() >= PISTA_SERIES ? '' : `<p class="sl-pista${pistaVan() < PISTA_NUM && !PISTA.vista.has(pistaClave(si, i)) ? '' : ' solo-ok'}" data-k="${pistaClave(si, i)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5"/></svg><span class="pi-num">Al terminar la serie, toca el ${i + 1}</span><span class="pi-ok">Toca el ✓ para terminar la serie</span></p>`;
+// El único ejercicio con su serie destacada: el activo o, si ya está listo, el que sigue (Francois 2026-12-30: con la primera
+// serie de cada ejercicio destacada no se sabía cuál tocaba)
+function ejVa() {
+  const cut = cutSet(), libre = j => !isDone(j) && !cut.has(j), o = viewOrder();
+  return libre(S.si) ? S.si : o.slice(o.indexOf(S.si) + 1).find(libre) ?? o.find(libre) ?? null;
+}
 function slotCard(si) {
   unitSlot = si;
   const act0 = si === S.si, DR = act0 ? S.draft : makeDraft(si);
@@ -282,14 +304,13 @@ function slotCard(si) {
   }
 
   const chosen = true; // opciones siempre compactas, la A elegida y las series a la vista
-  const descansa = restDonde() === si; // el descanso va arriba de la serie que viene (Italo 2026-12-23)
   const msgH = S.msg ? `<div class="note ${S.msg.cls} flash"><b>${S.msg.t}</b><span>${S.msg.s}</span></div>` : '';
   const actions = isDone(si)
     // sin botón "Siguiente ejercicio" (Italo 2026-12-01): se pasa tocando el siguiente; "Volver a…" sí queda
     ? `${msgH}${S.returnTo != null ? `<div><button class="btn primary block" data-a="next">Volver a ${DAY[S.returnTo].name.toLowerCase()}</button></div>` : ''}`
     : msgH;
   return `
-    <section data-slot="${si}" class="card ${act0 ? 'cur-card' : ''} ${S.fold[si]?'folded':''} ${biPartner(si) != null ? (biFirst(si) ? 'bi-a' : 'bi-b') : ''}">
+    <section data-slot="${si}" class="card ${act0 ? 'cur-card' : ''} ${si === ejVa() ? 'va' : ''} ${S.fold[si]?'folded':''} ${biPartner(si) != null ? (biFirst(si) ? 'bi-a' : 'bi-b') : ''}">
       <div class="slot-head">
         <button class="fold-btn" data-a="fold" aria-expanded="${!S.fold[si]}"><span class="fold-chev ${S.fold[si]?'':'open'}" aria-hidden="true">›</span><h2 class="slot-line">${ejTitulo(si)}${S.fold[si] ? ` <span class="muted slot-type">· ${tipoTxt(d)}</span>` : ''}</h2></button>
         <span class="slot-r">${pctSlot(si) == null ? '' : `<button class="pct-btn" data-a="pctInfo" data-v="${si}" aria-label="De dónde sale este porcentaje">${pctHtml(pctSlot(si))}</button>`}${notaBoton(si)}${slotCardio(d) ? '' : prioIcon(d.prio)}</span>
@@ -301,7 +322,7 @@ function slotCard(si) {
       ${act0 ? swapHtml : ''}
       ${puedeGuiarPeso(si) ? `<button class="btn ghost peso-inicial-entrada" data-a="pesoGuia">${S.pesosIniciales[exIdOf(si)] == null ? 'Elegir peso inicial' : 'Cambiar peso inicial'}</button>` : ''}
       ${parecidoTxt(si)}${saltoTxt(si)}
-      ${slotCardio(d) ? `${descansa ? restHtml() : ''}${cardioHtml(si)}${act0 ? actions : ''}` : chosen ? `<div class="setlist"${dom && e.eq === 'Máquina' ? ' data-ayuda' : ''}>
+      ${slotCardio(d) ? `${cardioHtml(si)}${act0 ? actions : ''}` : chosen ? `<div class="setlist"${dom && e.eq === 'Máquina' ? ' data-ayuda' : ''}>
         ${dom ? `${pesoDelPerfil() == null ? '<button class="btn ghost peso-corporal-entrada" data-a="perfilAbrir">Agregar peso corporal</button>'
           : `<button class="peso-registrado small" data-a="perfilAbrir" aria-label="Cambiar tu peso corporal">Tu peso registrado: <b>${fmt(toU(pesoDelPerfil()))} ${S.unit}</b></button>`}` : ''}
         <div class="sl-row sl-h"><span></span><span class="cells"><button class="unit-sw" data-a="unit" aria-label="Cambiar a ${S.unit==='kg'?'libras':'kilos'}"><span class="${S.unit==='kg'?'on':''}">kg</span><span class="${S.unit==='lb'?'on':''}">lb</span></button><span>${seg ? 'Seg' : 'Reps'}</span><span>${seg ? '' : 'RIR'}</span></span><span class="antes">Última vez</span></div>
@@ -309,13 +330,13 @@ function slotCard(si) {
           const l = ls[i], prev = e.last && e.last.r[i] != null ? `<b>${antesTxt(serieTxt(exIdOf(si), e.last.ws ? e.last.ws[i] : e.last.w, e.last.r[i], e.last.rir?.[i]))}</b>${e.last.rir?.[i] != null ? `<span>${e.last.rir[i] === 3 ? '3+' : e.last.rir[i]} RIR</span>` : ''}` : '–';
           const cur = i === ls.length;
           const pend = esPend(si, i), rec = l && recDeLog(l).length ? recTexto({ si, t: recDeLog(l), w: l.w, r: l.r, rir: l.rir, ex: l.ex }) : '';
-          return `${cur && descansa ? restHtml() : ''}<div class="sl-swipe ${S.swiped === `${si}-${i}` ? 'open' : ''}" data-row="${i}"><div class="sl-row ${l ? 'done' : ''} ${cur ? 'cur' : ''} ${pend ? 'pend' : ''}"><button class="chk ${l ? 'on' : ''} ${rec ? 'rec' : ''} ${cur ? 'cur' : ''}" data-a="${l ? (i === ls.length - 1 ? 'undo' : 'noop') : cur ? 'log' : 'noop'}" ${!l && !cur ? 'disabled' : ''} aria-label="Serie ${i+1} completa${rec ? `. ${esc(rec)}` : ''}" aria-pressed="${!!l}">${rec ? TROFEO : l ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>' : i + 1}</button><span class="cells">${(() => {
+          return `<div class="sl-swipe ${S.swiped === `${si}-${i}` ? 'open' : ''}" data-row="${i}"><div class="sl-row ${l ? 'done' : ''} ${cur ? 'cur' : ''} ${pend ? 'pend' : ''}"><button class="chk ${l ? 'on' : ''} ${rec ? 'rec' : ''} ${cur ? 'cur' : ''}" data-a="${l ? (i === ls.length - 1 ? 'undo' : 'noop') : cur ? 'log' : 'noop'}" ${!l && !cur ? 'disabled' : ''} aria-label="${cur ? `Terminar la serie ${i+1}` : `Serie ${i+1} completa`}${rec ? `. ${esc(rec)}` : ''}" aria-pressed="${!!l}">${rec ? TROFEO : `${l ? '' : `<span>${i + 1}</span>`}${l || cur ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5"/></svg>' : ''}`}</button><span class="cells">${(() => {
             const pre = preDe(si, i);
             const w = l ? l.w : cur ? DR.w : faltaCarga(si, i) ? null : pre.w ?? target(si, i).w, r = l ? l.r : cur ? DR.r : pre.r ?? target(si, i).r;
             const tg = target(si, i), ph = [toU(tg.w), tg.r];
             return `<label class="cellw"><input class="cell" inputmode="${dom && l ? 'text' : 'decimal'}" aria-label="Peso serie ${i+1}" data-set="${i}" data-f="w" ${dom && modoCarga(w, !l && faltaCarga(si, i)) === 'banda' ? 'data-neg="1"' : ''} ${casillaVal(si, i, 'w', pesoCasilla(exIdOf(si), w))} placeholder="${dom ? 'kg' : ph[0] ?? S.unit}"></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="${seg ? 'Segundos' : 'Repeticiones'} serie ${i+1}" data-set="${i}" data-f="r" ${casillaVal(si, i, 'r', r ?? '')} placeholder="${ph[1] ?? 's'}"></label>${seg && l?.rir == null ? cur ? cronoHtml(si) : '<span></span>' : `<label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones en reserva serie ${i+1}" data-set="${i}" data-f="rir" value="${(l ? l.rir : cur ? DR.rir : pre.rir) ?? ''}" placeholder="${metaRir(si, i)}"></label>`}`;
-          })()}</span><span class="antes">${pend && !l ? '<span class="sl-pend">Pendiente</span>' : ''}<span class="ant-v">${pend && !l && prev === '–' ? '' : prev}</span>${cur ? `<span class="pct-box">${pctHtml(malDe(si, i) ? null : pctVivo(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${malHtml(si, i)}${cur ? rirPideHtml(si, i) : ''}${dom && !l ? `<div class="carga-flota">${cargaHtml(si, i, cur ? DR.w : faltaCarga(si, i) ? null : preDe(si, i).w ?? target(si, i).w)}</div>` : ''}${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" ${usaCuerpo(l.ex) && dp.w < 0 ? 'data-neg="1"' : ''} ${casillaVal(si, `${i},${k}`, 'w', pesoCasilla(l.ex, dp.w))}></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" ${casillaVal(si, `${i},${k}`, 'r', dp.r ?? '')} placeholder="–"></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>${malHtml(si, `${i},${k}`)}`).join('') : ''}`;
-        }).join('')}${done && descansa ? restHtml() : ''}
+          })()}</span><span class="antes">${pend && !l ? '<span class="sl-pend">Pendiente</span>' : ''}<span class="ant-v">${pend && !l && prev === '–' ? '' : prev}</span>${cur ? `<span class="pct-box">${pctHtml(malDe(si, i) ? null : pctVivo(si, i, DR.w, DR.r, DR.rir))}</span>` : ''}</span></div><button class="sl-del" data-a="delSetAt" data-v="${i}">Eliminar</button></div>${malHtml(si, i)}${cur ? rirPideHtml(si, i) : ''}${dom && !l ? `<div class="carga-flota">${cargaHtml(si, i, cur ? DR.w : faltaCarga(si, i) ? null : preDe(si, i).w ?? target(si, i).w)}</div>` : ''}${cur && !(S.rirPide?.si === si && S.rirPide.i === i) ? pistaHtml(si, i) : ''}${l ? (l.drops || []).map((dp, k) => `<div class="sl-row sl-drop"><span class="drop-ar" aria-hidden="true">↳</span><span class="cells"><label class="cellw"><input class="cell" inputmode="decimal" aria-label="Peso bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="w" ${usaCuerpo(l.ex) && dp.w < 0 ? 'data-neg="1"' : ''} ${casillaVal(si, `${i},${k}`, 'w', pesoCasilla(l.ex, dp.w))}></label><label class="cellw"><input class="cell" inputmode="numeric" aria-label="Repeticiones bajada ${k+1} de la serie ${i+1}" data-drop="${i},${k}" data-f="r" ${casillaVal(si, `${i},${k}`, 'r', dp.r ?? '')} placeholder="–"></label><span class="drop-t">Bajada</span></span><button class="drop-x" data-a="dropDel" data-v="${i},${k}" aria-label="Quitar bajada">✕</button></div>${malHtml(si, `${i},${k}`)}`).join('') : ''}`;
+        }).join('')}
         <div class="sl-add"><button data-a="addSet">+ Agregar serie</button>${dropBoton(si, act0, seg)}</div>
       </div>
       ${act0 ? actions : ''}` : ''}`}
@@ -343,7 +364,6 @@ function foldedCard(j) {
         <span class="slot-r">${notaBoton(j)}${slotCardio(x) ? '' : prioIcon(x.prio)}</span>
       </div>
       <button class="fold-sub" data-a="fold"><span>${ex.n}</span><span class="muted"> · ${st}</span></button>
-      ${restDonde() === j ? restHtml() : ''}
     </section>`;
 }
 

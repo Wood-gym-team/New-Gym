@@ -21,6 +21,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Sesión en curso: probar en iPhone y Android el botón ✓, la barra del descanso (también con el teclado abierto) y los kilos por serie, y contarle a Italo** (Francois, 2026-12-30). Cambia sus decisiones del 2026-12-22 y 23.
+- [ ] **«Según mi objetivo» arma un solo entrenamiento: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su plan a la medida del 2026-12-09.
 - [ ] **Diseño «Limpia» de la tabla de series: verlo en iPhone y Android y mostrárselo a Italo** (Francois, 2026-12-30). Cambia su placa dorada y su ★ de récord por una fila dorada con trofeo. Mirar que el trofeo no destelle en Android.
 - [ ] **«Última vez» en dos líneas: verla en iPhone y Android y mostrársela a Italo** (Francois, 2026-12-30), que no quería la de una línea.
 - [ ] **Tabla limpia de dominadas y fondos: probarla en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que, con el teclado abierto, Banda, Corporal y Lastre se alcancen a tocar.
@@ -113,6 +115,24 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-30 · Claude (sesión "Encontrar el fondo ideal para Woodgym") · Terminar una serie se entiende
+
+- Francois, entrenando, anotó 0 × 20 con RIR 2 y la serie no se puso verde: faltaba tocar el 1, y el diseño «Limpia» no lo dejaba claro. Además la primera serie de cada ejercicio se veía destacada.
+- Con todo anotado, el número pasa a ser un botón ✓ lleno (solo CSS, cambia mientras se escribe). Solo se destaca la serie que toca: la del ejercicio activo o, si ya está listo, la del que sigue (`ejVa`, clase `va`).
+- Bajo el círculo de la serie que toca, una línea dice cómo terminarla: «toca el 1» se va a los 6 segundos y sale solo en las dos primeras series; la del ✓, hasta la sexta (`pistaHtml` y `pistaTick`, en el celular).
+- El descanso pasó abajo, sobre las pestañas, como la barra del entrenamiento en curso (`.des-barra`, sale de `barraHtml`). Conserva la línea y el tiempo; «Ajustar» y «Seguir» reemplazan los tres puntos. Al cumplirse, verde en vez de rojo.
+- Cambiar los kilos de una serie ya no se copia a las de abajo (`bajarPeso` se sacó): la que sigue parte con el peso recién usado (`makeDraft`). Cambia dos decisiones de Italo (2026-12-22 y 23): hay que contarle.
+- Pendiente: que lo pruebe en su iPhone.
+- Commit: el de este PR.
+
+## 2026-12-30 · Claude (sesión "Encontrar el fondo ideal para Woodgym") · «Según mi objetivo» arma un solo entrenamiento
+
+- Francois vio que crear una rutina en un día y elegir «Según mi objetivo» armaba un plan de varios días. Venía de antes del plan de entrenamiento (Italo, 2026-12-09) y quedó repetido con él.
+- Ahora arma uno solo, para el día que se mira: qué entrenar, tiempo, equipo, meta y qué priorizar. `ArmarRutina.armar` acepta `clase` y `vez`; el plan sigue usándolo como antes.
+- Además, el fondo de la página toma el color de la franja de la hora: en el iPhone de Francois salía gris con los fondos nuevos. Falta comprobarlo en su celular.
+- Pendiente: probarlo en iPhone y Android y contarle a Italo, porque cambia su ventana.
+- Commit: el de este PR.
 
 ## 2026-12-30 · Claude (sesión "Encontrar el fondo ideal para Woodgym") · Tres fondos nuevos y el oficial
 

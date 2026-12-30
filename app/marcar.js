@@ -31,7 +31,7 @@ function marcarSerie(si) {
   render.parcial = true; MARCADA = Date.now();
   if (esCardio(nl.ex)) delete S.pre[`${si}-${n}`]; // la próxima vez parte con los minutos de la rutina
   S.rirPide = null; if (S.pre[`${si}-${n}`]) delete S.pre[`${si}-${n}`].rir; // si después se borra, la que ocupe su lugar no lo hereda
-  S.logs.push(nl); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, rir: nl.rir, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
+  S.logs.push(nl); pistaSuma(); S.guiaEsfuerzo = null; registrarSerie(si, nl); S.pulse = true; { const kp = pctSerie(si, logsFor(si).length - 1, nl.w, nl.r, nl.rir, nl.corporal ?? null); S.kaching = kp == null ? null : { si, i: logsFor(si).length - 1, p: kp }; const rt = recDeLog(nl); S.recFiesta = rt.length ? { si, i: logsFor(si).length - 1, t: rt, w: nl.w, r: nl.r, rir: nl.rir, ex: nl.ex, tras: kp != null } : null; } S.lastAct = Date.now(); if (!S.startAt) S.startAt = Date.now();
   S.msg = !conAyuda('mensajes') ? null : seg ? mensajeSeg(si) : feedback(si, S.draft.rir); if (S.msg && S.msg.cls === 'ok') S.msg = null; // solo se avisa cuando hay algo que corregir
   const pn = conAyuda('mensajes') && !seg ? progressionNote(si) : null; if (pn) S.msg = { cls:'info', t:'Sube el peso la próxima vez.', s:pn };
   if (esCardio(nl.ex)) { S.restEnd = null; S.restAt = null; S.restFin = null; avisoCallar(); } else empezarDescanso(si); // del cardio se pasa directo a lo que sigue
@@ -165,6 +165,8 @@ function selSlot(ev) {
   const c = ev.target.closest && ev.target.closest('[data-slot]'); if (!c) return;
   const j = +c.dataset.slot; if (j === S.si) return;
   S.si = j; S.draft = makeDraft(j); S.swap = null; S.msg = null; S.showWhy = false;
+  // al tocar una casilla no se redibuja (se cerraría el teclado): lo destacado pasa a mano a este ejercicio
+  const va = ejVa(); document.querySelectorAll('main .card[data-slot]').forEach(x => x.classList.toggle('va', +x.dataset.slot === va));
 }
 let tminDibujo; // el dibujo pendiente de la casilla de minutos; si sigue escribiendo se cancela, para no borrarle el número
 document.addEventListener('change', ev => {
@@ -228,31 +230,20 @@ document.addEventListener('change', ev => {
   if (que) { if (!guiada) ponerMal(t, si, i, que); return; } // la guiada lo dice al registrar
   if (malDe(si, i, f)) quitarMal();
   if (!raw || !Number.isFinite(v) || (v < 0 && (f !== 'w' || !usaCuerpo(l?.ex ?? exIdOf(si))))) { if (!guiada) renderTrasCasilla(); return; }
-  const antes = f !== 'w' ? null : faltaCarga(si, i) ? S.pre[`${si}-${i}`].antes : pesoFila(si, i);
   if (f === 'r' && cronoDe(si)?.i === i) S.crono = null; // lo escribió a mano: manda eso
   if (l) { l[f] = v; cambiarSerie(si, l); }
   else if (i === logsFor(si).length) { S.draft[f] = v; preGuardar(si, i, f, v); }
   else preGuardar(si, i, f, v);
-  if (f === 'w' && antes !== v) bajarPeso(si, i, antes, v);
   guardarTodo();
   if (!guiada) renderTrasCasilla();
 });
-// Cambiar el peso de una serie lo copia a las de abajo que aún no marcas (Italo 2026-12-22), salvo las que ya
-// cambiaste a mano (tienen otro peso que el que tenía esta). Así no hay que corregirlas una por una.
+// Cambiar el peso de una serie no toca las otras (Francois 2026-12-30; antes se copiaba a las de abajo, Italo 2026-12-22). Al
+// terminarla, la que sigue parte con ese peso si no se le puso otro (makeDraft).
 function pesoFila(si, i) {
   const l = logsFor(si)[i]; if (l) return l.w;
   if (i === logsFor(si).length && si === S.si) return S.draft ? S.draft.w : null;
   if (faltaCarga(si, i)) return null;
   return preDe(si, i).w ?? target(si, i).w;
-}
-function bajarPeso(si, i, antes, v) {
-  const n = logsFor(si).length;
-  for (let j = Math.max(i + 1, n); j < nS(si); j++) {
-    if (pesoFila(si, j) !== antes) break;
-    preGuardar(si, j, 'w', v);
-    if (j === n && S.si === si && S.draft) S.draft.w = v;
-    const c = document.querySelector(`[data-slot="${si}"] input.cell[data-set="${j}"][data-f="w"]`); if (c && c !== document.activeElement) { c.value = pesoCasilla(exIdOf(si), v); if (usaCuerpo(exIdOf(si)) && v < 0) c.dataset.neg = 1; else delete c.dataset.neg; }
-  }
 }
 // Un número que no puede ser no se guarda: sigue escrito, en rojo y con qué corregir debajo, y la serie no se marca hasta
 // arreglarlo. Se pinta a mano porque al pasar a otra casilla no se redibuja; render() lo deja igual (casillaVal y malHtml).
@@ -307,6 +298,8 @@ document.addEventListener('input', ev => {
   if (k === 'exQ') { S.exQ = ev.target.value; const l = document.getElementById('exLista'); if (l) l.innerHTML = exTodosItems(); return; }
   if (k === 'q') { S.q = ev.target.value; const l = document.getElementById('pickList'); if (l) l.innerHTML = pickerHtml(); }
 });
+// entrar a una casilla de otro ejercicio lo vuelve el activo desde ya, no recién al cambiar el número
+document.addEventListener('focusin', ev => { if (ev.target.matches?.('.setlist .cell')) selSlot(ev); });
 document.addEventListener('click', ev => {
   if (lp.suppress) { lp.suppress = false; ev.preventDefault(); return; }
   const b = ev.target.closest('[data-a]'); if (!b) return;

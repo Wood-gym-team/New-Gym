@@ -173,9 +173,14 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => { const t = document.querySelector('.cur-card .setlist'); return [[...t.querySelectorAll('.sl-h .cells > *')].map(e => e.textContent), t.querySelectorAll('.cellw .u').length]; }), [['kglb', 'Reps', 'RIR'], 0], 'cabecera y unidades por fila');
     // tocar el borde de la fila, fuera de lo que se ve de la casilla, abre esa casilla
     await pg.evaluate(() => document.querySelector('.cur-card .sl-row.cur').scrollIntoView({ block: 'center' }));
+    // la tarjeta entra con una animación: hasta que se queda quieta, el toque caía en la fila de abajo y pasaba igual (2026-12-30)
+    let antes = null, veces = 0; await hasta(async () => {
+      const [y, anda] = await pg.evaluate(() => { const f = document.querySelector('.cur-card .sl-row.cur'); return [f.getBoundingClientRect().bottom, document.getAnimations().some(a => a.playState === 'running' && a.effect.target?.contains?.(f) && a.effect.getComputedTiming().endTime !== Infinity)]; });
+      veces = !anda && y === antes ? veces + 1 : 0; antes = y; await espera(80); return veces >= 4;
+    }, 'la fila quieta');
     for (const f of ['w', 'r', 'rir']) {
       const [x, y] = await pg.evaluate(f => { const c = document.querySelector(`.cur-card .sl-row.cur .cell[data-f="${f}"]`), r = c.closest('.sl-row').getBoundingClientRect(), b = c.getBoundingClientRect(); return [b.left + b.width / 2, r.bottom - 2]; }, f);
-      await pg.touchscreen.tap(x, y); igual(await pg.evaluate(() => document.activeElement?.dataset.f), f, `tocar bajo la casilla ${f}`);
+      await pg.touchscreen.tap(x, y); igual(await pg.evaluate(() => [document.activeElement?.dataset.f, document.activeElement?.dataset.set]), [f, '0'], `tocar bajo la casilla ${f}`);
     }
   },
   async 'con mancuernas se anota una: el resumen cuenta las dos y al cambiar de ejercicio no copia su peso'({ pg }) {
@@ -295,7 +300,7 @@ const PRUEBAS = {
     igual(await con([[[A, 1, 0], [A, 2, 3000], [A, 3, 60, 'x'], [A, 4, 60]]], `[${seg(2)}, ritmo().porEx.size]`), [195, 0], 'pausa y biserie no cuentan');
     igual(await con([[[A, 1, 0], [A, 2, 400], [A, 3, 5]]], `ritmo().porEx.get('${A}').map(m => m.seg)`), [202.5, 202.5], 'una serie olvidada se reparte');
     // el plan a la medida cabe en los minutos elegidos también a su ritmo
-    igual(await con(lento(10), `(() => { S.base = { dias: 3, min: 45, obj: 'musculo', foco: [] }; const p = baseArmado(); S.base = null; return p.rutinas.every(r => r.slots.length > 2 && minsArmado(r) <= 46); })()`), true, 'el plan cabe');
+    igual(await con(lento(10), `(() => { S.base = { clase: 'completo', min: 45, obj: 'musculo', foco: [] }; const p = baseArmado(); S.base = null; return p.rutinas.every(r => r.slots.length > 2 && minsArmado(r) <= 46); })()`), true, 'el plan cabe');
   },
   async 'arriba sale la hora de término, y no se corre mientras descansas'({ pg }) {
     const t = Date.now(); await pg.clock.setFixedTime(t); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
@@ -319,15 +324,17 @@ const PRUEBAS = {
     const dice = () => pg.evaluate(() => document.querySelector('.rest-ult')?.textContent ?? null);
     await marcar(pg); igual(await dice(), 'Última vez ≈2:30', 'antes de la segunda');
     await marcar(pg); igual(await dice(), 'Última vez ≈3:00', 'antes de la tercera, con más cansancio');
-    await pg.evaluate(() => act('restAbrir')); igual(await pg.evaluate(() => document.querySelector('.rest-antes').textContent), 'Última vez ≈3:00 · Promedio ≈2:45', 'en los tres puntos'); await pg.evaluate(() => act('restNo'));
-    await pg.setViewportSize({ width: 320, height: 700 }); igual(await pg.evaluate(() => { const b = document.getElementById('restBox'); return [b.offsetHeight, b.scrollWidth <= b.clientWidth, b.querySelector('.rest-barra').offsetWidth > 40]; }), [18, true, true], 'cabe en 320 px');
+    await pg.evaluate(() => act('restAbrir')); igual(await pg.evaluate(() => document.querySelector('.rest-antes').textContent), 'Última vez ≈3:00 · Promedio ≈2:45', 'en «Ajustar»'); await pg.evaluate(() => act('restNo'));
+    await pg.setViewportSize({ width: 320, height: 700 }); igual(await pg.evaluate(() => { const b = document.getElementById('restBox'); const s = b.querySelector('.rest-sigue').getBoundingClientRect(); return [b.offsetHeight <= 60, b.scrollWidth <= b.clientWidth, s.height >= 44 && s.right <= innerWidth]; }), [true, true, true], 'cabe en 320 px, con «Seguir» a la vista');
     await pg.evaluate(() => { while (!isDone(0)) { Object.assign(S.draft, { rir: 2, w: S.draft.w ?? 20 }); act('log'); } }); igual(await dice(), 'Última vez ≈5:00', 'al pasar al ejercicio siguiente');
   },
   async 'el descanso va sobre la serie que viene y no cambia al tocar otro ejercicio'({ pg }) {
     await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
-    const donde = () => pg.evaluate(() => { const b = document.getElementById('restBox'); return b && [+b.closest('[data-slot]').dataset.slot, b.nextElementSibling?.dataset.row ?? null]; });
+    const donde = () => pg.evaluate(() => { const b = document.getElementById('restBox'); return b && !b.closest('[data-slot]') && [restDonde(), String(logsFor(restDonde()).length)]; });
     const reloj = () => pg.evaluate(() => [S.restAt, S.restLen, S.restSlot]);
-    await marcar(pg); const r0 = await reloj(); igual(await donde(), [0, '1'], 'arriba de la segunda serie');
+    await marcar(pg); const r0 = await reloj(); igual(await donde(), [0, '1'], 'antes de la segunda serie');
+    // abajo, sobre las pestañas y a la vista aunque se deslice (Francois 2026-12-30)
+    igual(await pg.evaluate(() => { scrollTo(0, 0); const b = document.querySelector('.des-barra').getBoundingClientRect(), n = document.querySelector('nav.tabs').getBoundingClientRect(); return [document.querySelectorAll('.ses-barra').length, b.bottom <= n.top, b.top > innerHeight / 2, [...document.querySelectorAll('.des-barra button')].map(x => x.textContent)]; }), [1, true, true, ['Ajustar', 'Seguir']], 'su lugar y sus botones');
     // editar, abrir y desarmar otro ejercicio con el dedo: ni el tiempo ni su lugar cambian
     const otro = '[data-slot="1"] input.cell[data-set="0"][data-f="w"]';
     await pg.fill(otro, '33'); await pg.press(otro, 'Tab'); await pg.click('[data-slot="1"] .sl-add [data-a="addSet"]'); await espera(200);
@@ -404,7 +411,7 @@ const PRUEBAS = {
     for (let i = 0; i < 5; i++) {
       await marcar(pg); await espera(350);
       const [a, b] = await pg.evaluate(() => {
-        const ver = () => sinReloj(document.getElementById('root').innerHTML).replace(/ style="[^"]*"/g, '').replace(/ (pulse|enter|kaching|on-rec)\b/g, '') + [...document.querySelectorAll('.bodyfab canvas')].map(c => c.toDataURL()).join();
+        const ver = () => sinReloj(document.getElementById('root').innerHTML).replace(/ style="[^"]*"/g, '').replace(/ (pulse|enter|kaching|on-rec)\b/g, '').replace(/>\s+</g, '><') + [...document.querySelectorAll('.bodyfab canvas')].map(c => c.toDataURL()).join();
         const x = ver(); render(); return [x, ver()];
       });
       igual(a === b, true, `serie ${i + 1} igual`);
@@ -515,7 +522,7 @@ const PRUEBAS = {
     await pg.locator('.car[data-car="b"] .car-go').tap(); const p = await centro(pg, fila); await arrastrar(pg, p, await centro(pg, '.car[data-car=""] .rut-go')); igual(await ver(), [0, 0], 'de vuelta afuera');
     igual(await pg.evaluate(() => document.querySelectorAll('.car-drop, .dragging').length), 0, 'no quedan restos');
     // las que arma la app también quedan en la carpeta desde donde se piden
-    await pg.locator('.car[data-car="b"] [data-a="rutNew"]').tap(); const n = await pg.evaluate(() => { act('crearObjetivo'); act('baseUsar', '1'); return BASE_RUT[1].rutinas.length; }); igual(await ver(), [0, n], 'las armadas por la app');
+    await pg.locator('.car[data-car="b"] [data-a="rutNew"]').tap(); const n = await pg.evaluate(() => { act('crearObjetivo'); act('baseUsar', '1'); return 1; }); igual(await ver(), [0, n], 'las armadas por la app');
     await pg.locator('.car[data-car="b"] [data-a="rutNew"]').tap(); await pg.locator('[data-a="crearManual"]').tap(); igual(await pg.locator('.ed-pagina [data-a="carElegir"] b').textContent(), 'Fuerza', 'la nueva ya dice su carpeta');
     await pg.evaluate(() => { act('rutCancelar'); }); igual([await ver(), await pg.evaluate(() => Object.keys(S.rutCarpeta).length)], [[0, n], n], 'cancelarla no deja nada');
   },
@@ -935,7 +942,7 @@ const PRUEBAS = {
   },
   async 'el plan según mi objetivo usa solo lo que la persona tiene'({ pg }) {
     const r = await pg.evaluate(() => { const o = {}; act('crearObjetivo');
-      for (const k of ['casa', 'calistenia', 'mancuernas', 'banda']) { fil().eq = [k]; fil().banco = true; o[k] = [2, 3, 4, 5, 6].every(d => { S.base.dias = d; const rs = baseArmado().rutinas; return rs.every(r => r.slots.length && r.slots.every(s => s.alts.every(id => filEquipoOk(EX[id])))); }); }
+      for (const k of ['casa', 'calistenia', 'mancuernas', 'banda']) { fil().eq = [k]; fil().banco = true; o[k] = ARM_CLASES.every(([c]) => { S.base.clase = c; const rs = baseArmado().rutinas; return rs.every(r => r.slots.length && r.slots.every(s => s.alts.every(id => filEquipoOk(EX[id])))); }); }
       return o; });
     igual(r, { casa: true, calistenia: true, mancuernas: true, banda: true }, 'cada ejercicio y sus reemplazos');
     igual(await pg.evaluate(() => { fil().eq = ['otro']; S.base.preview = false; act('basePrev'); return [/pocos ejercicios/.test(document.querySelector('.base-sheet').textContent), baseArmado().rutinas.every(r => r.slots.length) === !!document.querySelector('[data-a="baseUsar"]')]; }), [true, true], 'avisa si alcanza para poco');
@@ -965,13 +972,45 @@ const PRUEBAS = {
     await pg.click('[data-a="exAccRut"]'); await pg.click('[data-a="exAccRutGo"][data-v="0"]');
     igual(await pg.evaluate(() => [RUT[0].slots.length, RUT[0].slots.at(-1).alts[0], S.edSheet]), [antes + 1, id, true], 'queda en la rutina');
   },
-  async 'armar un plan lo deja en mis rutinas y en la nube'({ pg, s }) {
-    const antes = new Set(s.T.rutinas.keys()), n = await pg.evaluate(() => { act('tab', 'hoy'); act('crearObjetivo'); return RUT.filter(r => !interna(r)).length; }); // sin el Comodín: aparece cuando termina de cargar el registro
-    await pg.click('[data-a="baseDias"][data-v="4"]'); await pg.click('[data-a="baseFoco"][data-v="Pecho"]'); await pg.click('[data-a="basePrev"]');
-    const plan = await pg.evaluate(() => baseArmado().rutinas.map(r => r.slots.length)); igual(plan.length > 0 && plan.every(x => x > 0), true, 'el plan trae ejercicios');
+  async 'al terminar un ejercicio se destaca el que sigue'({ pg }) {
+    await pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); });
+    igual(await pg.evaluate(() => { const va = () => [...document.querySelectorAll('main .card.va')].map(c => +c.dataset.slot), antes = va(); while (!isDone(0)) { Object.assign(S.draft, { rir: 2, w: S.draft.w ?? 20 }); act('log'); } return [antes, va()]; }), [[0], [1]], 'uno solo (Francois 2026-12-30)');
+  },
+  async 'la serie que toca dice cómo se termina, y deja de decirlo cuando ya se sabe'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const pista = () => pg.evaluate(() => [...document.querySelectorAll('.sl-pista span')].filter(e => e.offsetParent).map(e => e.textContent));
+    igual(await pista(), ['Al terminar la serie, toca el 1'], 'una sola, en la que toca');
+    await pg.locator('.cur-card .sl-row.cur [data-f="rir"]').fill('2'); igual(await pista(), ['Toca el ✓ para terminar la serie'], 'con todo anotado');
+    await pg.locator('.cur-card .chk.cur').tap(); igual([await pg.evaluate(() => S.logs.length), await pista()], [1, ['Al terminar la serie, toca el 2']], 'pasa a la segunda');
+    await espera(4000); igual(await pista(), ['Al terminar la serie, toca el 2'], 'a los 4 segundos sigue');
+    await hasta(async () => !(await pista()).length, 'se va sola'); await pg.evaluate(() => render()); igual(await pista(), [], 'y no vuelve al redibujar');
+    await marcar(pg); igual(await pista(), [], 'desde la tercera no dice nada mientras se hace la serie');
+    await pg.locator('.cur-card .sl-row.cur [data-f="rir"]').fill('2'); igual(await pista(), ['Toca el ✓ para terminar la serie'], 'y con todo anotado, sí');
+    await pg.evaluate(() => { S.extra = { 0: 3 }; localStorage['gym-pista-serie'] = 5; }); await marcar(pg); igual(await pista(), [], 'tras seis series ya no sale');
+  },
+  // Francois, entrenando (2026-12-30): puso 58 en la serie 2 y se copió a las de abajo; y no encontraba cómo cortar el descanso
+  async 'cambiar los kilos de una serie no toca las otras, y el descanso se corta con «Seguir»'({ pg }) {
+    await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
+    const kilos = () => pg.evaluate(() => [...document.querySelectorAll('[data-slot="0"] input[data-f="w"][data-set]')].map(c => c.value)), celda = i => pg.locator(`[data-slot="0"] input[data-f="w"][data-set="${i}"]`), antes = await kilos();
+    await celda(1).fill('58'); await celda(1).blur(); await espera(150); igual(await kilos(), antes.map((k, i) => i === 1 ? '58' : k), 'solo cambia la segunda');
+    await celda(0).fill('41'); await celda(0).blur(); await espera(150); igual((await kilos()).slice(0, 3), ['41', '58', antes[2]], 'ni la primera cambia a las demás');
+    await marcar(pg); igual((await kilos())[1], '58', 'la segunda conserva lo que se escribió');
+    await pg.locator('.rest-sigue').tap(); igual(await pg.evaluate(() => [!!document.getElementById('restBox'), S.restEnd, !!S.restFin, logsFor(0).length]), [false, null, true, 1], 'cortar el descanso');
+    await marcar(pg); igual((await kilos())[2], '58', 'la que sigue parte con el peso recién usado');
+  },
+  async 'según mi objetivo arma un solo entrenamiento y queda en el día que se mira'({ pg, s }) {
+    const antes = new Set(s.T.rutinas.keys()), n = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '2'); S.semAgrega = null; act('rutNew'); act('crearObjetivo'); return RUT.filter(r => !interna(r)).length; }); // sin el Comodín: aparece cuando termina de cargar el registro
+    igual(await pg.evaluate(() => [/semana\?/.test(document.querySelector('.base-sheet').textContent), /Miércoles/.test(document.querySelector('.base-sheet').textContent)]), [false, true], 'no pregunta cuántos días y dice para cuál es (Francois 2026-12-30)');
+    await pg.click('[data-a="baseClase"][data-v="torso"]'); await pg.click('[data-a="baseMin"][data-v="45"]'); await pg.click('[data-a="baseFoco"][data-v="Pecho"]'); await pg.click('[data-a="basePrev"]');
+    igual(await pg.evaluate(() => { const r = baseArmado().rutinas[0], piernas = ['cuad', 'glu', 'isq', 'pant']; return [minsArmado(r) <= 46, r.slots.every(d => !EX[d.alts[0]].p.some(m => piernas.includes(m)))]; }), [true, true], 'cabe en el tiempo y es solo de torso');
+    const plan = await pg.evaluate(() => baseArmado().rutinas.map(r => r.slots.length)); igual([plan.length, plan[0] > 2], [1, true], 'uno solo, con ejercicios');
     await pg.click('[data-a="baseUsar"][data-v="armado"]');
     igual(await pg.evaluate(() => RUT.filter(r => !interna(r)).length), n + plan.length, 'quedan en la app');
+    igual(await pg.evaluate(() => S.semana.map(d => d.length)), [0, 0, 1, 0, 0, 0, 0], 'solo en el miércoles');
+    await pg.waitForTimeout(900); igual(await pg.evaluate(() => { const r = RUT.find(x => x.name === 'Torso'), cab = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cab-alto')); return document.querySelector(`.rut-item[data-id="${r.id}"]`).getBoundingClientRect().top >= cab; }), true, 'el nombre no queda detrás del encabezado');
     await hasta(() => [...s.T.rutinas.keys()].filter(k => !antes.has(k)).length === plan.length, 'suben a la nube');
+    // la segunda de la misma clase trae otros ejercicios, y desde «Todas» no toca ningún día
+    igual(await pg.evaluate(() => { const una = RUT.find(r => r.name === 'Torso').slots.map(d => d.alts[0]).join(); act('semVer', '7'); act('rutNew'); act('crearObjetivo'); S.base.clase = 'torso'; const otra = baseArmado().rutinas[0].slots.map(d => d.alts[0]).join(); act('baseUsar', 'armado'); return [una !== otra, S.semana.flat().length]; }), [true, 1], 'otra de torso');
   },
   async 'pendiente es solo lo que quedó sin hacer, no lo que viene en la semana'({ pg }) {
     // los datos los pone la prueba: que no los pise una lectura de fondo
@@ -1751,6 +1790,13 @@ const PRUEBAS = {
     await pg.evaluate(() => { EX[exIdOf(0)].last = { w: 70, ws: [70, 70, 70], r: [8, 8, 8], rir: [1, 1, 1] }; S.pre = { '0-0': { w: 70, r: 8, ex: exIdOf(0), seg: false } }; S.draft = makeDraft(0); render(); });
     const ver = () => pg.evaluate(() => [S.logs.map(l => [l.w, l.r, l.rir]), document.querySelectorAll('.rir-pide button').length, document.querySelector('.cur-card .sl-row.cur .pct-box')?.textContent]);
     igual(await pg.evaluate(() => [...document.querySelectorAll('.cur-card [data-f="rir"]')].map(c => [c.value, /^(0|1-2)$/.test(c.placeholder)])), [['', true], ['', true], ['', true]].slice(0, await pg.evaluate(() => nS(0))), 'las casillas parten vacías, con la meta de guía');
+    // con todo anotado el número es un botón ✓, y solo se destaca una serie en toda la rutina (Francois 2026-12-30)
+    const listo = () => pg.evaluate(() => { const b = document.querySelector('.cur-card .chk.cur'); return [getComputedStyle(b.querySelector('svg')).display !== 'none', b.offsetWidth >= 36]; });
+    const destacadas = () => pg.evaluate(() => [...document.querySelectorAll('main .sl-row.cur')].filter(f => getComputedStyle(f.querySelector('.cell')).boxShadow !== 'none').map(f => +f.closest('[data-slot]').dataset.slot));
+    igual([await listo(), await destacadas()], [[false, false], [0]], 'falta el RIR: sigue el número');
+    await pg.locator('.cur-card .sl-row.cur [data-f="rir"]').pressSequentially('2'); igual(await listo(), [true, true], 'con el RIR escrito, sin salir de la casilla');
+    await pg.locator('.cur-card .sl-row.cur [data-f="rir"]').fill(''); igual(await listo(), [false, false], 'si lo borra, vuelve el número');
+    if (await pg.locator('[data-slot="1"] .sl-row.cur [data-f="r"]').count()) { await pg.locator('[data-slot="1"] .sl-row.cur [data-f="r"]').tap(); await pg.evaluate(() => document.activeElement.blur()); igual(await destacadas(), [1], 'al tocar otro ejercicio se destaca ese'); await pg.locator('[data-slot="0"] .sl-row.cur [data-f="r"]').tap(); await pg.evaluate(() => document.activeElement.blur()); await espera(100); }
     igual(await ver(), [[], 0, '0%'], 'lo mismo que la vez anterior no es avance'); await pg.locator('.cur-card .chk.cur').tap();
     igual(await ver(), [[], 4, '0%'], 'sin RIR no se marca: lo pregunta'); igual(await pg.evaluate(() => [...document.querySelectorAll('.rir-pide button')].every(b => b.getBoundingClientRect().height >= 44)), true, 'botones de 44');
     // con la serie justo sobre las pestañas, las opciones quedan a la vista
@@ -1773,7 +1819,7 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => { document.activeElement.blur(); S.pesosIniciales.press_inclinado_smith = 20; S.draft = makeDraft(0); render(); const x = [document.querySelectorAll('.cell-mal').length, document.querySelector('.cur-card .sl-row.cur [data-f="w"]').value]; delete S.pesosIniciales.press_inclinado_smith; S.draft = makeDraft(0); render(); return x; }), [0, '20'], 'se va si eliges el peso inicial');
     await pg.locator('.cur-card .chk.cur').tap(); igual((await pide())[2], 'w', 'vuelve a la casilla');
     await pg.keyboard.type('42,5'); await pg.locator('.cur-card .chk.cur').tap(); await pg.locator('.rir-pide [data-v="2"]').tap();
-    igual(await pg.evaluate(() => [S.logs.map(l => [l.w, l.rir]), [...document.querySelectorAll('[data-slot="0"] .sl-row:not(.done) [data-f="w"]')].every(c => c.value === '42.5')]), [[[42.5, 2]], true], 'y baja a las demás');
+    igual(await pg.evaluate(() => [S.logs.map(l => [l.w, l.rir]), document.querySelector('[data-slot="0"] .sl-row.cur [data-f="w"]').value]), [[[42.5, 2]], '42.5'], 'y la que sigue parte con ellos');
     igual((await con('flexiones'))[0][0], '0', 'sin equipo parte en 0');
     await con('press_inclinado_smith'); await pg.fill('.cur-card .sl-row.cur [data-f="w"]', '0'); await pg.locator('.cur-card .chk.cur').tap(); await pg.locator('.rir-pide [data-v="2"]').tap(); igual(await pg.evaluate(() => S.logs.map(l => l.w)), [0], 'un 0 escrito a propósito vale');
   },
@@ -1888,7 +1934,7 @@ const PRUEBAS = {
   },
   // Franco 2026-12-27: como en Hevy, el entrenamiento en curso se ve en toda la app
   async 'la barra del entrenamiento en curso sale fuera de la sesión, vuelve a ella y deja eliminarlo'({ pg }) {
-    const hay = () => pg.evaluate(() => { const b = document.querySelector('.ses-barra'); return b && b.querySelector('.ses-x').textContent.replace(/\s+/g, ' '); }), t = Date.now();
+    const hay = () => pg.evaluate(() => { const b = document.querySelector('.ses-barra:not(.des-barra)'); return b && b.querySelector('.ses-x').textContent.replace(/\s+/g, ' '); }), t = Date.now();
     igual(await hay(), null, 'sin entrenamiento no sale'); await pg.clock.setFixedTime(t); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); igual(await hay(), null, 'dentro de la sesión no sale'); await marcar(pg);
     const n = await pg.evaluate(() => exOf(S.si).n);
     for (const v of ['inicio', 'progreso', 'cuenta']) { await pg.evaluate(v => act('tab', v), v); igual((await hay()).includes(n), true, `en ${v}`); }
@@ -2096,7 +2142,7 @@ const PRUEBAS = {
     await elegir('0,lastre'); igual(await pg.evaluate(() => document.activeElement.matches('[data-set="0"][data-f="w"]')), true, 'pide los kilos');
     igual(await ver(), ['Lastre', '0Corporal', '0Corporal'], 'lastre sin kilos');
     await pg.evaluate(() => { document.activeElement.blur(); act('log'); }); igual(await pg.evaluate(() => [S.logs.length, S.msg.t]), [0, 'Faltan los kilos.'], 'sin kilos no se marca');
-    await escribir(0, '10'); igual(await ver(), ['+10Lastre', '+10Lastre', '+10Lastre'], 'los kilos bajan a las demás');
+    await escribir(0, '10'); igual(await ver(), ['+10Lastre', '0Corporal', '0Corporal'], 'no toca las demás (Francois 2026-12-30)');
     await elegir('1,cuerpo'); await elegir('2,banda'); igual(await ver(), ['+10Lastre', '0Corporal', 'Banda'], 'cada serie con lo suyo');
     await escribir(2, '20'); igual(await ver(), ['+10Lastre', '0Corporal', '−20Banda'], 'con banda basta el número');
     await elegir('2,lastre'); await elegir('2,banda'); igual(await ver(), ['+10Lastre', '0Corporal', '−20Banda'], 'al cambiar de idea vuelven los kilos');
@@ -2115,6 +2161,7 @@ const PRUEBAS = {
     igual(await pg.evaluate(() => { S.logs = []; S.pre = {}; EX.fondos_paralelas.last = { w: -20, ws: [10, 0, -20], r: [6, 6, 6], rir: [2, 2, 2], corporal: [80, 80, 80] }; S.draft = makeDraft(0); render(); return 0; }), 0, '');
     igual(await ver(), ['+10Lastre', '0Corporal', '−20Banda'], 'repite la carga de cada serie'); await marcar(pg);
     igual(await pg.evaluate(() => S.draft.w), 0, 'la segunda no copia el lastre de la primera');
+    igual(await pg.evaluate(() => { S.logs = []; S.pre = {}; S.draft = makeDraft(0); Object.assign(S.draft, { w: 15, r: 6, rir: 2 }); act('log'); return S.draft.w; }), 15, 'pero si la cambió, la que sigue parte con la nueva');
     await partir('press_banca_barra'); igual(await pg.evaluate(() => document.querySelectorAll('.carga').length), 0, 'solo donde se mueve el cuerpo');
   },
   async 'dos ajustes a la vez no se pisan'({ pg }) {

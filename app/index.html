@@ -30,6 +30,7 @@ function pintarBarra() {
   const h = document.documentElement, t = TEMAS[h.dataset.theme], f = h.dataset.fondo, madera = h.dataset.acabado === 'vidrio' && (f === 'listones' ? t.madera : VETAS.includes(f) && t.veta);
   document.querySelector('meta[name="theme-color"]').content = madera || t.barra;
   if (madera) h.style.setProperty('--cabeza', madera); else h.style.removeProperty('--cabeza');
+  h.style.backgroundColor = madera || ''; // el iPhone pinta la franja de la hora con este color (captura de Francois 2026-12-30)
 }
 // Acabado (Franco 2026-12-24): vidrio, el que viene puesto (2026-12-25), o liso. Se combina con cualquier color del fondo.
 const CLAVE_ACABADO = 'gym-acabado';
@@ -564,19 +565,19 @@ a.hs-row { text-decoration: none; }
 .rir button.on .tiny { color: var(--accent-ink); opacity: .85; }
 
 /* descanso: una línea fina sobre la serie que viene (Italo 2026-12-23) */
-.rest { display: flex; align-items: center; gap: var(--e2); height: 18px; padding: 0 var(--e1) 0 var(--e2); color: var(--muted); font-size: var(--t-etiqueta); line-height: 1; position: relative; z-index: 2; }
-.setlist .rest { border-top: 1px solid var(--line); }
-.rest-ult { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rest { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e1); color: var(--muted); font-size: var(--t-etiqueta); }
+.rest-x { flex: 1; min-width: 0; display: grid; gap: 2px; padding-left: var(--e3); }
+.rest-fila { display: flex; align-items: center; gap: var(--e2); }
+.rest-que { display: flex; gap: var(--e2); overflow: hidden; white-space: nowrap; line-height: 1.3; }
+.rest-ya, .rest.over .rest-va { display: none; }
+.rest.over .rest-ya { display: inline; color: var(--ok); font-weight: 600; }
+.rest-ult { overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .rest-antes { margin: 0; text-align: center; font-variant-numeric: tabular-nums; }
-.rest-barra { flex: 1; height: 2px; border-radius: 1px; overflow: hidden; background: var(--surface-2); }
+.rest-barra { flex: 1; min-width: 24px; height: 3px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .rest-barra::before { content: ""; display: block; height: 100%; width: calc(100% * var(--p, 0)); border-radius: inherit; background: var(--accent); transition: width 1s linear; }
-.rest-t { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.rest-t b { color: var(--ink); font-size: var(--t-chico); font-weight: 600; }
-.rest.over .rest-barra::before { background: var(--bad); }
-.rest.over .rest-t b { color: var(--bad); }
-.rest-mas { flex: none; display: grid; place-items: center; width: 28px; height: 18px; padding: 0; border: 0; background: none; color: var(--muted); position: relative; }
-.rest-mas::after { content: ""; position: absolute; inset: -13px -4px -13px -12px; } /* se toca fácil aunque se vea chico */
-.rest-mas svg { width: 13px; height: 13px; fill: currentColor; }
+.rest-t { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--t-chico); }
+.rest-t b { color: var(--ink); font-size: var(--t-tarjeta); font-weight: 600; line-height: 1.25; }
+.rest.over .rest-barra::before { background: var(--ok); }
 .rest-ctl { display: grid; grid-template-columns: 56px 110px 56px; align-items: center; justify-content: center; margin: var(--e3) 0; }
 .rest-ctl button { height: 48px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: var(--t-numero); font-weight: 600; }
 .rest-ctl button:disabled { opacity: .35; }
@@ -1205,6 +1206,7 @@ section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
 .car + .car { border-top: 1px solid var(--vidrio-borde, var(--line)); }
 .car.car-drop { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); border-radius: 12px; }
 .car-ico { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linejoin: round; }
+.rut-item { scroll-margin-top: calc(var(--cab-alto, 69px) + var(--e2)); }
 #rutTodas { scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
 .sec-bts { display: flex; align-items: stretch; gap: var(--e3); }
 .sec-t .car-btn { display: grid; place-items: center; min-width: 40px; }
@@ -1282,7 +1284,9 @@ section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
 .arm { display: flex; flex-direction: column; gap: var(--e2); }
 .arm-ayuda { margin: var(--e1) 0 0; }
 .arm-q .eyebrow { display: block; margin: 0 0 var(--e1); }
-.arm-foco { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; }
+.arm-foco { padding: 0; }
+.arm-clases .exc-fig, .arm-clases .exc-fig .bodyfig { height: 52px; max-height: 52px; }
+.arm-clases .exc-n { white-space: normal; }
 .arm-foco .exc-it { opacity: .65; }
 .arm-foco .exc-it:disabled { opacity: .35; }
 .arm-foco .exc-it.on { opacity: 1; background: var(--accent-soft); }
@@ -2136,7 +2140,7 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 main.app > .card > .setlist { margin-inline: calc(-1 * var(--e3)); }
 main.app > .card > .setlist .sl-row { grid-template-columns: 28px minmax(0, 1fr) 96px; padding-inline: var(--e3); min-height: 50px; }
 main.app > .card > .setlist .sl-h { min-height: 32px; }
-main.app > .card > .setlist > :is(.sl-add, .rest, .peso-registrado, .peso-corporal-entrada, .rir-pide, .cell-mal) { margin-inline: var(--e3); }
+main.app > .card > .setlist > :is(.sl-add, .peso-registrado, .peso-corporal-entrada, .rir-pide, .cell-mal) { margin-inline: var(--e3); }
 .setlist .cells { grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; }
 .setlist .ant-v b { font-size: var(--t-texto); }
 .setlist .sl-h .unit-sw, main.app > .card > .setlist .sl-h .unit-sw span.on { background: none; border-color: transparent; box-shadow: none; }
@@ -2162,6 +2166,27 @@ main.app > .card > .setlist > :is(.sl-add, .rest, .peso-registrado, .peso-corpor
 .setlist .chk.on { background: var(--ok); color: var(--bg); }
 .setlist .chk.cur { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
 .setlist .chk.rec { background: var(--oro); color: var(--bg); }
+/* Con todo anotado, el número de la serie que toca pasa a ser un botón ✓ lleno: tocarlo la termina (Francois 2026-12-30: la anotó
+   entera, no vio que faltaba tocar el 1 y creyó que no se guardaba). Es solo CSS para que cambie mientras se escribe. */
+.setlist .chk.cur svg { display: none; }
+.setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur { width: 36px; height: 36px; margin-inline: -4px; background: var(--accent); color: var(--bg); box-shadow: none; }
+.setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur > span { display: none; }
+.setlist .sl-row.cur:not(:has(.cell:placeholder-shown, .cell[aria-invalid])) .chk.cur svg { display: block; width: 18px; height: 18px; }
+/* La indicación bajo el círculo, con la flecha en su misma columna */
+.sl-pista { display: none; margin: 0; padding: 0 var(--e3) var(--e1); align-items: center; gap: var(--e2); color: var(--accent); font-size: var(--t-chico); font-weight: 500; }
+.card.va .sl-pista:not(.solo-ok) { display: flex; }
+.sl-pista svg { flex: none; width: 28px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sl-pista.solo-ok { display: none; }
+.sl-swipe:has(.sl-row.cur):not(:has(.cell:placeholder-shown, .cell[aria-invalid])) ~ .sl-pista.solo-ok { display: flex; }
+.card:not(.va) .sl-pista.sl-pista.sl-pista.sl-pista { display: none; }
+.pi-ok, .sl-swipe:has(.sl-row.cur):not(:has(.cell:placeholder-shown, .cell[aria-invalid])) ~ .sl-pista .pi-num { display: none; }
+.sl-swipe:has(.sl-row.cur):not(:has(.cell:placeholder-shown, .cell[aria-invalid])) ~ .sl-pista .pi-ok { display: inline; }
+@media (max-width: 350px) { .sl-pista { padding-inline: var(--e2); } }
+/* Solo se destaca la serie que toca; la primera de los demás ejercicios se ve como las otras */
+main.app > .card:not(.va) > .setlist .sl-swipe .sl-row.cur { background: none; }
+:root:not([data-acabado="vidrio"]) main.app > .card:not(.va) > .setlist .sl-swipe .sl-row.cur { background: var(--surface); }
+main.app > .card:not(.va) > .setlist .sl-swipe .sl-row.cur .cell:not(:focus) { background: none; border-color: transparent; box-shadow: none; }
+main.app > .card:not(.va) > .setlist .sl-row.cur:has(.cell:placeholder-shown) .chk.cur { background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: none; color: var(--muted); }
 .setlist .chk .trofeo { width: 16px; height: 16px; stroke-width: 2; }
 .setlist .sl-add { border-top: 0; padding: var(--e2) 0 var(--e1); }
 .setlist .sl-add button::after { inset: -5px 0; }
@@ -2202,6 +2227,13 @@ main.app > .card > .setlist > :is(.sl-add, .rest, .peso-registrado, .peso-corpor
 .ses-l b { font-weight: 600; }
 .ses-l i { display: inline-block; width: 8px; height: 8px; margin-right: var(--e1); border-radius: 50%; background: var(--ok); vertical-align: 1px; }
 .ses-barra.pausa .ses-l i { background: var(--warn); }
+/* el descanso, en la misma barra y dentro de la sesión (Francois 2026-12-30) */
+.des-barra .rest-mas, .des-barra .rest-sigue { flex: none; min-height: 48px; border-radius: 99px; font-size: var(--t-chico); font-weight: 600; }
+.des-barra .rest-mas { padding: 0 var(--e2); color: var(--ink); background: none; }
+.des-barra .rest-sigue { padding: 0 var(--e3); color: var(--ink); background: var(--liso-control); }
+.des-barra .rest.over .rest-sigue { background: var(--ok); color: var(--bg); }
+@media (max-width: 350px) { .rest-x { padding-left: var(--e2); } .des-barra .rest-mas { padding: 0 var(--e1); } .rest.over .rest-ult { display: none; } }
+body:has(.des-barra) .rir-pide { scroll-margin-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
 body:has(.ses-barra) .app { padding-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
 body:has(.ses-barra.sola) .app { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 body:has(.ses-barra) .rut-borra { scroll-margin-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
@@ -2691,7 +2723,8 @@ function makeDraft(si) {
   if (!DAY[si]) return { w: 0, r: 0, rir: 2 };
   // el peso de la serie anterior solo sirve si fue del mismo ejercicio: 24 kg de mancuerna no son 24 de barra (Italo 2026-12-23)
   const n = logsFor(si).length, prev = logsFor(si).filter(l => l.ex === exIdOf(si)).pop(), t = target(si, n);
-  const w = prev && !(usaCuerpo(exIdOf(si)) && exOf(si).last) ? prev.w : t.w;
+  // con el cuerpo cada serie repite su carga de la vez anterior, salvo que en la que terminó la haya cambiado
+  const w = prev && !(usaCuerpo(exIdOf(si)) && exOf(si).last && prev.w === target(si, n - 1).w) ? prev.w : t.w;
   const r = t.r;
   const pre = preDe(si, n);
   return { w: faltaCarga(si, n) ? null : pre.w ?? w, r: pre.r ?? r, rir: enSeg(exIdOf(si)) ? null : pre.rir ?? null };
@@ -3273,11 +3306,14 @@ function cambiarPartes(r, antes, ahora) {
   if (!antes) return false;
   const a = partesAntes.html === antes ? partesAntes.xs : partes(antes), b = partes(ahora), vivos = [...r.children];
   // con una ventana abierta, o si se agregó o quitó algo, se rehace todo
-  if ([a, b, vivos].some(x => x.length !== 2 || x[0].tagName !== 'MAIN') || a[0].className !== b[0].className) return false;
+  // tras el contenido van la barra del descanso, si hay, y las pestañas
+  if ([a, b, vivos].some(x => x.length < 2 || x.length > 3 || x[0].tagName !== 'MAIN' || x.at(-1).tagName !== 'NAV' || (x[2] && !x[1].matches('.ses-barra'))) || a.length !== vivos.length || a[0].className !== b[0].className) return false;
   const [ma, mb, mv] = [a, b, vivos].map(x => [...x[0].children]);
   if (ma.length !== mb.length || ma.length !== mv.length) return false;
   mb.forEach((n, i) => { if (!n.isEqualNode(ma[i])) mv[i].replaceWith(n); });
-  if (!b[1].isEqualNode(a[1])) vivos[1].replaceWith(b[1]);
+  if (!b.at(-1).isEqualNode(a.at(-1))) vivos.at(-1).replaceWith(b.at(-1));
+  const [ba, bb, bv] = [a, b, vivos].map(x => x[2] ? x[1] : null);
+  if (bb && !bv) vivos[0].after(bb); else if (bv && !bb) bv.remove(); else if (bb && !bb.isEqualNode(ba)) bv.replaceWith(bb);
   return true;
 }
 // Ventanas que siguen donde estaban al tocar algo adentro o al volver de otra que se abrió encima
@@ -3571,7 +3607,7 @@ setInterval(() => {
   const ck = document.getElementById('swT'); if (ck && S.startAt && !S.pausedAt) { const e = swElapsed(); ck.textContent = `${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')}`; }
   const st = document.getElementById('sesT'); if (st && S.startAt && !S.pausedAt) st.textContent = barraTiempo();
   const fl = document.getElementById('swFalta'); if (fl && !S.pausedAt) { const h = faltaTxt(); if (fl.innerHTML !== h) fl.innerHTML = h; }
-  cronoTick();
+  cronoTick(); pistaTick();
   if (!S.restEnd) return;
   const t = restPasado(), sobre = S.restLen && t >= S.restLen;
   if (sobre && !S.restAviso) { S.restAviso = true; avisoDescanso(); }
