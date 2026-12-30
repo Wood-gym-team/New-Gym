@@ -6,6 +6,8 @@
 //     minutos: 45, 60 o 75 por sesión
 //     objetivo: 'musculo' | 'fuerza' | 'forma' | 'peso'
 //     series: series semanales por músculo a las que apunta; si no viene, las del objetivo
+//     clase: 'completo' | 'torso' | 'pierna' | 'empuje' | 'tiron' arma un solo entrenamiento de esa clase y no un plan (Francois 2026-12-30)
+//     vez: con clase, cuántas de esa clase ya tiene la persona: parte con otros ejercicios
 //     ondula: true alterna días pesados y medios entre rutinas del mismo tipo (para fuerza)
 //     ya: { músculo: series } que la persona ya hace en sus propias rutinas; se arma solo lo que falta (Francois 2026-12-29)
 //     foco: zonas a priorizar, [] = equilibrado ('Pecho', 'Espalda', 'Pierna', 'Gluteo', 'Hombros', 'Brazos', 'Abdomen')
@@ -106,7 +108,7 @@
 
   function armar(pref0, cat) {
     const EX = cat.EX, META = cat.META || {};
-    const dias = Math.max(1, Math.min(6, +pref0.dias || 3));
+    const clase = CLASES[pref0.clase] ? pref0.clase : null, dias = clase ? 1 : Math.max(1, Math.min(6, +pref0.dias || 3));
     const obj = OBJETIVOS[pref0.objetivo] || OBJETIVOS.musculo;
     const foco = (pref0.foco || []).flatMap(z => ZONAS[z] || []);
     const eqOrden = obj.pesado ? EQ_FUERZA : EQ_PARTE;
@@ -118,20 +120,21 @@
     // apunta al máximo de su meta y se cubre antes que el resto: el tiempo que toma sale de los demás músculos.
     const series = pref0.series || obj.series, objetivo = {}, falta = {};
     Object.entries({ ...EXTRA, ...META }).forEach(([m, r]) => {
-      if (r) falta[m] = objetivo[m] = foco.includes(m) ? Math.max(r[0], r[1] || 0) : Math.min(r[0], series);
+      if (r) falta[m] = objetivo[m] = foco.includes(m) && !clase ? Math.max(r[0], r[1] || 0) : Math.min(r[0], series); // en un solo día el foco solo cambia el orden: no pasa de las series del objetivo
     });
 
     const ya = pref0.ya; if (ya) Object.keys(falta).forEach(m => falta[m] -= ya[m] || 0);
-    const clases = ya ? clasesPara(dias, falta, objetivo) : REPARTO[dias];
+    const clases = clase ? [clase] : ya ? clasesPara(dias, falta, objetivo) : REPARTO[dias];
     const veces = {}; // cuántas rutinas de cada clase van, para nombrarlas A, B…
     clases.forEach(c => veces[c] = (veces[c] || 0) + 1);
     const visto = {};
     const rutinas = clases.map(c => {
       const k = visto[c] = (visto[c] || 0) + 1;
-      return { clase: c, vez: k - 1, n: CLASES[c].n + (veces[c] > 1 ? ' ' + 'ABCDEF'[k - 1] : ''), slots: [], series: 0, minutos: 0 };
+      return { clase: c, vez: k - 1 + (clase ? +pref0.vez || 0 : 0), n: CLASES[c].n + (veces[c] > 1 ? ' ' + 'ABCDEF'[k - 1] : ''), slots: [], series: 0, minutos: 0 };
     });
     // cuántas veces se usó cada tipo en la semana, para variar el ejercicio entre rutinas parecidas
     const usosTipo = {};
+    if (clase && pref0.vez) CLASES[clase].tipos.forEach(t => usosTipo[t] = pref0.vez);
 
     const aporte = (id, sets) => {
       const e = EX[id], t = {};
@@ -204,7 +207,7 @@
     const semana = {};
     rutinas.forEach(r => r.slots.forEach(s => Object.entries(aporte(s.alts[0], s.sets)).forEach(([m, v]) => semana[m] = (semana[m] || 0) + v)));
     return {
-      n: nombrePlan(clases),
+      n: clase ? CLASES[clase].n : nombrePlan(clases),
       veces: dias === 1 ? '1 vez por semana' : `${dias} veces por semana`,
       rutinas: rutinas.map(r => ({ n: r.n, slots: r.slots.map(({ alts, sets, reps }) => ({ alts, sets, reps })) })),
       semana,

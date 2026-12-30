@@ -295,7 +295,7 @@ const PRUEBAS = {
     igual(await con([[[A, 1, 0], [A, 2, 3000], [A, 3, 60, 'x'], [A, 4, 60]]], `[${seg(2)}, ritmo().porEx.size]`), [195, 0], 'pausa y biserie no cuentan');
     igual(await con([[[A, 1, 0], [A, 2, 400], [A, 3, 5]]], `ritmo().porEx.get('${A}').map(m => m.seg)`), [202.5, 202.5], 'una serie olvidada se reparte');
     // el plan a la medida cabe en los minutos elegidos también a su ritmo
-    igual(await con(lento(10), `(() => { S.base = { dias: 3, min: 45, obj: 'musculo', foco: [] }; const p = baseArmado(); S.base = null; return p.rutinas.every(r => r.slots.length > 2 && minsArmado(r) <= 46); })()`), true, 'el plan cabe');
+    igual(await con(lento(10), `(() => { S.base = { clase: 'completo', min: 45, obj: 'musculo', foco: [] }; const p = baseArmado(); S.base = null; return p.rutinas.every(r => r.slots.length > 2 && minsArmado(r) <= 46); })()`), true, 'el plan cabe');
   },
   async 'arriba sale la hora de término, y no se corre mientras descansas'({ pg }) {
     const t = Date.now(); await pg.clock.setFixedTime(t); await entrenar(pg); await hasta(() => pg.evaluate(() => !S.home), 'entrar a la sesión');
@@ -515,7 +515,7 @@ const PRUEBAS = {
     await pg.locator('.car[data-car="b"] .car-go').tap(); const p = await centro(pg, fila); await arrastrar(pg, p, await centro(pg, '.car[data-car=""] .rut-go')); igual(await ver(), [0, 0], 'de vuelta afuera');
     igual(await pg.evaluate(() => document.querySelectorAll('.car-drop, .dragging').length), 0, 'no quedan restos');
     // las que arma la app también quedan en la carpeta desde donde se piden
-    await pg.locator('.car[data-car="b"] [data-a="rutNew"]').tap(); const n = await pg.evaluate(() => { act('crearObjetivo'); act('baseUsar', '1'); return BASE_RUT[1].rutinas.length; }); igual(await ver(), [0, n], 'las armadas por la app');
+    await pg.locator('.car[data-car="b"] [data-a="rutNew"]').tap(); const n = await pg.evaluate(() => { act('crearObjetivo'); act('baseUsar', '1'); return 1; }); igual(await ver(), [0, n], 'las armadas por la app');
     await pg.locator('.car[data-car="b"] [data-a="rutNew"]').tap(); await pg.locator('[data-a="crearManual"]').tap(); igual(await pg.locator('.ed-pagina [data-a="carElegir"] b').textContent(), 'Fuerza', 'la nueva ya dice su carpeta');
     await pg.evaluate(() => { act('rutCancelar'); }); igual([await ver(), await pg.evaluate(() => Object.keys(S.rutCarpeta).length)], [[0, n], n], 'cancelarla no deja nada');
   },
@@ -935,7 +935,7 @@ const PRUEBAS = {
   },
   async 'el plan según mi objetivo usa solo lo que la persona tiene'({ pg }) {
     const r = await pg.evaluate(() => { const o = {}; act('crearObjetivo');
-      for (const k of ['casa', 'calistenia', 'mancuernas', 'banda']) { fil().eq = [k]; fil().banco = true; o[k] = [2, 3, 4, 5, 6].every(d => { S.base.dias = d; const rs = baseArmado().rutinas; return rs.every(r => r.slots.length && r.slots.every(s => s.alts.every(id => filEquipoOk(EX[id])))); }); }
+      for (const k of ['casa', 'calistenia', 'mancuernas', 'banda']) { fil().eq = [k]; fil().banco = true; o[k] = ARM_CLASES.every(([c]) => { S.base.clase = c; const rs = baseArmado().rutinas; return rs.every(r => r.slots.length && r.slots.every(s => s.alts.every(id => filEquipoOk(EX[id])))); }); }
       return o; });
     igual(r, { casa: true, calistenia: true, mancuernas: true, banda: true }, 'cada ejercicio y sus reemplazos');
     igual(await pg.evaluate(() => { fil().eq = ['otro']; S.base.preview = false; act('basePrev'); return [/pocos ejercicios/.test(document.querySelector('.base-sheet').textContent), baseArmado().rutinas.every(r => r.slots.length) === !!document.querySelector('[data-a="baseUsar"]')]; }), [true, true], 'avisa si alcanza para poco');
@@ -965,13 +965,18 @@ const PRUEBAS = {
     await pg.click('[data-a="exAccRut"]'); await pg.click('[data-a="exAccRutGo"][data-v="0"]');
     igual(await pg.evaluate(() => [RUT[0].slots.length, RUT[0].slots.at(-1).alts[0], S.edSheet]), [antes + 1, id, true], 'queda en la rutina');
   },
-  async 'armar un plan lo deja en mis rutinas y en la nube'({ pg, s }) {
-    const antes = new Set(s.T.rutinas.keys()), n = await pg.evaluate(() => { act('tab', 'hoy'); act('crearObjetivo'); return RUT.filter(r => !interna(r)).length; }); // sin el Comodín: aparece cuando termina de cargar el registro
-    await pg.click('[data-a="baseDias"][data-v="4"]'); await pg.click('[data-a="baseFoco"][data-v="Pecho"]'); await pg.click('[data-a="basePrev"]');
-    const plan = await pg.evaluate(() => baseArmado().rutinas.map(r => r.slots.length)); igual(plan.length > 0 && plan.every(x => x > 0), true, 'el plan trae ejercicios');
+  async 'según mi objetivo arma un solo entrenamiento y queda en el día que se mira'({ pg, s }) {
+    const antes = new Set(s.T.rutinas.keys()), n = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '2'); S.semAgrega = null; act('rutNew'); act('crearObjetivo'); return RUT.filter(r => !interna(r)).length; }); // sin el Comodín: aparece cuando termina de cargar el registro
+    igual(await pg.evaluate(() => [/semana\?/.test(document.querySelector('.base-sheet').textContent), /Miércoles/.test(document.querySelector('.base-sheet').textContent)]), [false, true], 'no pregunta cuántos días y dice para cuál es (Francois 2026-12-30)');
+    await pg.click('[data-a="baseClase"][data-v="torso"]'); await pg.click('[data-a="baseMin"][data-v="45"]'); await pg.click('[data-a="baseFoco"][data-v="Pecho"]'); await pg.click('[data-a="basePrev"]');
+    igual(await pg.evaluate(() => { const r = baseArmado().rutinas[0], piernas = ['cuad', 'glu', 'isq', 'pant']; return [minsArmado(r) <= 46, r.slots.every(d => !EX[d.alts[0]].p.some(m => piernas.includes(m)))]; }), [true, true], 'cabe en el tiempo y es solo de torso');
+    const plan = await pg.evaluate(() => baseArmado().rutinas.map(r => r.slots.length)); igual([plan.length, plan[0] > 2], [1, true], 'uno solo, con ejercicios');
     await pg.click('[data-a="baseUsar"][data-v="armado"]');
     igual(await pg.evaluate(() => RUT.filter(r => !interna(r)).length), n + plan.length, 'quedan en la app');
+    igual(await pg.evaluate(() => S.semana.map(d => d.length)), [0, 0, 1, 0, 0, 0, 0], 'solo en el miércoles');
     await hasta(() => [...s.T.rutinas.keys()].filter(k => !antes.has(k)).length === plan.length, 'suben a la nube');
+    // la segunda de la misma clase trae otros ejercicios, y desde «Todas» no toca ningún día
+    igual(await pg.evaluate(() => { const una = RUT.find(r => r.name === 'Torso').slots.map(d => d.alts[0]).join(); act('semVer', '7'); act('rutNew'); act('crearObjetivo'); S.base.clase = 'torso'; const otra = baseArmado().rutinas[0].slots.map(d => d.alts[0]).join(); act('baseUsar', 'armado'); return [una !== otra, S.semana.flat().length]; }), [true, 1], 'otra de torso');
   },
   async 'pendiente es solo lo que quedó sin hacer, no lo que viene en la semana'({ pg }) {
     // los datos los pone la prueba: que no los pise una lectura de fondo

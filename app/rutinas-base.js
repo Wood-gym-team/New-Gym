@@ -2,8 +2,17 @@
 // Salió de index.html el 2026-12-23 sin cambiar el código. Se carga ANTES que el código principal y comparte sus nombres
 // (S, EX, RUT, DAY…): se pueden usar dentro de las funciones, pero no al cargar el archivo.
 // Sus botones están al final, en BASE_ACC.
-// Rutinas base (Italo 2026-12-05): planes listos para quien parte. Tocar uno muestra sus rutinas; se copian y quedan como propias.
-// Desde el 2026-12-09 (Italo) arriba se arma un plan a la medida con app/armar-rutina.js (la misma lógica podrá usarla la IA).
+// «Según mi objetivo» arma UN entrenamiento, el del día que se está mirando (Francois 2026-12-30); la semana entera es del plan
+// (temporada.js). Lo arma app/armar-rutina.js con `clase`. Las rutinas base de Italo (2026-12-05) quedan como listas, de a una.
+const ARM_CLASES = [['completo', 'Cuerpo completo'], ['torso', 'Torso'], ['pierna', 'Pierna'], ['empuje', 'Empuje'], ['tiron', 'Tirón']];
+// músculos que se pintan en cada una, el recorte del muñeco y las zonas que tiene sentido priorizar
+const ARM_FIG = {
+  completo: { m: ['pecho', 'front', 'lat', 'bi', 'abs', 'cuad', 'pant'], v: 'frente', z: ['Pecho', 'Espalda', 'Pierna', 'Hombros', 'Brazos', 'Abdomen'] },
+  torso: { m: ['pecho', 'front', 'lat', 'bi'], v: '137,30,542,540', z: ['Pecho', 'Espalda', 'Hombros', 'Brazos'] },
+  pierna: { m: ['cuad', 'glu', 'isq', 'pant'], v: '262,470,296,610', z: [] },
+  empuje: { m: ['pecho', 'front', 'lat', 'tri'], v: '137,30,542,540', z: ['Pecho', 'Hombros', 'Brazos'] },
+  tiron: { m: ['espalda', 'post', 'bi', 'trap'], v: '747,30,541,540', z: ['Espalda', 'Hombros', 'Brazos'] },
+};
 const ARM_OBJ = [['musculo', 'Ganar músculo'], ['fuerza', 'Ganar fuerza'], ['forma', 'Ponerse en forma']];
 const ARM_AYUDA = {
   musculo: 'Repeticiones moderadas para ganar músculo.',
@@ -16,75 +25,62 @@ function armarRitmo() {
   const ids = new Map(Object.entries(EX).map(([id, e]) => [e, id]));
   return { cambio: cambioMins(), costo: e => serMins({ type: e.comp ? 'comp' : 'iso', alts: [ids.get(e)] }, 3) / 3 };
 }
-function baseArmado() {
-  const B = S.base;
-  return window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: B.foco, ...armarRitmo() }, { EX: filCatalogo(), META });
+function baseArmado(foco = S.base.foco) {
+  const B = S.base, n = ARM_CLASES.find(c => c[0] === B.clase)[1];
+  const vez = RUT.filter(r => !interna(r) && r.slots.length && r.name.startsWith(n)).length; // la segunda de «Torso» trae otros ejercicios
+  return window.ArmarRutina.armar({ clase: B.clase, vez, minutos: B.min, objetivo: B.obj, foco, ...armarRitmo() }, { EX: filCatalogo(), META });
 }
-function baseRutinas(p, clave) {
-  const B = S.base;
-  return p.rutinas.map((r, k) => {
-    const id = `${clave}-${k}`, abierta = B.ver === id, series = r.slots.reduce((a, d) => a + d.sets, 0);
-    return `<div class="base-plan">
-      <button class="base-go" data-a="baseVer" data-v="${id}" aria-expanded="${abierta}">${rutFoco(r)}<span style="min-width:0"><b>${esc(r.n)}</b><span class="rut-meta small muted"><span>${r.slots.length} ejercicios</span><span>${series} series · ~${minsArmado(r)} min</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
-      ${abierta ? `<div class="rut-det"><ol class="rut-exs arm-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${dosisTxt(d)}</span>${d.alts.length > 1 ? `<span class="arm-alts small muted">Alternativas: ${d.alts.slice(1).map(x => esc((EX[x] || {}).n || x)).join(' · ')}</span>` : ''}</li>`).join('')}</ol></div>` : ''}
-    </div>`;
-  }).join('');
-}
+// Las listas, cada una por separado: los planes de BASE_RUT repiten «Pierna»
+const baseListas = () => BASE_RUT.flatMap(p => p.rutinas).filter((r, i, xs) => xs.findIndex(x => x.n === r.n) === i);
+const baseBoton = () => S.base.dia == null ? 'Guardar en mis rutinas' : `Guardar para el ${SEM_L[S.base.dia].toLowerCase()}`;
+const baseMeta = r => `<span class="rut-meta small muted"><span>${r.slots.length} ejercicio${r.slots.length === 1 ? '' : 's'}</span><span>${r.slots.reduce((a, d) => a + d.sets, 0)} series · ~${minsArmado(r)} min</span></span>`;
+const baseEjercicios = r => `<ol class="rut-exs arm-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${dosisTxt(d)}</span>${d.alts.length > 1 ? `<span class="arm-alts small muted">Sustitutos: ${d.alts.slice(1).map(x => esc((EX[x] || {}).n || x)).join(' · ')}</span>` : ''}</li>`).join('')}</ol>`;
 function crearSheet() {
   return `<div class="sheet-bg" data-a="crearCerrar"><div class="sheet crear-sheet" data-a="noop">
     <span class="eyebrow">Crear rutina</span><h2>¿Cómo la armas?</h2>
     <div class="crear-ops">
       <button class="crear-op" data-a="crearManual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Personalizada</b><span class="small muted">Eliges cada ejercicio</span></button>
-      <button class="crear-op" data-a="crearObjetivo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><b>Según mi objetivo</b><span class="small muted">Días, tiempo y meta</span></button>
+      <button class="crear-op" data-a="crearObjetivo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><b>Según mi objetivo</b><span class="small muted">Qué entrenar, tiempo y equipo</span></button>
     </div>
   </div></div>`;
 }
 function baseSheet() {
-  const B = S.base, p = !B.listos && B.preview ? baseArmado() : null;
+  const B = S.base, r = !B.listos && B.preview ? baseArmado().rutinas[0] : null, fig = ARM_FIG[B.clase];
   const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
-  const lv = g => { const o = {}; g.m.forEach(m => o[m] = { v: 1 }); if (g.m.includes('lat')) o.front = { v: 1 }; return o; };
-  const foco = `<div class="exc arm-foco" role="group" aria-label="Músculos que quieres priorizar">${FOCO_GRUPOS.map(g => { const on = B.foco.includes(g.n); return `<button class="exc-it${on ? ' on' : ''}" data-a="baseFoco" data-v="${g.n}" aria-pressed="${on}" ${!on && B.foco.length === 2 ? 'disabled' : ''}><span class="exc-fig">${window.MUNECO.html(lv(g), g.v)}</span><span class="exc-n">${g.n}</span></button>`; }).join('')}</div>`;
-  const todas = { slots: p ? p.rutinas.flatMap(r => r.slots) : [] };
-  const total = todas.slots.reduce((a, d) => a + d.sets, 0);
-  const zonas = { Pecho: ['pecho'], Espalda: ['espalda'], Pierna: ['cuad', 'glu', 'isq', 'pant'], Hombros: ['lat', 'post', 'front'], Brazos: ['bi', 'tri'], Abdomen: ['abs'] };
-  const base = p && B.foco.length ? window.ArmarRutina.armar({ dias: B.dias, minutos: B.min, objetivo: B.obj, foco: [], ...armarRitmo() }, { EX: filCatalogo(), META }) : null;
-  const prioridad = base ? B.foco.map(z => {
-    const diferencia = (zonas[z] || []).reduce((sum, m) => sum + (p.semana[m] || 0) - (base.semana[m] || 0), 0);
-    return diferencia > 0 ? `${z}: más trabajo que en el plan equilibrado.` : `${z}: no aumentó el trabajo con esta combinación de días y tiempo.`;
-  }).join(' ') : 'Plan equilibrado, sin una zona prioritaria.';
-  const plan = (q, i) => `<div class="base-plan">
-      <button class="base-go" data-a="baseVer" data-v="fijo${i}" aria-expanded="${B.ver === 'fijo' + i}">${rutFoco({ slots: q.rutinas.flatMap(r => r.slots) })}<span style="min-width:0"><b>${esc(q.n)}</b><span class="rut-meta small muted"><span>${q.rutinas.length === 1 ? '1 rutina' : `${q.rutinas.length} rutinas`}</span><span>${esc(q.veces)}</span></span></span><span class="base-fl" aria-hidden="true">›</span></button>
-      ${B.ver === 'fijo' + i ? `<div class="rut-det">${q.rutinas.map(r => `${q.rutinas.length > 1 ? `<span class="eyebrow">${esc(r.n)}</span>` : ''}
-        <ol class="rut-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${dosisTxt(d)}</span></li>`).join('')}</ol>`).join('')}
-        <button class="btn primary block" data-a="baseUsar" data-v="${i}">${q.rutinas.length === 1 ? 'Agregar a mis rutinas' : `Agregar las ${q.rutinas.length} a mis rutinas`}</button>
-      </div>` : ''}
+  const figura = (a, v, n, on, ms, vista, no) => `<button class="exc-it${on ? ' on' : ''}" data-a="${a}" data-v="${v}" aria-pressed="${on}"${no ? ' disabled' : ''}><span class="exc-fig">${window.MUNECO.html(exzLv(ms), vista)}</span><span class="exc-n">${n}</span></button>`;
+  const clases = `<div class="exc arm-foco arm-clases" role="group" aria-label="Qué quieres entrenar">${ARM_CLASES.map(([k, n]) => figura('baseClase', k, n, B.clase === k, ARM_FIG[k].m, ARM_FIG[k].v)).join('')}</div>`;
+  const zonas = FOCO_GRUPOS.filter(g => fig.z.includes(g.n));
+  const foco = `<div class="exc arm-foco" role="group" aria-label="Músculos que quieres priorizar">${zonas.map(g => { const on = B.foco.includes(g.n); return figura('baseFoco', g.n, g.n, on, g.m.includes('lat') ? [...g.m, 'front'] : g.m, g.v, !on && B.foco.length === 2); }).join('')}</div>`;
+  const lista = (q, i) => `<div class="base-plan">
+      <button class="base-go" data-a="baseVer" data-v="fijo${i}" aria-expanded="${B.ver === 'fijo' + i}">${rutFoco(q)}<span style="min-width:0"><b>${esc(q.n)}</b>${baseMeta(q)}</span><span class="base-fl" aria-hidden="true">›</span></button>
+      ${B.ver === 'fijo' + i ? `<div class="rut-det">${baseEjercicios(q)}<button class="btn primary block" data-a="baseUsar" data-v="${i}">${baseBoton()}</button></div>` : ''}
     </div>`;
   return `<div class="sheet-bg" data-a="baseCerrar"><div class="sheet emp-sheet base-sheet" data-a="noop">
-    <span class="eyebrow">Según mi objetivo</span><h2>${B.listos ? 'Rutinas listas' : 'Arma tus rutinas'}</h2>
+    <span class="eyebrow">Según mi objetivo${B.dia == null ? '' : ` · ${SEM_L[B.dia]}`}</span><h2>${B.listos ? 'Rutinas listas' : 'Arma tu entrenamiento'}</h2>
     ${B.listos ? `
-      <p class="small muted arm-ayuda">Elige una opción para ver qué incluye antes de guardarla.</p>
-      <div class="rut-list">${BASE_RUT.map(plan).join('')}</div>
+      <p class="small muted arm-ayuda">Elige una para ver qué incluye antes de guardarla.</p>
+      <div class="rut-list">${baseListas().map(lista).join('')}</div>
       <button class="btn ghost block" data-a="baseListos">Volver</button>` : `
-    <p class="small muted arm-ayuda">Cuéntanos cómo quieres entrenar y revisa las rutinas antes de guardarlas.${conAyuda('peso') ? ' Si no sabes qué peso usar, te guiamos al abrir el ejercicio.' : ''}</p>
+    <p class="small muted arm-ayuda">Dinos qué quieres entrenar y te armamos un entrenamiento. Lo revisas antes de guardarlo.${conAyuda('peso') ? ' Si no sabes qué peso usar, te guiamos al abrir el ejercicio.' : ''}</p>
     <div class="arm">
-      <div class="arm-q"><span class="eyebrow">¿Cuántos días por semana?</span>${seg('baseDias', B.dias, [2, 3, 4, 5, 6].map(n => [n, n]))}</div>
-      <div class="arm-q"><span class="eyebrow">¿Cuánto dura cada sesión?</span>${seg('baseMin', B.min, [45, 60, 75].map(n => [n, n + ' min']))}</div>
+      <div class="arm-q"><span class="eyebrow">¿Qué quieres entrenar?</span>${clases}</div>
+      <div class="arm-q"><span class="eyebrow">¿Cuánto tiempo tienes?</span>${seg('baseMin', B.min, [30, 45, 60, 75].map(n => [n, n + ' min']))}</div>
       <div class="arm-q"><span class="eyebrow">¿Con qué entrenas?</span>${filEquipo()}<div class="fil-chips arm-banco">${filBanco()}</div></div>
       <div class="arm-q"><span class="eyebrow">¿Qué quieres lograr?</span>${seg('baseObj', B.obj, ARM_OBJ)}<p class="small muted arm-ayuda">${ARM_AYUDA[B.obj]}</p></div>
-      <div class="arm-q"><span class="eyebrow">¿Qué quieres priorizar? (opcional)</span>${foco}
+      ${zonas.length ? `<div class="arm-q"><span class="eyebrow">¿Qué quieres priorizar? (opcional)</span>${foco}
         <p class="small muted arm-ayuda">${B.foco.length === 2 ? 'Seleccionaste 2 zonas. Quita una para cambiarla.' : B.foco.length === 1 ? 'Puedes elegir una zona más.' : 'Elige hasta 2 zonas o déjalo equilibrado.'}</p>
-      </div>
+      </div>` : ''}
     </div>
-    <button class="btn ${p ? 'ghost' : 'primary'} block" data-a="basePrev" aria-expanded="${!!p}">${p ? 'Ocultar vista previa' : 'Ver mis rutinas'}</button>
-    ${p ? `<div class="arm-res">
-      <div class="arm-sem">${rutFoco(todas)}<span style="min-width:0"><b>${esc(p.n)}</b><span class="rut-meta small muted"><span>${p.rutinas.length === 1 ? '1 rutina' : `${p.rutinas.length} rutinas`}</span><span>${total} series a la semana</span></span></span></div>
-      <p class="small muted arm-ayuda">${esc(prioridad)} Toca una rutina para ver sus ejercicios; puedes hacerlas en el orden que prefieras.</p>
-      ${p.rutinas.some(r => r.slots.length < 3) ? '<div class="note warn"><b>Alcanza para pocos ejercicios.</b><span>Elige menos días o suma otro equipo.</span></div>' : ''}
-      <div class="rut-list">${baseRutinas(p, 'arm')}</div>
-      <details class="small"><summary>Cómo leer las rutinas</summary><p>3 × 8–12 significa 3 series de 8 a 12 repeticiones. Hay hasta 2 alternativas según el ejercicio, por si un equipo está ocupado. Los minutos son estimados.</p></details>
-      ${p.rutinas.every(r => r.slots.length) ? '<button class="btn primary block" data-a="baseUsar" data-v="armado">Guardar en mis rutinas</button>' : ''}
+    <button class="btn ${r ? 'ghost' : 'primary'} block" data-a="basePrev" aria-expanded="${!!r}">${r ? 'Ocultar vista previa' : 'Ver mi entrenamiento'}</button>
+    ${r ? `<div class="arm-res">
+      ${r.slots.length ? `<div class="arm-sem">${rutFoco(r)}<span style="min-width:0"><b>${esc(r.n)}</b>${baseMeta(r)}</span></div>` : ''}
+      ${r.slots.length < 3 ? `<div class="note warn"><b>${r.slots.length ? 'Alcanza para pocos ejercicios.' : 'No hay ejercicios para esto con tu equipo.'}</b><span>Elige otra parte del cuerpo o suma otro equipo.</span></div>` : ''}
+      ${r.slots.length ? `${baseEjercicios(r)}
+      <details class="small"><summary>Cómo leer la rutina</summary><p>3 × 8–12 significa 3 series de 8 a 12 repeticiones. Los sustitutos son por si un equipo está ocupado. Los minutos son estimados.</p></details>
+      <button class="btn primary block" data-a="baseUsar" data-v="armado">${baseBoton()}</button>` : ''}
     </div>` : ''}
-    <button class="btn ghost block" data-a="baseListos">Prefiero rutinas listas</button>`}
+    <button class="btn ghost block" data-a="baseListos">Prefiero una rutina lista</button>
+    ${S.temporada ? '' : '<button class="btn ghost block" data-a="basePlan">Quiero planificar toda la semana</button>'}`}
     <button class="btn ghost block" data-a="baseCerrar">Cerrar</button>
   </div></div>`;
 }
@@ -96,7 +92,11 @@ const BASE_ACC = {
   // v: la carpeta donde queda, si se crea desde una
   rutNew(v) { S.nuevaCar = v || null; S.crearVer = S.empVer ? 'emp' : 'sem'; S.empVer = false; S.semAgrega = null; },
   crearCerrar() { S.crearVer = null; },
-  crearObjetivo() { S.crearVer = null; S.base = { ver: null, dias: 3, min: 60, obj: 'musculo', foco: [] }; },
+  // un solo entrenamiento: queda en el día que se está mirando, igual que «Personalizada»
+  crearObjetivo() {
+    const d = S.crearVer === 'emp' || S.nuevaCar ? 7 : semVista(); S.crearVer = null;
+    S.base = { ver: null, clase: 'completo', min: 60, obj: 'musculo', foco: [], dia: d < 7 ? d : null };
+  },
   crearManual() {
     if (S.crearVer === 'emp') { S.crearVer = null; act('empNueva'); return true; } S.crearVer = null; RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] });
     // creada mirando un día: queda en ese día (al aceptarla)
@@ -112,7 +112,8 @@ const BASE_ACC = {
   baseVer(v) { if (S.base) S.base.ver = S.base.ver === v ? null : v; },
   baseListos() { if (S.base) { S.base.listos = !S.base.listos; S.base.ver = null; } },
   basePrev() { if (S.base) { S.base.preview = !S.base.preview; S.base.ver = null; } },
-  baseDias(v) { if (S.base) { S.base.dias = +v; S.base.ver = null; S.base.preview = false; } },
+  baseClase(v) { if (S.base && ARM_FIG[v]) { S.base.clase = v; S.base.foco = S.base.foco.filter(z => ARM_FIG[v].z.includes(z)); S.base.ver = null; S.base.preview = false; } },
+  basePlan() { S.base = null; act('tempAbrir'); return true; },
   baseMin(v) { if (S.base) { S.base.min = +v; S.base.ver = null; S.base.preview = false; } },
   baseObj(v) { if (S.base) { S.base.obj = v; S.base.ver = null; S.base.preview = false; } },
   baseFoco(v) {
@@ -124,8 +125,8 @@ const BASE_ACC = {
     }
   },
   baseUsar(v) {
-    const p = v === 'armado' ? (S.base && baseArmado()) : BASE_RUT[+v]; if (!p) return;
-    const ids = guardarRutinas(p.rutinas); if (S.nuevaCar) { carPoner(ids, S.nuevaCar); S.carAb = { ...(S.carAb || {}), [S.nuevaCar]: true }; S.semDia = 7; }
+    const dia = S.base?.dia ?? null, r = v === 'armado' ? S.base && baseArmado().rutinas[0] : baseListas()[+v]; if (!r || !r.slots.length) return;
+    const ids = guardarRutinas([r]); if (dia != null) { semPoner(ids[0], dia); semGuardar(); S.semDia = dia; avisoBreve(`${RUT.find(x => x.id === ids[0]).name}: listo para el ${SEM_L[dia].toLowerCase()}`); } if (S.nuevaCar) { carPoner(ids, S.nuevaCar); S.carAb = { ...(S.carAb || {}), [S.nuevaCar]: true }; S.semDia = 7; }
     S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === ids[0]); window.scrollTo(0, 0);
     setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${ids[0]}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
   },

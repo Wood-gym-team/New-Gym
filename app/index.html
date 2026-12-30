@@ -30,6 +30,7 @@ function pintarBarra() {
   const h = document.documentElement, t = TEMAS[h.dataset.theme], f = h.dataset.fondo, madera = h.dataset.acabado === 'vidrio' && (f === 'listones' ? t.madera : VETAS.includes(f) && t.veta);
   document.querySelector('meta[name="theme-color"]').content = madera || t.barra;
   if (madera) h.style.setProperty('--cabeza', madera); else h.style.removeProperty('--cabeza');
+  h.style.backgroundColor = madera || ''; // el iPhone pinta la franja de la hora con este color (captura de Francois 2026-12-30)
 }
 // Acabado (Franco 2026-12-24): vidrio, el que viene puesto (2026-12-25), o liso. Se combina con cualquier color del fondo.
 const CLAVE_ACABADO = 'gym-acabado';
@@ -1282,7 +1283,9 @@ section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
 .arm { display: flex; flex-direction: column; gap: var(--e2); }
 .arm-ayuda { margin: var(--e1) 0 0; }
 .arm-q .eyebrow { display: block; margin: 0 0 var(--e1); }
-.arm-foco { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; }
+.arm-foco { padding: 0; }
+.arm-clases .exc-fig, .arm-clases .exc-fig .bodyfig { height: 52px; max-height: 52px; }
+.arm-clases .exc-n { white-space: normal; }
 .arm-foco .exc-it { opacity: .65; }
 .arm-foco .exc-it:disabled { opacity: .35; }
 .arm-foco .exc-it.on { opacity: 1; background: var(--accent-soft); }
