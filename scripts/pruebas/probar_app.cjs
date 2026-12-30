@@ -2071,6 +2071,14 @@ const PRUEBAS = {
     igual(r, [false, true, true, 'trote', 1, true, true, 20, false], 'plan con cardio');
   },
   // Una serie con lastre, otra solo con el cuerpo y otra con banda, o al revés (Franco 2026-12-25)
+  async 'en un récord sale solo el trofeo, se anima una vez y queda quieto'({ pg }) {
+    const alto = await pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); DAY[0].sets = 3; window.recDe = recDeLog; recDeLog = l => l === S.logs[0] ? ['peso'] : []; render(); return document.querySelector('.cur-card .sl-row.cur').offsetHeight; });
+    await pg.emulateMedia({ reducedMotion: 'no-preference' });
+    igual(await pg.evaluate(() => { Object.assign(S.draft, { w: 65, r: 10, rir: 2 }); act('log'); const c = document.querySelector('[data-slot="0"] .chk.rec');
+      return [!!c.querySelector('.trofeo'), c.getAttribute('aria-label').includes('Récord de peso'), c.querySelector('svg').getAnimations().length, document.querySelectorAll('.kaching, .record-pop, .setlist .rec-m').length]; }), [true, true, 1, 0], 'solo el trofeo');
+    await espera(1700); igual(await pg.evaluate(() => { render(); const c = document.querySelector('[data-slot="0"] .chk.rec'); return [!!c, c.getAnimations({ subtree: true }).filter(a => !(a instanceof CSSTransition)).length, document.querySelectorAll('.setlist .drop-now').length]; }), [true, 0, 1], 'quieto, también al redibujar');
+    igual(await pg.evaluate(() => [...document.querySelectorAll('[data-slot="0"] .sl-swipe .sl-row')].map(f => f.offsetHeight)), [alto, alto, alto], 'todas las filas miden lo mismo');
+  },
   async '«Última vez»: peso y reps arriba, RIR y % abajo, sin salirse de su columna'({ pg }) {
     for (const width of [390, 320]) { await pg.setViewportSize({ width, height: 844 });
       igual(await pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); const id = exIdOf(0); EX[id].last = { w: 102.5, ws: [102.5, 102.5], r: [12, 12], rir: [2, 1] }; S.draft = makeDraft(0); Object.assign(S.draft, { w: 105, r: 12, rir: 2 }); render();

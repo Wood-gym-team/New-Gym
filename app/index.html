@@ -69,7 +69,7 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --accent: #1E4FD8;
   --accent-soft: #DCE5FB;
   --accent-ink: #FFFFFF;
-  --ok: #1D8048;
+  --ok: #1D8048; --oro: #F0C36A;
   --ok-soft: #DDF1E5;
   --warn: #D2690C;
   --warn-soft: #FBEFD9;
@@ -1407,17 +1407,7 @@ header.top.ed-cab { -webkit-backdrop-filter: none !important; backdrop-filter: n
   @keyframes kcSube { 0% { opacity: 0; transform: translate(-50%, -50%); } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -120%); } }
   @keyframes kcCae { 0% { opacity: 0; transform: translate(-50%, -50%); } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 20%); } }
 }
-/* Récord personal (2026-12-05): placa dorada al marcar y estrella en la fila. */
-.record-pop { position: fixed; z-index: 81; transform: translate(-50%, -100%); pointer-events: none; display: inline-flex; align-items: center; gap: var(--e1); padding: var(--e1) var(--e3) var(--e1) var(--e2); border-radius: 99px; font-family: var(--display); font-size: var(--t-texto); font-weight: 600; white-space: nowrap; color: var(--accent); background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--surface); box-shadow: 0 0 0 1.5px var(--accent), 0 8px 22px rgba(0,0,0,.4); opacity: 0; animation: recFade 2.8s ease-out forwards; }
-.record-pop svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes recFade { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
 .rec-m { display: inline-block; margin-left: 3px; color: var(--accent); font-size: var(--t-chico); line-height: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .record-pop { animation: recSube 2.8s cubic-bezier(.2,.8,.3,1) backwards; }
-  .record-pop::before, .record-pop::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: -60px -16px 0 var(--accent), 58px -20px 0 var(--accent), -44px 18px 0 var(--accent), 64px 12px 0 var(--accent), 0 -28px 0 var(--accent), 0 26px 0 var(--accent), -76px 2px 0 var(--accent), 80px -2px 0 var(--accent); opacity: 0; animation: kcChispa .8s ease-out forwards; animation-delay: inherit; }
-  .record-pop::after { transform: rotate(20deg); }
-  @keyframes recSube { 0% { opacity: 0; transform: translate(-50%, -60%) scale(.4); } 10% { opacity: 1; transform: translate(-50%, -130%) scale(1.25); } 20% { transform: translate(-50%, -130%) scale(1); } 75% { opacity: 1; transform: translate(-50%, -150%); } 100% { opacity: 0; transform: translate(-50%, -260%); } }
-}
 @media (prefers-reduced-motion: no-preference) {
   .flash { animation: pop .35s ease-out; }
   @keyframes pop { from { transform: translateY(4px); opacity: .4; } to { transform: none; opacity: 1; } }
@@ -1902,7 +1892,6 @@ button.sw-t::after { content: ""; position: absolute; inset: -12px -8px -12px 0;
 .ant-v i { font-style: normal; font-weight: 400; font-size: var(--t-chico); letter-spacing: 0; color: var(--muted); }
 .ant-v .por { margin-inline: 3px; }
 .setlist .sl-pend { flex: 0 0 100%; text-align: center; }
-.setlist .rec-m { margin-left: 0; line-height: 1; }
 .setlist .pct { margin-top: 0; padding: 0; gap: 2px; background: none; font-size: var(--t-etiqueta); font-weight: 500; line-height: 1.35; }
 .setlist .sl-h { min-height: 32px; }
 .sl-h .cells { align-items: center; justify-items: center; letter-spacing: 0; text-transform: none; }
@@ -1997,7 +1986,7 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 /* ===== Vidrio, fase 5 (Fran 2026-12-11): contraste en los 5 temas =====
    En los temas claros, el ámbar (#D2690C) y el verde (#1D8048) quedaban bajo 4,5:1 sobre los paneles
    (2,9 y 4,0). Se oscurecen lo justo para leerse: 4,9 y 5,4 sobre el fondo más oscuro del tema. */
-:root:is([data-theme="light"], [data-theme="ash"]) { --warn: #9A4E08; --ok: #17693B; }
+:root:is([data-theme="light"], [data-theme="ash"]) { --oro: #805400; --warn: #9A4E08; --ok: #17693B; }
 /* "Unir en biserie" y "Agregar ejercicio" iban al 70 % de opacidad: en Fresno quedaban en 3,2:1 */
 .bi-link:not(.on) button { opacity: 1; }
 
@@ -2133,11 +2122,49 @@ main.app > .card.cur-card { border-color: color-mix(in srgb, var(--accent) 38%, 
 .setlist .sl-h { position: sticky; top: calc(var(--cab-alto, 69px) - 1px); z-index: 3; background: var(--entero, var(--surface)); box-shadow: inset 0 -1px var(--line); }
 .setlist .cell { scroll-margin-top: calc(var(--cab-alto, 69px) + 40px); }
 .setlist .cell { background: var(--liso-control); border-color: transparent; }
-.sl-row.cur .cell { border-color: var(--accent); background: var(--bg); }
-.sl-row.done .cell { background: color-mix(in srgb, var(--ok) 12%, transparent); color: color-mix(in srgb, var(--ok) 85%, var(--ink)); } /* sigue siendo una casilla, no un número suelto */
 .sl-row.done { background: color-mix(in srgb, var(--ok) 13%, transparent); }
 /* con Liso va entero: translúcido, se asomaba una franja roja del «Eliminar» que está detrás */
 :root:not([data-acabado="vidrio"]) .sl-swipe .sl-row.done { background: color-mix(in srgb, var(--ok) 13%, var(--surface)); }
+/* Diseño «Limpia» de la tabla (opción A; Francois 2026-12-30): números sin caja, salvo en la serie que toca, con casillas de vidrio
+   (sin desenfoque: hacía destellar Android) y un tinte suave. Las listas, en verde de borde a borde, y el récord, en dorado.
+   La tabla anterior y la opción C están guardadas en disenos/tabla-series/. */
+main.app > .card > .setlist { margin-inline: calc(-1 * var(--e3)); }
+main.app > .card > .setlist .sl-row { grid-template-columns: 28px minmax(0, 1fr) 96px; padding-inline: var(--e3); min-height: 50px; }
+main.app > .card > .setlist .sl-h { min-height: 32px; }
+main.app > .card > .setlist > :is(.sl-add, .rest, .peso-registrado, .peso-corporal-entrada, .rir-pide, .cell-mal) { margin-inline: var(--e3); }
+.setlist .cells { grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; }
+.setlist .ant-v b { font-size: var(--t-texto); }
+.setlist .sl-h .unit-sw, main.app > .card > .setlist .sl-h .unit-sw span.on { background: none; border-color: transparent; box-shadow: none; }
+.setlist .sl-h .unit-sw span { padding-inline: 3px; font-weight: 400; }
+.setlist .sl-h .unit-sw span.on { color: var(--ink); font-weight: 600; }
+.setlist .sl-h > .cells > span, .setlist .sl-h .antes { font-weight: 400; }
+.setlist .sl-swipe { border-top-color: transparent; }
+.setlist .sl-swipe .sl-row .cell { background: none; border-color: transparent; }
+:root[data-acabado="vidrio"] .setlist .sl-swipe .sl-row:not(.done, .pend, .cur) { background: none; }
+.setlist .sl-row.done .cell { color: color-mix(in srgb, var(--ok) 85%, var(--ink)); }
+.setlist .sl-swipe .sl-row.done:has(.chk.rec) { background: color-mix(in srgb, var(--oro) 14%, transparent); }
+:root:not([data-acabado="vidrio"]) .setlist .sl-swipe .sl-row.done:has(.chk.rec) { background: color-mix(in srgb, var(--oro) 14%, var(--surface)); }
+.setlist .sl-row.done:has(.chk.rec) .cell { color: var(--oro); }
+.setlist .sl-swipe .sl-row.cur { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, transparent), transparent 85%); }
+:root:not([data-acabado="vidrio"]) .setlist .sl-swipe .sl-row.cur { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--surface)), var(--surface) 85%); }
+.setlist .sl-swipe .sl-row.cur .cell { border-color: color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 12px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 15%, transparent), color-mix(in srgb, var(--ink) 5%, transparent)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 13%, transparent); }
+.setlist .sl-swipe .sl-row .cell:focus { background: var(--bg); }
+.setlist .sl-swipe .sl-row.pend:not(.done):not(.cur) .cell { border-color: transparent; }
+.setlist .chk { width: 28px; height: 28px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); font-weight: 500; }
+.setlist .chk:disabled { opacity: 1; }
+.setlist .chk svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.setlist .chk.on { background: var(--ok); color: var(--bg); }
+.setlist .chk.cur { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+.setlist .chk.rec { background: var(--oro); color: var(--bg); }
+.setlist .chk .trofeo { width: 16px; height: 16px; stroke-width: 2; }
+.setlist .sl-add { border-top: 0; padding: var(--e2) 0 var(--e1); }
+.setlist .sl-add button::after { inset: -5px 0; }
+.setlist .sl-add button { min-height: 36px; padding: 0 var(--e3); white-space: nowrap; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); font-weight: 500; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent); }
+@media (max-width: 350px) {
+  main.app > .card > .setlist .sl-row { grid-template-columns: 28px minmax(0, 1fr) 84px; padding-inline: var(--e2); }
+  .setlist .cells { gap: 2px; }
+}
 /* Hoy, arriba en Inicio */
 .hoy-c { display: flex; align-items: center; gap: var(--e3); padding: var(--e3) var(--e3) var(--e3) var(--e4); border-radius: var(--r-tarjeta); background: var(--liso-tarjeta); }
 .hoy-t { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: var(--e3); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -3378,7 +3405,7 @@ ${S.pick ? filCongela(() => `<div class="sheet-bg" data-a="pickClose"><div class
   if (S.irA) { const el = r.querySelector('#' + S.irA), top = r.querySelector('.top:not(.top-inicio)'); S.irA = null;
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0) - 4); }
   if (S.irNuevo) { S.irNuevo = false; const c = [...r.querySelectorAll('.ed-pagina .card.ed')].at(-1); if (c) c.scrollIntoView({ block: 'center' }); }
-  if (S.kaching) { const k = S.kaching; S.kaching = null; kaching(k); }
+  if (S.kaching) { const k = S.kaching; S.kaching = null; if (!S.recFiesta) kaching(k); } // en un récord sale solo el trofeo
   if (S.recFiesta) { const k = S.recFiesta; S.recFiesta = null; fiestaRecord(k); }
   if (S.enfocar) { const c = r.querySelector(S.enfocar); S.enfocar = null; if (c) c.focus({ preventScroll: true }); } // el toque sigue en curso: el celular abre el teclado
   if (S.scrollCur) { S.scrollCur = false; const c = r.querySelector('.cur-card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
