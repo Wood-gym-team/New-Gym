@@ -117,7 +117,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-30 · Claude (sesión "Mejorar la tabla de series") · Diseño «Foco» de la tabla
 
 - Francois pidió opciones más minimalistas y elegantes, con aire de startup de IA y vidrio, a partir de capturas de otra app. De tres eligió la C con cambios: las medidas de la tabla no crecen, las series listas van en el verde suave de la A y en un récord sale solo el trofeo, llamativo al aparecer y después quieto.
-- El botón grande «Serie lista» de la C no cabía sin agrandar la tabla: quedó como ✓ de madera a la izquierda de la serie.
+- El botón grande «Serie lista» de la C no cabía sin agrandar la tabla: la serie se marca tocando su número, en un círculo del color del tema (primero fue un ✓ de madera; Francois prefirió el número).
 - Salen la placa dorada de récord, la ★ y, solo en los récords, el % que sube. Los dos botones de drop set quedan en uno.
 - Pendiente: verlo en iPhone y Android y mostrárselo a Italo.
 - Commit: el de este PR.
