@@ -192,6 +192,7 @@ function viewRutina() {
     <!-- sin la fila de días "Día 1 · Día 2 · + Nueva" (Italo 2026-12-02): se cambia de rutina y se crea una desde la lista de Sesión -->
     <label class="small muted" for="rutName">Nombre de la rutina</label>
     <input id="rutName" class="txt" data-in="rutName" value="${RUT[S.edRut].name.replace(/"/g,'&quot;')}">
+    ${interna(RUT[S.edRut]) || !carpetas().length ? '' : `<div class="rut-chips">${carBtn(RUT[S.edRut])}</div>`}
     ${DAY.length ? '<p class="small muted">Los cambios se guardan solos. Mantén apretado un ejercicio para moverlo.</p>' : ''}
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
     ${slots}

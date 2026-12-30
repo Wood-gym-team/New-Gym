@@ -479,6 +479,46 @@ const PRUEBAS = {
     const p = await centro(pg, `.sem-chip[data-chip="3,${id}"]`); await arrastrar(pg, p, [p[0], (await pg.evaluate(() => document.querySelector('.sem').getBoundingClientRect().bottom)) + 40]); igual(await dias(), [], 'fuera del calendario se saca');
     igual(await pg.evaluate(() => document.querySelectorAll('.sem-fant, .sem-drop').length), 0, 'no quedan restos');
   },
+  // Francois 2026-12-30: carpetas con el nombre que uno quiera para ordenar las rutinas
+  async 'carpetas: se crean, se les cambia el nombre, se mueven rutinas y quedan en la nube'({ pg, s }) {
+    const t = sel => pg.locator(sel).tap(), ver = () => pg.evaluate(() => carpetas().map(c => [c.n, carRuts(c.id).map(r => RUT.indexOf(r))]));
+    await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '7'); });
+    igual(await pg.evaluate(() => document.querySelectorAll('.car').length), 0, 'sin carpetas la lista queda igual'); igual(await pg.evaluate(() => { act('rutVer', '0'); const n = document.querySelectorAll('[data-a="carElegir"]').length; act('rutVer', '0'); return n; }), 0, 'ni se pregunta por la carpeta');
+    await t('[data-a="carNueva"]'); await t('[data-a="carListo"]'); igual(await pg.locator('#carMal').textContent(), 'Ponle un nombre', 'pide el nombre');
+    await pg.fill('#carNom', 'Pierna <b>'); await pg.locator('[data-a="carMarca"]').first().tap(); igual(await pg.inputValue('#carNom'), 'Pierna <b>', 'marcar no borra el nombre'); await t('[data-a="carListo"]');
+    igual(await ver(), [['Pierna <b>', [0]]], 'creada con su rutina'); igual(await pg.locator('.car-go b').first().textContent(), 'Pierna <b>', 'el nombre va como texto');
+    // desde la rutina: a otra carpeta, nueva
+    const id = await pg.evaluate(() => RUT[1].id); await t(`.rut-item[data-id="${id}"] .rut-go`); await t(`[data-a="carElegir"][data-v="${id}"]`); await t('.car-sheet [data-a="carNueva"]');
+    await pg.fill('#carNom', 'pierna <B>'); await t('[data-a="carListo"]'); igual(await pg.locator('#carMal').textContent(), 'Ya tienes una carpeta con ese nombre', 'nombre repetido');
+    await pg.fill('#carNom', 'En casa'); await t('[data-a="carListo"]'); igual(await ver(), [['Pierna <b>', [0]], ['En casa', [1]]], 'la segunda');
+    // cambiar nombre, contenido y lugar de una
+    await pg.locator('.car-h [data-a="carEditar"]').nth(1).tap(); await pg.fill('#carNom', 'Casa'); await pg.locator('[data-a="carMarca"]').first().tap(); await t('[data-a="carPos"][data-v="-1"]'); await t('[data-a="carListo"]');
+    igual(await ver(), [['Casa', [0, 1]], ['Pierna <b>', []]], 'una rutina va en una sola carpeta'); await pg.evaluate(() => cola);
+    await hasta(() => [...s.T.ajustes.values()].some(a => Object.values(a.datos?.carpetas || {}).some(c => c.n === 'Casa')), 'subir a la nube');
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO), 'leer'); igual(await ver(), [['Casa', [0, 1]], ['Pierna <b>', []]], 'sigue al volver a abrir');
+    // eliminar la carpeta no toca las rutinas, y se puede deshacer
+    const n = await pg.evaluate(() => RUT.length); await pg.evaluate(() => { act('tab', 'hoy'); act('semVer', '7'); }); await pg.locator('.car-h [data-a="carEditar"]').first().tap(); await t('[data-a="carQuitar"]');
+    igual([await ver(), await pg.evaluate(() => RUT.length)], [[['Pierna <b>', []]], n], 'se va solo la carpeta'); await t('#avisoBreve button'); igual(await ver(), [['Casa', [0, 1]], ['Pierna <b>', []]], 'deshacer');
+  },
+  async 'carpetas: el ícono de Entrenamiento crea la primera y después lleva a ellas'({ pg }) {
+    await pg.evaluate(() => { act('tab', 'hoy'); act('semVer', String(hoyDia())); S.semAgrega = null; render(); });
+    const ve = () => pg.evaluate(() => { const r = document.querySelector('#rutTodas + .rut-list .car')?.getBoundingClientRect(); return !!r && r.top > 50 && r.bottom < innerHeight; });
+    await pg.locator('[data-a="carAbrir"]').tap(); await pg.fill('#carNom', 'Mía'); await pg.locator('[data-a="carListo"]').tap(); await hasta(ve, 'quedar a la vista la recién creada');
+    await pg.evaluate(() => { act('semVer', String(hoyDia())); S.semAgrega = null; render(); scrollTo(0, 0); }); igual(await pg.evaluate(() => document.querySelectorAll('.car').length), 0, 'un día no muestra carpetas');
+    await pg.locator('[data-a="carAbrir"]').tap(); await hasta(ve, 'llegar a las carpetas'); igual(await pg.evaluate(() => !!S.carF), false, 'sin abrir otra ventana');
+  },
+  async 'carpetas: arrastrar una rutina la guarda, y crear desde una carpeta la deja ahí'({ pg }) {
+    const ver = () => pg.evaluate(() => carpetas().map(c => carRuts(c.id).length));
+    const id = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '7'); carGuardar({ a: { n: 'Casa', o: 0 }, b: { n: 'Fuerza', o: 1 } }, {}); render(); document.querySelector('.rut-list').scrollIntoView({ block: 'start' }); scrollBy(0, -120); return RUT[0].id; });
+    const fila = `.rut-item[data-id="${id}"] .rut-go`, orden = () => pg.evaluate(() => RUT.filter(r => !interna(r)).map(r => r.id)), antes = await orden();
+    await arrastrar(pg, await centro(pg, fila), await centro(pg, '.car[data-car="b"] .car-go')); igual([await ver(), await orden()], [[0, 1], antes], 'a la cerrada, sin cambiar el orden');
+    await pg.locator('.car[data-car="b"] .car-go').tap(); const p = await centro(pg, fila); await arrastrar(pg, p, await centro(pg, '.car[data-car=""] .rut-go')); igual(await ver(), [0, 0], 'de vuelta afuera');
+    igual(await pg.evaluate(() => document.querySelectorAll('.car-drop, .dragging').length), 0, 'no quedan restos');
+    // las que arma la app también quedan en la carpeta desde donde se piden
+    await pg.locator('.car[data-car="b"] [data-a="rutNew"]').tap(); const n = await pg.evaluate(() => { act('crearObjetivo'); act('baseUsar', '1'); return BASE_RUT[1].rutinas.length; }); igual(await ver(), [0, n], 'las armadas por la app');
+    await pg.locator('.car[data-car="b"] [data-a="rutNew"]').tap(); await pg.locator('[data-a="crearManual"]').tap(); igual(await pg.locator('.ed-pagina [data-a="carElegir"] b').textContent(), 'Fuerza', 'la nueva ya dice su carpeta');
+    await pg.evaluate(() => { act('rutCancelar'); }); igual([await ver(), await pg.evaluate(() => Object.keys(S.rutCarpeta).length)], [[0, n], n], 'cancelarla no deja nada');
+  },
   async 'la semana: cada ficha muestra sus rutinas en dos líneas y se puede arrastrar cada nombre'({ pg }) {
     await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes');
     const ficha = d => pg.evaluate(d => { const e = document.querySelector(`.sem-dia[data-sem="${d}"]`); return [...e.querySelectorAll('.sem-chip, .sem-mas, .sem-nada')].map(x => x.textContent); }, d);
