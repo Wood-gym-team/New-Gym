@@ -35,6 +35,8 @@ const baseListas = () => BASE_RUT.flatMap(p => p.rutinas).filter((r, i, xs) => x
 const baseBoton = () => S.base.dia == null ? 'Guardar en mis rutinas' : `Guardar para el ${SEM_L[S.base.dia].toLowerCase()}`;
 const baseMeta = r => `<span class="rut-meta small muted"><span>${r.slots.length} ejercicio${r.slots.length === 1 ? '' : 's'}</span><span>${r.slots.reduce((a, d) => a + d.sets, 0)} series · ~${minsArmado(r)} min</span></span>`;
 const baseEjercicios = r => `<ol class="rut-exs arm-exs">${r.slots.map(d => `<li><span>${esc((EX[d.alts[0]] || {}).n || d.alts[0])}</span><span class="small muted nw">${dosisTxt(d)}</span>${d.alts.length > 1 ? `<span class="arm-alts small muted">Sustitutos: ${d.alts.slice(1).map(x => esc((EX[x] || {}).n || x)).join(' · ')}</span>` : ''}</li>`).join('')}</ol>`;
+// el nombre se elige antes de guardarla (Francois 2026-12-30); vacío, queda el de la app
+const baseNombre = r => `<div class="nom-arm"><label class="small muted" for="baseNom">Nombre de la rutina</label>${nomCampo('baseNom', 'baseNom', S.base.nom ?? r.n, r.n)}</div>`;
 function crearSheet() {
   return `<div class="sheet-bg" data-a="crearCerrar"><div class="sheet crear-sheet" data-a="noop">
     <span class="eyebrow">Crear rutina</span><h2>¿Cómo la armas?</h2>
@@ -53,7 +55,7 @@ function baseSheet() {
   const foco = `<div class="exc arm-foco" role="group" aria-label="Músculos que quieres priorizar">${zonas.map(g => { const on = B.foco.includes(g.n); return figura('baseFoco', g.n, g.n, on, g.m.includes('lat') ? [...g.m, 'front'] : g.m, g.v, !on && B.foco.length === 2); }).join('')}</div>`;
   const lista = (q, i) => `<div class="base-plan">
       <button class="base-go" data-a="baseVer" data-v="fijo${i}" aria-expanded="${B.ver === 'fijo' + i}">${rutFoco(q)}<span style="min-width:0"><b>${esc(q.n)}</b>${baseMeta(q)}</span><span class="base-fl" aria-hidden="true">›</span></button>
-      ${B.ver === 'fijo' + i ? `<div class="rut-det">${baseEjercicios(q)}<button class="btn primary block" data-a="baseUsar" data-v="${i}">${baseBoton()}</button></div>` : ''}
+      ${B.ver === 'fijo' + i ? `<div class="rut-det">${baseEjercicios(q)}${baseNombre(q)}<button class="btn primary block" data-a="baseUsar" data-v="${i}">${baseBoton()}</button></div>` : ''}
     </div>`;
   return `<div class="sheet-bg" data-a="baseCerrar"><div class="sheet emp-sheet base-sheet" data-a="noop">
     <span class="eyebrow">Según mi objetivo${B.dia == null ? '' : ` · ${SEM_L[B.dia]}`}</span><h2>${B.listos ? 'Rutinas listas' : 'Arma tu entrenamiento'}</h2>
@@ -77,7 +79,7 @@ function baseSheet() {
       ${r.slots.length < 3 ? `<div class="note warn"><b>${r.slots.length ? 'Alcanza para pocos ejercicios.' : 'No hay ejercicios para esto con tu equipo.'}</b><span>Elige otra parte del cuerpo o suma otro equipo.</span></div>` : ''}
       ${r.slots.length ? `${baseEjercicios(r)}
       <details class="small"><summary>Cómo leer la rutina</summary><p>3 × 8–12 significa 3 series de 8 a 12 repeticiones. Los sustitutos son por si un equipo está ocupado. Los minutos son estimados.</p></details>
-      <button class="btn primary block" data-a="baseUsar" data-v="armado">${baseBoton()}</button>` : ''}
+      ${baseNombre(r)}<button class="btn primary block" data-a="baseUsar" data-v="armado">${baseBoton()}</button>` : ''}
     </div>` : ''}
     <button class="btn ghost block" data-a="baseListos">Prefiero una rutina lista</button>
     ${S.temporada ? '' : '<button class="btn ghost block" data-a="basePlan">Quiero planificar toda la semana</button>'}`}
@@ -109,10 +111,10 @@ const BASE_ACC = {
     S.empNueva = RUT[S.edRut].id; S.edNueva = S.empNueva; S.edNuevaDia = null;
   },
   baseCerrar() { S.base = null; },
-  baseVer(v) { if (S.base) S.base.ver = S.base.ver === v ? null : v; },
-  baseListos() { if (S.base) { S.base.listos = !S.base.listos; S.base.ver = null; } },
+  baseVer(v) { if (S.base) S.base.ver = S.base.ver === v ? null : v; if (S.base) delete S.base.nom; },
+  baseListos() { if (S.base) { S.base.listos = !S.base.listos; S.base.ver = null; delete S.base.nom; } },
   basePrev() { if (S.base) { S.base.preview = !S.base.preview; S.base.ver = null; } },
-  baseClase(v) { if (S.base && ARM_FIG[v]) { S.base.clase = v; S.base.foco = S.base.foco.filter(z => ARM_FIG[v].z.includes(z)); S.base.ver = null; S.base.preview = false; } },
+  baseClase(v) { if (S.base && ARM_FIG[v]) { S.base.clase = v; delete S.base.nom; S.base.foco = S.base.foco.filter(z => ARM_FIG[v].z.includes(z)); S.base.ver = null; S.base.preview = false; } },
   basePlan() { S.base = null; act('tempAbrir'); return true; },
   baseMin(v) { if (S.base) { S.base.min = +v; S.base.ver = null; S.base.preview = false; } },
   baseObj(v) { if (S.base) { S.base.obj = v; S.base.ver = null; S.base.preview = false; } },
@@ -126,7 +128,7 @@ const BASE_ACC = {
   },
   baseUsar(v) {
     const dia = S.base?.dia ?? null, r = v === 'armado' ? S.base && baseArmado().rutinas[0] : baseListas()[+v]; if (!r || !r.slots.length) return;
-    const ids = guardarRutinas([r]); if (dia != null) { semPoner(ids[0], dia); semGuardar(); S.semDia = dia; avisoBreve(`${RUT.find(x => x.id === ids[0]).name}: listo para el ${SEM_L[dia].toLowerCase()}`); } if (S.nuevaCar) { carPoner(ids, S.nuevaCar); S.carAb = { ...(S.carAb || {}), [S.nuevaCar]: true }; S.semDia = 7; }
+    const nom = nomLimpio(S.base?.nom), ids = guardarRutinas([nom ? { ...r, n: nom } : r]); if (dia != null) { semPoner(ids[0], dia); semGuardar(); S.semDia = dia; avisoBreve(`${RUT.find(x => x.id === ids[0]).name}: listo para el ${SEM_L[dia].toLowerCase()}`); } if (S.nuevaCar) { carPoner(ids, S.nuevaCar); S.carAb = { ...(S.carAb || {}), [S.nuevaCar]: true }; S.semDia = 7; }
     S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === ids[0]); window.scrollTo(0, 0);
     setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${ids[0]}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
   },

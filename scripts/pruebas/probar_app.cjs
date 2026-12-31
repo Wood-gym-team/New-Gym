@@ -493,6 +493,36 @@ const PRUEBAS = {
     const p = await centro(pg, `.sem-chip[data-chip="3,${id}"]`); await arrastrar(pg, p, [p[0], (await pg.evaluate(() => document.querySelector('.sem').getBoundingClientRect().bottom)) + 40]); igual(await dias(), [], 'fuera del calendario se saca');
     igual(await pg.evaluate(() => document.querySelectorAll('.sem-fant, .sem-drop').length), 0, 'no quedan restos');
   },
+  // Francois 2026-12-30: el nombre de una rutina se cambia a la vista, al crearla, al terminarla y en Entrenamiento
+  async 'nombres: la rutina se renombra desde su día, sigue en la semana, se deshace y sube a la nube'({ pg, s }) {
+    const t = sel => pg.locator(sel).first().tap(), v = () => pg.evaluate(() => { const r = RUT[0]; return [r.name, document.querySelector('.hoja-dia .hoja-r b')?.textContent, HIST.filter(h => h.rid === r.id && diaNum(h.f) >= lunesHoy()).every(h => h.nombre === r.name)]; });
+    await pg.evaluate(() => { act('tab', 'hoy'); const d = hoyDia(); semHechos = () => []; S.semana = semNorm([]); S.semana[d] = [RUT[0].id]; act('semVer', String(d)); }); const [era] = await v();
+    await t('.hoja-dia [data-a="nomAbrir"]'); igual([await pg.inputValue('#nomTxt'), await pg.evaluate(() => document.activeElement.id)], [era, 'nomTxt'], 'parte con su nombre y el teclado abierto');
+    await pg.fill('#nomTxt', '   '); await t('[data-a="nomListo"]'); igual([await pg.locator('.nom-sheet [role="alert"]').textContent(), (await v())[0]], ['Escribe un nombre', era], 'vacío no se guarda');
+    await pg.fill('#nomTxt', '  Pierna   <b>fuerte</b> '); await pg.press('#nomTxt', 'Enter'); const N = 'Pierna <b>fuerte</b>'; igual(await v(), [N, N, true], 'cambia y va como texto');
+    await pg.evaluate(() => cola); await hasta(() => [...s.T.rutinas.values()].some(r => r.nombre === N), 'subir a la nube');
+    await t('#avisoBreve button'); igual(await v(), [era, era, true], 'deshacer');
+    await pg.evaluate(() => { S.semHoja = null; act('semVer', '7'); act('rutVer', '0'); }); igual(await pg.locator('.rut-chips [data-a="nomAbrir"]').count(), 1, 'también en Todas');
+  },
+  async 'nombres: al terminar, el resumen y el entrenamiento guardado toman el nombre nuevo'({ pg }) {
+    await entrenar(pg); await marcar(pg); await pg.evaluate(() => act('finish')); await pg.locator('.res-cab [data-a="nomAbrir"]').tap(); await pg.fill('#nomTxt', 'Mi rutina'); await pg.locator('[data-a="nomListo"]').tap();
+    igual(await pg.evaluate(async () => { await cola; await recargarRegistro(); return [document.querySelector('.res-cab .eyebrow').textContent.endsWith('· Mi rutina'), RUT[0].name, HIST.find(h => h.id === S.finRes.retomar.h.id).nombre, HIST.some(h => h.rid === RUT[0].id && diaNum(h.f) < lunesHoy() && h.nombre === 'Mi rutina')]; }), [true, 'Mi rutina', 'Mi rutina', false], 'el de hoy sí; los de otras semanas conservan el suyo');
+  },
+  async 'nombres: en Editar rutina no queda vacío, y al armar una se elige antes de guardar'({ pg }) {
+    const era = await pg.evaluate(() => { act('tab', 'hoy'); act('rutEdit', '0'); return RUT[0].name; });
+    await pg.fill('#rutName', 'Otra'); await pg.fill('#rutName', ''); await pg.evaluate(() => act('edClose')); igual(await pg.evaluate(() => RUT[0].name), era, 'vacío conserva el que tenía');
+    await pg.evaluate(() => { act('rutNew'); act('crearObjetivo'); act('basePrev'); }); await pg.fill('#baseNom', 'Full body corto'); await pg.locator('[data-a="baseUsar"]').tap(); igual(await pg.evaluate(() => RUT.filter(r => r.name === 'Full body corto').length), 1, 'según mi objetivo');
+    await pg.evaluate(() => { act('rutNew'); act('crearManual'); }); await pg.locator('#rutName').tap(); igual(await pg.evaluate(() => { const c = document.getElementById('rutName'); return c.selectionEnd - c.selectionStart; }), 12, '«Rutina nueva» queda elegida para escribir encima');
+  },
+  async 'nombres: el plan y sus rutinas se nombran al crearlo, se cambian después y sobreviven a cambiar los días'({ pg }) {
+    await pg.evaluate(() => { act('tempAbrir'); act('tempPon', 'modo:app'); act('tempPon', 'n:4'); act('tempPon', 'ver:0'); }); await pg.fill('#nvaNom', 'Lunes duro'); await pg.fill('#planNom', 'Verano 2027'); await pg.evaluate(() => act('tempCrear'));
+    const v = () => pg.evaluate(async () => { await cola; return [S.temporada.nom, document.querySelector('.temp-pag .temp-n').textContent, RUT.filter(r => r.name === 'Lunes duro').length]; }); igual(await v(), ['Verano 2027', 'Verano 2027', 1], 'al crear');
+    await pg.locator('.temp-pag [data-a="nomAbrir"]').tap(); await pg.fill('#nomTxt', 'Fuerza <i>'); await pg.locator('[data-a="nomListo"]').tap(); igual(await v(), ['Fuerza <i>', 'Fuerza <i>', 1], 'desde su tarjeta');
+    igual(await pg.evaluate(() => { act('tab', 'inicio'); const x = document.querySelector('.plan-ini h2').textContent; act('tab', 'hoy'); return x; }), 'Fuerza <i>', 'en Inicio');
+    const dias = await pg.evaluate(async () => { const id = RUT.find(r => r.name === 'Lunes duro').id, out = []; for (const n of [3, 5, 2, 6, 4]) { act('tempAjustar'); act('tempPon', `n:${n}`); const ve = [...document.querySelectorAll('.temp-dia b')].some(b => b.textContent === 'Lunes duro'); act('tempGuardaCambios'); await cola; const r = RUT.find(r => r.id === id), va = S.temporada.rut.includes(id); out.push([r?.name, va === ve, S.temporada.nom]); } return out; });
+    igual(dias, Array(5).fill(['Lunes duro', true, 'Fuerza <i>']), 'cambiar los días no le quita el nombre, y la vista previa dice lo que queda');
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO), 'leer'); igual(await pg.evaluate(() => S.temporada.nom), 'Fuerza <i>', 'sigue al volver a abrir');
+  },
   // Francois 2026-12-30: carpetas con el nombre que uno quiera para ordenar las rutinas
   async 'carpetas: se crean, se les cambia el nombre, se mueven rutinas y quedan en la nube'({ pg, s }) {
     const t = sel => pg.locator(sel).tap(), ver = () => pg.evaluate(() => carpetas().map(c => [c.n, carRuts(c.id).map(r => RUT.indexOf(r))]));
@@ -545,7 +575,7 @@ const PRUEBAS = {
     await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="2,${id}"]`), await centro(pg, '.sem-dia[data-sem="1"]')); igual([await ficha(1), await ficha(2)], [[a], [b]], 'si el día tiene otra, se cambian: nunca quedan dos');
     await pg.click('#avisoBreve button'); igual([await ficha(1), await ficha(2)], [[b], [a]], 'y se deshace');
     // lo mismo sin arrastrar: Mover, Editar y Quitar con palabras
-    await pg.click('.sem-dia[data-sem="2"]'); igual(await pg.evaluate(() => [...document.querySelectorAll('.hoja-dia .rut-hace .btn')].map(b => b.textContent)), ['Mover', 'Editar', 'Quitar'], 'al tocar el bloque');
+    await pg.click('.sem-dia[data-sem="2"]'); igual(await pg.evaluate(() => [...document.querySelectorAll('.hoja-dia .rut-hace .btn')].map(b => b.textContent)), ['Mover', 'Editar', 'Nombre', 'Quitar'], 'al tocar el bloque');
     await espera(400); await pg.click('.hoja-dia [data-a="semMueve"]'); await espera(400); await pg.click('[data-a="semMueveA"][data-v="4"]'); igual([await ficha(2), await ficha(4), await pg.evaluate(() => S.semDia)], [['Libre'], [a], 4], 'con el botón');
     await pg.click('.rut-list .rut-hace [data-a="semSaca"]'); igual([await ficha(4), await pg.evaluate(id => RUT.some(r => r.id === id), id)], [['Libre'], true], 'quitarla del día no la borra');
     await arrastrar(pg, await centro(pg, '.sem-rec'), await centro(pg, '.sem-dia[data-sem="4"]')); igual(await pg.evaluate(() => semRecup()), 4, 'Series pendientes cambia de día');

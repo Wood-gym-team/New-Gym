@@ -24,6 +24,13 @@
 - No suma series a ningún músculo y no cambia las metas. Progreso muestra los minutos por semana junto a la recomendación de la OMS, que no es una meta de la app (lo propuso Claude).
 - En el plan va al final, después de las pesas, y es opcional: «¿Cardio al final?» parte en No (lo propuso Claude; Jeff Nippard recomienda las pesas primero). Fuentes en `ciencia/numeros.json`.
 
+## Nombres de rutinas y del plan (Francois, 2026-12-30)
+
+- **El nombre se cambia donde se ve, sin buscarlo** (Francois: «que se le pueda editar el nombre a las rutinas cuando uno la está creando, cuando uno la terminó, también en la sección de entrenamiento… y también al plan… que esté a la vista»). Al crear una rutina o un plan hay un campo antes de guardar; en el día, un botón «Nombre»; en «Todas», «Cambiar nombre» al abrir la rutina; en el resumen y en «Tu plan», «Cambiar nombre».
+- El nombre del plan es opcional. Con nombre, sale en «Tu plan» y en Inicio.
+- Lo propuesto por Claude: el nombre nuevo vale también para los entrenamientos de esta semana; los de semanas anteriores conservan el que tenían. Se puede deshacer. Una rutina no queda sin nombre.
+- Una rutina de la app que la persona renombró conserva su nombre al cambiar los días del plan.
+
 ## Carpetas de rutinas (Francois, 2026-12-30)
 
 - **Cada persona ordena sus rutinas en carpetas con el nombre que quiera** (Francois: «que uno le pueda crear el nombre a la carpeta y agregar rutinas a esas carpetas… o también guardar las mismas que me crea al final la aplicación… igual que lo hace Hevy»). La app no trae carpetas hechas ni sugiere nombres: sus ejemplos no son literales. Cambia el «no hay carpetas» de ese mismo día.

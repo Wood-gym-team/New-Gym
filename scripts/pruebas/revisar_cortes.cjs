@@ -11,8 +11,8 @@ const { crear, USUARIO } = require('./servidor.cjs'), { medir, malos } = require
 const RAIZ = path.join(__dirname, '../..'), [, , REF = 'origin/main', ANCHOS = '320,360,390,430', TEMA = '', FOTOS = ''] = process.argv;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // Cierra todas las ventanas antes de abrir la siguiente
-const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','filVer','edSheet','pgDetalle','pag','empVer','rachaInfo','carF','carDe','lugVer','adF','tempF','semMueve','semHoja'])S[k]=null;S.hsEditar=false;`;
-const SIGUE = ['cardioAnda', 'cardioListo', 'drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'planLugar', 'planSemana', 'planMover', 'semHoja', 'planAjustar', 'adaptada', 'actMes', 'actSemana', 'listo1', 'crearCta', 'sesion1025', 'normal']; // parten de la anterior
+const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','filVer','edSheet','pgDetalle','pag','empVer','rachaInfo','carF','carDe','nomF','lugVer','adF','tempF','semMueve','semHoja'])S[k]=null;S.hsEditar=false;`;
+const SIGUE = ['cardioAnda', 'cardioListo', 'drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'planLugar', 'planSemana', 'planMover', 'semHoja', 'planAjustar', 'adaptada', 'actMes', 'actSemana', 'listo1', 'crearCta', 'sesion1025', 'normal', 'nomHoja', 'nomRut', 'nomPlan', 'nomIni', 'nomPlanHoja']; // parten de la anterior
 const PANTALLAS = {
  inicio:()=>{act('tab','inicio')},
  insFuerza:()=>{act('tab','inicio');act('pag','fza')}, insCump:()=>{act('tab','inicio');act('pag','cump')}, insMus:()=>{act('tab','inicio');act('pag','mus')}, metas:()=>act('metasAbrir'),
@@ -53,6 +53,11 @@ const PANTALLAS = {
  semHoja:()=>{act('tempTerminar','no');S.semMueve=null;act('tab','hoy');const d=[0,1,2,3,4,5,6].find(d=>semDe(d).length);if(BOTONES.semHojaNo&&d!=null)act('semVer',String(d))},
  planAjustar:()=>{S.semMueve=null;S.semHoja=null;act('tempAjustar')}, adaptar:()=>{S.tempF=null;act('tab','hoy');act('adAbrir')}, adaptada:()=>{if(!S.adF){act('adAbrir')}act('adPoner');act('tab','hoy')},
  semLarga:()=>{S.adapta=null;S.temporada=null;RUT[0].name='Pecho · Hombro anterior · Tríceps largo';RUT[1].name='Entrenamientoextralargosinespacios';S.semana=[[RUT[0].id,RUT[1].id],[RUT[1].id],[RUT[0].id,RUT[1].id,RUT[2].id],[RUT[0].id],[],[],[RUT[2].id]];act('tab','hoy')},
+ // nombres (2026-12-31): parten de semLarga, con nombres largos. La versión con que se compara puede no tenerlos
+ nomDia:()=>{act('tab','hoy');act('semVer','7');if(BOTONES.nomAbrir)act('rutVer','0')}, nomHoja:()=>{act('semHojaNo');const d=hoyDia();S.semana[d]=[RUT[0].id];act('semVer',String(d));S.semHoja=d;render()},
+ nomRut:()=>{if(BOTONES.nomAbrir)act('nomAbrir',RUT[1].id)},
+ nomPlanCrear:()=>{S.nomF=S.semHoja=null;act('tab','hoy');act('tempAbrir');act('tempPon','modo:app');act('tempPon','ver:0')},
+ nomPlan:()=>{act('tempCrear');S.temporada.nom='Volver a estar fuerte después del verano';S.finRes=null;act('tab','hoy')}, nomIni:()=>act('tab','inicio'), nomPlanHoja:()=>{if(BOTONES.nomAbrir)act('nomAbrir','plan')},
 };
 async function recorrer(br, app, ancho, fotos) {
   const s = await crear(app), R = {}, errores = [];

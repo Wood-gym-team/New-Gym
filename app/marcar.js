@@ -289,8 +289,12 @@ document.addEventListener('input', ev => {
   }
   const k = ev.target.dataset && ev.target.dataset.in; if (!k) return;
   if (k === 'edName') { DAY[S.ed].name = ev.target.value; }
-  if (k === 'rutName') { RUT[S.edRut].name = ev.target.value; }
+  if (k === 'rutName') edNomEscribe(ev.target.value);
   if (k === 'edName' || k === 'rutName') guardarLuego();
+  if (k === 'nomTxt') { if (S.nomF) S.nomF.n = ev.target.value; return; }
+  if (k === 'planNom') { if (S.tempF) S.tempF.nom = ev.target.value; return; }
+  if (k === 'baseNom') { if (S.base) S.base.nom = ev.target.value; return; }
+  if (k.startsWith('nvaNom:')) { if (S.tempF) S.tempF.noms = { ...(S.tempF.noms || {}), [k.slice(7)]: ev.target.value }; return; }
   if (k === 'carNom') { if (S.carF) S.carF.n = ev.target.value; return; }
   if (k === 'avisoVol') { document.getElementById('avisoVolN').textContent = `${ev.target.value} %`; return; }
   if (k === 'dis') { disMover(ev.target.dataset.k); return; }
