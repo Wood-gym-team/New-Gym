@@ -49,7 +49,7 @@ function semHechos(d) {
 // Lo que tocaba un día que ya pasó (u hoy, si se entrenó otra cosa) y no se hizo en toda la semana ni está puesto más adelante
 function semQuedo(d) {
   if (!planEsta() || d > hoyDia() || d === hoyDia() && !semHechos(d).length || adaptaHoy() && !adaptaHoy().mapa) return [];
-  const hechas = new Set(HIST.filter(h => diaNum(h.f) >= lunesHoy()).map(h => h.rid));
+  const hechas = new Set(HIST.filter(h => diaNum(h.f) >= lunesHoy()).flatMap(h => [h.rid, verBase(h.rid)])); // la sustituta cuenta como la del plan
   return semDe(d).filter(id => !hechas.has(id) && ![0, 1, 2, 3, 4, 5, 6].some(x => x > d && x >= hoyDia() && semDe(x).includes(id)));
 }
 // un día que ya no se puede llenar: pasó, o es hoy y ya se entrenó. Sin plan ni semana adaptada los días se ordenan para todas las

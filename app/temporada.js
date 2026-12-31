@@ -129,6 +129,7 @@ function lugarPoner(k) {
   const con = si => logsFor(si).length > 0, antes = S.hoyEx || {};
   S.lugar = k; S.lugMas = {}; S.sinLugar = []; S.hoyEx = {};
   DAY.forEach((_, si) => { if (con(si) && antes[si]) S.hoyEx[si] = antes[si]; });
+  const r = RUT[S.rut], fijos = r && !interna(r) && DAY === r.slots ? verFijos(r, k, con) : {}; Object.assign(S.hoyEx, fijos); // como la hizo ahí la última vez
   const usados = new Set(DAY.flatMap((_, si) => con(si) || lugarOk(k, exOf(si)) ? [exIdOf(si)] : [])), faltan = [];
   DAY.forEach((d, si) => {
     if (con(si) || lugarOk(k, exOf(si))) return;
@@ -167,18 +168,20 @@ function sesionAvisos() {
 }
 function lugarSheet() {
   const hoy = lugarHoy(), ses = S.lugVer === 'ses', base = lugarBase(), r = String(S.lugVer).startsWith('rut:') && RUT.find(x => x.id === S.lugVer.slice(4)), todas = S.lugVer === 'todas', nva = String(S.lugVer).startsWith('nva:') ? S.lugVer.slice(4) : null;
-  const va = ses ? hoy : r ? rutLugarDe(r) : nva ? S.tempF?.lug?.[nva] || base : todas ? planEnUno() : base;
+  const ver = String(S.lugVer).startsWith('ver:') && RUT.find(x => x.id === S.lugVer.slice(4)), deHoy = ses && RUT[S.rut] && !interna(RUT[S.rut]) ? verLugares(RUT[S.rut]) : [];
+  const va = ver ? null : ses ? hoy : r ? rutLugarDe(r) : nva ? S.tempF?.lug?.[nva] || base : todas ? planEnUno() : base;
   // el equipo va dentro de la tarjeta de su lugar: suelto debajo no se sabía de cuál era (Francois 2026-12-30)
   const fila = l => { const on = l.k === va, ed = S.lugEd === l.k;
-    return `<div class="lug-f${on ? ' on' : ''}"><div class="lug-c"><button class="lug-e" data-a="lugIr" data-v="${l.k}" aria-pressed="${on}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg><span><b>${esc(l.n)}</b><small>${lugarTxt(l.k)}</small></span>${on ? '<span class="lug-ok" aria-hidden="true">✓</span>' : ''}</button>
+    return `<div class="lug-f${on ? ' on' : ''}"><div class="lug-c"><button class="lug-e" data-a="lugIr" data-v="${l.k}" aria-pressed="${on}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg><span><b>${esc(l.n)}</b><small>${deHoy.includes(l.k) ? 'Guardada en tu plan · ' : ''}${lugarTxt(l.k)}</small></span>${on ? '<span class="lug-ok" aria-hidden="true">✓</span>' : ''}</button>
       <button class="sec-link small" data-a="lugEditar" data-v="${l.k}" aria-expanded="${ed}" aria-label="${ed ? 'Cerrar el' : 'Cambiar el'} equipo de ${esc(l.n)}">${ed ? 'Cerrar' : 'Equipo'}</button></div>${ed ? lugEquipoHtml(l) : ''}</div>`; };
   return `<div class="sheet-bg" data-a="lugCerrar"><div class="sheet pick" data-a="noop" role="dialog" aria-label="Dónde entrenas">
-    <h2>${ses ? '¿Dónde entrenas hoy?' : r ? `¿Dónde haces siempre «${esc(r.name)}»?` : nva ? `¿Dónde haces «${esc(nva)}»?` : todas ? '¿Dónde haces todo tu plan?' : '¿Dónde entrenas?'}</h2>
+    <h2>${ver ? `¿En qué otro lugar haces «${esc(ver.name)}»?` : ses ? '¿Dónde entrenas hoy?' : r ? `¿Dónde haces siempre «${esc(r.name)}»?` : nva ? `¿Dónde haces «${esc(nva)}»?` : todas ? '¿Dónde haces todo tu plan?' : '¿Dónde entrenas?'}</h2>
     <p class="small muted">Cambian los ejercicios; los músculos y las series siguen iguales. Tu avance no se pierde.</p>
-    ${lugares().map(fila).join('')}
+    ${lugares().filter(l => !ver || l.k !== rutLugarDe(ver)).map(fila).join('')}
     ${lugNuevoHtml()}
+    ${ver ? verMiasHtml(ver) : ''}
     ${ses && hoy !== base ? `<button class="btn block" data-a="lugSiempre">Entrenar siempre en ${lugarDe(hoy).m}</button>` : ''}
-    <button class="btn primary block" data-a="lugCerrar">Listo</button>
+    <button class="btn ${ver ? 'ghost' : 'primary'} block" data-a="lugCerrar">${ver ? 'Cancelar' : 'Listo'}</button>
   </div></div>`;
 }
 
@@ -563,7 +566,7 @@ function tempRuta(t = S.temporada) {
   const fila = g => { const a = g.xs[0], z = g.xs.at(-1), n = g.xs.length, paso = !nuevo && z.l < hoy, hizo = g.xs.filter(x => ACTIV.sem.has(x.l)).length, aqui = ts.indexOf(g) === va;
     const nom = n > 1 ? `Semanas ${a.n} ${n === 2 ? 'y' : 'a'} ${z.n}` : `Semana ${a.n}`;
     const txt = paso ? (n > 1 ? `Entrenaste en ${hizo} de ${n}` : hizo ? 'Entrenaste' : 'Sin entrenar') : SEM_TIPOS[g.tipo].r;
-    return `<li class="${g.tipo === 'normal' ? '' : 'otra'}${paso && hizo ? ' ya' : ''}${aqui ? ' aqui' : ''}"><b>${nom}${g.tipo === 'normal' ? '' : ` · ${SEM_TIPOS[g.tipo].n}`}</b><small>${n > 1 ? `${fechaCorta(a.l)} al ${fechaCorta(z.l + 6)}` : rangoSem(a.l)}</small><span>${txt}</span>${aqui ? `<em>${n > 1 ? `Esta semana: ${rangoSem(hoy)}` : 'Estás aquí'}</em>` : ''}${nuevo ? '' : `<button class="ruta-ir" data-a="planIr" data-v="${aqui ? hoy : a.l}" aria-label="Ver la semana ${aqui ? g.xs.find(x => x.l === hoy).n : a.n}"></button>`}</li>`; };
+    return `<li class="${g.tipo === 'normal' ? '' : 'otra'}${paso && hizo ? ' ya' : ''}${aqui ? ' aqui' : ''}"><b>${nom}${g.tipo === 'normal' ? '' : ` · ${SEM_TIPOS[g.tipo].n}`}</b><small>${n > 1 ? `${fechaCorta(a.l)} al ${fechaCorta(z.l + 6)}` : rangoSem(a.l)}</small><span>${txt}</span>${aqui ? `<em>${n > 1 ? `Esta semana: ${rangoSem(hoy)}` : 'Estás aquí'}</em>` : ''}</li>`; };
   const quedan = ini + ver.length < ts.length;
   return `<ol class="ruta">${ver.map(fila).join('')}<li class="fin"><b>${quedan ? `Hasta la semana ${t.sem}` : 'Fin del plan'}</b><small>${fechaCorta(tempFin(t))}</small></li></ol>
     ${largo ? `<button class="btn ghost block" data-a="tempRutaVer" aria-expanded="${!!S.rutaTodo}">${S.rutaTodo ? 'Ver menos' : `Ver las ${t.sem} semanas`}</button>` : ''}`;
@@ -795,7 +798,6 @@ const TEMP_ACC = {
   tiempoOtro() { S.tiempoOtro = true; },
   tiempoFijo(v) { const [a, x] = v.split('|'); S.tiempoOtro = false; (TEMP_ACC[a] || ADAPTA_ACC[a])(x); },
   planSem(v) { S.planSem = +v === lunesHoy() ? null : +v; S.semDia = null; S.rutVer = null; S.planVe = null; },
-  planIr(v) { TEMP_ACC.planSem(v); planSubir(); },
   planAbrir(v) { S.planAb = S.planAb === v ? null : v; S.tempFinConf = false; },
   consAbrir(v) { S.consAb = S.consAb === v ? null : v; },
   // cambiar cada cuánto va la descarga vale de aquí en adelante: lo que ya pasó, y esta semana, quedan como estaban
@@ -835,10 +837,11 @@ const TEMP_ACC = {
     }
     S.temporada = null; S.tempFinConf = false; enCola(() => DB.ajustes.guardar(sube)); rehacerPend(); armarComodin(); if (S.pag === 'plan') planCierra(); avisoBreve('Plan quitado');
   },
-  lugAbrir(v) { S.lugVer = v === 'base' || v === 'todas' || /^(rut|nva):/.test(v || '') ? v : 'ses'; S.lugEd = null; S.lugNuevo = false; },
+  lugAbrir(v) { S.lugVer = v === 'base' || v === 'todas' || /^(rut|nva|ver):/.test(v || '') ? v : 'ses'; S.verMias = false; S.lugEd = null; S.lugNuevo = false; },
   lugCerrar() { S.lugVer = null; S.lugEd = null; S.lugNuevo = false; },
   lugIr(k) {
     if (S.lugVer === 'ses') { lugarPoner(lugarDe(k).k); S.lugVer = null; }
+    else if (S.lugVer?.startsWith('ver:')) verAgregar(S.lugVer.slice(4), lugarDe(k).k);
     else if (S.lugVer?.startsWith('rut:')) lugarRutina(S.lugVer.slice(4), lugarDe(k).k);
     else if (S.lugVer?.startsWith('nva:')) { if (S.tempF) { S.tempF.lug = { ...(S.tempF.lug || {}), [S.lugVer.slice(4)]: lugarDe(k).k }; S.tempF.lugs = [...new Set([...lugaresDe(S.tempF), lugarDe(k).k])]; S.tempF.ver = null; } }
     else if (S.lugVer === 'todas') { S.lugVer = null; if (tempQuieta() && planEnUno() !== k) avisoBreve(`Todo tu plan: ${lugarDe(k).m}`, tempMover(Object.fromEntries(planRuts().map(r => [r.id, lugarDe(k).k])), { todas: true })); }

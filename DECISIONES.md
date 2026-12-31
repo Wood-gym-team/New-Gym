@@ -27,6 +27,9 @@
 ## «Tu plan» y «Todas» (Francois, 2026-12-31)
 
 - **Todo el plan va en su propia página, «Tu plan»** (Francois: «prefiero tener una página para concentrar toda la información del plan en ella»). En Entrenamiento queda un solo bloque que la abre, y el de Inicio también lleva ahí. Reemplaza «sin parte aparte» del 2026-12-29.
+- **La página muestra las rutinas del plan, una vez cada una, con su detalle** (Francois, el mismo día: «los entrenamientos por semana lo vemos en el otro calendario»). Las semanas van en su calendario.
+- **Una rutina recuerda cómo se hizo en otro lugar** (Francois: «para no ir generando nuevas rutinas cada vez que la necesite… mantener mi volumen… la rutina en sí»). Vale para cualquier rutina y lugar. Se guarda sola al terminar, con lo cambiado a mano ese día, y vuelve igual la próxima vez. Las series son siempre las de la rutina. También se arma antes («+ Otro lugar») o se usa una rutina propia como sustituta: al entrenarla, cuenta como la del plan. Todo se quita y se deshace.
+- **Calendario del plan, mes a mes, debajo de los músculos** (Francois: «cuándo me toca descarga… si la quiero modificar»). Reemplaza ahí al camino de semanas, que queda solo al crear el plan. Un día que pasó lleva un visto si se entrenó; lo planeado se dibuja solo de hoy en adelante.
 - **Es un tablero: se entiende de una mirada y casi no hay que leer** («las personas prefieren más el data análisis a que leer tanto»). Cada entrenamiento muestra el nombre que le puso la persona, sus músculos y tres cifras; al tocarlo salen sus ejercicios. Nada nuevo entra ahí como párrafo.
 - **«Todas» abre una ventana** y ya no una lista abajo («tengo 20 rutinas, se va a llenar»). Cada cosa en un solo lugar: Entrenamiento, tu semana; «Todas», tus carpetas arriba y las rutinas sueltas debajo; «Tu plan», el plan.
 - **El ícono de carpeta y «+ Crear rutina» se quedan donde están** («me encanta cómo quedó»). El ícono abre tus carpetas o, si no hay, crea la primera.

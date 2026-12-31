@@ -1139,7 +1139,6 @@ main.app.pasando { opacity: 0; }
 .ruta .fin { padding-bottom: 0; }
 .ruta .fin::before { background: none; border: 2px solid var(--muted); box-sizing: border-box; }
 .ruta .fin::after { display: none; }
-.ruta-ir { position: absolute; inset: -6px 0 6px; border: 0; background: none; }
 .temp-cab { display: grid; gap: var(--e1); }
 .temp-que { margin: var(--e3) 0; padding-left: 1.2em; font-size: var(--t-texto); line-height: 1.45; }
 .temp-que li + li { margin-top: var(--e1); }
@@ -1226,11 +1225,9 @@ section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
 .plan-cif b { font-size: var(--t-tarjeta); font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .plan-cif small { font-size: var(--t-etiqueta); color: var(--muted); }
 .plan-es { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e3); }
-.plan-nota { margin: 0; }
 .plan-e-b { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e2); width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .plan-e-d { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--e2); min-height: 22px; font-size: var(--t-chico); color: var(--muted); font-weight: 600; }
 .plan-ok { display: inline-flex; align-items: center; gap: var(--e1); color: var(--ok); }
-.plan-ok svg { width: 15px; height: 15px; border-radius: 50%; background: var(--ok); fill: none; stroke: var(--bg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .plan-e-n { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); }
 .plan-e-n b { min-width: 0; font-size: var(--t-pagina); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .plan-e-n .fold-chev { flex: none; }
@@ -1246,6 +1243,31 @@ section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
 .plan-ex { list-style: none; margin: 0; padding: 0; font-size: var(--t-texto); }
 .plan-ex li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: var(--e3); padding: var(--e2) 0; border-top: 1px solid var(--vidrio-borde); line-height: 1.3; }
 .plan-ex li > span { overflow-wrap: anywhere; }
+.plan-fo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e2); }
+.plan-fo .pk-pic { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.plan-mas { display: grid; place-items: center; border-radius: 8px; background: color-mix(in srgb, var(--neutro) 18%, transparent); font-size: var(--t-texto); font-weight: 700; color: var(--muted); }
+/* el calendario del plan: cada fila es una semana entera y se toca para verla */
+.pc-n { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; text-align: center; }
+.pc-n b { font-size: var(--t-tarjeta); }
+.pc { display: grid; gap: var(--e1); }
+.pc-d, .pc-w { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.pc-d { font-size: var(--t-etiqueta); color: var(--muted); text-align: center; }
+.pc-w { width: 100%; min-height: 58px; align-content: center; padding: var(--e1) 0; border: 1px solid transparent; border-radius: 12px; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pc-w:disabled { cursor: default; color: var(--muted); }
+.pc-w.otra { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.pc-w.sel { border-color: var(--accent); }
+.pc-w em { grid-column: 1 / -1; font-style: normal; font-size: var(--t-etiqueta); font-weight: 700; color: var(--accent); text-align: left; padding-left: var(--e2); line-height: 1.3; }
+.pc-c { display: grid; justify-items: center; align-content: start; gap: 2px; font-size: var(--t-chico); font-variant-numeric: tabular-nums; }
+.pc-c.fuera { opacity: .45; }
+.pc-c > b { display: grid; place-items: center; min-width: 22px; height: 20px; border-radius: 10px; font-weight: 500; }
+.pc-c.hoy > b { background: var(--accent); color: var(--bg); font-weight: 700; }
+.pc-c .sem-fig, .pc-c .sem-fig .bodyfig { height: 32px; margin: 0; }
+.pc-c svg.pc-ok { width: 16px; height: 16px; margin-top: var(--e2); border-radius: 50%; background: var(--ok); fill: none; stroke: var(--bg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pc-det { display: grid; gap: var(--e2); padding-top: var(--e3); border-top: 1px solid var(--vidrio-borde); }
+.pc-det ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e1); }
+.pc-det li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--e2); font-size: var(--t-texto); overflow-wrap: anywhere; }
+.plan-ver { margin-top: var(--e3); }
+.plan-ver .fil-chip { max-width: 100%; overflow-wrap: anywhere; }
 .plan-figs { display: flex; justify-content: center; gap: var(--e4); }
 .plan-figs .bodyfig { height: 190px; }
 @media (max-width: 350px) { .plan-top, .plan-e-c { gap: var(--e3); } .plan-an { width: 72px; height: 72px; } .plan-e-c .rut-fig .bodyfig { height: 96px; } .plan-ex li { grid-template-columns: 54px minmax(0, 1fr) auto; gap: var(--e2); } .plan-ex .pk-pic { width: 54px; height: 36px; } }
@@ -2569,6 +2591,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="ejercicios.js?v=__VERSION__"></script>
 <script src="filtros.js?v=__VERSION__"></script>
 <script src="temporada.js?v=__VERSION__"></script>
+<script src="versiones.js?v=__VERSION__"></script>
 <script src="plan.js?v=__VERSION__"></script>
 <script src="adaptar.js?v=__VERSION__"></script>
 <script src="comodin.js?v=__VERSION__"></script>
@@ -3202,7 +3225,7 @@ const NAV_ACC = {
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
-const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, NOMBRES_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, PLAN_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
+const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, NOMBRES_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, PLAN_ACC, VER_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
@@ -3719,7 +3742,7 @@ const VENTANAS_SIN_HISTORIAL = !!VIGIAS && /Android/i.test(navigator.userAgent);
 // el segundo paso de «Ordena tus opciones» reemplaza la hoja, pero cuenta como un nivel más para que atrás vuelva al primero
 function nVentanas() { return document.querySelectorAll('#root .sheet-bg[data-a]').length + (S.altSheet && S.altElige ? 1 : 0); }
 function nivelAtras() {
-  return (S.edSheet ? 1 : 0) + (S.pag ? 1 : 0) + (S.pag === 'informe' && S.hsPag || S.pag === 'temporada' && S.tempF?.edita ? 1 : 0) + (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
+  return (S.edSheet ? 1 : 0) + (S.pag ? 1 : 0) + (S.pag === 'temporada' && S.tempF?.edita ? 1 : 0) + (S.tab !== 'inicio' ? 1 : 0) + (S.tab === 'hoy' && !S.home && S.atrasLista ? 1 : 0) + (VENTANAS_SIN_HISTORIAL ? 0 : nVentanas());
 }
 function armarVigias() {
   if (!VIGIAS) return;

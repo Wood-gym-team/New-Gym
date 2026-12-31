@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Página «Tu plan» y ventana «Todas»: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que el ícono de carpeta abra la ventana (en su iPhone no pasaba nada y la causa exacta no se pudo reproducir), que la ventana se deslice con 20 rutinas y que arrastrar una dentro de ella no destelle en Android.
+- [ ] **Página «Tu plan» y ventana «Todas»: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que el ícono de carpeta abra la ventana (en su iPhone no pasaba nada y la causa exacta no se pudo reproducir), que la ventana se deslice con 20 rutinas y que arrastrar una dentro de ella no destelle en Android. Probar también una rutina en otro lugar (que vuelva igual la segunda vez) y el calendario del plan.
 - [ ] **Deslizar sin que se muevan las pestañas: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). El error salió en un iPhone y ahí no se pudo probar. Mirar que las pestañas y el fondo queden quietos al bajar rápido, al abrir y cerrar ventanas, con el teclado y al volver a la app; que la franja de la hora siga igual; y si tocar la hora todavía sube al inicio de la página (puede haberse perdido).
 - [ ] **Nombres de rutinas y del plan: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que al tocar «Nombre» se abra el teclado y no tape «Guardar nombre».
 - [ ] **Foto de perfil: probarla en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que se abran las fotos y la cámara, las fotos HEIC del iPhone y acercar con dos dedos. Que Italo mire también el cambio en la política de privacidad, donde figura como responsable.
@@ -123,6 +123,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido de Francois) · Rutinas del plan, versiones por lugar y calendario
+
+- «Tu plan» muestra las rutinas del plan con su detalle, sin repetirlas, en vez de los entrenamientos de cada semana.
+- `app/versiones.js`: lo que se hizo en otro lugar queda guardado con la rutina y vuelve igual. También se puede usar una rutina propia como sustituta.
+- Calendario del plan por mes, con las descargas a la vista y el cambio de cada semana ahí mismo.
+- **Pendiente:** que Francois lo pruebe en el link del PR 281 y decida. Falta en iPhone y Android. En la ventana «¿Dónde entrenas hoy?» de la sesión no se ofrecen las rutinas propias sustitutas: se empiezan desde «Tu plan» o Entrenamiento.
+- PR 281.
 
 ## 2026-12-31 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido de Francois) · Página «Tu plan» y ventana «Todas»
 
