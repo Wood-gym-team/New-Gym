@@ -14,6 +14,7 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
+| 2026-12-31 | Hilo Claude "Personalizar la app desde el inicio" | `claude/project-thread-39xw46` (PR 282) | `app/personaliza.js`, `peso.js`, `habitos.js`, `fisico.js`, Inicio, Cuenta, la creación del plan y Storage en Supabase |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
@@ -21,8 +22,9 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Fotos de progreso: que Francois confirme que queden solo en el celular, probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que se abran la cámara y las fotos HEIC, que «Guardar copia» ofrezca guardarla en Fotos, que la fecha venga bien y que sigan ahí después de unos días. Que Italo mire el cambio en la política de privacidad, donde figura como responsable. Falta poder guardar todas las copias de una vez y volver a cargarlas en otro celular.
-- [ ] **Personalizar desde el primer minuto** (Francois, 2026-12-31; auditoría en la entrada de ese día): bienvenida con pocas preguntas que deja el plan listo, Inicio según el objetivo y peso corporal con historial. Falta que Francois elija el orden.
+- [ ] **Activar las fotos en la nube** (2026-12-31): correr `supabase/cambios/0002-fotos-fisico.sql` en Supabase → SQL Editor, **antes o después** de fusionar el PR 282. Sin eso las fotos quedan en el celular y la app lo dice. Después, probar con una cuenta de verdad: aquí se probó con una copia de la base y una nube simulada.
+- [ ] **Personaliza tu app, peso, macros y fotos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Cambia su peso obligatorio al crear la cuenta y su página «Datos personales». Mirar la cámara y las fotos HEIC, «Guardar copia», el teclado con coma en el peso y que una foto aparezca en un segundo celular. Que mire también la política de privacidad, donde figura como responsable.
+- [ ] **Auditoría completa con investigación** (Francois, 2026-12-31): cómo hacer que cada persona sienta la app como suya. Viene después de lo de arriba.
 - [ ] **Página «Tu plan» y ventana «Todas»: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que el ícono de carpeta abra la ventana (en su iPhone no pasaba nada y la causa exacta no se pudo reproducir), que la ventana se deslice con 20 rutinas y que arrastrar una dentro de ella no destelle en Android. Probar también una rutina en otro lugar (que vuelva igual la segunda vez) y el calendario del plan.
 - [ ] **Deslizar sin que se muevan las pestañas: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). El error salió en un iPhone y ahí no se pudo probar. Mirar que las pestañas y el fondo queden quietos al bajar rápido, al abrir y cerrar ventanas, con el teclado y al volver a la app; que la franja de la hora siga igual; y si tocar la hora todavía sube al inicio de la página (puede haberse perdido).
 - [ ] **Nombres de rutinas y del plan: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que al tocar «Nombre» se abra el teclado y no tape «Guardar nombre».
@@ -125,6 +127,16 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio») · Personaliza tu app, peso, macros y fotos en la nube
+
+Francois aprobó la misión («Para los dos, comienza a trabajar») y pidió que las fotos vayan a Supabase.
+
+- **Personaliza tu app** (`app/personaliza.js`): aviso en Inicio, ocho preguntas de a una y lo que cambia con ellas. Crear la cuenta ya no pregunta peso ni sexo.
+- **Plan casi listo**: con esos datos, la página del plan muestra la semana armada y un botón para empezar. Se probaron 540 combinaciones en cuatro días distintos de la semana: siempre una sesión por día, dentro del tiempo y con el equipo del lugar.
+- **Peso corporal con historia** (`app/peso.js`) y **hábito de macros** (`app/habitos.js`).
+- **Fotos en la nube** (`app/fisico.js`, `app/datos/remoto.js`, `supabase/cambios/0002-fotos-fisico.sql`): la entrada de abajo decía «solo en el celular»; ya no. Los permisos se probaron en un Postgres temporal con 15 pruebas nuevas.
+- **Falta**: correr el cambio 0002, verlo en iPhone y Android, y la auditoría completa.
 
 ## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Fotos de progreso y auditoría de la primera vez
 

@@ -57,6 +57,25 @@ select prueba.debe(t || ': nadie borra de verdad', 'ana', format('delete from %I
 select prueba.debe(t || ': lo de Beto a nombre de Ana queda como de Beto', 'beto', format(crear, md5(t || 'b')::uuid, :'ana'), '1 filas') from casos;
 select prueba.debe(t || ': Ana sigue viendo solo lo suyo', 'ana', format('select count(*) from %I', t), '1') from casos;
 
+-- Fotos de progreso (Storage): cada persona, solo su carpeta
+select prueba.debe('fotos: Ana sube la suya', 'ana', format('insert into storage.objects (bucket_id, name) values (''fisico'', %L)', :'ana' || '/a.jpg'), '1 filas');
+select prueba.debe('fotos: Ana la ve', 'ana', 'select count(*) from storage.objects', '1');
+select prueba.debe('fotos: Beto no la ve', 'beto', 'select count(*) from storage.objects', '0');
+select prueba.debe('fotos: el administrador tampoco', 'adm', 'select count(*) from storage.objects', '0');
+select prueba.debe('fotos: sin cuenta tampoco', 'nadie', 'select count(*) from storage.objects', '0');
+select prueba.debe('fotos: Beto no sube a la carpeta de Ana', 'beto', format('insert into storage.objects (bucket_id, name) values (''fisico'', %L)', :'ana' || '/b.jpg'), 'rechazado');
+select prueba.debe('fotos: Beto no sube fuera de una carpeta', 'beto', 'insert into storage.objects (bucket_id, name) values (''fisico'', ''b.jpg'')', 'rechazado');
+select prueba.debe('fotos: sin cuenta no se sube', 'nadie', format('insert into storage.objects (bucket_id, name) values (''fisico'', %L)', :'ana' || '/c.jpg'), 'rechazado');
+select prueba.debe('fotos: Beto no la cambia', 'beto', 'update storage.objects set name = name', '0 filas');
+select prueba.debe('fotos: Ana no la pasa a otra carpeta', 'ana', format('update storage.objects set name = %L', :'beto' || '/a.jpg'), 'rechazado');
+select prueba.debe('fotos: Beto no la borra', 'beto', 'delete from storage.objects', '0 filas');
+insert into storage.objects (bucket_id, name) select 'fisico', :'ana' || '/' || n || '.jpg' from generate_series(1, 999) n;
+select prueba.debe('fotos: Ana llega al tope', 'ana', format('insert into storage.objects (bucket_id, name) values (''fisico'', %L)', :'ana' || '/mas.jpg'), 'rechazado');
+select prueba.debe('fotos: el tope de Ana no frena a Beto', 'beto', format('insert into storage.objects (bucket_id, name) values (''fisico'', %L)', :'beto' || '/a.jpg'), '1 filas');
+select prueba.debe('fotos: Ana borra las suyas', 'ana', 'delete from storage.objects', '1000 filas');
+select case when not public then '   ok     fotos: el espacio es privado' else '   FALLA  el espacio de fotos es público' end from storage.buckets where id = 'fisico';
+insert into prueba.fallas select 'fotos públicas' from storage.buckets where public;
+
 -- Administración, Pro y configuración
 select prueba.debe('nadie se hace administrador', 'beto', format('insert into admins (user_id) values (%L)', :'beto'), 'rechazado');
 select prueba.debe('Beto no ve quién administra', 'beto', 'select count(*) from admins', '0');

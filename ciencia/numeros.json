@@ -9,7 +9,8 @@
   "app/cardio.js",
   "app/rachas.js",
   "app/adaptar.js",
-  "app/reparto.js"
+  "app/reparto.js",
+  "app/peso.js"
  ],
  "no_son_ciencia": [
   "SEG_LIBRE",
@@ -580,6 +581,20 @@
     "app/temporada.js": "En 35 estudios, quienes planificaron cuándo hacer ejercicio se movieron más que quienes no."
    },
    "nota": "Mide cuánto ejercicio hace la gente, no cuánto músculo o fuerza gana. El efecto es entre chico y mediano, y por internet fue menor.",
+   "en_app": true
+  },
+  {
+   "id": "cintura",
+   "que": "Medida de cintura en «Peso corporal»",
+   "valor": "Menos de la mitad de la altura",
+   "estado": "fuente",
+   "fuentes": [
+    "nice_cintura"
+   ],
+   "codigo": {
+    "app/peso.js": "const CINTURA = { parte: .5, imcMax: 35 };"
+   },
+   "nota": "Es la recomendación de salud del Reino Unido para adultos. No se muestra con IMC de 35 o más, porque ahí no aplica.",
    "en_app": true
   }
  ]

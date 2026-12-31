@@ -369,6 +369,14 @@ function tempNueva() {
   const cubre = f.modo === 'mix' && f.n > f.mias.length && !falta && !xs.some(x => x.app);
   const foco = app ? `<section class="temp-q"><h2>¿Quieres priorizar algo?</h2><p class="small muted">Opcional, hasta 2. Suman series; con poco tiempo, salen de los demás músculos.</p><div class="fil-chips">${FOCO_GRUPOS.map(g => filChip('tempPon', `foco:${g.n}`, g.n, f.foco.includes(g.n))).join('')}</div></section>` : '';
   const nombre = `<section class="temp-q"><h2><label for="planNom">Nombre de tu plan</label></h2>${nomCampo('planNom', 'planNom', f.nom || '', 'Ej.: Verano fuerte')}<p class="small muted">Opcional. Lo cambias cuando quieras.</p></section>`;
+  // con sus datos ya puestos, el plan llega casi listo: se mira la semana y se empieza. Todo lo demás sigue a un toque
+  if (f.corto) return `<section class="temp-q pers-plan"><p>Armado con tus datos. Míralo y empieza.</p><div class="pers-tags">${[TEMP_OBJ[f.obj][0], TEMP_NIVEL[f.nivel], plural(f.n, 'día', 'días'), f.min ? horasTxt(f.min) : 'Lo que dure', ...lugaresDe(f).map(k => esc(lugarDe(k).n))].map(x => `<span>${x}</span>`).join('')}</div></section>
+    <div class="temp-res"><b>Así queda tu semana</b>${tempSemanaHtml(f, xs)}<p class="small muted">Toca una para ver sus ejercicios.</p></div>
+    <div class="temp-res"><b>Así queda tu plan</b>${tempRuta(t)}</div>
+    ${falta ? `<p class="small ad-falta" role="status">${falta}</p>` : ''}
+    <button class="btn primary block" data-a="tempCrear"${falta ? ' disabled' : ''}>Empezar mi plan</button>
+    <button class="btn ghost block" data-a="tempLargo">Cambiar algo</button>
+    ${fuentesHtml(TEMP_OBJ[f.obj][2].concat('evans2019', 'nippard_series', 'nippard_descarga', 'rogerson2024', 'rauch2020', 'bazvalle2019'))}`;
   return `${edita ? nombre : ''}${q('¿Qué buscas?', Object.entries(TEMP_OBJ).map(([k, x]) => chip('obj', k, x[0])).join(''), TEMP_OBJ[f.obj][1])}
     ${q('¿Hace cuánto entrenas?', Object.entries(TEMP_NIVEL).map(([k, n]) => chip('nivel', k, n)).join(''))}
     ${edita ? '' : `<section class="temp-q"><h2>¿Quién arma tus rutinas?</h2>${Object.entries(TEMP_MODOS).map(([k, [n, d]]) => `<button class="lug-e sem-op${f.modo === k ? ' on' : ''}" data-a="tempPon" data-v="modo:${k}" aria-pressed="${f.modo === k}"><span><b>${n}</b><small>${d}</small></span>${f.modo === k ? '<span class="lug-ok" aria-hidden="true">✓</span>' : ''}</button>`).join('')}</section>
@@ -671,11 +679,11 @@ function planInicio(sola) {
   if (!yaSeSabe()) return '';
   if (!t || !a) {
     // sin rutinas ocupa el lugar de «Hoy»: dos tarjetas pidiendo crear algo confunden
-    const txt = t ? `Fue hasta el ${fechaCorta(tempFin(t))}. Crea el siguiente para seguir avanzando.` : 'Sabrás qué hacer cada semana y cuándo recuperarte.';
+    const txt = t ? `Fue hasta el ${fechaCorta(tempFin(t))}. Crea el siguiente para seguir avanzando.` : persPlanListo() ? 'Ya está casi listo con tus datos.' : 'Sabrás qué hacer cada semana y cuándo recuperarte.';
     // el estudio mide cuánto ejercicio hace la gente, no músculo ni fuerza: no prometer más que eso
-    const dato = t ? '' : '<p class="small muted">En 35 estudios, quienes planificaron cuándo hacer ejercicio se movieron más que quienes no.</p>';
+    const dato = t || persPlanListo() ? '' : '<p class="small muted">En 35 estudios, quienes planificaron cuándo hacer ejercicio se movieron más que quienes no.</p>';
     return `<section class="${sola ? 'hoy-c' : 'inicio-seccion'} plan-crear"><h2>${t ? 'Terminaste tu plan' : 'Crea tu plan de entrenamiento'}</h2><p>${txt}</p>${dato}
-      <div class="temp-bs"><button class="btn${sola ? ' primary' : ''}" data-a="tempAbrir">${t ? 'Crear otro plan' : 'Crear mi plan'}</button>${sola ? '<button class="btn ghost" data-a="rutNew">Solo una rutina</button>' : ''}</div>${t ? '' : fuentesHtml(['peng2022'])}</section>`;
+      <div class="temp-bs"><button class="btn${sola ? ' primary' : ''}" data-a="tempAbrir">${t ? 'Crear otro plan' : persPlanListo() ? 'Ver mi plan' : 'Crear mi plan'}</button>${sola ? '<button class="btn ghost" data-a="rutNew">Solo una rutina</button>' : ''}</div>${dato ? fuentesHtml(['peng2022']) : ''}</section>`;
   }
   const l = lunesHoy(), tipo = semTipo(), desc = tempDescargas(t).find(x => x.l > l);
   const dato = (n, v) => `<span><small class="muted">${n}</small><b>${v}</b></span>`;
@@ -712,8 +720,8 @@ function planVer() {
 }
 const TEMP_ACC = {
   tempAbrir() {
-    const ex = S.guia?.experiencia;
-    const mias = [...new Set(tempRuts().map(r => r.id))].slice(0, DIAS_MAX), hay = mias.length; S.tempF = { form: true, obj: 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, n: hay ? Math.max(hay, Math.min(DIAS_MAX, Math.max(2, tempN()))) : 3, mias, min: hay ? 0 : 60, desc: null, modo: hay ? 'yo' : 'app', foco: [], lugs: [lugarBase()] }; S.tiempoOtro = false; S.lugEd = null; S.lugNuevo = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.pag = 'temporada'; pagIr(0);
+    const ex = persVal('exp'), y = S.yo || {}, lugs = persVal('lugs') || [lugarBase()]; // lo que ya respondió en «Personaliza tu app» no se pregunta de nuevo
+    const mias = [...new Set(tempRuts().map(r => r.id))].slice(0, DIAS_MAX), hay = mias.length; S.tempF = { form: true, obj: persVal('obj') || 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, n: Math.max(hay, y.n || (hay ? Math.min(DIAS_MAX, Math.max(2, tempN())) : 3)), mias, min: y.min ?? (hay ? 0 : 60), desc: null, modo: hay ? 'yo' : 'app', foco: [], lugs, corto: !hay && persPlanListo() }; S.persF = null; S.tiempoOtro = false; S.lugEd = null; S.lugNuevo = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.pag = 'temporada'; pagIr(0);
   },
   tempPon(v) {
     const [c, x] = v.split(':'), f = S.tempF; if (!f) return;
@@ -740,7 +748,7 @@ const TEMP_ACC = {
     const volver = tempCopia(), cambia = tempCambia(f), u = { ...t, obj: f.obj, nivel: f.nivel, sem: f.sem, min: f.min, foco: f.foco, cardio: f.cardio || 0, nom: nomLimpio(f.nom) }, semanas = tempFijar(), sube = { semanas };
     if (otra) { if (t.rut) { META = tempMetas(u); sube.metas = metasPropias(); u.mas = {}; } Object.assign(sube, tempCambiarDias(f, u)); S.temporada = u; S.adapta = tempPartir(f.n); sube.adapta = S.adapta; useDay(S.rut); }
     else if (cambia && t.rut) { delete u.guar; delete u.antes; if (u.rut) u.de = Object.fromEntries(u.rut.map(id => [id, tempDe(t, id)])); META = tempMetas(u); sube.metas = metasPropias(); u.mas = {}; const tocadas = tempRearmar(u); u.hue = tempHuellas(t.rut, tocadas); useDay(S.rut); }
-    sube.temporada = S.temporada = u; S.tempF = null; enCola(() => DB.ajustes.guardar(sube)); rehacerPend(); armarComodin(); S.pag = 'plan'; S.planY = 0; avisoBreve('Plan actualizado', volver);
+    sube.temporada = S.temporada = u; S.tempF = null; persDelPlan({ ...f, lugs: null }); enCola(() => DB.ajustes.guardar(sube)); rehacerPend(); armarComodin(); S.pag = 'plan'; S.planY = 0; avisoBreve('Plan actualizado', volver);
   },
   consNo(v) { const t = S.temporada; if (t) tempGuardar({ ...t, oculta: [...new Set([...(t.oculta || []), v])] }); },
   consPon(v) {
@@ -783,7 +791,7 @@ const TEMP_ACC = {
       if (otro.length || S.rutLugar) sube.rutLugar = S.rutLugar = { ...(S.rutLugar || {}), ...Object.fromEntries(otro) };
       META = tempMetas(f); sube.metas = metasPropias(); sube.semana = S.semana;
     }
-    sube.temporada = S.temporada = t; S.semanas = semanas; S.tempF = null;
+    sube.temporada = S.temporada = t; S.semanas = semanas; S.tempF = null; persDelPlan(f);
     // creado a mitad de semana: los días que ya pasaron no quedan como faltas, y se hace la parte que cabe, un entrenamiento por día
     sube.adapta = S.adapta = tempPartir(f.n); const x = S.adapta, van = x ? x.mapa.filter(l => l.length).length : 0;
     enCola(() => DB.ajustes.guardar(sube)); rehacerPend(); armarComodin(); planVer();

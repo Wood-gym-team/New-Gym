@@ -10,7 +10,7 @@ const serieValida = f => Object.keys(f).every(c => COL_SERIE.has(c)) && entero(f
 
 async function crear(app) {
   const T = { rutinas: new Map(), sesiones: new Map(), series: new Map(), ajustes: new Map() };
-  const ctl = { fallar: {}, colgarApp: false, pedidos: [], errores: [], version: 'prueba-1', falta: null, mudada: false };
+  const ctl = { fallar: {}, colgarApp: false, pedidos: [], errores: [], version: 'prueba-1', falta: null, mudada: false, fotos: new Map() }; // fotos: lo que hay en Storage, por ruta
   // 12 semanas de ejemplo, las mismas del artefacto
   const guardado = {}, w = {};
   vm.runInNewContext(fs.readFileSync(path.join(app, 'datos-demo.js'), 'utf8'), { window: w, crypto: crypto.webcrypto, setTimeout, console,
@@ -23,12 +23,24 @@ async function crear(app) {
   for (const t of ['rutinas', 'sesiones', 'series']) for (const f of Object.values(demo[t])) T[t].set(f.id, { ...f, creado_en: viejo, actualizado_en: viejo, user_id: USUARIO, servidor_en: new Date(hace + n++).toISOString() });
 
   const nube = http.createServer((q, r) => {
-    let b = ''; q.on('data', x => { b += x; }); q.on('end', () => {
+    const ps = []; q.on('data', x => ps.push(x)); q.on('end', () => {
+      const crudo = Buffer.concat(ps), b = crudo.toString();
       const u = new URL(q.url, 'http://x'), t = u.pathname.split('/').pop(), cab = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*', 'Content-Type': 'application/json' };
       if (q.method === 'OPTIONS') { r.writeHead(204, cab); return r.end(); }
       ctl.pedidos.push(`${q.method} ${t}`);
       const dar = (s, o) => { r.writeHead(s, cab); r.end(o == null ? '' : JSON.stringify(o)); };
       if (ctl.fallar[`${q.method} ${t}`]) return dar(ctl.fallar[`${q.method} ${t}`], { message: 'fallo simulado' });
+      const st = u.pathname.match(/^\/storage\/v1\/object\/(.*)$/)?.[1];
+      if (st != null) { // como Storage: solo la carpeta propia, JPG y hasta 2 MB
+        const mia = k => k.startsWith(`${USUARIO}/`), k = st.replace(/^(authenticated\/)?fisico\/?/, '');
+        if (ctl.fallar.storage) return dar(ctl.fallar.storage, { statusCode: '404', message: 'Bucket not found' });
+        if (st === 'list/fisico') return dar(200, [...ctl.fotos.keys()].filter(k => k.startsWith(JSON.parse(b).prefix + '/')).map(k => ({ name: k.split('/')[1] })));
+        if (q.method === 'DELETE') { JSON.parse(b).prefixes.filter(mia).forEach(k => ctl.fotos.delete(k)); return dar(200, []); }
+        if (!mia(k)) return dar(400, { statusCode: '403', message: 'new row violates row-level security policy' });
+        if (q.method === 'POST') { if (q.headers['content-type'] !== 'image/jpeg' || crudo.length > 2097152) return dar(400, { message: 'invalid' }); ctl.fotos.set(k, crudo); return dar(200, { Key: k }); }
+        if (!ctl.fotos.has(k)) return dar(400, { statusCode: '404', message: 'Object not found' });
+        r.writeHead(200, { ...cab, 'Content-Type': 'image/jpeg' }); return r.end(ctl.fotos.get(k));
+      }
       if (t === 'anotar_error') { ctl.errores.push(JSON.parse(b)); return dar(204); }
       if (!T[t]) return dar(200, []);
       if (q.method === 'POST') {

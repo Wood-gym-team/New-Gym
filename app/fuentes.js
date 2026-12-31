@@ -576,6 +576,15 @@ const FUENTES = {
 "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/",
 "c": "texto completo, con un lector de páginas"
 },
+"nice_cintura": {
+"a": "National Institute for Health and Care Excellence 2025",
+"t": "guía de salud",
+"m": "Recomendación oficial para el Reino Unido, no un estudio propio",
+"r": "Pide mantener la cintura bajo la mitad de la altura (menos de 0,5).",
+"l": "No aplica con IMC de 35 o más. Es una señal de riesgo, no un diagnóstico.",
+"u": "https://www.nice.org.uk/guidance/NG246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+"c": "texto completo, con un lector de páginas"
+},
 "nippard_cardio": {
 "a": "Jeff Nippard 2023",
 "t": "recomendación de Jeff Nippard",
@@ -1297,6 +1306,15 @@ const NUMEROS = {
 "n": "Mide cuánto ejercicio hace la gente, no cuánto músculo o fuerza gana. El efecto es entre chico y mediano, y por internet fue menor.",
 "f": [
 "peng2022"
+]
+},
+"cintura": {
+"q": "Medida de cintura en «Peso corporal»",
+"v": "Menos de la mitad de la altura",
+"e": "fuente",
+"n": "Es la recomendación de salud del Reino Unido para adultos. No se muestra con IMC de 35 o más, porque ahí no aplica.",
+"f": [
+"nice_cintura"
 ]
 }
 };

@@ -1,0 +1,24 @@
+{
+ "clave": "nice_cintura",
+ "titulo": "Overweight and obesity management (NG246): Identifying and assessing overweight, obesity and central adiposity",
+ "autores": [
+  "National Institute for Health and Care Excellence"
+ ],
+ "anio": 2025,
+ "revista": "NICE guideline NG246",
+ "cita": "NICE guideline NG246. Recomendación de cintura y altura de 2022",
+ "url": "https://www.nice.org.uk/guidance/NG246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+ "licencia": "NICE: se cita, no se copia",
+ "tipo": "guía de salud",
+ "muestra": "Recomendación oficial para el Reino Unido, no un estudio propio",
+ "resultado": [
+  "Pide mantener la cintura bajo la mitad de la altura (menos de 0,5).",
+  "De 0,4 a 0,49 es saludable; de 0,5 a 0,59, riesgo aumentado; desde 0,6, alto.",
+  "Vale para adultos con IMC bajo 35, de ambos sexos, también con mucha masa muscular.",
+  "Se mide entre la última costilla y la cadera, justo sobre el ombligo, después de botar el aire."
+ ],
+ "limites": "No aplica con IMC de 35 o más. Es una señal de riesgo, no un diagnóstico.",
+ "lectura": "lector",
+ "mapa_postura": [],
+ "otros_enlaces": []
+}

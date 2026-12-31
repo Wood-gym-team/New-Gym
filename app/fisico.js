@@ -1,7 +1,11 @@
 // Fotos de progreso (Francois 2026-12-31: «que ellos puedan subir una foto de su progreso, de su físico, mes a mes o en el tiempo que
 // ellos quieran»). Viven en Progreso: una página con la comparación arriba y todas las fotos abajo, por año.
-// Son privadas: quedan SOLO en este celular, en su propia base (gym-fisico-<cuenta>), y no pasan por DB ni por la nube. Ninguna otra
-// pantalla las muestra; en Progreso se ve cuántas hay, no la foto. Al dibujarlas de nuevo pierden también el lugar que guarda la cámara.
+// Son privadas: viven en el celular, en su propia base (gym-fisico-<cuenta>), y con cuenta suben a un espacio privado de Supabase donde
+// cada persona ve solo las suyas (Francois 2026-12-31: «sí, mejor en la nube… en Supabase»). Ninguna otra pantalla las muestra; en
+// Progreso se ve cuántas hay, no la foto. Al dibujarlas de nuevo pierden también el lugar que guarda la cámara.
+// En la nube, la foto va en Storage y sus datos en ajustes.datos.fotosFis: { id: [día, pose, momento, creada] }. Una eliminada queda
+// como 0 (falta borrarla de Storage) o 1 (ya está). Nunca se quita un id: así otro celular sabe que se eliminó, y si la lista llega
+// vacía por un error no se borra nada.
 // Se carga ANTES que el código principal: usa S, DB, render… solo dentro de funciones.
 const FIS_LADO = 1600, FIS_MINI = 300;
 const FIS_POSES = { frente: 'Frente', lado: 'De lado', espalda: 'Espalda' };
@@ -32,7 +36,7 @@ const fisOrden = xs => xs.sort((a, b) => b.dia.localeCompare(a.dia) || b.creado 
 
 // Lee las de esta cuenta. Lo guardado sin cuenta pasa a la cuenta al entrar, igual que los entrenamientos
 async function fisCargar() {
-  const quien = fisQuien(); if (S.fis?.quien === quien) return;
+  const quien = fisQuien(); if (S.fis?.quien === quien) { fisSync(); return; }
   if (S.fis) { fisSuelta(); S.fis = S.fisF = S.fisV = S.fisElige = S.fisPar = null; }
   try {
     if (quien !== 'invitado' && quien !== 'pruebas') {
@@ -45,7 +49,45 @@ async function fisCargar() {
     S.fis = { quien, lista, fijo: !!fijo };
   } catch (e) { console.warn(e); if (fisQuien() === quien) S.fis = { quien, lista: [], error: true }; }
   if (S.tab === 'progreso') renderFondo();
+  fisSync();
 }
+
+// ---------- La nube ----------
+const fisConNube = () => !!(DB?.fotos && S.fis?.quien === fisQuien() && !S.fis.error && !['invitado', 'pruebas'].includes(S.fis.quien) && DB.estado().usuario?.id === S.fis.quien);
+const fisDatos = x => [x.dia, x.pose, x.mom || null, x.creado];
+function fisAnota(cambio) { S.fotosFis = { ...(S.fotosFis || {}), ...cambio }; const fotosFis = S.fotosFis; return enCola(() => DB.ajustes.guardar({ fotosFis })); }
+const fisPorSubir = () => fisConNube() ? S.fis.lista.filter(x => !x.sube).length : 0;
+// Una a la vez y en orden. Subir va siempre; bajar las que faltan (celular nuevo), solo con la página abierta, para no gastar datos
+let fisAndando = null, fisOtra = false;
+function fisSync() {
+  if (!fisConNube() || navigator.onLine === false) return;
+  if (fisAndando) { fisOtra = true; return; }
+  const quien = S.fis.quien, sigue = () => fisConNube() && S.fis.quien === quien, pinta = () => { if (S.pag === 'fotos') renderFondo(); };
+  fisAndando = (async () => {
+    const nube = () => S.fotosFis || {}, pon = async (y, img) => { await fisPoner(y, img, quien); if (sigue()) S.fis.lista = fisOrden([...S.fis.lista.filter(z => z.id !== y.id), y]); };
+    for (const x of [...S.fis.lista]) { // lo que cambió en otro celular
+      const m = nube()[x.id]; if (!sigue()) return;
+      if (m === 0 || m === 1) { await fisTx('readwrite', (a, b) => { a.delete(x.id); b.delete(x.id); }, quien); if (sigue()) S.fis.lista = S.fis.lista.filter(y => y.id !== x.id); }
+      else if (m && JSON.stringify(m) !== JSON.stringify(fisDatos(x))) await pon({ ...x, dia: m[0], pose: FIS_POSES[m[1]] ? m[1] : x.pose, mom: m[2], creado: m[3] });
+    }
+    pinta();
+    for (const { id } of S.fis.lista.filter(x => !x.sube)) {
+      const img = await fisTx('readonly', (_, b) => b.get(id), quien); if (!sigue()) return; if (!img) continue;
+      await DB.fotos.subir(id, img); if (!sigue()) return;
+      const x = fisDe(id); if (!x) { fisOtra = true; continue; } // se eliminó mientras subía: el 0 ya quedó anotado
+      await pon({ ...x, sube: 1 }); await fisAnota({ [id]: fisDatos(x) }); pinta();
+    }
+    const fuera = Object.keys(nube()).filter(id => nube()[id] === 0 && !fisDe(id)); if (fuera.length && sigue()) { await DB.fotos.borrar(fuera); if (sigue()) await fisAnota(Object.fromEntries(fuera.filter(id => nube()[id] === 0).map(id => [id, 1]))); }
+    const faltan = () => Object.entries(nube()).filter(([id, m]) => Array.isArray(m) && FIS_POSES[m[1]] && !fisDe(id) && !perdidas.has(id)).sort((a, b) => b[1][0].localeCompare(a[1][0])), perdidas = new Set();
+    for (let f; S.pag === 'fotos' && sigue() && (f = faltan()).length;) {
+      const [id, m] = f[0]; S.fisBaja = f.length; pinta();
+      try { const img = await DB.fotos.bajar(id), mini = (await fisDibuja(new Blob([img], { type: 'image/jpeg' })))(FIS_MINI).toDataURL('image/jpeg', .8); if (sigue() && Array.isArray(nube()[id])) await pon({ id, dia: m[0], pose: m[1], mom: m[2], creado: m[3], mini, sube: 1 }, img); }
+      catch (e) { if (![400, 404].includes(e.estado)) throw e; perdidas.add(id); }
+    }
+  })().then(() => { S.fisMal = false; }, e => { S.fisMal = e?.estado !== 0; console.warn(e); fisOtra = false; })
+    .finally(() => { fisAndando = null; S.fisBaja = 0; if (S.tab === 'progreso') renderFondo(); if (fisOtra) { fisOtra = false; fisSync(); } });
+}
+addEventListener('online', () => fisSync());
 
 // La foto grande se lee al mostrarla; mientras, va la chica. Se guardan pocas en memoria
 const fisUrls = new Map();
@@ -89,6 +131,14 @@ function fisPar() {
   const pose = [...new Set(xs.map(x => x.pose))].find(p => xs.filter(x => x.pose === p).length > 1), ys = xs.filter(x => x.pose === pose);
   return ys.length > 1 ? [ys.at(-1), ys[0]] : null;
 }
+// Dónde están guardadas, dicho según el caso: nunca «en tu cuenta» si todavía no subieron
+function fisDonde() {
+  const n = fisPorSubir(), p = t => `<p class="small muted" id="fisDonde">${t}</p>`;
+  if (!fisConNube()) return p('Están solo en este celular: si lo cambias o borras la app, se pierden. Con una cuenta se guardan en la nube.');
+  if (S.fisBaja) return p(`Trayendo tus fotos: ${S.fisBaja === 1 ? 'falta 1' : `faltan ${S.fisBaja}`}…`);
+  if (n) return p(`${S.fisMal ? 'No se pudo subir' : 'Falta subir'} ${plural(n, 'foto', 'fotos')} a tu cuenta. ${S.fisMal ? 'Sigue' : 'Mientras, está'}${n > 1 ? 'n' : ''} en este celular.`);
+  return p('Se guardan en tu cuenta y en la app solo tú las ves.');
+}
 function fisPagina() {
   if (!S.fis) return `<section class="inicio-seccion">${ruedita('Abriendo tus fotos…')}</section>`;
   if (S.fis.error) return '<section class="inicio-seccion"><h2>No se pudieron abrir tus fotos</h2><p class="small muted">Este navegador no deja guardar datos. Si estás en una ventana privada, abre Woodgym en una normal.</p></section>';
@@ -96,13 +146,13 @@ function fisPagina() {
   if (!xs.length) return `<section class="inicio-seccion fis-vacia"><span class="fis-circ">${fisCamara}</span><h2>Mira cómo cambia tu físico</h2>
       <p class="small muted">Súbelas cuando quieras: cada mes, cada semana o cada mañana.</p>
       <button class="btn primary block" data-a="fisAgregar">Agregar foto</button>
-      <p class="small muted">Quedan solo en este celular y nadie más las ve. Si lo cambias o borras la app, se pierden: puedes guardar copias.</p></section>`;
+      ${fisDonde()}</section>`;
   const lado = (x, k) => `<button class="fis-lado${el === k ? ' on' : ''}" data-a="fisElige" data-v="${k}" aria-pressed="${el === k}" aria-label="${k === 'a' ? 'Antes' : 'Después'}: ${fisFecha(x.dia)}. Cambiar esta foto"><span class="fis-marco">${fisImg(x, fisAlt(x))}</span><b>${fisFecha(x.dia)}</b><span class="small muted">Cambiar</span></button>`;
   const anos = []; for (const x of xs) { const m = x.dia.slice(0, 4); if (anos.at(-1)?.m !== m) anos.push({ m, xs: [] }); anos.at(-1).xs.push(x); }
   return `${par ? `<section class="inicio-seccion"><div class="slot-head"><h2>Tu cambio</h2><span class="small muted">${fisEntre(par[0].dia, par[1].dia)}</span></div><div class="fis-par">${lado(par[0], 'a')}${lado(par[1], 'b')}</div></section>`
       : `<section class="inicio-seccion"><h2>Tu primera foto ya está</h2><p class="small muted">Con otra ${xs.length > 1 ? 'en una pose repetida' : 'en la misma pose'}, aquí las verás lado a lado.</p></section>`}
     <button class="btn primary block" data-a="fisAgregar">Agregar foto</button>
-    <p class="small muted">Están solo en este celular: si lo cambias o borras la app, se pierden. Para guardar una copia, abre la foto.${S.fis.fijo ? '' : ' Tu navegador también puede borrarlas si pasas tiempo sin entrar.'}</p>
+    ${fisDonde()}
     <section class="inicio-seccion" id="fisTodas">${el ? `<div class="fis-elige" role="status"><b>Toca la foto que va ${el === 'a' ? 'a la izquierda' : 'a la derecha'}</b><button class="btn ghost" data-a="fisElige" data-v="">Cancelar</button></div>` : ''}
       ${anos.map(({ m, xs }) => `<h3>${m}</h3><div class="fis-rej">${xs.map(x => `<button data-a="fisVer" data-v="${x.id}" aria-label="${fisAlt(x)}"><img src="${x.mini}" alt="" draggable="false"><span>${fisFecha(x.dia).split(' ').slice(0, 2).join(' ')}</span></button>`).join('')}</div>`).join('')}</section>`;
 }
@@ -126,12 +176,16 @@ function fisSheet() {
     ${F.error ? `<p class="small fis-mal" role="alert">${F.error}</p>` : ''}
     <button class="btn primary block" data-a="fisGuardar" ${F.ocupado ? 'disabled' : ''}>${F.ocupado ? 'Guardando…' : F.id ? 'Guardar cambios' : 'Guardar foto'}</button></div></div>`;
 }
+// Abre una imagen y devuelve cómo dibujarla con el lado mayor que se le pida
+async function fisDibuja(archivo) {
+  const url = URL.createObjectURL(archivo), im = new Image();
+  try { im.src = url; await im.decode(); } finally { URL.revokeObjectURL(url); }
+  return lado => { const k = Math.min(1, lado / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); return c; };
+}
 // Se vuelve a dibujar más chica: pesa menos y no lleva los datos de la cámara
 async function fisAbrir(archivo) {
-  const url = URL.createObjectURL(archivo);
   try {
-    const im = new Image(); im.src = url; await im.decode();
-    const dibuja = lado => { const k = Math.min(1, lado / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); return c; };
+    const dibuja = await fisDibuja(archivo);
     const b = await new Promise(r => dibuja(FIS_LADO).toBlob(r, 'image/jpeg', .85)); if (!b) throw new Error('sin imagen');
     const img = await b.arrayBuffer(), mini = dibuja(FIS_MINI).toDataURL('image/jpeg', .8);
     if (S.pag !== 'fotos') return; // se fue mientras se abría
@@ -140,7 +194,6 @@ async function fisAbrir(archivo) {
     S.fisV = null; S.fisF = { img, mini, src: mini, dia: del < hoy ? del : hoy, pose: ult?.pose || 'frente', mom: ult?.mom || null };
     render();
   } catch { avisoBreve('No se pudo abrir esa foto. Prueba con otra.'); }
-  finally { URL.revokeObjectURL(url); }
 }
 const fisArchivo = async x => new File([await fisTx('readonly', (_, b) => b.get(x.id))], `woodgym-${x.dia}-${x.pose}.jpg`, { type: 'image/jpeg' });
 
@@ -156,11 +209,11 @@ const FIS_ACC = {
   fisGuardar() {
     const F = S.fisF; if (!F || F.ocupado) return true;
     const hoy = claveDia(diaNum(new Date())); F.error = !/^\d{4}-\d\d-\d\d$/.test(F.dia) ? 'Elige la fecha de la foto.' : F.dia > hoy ? 'La fecha no puede ser después de hoy.' : null; if (F.error) return;
-    F.ocupado = true; const era = fisDe(F.id), x = { id: F.id || nuevoId(), dia: F.dia, pose: F.pose, mom: F.mom, creado: era?.creado || Date.now(), mini: F.mini };
+    F.ocupado = true; const era = fisDe(F.id), x = { id: F.id || nuevoId(), dia: F.dia, pose: F.pose, mom: F.mom, creado: era?.creado || Date.now(), mini: F.mini, ...(era?.sube ? { sube: 1 } : {}) };
     fisPoner(x, F.img).then(async () => {
-      S.fis.lista = fisOrden([...S.fis.lista.filter(y => y.id !== x.id), x]); S.fisF = null; S.fisV = era ? x.id : null; if (!era) S.fisPar = null;
+      S.fis.lista = fisOrden([...S.fis.lista.filter(y => y.id !== x.id), x]); if (era?.sube) fisAnota({ [x.id]: fisDatos(x) }); S.fisF = null; S.fisV = era ? x.id : null; if (!era) S.fisPar = null;
       if (!S.fis.fijo) S.fis.fijo = !!await navigator.storage?.persist?.().catch(() => false); // que el navegador no las borre solo
-      render(); avisoBreve(era ? 'Cambios guardados.' : 'Foto guardada.');
+      render(); avisoBreve(era ? 'Cambios guardados.' : 'Foto guardada.'); fisSync();
     }).catch(e => { F.ocupado = false; F.error = e?.name === 'QuotaExceededError' ? 'No queda espacio en el celular.' : 'No se pudo guardar. Inténtalo de nuevo.'; render(); });
   },
   fisVer(id) {
@@ -184,8 +237,8 @@ const FIS_ACC = {
     const quien = S.fis.quien;
     fisTx('readonly', (_, b) => b.get(x.id)).then(async img => {
       await fisTx('readwrite', (a, b) => { a.delete(x.id); b.delete(x.id); });
-      S.fis.lista = S.fis.lista.filter(y => y.id !== x.id); S.fisV = null; const par = S.fisPar; if (par?.includes(x.id)) S.fisPar = null; render();
-      avisoBreve('Foto eliminada.', () => fisPoner(x, img, quien).then(() => { if (S.fis?.quien !== quien) return; S.fis.lista = fisOrden([...S.fis.lista, x]); S.fisPar = par; render(); }));
+      S.fis.lista = S.fis.lista.filter(y => y.id !== x.id); if (fisConNube()) { fisAnota({ [x.id]: 0 }); fisSync(); } S.fisV = null; const par = S.fisPar; if (par?.includes(x.id)) S.fisPar = null; render();
+      avisoBreve('Foto eliminada.', () => { const y = { ...x }; delete y.sube; fisPoner(y, img, quien).then(() => { if (S.fis?.quien !== quien) return; S.fis.lista = fisOrden([...S.fis.lista, y]); S.fisPar = par; if (fisConNube()) fisAnota({ [y.id]: fisDatos(y) }); render(); fisSync(); }); }); // vuelve a subir
     }).catch(() => avisoBreve('No se pudo eliminar. Inténtalo de nuevo.'));
     return true;
   },
