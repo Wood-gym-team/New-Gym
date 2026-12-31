@@ -479,6 +479,15 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
     finally { enviandoErr = false; }
   }
 
+  // ---- Notificaciones (ver notificaciones.js) ---------------------------
+  // Se pierden sin señal a propósito: la app vuelve a subirlas la próxima vez que se abre.
+  const avisos = remoto && {
+    llave: () => remoto.avisosLlave(),
+    guardarAparato: ({ endpoint, keys }) => remoto.avisosRpc('guardar_aparato', { endpoint, p256dh: keys.p256dh, auth: keys.auth }),
+    quitarAparato: (endpoint) => remoto.avisosRpc('quitar_aparato', { endpoint }),
+    guardar: (lista, grupo) => remoto.avisosRpc('guardar_avisos', { lista, grupo }),
+  };
+
   // Todo lo de la cuenta (o de este celular, sin cuenta), para descargarlo.
   async function exportar() {
     const datos = { app: 'Woodgym', exportado_en: ahora(), cuenta: usuario ? { email: usuario.email, nombre: usuario.nombre, peso_inicial_kg: usuario.pesoInicialKg, sexo_inicial: usuario.sexoInicial } : null };
@@ -493,7 +502,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
   const fotos = remoto ? { subir: remoto.fotoSubir, bajar: remoto.fotoBajar, borrar: remoto.fotosBorrar } : null;
 
   return {
-    fotos, cuenta, rutinas, sesiones, series, ajustes, app, comentarios, sincronizar, exportar,
+    fotos, cuenta, rutinas, sesiones, series, ajustes, app, comentarios, avisos, sincronizar, exportar,
     estado: () => ({ ...estado, usuario }),
     // f(estado) se llama cada vez que cambia algo (pendientes, sincronizando, error, usuario).
     alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); },

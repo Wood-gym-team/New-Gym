@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Notificaciones: activarlas en Supabase y probarlas en iPhone y Android** (Francois, 2026-12-31). Después de fusionar, pegar `supabase/cambios/0002-avisos.sql` en el SQL Editor (pasos en `docs/notificaciones.md`). Nada se ha mandado todavía a un celular de verdad: mirar que llegue la de prueba, que el descanso llegue con la pantalla bloqueada y que tocarla abra la app. Italo tiene los pasos en el issue #284. Contarle a Italo, también por el cambio en la política de privacidad, donde figura como responsable.
 - [ ] **Activar las fotos en la nube** (2026-12-31): correr `supabase/cambios/0003-fotos-fisico.sql` en Supabase → SQL Editor, **antes o después** de fusionar el PR 282. Sin eso las fotos quedan en el celular y la app lo dice. Después, probar con una cuenta de verdad: aquí se probó con una copia de la base y una nube simulada.
 - [ ] **Personaliza tu app, peso, macros y fotos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Cambia su peso obligatorio al crear la cuenta y su página «Datos personales». Mirar la cámara y las fotos HEIC, «Guardar copia», el teclado con coma en el peso y que una foto aparezca en un segundo celular. Que mire también la política de privacidad, donde figura como responsable.
 - [ ] **Mis metas, Tu Inicio y pantalla encendida: probarlas en iPhone y Android** (Francois, 2026-12-31). Que la pantalla de verdad no se apague al entrenar (en iPhone instalado puede depender de su versión) y que se apague al salir.
@@ -127,6 +128,19 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (hilo «Crear notificaciones de Woodgym», pedido de Francois) · Se publican las notificaciones
+
+- Francois pidió publicarlas («Dale mergea»). Se trajo `main` con el PR 282 y se conservaron los dos cambios; las pruebas completas pasaron con ambos juntos.
+- Hasta que Italo corra el cambio 0002 (issue #284), la app dice «Todavía no están listas». Lo demás está en «Pendientes abiertos».
+- PR 283.
+
+## 2026-12-31 · Claude (hilo «Crear notificaciones de Woodgym», pedido de Francois) · Notificaciones
+
+- Un botón en Cuenta → Notificaciones las prende todas; también se ofrecen al terminar un entrenamiento, y con «Ahora no» no vuelven a salir. La app calcula los avisos y Supabase los manda si siguen siendo ciertos. Máximo uno al día, más el fin del descanso si se salió de la app.
+- Antes se revisaron cinco estudios y Francois eligió solo mensajes propios, sin frases de famosos. Todo en `docs/notificaciones.md`.
+- Base: `supabase/cambios/0002-avisos.sql` (tablas cerradas, todo por funciones). Función nueva `avisos`, que publica el mismo flujo del conector.
+- Queda pendiente: pegar el SQL (Italo, issue #284) y probar en celulares de verdad. El reloj de Supabase (`pg_cron` y `pg_net`) no se pudo probar acá: no viene en el Postgres de las pruebas.
 
 ## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Se publica Personaliza tu app
 

@@ -10,7 +10,7 @@ const serieValida = f => Object.keys(f).every(c => COL_SERIE.has(c)) && entero(f
 
 async function crear(app) {
   const T = { rutinas: new Map(), sesiones: new Map(), series: new Map(), ajustes: new Map() };
-  const ctl = { fallar: {}, colgarApp: false, pedidos: [], errores: [], version: 'prueba-1', falta: null, mudada: false, fotos: new Map() }; // fotos: lo que hay en Storage, por ruta
+  const ctl = { fallar: {}, colgarApp: false, pedidos: [], errores: [], version: 'prueba-1', avisos: { plan: [], vivo: [], prueba: [], aparatos: [] }, falta: null, mudada: false, fotos: new Map() }; // fotos: lo que hay en Storage, por ruta
   // 12 semanas de ejemplo, las mismas del artefacto
   const guardado = {}, w = {};
   vm.runInNewContext(fs.readFileSync(path.join(app, 'datos-demo.js'), 'utf8'), { window: w, crypto: crypto.webcrypto, setTimeout, console,
@@ -42,6 +42,10 @@ async function crear(app) {
         r.writeHead(200, { ...cab, 'Content-Type': 'image/jpeg' }); return r.end(ctl.fotos.get(k));
       }
       if (t === 'anotar_error') { ctl.errores.push(JSON.parse(b)); return dar(204); }
+      if (t === 'avisos') return dar(200, { publica: 'BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXvTBHm4bjyPjs7Vd8pZGH6SRpkNtoIAiw4' });
+      if (t === 'guardar_avisos') { const { lista, grupo } = JSON.parse(b); ctl.avisos[grupo] = lista; return dar(200, lista.length); }
+      if (t === 'guardar_aparato') { ctl.avisos.aparatos.push(JSON.parse(b).endpoint); return dar(204); }
+      if (t === 'quitar_aparato') { const e = JSON.parse(b).endpoint; ctl.avisos.aparatos = ctl.avisos.aparatos.filter(x => x !== e); return dar(204); }
       if (!T[t]) return dar(200, []);
       if (q.method === 'POST') {
         const filas = JSON.parse(b);

@@ -78,6 +78,14 @@ const conCopia = pg => hasta(() => pg.evaluate(async () => {
   const r = await navigator.serviceWorker.getRegistration(); return !!(r && r.active && r.active.state === 'activated' && navigator.serviceWorker.controller);
 }), 'la primera copia');
 
+// Un celular que acepta notificaciones: guarda en window.susc la dirección y cuenta cuántas veces se pidió el permiso
+function conAvisos() {
+  window.susc = null; window.pedidos = 0; window.dira = 'granted'; let permiso = 'default';
+  class N { static get permission() { return permiso; } static async requestPermission() { window.pedidos++; permiso = window.dira; return permiso; } }
+  Object.defineProperty(window, 'Notification', { value: N }); if (!window.PushManager) window.PushManager = class {};
+  const pushManager = { getSubscription: async () => window.susc, subscribe: async o => window.susc = { endpoint: 'https://fcm.googleapis.com/fcm/send/prueba', options: o, toJSON() { return { endpoint: this.endpoint, keys: { p256dh: 'p', auth: 'a' } }; }, unsubscribe: async () => { window.susc = null; return true; } } };
+  Object.defineProperty(navigator, 'serviceWorker', { value: { ready: Promise.resolve({ pushManager }), getRegistration: async () => ({ pushManager }), register: async () => ({ update: async () => {}, addEventListener() {} }), addEventListener() {}, controller: null } });
+}
 const PRUEBAS = {
   // Francois 2026-12-31: en el iPhone, las pestañas quedaron a media pantalla y el fondo cortado. Pasa cuando se desliza el documento:
   // ahora no puede, solo #pagina, y lo fijo va afuera de ella
@@ -2662,6 +2670,90 @@ const PRUEBAS = {
   },
   async 'guarda aunque el celular corte la base local'({ pg }) {
     igual(await pg.evaluate(async () => { window.baseLocal.close(); await DB.ajustes.guardar({ prueba: 1 }); return (await DB.ajustes.leer()).prueba; }), 1, 'dato guardado');
+  },
+  // Notificaciones (Francois, 2026-12-31). El celular y el permiso son simulados: acá no se manda nada
+  'notificaciones: un botón las prende todas y uno las apaga': Object.assign(async ({ pg, s }) => {
+    const A = s.ctl.avisos, texto = () => pg.evaluate(() => document.querySelector('.pagina').innerText);
+    await pg.evaluate(() => { act('tab', 'cuenta'); act('notifAbrir'); });
+    await pg.waitForSelector('[data-a="notifSi"]:not([disabled])');
+    igual(await pg.evaluate(() => document.querySelectorAll('.pagina input, .pagina select').length), 0, 'no hay que elegir nada');
+    igual(A.aparatos.length, 0, 'nada antes de aceptar');
+    await pg.click('[data-a="notifSi"]'); await hasta(() => A.plan.length > 3 && A.aparatos.length === 1, 'subir los avisos');
+    await pg.waitForSelector('[data-a="notifNo"]'); if (!/Están activadas/.test(await texto())) throw new Error('no dice que están activadas');
+    if (A.plan.some(x => !x.zona || !x.titulo || !x.cuerpo)) throw new Error('un aviso sin texto o sin zona');
+    await pg.click('[data-a="notifProbar"]'); await hasta(() => A.prueba.length === 1, 'la de prueba');
+    // un cambio en la semana cambia lo que se va a mandar
+    const antes = JSON.stringify(A.plan); await pg.evaluate(() => { S.semana = [[], [], [], [], [], [], []].map((_, d) => [RUT[d % 3].id]); semGuardar(); });
+    await hasta(() => JSON.stringify(A.plan) !== antes, 'rehacer los avisos');
+    await pg.click('[data-a="notifNo"]'); await hasta(() => A.aparatos.length === 0, 'quitar el celular');
+    await pg.waitForSelector('[data-a="notifSi"]'); igual(await pg.evaluate(() => [notifOn(), window.susc]), [false, null], 'apagadas');
+  }, { antes: conAvisos }),
+  'notificaciones: rechazar el permiso o que la nube no esté lista se explica': Object.assign(async ({ pg, s }) => {
+    s.ctl.fallar['GET avisos'] = 404; const ver = () => pg.evaluate(() => { act('tab', 'cuenta'); act('notifAbrir'); });
+    await ver(); await hasta(() => pg.evaluate(() => /Todavía no están listas/.test(document.querySelector('.pagina').innerText)), 'explicar que falta');
+    igual(await pg.evaluate(() => window.pedidos), 0, 'no gasta el permiso');
+    delete s.ctl.fallar['GET avisos']; await ver(); await pg.waitForSelector('[data-a="notifSi"]:not([disabled])');
+    await pg.evaluate(() => { window.dira = 'denied'; }); await pg.click('[data-a="notifSi"]');
+    await hasta(() => pg.evaluate(() => /Las bloqueaste antes/.test(document.querySelector('.pagina').innerText)), 'explicar cómo desbloquear');
+    igual(s.ctl.avisos.aparatos.length, 0, 'sin permiso no se guarda el celular');
+  }, { antes: conAvisos }),
+  'notificaciones: el descanso se pide al salir y se cancela al volver': Object.assign(async ({ pg, s }) => {
+    const A = s.ctl.avisos, vista = v => pg.evaluate(v => { Object.defineProperty(document, 'visibilityState', { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, v);
+    await pg.evaluate(() => { S.notifF = null; }); await pg.evaluate(() => notifPreparar()); await hasta(() => pg.evaluate(() => !!S.notifF?.llave), 'la llave'); await pg.evaluate(() => act('notifSi')); await hasta(() => A.aparatos.length === 1, 'prender');
+    await vista('hidden'); await espera(300); igual(A.vivo.length, 0, 'sin entrenamiento no pide nada'); await vista('visible');
+    await pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); }); await marcar(pg, 0);
+    await vista('hidden'); await hasta(() => A.vivo.length > 0, 'pedir el descanso');
+    igual(A.vivo.map(x => x.tipo), ['descanso', 'abierto'], 'descanso y entrenamiento abierto');
+    igual(Math.abs(Date.parse(A.vivo[0].cuando) - await pg.evaluate(() => S.restEnd)) < 5, true, 'a la hora justa');
+    await vista('visible'); await hasta(() => A.vivo.length === 0, 'cancelarlo');
+  }, { antes: conAvisos }),
+  // Cientos de semanas distintas, creadas cualquier día, y gente que sigue o no el plan. Se imita lo que hace la nube (avisos_tomar)
+  async 'notificaciones: reglas que nunca se rompen'({ pg }) {
+    const t0 = new Date('2026-12-28T00:00:00').getTime(); let malas = [];
+    for (let dia = 0; dia < 7; dia++) for (const h of [6, 13, 20]) {
+      await pg.clock.setFixedTime(t0 + dia * 864e5 + h * 36e5);
+      malas = malas.concat(await pg.evaluate(() => {
+        let x = 7 + hoyDia() * 100 + new Date().getHours(); const az = n => { x = (x * 1103515245 + 12345) % 2147483648; return Math.floor(x / 2147483648 * n); };
+        const mal = [], rs = RUT.filter(r => !interna(r)), hoy = diaNum(new Date()), nom = rs.map(r => r.name), dias0 = ACTIV;
+        for (let c = 0; c < 25; c++) {
+          S.semana = Array.from({ length: 7 }, () => az(2) ? [rs[az(rs.length)].id] : []); rs.forEach((r, i) => { r.name = az(3) ? nom[i] : 'Entrenamiento larguísimo de pecho, espalda y hombros con un nombre que no termina'; });
+          const l = lunesHoy(), hechos = [0, 1, 2, 3, 4, 5, 6].filter(d => d <= hoyDia() && az(2)).map(d => l + d), sem = new Map(dias0.sem), dias = new Map([...dias0.dias].filter(([n]) => n < l));
+          hechos.forEach(n => dias.set(n, { n: 9, ex: new Set(), mus: {} })); sem.set(l, { dias: new Set(hechos), mus: {} }); ACTIV = { ...dias0, dias, sem };
+          const xs = notifLista(), di = m => mal.length < 4 && mal.push(`${numDia(hoy).getDay()} ${new Date().getHours()}h: ${m}`);
+          if (xs.length > 60) di('más de 60'); if (JSON.stringify(xs).match(/undefined|null|NaN/)) di('texto roto ' + JSON.stringify(xs).match(/.{40}(undefined|null|NaN)/)?.[0]);
+          let ult = 0; xs.forEach(a => { const t = Date.parse(a.cuando), f = new Date(t), m = f.getHours() * 60 + f.getMinutes(); if (t < ult) di('desordenado'); ult = t; if (t <= Date.now()) di('en el pasado'); if (m < 420 || m > 1260) di('de madrugada'); if (a.titulo.length > 80 || a.cuerpo.length > 240) di('largo: ' + a.titulo); });
+          // desde ahora la persona entrena o no cada día, con o sin plan
+          const va = new Set(hechos), con = [...dias.keys()]; for (let n = hoy + 1; n < hoy + 30; n++) if (n < hoy + 7 && az(3) === 0) va.add(n);
+          const n1 = k => Date.parse(k + 'T00:00:00Z') / 864e5, manda = new Map();
+          xs.forEach(a => {
+            const n = diaNum(new Date(a.cuando)), tot = [...new Set([...con, ...va])].filter(k => k < n || k === n && va.has(n));
+            if (a.sin_entrenar_desde && tot.some(k => k >= n1(a.sin_entrenar_desde))) return;
+            if (a.cuenta_desde) { const q = tot.filter(k => k >= n1(a.cuenta_desde)).length; if (q < (a.minimo ?? 0) || q > (a.maximo ?? 99)) return; }
+            if (manda.has(n)) return; manda.set(n, a);
+            const toca = notifRuts(n);
+            if (['hoy', 'salto', 'falta'].includes(a.tipo) && va.has(n)) di(`${a.tipo} un día ya entrenado`);
+            if (a.tipo === 'hoy' && !toca.length) di('«hoy toca» en un día libre');
+            if (['salto', 'falta', 'motiva'].includes(a.tipo) && n < hoy + 7 && toca.length) di(`${a.tipo} con rutina ese día`);
+            if (a.tipo === 'salto') {
+              if (va.has(n - 1)) di('dice que quedó algo que sí hizo'); if (n - lunesNum(n) === 0) di('arrastra la semana pasada');
+              const m = notifMus(notifRuts(n + 1)); if (/hazla hoy/.test(a.cuerpo) && [...notifMus(notifRuts(n - 1))].some(k => m.has(k))) di('sugiere los mismos músculos dos días seguidos');
+            }
+            if (a.tipo === 'falta' && new Set([...va].filter(k => k >= lunesNum(n) && k < n)).size !== metaDias(lunesNum(n)) - 1) di('mal contado lo que falta');
+          });
+          if ([...manda].filter(([n]) => n >= hoy + 7).length > 3) di('insiste demasiado a quien no vuelve');
+        }
+        rs.forEach((r, i) => { r.name = nom[i]; }); ACTIV = dias0; return mal;
+      }));
+    }
+    igual([...new Set(malas)].slice(0, 6), [], 'reglas');
+  },
+  async 'notificaciones: los mensajes de ánimo van cambiando y sirven sin historial'({ pg }) {
+    igual(await pg.evaluate(() => { const n = diaNum(new Date()), ver = () => [0, 7, 14, 21, 28].map(k => notifAnimo(n + k)), a = ver(), x = ACTIV; ACTIV = { dias: new Map(), sem: new Map(), desde: null }; const b = ver(); ACTIV = x;
+      return [new Set(a.map(y => y.titulo)).size > 1, [...a, ...b].every(y => y.titulo && y.cuerpo && y.ruta), b.some(y => /días entrenados|semanas cumpliendo|se nota/.test(y.titulo)), notifAnimo(n).titulo !== notifAnimo(n, 1).titulo]; }), [true, true, false, true], 'mensajes');
+  },
+  async 'notificaciones: tocar una abre lo que dice'({ pg, s }) {
+    await pg.goto(s.url + '?abrir=progreso'); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => S.tab === 'progreso'), 'abrir Progreso');
+    igual(await pg.evaluate(() => location.search), '', 'limpia la dirección'); await pg.evaluate(() => notifIr('entrenamiento')); igual(await pg.evaluate(() => S.tab), 'hoy', 'con la app abierta');
   },
   async 'muchos pedidos (429) no cierran la sesión de la cuenta'({ pg, s }) {
     s.ctl.fallar['POST token'] = 429;

@@ -47,7 +47,7 @@ export class ErrorRemoto extends Error {
 export function crearRemoto({ url, clave, guardarPase, leerPase }) {
   const base = url.replace(/\/+$/, '');
 
-  async function pedir(ruta, { metodo = 'GET', cuerpo, pase, cabeceras = {} } = {}) {
+  async function pedir(ruta, { metodo = 'GET', cuerpo, pase, cabeceras = {}, keepalive = false } = {}) {
     const h = { apikey: clave, ...cabeceras };
     if (pase) h.Authorization = `Bearer ${pase.access_token}`;
     if (cuerpo !== undefined) h['Content-Type'] = 'application/json';
@@ -58,7 +58,7 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
         method: metodo,
         headers: h,
         body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
-        signal: corte.signal,
+        signal: corte.signal, keepalive, // keepalive: termina aunque se cierre la app
       });
       texto = await r.text();
     } catch (e) {
@@ -297,6 +297,18 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     return pedir('/rest/v1/rpc/metricas_uso', { metodo: 'POST', cuerpo: { semanas }, pase });
   }
 
+  // Notificaciones (supabase/functions/avisos y las funciones de avisos de esquema.sql). Error 404: falta activarlas en Supabase.
+  async function avisosLlave() {
+    const r = await pedir('/functions/v1/avisos');
+    if (!r || !r.publica) throw new ErrorRemoto('Falta la llave de las notificaciones', 404, r);
+    return r.publica;
+  }
+  async function avisosRpc(nombre, cuerpo) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    return pedir(`/rest/v1/rpc/${nombre}`, { metodo: 'POST', cuerpo, pase, keepalive: true });
+  }
+
   // Errores de la app: cualquiera con cuenta los anota (sin decir quién); solo un administrador los lee.
   async function anotarError(f) {
     const pase = await paseVigente();
@@ -371,5 +383,5 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
   }
 
   return { crearCuenta, reenviarConfirmacion, paseDeEnlace, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp,
-    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso, anotarError, listarErrores, fotoSubir, fotoBajar, fotosBorrar, fotosVaciar, suscripcion, autorizacion, decidirAutorizacion };
+    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso, anotarError, listarErrores, avisosLlave, avisosRpc, fotoSubir, fotoBajar, fotosBorrar, fotosVaciar, suscripcion, autorizacion, decidirAutorizacion };
 }

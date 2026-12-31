@@ -195,9 +195,9 @@ function bodyContenido() {
 
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
 // Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', datos: 'Personaliza tu app', peso: 'Peso corporal', macros: 'Tus macros', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento', temporada: 'Planificación de entrenamiento', plan: 'Tu plan', ciencia: 'La ciencia de Woodgym', fotos: 'Fotos de progreso', mias: 'Mis metas', orden: 'Tu Inicio' };
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', datos: 'Personaliza tu app', peso: 'Peso corporal', macros: 'Tus macros', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', notif: 'Notificaciones', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento', temporada: 'Planificación de entrenamiento', plan: 'Tu plan', ciencia: 'La ciencia de Woodgym', fotos: 'Fotos de progreso', mias: 'Mis metas', orden: 'Tu Inicio' };
 // páginas que no son de Inicio: en qué pestaña viven
-const PAG_TAB = { plan: 'hoy', temporada: 'hoy', admin: 'cuenta', guia: 'cuenta', aviso: 'cuenta', resumen: 'hoy', ciencia: 'cuenta', fotos: 'progreso', get datos() { return S.persTab || 'inicio'; }, get peso() { return S.pesoTab || 'inicio'; }, get mias() { return S.miasTab || 'inicio'; }, get orden() { return S.iniTab || 'inicio'; } };
+const PAG_TAB = { plan: 'hoy', temporada: 'hoy', admin: 'cuenta', guia: 'cuenta', aviso: 'cuenta', notif: 'cuenta', resumen: 'hoy', ciencia: 'cuenta', fotos: 'progreso', get datos() { return S.persTab || 'inicio'; }, get peso() { return S.pesoTab || 'inicio'; }, get mias() { return S.miasTab || 'inicio'; }, get orden() { return S.iniTab || 'inicio'; } };
 function pagInicio() {
   const k = S.pag, d = cumpDatos();
   const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
@@ -214,8 +214,9 @@ function pagInicio() {
     : k === 'mias' ? miasPagina()
     : k === 'orden' ? iniPagina()
     : k === 'aviso' ? `<section class="inicio-seccion perfil-pag">${avisoContenido()}</section>`
+    : k === 'notif' ? `<section class="inicio-seccion perfil-pag">${notifContenido()}</section>`
     : k === 'guia' ? `<section class="inicio-seccion perfil-pag">${guiaContenido()}</section>`
-    : k === 'resumen' ? `<section class="res-pag${Date.now() - (S.resAbre || 0) < 1500 ? ' entra' : ''}">${resumenHtml(S.finRes, undefined, libPorGuardar() ? libBoton : '')}</section>`
+    : k === 'resumen' ? `<section class="res-pag${Date.now() - (S.resAbre || 0) < 1500 ? ' entra' : ''}">${resumenHtml(S.finRes, undefined, `${libPorGuardar() ? libBoton : ''}${notifOferta()}`)}</section>`
     : k === 'informe' ? `<section class="res-pag">${S.hsVer ? resumenHtml(informeSesion(S.hsVer), '<button class="btn primary block" data-a="hsEditar">Ver detalle y editar</button>', libPorGuardar() ? libBoton : '') : ''}</section>`
     : `<section class="inicio-seccion metas-pag">${metasContenido()}</section>`;
   return `<header class="top top-sesion ed-cab">

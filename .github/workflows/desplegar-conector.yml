@@ -1,4 +1,5 @@
-# Publica el conector de IA (supabase/functions/mcp) en Supabase cuando cambia en main.
+# Publica en Supabase, cuando cambian en main, el conector de IA (supabase/functions/mcp) y el envío de
+# notificaciones (supabase/functions/avisos, ver docs/notificaciones.md).
 # Ver docs/conector-ia.md.
 # Una sola vez en GitHub:
 #   Settings → Environments → New environment "supabase" → Deployment branches: solo main
@@ -54,3 +55,9 @@ jobs:
         # --no-verify-jwt: la función revisa el pase ella misma (withSupabase) y la IA tiene que
         # poder pedir los datos de OAuth sin pase. --use-api: arma la función sin Docker.
         run: supabase functions deploy mcp --remote="${{ steps.datos.outputs.proyecto }}" --no-verify-jwt --use-api --yes
+      - name: Publicar la función avisos
+        if: steps.datos.outputs.listo == 'si'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        # --no-verify-jwt: la llave pública la lee cualquiera y para mandar revisa el pase de la base
+        run: supabase functions deploy avisos --remote="${{ steps.datos.outputs.proyecto }}" --no-verify-jwt --use-api --yes

@@ -20,6 +20,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   index.html           estilos, estado (S), progresión y meta (plan, target), act() (llama al botón, guarda y dibuja), NAV_ACC, render(), ponerRaiz() y #pagina (lo único que se desliza: pagY, pagIr, pagMover), arranque y sincronización
   cuenta.js            pantalla de Cuenta: login, perfil, experiencia, aviso, diseño, tus datos, conector, administrador y modo pruebas
                        (se carga antes que index.html). Cada pantalla lleva sus botones en su tabla …_ACC (ver `act(a, v)` más abajo)
+  notificaciones.js    notificaciones: qué avisos tocan (notifLista, notifVivo, notifAnimo), prenderlas en este celular (notifSuscribir, NOTIF_ACC), subirlas (notifSubir) y su página en Cuenta (notifContenido, notifOferta). Ver docs/notificaciones.md
   foto-perfil.js       foto de perfil de Cuenta: el círculo (fotoBoton), acomodarla, cambiarla o quitarla (fotoSheet, S.fotoF); se guarda chica en ajustes.datos.foto
   personaliza.js       «Personaliza tu app»: qué se pregunta (PERS_DATOS), qué se sabe ya (persVal), el aviso de Inicio (persAviso), el orden de Inicio (persOrden, iniOrden, iniVe) y la página «Tu Inicio» (iniPagina), PERS_ACC
   peso.js              peso corporal con historia: pesoAnota, pesoMini (Inicio), pesoResumen (Progreso), pesoPagina, PESO_ACC
@@ -103,10 +104,11 @@ multimedia/            galería de todas las imágenes del proyecto (capturas, m
 ciencia/               biblioteca: fichas, textos completos con licencia abierta, INDICE.md y numeros.json (ver LEEME.md); se busca con scripts/ciencia.py
 supabase/
   cambios/             cambios de la base numerados, cortos, para pegar solo lo nuevo en Supabase (ver su LEEME.md)
-  esquema.sql          la base completa: tablas rutinas/sesiones/series/ajustes, admins/config_app, comentarios y errores; triggers y permisos (RLS)
+  esquema.sql          la base completa: tablas rutinas/sesiones/series/ajustes, admins/config_app, comentarios, errores y avisos (notificaciones); triggers y permisos (RLS)
   LEEME.md             cómo crear el proyecto Supabase, activar Google y publicar
   respaldo/            respaldar.sh y respaldo.yml: copia diaria cifrada de la base; se activan en un repo PRIVADO aparte (ver su LEEME.md)
   juntar-cuentas.sql   pasa los datos de una cuenta a otra (solo si Google creó un usuario aparte)
+  functions/avisos/    manda las notificaciones: index.ts (llaves y a quién) y push.js (cifrado y firma, sin librerías). Ver docs/notificaciones.md
   functions/mcp/       conector de IA (servidor MCP, Edge Function): index.ts + catalogo.json (GENERADO por armar_catalogo.py). Ver docs/conector-ia.md
 data/
   parecido.json        cómo se hace cada ejercicio, para el porcentaje: articulaciones, ángulo, postura, apoyo y carga, por familia, y lo que cambia en cada uno

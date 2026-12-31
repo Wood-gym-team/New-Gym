@@ -140,6 +140,9 @@ def main():
         en_cuadro(escultura, lado, .84, FONDO).save(ICONOS / f"icono-{lado}.png", optimize=True)
     # Android recorta este en círculo: la escultura entera cabe en la zona segura (80 % del centro).
     en_cuadro(escultura, 512, .60, FONDO).save(ICONOS / "icono-maskable-512.png", optimize=True)
+    # la que pone Android arriba en una notificación: usa solo la forma, en blanco
+    insignia = Image.new("RGBA", escultura.size, (255, 255, 255, 0)); insignia.putalpha(escultura.getchannel("A"))
+    en_cuadro(insignia, 96, .94).save(ICONOS / "insignia.png", optimize=True)
     en_cuadro(escultura, 256, 1).save(ICONOS / "favicon.ico", sizes=[(n, n) for n in (16, 24, 32, 48, 64, 256)])
     escultura.save(OFICIAL / "escultura-transparente.png", optimize=True)
     en_cuadro(escultura, 1024, .84, FONDO).save(OFICIAL / "icono-oscuro-1024.png", optimize=True)
