@@ -137,7 +137,7 @@ function borrarSesion() {
   if (RUT[S.rut] && RUT[S.rut].libre) quitarRutina(S.rut); else resetSession(true);
   try { localStorage.removeItem(claveSes()); } catch {}
   // desde la barra se borra sin moverse de la pantalla en que se está
-  if (S.tab === 'hoy' && !S.home) window.scrollTo(0, 0);
+  if (S.tab === 'hoy' && !S.home) pagIr(0);
   Object.assign(S, { finConf: false, home: true, atrasLista: false });
   enCola(async () => { await recargarRegistro(); renderFondo(); });
   avisoBreve('Entrenamiento borrado');
@@ -297,7 +297,7 @@ const RESUMEN_ACC = {
     const r = RUT[S.rut], ofrecer = r && r.libre && S.logs.length && r.slots.length;
     const res = S.logs.length ? { ...resumenSesion(), retomar: { ...paraRetomar(), t: S.salidaAt || Date.now() } } : null;
     const lib = ofrecer ? { id: r.id, nombre: nombreSugerido(r.slots), orden: libOrden() } : null;
-    terminarSesion(); resetSession(true); S.home = true; window.scrollTo(0, 0);
+    terminarSesion(); resetSession(true); S.home = true; pagIr(0);
     if (lib) S.libGuardar = lib;
     if (res) { res.lib = lib; S.finRes = res; S.tab = 'hoy'; S.pag = 'resumen'; S.resAbre = Date.now(); }
   },
@@ -309,7 +309,7 @@ const RESUMEN_ACC = {
   libSinSeries() {
     const r = RUT[S.rut]; S.finConf = false; if (!r || !r.libre || S.logs.length || !r.slots.length) return;
     const g = { id: r.id, orden: libOrden() }; terminarSesion(); resetSession(true); guardarLibre(g, nombreSugerido(r.slots));
-    S.home = true; window.scrollTo(0, 0);
+    S.home = true; pagIr(0);
   },
   // borrar el entrenamiento en curso, en cualquier momento (Franco 2026-12-27). Sin nada puesto se va al tiro; si no, pregunta
   sesBorrar() {

@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Deslizar sin que se muevan las pestañas: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). El error salió en un iPhone y ahí no se pudo probar. Mirar que las pestañas y el fondo queden quietos al bajar rápido, al abrir y cerrar ventanas, con el teclado y al volver a la app; que la franja de la hora siga igual; y si tocar la hora todavía sube al inicio de la página (puede haberse perdido).
 - [ ] **Nombres de rutinas y del plan: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que al tocar «Nombre» se abra el teclado y no tape «Guardar nombre».
 - [ ] **Foto de perfil: probarla en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que se abran las fotos y la cámara, las fotos HEIC del iPhone y acercar con dos dedos. Que Italo mire también el cambio en la política de privacidad, donde figura como responsable.
 - [ ] **Plan, semana y resumen nuevos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su resumen del 2026-12-22 y 23 y su lista discreta de entrenamientos anteriores del 2026-12-16. Mirar que arrastrar una rutina a otro día no destelle en Android y que la franja de la hora ya no salga gris en iPhone.
@@ -121,6 +122,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (hilo «Corregir error del scroll en Entrenamiento») · las pestañas ya no se van con la página
+
+- Francois mandó una captura de su iPhone: en Entrenamiento, las pestañas estaban a media pantalla y el fondo, cortado. Pidió que no pase nunca ni en ninguna parte.
+- **Qué pasó:** la página iba deslizada unos 566 px, pero las pestañas, el fondo y el encabezado estaban dibujados como si siguiera arriba. El iPhone perdió la cuenta de cuánto se había deslizado el documento. No se pudo repetir fuera de un iPhone, así que no se sabe qué toque exacto lo gatilló.
+- **Qué se hizo:** el documento ya no se desliza. Se desliza `#pagina`, una caja propia, y las pestañas, las barras y las ventanas van afuera. Sin documento que se mueva, lo fijo no tiene con qué correrse. `pagY`, `pagIr` y `pagMover` reemplazan a `scrollY`, `scrollTo` y `scrollBy`, y `ponerRaiz` escribe la pantalla sin rehacer `#pagina`. Se sacaron dos arreglos viejos para cuando el navegador movía la página solo.
+- **Pruebas:** una nueva recorre las pestañas, páginas, Editar rutina, la sesión y ventanas, y `revisar_cortes.cjs` lo mira en todas sus pantallas. Sin cortes nuevos en 320, 360, 390 y 430 px, en Wood y en claro.
+- **Queda pendiente:** probarlo en iPhone y Android.
 
 ## 2026-12-31 · Claude (sesión "Editar nombres de rutinas y plan") · El nombre de una rutina y del plan se cambia a la vista
 

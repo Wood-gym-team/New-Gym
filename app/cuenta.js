@@ -554,7 +554,7 @@ const CUENTA_ACC = {
   async hsAbrir(id) {
     const h = HIST.find(x => x.id === id); if (!h) return;
     S.hsVer = { id, rid: h.rid, nombre: h.nombre, f: h.f, fin: h.fin, notas: h.notas, series: await DB.series.deSesion(id) };
-    S.semHoja = null; S.hsEditar = false; S.pag = 'informe'; S.hsTab = S.tab; window.scrollTo(0, 0); render();
+    S.semHoja = null; S.hsEditar = false; S.pag = 'informe'; S.hsTab = S.tab; pagIr(0); render();
   },
   hsEditar() { S.hsEditar = true; S.mal = null; render(); },
   async hsSalir() { const V = S.hsVer; S.hsVer = null; S.hsEditar = false; S.pag = null; if (V && V.cambio) await enCola(recargarRegistro); render(); },
@@ -578,7 +578,7 @@ const CUENTA_ACC = {
   perfilAbrir(modo) {
     const { pesoKg, alturaCm, sexo } = S.perfil || {};
     S.perfilF = { peso: pesoKg ?? '', altura: alturaCm ?? '', sexo: sexo ?? null, nuevo: modo === 'nuevo', pagina: modo === 'pagina' };
-    if (modo === 'pagina') { S.pag = 'perfil'; window.scrollTo(0, 0); render(); return; }
+    if (modo === 'pagina') { S.pag = 'perfil'; pagIr(0); render(); return; }
     render();
     document.getElementById('perfilPeso')?.focus({ preventScroll: true });
   },
@@ -682,7 +682,7 @@ const CUENTA_ACC = {
   },
   syncAhora() { DB.sincronizar(); render(); },
   // Italo 2026-12-22: página propia, como Editar rutina (la ventana encima parpadeaba en Android)
-  cuentaAdmin() { S.pag = 'admin'; if (!S.uso) usoCargar(); if (!S.err) errCargar(); window.scrollTo(0, 0); render(); },
+  cuentaAdmin() { S.pag = 'admin'; if (!S.uso) usoCargar(); if (!S.err) errCargar(); pagIr(0); render(); },
   usoActualizar() { usoCargar(); render(); },
   errActualizar() { errCargar(); render(); },
   prActualizar() { prCargar(); render(); },
@@ -722,11 +722,11 @@ const AJUSTES_ACC = {
   usoSem(v) { S.usoSem = +v; },
   usoTabla() { S.usoTabla = !S.usoTabla; },
   // opcional por persona (Italo 2026-12-16): el día comodín es un extra y las metas se planifican sin él
-  avisoAbrir() { S.pag = 'aviso'; window.scrollTo(0, 0); },
+  avisoAbrir() { S.pag = 'aviso'; pagIr(0); },
   avisoSw(v) { if (v === 'sonido' || v === 'vibra') { avisoGuardar({ [v]: !avisoCfg()[v] }); avisoCallar(); } },
   avisoDur(v) { avisoGuardar({ veces: +v }); audioListo(); avisoDescanso(); },
   avisoProbar() { audioListo(); avisoDescanso(); },
-  guiaAbrir() { S.pag = 'guia'; window.scrollTo(0, 0); },
+  guiaAbrir() { S.pag = 'guia'; pagIr(0); },
   guiaNivel(v) { if (NIVELES[v]) guiaGuardar({ experiencia: v, ...NIVELES[v].trae }); },
   guiaAyuda(v) { if (AYUDAS[v]) guiaGuardar({ [v]: !conAyuda(v) }); },
 };

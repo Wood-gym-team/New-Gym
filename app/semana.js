@@ -232,14 +232,14 @@ const SEMANA_ACC = {
       if (!S.pendListo) S.comDia = comDia(RUT[k], semVista());
       // el cronómetro parte al entrar al entrenamiento, no con la primera serie (Italo 2026-12-05)
       if (!S.startAt) { S.startAt = Date.now(); S.lastAct = Date.now(); }
-      S.home = false; S.rutVer = null; S.atrasLista = true; window.scrollTo(0, 0);
+      S.home = false; S.rutVer = null; S.atrasLista = true; pagIr(0);
     }
   },
   // botón de Inicio: elegir una rutina o crear una y entrar a la sesión (Italo 2026-12-04)
-  empAbrir() { if (enCurso(S.rut) && RUT[S.rut]) { S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0); return; } S.empVer = true; },
+  empAbrir() { if (enCurso(S.rut) && RUT[S.rut]) { S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; pagIr(0); return; } S.empVer = true; },
   empCerrar() { S.empVer = false; },
   empGo(v) {
-    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; window.scrollTo(0, 0); {
+    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; pagIr(0); {
       const k = +v; if (!RUT[k] || !RUT[k].slots.length) return;
       if (k !== S.rut) { if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup(); S.rut = k; useDay(k); resetSession(true); }
       if (!S.pendListo) S.comDia = comDia(RUT[k], hoyDia());
@@ -249,7 +249,7 @@ const SEMANA_ACC = {
   },
   // entrenamiento libre, sin rutina: parte vacío y se agregan ejercicios sobre la marcha (Italo 2026-12-04)
   empLibre(v) {
-    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; window.scrollTo(0, 0); {
+    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.edSheet = false; pagIr(0); {
       if (S.logs.length || S.sesionId) terminarSesion(); else sacarRecup();
       for (let i = RUT.length - 1; i >= 0; i--) if (RUT[i].libre) RUT.splice(i, 1);
       RUT.push({ id: nuevoId(), name: 'Entrenamiento rápido', libre: true, last: null, slots: [] });

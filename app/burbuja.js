@@ -26,7 +26,7 @@ function fbVista() {
   // ventanas que "Ver punto" sabe volver a abrir, con su desplazamiento interno
   const abierta = S.pag ? `pagina:${S.pag}` : S.cumpVer ? 'cumplimiento' : S.fzaVer ? 'fuerza' : S.bodySheet ? `musculos:${S.bodyMode || ''}` : null;
   const ventanaScroll = sh && sh.querySelector('.sheet') ? Math.round(sh.querySelector('.sheet').scrollTop) : 0;
-  return { pantalla, vista: { tab: S.tab, home: !!S.home, rutina: rut, rutId: rut ? RUT[S.rut].id : null, ventana, abierta, ventanaScroll, scroll: Math.round(scrollY), ancho: innerWidth, alto: innerHeight } };
+  return { pantalla, vista: { tab: S.tab, home: !!S.home, rutina: rut, rutId: rut ? RUT[S.rut].id : null, ventana, abierta, ventanaScroll, scroll: Math.round(pagY()), ancho: innerWidth, alto: innerHeight } };
 }
 // Qué hay bajo el punto marcado, en palabras (botón, título o texto corto)
 function fbElemento(x, y) {
@@ -118,7 +118,7 @@ function fbAccion(a, ev) {
     const x = ev.clientX, y = ev.clientY;
     FB.marcando = false; fbRender(); // se quita la capa para ver qué hay debajo
     const v = fbVista();
-    v.vista.centroX = Math.round(x - innerWidth / 2); v.vista.paginaY = Math.round(y + scrollY);
+    v.vista.centroX = Math.round(x - innerWidth / 2); v.vista.paginaY = Math.round(y + pagY());
     fbAbrir({ ...v, px: x, py: y, x: +(x / innerWidth).toFixed(4), y: +(y / innerHeight).toFixed(4), elemento: fbElemento(x, y) });
   }
   else if (a === 'ocultar') { FB.on = false; FB.menu = false; fbGuardar(); fbRender(); if (S.tab === 'cuenta') render(); }
@@ -209,10 +209,10 @@ const COM_ACC = {
     else if (v.abierta && v.abierta.startsWith('pagina:')) { S.tab = 'inicio'; S.pag = v.abierta.slice(7); if (S.pag === 'metas') { S.metasVer = true; S.metasAntes = JSON.stringify(metasPropias()); } }
     else if (v.abierta && v.abierta.startsWith('musculos:')) { S.bodySheet = true; const m = v.abierta.slice(9); if (m) S.bodyMode = m; }
     render();
-    window.scrollTo(0, v.scroll || 0);
+    pagIr(v.scroll || 0);
     if (v.abierta && v.ventanaScroll) { const sh = [...document.querySelectorAll('#root .sheet-bg .sheet')].pop(); if (sh) sh.scrollTop = v.ventanaScroll; }
     const px = v.centroX != null ? innerWidth / 2 + v.centroX : c.x * innerWidth;
-    const py = v.paginaY != null ? v.paginaY - scrollY : c.y * innerHeight;
+    const py = v.paginaY != null ? v.paginaY - pagY() : c.y * innerHeight;
     FB.ver = { c, px: Math.min(Math.max(14, px), innerWidth - 14), py: Math.min(Math.max(30, py), innerHeight - 10) };
     fbRender();
   },

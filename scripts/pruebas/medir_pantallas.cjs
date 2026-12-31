@@ -28,7 +28,7 @@ const medir = () => {
   const campos = [...caja.querySelectorAll('input:not([type=checkbox]):not([type=range]):not([type=hidden]), select, textarea')].filter(e => e.offsetParent).map(e => parseFloat(getComputedStyle(e).fontSize));
   const slot = document.querySelector('.card[data-slot]');
   return { tamaños: [...tam].sort((a, b) => a - b).join(' '), letras: [...letras].join(', '), 'campos bajo 16 px': `${campos.filter(x => x < 16).length} de ${campos.length}`,
-    pantallas: +(document.documentElement.scrollHeight / innerHeight).toFixed(2), 'se sale de lado': document.documentElement.scrollWidth > innerWidth, ...(slot && !hojas.length ? { 'alto del primer ejercicio': Math.round(slot.getBoundingClientRect().height) } : {}) };
+    pantallas: +(pagEl().scrollHeight / innerHeight).toFixed(2), 'se sale de lado': pagEl().scrollWidth > innerWidth, ...(slot && !hojas.length ? { 'alto del primer ejercicio': Math.round(slot.getBoundingClientRect().height) } : {}) };
 };
 (async () => {
   fs.mkdirSync(SALIDA, { recursive: true });
@@ -42,7 +42,7 @@ const medir = () => {
     if (CSS) await pg.addStyleTag({ content: `@import url("${GOOGLE_SANS}");\n${fs.readFileSync(CSS, 'utf8')}` });
     await espera(900);
     for (const [k, f] of Object.entries(PANTALLAS)) {
-      await pg.evaluate(f); await espera(450); await pg.evaluate(() => scrollTo(0, 0)); await espera(150);
+      await pg.evaluate(f); await espera(450); await pg.evaluate(() => pagIr(0)); await espera(150);
       console.log(k.padEnd(14), JSON.stringify(await pg.evaluate(medir))); await pg.screenshot({ path: path.join(SALIDA, `${k}.png`) });
     }
   } finally { await br.close(); s.cerrar(); }

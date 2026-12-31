@@ -52,7 +52,7 @@ function eaLevantar() {
   if (!ea.el || !ea.el.isConnected) { ea.el = null; return; }
   ea.els = [...document.querySelectorAll('.ed-pagina .card.ed[data-ed]')];
   ea.rects = ea.els.map(x => x.getBoundingClientRect());
-  ea.sy0 = scrollY; ea.tops = ea.rects.map(r => r.top + scrollY); ea.altos = ea.rects.map(r => r.height);
+  ea.sy0 = pagY(); ea.tops = ea.rects.map(r => r.top + pagY()); ea.altos = ea.rects.map(r => r.height);
   ea.k = ea.els.indexOf(ea.el); ea.t = ea.k; ea.activo = true;
   ea.el.classList.add('ed-alzado'); document.body.classList.add('ed-arrastrando');
   lp.suppress = true; if (navigator.vibrate) navigator.vibrate(15);
@@ -63,8 +63,8 @@ const eaOrden = t => { const o = ea.els.map((_, j) => j); o.splice(ea.k, 1); o.s
 function eaMover() {
   ea.raf = 0; if (!ea.activo) return;
   let sigue = false;
-    if (ea.yUlt < 100) { scrollBy(0, -12); sigue = true; } else if (ea.yUlt > innerHeight - 80) { scrollBy(0, 12); sigue = true; }
-    const dy = ea.yUlt - ea.y0 + (scrollY - ea.sy0), k = ea.k, centro = ea.tops[k] + dy + ea.altos[k] / 2;
+    if (ea.yUlt < 100) { pagMover(-12); sigue = true; } else if (ea.yUlt > innerHeight - 80) { pagMover(12); sigue = true; }
+    const dy = ea.yUlt - ea.y0 + (pagY() - ea.sy0), k = ea.k, centro = ea.tops[k] + dy + ea.altos[k] / 2;
     let t = 0; ea.els.forEach((_, j) => { if (j !== k && ea.tops[j] + ea.altos[j] / 2 < centro) t++; });
     if (t !== ea.t && navigator.vibrate) navigator.vibrate(6);
     ea.t = t;

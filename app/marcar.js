@@ -135,7 +135,7 @@ document.addEventListener('pointermove', ev => {
   if (!lp.active) { if (Math.hypot(ev.clientX - lp.x0, ev.clientY - lp.y0) > 8) { lpEnd(); lp.el = null; } return; }
   ev.preventDefault();
   lp.el.style.transform = `translateY(${ev.clientY - lp.y0}px)`;
-  if (ev.clientY < 110) scrollBy(0, -14); else if (ev.clientY > innerHeight - 90) scrollBy(0, 14);
+  if (ev.clientY < 110) pagMover(-14); else if (ev.clientY > innerHeight - 90) pagMover(14);
   const cards = [...document.querySelectorAll('main [data-slot]')].filter(x => x !== lp.el);
   document.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
   let t = cards.find(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });

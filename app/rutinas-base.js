@@ -106,7 +106,7 @@ const BASE_ACC = {
     S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.edNueva = RUT[S.edRut].id; if (S.nuevaCar) carPoner([S.edNueva], S.nuevaCar);
   },
   empNueva() {
-    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; window.scrollTo(0, 0);
+    S.empVer = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; pagIr(0);
     RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true;
     S.empNueva = RUT[S.edRut].id; S.edNueva = S.empNueva; S.edNuevaDia = null;
   },
@@ -129,7 +129,7 @@ const BASE_ACC = {
   baseUsar(v) {
     const dia = S.base?.dia ?? null, r = v === 'armado' ? S.base && baseArmado().rutinas[0] : baseListas()[+v]; if (!r || !r.slots.length) return;
     const nom = nomLimpio(S.base?.nom), ids = guardarRutinas([nom ? { ...r, n: nom } : r]); if (dia != null) { semPoner(ids[0], dia); semGuardar(); S.semDia = dia; avisoBreve(`${RUT.find(x => x.id === ids[0]).name}: listo para el ${SEM_L[dia].toLowerCase()}`); } if (S.nuevaCar) { carPoner(ids, S.nuevaCar); S.carAb = { ...(S.carAb || {}), [S.nuevaCar]: true }; S.semDia = 7; }
-    S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === ids[0]); window.scrollTo(0, 0);
+    S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === ids[0]); pagIr(0);
     setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${ids[0]}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
   },
 };

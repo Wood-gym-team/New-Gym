@@ -271,7 +271,7 @@ const EDITAR_ACC = {
     if (!S.rutDelConf) { S.rutDelConf = true; return; }
     S.rutDelConf = false;
     quitarRutina(k);
-    S.edSheet = false; S.tab = 'hoy'; S.home = true; window.scrollTo(0, 0);
+    S.edSheet = false; S.tab = 'hoy'; S.home = true; pagIr(0);
   },
   // la confirmación ya se limpió arriba
   rutDelNo() {},
