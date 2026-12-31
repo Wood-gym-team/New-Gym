@@ -78,7 +78,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Borrar `app/fotos/` y `scripts/armar_miniaturas.py`**, que ya no se usan, cuando las animaciones lleven unos días publicadas.
 - [ ] **Todos los ejercicios con el muñeco propio** (Franco, 2026-12-25): los 341 del catálogo ya tienen postura medida y animación. Faltan los que se aguantan por tiempo (la app anota repeticiones, no segundos). Plan en `herramientas/muneco-3d/PLAN.md`.
 - [ ] **Italo: mirar la lista de 40 ejercicios nuevos** (2026-12-25): Franco la aprobó entera; falta tu visto bueno. Está en `herramientas/muneco-3d/PLAN.md`, etapa 4.
-- [ ] **Fondo definitivo de la app: Francois e Italo eligen entre Woodgym, Tronco suave y Tronco intenso** (Francois, 2026-12-30). Mientras tanto el oficial es Woodgym (`aplicarFondo` y `FONDOS`). Verlos en iPhone y Android, y decidir si salen Luz de estudio, Listones y Ondas talladas.
+- [ ] **Tronco suave como fondo original: verlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-31), que iba a elegir con él entre los tres. Falta decidir si salen Luz de estudio, Listones y Ondas talladas.
 - [ ] **Probar la sesión en un entrenamiento real, en iPhone y Android** (PR 183, 184 y 195 a 202, fusionados a pedido de Franco sin que conste esa prueba): arrastrar opciones y rutinas, también apoyando un segundo dedo, marcar series, corregir un peso, deslizar para borrar una, agregar un drop, marcar un par en modo avión y ver que suban al volver la señal, que el descanso avise con sonido y vibración, pausar y seguir el cronómetro, terminar y ver el resumen, abrir un entrenamiento anterior. Si algo falla, se vuelve atrás revirtiendo primero el PR 195 (botones) y, si hace falta, el 184 (guardar y marcar) o el 183 (lo que se ve).
 - [x] **Italo: probar los arrastres en su Android** (PR 182; Franco avisó el 2026-12-23 que Italo lo probó y lo aprobó): mover ejercicios en Editar rutina hasta el borde, cambiar A y B, llevar rutinas entre días y «Ordena tus opciones». Avisar si destella o queda en blanco.
 - [ ] **Vidrio: probar en Android** (Franco, 2026-12-11): el PR #132 está en producción desde el 2026-12-11 y Franco lo confirmó en su iPhone (la app instalada se actualizó). Falta que Italo abra la app una vez en su Android con señal; desde ahí se actualiza sola.
@@ -122,6 +122,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (hilo «Poner Tronco suave como fondo original») · Tronco suave es el fondo que viene puesto
+
+- Francois decidió que Tronco suave es el fondo original de Woodgym y el que viene puesto, y pidió publicarlo al tiro. Reemplaza a «Woodgym» (`miel`), que lo era desde el 2026-12-30.
+- Cambia en `aplicarFondo`, va primero en Opciones de diseño y queda guardado en el celular para abrir sin internet (`BASE` de `app/sw.js`). Vale para los seis temas.
+- Quien ya eligió un fondo a mano conserva el suyo, también si eligió «Woodgym».
+- Pendiente: verlo en iPhone y Android y contarle a Italo.
+- Commit: el de este PR.
 
 ## 2026-12-31 · Claude (hilo «Corregir error del scroll en Entrenamiento») · las pestañas ya no se van con la página
 

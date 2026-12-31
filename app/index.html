@@ -25,7 +25,7 @@ function aplicarTema(tema) {
   pintarBarra();
 }
 // La franja de la hora y los encabezados sólidos (--cabeza) toman el tono del fondo: el de los listones (Franco 2026-12-25) o el de las vetas (Francois 2026-12-30)
-const VETAS = ['miel', 'tronco', 'intenso'];
+const VETAS = ['tronco', 'miel', 'intenso'];
 function pintarBarra() {
   const h = document.documentElement, t = TEMAS[h.dataset.theme], f = h.dataset.fondo, madera = h.dataset.acabado === 'vidrio' && (f === 'listones' ? t.madera : VETAS.includes(f) && t.veta);
   document.querySelector('meta[name="theme-color"]').content = madera || t.barra;
@@ -35,9 +35,9 @@ function pintarBarra() {
 // Acabado (Franco 2026-12-24): vidrio, el que viene puesto (2026-12-25), o liso. Se combina con cualquier color del fondo.
 const CLAVE_ACABADO = 'gym-acabado';
 function aplicarAcabado(a) { document.documentElement.dataset.acabado = a === 'liso' ? 'liso' : 'vidrio'; pintarBarra(); }
-// Diseño del fondo con Vidrio: «Woodgym» (miel), el oficial y el que viene puesto (Francois 2026-12-30), Tronco suave o intenso; o los de antes: luz de estudio, listones y ondas (Franco 2026-12-25).
+// Diseño del fondo con Vidrio: Tronco suave, el original y el que viene puesto (Francois 2026-12-31), Tronco intenso o «Woodgym» (miel, 2026-12-30); o los de antes: luz de estudio, listones y ondas (Franco 2026-12-25).
 const CLAVE_FONDO = 'gym-fondo';
-function aplicarFondo(f) { document.documentElement.dataset.fondo = [...VETAS, 'luz', 'listones', 'ondas'].includes(f) ? f : 'miel'; pintarBarra(); }
+function aplicarFondo(f) { document.documentElement.dataset.fondo = [...VETAS, 'luz', 'listones', 'ondas'].includes(f) ? f : 'tronco'; pintarBarra(); }
 let temaInicial, acabadoInicial, fondoInicial;
 try { temaInicial = localStorage.getItem(CLAVE_TEMA); acabadoInicial = localStorage.getItem(CLAVE_ACABADO); fondoInicial = localStorage.getItem(CLAVE_FONDO); } catch {}
 aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInicial);
@@ -2368,8 +2368,8 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ses-barra { background: var(--entero, var(--surface)); } }
 /* ===== Acabado Vidrio (Franco 2026-12-24) =====
    Es el que viene puesto (Franco 2026-12-25) y vale para los cinco fondos; el liso se elige en Opciones de diseño. Tarjetas translúcidas con
-   desenfoque real y borde de luz. Detrás va un dibujo del mismo color, porque sobre un color plano el vidrio no se nota: «Woodgym», el
-   oficial (luz con la veta apenas insinuada), Tronco suave o intenso (Francois 2026-12-30), luz de estudio (solo degradados),
+   desenfoque real y borde de luz. Detrás va un dibujo del mismo color, porque sobre un color plano el vidrio no se nota: Tronco suave, el
+   original (Francois 2026-12-31), Tronco intenso o «Woodgym» (luz con la veta apenas insinuada, 2026-12-30), luz de estudio (solo degradados),
    listones u ondas talladas (Franco 2026-12-25). Son imágenes de app/fondos/, menos la luz de estudio. El fondo va sutil y oscuro a propósito: lo que tiene que lucirse es el vidrio.
    El desenfoque va en Inicio, Entrenamiento, Progreso y Cuenta; la sesión y Editar rutina (muchas filas, fotos y arrastres)
    llevan solo el relleno translúcido. */

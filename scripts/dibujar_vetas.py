@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dibuja los fondos de veta del acabado Vidrio: Woodgym (el que viene puesto), Tronco suave y Tronco intenso (Francois 2026-12-30).
+"""Dibuja los fondos de veta del acabado Vidrio: Tronco suave (el que viene puesto, 2026-12-31), Woodgym y Tronco intenso (Francois 2026-12-30).
 
 Todo sale de fórmulas, sin fotos de nadie: fibras que siguen un flujo, relieve y una luz que cae por la derecha, para que el
 logo (arriba a la izquierda) se lea. Deja en app/fondos/ dos .webp por dibujo y color: el normal y el «-foco», fuera de
