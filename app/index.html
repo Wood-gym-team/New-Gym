@@ -171,22 +171,32 @@ p { margin: 0; }
 :root:is([data-theme="light"], [data-theme="ash"]) .logo::after { background: var(--ink); }
 .logo.apilado { aspect-ratio: 453 / 360; background-image: url(iconos/logo-apilado-madera.webp); } /* Entrar y Crear cuenta: el nombre debajo de la escultura */
 .logo.apilado::after { -webkit-mask-image: url(iconos/logo-apilado-wood.png); mask-image: url(iconos/logo-apilado-wood.png); }
-/* Pantalla de carga (Francois 2026-12-31): el logo sobre el fondo que eligió la persona, sin color propio; se enciende y le pasa una luz
+/* Pantalla de carga (Francois 2026-12-31): el logo sobre el fondo que eligió la persona, sin color propio; se arma y le pasa una luz
    mientras se espera. Lo demás se arma detrás sin verse. Solo mueve transform y opacity: no se traba mientras el celular lee la app. */
 #carga { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
 #carga[hidden] { display: none; }
 #carga:not([hidden]) ~ * { visibility: hidden; }
-#carga .logo { --logo-alto: clamp(132px, 23vh, 176px); animation: carga-entra .7s cubic-bezier(.2, .7, .3, 1) both; }
+/* El logo se arma (Francois 2026-12-31: «más animada… pero elegante y minimalista»): las facetas de la escultura se juntan, las mitades de
+   cada letra de Wood se cierran sobre su corte (corridas a lo largo, las o parecían S) y Gym sube. Cada <i> es un recorte de la misma imagen y parte corrido en --x y --y, tras --d.
+   Al final aparece encima el logo entero, que tapa las uniones, y le pasa una luz mientras se siga esperando. */
+.carga-marca { position: relative; --logo-alto: clamp(132px, 23vh, 176px); }
+.carga-marca > i { position: absolute; inset: 0; animation: carga-pieza .7s cubic-bezier(.16, 1, .3, 1) var(--d) both; }
+.carga-marca > .cm { background: url(iconos/logo-apilado-madera.webp) center / contain no-repeat; }
+.carga-marca > .cw { background: #FFFFFF; -webkit-mask: url(iconos/logo-apilado-wood.png) center / contain no-repeat; mask: url(iconos/logo-apilado-wood.png) center / contain no-repeat; }
+:root:is([data-theme="light"], [data-theme="ash"]) .carga-marca > .cw { background: var(--ink); }
+.carga-marca .logo { animation: carga-entera .15s 1.25s both; }
 .carga-luz { position: absolute; inset: 0; overflow: hidden; -webkit-mask: url(iconos/logo-apilado-madera.webp) center / contain no-repeat, url(iconos/logo-apilado-wood.png) center / contain no-repeat; mask: url(iconos/logo-apilado-madera.webp) center / contain no-repeat, url(iconos/logo-apilado-wood.png) center / contain no-repeat; }
-.carga-luz::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%); transform: translateX(-100%); animation: carga-luz 1.8s ease-in-out .15s infinite; }
+.carga-luz::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%); transform: translateX(-100%); animation: carga-luz 2.2s ease-in-out 1.25s infinite; }
 /* si tarda mucho, lo dice y deja reintentar; sale sin JavaScript, por si es la app la que no abrió */
 .carga-tarda { position: absolute; inset: auto var(--e4) calc(var(--e5) + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; gap: var(--e3); text-align: center; visibility: hidden; opacity: 0; animation: carga-tarda .3s 8s forwards; }
-#carga.sale { pointer-events: none; opacity: 0; transition: opacity .2s ease-in; }
+#carga.sale { pointer-events: none; opacity: 0; transition: opacity .25s ease-in; }
 #carga.sale .carga-tarda { display: none; }
-@keyframes carga-entra { from { opacity: .15; transform: scale(.95); } }
+#carga.sale .carga-marca { transform: scale(1.06); transition: transform .25s ease-in; }
+@keyframes carga-pieza { from { opacity: 0; transform: translate(var(--x), var(--y)); } }
+@keyframes carga-entera { from { opacity: 0; } }
 @keyframes carga-luz { 55%, 100% { transform: translateX(100%); } }
 @keyframes carga-tarda { to { visibility: visible; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { #carga .logo, .carga-luz::before { animation: none; } #carga.sale { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .carga-marca > i { display: none; } .carga-marca .logo, .carga-luz::before { animation: none; } #carga.sale, #carga.sale .carga-marca { transition: none; transform: none; } }
 .top .logo { --logo-alto: calc(38px - 6px * var(--hp)); }
 .top.cab-pestana { justify-content: flex-start; gap: var(--e2); min-height: 48px; }
 .cab-pestana img { width: calc(30px - 4px * var(--hp)); height: calc(30px - 4px * var(--hp)); flex: none; object-fit: contain; }
@@ -2709,7 +2719,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 </style>
 </head>
 <body>
-<div id="carga"><span class="logo apilado" aria-hidden="true"><i class="carga-luz"></i></span><span class="solo-lector" role="status">Cargando…</span><div class="carga-tarda"><p>Está tardando más de lo normal.</p><button class="btn ghost" type="button" onclick="location.reload()">Reintentar</button></div></div>
+<div id="carga"><div class="carga-marca" aria-hidden="true"><i class="cm" style="clip-path:polygon(50.1% 42.8%,50.1% 65.3%,30.9% 65.3%,31.8% 57.5%,31.1% 51.7%,33.1% 45.8%,38.6% 40.8%,40.4% 40%,45.3% 40.6%);--x:-4%;--y:9%;--d:0ms"></i><i class="cm" style="clip-path:polygon(50.1% 42.8%,50.1% 65.3%,69.3% 65.3%,68.4% 57.5%,69.1% 51.7%,67.1% 45.8%,61.6% 40.8%,59.8% 40%,55% 40.6%);--x:4%;--y:9%;--d:0ms"></i><i class="cm" style="clip-path:polygon(40.4% 40%,33.1% 38.6%,21% 38.6%,21% 62.5%,30.9% 65.3%,31.8% 57.5%,31.1% 51.7%,33.1% 45.8%,38.6% 40.8%);--x:-11%;--y:5%;--d:70ms"></i><i class="cm" style="clip-path:polygon(59.8% 40%,67.1% 38.6%,79.2% 38.6%,79.2% 62.5%,69.3% 65.3%,68.4% 57.5%,69.1% 51.7%,67.1% 45.8%,61.6% 40.8%);--x:11%;--y:5%;--d:70ms"></i><i class="cm" style="clip-path:polygon(42.4% 24.4%,47.5% 28.1%,50.1% 28.1%,50.1% 42.8%,45.3% 40.6%,40.4% 40%,33.1% 38.6%,30.9% 38.6%,30.9% 30.6%,40.8% 26.4%);--x:-7%;--y:-4%;--d:170ms"></i><i class="cm" style="clip-path:polygon(57.8% 24.4%,52.8% 28.1%,50.1% 28.1%,50.1% 42.8%,55% 40.6%,59.8% 40%,67.1% 38.6%,69.3% 38.6%,69.3% 30.6%,59.4% 26.4%);--x:7%;--y:-4%;--d:170ms"></i><i class="cm" style="clip-path:polygon(43% -1.4%,44.2% 6.1%,47% 12.2%,47.5% 28.1%,42.4% 24.4%,41.5% 21.1%,37.5% 21.1%,37.5% -1.4%);--x:-8%;--y:-6%;--d:260ms"></i><i class="cm" style="clip-path:polygon(57.2% -1.4%,56.1% 6.1%,53.2% 12.2%,52.8% 28.1%,57.8% 24.4%,58.7% 21.1%,62.7% 21.1%,62.7% -1.4%);--x:8%;--y:-6%;--d:260ms"></i><i class="cm" style="clip-path:polygon(47% 12.2%,53.2% 12.2%,53% 28.1%,47.5% 28.1%);--x:0%;--y:8%;--d:330ms"></i><i class="cm" style="clip-path:polygon(43% -1.4%,57.2% -1.4%,56.1% 6.1%,53.2% 12.2%,47% 12.2%,44.2% 6.1%);--x:0%;--y:-11%;--d:400ms"></i><i class="cw" style="clip-path:polygon(-0.9% 69.4%,21.2% 69.4%,21.2% 78%,-0.9% 94.8%);--x:-1.6%;--y:-3.4%;--d:430ms"></i><i class="cw" style="clip-path:polygon(-0.9% 94.8%,21.2% 78%,21.2% 97.2%,-0.9% 97.2%);--x:1.6%;--y:3.4%;--d:430ms"></i><i class="cw" style="clip-path:polygon(20.3% 69.4%,32.2% 69.4%,32.2% 82.5%,20.3% 91.9%);--x:-1.6%;--y:-3.4%;--d:490ms"></i><i class="cw" style="clip-path:polygon(20.3% 91.9%,32.2% 82.5%,32.2% 97.2%,20.3% 97.2%);--x:1.6%;--y:3.4%;--d:490ms"></i><i class="cw" style="clip-path:polygon(32.2% 69.4%,44.4% 69.4%,44.4% 82.5%,32.2% 91.9%);--x:-1.6%;--y:-3.4%;--d:550ms"></i><i class="cw" style="clip-path:polygon(32.2% 91.9%,44.4% 82.5%,44.4% 97.2%,32.2% 97.2%);--x:1.6%;--y:3.4%;--d:550ms"></i><i class="cw" style="clip-path:polygon(44.4% 69.4%,56.5% 69.4%,56.5% 82.8%,44.4% 91.9%);--x:-1.6%;--y:-3.4%;--d:610ms"></i><i class="cw" style="clip-path:polygon(44.4% 91.9%,56.5% 82.8%,56.5% 97.2%,44.4% 97.2%);--x:1.6%;--y:3.4%;--d:610ms"></i><i class="cm" style="clip-path:polygon(57% 70.8%,73.5% 70.8%,73.5% 101.4%,57% 101.4%);--x:0%;--y:8%;--d:670ms"></i><i class="cm" style="clip-path:polygon(73.5% 70.8%,84.8% 70.8%,84.8% 101.4%,73.5% 101.4%);--x:0%;--y:8%;--d:730ms"></i><i class="cm" style="clip-path:polygon(84.8% 70.8%,100.7% 70.8%,100.7% 101.4%,84.8% 101.4%);--x:0%;--y:8%;--d:790ms"></i><span class="logo apilado"><span class="carga-luz"></span></span></div><span class="solo-lector" role="status">Cargando…</span><div class="carga-tarda"><p>Está tardando más de lo normal.</p><button class="btn ghost" type="button" onclick="location.reload()">Reintentar</button></div></div>
 <div id="root"><div id="pagina"><div></div></div></div>
 
 <script src="errores.js"></script>
@@ -3279,9 +3289,9 @@ const pagEl = () => document.getElementById('pagina');
 const pagY = () => pagEl()?.scrollTop || 0;
 const pagIr = y => { const p = pagEl(); if (p) p.scrollTop = y; };
 const pagMover = dy => pagIr(pagY() + dy);
-// Pantalla de carga (#carga, Francois 2026-12-31). Al abrir la app se ve al menos CARGA_MIN, para que el logo no sea un destello; con un
+// Pantalla de carga (#carga, Francois 2026-12-31). Al abrir la app se ve al menos CARGA_MIN, para que el logo alcance a armarse; con un
 // entrenamiento en curso, al recargar o las veces siguientes se va apenas está todo listo. ponerRaiz() la quita sola.
-const CARGA_MIN = 900;
+const CARGA_MIN = 1600;
 function cargaVer(si) {
   const c = document.getElementById('carga'); if (!c) return;
   if (si) { clearTimeout(cargaVer.t); cargaVer.va = false; c.classList.remove('sale'); c.hidden = false; return; }
@@ -3290,7 +3300,7 @@ function cargaVer(si) {
   const directo = cargaVer.vista || S.sesionId || performance.getEntriesByType('navigation')[0]?.type === 'reload';
   cargaVer.t = setTimeout(() => {
     cargaVer.vista = true; c.classList.add('sale');
-    cargaVer.t = setTimeout(() => { c.hidden = true; c.classList.remove('sale'); cargaVer.va = false; }, 200);
+    cargaVer.t = setTimeout(() => { c.hidden = true; c.classList.remove('sale'); cargaVer.va = false; }, 250);
   }, directo ? 0 : Math.max(0, CARGA_MIN - performance.now()));
 }
 // Pone la pantalla en #root: la página va dentro de #pagina, que no se rehace (conserva dónde estaba), y lo demás, al lado

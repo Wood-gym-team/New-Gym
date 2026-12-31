@@ -130,6 +130,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-31 · Claude (hilo «Crear pantalla de carga», pedido de Francois) · El logo de la carga se arma
+
+- Francois la quiso «más animada… con animación o motion pero elegante y minimalista». Ahora la escultura se arma por sus facetas, cada letra de Wood se cierra sobre su corte, Gym sube y pasa una luz. Son recortes (`clip-path`) de las mismas dos imágenes: no se baja nada nuevo ni se usa una librería.
+- El mínimo al abrir pasa de 0,9 a 1,6 s, lo que tarda en armarse. Lo demás de la entrada de abajo sigue igual. Con «reducir movimiento» el logo sale quieto.
+- PR 285.
+
 ## 2026-12-31 · Claude (hilo «Crear pantalla de carga», pedido de Francois) · Pantalla de carga con el logo
 
 - Francois: «hagamos una pantalla de carga». Antes salía la ruedita de Italo (2026-12-07) en grande; ahora, el logo oficial sobre el fondo de cada persona, que se enciende y le pasa una luz. La ruedita sigue dentro de la app.
