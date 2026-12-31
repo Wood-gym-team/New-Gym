@@ -17,7 +17,10 @@ async function crear(app) {
     localStorage: { getItem: k => guardado[k] ?? null, setItem: (k, v) => { guardado[k] = v; }, removeItem: k => { delete guardado[k]; } } });
   await w.crearDatosDemo();
   const demo = JSON.parse(Object.values(guardado)[0]), hace = Date.now() - 3600e3; let n = 0;
-  for (const t of ['rutinas', 'sesiones', 'series']) for (const f of Object.values(demo[t])) T[t].set(f.id, { ...f, user_id: USUARIO, servidor_en: new Date(hace + n++).toISOString() });
+  // Escritas hace un mes: el entrenamiento de hoy es de las 8:10, y antes de esa hora quedaba escrito «en el futuro». Como gana lo más
+  // nuevo, lo que una prueba borraba volvía solo al sincronizar, según la hora en que corriera (2026-12-31)
+  const viejo = new Date(Date.now() - 30 * 864e5).toISOString();
+  for (const t of ['rutinas', 'sesiones', 'series']) for (const f of Object.values(demo[t])) T[t].set(f.id, { ...f, creado_en: viejo, actualizado_en: viejo, user_id: USUARIO, servidor_en: new Date(hace + n++).toISOString() });
 
   const nube = http.createServer((q, r) => {
     let b = ''; q.on('data', x => { b += x; }); q.on('end', () => {
