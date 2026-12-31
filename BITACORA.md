@@ -128,6 +128,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Auditoría de personalización
+
+- Se recorrió la app con una cuenta nueva y con una de 52 entrenamientos, y se buscó en la web qué hace que alguien siga usando una app así. Seis mejoras, sin construir: (1) proponer días y minutos según lo entrenado, en vez de preguntarlos; (2) el aviso de volver de a poco también en Inicio; (3) marcar ejercicios que gustan y ocultar los que no; (4) una meta propia con número; (5) elegir qué bloques se ven en Inicio; (6) el mes en una página.
+- Fuentes leídas: revisión de 39 artículos sobre apps personalizadas (solo el resumen, Macquarie): mejor efecto con lo que la app registra sola, con evidencia preliminar. 18 estudios de abandono de apps (PMC11694054): cerca del 70 % la deja antes de 100 días. Elegir los ejercicios (PubMed 29016481, solo el resumen; 17 hombres). Meta de pasos propia o de la app (PMC12916092). 61.293 personas y volver tras faltar (Milkman, solo el resumen). 66 estudios de motivación (PMC3441783): sentirse capaz predice entrenar; sobre la autonomía, resultados mixtos.
+- Arreglos chicos vistos: la pantalla se apaga al entrenar; el nombre de la persona no se usa en Inicio; «Experiencia y ayudas» dice «por elegir» al lado de «Personaliza tu app».
+- Pendiente: que Francois elija cuáles se construyen. Van en otro PR.
+- PR 282.
+
 ## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio») · Personaliza tu app, peso, macros y fotos en la nube
 
 Francois aprobó la misión («Para los dos, comienza a trabajar») y pidió que las fotos vayan a Supabase.
