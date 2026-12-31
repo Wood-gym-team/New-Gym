@@ -2435,13 +2435,13 @@ const PRUEBAS = {
     await pg.evaluate(() => { act('tab', 'cuenta'); act('disAbrir', 'menu'); });
     await pg.click('[data-a="disAcabado"][data-v="vidrio"]');
     igual(await pg.evaluate(() => [...document.querySelectorAll('[data-a="disAcabado"]')].map(b => [b.dataset.v, b.getAttribute('aria-pressed')].join())), ['vidrio,true', 'liso,false'], 'queda marcado');
-    // el fondo parte en «Woodgym» (miel); los otros cinco se eligen (Francois 2026-12-30)
+    // el fondo parte en Tronco suave; los otros cinco se eligen (Francois 2026-12-31)
     const fondo = () => pg.evaluate(() => (getComputedStyle(document.body, '::before').backgroundImage.match(/fondos\/([\w-]+)\.webp|gradient/) || []).slice(0, 2).map(x => x || '').pop());
     const barra = () => pg.evaluate(() => { const c = document.querySelector('meta[name="theme-color"]').content; return Object.entries(TEMAS[document.documentElement.dataset.theme]).find(x => x[1] === c)?.[0]; });
-    igual(await fondo(), 'miel-wood', 'parte en el fondo oficial'); igual(await barra(), 'veta', 'con la franja de la hora de su color');
-    igual(await pg.evaluate(() => [...document.querySelectorAll('[data-a="disFondo"]')].map(b => [b.dataset.v, b.getAttribute('aria-pressed')].join())), ['miel,true', 'tronco,false', 'intenso,false', 'luz,false', 'listones,false', 'ondas,false'], 'los seis fondos');
+    igual(await fondo(), 'tronco-wood', 'parte en el fondo original'); igual(await barra(), 'veta', 'con la franja de la hora de su color');
+    igual(await pg.evaluate(() => [...document.querySelectorAll('[data-a="disFondo"]')].map(b => [b.dataset.v, b.getAttribute('aria-pressed')].join())), ['tronco,true', 'miel,false', 'intenso,false', 'luz,false', 'listones,false', 'ondas,false'], 'los seis fondos');
     await pg.click('[data-a="disFondo"][data-v="luz"]'); igual(await pg.evaluate(() => getComputedStyle(document.body, '::before').backgroundImage.startsWith('radial-gradient')), true, 'la luz de estudio no usa imagen'); igual(await barra(), 'barra', 'con la franja de la hora de siempre');
-    await pg.click('[data-a="disFondo"][data-v="tronco"]'); igual(await fondo(), 'tronco-wood', 'Tronco suave');
+    await pg.click('[data-a="disFondo"][data-v="miel"]'); igual(await fondo(), 'miel-wood', 'Woodgym');
     await pg.click('[data-a="disFondo"][data-v="listones"]'); igual(await fondo(), 'tablillas-charcoal', 'los listones del color elegido'); igual(await barra(), 'madera', 'la franja de la hora sigue a la madera');
     await pg.click('[data-a="disFondo"][data-v="ondas"]');
     await pg.selectOption('#temaCuenta', 'light'); await pg.evaluate(() => { act('disCerrar'); act('tab', 'inicio'); });
