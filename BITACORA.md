@@ -129,6 +129,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-31 · Claude (hilo «Crear notificaciones de Woodgym», pedido de Francois) · Se publican las notificaciones
+
+- Francois pidió publicarlas («Dale mergea»). Se trajo `main` con el PR 282 y se conservaron los dos cambios; las pruebas completas pasaron con ambos juntos.
+- Hasta que Italo corra el cambio 0002 (issue #284), la app dice «Todavía no están listas». Lo demás está en «Pendientes abiertos».
+- PR 283.
+
 ## 2026-12-31 · Claude (hilo «Crear notificaciones de Woodgym», pedido de Francois) · Notificaciones
 
 - Un botón en Cuenta → Notificaciones las prende todas; también se ofrecen al terminar un entrenamiento, y con «Ahora no» no vuelven a salir. La app calcula los avisos y Supabase los manda si siguen siendo ciertos. Máximo uno al día, más el fin del descanso si se salió de la app.
