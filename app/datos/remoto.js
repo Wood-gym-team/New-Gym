@@ -310,7 +310,7 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     return pedir('/rest/v1/errores?select=*&order=ultimo_en.desc&limit=30', { pase });
   }
 
-  // ---- Fotos de progreso (Supabase Storage, espacio privado `fisico`; supabase/cambios/0002) ----
+  // ---- Fotos de progreso (Supabase Storage, espacio privado `fisico`; supabase/cambios/0003) ----
   // Cada una en la carpeta de su cuenta: <cuenta>/<foto>.jpg. Las reglas de la base no dejan tocar otra carpeta.
   async function archivo(ruta, opciones = {}, leer = (r) => r.json()) {
     const pase = await paseVigente();

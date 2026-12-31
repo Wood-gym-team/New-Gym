@@ -22,7 +22,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Activar las fotos en la nube** (2026-12-31): correr `supabase/cambios/0002-fotos-fisico.sql` en Supabase → SQL Editor, **antes o después** de fusionar el PR 282. Sin eso las fotos quedan en el celular y la app lo dice. Después, probar con una cuenta de verdad: aquí se probó con una copia de la base y una nube simulada.
+- [ ] **Activar las fotos en la nube** (2026-12-31): correr `supabase/cambios/0003-fotos-fisico.sql` en Supabase → SQL Editor, **antes o después** de fusionar el PR 282. Sin eso las fotos quedan en el celular y la app lo dice. Después, probar con una cuenta de verdad: aquí se probó con una copia de la base y una nube simulada.
 - [ ] **Personaliza tu app, peso, macros y fotos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Cambia su peso obligatorio al crear la cuenta y su página «Datos personales». Mirar la cámara y las fotos HEIC, «Guardar copia», el teclado con coma en el peso y que una foto aparezca en un segundo celular. Que mire también la política de privacidad, donde figura como responsable.
 - [ ] **Auditoría completa con investigación** (Francois, 2026-12-31): cómo hacer que cada persona sienta la app como suya. Viene después de lo de arriba.
 - [ ] **Página «Tu plan» y ventana «Todas»: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que el ícono de carpeta abra la ventana (en su iPhone no pasaba nada y la causa exacta no se pudo reproducir), que la ventana se deslice con 20 rutinas y que arrastrar una dentro de ella no destelle en Android. Probar también una rutina en otro lugar (que vuelva igual la segunda vez) y el calendario del plan.
@@ -135,8 +135,8 @@ Francois aprobó la misión («Para los dos, comienza a trabajar») y pidió que
 - **Personaliza tu app** (`app/personaliza.js`): aviso en Inicio, ocho preguntas de a una y lo que cambia con ellas. Crear la cuenta ya no pregunta peso ni sexo.
 - **Plan casi listo**: con esos datos, la página del plan muestra la semana armada y un botón para empezar. Se probaron 540 combinaciones en cuatro días distintos de la semana: siempre una sesión por día, dentro del tiempo y con el equipo del lugar.
 - **Peso corporal con historia** (`app/peso.js`) y **hábito de macros** (`app/habitos.js`).
-- **Fotos en la nube** (`app/fisico.js`, `app/datos/remoto.js`, `supabase/cambios/0002-fotos-fisico.sql`): la entrada de abajo decía «solo en el celular»; ya no. Los permisos se probaron en un Postgres temporal con 15 pruebas nuevas.
-- **Falta**: correr el cambio 0002, verlo en iPhone y Android, y la auditoría completa.
+- **Fotos en la nube** (`app/fisico.js`, `app/datos/remoto.js`, `supabase/cambios/0003-fotos-fisico.sql`): la entrada de abajo decía «solo en el celular»; ya no. Los permisos se probaron en un Postgres temporal con 15 pruebas nuevas.
+- **Falta**: correr el cambio 0003, verlo en iPhone y Android, y la auditoría completa.
 
 ## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Fotos de progreso y auditoría de la primera vez
 

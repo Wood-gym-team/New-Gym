@@ -541,4 +541,4 @@ create policy fisico_borra on storage.objects for delete to authenticated
   using (bucket_id = 'fisico' and (storage.foldername(name))[1] = (select auth.uid())::text);
 
 -- Este archivo ya incluye los cambios numerados hasta acá
-insert into public.cambios_base (numero, nombre) values (1, 'errores'), (2, 'fotos-fisico') on conflict (numero) do nothing;
+insert into public.cambios_base (numero, nombre) values (1, 'errores'), (3, 'fotos-fisico') on conflict (numero) do nothing;

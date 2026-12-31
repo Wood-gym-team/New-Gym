@@ -1,4 +1,4 @@
--- Cambio 2: fotos de progreso en la nube, privadas. Pegar completo en Supabase → SQL Editor → Run.
+-- Cambio 3: fotos de progreso en la nube, privadas. Pegar completo en Supabase → SQL Editor → Run.
 -- Se puede correr más de una vez. No toca los datos que ya existen.
 begin;
 
@@ -35,5 +35,5 @@ drop policy if exists fisico_borra on storage.objects;
 create policy fisico_borra on storage.objects for delete to authenticated
   using (bucket_id = 'fisico' and (storage.foldername(name))[1] = (select auth.uid())::text);
 
-insert into public.cambios_base (numero, nombre) values (2, 'fotos-fisico') on conflict (numero) do nothing;
+insert into public.cambios_base (numero, nombre) values (3, 'fotos-fisico') on conflict (numero) do nothing;
 commit;
