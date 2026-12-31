@@ -17,7 +17,7 @@ const BASE = [
   'fuentes.js', 'ciencia.js', 'porque.js', 'sesion.js', 'ritmo.js', 'reloj.js', 'segundos.js', 'cardio.js', 'resumen.js', 'notificaciones.js', 'notas.js', 'guardar.js', 'marcar.js',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/google-sans.woff2',
-  'iconos/icono-192.png', 'iconos/insignia.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo-madera.webp', 'iconos/logo-wood.png', 'iconos/logo-apilado-madera.webp', 'iconos/logo-apilado-wood.png', 'iconos/paginas/progreso.webp',
+  'iconos/icono-192.png', 'iconos/insignia.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo-madera.webp', 'iconos/logo-wood.png', 'iconos/paginas/progreso.webp',
   'iconos/paginas/entrenamiento.webp',
   'fondos/tronco-wood.webp', 'fondos/tronco-wood-foco.webp', // el fondo que viene puesto
 ];

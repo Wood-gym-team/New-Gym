@@ -150,6 +150,7 @@ scripts/
   dibujar_fondos.py    dibuja los listones (tablillas-…) y las ondas de app/fondos/ (acabado Vidrio)
   dibujar_vetas.py     dibuja el fondo original, Tronco suave (tronco-…), Woodgym (miel-…) y Tronco intenso (intenso-…) de app/fondos/
   dibujar_montanas.py  dibuja un paisaje para los fondos con imagen (todavía no está en la app)
+  armar_carga.py       pantalla de carga: mete el logo y el fondo en app/index.html y dibuja las imágenes de inicio del iPhone (necesita Pillow)
   armar_logo.py        disenos/logo/oficial/ → íconos, favicon y nombre en app/iconos/ (necesita Pillow y numpy)
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)
