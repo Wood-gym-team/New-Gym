@@ -14,10 +14,10 @@ const BASE = [
   './', 'index.html', 'catalogo.js', 'muneco.js', 'muneco-3d.js', 'muneco-3d-datos.js', 'parecido.js', 'reparto.js', 'armar-rutina.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'errores.js', 'manifest.webmanifest', 'instalar.js', 'cuenta.js', 'foto-perfil.js', 'progreso.js', 'rachas.js', 'inicio.js', 'burbuja.js',
   'ejercicios.js', 'filtros.js', 'temporada.js', 'versiones.js', 'plan.js', 'adaptar.js', 'comodin.js', 'rutinas-base.js',
   'carpetas.js', 'nombres.js', 'semana.js', 'editar-rutina.js', 'arrastrar.js',
-  'fuentes.js', 'ciencia.js', 'porque.js', 'sesion.js', 'ritmo.js', 'reloj.js', 'segundos.js', 'cardio.js', 'resumen.js', 'notas.js', 'guardar.js', 'marcar.js',
+  'fuentes.js', 'ciencia.js', 'porque.js', 'sesion.js', 'ritmo.js', 'reloj.js', 'segundos.js', 'cardio.js', 'resumen.js', 'notificaciones.js', 'notas.js', 'guardar.js', 'marcar.js',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/google-sans.woff2',
-  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo-madera.webp', 'iconos/logo-wood.png', 'iconos/logo-apilado-madera.webp', 'iconos/logo-apilado-wood.png', 'iconos/paginas/progreso.webp',
+  'iconos/icono-192.png', 'iconos/insignia.png', 'iconos/icono-512.png', 'iconos/favicon.ico', 'iconos/logo-madera.webp', 'iconos/logo-wood.png', 'iconos/logo-apilado-madera.webp', 'iconos/logo-apilado-wood.png', 'iconos/paginas/progreso.webp',
   'iconos/paginas/entrenamiento.webp',
   'fondos/tronco-wood.webp', 'fondos/tronco-wood-foco.webp', // el fondo que viene puesto
 ];
@@ -52,6 +52,25 @@ self.addEventListener('activate', (e) => {
     // las fotos viejas de GitHub ya no se usan (2026-12-25): se sacan del celular
     const fotos = await caches.open(FOTOS); for (const k of await fotos.keys()) if (k.url.startsWith('https://raw.githubusercontent.com/')) await fotos.delete(k);
     await self.clients.claim();
+  })());
+});
+
+// Notificaciones (2026-12-31): las manda supabase/functions/avisos y las calcula notificaciones.js.
+const ventanas = async () => (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).filter((c) => { const u = new URL(c.url); return u.href.startsWith(self.registration.scope) && !u.pathname.startsWith(PRUEBAS); });
+self.addEventListener('push', (e) => {
+  let d = {}; try { d = e.data.json(); } catch { /* llegó vacío: igual hay que mostrar algo, si no el celular quita el permiso */ }
+  e.waitUntil((async () => {
+    const etiqueta = d.grupo === 'vivo' ? 'vivo' : 'woodgym';
+    await self.registration.showNotification(d.titulo || 'Woodgym', { body: d.cuerpo || 'Tienes algo nuevo en tu entrenamiento.', tag: etiqueta, renotify: true, lang: 'es', icon: 'iconos/icono-192.png', badge: 'iconos/insignia.png', data: { ruta: d.ruta || 'inicio' }, ...(d.grupo === 'vivo' ? { vibrate: [200, 100, 200] } : {}) });
+    // volvió justo a la app: el descanso ya se ve y suena ahí
+    if (d.grupo === 'vivo' && (await ventanas()).some((c) => c.visibilityState === 'visible')) for (const n of await self.registration.getNotifications({ tag: etiqueta })) n.close();
+  })());
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close(); const ruta = e.notification.data?.ruta || 'inicio';
+  e.waitUntil((async () => {
+    const [c] = await ventanas();
+    if (c) { await c.focus().catch(() => {}); c.postMessage({ abrir: ruta }); } else await self.clients.openWindow(`./?abrir=${encodeURIComponent(ruta)}`);
   })());
 });
 

@@ -36,5 +36,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Revisar
         run: bash scripts/verificar.sh
+      - name: Probar el envío de notificaciones
+        run: node scripts/pruebas/probar_avisos.cjs
       - name: Probar
         run: node scripts/pruebas/probar_app.cjs

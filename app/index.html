@@ -1831,6 +1831,13 @@ body::before {
 .aviso-vol label { display: flex; justify-content: space-between; }
 .aviso-vol input { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); touch-action: pan-y; }
 .aviso-vol.apagado { opacity: .45; }
+/* notificaciones (2026-12-31): la muestra se ve como la pone el celular */
+.notif-m { display: flex; gap: var(--e2); align-items: flex-start; padding: var(--e3); border-radius: var(--r-control); border: 1px solid var(--line); background: var(--vidrio-velo, var(--surface-2)); }
+.notif-m img { border-radius: 8px; flex: none; }
+.notif-m > span { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.notif-m b { font-weight: 600; }
+.notif-of { display: grid; gap: var(--e2); }
+.notif-of .btn-row { margin-top: var(--e2); }
 .guia-fila input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .com-sheet { height: 80vh; height: 80dvh; max-height: 90vh; }
 .com-sheet .com-list { flex: 1 1 0; min-height: 0; max-height: none; }
@@ -2607,6 +2614,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="segundos.js?v=__VERSION__"></script>
 <script src="cardio.js?v=__VERSION__"></script>
 <script src="resumen.js?v=__VERSION__"></script>
+<script src="notificaciones.js?v=__VERSION__"></script>
 <script src="notas.js?v=__VERSION__"></script>
 <script src="guardar.js?v=__VERSION__"></script>
 <script>
@@ -3195,7 +3203,7 @@ async function arrancar(crearDatos) {
     if (EJEMPLO) await sumarEjemplos();
   }
   catch (e) { ponerRaiz(`<p style="padding:24px">No se pudo abrir el registro del celular: ${esc(e.message || e)}</p>`); return; }
-  DB.alCambiar(alCambiarDatos);
+  DB.alCambiar(alCambiarDatos); notifArrancar(); const aviso = notifRuta(); // tocó una notificación con la app cerrada
   // volviendo de Google con el código: termina de entrar (o muestra por qué no se pudo)
   try {
     const u = await DB.cuenta.volverDeGoogle?.();
@@ -3209,7 +3217,7 @@ async function arrancar(crearDatos) {
   const e = DB.estado();
   let invitado = false; try { invitado = localStorage.getItem('gym-invitado-ok') === '1'; } catch {}
   if (!e.usuario && !invitado) { S.pantalla = 'login'; S.loginF = {}; render(); return; }
-  await entrarApp();
+  await entrarApp(); notifIr(aviso);
 }
 
 // La pantalla de Cuenta, el ingreso, el diseño y los ajustes de administrador están en cuenta.js (2026-12-23)
@@ -3225,7 +3233,7 @@ const NAV_ACC = {
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
-const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, NOMBRES_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, PLAN_ACC, VER_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
+const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, NOMBRES_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, PLAN_ACC, VER_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NOTIF_ACC, NAV_ACC);
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;

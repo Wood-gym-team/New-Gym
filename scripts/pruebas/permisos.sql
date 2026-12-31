@@ -91,12 +91,65 @@ select prueba.debe('un mensaje larguísimo se corta', 'beto', 'select anotar_err
 do $$ begin perform prueba.como('beto', format('select anotar_error(%L)', 'e' || g)) from generate_series(1, 520) g; end $$;
 select prueba.debe('nunca hay más de 500', 'adm', 'select count(*) from errores', '500');
 
+-- Notificaciones: nadie lee las tablas, cada uno deja solo lo suyo y sale solo lo que sigue siendo cierto
+\set k80 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB'
+select prueba.debe(q || ' no lee ' || t, q, 'select count(*) from ' || t, 'rechazado') from unnest(array['nadie', 'beto', 'adm']) q, unnest(array['avisos', 'avisos_aparatos', 'avisos_ultimo', 'avisos_llaves']) t;
+select prueba.debe(q || ' no corre ' || f, q, 'select ' || f, 'rechazado') from unnest(array['nadie', 'beto', 'adm']) q, unnest(array['avisos_tomar()', 'avisos_tic()', 'avisos_preparar()', 'avisos_caidos(array[''x''])', 'avisos_dias(gen_random_uuid(), current_date, ''UTC'')']) f;
+select prueba.debe('sin cuenta no se guarda un celular', 'nadie', format('select guardar_aparato(''https://fcm.googleapis.com/fcm/send/a'', %L, ''AAAAAAAAAAAAAAAAAAAAAA'')', :'k80'), 'rechazado');
+select prueba.debe('dirección ajena: ' || u, 'ana', format('select guardar_aparato(%L, %L, ''AAAAAAAAAAAAAAAAAAAAAA'')', u, :'k80'), 'rechazado')
+  from unnest(array['http://fcm.googleapis.com/x', 'https://malo.cl/x', 'https://fcm.googleapis.com.malo.cl/x', 'https://fcm.googleapis.com@malo.cl/x', 'https://169.254.169.254/x', 'https://malo.cl/?.push.apple.com/x']) u;
+select prueba.debe('Ana sin celular no guarda avisos', 'ana', 'select guardar_avisos(''[{"tipo":"hoy","titulo":"x","cuando":"2026-12-31"}]'')', '0');
+select prueba.debe('Ana prende ' || u, 'ana', format('select guardar_aparato(%L, %L, ''AAAAAAAAAAAAAAAAAAAAAA'')', u, :'k80'), '') from unnest(array['https://fcm.googleapis.com/fcm/send/ana', 'https://web.push.apple.com/ana']) u;
+select prueba.debe('Beto prende el suyo', 'beto', format('select guardar_aparato(''https://updates.push.services.mozilla.com/wpush/v2/beto'', %L, ''AAAAAAAAAAAAAAAAAAAAAA'')', :'k80'), '');
+create function prueba.av(tipo text, segundos int, extra jsonb default '{}') returns jsonb language sql as
+  $$ select jsonb_build_object('tipo', tipo, 'titulo', 'Aviso ' || tipo, 'cuando', now() + make_interval(secs => segundos), 'zona', 'America/Santiago') || extra $$;
+-- lo que saldría ahora, como «tipo×celulares»
+create function prueba.salen() returns text language sql as $$ select coalesce(string_agg((x ->> 'tipo') || '×' || jsonb_array_length(x -> 'aparatos'), ' ' order by x ->> 'tipo'), '') from jsonb_array_elements(public.avisos_tomar()) x $$;
+create function prueba.son(que text, r text, esperado text) returns text language plpgsql as $$
+begin if r is not distinct from esperado then return '   ok     ' || que; end if; insert into prueba.fallas values (que); return format('   FALLA  %s: se esperaba «%s» y dio «%s»', que, esperado, r); end $$;
+select prueba.debe('Ana deja dos avisos y uno a 90 días no entra', 'ana', format('select guardar_avisos(%L)', jsonb_build_array(prueba.av('a', 0), prueba.av('b', 3600), prueba.av('c', 90 * 86400))), '2');
+select prueba.debe('Beto no borra los de Ana', 'beto', 'select guardar_avisos(''[]'')', '0');
+select prueba.son('sale solo el que toca, a los dos celulares', prueba.salen(), 'a×2');
+select prueba.son('no sale dos veces', prueba.salen(), '');
+select prueba.debe('Ana deja otro para hoy', 'ana', format('select guardar_avisos(%L)', jsonb_build_array(prueba.av('a', 0))), '1');
+select prueba.son('del plan, uno al día', prueba.salen(), '');
+select prueba.debe('un descanso', 'ana', format('select guardar_avisos(%L, ''vivo'')', jsonb_build_array(prueba.av('desc', 0))), '1');
+select prueba.son('el descanso no cuenta en ese límite', prueba.salen(), 'desc×2');
+select prueba.debe('un descanso que se canceló', 'ana', format('select guardar_avisos(%L, ''vivo'')', jsonb_build_array(prueba.av('desc', 0))), '1');
+select prueba.debe('se cancela', 'ana', 'select guardar_avisos(''[]'', ''vivo'')', '0');
+select prueba.son('cancelado no sale', prueba.salen(), '');
+-- Ana tiene una serie anotada hoy (la de «Datos de entrenamiento»); Beto, las suyas. Acá se miran las condiciones con Beto
+set session_replication_role = replica;
+truncate avisos_ultimo; update series set borrado = false, drop_de = null, hecha_en = now() where user_id = :'beto';
+select prueba.debe('Beto ya entrenó', 'beto', format('select guardar_avisos(%L)', jsonb_build_array(prueba.av('hoy', 0, jsonb_build_object('sin_entrenar_desde', (now() at time zone 'America/Santiago')::date)))), '1');
+select prueba.son('no se le recuerda', prueba.salen(), '');
+update series set hecha_en = now() - interval '3 days' where user_id = :'beto';
+set session_replication_role = default;
+select prueba.debe('Beto no ha entrenado hoy', 'beto', format('select guardar_avisos(%L)', jsonb_build_array(prueba.av('hoy', 0, jsonb_build_object('sin_entrenar_desde', (now() at time zone 'America/Santiago')::date)))), '1');
+select prueba.son('se le recuerda', prueba.salen(), 'hoy×1');
+truncate avisos_ultimo;
+select prueba.debe('con cuántos días lleva', 'beto', format('select guardar_avisos(%L)', jsonb_build_array(
+  prueba.av('uno', 0, jsonb_build_object('cuenta_desde', current_date - 6, 'minimo', 1, 'maximo', 1)), prueba.av('dos', 0, jsonb_build_object('cuenta_desde', current_date - 6, 'minimo', 2)))), '2');
+select prueba.son('sale el que calza', prueba.salen(), 'uno×1');
+truncate avisos_ultimo;
+select prueba.debe('uno que quedó viejo', 'beto', format('select guardar_avisos(%L)', jsonb_build_array(prueba.av('viejo', 0))), '1');
+update avisos set cuando = now() - interval '4 hours';
+select prueba.son('no sale atrasado', prueba.salen(), '');
+select prueba.debe('Beto entra en el celular de Ana', 'beto', format('select guardar_aparato(''https://web.push.apple.com/ana'', %L, ''AAAAAAAAAAAAAAAAAAAAAA'')', :'k80'), '');
+select prueba.debe('Beto no quita el otro de Ana', 'beto', 'select quitar_aparato(''https://fcm.googleapis.com/fcm/send/ana'')', '');
+select prueba.son('cada celular queda con una sola persona', (select string_agg(u.email || n, ' ' order by u.email) from (select user_id, count(*) n from avisos_aparatos group by 1) a join auth.users u on u.id = a.user_id), 'ana@prueba1 beto@prueba2');
+select prueba.debe('Beto deja un aviso', 'beto', format('select guardar_avisos(%L)', jsonb_build_array(prueba.av('z', 3600))), '1');
+select prueba.debe('Beto apaga ' || u, 'beto', format('select quitar_aparato(%L)', u), '') from unnest(array['https://web.push.apple.com/ana', 'https://updates.push.services.mozilla.com/wpush/v2/beto']) u;
+select prueba.son('sin celulares no quedan avisos', (select count(*)::text from avisos where user_id = :'beto'), '0');
+select prueba.son('las llaves se crean una vez', (select avisos_preparar('p1', 's1', 'https://x') ->> 'publica') || (select avisos_preparar('p2', 's2', 'https://y') ->> 'publica'), 'p1p1');
+do $$ begin perform avisos_tic(); end $$;
+
 -- Borrar la cuenta
 select prueba.debe('sin cuenta no se borra nada', 'nadie', 'select borrar_mi_cuenta()', 'rechazado');
 select prueba.debe('Ana borra su cuenta', 'ana', 'select borrar_mi_cuenta()', '');
 select prueba.debe('Beto conserva lo suyo', 'beto', 'select count(*) from series', '1');
 insert into prueba.fallas select 'quedan datos de Ana' where exists (select 1 from auth.users where email = 'ana@prueba')
-  or exists (select 1 from series where user_id = :'ana') or exists (select 1 from comentarios) or exists (select 1 from suscripciones);
+  or exists (select 1 from series where user_id = :'ana') or exists (select 1 from comentarios) or exists (select 1 from suscripciones) or exists (select 1 from avisos_aparatos) or exists (select 1 from avisos);
 select case when exists (select 1 from prueba.fallas where que = 'quedan datos de Ana') then '   FALLA  quedan datos de Ana' else '   ok     no queda nada de Ana' end;
 
 select count(*) = 0 as bien, count(*) as n from prueba.fallas \gset

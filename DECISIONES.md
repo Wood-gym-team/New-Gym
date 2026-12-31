@@ -24,6 +24,13 @@
 - No suma series a ningún músculo y no cambia las metas. Progreso muestra los minutos por semana junto a la recomendación de la OMS, que no es una meta de la app (lo propuso Claude).
 - En el plan va al final, después de las pesas, y es opcional: «¿Cardio al final?» parte en No (lo propuso Claude; Jeff Nippard recomienda las pesas primero). Fuentes en `ciencia/numeros.json`.
 
+## Notificaciones (Francois, 2026-12-31)
+
+- **Un solo botón las prende todas**, sin elegir por tipo («va a ser muy engorroso»). Quien acepta recibe cualquier aviso que se decida mandar.
+- **Son para que la gente vuelva y use más la app:** recordar el entrenamiento y motivar. Los motivacionales llevan frases de famosos del fitness, solo si de verdad las dijeron. Él las ve antes de publicar.
+- Propuesto por Claude: máximo una al día, a qué hora va cada una, mezclar las frases con logros de la persona, y ofrecerlas al terminar un entrenamiento. El estudio y las fuentes: `docs/notificaciones.md`.
+- Widgets y entrenamiento en vivo con la pantalla bloqueada: con la App Store.
+
 ## «Tu plan» y «Todas» (Francois, 2026-12-31)
 
 - **Todo el plan va en su propia página, «Tu plan»** (Francois: «prefiero tener una página para concentrar toda la información del plan en ella»). En Entrenamiento queda un solo bloque que la abre, y el de Inicio también lleva ahí. Reemplaza «sin parte aparte» del 2026-12-29.

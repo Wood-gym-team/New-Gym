@@ -313,7 +313,7 @@ function viewCuenta() {
       ${fotoBoton()}
     </section>
     ${cuentaGrupo('Tú', [perfilFila(), guiaFila(), iaFila()])}
-    ${cuentaGrupo('La app', [avisoFila(), disenoFila(), cuentaFila('pag', 'La ciencia de Woodgym', 'De dónde sale cada número', { v: 'ciencia' }), comentariosFila()])}
+    ${cuentaGrupo('La app', [notifFila(), avisoFila(), disenoFila(), cuentaFila('pag', 'La ciencia de Woodgym', 'De dónde sale cada número', { v: 'ciencia' }), comentariosFila()])}
     ${cuentaGrupo('Tus datos', datosFilas())}
     ${cuentaGrupo('Administrador', [adminFila()])}
     <footer class="cuenta-pie">
@@ -540,7 +540,7 @@ const CUENTA_ACC = {
     const B = S.borrarF; if (!B || B.ocupado) return;
     B.ocupado = true; B.error = null; render();
     try {
-      await cola; await DB.cuenta.borrar();
+      await cola; await DB.cuenta.borrar(); await notifApagar();
       try { localStorage.removeItem('gym-invitado-ok'); } catch {}
       location.reload();
     } catch (err) {
@@ -678,7 +678,7 @@ const CUENTA_ACC = {
   async lgSalir() {
     if (S.logs.length && !confirmarSalida()) return;
     try { localStorage.removeItem('gym-invitado-ok'); } catch {}
-    await cola; await DB.cuenta.salir(); location.reload();
+    await cola; await notifApagar(); await DB.cuenta.salir(); location.reload();
   },
   syncAhora() { DB.sincronizar(); render(); },
   // Italo 2026-12-22: página propia, como Editar rutina (la ventana encima parpadeaba en Android)
