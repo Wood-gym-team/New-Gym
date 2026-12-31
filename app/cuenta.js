@@ -310,7 +310,7 @@ function viewCuenta() {
       ${fotoBoton()}
     </section>
     ${cuentaGrupo('Tú', [datosFila(), guiaFila(), iaFila()])}
-    ${cuentaGrupo('La app', [avisoFila(), disenoFila(), cuentaFila('pag', 'La ciencia de Woodgym', 'De dónde sale cada número', { v: 'ciencia' }), comentariosFila()])}
+    ${cuentaGrupo('La app', [avisoFila(), disenoFila(), iniFila(), cuentaFila('pag', 'La ciencia de Woodgym', 'De dónde sale cada número', { v: 'ciencia' }), comentariosFila()])}
     ${cuentaGrupo('Tus datos', datosFilas())}
     ${cuentaGrupo('Administrador', [adminFila()])}
     <footer class="cuenta-pie">

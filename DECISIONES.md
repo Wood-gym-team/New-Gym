@@ -44,6 +44,14 @@
 - **La altura sirve para una sola cosa**: la medida de cintura saludable, menos de la mitad de la altura (NICE, `ciencia/fichas/nice_cintura.json`). Con IMC de 35 o más no se muestra, porque ahí no aplica.
 - **Peso corporal con historia**: un número por día, en Progreso. El último es el que usan dominadas y fondos. Sin verde ni rojo: subir o bajar es bueno o malo según lo que cada persona busca.
 
+## Mis metas y Tu Inicio (Francois, 2026-12-31: «4 y 5», de la lámina de seis mejoras)
+
+- **Cada persona se pone su propia meta con un número**: kilos, repeticiones o segundos en un ejercicio, su peso, o juntar días entrenados. Se actualiza sola con lo que registra.
+- Propuesto por Claude: hasta tres a la vez, para no llenar Inicio; ahí salen solo si hay una, y una cumplida se ve por una semana. Se crean en Progreso → Mis metas. Woodgym no propone el número ni promete una fecha, porque ningún estudio dice cuánto va a subir cada persona.
+- **Una meta de bajar de peso no puede quedar bajo lo saludable** (Claude): un IMC de 18,5 para su altura (NICE, `ciencia/numeros.json`). Si no se sabe la altura, no se puede revisar.
+- **Cada persona elige qué ve en Inicio y en qué orden**, desde «Ordenar mi Inicio» o Cuenta → Tu Inicio. «Qué te toca hoy» va siempre primero. Mientras no toque nada, manda su objetivo.
+- **La pantalla no se apaga con el entrenamiento a la vista** (Claude, visto en la auditoría). En pausa o fuera de la sesión, sí.
+
 ## Hábito de macros (Francois, 2026-12-31)
 
 - **Se marca con un toque si se cumplieron los macros del día** (Francois: «no de macronutriente como nutricionista… sino solamente el número, o el hábito»). Los gramos son opcionales. **Woodgym no calcula macros ni recomienda dietas.**

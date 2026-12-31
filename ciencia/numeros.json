@@ -596,6 +596,20 @@
    },
    "nota": "Es la recomendación de salud del Reino Unido para adultos. No se muestra con IMC de 35 o más, porque ahí no aplica.",
    "en_app": true
+  },
+  {
+   "id": "peso_minimo",
+   "que": "Mínimo de una meta de bajar de peso en «Mis metas»",
+   "valor": "IMC de 18,5 para la altura de la persona",
+   "estado": "fuente",
+   "fuentes": [
+    "nice_cintura"
+   ],
+   "codigo": {
+    "app/metas-mias.js": "const IMC_MIN = 18.5;"
+   },
+   "nota": "Es donde parte el peso saludable de un adulto según la guía. Solo se revisa si se conoce la altura. Woodgym no propone cuánto pesar.",
+   "en_app": true
   }
  ]
 }

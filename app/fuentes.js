@@ -1316,5 +1316,14 @@ const NUMEROS = {
 "f": [
 "nice_cintura"
 ]
+},
+"peso_minimo": {
+"q": "Mínimo de una meta de bajar de peso en «Mis metas»",
+"v": "IMC de 18,5 para la altura de la persona",
+"e": "fuente",
+"n": "Es donde parte el peso saludable de un adulto según la guía. Solo se revisa si se conoce la altura. Woodgym no propone cuánto pesar.",
+"f": [
+"nice_cintura"
+]
 }
 };

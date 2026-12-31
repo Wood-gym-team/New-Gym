@@ -241,3 +241,19 @@ function horaGuardar() {
   else if (S.salidaAt) { S.salidaAt = null; }
 }
 const swElapsed = () => !S.startAt ? 0 : Math.max(0, Math.round(((S.pausedAt || Date.now()) - S.startAt - (S.pausedTotal || 0)) / 1000));
+
+// Con el entrenamiento a la vista, la pantalla no se apaga sola (2026-12-31). Al salir, al terminar o en pausa vuelve a lo
+// normal, para no gastar batería. El celular la suelta al cambiar de app: se pide de nuevo al volver. Si no se puede, no pasa nada.
+let vivaPide = false, viva = null;
+async function pantallaViva(si = vivaPide) {
+  vivaPide = !!si && !S.pausedAt;
+  if (!vivaPide) { const v = viva; viva = null; v?.release().catch(() => {}); return; }
+  if (viva || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  const pedida = viva = { release: async () => {} };
+  try {
+    const v = await navigator.wakeLock.request('screen');
+    if (viva !== pedida) { v.release().catch(() => {}); return; } // se salió mientras se pedía
+    viva = v; v.addEventListener('release', () => { if (viva === v) viva = null; });
+  } catch (e) { if (viva === pedida) viva = null; } // batería baja o sin permiso
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pantallaViva(); });

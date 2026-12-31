@@ -40,6 +40,11 @@ const PANTALLAS = {
  persLista:()=>{if(BOTONES.persAbrir){S.yo={obj:'musculo',n:4,min:90,lugs:['gym','casa','parque']};act('tab','cuenta');act('persLista')}}, persListo:()=>{if(BOTONES.persAbrir){S.persF={listo:true};render()}},
  persPlan:()=>{act('tab','hoy');act('tempAbrir');if(BOTONES.persAbrir){S.tempF.modo='app';S.tempF.corto=true;render()}},
  pesoIni:()=>{if(BOTONES.persAbrir){S.yo={obj:'peso',aviso:'no'};S.perfil={pesoKg:102.4,alturaCm:185};const h=diaNum(new Date());S.pesos=Object.fromEntries([[400,110.5],[90,106],[30,104.2],[0,102.4]].map(([d,k])=>[claveDia(h-d),k]));act('tab','inicio')}}, pesoPag:()=>{if(BOTONES.persAbrir){act('tab','progreso');act('pag','peso')}},
+ // mis metas y Tu Inicio (2026-12-31)
+ metasPag:()=>{if(BOTONES.miasAbrir){const ini=claveDia(diaNum(new Date())-40);S.metasMias={a:{t:'kg',ej:'press_inclinado_smith',de:20,a:102.5,ini},b:{t:'peso',de:102.4,a:92.5,ini},c:{t:'dias',de:0,a:1000,ini},d:{t:'dias',de:0,a:2,ini}};act('tab','progreso');act('miasAbrir')}},
+ metasForm:()=>{if(BOTONES.miasAbrir){S.pesos={};S.perfil={alturaCm:185};act('tab','inicio');act('miasAbrir');S.miaF={t:'peso',txt:'50',peso:'102,4',error:'Para tu altura, el peso saludable de un adulto parte en 64 kg. Pon 64 o más.',fte:true};render()}},
+ metasIni:()=>{if(BOTONES.miasAbrir){const ini=claveDia(diaNum(new Date())-40);S.metasMias={a:{t:'kg',ej:'press_inclinado_smith',de:20,a:102.5,ini},c:{t:'dias',de:0,a:1000,ini}};act('tab','inicio')}},
+ ordenPag:()=>{if(BOTONES.iniAbrir){S.metasMias={};S.inicio={ver:{mus:false}};act('tab','inicio');act('iniAbrir')}},
  macPag:()=>{if(BOTONES.persAbrir){const h=diaNum(new Date());S.habitos={macros:Object.fromEntries(Array.from({length:120},(_,i)=>[claveDia(h-i),{ok:1,p:1500,c:1250,g:1100}]))};act('tab','inicio');act('pag','macros')}},
  fisVacia:()=>{act('tab','progreso');act('pag','fotos')},
  fisFotos:()=>{act('tab','progreso');act('pag','fotos');if(typeof fisPagina==='function'){S.fis={quien:fisQuien(),fijo:false,lista:['2026-12-30','2026-09-28','2025-11-02'].map((dia,i)=>({id:'f'+i,dia,pose:'frente',mom:'ayunas',creado:i,mini:IMG.plancha}))};render()}}, fisVer:()=>{if(typeof fisPagina==='function')act('fisVer','f1')}, fisDatos:()=>{if(typeof fisPagina==='function')act('fisCorregir')}, fisElige:()=>{if(typeof fisPagina==='function'){S.fisF=S.fisV=null;act('fisElige','a')}},

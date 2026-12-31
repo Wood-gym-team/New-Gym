@@ -2202,6 +2202,22 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 #macNT { margin: 0; }
 :is(.pers-ir, .pers-x, .mac-ok, .mac-ir, .mac-fl):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-control); }
 .mac-ok:focus-visible { border-radius: 50%; }
+/* Mis metas (metas-mias.js) y Tu Inicio (personaliza.js), Francois 2026-12-31 */
+.mia { display: flex; flex-direction: column; gap: var(--e2); min-width: 0; width: 100%; }
+.mia-t { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e3); }
+.mia-t b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; } .mia-t .num { flex: none; }
+.mias, .ini-l { margin: 0; padding: 0; list-style: none; }
+.mias li { display: flex; align-items: flex-start; gap: var(--e2); padding: var(--e3) 0; border-top: 1px solid var(--line); }
+.mias li:first-child, .ini-l li:first-child { border-top: 0; }
+.mias .pers-x { margin-top: -10px; }
+.mias-tope { margin: 0; text-align: center; }
+.ini-l li { display: flex; align-items: center; min-height: 60px; border-top: 1px solid var(--line); }
+.ini-l li > span:first-child { flex: 1; min-width: 0; padding-right: var(--e2); }
+.ini-l b { font-weight: 600; } .ini-l small { display: block; font-size: var(--t-chico); }
+.ini-l li.no b { color: var(--muted); }
+.ini-l .guia-fila { display: flex; min-width: 54px; justify-content: flex-end; border-bottom: 0; }
+.ini-l .mac-fl { display: grid; place-items: center; }
+.ini-l .mac-fl svg { width: 16px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* Fotos de progreso (Francois 2026-12-31), en fisico.js */
 .pagina[data-pag="fotos"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e3); }
 [data-pag="fotos"] :is(h2, h3, p) { margin: 0; }
@@ -2690,6 +2706,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="personaliza.js?v=__VERSION__"></script>
 <script src="peso.js?v=__VERSION__"></script>
 <script src="habitos.js?v=__VERSION__"></script>
+<script src="metas-mias.js?v=__VERSION__"></script>
 <script src="progreso.js?v=__VERSION__"></script>
 <script src="rachas.js?v=__VERSION__"></script>
 <script src="inicio.js?v=__VERSION__"></script>
@@ -3329,7 +3346,7 @@ const NAV_ACC = {
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
-const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, FIS_ACC, PERS_ACC, PESO_ACC, HABITOS_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, NOMBRES_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, PLAN_ACC, VER_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
+const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, FIS_ACC, PERS_ACC, PESO_ACC, HABITOS_ACC, MIAS_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, NOMBRES_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, PLAN_ACC, VER_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
@@ -3655,6 +3672,7 @@ function render() {
   if (S.pag && (!PAGINAS[S.pag] || S.tab !== (S.pag === 'informe' ? S.hsTab : S.pag === 'metas' && S.metasTab ? S.metasTab : PAG_TAB[S.pag] || 'inicio'))) S.pag = null;
   if (S.pag === 'plan' && !S.temporada) planCierra(); // se quitó desde otro aparato
   if (S.hsVer && S.pag !== 'informe') { S.hsVer = null; S.hsEditar = false; }
+  if (S.pag !== 'mias') { S.miaF = null; if (S.pick === 'meta') S.pick = null; }
   if (S.pag !== 'datos') { S.persF = null; if (S.tempF?.solo) S.tempF = null; }
   if (S.pag !== 'fotos' && (S.fisF || S.fisV || S.fisElige || fisUrls.size)) { S.fisF = S.fisV = S.fisElige = null; fisSuelta(); }
   const pagina = editando ? 'ed' : S.pag || null, pagAntes = r.querySelector('main [data-pag]')?.dataset.pag || null;
@@ -3752,7 +3770,7 @@ function render() {
   </div></div>` : ''}
   ${S.altSheet && !S.pick ? filCongela(altSheetHtml) : ''}
 ${S.pick ? filCongela(() => `<div class="sheet-bg" data-a="pickClose"><div class="sheet pick" data-a="noop">
-      <span class="eyebrow">${S.pick === 'new' ? 'Ejercicio nuevo' : S.pick === 'today' ? (S.insAfter != null ? `Después de ${DAY[S.insAfter].name.toLowerCase()}` : (RUT[S.rut] || {}).libre ? 'Entrenamiento en curso' : 'Al final de la rutina de hoy') : S.cambiarK != null ? `En vez de ${EX[DAY[S.ed].alts[S.cambiarK]].n}` : `Sustituto de ${esc(EX[DAY[S.ed].alts[0]].n)}`}</span>
+      <span class="eyebrow">${S.pick === 'meta' ? 'Mi meta' : S.pick === 'new' ? 'Ejercicio nuevo' : S.pick === 'today' ? (S.insAfter != null ? `Después de ${DAY[S.insAfter].name.toLowerCase()}` : (RUT[S.rut] || {}).libre ? 'Entrenamiento en curso' : 'Al final de la rutina de hoy') : S.cambiarK != null ? `En vez de ${EX[DAY[S.ed].alts[S.cambiarK]].n}` : `Sustituto de ${esc(EX[DAY[S.ed].alts[0]].n)}`}</span>
       <h2>${S.pick === 'today' && (RUT[S.rut] || {}).libre ? 'Agregar ejercicio' : S.pick === 'today' ? 'Agregar ejercicio a hoy' : 'Elige un ejercicio'}</h2>
       ${S.pick === 'today' && S.insAfter != null ? `<div class="seg"><button class="${S.insBi ? '' : 'on'}" data-a="insBi" data-v="0">Solo agregar</button><button class="${S.insBi ? 'on' : ''}" data-a="insBi" data-v="1">⇅ En biserie con ${DAY[S.insAfter].name.toLowerCase()}</button></div>` : ''}
       <div class="pk-top">${excFila(true, 'pk', S.pkGrupo)}${exzChips(S.pkGrupo, S.pkMus, 'pk')}
@@ -3823,6 +3841,7 @@ ${S.pick ? filCongela(() => `<div class="sheet-bg" data-a="pickClose"><div class
   hojasQueEntran(r, hojasAntes);
   if (vista === 'sesion' && render.vista !== 'sesion' && !pasando) entrarVista(r);
   render.vista = pasando ? render.vista : vista;
+  pantallaViva(vista === 'sesion' && !editando && enCurso(S.rut));
   armarAtras();
   fbRender();
   // primero queda la lista en el historial (con su foto) y en el cuadro siguiente se entra a la rutina

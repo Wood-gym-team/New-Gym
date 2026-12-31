@@ -573,6 +573,7 @@ function viewProgreso() {
     ${cabeceraPestana('Progreso', LEMA_ENTRENAMIENTO, 'iconos/paginas/progreso.webp')}
     <section class="inicio-seccion" id="pg-racha">${rachasDetalle()}</section>
     <section class="inicio-seccion" id="pg-act">${actividadDetalle()}</section>
+    <section class="inicio-seccion" id="pg-mias">${miasResumen()}</section>
     <section class="inicio-seccion" id="pg-peso">${pesoResumen()}</section>
     <section class="inicio-seccion" id="pg-fotos">${fisResumen()}</section>
     ${(h => h && `<section class="inicio-seccion" id="pg-cardio">${h}</section>`)(cardioDetalle())}

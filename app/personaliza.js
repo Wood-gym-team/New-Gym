@@ -67,6 +67,26 @@ function persAviso() {
 const PERS_ORDEN = { musculo: ['mus', 'cump', 'fza'], fuerza: ['fza', 'cump', 'mus'], peso: ['peso', 'cump', 'fza', 'mus'], mantener: ['cump', 'fza', 'mus'] };
 const persOrden = () => PERS_ORDEN[persVal('obj')] || ['fza', 'cump', 'mus'];
 
+// ---------- Inicio a tu gusto (Francois 2026-12-31): qué bloques se ven y en qué orden ----------
+// ajustes.datos.inicio: { orden: [bloques], ver: { bloque: true | false } }. Solo guarda lo que la persona cambió: sin eso manda
+// el objetivo. Los macros usan su propio interruptor (habitos.oculto), para que haya uno solo. «Hoy» va siempre primero.
+const INI_BLOQUES = { plan: 'Tu plan', mias: 'Mis metas', mac: 'Macros', peso: 'Tu peso', fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos de la semana' };
+function iniOrden() {
+  const base = ['plan', 'mias', 'mac', ...persOrden()], todos = [...base, ...Object.keys(INI_BLOQUES).filter(k => !base.includes(k))];
+  const suyo = [...new Set(S.inicio?.orden || [])].filter(k => INI_BLOQUES[k]); return [...suyo, ...todos.filter(k => !suyo.includes(k))];
+}
+const iniVe = k => k === 'mac' ? !S.habitos?.oculto : S.inicio?.ver?.[k] ?? (k !== 'peso' || persOrden().includes('peso'));
+const iniCambiado = () => !!(S.inicio?.orden || Object.keys(S.inicio?.ver || {}).length || S.habitos?.oculto);
+function iniGuarda(x) { S.inicio = x; const inicio = { ...x }; enCola(() => DB.ajustes.guardar({ inicio })); }
+const iniFila = () => cuentaFila('iniAbrir', 'Tu Inicio', 'Qué ves y en qué orden');
+function iniPagina() {
+  const ks = iniOrden(), fl = (k, i, d, n) => `<button class="mac-fl" data-a="iniMueve" data-v="${k}:${d}" aria-label="${d < 0 ? 'Subir' : 'Bajar'} ${n}"${i + d < 0 || i + d >= ks.length ? ' disabled' : ''}><svg viewBox="0 0 16 10" aria-hidden="true"><path d="${d < 0 ? 'M2 8l6-6 6 6' : 'M2 2l6 6 6-6'}"/></svg></button>`;
+  return `<section class="inicio-seccion"><p class="small muted">Apaga lo que no quieras ver y sube lo que más te importa.</p><ul class="ini-l"><li><span><b>Qué te toca hoy</b></span><span class="small muted">Siempre primero</span></li>
+      ${ks.map((k, i) => { const n = INI_BLOQUES[k], ve = iniVe(k); return `<li class="${ve ? '' : 'no'}"><span><b>${n}</b>${k === 'mias' && !miasLista().length ? '<small class="muted">Todavía no tienes</small>' : ''}</span>${fl(k, i, -1, n)}${fl(k, i, 1, n)}<label class="guia-fila"><input type="checkbox" role="switch" data-a="iniVer" data-v="${k}" aria-label="Mostrar ${n}" ${ve ? 'checked' : ''}></label></li>`; }).join('')}</ul></section>
+    ${miasVivas().length ? '' : '<button class="btn ghost block" data-a="miaNueva">Crear una meta</button>'}
+    ${iniCambiado() ? '<button class="btn ghost block" data-a="iniBase">Dejarlo como venía</button>' : ''}`;
+}
+
 // ---------- La página «Personaliza tu app»: la lista, o una pregunta a la vez ----------
 const datosFila = () => { const f = persFaltan().length, o = persVal('obj'); return cuentaFila('persLista', 'Personaliza tu app', f ? `Te ${f === 1 ? 'falta 1' : `faltan ${f}`} por agregar` : [TEMP_OBJ[o][0], persTxt('peso'), persTxt('altura')].join(' · ')); };
 const persOp = (k, v, n, sub, on) => `<button class="lug-e sem-op${on ? ' on' : ''}" data-a="persPon" data-v="${k}:${v}" aria-pressed="${on}"><span><b>${n}</b>${sub ? `<small>${sub}</small>` : ''}</span>${on ? '<span class="lug-ok" aria-hidden="true">✓</span>' : ''}</button>`;
@@ -99,7 +119,7 @@ const persDistinto = () => { const t = S.temporada; return !!tempActual() && ((S
 function persListo() {
   const o = persVal('obj'), ex = persVal('exp'), ks = persVal('lugs'), hay = tempActual(), listo = !hay && persPlanListo(), faltan = persFaltan().length;
   const ve = { musculo: 'los músculos de la semana', fuerza: 'tu avance de fuerza', peso: 'tu peso', mantener: 'tu cumplimiento' }[o];
-  const filas = [ve && ['Inicio', `Muestra primero ${ve}`], listo && ['Tu plan', `${plural(persVal('n'), 'día', 'días')}, ${persVal('min') ? `hasta ${horasTxt(persVal('min'))}` : 'sin máximo de tiempo'}`], ex && !hay && ['Tus series', `${SERIES_NIVEL[ex].join(' a ')} por músculo a la semana`, o === 'mantener'], ks && ['Tus ejercicios', `Para ${lista(ks.map(k => esc(lugarDe(k).m)))}`]].filter(x => x && !x[2]);
+  const filas = [ve && !S.inicio?.orden && ['Inicio', `Muestra primero ${ve}`], listo && ['Tu plan', `${plural(persVal('n'), 'día', 'días')}, ${persVal('min') ? `hasta ${horasTxt(persVal('min'))}` : 'sin máximo de tiempo'}`], ex && !hay && ['Tus series', `${SERIES_NIVEL[ex].join(' a ')} por músculo a la semana`, o === 'mantener'], ks && ['Tus ejercicios', `Para ${lista(ks.map(k => esc(lugarDe(k).m)))}`]].filter(x => x && !x[2]);
   return `<section class="inicio-seccion pers-fin"><span class="fis-circ pers-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2>${filas.length ? 'Woodgym ya es más tuya' : 'Lo dejamos para después'}</h2>
       ${filas.length ? `<dl>${filas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}
       ${faltan ? `<p class="small muted">Te ${faltan === 1 ? 'falta 1 dato' : `faltan ${faltan} datos`}. Los agregas cuando quieras en Cuenta.</p>` : ''}
@@ -148,6 +168,10 @@ const PERS_ACC = {
   persSalta() { persAvanza(); },
   persFin() { S.persF = null; S.pag = null; if (persFaltan().length && !S.yo?.aviso) persYo({ aviso: 'chico' }); },
   persPlan() { const v = { obj: persVal('obj'), nivel: persVal('exp'), min: persVal('min'), n: persVal('n') }; S.persF = null; TEMP_ACC.tempAjustar(); Object.assign(S.tempF, v); },
+  iniAbrir() { S.iniTab = S.tab; S.pag = 'orden'; pagIr(0); },
+  iniVer(k) { if (k === 'mac') habGuarda({ oculto: iniVe('mac') }); else if (INI_BLOQUES[k]) iniGuarda({ ...(S.inicio || {}), ver: { ...(S.inicio?.ver || {}), [k]: !iniVe(k) } }); },
+  iniMueve(v) { const [k, d] = v.split(':'), ks = iniOrden(), i = ks.indexOf(k), j = i + +d; if (i < 0 || j < 0 || j >= ks.length) return; [ks[i], ks[j]] = [ks[j], ks[i]]; iniGuarda({ ...(S.inicio || {}), orden: ks }); },
+  iniBase() { const era = S.inicio || {}, mac = S.habitos?.oculto, pon = (x, m) => { iniGuarda(x); if (!!S.habitos?.oculto !== !!m) habGuarda({ oculto: !!m }); }; pon({}, false); avisoBreve('Inicio quedó como venía', () => { pon(era, mac); render(); }); },
   tempLargo() { if (S.tempF) S.tempF.corto = false; pagIr(0); },
 };
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'persNum') { ev.preventDefault(); act('persSigue'); } });
