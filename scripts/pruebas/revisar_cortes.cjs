@@ -11,7 +11,7 @@ const { crear, USUARIO } = require('./servidor.cjs'), { medir, malos } = require
 const RAIZ = path.join(__dirname, '../..'), [, , REF = 'origin/main', ANCHOS = '320,360,390,430', TEMA = '', FOTOS = ''] = process.argv;
 const espera = ms => new Promise(r => setTimeout(r, ms));
 // Cierra todas las ventanas antes de abrir la siguiente
-const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','filVer','edSheet','pgDetalle','pag','empVer','rachaInfo','carF','carDe','nomF','lugVer','adF','tempF','semMueve','semHoja','fotoF'])S[k]=null;S.hsEditar=false;`;
+const limpia = `for(const k of ['cambia','exTodos','exZona','exAcc','exInfo','bodySheet','pctInfo','notaF','guiaPeso','hsVer','perfilF','disVer','libGuardar','crearVer','semAgrega','base','restF','horaVer','salidaProp','limite','finConf','cambio','comVer','iaVer','borrarF','prioSheet','altSheet','pick','sheet','filVer','edSheet','pgDetalle','pag','empVer','rachaInfo','carF','carDe','nomF','lugVer','adF','tempF','semMueve','semHoja','fotoF','todasVer'])S[k]=null;S.hsEditar=false;`;
 const SIGUE = ['cardioAnda', 'cardioListo', 'drop', 'pgF', 'pgC', 'pgK', 'pgR', 'pgFin', 'pgM', 'pgM2', 'planLugar', 'planSemana', 'planMover', 'semHoja', 'planAjustar', 'adaptada', 'actMes', 'actSemana', 'listo1', 'crearCta', 'sesion1025', 'normal', 'nomHoja', 'nomRut', 'nomPlan', 'nomIni', 'nomPlanHoja']; // parten de la anterior
 const PANTALLAS = {
  inicio:()=>{act('tab','inicio')},
@@ -48,7 +48,7 @@ const PANTALLAS = {
  planMezcla:()=>{act('tab','hoy');act('tempAbrir');act('tempPon','modo:mix')},
  planLugar:()=>act('lugAbrir','base'),
  planSemana:()=>{S.lugVer=null;act('tempPon','modo:app');act('tempCrear')},
- planFilas:()=>{act('tab','hoy');if(BOTONES.planAbrir)act('planAbrir','cal')}, planMus:()=>{act('tab','hoy');if(BOTONES.planAbrir)act('planAbrir','mus')}, planDonde:()=>{act('tab','hoy');act('planLug')}, planDejar:()=>{act('tab','hoy');act('tempTerminar')},
+ planPagina:()=>{act('tab','hoy');if(BOTONES.planPag){act('planPag');act('planVe',planRuts()[0].id)}}, planFilas:()=>{act('tab','hoy');if(BOTONES.planPag)act('planPag');act('planAbrir','cal')}, planMus:()=>{act('tab','hoy');if(BOTONES.planPag)act('planPag');act('planAbrir','mus')}, planDonde:()=>{act('tab','hoy');if(BOTONES.planPag)act('planPag');act('planLug')}, planDejar:()=>{act('tab','hoy');if(BOTONES.planPag)act('planPag');act('tempTerminar')},
  planMover:()=>{act('tempTerminar','no');act('tab','hoy');const d=[0,1,2,3,4,5,6].find(d=>semDe(d).length);if(BOTONES.semMueve&&d!=null)act('semMueve',`${d},${semDe(d)[0]}`)},
  semHoja:()=>{act('tempTerminar','no');S.semMueve=null;act('tab','hoy');const d=[0,1,2,3,4,5,6].find(d=>semDe(d).length);if(BOTONES.semHojaNo&&d!=null)act('semVer',String(d))},
  planAjustar:()=>{S.semMueve=null;S.semHoja=null;act('tempAjustar')}, adaptar:()=>{S.tempF=null;act('tab','hoy');act('adAbrir')}, adaptada:()=>{if(!S.adF){act('adAbrir')}act('adPoner');act('tab','hoy')},

@@ -206,7 +206,7 @@ const COM_ACC = {
       if (v.tab === 'hoy' && v.rutId) { const k = RUT.findIndex(r => r.id === v.rutId); if (k >= 0) { S.rut = k; S.home = false; } else S.home = true; }
     }
     if (v.abierta === 'cumplimiento' || v.abierta === 'fuerza') { S.tab = 'progreso'; S.irA = v.abierta === 'fuerza' ? 'pg-fza' : 'pg-cump'; }
-    else if (v.abierta && v.abierta.startsWith('pagina:')) { S.tab = 'inicio'; S.pag = v.abierta.slice(7); if (S.pag === 'metas') { S.metasVer = true; S.metasAntes = JSON.stringify(metasPropias()); } }
+    else if (v.abierta && v.abierta.startsWith('pagina:')) { S.pag = v.abierta.slice(7); S.tab = S.pag === 'plan' ? 'hoy' : 'inicio'; if (S.pag === 'metas') { S.metasVer = true; S.metasAntes = JSON.stringify(metasPropias()); } }
     else if (v.abierta && v.abierta.startsWith('musculos:')) { S.bodySheet = true; const m = v.abierta.slice(9); if (m) S.bodyMode = m; }
     render();
     pagIr(v.scroll || 0);

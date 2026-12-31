@@ -554,10 +554,10 @@ const CUENTA_ACC = {
   async hsAbrir(id) {
     const h = HIST.find(x => x.id === id); if (!h) return;
     S.hsVer = { id, rid: h.rid, nombre: h.nombre, f: h.f, fin: h.fin, notas: h.notas, series: await DB.series.deSesion(id) };
-    S.semHoja = null; S.hsEditar = false; S.pag = 'informe'; S.hsTab = S.tab; pagIr(0); render();
+    S.semHoja = null; S.hsEditar = false; S.hsPag = S.pag === 'plan' ? 'plan' : null; S.pag = 'informe'; S.hsTab = S.tab; pagIr(0); render();
   },
   hsEditar() { S.hsEditar = true; S.mal = null; render(); },
-  async hsSalir() { const V = S.hsVer; S.hsVer = null; S.hsEditar = false; S.pag = null; if (V && V.cambio) await enCola(recargarRegistro); render(); },
+  async hsSalir() { const V = S.hsVer; S.hsVer = null; S.hsEditar = false; S.pag = S.hsPag || null; S.hsPag = null; if (V && V.cambio) await enCola(recargarRegistro); render(); },
   hsFold() { S.hsFold = !S.hsFold; render(); },
   async hsDel(id) {
     const V = S.hsVer; if (!V) return;
@@ -570,7 +570,7 @@ const CUENTA_ACC = {
     if (!V.confirmar) { V.confirmar = true; render(); return; }
     V.series.forEach(x => enCola(() => DB.series.borrar(x.id)));
     enCola(() => DB.sesiones.borrar(V.id));
-    S.hsVer = null; S.hsEditar = false; S.pag = null; S.calDay = null; await enCola(recargarRegistro); render();
+    S.hsVer = null; S.hsEditar = false; S.pag = S.hsPag || null; S.hsPag = null; S.calDay = null; await enCola(recargarRegistro); render();
   },
   // cerrar el detalle vuelve al informe, que se redibuja con lo corregido
   hsCerrar() { S.hsEditar = false; render(); },

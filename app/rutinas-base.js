@@ -128,9 +128,10 @@ const BASE_ACC = {
   },
   baseUsar(v) {
     const dia = S.base?.dia ?? null, r = v === 'armado' ? S.base && baseArmado().rutinas[0] : baseListas()[+v]; if (!r || !r.slots.length) return;
-    const nom = nomLimpio(S.base?.nom), ids = guardarRutinas([nom ? { ...r, n: nom } : r]); if (dia != null) { semPoner(ids[0], dia); semGuardar(); S.semDia = dia; avisoBreve(`${RUT.find(x => x.id === ids[0]).name}: listo para el ${SEM_L[dia].toLowerCase()}`); } if (S.nuevaCar) { carPoner(ids, S.nuevaCar); S.carAb = { ...(S.carAb || {}), [S.nuevaCar]: true }; S.semDia = 7; }
+    const nom = nomLimpio(S.base?.nom), ids = guardarRutinas([nom ? { ...r, n: nom } : r]); if (dia != null) { semPoner(ids[0], dia); semGuardar(); S.semDia = dia; avisoBreve(`${RUT.find(x => x.id === ids[0]).name}: listo para el ${SEM_L[dia].toLowerCase()}`); } if (S.nuevaCar) { carPoner(ids, S.nuevaCar); S.carAb = { ...(S.carAb || {}), [S.nuevaCar]: true }; }
+    if (dia == null) SEMANA_ACC.semVer(7); // sin día, se ve en la ventana «Todas»
     S.base = null; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.rutVer = RUT.findIndex(r => r.id === ids[0]); pagIr(0);
-    setTimeout(() => { const el = document.querySelector(`.rut-item[data-id="${ids[0]}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
+    setTimeout(() => { const el = [...document.querySelectorAll(`.rut-item[data-id="${ids[0]}"]`)].at(-1); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
   },
 };
 // Suma rutinas armadas a las de la persona, con un nombre que no se repita. Devuelve sus id.

@@ -85,10 +85,11 @@ Los dos de «mucho» cuentan solo series directas: es criterio, para no avisar d
 
 ## Dónde se ve
 
-En **Entrenamiento, en la parte Rutinas** (Francois, 2026-12-29: «que uno las vea ahí mismo y poder modificar ahí mismo»). Ya no hay una parte aparte.
+La semana, en **Entrenamiento**; todo el plan, en su página **«Tu plan»** (Francois, 2026-12-31), que se abre desde su bloque en Entrenamiento o en Inicio. Antes iba todo en Rutinas (2026-12-29).
 
 - **La pizarra de los días** dice las fechas de la semana («28 dic al 3 ene», y debajo «Semana 3 de 12»), cada día lleva la suya y se pasa de semana con las flechas. En una que viene se ve qué toca y con cuántas series; en una que pasó, lo que se hizo.
-- **Debajo**, las rutinas del día con «Mover», «Editar» y «Quitar» (mover y quitar valen solo por esa semana), y «Tu plan»: una barra de avance y filas que dicen lo que abren: «Objetivo, días y tiempo», «Dónde entrenas», «Semanas y descargas», «Series por músculo» y «Dejar de seguir este plan».
+- **Debajo**, las rutinas del día con «Mover», «Editar» y «Quitar» (mover y quitar valen solo por esa semana), y el bloque «Tu plan», que abre la página.
+- **La página «Tu plan»** (`app/plan.js`): en qué semana vas y las cifras; cada entrenamiento con su nombre, músculos, series y minutos, y sus ejercicios al tocarlo; los músculos de la semana; el camino de semanas; y lo que se puede cambiar: «Objetivo, días y tiempo», «Dónde entrenas», «Descargas» y «Dejar de seguir este plan».
 - **Mover** también es arrastrar en la pizarra. Si el día de destino ya tiene una rutina, se cambian. Tocar el bloque de un día abre su ventana con lo mismo (Francois, 2026-12-31).
 - **Un día entrenado muestra lo que se hizo**, aunque el plan dijera otra cosa. Lo que quedó sin hacer va a un día libre, sin cambiar las semanas que vienen.
 - Una rutina del plan que se llamaría igual que otra se guarda como «Torso A · plan», y no como «Torso A 2».

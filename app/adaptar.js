@@ -255,10 +255,11 @@ const rutLugarBtn = r => { const l = lugarDe(rutLugarDe(r)); return `<button cla
 // en la tarjeta de la rutina: dónde se hace y sus ejercicios como saldrán ahí
 const rutLugarHtml = r => r.auto ? (r.adap && r.adap.k !== lugarBase() ? `<p class="small muted">En ${lugarDe(r.adap.k).m}</p>` : '') : rutLugarBtn(r);
 // tipo: cómo es la semana que se mira; en una de descarga salen las series que de verdad tocan
-function rutLista(r, tipo = 'normal') {
+// foto: con el dibujo de cada ejercicio, como en la página del plan
+function rutLista(r, tipo = 'normal', foto = false) {
   const x = r.auto && !r.adap ? {} : rutCambios(r);
   return r.slots.map((d, i) => { const id = x[i] || d.alts[0], falta = x[i] === null;
-    return `<li><span>${esc((EX[id] || {}).n || d.name)}${falta ? ' <span class="muted">(ahí no hay cómo)</span>' : ''}</span><span class="small muted nw">${dosisTxt(x[i] && sinCarga(id) ? { ...d, liv: true } : d, serSem(d.sets, tipo), id)}</span></li>`; }).join('');
+    return `<li>${foto ? exFoto(id, 'pk-pic') : ''}<span>${esc((EX[id] || {}).n || d.name)}${falta ? ' <span class="muted">(ahí no hay cómo)</span>' : ''}</span><span class="small muted nw">${dosisTxt(x[i] && sinCarga(id) ? { ...d, liv: true } : d, serSem(d.sets, tipo), id)}</span></li>`; }).join('');
 }
 
 const ADAPTA_ACC = {
