@@ -17,7 +17,7 @@ README.md              presentación para humanos
 prototipo/
   index.html           prototipo interactivo, un solo archivo (HTML+CSS+JS)
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
-  index.html           estilos, estado (S), progresión y meta (plan, target), act() (llama al botón, guarda y dibuja), NAV_ACC, render(), ponerRaiz() y #pagina (lo único que se desliza: pagY, pagIr, pagMover), arranque y sincronización
+  index.html           estilos, estado (S), progresión y meta (plan, target), act() (llama al botón, guarda y dibuja), NAV_ACC, render(), ponerRaiz() y #pagina (lo único que se desliza: pagY, pagIr, pagMover), arranque, pantalla de carga (#carga, cargaVer) y sincronización
   cuenta.js            pantalla de Cuenta: login, perfil, experiencia, aviso, diseño, tus datos, conector, administrador y modo pruebas
                        (se carga antes que index.html). Cada pantalla lleva sus botones en su tabla …_ACC (ver `act(a, v)` más abajo)
   notificaciones.js    notificaciones: qué avisos tocan (notifLista, notifVivo, notifAnimo), prenderlas en este celular (notifSuscribir, NOTIF_ACC), subirlas (notifSubir) y su página en Cuenta (notifContenido, notifOferta). Ver docs/notificaciones.md

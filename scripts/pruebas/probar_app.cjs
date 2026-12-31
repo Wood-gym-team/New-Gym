@@ -2762,6 +2762,28 @@ const PRUEBAS = {
       await DB.sincronizar(); return !!localStorage['gym-pase'];
     }), true, 'el pase sigue');
   },
+  async 'pantalla de carga: el logo tapa todo hasta que está listo, se va sola y no demora un entrenamiento'({ pg, s }) {
+    const ver = () => pg.evaluate(() => { const c = document.getElementById('carga'), n = document.querySelector('nav.tabs'); return [!c.hidden, !!n && getComputedStyle(n).visibility === 'visible']; });
+    igual(await ver(), [false, true], 'con la app abierta');
+    // abierta de nuevo (no recargada): el logo se ve al menos CARGA_MIN y nada de atrás se puede tocar
+    await pg.goto(s.url + 'privacidad.html'); await pg.goto(s.url); await pg.waitForSelector('nav.tabs', { state: 'attached' });
+    const [a, t] = await pg.evaluate(() => [document.getElementById('carga').hidden, performance.now()]);
+    if (t < 800) igual([a, (await ver())[1]], [false, false], 'mientras carga');
+    await pg.waitForSelector('nav.tabs'); const sale = await pg.evaluate(() => performance.now()); if (sale < 900) throw new Error(`se fue a los ${sale} ms`);
+    // con un entrenamiento en curso o al recargar no espera
+    igual(await pg.evaluate(async () => { cargaVer.vista = false; const c = document.getElementById('carga'), o = performance.now; performance.now = () => 0;
+      const dura = async () => { cargaVer(true); cargaVer.vista = false; const t = Date.now(); cargaVer(false); while (!c.hidden) await new Promise(r => setTimeout(r, 10)); return Date.now() - t; };
+      const sin = await dura(), id = S.sesionId; S.sesionId = 'x'; const con = await dura(); S.sesionId = id; performance.now = o; return [sin >= 900, con < 800]; }), [true, true], 'cuánto espera');
+    // Entrar y un error al abrir también la quitan; si una carga empieza mientras se va, se queda
+    igual(await pg.evaluate(async () => { const c = document.getElementById('carga'), r = [], pausa = () => new Promise(x => setTimeout(x, 500));
+      S.pantalla = 'cargando'; render(); await pausa(); r.push(c.hidden); S.pantalla = 'login'; S.loginF = {}; render(); await pausa(); r.push(c.hidden);
+      cargaVer(true); cargaVer(false); cargaVer(true); await pausa(); r.push(c.hidden); ponerRaiz('<p>No se pudo abrir</p>'); await pausa(); r.push(c.hidden); return r; }), [false, true, false, true], 'cuándo se va');
+  },
+  async 'pantalla de carga: si la app no abre, avisa y deja reintentar'({ pg, s }) {
+    await pg.route('**/datos/index.js*', r => r.abort()); await pg.goto(s.url + 'privacidad.html'); await pg.goto(s.url);
+    await pg.getByRole('button', { name: 'Reintentar' }).waitFor({ timeout: 12000 }); await pg.unroute('**/datos/index.js*');
+    await pg.getByRole('button', { name: 'Reintentar' }).tap(); await pg.waitForSelector('nav.tabs');
+  },
   'abre al tiro con la señal colgada': Object.assign(async ({ pg, s }) => {
     await conCopia(pg); s.ctl.colgarApp = true; const t = Date.now();
     await pg.reload({ waitUntil: 'commit' }); await pg.waitForSelector('nav.tabs', { timeout: 20000 });

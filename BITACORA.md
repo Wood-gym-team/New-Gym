@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Pantalla de carga: verla en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Cambia su ruedita al abrir. Mirar que el logo no salte desde la pantalla que pone el propio celular antes (Android: el ícono sobre casi negro; iPhone: puede ser una pantalla lisa, que solo cambia con una imagen por cada modelo).
 - [ ] **Notificaciones: activarlas en Supabase y probarlas en iPhone y Android** (Francois, 2026-12-31). Después de fusionar, pegar `supabase/cambios/0002-avisos.sql` en el SQL Editor (pasos en `docs/notificaciones.md`). Nada se ha mandado todavía a un celular de verdad: mirar que llegue la de prueba, que el descanso llegue con la pantalla bloqueada y que tocarla abra la app. Italo tiene los pasos en el issue #284. Contarle a Italo, también por el cambio en la política de privacidad, donde figura como responsable.
 - [ ] **Activar las fotos en la nube** (2026-12-31): correr `supabase/cambios/0003-fotos-fisico.sql` en Supabase → SQL Editor, **antes o después** de fusionar el PR 282. Sin eso las fotos quedan en el celular y la app lo dice. Después, probar con una cuenta de verdad: aquí se probó con una copia de la base y una nube simulada.
 - [ ] **Personaliza tu app, peso, macros y fotos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Cambia su peso obligatorio al crear la cuenta y su página «Datos personales». Mirar la cámara y las fotos HEIC, «Guardar copia», el teclado con coma en el peso y que una foto aparezca en un segundo celular. Que mire también la política de privacidad, donde figura como responsable.
@@ -128,6 +129,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (hilo «Crear pantalla de carga», pedido de Francois) · Pantalla de carga con el logo
+
+- Francois: «hagamos una pantalla de carga». Antes salía la ruedita de Italo (2026-12-07) en grande; ahora, el logo oficial sobre el fondo de cada persona, que se enciende y le pasa una luz. La ruedita sigue dentro de la app.
+- `#carga` y `cargaVer` en `app/index.html`. La app se arma detrás sin verse. Dura al menos 0,9 s al abrir; al recargar o con un entrenamiento en curso se va apenas está todo listo. Pasados 8 s avisa y ofrece «Reintentar», aunque falle el JavaScript.
+- Dos pruebas nuevas en `probar_app.cjs`. Pendiente: verla en iPhone y Android.
 
 ## 2026-12-31 · Claude (hilo «Crear notificaciones de Woodgym», pedido de Francois) · Se publican las notificaciones
 

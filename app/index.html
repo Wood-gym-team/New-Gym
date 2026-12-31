@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woodgym</title>
 <meta name="theme-color" content="#2A1003">
+<link rel="preload" as="image" href="iconos/logo-apilado-madera.webp">
+<link rel="preload" as="image" href="iconos/logo-apilado-wood.png">
 <link rel="preload" as="image" href="iconos/logo-madera.webp">
 <link rel="preload" as="image" href="iconos/logo-wood.png">
 <link rel="preload" as="image" href="iconos/paginas/entrenamiento.webp">
@@ -138,9 +140,7 @@ p { margin: 0; }
 .muted { color: var(--muted); }
 /* Ruedita de carga (Italo 2026-12-07): reemplaza el texto "Cargando…". El texto queda solo para lectores de pantalla. */
 .carga { display: flex; justify-content: center; padding: var(--e3) 0; }
-.carga.pantalla { min-height: 70vh; align-items: center; padding: var(--e5); }
 .ruedita { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--accent-soft); border-top-color: var(--accent); animation: girar .8s linear infinite; }
-.carga.pantalla .ruedita { width: 44px; height: 44px; border-width: 4px; }
 @keyframes girar { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ruedita { animation-duration: 2.4s; } }
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -171,6 +171,22 @@ p { margin: 0; }
 :root:is([data-theme="light"], [data-theme="ash"]) .logo::after { background: var(--ink); }
 .logo.apilado { aspect-ratio: 453 / 360; background-image: url(iconos/logo-apilado-madera.webp); } /* Entrar y Crear cuenta: el nombre debajo de la escultura */
 .logo.apilado::after { -webkit-mask-image: url(iconos/logo-apilado-wood.png); mask-image: url(iconos/logo-apilado-wood.png); }
+/* Pantalla de carga (Francois 2026-12-31): el logo sobre el fondo que eligió la persona, sin color propio; se enciende y le pasa una luz
+   mientras se espera. Lo demás se arma detrás sin verse. Solo mueve transform y opacity: no se traba mientras el celular lee la app. */
+#carga { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#carga[hidden] { display: none; }
+#carga:not([hidden]) ~ * { visibility: hidden; }
+#carga .logo { --logo-alto: clamp(132px, 23vh, 176px); animation: carga-entra .7s cubic-bezier(.2, .7, .3, 1) both; }
+.carga-luz { position: absolute; inset: 0; overflow: hidden; -webkit-mask: url(iconos/logo-apilado-madera.webp) center / contain no-repeat, url(iconos/logo-apilado-wood.png) center / contain no-repeat; mask: url(iconos/logo-apilado-madera.webp) center / contain no-repeat, url(iconos/logo-apilado-wood.png) center / contain no-repeat; }
+.carga-luz::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%); transform: translateX(-100%); animation: carga-luz 1.8s ease-in-out .15s infinite; }
+/* si tarda mucho, lo dice y deja reintentar; sale sin JavaScript, por si es la app la que no abrió */
+.carga-tarda { position: absolute; inset: auto var(--e4) calc(var(--e5) + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; gap: var(--e3); text-align: center; visibility: hidden; opacity: 0; animation: carga-tarda .3s 8s forwards; }
+#carga.sale { pointer-events: none; opacity: 0; transition: opacity .2s ease-in; }
+#carga.sale .carga-tarda { display: none; }
+@keyframes carga-entra { from { opacity: .15; transform: scale(.95); } }
+@keyframes carga-luz { 55%, 100% { transform: translateX(100%); } }
+@keyframes carga-tarda { to { visibility: visible; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #carga .logo, .carga-luz::before { animation: none; } #carga.sale { transition: none; } }
 .top .logo { --logo-alto: calc(38px - 6px * var(--hp)); }
 .top.cab-pestana { justify-content: flex-start; gap: var(--e2); min-height: 48px; }
 .cab-pestana img { width: calc(30px - 4px * var(--hp)); height: calc(30px - 4px * var(--hp)); flex: none; object-fit: contain; }
@@ -2693,7 +2709,8 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 </style>
 </head>
 <body>
-<div id="root"><div id="pagina"><div class="carga pantalla" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">Cargando…</span></div></div></div>
+<div id="carga"><span class="logo apilado" aria-hidden="true"><i class="carga-luz"></i></span><span class="solo-lector" role="status">Cargando…</span><div class="carga-tarda"><p>Está tardando más de lo normal.</p><button class="btn ghost" type="button" onclick="location.reload()">Reintentar</button></div></div>
+<div id="root"><div id="pagina"><div></div></div></div>
 
 <script src="errores.js"></script>
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
@@ -3262,8 +3279,23 @@ const pagEl = () => document.getElementById('pagina');
 const pagY = () => pagEl()?.scrollTop || 0;
 const pagIr = y => { const p = pagEl(); if (p) p.scrollTop = y; };
 const pagMover = dy => pagIr(pagY() + dy);
+// Pantalla de carga (#carga, Francois 2026-12-31). Al abrir la app se ve al menos CARGA_MIN, para que el logo no sea un destello; con un
+// entrenamiento en curso, al recargar o las veces siguientes se va apenas está todo listo. ponerRaiz() la quita sola.
+const CARGA_MIN = 900;
+function cargaVer(si) {
+  const c = document.getElementById('carga'); if (!c) return;
+  if (si) { clearTimeout(cargaVer.t); cargaVer.va = false; c.classList.remove('sale'); c.hidden = false; return; }
+  if (c.hidden || cargaVer.va) return;
+  cargaVer.va = true;
+  const directo = cargaVer.vista || S.sesionId || performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  cargaVer.t = setTimeout(() => {
+    cargaVer.vista = true; c.classList.add('sale');
+    cargaVer.t = setTimeout(() => { c.hidden = true; c.classList.remove('sale'); cargaVer.va = false; }, 200);
+  }, directo ? 0 : Math.max(0, CARGA_MIN - performance.now()));
+}
 // Pone la pantalla en #root: la página va dentro de #pagina, que no se rehace (conserva dónde estaba), y lo demás, al lado
 function ponerRaiz(html) {
+  cargaVer(false);
   const r = document.getElementById('root'), t = document.createElement('template'); t.innerHTML = html;
   const p = pagEl(), nueva = t.content.querySelector('main') || t.content.firstElementChild;
   p.replaceChildren(nueva); while (p.nextSibling) p.nextSibling.remove(); p.after(t.content);
@@ -3528,9 +3560,9 @@ const ICONS = {
 };
 
 const LEMA_ENTRENAMIENTO = 'Fuerza, cumplimiento y constancia';
-// Ruedita de carga: se ve girando y el lector de pantalla lee el texto. grande = pantalla completa al abrir la app.
-function ruedita(texto = 'Cargando…', grande = false) {
-  return `<div class="carga${grande ? ' pantalla' : ''}" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">${texto}</span></div>`;
+// Ruedita de carga: se ve girando y el lector de pantalla lee el texto. Al abrir la app va el logo (cargaVer).
+function ruedita(texto = 'Cargando…') {
+  return `<div class="carga" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">${texto}</span></div>`;
 }
 function cabeceraPestana(titulo, bajada = '', icono = '', extra = '') {
   // Encabezado compacto como el de Inicio (Franco 2026-12-11): barra fija de vidrio, pose chica y título, sin bajada
@@ -3657,7 +3689,7 @@ const EX_HOJA = '[data-a="exTodosCerrar"] > .sheet';
 const HOJAS_FIJAS = ['.cambia-sheet', '.dis-hoja', '.fza-sheet', '.base-sheet', '.peso-inicial', '[data-a="hsCerrar"] > .sheet', '[data-a="exZonaCerrar"] > .sheet', '.exa', '.fil-sheet', '.ad-sheet', '.car-sheet', EX_HOJA];
 function render() {
   const toque = render.toque; render.toque = false;
-  if (S.pantalla) { render.ult = render.html = render.atras = null; ponerRaiz(S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true)); fbRender(); return; }
+  if (S.pantalla) { render.ult = render.html = render.atras = null; ponerRaiz(S.pantalla === 'login' ? viewLogin() : '<div></div>'); if (S.pantalla !== 'login') cargaVer(true); fbRender(); return; }
   // mientras arrastras en Editar rutina no se redibuja (una sincronización a mitad de camino soltaba la tarjeta)
   if (ea.activo) { ea.pendiente = true; return; }
   // los otros arrastres (opciones, ejercicios de la sesión, rutinas y semana) siempre redibujan al soltar: hacerlo antes
