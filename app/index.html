@@ -1061,6 +1061,18 @@ main.app.pasando { opacity: 0; }
 .sem-libre:has(~ .sem-agregar) { padding-block: 0 var(--e2); border-bottom: 0; }
 .rut-hace { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--e2); padding: var(--e1) 0 var(--e2); }
 .rut-hace .btn { min-height: 44px; padding: 0 var(--e2); font-size: var(--t-texto); }
+/* cambiar un nombre (nombres.js, 2026-12-30): el campo lleva su lápiz adentro */
+.nom-campo { position: relative; display: block; }
+.nom-campo .txt { min-height: 48px; padding-right: 44px; }
+.nom-campo svg { position: absolute; right: var(--e3); top: 50%; width: 20px; height: 20px; margin-top: -10px; pointer-events: none; color: var(--muted); }
+.nom-campo svg, .nom-btn svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.nom-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--e3); }
+.nom-fila > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.nom-btn { display: inline-flex; align-items: center; gap: var(--e1); min-height: 44px; white-space: nowrap; }
+.nom-btn::after { inset: 0; }
+.nom-btn svg { width: 16px; height: 16px; }
+.nom-sheet .btn { margin-top: var(--e3); }
+.nom-arm { margin: var(--e3) 0; }
 .mueve-l { margin: var(--e2) 0; }
 .rut-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--e1); margin: 2px 0 var(--e2); }
 .rut-dias button { height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: var(--t-chico); font-weight: 600; }
@@ -1228,7 +1240,7 @@ section.plan-crear.hoy-c { display: grid; padding: var(--e4); }
 .lug-ok { color: var(--accent); }
 .lug-eq { display: grid; gap: var(--e2); padding: 0 var(--e3) var(--e3); }
 .lug-eq .sec-link { justify-self: start; min-height: 44px; }
-.rut-lug { margin-bottom: var(--e2); }
+.rut-lug, .rut-nom { margin-bottom: var(--e2); }
 /* carpetas de rutinas (Francois 2026-12-30): todo en la misma tarjeta, para que arrastrar una rutina pase por encima */
 .rut-chips { display: flex; flex-wrap: wrap; gap: 0 var(--e2); }
 .rut-chips > .lug-b { max-width: 100%; min-width: 0; }
@@ -2520,6 +2532,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="comodin.js?v=__VERSION__"></script>
 <script src="rutinas-base.js?v=__VERSION__"></script>
 <script src="carpetas.js?v=__VERSION__"></script>
+<script src="nombres.js?v=__VERSION__"></script>
 <script src="semana.js?v=__VERSION__"></script>
 <script src="editar-rutina.js?v=__VERSION__"></script>
 <script src="porque.js?v=__VERSION__"></script>
@@ -3129,7 +3142,7 @@ const NAV_ACC = {
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
-const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
+const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, NOMBRES_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
@@ -3486,7 +3499,7 @@ function render() {
   const atras = `<main class="app ${S.tags ? '' : 'hide-tags'}${pasando ? ' pasando' : ''}${editando ? ' editando' : ''}">
     ${editando ? edPagina() : pagina ? pagInicio() : `    ${sinTop ? '' : `<header class="top${S.tab === 'hoy' ? ' top-sesion' : S.tab === 'inicio' ? ' top-inicio' : ''}">
       ${S.tab === 'hoy' ? '<button class="top-atras" data-a="home" aria-label="Volver a las rutinas"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>' : ''}
-      <div class="top-l"><h1>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="logo" aria-hidden="true"></i>':S.tab==='hoy'?RUT[S.rut].name:S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
+      <div class="top-l"><h1>${S.tab==='inicio'?'<span class="solo-lector">Woodgym</span><i class="logo" aria-hidden="true"></i>':S.tab==='hoy'?esc(RUT[S.rut].name):S.tab==='semana'?'Tu semana':S.tab==='rutina'?'Tu rutina':'Guía'}</h1>${S.tab === 'inicio' ? instalarMini() : ''}${clk ? `<span class="clock" id="clock">${clk}</span>` : ''}</div>
       ${S.tab === 'inicio' ? '' : fab}
     </header>`}
     ${(views[S.tab] || views.inicio)()}`}
@@ -3513,6 +3526,7 @@ function render() {
   ${S.carF ? carSheet() : ''}
   ${S.adF ? adaptaSheet() : ''}
   ${S.semHoja != null ? semHojaSheet() : ''}
+  ${S.nomF ? nomSheet() : ''}
   ${S.semMueve ? semMueveSheet() : ''}
   ${S.libGuardar ? libGuardarSheet() : ''}
   ${S.semAgrega != null ? semAgregaSheet() : ''}

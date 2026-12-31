@@ -21,7 +21,7 @@ function resumenSesion() {
   const faltan = orden.map(j => ({ j, n: exOf(j).n, cardio: slotCardio(DAY[j]) && dosisTxt(DAY[j]), series: logsFor(j).length, de: nS(j) })).filter(x => x.series < x.de);
   const recs = S.logs.map(l => { const t = recDeLog(l); return t.length ? { n: (EX[l.ex] || {}).n, t: recTexto({ si: l.si, t, w: l.w, r: l.r, rir: l.rir, ex: l.ex }) } : null; }).filter(Boolean);
   const ds = S.descansos || [], prom = t => { const x = ds.filter(d => d.tipo === t); return x.length ? Math.round(x.reduce((a, d) => a + d.s, 0) / x.length) : null; };
-  return { nombre: r.name || 'Entrenamiento', fecha: fechaTxt(new Date(S.startAt || Date.now())), dur, hechas, final: true, antes: resAntes({ rid: r.id, nombre: r.name, f: f0, sid: S.sesionId || hilo.id, vol, reps }), semana: resSemana(), cardio: S.logs.reduce((t, l) => t + (esCardio(l.ex) ? l.r : 0), 0), plan, ejs, faltan, vol, unidad: S.unit, recs,
+  return { rid: interna(r) ? null : r.id, nombre: r.name || 'Entrenamiento', fecha: fechaTxt(new Date(S.startAt || Date.now())), dur, hechas, final: true, antes: resAntes({ rid: r.id, nombre: r.name, f: f0, sid: S.sesionId || hilo.id, vol, reps }), semana: resSemana(), cardio: S.logs.reduce((t, l) => t + (esCardio(l.ex) ? l.r : 0), 0), plan, ejs, faltan, vol, unidad: S.unit, recs,
     desc: { serie: prom('serie'), ejercicio: prom('ejercicio'), total: ds.reduce((a, d) => a + d.s, 0), aprox: ds.some(d => d.aprox), n: ds.length },
     mus: Object.entries(mus).sort((a, b) => b[1] - a[1]) };
 }
@@ -62,7 +62,7 @@ function resumenHtml(R, pie = '<button class="btn primary block" data-a="pagCerr
   const dato = (v, l, c = '') => `<div class="res-dato ${c}"><b>${v}</b><span class="small muted">${l}</span></div>`;
   const ax = R.desc.aprox ? '≈' : '', deSer = n => plural(n, 'serie', 'series');
   const faltan = R.faltan || [], nFalta = faltan.reduce((t, x) => t + x.de - x.series, 0), [t, sub] = resFrase(R), max = R.mus[0]?.[1] || 1, W = R.semana;
-  return `<section class="card res-cab${R.recs.length ? ' oro' : ''}"><span class="eyebrow">${esc(R.fecha)} · ${esc(R.nombre)}</span><h2>${t}</h2><p>${sub}</p>
+  return `<section class="card res-cab${R.recs.length ? ' oro' : ''}"><div class="nom-fila"><span class="eyebrow">${esc(R.fecha)} · ${esc(R.nombre)}</span>${R.final && RUT.some(r => r.id === R.rid && !interna(r)) ? nomBtn(R.rid, R.nombre) : ''}</div><h2>${t}</h2><p>${sub}</p>
       ${R.mus.length ? `<div class="res-cuerpo"><div class="res-figs" aria-hidden="true">${musFigs(R.mus)}</div><ul class="res-mus" aria-label="Series por músculo">${R.mus.slice(0, 5).map(([m, n]) => `<li><span>${MUS[m]}</span><b>${fmt(n)}</b><i><u style="width:${Math.round(n / max * 100)}%"></u></i></li>`).join('')}</ul></div><p class="small muted res-nota">Series por músculo. Las de apoyo cuentan la mitad.</p>` : ''}
       <div class="res-datos">${dato(h, 'Duración')}${R.plan || R.hechas ? dato(R.plan ? `${R.hechas}<small>/${R.plan}</small>` : R.hechas, 'Series', faltan.some(x => !x.cardio) ? 'mal' : '') : ''}${R.cardio ? dato(minTxt(R.cardio), 'Cardio') : ''}${R.vol ? dato(`${milTxt(toU(R.vol))}<small> ${S.unit}</small>`, 'Peso movido') : dato(R.ejs.length, R.ejs.length === 1 ? 'Ejercicio' : 'Ejercicios')}</div></section>
     ${arriba}

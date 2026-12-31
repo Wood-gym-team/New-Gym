@@ -13,7 +13,7 @@ const PRUEBAS = new URL('pr/', self.registration.scope).pathname;
 const BASE = [
   './', 'index.html', 'catalogo.js', 'muneco.js', 'muneco-3d.js', 'muneco-3d-datos.js', 'parecido.js', 'reparto.js', 'armar-rutina.js', 'mapa-muscular-madera-dorada.webp', 'config.js', 'errores.js', 'manifest.webmanifest', 'instalar.js', 'cuenta.js', 'foto-perfil.js', 'progreso.js', 'rachas.js', 'inicio.js', 'burbuja.js',
   'ejercicios.js', 'filtros.js', 'temporada.js', 'adaptar.js', 'comodin.js', 'rutinas-base.js',
-  'carpetas.js', 'semana.js', 'editar-rutina.js', 'arrastrar.js',
+  'carpetas.js', 'nombres.js', 'semana.js', 'editar-rutina.js', 'arrastrar.js',
   'fuentes.js', 'ciencia.js', 'porque.js', 'sesion.js', 'ritmo.js', 'reloj.js', 'segundos.js', 'cardio.js', 'resumen.js', 'notas.js', 'guardar.js', 'marcar.js',
   'datos/index.js', 'datos/local.js', 'datos/remoto.js', 'datos-demo.js',
   'fuentes/google-sans.woff2',

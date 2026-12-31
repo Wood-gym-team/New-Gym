@@ -191,7 +191,7 @@ function viewRutina() {
   return `
     <!-- sin la fila de días "Día 1 · Día 2 · + Nueva" (Italo 2026-12-02): se cambia de rutina y se crea una desde la lista de Sesión -->
     <label class="small muted" for="rutName">Nombre de la rutina</label>
-    <input id="rutName" class="txt" data-in="rutName" value="${RUT[S.edRut].name.replace(/"/g,'&quot;')}">
+    ${nomCampo('rutName', 'rutName', RUT[S.edRut].name)}
     ${interna(RUT[S.edRut]) || !carpetas().length ? '' : `<div class="rut-chips">${carBtn(RUT[S.edRut])}</div>`}
     ${DAY.length ? '<p class="small muted">Los cambios se guardan solos. Mantén apretado un ejercicio para moverlo.</p>' : ''}
     ${S.edMsg ? `<div class="note warn"><b>${S.edMsg}</b></div>` : ''}
@@ -219,6 +219,7 @@ const edSinLiv = d => { if (d.liv) { d.reps = [...(rangoLugar(d, d.alts[0]) || d
 const EDITAR_ACC = {
   rutEdit(v) { S.semHoja = null; S.edRut = +v; S.ed = null; S.pick = null; S.edSheet = true; },
   edClose() {
+    edNomListo();
     S.edSheet = false; S.ed = null; S.edMsg = null; S.cambia = null;
     // rutina recién creada que se cierra sin ejercicios (Listo, ✕ o atrás): no se guarda (Italo 2026-12-14)
     if (S.edNueva) { const k = RUT.findIndex(r => r.id === S.edNueva); S.edNueva = null;

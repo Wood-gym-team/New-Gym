@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Nombres de rutinas y del plan: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que al tocar «Nombre» se abra el teclado y no tape «Guardar nombre».
 - [ ] **Foto de perfil: probarla en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que se abran las fotos y la cámara, las fotos HEIC del iPhone y acercar con dos dedos. Que Italo mire también el cambio en la política de privacidad, donde figura como responsable.
 - [ ] **Plan, semana y resumen nuevos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su resumen del 2026-12-22 y 23 y su lista discreta de entrenamientos anteriores del 2026-12-16. Mirar que arrastrar una rutina a otro día no destelle en Android y que la franja de la hora ya no salga gris en iPhone.
 - [ ] **¿Una IA que ayude a adaptar la semana?** (Francois, 2026-12-30: «estoy a favor de invertir»). Propuesto: la IA entiende lo que la persona escribe y las reglas arman y revisan el plan, para que nunca salga algo sin respaldo. Falta decidirlo, y ver el costo.
@@ -120,6 +121,15 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (sesión "Editar nombres de rutinas y plan") · El nombre de una rutina y del plan se cambia a la vista
+
+- Pedido de Francois. Ventana única (`app/nombres.js`) desde el día, «Todas», el resumen y «Tu plan»; campo de nombre al crear una rutina según objetivo, una lista o un plan.
+- Corregido de paso: al cambiar los días del plan, una rutina de la app renombrada se guardaba aparte y se creaba otra. Ahora se reconoce y conserva su nombre. Editar rutina ya no deja una rutina sin nombre.
+- Pruebas: cuatro nuevas («nombres: …») y siete pantallas más en `revisar_cortes.cjs`.
+- Tres pruebas fallaban también en `main` según la hora o los jueves, por el entrenamiento de ejemplo de hoy a las 8:10: «el resumen compara…» y dos de «la semana». Su arreglo va en el PR 277.
+- Pendiente: probarlo en iPhone y Android.
+- Commit: el de este PR.
 
 ## 2026-12-31 · Claude (sesión "Agregar foto de perfil") · Tres pruebas que fallaban según la hora
 
