@@ -140,7 +140,7 @@ scripts/
   validar_datos.py     coherencia de data/
   armar_miniaturas.py  baja y achica a 320 px las fotos del catálogo que falten en app/fotos/
   dibujar_fondos.py    dibuja los listones (tablillas-…) y las ondas de app/fondos/ (acabado Vidrio)
-  dibujar_vetas.py     dibuja el fondo oficial (miel-…), Tronco suave (tronco-…) y Tronco intenso (intenso-…) de app/fondos/
+  dibujar_vetas.py     dibuja el fondo original, Tronco suave (tronco-…), Woodgym (miel-…) y Tronco intenso (intenso-…) de app/fondos/
   dibujar_montanas.py  dibuja un paisaje para los fondos con imagen (todavía no está en la app)
   armar_logo.py        disenos/logo/oficial/ → íconos, favicon y nombre en app/iconos/ (necesita Pillow y numpy)
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)
