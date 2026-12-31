@@ -722,12 +722,12 @@ function ponerSlots(r, nuevos) {
 const planSubir = () => setTimeout(() => document.querySelector('.pl-cab')?.scrollIntoView({ block: 'start' }), 0);
 // Entrenamiento, con la semana del plan a la vista
 function planVer() {
-  Object.assign(S, { pag: null, tab: 'hoy', home: true, atrasLista: false, rutVer: null, planSem: null, semDia: null, tempFinConf: false }); window.scrollTo(0, 0); planSubir();
+  Object.assign(S, { pag: null, tab: 'hoy', home: true, atrasLista: false, rutVer: null, planSem: null, semDia: null, tempFinConf: false }); pagIr(0); planSubir();
 }
 const TEMP_ACC = {
   tempAbrir() {
     const ex = S.guia?.experiencia;
-    const mias = [...new Set(tempRuts().map(r => r.id))].slice(0, DIAS_MAX), hay = mias.length; S.tempF = { form: true, obj: 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, n: hay ? Math.max(hay, Math.min(DIAS_MAX, Math.max(2, tempN()))) : 3, mias, min: hay ? 0 : 60, desc: null, modo: hay ? 'yo' : 'app', foco: [], lugs: [lugarBase()] }; S.tiempoOtro = false; S.lugEd = null; S.lugNuevo = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.pag = 'temporada'; window.scrollTo(0, 0);
+    const mias = [...new Set(tempRuts().map(r => r.id))].slice(0, DIAS_MAX), hay = mias.length; S.tempF = { form: true, obj: 'musculo', nivel: TEMP_NIVEL[ex] ? ex : 'principiante', sem: 12, n: hay ? Math.max(hay, Math.min(DIAS_MAX, Math.max(2, tempN()))) : 3, mias, min: hay ? 0 : 60, desc: null, modo: hay ? 'yo' : 'app', foco: [], lugs: [lugarBase()] }; S.tiempoOtro = false; S.lugEd = null; S.lugNuevo = false; S.tab = 'hoy'; S.home = true; S.atrasLista = false; S.pag = 'temporada'; pagIr(0);
   },
   tempPon(v) {
     const [c, x] = v.split(':'), f = S.tempF; if (!f) return;
@@ -747,7 +747,7 @@ const TEMP_ACC = {
     RUT.push({ id: nuevoId(), name: 'Rutina nueva', last: null, slots: [] }); const libre = [0, 2, 4, 1, 3, 5, 6].find(d => !semIds(d).length);
     S.edRut = RUT.length - 1; S.ed = null; S.edSheet = true; S.edNueva = RUT[S.edRut].id; S.edNuevaDia = S.tempF ? null : libre ?? 5;
   },
-  tempAjustar() { const t = S.temporada; if (!t) return; S.tempF = { ...t, form: true, n: tempN(), mias: tempPropias(), modo: t.modo || (t.rut ? 'app' : 'yo'), foco: [...(t.foco || [])], lugs: [...new Set(tempRuts().map(rutLugarDe))], lug: null, min: t.min || 0, edita: true }; S.lugEd = null; S.lugNuevo = false; S.tiempoOtro = false; S.pag = 'temporada'; window.scrollTo(0, 0); },
+  tempAjustar() { const t = S.temporada; if (!t) return; S.tempF = { ...t, form: true, n: tempN(), mias: tempPropias(), modo: t.modo || (t.rut ? 'app' : 'yo'), foco: [...(t.foco || [])], lugs: [...new Set(tempRuts().map(rutLugarDe))], lug: null, min: t.min || 0, edita: true }; S.lugEd = null; S.lugNuevo = false; S.tiempoOtro = false; S.pag = 'temporada'; pagIr(0); },
   tempGuardaCambios() {
     const f = S.tempF, t = S.temporada; if (!f?.edita || !t || tempFalta(f, tempSemanaDe(f))) return;
     const otra = f.n !== tempN() || tempCambianMias(f);

@@ -262,7 +262,7 @@ const EJERCICIOS_ACC = {
     const id = S.exAcc; S.exAcc = null; S.exTodos = false; S.exZona = null; if (!EX[id] || !RUT[S.rut]) return;
     useDay(S.rut); const order = viewOrder(); DAY.push(soloHoy(nuevoSlot(id))); const j = DAY.length - 1;
     order.push(j); S.view = order; S.fold[j] = false; if (j === S.si) S.draft = makeDraft(j);
-    S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; window.scrollTo(0, 0);
+    S.tab = 'hoy'; S.home = true; S.irRutina = true; S.atrasLista = false; pagIr(0);
   },
   exAccRutGo(v) {
     const id = S.exAcc, k = +v; S.exAcc = null; S.exAccRut = false; S.exTodos = false; S.exZona = null; if (!EX[id] || !RUT[k]) return;

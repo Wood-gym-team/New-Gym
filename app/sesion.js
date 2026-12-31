@@ -473,7 +473,7 @@ const SESION_ACC = {
     if (j == null) return;
     S.guiaSesion = true; S.guiaEsfuerzo = null;
     if (j !== si) { S.si = j; S.draft = makeDraft(j); S.msg = null; }
-    S.fold[j] = false; window.scrollTo(0, 0);
+    S.fold[j] = false; pagIr(0);
   },
   sesionVistaNormal(v, si) {
     S.guiaSesion = false; S.guiaEsfuerzo = null;

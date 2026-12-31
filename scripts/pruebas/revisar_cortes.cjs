@@ -69,7 +69,7 @@ async function recorrer(br, app, ancho, fotos) {
   if (fotos) fs.mkdirSync(fotos, { recursive: true });
   for (const [k, f] of Object.entries(PANTALLAS)) {
     try { if (!SIGUE.includes(k)) await pg.evaluate(limpia); await pg.evaluate(f); } catch (e) { errores.push(`${k}: ${String(e.message).split('\n')[0].slice(0, 140)}`); }
-    await espera(200); await pg.evaluate(() => scrollTo(0, 0)); await espera(40); R[k] = await pg.evaluate(medir);
+    await espera(200); await pg.evaluate(() => { const p = document.getElementById('pagina'); if (p) p.scrollTop = 0; else scrollTo(0, 0); }); await espera(40); R[k] = await pg.evaluate(medir);
     if (!R[k].out.length) errores.push(`${k}: quedó sin texto`);
     if (fotos) await pg.screenshot({ path: path.join(fotos, `${k}.png`) });
   }
@@ -92,6 +92,7 @@ function comparar(A, B) {
     for (const o of B[k].toques) { const v = alto.get(`${o.c}|${o.a}`); if (o.h < 44 && (v === undefined ? o.h < 36 : o.h < v - 1)) nuevo(k, `TOQUE ${v ?? 'nuevo'} → ${o.h} px .${o.c} [${o.a}]`); }
     for (const x of B[k].encima) if (!A[k].encima.includes(x)) nuevo(k, `CORTE: textos encimados ${x}`);
     if (process.env.TODO) malos(B[k]).forEach(x => nuevo(k, `YA ESTABA ${x}`));
+    if (B[k].docCorre) nuevo(k, 'CORTE: se desliza el documento y no #pagina (en el iPhone las pestañas se van a media pantalla)');
     if (B[k].ladoPag > 0) nuevo(k, `CORTE: la página se sale ${B[k].ladoPag} px de lado`);
   }
   return L;

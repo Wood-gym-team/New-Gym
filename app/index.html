@@ -120,6 +120,10 @@ aplicarTema(temaInicial); aplicarAcabado(acabadoInicial); aplicarFondo(fondoInic
   --tono-alerta-texto: #211711;
 }
 * { box-sizing: border-box; }
+/* Lo que se desliza es #pagina, nunca el documento: así las pestañas, el fondo y las ventanas no pueden irse con la página. En el iPhone
+   quedaban a media pantalla cuando el documento se deslizaba (captura de Francois 2026-12-31). Las pestañas van afuera de #pagina. */
+html, body { height: 100%; overflow: hidden; }
+#pagina { position: absolute; inset: 0; z-index: 0; overflow: hidden auto; }
 body { margin: 0; color: var(--ink); font-family: var(--body); font-size: var(--t-texto); line-height: 1.45; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -853,7 +857,7 @@ button, [role="button"], [data-a] { -webkit-tap-highlight-color: transparent; }
 .act-ley i { width: 10px; }
 .act-det { border-top: 1px solid var(--line); padding-top: var(--e3); }
 /* con una ventana abierta, lo de atrás no se mueve al deslizar (Italo 2026-12-03) */
-html:has(.sheet-bg) { overflow: hidden; }
+#pagina:has(.sheet-bg) { overflow: hidden; z-index: 25; }
 .sheet-bg { overscroll-behavior: contain; }
 /* con el teclado abierto, la ventana sube y queda sobre él; si no cabe, se desliza (Italo 2026-12-10) */
 .sheet-bg { top: var(--teclado-arriba, 0px); bottom: var(--teclado, 0px); }
@@ -2506,7 +2510,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 </style>
 </head>
 <body>
-<div id="root"><div class="carga pantalla" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">Cargando…</span></div></div>
+<div id="root"><div id="pagina"><div class="carga pantalla" role="status"><span class="ruedita" aria-hidden="true"></span><span class="solo-lector">Cargando…</span></div></div></div>
 
 <script src="errores.js"></script>
 <script src="config.js" onerror="window.GYM_CONFIG = null"></script>
@@ -3062,6 +3066,24 @@ function renderFondo() {
 }
 // Lo que cambia solo con el reloj o dura un instante (animaciones de entrada) no cuenta como diferencia
 const sinReloj = h => h.replace(/(id="(?:swT|restT|sesT)"[^>]*>)[^<]*/g, '$1').replace(/(id="swFalta">)(?:<span[^>]*>[^<]*<\/span>|[^<])*/g, '$1').replace(/--p:[\d.]+/g, '').replace(/class="(rest|bodyfab) (?:enter|pulse|done)?\s*"/g, 'class="$1"');
+// Lo que se desliza es #pagina, no el documento (2026-12-31). En vez de scrollY, scrollTo y scrollBy se usan estas tres
+const pagEl = () => document.getElementById('pagina');
+const pagY = () => pagEl()?.scrollTop || 0;
+const pagIr = y => { const p = pagEl(); if (p) p.scrollTop = y; };
+const pagMover = dy => pagIr(pagY() + dy);
+// Pone la pantalla en #root: la página va dentro de #pagina, que no se rehace (conserva dónde estaba), y lo demás, al lado
+function ponerRaiz(html) {
+  const r = document.getElementById('root'), t = document.createElement('template'); t.innerHTML = html;
+  const p = pagEl(), nueva = t.content.querySelector('main') || t.content.firstElementChild;
+  p.replaceChildren(nueva); while (p.nextSibling) p.nextSibling.remove(); p.after(t.content);
+  return r;
+}
+// Al abrir el teclado el iPhone puede correr el documento igual, y a veces no lo devuelve
+const fijarDocumento = () => { if ((window.scrollX || window.scrollY) && !document.activeElement?.matches('input, textarea, select')) window.scrollTo(0, 0); };
+document.addEventListener('focusout', () => setTimeout(fijarDocumento, 120));
+document.addEventListener('visibilitychange', fijarDocumento);
+window.visualViewport?.addEventListener('resize', fijarDocumento);
+try { history.scrollRestoration = 'manual'; } catch (e) {}
 // Desplazamiento de las ventanas y carruseles, por clase y orden
 function leerScroll(r) {
   const n = {}, l = [];
@@ -3101,9 +3123,9 @@ async function arrancar(crearDatos) {
     PRUEBAS = PRUEBAS && !(CONFIG && CONFIG.revision) && !!u && localStorage.getItem('gym-pruebas') === u.id;
     // pidió pruebas pero no cargó datos-demo.js (sin señal y sin copia): no se sigue con los datos reales sin avisar
     if (PRUEBAS && !window.crearDatosDemo) {
-      document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el modo pruebas (¿sin señal?). Tus datos reales no se tocaron.</p>
+      ponerRaiz(`<div><p style="padding:24px">No se pudo abrir el modo pruebas (¿sin señal?). Tus datos reales no se tocaron.</p>
         <p style="padding:0 24px"><button class="btn primary block" onclick="location.reload()">Reintentar</button>
-        <button class="btn ghost block" onclick="localStorage.removeItem('gym-pruebas');location.reload()">Volver a mis datos reales</button></p>`;
+        <button class="btn ghost block" onclick="localStorage.removeItem('gym-pruebas');location.reload()">Volver a mis datos reales</button></p></div>`);
       return;
     }
     if (PRUEBAS) await usarPruebas(u);
@@ -3111,7 +3133,7 @@ async function arrancar(crearDatos) {
     EJEMPLO = EJEMPLO && !PRUEBAS && real && !!u && localStorage.getItem('gym-ejemplo') === u.id;
     if (EJEMPLO) await sumarEjemplos();
   }
-  catch (e) { document.getElementById('root').innerHTML = `<p style="padding:24px">No se pudo abrir el registro del celular: ${esc(e.message || e)}</p>`; return; }
+  catch (e) { ponerRaiz(`<p style="padding:24px">No se pudo abrir el registro del celular: ${esc(e.message || e)}</p>`); return; }
   DB.alCambiar(alCambiarDatos);
   // volviendo de Google con el código: termina de entrar (o muestra por qué no se pudo)
   try {
@@ -3137,8 +3159,8 @@ const confirmarSalida = () => confirm('Tienes una sesión en curso. Si sales, se
 // ejercicio activo, y al volver guarda y dibuja. Devuelven true si llamaron a otro botón, que ya lo hizo.
 const NAV_ACC = {
   // volver a una rutina abierta desde otra pestaña pasa un instante por la lista, así atrás vuelve a la lista (Italo 2026-12-03)
-  tab(v) { S.pag = null; S.planSem = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.semHoja = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; window.scrollTo(0, 0); },
-  home() { S.home = true; window.scrollTo(0, 0); },
+  tab(v) { S.pag = null; S.planSem = null; S.pgDetalle = null; S.finConf = false; S.cambio = null; S.exAcc = null; S.exTodos = false; S.exZona = null; S.empVer = false; S.semAgrega = null; S.semHoja = null; S.base = null; S.libGuardar = null; S.empNueva = null; if (v === 'hoy' && S.tab === 'hoy') S.home = true; else if (v === 'hoy' && !S.home) { S.home = true; S.irRutina = true; } if (v !== S.tab) S.atrasLista = false; S.edSheet = false; S.cumpVer = false; S.fzaVer = false; S.tab = v; pagIr(0); },
+  home() { S.home = true; pagIr(0); },
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
@@ -3414,7 +3436,7 @@ const escrito = e => e.tagName === 'SELECT' ? [...e.options].some(o => o.selecte
 const tieneEscrito = e => [...e.querySelectorAll('input, select, textarea')].some(escrito);
 const separarVentanas = v => (v || '').split(/(?=<div class="sheet-bg)/).map(x => x.trim()).filter(Boolean);
 function cambiarVentanas(r, antes, ventanas) {
-  const main = r.querySelector(':scope > main'), fin = r.querySelector(':scope > nav.tabs') || r.querySelector(':scope > .ses-barra') || main;
+  const main = r.querySelector('#pagina > main'), fin = r.querySelector(':scope > nav.tabs') || r.querySelector(':scope > .ses-barra') || pagEl();
   // una casilla con algo que no se guardó vuelve a su valor solo si se rehace; el detalle de Progreso bloquea lo de atrás
   if (!main || tieneEscrito(main) || main.inert || main.querySelector('[inert]') || ventanas.includes('pg-hoja')) return false;
   // las ventanas de más abajo que no cambian también quedan quietas: así, al cerrar la de encima, la lista sigue donde estaba
@@ -3428,16 +3450,16 @@ function cambiarVentanas(r, antes, ventanas) {
 }
 function cambiarPartes(r, antes, ahora) {
   if (!antes) return false;
-  const a = partesAntes.html === antes ? partesAntes.xs : partes(antes), b = partes(ahora), vivos = [...r.children];
+  const a = partesAntes.html === antes ? partesAntes.xs : partes(antes), b = partes(ahora), vivos = [r.querySelector('#pagina > main'), ...[...r.children].slice(1)];
   // con una ventana abierta, o si se agregó o quitó algo, se rehace todo
   // tras el contenido van la barra del descanso, si hay, y las pestañas
-  if ([a, b, vivos].some(x => x.length < 2 || x.length > 3 || x[0].tagName !== 'MAIN' || x.at(-1).tagName !== 'NAV' || (x[2] && !x[1].matches('.ses-barra'))) || a.length !== vivos.length || a[0].className !== b[0].className) return false;
+  if ([a, b, vivos].some(x => x.length < 2 || x.length > 3 || x[0]?.tagName !== 'MAIN' || x.at(-1).tagName !== 'NAV' || (x[2] && !x[1].matches('.ses-barra'))) || a.length !== vivos.length || a[0].className !== b[0].className) return false;
   const [ma, mb, mv] = [a, b, vivos].map(x => [...x[0].children]);
   if (ma.length !== mb.length || ma.length !== mv.length) return false;
   mb.forEach((n, i) => { if (!n.isEqualNode(ma[i])) mv[i].replaceWith(n); });
   if (!b.at(-1).isEqualNode(a.at(-1))) vivos.at(-1).replaceWith(b.at(-1));
   const [ba, bb, bv] = [a, b, vivos].map(x => x[2] ? x[1] : null);
-  if (bb && !bv) vivos[0].after(bb); else if (bv && !bb) bv.remove(); else if (bb && !bb.isEqualNode(ba)) bv.replaceWith(bb);
+  if (bb && !bv) pagEl().after(bb); else if (bv && !bb) bv.remove(); else if (bb && !bb.isEqualNode(ba)) bv.replaceWith(bb);
   return true;
 }
 // Ventanas que siguen donde estaban al tocar algo adentro o al volver de otra que se abrió encima
@@ -3445,7 +3467,7 @@ const EX_HOJA = '[data-a="exTodosCerrar"] > .sheet';
 const HOJAS_FIJAS = ['.cambia-sheet', '.dis-hoja', '.fza-sheet', '.base-sheet', '.peso-inicial', '[data-a="hsCerrar"] > .sheet', '[data-a="exZonaCerrar"] > .sheet', '.exa', '.fil-sheet', '.ad-sheet', '.car-sheet', EX_HOJA];
 function render() {
   const toque = render.toque; render.toque = false;
-  if (S.pantalla) { render.ult = render.html = render.atras = null; document.getElementById('root').innerHTML = S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true); fbRender(); return; }
+  if (S.pantalla) { render.ult = render.html = render.atras = null; ponerRaiz(S.pantalla === 'login' ? viewLogin() : ruedita('Cargando…', true)); fbRender(); return; }
   // mientras arrastras en Editar rutina no se redibuja (una sincronización a mitad de camino soltaba la tarjeta)
   if (ea.activo) { ea.pendiente = true; return; }
   // los otros arrastres (opciones, ejercicios de la sesión, rutinas y semana) siempre redibujan al soltar: hacerlo antes
@@ -3475,8 +3497,8 @@ function render() {
   const altAntes = r.querySelector(ALT_HOJA); if (altAntes) S.altY = altAntes.scrollTop;
   const pgFoco = r.querySelector('.pg-hoja button:focus-visible, .pg-datos button:focus-visible, .pg-resumen:focus-visible');
   const anc = S.edAncla && yaEditando ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null, ancY = anc ? anc.getBoundingClientRect().top : null;
-  // al volver de Editar, la lista queda donde estaba; el navegador no la mueve por su cuenta mientras tanto
-  if (pagina && !pagAntes) { S.pagVolverY = scrollY; try { history.scrollRestoration = 'manual'; } catch (e) {} }
+  // al volver de Editar, la lista queda donde estaba
+  if (pagina && !pagAntes) S.pagVolverY = pagY();
   // las fotos del editor ya abiertas se vuelven a usar tal cual: no se recargan ni destellan al redibujar
   const fotosEd = new Map();
   if (editando) r.querySelectorAll('.ed-pagina img').forEach(i => { const k = i.getAttribute('src'); fotosEd.set(k, [...(fotosEd.get(k) || []), i]); });
@@ -3580,7 +3602,7 @@ ${S.pick ? filCongela(() => `<div class="sheet-bg" data-a="pickClose"><div class
   const figAntes = {};
   r.querySelectorAll('.top .bodyfab [data-muneco]').forEach(c => { figAntes[c.dataset.vista] = c.dataset.muneco; });
   const misma = render.vista === vista;
-  if (!(render.parcial && misma && cambiarPartes(r, render.html, html)) && !(toque && misma && marcaAtras === render.atras && cambiarVentanas(r, render.ventanas, ventanas))) r.innerHTML = html;
+  if (!(render.parcial && misma && cambiarPartes(r, render.html, html)) && !(toque && misma && marcaAtras === render.atras && cambiarVentanas(r, render.ventanas, ventanas))) ponerRaiz(html);
   render.parcial = false; render.ult = marca; render.html = html; render.atras = marcaAtras; render.ventanas = ventanas;
   // con una ventana abierta no se marca por partes, así que no se prepara
   if (vista === 'sesion' && !ventanas.trim()) prepararPartes(html); else partesAntes = { html: null, xs: null };
@@ -3596,12 +3618,11 @@ ${S.pick ? filCongela(() => `<div class="sheet-bg" data-a="pickClose"><div class
   S.pulse = false; S.restIn = false;
   if (editando) {
     r.querySelectorAll('.ed-pagina img').forEach(n => { const v = (fotosEd.get(n.getAttribute('src')) || []).shift(); if (v) { v.className = n.className; n.replaceWith(v); } });
-    const a2 = ancY != null ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null; if (a2) window.scrollBy(0, a2.getBoundingClientRect().top - ancY);
+    const a2 = ancY != null ? r.querySelector(`.ed-pagina [data-id="${S.edAncla}"]`) : null; if (a2) pagMover(a2.getBoundingClientRect().top - ancY);
   }
-  if (pagina && pagina !== pagAntes) window.scrollTo(0, 0);
+  if (pagina && pagina !== pagAntes) pagIr(0);
   else if (!pagina && pagAntes && S.pagVolverY != null) {
-    const y = S.pagVolverY; S.pagVolverY = null; window.scrollTo(0, y);
-    setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch (e) {} }, 500);
+    const y = S.pagVolverY; S.pagVolverY = null; pagIr(y);
   }
   S.edAncla = null;
   ponerCerrar(r); // antes de reponer las posiciones: la ✕ cambia el alto de la cabecera
@@ -3621,7 +3642,7 @@ ${S.pick ? filCongela(() => `<div class="sheet-bg" data-a="pickClose"><div class
   if (S.focusName) { S.focusName = false; const n = document.getElementById('rutName'); if (n) { n.focus(); n.select(); } }
   setHp(); seguirCab();
   if (S.irA) { const el = r.querySelector('#' + S.irA), top = r.querySelector('.top:not(.top-inicio)'); S.irA = null;
-    if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0) - 4); }
+    if (el) pagIr(el.getBoundingClientRect().top + pagY() - (top ? top.offsetHeight : 0) - 4); }
   if (S.irNuevo) { S.irNuevo = false; const c = [...r.querySelectorAll('.ed-pagina .card.ed')].at(-1); if (c) c.scrollIntoView({ block: 'center' }); }
   if (S.kaching) { const k = S.kaching; S.kaching = null; if (!S.recFiesta) kaching(k); } // en un récord sale solo el trofeo
   if (S.recFiesta) { const k = S.recFiesta; S.recFiesta = null; fiestaRecord(k); }
@@ -3699,15 +3720,13 @@ function atras() {
   if (bg) { act(bg.dataset.a, bg.dataset.v); return; }
   if (S.edSheet) { act('edClose'); return; }
   if (S.pag) { act('pagCerrar'); return; }
-  if (S.tab === 'hoy' && !S.home && S.atrasLista) { S.home = true; window.scrollTo(0, 0); guardarTodo(); render(); return; }
+  if (S.tab === 'hoy' && !S.home && S.atrasLista) { S.home = true; pagIr(0); guardarTodo(); render(); return; }
   if (S.tab !== 'inicio') { act('tab', 'inicio'); return; }
 }
 window.addEventListener('popstate', ev => {
   const meta = ev.state && ev.state.gymIdx != null ? ev.state.gymIdx : 0;
   if (ATRAS.ignorar > 0) {
     ATRAS.ignorar--; ATRAS.idx = meta;
-    // al cerrarse la pregunta de terminar, el navegador devolvía el desplazamiento de la sesión y el resumen abría a la mitad
-    if (S.pag === 'resumen' && Date.now() - S.resAbre < 1000) requestAnimationFrame(() => { window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); });
     return;
   }
   ATRAS.idx = meta;
@@ -3719,13 +3738,13 @@ window.addEventListener('pagehide', () => guardarTodo());
 
 // al bajar, el encabezado achica el texto y agranda el muñeco (frente y espalda por separado)
 let hpRaf = 0;
-const setHp = () => { hpRaf = 0; const t = document.querySelector('.top'); if (t) t.style.setProperty('--hp', Math.min(1, Math.max(0, scrollY / 140)).toFixed(3)); };
+const setHp = () => { hpRaf = 0; const t = document.querySelector('.top'); if (t) t.style.setProperty('--hp', Math.min(1, Math.max(0, pagY() / 140)).toFixed(3)); };
 // Cuánto mide el encabezado: ahí se pegan los títulos de la tabla de series. Avisa el navegador, sin medir en cada deslizada.
 let cabVista = null;
 const cabMide = window.ResizeObserver && new ResizeObserver(() => { if (cabVista?.isConnected) document.documentElement.style.setProperty('--cab-alto', Math.floor(cabVista.getBoundingClientRect().height) + 'px'); });
 const seguirCab = () => { const t = document.querySelector('.top'); if (!cabMide || t === cabVista) return; cabMide.disconnect(); cabVista = t; if (t) cabMide.observe(t); };
 document.addEventListener('scroll', e => { if (e.target.classList?.contains('sheet')) e.target.toggleAttribute('data-bajada', e.target.scrollTop > 12); }, { passive: true, capture: true });
-addEventListener('scroll', () => { if (!hpRaf) hpRaf = requestAnimationFrame(setHp); }, { passive: true });
+document.addEventListener('scroll', e => { if (!hpRaf && e.target.id === 'pagina') hpRaf = requestAnimationFrame(setHp); }, { passive: true, capture: true });
 
 // Los arrastres de Editar rutina, la lista de rutinas y la semana están en arrastrar.js (2026-12-23)
 

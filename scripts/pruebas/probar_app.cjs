@@ -79,11 +79,33 @@ const conCopia = pg => hasta(() => pg.evaluate(async () => {
 }), 'la primera copia');
 
 const PRUEBAS = {
+  // Francois 2026-12-31: en el iPhone, las pestañas quedaron a media pantalla y el fondo cortado. Pasa cuando se desliza el documento:
+  // ahora no puede, solo #pagina, y lo fijo va afuera de ella
+  async 'al deslizar, las pestañas y el fondo no se mueven en ninguna pantalla'({ pg }) {
+    const abrir = {
+      inicio: () => act('tab', 'inicio'), entrenamiento: () => act('tab', 'hoy'), progreso: () => act('tab', 'progreso'), cuenta: () => act('tab', 'cuenta'), detalle: () => { act('tab', 'inicio'); act('pag', 'fza'); }, datos: () => { act('tab', 'cuenta'); act('perfilAbrir', 'pagina'); },
+      editar: () => { act('tab', 'hoy'); act('rutEdit', '0'); }, sesion: () => { act('tab', 'hoy'); act('rutGo', '0'); }, ventana: () => act('finPedir'), 'ventana cerrada': () => act('finNo'), 'en curso': () => act('tab', 'inicio'),
+    };
+    const lugar = () => pg.evaluate(() => { const y = q => { const e = document.querySelector(q); return e ? Math.round(e.getBoundingClientRect().bottom) : null; }; return [y('nav.tabs'), y('.ses-barra'), y('.sheet-bg')]; });
+    for (const [k, f] of Object.entries(abrir)) {
+      await pg.evaluate(f); await espera(500); await pg.evaluate(() => pagIr(0)); const antes = await lugar();
+      igual(await pg.evaluate(() => { window.scrollTo(0, 600); const d = document.documentElement; return [window.scrollY, d.scrollHeight <= innerHeight, getComputedStyle(d).overflowY, !!pagEl().querySelector('nav.tabs, .ses-barra')]; }), [0, true, 'hidden', false], `${k}: el documento no se desliza`);
+      await pg.evaluate(() => pagIr(1e5)); await espera(60); igual(await lugar(), antes, `${k}: lo fijo sigue en su lugar`);
+      igual(await pg.evaluate(() => { const y = pagY(); render(); return Math.abs(pagY() - y) < 2; }), true, `${k}: al redibujar no salta`);
+    }
+    // con el dedo, y al cerrar una ventana abierta a mitad de la página
+    await pg.evaluate(() => act('tab', 'inicio')); await espera(400); await pg.evaluate(() => pagIr(0)); const c = await pg.context().newCDPSession(pg), n0 = await lugar();
+    const t = (type, ...p) => c.send('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y]) => ({ x, y })) });
+    await t('touchStart', [190, 600]); for (let i = 1; i <= 10; i++) { await t('touchMove', [190, 600 - 35 * i]); await espera(18); } await espera(120); await t('touchEnd'); await espera(700); const y = await pg.evaluate(() => pagY());
+    igual([y > 200, await pg.evaluate(() => window.scrollY), await lugar()], [true, 0, n0], 'deslizar con el dedo');
+    await pg.evaluate(() => act('bodyOpen')); await espera(400); igual((await lugar())[2], 800, 'la ventana llega hasta abajo'); await pg.evaluate(() => act('bodyClose')); await espera(400);
+    igual([Math.abs(await pg.evaluate(() => pagY()) - y) < 2, await lugar()], [true, n0], 'al cerrar una ventana queda donde estaba');
+  },
   // Franco 2026-12-26: en Inicio, un solo muñeco en 3D que se gira con el dedo; el resto de la app sigue con el dibujado
   async 'el muñeco 3D de Inicio gira con el dedo, y solo un toque abre el detalle'({ pg }) {
     const c = await pg.context().newCDPSession(pg), t = (type, ...p) => c.send('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y]) => ({ x, y })) });
     const deslizar = async (dx, dy) => { const [x, y] = await centro(pg, '.giro'); await t('touchStart', [x, y]); for (let i = 1; i <= 8; i++) { await t('touchMove', [x + dx * i / 8, y + dy * i / 8]); await espera(18); } await espera(120); await t('touchEnd'); await espera(450); };
-    const ver = () => pg.evaluate(() => ({ ...MUNECO3D.estado(), pag: S.pag || null, y: scrollY }));
+    const ver = () => pg.evaluate(() => ({ ...MUNECO3D.estado(), pag: S.pag || null, y: pagY() }));
     await hasta(() => pg.evaluate(() => MUNECO3D.estado().en3d), 'armar el cuerpo'); await pg.evaluate(() => document.querySelector('.giro').scrollIntoView({ block: 'center' }));
     igual(await pg.evaluate(() => [document.querySelectorAll('.giro canvas').length, document.querySelectorAll('.inicio-musculos [data-muneco]').length, getComputedStyle(document.querySelector('.giro-txt')).opacity, MUNECO3D.estado().en3d]), [1, 0, '1', true], 'un solo muñeco, en 3D y con el aviso');
     await hasta(async () => (await ver()).vaiven, 'mecerse para mostrar que gira'); await hasta(async () => !(await ver()).vaiven, 'quedar de frente'); igual((await ver()).angulo, 0, 'vuelve de frente');
@@ -258,9 +280,9 @@ const PRUEBAS = {
     const foto = () => pg.evaluate(() => [DAY.map(d => d.alts[0]), S.logs.map(l => [l.si, l.ex]), S.logs.map(l => EX[l.ex].last && EX[l.ex].last.r)]), una = await foto(), semana = await pg.evaluate(() => weekly(false)[EX[S.logs[0].ex].p[0]]);
     await pg.click('main [data-a="finPedir"]'); igual(await pg.evaluate(() => [!!S.startAt, S.pag || null]), [true, null], 'pregunta antes de terminar');
     await pg.click('.sheet [data-a="finNo"]'); igual(await pg.evaluate(() => S.logs.length), 2, 'continuar sigue igual');
-    await pg.clock.setFixedTime(t + 60e3); await pg.evaluate(() => act('finPedir')); await pg.evaluate(() => window.scrollTo(0, 900)); await espera(200); await pg.click('.sheet [data-a="finSi"]');
+    await pg.clock.setFixedTime(t + 60e3); await pg.evaluate(() => act('finPedir')); await pg.evaluate(() => pagIr(900)); await espera(200); await pg.click('.sheet [data-a="finSi"]');
     const nueva = () => [...s.T.sesiones.values()].filter(f => !antes.has(f.id));
-    await hasta(() => nueva()[0]?.fin, 'la sesión sube cerrada'); await espera(600); igual(await pg.evaluate(() => scrollY), 0, 'el resumen abre arriba');
+    await hasta(() => nueva()[0]?.fin, 'la sesión sube cerrada'); await espera(600); igual(await pg.evaluate(() => pagY()), 0, 'el resumen abre arriba');
     igual(await pg.evaluate(id => [...document.querySelectorAll('.res-falta b')].some(b => b.textContent === EX[id].n), hoy), true, 'lo de hoy sin hacer sale pendiente');
     await pg.clock.setFixedTime(t + 360e3); const ir = una[0].indexOf(hoy);
     await pg.click(`[data-a="resRetomar"][data-v="${ir}"]`);
@@ -344,7 +366,7 @@ const PRUEBAS = {
     const reloj = () => pg.evaluate(() => [S.restAt, S.restLen, S.restSlot]);
     await marcar(pg); const r0 = await reloj(); igual(await donde(), [0, '1'], 'antes de la segunda serie');
     // abajo, sobre las pestañas y a la vista aunque se deslice (Francois 2026-12-30)
-    igual(await pg.evaluate(() => { scrollTo(0, 0); const b = document.querySelector('.des-barra').getBoundingClientRect(), n = document.querySelector('nav.tabs').getBoundingClientRect(); return [document.querySelectorAll('.ses-barra').length, b.bottom <= n.top, b.top > innerHeight / 2, [...document.querySelectorAll('.des-barra button')].map(x => x.textContent)]; }), [1, true, true, ['Ajustar', 'Seguir']], 'su lugar y sus botones');
+    igual(await pg.evaluate(() => { pagIr(0); const b = document.querySelector('.des-barra').getBoundingClientRect(), n = document.querySelector('nav.tabs').getBoundingClientRect(); return [document.querySelectorAll('.ses-barra').length, b.bottom <= n.top, b.top > innerHeight / 2, [...document.querySelectorAll('.des-barra button')].map(x => x.textContent)]; }), [1, true, true, ['Ajustar', 'Seguir']], 'su lugar y sus botones');
     // editar, abrir y desarmar otro ejercicio con el dedo: ni el tiempo ni su lugar cambian
     const otro = '[data-slot="1"] input.cell[data-set="0"][data-f="w"]';
     await pg.fill(otro, '33'); await pg.press(otro, 'Tab'); await pg.click('[data-slot="1"] .sl-add [data-a="addSet"]'); await espera(200);
@@ -489,7 +511,7 @@ const PRUEBAS = {
   async 'la semana: arrastrar una rutina la pone, la cambia de día y la saca'({ pg }) {
     await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes'); await semanaVacia(pg);
     const id = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '7'); return RUT[1].id; }), dia = d => `.sem-dia[data-sem="${d}"]`;
-    const dias = () => pg.evaluate(id => semDiasDe(id), id), bajar = sel => pg.evaluate(sel => { const r = document.querySelector(sel).getBoundingClientRect(); if (r.bottom > innerHeight - 110) scrollBy(0, r.bottom - innerHeight + 140); }, sel);
+    const dias = () => pg.evaluate(id => semDiasDe(id), id), bajar = sel => pg.evaluate(sel => { const r = document.querySelector(sel).getBoundingClientRect(); if (r.bottom > innerHeight - 110) pagMover(r.bottom - innerHeight + 140); }, sel);
     await bajar('.rut-item[data-rut="1"]'); await arrastrar(pg, await centro(pg, '.rut-item[data-rut="1"] .rut-go'), await centro(pg, dia(1))); igual(await dias(), [1], 'de la lista al martes');
     await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="1,${id}"]`), await centro(pg, dia(3))); igual(await dias(), [3], 'del martes al jueves');
     await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="3,${id}"]`), await centro(pg, dia(0)), 'touchCancel'); igual(await dias(), [3], 'si el navegador corta el gesto no cambia');
@@ -576,12 +598,12 @@ const PRUEBAS = {
     await pg.evaluate(() => { act('tab', 'hoy'); act('semVer', String(hoyDia())); S.semAgrega = S.semHoja = null; render(); });
     const ve = () => pg.evaluate(() => { const r = document.querySelector('#rutTodas + .rut-list .car')?.getBoundingClientRect(); return !!r && r.top > 50 && r.bottom < innerHeight; });
     await pg.locator('[data-a="carAbrir"]').tap(); await pg.fill('#carNom', 'Mía'); await pg.locator('[data-a="carListo"]').tap(); await hasta(ve, 'quedar a la vista la recién creada');
-    await pg.evaluate(() => { act('semVer', String(hoyDia())); S.semAgrega = S.semHoja = null; render(); scrollTo(0, 0); }); igual(await pg.evaluate(() => document.querySelectorAll('.car').length), 0, 'un día no muestra carpetas');
+    await pg.evaluate(() => { act('semVer', String(hoyDia())); S.semAgrega = S.semHoja = null; render(); pagIr(0); }); igual(await pg.evaluate(() => document.querySelectorAll('.car').length), 0, 'un día no muestra carpetas');
     await pg.locator('[data-a="carAbrir"]').tap(); await hasta(ve, 'llegar a las carpetas'); igual(await pg.evaluate(() => !!S.carF), false, 'sin abrir otra ventana');
   },
   async 'carpetas: arrastrar una rutina la guarda, y crear desde una carpeta la deja ahí'({ pg }) {
     const ver = () => pg.evaluate(() => carpetas().map(c => carRuts(c.id).length));
-    const id = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '7'); carGuardar({ a: { n: 'Casa', o: 0 }, b: { n: 'Fuerza', o: 1 } }, {}); render(); document.querySelector('.rut-list').scrollIntoView({ block: 'start' }); scrollBy(0, -120); return RUT[0].id; });
+    const id = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '7'); carGuardar({ a: { n: 'Casa', o: 0 }, b: { n: 'Fuerza', o: 1 } }, {}); render(); document.querySelector('.rut-list').scrollIntoView({ block: 'start' }); pagMover(-120); return RUT[0].id; });
     const fila = `.rut-item[data-id="${id}"] .rut-go`, orden = () => pg.evaluate(() => RUT.filter(r => !interna(r)).map(r => r.id)), antes = await orden();
     await arrastrar(pg, await centro(pg, fila), await centro(pg, '.car[data-car="b"] .car-go')); igual([await ver(), await orden()], [[0, 1], antes], 'a la cerrada, sin cambiar el orden');
     await pg.locator('.car[data-car="b"] .car-go').tap(); const p = await centro(pg, fila); await arrastrar(pg, p, await centro(pg, '.car[data-car=""] .rut-go')); igual(await ver(), [0, 0], 'de vuelta afuera');
@@ -910,7 +932,7 @@ const PRUEBAS = {
     };
     igual(await ver(2, [0, 1, 2, 3, 4], [0, 1]), ['2/5', '', true], 'dos de cinco'); igual(await ver(2, [0, 1, 2, 3, 4], [0]), ['1/5', 'Te saltaste el martes', true], 'se saltó uno'); igual(await ver(3, [0, 1, 2, 3, 4], [0]), ['1/5', 'Te saltaste 2 días', true], 'se saltó dos');
     igual(await ver(3, [0, 1, 3], [0, 1, 2]), ['3/3', '', true], 'entrenó un día de más'); await ver(2, [0, 1, 2, 3, 4], [0]);
-    for (const width of [320, 393]) { await pg.setViewportSize({ width, height: 800 }); await pg.evaluate(() => render()); igual(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.hoy-c *')].every(e => e.scrollWidth <= e.clientWidth + 1 || !e.clientWidth)), true, `sin cortes en ${width}`); }
+    for (const width of [320, 393]) { await pg.setViewportSize({ width, height: 800 }); await pg.evaluate(() => render()); igual(await pg.evaluate(() => pagEl().scrollWidth <= innerWidth && [...document.querySelectorAll('.hoy-c *')].every(e => e.scrollWidth <= e.clientWidth + 1 || !e.clientWidth)), true, `sin cortes en ${width}`); }
   },
   async 'el nombre de la rutina se lee completo en «Hoy»'({ pg }) {
     await hasta(() => pg.evaluate(() => HIST.length > 10), 'cargar el registro');
@@ -1311,7 +1333,7 @@ const PRUEBAS = {
       tempGuardar({ obj: 'musculo', nivel: 'avanzado', sem: 12, inicio: claveDia(l - 14) }); render(); const c = () => document.querySelector('.plan-ini').textContent, x = [c().includes(`Tu plan: ganar músculoSemana 3 de 12 · ${rangoSem(l)}`), !/días/.test(c()), c().includes(rangoSem(l + 35)), c().includes(fechaCorta(l + 69)), document.querySelectorAll('.plan-crear').length];
       S.semanas = { [claveDia(l)]: 'suave' }; render(); x.push(/la mitad de las series/.test(c())); S.semanas = {}; return x;
     }), [true, true, true, true, 0, true], 'con plan');
-    for (const width of [320, 393]) { await pg.setViewportSize({ width, height: 800 }); igual(await pg.evaluate(() => { render(); return [document.documentElement.scrollWidth <= innerWidth, [...document.querySelectorAll('.plan-d > span')].every(e => e.scrollWidth <= e.clientWidth + 1)]; }), [true, true], `sin cortes en ${width}`); }
+    for (const width of [320, 393]) { await pg.setViewportSize({ width, height: 800 }); igual(await pg.evaluate(() => { render(); return [pagEl().scrollWidth <= innerWidth, [...document.querySelectorAll('.plan-d > span')].every(e => e.scrollWidth <= e.clientWidth + 1)]; }), [true, true], `sin cortes en ${width}`); }
     await pg.locator('.plan-ini').tap(); igual(await pg.evaluate(() => [S.tab, S.pag, !!document.querySelector('.temp-pag')]), ['hoy', null, true], 'lleva al plan');
     igual(await pg.evaluate(() => { tempGuardar({ ...S.temporada, inicio: claveDia(lunesHoy() - 84) }); act('tab', 'inicio'); return document.querySelector('.plan-crear h2').textContent; }), 'Terminaste tu plan', 'terminado');
   },
@@ -1751,7 +1773,7 @@ const PRUEBAS = {
   async 'la animación es grande y las series se ven sin deslizar en un celular chico'({ pg }) {
     await pg.setViewportSize({ width: 320, height: 568 }); await pg.waitForFunction(() => HIST.length > 0 && EX.press_banca_barra.last); // con el historial ya cargado
     const mide = id => pg.evaluate(id => {
-      if (S.home !== false) act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot(id), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); scrollTo(0, 0);
+      if (S.home !== false) act('empLibre'); DAY.length = 0; DAY.push(nuevoSlot(id), nuevoSlot('curl_barra')); S.home = false; S.tab = 'hoy'; S.si = 0; S.alt = {}; S.draft = makeDraft(0); render(); pagIr(0);
       const c = document.querySelector('[data-slot="0"]'), caja = q => c.querySelector(q).getBoundingClientRect(), tope = document.querySelector('nav.tabs').getBoundingClientRect().top;
       const filas = [...new Set([...c.querySelectorAll('.setlist input')].map(x => Math.round(x.getBoundingClientRect().bottom)))];
       return { ancho: caja('.ej-fila .opt').width / caja('.ej-fila').width > .45, seVen: filas.filter(y => y < tope).length, tipo: c.querySelector('.ej-tipo').textContent, linea: !!c.querySelector('.opt-cap') };
@@ -1769,9 +1791,9 @@ const PRUEBAS = {
   },
   async 'en Inicio el logo va sin franja y se va con la página; en las otras pestañas el encabezado sigue fijo'({ pg }) {
     const ver = () => pg.evaluate(async () => {
-      const t = document.querySelector('.top'), l = t.querySelector('.logo, h1'), alto = l.offsetHeight; scrollTo(0, 400); await new Promise(r => setTimeout(r, 250));
+      const t = document.querySelector('.top'), l = t.querySelector('.logo, h1'), alto = l.offsetHeight; pagIr(400); await new Promise(r => setTimeout(r, 250));
       const c = getComputedStyle(t), v = [t.getBoundingClientRect().bottom <= 0, c.backgroundColor === 'rgba(0, 0, 0, 0)' && c.backgroundImage === 'none' && c.backdropFilter === 'none' && c.boxShadow === 'none' && c.borderBottomWidth === '0px', l.offsetHeight === alto];
-      scrollTo(0, 0); return v;
+      pagIr(0); return v;
     });
     for (const acabado of ['vidrio', 'liso']) for (const tema of ['wood', 'charcoal', 'dark', 'light', 'ash', 'forest']) {
       await pg.evaluate(([a, t]) => { aplicarAcabado(a); aplicarTema(t); act('tab', 'inicio'); }, [acabado, tema]); igual(await ver(), [true, true, true], `${acabado}, ${tema}`);
@@ -1782,15 +1804,15 @@ const PRUEBAS = {
   async 'kg, Reps y RIR siguen a la vista al deslizar, y tapan las series que pasan por detrás'({ pg }) {
     await entrenar(pg); await marcar(pg); await pg.evaluate(() => { act('addSet'); act('addSet'); }); await espera(300);
     for (const acabado of ['vidrio', 'liso']) for (const ancho of [320, 393]) {
-      await pg.setViewportSize({ width: ancho, height: 700 }); await pg.evaluate(a => { document.documentElement.dataset.acabado = a; scrollTo(0, 0); }, acabado); await espera(200);
-      await pg.evaluate(() => { const f = document.querySelectorAll('.cur-card .sl-swipe')[2].getBoundingClientRect(); scrollTo(0, scrollY + f.top - document.querySelector('.top').offsetHeight - 40); }); await espera(300);
+      await pg.setViewportSize({ width: ancho, height: 700 }); await pg.evaluate(a => { document.documentElement.dataset.acabado = a; pagIr(0); }, acabado); await espera(200);
+      await pg.evaluate(() => { const f = document.querySelectorAll('.cur-card .sl-swipe')[2].getBoundingClientRect(); pagIr(pagY() + f.top - document.querySelector('.top').offsetHeight - 40); }); await espera(300);
       igual(await pg.evaluate(() => {
         const h = document.querySelector('.cur-card .sl-h'), c = h.getBoundingClientRect(), t = document.querySelector('.top').getBoundingClientRect();
         return [Math.abs(c.top - t.bottom) <= 2, h.contains(document.elementFromPoint(c.left + c.width / 2, c.bottom - 6)), /^rgb\(/.test(getComputedStyle(h).backgroundColor)];
       }), [true, true, true], `${acabado} en ${ancho}: pegados bajo el encabezado, encima y sin transparencia`);
     }
     // al terminar la tabla se van con ella: no quedan tapando el ejercicio siguiente
-    igual(await pg.evaluate(() => { const c = document.querySelector('.cur-card .setlist'); scrollTo(0, scrollY + c.getBoundingClientRect().bottom); return c.querySelector('.sl-h').getBoundingClientRect().bottom <= 1; }), true, 'se van con su tabla');
+    igual(await pg.evaluate(() => { const c = document.querySelector('.cur-card .setlist'); pagIr(pagY() + c.getBoundingClientRect().bottom); return c.querySelector('.sl-h').getBoundingClientRect().bottom <= 1; }), true, 'se van con su tabla');
   },
   // Quien no quiera el texto ni el botón los oculta ahí mismo, y sigue pudiendo cambiar de ejercicio (Franco 2026-12-27)
   async 'el mensaje de sustituto se oculta, quedan las flechas para cambiar y se puede volver a mostrar'({ pg }) {
@@ -1963,7 +1985,7 @@ const PRUEBAS = {
     igual(await ver(), [[], 0, '0%'], 'lo mismo que la vez anterior no es avance'); await pg.locator('.cur-card .chk.cur').tap();
     igual(await ver(), [[], 4, '0%'], 'sin RIR no se marca: lo pregunta'); igual(await pg.evaluate(() => [...document.querySelectorAll('.rir-pide button')].every(b => b.getBoundingClientRect().height >= 44)), true, 'botones de 44');
     // con la serie justo sobre las pestañas, las opciones quedan a la vista
-    await pg.evaluate(() => { S.rirPide = null; render(); const c = document.querySelector('.cur-card .sl-row.cur'); scrollBy(0, c.getBoundingClientRect().bottom - document.querySelector('nav.tabs').getBoundingClientRect().top + 4); }); await pg.locator('.cur-card .chk.cur').tap(); await espera(100);
+    await pg.evaluate(() => { S.rirPide = null; render(); const c = document.querySelector('.cur-card .sl-row.cur'); pagMover(c.getBoundingClientRect().bottom - document.querySelector('nav.tabs').getBoundingClientRect().top + 4); }); await pg.locator('.cur-card .chk.cur').tap(); await espera(100);
     igual(await pg.evaluate(() => document.querySelector('.rir-pide').getBoundingClientRect().bottom <= document.querySelector('nav.tabs').getBoundingClientRect().top), true, 'no quedan bajo las pestañas');
     await pg.locator('.rir-pide [data-v="1"]').tap(); let v = await ver(); igual([v[0], v[1]], [[[70, 8, 1]], 0], 'un toque la registra');
     // escrito en la casilla no se pregunta
