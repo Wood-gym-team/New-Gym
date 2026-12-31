@@ -20,6 +20,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
   index.html           estilos, estado (S), progresión y meta (plan, target), act() (llama al botón, guarda y dibuja), NAV_ACC, render(), arranque y sincronización
   cuenta.js            pantalla de Cuenta: login, perfil, experiencia, aviso, diseño, tus datos, conector, administrador y modo pruebas
                        (se carga antes que index.html). Cada pantalla lleva sus botones en su tabla …_ACC (ver `act(a, v)` más abajo)
+  foto-perfil.js       foto de perfil de Cuenta: el círculo (fotoBoton), acomodarla, cambiarla o quitarla (fotoSheet, S.fotoF); se guarda chica en ajustes.datos.foto
   progreso.js          pantalla de Progreso y sus cálculos: cumplimiento, fuerza estimada, récords, constancia y gráficos (igual que cuenta.js)
   rachas.js            Rachas y Actividad de Progreso: calcActividad (en recargarRegistro, toda la historia → ACTIV por día y por semana), rachaDe, metaDias (ajustes.datos.racha), rachasDetalle, actividadDetalle, RACHAS_ACC
   inicio.js            pantalla de Inicio, tarjeta «Hoy» (hoyTarjeta), músculos y volumen de la semana, metas, y las páginas con ‹ (PAGINAS, pagInicio)

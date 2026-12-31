@@ -44,11 +44,14 @@ const centro = (pg, sel, i = 0) => pg.evaluate(async ([sel, i]) => {
 }, [sel, i]);
 const nuevas = (s, antes) => [...s.T.series.values()].filter(f => !antes.has(f.id));
 
+// Esta semana, sin nada entrenado. Los datos de ejemplo traen un entrenamiento de hoy a las 8:10: antes de esa hora queda en el futuro,
+// y ese día muestra lo hecho y no lo planeado, así que una prueba podía fallar según el día y la hora (2026-12-31)
+const semanaVacia = pg => pg.evaluate(async () => { for (const s of await DB.sesiones.listar({ desde: lunesDe(new Date()).toISOString() })) for (const x of HISTORIA.filter(x => x.sesion_id === s.id)) await DB.series.borrar(x.id); await recargarRegistro(); });
 // El reloj en ese día de esta semana (0 es lunes), sin nada entrenado en ella
 const enDia = async (pg, dia, h = 12, m = 0) => {
   const hoy = await pg.evaluate(() => hoyDia()), f = new Date(); f.setDate(f.getDate() + dia - hoy); f.setHours(h, m, 0, 0);
   await pg.clock.setFixedTime(f); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO), 'leer');
-  await pg.evaluate(async () => { for (const s of await DB.sesiones.listar({ desde: lunesDe(new Date()).toISOString() })) for (const x of HISTORIA.filter(x => x.sesion_id === s.id)) await DB.series.borrar(x.id); await recargarRegistro(); });
+  await semanaVacia(pg);
 };
 // Una semana de 5 días armada por la temporada, con el reloj en ese día y las primeras rutinas ya hechas; después se adapta
 const semanaDe5 = async (pg, dia, hechas, dias, min, casa) => {
@@ -484,7 +487,7 @@ const PRUEBAS = {
     const id = await pg.evaluate(() => RUT[0].id); await hasta(() => JSON.stringify((s.T.rutinas.get(id).slots || []).map(d => d.id)) === JSON.stringify([b, a, ...resto]), 'sube a la nube');
   },
   async 'la semana: arrastrar una rutina la pone, la cambia de día y la saca'({ pg }) {
-    await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes');
+    await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes'); await semanaVacia(pg);
     const id = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '7'); return RUT[1].id; }), dia = d => `.sem-dia[data-sem="${d}"]`;
     const dias = () => pg.evaluate(id => semDiasDe(id), id), bajar = sel => pg.evaluate(sel => { const r = document.querySelector(sel).getBoundingClientRect(); if (r.bottom > innerHeight - 110) scrollBy(0, r.bottom - innerHeight + 140); }, sel);
     await bajar('.rut-item[data-rut="1"]'); await arrastrar(pg, await centro(pg, '.rut-item[data-rut="1"] .rut-go'), await centro(pg, dia(1))); igual(await dias(), [1], 'de la lista al martes');
@@ -492,6 +495,31 @@ const PRUEBAS = {
     await arrastrar(pg, await centro(pg, `.sem-chip[data-chip="3,${id}"]`), await centro(pg, dia(0)), 'touchCancel'); igual(await dias(), [3], 'si el navegador corta el gesto no cambia');
     const p = await centro(pg, `.sem-chip[data-chip="3,${id}"]`); await arrastrar(pg, p, [p[0], (await pg.evaluate(() => document.querySelector('.sem').getBoundingClientRect().bottom)) + 40]); igual(await dias(), [], 'fuera del calendario se saca');
     igual(await pg.evaluate(() => document.querySelectorAll('.sem-fant, .sem-drop').length), 0, 'no quedan restos');
+  },
+  // Francois 2026-12-31: un círculo con la foto de la persona a la derecha del correo, en Cuenta
+  async 'foto de perfil: se elige, se acomoda en el círculo, queda en la nube y se puede quitar'({ pg, s }) {
+    await pg.evaluate(() => act('tab', 'cuenta'));
+    // 300 × 600: arriba roja, abajo azul
+    const png = Buffer.from(await pg.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 600; const g = c.getContext('2d'); g.fillStyle = '#f00'; g.fillRect(0, 0, 300, 300); g.fillStyle = '#00f'; g.fillRect(0, 300, 300, 300); return c.toDataURL().split(',')[1]; }), 'base64');
+    const elegir = async (sel, f) => { const [ch] = await Promise.all([pg.waitForEvent('filechooser'), pg.locator(sel).tap()]); await ch.setFiles(f); };
+    const nube = () => [...s.T.ajustes.values()].map(a => a.datos?.foto)[0], foto = { name: 'yo.png', mimeType: 'image/png', buffer: png };
+    igual(await pg.evaluate(() => { const c = document.querySelector('.foto-yo .foto-circ').getBoundingClientRect(), t = document.querySelector('.cuenta-quien').getBoundingClientRect(); return [document.querySelector('.foto-yo').innerText.trim(), Math.round(c.width) === Math.round(c.height), c.left >= t.right]; }), ['Pon tu mejor foto en el gym', true, true], 'sin foto invita, redonda y a la derecha del correo');
+    await elegir('.foto-yo', { name: 'nota.png', mimeType: 'image/png', buffer: Buffer.from('no soy una foto') }); await hasta(() => pg.evaluate(() => /No se pudo abrir/.test(document.getElementById('avisoBreve')?.textContent)), 'avisar que no es una foto');
+    await elegir('.foto-yo', foto); await pg.waitForSelector('.foto-recorte img'); const F = () => pg.evaluate(() => ({ x: S.fotoF.x, y: S.fotoF.y, z: S.fotoF.z }));
+    const [x, y] = await centro(pg, '.foto-recorte'), c = await pg.context().newCDPSession(pg), t = (type, ...p) => c.send('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y], id) => ({ x, y, id })) });
+    await t('touchStart', [x, y - 100]); for (let i = 1; i <= 8; i++) await t('touchMove', [x, y - 100 + i * 60]); await t('touchEnd');
+    igual(await F(), { x: 150, y: 150, z: 1 }, 'arrastrada hacia abajo llega al borde y no se pasa');
+    await t('touchStart', [x - 30, y], [x + 30, y]); for (let i = 1; i <= 6; i++) await t('touchMove', [x - 30 - i * 5, y], [x + 30 + i * 5, y]); await t('touchEnd'); const z = (await F()).z;
+    igual([z > 1.7 && z < 2.3, await pg.evaluate(() => Math.abs(document.getElementById('fotoZoom').value - S.fotoF.z) < .02)], [true, true], `dos dedos acercan y la barra lo sigue (${z})`);
+    await pg.locator('.foto-recorte').focus(); const y0 = (await F()).y; await pg.keyboard.press('ArrowUp'); igual((await F()).y > y0, true, 'también con las flechas');
+    await pg.evaluate(() => { const r = document.getElementById('fotoZoom'); r.value = 1; r.dispatchEvent(new Event('input', { bubbles: true })); fotoPoner(150, 0); });
+    await pg.locator('[data-a="fotoGuardar"]').tap(); await hasta(() => nube(), 'subir a la nube');
+    const mira = () => pg.evaluate(async () => { const im = document.querySelector('.foto-yo img'); await im.decode(); const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d'); g.drawImage(im, 0, 0); const [r, , b] = g.getImageData(160, 300, 1, 1).data; return [c.width, c.height, r > 200 && b < 60, im.src.length < 60000]; });
+    igual(await mira(), [320, 320, true, true], 'guardada chica, con lo que se eligió (la parte roja)');
+    await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => !!S.foto), 'leerla'); await pg.evaluate(() => act('tab', 'cuenta')); igual(await mira(), [320, 320, true, true], 'sigue al volver a abrir');
+    await pg.locator('.foto-yo').tap(); await pg.locator('[data-a="fotoQuitar"]').tap(); await hasta(() => nube() === null, 'quitarla de la nube');
+    await pg.locator('#avisoBreve button').tap(); await hasta(() => nube(), 'deshacer'); igual(await mira(), [320, 320, true, true], 'vuelve igual');
+    igual(await pg.evaluate(() => ['data:image/svg+xml;base64,AAAA', 'https://otro.cl/x.jpg', 'data:image/png;base64,AA" onerror="x', 5, null].map(fotoValida)), [null, null, null, null, null], 'de la nube solo se acepta una imagen');
   },
   // Francois 2026-12-30: carpetas con el nombre que uno quiera para ordenar las rutinas
   async 'carpetas: se crean, se les cambia el nombre, se mueven rutinas y quedan en la nube'({ pg, s }) {
@@ -1402,6 +1430,7 @@ const PRUEBAS = {
     }), [5, false, 5, true, 'true', false], 'simple');
   },
   async 'el resumen compara con la vez anterior, celebra solo lo que pasó y las tarjetas de antes traen muñeco y duración'({ pg }) {
+    await semanaVacia(pg);
     const k = await pg.evaluate(() => [...HIST].reverse().find(h => h.k >= 0).k);
     const fin = async (mas, series) => { await pg.evaluate(([k, mas, series]) => { act('empGo', String(k)); }, [k]); await hasta(() => pg.evaluate(() => !S.home), 'entrar');
       await pg.evaluate(([mas, series]) => { S.startAt = Date.now() - 40 * 60e3; DAY.forEach((d, j) => { for (let i = 0; i < Math.min(series, nS(j)); i++) { const L = EX[exIdOf(j)].last; S.si = j; S.draft = makeDraft(j); Object.assign(S.draft, { w: Math.max(0, (L?.w || 10) + mas), r: L?.r[0] || 10, rir: 2 }); marcarSerie(j); } }); act('finish'); }, [mas, series]); await espera(400);

@@ -2030,6 +2030,29 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .cuenta-perfil .btn { min-height: 36px; padding-block: var(--e1); position: relative; }
 .cuenta-perfil .btn::after { content: ""; position: absolute; inset: -4px 0; }
 .cuenta .cuenta-fila { min-height: 54px; padding-block: var(--e1); }
+/* Foto de perfil (Francois 2026-12-31): el círculo a la derecha del correo, en foto-perfil.js */
+.cuenta > .cuenta-perfil { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--e3); }
+.cuenta-quien { display: flex; flex-direction: column; gap: var(--e1); min-width: 0; }
+.foto-yo { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--e1); width: 100px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; transition: transform 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.foto-yo:active { transform: scale(.97); }
+.foto-circ { position: relative; display: grid; place-items: center; width: 92px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--vidrio-velo, var(--surface-2)); box-shadow: 0 0 0 1px var(--vidrio-borde, var(--line)); }
+.foto-yo.vacia .foto-circ { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent); }
+.cuenta-quien .btn { white-space: nowrap; max-width: 100%; padding-inline: var(--e2); }
+.foto-circ > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto-circ.grande { width: min(56vw, 220px); }
+.foto-yo svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.foto-txt { font-size: var(--t-chico); font-weight: 600; line-height: 1.3; text-align: center; text-wrap: balance; }
+.foto-lapiz { position: absolute; right: 2px; bottom: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--entero, var(--surface)); box-shadow: 0 0 0 1px var(--vidrio-borde, var(--line)); }
+.foto-lapiz svg { width: 16px; height: 16px; stroke-width: 2; }
+.foto-hoja { align-items: center; text-align: center; }
+.foto-hoja > h2 { padding-inline: 44px; } /* al centro, sin meterse bajo la ✕ */
+.foto-hoja > :is(.btn-row, .btn, .foto-zoom) { width: 100%; }
+.foto-recorte { width: min(72vw, 280px); margin-block: var(--e2); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.foto-recorte:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.foto-recorte > img { position: absolute; max-width: none; object-fit: fill; pointer-events: none; }
+.foto-zoom { display: flex; align-items: center; gap: var(--e3); min-height: 44px; font-size: var(--t-texto); font-weight: 600; }
+.foto-zoom input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); touch-action: none; }
+@media (prefers-reduced-motion: reduce) { .foto-yo:active { transform: none; } }
 .metas-pag .meta-fila { min-height: 44px; }
 .meta-grupo.solo .meta-n { font-size: var(--t-tarjeta); font-weight: 600; } /* un grupo de un solo músculo (Pecho) no repite su nombre */
 /* «Ordena tus opciones»: solo el título le deja lugar a la ✕; antes también se angostaban las opciones A/B/C */
@@ -2486,6 +2509,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="fuentes.js?v=__VERSION__"></script>
 <script src="ciencia.js?v=__VERSION__"></script>
 <script src="cuenta.js?v=__VERSION__"></script>
+<script src="foto-perfil.js?v=__VERSION__"></script>
 <script src="progreso.js?v=__VERSION__"></script>
 <script src="rachas.js?v=__VERSION__"></script>
 <script src="inicio.js?v=__VERSION__"></script>
@@ -3482,6 +3506,7 @@ function render() {
   ${S.hsVer && S.hsEditar ? hsSheet() : ''}
   ${S.perfilF && !S.perfilF.pagina ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
+  ${S.fotoF && S.tab === 'cuenta' && (S.fotoF.lienzo || S.foto) ? fotoSheet() : ''}
   ${S.cambia != null && (vista === 'sesion' || editando) && DAY[S.cambia] ? cambiaSheet() : ''}
   ${S.lugVer ? lugarSheet() : ''}
   ${S.carDe && RUT.some(r => r.id === S.carDe) ? carElegirSheet() : ''}
