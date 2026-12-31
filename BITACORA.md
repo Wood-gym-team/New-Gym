@@ -22,7 +22,6 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Nombres de rutinas y del plan: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que al tocar «Nombre» se abra el teclado y no tape «Guardar nombre».
-- [ ] **La prueba «el resumen compara con la vez anterior» falla también en `main`** (visto el 2026-12-31 a las 00:02 UTC): parece depender de la hora, por el entrenamiento de ejemplo de las 8:10. Falta confirmarlo y arreglarla.
 - [ ] **Plan, semana y resumen nuevos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Cambia su resumen del 2026-12-22 y 23 y su lista discreta de entrenamientos anteriores del 2026-12-16. Mirar que arrastrar una rutina a otro día no destelle en Android y que la franja de la hora ya no salga gris en iPhone.
 - [ ] **¿Una IA que ayude a adaptar la semana?** (Francois, 2026-12-30: «estoy a favor de invertir»). Propuesto: la IA entiende lo que la persona escribe y las reglas arman y revisan el plan, para que nunca salga algo sin respaldo. Falta decidirlo, y ver el costo.
 - [ ] **Coma o punto en los kilos** (2026-12-30): el resumen muestra 62,5 y las casillas de la serie, 62.5. Elegir uno.
@@ -127,6 +126,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Pedido de Francois. Ventana única (`app/nombres.js`) desde el día, «Todas», el resumen y «Tu plan»; campo de nombre al crear una rutina según objetivo, una lista o un plan.
 - Corregido de paso: al cambiar los días del plan, una rutina de la app renombrada se guardaba aparte y se creaba otra. Ahora se reconoce y conserva su nombre. Editar rutina ya no deja una rutina sin nombre.
 - Pruebas: cuatro nuevas («nombres: …») y siete pantallas más en `revisar_cortes.cjs`.
+- Tres pruebas fallaban también en `main` según la hora o los jueves, por el entrenamiento de ejemplo de hoy a las 8:10: «el resumen compara…» y dos de «la semana». Su arreglo va en el PR 277.
 - Pendiente: probarlo en iPhone y Android.
 - Commit: el de este PR.
 
