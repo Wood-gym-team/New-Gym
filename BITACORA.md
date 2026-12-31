@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Notificaciones: activarlas en Supabase y probarlas en iPhone y Android** (Francois, 2026-12-31). Después de fusionar, pegar `supabase/cambios/0002-avisos.sql` en el SQL Editor (pasos en `docs/notificaciones.md`). Nada se ha mandado todavía a un celular de verdad: mirar que llegue la de prueba, que el descanso llegue con la pantalla bloqueada y que tocarla abra la app. Decidir si se quedan los nombres de famosos. Contarle a Italo, también por el cambio en la política de privacidad, donde figura como responsable.
+- [ ] **Notificaciones: activarlas en Supabase y probarlas en iPhone y Android** (Francois, 2026-12-31). Después de fusionar, pegar `supabase/cambios/0002-avisos.sql` en el SQL Editor (pasos en `docs/notificaciones.md`). Nada se ha mandado todavía a un celular de verdad: mirar que llegue la de prueba, que el descanso llegue con la pantalla bloqueada y que tocarla abra la app. Italo tiene los pasos en el issue #284. Contarle a Italo, también por el cambio en la política de privacidad, donde figura como responsable.
 - [ ] **Página «Tu plan» y ventana «Todas»: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que el ícono de carpeta abra la ventana (en su iPhone no pasaba nada y la causa exacta no se pudo reproducir), que la ventana se deslice con 20 rutinas y que arrastrar una dentro de ella no destelle en Android. Probar también una rutina en otro lugar (que vuelva igual la segunda vez) y el calendario del plan.
 - [ ] **Deslizar sin que se muevan las pestañas: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). El error salió en un iPhone y ahí no se pudo probar. Mirar que las pestañas y el fondo queden quietos al bajar rápido, al abrir y cerrar ventanas, con el teclado y al volver a la app; que la franja de la hora siga igual; y si tocar la hora todavía sube al inicio de la página (puede haberse perdido).
 - [ ] **Nombres de rutinas y del plan: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que al tocar «Nombre» se abra el teclado y no tape «Guardar nombre».
@@ -128,9 +128,9 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## 2026-12-31 · Claude (hilo «Crear notificaciones de Woodgym», pedido de Francois) · Notificaciones
 
 - Un botón en Cuenta → Notificaciones las prende todas; también se ofrecen al terminar un entrenamiento, y con «Ahora no» no vuelven a salir. La app calcula los avisos y Supabase los manda si siguen siendo ciertos. Máximo uno al día, más el fin del descanso si se salió de la app.
-- Antes se revisaron cinco estudios y se buscaron frases reales de Nippard, Schwarzenegger, Bumstead y Goggins, con su fuente. Todo en `docs/notificaciones.md`.
+- Antes se revisaron cinco estudios y Francois eligió solo mensajes propios, sin frases de famosos. Todo en `docs/notificaciones.md`.
 - Base: `supabase/cambios/0002-avisos.sql` (tablas cerradas, todo por funciones). Función nueva `avisos`, que publica el mismo flujo del conector.
-- Queda pendiente: pegar el SQL, probar en celulares de verdad y decidir sobre los nombres de famosos. El reloj de Supabase (`pg_cron` y `pg_net`) no se pudo probar acá: no viene en el Postgres de las pruebas.
+- Queda pendiente: pegar el SQL (Italo, issue #284) y probar en celulares de verdad. El reloj de Supabase (`pg_cron` y `pg_net`) no se pudo probar acá: no viene en el Postgres de las pruebas.
 
 ## 2026-12-31 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido de Francois) · Rutinas del plan, versiones por lugar y calendario
 

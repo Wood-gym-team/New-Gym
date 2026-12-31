@@ -27,8 +27,8 @@
 ## Notificaciones (Francois, 2026-12-31)
 
 - **Un solo botón las prende todas**, sin elegir por tipo («va a ser muy engorroso»). Quien acepta recibe cualquier aviso que se decida mandar.
-- **Son para que la gente vuelva y use más la app:** recordar el entrenamiento y motivar. Los motivacionales llevan frases de famosos del fitness, solo si de verdad las dijeron. Él las ve antes de publicar.
-- Propuesto por Claude: máximo una al día, a qué hora va cada una, mezclar las frases con logros de la persona, y ofrecerlas al terminar un entrenamiento. El estudio y las fuentes: `docs/notificaciones.md`.
+- **Son para que la gente vuelva y use más la app:** recordar el entrenamiento y motivar. Los motivacionales son **solo mensajes propios**, sin frases ni nombres de famosos (primero las pidió; al ver el riesgo de que parezca que respaldan la app, eligió esto el mismo día).
+- Propuesto por Claude: máximo una al día, a qué hora va cada una, que los mensajes lleven datos de la persona, y ofrecerlas al terminar un entrenamiento. El estudio y las fuentes: `docs/notificaciones.md`.
 - Widgets y entrenamiento en vivo con la pantalla bloqueada: con la App Store.
 
 ## «Tu plan» y «Todas» (Francois, 2026-12-31)

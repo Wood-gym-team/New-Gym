@@ -2612,8 +2612,9 @@ const PRUEBAS = {
     }
     igual([...new Set(malas)].slice(0, 6), [], 'reglas');
   },
-  async 'notificaciones: las frases tienen autor, original y fuente'({ pg }) {
-    igual(await pg.evaluate(() => FRASES.filter(x => !(x.q && x.o && x.t && /^https:/.test(x.f)) || x.t.length > 74).length), 0, 'frases sin fuente');
+  async 'notificaciones: los mensajes de ánimo van cambiando y sirven sin historial'({ pg }) {
+    igual(await pg.evaluate(() => { const n = diaNum(new Date()), ver = () => [0, 7, 14, 21, 28].map(k => notifAnimo(n + k)), a = ver(), x = ACTIV; ACTIV = { dias: new Map(), sem: new Map(), desde: null }; const b = ver(); ACTIV = x;
+      return [new Set(a.map(y => y.titulo)).size > 1, [...a, ...b].every(y => y.titulo && y.cuerpo && y.ruta), b.some(y => /días entrenados|semanas cumpliendo|se nota/.test(y.titulo)), notifAnimo(n).titulo !== notifAnimo(n, 1).titulo]; }), [true, true, false, true], 'mensajes');
   },
   async 'notificaciones: tocar una abre lo que dice'({ pg, s }) {
     await pg.goto(s.url + '?abrir=progreso'); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => S.tab === 'progreso'), 'abrir Progreso');

@@ -4,16 +4,6 @@
 // ciertos. Se cambian solos cada vez que cambia algo. Se carga ANTES que el código principal y comparte sus nombres (S, RUT…):
 // se pueden usar dentro de las funciones, pero no al cargar el archivo.
 
-// Frases de verdad, de entrevistas abiertas una por una (docs/notificaciones.md): `o` es lo que dijo, `t` la traducción.
-// No agregues ninguna sin su fuente: hay muchas inventadas dando vueltas.
-const FRASES = [
-  { q: 'Jeff Nippard', t: 'Sé constante, entrena duro, diviértete.', o: 'be consistent, train hard, have fun', f: 'https://www.boxrox.com/7-things-i-wish-i-knew-when-i-started-lifting/' },
-  { q: 'Arnold Schwarzenegger', t: 'Sin una meta, sin una visión, no tienes nada.', o: 'without a goal, without a vision, you have nothing', f: 'https://tim.blog/2023/10/03/arnold-schwarzenegger-be-useful-transcript/' },
-  { q: 'Chris Bumstead', t: 'Darme más tiempo para recuperarme me hizo más fuerte.', o: 'Allowing myself to have more time to recover made me stronger', f: 'https://breakingmuscle.com/chris-bumstead-recovery-training-morning-routine/' },
-  { q: 'David Goggins', t: 'Hazlo, y hazlo, y hazlo, y hazlo.', o: 'Do it and do it and do it and do it', f: 'https://singjupost.com/david-goggins-how-to-build-immense-inner-strength-transcript/' },
-  { q: 'Arnold Schwarzenegger', t: 'La mayoría de mis lecciones las aprendí en el gimnasio.', o: 'Most of my lessons are learned in the gym', f: 'https://tim.blog/2023/10/03/arnold-schwarzenegger-be-useful-transcript/' },
-];
-
 // ---------- Qué avisos tocan ----------
 const NOTIF_DIAS = 7; // sin abrir la app una semana, el plan guardado ya no es de fiar: de ahí en adelante, solo los de volver
 const NOTIF_MEDIODIA = 12 * 60 + 30;
@@ -47,7 +37,20 @@ function notifLogro() {
   const [id, o] = mejor, k = v => `${fmt(toU(v))} ${S.unit}`;
   return { titulo: `Subiste a ${k(o.b)}`, cuerpo: `En ${notifCorta(EX[id].n, 60)}. Tu máximo anterior era ${k(o.a)}.`, ruta: 'progreso' };
 }
-const notifFrase = n => { const x = FRASES[Math.floor(n / 7) % FRASES.length]; return { titulo: `«${x.t}»`, cuerpo: `${x.q}, traducido del inglés`, ruta: 'inicio' }; };
+// Mensajes propios para motivar (Francois, 2026-12-31: sin frases ni nombres de famosos). Cada semana toca otro, y siempre con un
+// dato de la persona o su próxima rutina: nada de consejos de entrenamiento, que necesitarían una fuente
+function notifAnimo(n, mas = 0) {
+  const l = lunesNum(n), van = ACTIV.dias.size, racha = l === lunesHoy() ? rachaDe('dias').actual : 0; let sig = null;
+  for (let k = n + 1; k < n + 7 && !sig; k++) if (notifRuts(k).length) sig = notifNom(notifRuts(k));
+  const xs = [
+    van > 4 && { titulo: `Ya son ${van} días entrenados`, cuerpo: 'Todos tuyos. Mira cuánto has avanzado.', ruta: 'progreso' },
+    sig && { titulo: 'Un entrenamiento a la vez', cuerpo: `El próximo es ${sig}.`, ruta: 'inicio' },
+    racha > 1 && { titulo: `Llevas ${racha} semanas cumpliendo tu meta`, cuerpo: 'Vamos por la que sigue.', ruta: 'progreso' },
+    sig && { titulo: 'Hoy es tu día libre', cuerpo: `Disfrútalo. Después viene ${sig}.`, ruta: 'inicio' },
+    { titulo: van ? 'Lo que haces por ti se nota' : 'Tu primer entrenamiento te espera', cuerpo: van ? 'Entra y mira tu progreso.' : 'Elige una rutina y parte.', ruta: van ? 'progreso' : 'entrenamiento' },
+  ].filter(Boolean);
+  return xs[(Math.floor(n / 7) + mas) % xs.length];
+}
 
 // Todos los avisos por venir, en orden de importancia dentro de cada hora: la nube manda el primero del día que siga siendo cierto.
 // Las fechas de las condiciones van como «2026-12-31»: sin_entrenar_desde (no ha entrenado desde ese día) y cuenta_desde con minimo y maximo.
@@ -70,10 +73,10 @@ function notifLista() {
       }
       const meta = metaDias(l);
       if (d === 6 && meta > 1) pon('falta', n, NOTIF_MEDIODIA, { titulo: 'Te falta un día para cumplir tu semana', cuerpo: `Llevas ${meta - 1} de ${meta}. Hoy es el último para lograrlo.`, ruta: 'inicio', cuenta_desde: claveDia(l), minimo: meta - 1, maximo: meta - 1, sin_entrenar_desde: claveDia(n) });
-      // dos días libres de la semana, siempre los mismos: el primero un logro suyo y el otro, una frase
+      // dos días libres de la semana, siempre los mismos: el primero un logro suyo y el otro, un mensaje de ánimo
       const libres = [0, 1, 2, 3, 4, 5].filter(k => !notifRuts(l + k).length), i = libres.indexOf(d);
-      if (i === 0) pon('motiva', n, NOTIF_MEDIODIA, logro || notifFrase(n));
-      else if (i > 0 && i === libres.length >> 1) pon('motiva', n, NOTIF_MEDIODIA, notifFrase(n));
+      if (i === 0) pon('motiva', n, NOTIF_MEDIODIA, logro || notifAnimo(n));
+      else if (i > 0 && i === libres.length >> 1) pon('motiva', n, NOTIF_MEDIODIA, notifAnimo(n, 1));
     }
     const van = diasDe(l), meta = metaDias(l);
     if (d === 6 && l === lunesHoy() && van) {
@@ -85,7 +88,7 @@ function notifLista() {
   const r = notifRuts(hoy)[0] || RUT.find(x => !interna(x) && x.slots.length), sin = { sin_entrenar_desde: claveDia(hoy + 1) };
   pon('volver', hoy + 8, NOTIF_MEDIODIA, r ? { titulo: 'Tu rutina te espera', cuerpo: `Vuelve hoy con ${notifNom([r])}: ${notifDosis([r], 'normal')}.`, ruta: 'entrenamiento', ...sin } : { titulo: '¿Entrenas hoy?', cuerpo: 'Arma tu rutina en Woodgym y parte.', ruta: 'entrenamiento', ...sin });
   pon('volver', hoy + 15, NOTIF_MEDIODIA, { titulo: 'Retoma cuando quieras', cuerpo: ACTIV.dias.size ? 'Woodgym te propone cómo volver después de la pausa.' : 'Tu primer entrenamiento está a un toque.', ruta: 'entrenamiento', ...sin });
-  pon('volver', hoy + 29, NOTIF_MEDIODIA, ACTIV.dias.size ? { titulo: 'Tu progreso sigue acá', cuerpo: `Tienes ${plural(ACTIV.dias.size, 'día entrenado', 'días entrenados')} en Woodgym. ¿Sumamos otro?`, ruta: 'inicio', ...sin } : { ...notifFrase(hoy + 29), ...sin });
+  pon('volver', hoy + 29, NOTIF_MEDIODIA, ACTIV.dias.size ? { titulo: 'Tu progreso sigue acá', cuerpo: `Tienes ${plural(ACTIV.dias.size, 'día entrenado', 'días entrenados')} en Woodgym. ¿Sumamos otro?`, ruta: 'inicio', ...sin } : { ...notifAnimo(hoy + 29), ...sin });
   const ya = Date.now();
   return xs.filter(x => Date.parse(x.cuando) > ya).map((x, i) => [x, i]).sort(([a, i], [b, j]) => a.cuando.localeCompare(b.cuando) || i - j).map(([x]) => x);
 }
@@ -188,13 +191,13 @@ function notifPronto() { // el próximo que se sabe seguro que toca: los que dep
   const f = new Date(x.cuando), n = diaNum(f) - diaNum(new Date());
   return notifMuestra(x, `${n === 0 ? 'Hoy' : n === 1 ? 'Mañana' : SEM_L[(f.getDay() + 6) % 7]} a las ${hhmm(+f)}`);
 }
-const NOTIF_AVISA = '<p class="small muted">Te llega como máximo una al día: qué toca hoy, lo que quedó pendiente, tus avances y frases para motivarte. Además, el fin de tu descanso si sales de la app.</p>';
+const NOTIF_AVISA = '<p class="small muted">Te llega como máximo una al día: qué toca hoy, lo que quedó pendiente, tus avances y mensajes para motivarte. Además, el fin de tu descanso si sales de la app.</p>';
 function notifContenido() {
-  const e = notifEstado(), F = S.notifF || {}, pie = '<p class="small muted">Las frases son citas de entrevistas públicas. Sus autores no tienen relación con Woodgym.</p>';
+  const e = notifEstado(), F = S.notifF || {};
   if (e === 'si') return `<h2>Están activadas</h2>${notifPronto() ? `<span class="eyebrow">La próxima</span>${notifPronto()}` : ''}${NOTIF_AVISA}
     <button class="btn block" data-a="notifProbar" ${F.ocupado ? 'disabled' : ''}>${F.ocupado ? 'Enviando…' : 'Enviar una de prueba'}</button>
     ${F.probada ? '<p class="small" role="status">Enviada. Bloquea el celular: llega en unos 15 segundos.</p>' : ''}${F.error ? `<p class="small bad" role="alert">${esc(F.error)}</p>` : ''}
-    <button class="btn ghost block" data-a="notifNo">Apagar notificaciones</button>${pie}`;
+    <button class="btn ghost block" data-a="notifNo">Apagar notificaciones</button>`;
   const boton = `<button class="btn primary block" data-a="notifSi" ${e === 'lista' && !F.ocupado ? '' : 'disabled'}>${F.ocupado ? 'Activando…' : 'Activar notificaciones'}</button>`;
   const que = {
     lista: `${boton}<p class="small muted">Las apagas aquí cuando quieras.</p>`, espera: boton,
@@ -205,7 +208,7 @@ function notifContenido() {
     cuenta: '<p class="small">Necesitas una cuenta para que te lleguen con la app cerrada.</p><button class="btn primary block" data-a="lgIr">Entrar o crear cuenta</button>',
     no: '<p class="small">Este navegador no recibe notificaciones. Prueba con Woodgym instalada en tu celular.</p>',
   }[e];
-  return `<h2>Que no se te pase un entrenamiento</h2>${notifPronto() || notifMuestra({ titulo: 'Hoy toca Pierna', cuerpo: '6 ejercicios, unos 55 min.' }, 'Ejemplo')}${NOTIF_AVISA}${que}${F.error ? `<p class="small bad" role="alert">${esc(F.error)}</p>` : ''}${pie}`;
+  return `<h2>Que no se te pase un entrenamiento</h2>${notifPronto() || notifMuestra({ titulo: 'Hoy toca Pierna', cuerpo: '6 ejercicios, unos 55 min.' }, 'Ejemplo')}${NOTIF_AVISA}${que}${F.error ? `<p class="small bad" role="alert">${esc(F.error)}</p>` : ''}`;
 }
 // Se ofrece al terminar un entrenamiento, que es cuando tiene sentido. Con «Ahora no» no vuelve a salir
 function notifOferta() {
@@ -235,7 +238,7 @@ const NOTIF_ACC = {
   notifNo() { S.notifF = S.notifF?.llave ? { llave: S.notifF.llave } : null; notifApagar(); notifPreparar(); avisoBreve('Notificaciones apagadas en este celular.'); },
   notifProbar() {
     if (S.notifF?.ocupado) return; const llave = S.notifF?.llave; S.notifF = { llave, ocupado: true };
-    const x = notifLista().find(y => y.tipo === 'hoy') || notifFrase(diaNum(new Date()));
+    const x = notifLista().find(y => y.tipo === 'hoy') || notifAnimo(diaNum(new Date()));
     const { titulo, cuerpo, ruta } = x;
     notifManda([{ tipo: 'prueba', cuando: new Date(Date.now() + 8e3).toISOString(), titulo: x.tipo === 'hoy' ? titulo.replace('Hoy toca', 'Prueba: toca') : titulo, cuerpo, ruta }], 'prueba')
       .then(() => { S.notifF = { llave, probada: true }; }, e => { S.notifF = { llave, error: e.estado === 0 ? 'Sin conexión. Prueba de nuevo.' : 'No se pudo enviar. Prueba de nuevo.' }; }).then(() => render());
