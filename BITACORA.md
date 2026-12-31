@@ -121,6 +121,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2026-12-31 · Claude (sesión "Agregar foto de perfil") · Tres pruebas que fallaban según la hora
+
+- «el resumen compara…», «la semana: arrastrar una rutina…» y «la semana: un día entrenado…» fallaban de madrugada, también en `main`. Los datos de ejemplo traen un entrenamiento de hoy a las 8:10: antes de esa hora queda en el futuro.
+- Las filas de ejemplo del servidor de pruebas ahora figuran escritas hace un mes: antes, lo que una prueba borraba volvía solo al sincronizar. Las tres parten además con `semanaVacia`. No cambia nada de la app.
+- Comprobado a las 00:13 UTC, la hora en que fallaban: `probar_app.cjs` PRUEBAS OK. PR 277.
+
 ## 2026-12-31 · Claude (sesión "Agregar foto de perfil") · Foto de perfil en Cuenta
 
 - Francois pidió una foto de perfil redonda en el espacio vacío a la derecha del correo, que invite a poner una entrenando.

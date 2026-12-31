@@ -44,11 +44,14 @@ const centro = (pg, sel, i = 0) => pg.evaluate(async ([sel, i]) => {
 }, [sel, i]);
 const nuevas = (s, antes) => [...s.T.series.values()].filter(f => !antes.has(f.id));
 
+// Esta semana, sin nada entrenado. Los datos de ejemplo traen un entrenamiento de hoy a las 8:10: antes de esa hora queda en el futuro,
+// y ese día muestra lo hecho y no lo planeado, así que una prueba podía fallar según el día y la hora (2026-12-31)
+const semanaVacia = pg => pg.evaluate(async () => { for (const s of await DB.sesiones.listar({ desde: lunesDe(new Date()).toISOString() })) for (const x of HISTORIA.filter(x => x.sesion_id === s.id)) await DB.series.borrar(x.id); await recargarRegistro(); });
 // El reloj en ese día de esta semana (0 es lunes), sin nada entrenado en ella
 const enDia = async (pg, dia, h = 12, m = 0) => {
   const hoy = await pg.evaluate(() => hoyDia()), f = new Date(); f.setDate(f.getDate() + dia - hoy); f.setHours(h, m, 0, 0);
   await pg.clock.setFixedTime(f); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO), 'leer');
-  await pg.evaluate(async () => { for (const s of await DB.sesiones.listar({ desde: lunesDe(new Date()).toISOString() })) for (const x of HISTORIA.filter(x => x.sesion_id === s.id)) await DB.series.borrar(x.id); await recargarRegistro(); });
+  await semanaVacia(pg);
 };
 // Una semana de 5 días armada por la temporada, con el reloj en ese día y las primeras rutinas ya hechas; después se adapta
 const semanaDe5 = async (pg, dia, hechas, dias, min, casa) => {
@@ -484,7 +487,7 @@ const PRUEBAS = {
     const id = await pg.evaluate(() => RUT[0].id); await hasta(() => JSON.stringify((s.T.rutinas.get(id).slots || []).map(d => d.id)) === JSON.stringify([b, a, ...resto]), 'sube a la nube');
   },
   async 'la semana: arrastrar una rutina la pone, la cambia de día y la saca'({ pg }) {
-    await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes');
+    await hasta(() => pg.evaluate(() => RUT.some(r => r.auto)), 'las series pendientes'); await semanaVacia(pg);
     const id = await pg.evaluate(() => { act('tab', 'hoy'); S.semana = [[], [], [], [], [], [], []]; act('semVer', '7'); return RUT[1].id; }), dia = d => `.sem-dia[data-sem="${d}"]`;
     const dias = () => pg.evaluate(id => semDiasDe(id), id), bajar = sel => pg.evaluate(sel => { const r = document.querySelector(sel).getBoundingClientRect(); if (r.bottom > innerHeight - 110) scrollBy(0, r.bottom - innerHeight + 140); }, sel);
     await bajar('.rut-item[data-rut="1"]'); await arrastrar(pg, await centro(pg, '.rut-item[data-rut="1"] .rut-go'), await centro(pg, dia(1))); igual(await dias(), [1], 'de la lista al martes');
@@ -1427,6 +1430,7 @@ const PRUEBAS = {
     }), [5, false, 5, true, 'true', false], 'simple');
   },
   async 'el resumen compara con la vez anterior, celebra solo lo que pasó y las tarjetas de antes traen muñeco y duración'({ pg }) {
+    await semanaVacia(pg);
     const k = await pg.evaluate(() => [...HIST].reverse().find(h => h.k >= 0).k);
     const fin = async (mas, series) => { await pg.evaluate(([k, mas, series]) => { act('empGo', String(k)); }, [k]); await hasta(() => pg.evaluate(() => !S.home), 'entrar');
       await pg.evaluate(([mas, series]) => { S.startAt = Date.now() - 40 * 60e3; DAY.forEach((d, j) => { for (let i = 0; i < Math.min(series, nS(j)); i++) { const L = EX[exIdOf(j)].last; S.si = j; S.draft = makeDraft(j); Object.assign(S.draft, { w: Math.max(0, (L?.w || 10) + mas), r: L?.r[0] || 10, rir: 2 }); marcarSerie(j); } }); act('finish'); }, [mas, series]); await espera(400);
