@@ -113,7 +113,7 @@ document.addEventListener('pointerdown', ev => {
   let c = ev.target.closest(RP_SEL.rut), tipo = 'rut';
   if (c && ev.target.closest('.rut-acts, .rut-det')) return;
   if (!c) return; // los slots de Editar rutina tienen su propio arrastre (ea)
-  const caja = tipo === 'ed' ? c.closest('.ed-sheet') : null;
+  const caja = c.closest(tipo === 'ed' ? '.ed-sheet' : '.todas-sheet');
   Object.assign(rp, { el: c, tipo, caja, s0: caja ? caja.scrollTop : 0, k: tipo === 'rut' ? +c.dataset.rut : +c.dataset.ed, y0: ev.clientY, x0: ev.clientX, active: false, target: null });
   rp.timer = setTimeout(() => { rp.active = true; c.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(15); }, 450);
 });
@@ -123,10 +123,10 @@ document.addEventListener('pointermove', ev => {
   ev.preventDefault();
   if (rp.caja) { const r = rp.caja.getBoundingClientRect(); if (ev.clientY < r.top + 90) rp.caja.scrollTop -= 12; else if (ev.clientY > r.bottom - 70) rp.caja.scrollTop += 12; }
   rp.el.style.transform = `translate(${rp.tipo === 'rut' ? ev.clientX - rp.x0 : 0}px, ${ev.clientY - rp.y0 + (rp.caja ? rp.caja.scrollTop - rp.s0 : 0)}px)`;
-  let items = [...document.querySelectorAll(RP_SEL[rp.tipo])].filter(x => x !== rp.el);
+  let items = [...(rp.tipo === 'rut' && rp.caja || document).querySelectorAll(RP_SEL[rp.tipo])].filter(x => x !== rp.el);
   document.querySelectorAll('.drop-before,.drop-after,.car-drop').forEach(x => x.classList.remove('drop-before', 'drop-after', 'car-drop'));
   // rutina sobre un día de la semana: se suelta ahí (Italo 2026-12-10)
-  const dia = rp.tipo === 'rut' ? semBajo(ev.clientX, ev.clientY) : null;
+  const dia = rp.tipo === 'rut' && !rp.caja ? semBajo(ev.clientX, ev.clientY) : null;
   rp.el.classList.toggle('hacia-dia', dia != null);
   // sobre los días, la tarjeta se achica a una etiqueta con el nombre que sigue al dedo
   if (dia != null && !rp.fant) { const r = RUT[rp.k]; rp.fant = document.createElement('div'); rp.fant.className = 'sem-fant'; rp.fant.textContent = r ? r.name : ''; document.body.appendChild(rp.fant); }

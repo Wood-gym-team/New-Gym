@@ -83,7 +83,7 @@ function cambiarDrop(si, dp) {
 // también si se deja sin haber anotado series
 function sacarRecup() { const sl = RUT[S.rut] && RUT[S.rut].slots; if (sl) for (let i = sl.length - 1; i >= 0; i--) if (sl[i].recup) sl.splice(i, 1); }
 function terminarSesion() {
-  const h = hilo, hubo = S.logs.length > 0;
+  const h = hilo, hubo = S.logs.length > 0; verAprende();
   if (S.sesionId) h.id = S.sesionId;
   hilo = { id: null };
   const salida = S.salidaAt;
@@ -212,7 +212,7 @@ async function cargarAjustes() {
   if (!S.metasVer) META = metasDe(a.metas);
   ponerPerfil(a.perfil); S.foto = fotoValida(a.foto); S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {}; S.racha = a.racha || {}; if (!S.filVer) ponerFiltro(a.filtro);
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true; S.comodinNo = a.comodinNo || null;
-  S.temporada = a.temporada || null; S.semanas = a.semanas || {}; S.lugarBase = a.lugar || null; S.lugares = a.lugares || {}; S.rutLugar = a.rutLugar || {}; S.carpetas = a.carpetas || {}; S.rutCarpeta = a.rutCarpeta || {}; S.adapta = a.adapta || null;
+  S.temporada = a.temporada || null; S.semanas = a.semanas || {}; S.lugarBase = a.lugar || null; S.lugares = a.lugares || {}; S.rutLugar = a.rutLugar || {}; S.versiones = a.versiones || {}; S.carpetas = a.carpetas || {}; S.rutCarpeta = a.rutCarpeta || {}; S.adapta = a.adapta || null;
   S.diseno = a.diseno || {}; usarDiseno();
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {

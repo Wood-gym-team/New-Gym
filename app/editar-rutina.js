@@ -224,7 +224,7 @@ const EDITAR_ACC = {
     // rutina recién creada que se cierra sin ejercicios (Listo, ✕ o atrás): no se guarda (Italo 2026-12-14)
     if (S.edNueva) { const k = RUT.findIndex(r => r.id === S.edNueva); S.edNueva = null;
       if (k >= 0 && !RUT[k].slots.length) { S.empNueva = null; quitarRutina(k); return; }
-      if (k >= 0 && S.edNuevaDia != null) { semPoner(RUT[k].id, S.edNuevaDia); semGuardar(); } S.edNuevaDia = null; if (k >= 0 && S.tempF) tempAsignaNueva(RUT[k].id); }
+      if (k >= 0 && S.edNuevaDia != null) { semPoner(RUT[k].id, S.edNuevaDia); semGuardar(); } else if (k >= 0 && !S.tempF && !S.empNueva) SEMANA_ACC.semVer(7); S.edNuevaDia = null; if (k >= 0 && S.tempF) tempAsignaNueva(RUT[k].id); }
     // rutina creada desde "Empezar entrenamiento": al cerrar Editar se entra a la sesión si ya tiene ejercicios
     if (S.empNueva) { const k = RUT.findIndex(r => r.id === S.empNueva); S.empNueva = null;
       if (k >= 0 && RUT[k].slots.length) { guardarTodo(); act('empGo', k); return true; } }

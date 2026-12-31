@@ -85,10 +85,11 @@ Los dos de «mucho» cuentan solo series directas: es criterio, para no avisar d
 
 ## Dónde se ve
 
-En **Entrenamiento, en la parte Rutinas** (Francois, 2026-12-29: «que uno las vea ahí mismo y poder modificar ahí mismo»). Ya no hay una parte aparte.
+La semana, en **Entrenamiento**; todo el plan, en su página **«Tu plan»** (Francois, 2026-12-31), que se abre desde su bloque en Entrenamiento o en Inicio. Antes iba todo en Rutinas (2026-12-29).
 
 - **La pizarra de los días** dice las fechas de la semana («28 dic al 3 ene», y debajo «Semana 3 de 12»), cada día lleva la suya y se pasa de semana con las flechas. En una que viene se ve qué toca y con cuántas series; en una que pasó, lo que se hizo.
-- **Debajo**, las rutinas del día con «Mover», «Editar» y «Quitar» (mover y quitar valen solo por esa semana), y «Tu plan»: una barra de avance y filas que dicen lo que abren: «Objetivo, días y tiempo», «Dónde entrenas», «Semanas y descargas», «Series por músculo» y «Dejar de seguir este plan».
+- **Debajo**, las rutinas del día con «Mover», «Editar» y «Quitar» (mover y quitar valen solo por esa semana), y el bloque «Tu plan», que abre la página.
+- **La página «Tu plan»** (`app/plan.js`): en qué semana vas y las cifras; cada rutina del plan, una vez, con su nombre, músculos, series y minutos, y sus ejercicios al tocarla; los músculos de la semana; el calendario por mes, donde se ve cada descarga y se cambia una semana; y lo que se puede cambiar: «Objetivo, días y tiempo», «Dónde entrenas», «Descargas» y «Dejar de seguir este plan».
 - **Mover** también es arrastrar en la pizarra. Si el día de destino ya tiene una rutina, se cambian. Tocar el bloque de un día abre su ventana con lo mismo (Francois, 2026-12-31).
 - **Un día entrenado muestra lo que se hizo**, aunque el plan dijera otra cosa. Lo que quedó sin hacer va a un día libre, sin cambiar las semanas que vienen.
 - Una rutina del plan que se llamaría igual que otra se guarda como «Torso A · plan», y no como «Torso A 2».
@@ -106,6 +107,8 @@ Sin pesas el rango llega a 40 repeticiones cerca del fallo (Iversen 2021; Lopez 
 Si cambias el lugar de siempre, la app ofrece rehacer las rutinas de la temporada para ese equipo. Conservan su nombre, sus días y lo hecho en la semana. Las rutinas del lugar anterior quedan guardadas en el plan y vuelven tal como estaban. 
 
 **Dónde entrenas, a gusto de cada persona** (Francois, 2026-12-30): al crear el plan se marcan uno o varios lugares y, bajo cada uno, qué equipo hay ahí. La app arma la semana completa entre todos, y tocando el lugar de una rutina se cambia. En «Tu plan» › «Dónde entrenas» se cambia una rutina o todas, a cualquier lugar, y un botón vuelve a como iban antes. Cada rutina que armó la app recuerda cómo quedó en cada lugar; las propias no se tocan y ese día usan reemplazos. Se pueden agregar lugares propios con su equipo. Cambiar el objetivo borra lo guardado.
+
+**Un día en otro lugar** (Francois, 2026-12-31): si una rutina se entrena donde no se puede hacer igual, la app cambia los ejercicios y, al terminar, recuerda con cuáles se hizo. La próxima vez en ese lugar salen los mismos. Se ven en «Tu plan», al abrir la rutina. Las series no cambian, pero lo que ahí no se puede hacer queda marcado «ahí no hay cómo» y ese día falta.
 
 **Una rutina siempre en el mismo lugar** (Franco, 2026-12-29): en la tarjeta de la rutina, el botón del lugar la deja, por ejemplo, siempre en la casa y el resto en el gimnasio (`S.rutLugar`). Parte ahí sola cada vez y un día suelto se puede cambiar igual. Va por rutina, no por músculo: una sesión se hace en un solo lugar.
 

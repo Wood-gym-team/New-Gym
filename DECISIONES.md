@@ -24,6 +24,17 @@
 - No suma series a ningún músculo y no cambia las metas. Progreso muestra los minutos por semana junto a la recomendación de la OMS, que no es una meta de la app (lo propuso Claude).
 - En el plan va al final, después de las pesas, y es opcional: «¿Cardio al final?» parte en No (lo propuso Claude; Jeff Nippard recomienda las pesas primero). Fuentes en `ciencia/numeros.json`.
 
+## «Tu plan» y «Todas» (Francois, 2026-12-31)
+
+- **Todo el plan va en su propia página, «Tu plan»** (Francois: «prefiero tener una página para concentrar toda la información del plan en ella»). En Entrenamiento queda un solo bloque que la abre, y el de Inicio también lleva ahí. Reemplaza «sin parte aparte» del 2026-12-29.
+- **La página muestra las rutinas del plan, una vez cada una, con su detalle** (Francois, el mismo día: «los entrenamientos por semana lo vemos en el otro calendario»). Las semanas van en su calendario.
+- **Una rutina recuerda cómo se hizo en otro lugar** (Francois: «para no ir generando nuevas rutinas cada vez que la necesite… mantener mi volumen… la rutina en sí»). Vale para cualquier rutina y lugar. Se guarda sola al terminar, con lo cambiado a mano ese día, y vuelve igual la próxima vez. Las series son siempre las de la rutina. También se arma antes («+ Otro lugar») o se usa una rutina propia como sustituta: al entrenarla, cuenta como la del plan. Todo se quita y se deshace.
+- **Calendario del plan, mes a mes, debajo de los músculos** (Francois: «cuándo me toca descarga… si la quiero modificar»). Reemplaza ahí al camino de semanas, que queda solo al crear el plan. Un día que pasó lleva un visto si se entrenó; lo planeado se dibuja solo de hoy en adelante.
+- **Es un tablero: se entiende de una mirada y casi no hay que leer** («las personas prefieren más el data análisis a que leer tanto»). Cada entrenamiento muestra el nombre que le puso la persona, sus músculos y tres cifras; al tocarlo salen sus ejercicios. Nada nuevo entra ahí como párrafo.
+- **«Todas» abre una ventana** y ya no una lista abajo («tengo 20 rutinas, se va a llenar»). Cada cosa en un solo lugar: Entrenamiento, tu semana; «Todas», tus carpetas arriba y las rutinas sueltas debajo; «Tu plan», el plan.
+- **El ícono de carpeta y «+ Crear rutina» se quedan donde están** («me encanta cómo quedó»). El ícono abre tus carpetas o, si no hay, crea la primera.
+- Desde la ventana una rutina se pone en un día abriéndola y tocando el día, no arrastrándola: la ventana tapa el calendario. Entre días se sigue arrastrando igual.
+
 ## Nombres de rutinas y del plan (Francois, 2026-12-30)
 
 - **El nombre se cambia donde se ve, sin buscarlo** (Francois: «que se le pueda editar el nombre a las rutinas cuando uno la está creando, cuando uno la terminó, también en la sección de entrenamiento… y también al plan… que esté a la vista»). Al crear una rutina o un plan hay un campo antes de guardar; en el día, un botón «Nombre»; en «Todas», «Cambiar nombre» al abrir la rutina; en el resumen y en «Tu plan», «Cambiar nombre».
@@ -73,7 +84,7 @@
   - Los botones Normal, Suave y Mínima ("no entiendo nada") pasan a ser una pregunta por situación, y sus semanas se llaman **de descarga** y **corta**.
   - **Las descargas se ven con su fecha** y se elige cada cuánto: 4, 6, 8 semanas o sin fecha fija.
   - **Tiempo por sesión libre:** lo que dure o el máximo que ponga la persona. La ventana de Rutinas base (Italo, 2026-12-09) sigue con 45, 60 y 75; ahora se titula «Arma tus rutinas», para no confundirla con el plan. (Desde el 2026-12-30 es «Arma tu entrenamiento», arma uno solo y suma 30.)
-  - **El plan se ve y se cambia en Rutinas, sin parte aparte** (Francois, 2026-12-29: "es mucho más simple e intuitivo y para eso está la parte de rutinas"; reemplaza la sub sección que pidió antes ese día). La pizarra pasa de semana con flechas y debajo va «Tu plan».
+  - (Cambiado el 2026-12-31: el plan tiene su página, «Tu plan».) **El plan se ve y se cambia en Rutinas, sin parte aparte** (Francois, 2026-12-29: "es mucho más simple e intuitivo y para eso está la parte de rutinas"; reemplaza la sub sección que pidió antes ese día). La pizarra pasa de semana con flechas y debajo va «Tu plan».
   - Los nombres nuevos, los 3 meses recomendados y las copias acortadas los propuso Claude.
 - **Auditoría de la interfaz con UX/UI Pro Max** (Franco, 2026-12-29: "que no genere confusiones, que no haya bugs y que sea fácil de usar"). Lo que quedó, propuesto por Claude:
   - **Una sola línea para cambiar la semana**, «¿Cambió tu semana?», en Rutinas (desde el 2026-12-29 ya no en Inicio). Antes había dos preguntas parecidas.
