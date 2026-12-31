@@ -17,7 +17,7 @@ README.md              presentación para humanos
 prototipo/
   index.html           prototipo interactivo, un solo archivo (HTML+CSS+JS)
 app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en-el-celular.md)
-  index.html           estilos, estado (S), progresión y meta (plan, target), act() (llama al botón, guarda y dibuja), NAV_ACC, render(), ponerRaiz() y #pagina (lo único que se desliza: pagY, pagIr, pagMover), arranque y sincronización
+  index.html           estilos, estado (S), progresión y meta (plan, target), act() (llama al botón, guarda y dibuja), NAV_ACC, render(), ponerRaiz() y #pagina (lo único que se desliza: pagY, pagIr, pagMover), arranque, pantalla de carga (#carga, cargaVer) y sincronización
   cuenta.js            pantalla de Cuenta: login, perfil, experiencia, aviso, diseño, tus datos, conector, administrador y modo pruebas
                        (se carga antes que index.html). Cada pantalla lleva sus botones en su tabla …_ACC (ver `act(a, v)` más abajo)
   notificaciones.js    notificaciones: qué avisos tocan (notifLista, notifVivo, notifAnimo), prenderlas en este celular (notifSuscribir, NOTIF_ACC), subirlas (notifSubir) y su página en Cuenta (notifContenido, notifOferta). Ver docs/notificaciones.md
@@ -150,6 +150,7 @@ scripts/
   dibujar_fondos.py    dibuja los listones (tablillas-…) y las ondas de app/fondos/ (acabado Vidrio)
   dibujar_vetas.py     dibuja el fondo original, Tronco suave (tronco-…), Woodgym (miel-…) y Tronco intenso (intenso-…) de app/fondos/
   dibujar_montanas.py  dibuja un paisaje para los fondos con imagen (todavía no está en la app)
+  armar_carga.py       pantalla de carga: mete el logo y el fondo en app/index.html y dibuja las imágenes de inicio del iPhone (necesita Pillow)
   armar_logo.py        disenos/logo/oficial/ → íconos, favicon y nombre en app/iconos/ (necesita Pillow y numpy)
   armar_catalogo.py    data/ → app/catalogo.js y supabase/functions/mcp/catalogo.json (verificar.sh avisa si quedó viejo)
   leer_comentarios.py  lee, responde y resuelve comentarios con la cuenta de Claude (variables de entorno)

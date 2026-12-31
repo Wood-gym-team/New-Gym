@@ -2762,6 +2762,40 @@ const PRUEBAS = {
       await DB.sincronizar(); return !!localStorage['gym-pase'];
     }), true, 'el pase sigue');
   },
+  async 'pantalla de carga: tapa todo, siempre alcanza a completarse y se va sola'({ pg, s }) {
+    const ver = () => pg.evaluate(() => [!document.getElementById('carga').hidden, getComputedStyle(document.querySelector('nav.tabs')).visibility === 'visible']);
+    igual(await ver(), [false, true], 'con la app abierta');
+    // aunque la app esté lista al instante, no se corta; al recargar tampoco
+    const una = () => pg.evaluate(async () => { const c = document.getElementById('carga'); cargaVer(true); const luz = c.getAnimations({ subtree: true }).find(a => a.animationName === 'carga-entera'), t = Date.now(); cargaVer(false);
+      const tapa = getComputedStyle(document.querySelector('nav.tabs')).visibility; while (!c.classList.contains('sale')) await new Promise(r => setTimeout(r, 5));
+      const pasada = luz.playState === 'finished' ? 1 : 0; while (!c.hidden) await new Promise(r => setTimeout(r, 10)); return [tapa, pasada >= .5, Date.now() - t < 2000]; });
+    igual(await una(), ['hidden', true, true], 'carga instantánea'); await pg.reload(); await pg.waitForSelector('nav.tabs'); igual(await una(), ['hidden', true, true], 'al recargar');
+    await pg.emulateMedia({ reducedMotion: 'reduce' }); igual(await pg.evaluate(async () => { const t = Date.now(); cargaVer(true); cargaVer(false); while (!document.getElementById('carga').hidden) await new Promise(r => setTimeout(r, 10)); return Date.now() - t < 600; }), true, 'con reducir movimiento no espera');
+    await pg.emulateMedia({ reducedMotion: 'no-preference' });
+    // Entrar y un error al abrir también la quitan; si una carga empieza mientras se va, se queda
+    igual(await pg.evaluate(async () => { const c = document.getElementById('carga'), r = [], pausa = () => new Promise(x => setTimeout(x, 1600));
+      S.pantalla = 'cargando'; render(); await pausa(); r.push(c.hidden); S.pantalla = 'login'; S.loginF = {}; render(); await pausa(); r.push(c.hidden);
+      cargaVer(true); cargaVer(false); cargaVer(true); await pausa(); r.push(c.hidden); ponerRaiz('<p>No se pudo abrir</p>'); await pausa(); r.push(c.hidden); return r; }), [false, true, false, true], 'cuándo se va');
+  },
+  async 'pantalla de carga: el primer cuadro no espera ningún archivo y nunca queda sin fondo'({ pg, s }) {
+    const png = f => { const b = fs.readFileSync(path.join(APP, f)); let i = 2; while (b[i + 1] < 0xC0 || b[i + 1] > 0xC2) i += 2 + b.readUInt16BE(i + 2); return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; }; // ancho y alto del JPG
+    igual(await pg.evaluate(() => document.querySelectorAll('link[rel="apple-touch-startup-image"]').length), 12, 'imágenes del iPhone');
+    for (const [f, w, h, d] of await pg.evaluate(() => [...document.querySelectorAll('link[rel="apple-touch-startup-image"]')].map(l => [l.getAttribute('href'), ...l.media.match(/\d+/g).map(Number)]))) igual(png(f), [w * d, h * d], f);
+    // sin poder bajar logos ni fondos, y con la app sin abrir: igual se ve la madera y el logo
+    await pg.route(/fondos\/|logo-|datos\/index/, r => r.abort()); const foto = () => pg.evaluate(async () => { const h = document.documentElement, e = s => getComputedStyle(document.querySelector(s));
+      return [h.dataset.abre || '', getComputedStyle(h).backgroundImage.startsWith('url("data:image/webp'), e('.carga-marca > .cf').backgroundImage.startsWith('url("data:image/webp'), +e('.carga-marca > .cf').opacity > 0, document.querySelector('.carga-marca').getBoundingClientRect().height]; });
+    await pg.goto(s.url + 'privacidad.html'); await pg.goto(s.url); igual(await foto(), ['wood', true, true, true, 176], 'Wood');
+    // con otro diseño, el fondo queda guardado desde la vez anterior; y si cambia, se guarda el nuevo
+    await pg.unroute(/fondos\/|logo-|datos\/index/); await pg.reload(); await pg.waitForSelector('nav.tabs');
+    await pg.evaluate(() => { localStorage[CLAVE_TEMA] = 'light'; aplicarTema('light'); }); await hasta(() => pg.evaluate(() => (localStorage[CLAVE_CARGA] || '').includes('tronco-light')), 'guardar el fondo');
+    await pg.route(/fondos\/|logo-|datos\/index/, r => r.abort()); await pg.goto(s.url + 'privacidad.html'); await pg.goto(s.url); igual(await foto(), ['otro', true, true, true, 176], 'Roble claro');
+    igual(await pg.evaluate(() => document.querySelectorAll('link[rel="apple-touch-startup-image"]').length), 0, 'la imagen del iPhone es solo de Wood');
+  },
+  async 'pantalla de carga: si la app no abre, avisa y deja reintentar'({ pg, s }) {
+    await pg.route('**/datos/index.js*', r => r.abort()); await pg.goto(s.url + 'privacidad.html'); await pg.goto(s.url);
+    await pg.getByRole('button', { name: 'Reintentar' }).waitFor({ timeout: 12000 }); await pg.unroute('**/datos/index.js*');
+    await pg.getByRole('button', { name: 'Reintentar' }).tap(); await pg.waitForSelector('nav.tabs');
+  },
   'abre al tiro con la señal colgada': Object.assign(async ({ pg, s }) => {
     await conCopia(pg); s.ctl.colgarApp = true; const t = Date.now();
     await pg.reload({ waitUntil: 'commit' }); await pg.waitForSelector('nav.tabs', { timeout: 20000 });
