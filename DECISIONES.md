@@ -35,6 +35,12 @@
 - **El ícono de carpeta y «+ Crear rutina» se quedan donde están** («me encanta cómo quedó»). El ícono abre tus carpetas o, si no hay, crea la primera.
 - Desde la ventana una rutina se pone en un día abriéndola y tocando el día, no arrastrándola: la ventana tapa el calendario. Entre días se sigue arrastrando igual.
 
+## Fotos de progreso (Francois, 2026-12-31)
+
+- **La persona sube fotos de su físico cuando quiera** (Francois: «que ellos puedan subir una foto de su progreso, de su físico, mes a mes o en el tiempo que ellos quieran»). Su ejemplo, cada mañana en ayunas, es un caso más: la app no fija cada cuánto ni en qué momento.
+- **Quedan solo en el celular**: no van a la nube, ni al archivo de «Descargar mis datos», ni a la IA conectada. Lo eligieron Claude y el coordinador mientras Francois no estaba; falta que lo confirme. Sumar después una copia en la nube no obliga a rehacer nada. La app avisa que se pierden al cambiar de celular o borrar la app, y deja guardar una copia de cada una.
+- Propuesto por Claude: van en Progreso, en su propia página, y ninguna otra pantalla las muestra (la fila dice solo cuántas hay). Se comparan la primera y la última de la misma pose, y cada lado se puede cambiar. Se pide fecha y pose; el momento es opcional. La app no opina sobre el cuerpo de nadie.
+
 ## Nombres de rutinas y del plan (Francois, 2026-12-30)
 
 - **El nombre se cambia donde se ve, sin buscarlo** (Francois: «que se le pueda editar el nombre a las rutinas cuando uno la está creando, cuando uno la terminó, también en la sección de entrenamiento… y también al plan… que esté a la vista»). Al crear una rutina o un plan hay un campo antes de guardar; en el día, un botón «Nombre»; en «Todas», «Cambiar nombre» al abrir la rutina; en el resumen y en «Tu plan», «Cambiar nombre».

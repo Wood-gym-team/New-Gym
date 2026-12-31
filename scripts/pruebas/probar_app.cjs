@@ -573,6 +573,39 @@ const PRUEBAS = {
     await pg.locator('#avisoBreve button').tap(); await hasta(() => nube(), 'deshacer'); igual(await mira(), [320, 320, true, true], 'vuelve igual');
     igual(await pg.evaluate(() => ['data:image/svg+xml;base64,AAAA', 'https://otro.cl/x.jpg', 'data:image/png;base64,AA" onerror="x', 5, null].map(fotoValida)), [null, null, null, null, null], 'de la nube solo se acepta una imagen');
   },
+  // Francois 2026-12-31: fotos del físico, cuando la persona quiera. Quedan solo en el celular
+  async 'fotos de progreso: se agregan, se comparan, se corrigen y se eliminan sin salir del celular'({ pg, s }) {
+    const png = async col => Buffer.from(await pg.evaluate(col => { const c = document.createElement('canvas'); c.width = 900; c.height = 2400; const g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 900, 2400); return c.toDataURL().split(',')[1]; }, col), 'base64');
+    const elegir = async (buffer, name = 'yo.png') => { const [ch] = await Promise.all([pg.waitForEvent('filechooser'), pg.locator('[data-a="fisAgregar"]').tap()]); await ch.setFiles({ name, mimeType: 'image/png', buffer }); };
+    const agregar = async (col, dia, pose) => { const n = await pg.evaluate(() => S.fis.lista.length); await elegir(await png(col)); await pg.waitForSelector('#fisDia'); await pg.fill('#fisDia', dia); await pg.locator(`[data-a="fisPon"][data-v="pose:${pose}"]`).tap(); await pg.locator('[data-a="fisGuardar"]').tap(); await hasta(() => pg.evaluate(n => S.fis.lista.length === n + 1 && !S.fisF, n), 'guardar la foto'); };
+    const dias = () => pg.evaluate(() => S.fis.lista.map(x => x.dia)), par = () => pg.evaluate(() => fisPar()?.map(x => x.dia) || null), abrir = async () => { await hasta(() => pg.evaluate(() => !!S.fis), 'leer las fotos'); await pg.evaluate(() => { act('tab', 'progreso'); act('pag', 'fotos'); }); };
+    await abrir(); igual(await pg.locator('.fis-vacia').count(), 1, 'sin fotos invita');
+    await elegir(Buffer.from('no soy una foto')); await hasta(() => pg.evaluate(() => /No se pudo abrir/.test(document.getElementById('avisoBreve')?.textContent)), 'avisar que no es una foto');
+    await elegir(await png('#0f0')); await pg.waitForSelector('#fisDia'); const manana = await pg.evaluate(() => claveDia(diaNum(new Date()) + 1)); await pg.fill('#fisDia', manana); await pg.locator('[data-a="fisGuardar"]').tap();
+    igual([await pg.locator('.fis-mal').innerText(), await dias()], ['La fecha no puede ser después de hoy.', []], 'una fecha que no ha pasado no se guarda'); await pg.evaluate(() => act('fisCerrar'));
+    await agregar('#f00', '2026-03-10', 'frente'); igual(await par(), null, 'con una sola no hay qué comparar');
+    await agregar('#0f0', '2025-12-01', 'espalda'); igual([await dias(), await par()], [['2026-03-10', '2025-12-01'], null], 'por fecha, y no compara poses distintas');
+    await agregar('#00f', '2026-09-15', 'frente'); await agregar('#ff0', '2026-06-01', 'frente'); igual(await par(), ['2026-03-10', '2026-09-15'], 'la primera y la última de la misma pose');
+    igual(await pg.locator('.fis-par').locator('xpath=..').locator('.slot-head .small').innerText(), '6 meses', 'cuánto pasó');
+    // la grande se guarda de 1600 px y reemplaza a la chica
+    await hasta(() => pg.evaluate(() => [...document.querySelectorAll('.fis-marco img')].every(i => i.src.startsWith('blob:') && i.naturalHeight === 1600)), 'ver las fotos grandes');
+    await pg.locator('[data-a="fisElige"][data-v="a"]').tap(); await pg.locator('[data-a="fisVer"]').nth(1).tap(); igual(await par(), ['2026-06-01', '2026-09-15'], 'se elige cuál va a la izquierda');
+    // corregir, eliminar y deshacer
+    await pg.locator('[data-a="fisVer"]').last().tap(); await pg.locator('[data-a="fisCorregir"]').tap(); await pg.locator('[data-v="mom:ayunas"]').tap(); await pg.fill('#fisDia', '2026-01-05'); await pg.locator('[data-a="fisGuardar"]').tap();
+    await hasta(async () => String(await dias()) === '2026-09-15,2026-06-01,2026-03-10,2026-01-05', 'corregir la fecha'); igual(await pg.locator('.fis-hoja p').innerText(), 'Espalda · En ayunas', 'y el momento');
+    const [baja] = await Promise.all([pg.waitForEvent('download'), pg.evaluate(() => { navigator.canShare = () => false; act('fisCopia'); })]); igual(baja.suggestedFilename(), 'woodgym-2026-01-05-espalda.jpg', 'guardar una copia');
+    await pg.locator('[data-a="fisEliminar"]').tap(); await hasta(async () => (await dias()).length === 3, 'eliminar'); await pg.locator('#avisoBreve button').tap(); await hasta(async () => (await dias()).length === 4, 'deshacer');
+    // sigue al volver a abrir; Progreso dice cuántas hay sin mostrar ninguna, y nada subió
+    await pg.evaluate(async () => { await cola; await DB.sincronizar(); }); await pg.reload(); await pg.waitForSelector('nav.tabs'); await abrir(); igual((await dias()).length, 4, 'siguen al volver a abrir');
+    await pg.evaluate(() => act('pagCerrar')); igual(await pg.evaluate(() => [document.querySelector('#pg-fotos .pg-resumen-valor').innerText, document.querySelectorAll('#pg-fotos img').length, fisUrls.size]), ['4 fotos', 0, 0], 'en Progreso, solo cuántas');
+    igual([JSON.stringify(Object.values(s.T).map(t => [...t.values()])).includes('2026-01-05-') || /fis|ayunas/.test(JSON.stringify([...s.T.ajustes.values()])), await pg.evaluate(async () => /ayunas/.test(JSON.stringify(await DB.exportar())))], [false, false], 'no van a la nube ni al archivo de datos');
+    // otra cuenta en el mismo celular no las ve, y las de sin cuenta pasan a la cuenta al entrar
+    igual(await pg.evaluate(async () => {
+      const mio = fisQuien(), x = { ...S.fis.lista[0], id: 'inv' }, r = []; PRUEBAS = true; await fisCargar(); r.push(S.fis.lista.length); PRUEBAS = false;
+      await fisPoner(x, new ArrayBuffer(8), 'invitado'); await fisCargar(); r.push(S.fis.lista.length, (await fisTx('readonly', a => a.getAll(), 'invitado')).length);
+      await fisBorrarBase(mio); S.fis = null; await fisCargar(); r.push(S.fis.lista.length); return r;
+    }), [0, 5, 0, 0], 'cada cuenta con las suyas, y al borrar la cuenta se van');
+  },
   // Francois 2026-12-30: carpetas con el nombre que uno quiera para ordenar las rutinas
   async 'carpetas: se crean, se les cambia el nombre, se mueven rutinas y quedan en la nube'({ pg, s }) {
     const t = sel => pg.locator(sel).tap(), ver = () => pg.evaluate(() => carpetas().map(c => [c.n, carRuts(c.id).map(r => RUT.indexOf(r))]));

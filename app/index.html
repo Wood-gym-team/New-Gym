@@ -2128,6 +2128,32 @@ main.app > .card[data-slot]:not(.folded, .fold-card) { gap: var(--e2); padding-b
 .foto-zoom { display: flex; align-items: center; gap: var(--e3); min-height: 44px; font-size: var(--t-texto); font-weight: 600; }
 .foto-zoom input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); touch-action: none; }
 @media (prefers-reduced-motion: reduce) { .foto-yo:active { transform: none; } }
+/* Fotos de progreso (Francois 2026-12-31), en fisico.js */
+.pagina[data-pag="fotos"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e3); }
+[data-pag="fotos"] :is(h2, h3, p) { margin: 0; }
+.fis-ico { display: grid; place-items: center end; color: var(--accent); }
+.pg-resumen .fis-ico svg { width: 30px; height: 30px; }
+:is(.fis-ico, .fis-circ) svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.fis-vacia { align-items: center; text-align: center; }
+.fis-circ { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--vidrio-velo, var(--surface-2)); box-shadow: 0 0 0 1px var(--vidrio-borde, var(--line)); }
+.fis-circ svg { width: 34px; height: 34px; }
+.fis-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); }
+.fis-lado { display: flex; flex-direction: column; align-items: center; gap: var(--e1); min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--t-texto); }
+.fis-marco, .fis-rej button { background: var(--vidrio-velo, var(--surface-2)); overflow: hidden; }
+.fis-marco { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: var(--r-boton); }
+.fis-lado.on .fis-marco { box-shadow: 0 0 0 2px var(--accent); }
+.fis-marco img, .fis-rej img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fis-elige { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); }
+.fis-rej { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e2); }
+.fis-rej button { position: relative; padding: 0; border: 0; aspect-ratio: 3 / 4; border-radius: var(--r-control); font: inherit; }
+.fis-rej span { position: absolute; left: var(--e1); bottom: var(--e1); padding: 2px var(--e2); border-radius: 999px; background: rgba(0, 0, 0, .62); color: #fff; font-size: var(--t-chico); font-weight: 600; } /* sobre la foto: igual en los seis temas */
+.fis-grande img { display: block; width: 100%; max-height: 58vh; max-height: 58dvh; object-fit: contain; border-radius: var(--r-boton); }
+.fis-previa { display: flex; justify-content: center; }
+.fis-previa img { display: block; max-width: 100%; height: 180px; object-fit: contain; border-radius: var(--r-boton); }
+.fis-campo { display: flex; flex-direction: column; gap: var(--e2); }
+.fis-campo input { min-height: 48px; appearance: none; -webkit-appearance: none; text-align: start; }
+.fis-mal { color: var(--bad); }
+:is(.fis-lado, .fis-rej button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .metas-pag .meta-fila { min-height: 44px; }
 .meta-grupo.solo .meta-n { font-size: var(--t-tarjeta); font-weight: 600; } /* un grupo de un solo músculo (Pecho) no repite su nombre */
 /* «Ordena tus opciones»: solo el título le deja lugar a la ✕; antes también se angostaban las opciones A/B/C */
@@ -2585,6 +2611,7 @@ body:has(.ses-barra) #avisoPruebas { bottom: calc(env(safe-area-inset-bottom, 0p
 <script src="ciencia.js?v=__VERSION__"></script>
 <script src="cuenta.js?v=__VERSION__"></script>
 <script src="foto-perfil.js?v=__VERSION__"></script>
+<script src="fisico.js?v=__VERSION__"></script>
 <script src="progreso.js?v=__VERSION__"></script>
 <script src="rachas.js?v=__VERSION__"></script>
 <script src="inicio.js?v=__VERSION__"></script>
@@ -3225,7 +3252,7 @@ const NAV_ACC = {
   cambioNo() { S.cambio = null; },
   cambioSi() { const c = S.cambio; S.cambio = null; if (!c) return; S.cambioOk = true; act(c.a, c.v); return true; },
 };
-const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, NOMBRES_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, PLAN_ACC, VER_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
+const BOTONES = Object.assign({}, INICIO_ACC, PROGRESO_ACC, FIS_ACC, RACHAS_ACC, SEMANA_ACC, CAR_ACC, NOMBRES_ACC, EJERCICIOS_ACC, FILTROS_ACC, BASE_ACC, TEMP_ACC, PLAN_ACC, VER_ACC, ADAPTA_ACC, EDITAR_ACC, SESION_ACC, CARDIO_ACC, RELOJ_ACC, SEG_ACC, RESUMEN_ACC, PEND_ACC, AJUSTES_ACC, NAV_ACC);
 function act(a, v) {
   const si = S.si;
   if (a === 'noop') return;
@@ -3552,6 +3579,7 @@ function render() {
   if (S.pag === 'plan' && !S.temporada) planCierra(); // se quitó desde otro aparato
   if (S.hsVer && S.pag !== 'informe') { S.hsVer = null; S.hsEditar = false; }
   if (S.perfilF?.pagina && S.pag !== 'perfil') S.perfilF = null;
+  if (S.pag !== 'fotos' && (S.fisF || S.fisV || S.fisElige || fisUrls.size)) { S.fisF = S.fisV = S.fisElige = null; fisSuelta(); }
   const pagina = editando ? 'ed' : S.pag || null, pagAntes = r.querySelector('main [data-pag]')?.dataset.pag || null;
   const lugares = HOJAS_FIJAS.map(q => [q, r.querySelector(q)?.scrollTop]);
   const todasAntes = r.querySelector('.todas-sheet'); if (todasAntes) S.todasY = todasAntes.scrollTop; // también al volver de editar una
@@ -3606,6 +3634,7 @@ function render() {
   ${S.perfilF && !S.perfilF.pagina ? perfilSheet() : ''}
   ${S.disVer && S.tab === 'cuenta' ? disSheet() : ''}
   ${S.fotoF && S.tab === 'cuenta' && (S.fotoF.lienzo || S.foto) ? fotoSheet() : ''}
+  ${S.pag === 'fotos' && (S.fisF || S.fisV) ? fisSheet() : ''}
   ${S.cambia != null && (vista === 'sesion' || editando) && DAY[S.cambia] ? cambiaSheet() : ''}
   ${S.todasVer && home && !pagina ? todasSheet() : ''}
   ${S.lugVer ? lugarSheet() : ''}

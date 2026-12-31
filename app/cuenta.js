@@ -399,14 +399,14 @@ function perfilSheet() {
 function datosFilas() {
   const u = DB && DB.estado().usuario;
   return [cuentaFila('', 'Privacidad y términos', 'Qué guardamos y para qué', { href: 'privacidad.html' }),
-    DB && DB.exportar ? cuentaFila('datosBajar', 'Descargar mis datos', 'Un archivo con todo lo tuyo') : '',
+    DB && DB.exportar ? cuentaFila('datosBajar', 'Descargar mis datos', S.fis?.lista.length ? 'Un archivo con todo, menos tus fotos de progreso' : 'Un archivo con todo lo tuyo') : '',
     DB && DB.cuenta.borrar ? cuentaFila('datosBorrar', u ? 'Borrar mi cuenta' : 'Borrar los datos de este celular', 'Para siempre, no se puede deshacer', { clase: 'cuenta-peligro' }) : ''];
 }
 function borrarSheet() {
   const u = DB && DB.estado().usuario, B = S.borrarF;
   return `<div class="sheet-bg" data-a="datosBorrarNo"><div class="sheet" data-a="noop" role="dialog" aria-modal="true">
     <span class="eyebrow">Tus datos</span><h2>${u ? '¿Borrar tu cuenta?' : '¿Borrar los datos de este celular?'}</h2>
-    <p class="small muted">${u ? 'Se borran para siempre tu cuenta, tus rutinas, sesiones, series, ajustes y comentarios, en la nube y en este celular. No se puede deshacer.' : 'Se borran tus rutinas, sesiones y series guardadas en este celular. No se puede deshacer.'} Si quieres guardar una copia, descarga tus datos antes.</p>
+    <p class="small muted">${u ? 'Se borran para siempre tu cuenta, tus rutinas, sesiones, series, ajustes y comentarios, en la nube y en este celular, y tus fotos de progreso. No se puede deshacer.' : 'Se borran tus rutinas, sesiones, series y fotos de progreso guardadas en este celular. No se puede deshacer.'} Si quieres guardar una copia, descarga tus datos antes.</p>
     ${B.error ? `<div class="note bad"><b>${esc(B.error)}</b></div>` : ''}
     <button class="btn danger block" data-a="datosBorrarSi" ${B.ocupado ? 'disabled' : ''}>${B.ocupado ? 'Borrando…' : 'Sí, borrar todo'}</button>
     <button class="btn ghost block" data-a="datosBorrarNo" ${B.ocupado ? 'disabled' : ''}>Cancelar</button>
@@ -540,7 +540,7 @@ const CUENTA_ACC = {
     const B = S.borrarF; if (!B || B.ocupado) return;
     B.ocupado = true; B.error = null; render();
     try {
-      await cola; await DB.cuenta.borrar();
+      const quien = fisQuien(); await cola; await DB.cuenta.borrar(); await fisBorrarBase(quien);
       try { localStorage.removeItem('gym-invitado-ok'); } catch {}
       location.reload();
     } catch (err) {

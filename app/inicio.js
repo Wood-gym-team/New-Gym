@@ -195,15 +195,16 @@ function bodyContenido() {
 
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
 // Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento', temporada: 'Planificación de entrenamiento', plan: 'Tu plan', ciencia: 'La ciencia de Woodgym' };
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento', temporada: 'Planificación de entrenamiento', plan: 'Tu plan', ciencia: 'La ciencia de Woodgym', fotos: 'Fotos de progreso' };
 // páginas que no son de Inicio: en qué pestaña viven
-const PAG_TAB = { plan: 'hoy', temporada: 'hoy', admin: 'cuenta', perfil: 'cuenta', guia: 'cuenta', aviso: 'cuenta', resumen: 'hoy', ciencia: 'cuenta' };
+const PAG_TAB = { plan: 'hoy', temporada: 'hoy', admin: 'cuenta', perfil: 'cuenta', guia: 'cuenta', aviso: 'cuenta', resumen: 'hoy', ciencia: 'cuenta', fotos: 'progreso' };
 function pagInicio() {
   const k = S.pag, d = cumpDatos();
   const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
     : k === 'cump' ? `<section class="inicio-seccion">${cumpDetalle(d)}</section>`
     : k === 'temporada' ? `<section class="inicio-seccion temp-pag">${S.tempF ? tempNueva() : ''}</section>`
     : k === 'plan' ? planPagina()
+    : k === 'fotos' ? fisPagina()
     : k === 'ciencia' ? `<section class="inicio-seccion cien-pag">${cienciaContenido()}</section>`
     : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
     : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`

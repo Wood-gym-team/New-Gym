@@ -21,6 +21,8 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Fotos de progreso: que Francois confirme que queden solo en el celular, probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que se abran la cámara y las fotos HEIC, que «Guardar copia» ofrezca guardarla en Fotos, que la fecha venga bien y que sigan ahí después de unos días. Que Italo mire el cambio en la política de privacidad, donde figura como responsable. Falta poder guardar todas las copias de una vez y volver a cargarlas en otro celular.
+- [ ] **Personalizar desde el primer minuto** (Francois, 2026-12-31; auditoría en la entrada de ese día): bienvenida con pocas preguntas que deja el plan listo, Inicio según el objetivo y peso corporal con historial. Falta que Francois elija el orden.
 - [ ] **Página «Tu plan» y ventana «Todas»: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que el ícono de carpeta abra la ventana (en su iPhone no pasaba nada y la causa exacta no se pudo reproducir), que la ventana se deslice con 20 rutinas y que arrastrar una dentro de ella no destelle en Android. Probar también una rutina en otro lugar (que vuelva igual la segunda vez) y el calendario del plan.
 - [ ] **Deslizar sin que se muevan las pestañas: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). El error salió en un iPhone y ahí no se pudo probar. Mirar que las pestañas y el fondo queden quietos al bajar rápido, al abrir y cerrar ventanas, con el teclado y al volver a la app; que la franja de la hora siga igual; y si tocar la hora todavía sube al inicio de la página (puede haberse perdido).
 - [ ] **Nombres de rutinas y del plan: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que al tocar «Nombre» se abra el teclado y no tape «Guardar nombre».
@@ -123,6 +125,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Fotos de progreso y auditoría de la primera vez
+
+- Nueva página «Fotos de progreso» en Progreso (`app/fisico.js`): agregar, comparar dos, corregir, guardar copia, eliminar y deshacer. Quedan solo en el celular, en su propia base por cuenta; las de «sin cuenta» pasan a la cuenta al entrar y se van al borrarla.
+- Cambia `app/privacidad.html` para decirlo. No cambia la base de Supabase.
+- Auditoría con una cuenta nueva, sin nada: (1) al crear la cuenta se piden sexo y peso, pero no el objetivo; (2) crear el plan son unas once preguntas en una sola página larga; (3) la experiencia que se elige en el plan no llega a Cuenta, que sigue diciendo «Experiencia por elegir», y los lugares del plan no llegan al filtro de equipo; (4) Inicio es igual para todos los objetivos: quien quiere bajar de peso no ve su peso; (5) el peso corporal no guarda historial; (6) Progreso parte con seis recuadros en cero.
+- Pendiente: que Francois elija qué sigue.
 
 ## 2026-12-31 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido de Francois) · Rutinas del plan, versiones por lugar y calendario
 
