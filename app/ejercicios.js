@@ -158,10 +158,10 @@ function exAccSheet() {
 }
 
 // Un cardio se reemplaza por otro cardio, y uno de fuerza por otro de fuerza: unos van en minutos y los otros en series
-const pkMismo = e => S.pick === 'new' || S.pick === 'today' || !DAY[S.ed] || slotCardio(DAY[S.ed]) === !!e.cardio;
-const pkUsados = () => S.pick === 'new' || S.pick === 'today' ? [] : (DAY[S.ed] || { alts: [] }).alts;
+const pkMismo = e => S.pick === 'meta' ? !e.cardio : S.pick === 'new' || S.pick === 'today' || !DAY[S.ed] || slotCardio(DAY[S.ed]) === !!e.cardio;
+const pkUsados = () => S.pick === 'meta' || S.pick === 'new' || S.pick === 'today' ? [] : (DAY[S.ed] || { alts: [] }).alts;
 function pickerHtml() {
-  const fresh = S.pick === 'new' || S.pick === 'today';
+  const fresh = S.pick === 'meta' || S.pick === 'new' || S.pick === 'today';
   const used = pkUsados();
   const ref = fresh ? null : EX[DAY[S.ed].alts[0]];
   const q = (S.q || '').trim();
@@ -174,6 +174,7 @@ function pickerHtml() {
   }
   let list = Object.entries(EX).filter(([id, e]) => !used.includes(id) && pkMismo(e) && filOk(id) && (!q || exCoincide(e, q)));
   const par = {}; if (ref) { list.forEach(([id]) => { par[id] = ordenPar(DAY[S.ed].alts[0], id); }); list.sort((a, b) => par[a[0]] - par[b[0]]); }
+  if (S.pick === 'meta') list.sort((a, b) => !!REC.st?.[b[0]] - !!REC.st?.[a[0]]); // primero los que ya hace
   // al agregar una opción, sin buscar nada, arriba van los que reemplazan mejor a la opción A (Italo 2026-12-10)
   let sug = '';
   if (ref && !q && S.cambiarK == null) {
@@ -287,6 +288,7 @@ const EJERCICIOS_ACC = {
   pickClose() { S.pick = null; if (S.altHoy) { S.altHoy = false; S.ed = S.altHoyPrev; } if (S.cambiarK != null) { S.cambiarK = null; S.ed = S.sugPrevEd; } },
   pickEx(v) {
     const e = EX[v];
+    if (S.pick === 'meta') { S.pick = null; if (e && S.miaF) S.miaF = { t: miaMide(v)[0], ej: v }; pagIr(0); return; } // Mis metas
     if (S.pick === 'today') {
       const order = viewOrder(); DAY.push(soloHoy(nuevoSlot(v)));
       const j = DAY.length - 1, a = S.insAfter;

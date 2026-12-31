@@ -40,10 +40,7 @@ function viewLogin() {
       <input class="txt" id="lgMail" type="email" autocomplete="email" inputmode="email" value="${esc(L.email || '')}">
       ${crear ? `<label class="small muted" for="lgNombre">Nombre</label>
       <input class="txt" id="lgNombre" type="text" autocomplete="name" autocapitalize="words" value="${esc(L.nombre || '')}">
-      ${sexoCampo(L.sexo, 'small muted')}
-      <label class="small muted" for="lgPeso">Peso corporal (kg)</label>
-      <input class="txt" id="lgPeso" inputmode="decimal" required value="${esc(L.peso || '')}" aria-describedby="lgPesoAyuda">
-      <small class="small muted" id="lgPesoAyuda">Para calcular la carga de dominadas, fondos y otros con tu cuerpo. Lo puedes cambiar en Cuenta.</small>` : ''}
+` : ''}
       <label class="small muted" for="lgPass">Contraseña${crear ? ' (mínimo 6 caracteres)' : ''}</label>
       <input class="txt" id="lgPass" type="password" autocomplete="${crear ? 'new-password' : 'current-password'}">
       ${crear ? `<label class="small muted" for="lgPass2">Repetir contraseña</label>
@@ -312,8 +309,8 @@ function viewCuenta() {
       ${u ? `<button class="btn ghost" data-a="syncAhora">Sincronizar ahora</button>` : e.nube ? `<button class="btn primary" data-a="lgIr">Entrar o crear cuenta</button>` : ''}</div>
       ${fotoBoton()}
     </section>
-    ${cuentaGrupo('Tú', [perfilFila(), guiaFila(), iaFila()])}
-    ${cuentaGrupo('La app', [notifFila(), avisoFila(), disenoFila(), cuentaFila('pag', 'La ciencia de Woodgym', 'De dónde sale cada número', { v: 'ciencia' }), comentariosFila()])}
+    ${cuentaGrupo('Tú', [datosFila(), guiaFila(), iaFila()])}
+    ${cuentaGrupo('La app', [notifFila(), avisoFila(), disenoFila(), iniFila(), cuentaFila('pag', 'La ciencia de Woodgym', 'De dónde sale cada número', { v: 'ciencia' }), comentariosFila()])}
     ${cuentaGrupo('Tus datos', datosFilas())}
     ${cuentaGrupo('Administrador', [adminFila()])}
     <footer class="cuenta-pie">
@@ -334,11 +331,6 @@ const SEXOS = { mujer: 'Mujer', hombre: 'Hombre' };
 const sexoCampo = (cur, clase) => `<span class="${clase}" id="sexoT">Sexo · opcional</span>
     <div class="seg" role="group" aria-labelledby="sexoT" aria-describedby="sexoAyuda">${Object.entries(SEXOS).map(([k, t]) => `<button type="button" class="${cur === k ? 'on' : ''}" data-a="sexoElegir" data-v="${k}" aria-pressed="${cur === k}">${t}</button>`).join('')}</div>
     <small class="small muted" id="sexoAyuda">Decide el muñeco que te muestra los ejercicios.</small>`;
-function perfilFila() {
-  const { pesoKg, alturaCm, sexo } = S.perfil || {};
-  // desde Cuenta abre su propia página (Italo 2026-12-22); desde otras partes sigue siendo ventana
-  return cuentaFila('perfilAbrir', 'Datos personales', `${SEXOS[sexo] ? `${SEXOS[sexo]} · ` : ''}${pesoKg ? `${fmt(pesoKg)} kg` : 'Peso por agregar'} · ${alturaCm ? `${fmt(alturaCm)} cm` : 'Altura por agregar'}`, { v: 'pagina' });
-}
 function guiaFila() {
   const todas = Object.keys(AYUDAS), n = todas.filter(conAyuda).length, nivel = NIVELES[S.guia?.experiencia];
   const ayudas = n === todas.length ? 'todas las ayudas' : n ? `${n} de ${todas.length} ayudas` : 'sin ayudas';
@@ -379,7 +371,7 @@ function guiaGuardar(cambio) {
 }
 function perfilForm() {
   const F = S.perfilF;
-  return `${F.pagina ? '' : '<h2 id="perfilTitulo">Datos personales</h2>'}
+  return `<h2 id="perfilTitulo">Datos personales</h2>
     <p class="small muted">Tu peso corporal se usa para calcular la carga de dominadas, fondos y otros ejercicios donde mueves tu cuerpo.</p>
     <label class="small" for="perfilPeso">Peso corporal (kg)</label>
     <input class="txt" id="perfilPeso" inputmode="decimal" value="${esc(F.peso)}" ${F.guardando ? 'disabled' : ''}>
@@ -388,7 +380,7 @@ function perfilForm() {
     ${sexoCampo(F.sexo, 'small')}
     ${F.error ? `<p class="small" role="alert">${esc(F.error)}</p>` : ''}
     <button class="btn primary block" data-a="perfilGuardar" ${F.guardando ? 'disabled' : ''}>${F.guardando ? 'Guardando…' : 'Guardar'}</button>
-    ${F.pagina ? '' : `<button class="btn ghost block" data-a="perfilCerrar" ${F.guardando ? 'disabled' : ''}>${F.nuevo ? 'Ahora no' : 'Cancelar'}</button>`}`;
+    <button class="btn ghost block" data-a="perfilCerrar" ${F.guardando ? 'disabled' : ''}>Cancelar</button>`;
 }
 function perfilSheet() {
   return `<div class="sheet-bg sheet-arriba" data-a="perfilCerrar"><div class="sheet" data-a="noop" role="dialog" aria-modal="true" aria-labelledby="perfilTitulo">
@@ -399,14 +391,14 @@ function perfilSheet() {
 function datosFilas() {
   const u = DB && DB.estado().usuario;
   return [cuentaFila('', 'Privacidad y términos', 'Qué guardamos y para qué', { href: 'privacidad.html' }),
-    DB && DB.exportar ? cuentaFila('datosBajar', 'Descargar mis datos', 'Un archivo con todo lo tuyo') : '',
+    DB && DB.exportar ? cuentaFila('datosBajar', 'Descargar mis datos', S.fis?.lista.length ? 'Un archivo con todo, menos tus fotos: guárdalas desde Progreso' : 'Un archivo con todo lo tuyo') : '',
     DB && DB.cuenta.borrar ? cuentaFila('datosBorrar', u ? 'Borrar mi cuenta' : 'Borrar los datos de este celular', 'Para siempre, no se puede deshacer', { clase: 'cuenta-peligro' }) : ''];
 }
 function borrarSheet() {
   const u = DB && DB.estado().usuario, B = S.borrarF;
   return `<div class="sheet-bg" data-a="datosBorrarNo"><div class="sheet" data-a="noop" role="dialog" aria-modal="true">
     <span class="eyebrow">Tus datos</span><h2>${u ? '¿Borrar tu cuenta?' : '¿Borrar los datos de este celular?'}</h2>
-    <p class="small muted">${u ? 'Se borran para siempre tu cuenta, tus rutinas, sesiones, series, ajustes y comentarios, en la nube y en este celular. No se puede deshacer.' : 'Se borran tus rutinas, sesiones y series guardadas en este celular. No se puede deshacer.'} Si quieres guardar una copia, descarga tus datos antes.</p>
+    <p class="small muted">${u ? 'Se borran para siempre tu cuenta, tus rutinas, sesiones, series, ajustes y comentarios, en la nube y en este celular, y tus fotos de progreso. No se puede deshacer.' : 'Se borran tus rutinas, sesiones, series y fotos de progreso guardadas en este celular. No se puede deshacer.'} Si quieres guardar una copia, descarga tus datos antes.</p>
     ${B.error ? `<div class="note bad"><b>${esc(B.error)}</b></div>` : ''}
     <button class="btn danger block" data-a="datosBorrarSi" ${B.ocupado ? 'disabled' : ''}>${B.ocupado ? 'Borrando…' : 'Sí, borrar todo'}</button>
     <button class="btn ghost block" data-a="datosBorrarNo" ${B.ocupado ? 'disabled' : ''}>Cancelar</button>
@@ -540,7 +532,7 @@ const CUENTA_ACC = {
     const B = S.borrarF; if (!B || B.ocupado) return;
     B.ocupado = true; B.error = null; render();
     try {
-      await cola; await DB.cuenta.borrar(); await notifApagar();
+      const quien = fisQuien(); await cola; await DB.cuenta.borrar(); await notifApagar(); await fisBorrarBase(quien);
       try { localStorage.removeItem('gym-invitado-ok'); } catch {}
       location.reload();
     } catch (err) {
@@ -575,22 +567,20 @@ const CUENTA_ACC = {
   // cerrar el detalle vuelve al informe, que se redibuja con lo corregido
   hsCerrar() { S.hsEditar = false; render(); },
   lgModo() { const L = S.loginF; L.modo = L.modo === 'crear' ? 'entrar' : 'crear'; L.error = null; L.sinConfirmar = false; L.email = document.getElementById('lgMail')?.value || L.email; render(); },
-  perfilAbrir(modo) {
+  perfilAbrir() {
     const { pesoKg, alturaCm, sexo } = S.perfil || {};
-    S.perfilF = { peso: pesoKg ?? '', altura: alturaCm ?? '', sexo: sexo ?? null, nuevo: modo === 'nuevo', pagina: modo === 'pagina' };
-    if (modo === 'pagina') { S.pag = 'perfil'; pagIr(0); render(); return; }
+    S.perfilF = { peso: pesoKg ?? '', altura: alturaCm ?? '', sexo: sexo ?? null };
     render();
     document.getElementById('perfilPeso')?.focus({ preventScroll: true });
   },
   perfilCerrar() {
     if (S.perfilF?.guardando) return;
-    if (S.perfilF?.pagina) S.pag = null;
     S.perfilF = null;
     render();
   },
   // sin redibujar: así no se pierde lo que ya está escrito en el formulario
   sexoElegir(v) {
-    const F = S.perfilF || S.loginF; if (!F || F.guardando || F.ocupado) return;
+    const F = S.perfilF; if (!F || F.guardando) return;
     F.sexo = F.sexo === v ? null : v;
     document.querySelectorAll('[data-a="sexoElegir"]').forEach(b => { const on = b.dataset.v === F.sexo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   },
@@ -601,18 +591,17 @@ const CUENTA_ACC = {
     F.altura = document.getElementById('perfilAltura').value.trim();
     const pesoKg = F.peso ? numeroIngresado(F.peso) : null;
     const alturaCm = F.altura ? numeroIngresado(F.altura) : null;
-    F.error = (F.peso || F.nuevo) && !(Number.isFinite(pesoKg) && pesoKg > 0) ? 'Ingresa un peso mayor que cero.'
+    F.error = F.peso && !(Number.isFinite(pesoKg) && pesoKg > 0) ? 'Ingresa un peso mayor que cero.'
       : F.altura && !(Number.isFinite(alturaCm) && alturaCm > 0) ? 'Ingresa una altura mayor que cero.' : null;
     if (F.error) { render(); return; }
     F.guardando = true; render();
     try {
       const perfil = { pesoKg, alturaCm, sexo: F.sexo };
       await DB.ajustes.guardar({ perfil });
-      ponerPerfil(perfil);
-      if (F.pagina) S.pag = null;
+      const era = pesoDelPerfil(); ponerPerfil(perfil); if (pesoKg && pesoKg !== era) pesoAnota(pesoKg);
       S.perfilF = null;
       // fuera de Cuenta, un aviso breve de dónde se cambian después (Italo 2026-12-10)
-      if (S.tab !== 'cuenta') avisoBreve('Puedes cambiarlos cuando quieras en Cuenta → Datos personales.');
+      if (S.tab !== 'cuenta') avisoBreve('Puedes cambiarlos cuando quieras en Cuenta → Personaliza tu app.');
     } catch {
       F.error = 'El cambio no se pudo guardar. Intenta de nuevo.';
       F.guardando = false;
@@ -623,12 +612,10 @@ const CUENTA_ACC = {
     const L = S.loginF, val = (id) => document.getElementById(id)?.value || '';
     const email = val('lgMail').trim(), pass = val('lgPass'), crear = L.modo === 'crear';
     const nombre = val('lgNombre').trim(), pass2 = val('lgPass2');
-    const peso = val('lgPeso').trim(), pesoKg = numeroIngresado(peso);
     const acepto = !!document.getElementById('lgAcepto')?.checked;
-    L.email = email; L.nombre = nombre; L.peso = peso; L.acepto = acepto; L.sinConfirmar = false; L.reenviado = false;
+    L.email = email; L.nombre = nombre; L.acepto = acepto; L.sinConfirmar = false; L.reenviado = false;
     const falta = !email ? 'Falta el correo.'
       : crear && !nombre ? 'Falta tu nombre.'
-      : crear && !(Number.isFinite(pesoKg) && pesoKg > 0) ? 'Ingresa tu peso corporal en kg.'
       : !pass ? 'Falta la contraseña.'
       : crear && pass.length < 6 ? 'La contraseña debe tener al menos 6 caracteres.'
       : crear && pass !== pass2 ? 'Las contraseñas no coinciden.'
@@ -637,7 +624,7 @@ const CUENTA_ACC = {
     L.ocupado = true; L.error = null; render();
     try {
       if (crear) {
-        const r = await DB.cuenta.crear(email, pass, nombre, pesoKg, L.sexo);
+        const r = await DB.cuenta.crear(email, pass, nombre);
         if (r.confirmarCorreo) { L.ocupado = false; L.modo = 'entrar'; L.revisar = email; render(); return; }
       } else await DB.cuenta.entrar(email, pass);
       L.ocupado = false; await entrarApp();

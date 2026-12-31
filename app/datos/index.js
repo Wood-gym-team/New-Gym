@@ -217,9 +217,9 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
 
   const cuenta = {
     usuario: () => usuario,
-    async crear(email, contrasena, nombre, pesoInicialKg, sexoInicial) {
+    async crear(email, contrasena, nombre) {
       if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
-      const r = await remoto.crearCuenta(email, contrasena, nombre, aqui(), pesoInicialKg, sexoInicial);
+      const r = await remoto.crearCuenta(email, contrasena, nombre, aqui());
       if (r.pase) await alEntrar(r.pase);
       return { confirmarCorreo: r.confirmarCorreo };
     },
@@ -278,6 +278,7 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
       const nombre = local ? local.nombre : null;
       if (usuario) {
         if (!remoto) throw new Error('Falta configurar Supabase (config.js)');
+        await remoto.fotosVaciar();
         await remoto.borrarCuenta();
       }
       if (local) local.cerrar();
@@ -497,8 +498,11 @@ export async function crearDatos({ url, clave, idb = globalThis.indexedDB, almac
   await avisar();
   if (usuario) sincronizar();
 
+  // Fotos de progreso: solo con cuenta. Las ordena app/fisico.js
+  const fotos = remoto ? { subir: remoto.fotoSubir, bajar: remoto.fotoBajar, borrar: remoto.fotosBorrar } : null;
+
   return {
-    cuenta, rutinas, sesiones, series, ajustes, app, comentarios, avisos, sincronizar, exportar,
+    fotos, cuenta, rutinas, sesiones, series, ajustes, app, comentarios, avisos, sincronizar, exportar,
     estado: () => ({ ...estado, usuario }),
     // f(estado) se llama cada vez que cambia algo (pendientes, sincronizando, error, usuario).
     alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); },

@@ -91,7 +91,7 @@ const PRUEBAS = {
   // ahora no puede, solo #pagina, y lo fijo va afuera de ella
   async 'al deslizar, las pestañas y el fondo no se mueven en ninguna pantalla'({ pg }) {
     const abrir = {
-      inicio: () => act('tab', 'inicio'), entrenamiento: () => act('tab', 'hoy'), progreso: () => act('tab', 'progreso'), cuenta: () => act('tab', 'cuenta'), detalle: () => { act('tab', 'inicio'); act('pag', 'fza'); }, datos: () => { act('tab', 'cuenta'); act('perfilAbrir', 'pagina'); },
+      inicio: () => act('tab', 'inicio'), entrenamiento: () => act('tab', 'hoy'), progreso: () => act('tab', 'progreso'), cuenta: () => act('tab', 'cuenta'), detalle: () => { act('tab', 'inicio'); act('pag', 'fza'); }, datos: () => { act('tab', 'cuenta'); act('persLista'); },
       editar: () => { act('tab', 'hoy'); act('rutEdit', '0'); }, sesion: () => { act('tab', 'hoy'); act('rutGo', '0'); }, ventana: () => act('finPedir'), 'ventana cerrada': () => act('finNo'), 'en curso': () => act('tab', 'inicio'),
     };
     const lugar = () => pg.evaluate(() => { const y = q => { const e = document.querySelector(q); return e ? Math.round(e.getBoundingClientRect().bottom) : null; }; return [y('nav.tabs'), y('.ses-barra'), y('.sheet-bg')]; });
@@ -144,11 +144,11 @@ const PRUEBAS = {
     const EL = ['mov/hip_thrust.avif', 'mov/hip_thrust.webp', 'mov/plancha.avif', false], DE_ELLA = ['mov/mujer/hip_thrust.avif', 'mov/mujer/hip_thrust.webp', 'mov/plancha.avif', true];
     await hasta(() => pg.evaluate(() => MUNECO3D.estado().en3d), 'armar el cuerpo');
     igual([await ver(), pedidos.filter(u => u.includes('mujer')).length], [EL, 0], 'sin decirlo se ve el hombre y no se baja nada de ella');
-    const elegir = async v => { await pg.evaluate(() => { act('tab', 'cuenta'); act('perfilAbrir', 'pagina'); }); await pg.fill('#perfilPeso', '61,5'); await pg.click(`[data-a="sexoElegir"][data-v="${v}"]`); };
+    const elegir = async v => { await pg.evaluate(() => { act('tab', 'cuenta'); act('perfilAbrir'); }); await pg.fill('#perfilPeso', '61,5'); await pg.click(`[data-a="sexoElegir"][data-v="${v}"]`); };
     const guardar = async () => { await pg.click('[data-a="perfilGuardar"]'); await hasta(() => pg.evaluate(() => !S.perfilF), 'guardar los datos'); return pg.evaluate(async () => (await DB.ajustes.leer()).perfil); };
     await elegir('mujer'); igual(await pg.evaluate(() => [document.getElementById('perfilPeso').value, ...[...document.querySelectorAll('[data-a="sexoElegir"]')].map(b => b.getAttribute('aria-pressed'))]), ['61,5', 'true', 'false'], 'elegir no borra lo escrito');
     igual(await guardar(), { pesoKg: 61.5, alturaCm: null, sexo: 'mujer' }, 'lo guardado'); await hasta(async () => (await ver())[3], 'bajar su cuerpo'); igual(await ver(), DE_ELLA, 'siendo mujer');
-    igual(await pg.evaluate(() => [...document.querySelectorAll('.cuenta-fila')].some(f => f.textContent.includes('Mujer · 61,5 kg'))), true, 'se lee en Cuenta');
+    igual(await pg.evaluate(() => { act('persLista'); const t = [...document.querySelectorAll('.cuenta-fila .small')].map(f => f.textContent); act('pagCerrar'); return ['Mujer', '61,5 kg'].every(x => t.includes(x)); }), true, 'se lee en Cuenta');
     igual(await pg.evaluate(async () => { const im = new Image(); im.src = movDe('hip_thrust', 'avif'); await im.decode(); return im.naturalWidth > 200; }), true, 'su animación se abre');
     // al abrir de nuevo sale ella desde el primer dibujo, sin que se asome el hombre
     const caras = await pg.evaluate(() => { act('tab', 'inicio'); return atob(MUNECO3D_DATOS.caras).length / 2; }); await pg.reload(); await pg.waitForSelector('.giro'); await hasta(() => pg.evaluate(() => MUNECO3D.estado().en3d), 'armar el de ella');
@@ -172,15 +172,98 @@ const PRUEBAS = {
     const marca = fs.readFileSync(path.join(APP, 'muneco-3d.js'), 'utf8').match(/muneco-3d-mujer\.js\?v=(\w+)/)[1];
     igual(marca, require('crypto').createHash('sha1').update(fs.readFileSync(path.join(APP, 'muneco-3d-mujer.js'))).digest('hex').slice(0, 8), 'la marca (corre mapa.py mujer)');
   },
-  async 'crear la cuenta guarda el sexo solo si se dice'({ pg }) {
+  // Francois 2026-12-31: se entra sin preguntas y los datos se llenan después, desde Inicio
+  async 'crear la cuenta no pregunta nada más que el nombre y el correo'({ pg }) {
     const cuerpos = []; await pg.route('**/auth/v1/signup*', r => { cuerpos.push(r.request().postDataJSON().data); return r.fulfill({ status: 422, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"msg":"prueba"}' }); });
     await pg.evaluate(() => { act('lgIr'); act('lgModo'); });
-    const llenar = async () => { for (const [id, v] of [['lgMail', 'ella@ejemplo.cl'], ['lgNombre', 'Ella'], ['lgPeso', '58'], ['lgPass', 'secreta1'], ['lgPass2', 'secreta1']]) await pg.fill(`#${id}`, v); await pg.check('#lgAcepto'); };
-    const crear = async n => { await pg.click('[data-a="lgEntrar"]'); await hasta(async () => cuerpos.length === n && await pg.evaluate(() => !S.loginF.ocupado), 'pedir la cuenta'); };
-    await llenar(); await crear(1); igual('sexo_inicial' in cuerpos[0], false, 'sin decirlo no va');
-    await llenar(); await pg.click('[data-a="sexoElegir"][data-v="mujer"]'); igual(await pg.inputValue('#lgNombre'), 'Ella', 'elegir no borra lo escrito');
-    await crear(2); igual(cuerpos[1].sexo_inicial, 'mujer', 'lo que se manda'); igual(await pg.evaluate(() => document.querySelector('[data-a="sexoElegir"][data-v="mujer"]').getAttribute('aria-pressed')), 'true', 'con un error, lo elegido sigue');
+    igual(await pg.evaluate(() => [...document.querySelectorAll('.lg-form input')].map(i => i.id)), ['lgMail', 'lgNombre', 'lgPass', 'lgPass2', 'lgAcepto'], 'lo que se pide');
+    for (const [id, v] of [['lgMail', 'ella@ejemplo.cl'], ['lgNombre', 'Ella'], ['lgPass', 'secreta1'], ['lgPass2', 'secreta1']]) await pg.fill(`#${id}`, v); await pg.check('#lgAcepto'); await pg.click('[data-a="lgEntrar"]');
+    await hasta(async () => cuerpos.length === 1 && await pg.evaluate(() => !S.loginF.ocupado), 'pedir la cuenta'); igual(Object.keys(cuerpos[0]).sort(), ['acepto_en', 'acepto_privacidad', 'nombre'], 'lo que se manda');
   },
+  async 'personaliza tu app: el aviso, las preguntas, el plan casi listo y lo que cambia'({ pg, s }) {
+    for (const k in s.T) s.T[k].clear(); const quien = require('./servidor.cjs').USUARIO;
+    await pg.evaluate(async q => { DB.estado(); await new Promise(ok => { const r = indexedDB.deleteDatabase(`gym-${q}`); r.onsuccess = r.onblocked = r.onerror = ok; }); localStorage.removeItem(`gym-sesion-${q}`); }, quien);
+    await pg.reload(); await pg.waitForSelector('.pers-av'); const t = q => pg.locator(q).first().tap(), pag = () => pg.evaluate(() => S.pag === 'datos' ? S.persF.k || (S.persF.listo ? 'listo' : 'lista') : S.pag);
+    igual(await pg.evaluate(() => [document.querySelectorAll('.plan-crear, .hoy-c').length, document.querySelectorAll('.btn.primary').length, !!document.querySelector('.sheet')]), [0, 1, false], 'un solo pedido y nada encima');
+    // «Más tarde» lo achica, quitarlo se puede deshacer
+    await t('[data-a="persAviso"][data-v="chico"]'); igual(await pg.evaluate(() => [document.querySelectorAll('.pers-av').length, document.querySelectorAll('.pers-chico').length, document.querySelectorAll('.plan-crear').length]), [0, 1, 1], 'más tarde');
+    await t('[data-a="persAviso"][data-v="no"]'); igual(await pg.locator('.pers-chico').count(), 0, 'quitado'); await t('#avisoBreve button'); await t('[data-a="persAbrir"]');
+    await t('[data-v="obj:fuerza"]'); igual(await pag(), 'exp', 'un toque y sigue'); await t('.top-atras'); igual([await pag(), await pg.locator('.sem-op.on').innerText()].map(x => x.split('\n')[0]), ['obj', 'Ganar fuerza'], 'volver muestra lo elegido'); await t('[data-v="obj:peso"]');
+    await t('[data-v="exp:avanzado"]'); await t('[data-v="n:4"]'); await t('[data-v="min:45"]'); await t('[data-v="lugar:casa"]'); await t('[data-v="lugar:gym"]'); await t('[data-v="casa:mancuernas"]'); await t('[data-a="persSigue"]'); await t('[data-a="persSalta"]');
+    await t('[data-a="persSigue"]'); igual(await pg.locator('#persMal').innerText(), 'Escribe un número o salta esta pregunta.', 'vacío'); await pg.fill('#persNum', '4000'); await t('[data-a="persSigue"]'); igual(await pg.locator('#persMal').innerText(), 'Escribe un número entre 25 y 350 kg.', 'fuera de rango');
+    await pg.fill('#persNum', '80,55'); await t('[data-a="persSigue"]'); await pg.fill('#persNum', '1,75'); await pg.press('#persNum', 'Enter'); igual(await pag(), 'listo', 'termina');
+    igual(await pg.evaluate(() => [S.yo.obj, S.guia.experiencia, conAyuda('mensajes'), S.yo.n, S.yo.min, S.yo.lugs, fil().eq, S.lugarBase, S.perfil.pesoKg, S.perfil.alturaCm, persFaltan()]), ['peso', 'avanzado', false, 4, 45, ['casa'], ['casa', 'mancuernas'], 'casa', 80.6, 175, ['sexo']], 'cada dato en su lugar');
+    // el plan llega armado con eso, y crearlo es un toque
+    await t('[data-a="tempAbrir"]'); igual(await pg.evaluate(() => [S.tempF.corto, S.tempF.obj, S.tempF.nivel, S.tempF.n, S.tempF.min, S.tempF.lugs, document.querySelectorAll('.temp-q').length]), [true, 'peso', 'avanzado', 4, 45, ['casa'], 1], 'el plan ya viene lleno');
+    await t('[data-a="tempLargo"]'); igual(await pg.evaluate(() => document.querySelectorAll('.temp-q').length > 6), true, 'y se puede cambiar todo'); await pg.evaluate(() => act('tempAbrir')); await t('[data-a="tempCrear"]');
+    igual(await pg.evaluate(() => { act('tab', 'inicio'); return [S.temporada.obj, tempN(), RUT.filter(r => !interna(r)).flatMap(r => r.slots).every(d => lugarOk('casa', EX[d.alts[0]])), document.querySelectorAll('.pers-av, .pers-chico').length, [...document.querySelectorAll('.peso-mini, [data-v="cump"].cump-mini, .inicio-musculos')].map(e => e.classList[0])]; }), ['peso', 4, true, 1, ['cump-mini', 'cump-mini', 'inicio-seccion']], 'plan, lugar e Inicio');
+    // desde Cuenta: la lista, y cambiar el objetivo no toca el plan sin avisar
+    await pg.evaluate(() => { act('tab', 'cuenta'); act('persLista'); }); await t('[data-v="sexo"]'); await t('[data-v="sexo:no"]'); igual([await pag(), await pg.evaluate(() => persFaltan().length)], ['lista', 0], 'ya no falta nada');
+    await t('[data-v="obj"]'); await t('[data-v="obj:musculo"]'); igual(await pg.evaluate(() => [S.temporada.obj, persOrden()[0]]), ['peso', 'mus'], 'Inicio cambia y el plan no'); await t('[data-a="persPlan"]'); igual(await pg.evaluate(() => [S.pag, S.tempF.edita, S.tempF.obj]), ['temporada', true, 'musculo'], 'se ofrece ajustarlo'); await t('[data-a="tempGuardaCambios"]');
+    igual(await pg.evaluate(() => [S.temporada.obj, persDistinto()]), ['musculo', false], 'ajustado'); await pg.evaluate(() => { act('tab', 'cuenta'); act('persLista'); act('pagCerrar'); }); igual(await pg.evaluate(() => [S.pag, S.tab]), [null, 'cuenta'], 'vuelve a Cuenta');
+    await pg.evaluate(async () => { await cola; await DB.sincronizar(); }); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO), 'leer'); igual(await pg.evaluate(() => [S.yo.obj, S.yo.sexoNo, document.querySelectorAll('.pers-av, .pers-chico').length]), ['musculo', true, 0], 'sigue, y completo no hay aviso');
+  },
+  // muchas combinaciones y los siete días en que se puede crear: el plan que sale de las respuestas siempre sirve
+  async 'el plan armado con tus datos cumple con cualquier respuesta y cualquier día'({ pg }) {
+    const malas = []; for (const dia of [0, 2, 4, 6]) { await enDia(pg, dia); malas.push(...await pg.evaluate(dia => {
+      const mal = [], n0 = RUT.length; RUT.splice(0, n0); S.semana = [[], [], [], [], [], [], []]; S.temporada = null;
+      for (const obj of ['musculo', 'fuerza', 'peso', 'mantener']) for (const ex of ['principiante', 'intermedio', 'avanzado']) for (const n of [2, 3, 4, 5, 6]) for (const min of [45, 60, 0]) for (const lugs of [['gym'], ['casa'], ['gym', 'parque']]) {
+        S.yo = { obj, n, min, lugs }; S.guia = { experiencia: ex }; TEMP_ACC.tempAbrir(); const f = S.tempF, xs = tempSemanaDe(f), q = [obj, ex, n, min, lugs, dia].join(' ');
+        if (!f.corto) mal.push(q + ' no llega listo'); if (tempFalta(f, xs)) mal.push(q + ' falta'); if (xs.length !== n || new Set(xs.map(x => x.d)).size !== n) mal.push(`${q}: ${xs.length} días`);
+        if (min && xs.some(x => minsArmado(x) > min + 1)) mal.push(q + ' se pasa'); if (xs.some(x => !x.slots.every(d => lugarOk(x.lug, EX[d.alts[0]])))) mal.push(q + ' equipo');
+      } S.tempF = null; S.pag = null; return mal; }, dia)); }
+    igual(malas.slice(0, 5), [], `${malas.length} combinaciones malas`);
+  },
+  async 'peso corporal: un número por día, con historia, y el último es el del perfil'({ pg }) {
+    const t = q => pg.locator(q).first().tap(), anota = async (kg, d) => { await pg.fill('#pesoKg', kg); if (d) await pg.fill('#pesoDia', d); await t('[data-a="pesoGuardar"]'); };
+    await pg.evaluate(() => { S.pesos = {}; S.perfil = { pesoKg: 80, alturaCm: 175 }; act('tab', 'progreso'); act('pag', 'peso'); });
+    await anota(''); igual(await pg.locator('#pesoMal').innerText(), 'Escribe tu peso.', 'vacío'); await anota('79,5'); await anota('82', '2026-01-10'); await anota('81', '2026-01-10');
+    igual(await pg.evaluate(() => [pesosLista().map(x => x[1]), S.perfil.pesoKg, document.querySelectorAll('.peso-linea').length, document.querySelector('.peso-cin b').textContent]), [[81, 79.5], 79.5, 1, '87 cm'], 'uno viejo no cambia el de hoy, y uno por día');
+    await t('[data-a="pesoQuita"]'); igual(await pg.evaluate(() => S.perfil.pesoKg), 81, 'al quitar el último vale el anterior'); await t('#avisoBreve button'); igual(await pg.evaluate(() => [pesosLista().length, S.perfil.pesoKg]), [2, 79.5], 'deshacer');
+    igual(await pg.evaluate(() => { S.perfil = { pesoKg: 120, alturaCm: 170 }; render(); return document.querySelectorAll('.peso-cin').length; }), 0, 'con IMC de 35 o más la medida no aplica');
+    await pg.evaluate(() => act('perfilAbrir')); await pg.fill('#perfilPeso', '78'); await t('[data-a="perfilGuardar"]'); await hasta(() => pg.evaluate(() => !S.perfilF && pesosLista().at(-1)[1] === 78), 'cambiarlo desde la sesión también queda en la historia');
+  },
+  async 'macros: un toque los marca, la racha cuenta y los números son opcionales'({ pg }) {
+    const t = q => pg.locator(q).first().tap(), hoy = await pg.evaluate(() => { act('tab', 'inicio'); return diaNum(new Date()); }), r = () => pg.evaluate(() => macRacha());
+    await pg.evaluate(h => { [1, 2, 5, 6, 7].forEach(d => macPoner(h - d, { ok: 1 })); render(); }, hoy); igual(await r(), { r: 2, mejor: 3 }, 'hoy sin marcar no corta la racha');
+    await t('[data-a="macHoy"]'); igual([await r(), await pg.locator('.mac h2').innerText()], [{ r: 3, mejor: 3 }, 'Macros cumplidos'], 'un toque'); await t('[data-a="macHoy"]'); igual((await r()).r, 2, 'otro toque lo quita');
+    await t('.mac-ir'); await pg.evaluate(n => act('macDia', String(n)), hoy - 3); await t('[data-a="macMarca"]'); igual(await r(), { r: 3, mejor: 3 }, 'un día pasado');
+    await pg.fill('#mac-p', '150'); await pg.fill('#mac-g', '9999'); await t('[data-a="macGuardar"]'); igual([await pg.locator('.fis-mal').innerText(), await pg.inputValue('#mac-p')], ['Grasas: escribe un número entre 0 y 2000.', '150'], 'un error no borra lo escrito'); await pg.fill('#mac-g', ''); await t('[data-a="macGuardar"]');
+    igual(await pg.evaluate(n => macDe(n), hoy - 3), { ok: 1, p: 150 }, 'los números'); await pg.locator('[data-a="macVer"]').tap(); igual(await pg.evaluate(async () => { act('pagCerrar'); await cola; return [document.querySelectorAll('.mac').length, (await DB.ajustes.leer()).habitos.oculto]; }), [0, true], 'se puede sacar de Inicio');
+  },
+  async 'mis metas: kilos, repeticiones, peso y días, con su número y sin pasar lo saludable'({ pg }) {
+    const t = q => pg.locator(q).first().tap(), mal = () => pg.locator('#miaMal').innerText(), pon = async v => { await pg.fill('#miaNum', v); await t('[data-a="miaGuarda"]'); };
+    const [ej, va] = await pg.evaluate(() => { act('tab', 'inicio'); S.metasMias = {}; render(); const x = Object.keys(REC.st).find(id => pideKilos(id) && REC.st[id].kg > 20); return [x, REC.st[x].kg]; });
+    igual(await pg.locator('.mia').count(), 0, 'sin metas, Inicio no muestra nada'); await pg.evaluate(() => act('tab', 'progreso')); await t('[data-a="miasAbrir"]'); await t('[data-a="miaNueva"]'); await t('[data-a="miaTipo"][data-v="ej"]');
+    igual(await pg.evaluate(() => [S.pick, document.querySelectorAll('.pick .ex-filtro').length, !!REC.st[document.querySelector('.pk-list [data-a="pickEx"], .sheet [data-a="pickEx"]').dataset.v]]), ['meta', 1, true], 'primero los que ya hace, con filtros');
+    await pg.evaluate(id => act('pickEx', id), ej); await pon(''); igual(await mal(), 'Escribe un número.', 'vacío'); await pon(String(va)); igual((await mal()).startsWith('Ya llegaste a '), true, 'ya lo hizo'); await pon('5000'); igual((await mal()).includes('1000'), true, 'fuera de rango'); await pon(String(va + 10));
+    igual(await pg.evaluate(() => { const m = miasLista()[0]; return [m.t, m.hecha, m.p]; }), ['kg', null, 0], 'parte desde lo que ya levanta');
+    // la cumple una serie de verdad, y queda el día
+    igual(await pg.evaluate(ej => { const m = miasLista()[0], f = new Date(), x = kg => ({ ejercicio_id: ej, peso: kg, unidad: 'kg', reps: 3, rir: 1, hecha_en: f.toISOString(), sesion_id: 'z' }), era = HISTORIA; HISTORIA = [...era, x(m.a - 5)]; const a = miaVa(m).p; HISTORIA = [...era, x(m.a)]; const b = miaVa(m); HISTORIA = era; return [a, b.p, b.hecha === diaNum(f)]; }, ej), [.5, 1, true], 'a medio camino y cumplida');
+    // dominadas: con ayuda no cuenta, y se puede elegir lastre
+    igual(await pg.evaluate(() => { const id = Object.keys(EX).find(usaCuerpo), era = HISTORIA, x = (kg, reps) => ({ ejercicio_id: id, peso: kg, unidad: 'kg', reps, rir: 1, hecha_en: new Date().toISOString() }); HISTORIA = [x(-20, 12), x(0, 3), x(10, 2)]; const r = [miasMejor('reps', id), miasMejor('kg', id), miaMide(id)]; HISTORIA = era; return r; }), [3, 10, ['reps', 'kg']], 'con el cuerpo');
+    // peso: sin peso anotado lo pide, y bajo lo saludable no se puede
+    await pg.evaluate(() => { S.pesos = {}; S.perfil = { alturaCm: 170 }; render(); }); await t('[data-a="miaNueva"]'); await t('[data-v="peso"]'); await pon('60'); igual(await mal(), 'Escribe también cuánto pesas hoy.', 'falta el de hoy');
+    await pg.fill('#miaPeso', '70'); await pon('50'); igual(await mal(), 'Para tu altura, el peso saludable de un adulto parte en 54 kg. Pon 54 o más.', 'muy bajo'); await pon('65'); igual(await pg.evaluate(() => { const v = () => { const m = miasLista().find(m => m.t === 'peso'); return [m.ahora, m.p, m.hecha != null]; }, a = v(); pesoAnota(64.9); return [a, v()]; }), [[70, 0, false], [64.9, 1, true]], 'se cumple al anotar el peso');
+    await pg.evaluate(() => { S.metasMias = {}; render(); }); for (const n of ['50', '80', '120']) { await t('[data-a="miaNueva"]'); await t('[data-v="dias"]'); await pon(n); }
+    igual(await pg.evaluate(() => [miasLista().map(m => m.a).sort((a, b) => a - b), document.querySelectorAll('[data-a="miaNueva"]').length]), [[50, 80, 120], 0], 'hasta tres a la vez');
+    await t('[data-a="miaQuita"]'); igual(await pg.evaluate(() => miasLista().length), 2, 'quitar'); await t('#avisoBreve button'); igual(await pg.evaluate(() => miasLista().length), 3, 'deshacer');
+    igual(await pg.evaluate(async () => { act('pagCerrar'); const tab = S.tab; act('tab', 'inicio'); await cola; return [tab, document.querySelectorAll('.mia').length, Object.keys((await DB.ajustes.leer()).metasMias).length]; }), ['progreso', 3, 3], 'vuelve a Progreso, sale en Inicio y queda guardada');
+  },
+  async 'Inicio a tu gusto: se oculta, se ordena y vuelve a como venía'({ pg }) {
+    const t = q => pg.locator(q).first().tap(), ve = () => pg.evaluate(() => iniOrden().filter(iniVe)), mueve = (k, d) => t(`[data-a="iniMueve"][data-v="${k}:${d}"]`);
+    await pg.evaluate(() => { persYo({ obj: 'musculo', aviso: 'no' }); S.inicio = {}; S.habitos = {}; act('tab', 'inicio'); }); igual(await ve(), ['plan', 'mias', 'mac', 'mus', 'cump', 'fza'], 'de partida manda el objetivo');
+    await t('[data-a="iniAbrir"]'); igual([await pg.locator('.ini-l li').count(), await pg.locator('[data-a="iniBase"]').count()], [8, 0], 'Hoy y siete bloques'); await t('[data-a="iniVer"][data-v="mus"]'); await t('[data-a="iniVer"][data-v="mac"]'); await t('[data-a="iniVer"][data-v="peso"]');
+    await mueve('fza', -1); await mueve('fza', -1); igual(await ve(), ['plan', 'mias', 'fza', 'cump', 'peso'], 'oculta, muestra y sube'); igual(await pg.evaluate(() => S.habitos.oculto), true, 'los macros tienen un solo interruptor');
+    await pg.evaluate(async () => { act('pagCerrar'); await cola; await DB.sincronizar(); }); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO), 'leer');
+    igual([await ve(), await pg.evaluate(() => [document.querySelectorAll('.inicio-musculos, .mac').length, document.querySelectorAll('.peso-mini, .hoy-c').length])], [['plan', 'mias', 'fza', 'cump', 'peso'], [0, 2]], 'sigue al volver a abrir');
+    await t('[data-a="iniAbrir"]'); await t('[data-a="iniBase"]'); igual(await ve(), ['plan', 'mias', 'mac', 'mus', 'cump', 'fza'], 'como venía'); await t('#avisoBreve button'); igual(await ve(), ['plan', 'mias', 'fza', 'cump', 'peso'], 'deshacer');
+    igual(await pg.evaluate(() => { for (const k of Object.keys(INI_BLOQUES)) if (iniVe(k)) act('iniVer', k); act('pagCerrar'); return [iniOrden().filter(iniVe).length, document.querySelectorAll('.hoy-c, [data-a="iniAbrir"]').length]; }), [0, 2], 'todo oculto deja Hoy y cómo volver');
+  },
+  'la pantalla no se apaga al entrenar': Object.assign(async ({ pg }) => {
+    const n = () => pg.evaluate(() => VIVA.n); igual(await n(), 0, 'en Inicio no la pide'); await pg.evaluate(() => { act('tab', 'hoy'); act('rutGo', '0'); }); await hasta(() => pg.evaluate(() => !S.home), 'entrar'); await marcar(pg); await hasta(async () => await n() === 1, 'pedirla en la sesión');
+    await pg.evaluate(() => { render(); render(); }); igual(await n(), 1, 'una sola vez'); await pg.evaluate(() => { act('home'); render(); }); await hasta(async () => await n() === 0, 'soltarla al salir');
+  }, { antes: () => { window.VIVA = { n: 0 }; Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => { VIVA.n++; return { addEventListener() {}, release: async () => { VIVA.n--; } }; } } }); } }),
   'sin WebGL, Inicio usa el muñeco dibujado': Object.assign(async ({ pg }) => {
     await hasta(() => pg.evaluate(() => { const f = document.querySelector('.inicio-musculos [data-muneco]'); return !!f && !document.querySelector('.giro') && Math.round(f.getBoundingClientRect().height) === 200; }), 'mostrar el dibujado');
     await pg.evaluate(() => render()); igual(await pg.evaluate(() => [document.querySelectorAll('.giro').length, document.querySelectorAll('.inicio-musculos [data-muneco]').length > 0]), [0, true], 'y se queda con él');
@@ -581,6 +664,57 @@ const PRUEBAS = {
     await pg.locator('#avisoBreve button').tap(); await hasta(() => nube(), 'deshacer'); igual(await mira(), [320, 320, true, true], 'vuelve igual');
     igual(await pg.evaluate(() => ['data:image/svg+xml;base64,AAAA', 'https://otro.cl/x.jpg', 'data:image/png;base64,AA" onerror="x', 5, null].map(fotoValida)), [null, null, null, null, null], 'de la nube solo se acepta una imagen');
   },
+  // Francois 2026-12-31: fotos del físico, cuando la persona quiera. Quedan solo en el celular
+  async 'fotos de progreso: se agregan, se comparan, se corrigen y se eliminan'({ pg, s }) {
+    const png = async col => Buffer.from(await pg.evaluate(col => { const c = document.createElement('canvas'); c.width = 900; c.height = 2400; const g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 900, 2400); return c.toDataURL().split(',')[1]; }, col), 'base64');
+    const elegir = async (buffer, name = 'yo.png') => { const [ch] = await Promise.all([pg.waitForEvent('filechooser'), pg.locator('[data-a="fisAgregar"]').tap()]); await ch.setFiles({ name, mimeType: 'image/png', buffer }); };
+    const agregar = async (col, dia, pose) => { const n = await pg.evaluate(() => S.fis.lista.length); await elegir(await png(col)); await pg.waitForSelector('#fisDia'); await pg.fill('#fisDia', dia); await pg.locator(`[data-a="fisPon"][data-v="pose:${pose}"]`).tap(); await pg.locator('[data-a="fisGuardar"]').tap(); await hasta(() => pg.evaluate(n => S.fis.lista.length === n + 1 && !S.fisF, n), 'guardar la foto'); };
+    const dias = () => pg.evaluate(() => S.fis.lista.map(x => x.dia)), par = () => pg.evaluate(() => fisPar()?.map(x => x.dia) || null), abrir = async () => { await hasta(() => pg.evaluate(() => !!S.fis), 'leer las fotos'); await pg.evaluate(() => { act('tab', 'progreso'); act('pag', 'fotos'); }); };
+    await abrir(); igual(await pg.locator('.fis-vacia').count(), 1, 'sin fotos invita');
+    await elegir(Buffer.from('no soy una foto')); await hasta(() => pg.evaluate(() => /No se pudo abrir/.test(document.getElementById('avisoBreve')?.textContent)), 'avisar que no es una foto');
+    await elegir(await png('#0f0')); await pg.waitForSelector('#fisDia'); const manana = await pg.evaluate(() => claveDia(diaNum(new Date()) + 1)); await pg.fill('#fisDia', manana); await pg.locator('[data-a="fisGuardar"]').tap();
+    igual([await pg.locator('.fis-mal').innerText(), await dias()], ['La fecha no puede ser después de hoy.', []], 'una fecha que no ha pasado no se guarda'); await pg.evaluate(() => act('fisCerrar'));
+    await agregar('#f00', '2026-03-10', 'frente'); igual(await par(), null, 'con una sola no hay qué comparar');
+    await agregar('#0f0', '2025-12-01', 'espalda'); igual([await dias(), await par()], [['2026-03-10', '2025-12-01'], null], 'por fecha, y no compara poses distintas');
+    await agregar('#00f', '2026-09-15', 'frente'); await agregar('#ff0', '2026-06-01', 'frente'); igual(await par(), ['2026-03-10', '2026-09-15'], 'la primera y la última de la misma pose');
+    igual(await pg.locator('.fis-par').locator('xpath=..').locator('.slot-head .small').innerText(), '6 meses', 'cuánto pasó');
+    // la grande se guarda de 1600 px y reemplaza a la chica
+    await hasta(() => pg.evaluate(() => [...document.querySelectorAll('.fis-marco img')].every(i => i.src.startsWith('blob:') && i.naturalHeight === 1600)), 'ver las fotos grandes');
+    await pg.locator('[data-a="fisElige"][data-v="a"]').tap(); await pg.locator('[data-a="fisVer"]').nth(1).tap(); igual(await par(), ['2026-06-01', '2026-09-15'], 'se elige cuál va a la izquierda');
+    // corregir, eliminar y deshacer
+    await pg.locator('[data-a="fisVer"]').last().tap(); await pg.locator('[data-a="fisCorregir"]').tap(); await pg.locator('[data-v="mom:ayunas"]').tap(); await pg.fill('#fisDia', '2026-01-05'); await pg.locator('[data-a="fisGuardar"]').tap();
+    await hasta(async () => String(await dias()) === '2026-09-15,2026-06-01,2026-03-10,2026-01-05', 'corregir la fecha'); igual(await pg.locator('.fis-hoja p').innerText(), 'Espalda · En ayunas', 'y el momento');
+    const [baja] = await Promise.all([pg.waitForEvent('download'), pg.evaluate(() => { navigator.canShare = () => false; act('fisCopia'); })]); igual(baja.suggestedFilename(), 'woodgym-2026-01-05-espalda.jpg', 'guardar una copia');
+    await pg.locator('[data-a="fisEliminar"]').tap(); await hasta(async () => (await dias()).length === 3, 'eliminar'); await pg.locator('#avisoBreve button').tap(); await hasta(async () => (await dias()).length === 4, 'deshacer');
+    // sigue al volver a abrir; Progreso dice cuántas hay sin mostrar ninguna; a la nube van a un espacio aparte
+    await pg.evaluate(async () => { await cola; await DB.sincronizar(); }); await pg.reload(); await pg.waitForSelector('nav.tabs'); await abrir(); igual((await dias()).length, 4, 'siguen al volver a abrir');
+    await pg.evaluate(() => act('pagCerrar')); igual(await pg.evaluate(() => [document.querySelector('#pg-fotos .pg-resumen-valor').innerText, document.querySelectorAll('#pg-fotos img').length, fisUrls.size]), ['4 fotos', 0, 0], 'en Progreso, solo cuántas');
+    igual(await pg.evaluate(async () => /base64/.test(JSON.stringify((await DB.ajustes.leer()).fotosFis))), false, 'en los ajustes van solo la fecha y la pose, nunca la foto');
+    // otra cuenta en el mismo celular no las ve, y las de sin cuenta pasan a la cuenta al entrar
+    igual(await pg.evaluate(async () => {
+      const mio = fisQuien(), x = { ...S.fis.lista[0], id: 'inv' }, r = []; PRUEBAS = true; await fisCargar(); r.push(S.fis.lista.length); PRUEBAS = false;
+      await fisPoner(x, new ArrayBuffer(8), 'invitado'); await fisCargar(); r.push(S.fis.lista.length, (await fisTx('readonly', a => a.getAll(), 'invitado')).length);
+      await fisBorrarBase(mio); S.fis = null; await fisCargar(); r.push(S.fis.lista.length); return r;
+    }), [0, 5, 0, 0], 'cada cuenta con las suyas, y al borrar la cuenta se van');
+  },
+  // Francois 2026-12-31: «sí, mejor en la nube… en Supabase». Suben solas, se recuperan en otro celular y eliminar vale en todos
+  async 'fotos de progreso en la nube: suben, vuelven en otro celular y se eliminan en todos'({ pg, s }) {
+    const cuantas = () => pg.evaluate(() => S.fis.lista.length), donde = () => pg.locator('#fisDonde').innerText(), quieta = () => hasta(() => pg.evaluate(async () => { await cola; return !fisAndando; }), 'terminar de sincronizar');
+    const poner = (id, dia) => pg.evaluate(async ([id, dia]) => { const c = document.createElement('canvas'); c.width = 60; c.height = 80; c.getContext('2d').fillRect(0, 0, 60, 80); const b = await new Promise(r => c.toBlob(r, 'image/jpeg')), x = { id, dia, pose: 'frente', mom: null, creado: Date.now(), mini: c.toDataURL('image/jpeg') }; await fisPoner(x, await b.arrayBuffer()); S.fis.lista = fisOrden([...S.fis.lista, x]); fisSync(); render(); }, [id, dia]);
+    await hasta(() => pg.evaluate(() => !!S.fis), 'leer las fotos'); await pg.evaluate(() => { act('tab', 'progreso'); act('pag', 'fotos'); });
+    // todavía sin el espacio en la base: queda en el celular y se dice
+    s.ctl.fallar.storage = 400; await poner('a', '2026-01-01'); await quieta(); igual([await donde(), s.ctl.fotos.size], ['No se pudo subir 1 foto a tu cuenta. Sigue en este celular.', 0], 'sin poder subir'); delete s.ctl.fallar.storage;
+    await poner('b', '2026-02-01'); await quieta(); await hasta(async () => /Se guardan en tu cuenta/.test(await donde()), 'subir las dos'); igual([...s.ctl.fotos.keys()].map(k => k.split('/')[1]).sort(), ['a.jpg', 'b.jpg'], 'cada una en su carpeta');
+    // otro celular: base vacía, los datos llegan con los ajustes y las fotos se bajan al abrir la página
+    const nuevo = () => pg.evaluate(async () => { await fisBorrarBase(fisQuien()); fisSuelta(); S.fis = null; S.pag = null; await fisCargar(); }); await nuevo(); await quieta(); igual(await cuantas(), 0, 'cerrada no gasta datos');
+    await pg.evaluate(() => act('pag', 'fotos')); await quieta(); igual(await pg.evaluate(() => S.fis.lista.map(x => [x.id, x.dia, x.mini.startsWith('data:image/jpeg')])), [['b', '2026-02-01', true], ['a', '2026-01-01', true]], 'vuelven');
+    // deshacer una eliminada la sube otra vez; eliminarla de verdad la saca de los dos lados
+    await pg.evaluate(() => { S.fisV = 'a'; act('fisEliminar'); }); await hasta(async () => await cuantas() === 1, 'eliminar'); await quieta(); igual(s.ctl.fotos.size, 1, 'también en la nube'); await pg.locator('#avisoBreve button').tap(); await hasta(async () => await cuantas() === 2, 'deshacer'); await hasta(() => s.ctl.fotos.size === 2, 'vuelve a subir');
+    await quieta(); await pg.evaluate(() => { fisAnota({ b: 1 }); fisSync(); }); await hasta(async () => await cuantas() === 1, 'eliminada en otro celular se va de este');
+    await quieta(); await pg.evaluate(() => { S.fotosFis = {}; fisSync(); }); await quieta(); igual(await cuantas(), 1, 'si la lista llega vacía no se borra nada');
+    igual(await pg.evaluate(() => { PRUEBAS = true; const r = fisConNube(); PRUEBAS = false; return r; }), false, 'el modo pruebas no sube nada');
+    await pg.route('**/rpc/borrar_mi_cuenta', r => r.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*' } })); await pg.evaluate(() => DB.cuenta.borrar()); igual(s.ctl.fotos.size, 0, 'al borrar la cuenta no queda ninguna en la nube');
+  },
   // Francois 2026-12-30: carpetas con el nombre que uno quiera para ordenar las rutinas
   async 'carpetas: se crean, se les cambia el nombre, se mueven rutinas y quedan en la nube'({ pg, s }) {
     const t = sel => pg.locator(sel).tap(), ver = () => pg.evaluate(() => carpetas().map(c => [c.n, carRuts(c.id).map(r => RUT.indexOf(r))]));
@@ -911,6 +1045,7 @@ const PRUEBAS = {
   // Franco 2026-12-26
   async '«Hoy» dice qué viene en un día libre y ofrece crear cuando no hay rutinas'({ pg }) {
     await hasta(() => pg.evaluate(() => HIST.length > 10 && PEND_LISTO && !leyendo && RUT.some(r => r.auto && r.slots.length)), 'cargar el registro');
+    await pg.evaluate(() => { S.yo = { aviso: 'chico' }; }); // con el aviso grande, quien no tiene rutinas ve solo eso
     const hoy = () => pg.evaluate(() => { render(); const c = document.querySelector('.hoy-c'); return [c.querySelector('h2').textContent, c.querySelector('.small:last-child').textContent.replace(/\u00a0/g, ' '), ...[...c.querySelectorAll('button.btn')].map(b => b.textContent + (b.classList.contains('primary') ? '*' : ''))]; });
     // en: cuántos días faltan para la rutina; recup: para Series pendientes
     const poner = (en, recup) => pg.evaluate(([en, recup]) => { window.A ??= RUT.find(r => !interna(r) && r.slots.length); act('tab', 'inicio'); semCump = () => null; diasSaltados = () => []; S.semana = Array.from({ length: 7 }, () => []);
@@ -1476,7 +1611,7 @@ const PRUEBAS = {
     const hoy = await pg.evaluate(() => hoyDia()), f = new Date(); f.setDate(f.getDate() + 1 - hoy); f.setHours(12, 0, 0, 0); // un martes
     await pg.clock.setFixedTime(f); await pg.reload(); await pg.waitForSelector('nav.tabs'); await hasta(() => pg.evaluate(() => PEND_LISTO && HIST.length > 10), 'leer');
     igual(await pg.evaluate(async () => {
-      for (const x of [...HISTORIA]) await DB.series.borrar(x.id); await recargarRegistro(); RUT.splice(0, RUT.length); S.semana = [[], [], [], [], [], [], []]; rehacerPend(); act('tab', 'inicio');
+      for (const x of [...HISTORIA]) await DB.series.borrar(x.id); await recargarRegistro(); RUT.splice(0, RUT.length); S.semana = [[], [], [], [], [], [], []]; rehacerPend(); S.yo = { aviso: 'chico' }; act('tab', 'inicio');
       const ini = document.querySelectorAll('.temp-aviso, .temp-mini, .sem-lin').length + document.querySelectorAll('.plan-crear.hoy-c [data-a="tempAbrir"].primary').length; act('tab', 'hoy'); return [ini, !!document.querySelector('main [data-a="tempAbrir"]'), !!document.querySelector('.sem-lin')];
     }), [1, true, false], 'el plan se ofrece en Entrenamiento y, en Inicio, solo en su bloque');
     await pg.locator('main [data-a="tempAbrir"]').tap(); igual(await pg.evaluate(() => [S.tab, S.pag, document.querySelectorAll('main .btn.primary').length]), ['hoy', 'temporada', 1], 'directo a crearlo');

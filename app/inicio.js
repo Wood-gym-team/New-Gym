@@ -9,11 +9,8 @@ function viewInicioApp() {
   // Inicio muestra solo los resúmenes; cada recuadro abre su propia página con ‹ para volver (Italo 2026-12-21;
   // antes llevaba a la pestaña Progreso o abría una ventana encima)
   const sola = sinRutinas() && !tempActual() && !enCurso(S.rut);
-  return `
-    ${sola ? '' : hoyTarjeta()}
-    ${planInicio(sola)}
-    ${fuerzaMini()}
-    <section class="inicio-seccion">
+  // el orden depende de lo que la persona busca (Francois 2026-12-31). Sin entrenamientos, la fuerza no tiene qué mostrar
+  const partes = { plan: () => sola && persGrande() ? '' : planInicio(sola), mias: miasInicio, mac: macInicio, peso: pesoMini, fza: () => nueva ? '' : fuerzaMini(), mus: musculosInicio, cump: () => `<section class="inicio-seccion">
       <button class="cump-mini" data-a="pag" data-v="cump" aria-label="Ver el detalle de cumplimiento">
         <span class="cump-n" style="--c:${col}">${W.pts ? `<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28.5" pathLength="100" stroke-dasharray="${W.pts >= 100 ? '100 0' : `${W.pts} 100`}"/></svg>` : ''}<b>${W.pts}<small>%</small></b><span>series</span></span>
         <span class="cump-mini-t"><h2>${nueva ? 'Tu primera semana' : 'Cumplimiento'}</h2>
@@ -22,8 +19,11 @@ function viewInicioApp() {
         <span class="cump-mini-v" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M2 2l6 6-6 6"/></svg></span>
       </button>
       ${nueva ? '' : cumpBarras(d)}
-    </section>
-    ${musculosInicio()}`;
+    </section>` };
+  return `${persAviso()}
+    ${sola ? '' : hoyTarjeta()}
+    ${iniOrden().filter(iniVe).map(k => partes[k]()).join('')}
+    ${yaSeSabe() && !persGrande() ? '<button class="btn ghost block" data-a="iniAbrir">Ordenar mi Inicio</button>' : ''}`;
 }
 
 // Hoy (Francois 2026-12-30): lo principal es qué toca, con el nombre de la rutina. El anillo cuenta los días entrenados de los que
@@ -195,19 +195,24 @@ function bodyContenido() {
 
 // Páginas de Inicio (Italo 2026-12-21): cada recuadro abre su página con ‹ para volver, igual que Editar rutina.
 // Mismo contenido que tenían en Progreso o en su ventana; sin vidrio ni animaciones al abrir.
-const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', perfil: 'Datos personales', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', notif: 'Notificaciones', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento', temporada: 'Planificación de entrenamiento', plan: 'Tu plan', ciencia: 'La ciencia de Woodgym' };
+const PAGINAS = { fza: 'Avance de fuerza', cump: 'Cumplimiento', mus: 'Músculos', metas: 'Series por semana', admin: 'Ajustes de administrador', datos: 'Personaliza tu app', peso: 'Peso corporal', macros: 'Tus macros', guia: 'Experiencia y ayudas', aviso: 'Aviso de descanso', notif: 'Notificaciones', resumen: 'Resumen del entrenamiento', informe: 'Informe del entrenamiento', temporada: 'Planificación de entrenamiento', plan: 'Tu plan', ciencia: 'La ciencia de Woodgym', fotos: 'Fotos de progreso', mias: 'Mis metas', orden: 'Tu Inicio' };
 // páginas que no son de Inicio: en qué pestaña viven
-const PAG_TAB = { plan: 'hoy', temporada: 'hoy', admin: 'cuenta', perfil: 'cuenta', guia: 'cuenta', aviso: 'cuenta', notif: 'cuenta', resumen: 'hoy', ciencia: 'cuenta' };
+const PAG_TAB = { plan: 'hoy', temporada: 'hoy', admin: 'cuenta', guia: 'cuenta', aviso: 'cuenta', notif: 'cuenta', resumen: 'hoy', ciencia: 'cuenta', fotos: 'progreso', get datos() { return S.persTab || 'inicio'; }, get peso() { return S.pesoTab || 'inicio'; }, get mias() { return S.miasTab || 'inicio'; }, get orden() { return S.iniTab || 'inicio'; } };
 function pagInicio() {
   const k = S.pag, d = cumpDatos();
   const cont = k === 'fza' ? `<section class="inicio-seccion">${fuerzaDetalle()}</section>`
     : k === 'cump' ? `<section class="inicio-seccion">${cumpDetalle(d)}</section>`
     : k === 'temporada' ? `<section class="inicio-seccion temp-pag">${S.tempF ? tempNueva() : ''}</section>`
     : k === 'plan' ? planPagina()
+    : k === 'fotos' ? fisPagina()
     : k === 'ciencia' ? `<section class="inicio-seccion cien-pag">${cienciaContenido()}</section>`
     : k === 'mus' ? `<section class="inicio-seccion pag-mus">${bodyContenido()}</section>`
     : k === 'admin' ? `<section class="inicio-seccion admin-pag">${adminContenido()}</section>`
-    : k === 'perfil' ? `<section class="inicio-seccion perfil-pag">${perfilForm()}</section>`
+    : k === 'datos' ? persPagina()
+    : k === 'peso' ? pesoPagina()
+    : k === 'macros' ? macPagina()
+    : k === 'mias' ? miasPagina()
+    : k === 'orden' ? iniPagina()
     : k === 'aviso' ? `<section class="inicio-seccion perfil-pag">${avisoContenido()}</section>`
     : k === 'notif' ? `<section class="inicio-seccion perfil-pag">${notifContenido()}</section>`
     : k === 'guia' ? `<section class="inicio-seccion perfil-pag">${guiaContenido()}</section>`
@@ -228,8 +233,8 @@ function pagInicio() {
 // Devuelven true si llamaron a otro botón, que ya lo hizo.
 const INICIO_ACC = {
   // páginas de Inicio (Italo 2026-12-21): se abren como Editar rutina, sin ventana encima ni cambio de pestaña
-  pag(v) { S.pag = v; if (v === 'mus') S.bodyMode = 'semana'; if (v === 'cump') S.calWeek = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
-  pagCerrar() { S.tempFinConf = false; if (S.pag === 'plan') { planCierra(); return; } if (S.pag === 'temporada' && S.tempF) { const edita = S.tempF.edita; S.tempF = null; if (edita) S.pag = 'plan'; else planVer(); return; } if (S.pag === 'informe') { CUENTA_ACC.hsSalir(); return true; } if (S.pag === 'metas') { act('metasCerrar'); return true; } if (S.pag === 'perfil') { CUENTA_ACC.perfilCerrar(); return true; } S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
+  pag(v) { S.pag = v; S.pesoF = S.macF = S.macDia = null; S.pesoTodas = false; if (v === 'peso') S.pesoTab = S.tab; if (v === 'fotos') fisSync(); if (v === 'mus') S.bodyMode = 'semana'; if (v === 'cump') S.calWeek = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
+  pagCerrar() { S.tempFinConf = false; if (S.pag === 'plan') { planCierra(); return; } if (S.pag === 'temporada' && S.tempF) { const edita = S.tempF.edita; S.tempF = null; if (edita) S.pag = 'plan'; else planVer(); return; } if (S.pag === 'informe') { CUENTA_ACC.hsSalir(); return true; } if (S.pag === 'metas') { act('metasCerrar'); return true; } if (S.pag === 'datos' && persAtras() || S.pag === 'mias' && miasAtras()) return; S.pag = null; S.pgDetalle = null; S.cumpInfo = false; S.fzaInfo = false; },
   // una barra de Cumplimiento abre su página en esa semana; el recuadro, en la actual
   calVer(v) { INICIO_ACC.pag('cump'); S.calWeek = +v; S.cumpRange = 1; },
   bodyOpen(v) { S.bodySheet = true; if (v) S.bodyMode = v; },

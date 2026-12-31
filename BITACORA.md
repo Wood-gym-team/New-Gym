@@ -22,6 +22,10 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 ## Pendientes abiertos
 
 - [ ] **Notificaciones: activarlas en Supabase y probarlas en iPhone y Android** (Francois, 2026-12-31). Después de fusionar, pegar `supabase/cambios/0002-avisos.sql` en el SQL Editor (pasos en `docs/notificaciones.md`). Nada se ha mandado todavía a un celular de verdad: mirar que llegue la de prueba, que el descanso llegue con la pantalla bloqueada y que tocarla abra la app. Italo tiene los pasos en el issue #284. Contarle a Italo, también por el cambio en la política de privacidad, donde figura como responsable.
+- [ ] **Activar las fotos en la nube** (2026-12-31): correr `supabase/cambios/0003-fotos-fisico.sql` en Supabase → SQL Editor, **antes o después** de fusionar el PR 282. Sin eso las fotos quedan en el celular y la app lo dice. Después, probar con una cuenta de verdad: aquí se probó con una copia de la base y una nube simulada.
+- [ ] **Personaliza tu app, peso, macros y fotos: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Cambia su peso obligatorio al crear la cuenta y su página «Datos personales». Mirar la cámara y las fotos HEIC, «Guardar copia», el teclado con coma en el peso y que una foto aparezca en un segundo celular. Que mire también la política de privacidad, donde figura como responsable.
+- [ ] **Mis metas, Tu Inicio y pantalla encendida: probarlas en iPhone y Android** (Francois, 2026-12-31). Que la pantalla de verdad no se apague al entrenar (en iPhone instalado puede depender de su versión) y que se apague al salir.
+- [ ] **Mejoras de la auditoría sin elegir** (Francois, 2026-12-31): que proponga días y minutos según lo entrenado, volver de a poco también en Inicio, ocultar ejercicios que no gustan y el mes en una página.
 - [ ] **Página «Tu plan» y ventana «Todas»: probarlas en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Mirar que el ícono de carpeta abra la ventana (en su iPhone no pasaba nada y la causa exacta no se pudo reproducir), que la ventana se deslice con 20 rutinas y que arrastrar una dentro de ella no destelle en Android. Probar también una rutina en otro lugar (que vuelva igual la segunda vez) y el calendario del plan.
 - [ ] **Deslizar sin que se muevan las pestañas: probarlo en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). El error salió en un iPhone y ahí no se pudo probar. Mirar que las pestañas y el fondo queden quietos al bajar rápido, al abrir y cerrar ventanas, con el teclado y al volver a la app; que la franja de la hora siga igual; y si tocar la hora todavía sube al inicio de la página (puede haberse perdido).
 - [ ] **Nombres de rutinas y del plan: probarlos en iPhone y Android y contarle a Italo** (Francois, 2026-12-30). Mirar que al tocar «Nombre» se abra el teclado y no tape «Guardar nombre».
@@ -131,6 +135,46 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - Antes se revisaron cinco estudios y Francois eligió solo mensajes propios, sin frases de famosos. Todo en `docs/notificaciones.md`.
 - Base: `supabase/cambios/0002-avisos.sql` (tablas cerradas, todo por funciones). Función nueva `avisos`, que publica el mismo flujo del conector.
 - Queda pendiente: pegar el SQL (Italo, issue #284) y probar en celulares de verdad. El reloj de Supabase (`pg_cron` y `pg_net`) no se pudo probar acá: no viene en el Postgres de las pruebas.
+
+## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Se publica Personaliza tu app
+
+- Francois pidió publicarlo («Dale mergea»). Lo pendiente está en «Pendientes abiertos»: el paso de Supabase para las fotos, verlo en iPhone y Android, y contarle a Italo.
+- El PR 283 (notificaciones) va después y trae `main`.
+- PR 282.
+
+## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Mis metas y Tu Inicio
+
+- Francois eligió la 4 y la 5 de la lámina. **Mis metas** (`app/metas-mias.js`): un número propio en un ejercicio, en el peso o en días entrenados. **Tu Inicio** (`app/personaliza.js`): qué bloques se ven y en qué orden, con vuelta atrás.
+- `pantallaViva` (`app/reloj.js`): la pantalla no se apaga con el entrenamiento a la vista.
+- Van en este mismo PR y no en otro, porque usan archivos que todavía no están en `main`.
+- Pruebas nuevas: tres en `probar_app.cjs` y cuatro pantallas en `revisar_cortes.cjs`.
+- Pendiente: verlo en iPhone y Android.
+- PR 282.
+
+## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Auditoría de personalización
+
+- Se recorrió la app con una cuenta nueva y con una de 52 entrenamientos, y se buscó en la web qué hace que alguien siga usando una app así. Seis mejoras, sin construir: (1) proponer días y minutos según lo entrenado, en vez de preguntarlos; (2) el aviso de volver de a poco también en Inicio; (3) marcar ejercicios que gustan y ocultar los que no; (4) una meta propia con número; (5) elegir qué bloques se ven en Inicio; (6) el mes en una página.
+- Fuentes leídas: revisión de 39 artículos sobre apps personalizadas (solo el resumen, Macquarie): mejor efecto con lo que la app registra sola, con evidencia preliminar. 18 estudios de abandono de apps (PMC11694054): cerca del 70 % la deja antes de 100 días. Elegir los ejercicios (PubMed 29016481, solo el resumen; 17 hombres). Meta de pasos propia o de la app (PMC12916092). 61.293 personas y volver tras faltar (Milkman, solo el resumen). 66 estudios de motivación (PMC3441783): sentirse capaz predice entrenar; sobre la autonomía, resultados mixtos.
+- Arreglos chicos vistos: la pantalla se apaga al entrenar; el nombre de la persona no se usa en Inicio; «Experiencia y ayudas» dice «por elegir» al lado de «Personaliza tu app».
+- Pendiente: que Francois elija cuáles se construyen. Van en otro PR.
+- PR 282.
+
+## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio») · Personaliza tu app, peso, macros y fotos en la nube
+
+Francois aprobó la misión («Para los dos, comienza a trabajar») y pidió que las fotos vayan a Supabase.
+
+- **Personaliza tu app** (`app/personaliza.js`): aviso en Inicio, ocho preguntas de a una y lo que cambia con ellas. Crear la cuenta ya no pregunta peso ni sexo.
+- **Plan casi listo**: con esos datos, la página del plan muestra la semana armada y un botón para empezar. Se probaron 540 combinaciones en cuatro días distintos de la semana: siempre una sesión por día, dentro del tiempo y con el equipo del lugar.
+- **Peso corporal con historia** (`app/peso.js`) y **hábito de macros** (`app/habitos.js`).
+- **Fotos en la nube** (`app/fisico.js`, `app/datos/remoto.js`, `supabase/cambios/0003-fotos-fisico.sql`): la entrada de abajo decía «solo en el celular»; ya no. Los permisos se probaron en un Postgres temporal con 15 pruebas nuevas.
+- **Falta**: correr el cambio 0003, verlo en iPhone y Android, y la auditoría completa.
+
+## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Fotos de progreso y auditoría de la primera vez
+
+- Nueva página «Fotos de progreso» en Progreso (`app/fisico.js`): agregar, comparar dos, corregir, guardar copia, eliminar y deshacer. Quedan solo en el celular, en su propia base por cuenta; las de «sin cuenta» pasan a la cuenta al entrar y se van al borrarla.
+- Cambia `app/privacidad.html` para decirlo. No cambia la base de Supabase.
+- Auditoría con una cuenta nueva, sin nada: (1) al crear la cuenta se piden sexo y peso, pero no el objetivo; (2) crear el plan son unas once preguntas en una sola página larga; (3) la experiencia que se elige en el plan no llega a Cuenta, que sigue diciendo «Experiencia por elegir», y los lugares del plan no llegan al filtro de equipo; (4) Inicio es igual para todos los objetivos: quien quiere bajar de peso no ve su peso; (5) el peso corporal no guarda historial; (6) Progreso parte con seis recuadros en cero.
+- Pendiente: que Francois elija qué sigue.
 
 ## 2026-12-31 · Claude (hilo «Planificar Woodgym basada en ciencia», pedido de Francois) · Rutinas del plan, versiones por lugar y calendario
 

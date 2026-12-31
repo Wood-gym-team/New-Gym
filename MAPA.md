@@ -22,6 +22,11 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
                        (se carga antes que index.html). Cada pantalla lleva sus botones en su tabla …_ACC (ver `act(a, v)` más abajo)
   notificaciones.js    notificaciones: qué avisos tocan (notifLista, notifVivo, notifAnimo), prenderlas en este celular (notifSuscribir, NOTIF_ACC), subirlas (notifSubir) y su página en Cuenta (notifContenido, notifOferta). Ver docs/notificaciones.md
   foto-perfil.js       foto de perfil de Cuenta: el círculo (fotoBoton), acomodarla, cambiarla o quitarla (fotoSheet, S.fotoF); se guarda chica en ajustes.datos.foto
+  personaliza.js       «Personaliza tu app»: qué se pregunta (PERS_DATOS), qué se sabe ya (persVal), el aviso de Inicio (persAviso), el orden de Inicio (persOrden, iniOrden, iniVe) y la página «Tu Inicio» (iniPagina), PERS_ACC
+  peso.js              peso corporal con historia: pesoAnota, pesoMini (Inicio), pesoResumen (Progreso), pesoPagina, PESO_ACC
+  habitos.js           hábito de macros: macInicio, macPagina, macRacha, HABITOS_ACC
+  metas-mias.js        «Mis metas»: miasLista y miaVa (dónde va cada una, sale del registro), miasInicio, miasResumen (Progreso), miasPagina, miaForm, MIAS_ACC
+  fisico.js            fotos de progreso del físico: su base en el celular (fisTx, gym-fisico-<cuenta>), la nube (fisSync), fisCargar, fisResumen (la fila en Progreso), fisPagina, fisPar (cuáles se comparan), fisSheet, FIS_ACC
   progreso.js          pantalla de Progreso y sus cálculos: cumplimiento, fuerza estimada, récords, constancia y gráficos (igual que cuenta.js)
   rachas.js            Rachas y Actividad de Progreso: calcActividad (en recargarRegistro, toda la historia → ACTIV por día y por semana), rachaDe, metaDias (ajustes.datos.racha), rachasDetalle, actividadDetalle, RACHAS_ACC
   inicio.js            pantalla de Inicio, tarjeta «Hoy» (hoyTarjeta), músculos y volumen de la semana, metas, y las páginas con ‹ (PAGINAS, pagInicio)

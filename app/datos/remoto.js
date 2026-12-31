@@ -89,6 +89,7 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     const googleNuevo = u.app_metadata?.provider === 'google'
       && Math.abs(Date.parse(u.last_sign_in_at) - Date.parse(u.created_at)) < 60_000;
     return { id: u.id, email: u.email, nombre: m.nombre || m.full_name || m.name || '',
+      // peso y sexo: hasta 2026-12-31 se pedían al crear la cuenta
       pesoInicialKg: m.peso_inicial_kg, sexoInicial: m.sexo_inicial, googleNuevo };
   }
   const conVuelta = (ruta, volverA) => (volverA ? `${ruta}?redirect_to=${encodeURIComponent(volverA)}` : ruta);
@@ -97,9 +98,9 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
 
   // `volverA`: a dónde lleva el enlace del correo de confirmación (tiene que
   // estar en las Redirect URLs de Supabase; si no, usa la Site URL).
-  async function crearCuenta(email, clave_, nombre, volverA, pesoInicialKg, sexoInicial) {
+  async function crearCuenta(email, clave_, nombre, volverA) {
     const d = await pedir(conVuelta('/auth/v1/signup', volverA), {
-      metodo: 'POST', cuerpo: { email, password: clave_, data: { nombre, peso_inicial_kg: pesoInicialKg, ...(sexoInicial ? { sexo_inicial: sexoInicial } : {}), acepto_privacidad: PRIVACIDAD, acepto_en: new Date().toISOString() } },
+      metodo: 'POST', cuerpo: { email, password: clave_, data: { nombre, acepto_privacidad: PRIVACIDAD, acepto_en: new Date().toISOString() } },
     });
     // Con "Confirm email" prendido, si el correo ya tiene cuenta Supabase no
     // da error (para no revelar quién está registrado): devuelve un usuario sin identidades.
@@ -321,6 +322,40 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
     return pedir('/rest/v1/errores?select=*&order=ultimo_en.desc&limit=30', { pase });
   }
 
+  // ---- Fotos de progreso (Supabase Storage, espacio privado `fisico`; supabase/cambios/0003) ----
+  // Cada una en la carpeta de su cuenta: <cuenta>/<foto>.jpg. Las reglas de la base no dejan tocar otra carpeta.
+  async function archivo(ruta, opciones = {}, leer = (r) => r.json()) {
+    const pase = await paseVigente();
+    if (!pase) throw new ErrorRemoto('No hay sesión iniciada', 401);
+    const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 2 * ESPERA_MAX_MS); // una foto demora más que un texto
+    try {
+      const r = await fetch(base + '/storage/v1/object' + ruta(pase.usuario.id), { ...opciones, headers: { apikey: clave, Authorization: `Bearer ${pase.access_token}`, ...opciones.headers }, signal: corte.signal });
+      if (!r.ok) { const d = await r.json().catch(() => ({})); throw new ErrorRemoto(String(d.message || r.statusText), Number(d.statusCode) || r.status, d); }
+      return await leer(r);
+    } catch (e) {
+      if (e instanceof ErrorRemoto) throw e;
+      throw new ErrorRemoto('Sin conexión con Supabase', 0, e);
+    } finally { clearTimeout(reloj); }
+  }
+  const json = (metodo, cuerpo) => ({ method: metodo, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
+  const fotoSubir = (id, bytes) => archivo((u) => `/fisico/${u}/${id}.jpg`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: bytes });
+  const fotoBajar = (id) => archivo((u) => `/authenticated/fisico/${u}/${id}.jpg`, { cache: 'no-store' }, (r) => r.arrayBuffer());
+  async function fotosBorrar(ids) {
+    const pase = await paseVigente();
+    if (pase && ids.length) await archivo(() => '/fisico', json('DELETE', { prefixes: ids.map((id) => `${pase.usuario.id}/${id}.jpg`) }));
+  }
+  // Antes de borrar la cuenta: después ya nadie tendría permiso para borrarlas
+  async function fotosVaciar() {
+    for (let n = 0; n < 20; n++) {
+      let xs;
+      try { const pase = await paseVigente(); xs = await archivo(() => '/list/fisico', json('POST', { prefix: pase ? pase.usuario.id : '-', limit: 100, offset: 0 })); }
+      catch (e) { if ([400, 404].includes(e.estado) && /bucket/i.test(e.message)) return; throw e; } // la base todavía no tiene el espacio de fotos
+      if (!xs.length) return;
+      await fotosBorrar(xs.map((x) => x.name.replace(/\.jpg$/, '')));
+    }
+    throw new ErrorRemoto('No se pudieron borrar las fotos', 500);
+  }
+
   // Borra la cuenta de quien está conectado y todo lo suyo (función borrar_mi_cuenta de esquema.sql).
   async function borrarCuenta() {
     const pase = await paseVigente();
@@ -348,5 +383,5 @@ export function crearRemoto({ url, clave, guardarPase, leerPase }) {
   }
 
   return { crearCuenta, reenviarConfirmacion, paseDeEnlace, entrar, urlGoogle, canjearCodigo, salir, paseVigente, subir, bajar, leerConfigApp, esAdmin, guardarConfigApp,
-    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso, anotarError, listarErrores, avisosLlave, avisosRpc, suscripcion, autorizacion, decidirAutorizacion };
+    enviarComentario, listarComentarios, marcarComentario, borrarCuenta, metricasUso, anotarError, listarErrores, avisosLlave, avisosRpc, fotoSubir, fotoBajar, fotosBorrar, fotosVaciar, suscripcion, autorizacion, decidirAutorizacion };
 }
