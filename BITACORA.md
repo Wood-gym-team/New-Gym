@@ -14,7 +14,6 @@ Quién está trabajando en qué ahora mismo. Anótate antes de empezar y sácate
 
 | Desde | Quién | Rama | Qué toca |
 |---|---|---|---|
-| 2026-12-31 | Hilo Claude "Personalizar la app desde el inicio" | `claude/project-thread-39xw46` (PR 282) | `app/personaliza.js`, `peso.js`, `habitos.js`, `metas-mias.js`, `fisico.js`, Inicio, Cuenta, la creación del plan y Storage en Supabase |
 | 2026-12-26 | Hilo Claude "Mejorar el tiempo de descanso" | `claude/project-thread-x60o6n` | Descanso entre ejercicios: `app/reloj.js` y dos líneas de estado en `app/index.html` y `app/guardar.js` |
 | 2026-11-25 | Hilo Claude "Planificar app personal de gimnasio" | `claude/project-thread-ly2hj8` | `prototipo/index.html` (todo salvo el dibujo del muñeco) |
 
@@ -128,6 +127,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Se publica Personaliza tu app
+
+- Francois pidió publicarlo («Dale mergea»). Lo pendiente está en «Pendientes abiertos»: el paso de Supabase para las fotos, verlo en iPhone y Android, y contarle a Italo.
+- El PR 283 (notificaciones) va después y trae `main`.
+- PR 282.
 
 ## 2026-12-31 · Claude (hilo «Personalizar la app desde el inicio», pedido de Francois) · Mis metas y Tu Inicio
 
