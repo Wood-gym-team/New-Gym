@@ -210,10 +210,11 @@ async function cargarAjustes() {
   const a = await DB.ajustes.leer();
   // con «Series por semana» abierta no se pisa lo que se está editando: se guarda al cerrar
   if (!S.metasVer) META = metasDe(a.metas);
+  S.yo = a.yo || {}; S.pesos = a.pesos || {}; S.habitos = a.habitos || {}; S.metasMias = a.metasMias || {}; S.inicio = a.inicio || {}; S.fotosFis = a.fotosFis || {};
   ponerPerfil(a.perfil); S.foto = fotoValida(a.foto); S.guia = a.guia || {}; S.aviso = a.aviso || {}; S.notas = a.notas || {}; S.racha = a.racha || {}; if (!S.filVer) ponerFiltro(a.filtro);
   S.semana = semNorm(a.semana); S.semRecup = a.semanaComodin; S.comodinAparte = a.comodinAparte === true; S.comodinNo = a.comodinNo || null;
   S.temporada = a.temporada || null; S.semanas = a.semanas || {}; S.lugarBase = a.lugar || null; S.lugares = a.lugares || {}; S.rutLugar = a.rutLugar || {}; S.versiones = a.versiones || {}; S.carpetas = a.carpetas || {}; S.rutCarpeta = a.rutCarpeta || {}; S.adapta = a.adapta || null;
-  S.diseno = a.diseno || {}; usarDiseno();
+  S.diseno = a.diseno || {}; usarDiseno(); fisCargar(); // sin esperar: las fotos no detienen lo demás
   const tema = S.diseno.tema;
   if (Object.hasOwn(TEMAS, tema || '') && document.documentElement.dataset.theme !== tema) {
     aplicarTema(tema);

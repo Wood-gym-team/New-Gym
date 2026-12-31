@@ -35,6 +35,35 @@
 - **El ícono de carpeta y «+ Crear rutina» se quedan donde están** («me encanta cómo quedó»). El ícono abre tus carpetas o, si no hay, crea la primera.
 - Desde la ventana una rutina se pone en un día abriéndola y tocando el día, no arrastrándola: la ventana tapa el calendario. Entre días se sigue arrastrando igual.
 
+## Personaliza tu app (Francois, 2026-12-31)
+
+- **La cuenta se crea sin preguntas y se entra a la app normal** (Francois). Cambia lo de Italo del 2026-12-09, que pedía el peso al crear la cuenta, y la ventana que se abría sola al entrar con Google. Falta contarle.
+- **En Inicio, la primera vez, un aviso para llenar los datos**: objetivo, experiencia, días, tiempo, lugar, sexo, peso y altura, de a una pregunta. Se puede saltar cualquiera. «Más tarde» deja una línea chica, que se puede quitar; todo sigue en Cuenta → Personaliza tu app, que reemplaza a «Datos personales».
+- **Solo se pide lo que cambia algo, y nunca lo que ya se sabe** (Claude): lo que dice el plan vale como respuesta y al revés. Cada pregunta dice para qué sirve.
+- **La app cambia con eso**: el plan llega armado y se empieza con un toque; Inicio muestra primero los músculos (ganar músculo), la fuerza (ganar fuerza), el peso (bajar de peso) o el cumplimiento (mantenerme); los filtros de ejercicios quedan con el equipo del lugar, salvo que la persona ya los haya tocado. Si hay un plan andando no se toca: se ofrece ajustarlo.
+- **La altura sirve para una sola cosa**: la medida de cintura saludable, menos de la mitad de la altura (NICE, `ciencia/fichas/nice_cintura.json`). Con IMC de 35 o más no se muestra, porque ahí no aplica.
+- **Peso corporal con historia**: un número por día, en Progreso. El último es el que usan dominadas y fondos. Sin verde ni rojo: subir o bajar es bueno o malo según lo que cada persona busca.
+
+## Mis metas y Tu Inicio (Francois, 2026-12-31: «4 y 5», de la lámina de seis mejoras)
+
+- **Cada persona se pone su propia meta con un número**: kilos, repeticiones o segundos en un ejercicio, su peso, o juntar días entrenados. Se actualiza sola con lo que registra.
+- Propuesto por Claude: hasta tres a la vez, para no llenar Inicio; ahí salen solo si hay una, y una cumplida se ve por una semana. Se crean en Progreso → Mis metas. Woodgym no propone el número ni promete una fecha, porque ningún estudio dice cuánto va a subir cada persona.
+- **Una meta de bajar de peso no puede quedar bajo lo saludable** (Claude): un IMC de 18,5 para su altura (NICE, `ciencia/numeros.json`). Si no se sabe la altura, no se puede revisar.
+- **Cada persona elige qué ve en Inicio y en qué orden**, desde «Ordenar mi Inicio» o Cuenta → Tu Inicio. «Qué te toca hoy» va siempre primero. Mientras no toque nada, manda su objetivo.
+- **La pantalla no se apaga con el entrenamiento a la vista** (Claude, visto en la auditoría). En pausa o fuera de la sesión, sí.
+
+## Hábito de macros (Francois, 2026-12-31)
+
+- **Se marca con un toque si se cumplieron los macros del día** (Francois: «no de macronutriente como nutricionista… sino solamente el número, o el hábito»). Los gramos son opcionales. **Woodgym no calcula macros ni recomienda dietas.**
+- Propuesto por Claude: racha por días seguidos, y el de hoy sin marcar todavía no la corta. Se pueden marcar días pasados. Se puede quitar de Inicio.
+
+## Fotos de progreso (Francois, 2026-12-31)
+
+- **La persona sube fotos de su físico cuando quiera** (Francois: «que ellos puedan subir una foto de su progreso, de su físico, mes a mes o en el tiempo que ellos quieran»). Su ejemplo, cada mañana en ayunas, es un caso más: la app no fija cada cuánto ni en qué momento.
+- **Se guardan también en la nube, en Supabase** (Francois, 2026-12-31: «sí, mejor en la nube», y después «en Supabase, porque no sabía que en Supabase se podían guardar imágenes»; antes pensó en Cloudflare R2). Espacio privado `fisico`: cada persona ve, sube y borra solo lo de su carpeta, y ni los administradores de la app las ven. Siguen además en el celular, para verlas sin señal. Sin cuenta, solo en el celular, y la app lo dice.
+- Límites, propuestos por Claude para cuidar el plan gratis (1 GB para todos): solo JPG, hasta 2 MB cada una y 1.000 por persona. Al borrar la cuenta se borran primero las fotos. No van en «Descargar mis datos» ni a la IA conectada.
+- Propuesto por Claude: van en Progreso, en su propia página, y ninguna otra pantalla las muestra (la fila dice solo cuántas hay). Se comparan la primera y la última de la misma pose, y cada lado se puede cambiar. Se pide fecha y pose; el momento es opcional. La app no opina sobre el cuerpo de nadie.
+
 ## Nombres de rutinas y del plan (Francois, 2026-12-30)
 
 - **El nombre se cambia donde se ve, sin buscarlo** (Francois: «que se le pueda editar el nombre a las rutinas cuando uno la está creando, cuando uno la terminó, también en la sección de entrenamiento… y también al plan… que esté a la vista»). Al crear una rutina o un plan hay un campo antes de guardar; en el día, un botón «Nombre»; en «Todas», «Cambiar nombre» al abrir la rutina; en el resumen y en «Tu plan», «Cambiar nombre».
