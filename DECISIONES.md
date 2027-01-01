@@ -22,6 +22,7 @@
 - Con eso aprueba `npm` **solo dentro de `reels/`**. La app sigue sin framework, bundlers ni npm.
 - Propuesto por Claude: valen las mismas reglas de ciencia que en la app, cada dato lleva su fuente a la vista, y el logo va solo en la portada y al final. Cómo se hace uno: skill `reels-woodgym`.
 - **El estilo está por definir** (Francois, 2027-01-01, al ver los dos de prueba: «el estilo está muy pobre, solo que prepares el entorno»). No se hacen más reels hasta que lo pida.
+- **Cada video de referencia que envíe se analiza con la skill `rea-video`** (Francois, 2027-01-01, https://reavideo.ai/en/). Propuesto por Claude: queda fuera la publicidad de sus patrocinadores, no se usa ningún servicio pagado, y el video de otra persona no va al repo ni se copia.
 
 ## Cardio (Francois, 2026-12-29)
 

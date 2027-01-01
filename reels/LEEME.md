@@ -43,6 +43,10 @@ Las animaciones de los ejercicios, el logo, la letra y el fondo son los de `app/
 
 `gancho` (pregunta con un ejercicio), `reloj` (cronómetro por tramos), `barras` (comparar 2 o 3 números), `dato` (un número grande), `lista` (2 o 3 ideas), `ejercicio` (uno en movimiento con una idea) y `cierre` (qué hacer y el logo).
 
+## Videos de referencia
+
+Si hay videos que gustan, se le envían a Claude **como archivo**, no como enlace. Claude los analiza toma por toma con la skill `rea-video` ([de aquí](https://reavideo.ai/en/), pedida por Francois el 2027-01-01) y de ahí se acuerda el estilo. Es gratis, sin cuenta, y el video no se sube a ese sitio. Sirve para aprender cómo están hechos, no para copiar sus imágenes ni su música. Sus archivos nunca van al repo.
+
 ## Medidas
 
 - 1080 × 1920, 30 cuadros por segundo, MP4 con H.264.

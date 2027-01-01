@@ -4,3 +4,5 @@ public/
 # videos y cuadros exportados
 out/
 .remotion/
+# el programa que analiza videos de referencia (scripts/instalar-rea.sh)
+.rea/

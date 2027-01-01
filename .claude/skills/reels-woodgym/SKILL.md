@@ -12,7 +12,7 @@ Todo está en `reels/`. Un reel es un archivo de datos en `reels/src/reels/`; ha
 Francois vio los dos primeros (2027-01-01) y el estilo le pareció «muy pobre»: había pedido solo preparar el entorno. Hasta que apruebe otro:
 
 - **No hagas ni exportes un reel si no lo pidió.** Preparar, ordenar o sugerir temas no es pedir un reel.
-- **No tomes las escenas de ahora como el estilo de Woodgym.** Son una prueba de que el entorno funciona. Cuando pida un reel, primero acuerda con él cómo se tiene que ver (pídele ejemplos que le gusten) y muéstrale una muestra corta antes de hacer el resto.
+- **No tomes las escenas de ahora como el estilo de Woodgym.** Son una prueba de que el entorno funciona. Cuando pida un reel, primero acuerda con él cómo se tiene que ver (pídele videos que le gusten, como archivo, y analízalos **siempre** con la skill `rea-video`: lo pidió el 2027-01-01) y muéstrale una muestra corta antes de hacer el resto.
 - Cuando apruebe uno, cambia esta sección, «Cómo se ve» y `DECISIONES.md`.
 
 ## Antes de escribir

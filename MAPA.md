@@ -12,6 +12,7 @@ AGENTS.md              cómo se trabaja acá (CLAUDE.md apunta a este)
 MAPA.md                este archivo
 ROADMAP.md             plan por etapas
 .claude/skills/reels-woodgym/  cómo se hace un reel de Woodgym: tono, ciencia y pasos. Usa remotion-best-practices/ (de Remotion, ver su ORIGEN.md)
+.claude/skills/rea-video/      analiza los videos de referencia antes de hacer un reel (ver su ORIGEN.md). Se instala con reels/scripts/instalar-rea.sh
 .claude/skills/ui-ux-pro-max/   skill de UX/UI para trabajar el frontend (de terceros, MIT; de dónde sale en su ORIGEN.md). No es parte de la app
 .github/pull_request_template.md   plantilla de PR: qué cambia, para qué y qué no se puede perder (REGLAS.md 16)
 README.md              presentación para humanos
