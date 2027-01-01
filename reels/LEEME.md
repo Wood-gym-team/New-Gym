@@ -2,6 +2,8 @@
 
 Videos verticales para Instagram (y sirven igual para TikTok y YouTube Shorts): informativos, sobre entrenamiento y deporte, no publicidad directa. Lo pidió Francois el 2027-01-01. Se hacen con [Remotion](https://www.remotion.dev): cada video es código, así que cambiar un texto es cambiar una línea y exportar de nuevo.
 
+**El estilo de ahora es una prueba, no el definitivo** (Francois, 2027-01-01: «muy pobre»). Sirve para comprobar que todo funciona. No se hacen más reels hasta que lo pida y apruebe cómo se ven.
+
 **No es parte de la app.** Nada de esta carpeta se publica en woodgym.fit, y `npm` se usa solo aquí.
 
 ## Lo más fácil: pedírselo a Claude
@@ -50,6 +52,10 @@ Las animaciones de los ejercicios, el logo, la letra y el fondo son los de `app/
 ## Música y voz
 
 Los videos salen **sin sonido**. La música se pone al publicar, desde Instagram, que tiene su biblioteca; no metas en el archivo una canción sin permiso. Si se graba una voz, la skill de Remotion explica cómo sumarla con subtítulos.
+
+## Qué equipo se necesita
+
+Ninguno especial. Claude los exporta en la nube: los de prueba, de unos 20 segundos, tardaron cerca de un minuto y medio cada uno, con 4 núcleos de procesador y sin tarjeta gráfica. Un estilo con 3D o efectos pesados puede tardar más; no se ha medido.
 
 ## Licencias
 

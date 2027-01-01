@@ -21,7 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
-- [ ] **Reels: mirar los dos de ejemplo en un celular y contarle a Italo** (Francois, 2027-01-01). Ver dentro de Instagram que sus botones no tapen nada. Falta elegir el estilo definitivo, la cuenta, cada cuánto se publica y si llevan voz. Al muñeco le sigue faltando la respuesta de Tripo sobre los derechos, que pesa más en redes.
+- [ ] **Reels: definir el estilo con Francois y contarle a Italo** (2027-01-01). El de las pruebas le pareció muy pobre; no hacer más hasta que lo pida. Falta también decidir la cuenta, cada cuánto se publica y si llevan voz. Al muñeco le sigue faltando la respuesta de Tripo sobre los derechos, que pesa más en redes.
 - [ ] **Pantalla de carga: verla en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Cambia su ruedita al abrir. En iPhone hay que quitar Woodgym de la pantalla de inicio y agregarla de nuevo para que tome su imagen; mirar que no salga blanco ni negro antes y que el logo no salte al pasar a la app. En Android, que abra sobre madera y no negro.
 - [ ] **Notificaciones: activarlas en Supabase y probarlas en iPhone y Android** (Francois, 2026-12-31). Después de fusionar, pegar `supabase/cambios/0002-avisos.sql` en el SQL Editor (pasos en `docs/notificaciones.md`). Nada se ha mandado todavía a un celular de verdad: mirar que llegue la de prueba, que el descanso llegue con la pantalla bloqueada y que tocarla abra la app. Italo tiene los pasos en el issue #284. Contarle a Italo, también por el cambio en la política de privacidad, donde figura como responsable.
 - [ ] **Activar las fotos en la nube** (2026-12-31): correr `supabase/cambios/0003-fotos-fisico.sql` en Supabase → SQL Editor, **antes o después** de fusionar el PR 282. Sin eso las fotos quedan en el celular y la app lo dice. Después, probar con una cuenta de verdad: aquí se probó con una copia de la base y una nube simulada.
@@ -130,6 +130,11 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+
+## 2027-01-01 · Claude (hilo «Preparar reels informativos para Instagram») · El estilo de los reels queda como prueba
+
+- Francois vio los dos de ejemplo y el estilo le pareció muy pobre; había pedido solo el entorno. La skill, `reels/` y `DECISIONES.md` ahora dicen que el estilo está por definir y que no se hace un reel sin que lo pida. Nada se publicó en redes.
+- PR 286.
 
 ## 2027-01-01 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Todo listo para hacer reels
 

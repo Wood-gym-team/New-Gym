@@ -2,14 +2,16 @@
 
 Todos salen de fuentes que ya están en `ciencia/` y se leyeron enteras. Antes de hacer uno, vuelve a leer el original: aquí va solo el resumen. El orden es una propuesta de Claude.
 
-## Hechos
+## Usados en las pruebas
+
+Son de prueba, con un estilo que Francois no aprobó (2027-01-01): no se publican así.
 
 | Tema | Archivo | Fuente |
 |---|---|---|
 | ¿Cuánto descansas entre series? | `descanso.ts` | `singer2024` |
 | El 80 % de tu máximo no rinde igual en todo | `repeticiones.ts` | `nuzzo2023` |
 
-## Por hacer
+## Ideas, sin empezar
 
 | Gancho | Qué dice el estudio | Ojo con | Fuente | Escena |
 |---|---|---|---|---|

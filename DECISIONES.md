@@ -20,7 +20,8 @@
 
 - **Videos cortos para Instagram, informativos, sobre entrenamiento y deporte**, «tal vez no marketing directo». Se preparan en su propia carpeta, `reels/`, con Remotion (Francois: «crea una carpeta específica, descarga Remotion, y prepara las skills»).
 - Con eso aprueba `npm` **solo dentro de `reels/`**. La app sigue sin framework, bundlers ni npm.
-- Propuesto por Claude: valen las mismas reglas de ciencia que en la app, cada dato lleva su fuente a la vista, el logo va solo en la portada y al final, y se ven como el tema Wood. Cómo se hace uno: skill `reels-woodgym`.
+- Propuesto por Claude: valen las mismas reglas de ciencia que en la app, cada dato lleva su fuente a la vista, y el logo va solo en la portada y al final. Cómo se hace uno: skill `reels-woodgym`.
+- **El estilo está por definir** (Francois, 2027-01-01, al ver los dos de prueba: «el estilo está muy pobre, solo que prepares el entorno»). No se hacen más reels hasta que lo pida.
 
 ## Cardio (Francois, 2026-12-29)
 

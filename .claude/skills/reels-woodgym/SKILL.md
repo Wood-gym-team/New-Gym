@@ -5,7 +5,15 @@ description: Crear, cambiar o exportar reels, shorts y videos verticales de Wood
 
 # Reels de Woodgym
 
-Todo está en `reels/`. Un reel es un archivo de datos en `reels/src/reels/`; las escenas ya están hechas. Detalle de cada comando y de la zona segura: `reels/LEEME.md`.
+Todo está en `reels/`. Un reel es un archivo de datos en `reels/src/reels/`; hay escenas de prueba para partir. Detalle de cada comando y de la zona segura: `reels/LEEME.md`.
+
+## Alto: el estilo no está aprobado
+
+Francois vio los dos primeros (2027-01-01) y el estilo le pareció «muy pobre»: había pedido solo preparar el entorno. Hasta que apruebe otro:
+
+- **No hagas ni exportes un reel si no lo pidió.** Preparar, ordenar o sugerir temas no es pedir un reel.
+- **No tomes las escenas de ahora como el estilo de Woodgym.** Son una prueba de que el entorno funciona. Cuando pida un reel, primero acuerda con él cómo se tiene que ver (pídele ejemplos que le gusten) y muéstrale una muestra corta antes de hacer el resto.
+- Cuando apruebe uno, cambia esta sección, «Cómo se ve» y `DECISIONES.md`.
 
 ## Antes de escribir
 
@@ -24,7 +32,7 @@ Todo está en `reels/`. Un reel es un archivo de datos en `reels/src/reels/`; la
 - Lo de Jeff Nippard va como recomendación suya, no como estudio. Sin su cara, su voz ni sus videos.
 - ¿Un entrenador lo recomendaría? Si no, no se publica. Nada de dietas, dolor, lesiones ni promesas sobre el cuerpo de alguien.
 
-## Cómo se ve
+## Cómo se ve (provisional, salvo el vidrio, el fondo del muñeco y la zona segura)
 
 - Colores, letra y tamaños: `reels/src/marca.ts`. Madera clara solo para lo que se destaca. Vidrio sin color propio (`REGLAS.md` 25).
 - El muñeco va siempre en `<Muneco>`, que le pone su fondo casi negro. Nunca directo sobre la madera: se confunde (Francois, 2026-12-30).
