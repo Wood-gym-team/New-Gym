@@ -1,0 +1,58 @@
+# Reels de Woodgym
+
+Videos verticales para Instagram (y sirven igual para TikTok y YouTube Shorts): informativos, sobre entrenamiento y deporte, no publicidad directa. Lo pidió Francois el 2027-01-01. Se hacen con [Remotion](https://www.remotion.dev): cada video es código, así que cambiar un texto es cambiar una línea y exportar de nuevo.
+
+**No es parte de la app.** Nada de esta carpeta se publica en woodgym.fit, y `npm` se usa solo aquí.
+
+## Lo más fácil: pedírselo a Claude
+
+«Haz un reel sobre los drop sets». Claude usa la skill `reels-woodgym`, que trae el tono, las reglas de ciencia y los pasos.
+
+## A mano, en un computador
+
+Necesita [Node](https://nodejs.org) 22.18 o más nuevo.
+
+```
+cd reels
+npm install
+npm run ver                    # abre el editor en el navegador
+npm run revisar                # fuentes, textos muy largos y si se alcanza a leer
+npm run cuadros -- <id>        # una sola imagen con todas las escenas
+npm run exportar -- <id>       # video, portada y texto en out/<id>/
+```
+
+Sin `<id>`, los dos últimos hacen todos.
+
+## Qué hay
+
+| Dónde | Qué es |
+|---|---|
+| `src/reels/` | **un archivo por reel**: escenas, textos, descripción y etiquetas |
+| `TEMAS.md` | los temas que siguen, cada uno con su fuente |
+| `src/tipos.ts` | las escenas que existen y qué lleva cada una |
+| `src/escenas/`, `src/piezas/` | cómo se dibujan |
+| `src/marca.ts` | colores, letra, tamaños y zona segura |
+| `src/citas.ts` | cómo se nombra cada fuente en pantalla |
+| `public/`, `out/` | no van al repo: se copian y se exportan solos |
+
+Las animaciones de los ejercicios, el logo, la letra y el fondo son los de `app/`. `npm run preparar` los copia (los demás comandos lo corren solos).
+
+## Escenas
+
+`gancho` (pregunta con un ejercicio), `reloj` (cronómetro por tramos), `barras` (comparar 2 o 3 números), `dato` (un número grande), `lista` (2 o 3 ideas), `ejercicio` (uno en movimiento con una idea) y `cierre` (qué hacer y el logo).
+
+## Medidas
+
+- 1080 × 1920, 30 cuadros por segundo, MP4 con H.264.
+- **Zona segura:** 270 px libres arriba, 420 abajo y 108 a los lados. Instagram tapa esas partes con sus botones y textos. No hay una medida oficial única para reels normales: [TryMyPost](https://www.trymypost.com/blog/instagram-reels-safe-zones-text-placement-2026) da 150, 280 y 108, y [Hopper](https://www.hopperhq.com/blog/instagram-reel-size/), 270, 670 y 65. El 420 es un punto medio elegido por nosotros. **Si un reel se usa como anuncio pagado, hay que dejar 670 abajo.**
+- En el perfil la portada se ve recortada a 3:4 (se pierden 240 px arriba y abajo): todo lo importante cabe.
+
+## Música y voz
+
+Los videos salen **sin sonido**. La música se pone al publicar, desde Instagram, que tiene su biblioteca; no metas en el archivo una canción sin permiso. Si se graba una voz, la skill de Remotion explica cómo sumarla con subtítulos.
+
+## Licencias
+
+- **Remotion** es gratis, también para uso comercial, para personas y empresas de [hasta 3 empleados](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md). Si Woodgym pasa de 3, hay que pagar.
+- **El muñeco** viene de un modelo hecho con Tripo y sus derechos siguen sin aclarar (ver «Pendientes abiertos» en `BITACORA.md`). Usarlo en redes es un uso más, y más visible.
+- Las animaciones miden 480 × 320 y aquí se ven al doble, un poco suaves. Para más nitidez hay que dibujarlas de nuevo desde `herramientas/muneco-3d/`, con el modelo de Italo.

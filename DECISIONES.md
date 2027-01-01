@@ -16,6 +16,12 @@
   - Que no se aplique a colores, orden o nombres, y el orden de las fuentes, lo propuso Claude.
   - **Cada número de entrenamiento está en `ciencia/numeros.json`** con su fuente, o dice que lo decidió una persona. La persona lo lee en Cuenta → «La ciencia de Woodgym» (Franco pidió la biblioteca, 2026-12-28; la forma la propuso Claude).
 
+## Reels para redes (Francois, 2027-01-01)
+
+- **Videos cortos para Instagram, informativos, sobre entrenamiento y deporte**, «tal vez no marketing directo». Se preparan en su propia carpeta, `reels/`, con Remotion (Francois: «crea una carpeta específica, descarga Remotion, y prepara las skills»).
+- Con eso aprueba `npm` **solo dentro de `reels/`**. La app sigue sin framework, bundlers ni npm.
+- Propuesto por Claude: valen las mismas reglas de ciencia que en la app, cada dato lleva su fuente a la vista, el logo va solo en la portada y al final, y se ven como el tema Wood. Cómo se hace uno: skill `reels-woodgym`.
+
 ## Cardio (Francois, 2026-12-29)
 
 - **El cardio es un ejercicio más, en minutos** (Francois: «que el cardio sea como un ejercicio normal, como cuando uno agrega un press banca a la rutina, pero agregáis, no sé, 20 minutos de trotar»). Se agrega igual a una rutina, al entrenamiento rápido o al plan. Sin prueba de «¿puedes hablar?» ni zonas de esfuerzo: la encontró complicada.

@@ -11,6 +11,7 @@ BITACORA.md            en curso, pendientes abiertos y registro de sesiones
 AGENTS.md              cómo se trabaja acá (CLAUDE.md apunta a este)
 MAPA.md                este archivo
 ROADMAP.md             plan por etapas
+.claude/skills/reels-woodgym/  cómo se hace un reel de Woodgym: tono, ciencia y pasos. Usa remotion-best-practices/ (de Remotion, ver su ORIGEN.md)
 .claude/skills/ui-ux-pro-max/   skill de UX/UI para trabajar el frontend (de terceros, MIT; de dónde sale en su ORIGEN.md). No es parte de la app
 .github/pull_request_template.md   plantilla de PR: qué cambia, para qué y qué no se puede perder (REGLAS.md 16)
 README.md              presentación para humanos
@@ -100,6 +101,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
     prueba.html        página para probar cuenta, series y sincronización
 disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
   tabla-series/        diseños anteriores de la tabla de series, guardados por si se retoman
+reels/                 videos verticales para Instagram, con Remotion (ver LEEME.md y TEMAS.md). No es parte de la app ni se publica con ella
 multimedia/            galería de todas las imágenes del proyecto (capturas, mapa de calor, íconos de prueba) y muneco-3d/ para los prototipos de Blender; la app no usa nada de acá
 ciencia/               biblioteca: fichas, textos completos con licencia abierta, INDICE.md y numeros.json (ver LEEME.md); se busca con scripts/ciencia.py
 supabase/

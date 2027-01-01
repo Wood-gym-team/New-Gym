@@ -1,0 +1,49 @@
+---
+name: reels-woodgym
+description: Crear, cambiar o exportar reels, shorts y videos verticales de Woodgym para Instagram, TikTok o YouTube. Usar cuando alguien pida un reel, un video, un guion, una animación o ideas de contenido sobre entrenamiento. Va antes que remotion-best-practices.
+---
+
+# Reels de Woodgym
+
+Todo está en `reels/`. Un reel es un archivo de datos en `reels/src/reels/`; las escenas ya están hechas. Detalle de cada comando y de la zona segura: `reels/LEEME.md`.
+
+## Antes de escribir
+
+1. Lee `reels/TEMAS.md`: qué temas hay, con su fuente y su límite, y cuáles ya están hechos.
+2. Busca y **lee** la fuente: `python3 scripts/ciencia.py buscar "…"` y `ver <clave>`. Los números salen del texto original, nunca de memoria (`REGLAS.md` 20 a 24). Si la ficha dice `resumen`, `lector` o `indirecta`, primero hay que leer el original; si no se puede, elige otro tema.
+3. Si es un tema nuevo, agrega su fuente a `ciencia/` como dice `ciencia/LEEME.md`.
+
+## Cómo se cuenta
+
+- **Informa, no vende** (Francois, 2027-01-01). Woodgym aparece en la portada y en el cierre, nada más. Sin «descarga la app».
+- **Una sola idea por reel**, de 15 a 25 segundos: gancho, uno o dos datos, el límite del estudio y qué hacer con eso.
+- **El gancho se lee desde el primer cuadro** y pregunta o sorprende sin exagerar. Nada de «esto cambiará tu vida» ni «nadie te lo dice».
+- **Visual y con poco texto**, en español de Chile y palabras simples. «Repeticiones al fallo», no «proximidad al fallo muscular».
+- **No digas más que el estudio.** Una ventaja chica se dice chica, y «no se vio diferencia» no es «da lo mismo». El límite (pocas personas, principiantes, pocas semanas) va en el video, no solo en el texto.
+- **Activación no es crecimiento.** Si midió electromiografía, dilo así.
+- Lo de Jeff Nippard va como recomendación suya, no como estudio. Sin su cara, su voz ni sus videos.
+- ¿Un entrenador lo recomendaría? Si no, no se publica. Nada de dietas, dolor, lesiones ni promesas sobre el cuerpo de alguien.
+
+## Cómo se ve
+
+- Colores, letra y tamaños: `reels/src/marca.ts`. Madera clara solo para lo que se destaca. Vidrio sin color propio (`REGLAS.md` 25).
+- El muñeco va siempre en `<Muneco>`, que le pone su fondo casi negro. Nunca directo sobre la madera: se confunde (Francois, 2026-12-30).
+- Nada que haya que leer fuera de `<Zona>`.
+- Un gráfico se entiende a la primera: barras que parten en cero, 2 o 3 a la vez. Si los números del estudio se cruzan entre sí, no hagas barras que parezcan una diferencia grande: usa otra escena.
+- El ejercicio que se muestra es el que se midió. Si no está en `app/mov/`, no muestres otro parecido sin decirlo.
+
+## Pasos
+
+```
+cd reels && npm install                # solo la primera vez
+# crea src/reels/<tema>.ts, súmalo a src/reels/index.ts y su cita a src/citas.ts
+npm run revisar                        # fuentes, largos y tiempo de lectura: tiene que decir TODO OK
+npm run cuadros -- <id>                # una imagen con todas las escenas: ábrela y mírala
+npm run exportar -- <id>               # video, portada y texto en out/<id>/
+```
+
+Después de exportar, mira también cuadros del video a mitad de una animación, no solo el final. Entrega el video, la portada y el texto en la carpeta del proyecto, marca el tema en `TEMAS.md` y súbelo por PR. **Publicar en Instagram lo hace la persona.**
+
+## Si falta una escena
+
+Agrégala en `src/escenas/escenas.tsx`, su tipo en `src/tipos.ts` y su caso en `Dibuja` (`src/Raiz.tsx`); pruébala con los textos más largos que acepta `revisar.mjs`. Las animaciones van con `useCurrentFrame`, nunca con `transition` ni `animation` de CSS: lee `remotion-best-practices`. Dos cosas suyas no aplican aquí: no hace falta abrir el Studio si trabajas en la nube, y los textos van en los datos, no dentro de la escena.

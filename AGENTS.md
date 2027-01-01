@@ -111,6 +111,7 @@ App personal de gimnasio en español. Resuelve: alternativa equivalente al toque
 | `app/privacidad.html` copia los colores de los temas (2026-12-22) | Si cambias o agregas un tema en `app/index.html`, copia sus colores también ahí. |
 | `lista-150-ejercicios.csv` lleva BOM | Consérvalo, si no Excel muestra mal los acentos. |
 | Wood, el tema principal (`data-theme="wood"`, 2026-12-30) | Oscuro como Carbón, con grises neutros propios: nada azulado (lo revisa `probar_app.cjs`). Usa los listones de Carbón y sus propias `ondas-wood`. Lleva dos tonos: `--lleno`, el café, solo para `.btn.primary`; y `--accent`, madera clara, para lo elegido, los enlaces y la serie actual. Los otros temas no definen `--lleno` y siguen usando `--accent`. Detrás de un muñeco nunca va café madera: las animaciones usan `--foto-fondo`, el degradado casi negro con que se crearon, el mismo en todas. |
+| Reels para redes (`reels/`, 2027-01-01) | No es parte de la app y es el único lugar con npm. Usa la skill `reels-woodgym`. Un reel es un archivo de datos en `reels/src/reels/`, y toda escena que afirma algo lleva la clave de su ficha de `ciencia/`. Usa `app/mov/`, el fondo, la letra y el logo de `app/`: si cambias el nombre de uno, corre `npm run cuadros` ahí. Antes de entregar, `npm run revisar` y mirar la imagen de `cuadros`. |
 | El repo es público | Nada personal ni secreto. |
 
 ## 5. Vocabulario
