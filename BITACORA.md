@@ -131,6 +131,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Primer cuadro del reel de la promesa
+
+- Francois pidió el primer cuadro del reel de Año Nuevo: el muñeco flaco frente al espejo, su reflejo en su prime y un 2027 encendido. Sale de `herramientas/muneco-3d/espejo.py`. El cuerpo flaco se arma ahí mismo desde el de Italo, sin tocar sus archivos ni la app.
+- Fijó además que un reel dura 15 a 20 segundos como máximo, con inicio muy llamativo y poca madera. Está en `DECISIONES.md` y en la skill.
+- Pendiente: que apruebe el cuadro, elegir la voz y leer enteras las fuentes nuevas del guion antes de animar.
+- Commit: el de esta entrada, en el PR 286.
+
 ## 2027-01-01 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Muestra de calidad con nuestro muñeco
 
 - Francois envió tres videos de referencia y un audio. Se analizaron con `rea-video`. La muestra usa el cuerpo de Italo y el movimiento de `triceps_polea_barra`, con sala, luces y cámara nuevas: `herramientas/muneco-3d/cine.py`. No cambia la app ni sus animaciones.

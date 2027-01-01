@@ -22,6 +22,8 @@
 - Con eso aprueba `npm` **solo dentro de `reels/`**. La app sigue sin framework, bundlers ni npm.
 - Propuesto por Claude: valen las mismas reglas de ciencia que en la app, cada dato lleva su fuente a la vista, y el logo va solo en la portada y al final. Cómo se hace uno: skill `reels-woodgym`.
 - **El estilo está por definir** (Francois, 2027-01-01, al ver los dos de prueba: «el estilo está muy pobre, solo que prepares el entorno»). No se hacen más reels hasta que lo pida.
+- **Un reel dura 15 a 20 segundos como máximo** y sus primeros segundos tienen que ser muy llamativos (Francois, 2027-01-02). Los informativos llevan una animación más simple y rápida que la muestra de la sala.
+- **El muñeco es el protagonista y el resto es solo fondo** (Francois, 2027-01-02): la madera, con el diseño Tronco suave, va poca y apagada, no en todos lados.
 - **Cada video de referencia que envíe se analiza con la skill `rea-video`** (Francois, 2027-01-01, https://reavideo.ai/en/). Propuesto por Claude: queda fuera la publicidad de sus patrocinadores, no se usa ningún servicio pagado, y el video de otra persona no va al repo ni se copia.
 - **Calidad que busca Francois** (2027-01-01, con tres videos de referencia): la de esos videos, pero con el sello de Woodgym y nuestro muñeco de los ejercicios, mejorado. Sin copiarlos ni repetirlos tal cual. Quiere voz en off. Falta que apruebe la muestra.
 

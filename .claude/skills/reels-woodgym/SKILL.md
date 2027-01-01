@@ -13,7 +13,10 @@ Francois vio los dos primeros (2027-01-01) y el estilo le pareció «muy pobre»
 
 - **No hagas ni exportes un reel si no lo pidió.** Preparar, ordenar o sugerir temas no es pedir un reel.
 - **No tomes las escenas de ahora como el estilo de Woodgym.** Son una prueba de que el entorno funciona. Cuando pida un reel, primero acuerda con él cómo se tiene que ver (pídele videos que le gusten, como archivo, y analízalos **siempre** con la skill `rea-video`: lo pidió el 2027-01-01) y muéstrale una muestra corta antes de hacer el resto.
-- **Lo que busca** (2027-01-01, tres videos de referencia): muñeco realista sin rostro en una sala oscura, luz lateral marcada, cámara que se acerca, el músculo encendido al trabajar y flechas que muestran el movimiento. Casi sin texto, con tomas de 1 a 3 segundos y voz en off. Con nuestro muñeco mejorado y el sello de Woodgym, sin copiar los videos. La muestra sale de `herramientas/muneco-3d/cine.py`; falta que la apruebe.
+- **Lo que busca** (2027-01-01, tres videos de referencia): muñeco realista sin rostro en una sala oscura, luz lateral marcada, cámara que se acerca, el músculo encendido al trabajar y flechas que muestran el movimiento. Casi sin texto, con tomas de 1 a 3 segundos y voz en off. Con nuestro muñeco mejorado y el sello de Woodgym, sin copiar los videos. La muestra sale de `herramientas/muneco-3d/cine.py`; le gustaron las luces, la calidad, el fondo y el movimiento.
+- **Dura 15 a 20 segundos como máximo** y los primeros segundos mandan: que frenen a quien desliza (Francois, 2027-01-02). Un reel informativo va más simple y rápido; la sala completa es para técnica.
+- **Poca madera:** el muñeco es el protagonista y el resto es solo fondo (Francois, 2027-01-02). Vetas de Tronco suave apenas visibles.
+- **Primer reel, la promesa de Año Nuevo:** su primer cuadro sale de `herramientas/muneco-3d/espejo.py`. Falta que lo apruebe; no lo animes hasta que lo diga.
 - **La voz que envió salió del video de otra persona** y no se sabe de quién es: no la clones ni la uses. Va una voz con licencia o la de alguien que dé permiso.
 - Cuando apruebe uno, cambia esta sección, «Cómo se ve» y `DECISIONES.md`.
 
@@ -26,7 +29,7 @@ Francois vio los dos primeros (2027-01-01) y el estilo le pareció «muy pobre»
 ## Cómo se cuenta
 
 - **Informa, no vende** (Francois, 2027-01-01). Woodgym aparece en la portada y en el cierre, nada más. Sin «descarga la app».
-- **Una sola idea por reel**, de 15 a 25 segundos: gancho, uno o dos datos, el límite del estudio y qué hacer con eso.
+- **Una sola idea por reel**, de 15 a 20 segundos: gancho, uno o dos datos, el límite del estudio y qué hacer con eso.
 - **El gancho se lee desde el primer cuadro** y pregunta o sorprende sin exagerar. Nada de «esto cambiará tu vida» ni «nadie te lo dice».
 - **Visual y con poco texto**, en español de Chile y palabras simples. «Repeticiones al fallo», no «proximidad al fallo muscular».
 - **No digas más que el estudio.** Una ventaja chica se dice chica, y «no se vio diferencia» no es «da lo mismo». El límite (pocas personas, principiantes, pocas semanas) va en el video, no solo en el texto.
