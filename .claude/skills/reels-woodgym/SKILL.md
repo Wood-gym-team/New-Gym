@@ -13,6 +13,8 @@ Francois vio los dos primeros (2027-01-01) y el estilo le pareció «muy pobre»
 
 - **No hagas ni exportes un reel si no lo pidió.** Preparar, ordenar o sugerir temas no es pedir un reel.
 - **No tomes las escenas de ahora como el estilo de Woodgym.** Son una prueba de que el entorno funciona. Cuando pida un reel, primero acuerda con él cómo se tiene que ver (pídele videos que le gusten, como archivo, y analízalos **siempre** con la skill `rea-video`: lo pidió el 2027-01-01) y muéstrale una muestra corta antes de hacer el resto.
+- **Lo que busca** (2027-01-01, tres videos de referencia): muñeco realista sin rostro en una sala oscura, luz lateral marcada, cámara que se acerca, el músculo encendido al trabajar y flechas que muestran el movimiento. Casi sin texto, con tomas de 1 a 3 segundos y voz en off. Con nuestro muñeco mejorado y el sello de Woodgym, sin copiar los videos. La muestra sale de `herramientas/muneco-3d/cine.py`; falta que la apruebe.
+- **La voz que envió salió del video de otra persona** y no se sabe de quién es: no la clones ni la uses. Va una voz con licencia o la de alguien que dé permiso.
 - Cuando apruebe uno, cambia esta sección, «Cómo se ve» y `DECISIONES.md`.
 
 ## Antes de escribir
