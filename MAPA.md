@@ -11,6 +11,8 @@ BITACORA.md            en curso, pendientes abiertos y registro de sesiones
 AGENTS.md              cómo se trabaja acá (CLAUDE.md apunta a este)
 MAPA.md                este archivo
 ROADMAP.md             plan por etapas
+.claude/skills/reels-woodgym/  cómo se hace un reel de Woodgym: tono, ciencia y pasos. Usa remotion-best-practices/ (de Remotion, ver su ORIGEN.md)
+.claude/skills/rea-video/      analiza los videos de referencia antes de hacer un reel (ver su ORIGEN.md). Se instala con reels/scripts/instalar-rea.sh
 .claude/skills/ui-ux-pro-max/   skill de UX/UI para trabajar el frontend (de terceros, MIT; de dónde sale en su ORIGEN.md). No es parte de la app
 .github/pull_request_template.md   plantilla de PR: qué cambia, para qué y qué no se puede perder (REGLAS.md 16)
 README.md              presentación para humanos
@@ -100,6 +102,7 @@ app/                   la PWA que se publica (GitHub Pages, ver docs/instalar-en
     prueba.html        página para probar cuenta, series y sincronización
 disenos/               archivos de los diseños aplicados y enlaces a sus recursos en la app
   tabla-series/        diseños anteriores de la tabla de series, guardados por si se retoman
+reels/                 videos verticales para Instagram, con Remotion (ver LEEME.md y TEMAS.md). No es parte de la app ni se publica con ella
 multimedia/            galería de todas las imágenes del proyecto (capturas, mapa de calor, íconos de prueba) y muneco-3d/ para los prototipos de Blender; la app no usa nada de acá
 ciencia/               biblioteca: fichas, textos completos con licencia abierta, INDICE.md y numeros.json (ver LEEME.md); se busca con scripts/ciencia.py
 supabase/
@@ -158,7 +161,7 @@ scripts/
   publicar/            armar_sitio.py (app de main + cada PR abierto en pr/N/, lo usa publicar.yml; hay_cambios.py decide cada 10 min si hay que publicar de nuevo) y aviso-prueba.html
   artefacto/           armar.py: app/ → un HTML con datos de ejemplo (app/datos-demo.js) para el artifact de Claude
 herramientas/iconos/   prototipo del generador de íconos (MediaPipe → SVG)
-herramientas/muneco-3d/ el modelo 3D de Italo haciendo los 373 ejercicios del catálogo (Blender como librería → PNG), con la postura medida contra estudios; plan en PLAN.md; la app los muestra desde app/mov/. mujer.py esculpe la versión mujer desde el mismo cuerpo, para 25 ejercicios y el muñeco de Inicio
+herramientas/muneco-3d/ el modelo 3D de Italo haciendo los 373 ejercicios del catálogo (Blender como librería → PNG), con la postura medida contra estudios; plan en PLAN.md; la app los muestra desde app/mov/. mujer.py esculpe la versión mujer desde el mismo cuerpo, para 25 ejercicios y el muñeco de Inicio. personaje.py y movimientos.py: el mismo cuerpo, mejorado y animado para los reels
 .github/workflows/      publicar.yml (GitHub Pages) y despertar-supabase.yml (lectura cada 3 días para que Supabase gratis no se pause) y desplegar-conector.yml (sube el conector de IA a Supabase)
 ```
 

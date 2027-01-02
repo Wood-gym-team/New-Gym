@@ -21,6 +21,7 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 
 ## Pendientes abiertos
 
+- [ ] **Reels: definir el estilo con Francois y contarle a Italo** (2027-01-01). Francois va a enviar videos de referencia: se analizan con la skill `rea-video`. El de las pruebas le pareció muy pobre; no hacer más hasta que lo pida. Falta también decidir la cuenta, cada cuánto se publica y si llevan voz. Al muñeco le sigue faltando la respuesta de Tripo sobre los derechos, que pesa más en redes.
 - [ ] **Pantalla de carga: verla en iPhone y Android y contarle a Italo** (Francois, 2026-12-31). Cambia su ruedita al abrir. En iPhone hay que quitar Woodgym de la pantalla de inicio y agregarla de nuevo para que tome su imagen; mirar que no salga blanco ni negro antes y que el logo no salte al pasar a la app. En Android, que abra sobre madera y no negro.
 - [ ] **Notificaciones: activarlas en Supabase y probarlas en iPhone y Android** (Francois, 2026-12-31). Después de fusionar, pegar `supabase/cambios/0002-avisos.sql` en el SQL Editor (pasos en `docs/notificaciones.md`). Nada se ha mandado todavía a un celular de verdad: mirar que llegue la de prueba, que el descanso llegue con la pantalla bloqueada y que tocarla abra la app. Italo tiene los pasos en el issue #284. Contarle a Italo, también por el cambio en la política de privacidad, donde figura como responsable.
 - [ ] **Activar las fotos en la nube** (2026-12-31): correr `supabase/cambios/0003-fotos-fisico.sql` en Supabase → SQL Editor, **antes o después** de fusionar el PR 282. Sin eso las fotos quedan en el celular y la app lo dice. Después, probar con una cuenta de verdad: aquí se probó con una copia de la base y una nube simulada.
@@ -129,6 +130,95 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · El primer reel, completo
+
+- Francois aprobó los movimientos con tres cambios (espejo de frente, sin estiramiento de cuádriceps, el prime como una meta con cinta) y pidió armar el reel. Dura 60 segundos, con la voz de Nico y letras que la siguen.
+- `herramientas/muneco-3d/reel_promesa.py` dibuja el personaje sin fondo y con su sombra, y los fondos del gimnasio; `reels/src/promesa-video.tsx` arma el video; `reels/scripts/sonidos.py` mezcla la voz con los efectos. Los cuadros y la voz pesan mucho y no van al repo: se rehacen como dice `reels/LEEME.md`.
+- Las fuentes de lo que dice la voz ya estaban en `ciencia/`. Los tres meses con la misma rutina son criterio nuestro y el texto de la publicación lo dice.
+- Pendiente: que Francois lo apruebe, verlo en un celular dentro de Instagram y los derechos del modelo (Tripo) antes de publicar.
+
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Las escenas del personaje, rehechas
+
+- A Francois le gustó el personaje y pidió cambiar siete escenas (están en `DECISIONES.md`). Hechas en `promesa.py` y `calendario.py`; la del peso muerto liviano queda como estaba.
+- El muñeco ahora puede llevar polera, y hay una niña con sus proporciones. El rojo también puede ir en una articulación.
+- **Cuidado con lo que se dice:** el dolor en una articulación no es lo mismo que la fatiga muscular, y estirar no está probado que acelere la recuperación. Las imágenes lo muestran; el texto y la voz no deben afirmarlo.
+- Pendiente: que apruebe estas escenas; después, los fondos, las letras y la voz.
+
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · El personaje del reel, en 3D y en movimiento
+
+- Francois rechazó el muñeco ilustrado (anatomía, dedos, un antebrazo dado vuelta) y pidió centrarse solo en el personaje: el mismo de la app, mejorado, con todos los movimientos del reel.
+- `personaje.py` mejora el cuerpo de siempre sin tocar el de la app: dedos uno por uno, antebrazo que gira a lo largo, bíceps que se hincha y articulaciones que no se hunden. `movimientos.py` tiene los diez movimientos: mirarse al espejo (flaco y en su prime), marcar tres días, sentadilla, recuperarse acostado, peso muerto, agotado, el mismo ejercicio con poco peso, caminar y chocar los puños.
+- Probó 3D Builds de Claude: sirve para piezas rígidas, no para un cuerpo que se dobla.
+- **Encontrado de paso, sin corregir en la app:** en `pose.py`, cuando el muslo pasa de la horizontal (fondo de una sentadilla profunda), el giro del muslo salta media vuelta de un cuadro a otro. `personaje.py` lo corrige solo para los reels. Falta mirar qué animaciones publicadas lo muestran.
+- Pendiente: que Francois apruebe los movimientos; después van sobre los fondos aprobados, con las letras y la voz.
+
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Segunda versión de los cuadros, ilustrada
+
+- A Francois no le gustaron los seis cuadros: se parecían entre ellos, eran infantiles y no se notaban los músculos. Se cambiaron por ocho, con el muñeco ilustrado: contorno de tinta, cada músculo separado y sus fibras.
+- Dos lugares: el fondo Wood y un gimnasio según sus fotos (ventanal a un jardín, listones, piedra negra, techo de madera).
+- Los dibuja `herramientas/muneco-3d/ilustra.py` en unos 6 segundos por cuadro; las escenas están en `escenas.py`. El fondo del gimnasio tarda cerca de un minuto por ángulo. Los kilos del cuadro 5 son un ejemplo.
+- Queda pendiente: que los apruebe. `figuras.py` queda con las poses, que `escenas.py` usa.
+
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Voz Nico y seis cuadros del primer reel
+
+- Francois cambió la voz a «Nico», de ElevenLabs, en su versión rápida. Probada con el inicio del guion; a ese ritmo el reel completo duraría unos 62 segundos (cálculo, falta generar el audio entero).
+- Pidió ver cuadros antes del video, con un estilo más simple y entretenido que el 3D de la muestra. Son seis: promesa, días, descanso, progreso, descarga y cierre. Los muñecos sueltos salen de `herramientas/muneco-3d/figuras.py` y las escenas están en `reels/src/promesa.tsx`.
+- El cuerpo cambia poco entre el mes 1 y el 3, para no prometer de más.
+- Queda pendiente: que apruebe los cuadros. Antes no se anima nada.
+
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Guion del primer reel, aprobado
+
+- Francois escribió su propia versión y esa quedó como base, recortada de unos 84 a unos 53 segundos (medido con una voz de prueba). Mis versiones anteriores sonaban a lista porque recorté demasiado las frases para calzar en 30 segundos.
+- Por falta de respaldo salieron bajar el descanso entre series como forma de progresar y «volverás mucho más fuerte» tras la descarga.
+- Queda pendiente: el audio de Marcos, que genera Francois. Antes no se anima nada.
+
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Letras que siguen a la voz
+
+- Ninguna de las cuatro voces le gustó: quiere «Marcos», de ElevenLabs. Las letras marcan la palabra que suena (`reels/src/piezas/letras.tsx`), con tiempos calculados hasta tener el audio.
+- Pendiente: el audio de Marcos y que apruebe letras, cuadros y guion. Los dos cuadros tienen su texto muy abajo, donde Instagram tapa: en el video lo reemplazan estas letras, dentro de la zona segura.
+- Commit: el de esta entrada, en el PR 286.
+
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Cuadro del gimnasio y voces de prueba
+
+- Francois eligió una voz con licencia, subió el máximo de este reel a 30 segundos y pidió ver el gimnasio. El cuadro sale de `herramientas/muneco-3d/plan_cine.py`.
+- Las cuatro voces de prueba son de Kokoro-82M (licencia Apache 2.0). Los audios no van al repo.
+- Pendiente: que elija voz y apruebe los dos cuadros y el guion; después, leer enteras las fuentes nuevas y animar.
+- Commit: el de esta entrada, en el PR 286.
+
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Primer cuadro del reel de la promesa
+
+- Francois pidió el primer cuadro del reel de Año Nuevo: el muñeco flaco frente al espejo, su reflejo en su prime y un 2027 encendido. Sale de `herramientas/muneco-3d/espejo.py`. El cuerpo flaco se arma ahí mismo desde el de Italo, sin tocar sus archivos ni la app.
+- Fijó además que un reel dura 15 a 20 segundos como máximo, con inicio muy llamativo y poca madera. Está en `DECISIONES.md` y en la skill.
+- Pendiente: que apruebe el cuadro, elegir la voz y leer enteras las fuentes nuevas del guion antes de animar.
+- Commit: el de esta entrada, en el PR 286.
+
+## 2027-01-01 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Muestra de calidad con nuestro muñeco
+
+- Francois envió tres videos de referencia y un audio. Se analizaron con `rea-video`. La muestra usa el cuerpo de Italo y el movimiento de `triceps_polea_barra`, con sala, luces y cámara nuevas: `herramientas/muneco-3d/cine.py`. No cambia la app ni sus animaciones.
+- La voz del audio viene de un video de otra persona y no se sabe de quién es: no se clonó.
+- **Pendiente:** que Francois apruebe la calidad y elija la voz. Contarle a Italo, porque usa su modelo. Commit: el de esta entrada (PR 286).
+
+---
+
+## 2027-01-01 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Skill para analizar videos de referencia
+
+- Francois pidió usar https://reavideo.ai/en/ con los videos que envíe. Quedó en `.claude/skills/rea-video/`, con hoja propia en español, y el programa se instala con `bash reels/scripts/instalar-rea.sh`. Se revisó antes: no pide cuenta ni pago y analiza el video en la misma máquina. Se dejó fuera la publicidad que le manda repetir a la IA.
+- Probada con uno de los reels de prueba: encontró las cuatro escenas y leyó los textos en español, con tildes. La transcripción de una voz sintética salió con errores. Sin probar: un video grabado con cámara, caras y música de verdad.
+- **Pendiente:** que Francois envíe los videos. Commit: el de esta entrada (PR 286).
+
+---
+
+## 2027-01-01 · Claude (hilo «Preparar reels informativos para Instagram») · El estilo de los reels queda como prueba
+
+- Francois vio los dos de ejemplo y el estilo le pareció muy pobre; había pedido solo el entorno. La skill, `reels/` y `DECISIONES.md` ahora dicen que el estilo está por definir y que no se hace un reel sin que lo pida. Nada se publicó en redes.
+- PR 286.
+
+## 2027-01-01 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Todo listo para hacer reels
+
+- Carpeta `reels/` con Remotion 4.0.553: siete escenas con la marca, dos reels de ejemplo (descanso entre series y repeticiones al 80 %), y comandos para revisar, ver todo en una imagen y exportar video, portada y texto con sus fuentes.
+- Skills: `remotion-best-practices` (la oficial) y `reels-woodgym` (propia: tono, ciencia y pasos). `reels/TEMAS.md` trae diez temas más, con fuentes ya leídas enteras.
+- Un reel con una fuente que no se leyó en el original, un texto que no cabe o que no alcanza a leerse no pasa `npm run revisar`.
+- No toca `app/`. Lo que queda abierto está en «Pendientes abiertos».
 
 ## 2026-12-31 · Claude (hilo «Crear pantalla de carga», pedido de Francois) · La carga queda como mezcla de las dos versiones
 

@@ -54,6 +54,17 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 | `biomecanica.py`, `rangos.py` | miden el esqueleto al inicio, a la mitad y al final. Revisan que ninguna articulación pase lo que puede moverse una persona sana, que el cuerpo no se meta en el equipo ni en el suelo, y los rangos propios de cada ejercicio, con su estudio o anotados como criterio sin estudio todavía. **Un ejercicio nuevo no se da por listo hasta que `python3 biomecanica.py <ejercicio>` termina en `BIOMECÁNICA OK`** |
 | `pose.py` | mueve el cuerpo (se dice dónde van manos y pies, y brazos y piernas llegan solos) y arma barras, mancuernas, cajas y tubos |
 | `escena.py` | madera, luces, cámara y encuadre 3:2 |
+| `cine.py` | muestra de calidad para reels: el mismo muñeco en una sala oscura, con luces, cámara y el músculo encendido |
+| `espejo.py` | primer cuadro del reel de la promesa: el muñeco flaco frente al espejo y su reflejo en su prime. El cuerpo flaco sale del de Italo con `cuerpo()` |
+| `plan_cine.py` | cuadro del mismo reel: el muñeco en su prime explica en el gimnasio las 12 semanas del plan |
+| `figuras.py` | muñecos sueltos y sin fondo, con el cuerpo entre flaco y su prime, para las escenas de un reel (`reels/figuras/`) |
+| `ilustra.py` | dibuja el muñeco como ilustración, sin Cycles: tinta en los contornos, músculos separados y fibras (necesita numba y scipy) |
+| `escenas.py` | las ocho escenas del reel de la promesa con ese estilo, y el gimnasio de fondo (`reels/figuras/promesa/`) |
+| `personaje.py` | el mismo cuerpo 3D, mejorado para los reels: dedos uno por uno (`FORMA`), antebrazo que gira a lo largo, bíceps que se hincha, articulaciones que no se hunden y muslo que no se da vuelta en una sentadilla profunda |
+| `movimientos.py` | los diez movimientos del primer reel con `personaje.py`, en Cycles: `python movimientos.py <carpeta> sentadilla 0:60/60 720 8` (movimiento, cuadros, alto, muestras y, si quieres, giro de la cámara) |
+| `promesa.py` | las escenas del primer reel que pidió Francois al ver los movimientos: espejo con doble bíceps, días ocupados, press de banca con más discos, molestia en las articulaciones, estiramientos, escalera y el prime que apunta. Se usa igual que `movimientos.py` |
+| `calendario.py` | la semana con sus mini animaciones y el muñeco que elige los días (necesita los cuadros de los dos anteriores) |
+| `reel_promesa.py` | el personaje del reel completo, cuadro por cuadro y sin fondo, con su sombra, y los fondos del gimnasio |
 | `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz`. `ropa.py mujer` viste a la mujer |
 | `mujer.py` | esculpe el cuerpo de mujer desde el de Italo: parte cada cara en 4, suaviza el relieve de los músculos y da la forma, el tronco por alturas y brazos y piernas a lo largo del hueso. **Para corregirla se cambian los controles del comienzo del archivo**, que van en cm. Las metas y sus estudios están en `METAS` y en [`PLAN.md`](PLAN.md) |
 | `lamina.py` | dibuja el cuerpo de pie, una vista por imagen, para revisar la forma |

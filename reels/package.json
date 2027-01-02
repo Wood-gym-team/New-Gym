@@ -1,0 +1,32 @@
+{
+  "name": "woodgym-reels",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "version": "1.0.0",
+  "description": "Reels y shorts verticales de Woodgym, hechos con Remotion",
+  "type": "module",
+  "scripts": {
+    "preparar": "node scripts/preparar.mjs",
+    "ver": "npm run preparar && remotion studio",
+    "revisar": "node scripts/revisar.mjs && tsc --noEmit",
+    "cuadros": "node scripts/cuadros.mjs",
+    "exportar": "node scripts/exportar.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "@remotion/fonts": "4.0.553",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.553"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "ws": "8.23.4"
+  }
+}
