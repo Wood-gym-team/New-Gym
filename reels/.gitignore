@@ -1,6 +1,8 @@
 node_modules/
 # lo copia «npm run preparar» desde app/ y disenos/
 public/
+# cuadros del personaje y voz de los reels en 3D (LEEME.md)
+/cuadros/
 # videos y cuadros exportados
 out/
 .remotion/

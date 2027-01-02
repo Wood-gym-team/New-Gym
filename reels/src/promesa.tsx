@@ -5,22 +5,22 @@ import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { LETRA } from './marca.ts';
 import { Logo } from './piezas/basicas.tsx';
 
-const MIEL = '#F39D4A';
-const CREMA = '#FFF1DF';
-const NOCHE = '#0B0A09';
-const PASTILLA = 'linear-gradient(180deg, #FFBE7A, #F39D4A 55%, #D97B26)';
-const BRILLO = `0 0 14px rgba(255,170,90,.9), 0 0 60px rgba(243,140,50,.65), 0 0 150px rgba(243,120,40,.45)`;
+export const MIEL = '#F39D4A';
+export const CREMA = '#FFF1DF';
+export const NOCHE = '#0B0A09';
+export const PASTILLA = 'linear-gradient(180deg, #FFBE7A, #F39D4A 55%, #D97B26)';
+export const BRILLO = `0 0 14px rgba(255,170,90,.9), 0 0 60px rgba(243,140,50,.65), 0 0 150px rgba(243,120,40,.45)`;
 /** Lo mismo sobre el gimnasio: con sombra detrás, para que se lea contra el ventanal. */
-const SOBRE = '0 4px 10px rgba(0,0,0,.85), 0 0 34px rgba(0,0,0,.9), 0 0 80px rgba(0,0,0,.8)';
+export const SOBRE = '0 4px 10px rgba(0,0,0,.85), 0 0 34px rgba(0,0,0,.9), 0 0 80px rgba(0,0,0,.8)';
 
-const Caja = ({ x, y, an, al, s, children }: { x: number; y: number; an?: number; al?: number; s?: CSSProperties; children?: ReactNode }) => (
+export const Caja = ({ x, y, an, al, s, children }: { x: number; y: number; an?: number; al?: number; s?: CSSProperties; children?: ReactNode }) => (
   <div style={{ position: 'absolute', left: x, top: y, width: an, height: al, ...s }}>{children}</div>
 );
 
 /** Una capa del tamaño de la pantalla: el muñeco ya viene en su lugar, sin fondo. */
 const Capa = ({ n, s }: { n: string; s?: CSSProperties }) => <Img src={staticFile(`promesa/${n}.webp`)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', ...s }} />;
 
-const Texto = ({ x = 540, y, size, children, s }: { x?: number; y: number; size: number; children: ReactNode; s?: CSSProperties }) => (
+export const Texto = ({ x = 540, y, size, children, s }: { x?: number; y: number; size: number; children: ReactNode; s?: CSSProperties }) => (
   <div style={{ position: 'absolute', left: x, top: y, translate: '-50% 0', fontFamily: LETRA, fontWeight: 700, fontSize: size, lineHeight: 1, letterSpacing: '-.04em', color: CREMA, whiteSpace: 'nowrap', ...s }}>{children}</div>
 );
 

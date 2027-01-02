@@ -64,6 +64,7 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 | `movimientos.py` | los diez movimientos del primer reel con `personaje.py`, en Cycles: `python movimientos.py <carpeta> sentadilla 0:60/60 720 8` (movimiento, cuadros, alto, muestras y, si quieres, giro de la cámara) |
 | `promesa.py` | las escenas del primer reel que pidió Francois al ver los movimientos: espejo con doble bíceps, días ocupados, press de banca con más discos, molestia en las articulaciones, estiramientos, escalera y el prime que apunta. Se usa igual que `movimientos.py` |
 | `calendario.py` | la semana con sus mini animaciones y el muñeco que elige los días (necesita los cuadros de los dos anteriores) |
+| `reel_promesa.py` | el personaje del reel completo, cuadro por cuadro y sin fondo, con su sombra, y los fondos del gimnasio |
 | `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz`. `ropa.py mujer` viste a la mujer |
 | `mujer.py` | esculpe el cuerpo de mujer desde el de Italo: parte cada cara en 4, suaviza el relieve de los músculos y da la forma, el tronco por alturas y brazos y piernas a lo largo del hueso. **Para corregirla se cambian los controles del comienzo del archivo**, que van en cm. Las metas y sus estudios están en `METAS` y en [`PLAN.md`](PLAN.md) |
 | `lamina.py` | dibuja el cuerpo de pie, una vista por imagen, para revisar la forma |

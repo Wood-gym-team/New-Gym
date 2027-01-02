@@ -130,6 +130,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Acabado Vidrio: probar en celulares** (2026-12-24): que se deslice sin tirones en el iPhone de Franco y en el Android de Italo. Desde el 2026-12-25 viene puesto para todos: si va lento o destella, se arregla o se vuelve a Liso por defecto (`aplicarAcabado`).
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · El primer reel, completo
+
+- Francois aprobó los movimientos con tres cambios (espejo de frente, sin estiramiento de cuádriceps, el prime como una meta con cinta) y pidió armar el reel. Dura 60 segundos, con la voz de Nico y letras que la siguen.
+- `herramientas/muneco-3d/reel_promesa.py` dibuja el personaje sin fondo y con su sombra, y los fondos del gimnasio; `reels/src/promesa-video.tsx` arma el video; `reels/scripts/sonidos.py` mezcla la voz con los efectos. Los cuadros y la voz pesan mucho y no van al repo: se rehacen como dice `reels/LEEME.md`.
+- Las fuentes de lo que dice la voz ya estaban en `ciencia/`. Los tres meses con la misma rutina son criterio nuestro y el texto de la publicación lo dice.
+- Pendiente: que Francois lo apruebe, verlo en un celular dentro de Instagram y los derechos del modelo (Tripo) antes de publicar.
 
 ## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Las escenas del personaje, rehechas
 

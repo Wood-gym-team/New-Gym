@@ -33,6 +33,7 @@ Sin `<id>`, los dos últimos hacen todos.
 | `TEMAS.md` | los temas que siguen, cada uno con su fuente |
 | `src/tipos.ts` | las escenas que existen y qué lleva cada una |
 | `src/escenas/`, `src/piezas/` | cómo se dibujan |
+| `src/promesa-video.tsx` | el reel de Año Nuevo completo (`promesa-2027`): escenas, letras y voz. Necesita la carpeta `cuadros/` (abajo) |
 | `src/piezas/letras.tsx` | letras que siguen a la voz, con un recuadro en la palabra que suena |
 | `src/promesa.tsx` y `figuras/promesa/` | las ocho escenas del reel de Año Nuevo, por ahora cuadros fijos (`promesa-dias`, etc.), con sus muñecos ilustrados y el gimnasio |
 | `src/marca.ts` | colores, letra, tamaños y zona segura |
@@ -68,3 +69,17 @@ Ninguno especial. Claude los exporta en la nube: los de prueba, de unos 20 segun
 - **Remotion** es gratis, también para uso comercial, para personas y empresas de [hasta 3 empleados](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md). Si Woodgym pasa de 3, hay que pagar.
 - **El muñeco** viene de un modelo hecho con Tripo y sus derechos siguen sin aclarar (ver «Pendientes abiertos» en `BITACORA.md`). Usarlo en redes es un uso más, y más visible.
 - Las animaciones miden 480 × 320 y aquí se ven al doble, un poco suaves. Para más nitidez hay que dibujarlas de nuevo desde `herramientas/muneco-3d/`, con el modelo de Italo.
+
+## El reel de Año Nuevo
+
+El personaje en 3D y la voz pesan mucho y no van al repo: viven en `reels/cuadros/`, que Git no mira. Para rehacerlos (cerca de una hora), desde `herramientas/muneco-3d/` y con sus requisitos (`LEEME.md` de ahí):
+
+```
+python3 reel_promesa.py ../../reels/cuadros/<escena> <escena>       # una carpeta por escena: espejo, reflejo, prime…
+python3 reel_promesa.py ../../reels/cuadros/fondos fondos           # el gimnasio
+python3 promesa.py <carpeta> trabaja 0:24/24 600 8                  # las mini animaciones del calendario, en cuadros/mini/ como .webp
+python3 reels/scripts/sonidos.py <voz.wav> reels/cuadros/voz.mp3    # desde la raíz: voz de ElevenLabs con los efectos
+cd reels && npm run preparar && npx remotion render promesa-2027 out/promesa-2027.mp4
+```
+
+Los segundos de cada palabra están en `src/promesa-voz.ts`. Si se cambia la voz, se cambian también ahí y en `TOMAS`.
