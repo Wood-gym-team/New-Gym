@@ -131,6 +131,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Cuadro del gimnasio y voces de prueba
+
+- Francois eligió una voz con licencia, subió el máximo de este reel a 30 segundos y pidió ver el gimnasio. El cuadro sale de `herramientas/muneco-3d/plan_cine.py`.
+- Las cuatro voces de prueba son de Kokoro-82M (licencia Apache 2.0). Los audios no van al repo.
+- Pendiente: que elija voz y apruebe los dos cuadros y el guion; después, leer enteras las fuentes nuevas y animar.
+- Commit: el de esta entrada, en el PR 286.
+
 ## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Primer cuadro del reel de la promesa
 
 - Francois pidió el primer cuadro del reel de Año Nuevo: el muñeco flaco frente al espejo, su reflejo en su prime y un 2027 encendido. Sale de `herramientas/muneco-3d/espejo.py`. El cuerpo flaco se arma ahí mismo desde el de Italo, sin tocar sus archivos ni la app.

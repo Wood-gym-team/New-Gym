@@ -68,10 +68,13 @@ def pon(V,mate,T=None):
 def mats(): return [piel_cine(),tela_mat('short','#15161a'),mat('pretina','#0c0d0f',.7),mat('zapa','#1b1c20',.45),mat('suela','#0b0c0e',.6),mat('cordon','#2b2d33',.7)]
 YM=-.80      # dónde está el vidrio
 MX0,MX1,MZ1=-.15,1.14,2.02      # el hueco del espejo
-def muro():
+def tronco(eje='X',luz=.55):
+    # Tronco suave muy apagado, para un muro que mira a -y (eje X) o a +x (eje Y)
     m=mat('muro','#17140f',.62); n,l,p=nodo(m); im=bpy.data.images.load(os.path.join(AQUI,'..','..','app','fondos','tronco-wood.webp')); t=n.new('ShaderNodeTexImage'); t.image=im; t.extension='MIRROR'; tc=n.new('ShaderNodeTexCoord'); mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.42,.42,.24); mp.inputs['Rotation'].default_value=(math.radians(90),0,0)
-    sx=n.new('ShaderNodeSeparateXYZ'); cx=n.new('ShaderNodeCombineXYZ'); l.new(tc.outputs['Object'],sx.inputs[0]); l.new(sx.outputs['X'],cx.inputs['X']); l.new(sx.outputs['Z'],cx.inputs['Y']); mp.inputs['Rotation'].default_value=(0,0,0); l.new(cx.outputs[0],mp.inputs['Vector']); l.new(mp.outputs[0],t.inputs['Vector'])
-    h=n.new('ShaderNodeHueSaturation'); h.inputs['Value'].default_value=.55; h.inputs['Saturation'].default_value=.75; l.new(t.outputs['Color'],h.inputs['Color']); l.new(h.outputs[0],p.inputs['Base Color'])
+    sx=n.new('ShaderNodeSeparateXYZ'); cx=n.new('ShaderNodeCombineXYZ'); l.new(tc.outputs['Object'],sx.inputs[0]); l.new(sx.outputs[eje],cx.inputs['X']); l.new(sx.outputs['Z'],cx.inputs['Y']); mp.inputs['Rotation'].default_value=(0,0,0); l.new(cx.outputs[0],mp.inputs['Vector']); l.new(mp.outputs[0],t.inputs['Vector'])
+    h=n.new('ShaderNodeHueSaturation'); h.inputs['Value'].default_value=luz; h.inputs['Saturation'].default_value=.75; l.new(t.outputs['Color'],h.inputs['Color']); l.new(h.outputs[0],p.inputs['Base Color']); return m
+def muro():
+    m=tronco()
     v,g=[],[]
     for x0,x1,z0,z1 in((-6,MX0,0,5),(MX1,6,0,5),(MX0,MX1,MZ1,5),(MX0,MX1,0,.07)):
         i=len(v); v+=[(x0,YM,z0),(x1,YM,z0),(x1,YM,z1),(x0,YM,z1)]; g.append([i+1,i,i+3,i+2])
