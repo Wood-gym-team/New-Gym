@@ -131,6 +131,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Segunda versión de los cuadros, ilustrada
+
+- A Francois no le gustaron los seis cuadros: se parecían entre ellos, eran infantiles y no se notaban los músculos. Se cambiaron por ocho, con el muñeco ilustrado: contorno de tinta, cada músculo separado y sus fibras.
+- Dos lugares: el fondo Wood y un gimnasio según sus fotos (ventanal a un jardín, listones, piedra negra, techo de madera).
+- Los dibuja `herramientas/muneco-3d/ilustra.py` en unos 6 segundos por cuadro; las escenas están en `escenas.py`. El fondo del gimnasio tarda cerca de un minuto por ángulo. Los kilos del cuadro 5 son un ejemplo.
+- Queda pendiente: que los apruebe. `figuras.py` queda con las poses, que `escenas.py` usa.
+
 ## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Voz Nico y seis cuadros del primer reel
 
 - Francois cambió la voz a «Nico», de ElevenLabs, en su versión rápida. Probada con el inicio del guion; a ese ritmo el reel completo duraría unos 62 segundos (cálculo, falta generar el audio entero).
