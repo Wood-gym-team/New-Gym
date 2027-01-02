@@ -19,6 +19,9 @@ def normal(V,T):
     f=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]); N=np.stack([np.bincount(T.ravel(),np.repeat(f[:,k],3),len(V)) for k in range(3)],1); return N/np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-12)
 def vecinos(T,n):
     e=np.concatenate([T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]]); a=coo_matrix((np.ones(2*len(e)),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(n,n)).tocsr(); a.data[:]=1; g=np.maximum(np.asarray(a.sum(1)).ravel(),1); return coo_matrix((1/g,(range(n),range(n))),(n,n)).tocsr()@a
+if os.environ.get('DESCALZO'):
+    # sin zapatillas: vuelven los pies del modelo, que van debajo
+    _p=M['piel']; _q=(W0[:,[IX[b+'_'+s] for b in('foot','ball') for s in 'lr']].sum(1)>.25)&(np.arange(len(V0))<int(M['tela_ini'])); _p=_p[_q[_p].any(1)]; _v=(PIEZA<3)|(PIEZA==6); _y=set(map(tuple,np.sort(T0[_v],1).tolist())); _p=A3([t for t in _p if tuple(sorted(t.tolist())) not in _y]); T0=np.concatenate([T0[_v],_p]); PIEZA=np.r_[PIEZA[_v],np.zeros(len(_p),int)]
 S1,T1=parte(T0,len(V0)); S2,T2=parte(T1,S1.shape[0]); SS=(S2@S1).tocsr(); R0=SS@V_IT; PF=np.tile(np.tile(PIEZA,4),4); n2=len(R0)
 # ---------- anatomía: qué zona es cada punto (la misma de la app), dónde van los surcos y hacia dónde corren las fibras
 ZON=['cuerpo','pecho','hombro','post','bi','tri','ante','abs','obl','trap','espalda','lumbar','cuad','adu','isq','pant']

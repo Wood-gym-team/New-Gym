@@ -131,6 +131,14 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · El personaje del reel, en 3D y en movimiento
+
+- Francois rechazó el muñeco ilustrado (anatomía, dedos, un antebrazo dado vuelta) y pidió centrarse solo en el personaje: el mismo de la app, mejorado, con todos los movimientos del reel.
+- `personaje.py` mejora el cuerpo de siempre sin tocar el de la app: dedos uno por uno, antebrazo que gira a lo largo, bíceps que se hincha y articulaciones que no se hunden. `movimientos.py` tiene los diez movimientos: mirarse al espejo (flaco y en su prime), marcar tres días, sentadilla, recuperarse acostado, peso muerto, agotado, el mismo ejercicio con poco peso, caminar y chocar los puños.
+- Probó 3D Builds de Claude: sirve para piezas rígidas, no para un cuerpo que se dobla.
+- **Encontrado de paso, sin corregir en la app:** en `pose.py`, cuando el muslo pasa de la horizontal (fondo de una sentadilla profunda), el giro del muslo salta media vuelta de un cuadro a otro. `personaje.py` lo corrige solo para los reels. Falta mirar qué animaciones publicadas lo muestran.
+- Pendiente: que Francois apruebe los movimientos; después van sobre los fondos aprobados, con las letras y la voz.
+
 ## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Segunda versión de los cuadros, ilustrada
 
 - A Francois no le gustaron los seis cuadros: se parecían entre ellos, eran infantiles y no se notaban los músculos. Se cambiaron por ocho, con el muñeco ilustrado: contorno de tinta, cada músculo separado y sus fibras.
