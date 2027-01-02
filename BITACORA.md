@@ -131,6 +131,12 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Letras que siguen a la voz
+
+- Ninguna de las cuatro voces le gustó: quiere «Marcos», de ElevenLabs. Las letras marcan la palabra que suena (`reels/src/piezas/letras.tsx`), con tiempos calculados hasta tener el audio.
+- Pendiente: el audio de Marcos y que apruebe letras, cuadros y guion. Los dos cuadros tienen su texto muy abajo, donde Instagram tapa: en el video lo reemplazan estas letras, dentro de la zona segura.
+- Commit: el de esta entrada, en el PR 286.
+
 ## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Cuadro del gimnasio y voces de prueba
 
 - Francois eligió una voz con licencia, subió el máximo de este reel a 30 segundos y pidió ver el gimnasio. El cuadro sale de `herramientas/muneco-3d/plan_cine.py`.

@@ -33,6 +33,7 @@ Sin `<id>`, los dos últimos hacen todos.
 | `TEMAS.md` | los temas que siguen, cada uno con su fuente |
 | `src/tipos.ts` | las escenas que existen y qué lleva cada una |
 | `src/escenas/`, `src/piezas/` | cómo se dibujan |
+| `src/piezas/letras.tsx` | letras que siguen a la voz, con un recuadro en la palabra que suena |
 | `src/marca.ts` | colores, letra, tamaños y zona segura |
 | `src/citas.ts` | cómo se nombra cada fuente en pantalla |
 | `public/`, `out/` | no van al repo: se copian y se exportan solos |
