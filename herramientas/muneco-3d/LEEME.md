@@ -57,6 +57,7 @@ Son: ancho en píxeles, calidad (muestras), ejercicios, carpeta y momentos del m
 | `cine.py` | muestra de calidad para reels: el mismo muñeco en una sala oscura, con luces, cámara y el músculo encendido |
 | `espejo.py` | primer cuadro del reel de la promesa: el muñeco flaco frente al espejo y su reflejo en su prime. El cuerpo flaco sale del de Italo con `cuerpo()` |
 | `plan_cine.py` | cuadro del mismo reel: el muñeco en su prime explica en el gimnasio las 12 semanas del plan |
+| `figuras.py` | muñecos sueltos y sin fondo, con el cuerpo entre flaco y su prime, para las escenas de un reel (`reels/figuras/`) |
 | `italo.py`, `ropa.py` | arman el cuerpo de Italo: `italo_base.npz` y después `italo.npz`. `ropa.py mujer` viste a la mujer |
 | `mujer.py` | esculpe el cuerpo de mujer desde el de Italo: parte cada cara en 4, suaviza el relieve de los músculos y da la forma, el tronco por alturas y brazos y piernas a lo largo del hueso. **Para corregirla se cambian los controles del comienzo del archivo**, que van en cm. Las metas y sus estudios están en `METAS` y en [`PLAN.md`](PLAN.md) |
 | `lamina.py` | dibuja el cuerpo de pie, una vista por imagen, para revisar la forma |

@@ -3,6 +3,7 @@ import { AbsoluteFill, Composition, Folder, Freeze, interpolate, Sequence, stati
 import * as X from './escenas/escenas.tsx';
 import { ALTO, ANCHO, FPS, LETRA, T, ZONA } from './marca.ts';
 import { Fondo, Logo, Muneco, Titulo, Zona } from './piezas/basicas.tsx';
+import { CUADROS } from './promesa.tsx';
 import { REELS } from './reels/index.ts';
 import type { Escena, Reel } from './tipos.ts';
 
@@ -97,5 +98,8 @@ export const Raiz = () => (
         <Composition id={`${r.id}-revision`} component={Revision} defaultProps={{ n }} durationInFrames={total(r)} fps={FPS} width={COLUMNAS * ANCHO / 2} height={filas(r) * ALTO / 2} />
       </Folder>
     ))}
+    <Folder name="promesa-cuadros">
+      {Object.entries(CUADROS).map(([id, C]) => <Still key={id} id={`promesa-${id}`} component={C} width={ANCHO} height={ALTO} />)}
+    </Folder>
   </>
 );

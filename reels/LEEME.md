@@ -34,6 +34,7 @@ Sin `<id>`, los dos últimos hacen todos.
 | `src/tipos.ts` | las escenas que existen y qué lleva cada una |
 | `src/escenas/`, `src/piezas/` | cómo se dibujan |
 | `src/piezas/letras.tsx` | letras que siguen a la voz, con un recuadro en la palabra que suena |
+| `src/promesa.tsx` y `figuras/promesa/` | las seis escenas del reel de Año Nuevo, por ahora cuadros fijos (`promesa-dias`, etc.), y sus muñecos |
 | `src/marca.ts` | colores, letra, tamaños y zona segura |
 | `src/citas.ts` | cómo se nombra cada fuente en pantalla |
 | `public/`, `out/` | no van al repo: se copian y se exportan solos |

@@ -131,6 +131,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Voz Nico y seis cuadros del primer reel
+
+- Francois cambió la voz a «Nico», de ElevenLabs, en su versión rápida. Probada con el inicio del guion; a ese ritmo el reel completo duraría unos 62 segundos (cálculo, falta generar el audio entero).
+- Pidió ver cuadros antes del video, con un estilo más simple y entretenido que el 3D de la muestra. Son seis: promesa, días, descanso, progreso, descarga y cierre. Los muñecos sueltos salen de `herramientas/muneco-3d/figuras.py` y las escenas están en `reels/src/promesa.tsx`.
+- El cuerpo cambia poco entre el mes 1 y el 3, para no prometer de más.
+- Queda pendiente: que apruebe los cuadros. Antes no se anima nada.
+
 ## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Guion del primer reel, aprobado
 
 - Francois escribió su propia versión y esa quedó como base, recortada de unos 84 a unos 53 segundos (medido con una voz de prueba). Mis versiones anteriores sonaban a lista porque recorté demasiado las frases para calzar en 30 segundos.
