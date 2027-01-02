@@ -22,7 +22,7 @@
 - Con eso aprueba `npm` **solo dentro de `reels/`**. La app sigue sin framework, bundlers ni npm.
 - Propuesto por Claude: valen las mismas reglas de ciencia que en la app, cada dato lleva su fuente a la vista, y el logo va solo en la portada y al final. Cómo se hace uno: skill `reels-woodgym`.
 - **El estilo está por definir** (Francois, 2027-01-01, al ver los dos de prueba: «el estilo está muy pobre, solo que prepares el entorno»). No se hacen más reels hasta que lo pida.
-- **El reel de la promesa de Año Nuevo puede durar hasta 30 segundos** (Francois, 2027-01-02, por voz). Su centro es cómo armar un plan; lo que dijo de las descargas era un ejemplo, y manda lo que más enganche.
+- **El guion del primer reel, la promesa de Año Nuevo, está aprobado** (Francois, 2027-01-02): parte de un texto suyo, con cuatro pasos para armar un plan (días, reparto, progresar y descarga), y dura unos 53 segundos; antes el máximo era 30. El texto y sus fuentes: https://claude.ai/artifact/QfKjbJ8aatRauwXoWqs5XM. **No se hace el video hasta tener el audio de Marcos**, para que salgan sincronizados.
 - **La voz de los reels es una con licencia** (Francois, 2027-01-02), no la del audio que envió: «Marcos», de ElevenLabs. Falta el audio, que se genera en su cuenta.
 - **Las letras siguen a la voz** (Francois, 2027-01-02, con una captura de ejemplo): blancas y gruesas, con un recuadro naranja en la palabra que suena. Pieza `Letras`, en `reels/src/piezas/letras.tsx`; falta que apruebe cómo se ve.
 - **Un reel dura 15 a 20 segundos como máximo**, salvo que él diga otra cosa, y sus primeros segundos tienen que ser muy llamativos (Francois, 2027-01-02). Los informativos llevan una animación más simple y rápida que la muestra de la sala.
