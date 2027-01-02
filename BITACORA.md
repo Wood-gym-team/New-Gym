@@ -131,6 +131,13 @@ Desde ahora esas ramas tienen que salir de `main` y volver a `main` (ver `REGLAS
 - [ ] **Lanzamiento** (2026-12-05): precio y plan Pro ya decididos (2026-12-07). Falta decidir persona o empresa (contador) y si va a iPhone. Antes de abrir a desconocidos: confirmar correo con SMTP propio, publicar la app de Google, activar el respaldo diario gratis (ver abajo), política de privacidad y botón para borrar la cuenta. Detalle en el doc "Woodgym: plan para publicar y ganar plata".
 
 
+## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · Las escenas del personaje, rehechas
+
+- A Francois le gustó el personaje y pidió cambiar siete escenas (están en `DECISIONES.md`). Hechas en `promesa.py` y `calendario.py`; la del peso muerto liviano queda como estaba.
+- El muñeco ahora puede llevar polera, y hay una niña con sus proporciones. El rojo también puede ir en una articulación.
+- **Cuidado con lo que se dice:** el dolor en una articulación no es lo mismo que la fatiga muscular, y estirar no está probado que acelere la recuperación. Las imágenes lo muestran; el texto y la voz no deben afirmarlo.
+- Pendiente: que apruebe estas escenas; después, los fondos, las letras y la voz.
+
 ## 2027-01-02 · Claude (hilo «Preparar reels informativos para Instagram», pedido de Francois) · El personaje del reel, en 3D y en movimiento
 
 - Francois rechazó el muñeco ilustrado (anatomía, dedos, un antebrazo dado vuelta) y pidió centrarse solo en el personaje: el mismo de la app, mejorado, con todos los movimientos del reel.
